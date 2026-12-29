@@ -13,6 +13,7 @@
 <link rel="prev" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords">
 <link rel="next" href="rules.html" title="Chapter 8. Construction Rules">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/tree.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 7. The Document as a Tree</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="rules.html" title="Chapter 8. Construction Rules"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/tree.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="tree" class="chapter">
@@ -172,7 +174,7 @@ $ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl cookbook.xml</kbd><
 (gi (node-list-first (children (current-node)))) ==&#62; <span class="s">"title"</span>
 (data (node-list-first (children (current-node))))
   ==&#62; <span class="s">"Three Things to Cook"</span></code></pre>
-<p class="para">Four procedures, and they are the core of it:</p>
+<p class="para">Five procedures, and they are the core of it:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -281,8 +283,8 @@ $ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl cookbook.xml</kbd><
       way from <code class="literal">children</code>. The last line asks for the
       parent of the <code class="literal">cookbook</code> element, which has none
       among the elements, and gets the empty node list. That is the answer
-      of every procedure of this chapter that finds nothing: not
-      <code class="literal">#f</code>, not an error, but a node list without
+      of every procedure of this chapter that looks for nodes and finds
+      none: not <code class="literal">#f</code>, not an error, but a node list without
       nodes.</p>
 <aside class="note" role="note">
 <p class="title">Note</p>
@@ -561,8 +563,8 @@ dazzle:spelling.dsl:10:21:I: debug "#f"</pre>
       is the <code class="literal">keep</code> of the exercises of
       <a class="xref" href="lists.html">Chapter 5, “Lists and Recursion”</a>, for nodes), and there is
       <code class="literal">map</code> over the result of
-      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>. The other definitions of the
-      file use them:</p>
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>. The other definitions of the file
+      are made for these two:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (ingredient item)
   (<span class="k">let</span> ((amount (attribute-string <span class="s">"amount"</span> item))

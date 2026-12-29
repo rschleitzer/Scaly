@@ -822,7 +822,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         even a search is begun for it; the helpers take part where,
         with a helper's latency and the bytes of a stretch there and
         back (<constant>CLUSTER_BYTE_NS</constant> for a byte), they
-        end the loop a quarter sooner; and what the stretches really
+        end the loop at least a fifth sooner; and what the stretches really
         took corrects the next offer of the same loop.
         <function>cluster_offer_forced</function> is the way of
         <literal>SCALY_CLUSTER=on</literal>.</para>

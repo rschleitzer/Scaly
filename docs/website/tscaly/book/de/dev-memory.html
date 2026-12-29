@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Regionen, Reinheit und was parallel läuft – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-port.html" title="Teil II. Die Portierung">
+<link rel="prev" href="dev-port.html" title="Kapitel 4. Von Go nach Scaly">
+<link rel="next" href="dev-traps.html" title="Kapitel 6. Fallen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-memory.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-port.html">Teil II. Die Portierung</a></li><li><span aria-current="page">Kapitel 5. Regionen, Reinheit und was parallel läuft</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-port.html" title="Kapitel 4. Von Go nach Scaly"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-port.html" title="Teil II. Die Portierung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-traps.html" title="Kapitel 6. Fallen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-memory.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-memory" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Regionen, Reinheit und was parallel läuft</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-memory.html#dev-memory-pages"><span class="label">5.1. </span>Speicherseiten, und wie der Code sie benennt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-who"><span class="label">5.2. </span>Welche Region was enthält</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-purity"><span class="label">5.4. </span>Was eine Signatur sagt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-parallel"><span class="label">5.5. </span>Was aus den Goroutinen wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-must"><span class="label">5.6. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-memory.html#dev-memory-anchor"><span class="label">5.6.1. </span>Der Anker einer Region ist ein kleines, eigens angelegtes Stück Speicher</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-outlives"><span class="label">5.6.2. </span>Was seine Routine überlebt, nennt die Speicherseite, auf der es lebt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-keep-copy"><span class="label">5.6.3. </span>Eine Tabelle, die einen Namen behält, kopiert ihn auf ihre eigene Speicherseite</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-scratch"><span class="label">5.6.4. </span>Abfall in großer Menge kommt auf eine Speicherseite, die zurückgegeben wird</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-memo"><span class="label">5.6.5. </span>Was sich ein Checker merkt, gehört dem Checker, nie dem Baum</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-shared-options"><span class="label">5.6.6. </span>Eine globale Variable, die Worker lesen, ist shared und wird belegt, bevor sie starten</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-atomic"><span class="label">5.6.7. </span>Ein Zähler, den Threads gemeinsam haben, ist shared atomic und wird nur durch die atomaren Routinen geschrieben</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-clause"><span class="label">5.6.8. </span>Eine Prozedur, die eine globale Variable schreibt, nennt sie, und jeder Aufrufer nennt sie auch</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-locks"><span class="label">5.6.9. </span>Zwei Sperren, eine Reihenfolge, und nichts unter der gemeinsamen Sperre betritt sie noch einmal</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-worker"><span class="label">5.6.10. </span>Außerhalb der Sperren schreibt ein Worker in seinen eigenen Job und auf seine eigenen Speicherseiten, und er reicht nie etwas ein</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-single"><span class="label">5.6.11. </span>Die Maßstäbe laufen in einem einzigen Thread; an dessen Antwort wird ein Pool geprüft</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.html#dev-memory-tests"><span class="label">5.7. </span>Was es sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-memory-indexterm-1" class="indexterm"></span><span id="dev-memory-indexterm-2" class="indexterm"></span>Die Referenz ist ein Go-Programm: Sie legt Speicher an, wo
+    sie will, ein Garbage-Collector holt zurück, worauf nichts mehr
+    verweist, und sie startet eine Goroutine, wo immer sich Arbeit
+    aufteilen lässt. Scaly hat keinen Collector, und was die Referenz an
+    Goroutinen abgibt, führt die Portierung in einem einzigen Thread aus
+    oder in den wenigen Workern, die sie selbst startet. Speicher gehört zu
+    Regionen, die als Ganzes zurückgehen, eine Routine sagt in ihrer
+    Signatur, was sie schreibt, und der Compiler prüft beides am Code.
+    Dieses Kapitel sagt von allem, was die Referenz ihrer Laufzeit
+    überlässt, wo es in der Portierung geblieben ist: welche Region was
+    enthält, während ein Programm kompiliert wird; was die Portierung tut,
+    wo die Referenz Abfall in großer Menge hinterlässt; was die
+    Schlüsselwörter <code class="code">function</code> und <code class="code">procedure</code> und
+    die Liste von Namen hinter einer Signatur hier bedeuten; und was in
+    mehreren Threads läuft. Wie ein einzelnes Konstrukt von Go in Scaly
+    geschrieben wird, ist das Thema von <a class="xref" href="dev-port.html">Kapitel 4</a>; was auf
+    schwer erkennbare Weise schiefgeht, ist in
+    <a class="xref" href="dev-traps.html">Kapitel 6</a> gesammelt.</p>
+<p class="para">Die Sprache selbst beschreibt das Scaly-Buch auf
+    <a class="link" href="https://scaly.io">scaly.io</a>. Was dieses Kapitel
+    über die Sprache sagt, sagt es über die Konstrukte, die die Portierung
+    verwendet, und jede Meldung des Compilers, die es zitiert, hat der
+    Compiler, mit dem die Portierung gebaut wird, zu einer Datei von
+    wenigen Zeilen ausgegeben: Die Dateien liegen in
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/</code>, und
+    <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-m</span>emory</b> baut sie noch
+    einmal.</p>
+<section id="dev-memory-pages" class="section">
+<h2 class="title"><span class="label">5.1. </span>Speicherseiten, und wie der Code sie benennt</h2>
+<p class="para"><span id="dev-memory-pages-indexterm-1" class="indexterm"></span>Eine Region ist eine Kette von Speicherseiten, und die
+      Klasse <code class="classname">Page</code> der Standardbibliothek ist der
+      Griff, an dem die Portierung eine Region hält. Die Records der
+      Portierung, die viel anlegen – darunter
+      <code class="classname">Parser</code>, <code class="classname">Binder</code> und
+      <code class="classname">Checker</code> –, haben ein Feld
+      <code class="property">host</code> vom Typ <code class="code">ref[Page]</code>, und eine
+      Routine, die etwas anlegt, das ihren eigenen Aufruf überleben muss,
+      nimmt einen Parameter <code class="code">host: ref[Page]</code> entgegen: die
+      Speicherseite, auf der das Ergebnis leben soll. Fünf Formen kommen
+      vor.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Konstruktion ohne Suffix</dt>
+<dd class="listitem"><p class="para"><code class="code">var sb StringBuilder()</code>,
+          <code class="code">let wanted &#38;Array[int]()</code>: Wo der Wert lebt,
+          entscheidet der Compiler. Ein Wert, der nur innerhalb der Routine
+          verwendet wird, vergeht mit dem Aufruf der Routine. In dieser
+          Form steht alles, was eine Routine nur so lange braucht, wie sie
+          läuft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-pages-indexterm-2" class="indexterm"></span>Eine Konstruktion mit <code class="code">^name</code></dt>
+<dd class="listitem"><p class="para"><code class="code">&#38;Array[Slice[char]]^host()</code>,
+          <code class="code">String^pg(...)</code>: Der Wert wird in der Region dessen
+          angelegt, was genannt ist – einer Speicherseite oder, mit
+          <code class="code">^this</code>, des Records, für den eine Methode aufgerufen
+          ist. Die drei Pakete enthalten rund 2270 solche Konstruktionen
+          (<b class="command">gre<span class="nb">p -r</span>E<span class="nb">o '</span>\^[a<span class="nb">-z</span>_]+\(<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>),
+          davon etwa 2170 mit <code class="code">^host</code> und 27 mit
+          <code class="code">^this</code>; die übrigen nennen eine Speicherseite, die
+          eine Routine angelegt oder unter einem anderen Namen übergeben
+          bekommen hat. Die beiden anderen Suffixe, die die Sprache für
+          eine Konstruktion kennt, <code class="code">#</code> für die Region des
+          Aufrufers und <code class="code">!</code> für einen geworfenen Wert, verwendet
+          die Portierung nicht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-pages-indexterm-3" class="indexterm"></span><code class="methodname">Page.get</code> einer Adresse</dt>
+<dd class="listitem"><p class="para">Die Speicherseite, auf der eine Adresse liegt.
+          <code class="code">Page.get(this)</code> ist die Speicherseite des Records,
+          für den eine Methode aufgerufen ist, und damit der Ort für alles,
+          was so lange leben muss wie dieser Record; mit
+          <code class="code">Page.get(anchor<wbr>.get_<wbr>buffer())</code> am Anfang eines
+          Programms bekommt ein Aufruf seine eigene Region in die Hand
+          (<a class="xref" href="dev-memory.html#dev-memory-anchor">Abschnitt 5.6.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-pages-indexterm-4" class="indexterm"></span><code class="methodname">Page.allocate_page</code></dt>
+<dd class="listitem"><p class="para">Eine Speicherseite, die zu keinem Aufruf gehört. Was
+          auf ihr angelegt wird, bleibt, bis
+          <code class="methodname">Page.release_page</code> sie zurückgibt. Auf
+          einer solchen Seite legt ein Worker-Thread an, was er baut, denn
+          sein Ergebnis muss den Worker überleben. An sechs Stellen fordert
+          die Portierung eine solche Speicherseite an.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">allocate_<wbr>exclusive_page</code> einer Speicherseite</dt>
+<dd class="listitem"><p class="para">Eine eigene Speicherseite, die bei der gefragten
+          Seite angemeldet ist. Sie geht also spätestens mit dieser zurück
+          und früher durch
+          <code class="methodname">deallocate_<wbr>exclusive_page</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein kleiner Record des Treibers zeigt die übliche Gestalt: eine
+      Routine, die den Record auf der übergebenen Speicherseite anlegt, und
+      darin Listen, die auf derselben Seite leben
+      (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>).
+      Das <code class="code">&#38;</code> vor einer Konstruktion liefert eine Referenz
+      auf das Angelegte: Ein Name, der daran gebunden wird, ist ein weiterer
+      Name für das eine Objekt auf der Speicherseite; ein Name, der ohne
+      dieses Zeichen gebunden wird, enthält den Wert.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> ExplainMessages (codes: ref[Array[int]]  args: ref[Array[ref[Array[String]]?]])
+{
+    <span class="k">function</span> create(host: ref[Page]) <span class="k">returns</span> ref[ExplainMessages]
+        &#38;ExplainMessages^host(&#38;Array[int]^host(), &#38;Array[ref[Array[String]]?]^host())
+    ...
+}</code></pre>
+<p class="para">Das Suffix steht dort, wo es gebraucht wird, und nirgends sonst.
+      Eine Liste, die eine Routine füllt und dann fallen lässt, trägt
+      keines, und der Compiler bestimmt ihren Ort; eine Liste, die ein
+      Record auf <code class="code">host</code> behält, muss <code class="code">^host</code> sagen,
+      sonst ist sie weg, sobald die Routine zurückkehrt, die sie angelegt
+      hat. Die Escape-Prüfung des Compilers lehnt es ab, eine Referenz auf
+      einen lokalen Wert zurückzugeben oder in etwas abzulegen, das den
+      Aufruf überlebt (die Meldung steht in
+      <a class="xref" href="dev-memory.html#dev-memory-outlives">Abschnitt 5.6.2</a>), und die Portierung wartet
+      nicht erst auf diese Meldung: Eine Routine, die etwas behält, sagt, wo
+      es lebt.</p>
+</section>
+<section id="dev-memory-who" class="section">
+<h2 class="title"><span class="label">5.2. </span>Welche Region was enthält</h2>
+<p class="para"><span id="dev-memory-who-indexterm-1" class="indexterm"></span>Eine Kompilierung hat wenige Regionen, und jede hängt an
+      etwas, worauf man im Quelltext zeigen kann.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 33%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Region</th>
+<th class="entry" scope="col">wo sie beginnt</th>
+<th class="entry" scope="col">was dort lebt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">die des Laufs</td>
+<td class="entry">der Aufruf von <code class="function">run_batch</code> in <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code></td>
+<td class="entry">der Text der Szenariendatei; die Zeilen aller Szenarien sind Sichten darauf</td>
+</tr>
+<tr class="row"><td class="entry">die eines Szenarios</td>
+<td class="entry">der Anker am Kopf von <code class="function">run_scenario</code></td>
+<td class="entry">das Dateisystem des Szenarios (<code class="classname">ExecSystem</code>), die Optionen, das Programm mit seiner Tabelle der Dateien (<code class="classname">DriverProgram</code>, <code class="classname">ProgramFiles</code>), alles Geschriebene und Ausgegebene; mit einem einzigen Thread auch sämtliche Bäume und Binder und der Checker</td>
+</tr>
+<tr class="row"><td class="entry">die eines Schatten-Builds</td>
+<td class="entry">der Anker am Kopf von <code class="function">run_shadow</code></td>
+<td class="entry">der zweite, von Grund auf neue Build, an dem der Maßstab des Treibers einen inkrementellen Schritt prüft; er ist weg, wenn die Routine zurückkehrt</td>
+</tr>
+<tr class="row"><td class="entry">die einer Einheit</td>
+<td class="entry">der Aufruf von <code class="function">run_unit_at</code> in <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code></td>
+<td class="entry">alles, was das Programm eines Maßstabs für eine einzelne Einheit des Korpus anlegt; die nächste Einheit beginnt ohne irgendetwas davon</td>
+</tr>
+<tr class="row"><td class="entry">die einer Datei</td>
+<td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="function">preparse_run</code> (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>)</td>
+<td class="entry">mit Workern für das Parsen: der Text der Datei, ihr Scanner, ihr Parser und ihr Baum</td>
+</tr>
+<tr class="row"><td class="entry">die eines Workers für das Binden</td>
+<td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="function">bind_task</code></td>
+<td class="entry">mit Workern für das Binden: die Binder der Dateien, die dieser Worker bindet, und ihre Symbole</td>
+</tr>
+<tr class="row"><td class="entry">die eines Checkers</td>
+<td class="entry"><code class="methodname">Page.allocate_page</code> in <code class="methodname">DriverProgram.load</code> und <code class="methodname">DriverProgram<wbr>.create_<wbr>extra_<wbr>checkers</code></td>
+<td class="entry">mit mehr als einem Checker: jeder Checker mit allen Typen, Signaturen und Tabellen, die er anlegt</td>
+</tr>
+<tr class="row"><td class="entry">eine Arbeitsseite</td>
+<td class="entry">innerhalb einer einzelnen Routine, freigegeben, bevor diese zurückkehrt</td>
+<td class="entry">was Abfall ist, sobald die Antwort feststeht (<a class="xref" href="dev-memory.html#dev-memory-scratch">Abschnitt 5.6.4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Läuft eine Kompilierung mit einem einzigen Thread – und so führt
+      jeder Maßstab sie aus –, dann lebt sie in einer einzigen Region,
+      nämlich in der des Szenarios oder in der der Einheit. Der Parser legt
+      seine Knoten auf der Speicherseite an, auf der er selbst angelegt wurde
+      (<code class="methodname">Parser<wbr>.parse_ex</code> beginnt mit
+      <code class="code">&#38;Scanner^host(source)</code> und
+      <code class="code">&#38;Parser^host(host, sc)</code>), ebenso der Binder seine
+      Symbole und der Checker seine Typen, und alles zusammen geht zurück,
+      wenn der Aufruf zurückkehrt, dem die Region gehört. Fast nichts wird
+      einzeln freigegeben, und nur selten ist es nötig: Die meisten Daten eines
+      Compilers werden gebraucht, bis die letzte Diagnose ausgegeben ist.
+      Die Ausnahmen sind die Arbeitsseiten des nächsten Abschnitts.</p>
+<p class="para"><span id="dev-memory-who-indexterm-2" class="indexterm"></span>Das letzte Szenario einer Messung wird nicht einmal
+      zurückgegeben. Unter <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> ruft
+      <code class="function">run_scenario</code> <code class="code">exit(0)</code> auf, nachdem
+      die Ausgabe des letzten Szenarios geschrieben ist und bevor dessen
+      Region Seite für Seite zurückginge: Die Ausgabe ist vollständig, und
+      ein Prozess, der endet, gibt alles auf einmal zurück, wie es der
+      Prozess der Referenz tut.</p>
+</section>
+<section id="dev-memory-gc" class="section">
+<h2 class="title"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</h2>
+<p class="para">Was eine Kompilierung bis zu ihrem Ende behält, braucht keinen
+      Collector: Seine Region geht auf einmal zurück. In drei Situationen
+      leistet der Collector der Referenz eine andere Art von Arbeit, und für
+      jede hat die Portierung eine eigene Antwort.</p>
+<p class="para"><em class="emphasis">Abfall in großer Menge.</em> Manche Routinen legen
+      vieles an, das tot ist, sobald sie antworten: ein Modul-Resolver mit
+      jedem Kandidatenpfad, den er bildet, oder die Menge der besuchten
+      Knoten bei einem Durchlauf. In einer Region bliebe das alles bis zum
+      Ende. Eine solche Routine nimmt sich eine eigene Speicherseite,
+      arbeitet dort, kopiert, was die Antwort überlebt, nach
+      <code class="code">host</code> und gibt die Seite zurück. Der kürzeste Fall ist der
+      Instanzzustand eines Moduls im Binder
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>binder<wbr>.scaly</code>):</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> get_module_instance_state(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> n: ref[AstNode]) <span class="k">returns</span> int
+{
+    <span class="k">let</span> scratch Page.allocate_page()
+    <span class="k">let</span> v &#38;VisitedSet^scratch(<span class="n">null</span>)
+    <span class="k">let</span> state <span class="n">this</span>.module_instance_state(n, <span class="n">null</span>, v)
+    scratch.deallocate_extensions()
+    Page.release_page(scratch)
+    state
+}</code></pre>
+<p class="para"><em class="emphasis">Eine Sicht, die behalten wird.</em> Eine
+      Zeichenkette von Go ist unveränderlich und lebt, solange irgendetwas
+      auf sie verweist; darum legt die Referenz einen Namen in einer Tabelle
+      ab, wie er ist. Die Zeichenkette der Portierung ist ein
+      <code class="code">Slice[char]</code>, eine Sicht auf Bytes, die irgendwo liegen –
+      im Text einer Datei, in einer anderen Tabelle oder in einem Puffer auf
+      dem Stack des Aufrufers. Eine Tabelle, die einen Namen behält, kopiert
+      ihn zuerst, und zwar auf ihre eigene Speicherseite
+      (<code class="function">slice_<wbr>copy_on</code> in
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>tspath<wbr>.scaly</code>;
+      <a class="xref" href="dev-memory.html#dev-memory-keep-copy">Abschnitt 5.6.3</a>).</p>
+<p class="para"><span id="dev-memory-gc-indexterm-1" class="indexterm"></span><em class="emphasis">Caches, die sich füllen, während andere
+      lesen.</em> Der Checker ist eine einzige lange Berechnung mit
+      Gedächtnis: Was er über ein Symbol, einen Knoten oder einen Typ
+      herausgefunden hat, schreibt er in eine Tabelle, und beim nächsten Mal
+      liest er es dort. Die Referenz bewahrt diese Tabellen in Maps des
+      Checkers auf, und der Collector räumt sie mit ihm ab. In der
+      Portierung sind sie Felder des Records
+      <code class="classname">Checker</code>, angelegt auf der eigenen Speicherseite
+      des Checkers: Die Bäume und die Symbole der Binder sind die Eingabe,
+      in die ein Checker nur an den wenigen Stellen schreibt, die
+      <a class="xref" href="dev-memory.html#dev-memory-parallel">Abschnitt 5.5</a> nennt; die Tabellen gehören dem
+      Checker, und niemand sonst liest sie
+      (<a class="xref" href="dev-memory.html#dev-memory-memo">Abschnitt 5.6.5</a>).</p>
+</section>
+<section id="dev-memory-purity" class="section">
+<h2 class="title"><span class="label">5.4. </span>Was eine Signatur sagt</h2>
+<p class="para"><span id="dev-memory-purity-indexterm-1" class="indexterm"></span><span id="dev-memory-purity-indexterm-2" class="indexterm"></span>Go sagt in einer Signatur nichts darüber, was eine Funktion
+      ändert. Scaly sagt es an drei Stellen, und der Compiler prüft jede
+      davon am Rumpf.</p>
+<p class="para">Das Schlüsselwort. Eine <code class="code">function</code> schreibt nichts, was
+      über ihre Parameter zu erreichen ist, liest keine globale Variable,
+      die sich ändern kann, und macht keine Ein- oder Ausgabe; eine
+      <code class="code">procedure</code> darf all das. Die Portierung enthält rund 2950
+      Funktionen und 6300 Prozeduren
+      (<b class="command">gre<span class="nb">p -r</span>ho<span class="nb">E '</span>^\s*(function|procedure)\b<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | t</span><span class="nb">r -d ' ' | s</span>or<span class="nb">t | u</span>ni<span class="nb">q -c</span></b>,
+      die Programme der Maßstäbe mitgezählt). Der Anteil der Prozeduren ist
+      hoch, weil die Algorithmen der Referenz um einen Zustand herum
+      geschrieben sind: Eine Methode des Checkers, die eine Memo-Tabelle
+      füllt, schreibt in den Checker, und dasselbe tut damit jede Methode,
+      die sie aufruft. Rund 5530 der Prozeduren schreiben in den Record, für
+      den sie aufgerufen werden
+      (<b class="command">gre<span class="nb">p -r</span>h<span class="nb">E '</span>^\s*procedur<span class="nb">e \</span>S+\(mutabl<span class="nb">e t</span>his\b<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>).</p>
+<p class="para">Die Parameter. Eine Prozedur kennzeichnet jeden Parameter, in den
+      sie schreibt, mit <code class="code">mutable</code>, auch ihren Empfänger:
+      <code class="code">procedure add(mutable this, code: int, ...)</code>. Ein
+      Parameter ohne diese Kennzeichnung wird nur gelesen, und ein Schreiben
+      durch einen solchen Parameter wird abgelehnt:</p>
+<pre class="screen">
+unmarked.scaly:3:1: error: procedure move writes p:Point, which its
+signature does not declare `mutable`</pre>
+<p class="para">(Die Meldung ist eine einzige Zeile; hier ist sie umbrochen, damit
+      sie passt.)</p>
+<p class="para"><span id="dev-memory-purity-indexterm-3" class="indexterm"></span><span id="dev-memory-purity-indexterm-4" class="indexterm"></span>Die globalen Variablen. Eine Prozedur, die eine globale
+      Variable schreibt, nennt sie hinter ihrer Signatur, und dasselbe tut
+      jede Prozedur, die sie aufruft, bis hinauf zu
+      <code class="function">main</code>. Dieser Liste begegnet man in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> als
+      Erstes:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> main(argc: int, <span class="k">mutable</span> argv: pointer[pointer[char]]) <span class="k">returns</span> int
+    <span class="k">mutable</span> bench_mode, checker_allow_arbitrary_extensions, ..., localized_messages</code></pre>
+<p class="para">Im Quelltext steht die Liste in der Zeile der Signatur selbst,
+      einunddreißig Namen lang. Sie ist eine Aussage des Autors, und der
+      Compiler prüft sie: Eine Prozedur, die eine globale Variable schreibt,
+      ohne dass ihre Signatur sie nennt, wird abgelehnt, und die Meldung sagt,
+      welcher Name fehlt und durch welchen Aufruf es zu dem Schreiben kommt
+      (<a class="xref" href="dev-memory.html#dev-memory-clause">Abschnitt 5.6.8</a>). 41 Signaturen der Portierung
+      tragen eine solche Liste
+      (<b class="command">gre<span class="nb">p -r</span>h<span class="nb">E '</span><span class="nb">^ *</span>procedur<span class="nb">e .</span>*\<span class="nb">) (</span>return<span class="nb">s [</span><span class="nb">^ ]</span><span class="nb">+ )</span>?mutabl<span class="nb">e [</span>a<span class="nb">-z</span>_]<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>).
+      Sie bilden den Weg von <code class="function">main</code> hinunter zu den
+      wenigen Routinen, die die Optionen des Checkers, die Tabelle der
+      übersetzten Meldungen und zwei Schalter belegen, und sonst nichts:
+      Keine Routine des Scanners, des Parsers, des Binders oder des Printers
+      schreibt eine globale Variable, die genannt werden muss.</p>
+<p class="para"><span id="dev-memory-purity-indexterm-5" class="indexterm"></span>Eine globale Variable, die sich ändern kann, gehört zu
+      einer von drei Arten, und die Art entscheidet darüber, wer ein
+      Schreiben sieht.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 40%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">deklariert als</th>
+<th class="entry" scope="col">was sie ist</th>
+<th class="entry" scope="col">in der Portierung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">mutable</code></td>
+<td class="entry">eine Speicherzelle für jeden Thread: Ein Worker liest den Wert, den der Quelltext ihr gibt, nicht den, den der Hauptthread geschrieben hat</td>
+<td class="entry">zwei: <code class="varname">bench_mode</code> aus <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> und <code class="varname">localized_<wbr>messages</code> aus <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">shared</code></td>
+<td class="entry">eine einzige Speicherzelle für den Prozess; sie wird geschrieben wie jede globale Variable und in der Liste hinter einer Signatur genannt</td>
+<td class="entry">die Optionen des Checkers (<code class="varname">checker_<wbr>strict_<wbr>null_<wbr>checks</code> und siebenundzwanzig weitere in <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>) und <code class="varname">checker_<wbr>pool_on</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">shared atomic</code></td>
+<td class="entry">eine einzige Speicherzelle für den Prozess, die nur durch die Routinen mit <code class="code">scaly_<wbr>atomic_</code> geschrieben wird; eine Prozedur, die sie so schreibt, braucht keinen Namen hinter ihrer Signatur</td>
+<td class="entry">neun: die Zähler, die Knoten, Symbole, Emit-Kontexte und generierte Namen nummerieren, und die Speicherzellen von vier Sperren</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Buch der Sprache sagt wenig über die drei Arten; die
+      Portierung verlässt sich auf das, was der Compiler mit ihnen tut. Ein
+      Programm der Beispiele
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>threads<wbr>.scaly</code>) hat eine
+      globale Variable <code class="varname">own</code>, die <code class="code">mutable</code> ist,
+      und eine globale Variable <code class="varname">one</code>, die
+      <code class="code">shared</code> ist; beide sind mit 1 deklariert. Es belegt sie im
+      Hauptthread mit 7 und lässt sie von einer einzelnen Aufgabe eines
+      <code class="classname">TaskPool</code> lesen:</p>
+<pre class="screen">
+main thread: own 7, one 7; worker: own 1, one 7</pre>
+<p class="para">Der Compiler leitet bei alledem zweierlei her: den Ort jeder
+      Konstruktion ohne Suffix und die Wirkungen jeder Routine. Er
+      berechnet, was jede schreibt und ob sie die Welt außerhalb des
+      Programms erreicht, und vergleicht das mit dem Schlüsselwort, den
+      Kennzeichnungen und der Liste. Die Liste selbst und die
+      Kennzeichnungen leitet er nicht her: Eine Signatur ist eine Aussage
+      des Autors. Er verlegt auch nichts, was eine Routine als Referenz
+      behält, an einen Ort, der ihren Aufruf überlebt: Einen
+      Wert, der als Wert zurückgegeben wird, legt er beim Aufrufer an; eine Referenz auf einen lokalen Wert,
+      die zurückgegeben oder abgelegt wird, lehnt er ab, und der Autor nennt
+      die Speicherseite.</p>
+</section>
+<section id="dev-memory-parallel" class="section">
+<h2 class="title"><span class="label">5.5. </span>Was aus den Goroutinen wurde</h2>
+<p class="para"><span id="dev-memory-parallel-indexterm-1" class="indexterm"></span><span id="dev-memory-parallel-indexterm-2" class="indexterm"></span>Die Referenz parst ihre Dateien mit einer Gruppe von
+      Workern auf allen Kernen, bindet sie ebenso und prüft sie mit einem
+      Pool von Checkern, wobei Datei <var class="replaceable">i</var> an Checker
+      <var class="replaceable">i</var> modulo der Anzahl der Checker geht. Die
+      Portierung tut dieselben drei Dinge, und wo die Referenz ihre
+      Arbeitsgruppe hat, verwendet sie den Pool für Aufgaben aus der
+      Standardbibliothek von Scaly (<code class="classname">TaskPool</code>,
+      <code class="classname">TaskGroup</code>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Parsen</em>:
+        <code class="function">load_task</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>.
+        Eine Aufgabe liest und parst ihre Datei außerhalb der Sperre
+        (<code class="function">preparse_run</code>), auf einer eigenen Speicherseite
+        für diese Datei, und löst dann unter der Sperre des Laders die
+        Importe der Datei auf, eine Datei nach der anderen, wie es der
+        sequenzielle Durchlauf tut;</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Binden</em>:
+        <code class="function">bind_task</code> in derselben Datei; die Datei an
+        Position <var class="replaceable">p</var> geht an Worker
+        <var class="replaceable">p</var> modulo der Anzahl der Worker, deren
+        erster der aufrufende Thread ist;</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Prüfen</em>:
+        <code class="function">check_task</code> und
+        <code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> in
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>:
+        Checker 0 läuft im aufrufenden Thread, die anderen laufen je in
+        einem Worker, und die Diagnosen werden danach in der Reihenfolge der
+        Dateien eingesammelt, die jeder Datei von dem Checker, der sie
+        geprüft hat.</p>
+</li>
+</ul>
+</div>
+<p class="para">Diese Aufgaben werden von Hand gestartet. Ob die Runden einer
+      <code class="code">for</code>-Schleife gleichzeitig laufen dürfen, entscheidet der
+      Compiler von Scaly selbst, und das meint das Buch der Sprache mit
+      Schleifen, die parallel laufen; ein <code class="code">while</code> teilt er nie
+      auf. Die Portierung gibt Zeile für Zeile einen Code wieder, der um
+      Schleifen nach Art von <code class="code">while</code> und um gemeinsame Tabellen
+      herum geschrieben ist, und enthält in ihren drei Paketen ein einziges
+      <code class="code">for</code>
+      (<b class="command">gre<span class="nb">p -r</span>n<span class="nb">E '</span>^\s*fo<span class="nb">r ' --i</span>nclude='*.scaly<span class="nb">' p</span>ackages</b>:
+      <code class="methodname">DriverProgram<wbr>.page_<wbr>bytes</code>, eine Summe über die
+      Liste einer Speicherseite). Was hier in mehreren Threads läuft, läuft
+      so, weil <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/</code> es
+      einreicht, und dass es das darf, beweist nicht der Compiler; dafür
+      sorgen die Regeln von <a class="xref" href="dev-memory.html#dev-memory-must">Abschnitt 5.6</a>. Die
+      Kommentare im Quelltext bezeichnen das Parsen und das Prüfen in
+      Workern als Prototyp.</p>
+<p class="para"><span id="dev-memory-parallel-indexterm-3" class="indexterm"></span><span id="dev-memory-parallel-indexterm-4" class="indexterm"></span><span id="dev-memory-parallel-indexterm-5" class="indexterm"></span>Die Worker sind ausgeschaltet, solange kein Treiber sie
+      einschaltet. <code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>
+      macht <code class="varname">checker_<wbr>pool_on</code> wahr, und aufgerufen wird
+      diese Methode nur unter <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> von
+      <code class="filename made">tscaly_exec</code>; unter
+      <code class="option"><span class="nb">--b</span>atch</code> und in jedem Programm der Maßstäbe gibt es
+      einen einzigen Thread und einen einzigen Checker. Ist der Pool
+      eingeschaltet, antwortet
+      <code class="methodname">DriverProgram<wbr>.pool_size</code> mit vier Checkern und
+      unter der Option <code class="option">singleThreaded</code> mit einem – die
+      Methode fragt auch nach der Option <code class="option">checkers</code>, aber so,
+      wie das Programm läuft, ändert diese Option die Anzahl nicht
+      (<a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9, „Die Umgebung“ im Buch <cite>Benutzerhandbuch</cite></a>) –, nie mit mehr, als
+      es Dateien zu prüfen gibt, die Vorgabebibliotheken mitgezählt, und nie
+      mit mehr als 256. Die Umgebungsvariable <code class="envar">TSCALY_<wbr>CHECKERS</code>
+      geht dieser Anzahl vor, innerhalb derselben beiden Grenzen, und
+      schaltet den Pool auch dann ein, wenn kein Treiber es getan hat;
+      <code class="envar">TSCALY_<wbr>PREPARSE</code> tut dasselbe für die Anzahl der Worker
+      für das Parsen. Beide sind für Messungen da. Von den Workern für das
+      Parsen fordert ein Treiber
+      (<code class="methodname">DriverProgram<wbr>.preparse_size</code>) so viele an,
+      wie der Rechner Kerne hat, höchstens 64, und unter
+      <code class="option">singleThreaded</code> keinen; gebunden werden die Dateien in
+      ebenso vielen Workern, sobald der Treiber Worker für das Parsen
+      angefordert hat. Während ein Trace aufgezeichnet wird, startet kein
+      Worker.</p>
+<p class="para">Was die Threads gemeinsam haben und was jeder für sich hat:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Bäume und die Symbole der Binder sind gemeinsam
+        und werden nicht geschrieben, während Checker laufen. Davon gibt es
+        zwei Ausnahmen: das Schreiben unter einer Sperre, von dem der dritte
+        Punkt handelt, und die Nummern, die ein Knoten und ein Symbol für
+        die Checker tragen. Die Link-Ordnungszahl eines Knotens wird
+        vergeben, wenn zum ersten Mal ein Checker danach fragt
+        (<code class="methodname">AstNode<wbr>.link_<wbr>ordinal_of</code>), die eines
+        Symbols, wenn das Symbol angelegt wird, und die ID eines Symbols,
+        wenn zum ersten Mal nach ihr gefragt wird
+        (<code class="methodname">Symbol.id_of</code>). Jede wird einmal vergeben,
+        aus einem Zähler, der <code class="code">shared atomic</code> ist; geschrieben
+        werden die beiden, die bei der ersten Frage vergeben werden, jeweils
+        unter einer eigenen kleinen Sperre.</p>
+</li>
+<li class="listitem"><p class="para">Jeder Checker hat seine Speicherseite und auf ihr alle
+        Tabellen, die er füllt. In einem Pool bekommt auch Checker 0 eine
+        eigene Speicherseite statt der des Programms.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-memory-parallel-indexterm-6" class="indexterm"></span>Das wenige andere, was beim Prüfen in Gemeinsames
+        geschrieben wird – darunter die Modulauflösung durch die Caches von
+        <code class="classname">ProgramFiles</code>, die sich erst bei Bedarf
+        füllen, und das bis zum Bedarf aufgeschobene Parsen des JSDoc einer
+        Datei –,
+        geschieht zwischen <code class="function">enter_<wbr>shared</code> und
+        <code class="function">leave_<wbr>shared</code>
+        (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>); ein
+        einziger Spinlock dient für alles.</p>
+</li>
+<li class="listitem"><p class="para">Die Optionen des Checkers sind globale Variablen,
+        deklariert als <code class="code">shared</code>, und werden im Hauptthread
+        belegt, bevor der erste Worker startet.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-memory-must" class="section">
+<h2 class="title"><span class="label">5.6. </span>Was gelten muss</h2>
+<section id="dev-memory-anchor" class="section">
+<h3 class="title"><span class="label">5.6.1. </span>Der Anker einer Region ist ein kleines, eigens angelegtes Stück Speicher</h3>
+<p class="para"><span id="dev-memory-anchor-indexterm-1" class="indexterm"></span><span id="dev-memory-anchor-indexterm-2" class="indexterm"></span>An die Speicherseite seines eigenen Aufrufs kommt ein
+        Programm, indem es etwas anlegt und
+        <code class="methodname">Page.get</code> nach der Seite fragt, auf der
+        dessen Adresse liegt. Dieses Etwas ist eine kurze Zeichenkette, die
+        zu diesem Zweck angelegt wird, nie Daten, die das Programm ohnehin
+        hat:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> anchor String(<span class="s">"scenario"</span>)
+<span class="k">let</span> host Page.get(anchor.get_buffer())</code></pre>
+<p class="para">Der Text der eben gelesenen Datei sieht wie der natürliche Anker
+        aus und ist der falsche. Was beim Anlegen nicht auf eine
+        Speicherseite passt, wird ein übergroßer Block mit einem eigenen
+        Seitenkopf, auf dem nichts weiter angelegt werden kann.
+        <code class="methodname">Page.get</code> rundet eine Adresse auf die Größe
+        einer Speicherseite ab. Für die Adresse des Puffers, der direkt
+        hinter diesem Kopf liegt, antwortet es also mit dem Kopf, und das
+        erste Anlegen auf <code class="code">host</code> beendet das Programm mit Status
+        19 und diesem Text:</p>
+<pre class="screen">
+Page.allocate: this page is OVERSIZED (next_object == null)
+  An oversized page holds one object and has no bump pointer.
+  Most likely Page.get() was called on an address inside an
+  oversized allocation: the page it answers cannot serve one.
+  Thread the owning page explicitly instead of deriving it.</pre>
+<p class="para">Ob der Fehler auftritt, hängt von der Größe der Eingabe ab: Bei
+        einer kleinen Datei liegt der Puffer auf einer gewöhnlichen
+        Speicherseite, und alles geht gut; ein Lauf über kleine Fälle ist
+        also grün, und die erste große Datei beendet ihn. Die Programme aus
+        <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code>, die überhaupt etwas
+        anlegen, nehmen als Anker eine eigene Zeichenkette; der Kommentar am
+        Anker von
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>tokens<wbr>.scaly</code> sagt,
+        warum. Eine einzige Routine tut es nicht:
+        <code class="function">xxh3_probe</code> aus
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> nimmt
+        die Speicherseite des Textes, den sie gelesen hat, und
+        <b class="command">tscaly_exe<span class="nb">c --x</span>xh3</b> endet bei einer Datei, die
+        nicht auf eine Speicherseite passt, mit dem Text oben. Kein Maßstab
+        zielt darauf: Zeigen würde es erst eine große Einheit des
+        Korpus.</p>
+</section>
+<section id="dev-memory-outlives" class="section">
+<h3 class="title"><span class="label">5.6.2. </span>Was seine Routine überlebt, nennt die Speicherseite, auf der es lebt</h3>
+<p class="para"><span id="dev-memory-outlives-indexterm-1" class="indexterm"></span>Behält ein Record einen Wert, kommt der Wert in eine
+        Liste auf <code class="code">host</code> oder wird er als Referenz zurückgegeben,
+        so wird er mit <code class="code">^host</code> konstruiert (oder mit der
+        Speicherseite, zu der er gehört); ein Wert, der nur innerhalb
+        der Routine verwendet wird, wird ohne Suffix konstruiert. Auf beide Hälften kommt es an.
+        Fehlt das Suffix, wo es gebraucht wird, vergeht der Wert mit dem
+        Aufruf der Routine, und der Record behielte eine Referenz auf
+        Speicher, der zurückgegeben ist. Kann der Compiler dieser Referenz
+        folgen, lehnt seine Escape-Prüfung das Programm ab:</p>
+<pre class="screen">
+keep.scaly:13:12: error: reference into a local page escapes via store -
+allocate the target with '#' (caller page) or '^name' (region) so it outlives the use</pre>
+<p class="para">(Die Meldung ist eine einzige Zeile; hier ist sie umbrochen,
+        damit sie passt.) Eine Sicht, die von Hand aus einem rohen Zeiger
+        entsteht, ist keine solche Referenz: Eine Routine der Beispiele, die
+        ein <code class="code">Slice[char]</code> über dem Puffer einer lokalen
+        Zeichenkette zurückgibt, wird ohne Meldung gebaut
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>view<wbr>.scaly</code>), und die
+        Zeichenketten der Portierung sind solche Sichten
+        (<a class="xref" href="dev-memory.html#dev-memory-keep-copy">Abschnitt 5.6.3</a>). Dort zeigt sich ein
+        Verstoß an Bytes, die sich ändern, während sie jemand liest. Steht
+        das Suffix, wo es nicht gebraucht wird, bleibt eine vorübergehende
+        Liste bis zum Ende der Region bestehen – in einer Routine, die für
+        jeden Knoten eines Programms läuft, eine für jeden Aufruf.</p>
+<p class="para">Eine Routine, die etwas zurückgibt, was sie aus ihren Argumenten
+        baut, nimmt die Speicherseite als Parameter entgegen, statt sie aus
+        einem der Argumente abzuleiten: <code class="code">host</code> steht in der
+        Parameterliste an erster Stelle
+        (<code class="function">slice_<wbr>copy_on</code>,
+        <code class="function">combine_<wbr>paths</code>,
+        <code class="methodname">Parser<wbr>.parse_ex</code>). Der Treiber schaltet den
+        Poison-Modus der Standardbibliothek ein, wenn die Umgebungsvariable
+        <code class="envar">SCALY_<wbr>POISON</code> gesetzt ist
+        (<code class="methodname">DriverProgram.load</code>): Eine Speicherseite,
+        die zurückgeht, wird vorher mit einem Muster überschrieben. Ein
+        Lesen durch eine Referenz, die ihre Seite überlebt hat, trifft dann
+        auf dieses Muster und führt zu einem Speicherfehler, wenn es einem
+        dort gelesenen Zeiger folgt, statt zufällig gutzugehen. Das
+        ist das Instrument für einen vermuteten Verstoß; die Maßstäbe vergleichen Antworten und sehen
+        einen Verstoß nur, wenn die falsch gelesenen Bytes zufällig eine
+        Antwort ändern.</p>
+</section>
+<section id="dev-memory-keep-copy" class="section">
+<h3 class="title"><span class="label">5.6.3. </span>Eine Tabelle, die einen Namen behält, kopiert ihn auf ihre eigene Speicherseite</h3>
+<p class="para"><span id="dev-memory-keep-copy-indexterm-1" class="indexterm"></span><span id="dev-memory-keep-copy-indexterm-2" class="indexterm"></span>Ein <code class="code">Slice[char]</code> ist eine Sicht. Wer eine
+        solche Sicht behält – als Schlüssel einer Tabelle, als Name eines
+        Symbols, das er anlegt, in einem Record, der länger lebt als der
+        Aufruf –, kann nicht wissen, wo die Bytes liegen, und kopiert sie:
+        <code class="code">slice_<wbr>copy_<wbr>on(host, d)</code>. Die Referenz kopiert nie, denn
+        eine Zeichenkette von Go kann sich nicht ändern und nicht
+        verschwinden. In der Portierung behält dieselbe Zeile, wörtlich
+        übernommen, eine Sicht auf das, was der Aufrufer gerade hatte. Bei den
+        Aufrufern von
+        <code class="methodname">Checker<wbr>.get_<wbr>union_<wbr>or_<wbr>intersection_<wbr>property</code>,
+        die der Kommentar dort aufzählt, ist das eine Zahl, die in einen
+        Puffer auf dem Stack des Aufrufers ausgegeben wurde. Ohne
+        die Kopie enthält die Tabelle einen Schlüssel, dessen Bytes der nächste Aufruf überschreibt, und ein späteres Nachschlagen
+        vergleicht mit Bytes, in denen nicht mehr der Name steht.</p>
+<p class="para">Kopiert wird, wenn das Nachschlagen nichts gefunden hat und der
+        Eintrag abgelegt wird, nicht bei jedem Nachschlagen. Eine Routine,
+        die einen Namen nur vergleicht oder hasht, nimmt die Sicht, wie sie
+        ist. <code class="classname">ProgramFiles</code> kopiert die Schlüssel
+        seiner Caches selbst
+        (<code class="code">slice_<wbr>copy_<wbr>on(Page<wbr>.get(this), ...)</code>, überall in
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>);
+        seine Aufrufer müssen es also nicht.</p>
+</section>
+<section id="dev-memory-scratch" class="section">
+<h3 class="title"><span class="label">5.6.4. </span>Abfall in großer Menge kommt auf eine Speicherseite, die zurückgegeben wird</h3>
+<p class="para"><span id="dev-memory-scratch-indexterm-1" class="indexterm"></span>Baut die Referenz vieles, das tot ist, sobald eine
+        Routine antwortet, und läuft diese Routine oft, dann gibt die
+        Portierung der Arbeit eine eigene Speicherseite, die danach wieder
+        zurückgeht. Es ist entweder eine Seite aus
+        <code class="methodname">Page.allocate_page</code>, zurückgegeben mit
+        <code class="methodname">deallocate_<wbr>extensions</code> und
+        <code class="methodname">Page.release_page</code>
+        (<code class="methodname">Binder<wbr>.get_<wbr>module_<wbr>instance_<wbr>state</code>,
+        <code class="methodname">ProgramLoader<wbr>.resolve_one</code>), oder eine
+        exklusive Seite von <code class="code">host</code>, zurückgegeben mit
+        <code class="methodname">deallocate_<wbr>exclusive_page</code>
+        (<code class="methodname">Checker<wbr>.resolution_<wbr>memo_for</code>, das ein Modul
+        auflöst, und <code class="methodname">PackageJsonInfo.read</code>). Was die
+        Antwort danach noch braucht, wird nach <code class="code">host</code> kopiert,
+        bevor die Seite zurückgeht:
+        <code class="methodname">ProgramLoader<wbr>.resolve_<wbr>one_on</code> kopiert die ID
+        des Pakets, die Kennung eines Stopps, die Zeilen eines Trace und den
+        aufgelösten Pfad.</p>
+<p class="para">Ohne die Arbeitsseite ist nichts falsch, aber es bleibt alles: Die
+        Resolver eines großen Programms und jeder Kandidatenpfad, den sie
+        gebildet haben, bleiben in der Region, bis die Kompilierung endet.
+        Mit der Seite, aber ohne die Kopie liest der Aufrufer Speicher, der
+        zurückgegeben ist. Das eine zeigt sich nur am Speicher, den eine
+        Messung meldet, das andere so, wie es in
+        <a class="xref" href="dev-memory.html#dev-memory-outlives">Abschnitt 5.6.2</a> steht. Eine Arbeitsseite ist
+        ihre beiden Aufrufe wert, wenn viel Abfall entsteht und die Routine
+        oft läuft; für gewöhnliche vorübergehende Werte braucht es keine,
+        denn eine Konstruktion ohne Suffix vergeht ohnehin mit ihrem
+        Aufruf.</p>
+</section>
+<section id="dev-memory-memo" class="section">
+<h3 class="title"><span class="label">5.6.5. </span>Was sich ein Checker merkt, gehört dem Checker, nie dem Baum</h3>
+<p class="para"><span id="dev-memory-memo-indexterm-1" class="indexterm"></span><span id="dev-memory-memo-indexterm-2" class="indexterm"></span>Jede Tatsache, die ein Checker berechnet und behält – der
+        Typ eines Symbols, die Links eines Knotens, die Arten von Verweisen,
+        die bei einem Symbol vorkamen –, wird in einem Feld dieses einen
+        <code class="classname">Checker</code> abgelegt, auf seiner Speicherseite.
+        In einen Knoten oder in ein Symbol eines Binders wird sie nicht
+        geschrieben, obwohl das Feld dort näher läge, denn die Bäume und die
+        Symbole der Binder sind allen Checkern gemeinsam: Ein Bit, das ein
+        Checker an einem Symbol setzt, liest der nächste, als wäre es sein
+        eigenes. Das Beispiel, zu dem im Quelltext ein Kommentar steht, ist
+        <code class="property">symbol_<wbr>reference_<wbr>kinds</code>. Es entscheidet, ob ein
+        Bezeichner als unbenutzt gemeldet wird, und ist ein Array des
+        Checkers, indiziert mit der Link-Ordnungszahl des Symbols; stünde es
+        am Symbol selbst, würde der Checker, der als erster läuft, für alle
+        entscheiden.</p>
+<p class="para">Was ein Knoten und ein Symbol dennoch für die Checker tragen,
+        ist diese Ordnungszahl (<code class="property">link_ordinal</code> von
+        <code class="classname">AstNode</code> und von
+        <code class="classname">Symbol</code>): eine Nummer, die prozessweit einmal
+        vergeben wird – die eines Knotens, wenn zum ersten Mal irgendein
+        Checker fragt, die eines Symbols, wenn es angelegt wird –, sodass
+        jeder Checker mit ihr eigene flache Arrays indizieren kann. Die
+        eigenen Symbole eines Checkers werden von
+        <code class="constant">SymbolOrdinalPrivate</code> an aufwärts nummeriert und haben
+        eigene Tabellen (<code class="property">own_symbol_<wbr>reference_<wbr>kinds</code>).
+        In einem Pool bildet ein Checker die Ordnungszahl auf einen eigenen
+        dichten Index ab (<code class="property">node_local</code>, eingeschaltet
+        durch <code class="property">node_local_on</code>), da er nur seinen Anteil
+        der Knoten sieht.</p>
+<p class="para">Ein Verstoß bleibt stumm, solange es nur einen Checker gibt –
+        und jeder Maßstab läuft mit einem –, und zeigt sich bei mehreren an
+        Diagnosen, die von Lauf zu Lauf verschieden sind oder von der
+        Antwort eines einzigen Threads abweichen. Geprüft wird darauf so,
+        wie es eine Messung tut: Ein Lauf über dasselbe Szenario gibt
+        denselben Text aus, ob <code class="envar">TSCALY_<wbr>CHECKERS</code> auf 1 oder auf
+        4 gesetzt ist (<a class="xref" href="dev-memory.html#dev-memory-single">Abschnitt 5.6.11</a>).</p>
+</section>
+<section id="dev-memory-shared-options" class="section">
+<h3 class="title"><span class="label">5.6.6. </span>Eine globale Variable, die Worker lesen, ist shared und wird belegt, bevor sie starten</h3>
+<p class="para"><span id="dev-memory-shared-options-indexterm-1" class="indexterm"></span><span id="dev-memory-shared-options-indexterm-2" class="indexterm"></span>Eine globale Variable, die als <code class="code">mutable</code>
+        deklariert ist, ist für jeden Thread eine eigene Speicherzelle. Was
+        der Hauptthread hineinschreibt, ist nicht das, was ein Worker liest:
+        Der Worker hat seine eigene Zelle mit dem Wert, den die Deklaration
+        ihr gibt
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>threads<wbr>.scaly</code> zeigt
+        beide Arten). Aus diesem Grund sind die Optionen des Checkers
+        <code class="code">shared</code>, und der Kommentar über ihnen in
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code> sagt
+        es: Wären sie als <code class="code">mutable</code> deklariert, würde ein Checker
+        in einem Worker mit den Vorgaben prüfen statt mit den Optionen des
+        Programms. Der Fehler lässt sich kompilieren, und bei einem einzigen
+        Checker ändert er nichts.</p>
+<p class="para">Eine globale Variable, die <code class="code">shared</code> ist, wird durch
+        nichts geschützt. Die Optionen werden im Hauptthread geschrieben,
+        bevor irgendein Checker läuft
+        (<code class="methodname">Checker<wbr>.set_<wbr>strict_<wbr>null_<wbr>checks</code>,
+        <code class="methodname">Checker<wbr>.set_<wbr>options</code> und ihresgleichen,
+        aufgerufen aus <code class="methodname">DriverProgram.load</code>), und
+        während des Prüfens nur gelesen; eine neue globale Variable, die
+        Worker lesen, wird ebenso belegt, und eine, die Worker schreiben
+        müssen, ist keine, die einfach <code class="code">shared</code> ist
+        (<a class="xref" href="dev-memory.html#dev-memory-atomic">Abschnitt 5.6.7</a>). Was eine globale Variable
+        kostet, die jeder Thread für sich hat, zeigt sich an einer zweiten
+        Stelle: Die Speicherseite, auf der ein Worker beim Parsen baut, ist
+        eine je Datei und nicht eine je Thread, denn eine Seite, die ein
+        Thread behält, wäre eine globale Variable, deklariert als
+        <code class="code">mutable</code>, und jede Routine vom Eintritt des Workers an
+        aufwärts müsste sie nennen (der Kommentar über
+        <code class="function">preparse_run</code>).</p>
+</section>
+<section id="dev-memory-atomic" class="section">
+<h3 class="title"><span class="label">5.6.7. </span>Ein Zähler, den Threads gemeinsam haben, ist shared atomic und wird nur durch die atomaren Routinen geschrieben</h3>
+<p class="para"><span id="dev-memory-atomic-indexterm-1" class="indexterm"></span><span id="dev-memory-atomic-indexterm-2" class="indexterm"></span>Die Zähler für die Nummern, die Knoten und Symbole
+        bekommen (<code class="varname">ordinal_<wbr>nodes</code>,
+        <code class="varname">ordinal_<wbr>symbols</code>,
+        <code class="varname">symbol_ids</code> in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>), die
+        für die IDs von Emit-Kontexten und generierten Namen im Printer und
+        die Speicherzellen der Sperren sind als <code class="code">shared atomic</code>
+        deklariert und werden nur mit
+        <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code>,
+        <code class="function">scaly_<wbr>atomic_<wbr>cas_u64</code> und ihresgleichen
+        angefasst. Eine solche Zelle braucht keinen Namen hinter den
+        Signaturen der Routinen, die aus ihr schöpfen
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>memory/<wbr>counted<wbr>.scaly</code>) –
+        sonst wüchse die Liste hinter <code class="function">main</code> um jeden
+        Zähler –, und der Compiler lehnt es ab, wenn in eine solche Zelle
+        auf gewöhnliche Weise geschrieben wird:</p>
+<pre class="screen">
+error: reset writes atomic global counter other than through scaly_atomic_*</pre>
+<p class="para">Ein Zähler, der stattdessen als <code class="code">mutable</code> deklariert
+        ist, beginnt in jedem Worker von vorn, und zwei Checker vergeben
+        dieselbe Ordnungszahl an verschiedene Knoten: Sie teilten sich dann
+        Zeilen von Tabellen, die <a class="xref" href="dev-memory.html#dev-memory-memo">Abschnitt 5.6.5</a>
+        auseinanderhält. Die Stapelprogramme der Maßstäbe setzen die IDs der
+        Symbole vor jeder Einheit zurück
+        (<code class="function">reset_<wbr>symbol_ids</code>), wie das Dump-Programm der
+        Referenz seinen Zähler zurücksetzt, denn der Schlüssel eines
+        privaten Namens enthält die ID, und die Dumps werden mit denen der
+        Referenz verglichen; diese Routine ist für Aufrufer mit einem
+        einzigen Thread.</p>
+</section>
+<section id="dev-memory-clause" class="section">
+<h3 class="title"><span class="label">5.6.8. </span>Eine Prozedur, die eine globale Variable schreibt, nennt sie, und jeder Aufrufer nennt sie auch</h3>
+<p class="para"><span id="dev-memory-clause-indexterm-1" class="indexterm"></span>Eine Prozedur, die eine der Optionen des Checkers belegt,
+        trägt hinter ihrer Signatur <code class="code">mutable</code> und den Namen der
+        Option; eine Prozedur, die sie aufruft, trägt den Namen ebenfalls.
+        Der Compiler berechnet durch die Aufrufe hindurch, was jede Routine
+        schreibt, und lehnt eine Signatur ab, die etwas davon
+        auslässt:</p>
+<pre class="screen">
+clause.scaly:6:1: error: procedure outer writes global total, which its
+signature does not name: add `mutable total` after it
+clause.scaly:7:5: note: writes global total -&#62; add</pre>
+<p class="para">(Die Meldung ist eine einzige Zeile; hier ist sie umbrochen,
+        damit sie passt.) Eine <code class="code">function</code> darf eine globale
+        Variable überhaupt nicht schreiben, und eine, die sich ändern kann,
+        darf sie auch nicht lesen:</p>
+<pre class="screen">
+reads.scaly:3:1: error: function scaled reads global factor; a function
+reads no global that can change - pass the value in, or make it a procedure</pre>
+<p class="para">Eine neue globale Variable kostet also die ganze Kette der
+        Aufrufe etwas, und darum hat die Portierung so wenige: Zustand
+        gehört in ein Feld des Records, für den eine Routine aufgerufen ist –
+        <code class="classname">Checker</code>, <code class="classname">Parser</code>,
+        <code class="classname">Binder</code> –, und wird durch
+        <code class="code">mutable this</code> geschrieben. Die Felder, die der Checker
+        der Referenz hat, sind auch hier Felder; ein Wert, den die Referenz
+        durch viele Aufrufe reicht und den die Portierung an einer einzigen
+        Stelle aufbewahrt, ist ebenfalls ein Feld von
+        <code class="classname">Checker</code> und keine globale Variable. Die
+        Namen, die <code class="function">main</code> trägt, sind die Optionen,
+        <code class="varname">bench_mode</code>, <code class="varname">checker_<wbr>pool_on</code>
+        und <code class="varname">localized_<wbr>messages</code>. Eine Routine, die etwas
+        ausgibt oder eine Datei liest, ist aus demselben Grund eine
+        Prozedur: Der Compiler lehnt Ein- und Ausgabe in einer Funktion
+        ab.</p>
+</section>
+<section id="dev-memory-locks" class="section">
+<h3 class="title"><span class="label">5.6.9. </span>Zwei Sperren, eine Reihenfolge, und nichts unter der gemeinsamen Sperre betritt sie noch einmal</h3>
+<p class="para"><span id="dev-memory-locks-indexterm-1" class="indexterm"></span><span id="dev-memory-locks-indexterm-2" class="indexterm"></span>Vier Speicherzellen der Portierung sind Sperren. Zwei
+        davon werden für wenige Maschinenbefehle gehalten, und unter ihnen
+        wird nichts aufgerufen: <code class="varname">ordinal_lock</code> und
+        <code class="varname">symbol_<wbr>id_lock</code>, unter denen die Ordnungszahl
+        eines Knotens und die ID eines Symbols vergeben werden. Die beiden
+        anderen sind Spinlocks, zwischen deren Betreten und Verlassen Code
+        steht. <code class="function">enter_<wbr>loader</code> und
+        <code class="function">leave_<wbr>loader</code>
+        (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>)
+        schützen den Durchlauf, der ein Programm lädt: die Tabelle der
+        Dateien, die Aufzeichnungen der Auflösung, die Diagnosen des
+        Programms. <code class="function">enter_<wbr>shared</code> und
+        <code class="function">leave_<wbr>shared</code>
+        (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>)
+        schützen das seltene Schreiben in den Zustand, der allen Checkern
+        gemeinsam ist. Ein Thread darf keine der beiden Sperren betreten,
+        wenn er sie schon hält: Betritt er seinen eigenen Spinlock noch
+        einmal, wartet er für immer auf sich selbst. Und die Reihenfolge steht
+        fest: zuerst die Sperre des Laders, darin die gemeinsame Sperre, nie
+        umgekehrt – die Auflösung unter der Sperre des Laders kommt bis zum
+        aufgeschobenen Parsen des JSDoc, und dieses nimmt die gemeinsame
+        Sperre. Ein Durchlauf, der die gemeinsame Sperre für sich selbst
+        nähme, würde sie dort ein zweites Mal betreten.</p>
+<p class="para">Bei einem Verstoß schlägt nichts fehl; das Programm hängt, und
+        die wartenden Threads sind dabei beschäftigt. Was beim Prüfen neu in
+        gemeinsamen Zustand schreibt, steht zwischen
+        <code class="function">enter_<wbr>shared</code> und
+        <code class="function">leave_<wbr>shared</code>, ruft nichts auf, was die Sperre
+        nimmt, und ist kurz. Was Checker oft lesen, steht überhaupt nicht
+        unter einer Sperre, sondern ist fertig, bevor sie starten:
+        <code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> baut zuerst für
+        jede Datei den Index der Listenbereiche
+        (<code class="methodname">AstNode<wbr>.prepare_<wbr>list_<wbr>range_<wbr>index</code>) und ihre
+        Zeilenanfänge, denn beides wird erst bei der ersten Verwendung gebaut,
+        und zwei Checker würden es gleichzeitig bauen.</p>
+</section>
+<section id="dev-memory-worker" class="section">
+<h3 class="title"><span class="label">5.6.10. </span>Außerhalb der Sperren schreibt ein Worker in seinen eigenen Job und auf seine eigenen Speicherseiten, und er reicht nie etwas ein</h3>
+<p class="para"><span id="dev-memory-worker-indexterm-1" class="indexterm"></span><span id="dev-memory-worker-indexterm-2" class="indexterm"></span>Eine Aufgabe, die prüft oder bindet, bekommt einen
+        einzigen Record übergeben – <code class="classname">CheckJob</code>,
+        <code class="classname">BindJob</code> –, und eine Aufgabe, die parst,
+        schreibt in einen solchen Record
+        (<code class="classname">PreparseJob</code>). Neben den eigenen
+        Speicherseiten ist dieser Record der einzige Ort, an dem ein Worker
+        außerhalb einer Sperre etwas hinterlässt: sein Ergebnis, die
+        Position der ersten Einheit, die angehalten hat, und eine
+        Speicherzelle, die atomar geschrieben wird, wenn er fertig ist.
+        (Eine <code class="function">load_task</code> schreibt auch in die Tabellen
+        des Laders, unter dessen Sperre.) Ein Stopp wird dort vermerkt und
+        nicht im Worker ausgelöst; der Thread, der die Aufgaben gestartet
+        hat, liest die Jobs, wenn alle fertig sind, und löst den Stopp aus,
+        auf den der sequenzielle Durchlauf zuerst getroffen wäre
+        (<code class="methodname">DriverProgram<wbr>.pool_stop</code>; beim Binden ist
+        es die höchste Position, da der Durchlauf von der letzten Datei zur
+        ersten bindet). So bleibt die Antwort eines Laufs mit Workern die
+        Antwort eines Laufs ohne sie.</p>
+<p class="para">Aufgaben reicht nur ein einziger Thread ein. Den Grund nennt der
+        Kommentar über <code class="classname">LoadTask</code>: Die Methode
+        <code class="methodname">TaskPool<wbr>.submit</code> der Standardbibliothek
+        erlaubt für eine Gruppe nur einen einreichenden Thread. Eine Aufgabe
+        des Parsens, die weitere Dateien entdeckt, reicht diese also nicht
+        ein: Sie legt sie an der Front des Laders ab, und der eigene Thread
+        des Durchlaufs übergibt sie dem Pool und hält dabei keine Sperre.
+        Eine Aufgabe, die unter der Sperre des Laders einreicht, kann beim
+        Einreichen blockieren, während sie die Sperre hält und die Worker,
+        die die Warteschlange leeren sollten, auf die Sperre
+        warten.</p>
+</section>
+<section id="dev-memory-single" class="section">
+<h3 class="title"><span class="label">5.6.11. </span>Die Maßstäbe laufen in einem einzigen Thread; an dessen Antwort wird ein Pool geprüft</h3>
+<p class="para">Jedes Programm der Suite parst, bindet und prüft in einem
+        einzigen Thread mit einem einzigen Checker:
+        <code class="option"><span class="nb">--b</span>atch</code> ruft
+        <code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code> nicht
+        auf, und die Dump-Programme tun es nie. Die Antworten, die die Suite
+        mit der Referenz vergleicht, sind also Antworten eines einzigen
+        Threads, und eine Änderung, die mit einem Checker richtig und mit
+        vieren falsch ist, besteht die Suite. Wer ändert, was Worker
+        anfassen – die Tabellen aus <a class="xref" href="dev-memory.html#dev-memory-memo">Abschnitt 5.6.5</a>, eine
+        Sperre, einen Job –, führt ein Szenario mit
+        <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> aus und vergleicht die Ausgabe mit
+        der desselben Szenarios unter
+        <code class="envar">TSCALY_<wbr>CHECKERS</code><code class="code">=1</code>; die Texte müssen
+        gleich sein. Die beiden Läufe und den Vergleich an einem kleinen
+        Projekt zeigt <a class="xref" href="user-performance.html">Kapitel 7, „Leistung, und wie sie gemessen wird“ im Buch <cite>Benutzerhandbuch</cite></a>; in der Suite kommt
+        dieser Vergleich nicht vor. Die Variable bestimmt nur die Anzahl der
+        Checker: Unter <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> parsen und binden
+        beide Läufe in Workern, da <code class="methodname">DriverProgram<wbr>.preparse_size</code> sie
+        nicht liest.</p>
+</section>
+</section>
+<section id="dev-memory-tests" class="section">
+<h2 class="title"><span class="label">5.7. </span>Was es sichert</h2>
+<p class="para">Der Compiler sichert die Signaturen: Das Schlüsselwort, die
+      Kennzeichnungen an Parametern, die Liste der globalen Variablen und
+      die atomaren Speicherzellen werden bei jedem Build geprüft, mit den
+      oben zitierten Meldungen, und ein Build, der durchgeht, sagt, dass
+      keine Routine mehr schreibt, als sie deklariert. Die Escape-Prüfung
+      sichert die Referenzen, denen der Compiler folgt, nicht aber eine
+      Sicht aus einem rohen Zeiger. Die Maßstäbe aus
+      <a class="xref" href="dev-testing.html">Kapitel 3</a> sichern die Antworten der Kompilierung
+      mit einem einzigen Thread und damit mittelbar jede Tabelle, die nach
+      dem Schreiben wieder gelesen wird. Nichts in der Suite sichert, wo
+      etwas im Speicher angelegt wird – eine Liste auf der falschen
+      Speicherseite, die nie mehr gelesen wird, nachdem ihre Region
+      zurückgegangen ist, bleibt unsichtbar –, und nichts sichert die
+      Worker; dafür sind die Instrumente
+      <code class="envar">SCALY_<wbr>POISON</code> und der Vergleich aus
+      <a class="xref" href="dev-memory.html#dev-memory-single">Abschnitt 5.6.11</a> da, von Hand ausgeführt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-port.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Von Go nach Scaly</span></a><a rel="next" class="next" href="dev-traps.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Fallen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang B. Standardbibliothek und Pakete – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-user.htm" title="Benutzerhandbuch">
+<link rel="prev" href="tools.htm" title="Anhang A. Die Werkzeuge">
+<link rel="next" href="appendix-bootstrap.htm" title="Anhang C. Die Geschichte des Bootstraps und der Seed">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../stdlib.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang B. Standardbibliothek und Pakete</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="tools.htm" title="Anhang A. Die Werkzeuge"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.htm" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="appendix-bootstrap.htm" title="Anhang C. Die Geschichte des Bootstraps und der Seed"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../stdlib.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="stdlib" class="appendix">
+<h1 class="title"><span class="label">Anhang B. </span>Standardbibliothek und Pakete</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="stdlib.htm#stdlib-overview"><span class="label">B.1. </span>Die Standardbibliothek</a></li>
+<li class="section"><a href="stdlib.htm#stdlib-packages"><span class="label">B.2. </span>Die Pakete daneben</a></li>
+</ol>
+</nav>
+<section id="stdlib-overview" class="section">
+<h2 class="title"><span class="label">B.1. </span>Die Standardbibliothek</h2>
+<p class="para"><span id="stdlib-overview-indexterm-1" class="indexterm"></span><span id="stdlib-overview-indexterm-2" class="indexterm"></span>Die Standardbibliothek ist das Paket <code class="literal">scaly</code>. Jedes
+      Programm sieht alles daraus ohne ein <code class="literal">use</code> – sie ist
+      das Prelude –, es sei denn, es wird mit <code class="literal"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code>
+      kompiliert. Zu ihren Modulen gehören:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly<wbr>.memory</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-3" class="indexterm"></span><span id="stdlib-overview-indexterm-4" class="indexterm"></span>Das Laufzeitsystem der Regionen: Speicherseiten, Regionen,
+          die Seiten der Frames, die der Compiler jeder Routine gibt, die etwas
+          anlegt, und die Traps, die ein Programm auslöst, wenn es Grenzen
+          verletzt, einen Nullwert auspackt oder keinen Speicher mehr
+          hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly<wbr>.containers</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">String</code> und
+          <code class="literal">StringBuilder</code>; <code class="literal">Slice[T]</code>, <span id="stdlib-overview-indexterm-5" class="indexterm"></span><span id="stdlib-overview-indexterm-6" class="indexterm"></span><span id="stdlib-overview-indexterm-7" class="indexterm"></span><span id="stdlib-overview-indexterm-8" class="indexterm"></span><span id="stdlib-overview-indexterm-9" class="indexterm"></span><span id="stdlib-overview-indexterm-10" class="indexterm"></span><span id="stdlib-overview-indexterm-11" class="indexterm"></span><span id="stdlib-overview-indexterm-12" class="indexterm"></span><span id="stdlib-overview-indexterm-13" class="indexterm"></span><span id="stdlib-overview-indexterm-14" class="indexterm"></span><span id="stdlib-overview-indexterm-15" class="indexterm"></span><span id="stdlib-overview-indexterm-16" class="indexterm"></span><span id="stdlib-overview-indexterm-17" class="indexterm"></span>die
+          ausgeliehene Sicht, der nie etwas gehört;
+          <code class="literal">Vector[T]</code> von fester Länge,
+          <code class="literal">Array[T]</code>, das wächst, <code class="literal">List[T]</code>;
+          <code class="literal">HashMap[K, V]</code> und <code class="literal">HashSet[T]</code>
+          mit ihren Buildern; <code class="literal">Option[T]</code> (geschrieben
+          <code class="literal">T?</code>) und <code class="literal">Result[T, E]</code>. Das
+          Indizieren mit <code class="literal">[]</code> löst außerhalb der Grenzen einen
+          Trap aus, <code class="literal">get(i)</code> liefert eine Option, und
+          <code class="literal">put(i, v)</code> schreibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly<wbr>.fiber</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-18" class="indexterm"></span><span id="stdlib-overview-indexterm-19" class="indexterm"></span>Fibers, der Scheduler und die ereignisgesteuerte Ein- und
+          Ausgabe unter dem Betriebssystem-Modul, der Pool für Tasks, in dem
+          eine von selbst skalierende <code class="literal">for</code>-Schleife läuft,
+          Threads und Kanäle.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly.os</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">Console</code>, <code class="literal">File</code>,
+          <code class="literal">Directory</code>, <code class="literal">Path</code> und
+          <code class="literal">Tcp</code> <span id="stdlib-overview-indexterm-20" class="indexterm"></span>sowie die Umgebung des Prozesses.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly<wbr>.cluster</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-21" class="indexterm"></span>Kanäle zwischen Prozessen über TCP: Eine Region, die an einen
+          anderen Knoten gesendet wird, zieht mit ihrem ganzen Objektgraphen
+          um.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly<wbr>.tensor</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-22" class="indexterm"></span>Ein Band für das automatische Ableiten im Rückwärtsmodus –
+          Matrixprodukte, Aktivierungen, Attention, die Optimierer –; jedes
+          Band lebt in einer eigenen Region.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scaly<wbr>.operation</code> und
+          <code class="literal">scaly<wbr>.logic</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-23" class="indexterm"></span><span id="stdlib-overview-indexterm-24" class="indexterm"></span>Das Protokoll, das den Operatoren ihre Bindungsstärke gibt
+          (<a class="xref" href="expressions.htm">Kapitel 19</a>), erzeugt aus den Stufen der
+          Grammatik, und <code class="literal">and</code> und <code class="literal">or</code> auf
+          <code class="literal">bool</code>, deren rechter Operand
+          <code class="literal">lazy</code> ist.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="stdlib-packages" class="section">
+<h2 class="title"><span class="label">B.2. </span>Die Pakete daneben</h2>
+<p class="para"><span id="stdlib-packages-indexterm-1" class="indexterm"></span><span id="stdlib-packages-indexterm-2" class="indexterm"></span>Diese Pakete kommen mit der Toolchain. Ein Programm deklariert
+      diejenigen, die es verwendet (<code class="literal">package json 0.2.0</code>,
+      siehe <a class="xref" href="modules.htm">Kapitel 21</a>); ein Programm, das nie TLS spricht,
+      linkt also OpenSSL nicht:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">http</code>, <code class="literal">https</code>,
+          <code class="literal">h3</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-packages-indexterm-3" class="indexterm"></span><span id="stdlib-packages-indexterm-4" class="indexterm"></span>Ein Server für HTTP/1.1 und HTTP/2 mit einem Router,
+          statischen Dateien, WebSocket und gRPC; derselbe Server über TLS 1.3;
+          und HTTP/3 über QUIC (ngtcp2).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">tls</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-packages-indexterm-5" class="indexterm"></span>TLS 1.3 für einen TCP-Stream, an OpenSSL angebunden, und die
+          Hashes und Schlüsselableitungen, die ein darüberliegendes Protokoll
+          braucht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">json</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-packages-indexterm-6" class="indexterm"></span>JSON nach RFC 8259: ein Pull-Leser, ein darauf aufgebauter
+          Wertebaum und ein Schreiber.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">compress</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-packages-indexterm-7" class="indexterm"></span>gzip für den Rumpf von HTTP-Nachrichten, auf der Grundlage
+          von libdeflate.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">pg</code>, <code class="literal">redis</code>,
+          <code class="literal">sqlite</code>, <code class="literal">tds</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-packages-indexterm-8" class="indexterm"></span>Clients für PostgreSQL (Protokollversion 3,
+          SCRAM-Authentifizierung, vorbereitete Anweisungen, ein Pool), Redis
+          (RESP2), SQLite (dessen eigene Bibliothek) und Microsoft SQL Server
+          (TDS 7.4).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scalygpu</code></dt>
+<dd class="listitem"><p class="para"><span id="stdlib-packages-indexterm-9" class="indexterm"></span>Ein Tensor-Band, das auf der Grafikkarte liegt
+          (Metal). Dieses Paket gibt es nur im Repository: Die
+          Installationsskripte bringen es nicht mit.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="tools.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang A. Die Werkzeuge</span></a><a rel="next" class="next" href="appendix-bootstrap.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang C. Die Geschichte des Bootstraps und der Seed</span></a></nav>
+</footer>
+</body>
+</html>

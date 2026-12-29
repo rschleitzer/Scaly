@@ -593,8 +593,11 @@
       mitgeführt, der Index der Elemente wird als veraltet markiert, und
       es wird aufgezeichnet, was der Schritt für den Text bedeutet hat
       (<code class="methodname">Session<wbr>.changed_by</code>).
-      <a class="xref" href="dev-session.html#dev-session-changed">Abschnitt 7.9</a> sagt, wozu die drei
-      Aufzeichnungen dienen. Ein Schritt, der abgelehnt wird, ist
+      <a class="xref" href="dev-session.html#dev-session-changed">Abschnitt 7.9</a> sagt, was so aufgezeichnet wird
+      und für wen: vier Aufzeichnungen, weil
+      <code class="methodname">Session<wbr>.changed_by</code> zwei führt, eine über das
+      zusammenhängende Stück und eine über sein Element.
+      Ein Schritt, der abgelehnt wird, ist
       trotzdem angesehen worden; dann ist mehr gemeldet, als geschehen
       ist, und das kostet einen Gesamtsatz und sonst nichts.</p>
 <p class="para">Die einfachen Schritte sind dünne Hüllen, die zusammenstellen,
@@ -1332,8 +1335,10 @@
       nur aus Punkten, also kein Weg aus dem Verzeichnis hinaus, und kein
       Zeichen, das eine Deklaration nicht wiedergeben kann.</p>
 <p class="para">Vier Befehle ändern, aus welchen Dateien ein Dokument besteht,
-      und keiner von ihnen ist ein Schritt: Der Baum bleibt derselbe, und
-      mit ihnen wird nichts zurückgenommen.
+      und keiner von ihnen ist ein Schritt: Der Baum bleibt derselbe, nichts
+      von ihnen steht im Verlauf, und wer den letzten Schritt zurücknimmt,
+      macht keinen von ihnen rückgängig. Eine Aufteilung wird durch eine
+      Zusammenlegung aufgehoben, ein Umbenennen durch ein weiteres.
       <code class="methodname">Session<wbr>.file_<wbr>split</code> macht ein Element zu
       einer eigenen Datei, <code class="methodname">Session<wbr>.file_join</code>
       sorgt dafür, dass eine Datei keine eigene mehr ist,
@@ -1367,8 +1372,9 @@
         Die meisten sind Zahlen und Wahrheitswerte. Ein Feld, das mitten
         in die Definition gestellt wird, verschiebt jeden Wert dahinter um
         eine Position, und wenn die Typen noch passen, meldet der Compiler
-        nichts: Die Sitzung wird geöffnet, und ein Flag ist wahr,
-        das eine Anzahl von null sein sollte. Ein neues Feld ist deshalb
+        nichts: Die Sitzung wird geöffnet, und ein Zähler, der bei null
+        beginnen sollte, beginnt mit dem Wert, der für seinen Nachbarn
+        gedacht war. Ein neues Feld ist deshalb
         das letzte der Definition und sein erster Wert der letzte dieses
         Aufrufs. Jedes Feld hat seinen Kommentar dort, wo es definiert
         ist; der Kommentar ist der einzige Ort, an dem steht, was das Feld

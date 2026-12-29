@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 14. Die Seitenbeschreibung schreiben – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-backends.html" title="Teil IV. Die Backends">
+<link rel="prev" href="dev-layout.html" title="Kapitel 13. Der Umbruch der Seiten">
+<link rel="next" href="dev-session.html" title="Kapitel 15. Die Satzmaschine, die aufbewahrt">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-pages.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-backends.html">Teil IV. Die Backends</a></li><li><span aria-current="page">Kapitel 14. Die Seitenbeschreibung schreiben</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-layout.html" title="Kapitel 13. Der Umbruch der Seiten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Teil IV. Die Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-session.html" title="Kapitel 15. Die Satzmaschine, die aufbewahrt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-pages.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-pages" class="chapter">
+<h1 class="title"><span class="label">Kapitel 14. </span>Die Seitenbeschreibung schreiben</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-pages.html#dev-pages-way"><span class="label">14.1. </span>Ein Umbruch, zwei Ausgaben</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-example"><span class="label">14.2. </span>Das Beispiel dieses Kapitels</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-file"><span class="label">14.3. </span>Die Datei: erst was die Seiten gemeinsam haben, dann die
+      Seiten</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-page"><span class="label">14.4. </span>Eine Seite in einem Durchgang</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-ops"><span class="label">14.5. </span>Die Operationen</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-lines"><span class="label">14.6. </span>Zeilen und Textläufe</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-runs"><span class="label">14.6.1. </span>Ein Textlauf wird nach der Herkunft seiner Zeichen aus einer
+        Textoperation herausgeschnitten</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-pages.html#dev-pages-marks"><span class="label">14.7. </span>Marken</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-notes"><span class="label">14.8. </span>Fußnoten: <code class="literal">notes</code> und <code class="literal">calls</code></a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-links"><span class="label">14.9. </span>Links</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-rules"><span class="label">14.10. </span>Welche Regel was erzeugt hat</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-said"><span class="label">14.10.1. </span>Eine Seite nummeriert, was sie nennt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-pages.html#dev-pages-locations"><span class="label">14.11. </span>Wo die Elemente mit einer ID stehen</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-readers"><span class="label">14.12. </span>Wer sie liest, und worauf sich jeder Leser stützt</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-field"><span class="label">14.13. </span>Ein Feld hinzufügen</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-hold"><span class="label">14.14. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-same"><span class="label">14.14.1. </span>Eine Seite besteht mit und ohne Herkunftsangaben aus denselben Operationen, und sie ist derselbe Text, gleich was vor ihr verarbeitet wurde</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-position"><span class="label">14.14.2. </span>Ein Feld ist seine Position: Ein neues kommt hinter das letzte oder ist ein neues Mitglied der Seite</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-says"><span class="label">14.14.3. </span>Jede Angabe, die ein Element nennt, geht durch <code class="function">says</code>, und beide <code class="function">shift_page</code> kennen ihre Position</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-order"><span class="label">14.14.4. </span><code class="literal">lines</code> folgt auf <code class="literal">ops</code>, und das Ziel ist das letzte Mitglied eines Links</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-arm"><span class="label">14.14.5. </span>Jede Art von Operation, die auf eine Seite gelangt, hat ihren Zweig in <code class="function">json_page</code> oder <code class="function">json_op</code></a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-advances"><span class="label">14.14.6. </span>Wo ein Zeichen steht, wird an vier Stellen gleich berechnet</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-baseline"><span class="label">14.14.7. </span>Eine Marke in einer Zeile hat ein zweites y, und jede Routine, die Operationen verschiebt, verschiebt es mit</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-nofont"><span class="label">14.14.8. </span>Eine Marke gibt eine Größe, eine Grundlinie und eine Neigung an, nie eine Schrift</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-uses"><span class="label">14.14.9. </span>Die Regel einer Zeile und einer Marke steht in ihrer Operation, und eine Verwendung bleibt, was sie ist, solange es den Builder gibt</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-again"><span class="label">14.14.10. </span>Was ein zweites Mal gesetzt wird, ist gekennzeichnet: mit <code class="property">again</code> vom Umbruch, mit dem Modus vom Stylesheet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-pages.html#dev-pages-tests"><span class="label">14.15. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-pages-indexterm-1" class="indexterm"></span><span id="dev-pages-indexterm-2" class="indexterm"></span>Mit <code class="option"><span class="nb">-t c</span>anvas</code> schreibt das Backend, das Seiten
+    setzt, diese Seiten als JSON statt als PDF: die Operationen, die jede
+    Seite zeichnen, und mit <code class="option"><span class="nb">--o</span>rigins</code> auch, woher im
+    Dokument jede Zeile, jeder Textlauf und jedes Element auf ihr stammt,
+    welche Fußnoten an ihrem Fuß stehen und welche Konstruktionsregel des
+    Stylesheets was erzeugt hat. Das Format, wie ein Programm es liest,
+    hat ein eigenes Kapitel im Benutzerhandbuch
+    (<a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“ im Buch <cite>Benutzerhandbuch</cite></a>), das hier nicht wiederholt wird.
+    Dieses Kapitel zeigt es von innen: wie die Satzmaschine zu jedem
+    Feld kommt, aus welcher Operation einer Seite oder aus welchem Knoten
+    ihres Baums, und was so bleiben muss, wie es ist, weil sich ein Leser
+    darauf verlässt.</p>
+<p class="para">All das steht in einem einzigen Modul,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code>.
+    Es ist der Builder, der auch das PDF schreibt
+    (<code class="classname">PdfFOTBuilder</code>; von seinem Umbruch handeln
+    <a class="xref" href="dev-lines.html">Kapitel 12</a> und <a class="xref" href="dev-layout.html">Kapitel 13</a>). Drei
+    Programme lesen, was er schreibt.
+    <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> zeichnet die Operationen auf
+    ein Canvas und liest sonst nichts (<a class="xref" href="dev-web.html">Kapitel 17</a>).
+    <code class="classname">Session</code> aus <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>
+    hält die Seiten eines Dokuments, das bearbeitet wird, als Textzeilen,
+    so wie die Satzmaschine sie geschrieben hat, und verschiebt darin die
+    Nummern der Elemente (<a class="xref" href="dev-session.html">Kapitel 15</a>). Und ein
+    Editor, der auf der Seite arbeitet, wie sie gesetzt ist – dazy, das
+    ein eigenes Repository hat –, liest Zeilen, Textläufe, Marken,
+    Fußnoten und Regeln Feld für Feld und findet damit die Stelle jedes
+    Zeichens. Die Felder sind Arrays, die nach Position gelesen werden.
+    Von einer Änderung erfahren die drei deshalb nur dadurch, dass sie
+    nicht mehr funktionieren.</p>
+<section id="dev-pages-way" class="section">
+<h2 class="title"><span class="label">14.1. </span>Ein Umbruch, zwei Ausgaben</h2>
+<p class="para"><span id="dev-pages-way-indexterm-1" class="indexterm"></span>Während der Builder setzt, weiß er nicht, welche Datei er
+      schreiben wird. <code class="methodname">PdfFOTBuilder.make</code> bekommt
+      <code class="property">canvas</code> mitgeteilt, und dieses Flag wird ein
+      einziges Mal gelesen, am Ende:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> finish(<span class="k">mutable</span> <span class="n">this</span>: ref[PdfFOTBuilder]) <span class="k">returns</span> bool
+{
+    <span class="n">this</span>.set_pages()
+    <span class="k">if</span> <span class="n">this</span>.locations_path.get_length() &#62; <span class="n">0</span> <span class="k">and</span> <span class="n">this</span>.write_locations() = <span class="n">false</span>
+        <span class="k">return</span> <span class="n">false</span>
+    <span class="k">if</span> <span class="n">this</span>.canvas
+        <span class="k">return</span> <span class="n">this</span>.write_canvas()
+    <span class="n">this</span>.write_pages()
+    <span class="n">this</span>.write_outline()
+    <span class="n">this</span>.doc.write(<span class="n">this</span>.out_name)
+}</code></pre>
+<p class="para">Wenn <code class="function">set_pages</code> zurückkehrt, besteht jede
+      Seite aus Daten. <code class="property">pages</code> hat für jede Seite
+      <code class="constant">PPG_SIZE</code> Zahlen: ihre Breite, ihre Höhe, das
+      Format ihrer Seitenbezeichnung und die erste Zahl, die diese zeigt
+      (beides verwendet nur das PDF), wo ihre Operationen in
+      <code class="property">page_ops</code> beginnen und wie viele Zahlen sie dort
+      einnehmen. <code class="property">page_ops</code> enthält die Operationen
+      aller Seiten hintereinander, jede mit <code class="constant">POP_SIZE</code>
+      Zahlen: die Art, x, y und sechs Operanden, deren Bedeutung von der
+      Art abhängt. <code class="function">write_<wbr>pages</code> macht daraus die
+      Inhaltsströme eines PDF, <code class="function">write_<wbr>canvas</code> macht
+      daraus JSON. Keine der beiden fragt dann noch den Baum, das Dokument
+      oder das Stylesheet nach irgendetwas. Was eine Seite über diese drei
+      angibt, kam in ihre Operationen oder in Tabellen daneben, während
+      das Dokument verarbeitet und umbrochen wurde.</p>
+<p class="para">Drei Optionen ändern, was geschrieben wird. Jede ist ein Feld
+      des Builders, das belegt wird, bevor das Dokument verarbeitet wird
+      (was die Kommandozeile dazu tut, steht in
+      <a class="xref" href="dev-cli.html#dev-cli-option">Abschnitt 16.9</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--o</span>rigins</code>,
+          <code class="function">set_origins</code>,
+          <code class="property">origins</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-way-indexterm-2" class="indexterm"></span>Sie muss angegeben sein, bevor das erste Flow-Objekt eintrifft:
+            Woher der Text stammt, wird festgehalten, während der Text
+            eintrifft (<a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a>), und vier
+            Arten von Operationen erzeugt der Umbruch nur mit ihr.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--a</span>part</code>,
+          <code class="function">set_apart</code>,
+          <code class="property">apart</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-way-indexterm-3" class="indexterm"></span>Sie wird nur von <code class="function">write_<wbr>canvas</code> gelesen
+            und ändert die Form der Datei, nicht ein Feld einer
+            Seite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--l</span>ocations</code>,
+          <code class="function">set_locations</code>,
+          <code class="property">locations_path</code></dt>
+<dd class="listitem"><p class="para">Eine zweite Datei, die bei beiden Ausgaben geschrieben wird
+            (<a class="xref" href="dev-pages.html#dev-pages-locations">Abschnitt 14.11</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Stehen <code class="option"><span class="nb">--o</span>rigins</code> und <code class="option"><span class="nb">--a</span>part</code>
+      bei einem anderen Ausgabetyp als <code class="literal">canvas</code> oder
+      <code class="option"><span class="nb">--l</span>ocations</code> bei einem, der keine Seiten setzt, so
+      endet der Lauf mit einer Meldung und dem Status 1. Würden sie
+      stillschweigend übergangen, sähen sie aus wie Optionen, die nichts
+      bewirken.</p>
+<p class="para"><span id="dev-pages-way-indexterm-4" class="indexterm"></span>Die Arten von Operationen sind die Konstanten
+      <code class="literal">POP_</code> am Kopf des Moduls. Nicht jede Art ist etwas,
+      das gezeichnet wird, und nicht jede Art gelangt auf eine
+      Seite:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 33%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Arten</th>
+<th class="entry" scope="col">erzeugt</th>
+<th class="entry" scope="col">in der Beschreibung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">POP_TEXT</code>,
+              <code class="constant">POP_LINE</code>,
+              <code class="constant">POP_RECTANGLE</code>,
+              <code class="constant">POP_IMAGE</code>,
+              <code class="constant">POP_CIRCLE</code>,
+              <code class="constant">POP_PATH</code>,
+              <code class="constant">POP_CLIP</code>,
+              <code class="constant">POP_TRANSFORM</code>,
+              <code class="constant">POP_RESTORE</code>,
+              <code class="constant">POP_LINK</code></td>
+<td class="entry">immer</td>
+<td class="entry">ein Eintrag von <code class="literal">ops</code>
+              (<code class="function">json_op</code>); ein Link zeichnet
+              nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_MARK</code></td>
+<td class="entry">immer: Der Umbruch selbst muss wissen, wo ein Element
+              beginnt</td>
+<td class="entry">mit den Herkunftsangaben ein Eintrag von
+              <code class="literal">marks</code>, nie einer von
+              <code class="literal">ops</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_LINE_<wbr>BEGIN</code>,
+              <code class="constant">POP_LINE_END</code>,
+              <code class="constant">POP_SPACE</code>,
+              <code class="constant">POP_NOTES</code></td>
+<td class="entry">nur mit den Herkunftsangaben</td>
+<td class="entry"><code class="literal">lines</code> und ihre Textläufe,
+              <code class="literal">notes</code> und <code class="literal">calls</code>;
+              nie ein Eintrag von <code class="literal">ops</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">POP_NOTE</code>,
+              <code class="constant">POP_BOX</code></td>
+<td class="entry">immer, vom Umbruch für sich selbst</td>
+<td class="entry">nichts: <code class="function">emit_page</code> reicht sie nicht
+              weiter. Aus einem Kasten werden das Rechteck und die Linien,
+              aus denen er besteht (<a class="xref" href="dev-layout.html#dev-layout-boxes">Abschnitt 13.11</a>),
+              aus dem Aufruf einer Fußnote wird ein
+              <code class="constant">POP_NOTES</code>, wenn die Herkunftsangaben
+              verlangt sind</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Dass eine Textzeile, ein Zwischenraum und der Teil einer Fußnote
+      Operationen sind, obwohl nichts sie zeichnet, ist eine Entscheidung,
+      deren Grund man kennen sollte. Der Umbruch verschiebt Operationen:
+      Eine Überschrift, die bei ihrem Absatz bleibt, eine Tabellenzeile,
+      die nicht mehr passt, die Zeilen einer Fußnote, der Inhalt einer
+      Fläche werden aus der Seite, die gerade gesetzt wird,
+      herausgeschnitten und an anderer Stelle wieder abgelegt, mit
+      verschobenem x und y (<a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>). Was eine
+      Operation ist, wandert ohne weiteres Zutun mit. Eine Tabelle neben
+      den Operationen, in der stünde: „Die dritte Zeile dieser Seite
+      beginnt bei Operation 40“, müsste von jeder dieser Routinen
+      berichtigt werden und von jeder weiteren, die noch geschrieben
+      wird.</p>
+</section>
+<section id="dev-pages-example" class="section">
+<h2 class="title"><span class="label">14.2. </span>Das Beispiel dieses Kapitels</h2>
+<p class="para">Die Stücke einer Beschreibung, die dieses Kapitel zeigt, stammen
+      alle von einem kleinen Dokument, <code class="filename made">a.sgml</code>.
+      Es ist mit einem Stylesheet gesetzt, das von allem ein wenig hat:
+      eine Überschrift, die in einem Modus erzeugt wird, eine Regel, die
+      nichts erzeugt, drei Arten von Links, ein Element in der Zeile ohne
+      ein Zeichen, einen Absatz ohne Inhalt und eine Seite, die keinen Text
+      zeigt.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> doc [
+<span class="d">&#60;!ELEMENT</span> doc - - (sec+)&#62;
+<span class="d">&#60;!ELEMENT</span> sec - - (title, (p|bar)*)&#62;
+<span class="d">&#60;!ATTLIST</span> sec id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p - - (<span class="k">#PCDATA|em|ref|web)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> em - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> ref - O EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> ref to IDREF <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> web - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> bar - O EMPTY&#62;
+]&#62;
+&#60;<span class="t">doc</span>&#62;&#60;<span class="t">sec</span> <span class="a">id</span>=<span class="s">"one"</span>&#62;&#60;<span class="t">title</span>&#62;One&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">p</span>&#62;See &#60;<span class="t">ref</span> <span class="a">to</span>=<span class="s">"two"</span>&#62; and &#60;<span class="t">ref</span>&#62; and &#60;<span class="t">web</span>&#62;the site&#60;/<span class="t">web</span>&#62;, &#60;<span class="t">em</span>&#62;&#60;/<span class="t">em</span>&#62;now.&#60;/<span class="t">p</span>&#62;
+&#60;<span class="t">p</span>&#62;&#60;/<span class="t">p</span>&#62;&#60;<span class="t">bar</span>&#62;&#60;/<span class="t">sec</span>&#62;
+&#60;<span class="t">sec</span> <span class="a">id</span>=<span class="s">"two"</span>&#62;&#60;<span class="t">title</span>&#62;Two&#60;/<span class="t">title</span>&#62;&#60;<span class="t">p</span>&#62;End.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">sec</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+(<span class="k">element</span> doc
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">80mm</span> <span class="a">page-height:</span> <span class="n">40mm</span>
+    <span class="a">left-margin:</span> <span class="n">5mm</span> <span class="a">right-margin:</span> <span class="n">5mm</span> <span class="a">top-margin:</span> <span class="n">5mm</span> <span class="a">bottom-margin:</span> <span class="n">5mm</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span> <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (process-children)))
+(<span class="k">element</span> sec
+  (sosofo-append
+    (<span class="k">make</span> paragraph <span class="a">font-weight:</span> 'bold
+      (<span class="k">with-mode</span> heading (process-first-descendant <span class="s">"TITLE"</span>)))
+    (process-children)))
+(<span class="k">mode</span> heading (<span class="k">element</span> title (process-children)))
+(<span class="k">element</span> title (empty-sosofo))
+(<span class="k">element</span> p (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> em (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))
+(<span class="k">element</span> ref
+  (<span class="k">make</span> link
+    <span class="a">destination:</span> (node-list-address
+      (<span class="k">if</span> (attribute-string <span class="s">"to"</span>)
+          (element-with-id (attribute-string <span class="s">"to"</span>))
+          (ancestor <span class="s">"DOC"</span>)))
+    (literal <span class="s">"there"</span>)))
+(<span class="k">element</span> web
+  (<span class="k">make</span> link <span class="a">destination:</span> (sgml-document-address <span class="s">"https://example.org/"</span> <span class="s">""</span>)
+    (process-children)))
+(<span class="k">element</span> bar
+  (<span class="k">make</span> rule <span class="a">orientation:</span> 'horizontal <span class="a">break-before:</span> 'page <span class="a">break-after:</span> 'page))</code></pre></div>
+<p class="para">Gesetzt wird es mit den Herkunftsangaben und mit einzeln
+      geschriebenen Seiten, außerdem ohne Schriftdateien, damit die Zahlen
+      auf jedem Rechner dieselben sind:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_FONTS= dazzle -t canvas --origins --apart -o a.json -d a.dsl a.sgml</code></pre>
+<p class="para">Die Elemente sind in der Reihenfolge nummeriert, in der sie
+      beginnen: <code class="literal">doc</code> ist 0, das erste
+      <code class="literal">sec</code> 1, sein <code class="literal">title</code> 2, der Absatz
+      3, die beiden <code class="literal">ref</code> sind 4 und 5,
+      <code class="literal">web</code> ist 6, <code class="literal">em</code> 7, der leere
+      Absatz 8, <code class="literal">bar</code> 9, und der zweite Abschnitt ist 10
+      mit seinem Titel 11 und seinem Absatz 12. Das Dokument ergibt drei
+      Seiten: den ersten Abschnitt, die Linie von <code class="literal">bar</code>
+      allein und den zweiten Abschnitt.</p>
+</section>
+<section id="dev-pages-file" class="section">
+<h2 class="title"><span class="label">14.3. </span>Die Datei: erst was die Seiten gemeinsam haben, dann die
+      Seiten</h2>
+<p class="para"><span id="dev-pages-file-indexterm-1" class="indexterm"></span><span id="dev-pages-file-indexterm-2" class="indexterm"></span><code class="function">write_<wbr>canvas</code> baut die ganze Datei im Speicher
+      auf und schreibt sie mit einem einzigen Aufruf. Das JSON wird von
+      Hand erzeugt, von <code class="function">json_int</code>,
+      <code class="function">json_ints</code> (drei Zahlen mit Kommas),
+      <code class="function">json_color</code> (<code class="literal">"#rrggbb"</code>),
+      <code class="function">json_string</code> und
+      <code class="function">json_bytes</code>. Außer Zeilenenden enthält es keinen
+      Leerraum, und jede Zahl darin ist eine ganze Zahl: Jede Länge zählt
+      Tausendstel eines Punkts, so wie der Umbruch sie hat.</p>
+<p class="para"><code class="function">json_head</code> schreibt, was die Seiten gemeinsam
+      haben, bis zum Ende der Bilder:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">format</code>, <code class="literal">version</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">"dazzle-<wbr>pages"</code> und die Zahl, die der
+            Aufrufer übergibt: 1 für eine Beschreibung in einem Stück, 2
+            für einzeln geschriebene Seiten. Die Version gibt die
+            Form der Datei an. Sie zählt nicht die Felder einer Seite;
+            diese sind mehr geworden, ohne dass sich die Version geändert
+            hat (<a class="xref" href="dev-pages.html#dev-pages-position">Abschnitt 14.14.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fonts</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-file-indexterm-3" class="indexterm"></span><code class="function">font_count</code> Einträge, geordnet nach der
+            Nummer, mit der eine Textoperation eine Schrift nennt. Unterhalb
+            von <code class="constant">PDF_FONT_<wbr>COUNT</code> sind es die
+            Standardschriften, jede als
+            <code class="literal">{"standard": name, "units": n}</code> mit dem
+            Namen, den <code class="function">standard_<wbr>font_name</code> liefert. Ab
+            dieser Nummer sind es die gelesenen Schriftdateien,
+            <code class="literal">{"file": path, "units": n}</code>, mit dem Pfad,
+            wie ihn <code class="function">load_font</code> bekommen hat
+            (<code class="function">font_path</code>). Eine Datei erhält ihre
+            Nummer, wenn der Umbruch sie zum ersten Mal verlangt
+            (<a class="xref" href="dev-layout.html#dev-layout-fonts">Abschnitt 13.15</a>). Die Liste hat also die
+            Reihenfolge, in der das Dokument seine Schriften zum ersten Mal
+            braucht. Ein aufbewahrter Builder vergibt keine Nummer neu: Nach einer
+            Änderung nennen seine Seiten eine Schriftdatei womöglich mit
+            einer anderen Nummer als die Seiten eines Laufs über das ganze
+            Dokument (<a class="xref" href="dev-pages.html#dev-pages-same">Abschnitt 14.14.1</a>).
+            <code class="literal">units</code> ist der Wert, den
+            <code class="methodname">PdfDocument<wbr>.units</code> liefert: In
+            diesen Einheiten sind die Vorschübe einer Textoperation
+            angegeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">images</code></dt>
+<dd class="listitem"><p class="para">Die Datensätze von <code class="property">images</code>, aus denen
+            ein Bild des Dokuments geworden ist, in der Reihenfolge ihrer
+            Nummern: <code class="literal">{"file": path, "width": w, "height":
+            h}</code>, die Größe in Pixeln. Eine Grafik, die ein PDF
+            ist, hat ein Mitglied mehr, <code class="literal">form</code>. Es enthält
+            die <code class="literal">box</code> ihrer ersten Seite
+            (<code class="literal">[x, y, width, height]</code>, mit dem Nullpunkt
+            links unten, wie PDF ihn hat) und den
+            <code class="literal">content</code> dieser Seite, den dekodierten
+            Inhaltsstrom als Zeichenkette, in der jedes Byte das Zeichen
+            mit seinem Code ist (<code class="function">json_bytes</code>):
+            <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> zeichnet sie ohne
+            ein Leseprogramm für PDF. Eine Zeichnung in SVG ist kein Bild:
+            Sie besteht aus Operationen der Seite
+            (<a class="xref" href="graphics.html">Kapitel 22, „Grafik und Mathematik“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ohne <code class="option"><span class="nb">--a</span>part</code> folgen die Seiten als das Array
+      <code class="literal">pages</code>, jede von <code class="function">json_page</code>
+      ohne eine Nummer geschrieben, und die Datei ist eine einzige Zeile.
+      Mit der Option endet die erste Zeile mit
+      <code class="literal">"pages":</code> und der Anzahl der Seiten, und jede Seite
+      ist eine eigene Zeile, die mit <code class="literal">"page":</code> und der
+      Nummer der Seite beginnt, von 0 an gezählt:</p>
+<pre class="screen">
+$ <kbd class="userinput">cut -c 1-64 a.json</kbd>
+{"format":"dazzle-pages","version":2,"fonts":[{"standard":"Helve
+{"page":0,"width":226771,"height":113385,"ops":[["text",14173,24
+{"page":1,"width":226771,"height":113385,"ops":[["line",14173,14
+{"page":2,"width":226771,"height":113385,"ops":[["text",14173,24</pre>
+<p class="para">Die Zeile einer Seite ist dazu da, als Text mit der zuletzt
+      gelesenen Zeile verglichen zu werden: Ein Leser, der seine Seiten
+      aufbewahrt, parst nur diejenigen, deren Zeile sich geändert
+      hat (<a class="xref" href="page-description.html#page-description-apart">Abschnitt 24.5, „Die Seiten einzeln“ im Buch <cite>Benutzerhandbuch</cite></a>). Darin liegt der Grund
+      für die meisten Regeln weiter unten. Alles, was eine Seite angibt,
+      muss Byte für Byte gleich bleiben, solange die Seite dieselbe
+      ist.</p>
+<p class="para"><span id="dev-pages-file-indexterm-4" class="indexterm"></span>Ein Builder, der zwischen zwei Aufrufen bestehen bleibt
+      (<code class="property">kept</code>: die Satzmaschine einer Sitzung), schreibt
+      dieselbe Datei mit einem Unterschied. Hat er seine Seiten für einen
+      Tastendruck oder eine Änderung neu gesetzt, so ist
+      <code class="property">partial</code> wahr, und nur die Seiten, deren Nummern
+      in <code class="property">changed</code> stehen, haben eine Zeile. Das sind
+      die Seiten, bei denen <code class="function">same_page</code> festgestellt
+      hat, dass sie anders sind, als sie zuletzt geschrieben wurden
+      (<a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a>). Die erste Zeile gibt weiterhin
+      an, wie viele Seiten das Dokument hat.</p>
+</section>
+<section id="dev-pages-page" class="section">
+<h2 class="title"><span class="label">14.4. </span>Eine Seite in einem Durchgang</h2>
+<p class="para"><span id="dev-pages-page-indexterm-1" class="indexterm"></span><code class="function">json_page</code> schreibt eine Seite und geht dabei
+      ein einziges Mal durch ihre Operationen. Was in der
+      Beschreibung eine Operation ist, wird sofort ausgegeben. Alles
+      andere wird in eigenen Puffern gesammelt
+      (<code class="literal">lines</code>, <code class="literal">marks</code>,
+      <code class="literal">notes</code>, <code class="literal">calls</code> und die drei Teile
+      von <code class="literal">by</code>) und kommt am Ende hinter
+      <code class="literal">ops</code>. Einige Zahlen werden unterwegs
+      mitgeführt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">written</code></dt>
+<dd class="listitem"><p class="para">wie viele Einträge von <code class="literal">ops</code> bisher
+            geschrieben sind, also die Nummer, die der nächste hat. Mit ihr
+            nennt ein Textlauf seine Textoperation. Sie zählt, was
+            <code class="function">json_op</code> geschrieben hat, nicht die
+            Operationen von <code class="property">page_ops</code>, von denen nicht
+            jede ein Eintrag wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">begun</code>, <code class="literal">in_line</code></dt>
+<dd class="listitem"><p class="para">wie viele Zeilen auf der Seite begonnen haben und ob eine
+            offen ist. Damit geben eine Marke und der Aufruf einer Fußnote
+            ihre Stelle zwischen den Zeilen an: in der offenen Zeile
+            (<code class="literal">begun - 1</code>) oder vor der nächsten
+            (<code class="literal">begun</code>; bei etwas, das hinter der letzten
+            Zeile steht, ist das die Anzahl der Zeilen der Seite).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">marked</code></dt>
+<dd class="listitem"><p class="para">wie viele Marken geschrieben sind, für die Bereiche von
+            Marken, die ein Teil einer Fußnote nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">boxed</code></dt>
+<dd class="listitem"><p class="para">wie viele der folgenden Operationen einen Kasten zeichnen,
+            der als ein Stück in der Zeile steht, etwa eine Formel oder
+            eine Grafik. Ihr Text ist kein Textlauf der Zeile
+            (<a class="xref" href="dev-pages.html#dev-pages-lines">Abschnitt 14.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Mitglieder einer Seite in der Reihenfolge, in der sie
+      geschrieben werden, und wann jedes vorhanden ist:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 33%"><col style="width: 47%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Mitglied</th>
+<th class="entry" scope="col">vorhanden</th>
+<th class="entry" scope="col">stammt aus</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">page</code></td>
+<td class="entry">mit <code class="option"><span class="nb">--a</span>part</code></td>
+<td class="entry">der Stelle der Seite in <code class="property">pages</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">width</code>,
+              <code class="literal">height</code></td>
+<td class="entry">immer</td>
+<td class="entry">den ersten beiden Zahlen der Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ops</code></td>
+<td class="entry">immer</td>
+<td class="entry">jeder Operation, die <code class="function">json_op</code>
+              schreibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lines</code>,
+              <code class="literal">marks</code></td>
+<td class="entry">mit <code class="option"><span class="nb">--o</span>rigins</code>, auf jeder Seite, leer,
+              wenn die Seite keine hat</td>
+<td class="entry"><code class="constant">POP_LINE_<wbr>BEGIN</code> bis
+              <code class="constant">POP_LINE_END</code> mit dem, was dazwischen
+              steht; <code class="constant">POP_MARK</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">notes</code></td>
+<td class="entry">mit <code class="option"><span class="nb">--o</span>rigins</code>, nur auf einer Seite, an
+              deren Fuß ein Teil einer Fußnote steht</td>
+<td class="entry">den beiden <code class="constant">POP_NOTES</code> um jeden
+              Teil</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">calls</code></td>
+<td class="entry">mit <code class="option"><span class="nb">--o</span>rigins</code>, nur auf einer Seite, auf
+              der eine Fußnote aufgerufen wird</td>
+<td class="entry">dem <code class="constant">POP_NOTES</code>, das für ein
+              <code class="constant">POP_NOTE</code> steht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">by</code>, <code class="literal">rules</code>,
+              <code class="literal">taken</code></td>
+<td class="entry">mit <code class="option"><span class="nb">--o</span>rigins</code>, auf jeder Seite;
+              <code class="literal">by</code> besteht immer aus drei Arrays</td>
+<td class="entry">der neunten Zahl von
+              <code class="constant">POP_LINE_<wbr>BEGIN</code>, einem Operanden von
+              <code class="constant">POP_MARK</code>, den Flags im Herkunftseintrag
+              eines Texts; nummeriert von
+              <code class="function">said_use</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Seite, die eine Linie zeigt und nichts vom Dokument, wird
+      mit den Herkunftsangaben so geschrieben. Es ist die zweite Seite des
+      Beispiels:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"page"</span>:<span class="n">1</span>,<span class="s">"width"</span>:<span class="n">226771</span>,<span class="s">"height"</span>:<span class="n">113385</span>,<span class="s">"ops"</span>:[
+[<span class="s">"line"</span>,<span class="n">14173</span>,<span class="n">14673</span>,<span class="n">212598</span>,<span class="n">14673</span>,<span class="n">1000</span>,<span class="s">"#000000"</span>]],
+<span class="s">"lines"</span>:[],
+<span class="s">"marks"</span>:[
+[<span class="n">9</span>,<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>]],
+<span class="s">"by"</span>:[
+[],
+[<span class="n">3</span>],
+[]],
+<span class="s">"rules"</span>:[
+[<span class="s">""</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="s">""</span>,<span class="s">"none"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">1</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">7</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">26</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>]],
+<span class="s">"taken"</span>:[
+[<span class="n">0</span>,-<span class="n">1</span>],
+[<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">2</span>,<span class="n">1</span>],
+[<span class="n">3</span>,<span class="n">2</span>]]}</code></pre>
+</section>
+<section id="dev-pages-ops" class="section">
+<h2 class="title"><span class="label">14.5. </span>Die Operationen</h2>
+<p class="para"><span id="dev-pages-ops-indexterm-1" class="indexterm"></span><span id="dev-pages-ops-indexterm-2" class="indexterm"></span><code class="function">json_op</code> hat einen Zweig für jede Art, die es
+      schreibt. Die Zahlen einer Operation heißen dort
+      <code class="literal">x</code>, <code class="literal">y</code> und <code class="literal">a</code>
+      bis <code class="literal">e</code>; die neunte wird gelesen, wo sie gebraucht
+      wird. Woraus jeder Eintrag entsteht:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eintrag</th>
+<th class="entry" scope="col">aus der Operation</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">["text", x, y, font, size, color, text,
+              advances, spacing]</code></td>
+<td class="entry"><code class="literal">a</code> die Schrift, <code class="literal">b</code>
+              die Größe, <code class="literal">c</code> die Farbe,
+              <code class="literal">d</code> und <code class="literal">e</code>, wo der Text im
+              Pool steht und wie viele Bytes er hat; die neunte Zahl der
+              Abstand nach jedem Zeichen, nur geschrieben, wenn er nicht 0
+              ist. <code class="literal">y</code> ist die Grundlinie dieses Texts;
+              eine Verschiebung des Texts rückt sie von der Grundlinie der
+              Zeile ab</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["line", x1, y1, x2, y2, thickness, color,
+              dashes, offset]</code></td>
+<td class="entry"><code class="literal">a</code>, <code class="literal">b</code> das andere
+              Ende, <code class="literal">c</code> die Stärke,
+              <code class="literal">d</code> die Farbe; <code class="literal">e</code> eine
+              Stelle in <code class="property">dashes</code> plus eins, oder 0 bei
+              einer durchgezogenen Linie, die keines der beiden letzten
+              Mitglieder hat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["rect", x, y, width, height,
+              color]</code>,
+              <code class="literal">["image", x, y, width, height, image]</code>,
+              <code class="literal">["clip", x, y, width, height]</code>,
+              <code class="literal">["transform", x, y, turn, scale<span class="nb">-x</span>,
+              scale<span class="nb">-y</span>]</code>, <code class="literal">["restore"]</code></td>
+<td class="entry">die Operanden in ihrer Reihenfolge</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["circle", x, y, radius, fill, stroke,
+              thickness]</code></td>
+<td class="entry">um den Punkt (x, y); eine Farbe, die in der Operation
+              -1 ist, wird zu <code class="literal">null</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["path", fill, stroke, thickness, rule, cap,
+              join, parts]</code></td>
+<td class="entry"><code class="literal">b</code>, <code class="literal">c</code> (jeweils
+              <code class="literal">null</code>, wenn es keine Farbe gibt),
+              <code class="literal">d</code>; von <code class="literal">e</code> das unterste
+              Bit als <code class="literal">"evenodd"</code> oder
+              <code class="literal">"nonzero"</code>, die nächsten beiden Bits die
+              Enden der Linie, die beiden danach die Ecken, 0 1 2, wie PDF
+              sie zählt; <code class="literal">parts</code> aus
+              <code class="property">paths</code> ab <code class="literal">a</code>:
+              <code class="literal">"M"</code> und <code class="literal">"L"</code> mit einem
+              Punkt, <code class="literal">"C"</code> mit dreien,
+              <code class="literal">"Z"</code>, zu jedem Punkt x und y der Operation
+              addiert. Einen eigenen Punkt hat der Eintrag nicht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">["link", x, y, width, height,
+              to]</code></td>
+<td class="entry"><code class="literal">c</code> eine Stelle in
+              <code class="property">links</code>: der Text des Ziels
+              (<a class="xref" href="dev-pages.html#dev-pages-links">Abschnitt 14.9</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-pages-ops-indexterm-3" class="indexterm"></span>Die Vorschübe eines Texts stehen nicht in der Operation. Sie
+      werden berechnet, wenn der Eintrag geschrieben wird, eine Zahl für
+      jedes Zeichen: was <code class="methodname">PdfDocument<wbr>.advance</code> der
+      Schrift für das Zeichen liefert, und dazu, was
+      <code class="methodname">PdfDocument.kern</code> für das Paar liefert, das
+      mit ihm beginnt. Letzteres entfällt, wenn die Farbe der Operation
+      <code class="constant">PTC_UNKERNED</code> trägt (ein Flag oberhalb der 24
+      Bits der Farbe, das <code class="function">json_color</code> nicht schreibt).
+      Mit genau dieser Summe hat der Umbruch das Wort gemessen, und mit ihr
+      setzt es das PDF (<code class="function">write_<wbr>pages</code> ruft nach
+      demselben Flag <code class="literal">spaced_text</code> oder
+      <code class="literal">unkerned_text</code> auf). Ein Leser, der jedes Zeichen
+      dorthin stellt, wo die Vorschübe davor es angeben, zeichnet also die
+      Seite des PDF. Ein Zeichen ist hier ein Codepunkt: Der Text steht als
+      UTF-8 im Pool, und für jedes daraus dekodierte Zeichen wird ein
+      Vorschub geschrieben. Ein Leser in einer Sprache, deren Zeichenketten
+      anders zählen, muss so zählen wie die Satzmaschine
+      (<code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> durchläuft die
+      Zeichenkette nach Codepunkten).</p>
+</section>
+<section id="dev-pages-lines" class="section">
+<h2 class="title"><span class="label">14.6. </span>Zeilen und Textläufe</h2>
+<p class="para"><span id="dev-pages-lines-indexterm-1" class="indexterm"></span><span id="dev-pages-lines-indexterm-2" class="indexterm"></span>Eine Zeile der Beschreibung ist eine Zeile, die der Umbruch
+      gesetzt hat. Sind die Herkunftsangaben verlangt, so schließt
+      <code class="function">set_line</code> (<a class="xref" href="dev-lines.html#dev-lines-break">Abschnitt 12.6</a>)
+      das, was es auf die Seite bringt, in zwei Operationen ein:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.op(POP_LINE_BEGIN, x, top, <span class="n">0</span>, height, baseline - top,
+        <span class="n">this</span>.para_element + <span class="n">1</span>, line_again)
+<span class="n">this</span>.ops.put(<span class="n">this</span>.ops.count - <span class="n">1</span>, <span class="n">this</span>.para_use)
+...
+<span class="n">this</span>.ops.put(line_at + <span class="n">3</span>, <span class="n">this</span>.line_end - x)
+<span class="n">this</span>.op(POP_LINE_END, <span class="n">this</span>.line_end, top, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>)</code></pre>
+<p class="para">Die Breite wird eingetragen, wenn die Atome gesetzt sind und die
+      Zeile weiß, wo sie endet. <code class="function">json_page</code> öffnet bei
+      der ersten der beiden Operationen einen Eintrag, und
+      <code class="function">json_line_end</code> schließt ihn bei der zweiten, oder
+      beim nächsten <code class="constant">POP_LINE_<wbr>BEGIN</code>, oder am Ende der
+      Seite:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 21%"><col style="width: 64%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Position</th>
+<th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">woher</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">x</td>
+<td class="entry">wo der Inhalt der Zeile beginnt, nach ihrem Einzug und
+              ihrer Ausrichtung</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">top</td>
+<td class="entry">y der Operation: die Oberkante der Fläche der
+              Zeile</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">width</td>
+<td class="entry"><code class="literal">a</code>: von x bis dorthin, wo das letzte
+              Atom endet, einschließlich eines Zeichens, das das Stylesheet
+              ans Ende einer umbrochenen Zeile stellt</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">height</td>
+<td class="entry"><code class="literal">b</code></td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">baseline</td>
+<td class="entry">top plus <code class="literal">c</code>: das y des
+              Platzierungspfads</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">runs</td>
+<td class="entry">die Textoperationen und die
+              <code class="constant">POP_SPACE</code> bis zum Ende der
+              Zeile</td>
+</tr>
+<tr class="row"><td class="entry">6</td>
+<td class="entry">paragraph</td>
+<td class="entry"><code class="literal">d</code> minus eins: das Element, für das
+              der Absatz der Zeile erzeugt wurde, über
+              <code class="function">says</code>; -1, wenn es keines gibt</td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry">again</td>
+<td class="entry"><code class="literal">e</code>: 1, solange
+              <code class="property">again</code> größer als 0 ist, also in einer
+              Kopfzeile, einer Fußzeile, in dem, was ein Seitenmodell
+              erzeugt, in einer Dekorationsfläche, im Tabellenkopf auf
+              einer späteren Seite. Nur geschrieben, wenn es 1 ist oder
+              wenn Position 8 folgt</td>
+</tr>
+<tr class="row"><td class="entry">8</td>
+<td class="entry">moded</td>
+<td class="entry">bei einem Absatz, der in einem Modus erzeugt wurde, das
+              Element, für das er erzeugt wurde; Position 6 ist dann
+              -1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-pages-lines-indexterm-3" class="indexterm"></span>Für welches Element ein Absatz erzeugt wurde, entscheidet sich
+      beim Aufbau des Baums und steht dann in <code class="property">element</code>
+      seines <code class="classname">PdfNode</code>. Maßgebend ist dabei nicht immer
+      der Knoten, der gerade der aktuelle war.
+      <code class="function">start_<wbr>paragraph</code> nimmt das Element der innersten offenen Knotenklammer
+      (<code class="property">node_elements</code>). Zwei Routinen berichtigen das
+      danach, denn ein Leser braucht das Element, dessen Text der Absatz
+      ist:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">take_paragraph</code></dt>
+<dd class="listitem"><p class="para">Der erste Inhalt des Absatzes gehört einem Nachkommen
+            dieses Elements: so bei einer Tabellenzelle, deren Absatz die
+            Regel der Tabellenzeile erzeugt hat. Der Absatz geht an den
+            Nachkommen über, und für diesen kommt dort eine Marke hinzu,
+            weil für ihn keine Knotenklammer geöffnet wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">adopt_<wbr>paragraph</code></dt>
+<dd class="listitem"><p class="para">Während der Absatz offen ist, beginnt die Verarbeitung
+            eines Kindelements dieses Elements in einem anderen Modus als
+            dem der Umgebung, und das Element selbst hat keinen eigenen
+            Text. So ist es bei einer Überschrift, die die Regel eines
+            Abschnitts um dessen Titel herum erzeugt, und beim ersten
+            Absatz eines Listenpunkts, den die Regel des Listenpunkts
+            hinter dem Aufzählungszeichen erzeugt. Der Absatz geht an das
+            Kindelement über, als <em class="emphasis">in einem Modus
+            erzeugt</em>. Das steht im selben Feld als Zahl unter -1
+            (<code class="literal">(0 - 2) - element</code>), sodass jede Stelle des
+            Umbruchs, die fragt: „Gehört dieser Absatz einem Element?“, ein
+            Nein liest. Ebenso kodiert <code class="function">start_<wbr>paragraph</code>
+            einen Absatz, der erzeugt wird, während ein Element in einem
+            Modus verarbeitet wird.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="function">flow_children</code> gibt das Feld als
+      <code class="property">para_element</code> an die Zeilen weiter, die es setzt,
+      und <code class="function">json_line_end</code> dekodiert es in eine der
+      drei Formen, in denen eine Zeile enden kann:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="n">14173</span>,<span class="n">26173</span>,<span class="n">169550</span>,<span class="n">12000</span>,<span class="n">36103</span>,[ ... ],<span class="n">3</span>]
+[<span class="n">138730</span>,<span class="n">17007</span>,<span class="n">62696</span>,<span class="n">13000</span>,<span class="n">28351</span>,[ ... ],-<span class="n">1</span>,<span class="n">1</span>]
+[<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">19450</span>,<span class="n">12000</span>,<span class="n">24103</span>,[ ... ],-<span class="n">1</span>,<span class="n">0</span>,<span class="n">2</span>]</code></pre>
+<p class="para">Die erste ist eine Zeile des Absatzes von Element 3. Die zweite
+      gehört zu keinem Element und ist noch einmal gesetzt. Die dritte
+      stammt aus einem Absatz, der in einem Modus für Element 2 erzeugt
+      wurde, und ist nicht noch einmal gesetzt. Auch eine Zeile, die noch
+      einmal gesetzt ist, kann ein Element nennen: Der Tabellenkopf auf der
+      Seite, auf der die Tabelle weitergeht, endet mit
+      <code class="literal">22,1</code>, dem Absatz einer Zelle.</p>
+<section id="dev-pages-runs" class="section">
+<h3 class="title"><span class="label">14.6.1. </span>Ein Textlauf wird nach der Herkunft seiner Zeichen aus einer
+        Textoperation herausgeschnitten</h3>
+<p class="para"><span id="dev-pages-runs-indexterm-1" class="indexterm"></span><span id="dev-pages-runs-indexterm-2" class="indexterm"></span><span id="dev-pages-runs-indexterm-3" class="indexterm"></span>Der Umbruch kennt keine Textläufe. Er kennt Textoperationen,
+        in der Regel eine für jedes Wort, und jede ist eine Strecke im Pool
+        des Builders. Welche Zeichen des Dokuments in einer Strecke des
+        Pools stehen, hat der Builder festgehalten, als der Text eintraf,
+        und zwar in <code class="property">sources</code>
+        (<a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a>), mit
+        <code class="constant">PSRC_SIZE</code> Zahlen für jede Strecke: wo sie im
+        Pool beginnt und wie viele Bytes sie hat, das Element, der Offset
+        ihres ersten Zeichens unter den eigenen Zeichen des Elements, die
+        Anzahl der Zeichen und Flags. Text, der zu keinem Element gehört (ein
+        Literal des Stylesheets, eine Seitenzahl, ein Füllzeichen, der
+        Trennstrich eines getrennten Worts), hat keine Herkunft.</p>
+<p class="para">Bei einer Textoperation, die innerhalb einer Zeile geschrieben
+        wird, geht <code class="function">json_text_runs</code> durch die Zeichen
+        und fragt für jedes <code class="function">source_at</code>. Ein Textlauf
+        geht weiter, solange das nächste Zeichen zum selben Herkunftseintrag
+        gehört und im Dokument eine Stelle weiter steht, oder solange es wie
+        das vorige keine Herkunft hat. Trifft das nicht mehr zu, so schreibt
+        <code class="function">json_run</code> den Textlauf, und der nächste
+        beginnt. In den meisten Zeilen ergibt eine Operation deshalb genau
+        einen Textlauf. Zwei oder mehr sind es, wenn ein Wort über die Grenze
+        eines Elements hinweggeht oder wenn Text des Stylesheets ohne
+        Leerzeichen an Text des Dokuments stößt. Das x und die Breite eines
+        Textlaufs ergeben sich aus denselben Vorschüben, mit denen die
+        Operation geschrieben wird:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.json_run(lines,
+    x + run_sum * size / units + spacing * run_char,
+    x + sum * size / units + spacing * char,
+    written, run_char, char - run_char, run_source, run_offset)</code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 21%"><col style="width: 64%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Position</th>
+<th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">woher</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0, 1</td>
+<td class="entry">x, width</td>
+<td class="entry">die Vorschübe vor dem ersten Zeichen des Textlaufs und
+                vor dem Zeichen hinter seinem letzten</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">op</td>
+<td class="entry"><code class="literal">written</code>: der Eintrag von
+                <code class="literal">ops</code>, der ihn zeichnet; -1 bei einem
+                Textlauf, den keine Textoperation zeichnet</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">char</td>
+<td class="entry">das erste Zeichen des Textlaufs in dieser
+                Operation</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">count</td>
+<td class="entry">für wie viele Zeichen des Dokuments der Textlauf
+                steht</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">element</td>
+<td class="entry">das Element des Herkunftseintrags, über
+                <code class="function">says</code>; -1 ohne Herkunft</td>
+</tr>
+<tr class="row"><td class="entry">6</td>
+<td class="entry">offset</td>
+<td class="entry">der Offset des Herkunftseintrags plus die Anzahl seiner
+                Zeichen vor dem Textlauf (<code class="property">found_<wbr>chars</code>);
+                0 ohne Herkunft</td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry">mode</td>
+<td class="entry">1, wenn der Herkunftseintrag
+                <code class="constant">PSF_MODE</code> hat: Der Text traf ein,
+                während ein Knoten in einem anderen Modus als dem
+                Anfangsmodus verarbeitet wurde. Sonst nicht
+                geschrieben</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-pages-runs-indexterm-4" class="indexterm"></span>Leerraum ist keine Textoperation: Der Umbruch setzt Wörter
+        und lässt Raum zwischen ihnen. Mit den Herkunftsangaben erzeugt
+        <code class="function">set_atoms</code> deshalb für ein Leerzeichen oder
+        einen Tabulator mit Text im Pool ein
+        <code class="constant">POP_SPACE</code>. Es liegt auf der Grundlinie und ist
+        so breit wie der Zwischenraum einschließlich dessen, was der
+        Blocksatz hinzugefügt hat. <code class="function">json_space</code> schreibt
+        es als Textlauf mit -1 als Operation. Die Anzahl darin ist 1
+        oder, wenn der Herkunftseintrag <code class="constant">PSF_COLLAPSED</code>
+        hat, die Zahl der Leerraumzeichen des Dokuments, für die der eine
+        Zwischenraum steht (<code class="function">note_collapsed</code> zählt jedes
+        im Herkunftseintrag des Zwischenraums mit, sobald es eintrifft, und
+        legt nichts in den Pool).</p>
+<p class="para">Dieselbe Operation dient noch einem dritten Zweck. Was als ein
+        einziger Kasten in einer Zeile steht und kein Text ist, etwa eine
+        Formel oder eine Grafik, wird von einem
+        <code class="constant">POP_SPACE</code> vertreten, dessen dritter Operand
+        angibt, wie viele Operationen dahinter den Kasten zeichnen.
+        <code class="function">json_space</code> schreibt ihn als Textlauf ohne Zeichen, <code class="literal">[x, width, <span class="nb">-1</span>, 0, 0, <span class="nb">-1</span>,
+        0]</code>, und <code class="function">json_page</code> schreibt jene
+        Operationen, ohne sie nach Textläufen zu fragen
+        (<code class="literal">boxed</code>): Der Text einer Formel steht in keinem
+        Textlauf. Eine Zeile aus
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>math.sgml</code> geht so weiter; die
+        Operationen 4 bis 8 sind die Formel:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="n">111417</span>,<span class="n">30408</span>,<span class="n">3</span>,<span class="n">0</span>,<span class="n">5</span>,<span class="n">1</span>,<span class="n">14</span>],[<span class="n">141825</span>,<span class="n">3000</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">19</span>],
+[<span class="n">144825</span>,<span class="n">46318</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">0</span>,-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">191143</span>,<span class="n">3936</span>,<span class="n">9</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">20</span>]</code></pre>
+<p class="para">Eine Fläche in einer Zeile (eine
+        <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code>, die nicht abgesetzt
+        ist) ist ein Kasten derselben Art, mit einem Unterschied: Ihr Inhalt
+        kommt hinter die Zeile, als eigene Zeilen. Ihr
+        <code class="constant">POP_SPACE</code> hat also keine Operationen, die zu
+        übergehen wären, und gibt dafür 0 an. An dieser Anzahl ist ein
+        Kasten deshalb nicht zu erkennen.
+        <code class="function">json_space</code> hält für einen Kasten, was
+        Operationen übergeht <em class="emphasis">oder keinen Text im Pool
+        hat</em> (die achte Zahl der Operation, die Anzahl der Bytes,
+        ist 0), und für Leerraum nur, was Text hat und keine Operationen:
+        Leerraum hat immer seine Bytes, denn dafür wird die Operation
+        erzeugt. (Würde nur nach der Anzahl unterschieden, so würde die Fläche als Leerraum
+        geschrieben, mit dem Herkunftseintrag des Texts, der zufällig als
+        erster im Pool steht: als Textlauf, so breit wie die Fläche, der
+        ein Zeichen nennt, das dort nicht steht.) Die Seite von
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>spaces.sgml</code> hat eine
+        solche Fläche. <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>
+        verlangt, dass sie als ein einziger Textlauf ohne Zeichen angegeben
+        ist, so breit wie die Fläche, und dass jedes Zeichen des Dokuments
+        in genau einem Textlauf steht.</p>
+<p class="para">Schon der Bauart nach haben keinen Textlauf: der Leerraum, an
+        dem eine Zeile umbrochen wurde, und ein Datensatzende (Atome, die
+        nichts setzen); ein weiches Trennzeichen, wenn das Wort dort nicht
+        getrennt wurde; Leerraum, der in einen Zwischenraum eines anderen
+        Texts zusammengezogen wurde; ein Verbindungszeichen oder eine
+        Bytereihenfolge-Markierung, die
+        <code class="function">put_characters</code> weglässt; und eine Stelle, an
+        der eine Zeile enden darf und die kein Zeichen ist, nämlich die
+        hinter einem Bindestrich in einer Zusammensetzung oder in einem
+        Namen. Ein Leser, der nach der Stelle eines solchen Zeichens fragt,
+        weicht auf ein benachbartes aus.</p>
+</section>
+</section>
+<section id="dev-pages-marks" class="section">
+<h2 class="title"><span class="label">14.7. </span>Marken</h2>
+<p class="para"><span id="dev-pages-marks-indexterm-1" class="indexterm"></span><span id="dev-pages-marks-indexterm-2" class="indexterm"></span>Eine Marke steht dort, wo ein Element beginnt. Zuerst ist sie ein
+      Knoten des Baums: <code class="function">start_node</code> fügt dem gerade
+      offenen Behälter einen <code class="constant">PN_MARK</code> mit der Nummer des
+      Elements hinzu, und zwar für jede Knotenklammer eines Elements, das im
+      Anfangsmodus verarbeitet wird. Ein Knoten, der in einem anderen Modus
+      verarbeitet wird, bekommt keinen, und das ist Absicht: Ein Titel, der
+      in einer Kopfzeile oder im Inhaltsverzeichnis noch einmal gezeigt wird,
+      ist dasselbe Element, und die eine Marke gibt an, wo das Dokument ihn
+      hat. Drei Einzelheiten davon, wie Marken entstehen, sind für einen
+      Leser wichtig:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Zwischen den Zellen einer Tabelle (der offene Behälter ist dann
+          die Tabelle oder eine Tabellenzeile) wartet die Marke in
+          <code class="property">table_<wbr>marks</code>, bis
+          <code class="function">put_table_<wbr>marks</code> sie in die nächste Zelle legt.
+          So wird das Element einer Tabellenzeile auf der Seite seiner
+          Tabellenzeile markiert und nicht hinter der Tabelle.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">take_paragraph</code> fügt eine Marke für ein
+          Element hinzu, für das keine Klammer geöffnet wurde (siehe
+          oben).</p>
+</li>
+<li class="listitem"><p class="para">Ein Absatz mit <code class="literal">heading-<wbr>level:</code> fügt für die
+          Gliederung des PDF eine eigene Marke hinzu, mit einer Nummer von -2
+          oder kleiner. Sie gehört zu keinem Element, und
+          <code class="function">json_page</code> übergeht jede Marke unter 0.</p>
+</li>
+</ul>
+</div>
+<p class="para">Wie eine Marke auf eine Seite kommt, ist Sache des Umbruchs
+      (<a class="xref" href="dev-layout.html#dev-layout-marks">Abschnitt 13.13</a>). Es gibt zwei Wege, und sie
+      ergeben zwei Arten von <code class="constant">POP_MARK</code>. Eine Marke unter
+      den Atomen einer Zeile, die gesetzt wird, kommt an die Stelle, bis zu
+      der die Zeile gelangt ist (<code class="function">set_atoms</code>). Eine Marke,
+      die keine Zeile aufgenommen hat – vor einem Absatz, vor einer Tabelle,
+      in einem Absatz, der nichts gesetzt hat –, wartet in
+      <code class="property">marks</code> und kommt dorthin, wo das Nächste gesetzt
+      oder die Fläche verlassen wird (<code class="function">put_mark</code>). Die
+      Operation enthält in beiden Fällen dieselben Zahlen, und
+      <code class="function">json_page</code> schreibt sie, wie sie sind:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 21%"><col style="width: 64%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Position</th>
+<th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">woher</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">element</td>
+<td class="entry"><code class="literal">a</code>, über
+              <code class="function">says</code></td>
+</tr>
+<tr class="row"><td class="entry">1, 2</td>
+<td class="entry">x, y</td>
+<td class="entry">die der Operation. In einer Zeile: die Stelle, bis zu der
+              die Zeile gelangt ist, und die Oberkante der Zeile. Sonst: die
+              linke Kante der Fläche, in die Blöcke gesetzt werden, und die
+              Stelle, an der das Nächste gesetzt wird</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">paragraph</td>
+<td class="entry">1, wenn <code class="property">paragraph_made</code> für das
+              Element einen Absatz zählt: einen, der für das Element erzeugt
+              und weder von <code class="function">take_paragraph</code> noch von
+              <code class="function">adopt_<wbr>paragraph</code> weitergegeben
+              wurde</td>
+</tr>
+<tr class="row"><td class="entry">4, 5</td>
+<td class="entry">line, within</td>
+<td class="entry"><code class="literal">begun - 1</code> und 1, solange eine Zeile
+              offen ist, sonst <code class="literal">begun</code> und 0</td>
+</tr>
+<tr class="row"><td class="entry">6, 7, 8</td>
+<td class="entry">size, baseline, how</td>
+<td class="entry"><code class="literal">b</code>, <code class="literal">c</code>,
+              <code class="literal">d</code>; geschrieben, wenn <code class="literal">b</code>
+              über 0 liegt</td>
+</tr>
+<tr class="row"><td class="entry">9</td>
+<td class="entry">high</td>
+<td class="entry">die neunte Zahl der Operation, ohne ihr Vorzeichen;
+              geschrieben, wenn sie nicht 0 ist</td>
+</tr>
+<tr class="row"><td class="entry">10</td>
+<td class="entry">over</td>
+<td class="entry">1; geschrieben, wenn die neunte Zahl unter 0
+              liegt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Marke hat also sechs, neun, zehn oder elf Zahlen, und an der
+      Anzahl ist zu erkennen, was für eine Marke es ist:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Sechs</dt>
+<dd class="listitem"><p class="para">Ein Element, das vor einer Zeile, zwischen zwei Blöcken oder
+            hinter der letzten Zeile beginnt: Die Marke hat gewartet, und
+            über sie ist nicht mehr bekannt als die Stelle, an der das
+            Nächste steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Neun: eine Marke in einer Zeile</dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-marks-indexterm-3" class="indexterm"></span>Die drei zusätzlichen Zahlen geben an, wie das Element seinen
+            Text setzt: die Schriftgröße, die Grundlinie dieses Texts (die
+            der Zeile abzüglich der Verschiebung aus den Merkmalen, bei
+            tiefgestelltem Text also weiter unten) und 1 für geneigt, 2 für
+            fett, 3 für beides. Die Merkmale sind die der ersten Sequenz, die
+            die Regel des Elements erzeugt:
+            <code class="function">start_<wbr>sequence</code> ruft
+            <code class="function">note_own</code> auf. Diese Routine sieht nach, ob
+            der zuletzt erzeugte Knoten im Behälter die Marke des innersten
+            offenen Elements ist, und schreibt, wenn ja, die um eins erhöhte
+            Nummer der Momentaufnahme der Sequenz in
+            <code class="property">i1</code> der Marke. Das Atom der Marke bringt
+            diese Zahl zu <code class="function">set_atoms</code>. Eine Regel, die keine Sequenz
+            erzeugt oder mit einem Link oder einer Linie am Text beginnt,
+            lässt dort 0 stehen, und die Marke gibt die Merkmale an, unter
+            denen sie erzeugt wurde: die des umgebenden Texts. So ist
+            auch bei einem Element in der Zeile, das noch kein Zeichen hat,
+            angegeben, wie ein hineingetipptes Zeichen aussähe.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zehn: ein Absatz, der nichts gesetzt hat</dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-marks-indexterm-4" class="indexterm"></span><code class="function">flow_block</code> vermerkt in
+            <code class="property">shapes</code> jeden für ein Element erzeugten
+            Absatz, der keine Operation hinzugefügt und die Stelle nicht
+            weiterbewegt hat: das Element, die Merkmale des Absatzes, die
+            Stelle, an der seine erste Zeile beginnen würde, und die Fläche
+            dazu. Wenn die Marke dieses Elements auf die Seite kommt, findet
+            <code class="function">put_mark</code> diesen Vermerk und beschreibt die
+            Zeile, die es nicht gibt: x nach den Einzügen und der Ausrichtung
+            des Absatzes, y dort, wo die Zeile beginnen würde, die Größe, die
+            Grundlinie, die diese Zeile hätte, geneigt oder fett, und in der
+            neunten Zahl die Höhe der Zeile (den Zeilenabstand, mindestens
+            aber die Schriftgröße).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Elf: dasselbe, und die Zeile hat keinen Raum</dt>
+<dd class="listitem"><p class="para">Würde diese Zeile unterhalb des Fußes der Fläche enden, in
+            die die Marke kommt, und kann diese Fläche verlassen werden, so
+            schreibt <code class="function">put_mark</code> die Höhe als Zahl
+            unter 0. In der Beschreibung stehen dann die Höhe und dahinter
+            eine 1. Ein Absatz ohne Inhalt erzeugt keine Seite:
+            Seine Marke steht unter der letzten Zeile der Seite, die er
+            beendet, und mit einem hineingetippten Zeichen beginnt die
+            nächste. Dazu kommt es am Ende einer Seitenfolge, wenn die Seite
+            voll ist, und vor etwas, das niedriger ist als eine
+            Zeile.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">So sehen die Marken einer Seite aus, auf der ein leeres
+      <code class="literal">em</code> in einer Zeile steht (Element 7) und hinter
+      dieser Zeile ein Absatz ohne Inhalt (Element 8). Es ist die erste Seite
+      des Beispiels:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"marks"</span>:[
+[<span class="n">0</span>,<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>],
+[<span class="n">1</span>,<span class="n">14173</span>,<span class="n">14173</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>],
+[<span class="n">2</span>,<span class="n">14173</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">3</span>,<span class="n">14173</span>,<span class="n">26173</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">4</span>,<span class="n">34743</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">0</span>],
+[<span class="n">5</span>,<span class="n">79773</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">0</span>],
+[<span class="n">6</span>,<span class="n">124803</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">0</span>],
+[<span class="n">7</span>,<span class="n">162603</span>,<span class="n">26173</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">10000</span>,<span class="n">36103</span>,<span class="n">1</span>],
+[<span class="n">8</span>,<span class="n">14173</span>,<span class="n">38173</span>,<span class="n">1</span>,<span class="n">2</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="n">48103</span>,<span class="n">0</span>,<span class="n">12000</span>]],</code></pre>
+<p class="para">Eine Fläche, die für sich gesetzt wird – die Zelle einer Tabelle,
+      eine Fußnote, eine Container-Fläche, die Region eines Ports, der nicht
+      der Hauptport ist –, hat die Marken, die in ihr warten, für sich
+      (<code class="property">marks_base</code>). Die Marken, die keine Zeile der
+      Fläche aufgenommen hat, kommen, wenn der Fluss der Fläche endet, an
+      die Stelle, bis zu der deren Inhalt gelangt ist: in einer Zelle, die
+      nichts setzt, nach links oben, und unter die letzte Zeile, wenn hinter
+      den Absätzen einer Zelle ein Absatz ohne Inhalt steht. In einem Fall
+      hat ein Element zwei Marken auf den Seiten: Wenn seine Regel ihren Inhalt mit <code class="literal">label:</code>
+      an einen Port schickt, steht eine in der Region des Ports und eine im
+      Hauptfluss (<a class="xref" href="dev-layout.html#dev-layout-marks">Abschnitt 13.13</a>). Ein Leser, der für ein
+      Element eine einzige Stelle braucht, muss zwischen ihnen
+      wählen.</p>
+<p class="para">Die Marken einer Seite stehen in der Reihenfolge ihrer Operationen,
+      und das ist die Reihenfolge, in der die Seite gelesen wird. Ein Leser
+      darf sich darauf verlassen, dass die Zeile einer Marke nie vor der
+      Zeile der vorigen Marke liegt.</p>
+<p class="para">Dieselben Operationen dienen auch dem Umbruch selbst.
+      <code class="function">emit_page</code> ruft für jede Marke der Seite, die
+      abgeschlossen wird, <code class="function">note_element</code> auf, und dort
+      erfährt die Satzmaschine, auf welcher Seite ein Element beginnt. Sie
+      braucht das für
+      <code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code> und für
+      <code class="option"><span class="nb">--l</span>ocations</code>. Und <code class="function">write_<wbr>pages</code>
+      legt ein benanntes Ziel des PDF an die Marke eines Elements, zu dem ein
+      Link führt. Eine Marke wird deshalb mit und ohne Herkunftsangaben
+      erzeugt, und nur ihr Eintrag in <code class="literal">marks</code> hängt von der
+      Option ab. Das gilt auch für die Marke, die
+      <code class="function">take_paragraph</code> hinzufügt
+      (<a class="xref" href="dev-pages.html#dev-pages-same">Abschnitt 14.14.1</a>).</p>
+</section>
+<section id="dev-pages-notes" class="section">
+<h2 class="title"><span class="label">14.8. </span>Fußnoten: <code class="literal">notes</code> und <code class="literal">calls</code></h2>
+<p class="para"><span id="dev-pages-notes-indexterm-1" class="indexterm"></span><span id="dev-pages-notes-indexterm-2" class="indexterm"></span>Eine Fußnote am Fuß einer Seite wird für sich umbrochen und mit
+      ihren eigenen Operationen beiseitegelegt. Auf eine Seite kommt sie an
+      zwei Stellen, die in der Reihenfolge der Operationen nichts
+      miteinander zu tun haben (<a class="xref" href="dev-layout.html#dev-layout-notes">Abschnitt 13.9</a>): in der
+      Zeile, die sie aufruft, und am Fuß. Die Beschreibung gibt beide
+      Stellen an, jede aus einer Operation, die eigens dafür erzeugt
+      wird.</p>
+<p class="para">Die Zeile, in der eine Fußnote aufgerufen wird, enthält ein
+      <code class="constant">POP_NOTE</code>. Es gehört dem Umbruch: Es geht dorthin,
+      wohin die Zeile geht, und was eine Seite ihrem Fuß schuldet, wird
+      anhand der <code class="constant">POP_NOTE</code> unter ihren Operationen gezählt.
+      Geschrieben wird keine Seite mit ihm. <code class="function">emit_page</code>
+      lässt es weg und legt mit den Herkunftsangaben an seine Stelle ein
+      <code class="constant">POP_NOTES</code>, dessen achte Zahl 2 ist, am x und an
+      der Grundlinie des Aufrufs und mit dem Element, unter dem die Fußnote
+      erzeugt wurde. <code class="function">json_page</code> macht daraus einen
+      Eintrag von <code class="literal">calls</code>,
+      <code class="literal">[element, line, x]</code>: das Element über
+      <code class="function">says</code>, dazu die Zeile, die gerade offen
+      ist.</p>
+<p class="para">Am Fuß kopiert <code class="function">put_note</code> die Teile der Fußnote,
+      die auf dieser Seite stehen, aus den eigenen Operationen der Fußnote in
+      die der Seite und verschiebt sie dabei an ihre Stelle. Mit den
+      Herkunftsangaben werden sie eingeklammert: Vor ihnen steht ein
+      <code class="constant">POP_NOTES</code> mit 0, das die Stelle des Teils, das
+      Element, die Breite des Fußes und die Höhe des Teils enthält, hinter
+      ihnen eines mit 1. <code class="function">json_page</code> merkt sich beim
+      ersten, wie viele Zeilen und Marken auf der Seite begonnen haben, und
+      schreibt beim zweiten einen Eintrag von
+      <code class="literal">notes</code>:</p>
+<pre class="programlisting">
+<code class="language-json">[element, x, top, width, height, line, lines, mark, marks]</code></pre>
+<p class="para">Die Zeilen einer Fußnote sind Zeilen wie alle anderen: Die
+      Operationen zwischen den beiden Klammern hat
+      <code class="function">set_line</code> erzeugt, als die Fußnote umbrochen wurde,
+      mit ihren <code class="constant">POP_LINE_<wbr>BEGIN</code> und ihren Marken, und
+      <code class="function">json_page</code> schreibt sie dort, wo sie vorkommen.
+      Die Klammern geben nur an, welche Zeilen und Marken der Seite es sind,
+      als zwei Bereiche. Nichts sonst in der Beschreibung verrät einem Leser,
+      dass diese Zeilen nicht in der Dokumentreihenfolge stehen.</p>
+<p class="para">Welches Element zu einer Fußnote gehört, wird in
+      <code class="function">start_<wbr>page_<wbr>footnote</code> entschieden: das der innersten
+      offenen Knotenklammer, und zwar auch dann, wenn es in einem Modus
+      verarbeitet wird. Bei einer Fußnote, die unter keinem Element erzeugt
+      wurde, ist es -1. Aufbewahrt wird es bei der Fußnote
+      (<code class="constant">NR_SIZE</code> Zahlen in <code class="property">notes</code>),
+      nicht bei ihren Operationen. Eine Fußnote, die zwischen zwei Seiten
+      geteilt ist, nennt deshalb auf beiden dasselbe Element.</p>
+<p class="para">Nicht jede <code class="literal">page<span class="nb">-f</span>ootnote</code> ist eine Fußnote einer
+      Seite, und eine, die keine ist, steht in keinem der beiden Mitglieder.
+      In dem, was noch einmal gesetzt wird – in einer Kopfzeile, einer
+      Fußzeile, dem Kopf einer Tabelle auf einer späteren Seite –, wird sie
+      weggelassen: Der Kopf der Tabelle hat seine Fußnote dort aufgerufen, wo
+      er zuerst stand. In einer Fläche, in einem anderen Port als dem
+      Hauptport oder in einer Fußnote wird sie an Ort und Stelle gesetzt, als
+      Zeilen des Texts.</p>
+</section>
+<section id="dev-pages-links" class="section">
+<h2 class="title"><span class="label">14.9. </span>Links</h2>
+<p class="para"><span id="dev-pages-links-indexterm-1" class="indexterm"></span><span id="dev-pages-links-indexterm-2" class="indexterm"></span>Die erste Seite des Beispiels hat drei Links, einen von jeder Art,
+      die es gibt:</p>
+<pre class="screen">
+$ <kbd class="userinput">grep -o '\["link"[^]]*\]' a.json</kbd>
+["link",34743,26173,22790,12000,"#TWO"]
+["link",79773,26173,22790,12000,"#e:0"]
+["link",124803,26173,32240,12000,"https://example.org/"]</pre>
+<p class="para">Der Umbruch kennt einen Link als Merkmal von Text.
+      <code class="function">start_link</code> schreibt das Ziel als Text in den Pool,
+      vermerkt in <code class="property">links</code>, wo es steht, und belegt
+      <code class="property">link</code> in den Merkmalen dessen, was das Flow-Objekt
+      enthält. <code class="function">set_atoms</code> erzeugt ein
+      <code class="constant">POP_LINK</code> für jede Strecke einer Zeile, deren Atome
+      denselben Link haben, so hoch wie die Zeile. Ein Link über zwei Zeilen
+      besteht also aus zwei Operationen, und ein Link ist nie breiter als
+      sein Text. Das Ziel ist einer von drei Texten, und der dritte wird
+      nirgends umgeschrieben:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">#</code> und eine ID</dt>
+<dd class="listitem"><p class="para">eine Adresse eines Knotens dieses Dokuments
+            (<code class="constant">ADDR_RESOLVED_NODE</code>), dessen Element eine ID
+            hat: die ID, wie der Parser sie liefert. Das Beispiel wird mit
+            der konkreten Referenzsyntax geparst, die Namen in Großbuchstaben
+            umwandelt; aus <code class="literal">two</code> wird deshalb
+            <code class="literal">#TWO</code>. Ein als XML gelesenes Dokument behält
+            seine Groß- und Kleinschreibung.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">#e:</code> und eine Zahl</dt>
+<dd class="listitem"><p class="para">dasselbe für ein Element ohne ID
+            (<code class="function">element_<wbr>number_name</code>): Die Zahl ist die
+            Nummer des Elements in der Dokumentreihenfolge.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">alles andere</dt>
+<dd class="listitem"><p class="para">der Systembezeichner aus der Adresse eines anderen Dokuments
+            (<code class="constant">ADDR_SGML_<wbr>DOCUMENT</code>), übernommen, wie er
+            ist. Von einem Link mit einer Adresse irgendeiner anderen Art
+            wird nur der Inhalt gesetzt; eine Operation erzeugt er
+            nicht.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die zweite Form ist die einzige Stelle, an der die Nummer eines
+      Elements in einer Zeichenkette steht, und sie braucht einen eigenen
+      Schritt. Der Text im Pool wird geschrieben, wenn der Link erzeugt wird,
+      mit der Nummer, unter der der Builder das Element kennt. In einem
+      Builder, der ein geändertes Dokument gesetzt hat, ist diese Nummer
+      nicht mehr der Index des Elements
+      (<a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>). Deshalb schreibt
+      <code class="function">json_op</code> in ein Ziel, das aus
+      <code class="literal">#e:</code> und Ziffern besteht, die Zahl, die
+      <code class="function">said_of</code> für diese Nummer liefert, sobald der
+      Builder eine Tabelle der Indizes hat (<code class="property">said</code>). Für
+      ein Element, das es nicht mehr gibt, steht dort
+      <code class="literal">#e:<span class="nb">-1</span></code>.</p>
+<p class="para">Im PDF ist dieselbe Operation eine Link-Annotation:
+      <code class="function">write_<wbr>pages</code> macht aus einem Ziel, das mit
+      <code class="literal">#</code> beginnt, einen Sprung zu einem benannten Ziel und
+      legt dieses benannte Ziel dorthin, wo die Marke des Elements steht
+      (<code class="property">link_targets</code>,
+      <code class="function">destination_name</code>). Schon der Bauart nach führt ein
+      Link also in beiden Ausgaben an dieselbe Stelle.</p>
+</section>
+<section id="dev-pages-rules" class="section">
+<h2 class="title"><span class="label">14.10. </span>Welche Regel was erzeugt hat</h2>
+<p class="para"><span id="dev-pages-rules-indexterm-1" class="indexterm"></span><span id="dev-pages-rules-indexterm-2" class="indexterm"></span>Die Mitglieder <code class="literal">by</code>, <code class="literal">rules</code> und
+      <code class="literal">taken</code> geben für eine Zeile, eine Marke oder einen
+      Textlauf an, welche Konstruktionsregel sie erzeugt hat und über welche
+      anderen Regeln diese Regel erreicht wurde. So etwas wie „die Regel
+      eines Flow-Objekts“ kennt die Satzmaschine nicht mehr, sobald aus dem
+      Flow-Objekt ein Aufruf des Builders geworden ist. Deshalb teilt der
+      Verarbeitungskontext sie dem Builder mit, und der Builder führt sie
+      durch seinen Baum und seine Operationen bis auf die Seite mit.</p>
+<p class="para">Mitgeführt wird eine einzige Zahl. Sie steht für eine
+      <em class="emphasis">Verwendung</em>, wie sie hier nach dem Feld heißt, in
+      dem die Verwendungen stehen: eine Regel <em class="emphasis">zusammen
+      mit</em> der Verwendung, von der aus sie erreicht wurde. Die
+      Regel für <code class="literal">p</code>, gewählt unter der Regel eines
+      Abschnitts, und dieselbe Regel, gewählt unter keiner Regel (für das
+      <code class="literal">p</code> in einem Element, auf das keine Regel passt), sind
+      zwei Verwendungen. Der Builder legt jede nur einmal ab:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">rule_keys</code>,
+          <code class="property">rule_text</code></dt>
+<dd class="listitem"><p class="para">Vier Zahlen je Regel: die beiden, an denen der
+            Verarbeitungskontext sie von jeder anderen unterscheidet (der
+            Rumpf der Regel und der Modus, in dem der Knoten verarbeitet
+            wurde), und wo ihr Text in <code class="property">rule_text</code> steht
+            und wie lang er ist. <code class="function">rule_add</code> schreibt
+            diesen Text ein einziges Mal, und zwar so, wie er auf jeder
+            Seite, die die Regel nennt, als Eintrag von
+            <code class="literal">rules</code> stehen wird: die Datei, zu der der
+            Parser die Entität aufgelöst hat; Zeile und Zeichen der
+            Stelle, die die Meldungen der Satzmaschine für die Regel nennen,
+            beide von 0 an; den Modus, zu dem die Regel gehört; ihre Art; und
+            wenn der Knoten in einem Modus verarbeitet wurde, der keine Regel
+            für ihn hat, diesen Modus als sechstes Mitglied. Auch ein
+            Knoten, auf den keine Regel passte, hat eine Regel: die Art <code class="literal">"none"</code>, keine
+            Datei und den Modus, in dem er verarbeitet wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">uses</code>,
+          <code class="property">use_first</code></dt>
+<dd class="listitem"><p class="para">Vier Zahlen je Verwendung: die Regel, die Verwendung, von der
+            aus sie erreicht wurde (-1 für keine), und zwei Zahlen, die aus
+            den Verwendungen einen Baum machen, in dem sich ein Paar
+            nachschlagen lässt – die erste Verwendung unter dieser und die
+            nächste neben ihr. <code class="function">use_known</code> geht die
+            Verwendungen unter einer anderen durch und sucht eine Regel;
+            <code class="function">use_add</code> hängt eine Verwendung an.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Verarbeitungskontext fragt <code class="function">use_known</code>,
+      sobald er die Regel für einen Knoten gefunden hat, fügt hinzu, was noch
+      fehlt (<code class="function">rule_known</code>, <code class="function">rule_add</code>,
+      <code class="function">use_add</code>), und teilt das Ergebnis durch
+      <code class="function">node_rule</code> mit
+      (<a class="xref" href="dev-processing.html#dev-processing-rule">Abschnitt 10.10.8</a>). Alle fünf gehen über
+      <code class="classname">FotSink</code>, und <code class="function">node_rule</code> wird
+      dort aufgezeichnet, wo auch Inhalt aufgezeichnet wird
+      (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>). Von da an nimmt die Verwendung drei
+      Wege:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 43%"><col style="width: 43%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">wofür</th>
+<th class="entry" scope="col">aufbewahrt, während der Baum gebaut wird</th>
+<th class="entry" scope="col">auf der Seite</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Zeile</td>
+<td class="entry"><code class="property">came</code> jedes Knotens;
+              <code class="function">add</code> belegt es aus der innersten offenen
+              Klammer (<code class="property">node_uses</code>). Bei einem Absatz, den
+              ein Element in einem Modus übernommen hat, ist es die
+              Verwendung dieses Elements
+              (<code class="property">adopted</code>)</td>
+<td class="entry"><code class="function">flow_children</code> macht daraus
+              <code class="property">para_use</code> und
+              <code class="function">set_line</code> die neunte Zahl von
+              <code class="constant">POP_LINE_<wbr>BEGIN</code></td>
+</tr>
+<tr class="row"><td class="entry">eine Marke</td>
+<td class="entry"><code class="property">mark_uses</code>, nach Elementen:
+              <code class="function">node_rule</code> belegt es für das Element der
+              Klammer, <code class="function">take_paragraph</code> für ein Element,
+              für das keine Regel gewählt wurde, mit der Verwendung des
+              Absatzes</td>
+<td class="entry"><code class="function">mark_use</code> wird gefragt, wenn die Marke
+              auf die Seite kommt, und die Antwort ist ein Operand ihres
+              <code class="constant">POP_MARK</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Textlauf</td>
+<td class="entry">die Flags seines Herkunftseintrags, ab dem Bit
+              <code class="constant">PSF_USE</code>
+              (<code class="function">characters_of</code>)</td>
+<td class="entry">nichts: <code class="function">json_run</code> liest den
+              Herkunftseintrag</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Überall wird die Zahl um eins erhöht aufbewahrt, sodass 0
+      „nicht angegeben“ heißt. Eine Klammer beginnt mit der Verwendung der
+      Klammer um sie herum, denn <code class="function">start_node</code> kommt, bevor
+      die Regel bekannt ist. Der Verarbeitungskontext teilt die Regel mit,
+      bevor irgendetwas aus ihr erzeugt wird, und noch einmal, wenn eine
+      Regel an die nächste passende weitergibt und wenn diese fertig
+      ist.</p>
+<section id="dev-pages-said" class="section">
+<h3 class="title"><span class="label">14.10.1. </span>Eine Seite nummeriert, was sie nennt</h3>
+<p class="para"><span id="dev-pages-said-indexterm-1" class="indexterm"></span>Die Nummern in <code class="property">uses</code> sind die des Builders.
+        Auf keiner Seite steht eine davon. <code class="function">said_use</code>
+        liefert die Nummer, unter der die Seite, die gerade geschrieben wird,
+        eine Verwendung nennt:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">if</span> <span class="n">this</span>.use_said.at(how * <span class="n">2</span>) = <span class="n">this</span>.said_page
+    <span class="k">return</span> <span class="n">this</span>.use_said.at(how * <span class="n">2</span> + <span class="n">1</span>)
+<span class="k">let</span> under <span class="n">this</span>.said_use(<span class="n">this</span>.uses.at(how * <span class="n">4</span> + <span class="n">1</span>))
+<span class="k">let</span> rule <span class="n">this</span>.uses.at(how * <span class="n">4</span>)
+...
+<span class="k">let</span> number <span class="n">this</span>.page_taken_count</code></pre>
+<p class="para"><code class="property">said_page</code> zählt die geschriebenen Seiten,
+        eine mehr bei jedem Aufruf von <code class="function">json_page</code>.
+        <code class="property">use_said</code> enthält für jede Verwendung die Seite,
+        die sie zuletzt genannt hat, und ihre Nummer dort,
+        <code class="property">rule_said</code> dasselbe für eine Regel. Kommt eine
+        Verwendung zum ersten Mal auf einer Seite vor, so schreibt die
+        Routine zuerst die Verwendung, von der aus sie erreicht wurde,
+        indem sie sich selbst aufruft; dann die Regel der neuen Verwendung,
+        indem sie den Text der Regel nach <code class="property">page_rules</code>
+        kopiert, falls die Seite die Regel noch nicht genannt hat; und dann
+        die neue Verwendung selbst, als
+        <code class="literal">[rule, under]</code> in
+        <code class="property">page_taken</code>. Drei Eigenschaften des Formats
+        folgen aus dieser Reihenfolge und aus nichts anderem: Die zweite Zahl
+        eines Eintrags von <code class="literal">taken</code> nennt immer einen
+        früheren Eintrag, die Seite führt genau die Regeln und Verwendungen
+        auf, die sie nennt, und jede davon einmal.</p>
+<p class="para">Die drei Teile von <code class="literal">by</code> füllen sich, während die
+        Seite durchgegangen wird. Ein <code class="constant">POP_LINE_<wbr>BEGIN</code>
+        fügt dem ersten eine Zahl hinzu, ein <code class="constant">POP_MARK</code>
+        dem zweiten. <code class="function">json_run</code> fügt dem dritten
+        <code class="literal">[line, run, number]</code> hinzu, wenn ein Textlauf einen
+        Herkunftseintrag hat, dessen Verwendung nicht die seiner Zeile ist.
+        <code class="property">by_run</code> zählt dafür jeden Textlauf der Zeile,
+        auch Leerraum und Kästen; die mittlere Zahl ist also eine Stelle im
+        Array der Textläufe dieser Zeile. Ein Textlauf ohne Herkunft kann
+        keine Regel nennen: Text des Stylesheets gilt als von der Regel
+        seiner Zeile erzeugt, auch wenn ihn ein Element in der Zeile erzeugt
+        hat. Auf der ersten Seite des Beispiels nennen die drei Textläufe von
+        <code class="literal">web</code> ihre eigene Regel, und die beiden Literale von
+        <code class="literal">ref</code> nennen keine:</p>
+<pre class="programlisting">
+<code class="language-json"><span class="s">"by"</span>:[
+[<span class="n">3</span>,<span class="n">5</span>],
+[<span class="n">1</span>,<span class="n">2</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>,<span class="n">6</span>,<span class="n">7</span>,<span class="n">8</span>,<span class="n">5</span>],
+[
+[<span class="n">1</span>,<span class="n">10</span>,<span class="n">7</span>],
+[<span class="n">1</span>,<span class="n">11</span>,<span class="n">7</span>],
+[<span class="n">1</span>,<span class="n">12</span>,<span class="n">7</span>]]],
+<span class="s">"rules"</span>:[
+[<span class="s">""</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="s">""</span>,<span class="s">"none"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">1</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">7</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">12</span>,<span class="n">23</span>,<span class="s">"heading"</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">13</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">14</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">16</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">23</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>],
+[<span class="s">"a.dsl"</span>,<span class="n">15</span>,<span class="n">9</span>,<span class="s">""</span>,<span class="s">"element"</span>]],
+<span class="s">"taken"</span>:[
+[<span class="n">0</span>,-<span class="n">1</span>],
+[<span class="n">1</span>,<span class="n">0</span>],
+[<span class="n">2</span>,<span class="n">1</span>],
+[<span class="n">3</span>,<span class="n">2</span>],
+[<span class="n">4</span>,<span class="n">2</span>],
+[<span class="n">5</span>,<span class="n">2</span>],
+[<span class="n">6</span>,<span class="n">5</span>],
+[<span class="n">7</span>,<span class="n">5</span>],
+[<span class="n">8</span>,<span class="n">5</span>]]}</code></pre>
+<p class="para">Die erste Regel ist das „none“ (keine) der Wurzel des Dokuments,
+        auf die keine Regel passt. Die Überschrift, Zeile 0, nennt Eintrag 3:
+        die Regel des Modus <code class="literal">heading</code>, denn der Absatz ist der
+        des Titels, in einem Modus erzeugt. Die Marke des Titels, die dritte,
+        nennt Eintrag 4, die Regel in Zeile 14, die nichts erzeugt. Der leere
+        Absatz hat keine Zeile, und seine Marke, die letzte, nennt die Regel
+        für <code class="literal">p</code> wie die Marke des Absatzes vor ihm.</p>
+</section>
+</section>
+<section id="dev-pages-locations" class="section">
+<h2 class="title"><span class="label">14.11. </span>Wo die Elemente mit einer ID stehen</h2>
+<p class="para"><span id="dev-pages-locations-indexterm-1" class="indexterm"></span><span id="dev-pages-locations-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--l</span>ocations</code> verlangt viel weniger als die
+      Herkunftsangaben: die Seite und den Punkt, an dem jedes Element mit
+      einer ID beginnt, als ein einziges Objekt
+      (<a class="xref" href="page-description.html#page-description-locations">Abschnitt 24.6, „Wo die Elemente mit einer ID stehen“ im Buch <cite>Benutzerhandbuch</cite></a>). In dieser Form
+      beantwortet der Umbruch, von dem dieses Backend übernommen wurde,
+      dieselbe Frage, und <code class="filename">tools/<wbr>oracle/<wbr>compare.py</code>
+      vergleicht die beiden miteinander.</p>
+<p class="para">Geschrieben wird die Datei aus dem, was der Umbruch für eigene
+      Zwecke weiß. <code class="function">start_node</code> vermerkt die ID eines
+      Elements im Pool (<code class="property">element_id_at</code>,
+      <code class="property">element_<wbr>id_<wbr>length</code>).
+      <code class="function">note_element</code>, das
+      <code class="function">emit_page</code> für jede Marke aufruft, vermerkt die
+      Seite und den Punkt der ersten Marke eines Elements in einem Durchgang
+      des Umbruchs (<code class="property">element_page</code>,
+      <code class="property">element_x</code>, <code class="property">element_y</code>,
+      <code class="property">element_<wbr>noted</code>).
+      <code class="function">write_<wbr>locations</code> geht die Elemente in ihrer
+      Reihenfolge durch und schreibt jedes, das eine ID hat und im letzten
+      Durchgang vorkam; ein Element, das auf keiner Seite steht, wird
+      weggelassen. Die Seite wird von 1 an gezählt, und der Punkt ist in der
+      Maßeinheit Punkt angegeben (<code class="function">json_points</code>, die
+      einzige Routine, die Nachkommastellen schreibt). Beides ist anders als
+      in der Seitenbeschreibung und so, wie jener andere Umbruch es hält. Für
+      das Beispiel:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf --locations a.places.json -o a.pdf -d a.dsl a.sgml &#38;&#38; cat a.places.json</kbd>
+{"ONE":[1,14.173,14.173],"TWO":[3,14.173,14.173]}</pre>
+<p class="para">Nur <code class="function">finish</code> schreibt diese Datei. Ein Builder,
+      der bestehen bleibt und seine Seiten nach einem Tastendruck oder einer
+      Änderung neu setzt, schreibt die Seitenbeschreibung, nicht diese Datei:
+      In einer Sitzung stammt sie vom letzten Gesamtsatz.</p>
+</section>
+<section id="dev-pages-readers" class="section">
+<h2 class="title"><span class="label">14.12. </span>Wer sie liest, und worauf sich jeder Leser stützt</h2>
+<p class="para"><span id="dev-pages-readers-indexterm-1" class="indexterm"></span>Eine Änderung an der Beschreibung wird an ihren Lesern
+      gemessen. Zwei davon liegen in diesem Repository und können im
+      selben Commit geändert werden. Der dritte liegt nicht hier, und
+      ebenso wenig die Programme derer, die das Benutzerhandbuch
+      lesen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-readers-indexterm-2" class="indexterm"></span>Dieses Modul zeichnet (<a class="xref" href="browser.html#browser-drawing">Abschnitt 39.6, „Die Seiten zeichnen“ im Buch <cite>Benutzerhandbuch</cite></a>). Es
+            liest den Kopf, die Größe einer Seite und jede Art von
+            Eintrag in <code class="literal">ops</code>, alles nach der Position,
+            und übergeht eine Art, die es nicht kennt. Was die
+            Herkunftsangaben hinzufügen, liest es nicht. Eine Webseite,
+            die noch das Modul von vorher hat, zeichnet eine neue Art
+            von Operation also nicht, geht daran aber auch nicht
+            kaputt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Session</code> aus
+          <code class="filename">web<span class="nb">/e</span>ngine.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-readers-indexterm-3" class="indexterm"></span><span id="dev-pages-readers-indexterm-4" class="indexterm"></span>Diese Klasse bewahrt die einzelnen Seiten als die Bytes ihrer
+            Zeilen auf und meldet ihrem Aufrufer eine Seite, wenn deren
+            Bytes andere sind als die aufbewahrten. Nach einer Änderung,
+            bei der Elemente hinzugekommen oder weggefallen sind,
+            verschiebt sie die Nummern der Elemente in den Seiten, die
+            die Satzmaschine nicht neu gemeldet hat
+            (<a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a>). Dafür weiß sie, an
+            welchen Positionen einer Seite Elemente stehen
+            (<code class="function">shift_page</code>), und sie verschiebt die
+            Nummern im Text einer Zeile, ohne deren Operationen zu
+            parsen (<code class="function">shift_line</code>). Sie stützt sich
+            auf die Bytes einer Seite, auf jene Positionen und auf drei
+            Tatsachen über den Text
+            (<a class="xref" href="dev-pages.html#dev-pages-order">Abschnitt 14.14.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Editor: dazy</dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-readers-indexterm-5" class="indexterm"></span>Sein Modul <code class="filename made">web<span class="nb">/g</span>eometry.mjs</code>
+            bildet aus jeder Seite ihre Zeilen und Textläufe und
+            beantwortet, wo ein Zeichen des Dokuments steht und welches
+            Zeichen an einem Punkt steht. Es liest jedes Feld, das
+            dieses Kapitel genannt hat: eine Textoperation über die
+            Textläufe, die auf sie verweisen (ihre Grundlinie, Schrift,
+            Größe, ihren Text, ihre Vorschübe und Abstände), die Links,
+            die Zeilen mit allen drei Formen ihres Endes, die Textläufe,
+            die Marken nach der Anzahl ihrer Zahlen, die Teile der
+            Fußnoten und deren Aufrufe und die drei Mitglieder zu den
+            Regeln. Für die Seiten, die der Editor geparst hat, besitzt
+            er ein eigenes <code class="function">shift_page</code>, das
+            dieselben Positionen berücksichtigen muss wie das hiesige.
+            Und er läuft mit Satzmaschinen verschiedenen Alters: Seine
+            Module lesen jedes später hinzugekommene Feld als optional.
+            Ob eine Satzmaschine ein solches Feld hat, erkennen sie an
+            dem, was in den Seiten steht, nie an einer Version.
+            Deshalb kann die
+            Beschreibung wachsen, und deshalb kann sie sich auch nicht
+            ändern.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-pages-field" class="section">
+<h2 class="title"><span class="label">14.13. </span>Ein Feld hinzufügen</h2>
+<p class="para"><span id="dev-pages-field-indexterm-1" class="indexterm"></span>Was für ein neues Feld zu tun ist, in der Reihenfolge, die sich
+      am besten bewährt:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Wo die Angabe steht, bis die Seite geschrieben
+          wird.</em> Ist sie bekannt, wenn der Baum gebaut wird, so
+          ist sie ein Feld eines Knotens oder eine Tabelle nach Elementen
+          (<code class="property">came</code>,
+          <code class="property">paragraph_made</code>,
+          <code class="property">mark_uses</code>). Gehört sie zu einer Stelle auf
+          der Seite, so muss sie ein Operand einer Operation oder selbst
+          eine Operation sein, bevor die Seite abgeschlossen wird: Wenn
+          der Umbruch etwas verschiebt, verschiebt er Operationen, und an
+          den Operationen erkennt ein aufbewahrter Builder, ob eine Seite
+          eine andere geworden ist
+          (<a class="xref" href="dev-pages.html#dev-pages-uses">Abschnitt 14.14.9</a>). Bei einigen Arten sind alle
+          neun Zahlen einer Operation belegt. Ein neuer Operand kommt in
+          eine Art, bei der noch eine frei ist, und eine Koordinate in
+          einem Operanden muss jeder Routine bekannt sein, die Operationen
+          verschiebt (<a class="xref" href="dev-pages.html#dev-pages-baseline">Abschnitt 14.14.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Wo sie geschrieben wird.</em> Hinter der
+          letzten Position ihres Arrays oder als neues Mitglied der Seite
+          (<a class="xref" href="dev-pages.html#dev-pages-position">Abschnitt 14.14.2</a>). Eine Angabe zu jeder
+          Zeile oder jeder Marke steht besser in einem Mitglied der Seite,
+          das für jede eine Zahl hat, wie <code class="literal">by</code>, als in
+          einer weiteren Zahl der Einträge, denn daraus, wie viele Zahlen
+          ein Eintrag hat, lesen die Leser eine Bedeutung ab. Ein
+          Mitglied, das ein Element nennt, steht hinter
+          <code class="literal">lines</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Wenn sie ein Element nennt:</em>
+          <code class="function">says</code> dort, wo sie geschrieben wird, und
+          im selben Commit die Position in
+          <code class="function">shift_page</code> und
+          <code class="function">shift_line</code> von
+          <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>
+          (<a class="xref" href="dev-pages.html#dev-pages-says">Abschnitt 14.14.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Kommentar über
+          <code class="function">write_<wbr>canvas</code>.</em> Er definiert das
+          Format im Quelltext, Feld für Feld, und wer den Code liest,
+          wird zuerst auf ihn verwiesen.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Tests.</em> Eine Prüfung in
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code>, die das Feld mit
+          etwas vergleicht, das auf anderem Weg bekannt ist; danach
+          <code class="envar">ORIGINS_<wbr>UPDATE</code><code class="literal">=1</code> für
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all<wbr>.expected.json</code> und
+          ein Blick auf die Abweichungen. Für
+          <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> ist nichts zu
+          schreiben: Dieser Test vergleicht jede Seite, die nach einem
+          Tastendruck oder einer Änderung entsteht, mit der eines Laufs
+          über das ganze Dokument und schlägt fehl, wenn das neue Feld
+          etwas ist, das ein aufbewahrter Builder nicht behält. Hat sich auch eine
+          Beschreibung <em class="emphasis">ohne</em> Herkunftsangaben
+          geändert, so steht das Feld am falschen Ort, es sei denn, es ist
+          eine neue Operation oder ein Mitglied des Kopfs; dann werden die
+          Referenzausgaben in <code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code> neu
+          aufgezeichnet
+          (<code class="envar">BLESS</code><code class="literal">=1</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Bücher und die Aufstellung.</em> Der
+          Absatz des <code class="filename">README.md</code> über
+          <code class="option"><span class="nb">--o</span>rigins</code> nennt jedes Feld und bekommt das neue
+          dazu (<a class="xref" href="dev-change.html">Kapitel 21</a>). Das Kapitel des
+          Benutzerhandbuchs entsteht aus einer Vorlage,
+          <code class="filename">book<span class="nb">/s</span>rc/<wbr>page-<wbr>description.xml</code>, und aus
+          aufgezeichneten Ausgaben: Die Beispiele in
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>24-<wbr>page-<wbr>description/</code> und
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>paragraphs/</code> enthalten
+          ganze Beschreibungen mit Herkunftsangaben, fünf weitere
+          Verzeichnisse enthalten Beschreibungen ohne sie. Sie werden neu
+          aufgezeichnet
+          (<b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h --r</span>ecord</b> mit den
+          Verzeichnissen) und mit einem Diff durchgesehen, und die Kapitel
+          werden neu gebaut (<a class="xref" href="dev-books.html">Kapitel 20</a>): Eine Vorlage
+          schneidet Zeilen nach ihren Nummern aus einer aufgezeichneten
+          Ausgabe heraus, und ein weiteres Mitglied verschiebt
+          sie.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Dann die anderen Leser.</em> Das Feld
+          erscheint mit einem Release der Satzmaschine. Ein Editor liest es
+          von da an als optional, und ein eigener Test des Editors
+          unterscheidet eine Satzmaschine, die es angibt, von einer, die es
+          nicht angibt.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-pages-hold" class="section">
+<h2 class="title"><span class="label">14.14. </span>Was gelten muss</h2>
+<section id="dev-pages-same" class="section">
+<h3 class="title"><span class="label">14.14.1. </span>Eine Seite besteht mit und ohne Herkunftsangaben aus denselben Operationen, und sie ist derselbe Text, gleich was vor ihr verarbeitet wurde</h3>
+<p class="para"><span id="dev-pages-same-indexterm-1" class="indexterm"></span>Das sind zwei Regeln mit einem einzigen Grund: Tests und Leser
+        vergleichen eine Seite als Text, und wo sie sich nicht
+        unterscheidet, darf auch der Text sich nicht
+        unterscheiden.</p>
+<p class="para">Die erste: <code class="option"><span class="nb">--o</span>rigins</code> fügt einer Seite
+        Mitglieder hinzu und ändert nichts an dem, was schon da war. Das
+        gilt aus drei Gründen. Der Umbruch fragt
+        <code class="property">origins</code> nur ab, um Operationen hinzuzufügen,
+        die nichts zeichnen und keinen Raum einnehmen. Keine davon ist
+        ein Eintrag von <code class="literal">ops</code>. Und ein Textlauf nennt
+        seine Operation nach der Zahl der geschriebenen Einträge, nicht
+        nach einer Stelle in <code class="property">page_ops</code>. Setzte ein
+        Zweig des Umbruchs mit den Herkunftsangaben irgendetwas anders –
+        eine Breite, ein Zeilenende, eine zusätzliche Operation, die
+        zeichnet –, so wäre die Seite, die ein Editor zeigt, nicht mehr
+        die Seite, die gedruckt wird. Genau diese zu zeigen, ist aber der
+        einzige Zweck des Editors.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> setzt jedes seiner
+        achtzehn Dokumente auf beide Arten und vergleicht die
+        Beschreibung ohne Herkunftsangaben mit der anderen, deren
+        zusätzliche Mitglieder dafür weggelassen werden.</p>
+<p class="para">Dasselbe muss für den Baum gelten, denn der Umbruch liest ihn.
+        <code class="function">characters_<wbr>from_node</code>, über das der Text eines
+        Knotens ankommt, ruft <code class="function">take_paragraph</code> mit und
+        ohne Herkunftsangaben auf: Das Element, das den Text enthält,
+        übernimmt den Absatz, der dafür erzeugt wurde, und
+        <code class="function">take_paragraph</code> fügt die Marke des Elements
+        hinzu. Der Aufruf steht vor der Frage, ob die Herkunftsangaben
+        verlangt sind. Stünde er dahinter, so bekäme eine Tabellenzelle,
+        deren Absatz die Regel ihrer Tabellenzeile erzeugt hat und deren
+        erster Inhalt eigener Text ist, mit den Herkunftsangaben eine
+        Marke und ohne sie keine. Die Satzmaschine erfährt die Seite eines
+        Elements aber aus dessen Marke. Für eine solche Zelle ergäbe
+        <code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code> deshalb mit den
+        Herkunftsangaben ihre Seite und ohne sie die zwei Nullen einer
+        Zahl, die nicht bekannt ist. Was immer die Herkunftsangaben dem
+        Baum hinzufügen, fügen sie als etwas hinzu, das der Umbruch nicht
+        liest. Der letzte Absatz von
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>cells.sgml</code> nennt die
+        Seite einer solchen Zelle und die Seite einer Zelle, deren Inhalt
+        mit einem Element beginnt; der Vergleich der beiden Beschreibungen
+        bemerkt also einen solchen Fehler.</p>
+<p class="para">Die zweite: Was eine Seite angibt, gehört entweder ihr selbst
+        – eine Länge, eine Stelle in einem ihrer eigenen Arrays – oder dem
+        Dokument, wie es jetzt ist: der Index eines Elements, ein Offset
+        in dessen Zeichen, eine ID, eine Datei und eine Zeile des
+        Stylesheets. Nie ist es eine Nummer, die der Builder in der
+        Reihenfolge vergeben hat, in der er auf die Dinge gestoßen ist.
+        Solche Nummern hat der Builder viele (die der Verwendungen und der
+        Regeln, die Nummern, unter denen er die Elemente kennt, Stellen im
+        Pool, die Momentaufnahmen der Merkmale), und alle hängen davon ab,
+        was vorher verarbeitet wurde. Ein aufbewahrter Builder, der ein
+        geändertes Dokument setzt, kommt in einer anderen Reihenfolge zu
+        den Regeln als ein Lauf über das ganze Dokument, und ein Element,
+        das hinzugekommen ist, kennt er unter einer Nummer hinter allen
+        anderen. Geriete eine dieser Nummern in eine Seite, so wären die
+        Seite nach einer Änderung und die Seite des nächsten Gesamtsatzes
+        dieselbe Seite und doch ein anderer Text: Die Sitzung würde sie
+        grundlos noch einmal melden, und die Suite, die die Seiten nach
+        jedem Tastendruck und jeder Änderung Byte für Byte an einem Lauf
+        über das ganze Dokument prüft, schlüge fehl. Deshalb wird eine
+        Verwendung über <code class="function">said_use</code> angegeben, das von 0
+        an nummeriert, was die einzelne Seite nennt, und ein Element über
+        <code class="function">says</code>
+        (<a class="xref" href="dev-pages.html#dev-pages-says">Abschnitt 14.14.3</a>).</p>
+<p class="para"><span id="dev-pages-same-indexterm-2" class="indexterm"></span>Eine Nummer hält sich nicht an die Regel, und es ist gut, das zu
+        wissen: Eine Textoperation nennt ihre Schrift und eine
+        Bildoperation ihr Bild mit der Stelle in den Listen des Kopfs, und
+        eine Schriftdatei bekommt ihre Stelle, wenn der Umbruch sie zum
+        ersten Mal verlangt. Eine Änderung kann die Reihenfolge umkehren,
+        in der ein Dokument zu seinen Schriftdateien kommt, zum Beispiel
+        wenn fetter Text vor den ersten normalen gestellt wird. Dann
+        bleiben die Nummern eines aufbewahrten Builders, wie sie waren,
+        und erst der nächste Gesamtsatz vergibt sie neu. Falsch gezeigt
+        wird dadurch nichts: Der Kopf kommt mit jeder Antwort, und eine
+        Seite, deren Textoperationen andere Nummern nennen, ist ein
+        anderer Text und wird neu gemeldet. Aber die Seiten nach einer
+        solchen Änderung stimmen nicht Byte für Byte mit denen eines Laufs
+        über das ganze Dokument überein, und jede Seite, die eine
+        Schriftdatei nennt, wird ein weiteres Mal gemeldet. Ein Leser
+        nimmt den Kopf aus derselben Antwort wie die Seiten. Die
+        Standardschriften haben feste Stellen und sind nicht betroffen.
+        Die Suite trifft auf diesen Fall nicht, denn sie setzt die
+        Dokumente, die sie ändert, ohne Schriftdateien.</p>
+</section>
+<section id="dev-pages-position" class="section">
+<h3 class="title"><span class="label">14.14.2. </span>Ein Feld ist seine Position: Ein neues kommt hinter das letzte oder ist ein neues Mitglied der Seite</h3>
+<p class="para"><span id="dev-pages-position-indexterm-1" class="indexterm"></span>Die Einträge sind Arrays, und ein Leser zerlegt sie nach der
+        Position. Eine Zahl, die vor der letzten eingeschoben wird,
+        verschiebt jede Zahl dahinter, und kein Leser bemerkt es: Er
+        zeichnet eine Schreibmarke auf einer Grundlinie, die in
+        Wirklichkeit eine Höhe ist. Deshalb wird nie etwas eingeschoben,
+        entfernt oder mit einer anderen Bedeutung versehen. Eine neue
+        Angabe kommt hinter das, was da ist, wo ein Leser von früher nicht
+        hinsieht, oder in ein Mitglied der Seite, nach dem ein solcher
+        Leser nicht fragt.</p>
+<p class="para">„Hinter das letzte“ ist weniger einfach, als es klingt. Mehrere
+        Arrays enden nämlich mit Zahlen, die nur manchmal da sind, und die
+        Leser unterscheiden die Fälle an der Länge: Eine Zeile hat sieben,
+        acht oder neun Zahlen, ein Textlauf sieben oder acht, eine
+        Textoperation acht oder neun, eine Regel fünf oder sechs, eine
+        Marke sechs, neun, zehn oder elf, und an diesen Anzahlen hängt der
+        ganze Umgang des Editors mit einem Absatz ohne Inhalt. Eine Zahl
+        mehr an einer Marke in einer Zeile ergäbe eine Marke mit zehn
+        Zahlen. Würde eine neue Position auf eine optionale folgen, so
+        müsste die optionale von da an immer geschrieben werden (so wie
+        die achte Zahl einer Zeile als 0 geschrieben wird, wenn eine
+        neunte folgt), und das ändert die Bytes jeder Seite. Billiger ist
+        ein Mitglied der Seite, das neben dem Array herläuft.</p>
+<p class="para"><code class="literal">version</code> wird für ein Feld nicht angehoben.
+        Sie ist 1 oder 2, je nach der Form der Datei. Ein Leser arbeitet
+        mit Satzmaschinen verschiedenen Alters, und eine Satzmaschine
+        bedient Leser verschiedenen Alters. Eine Version
+        würde einem Leser nur mitteilen, was er selbst sehen kann, dass
+        nämlich ein Mitglied da ist oder eine Marke zehn Zahlen hat, und
+        sie würde Seiten zurückweisen, die er lesen kann.</p>
+</section>
+<section id="dev-pages-says" class="section">
+<h3 class="title"><span class="label">14.14.3. </span>Jede Angabe, die ein Element nennt, geht durch <code class="function">says</code>, und beide <code class="function">shift_page</code> kennen ihre Position</h3>
+<p class="para"><span id="dev-pages-says-indexterm-1" class="indexterm"></span><span id="dev-pages-says-indexterm-2" class="indexterm"></span>Der Builder kennt ein Element unter einer Nummer, die bleibt,
+        während sich das Dokument darum herum ändert. Eine Seite nennt es
+        mit seinem Index im Dokument, wie es jetzt ist
+        (<a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>).
+        <code class="function">says</code> macht aus der Nummer den Index. In einem
+        Lauf über das ganze Dokument sind beide dieselbe Zahl. Eine
+        Stelle, die die Nummer des Builders ohne
+        <code class="function">says</code> schreibt, ist deshalb in jedem solchen
+        Lauf und in jeder Referenzausgabe richtig und nach der ersten
+        Änderung falsch, bei der ein Element hinzukommt. Es sind die
+        folgenden Stellen, und andere gibt es nicht:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Position</th>
+<th class="entry" scope="col">geschrieben von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0 einer Marke, eines Fußnotenteils, eines
+                Aufrufs</td>
+<td class="entry"><code class="function">json_page</code></td>
+</tr>
+<tr class="row"><td class="entry">6 und 8 einer Zeile</td>
+<td class="entry"><code class="function">json_line_end</code></td>
+</tr>
+<tr class="row"><td class="entry">5 eines Textlaufs</td>
+<td class="entry"><code class="function">json_run</code></td>
+</tr>
+<tr class="row"><td class="entry">die Ziffern eines Ziels
+                <code class="literal">#e:</code></td>
+<td class="entry"><code class="function">json_op</code>, mit
+                <code class="function">said_of</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Dieselbe Liste ist noch ein zweites und ein drittes Mal
+        geschrieben. Nach einer Änderung meldet die Satzmaschine nur die
+        Seiten, die etwas anderes zeigen. Eine Seite, deren Elemente bloß
+        andere Indizes haben, wird nicht gemeldet, und wer sie aufbewahrt,
+        verschiebt die Indizes selbst
+        (<a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a>):
+        <code class="function">shift_page</code> in
+        <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> für eine geparste Seite,
+        <code class="function">shift_line</code> ebendort für den Text einer Zeile
+        und die gleichnamige Funktion im Editor für das, was er
+        aufbewahrt. Eine Position, die ein Element nennt und in einer
+        dieser Funktionen fehlt, bleibt auf jeder Seite hinter einer
+        Änderung, wie sie war, und schon nach einem einzigen Druck auf die
+        Eingabetaste landet die Schreibmarke eines Editors in dem Absatz
+        vor dem angeklickten. Eine neue solche Position verlangt also eine
+        einzige Änderung, die an drei Stellen hier und an einer vierten im
+        Repository des Editors zu machen ist.</p>
+<p class="para">Nichts in <code class="literal">by</code>, <code class="literal">rules</code> und
+        <code class="literal">taken</code> nennt ein Element, und nichts darin wird
+        verschoben. Das ist der andere Teil des Grundes, aus dem dort eigene
+        Nummern der Seite stehen.</p>
+</section>
+<section id="dev-pages-order" class="section">
+<h3 class="title"><span class="label">14.14.4. </span><code class="literal">lines</code> folgt auf <code class="literal">ops</code>, und das Ziel ist das letzte Mitglied eines Links</h3>
+<p class="para">Die Sitzung verschiebt eine aufbewahrte Seite als Text. Denn wegen
+        eines einzigen Drucks auf die Eingabetaste die Operationen aller
+        Seiten eines Buchs zu parsen, wäre der größte Teil des Aufwands
+        für das Verschieben.
+        <code class="function">shift_line</code> schneidet die Zeile am letzten
+        <code class="literal">,"lines":[</code> auf, parst, was folgt, verschiebt
+        die Elemente darin und lässt den Teil davor, wie er ist – bis auf
+        die Links. Diese findet die Funktion mit einem regulären Ausdruck,
+        der <code class="literal">["link",</code>, Zahlen und das Ziel als letztes
+        Mitglied erwartet. Drei Dinge gehören deshalb zum Format, an die
+        kein Leser von JSON denken würde:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">ops</code> steht vor
+            <code class="literal">lines</code>, und jedes Mitglied, das ein Element
+            nennt, steht dahinter.</p>
+</li>
+<li class="listitem"><p class="para">Unter den Operationen nennt nur ein Link ein Element, und
+            sein Ziel ist sein letztes Mitglied. Ein Link, der dahinter
+            noch ein Mitglied bekäme, würde nicht verschoben.</p>
+</li>
+<li class="listitem"><p class="para">Der Text <code class="literal">,"lines":[</code> kommt in keiner
+            Zeichenkette einer Seite vor. Das gilt, solange
+            <code class="function">json_string</code> ein Anführungszeichen mit
+            einem umgekehrten Schrägstrich davor schreibt, und das tut die
+            Funktion.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> verlangt von der
+        Sitzung die Seiten hinter einer Änderung und prüft sie an einem
+        Lauf über das ganze Dokument. Dabei fiele ein Link oder ein Mitglied
+        auf, das nicht verschoben wurde.</p>
+</section>
+<section id="dev-pages-arm" class="section">
+<h3 class="title"><span class="label">14.14.5. </span>Jede Art von Operation, die auf eine Seite gelangt, hat ihren Zweig in <code class="function">json_page</code> oder <code class="function">json_op</code></h3>
+<p class="para"><code class="function">json_page</code> hat einen Zweig für jede Art,
+        die kein Eintrag von <code class="literal">ops</code> ist, und übergibt jede
+        andere an <code class="function">json_op</code>, nachdem es das Komma davor
+        geschrieben und den Eintrag gezählt hat.
+        <code class="function">json_op</code> schreibt nichts für eine Art, für die
+        es keinen Zweig hat. Eine neue Art, die nach
+        <code class="property">page_ops</code> gelangt und keiner der beiden
+        Routinen bekannt ist, ergibt deshalb zwei Kommas mit nichts
+        dazwischen, also eine Datei, die kein Leser parsen kann, und eine
+        Zählung, durch die jeder Textlauf dahinter um eine Operation
+        danebenliegt. Wer eine neue Art einführt, sieht für sie eines von
+        drei Dingen vor: einen Zweig in
+        <code class="function">json_op</code> (dazu einen in
+        <code class="function">write_<wbr>pages</code>, denn auch das PDF muss sie
+        zeigen, und einen Fall in
+        <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>); einen eigenen Zweig in
+        <code class="function">json_page</code>, wie ihn die Marke hat; oder dass
+        <code class="function">emit_page</code> sie von der Seite fernhält, wie den
+        Aufruf einer Fußnote.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> vergleicht die Zahl
+        der Textoperationen jeder Beschreibung mit der Zahl der Texte, die
+        das PDF desselben Laufs zeigt, und
+        <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code> zeichnet eine
+        Beschreibung in einem Browser.</p>
+</section>
+<section id="dev-pages-advances" class="section">
+<h3 class="title"><span class="label">14.14.6. </span>Wo ein Zeichen steht, wird an vier Stellen gleich berechnet</h3>
+<p class="para">Wo ein Zeichen steht, berechnet der Umbruch, wenn er ein Wort
+        misst (<code class="function">spaced_<wbr>width</code>), das PDF, wenn es das
+        Zeichen zeigt, <code class="function">json_op</code> für die Vorschübe des
+        Eintrags und <code class="function">json_text_runs</code> für das x und die
+        Breite eines Textlaufs. Alle vier nehmen den Vorschub der Schrift
+        für das Zeichen, addieren die Unterschneidung des Paars, das mit
+        ihm beginnt, sofern die Operation nicht
+        <code class="constant">PTC_UNKERNED</code> angibt, und addieren nach jedem
+        Zeichen die Laufweite der Operation. Ein Leser wiederholt diese
+        Summe: Die linke Kante des Zeichens <code class="literal">n</code> einer
+        Textoperation ist deren x, dazu die ersten <code class="literal">n</code>
+        Vorschübe, multipliziert mit der Größe, geteilt durch die
+        Einheiten der Schrift und auf eine ganze Zahl abgeschnitten, und dazu
+        <code class="literal">n</code> mal die Laufweite. Abgeschnitten wird die
+        Summe, nicht jeder einzelne Vorschub; ein Textlauf steht auf die
+        Einheit genau dort, wo diese Summe ihn hinstellt.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> rechnet jeden
+        Textlauf jedes Dokuments so nach und schlägt schon bei einer
+        Abweichung von eins fehl. Wird geändert, wie Text gemessen wird
+        (eine neue Art von Abstand, eine Korrektur zwischen zwei Zeichen),
+        so muss das an allen vier Stellen geschehen, und die Zahl dazu muss
+        ein Leser im Eintrag finden können. Sonst passen die Textläufe und das
+        Gezeichnete nicht mehr zusammen.</p>
+</section>
+<section id="dev-pages-baseline" class="section">
+<h3 class="title"><span class="label">14.14.7. </span>Eine Marke in einer Zeile hat ein zweites y, und jede Routine, die Operationen verschiebt, verschiebt es mit</h3>
+<p class="para"><span id="dev-pages-baseline-indexterm-1" class="indexterm"></span>Die Stelle einer Operation steht in ihrer zweiten und dritten
+        Zahl, und eine Routine, die Operationen verschiebt, addiert etwas
+        zu diesen beiden. Zwei Arten haben außerdem eine Koordinate in
+        einem Operanden: ein <code class="constant">POP_LINE</code> sein anderes
+        Ende und ein <code class="constant">POP_MARK</code> mit einer Größe die
+        Grundlinie des Texts, den sein Element setzt. Sieben Routinen
+        verschieben Operationen, und in jeder sind dieselben drei Fälle
+        ausgeschrieben: <code class="function">put_back</code>,
+        <code class="function">shift_ops</code>,
+        <code class="function">shift_<wbr>ops_<wbr>between</code>,
+        <code class="function">move_ops</code>, <code class="function">put_hold</code>,
+        <code class="function">put_note</code> und
+        <code class="function">row_back</code>. Eine Marke, deren Grundlinie
+        zurückgeblieben ist, gibt eine Schreibmarke auf der Seite an, von
+        der die Zeile kam. An nichts Gezeichnetem ist das zu sehen. Es
+        zeigt sich nur in einem Editor, und zwar in einem Element ohne
+        Zeichen, das in einer verschobenen Zeile steht.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> prüft, dass die
+        Grundlinie jeder Marke in einer Zeile innerhalb dieser Zeile liegt. Eine Operation, die eine Koordinate in einem
+        Operanden bekommt, wird in allen sieben Routinen nachgetragen, und
+        eine achte Routine, die verschiebt, muss alle diese Fälle
+        ebenfalls behandeln.</p>
+</section>
+<section id="dev-pages-nofont" class="section">
+<h3 class="title"><span class="label">14.14.8. </span>Eine Marke gibt eine Größe, eine Grundlinie und eine Neigung an, nie eine Schrift</h3>
+<p class="para">Über den Text, den ihr Element setzen würde, gibt eine Marke
+        die Schriftgröße an, die Lage der Grundlinie und ob der Text
+        geneigt oder fett ist. Sie könnte auch die Schrift angeben und darf
+        es nicht: Um die Nummer einer Schrift zu kennen, muss der Builder
+        nach ihr fragen (<code class="function">font_of</code>), und schon die Frage
+        liest die Datei und nimmt sie in das Dokument auf. Eine Schrift,
+        die kein Text des Dokuments verwendet, stünde dann unter den
+        Schriften des PDF, dessen Bytes die Suite prüft, und im Kopf der
+        Beschreibung, und das für ein Element, das nichts zeigt. Aus
+        demselben Grund verwendet <code class="function">put_mark</code> die
+        Unterlänge der Schrift eines Absatzes, der nichts gesetzt hat, nur
+        dann, wenn ein Text des Dokuments diese Schrift schon verlangt hat
+        (oder das Stylesheet <code class="literal">text<span class="nb">-d</span>escent:</code> angibt), und
+        berechnet sie sonst aus der Schriftgröße. Ein Leser wählt den
+        Schriftschnitt für eine Schreibmarke nach dem Text ringsum und nach
+        den drei Zahlen.</p>
+</section>
+<section id="dev-pages-uses" class="section">
+<h3 class="title"><span class="label">14.14.9. </span>Die Regel einer Zeile und einer Marke steht in ihrer Operation, und eine Verwendung bleibt, was sie ist, solange es den Builder gibt</h3>
+<p class="para">Ein aufbewahrter Builder schreibt nach einem Tastendruck oder
+        einer Änderung nur die Seiten, die
+        <code class="function">same_page</code> als verändert erkennt, und
+        <code class="function">same_page</code> vergleicht Operationen
+        (<a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a>). Was eine Seite angibt, muss
+        also in ihren Operationen stehen, sonst könnte sie etwas anderes
+        angeben und würde nicht geschrieben. Deshalb ist die Verwendung
+        einer Zeile die neunte Zahl ihres
+        <code class="constant">POP_LINE_<wbr>BEGIN</code> und die Verwendung einer Marke
+        ein Operand ihres <code class="constant">POP_MARK</code>. Beide werden dort
+        eingetragen, wenn die Seite umbrochen wird, obwohl sie sich auch
+        beim Schreiben der Seite nachschlagen ließen: Erzeugt nach einer
+        Änderung eine andere Regel einen Absatz, so werden seine Zeilen zu
+        anderen Operationen, und die Seite wird gemeldet. Die Verwendung
+        eines Textlaufs steht in den Flags seines Herkunftseintrags, den
+        keine Operation enthält. Ein neu erzeugter Text ist für
+        <code class="function">same_page</code> aber ohnehin ein anderer, und die
+        Routine, die nach einem Tastendruck setzt, behält die Bits bei,
+        wenn sie den Herkunftseintrag des neuen Texts anlegt
+        (<a class="xref" href="dev-session.html#dev-session-type">Abschnitt 15.5</a>).</p>
+<p class="para">Verglichen werden Nummern aus <code class="property">uses</code>, die zu
+        zwei verschiedenen Zeiten geschrieben wurden. Das taugt nur dann
+        etwas, wenn ein Eintrag später nie eine andere Verwendung
+        bezeichnet. An <code class="property">uses</code> und
+        <code class="property">rule_keys</code> wird deshalb nur angehängt und sonst
+        nichts geändert, solange es den Builder gibt. Würde eine dieser
+        Tabellen vor jedem Setzen geleert, um sie klein zu halten, so
+        gälte jede Seite beim nächsten Setzen nur durch Zufall als
+        „dieselbe“ oder als eine andere.</p>
+</section>
+<section id="dev-pages-again" class="section">
+<h3 class="title"><span class="label">14.14.10. </span>Was ein zweites Mal gesetzt wird, ist gekennzeichnet: mit <code class="property">again</code> vom Umbruch, mit dem Modus vom Stylesheet</h3>
+<p class="para"><span id="dev-pages-again-indexterm-1" class="indexterm"></span>Das Dokument hat jedes Zeichen einmal, und eine Seite kann es
+        mehrmals zeigen. Die eine Stelle, die zu dem Zeichen gehört, findet
+        ein Leser mit drei Angaben der Satzmaschine, und jede davon muss
+        für jeden Weg stimmen, auf dem Text auf eine Seite gelangt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Zeile, die der <em class="emphasis">Umbruch</em> ein
+            zweites Mal setzt, hat 1 als achte Zahl. Jede Routine, die
+            Inhalt noch einmal setzt, erhöht
+            <code class="property">again</code> vor dem Setzen dieses Inhalts und
+            verringert es danach wieder: bei den Teilen einer Kopf- und
+            einer Fußzeile, bei dem, was ein Seitenmodell erzeugt, bei
+            einer Dekorationsfläche und beim Tabellenkopf vor den
+            Tabellenzeilen einer späteren Seite. Eine neue Routine tut
+            dasselbe, und eine Fußnote, die dort aufgerufen wird, wird kein
+            zweites Mal aufgerufen.</p>
+</li>
+<li class="listitem"><p class="para">Text, den das <em class="emphasis">Stylesheet</em> setzt, indem
+            es einen Knoten in einem anderen Modus als dem Anfangsmodus
+            verarbeitet, hat 1 als achte Zahl seiner Textläufe
+            (<code class="constant">PSF_MODE</code>, aus
+            <code class="property">node_modes</code>). Das ist kein Urteil darüber,
+            ob der Text zweimal gezeigt wird; ein Stylesheet kann einen
+            Titel in einem Modus setzen und sonst nirgends. Es ist das, was
+            die Satzmaschine weiß.</p>
+</li>
+<li class="listitem"><p class="para">Ein Element bekommt nur dort eine Marke, wo es im
+            Anfangsmodus verarbeitet wird. Die Marke steht also zwischen
+            den Zeilen an der Stelle, an der das Dokument das Element
+            hat.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all.sgml</code> benutzt
+        jeden Weg, auf dem Text auf eine Seite gelangt, einmal. Der Test
+        prüft, dass jedes Zeichen darin, das kein Leerraum ist, genau eine
+        Stelle außerhalb dessen hat, was noch einmal oder in einem Modus
+        gesetzt ist, und dass jedes Element genau eine Marke hat. Ein neuer
+        Weg – ein Flow-Objekt, das seinen Inhalt zweimal zeigt, eine neue
+        Art von wiederholtem Tabellenkopf – wird in dieses Dokument
+        aufgenommen, zusammen mit der Angabe, an der er zu erkennen
+        ist.</p>
+</section>
+</section>
+<section id="dev-pages-tests" class="section">
+<h2 class="title"><span class="label">14.15. </span>Die Tests</h2>
+<p class="para"><span id="dev-pages-tests-indexterm-1" class="indexterm"></span>Fünf Suiten sichern die Beschreibung, und jede prüft etwas, das
+      die anderen nicht prüfen (wie sie laufen und was jede braucht, steht in
+      <a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code>,
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-pages-tests-indexterm-2" class="indexterm"></span>Die Herkunftsangaben, geprüft am Dokument und nicht an einer
+            Aufzeichnung. Jedes Dokument wird ohne und mit
+            <code class="option"><span class="nb">--o</span>rigins</code> gesetzt, und nach seinen Zeichen
+            wird die Satzmaschine noch auf einem zweiten Weg gefragt, der
+            mit Seiten nichts zu tun hat:
+            <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>text.dsl</code> schreibt
+            mit <code class="option"><span class="nb">-t s</span>gml</code> die eigenen Zeichen jedes
+            Elements, über die Grove-Primitive der Formatierungssprache.
+            Dann muss jeder Textlauf eines Elements an seinem Offset genau
+            aus diesen Zeichen <em class="emphasis">bestehen</em>, eins zu eins
+            mit dem Text seiner Operation; jeder Textlauf muss dort liegen,
+            wo die Vorschübe ihn hinstellen; eine Marke muss ein Element
+            und eine Zeile ihrer Seite nennen; die Regeln müssen in einer
+            Datei stehen, die es gibt, an einer Stelle, an der eine Regel
+            dieser Art beginnt, jede einmal genannt, und jede Verwendung
+            muss von einer früheren aus erreicht sein. Zwölf der Dokumente
+            stammen aus der Suite des PDF, und sechs eigene liegen in
+            <code class="filename">tests/<wbr>dazzle/<wbr>origins/</code>:
+            <code class="literal">all</code> (jeder Weg, auf dem Text auf eine Seite
+            gelangt, einmal; jedes Zeichen an einer einzigen Stelle; seine
+            ganze Beschreibung ist eine Referenzausgabe,
+            <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>all<wbr>.expected.json</code>),
+            <code class="literal">cells</code> (Absätze, die die Regel einer
+            Tabellenzeile erzeugt), <code class="literal">rules</code> (jede Art von
+            Regel und jeder Weg, auf dem eine erreicht wird; jede Kette
+            wird genau geprüft), <code class="literal">ends</code> (was am Ende einer
+            Seitenfolge nichts setzt, und die Marke mit elf Zahlen),
+            <code class="literal">held</code> (was am Ende einer
+            Container-Fläche und am Ende der Region eines Ports nichts
+            setzt) und <code class="literal">spaces</code> (ein Leerzeichen neben
+            einem Leerzeichen ohne Breite und eine Fläche in einer Zeile).
+            Das Skript baut zuerst das Programm. Ist schon eines gebaut, so
+            lässt sich der Test auch allein ausführen:</p>
+<pre class="screen">
+$ <kbd class="userinput">node --no-warnings tests/dazzle/origins.mjs <var class="replaceable">dazzle</var> tests/dazzle/pdf tests/dazzle/origins <var class="replaceable">scratch</var></kbd>
+dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made in a mode, 24912 runs, 62086 characters of the documents at their place; 104 marks in a line say how their element sets its text, 7 marks of paragraphs that set nothing how they would, as a line of a paragraph like them has it (6); 34 elements marked on the last page of their page sequence, what sets nothing at its end among them, 1 paragraph without content behind a full page marked there and saying that its line has no room; 4 elements that set nothing at the end of an included-container-area and of a port's region marked in it; 20 lines of a listing that were broken with the stylesheet's character at their end, no character of the document, and 21 lines indented behind one that was broken; 19 lines that end in a word parted for its width with the stylesheet's character at their end, 37 that end behind a character a name may be broken behind and 3 before one, with nothing put in; 17 parts of footnotes at the foot of their pages, 2 footnotes in two; 718 rules said by the pages that name them, come to in 769 ways, 331 runs set by another rule than their line's)</pre>
+<p class="para">Die Zahlen am Ende sind dafür da, gelesen zu werden: Ein
+            Test, der gelingt, ohne dass eine Marke in einer Zeile oder
+            eine Fußnote in zwei Teilen vorkam, prüft diese nicht mehr. Bei
+            den Zahlen, auf die es ankommt, schlägt das Skript von selbst
+            fehl, wenn ein Zählwert zu klein ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Operationen, als Aufzeichnungen. Jedes der 22 Dokumente
+            dieser Suite wird als PDF und als Beschreibung ohne
+            Herkunftsangaben gesetzt, und beide werden Byte für Byte mit
+            einer Referenzausgabe verglichen
+            (<code class="literal">*.expected.pdf</code>,
+            <code class="literal">*.expected.json</code>). Die Beschreibung wird
+            außerdem am PDF desselben Laufs geprüft: Sie muss ebenso viele
+            Seiten haben und ebenso viele Textoperationen, wie das PDF
+            Texte zeigt. Die 27 Dokumente in
+            <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code> werden nur als
+            Beschreibung gesetzt, mit <code class="option"><span class="nb">--l</span>ocations</code>; bei den
+            neun, die Elemente mit einer ID haben, ist auch die Datei
+            dieser Option eine Referenzausgabe. Neu aufgezeichnet wird eine
+            Referenzausgabe mit
+            <code class="envar">BLESS</code><code class="literal">=1</code>, nachdem ihre
+            Abweichung durchgesehen wurde
+            (<a class="xref" href="dev-layout.html#dev-layout-measured">Abschnitt 13.17</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code></dt>
+<dd class="listitem"><p class="para">Dieselbe Seite, derselbe Text. Fünfzehn Dokumente der eben
+            genannten Suite werden mit <code class="option"><span class="nb">--a</span>part</code> in einer
+            Sitzung gesetzt, und die Zeilen ihrer Seiten müssen
+            zusammengesetzt die Referenzausgabe ergeben, die ohne diese
+            Option entstanden ist. Danach kommen zufällig gezogene
+            Tastendrücke und Änderungen: Nach jedem Schritt muss jede
+            Seite, die die Sitzung aufbewahrt, die Seite sein, die ein Lauf
+            über das ganze Dokument setzt, samt ihren Herkunftsangaben und
+            ihren Regeln, und auch die Seiten hinter einer Änderung, die
+            nicht gemeldet wurden, müssen es sein, sobald die Sitzung sie
+            verschoben hat. Diese Suite findet eine Nummer des Builders in
+            einer Seite, ein fehlendes <code class="function">says</code> und eine
+            Position, die <code class="function">shift_page</code> nicht kennt
+            (<a class="xref" href="dev-session.html">Kapitel 15</a>).
+            <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> setzt dieselben
+            Referenzausgaben immer wieder in einer einzigen
+            Instanz.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">Der Leser, der zeichnet: die eigene Webseite der
+            Satzmaschine in einem Browser ohne Fenster, mit einem Dokument,
+            das gesetzt und von
+            <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> gezeichnet
+            wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Beschreibungen, die im Benutzerhandbuch abgedruckt
+            sind. Jede wird noch einmal erzeugt und mit der Aufzeichnung
+            verglichen (<a class="xref" href="dev-books.html">Kapitel 20</a>). Sie zeigen das
+            Format so, wie es Menschen zugesagt wurde, die nicht hier
+            sind.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was keine von ihnen prüft, ist der Editor. Seine Suiten liegen in
+      seinem eigenen Repository und laufen mit einer Satzmaschine, die aus
+      dem Repository hier gebaut ist. Ein Feld, das hier geändert wurde,
+      fällt dort auf, nach einem Release – es sei denn, die Regeln oben
+      haben die Änderung verhindert.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-layout.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 13. Der Umbruch der Seiten</span></a><a rel="next" class="next" href="dev-session.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 15. Die Satzmaschine, die aufbewahrt</span></a></nav>
+</footer>
+</body>
+</html>

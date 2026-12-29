@@ -1,0 +1,273 @@
+<chapter xml:id="definitions">
+  <title>Definitionen</title>
+
+  <section xml:id="def-overview">
+    <title>Überblick</title>
+    <para>Definitionen deklarieren neue Typen, die überall in einem Programm
+      verwendet werden können. Typen können Felder, Methoden und
+      verschachtelte Definitionen haben.</para>
+  </section>
+
+  <section xml:id="def-functions-operators">
+    <title>Funktionen, Prozeduren und Operatoren</title>
+    <para><indexterm significance="preferred"><primary>Funktionen</primary></indexterm><indexterm significance="preferred"><primary><code>function</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred"><primary><code>procedure</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred"><primary><code>operator</code> (Schlüsselwort)</primary></indexterm>Eine Routine wird mit einem von drei Schlüsselwörtern eingeleitet,
+      und dieses Schlüsselwort entscheidet, wie sich die Routine verhält,
+      nicht die Schreibweise ihres Namens:</para>
+    <itemizedlist>
+      <listitem>
+        <para><emphasis>function</emphasis> deklariert eine reine Funktion:
+          Ihre Eingaben sind ausgeliehen und unveränderlich, und sie gibt ein
+          Ergebnis ohne Nebenwirkungen zurück. Eine Funktion wird als Präfix
+          angewendet: Ihr Name steht vor einer Argumentliste in
+          runden Klammern.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>procedure</emphasis> <indexterm><primary>Prozeduren</primary></indexterm>deklariert eine Routine, die ihre
+          Eingaben verändern und Nebenwirkungen haben darf (Builder, Ein- und
+          Ausgabe).</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>operator</emphasis> deklariert einen Operator: eine
+          reine Routine, die als Infix zwischen ihren beiden Operanden
+          angewendet wird (oder als Präfix, wenn der Operator unär
+          ist).</para>
+      </listitem>
+    </itemizedlist>
+
+    <para><indexterm><primary>Bezeichner</primary></indexterm>Die drei Formen von Bezeichnern aus dem Kapitel über die lexikalische
+      Struktur – alphanumerische Bezeichner, Operatorbezeichner und
+      Zeichenkettenbezeichner in einfachen Anführungszeichen – sind hier als
+      Namen austauschbar. Eine Funktion darf einen Namen aus Operatorzeichen
+      haben, und ein Operator darf einen Namen aus Buchstaben oder in
+      Anführungszeichen haben. Was das eine zur Funktion und das andere zum
+      Operator macht, ist das Schlüsselwort der Deklaration, nie das erste
+      Zeichen des Namens.</para>
+
+    <programlisting>
+function 'add seven'(n: int) returns int      ; string-named function
+    n + 7
+
+function ++(n: int) returns int               ; operator-char-named function
+    n + 1
+
+let a 'add seven'(35)                          ; applied prefix -> 42
+let b ++(41)                                   ; applied prefix -> 42
+let c ++ 41                                    ; one argument needs no parentheses -> 42
+let c ++ 41                                    ; one argument needs no parentheses -> 42
+    </programlisting>
+
+    <para><indexterm><primary>Operatoren</primary><secondary>deklarieren</secondary></indexterm>Operatoren dürfen auch auf oberster Ebene deklariert werden, nicht
+      nur als Member eines Typs. Wie für Funktionen ist für sie jede der drei
+      Namensformen erlaubt:</para>
+
+    <programlisting>
+operator &lt;+&gt;(left: int, right: int) returns int    ; operator-char name
+    left + right
+
+operator 'divided by'(left: int, right: int) returns int   ; quoted name
+    left / right
+
+let c 40 &lt;+&gt; 2              ; infix -&gt; 42
+let d 84 'divided by' 2     ; infix -> 42
+    </programlisting>
+
+    <para>Die eingebauten arithmetischen, vergleichenden und logischen
+      Operatoren haben ihren üblichen Vorrang. <indexterm><primary>Operatoren</primary><secondary>Bindungsstärke</secondary></indexterm>Ein eigener Operator, den keine
+      Stufe der Operation nennt – mit einem Namen aus Buchstaben, einem Namen
+      in einfachen Anführungszeichen oder einem Symbol wie
+      <literal>==</literal> –, bindet am schwächsten von allen, auf einer
+      eigenen Stufe unter <literal>||</literal>. Die eingebaute Arithmetik in
+      einem Ausdruck verbindet sich deshalb vor ihm. Gibt es zum Beispiel
+      einen Operator <literal>'minus'</literal>, der seinen rechten Operanden
+      von seinem linken abzieht, dann wird
+      <literal>20 'minus' 3 + 5</literal> als
+      <literal>20 'minus' (3 + 5)</literal> gelesen und liefert
+      <literal>12</literal>.</para>
+
+    <para><indexterm><primary>Parameter</primary></indexterm><indexterm significance="preferred"><primary><code>lazy</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>and</code> (Operator)</primary></indexterm><indexterm><primary><code>or</code> (Operator)</primary></indexterm>Der rechte Parameter eines Operators darf als <literal>lazy</literal>
+      (verzögert) deklariert werden: Der Operand des Aufrufers wird dann
+      unausgewertet übergeben, und der Rumpf des Operators wird dort
+      eingesetzt, wo der Operator steht. Die Standardbibliothek deklariert
+      <literal>and</literal> und <literal>or</literal> für
+      <literal>bool</literal> auf diese Weise; der rechte Operand wird also
+      nur ausgeführt, wenn der linke nicht schon entscheidet:</para>
+
+    <programlisting>
+operator and(left: bool, right: lazy bool) returns bool
+    if left: right else false
+
+let ok p &lt;&gt; null and p.x = 7   ; p.x is read only where p is there
+    </programlisting>
+
+    <para>Der rechte Operand wird dort geplant, wohin der Rumpf ihn stellt.
+      Ein Nulltest auf der linken Seite beweist deshalb für ihn, dass der
+      getestete Name nicht null ist, so wie ein <literal>if</literal> es für
+      seinen Zweig beweist. Auch eine freie Funktion und eine Methode dürfen
+      einen verzögerten Parameter deklarieren: Der Aufruf ist dann der Rumpf,
+      eingesetzt an der Stelle des Aufrufs. Gewöhnliche Argumente werden
+      einmal ausgewertet, in der Reihenfolge, in der sie geschrieben sind, ein
+      verzögertes dort, wo der Rumpf es nennt:</para>
+
+    <programlisting>
+function or_else(v: int, fallback: lazy int) returns int
+    if v &lt;&gt; 0: v else fallback
+
+let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
+    </programlisting>
+  </section>
+
+  <section xml:id="def-extern">
+    <title>Routinen von C und für C</title>
+    <para><indexterm class="startofrange" xml:id="ix.croutines"><primary>C-Routinen</primary></indexterm><indexterm significance="preferred"><primary><code>extern</code> (Schlüsselwort)</primary></indexterm><indexterm><primary>fremde Funktionen</primary><see>C-Routinen</see></indexterm>Eine Funktion oder eine Prozedur, deren Deklaration mit
+      <literal>extern</literal> endet, ist eine C-Routine. Ihr Symbol ist ihr
+      eigener Name, unkodiert (ohne Name Mangling), gleich welcher Namensraum
+      sie deklariert, und sie wird aufgerufen, wie C es tut: mit ihren
+      Parametern, wie sie dastehen, ohne eine Speicherseite des Aufrufers und
+      ohne dass etwas geworfen wird. Das Schlüsselwort hat zwei Formen; was
+      ihm in seiner Zeile folgt, unterscheidet sie.</para>
+
+    <para><emphasis>Für sich allein</emphasis> <indexterm><primary>C-Bibliotheken, linken</primary></indexterm>deklariert es eine Routine, die
+      anderswo definiert ist – in der C-Bibliothek oder in einer Objektdatei
+      oder Bibliothek, mit der das Programm gelinkt wird
+      (<literal>extern c, m</literal> am Kopf eines Pakets nennt
+      Bibliotheken). Die Zeile beendet die Deklaration:</para>
+
+    <programlisting>
+function abs(n: i32) returns i32 extern
+procedure qsort(mutable base: pointer[void], count: c_size, width: c_size, compare: pointer[void]) extern
+
+let d abs(0 - 42)                              ; 42
+    </programlisting>
+
+    <para>Eine so deklarierte <literal>procedure</literal> schreibt genau in
+      die Parameter, die sie mit <literal>mutable</literal> kennzeichnet; eine
+      <literal>function</literal> sagt nichts darüber, wohin sie
+      schreibt.</para>
+
+    <para><emphasis>Folgt ein Rumpf</emphasis>, <indexterm><primary>exportierte Routinen</primary><see>C-Routinen</see></indexterm>ist die Routine hier definiert
+      und wird <emphasis>exportiert</emphasis>: Sie ist die einzige Definition
+      ihres Namens, sie bleibt im Programm, auch wenn nichts darin sie
+      aufruft, C-Code, der mit dem Programm gelinkt ist, darf sie unter diesem
+      Namen aufrufen, und in einem WebAssembly-Modul steht sie unter den
+      Exporten, über die dessen Host sie aufruft. Der Rumpf beginnt in der
+      Zeile mit <literal>extern</literal> – eine einzelne Operation oder ein
+      Block, dessen öffnende geschweifte Klammer dort steht:</para>
+
+    <programlisting>
+function add_seven(n: i32) returns i32 extern n + 7
+
+procedure store_sum(mutable into: pointer[i64], a: i64, b: i64) extern {
+    *into := a + b
+}
+
+let n add_seven(35)                            ; a call from Scaly: 42
+    </programlisting>
+
+    <para>Diese Regel über die Zeile hält die beiden Formen auseinander: Hinter
+      <literal>extern</literal> beendet ein Zeilenumbruch die Routine, und die
+      nächste Zeile ist die nächste Anweisung, wie sonst auch.</para>
+
+    <para>Eine exportierte Routine kann nur sein, was ein Aufrufer in C auch
+      aufrufen könnte. Sie nimmt Zahlen und Zeiger entgegen und gibt solche
+      zurück (ein Record als Parameter wird über seine Adresse übergeben). Ihr
+      Ergebnis ist kein Record, denn der würde auf einer Speicherseite des
+      Aufrufers angelegt, die ein Aufrufer in C nicht hat. Sie wirft nichts;
+      sie ist weder generisch noch eine Methode, noch privat; und exportiert
+      werden nur Funktionen und Prozeduren, keine Operatoren und keine
+      Initialisierer. Alles andere lehnt der Compiler ab. Zwei exportierte
+      Routinen eines Programms können nicht denselben Namen haben, und keine
+      kann den Namen einer C-Routine tragen, mit der das Programm gelinkt
+      wird: Der Linker meldet die zweite Definition.</para>
+
+    <para><indexterm class="endofrange" startref="ix.croutines"/><indexterm><primary>globale Variablen</primary><secondary>zwischen zwei Aufrufen</secondary></indexterm>Was eine exportierte Routine über zwei Aufrufe hinweg liest und
+      schreibt, liegt dort, wo der Zustand des Programms liegt: Eine globale
+      Variable mit <literal>mutable</literal> behält ihren Wert von
+      Aufruf zu Aufruf, und Speicher, der dem Aufrufer gehört, wird über die
+      Zeiger erreicht, die er übergibt.</para>
+
+    <programlisting>
+mutable counter: i32 0
+
+procedure bump(by: i32) returns i32 mutable counter extern {
+    counter := counter + by
+    counter
+}
+    </programlisting>
+
+    <section xml:id="def-library">
+      <title>Eine Bibliothek</title>
+      <para><indexterm class="startofrange" xml:id="ix.library"><primary>Bibliotheken</primary><secondary>von einem Host aufgerufen</secondary></indexterm><indexterm><primary><option>--library</option></primary></indexterm><indexterm><primary>WebAssembly</primary><secondary>Bibliotheken für einen Host</secondary></indexterm>Eine Datei, die solche Routinen enthält und nichts auf ihrer
+        obersten Ebene, wird zu einer <emphasis>Bibliothek</emphasis> gebaut
+        statt zu einem Programm:</para>
+
+      <programlisting>
+scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
+      </programlisting>
+
+      <para>Das WebAssembly-Modul, das dabei geschrieben wird, hat keinen
+        eigenen Start. <indexterm><primary><filename>web/library.mjs</filename></primary></indexterm><indexterm><primary><filename>web/wasi.mjs</filename></primary></indexterm>Sein Host instanziiert es einmal, ruft
+        <literal>_initialize</literal> auf und danach die exportierten
+        Routinen, so oft er will. <filename>web/library.mjs</filename> aus der
+        Standardbibliothek ist dieser Host für eine Webseite und für node,
+        neben <filename>web/wasi.mjs</filename>, dem Host eines Programms.
+        Bisher wird eine Bibliothek nur für WebAssembly gebaut. (Auch ein
+        Paket ohne Programme heißt Bibliothek
+        (<xref linkend="mod-package"/>): Ein solches Paket wird in ein
+        Scaly-Programm gelinkt, die Bibliothek hier wird von einem Host
+        aufgerufen, der keines ist.)</para>
+
+      <para><indexterm><primary>Programme</primary><secondary>Anweisungen auf oberster Ebene</secondary></indexterm>Eine Bibliothek wird von nichts gestartet, also hat sie kein
+        Programm: Eine Anweisung auf ihrer obersten Ebene wird abgelehnt und
+        ein <literal>main</literal> ebenso. Was zuerst laufen soll, steht in
+        einer exportierten Routine, die der Host zuerst aufruft. Auch eine
+        Datei, die nichts exportiert, ist keine Bibliothek.</para>
+
+      <para>Jeder Aufruf führt eine Routine wie jede andere aus: Der Speicher
+        für das, was sie unterwegs anlegt, wird zurückgegeben, wenn sie endet.
+        Ein Host kann eine Bibliothek also tausendmal aufrufen und braucht
+        dafür nur den Speicher, den der größte Aufruf gebraucht hat. <indexterm><primary>globale Variablen</primary><secondary>zwischen zwei Aufrufen</secondary></indexterm>Was von Aufruf zu
+        Aufruf bleiben soll, bleibt in den globalen Variablen der Bibliothek –
+        eine Zahl, wie sie ist, alles andere auf einer Speicherseite, die der
+        Bibliothek selbst gehört und die am Ende keiner Routine zurückgegeben
+        wird:</para>
+
+      <programlisting>
+define Notes(var lines: Array[String])
+
+mutable home: pointer[Page] null
+mutable notes: ref[Notes]? null
+
+procedure begin() mutable home, notes extern {
+    if notes &lt;&gt; null
+        return
+    let page Page.allocate_page() as pointer[Page]
+    home := page
+    notes := Notes^page(Array[String]^page())
+}
+
+procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes extern {
+    let page home
+    notes.lines.add(String^page(text as pointer[const_char], length as size_t))
+    notes.lines.length as i32
+}
+      </programlisting>
+
+      <para>Text geht als Adresse und Länge hinüber. Die Bytes des Hosts
+        bleiben die des Hosts: Er legt sie für einen Aufruf in den Speicher
+        des Moduls (<literal>put</literal> aus
+        <filename>library.mjs</filename>), und eine Routine, die sie behalten
+        will, kopiert sie, wie <literal>note</literal> es tut. Die Bytes der
+        Bibliothek bleiben die der Bibliothek: Eine Routine gibt ihre Adresse
+        zurück, und der Host liest sie, bevor er wieder aufruft. Was ein
+        Aufruf ausgibt, wird sofort geschrieben und nicht erst, wenn ein
+        Programm enden würde; der Host hat also die Standardausgabe jedes
+        Aufrufs, sobald dieser zurückkehrt. Ein Aufruf, der das Programm
+        beendet – <literal>exit</literal>, eine Panik –, beendet die Instanz;
+        den nächsten Aufruf beantwortet eine neue, deren globale Variablen so
+        sind, wie der Quelltext sie angibt.<indexterm class="endofrange" startref="ix.library"/><indexterm zone="tests-STRUCTURE-DEFINITIONS"><primary>Strukturen</primary></indexterm><indexterm zone="tests-STRUCTURE-DEFINITIONS"><primary><code>define</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-UNION-DEFINITIONS"><primary><code>union</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-OPERATOR-DEFINITIONS"><primary>Operatoren</primary><secondary>deklarieren</secondary></indexterm><indexterm zone="tests-LAZY-PARAMETERS"><primary><code>lazy</code> (Schlüsselwort)</primary></indexterm></para>
+    </section>
+  </section>
+
+  &generated-definitions;
+
+</chapter>

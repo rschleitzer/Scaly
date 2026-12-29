@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Konstruktionsregeln – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="tree.html" title="Kapitel 7. Das Dokument als Baum">
+<link rel="next" href="characteristics.html" title="Kapitel 9. Merkmale und Vererbung">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../rules.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 8. Konstruktionsregeln</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="tree.html" title="Kapitel 7. Das Dokument als Baum"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="characteristics.html" title="Kapitel 9. Merkmale und Vererbung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../rules.html">English</a></nav>
+</header>
+<main id="text">
+<section id="rules" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Konstruktionsregeln</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="rules.html#rules-model"><span class="label">8.1. </span>Wie ein Dokument verarbeitet wird</a></li>
+<li class="section"><a href="rules.html#rules-none"><span class="label">8.2. </span>Ganz ohne Regeln</a></li>
+<li class="section"><a href="rules.html#rules-make"><span class="label">8.3. </span>Flow-Objekte erzeugen</a></li>
+<li class="section"><a href="rules.html#rules-which"><span class="label">8.4. </span>Welche Regel gilt</a></li>
+<li class="section"><a href="rules.html#rules-sosofo"><span class="label">8.5. </span>Was eine Regel liefern darf</a></li>
+<li class="section"><a href="rules.html#rules-children"><span class="label">8.6. </span>Unter den Kindknoten auswählen</a></li>
+<li class="section"><a href="rules.html#rules-classes"><span class="label">8.7. </span>Die Flow-Objekte eines ersten Stylesheets</a></li>
+<li class="section"><a href="rules.html#rules-exercises"><span class="label">8.8. </span>Übungen</a></li>
+<li class="section"><a href="rules.html#rules-solutions"><span class="label">8.9. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Die Ausdruckssprache steht bereit, der Baum ebenso. Dieses Kapitel
+    führt beide zusammen: Es erklärt, wie die Satzmaschine ein Dokument
+    durchläuft, wie sie für jeden Knoten eine Regel auswählt und was eine
+    Regel liefern muss. Am Ende des Kapitels lesen Sie die vier Zeilen aus
+    <a class="xref" href="first-run.html#first-run-stylesheet">Abschnitt 1.4</a> ohne Mühe und können die Regeln
+    für einen eigenen Dokumenttyp schreiben.</p>
+<section id="rules-model" class="section">
+<h2 class="title"><span class="label">8.1. </span>Wie ein Dokument verarbeitet wird</h2>
+<p class="para">Das Ganze passt in vier Sätze.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Die Satzmaschine <dfn class="firstterm">verarbeitet</dfn><span id="rules-model-indexterm-1" class="indexterm"></span> einen
+          Knoten, indem sie die Konstruktionsregel des Stylesheets sucht,
+          die am besten auf den Knoten passt, und den Ausdruck dieser Regel
+          mit dem Knoten als aktuellem Knoten auswertet.</p>
+</li>
+<li class="listitem"><p class="para">Der Wert dieses Ausdrucks besagt, was für den Knoten erzeugt
+          wird. Ein solcher Wert heißt <dfn class="firstterm">Sosofo</dfn><span id="rules-model-indexterm-2" class="indexterm"></span>.</p>
+</li>
+<li class="listitem"><p class="para">Wo im Ausdruck <span id="rules-model-indexterm-3" class="indexterm"></span><code class="literal">(process-<wbr>children)</code> steht,
+          verarbeitet die Satzmaschine nacheinander jeden Kindknoten des
+          Knotens auf dieselbe Weise und setzt an diese Stelle ein, was
+          dabei entsteht.</p>
+</li>
+<li class="listitem"><p class="para">Die Satzmaschine beginnt damit, dass sie die Wurzel des
+          Dokuments verarbeitet.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span class="quote">„Sosofo“</span> ist die Abkürzung von <span class="quote">„specification
+      of a sequence of flow objects“</span> (Spezifikation einer Folge von
+      Flow-Objekten). Das Wort stammt aus der Norm, und es ist genau: Der
+      Wert einer Regel ist kein Absatz auf einer Seite, sondern die Angabe,
+      dass ein Absatz erzeugt werden soll, mit dieser Schrift und diesem
+      Inhalt. Lesen Sie es vorerst als <span class="quote">„ein Stück des
+      Ergebnisses“</span>.
+      <a class="xref" href="sosofos.html">Kapitel 10, „Sosofos sind Werte“</a> betrachtet es genauer.</p>
+<p class="para">Den Weg durch das Dokument übernimmt die Satzmaschine. Ein
+      Stylesheet hat kein Hauptprogramm, das durch das Dokument geht und
+      etwas aufruft. Es ist eine Menge von Regeln, von denen jede eine
+      einzige Frage beantwortet (was wird aus einem solchen Knoten?), und
+      in welcher Reihenfolge die Regeln geschrieben sind, spielt keine
+      Rolle.</p>
+</section>
+<section id="rules-none" class="section">
+<h2 class="title"><span class="label">8.2. </span>Ganz ohne Regeln</h2>
+<p class="para">Damit die Ergebnisse auf eine Seite passen, verwenden die
+      Beispiele dieses und der nächsten beiden Kapitel ein kürzeres
+      Dokument, <code class="filename">soup.xml</code>: das Kochbuch nur mit dem
+      ersten Rezept. Sein Dokumenttyp ist derselbe; hinter den
+      Deklarationen lautet es:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">cookbook</span>&#62;
+  &#60;<span class="t">title</span>&#62;One Thing to Cook&#60;/<span class="t">title</span>&#62;
+
+  &#60;<span class="t">recipe</span> <span class="a">id</span>=<span class="s">"soup"</span> <span class="a">serves</span>=<span class="s">"4"</span> <span class="a">course</span>=<span class="s">"starter"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Tomato Soup&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">intro</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;<span class="t">em</span>&#62;ripe&#60;/<span class="t">em</span>&#62; and cheap.&#60;/<span class="t">intro</span>&#62;
+    &#60;<span class="t">ingredients</span>&#62;
+      &#60;<span class="t">item</span> <span class="a">amount</span>=<span class="s">"1"</span> <span class="a">unit</span>=<span class="s">"kg"</span>&#62;tomatoes&#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span> <span class="a">amount</span>=<span class="s">"2"</span>&#62;onions&#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span> <span class="a">amount</span>=<span class="s">"500"</span> <span class="a">unit</span>=<span class="s">"ml"</span>&#62;vegetable stock&#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span>&#62;salt&#60;/<span class="t">item</span>&#62;
+    &#60;/<span class="t">ingredients</span>&#62;
+    &#60;<span class="t">steps</span>&#62;
+      &#60;<span class="t">step</span>&#62;Chop the onions and fry them until they are soft.&#60;/<span class="t">step</span>&#62;
+      &#60;<span class="t">step</span>&#62;Add the tomatoes and the stock, and simmer for
+        &#60;<span class="t">em</span>&#62;twenty&#60;/<span class="t">em</span>&#62; minutes.&#60;/<span class="t">step</span>&#62;
+      &#60;<span class="t">step</span>&#62;Blend, and season with salt.&#60;/<span class="t">step</span>&#62;
+    &#60;/<span class="t">steps</span>&#62;
+    &#60;<span class="t">note</span>&#62;Good with &#60;<span class="t">em</span>&#62;fresh&#60;/<span class="t">em</span>&#62; bread.&#60;/<span class="t">note</span>&#62;
+  &#60;/<span class="t">recipe</span>&#62;
+&#60;/<span class="t">cookbook</span>&#62;</code></pre>
+<p class="para">Was macht die Satzmaschine daraus, wenn das Stylesheet keine Regel
+      hat? Das Stylesheet <code class="filename">none.dsl</code> enthält eine
+      Definition, damit es nicht leer ist, und sonst nichts:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">define</span> %body-size% <span class="n">10pt</span>)</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o none.fot -d none.dsl xml.dcl soup.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+...
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"17"</span>/&#62;
+&#60;<span class="t">text</span>&#62;fresh&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; bread.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
+<p class="para"><span id="rules-none-indexterm-1" class="indexterm"></span>Der ganze Text des Dokuments ist da, und sonst nichts. Zwei Regeln
+      sind in die Satzmaschine eingebaut, für die Knoten, über die das
+      Stylesheet nichts sagt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Bei einem Element ohne Regel werden seine Kindknoten
+          verarbeitet, als lautete die Regel
+          <code class="literal">(process-<wbr>children)</code>.</p>
+</li>
+<li class="listitem"><p class="para">Bei einem Zeichen wird das Zeichen erzeugt: Es wird Text des
+          Ergebnisses.</p>
+</li>
+</ul>
+</div>
+<p class="para">Fehlende Regeln führen also nie dazu, dass ein Dokument verloren
+      geht. Sein Text kommt an; es fehlt nur alles, was eine Seite daraus
+      machen würde.</p>
+<p class="para"><span id="rules-none-indexterm-2" class="indexterm"></span>Der Text steht im Flow-Objekt-Baum so, wie er im Dokument steht,
+      mit dem Zeilenende und der Einrückung zwischen
+      <span class="quote">„are“</span> und <span class="quote">„ripe“</span>. Wenn Seiten entstehen,
+      wird eine Leerraumfolge innerhalb eines Absatzes als ein einziges
+      Leerzeichen gesetzt.</p>
+</section>
+<section id="rules-make" class="section">
+<h2 class="title"><span class="label">8.3. </span>Flow-Objekte erzeugen</h2>
+<p class="para"><span id="rules-make-indexterm-1" class="indexterm"></span>Das Stylesheet <code class="filename">pages.dsl</code> hat drei
+      Regeln:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    (process-children)))
+
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    (process-children)))</code></pre>
+<p class="para"><span id="rules-make-indexterm-2" class="indexterm"></span>Eine Regel für Elemente hat die Form</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<p class="para">und der Ausdruck (expression) ist meistens ein
+      <span id="rules-make-indexterm-3" class="indexterm"></span><code class="literal">make</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">make</span> <var class="replaceable">class</var>
+  <var class="replaceable">keyword:</var> <var class="replaceable">value</var> ...
+  <var class="replaceable">content</var> ...)</code></pre>
+<p class="para"><code class="literal">make</code> liefert ein Sosofo, das für ein einziges
+      Flow-Objekt steht. Auf das Wort folgt die
+      <dfn class="firstterm">Klasse</dfn> (class) des Flow-Objekts: ein
+      <code class="literal">paragraph</code>, eine
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Dann kommen seine
+      <dfn class="firstterm">Merkmale</dfn><span id="rules-make-indexterm-4" class="indexterm"></span>, jedes mit einem Schlüsselwort
+      (keyword) und einem Wert (value): die Größe der Schrift, der Abstand
+      über dem Flow-Objekt. Zuletzt kommt sein Inhalt (content): beliebig viele
+      Ausdrücke, deren Werte Sosofos sind. Was diese Sosofos beschreiben,
+      kommt in das Flow-Objekt hinein, eines nach dem anderen.</p>
+<p class="para">Der Wert jedes Merkmals ist ein Ausdruck. Alles aus den
+      vorangegangenen Kapiteln darf dort stehen: ein Name, den Sie definiert
+      haben, eine Rechnung mit Längen, ein <code class="literal">if</code>, das den
+      aktuellen Knoten etwas fragt.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o pages.fot -d pages.dsl xml.dcl soup.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
+...</code></pre>
+<p class="para">Folgen Sie der Satzmaschine. Sie verarbeitet das Element
+      <code class="literal">cookbook</code>; die Regel erzeugt eine Seitenfolge und
+      verlangt als deren Inhalt die Kindknoten. Der erste Kindknoten ist
+      das Element <code class="literal">title</code>; die Regel erzeugt einen Absatz
+      und verlangt nun die Kindknoten <em class="emphasis">dieses</em> Elements.
+      Das sind Zeichen, und sie werden zum Text des Absatzes. Der zweite
+      Kindknoten ist das Element <code class="literal">recipe</code>. Es hat keine
+      Regel, also werden seine Kindknoten verarbeitet: sein
+      <code class="literal">title</code>, für das dieselbe Regel einen weiteren
+      Absatz erzeugt; dann <code class="literal">intro</code> und
+      <code class="literal">ingredients</code>. Diese beiden haben keine Regel, und die
+      Elemente darin haben auch keine, sodass nur ihr Text ankommt, lose in
+      der Seitenfolge. Die Arbeitsschritte weiter unten sind wieder Absätze.</p>
+</section>
+<section id="rules-which" class="section">
+<h2 class="title"><span class="label">8.4. </span>Welche Regel gilt</h2>
+<p class="para"><span id="rules-which-indexterm-1" class="indexterm"></span><span id="rules-which-indexterm-2" class="indexterm"></span><span id="rules-which-indexterm-3" class="indexterm"></span><span id="rules-which-indexterm-4" class="indexterm"></span>Der Titel des Buchs und der Titel eines Rezepts sind beide
+      <code class="literal">title</code>-Elemente, und man würde sie nicht auf
+      dieselbe Weise setzen. Eine Regel kann über das Element, für das sie
+      gilt, mehr angeben als seinen Namen. Steht an der Stelle des Namens eine Liste
+      von Namen, so gilt die Regel für ein Element in einem
+      Kontext:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">24pt</span>
+    (process-children)))
+
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    (process-children)))</code></pre>
+<p class="para"><span id="rules-which-indexterm-5" class="indexterm"></span><code class="literal">(recipe title)</code> bedeutet: ein
+      <code class="literal">title</code>, dessen Elternelement ein
+      <code class="literal">recipe</code> ist. Die Liste darf länger sein und auch das
+      Elternelement des Elternelements nennen und so weiter; das Element
+      selbst steht immer zuletzt. Passen mehrere Regeln auf einen Knoten,
+      setzt sich die durch, die am meisten über ihn aussagt. Auf den Titel
+      des Rezepts passen beide Regeln, und für ihn gilt die zweite; auf den
+      Titel des Buchs passt nur die erste. Das Stylesheet
+      <code class="filename">specific.dsl</code> hat diese beiden Regeln und für den
+      Rest einfache Absätze:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> intro       (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> item        (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step        (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> note        (<span class="k">make</span> paragraph (process-children)))
+
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"24pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">Die Regel für <code class="literal">em</code> erzeugt eine
+      <span id="rules-which-indexterm-6" class="indexterm"></span><code class="literal">sequence</code>. Dieses Flow-Objekt bedeutet
+      <span class="quote">„diese Strecke, mit diesen Merkmalen“</span>: Es erzeugt selbst
+      weder eine Zeile noch einen Kasten. Es hat nur die Aufgabe, an seinen
+      Inhalt weiterzureichen, was ihm mitgegeben wird, hier die
+      Schriftlage.</p>
+<p class="para">Zwei Regeln, die über einen Knoten gleich viel aussagen, sind ein
+      Widerspruch. Das Stylesheet <code class="filename">conflict.dsl</code> hat
+      zwei Regeln für <code class="literal">step</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o conflict.fot -d conflict.dsl xml.dcl soup.xml</kbd>
+dazzle:soup.xml:38:6:E: node matches more than one pattern with the same specificity
+dazzle:soup.xml:39:6:E: node matches more than one pattern with the same specificity
+dazzle:soup.xml:41:6:E: node matches more than one pattern with the same specificity</pre>
+<p class="para">Die Meldung (auf den Knoten passt mehr als ein Muster mit derselben
+      Spezifität) nennt die Stelle im <em class="emphasis">Dokument</em>, an
+      der die Satzmaschine auf einen Knoten traf, für den sie zwei Regeln
+      hatte. Für jeden der drei Arbeitsschritte erscheint die Meldung
+      einmal.</p>
+<p class="para">Neben <span id="rules-which-indexterm-7" class="indexterm"></span><code class="literal">element</code> gibt es drei weitere Arten von
+      Regeln.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(default
+          <var class="replaceable">Ausdruck</var>)</code></dt>
+<dd class="listitem"><p class="para">gilt für jedes Element, auf das keine andere Regel passt.
+            Eine solche Regel tritt an die Stelle der eingebauten Regel für
+            Elemente.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(root
+          <var class="replaceable">Ausdruck</var>)</code></dt>
+<dd class="listitem"><p class="para">gilt für die Wurzel des Baums, den Knoten über dem äußersten
+            Element, bei dem die Verarbeitung beginnt. Die Werkbank der
+            ersten Kapitel hat diese Regel verwendet, weil sie eine Regel
+            brauchte und kein Element hatte, das zu nennen sich lohnte. Der
+            aktuelle Knoten ist hier kein Element: Er hat keinen Namen, und
+            <code class="literal">children</code> liefert für ihn nichts. Fast immer
+            beginnt man besser mit einer Regel für das äußerste
+            Element.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(id <var class="replaceable">Name</var>
+          <var class="replaceable">Ausdruck</var>)</code></dt>
+<dd class="listitem"><p class="para">gilt für das eine Element mit dieser ID und setzt sich gegen
+            jede Regel durch, die nach dem Namen des Elements geht. Eine
+            Regel mit einer ID ist für die Ausnahme da: für die eine Tabelle
+            eines Buchs, die anders gesetzt werden muss.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="rules-sosofo" class="section">
+<h2 class="title"><span class="label">8.5. </span>Was eine Regel liefern darf</h2>
+<p class="para"><span id="rules-sosofo-indexterm-1" class="indexterm"></span><span id="rules-sosofo-indexterm-2" class="indexterm"></span>Der Wert einer Regel muss ein Sosofo sein. Eine Regel kann keine
+      Zeichenkette liefern, auch wenn eine Zeichenkette noch so sehr nach
+      etwas aussieht, das man auf eine Seite bringen kann. Das Stylesheet
+      <code class="filename">not<span class="nb">-a</span><span class="nb">-s</span>osofo.dsl</code> versucht es:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title
+  (string-append <span class="s">"Recipe: "</span> (data (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o not-a-sosofo.fot -d not-a-sosofo.dsl xml.dcl soup.xml</kbd>
+dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo
+dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
+<p class="para">Die Meldung (an dieser Stelle wird ein Sosofo verlangt) kommt
+      zweimal, für die beiden Titel.<sup class="footnote-call"><a id="rules-sosofo-footnote-1-call" href="rules.html#rules-sosofo-footnote-1" role="doc-noteref">1</a></sup> Sosofos entstehen durch eine kleine Zahl von
+      Ausdrücken, und die meisten davon kennen Sie schon:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Ausdruck</th>
+<th class="entry" scope="col">Das Sosofo, das er ergibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">(make <var class="replaceable">Klasse</var>
+              ...)</code></td>
+<td class="entry">ein Flow-Objekt samt seinem Inhalt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>children)</code></td>
+<td class="entry">was die Kindknoten des aktuellen Knotens erzeugen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(literal
+              <var class="replaceable">Zeichenkette</var> ...)</code></td>
+<td class="entry">der Text der Zeichenketten</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-sosofo-indexterm-3" class="indexterm"></span><code class="literal">(empty-<wbr>sosofo)</code></td>
+<td class="entry">nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(sosofo-<wbr>append
+              <var class="replaceable">Sosofo</var> ...)</code></td>
+<td class="entry">seine Argumente, eines nach dem anderen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="rules-sosofo-indexterm-4" class="indexterm"></span><span id="rules-sosofo-indexterm-5" class="indexterm"></span><span id="rules-sosofo-indexterm-6" class="indexterm"></span><code class="literal">literal</code> ist der Weg von einer Zeichenkette auf
+      die Seite: für Text, der nicht im Dokument steht oder aus ihm
+      berechnet wird. <code class="literal">(empty-<wbr>sosofo)</code> ist das
+      <span class="quote">„Nichts“</span> der Sosofos, wie <code class="literal">""</code> das der
+      Zeichenketten ist. Eine Regel mit diesem Wert erzeugt für ihr Element
+      nichts, und weil sie die Kindknoten nicht verlangt, auch nichts für
+      das, was im Element steht. (Diesen Wert liefert das
+      <code class="literal">try</code> der Werkbank, wenn es seine Werte gemeldet hat,
+      und deshalb erzeugt die Werkbank nichts.) Das Stylesheet
+      <code class="filename">literal.dsl</code> verwendet beides:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> intro (empty-sosofo))
+(<span class="k">element</span> note  (empty-sosofo))
+
+(<span class="k">element</span> item
+  (<span class="k">make</span> paragraph
+    (literal (<span class="k">or</span> (attribute-string <span class="s">"amount"</span>) <span class="s">"some"</span>))
+    (literal <span class="s">" "</span>)
+    (literal (<span class="k">or</span> (attribute-string <span class="s">"unit"</span>) <span class="s">""</span>))
+    (literal <span class="s">" "</span>)
+    (process-children)))
+
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    (literal (number-&#62;string (child-number)) <span class="s">". "</span>)
+    (process-children)))</code></pre>
+<p class="para">Die Einleitung und die Anmerkung werden ausgelassen. Eine Zutat
+      beginnt mit ihrer Menge und ihrer Maßeinheit. Beide werden aus den
+      Attributen des aktuellen Knotens gelesen, mit <code class="literal">or</code>
+      für den Fall, dass die Angabe fehlt. Ein Arbeitsschritt beginnt mit
+      seiner Nummer. <code class="literal">literal</code> verlangt Zeichenketten,
+      deshalb geht die Nummer durch
+      <code class="literal">number<span class="nb">-&#62;</span>string</code>.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;1&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;kg&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;2&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"11"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"12"</span>/&#62;
+&#60;<span class="t">text</span>&#62;1. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Chop the onions and fry them until they are soft.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+</section>
+<section id="rules-children" class="section">
+<h2 class="title"><span class="label">8.6. </span>Unter den Kindknoten auswählen</h2>
+<p class="para"><span id="rules-children-indexterm-1" class="indexterm"></span><span id="rules-children-indexterm-2" class="indexterm"></span><span id="rules-children-indexterm-3" class="indexterm"></span><code class="literal">(process-<wbr>children)</code> nimmt alle Kindknoten, in
+      ihrer Reihenfolge. Eine Regel kann wählerischer sein.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(process-<wbr>matching-<wbr>children
+          <var class="replaceable">Name</var> ...)</code></dt>
+<dd class="listitem"><p class="para">verarbeitet diejenigen Kindknoten des aktuellen Knotens, die
+            einen der Namen tragen, in der Reihenfolge des
+            Dokuments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(process-<wbr>node<span class="nb">-l</span>ist
+          <var class="replaceable">Knoten</var>)</code></dt>
+<dd class="listitem"><p class="para">verarbeitet die Knoten einer beliebigen Knotenliste, wo im
+            Dokument sie auch stehen. Damit und mit den Prozeduren aus
+            <a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a> kann eine Regel jeden Teil des
+            Dokuments hereinholen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Stylesheet <code class="filename">order.dsl</code> hat eine Regel für
+      das Rezept, die dessen Teile anordnet: zuerst den Titel, dann einen
+      Absatz, den die Regel selbst erzeugt und in den sie die Zutaten
+      stellt, dann die Arbeitsschritte und die Anmerkung. Die Einleitung
+      wird nicht verlangt und erscheint deshalb nicht.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (sosofo-append
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"For "</span> (attribute-string <span class="s">"serves"</span>) <span class="s">" people. "</span>)
+      (literal <span class="s">"You need: "</span>)
+      (process-matching-children <span class="s">"ingredients"</span>))
+    (process-matching-children <span class="s">"steps"</span> <span class="s">"note"</span>)))
+
+(<span class="k">element</span> item  (sosofo-append (process-children) (literal <span class="s">"; "</span>)))</code></pre>
+<p class="para"><span id="rules-children-indexterm-4" class="indexterm"></span>Die Regel für das Rezept erzeugt drei Dinge hintereinander und
+      kein Flow-Objekt darum herum; dafür ist
+      <span id="rules-children-indexterm-5" class="indexterm"></span><code class="literal">sosofo-<wbr>append</code> da. Innerhalb eines
+      <code class="literal">make</code> braucht man es nicht, denn der Inhalt eines
+      <code class="literal">make</code> ist ohnehin eine Reihe von Sosofos. Die Regel
+      für <code class="literal">item</code> verwendet es, um hinter den Text jeder
+      Zutat ein Semikolon zu stellen.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;For 4 people. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;You need: &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">text</span>&#62;salt&#60;/<span class="t">text</span>&#62;
+...</code></pre>
+<p class="para">Das Stylesheet <code class="filename">titles.dsl</code> kehrt die
+      eingebaute Regel mit einer <code class="literal">default</code>-Regel um: Was
+      nicht genannt ist, wird ausgelassen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (process-children)))
+
+(<span class="k">element</span> recipe
+  (process-children))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    (process-children)))
+
+(<span class="k">default</span>
+  (empty-sosofo))</code></pre>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
+<p class="para">Die Regel für <code class="literal">recipe</code> ist hier nötig. Ohne sie
+      fiele das Rezept selbst unter die <code class="literal">default</code>-Regel und
+      würde ausgelassen, und mit ihm sein Titel.</p>
+</section>
+<section id="rules-classes" class="section">
+<h2 class="title"><span class="label">8.7. </span>Die Flow-Objekte eines ersten Stylesheets</h2>
+<p class="para"><span id="rules-classes-indexterm-1" class="indexterm"></span>Die Norm definiert fast fünfzig Klassen von Flow-Objekten.
+      <a class="xref" href="flow-objects.html">Kapitel 16, „Flow-Objekte“</a> geht sie durch. Eine Handvoll
+      genügt, um ein Dokument wie das Kochbuch zu setzen, und die meisten
+      davon kennen Sie schon:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Was sie erzeugt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-2" class="indexterm"></span><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Seiten von einheitlicher Größe, mit Rändern, einer
+              Kopf- und einer Fußzeile, gefüllt mit ihrem Inhalt; das äußerste
+              Flow-Objekt eines einfachen Dokuments</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-3" class="indexterm"></span><code class="literal">paragraph</code></td>
+<td class="entry">Text, in Zeilen umbrochen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-4" class="indexterm"></span><code class="literal">display-<wbr>group</code></td>
+<td class="entry">nichts Sichtbares: eine Gruppe von Absätzen und
+              Ähnlichem, um ihnen Abstand davor und danach oder gemeinsame
+              Merkmale zu geben</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-5" class="indexterm"></span><code class="literal">sequence</code></td>
+<td class="entry">nichts Sichtbares: eine Strecke des Inhalts, um ihr
+              Merkmale zu geben</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-6" class="indexterm"></span><code class="literal">line<span class="nb">-f</span>ield</code></td>
+<td class="entry">ein Feld von fester Breite in einer Zeile, für die Nummer
+              oder das Aufzählungszeichen eines Listenpunkts</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-7" class="indexterm"></span><code class="literal">leader</code></td>
+<td class="entry">eine Reihe von Punkten oder von dem, was sein Inhalt ist;
+              sie füllt den Platz, der in einer Zeile frei bleibt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-8" class="indexterm"></span><code class="literal">rule</code></td>
+<td class="entry">eine gerade Linie</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-9" class="indexterm"></span><code class="literal">link</code></td>
+<td class="entry">Inhalt, der irgendwohin führt, wenn man ihn
+              anklickt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Es gibt zwei Sorten von Flow-Objekten. Die einen sind
+      <dfn class="firstterm">abgesetzt</dfn><span id="rules-classes-indexterm-10" class="indexterm"></span>: Sie stehen für sich, eines unter dem
+      anderen, wie Absätze und abgesetzte Gruppen. Die anderen stehen
+      <dfn class="firstterm">in der Zeile</dfn>, eines nach dem anderen, wie die
+      Zeichen eines Texts und ein Zeilenfeld. Eine
+      <code class="literal">sequence</code> richtet sich nach ihrem Inhalt. Deshalb
+      wird für einen Arbeitsschritt ein <code class="literal">paragraph</code> erzeugt
+      und für ein hervorgehobenes Wort eine
+      <code class="literal">sequence</code>.</p>
+</section>
+<section id="rules-exercises" class="section">
+<h2 class="title"><span class="label">8.8. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Schreiben Sie ein Stylesheet für
+          <code class="filename">soup.xml</code>, das aus jedem Titel, aus der
+          Einleitung, aus jeder Zutat, jedem Arbeitsschritt und jeder
+          Anmerkung einen Absatz erzeugt. Eine Zutat soll mit einem
+          Bindestrich und einem Leerzeichen beginnen, ein Arbeitsschritt mit
+          seiner Nummer, eine Anmerkung mit
+          <span class="quote">„Note: “</span>. Setzen Sie hervorgehobene Wörter
+          kursiv.</p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie ein Stylesheet, das die Anmerkungen auslässt und
+          die Einleitung eines Rezepts hinter dessen Arbeitsschritte
+          stellt.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stylesheet hat neben der Regel für die Seitenfolge die
+          folgenden zwei Regeln. Sagen Sie den Flow-Objekt-Baum voraus,
+          bevor Sie es ausführen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (process-matching-children <span class="s">"steps"</span>))
+
+(<span class="k">element</span> step
+  (literal <span class="s">"step "</span>))</code></pre>
+</li>
+</ol>
+</div>
+</section>
+<section id="rules-solutions" class="section">
+<h2 class="title"><span class="label">8.9. </span>Lösungen</h2>
+<p class="para">1. Eine Regel für jedes Element, das etwas erzeugen soll:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    (process-children)))
+
+(<span class="k">element</span> intro
+  (<span class="k">make</span> paragraph
+    (process-children)))
+
+(<span class="k">element</span> item
+  (<span class="k">make</span> paragraph
+    (literal <span class="s">"- "</span>)
+    (process-children)))
+
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    (literal (number-&#62;string (child-number)) <span class="s">". "</span>)
+    (process-children)))
+
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    (literal <span class="s">"Note: "</span>)
+    (process-children)))
+
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<p class="para">2. Die Regel für das Rezept verlangt dessen Kindknoten in zwei
+      Portionen. Die Anmerkungen werden nicht verlangt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (sosofo-append
+    (process-matching-children <span class="s">"title"</span> <span class="s">"ingredients"</span> <span class="s">"steps"</span>)
+    (process-matching-children <span class="s">"intro"</span>)))</code></pre>
+<p class="para">Die Namen in einem <code class="literal">process-<wbr>matching-<wbr>children</code>
+      geben an, welche Kindknoten gemeint sind, nicht, in welcher
+      Reihenfolge: Die Kindknoten kommen so, wie sie im Dokument stehen.
+      Wollen Sie die Reihenfolge ändern, verlangen Sie die Kindknoten in
+      mehreren Aufrufen.</p>
+<p class="para">3. Das Rezept liefert nur seine Arbeitsschritte, also fallen sein
+      Titel, seine Einleitung, seine Zutaten und seine Anmerkung weg; der
+      Titel des Buchs wird weiterhin verarbeitet, durch die eingebaute
+      Regel. Ein Arbeitsschritt liefert das Wort <span class="quote">„step“</span> und
+      verlangt seine Kindknoten nicht, also fällt auch sein eigener Text weg.
+      Nirgends wird ein Absatz erzeugt:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"11"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"12"</span>/&#62;
+&#60;<span class="t">text</span>&#62;step &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"13"</span>/&#62;
+&#60;<span class="t">text</span>&#62;step &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"15"</span>/&#62;
+&#60;<span class="t">text</span>&#62;step &#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="rules-sosofo-footnote-1" class="footnote" value="1"><p class="para">Bei einem Knoten, dessen Regel scheitert, weicht die Satzmaschine auf die eingebaute Regel aus; der Text der Titel kommt also trotzdem an.</p>
+<a class="footnote-back" href="#rules-sosofo-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="tree.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Das Dokument als Baum</span></a><a rel="next" class="next" href="characteristics.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Merkmale und Vererbung</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Merkmale und Vererbung – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="rules.html" title="Kapitel 8. Konstruktionsregeln">
+<link rel="next" href="sosofos.html" title="Kapitel 10. Sosofos sind Werte">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../characteristics.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 9. Merkmale und Vererbung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="rules.html" title="Kapitel 8. Konstruktionsregeln"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="sosofos.html" title="Kapitel 10. Sosofos sind Werte"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../characteristics.html">English</a></nav>
+</header>
+<main id="text">
+<section id="characteristics" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Merkmale und Vererbung</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="characteristics.html#characteristics-inherit"><span class="label">9.1. </span>Einmal angegeben, im Inneren gültig</a></li>
+<li class="section"><a href="characteristics.html#characteristics-own"><span class="label">9.2. </span>Was nicht vererbt wird</a></li>
+<li class="section"><a href="characteristics.html#characteristics-relative"><span class="label">9.3. </span>Nach dem Geerbten fragen</a></li>
+<li class="section"><a href="characteristics.html#characteristics-style"><span class="label">9.4. </span>Stile mit einem Namen</a></li>
+<li class="section"><a href="characteristics.html#characteristics-initial"><span class="label">9.5. </span>Die Anfangswerte festlegen</a></li>
+<li class="section"><a href="characteristics.html#characteristics-exercises"><span class="label">9.6. </span>Übungen</a></li>
+<li class="section"><a href="characteristics.html#characteristics-solutions"><span class="label">9.7. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Ein Flow-Objekt hat Merkmale: die Größe seiner Schrift, den Abstand
+    über ihm, die Farbe seines Texts. Ein Stylesheet, das sie alle bei jedem
+    Absatz angeben müsste, wäre unlesbar und ließe sich nicht mehr ändern.
+    Dieses Kapitel erklärt die Vererbung, den Mechanismus, der solche
+    Angaben unnötig macht: wie ein Wert, der an einer Stelle angegeben ist,
+    für alles gilt, was darin steht, wie eine Regel fragt, was sie geerbt
+    hat, und wie Merkmale, die zusammengehören, einen Namen bekommen.</p>
+<section id="characteristics-inherit" class="section">
+<h2 class="title"><span class="label">9.1. </span>Einmal angegeben, im Inneren gültig</h2>
+<p class="para">Das Stylesheet <code class="filename">inherit.dsl</code> gibt Schrift,
+      Schriftgröße und Zeilenabstand des Fließtexts bei der Seitenfolge an
+      und sonst nirgends:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    <span class="a">line-spacing:</span> <span class="n">24pt</span>
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">14pt</span>
+    <span class="a">line-spacing:</span> <span class="n">18pt</span>
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> intro
+  (<span class="k">make</span> paragraph
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))
+
+(<span class="k">element</span> item (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> note (<span class="k">make</span> paragraph (process-children)))
+
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o inherit.fot -d inherit.dsl xml.dcl soup.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span> <span class="a">font-family-name</span>=<span class="s">"Times New Roman"</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"20pt"</span> <span class="a">line-spacing</span>=<span class="s">"24pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"14pt"</span> <span class="a">line-spacing</span>=<span class="s">"18pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">Der Flow-Objekt-Baum zeigt jedes Merkmal genau dort, wo das
+      Stylesheet es angegeben hat: die Schrift bei der Seitenfolge, die
+      Schriftgrößen und die Schriftstärke bei den Titeln, die Schriftlage
+      bei der Einleitung. Die Absätze der Zutaten haben überhaupt keine
+      Merkmale. Setzen Sie das Dokument aber als Seiten,</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o inherit.pdf -d inherit.dsl xml.dcl soup.xml</kbd></pre>
+<p class="para">so steht die ganze Seite in Times, die Zutaten und Arbeitsschritte
+      in 11 Punkt, auf Zeilen im Abstand von 14 Punkt. Die Titel sind größer
+      und fett, die Einleitung ist kursiv, und das Wort
+      <span class="quote">„ripe“</span> darin ist fett <em class="emphasis">und</em> kursiv:
+      fett durch die Regel für <code class="literal">em</code>, kursiv, weil es in der
+      Einleitung steht.</p>
+<p class="para">Das ist <dfn class="firstterm">Vererbung</dfn><span id="characteristics-inherit-indexterm-1" class="indexterm"></span>. Ein Merkmal, das bei
+      einem Flow-Objekt angegeben ist, gilt für dieses Flow-Objekt und für
+      jedes Flow-Objekt darin, bis eines von ihnen es neu angibt. Was ein
+      inneres Flow-Objekt nicht selbst angibt, übernimmt es von dem
+      Flow-Objekt, das es umgibt. Jedes Merkmal wird für sich vererbt: Die
+      <code class="literal">sequence</code> des <code class="literal">em</code> gibt die
+      Schriftstärke an und übernimmt Schriftlage, Schriftgröße und
+      Schriftfamilie von außen.</p>
+<p class="para">Die Vererbung folgt dem Baum der Flow-Objekte, nicht dem Baum des
+      Dokuments. Meistens haben beide dieselbe Gestalt, weil die Regeln die
+      Kindknoten in das stellen, was sie erzeugen, und dann kann man
+      denken: <span class="quote">„Das <code class="literal">em</code> erbt von seinem
+      <code class="literal">intro</code>.“</span> Das stimmt nicht mehr, sobald eine
+      Regel mit <span id="characteristics-inherit-indexterm-2" class="indexterm"></span><code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> einen Knoten von
+      anderswo hereinholt: Dieser Knoten erbt von dort, wo seine
+      Flow-Objekte hinkommen, nicht von dort, wo er im Dokument
+      steht.</p>
+<p class="para">Was erbt das äußerste Flow-Objekt? Jedes Merkmal hat einen
+      <dfn class="firstterm">Anfangswert</dfn><span id="characteristics-inherit-indexterm-3" class="indexterm"></span>, den die Norm festlegt und der
+      gilt, wenn nichts angegeben wurde. Das Stylesheet
+      <code class="filename">initial.dsl</code> fragt nach einigen davon (wie es
+      fragt, ist das Thema des übernächsten Abschnitts):</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o initial.fot -d initial.dsl xml.dcl soup.xml</kbd>
+dazzle:initial.dsl:8:22:I: debug ""iso-serif""
+dazzle:initial.dsl:9:22:I: debug "10pt"
+dazzle:initial.dsl:10:22:I: debug "medium"
+dazzle:initial.dsl:11:22:I: debug "upright"
+dazzle:initial.dsl:12:22:I: debug "12pt"
+dazzle:initial.dsl:13:22:I: debug "start"
+dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
+<p class="para">Eine Schrift von 10 Punkt auf Zeilen von 12 Punkt, aufrecht, von
+      mittlerer Stärke; Absätze, die bündig am Zeilenanfang stehen und nicht
+      eingezogen sind. Das galt auf der Seite aus
+      <a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“</a> für alles, was dort nicht angegeben
+      war.</p>
+</section>
+<section id="characteristics-own" class="section">
+<h2 class="title"><span class="label">9.2. </span>Was nicht vererbt wird</h2>
+<p class="para"><span id="characteristics-own-indexterm-1" class="indexterm"></span>Nicht jedes Merkmal wird weitergegeben. Manche beschreiben das
+      Flow-Objekt selbst und nichts, was darin steht: den Abstand über einem
+      Absatz oder dass er mit dem nächsten auf einer Seite bleiben muss. Das
+      Stylesheet <code class="filename">group.dsl</code> stellt die Zutaten in eine
+      <code class="literal">display-<wbr>group</code> mit vier Merkmalen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> ingredients
+  (<span class="k">make</span> display-group
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">space-before:</span> <span class="n">6pt</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">display-group</span> <span class="a">space-before</span>=<span class="s">"6pt"</span> <span class="a">space-after</span>=<span class="s">"6pt"</span> <span class="a">start-indent</span>=<span class="s">"28.346pt"</span> <span class="a">font-size</span>=<span class="s">"9pt"</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">text</span>&#62;salt&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">display-group</span>&#62;</code></pre>
+<p class="para">Auf der Seite sind die vier Zutaten kleiner gesetzt als der Rest
+      und um einen Zentimeter eingezogen, und zwar jede von ihnen: Die
+      Absätze haben <span id="characteristics-own-indexterm-2" class="indexterm"></span><code class="literal">font<span class="nb">-s</span>ize:</code> und
+      <span id="characteristics-own-indexterm-3" class="indexterm"></span><code class="literal">start-<wbr>indent:</code> von der Gruppe geerbt. Und über der
+      ersten und unter der letzten Zutat ist Abstand, zwischen ihnen aber
+      keiner: <span id="characteristics-own-indexterm-4" class="indexterm"></span><code class="literal">space-<wbr>before:</code> und
+      <span id="characteristics-own-indexterm-5" class="indexterm"></span><code class="literal">space-<wbr>after:</code> gehören der Gruppe allein, und die
+      Absätze darin haben ihre eigenen, die niemand angegeben hat.</p>
+<p class="para"><span id="characteristics-own-indexterm-6" class="indexterm"></span>Zu welcher Art ein Merkmal gehört, ergibt sich aus seiner
+      Bedeutung, und mit etwas Übung werden Sie richtig raten. Von den
+      Merkmalen, die ein erstes Stylesheet verwendet:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Geerbt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-7" class="indexterm"></span><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code></td>
+<td class="entry">eine Zeichenkette, der Name der Schriftfamilie</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code></td>
+<td class="entry">eine Länge</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-8" class="indexterm"></span><code class="literal">font<span class="nb">-w</span>eight:</code></td>
+<td class="entry"><code class="literal">'medium</code>, <code class="literal">'bold</code>
+              und andere</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-9" class="indexterm"></span><code class="literal">font<span class="nb">-p</span>osture:</code></td>
+<td class="entry"><code class="literal">'upright</code>,
+              <code class="literal">'italic</code>,
+              <code class="literal">'oblique</code></td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-10" class="indexterm"></span><code class="literal">line<span class="nb">-s</span>pacing:</code></td>
+<td class="entry">eine Länge, von einer Grundlinie zur nächsten</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-11" class="indexterm"></span><code class="literal">quadding:</code></td>
+<td class="entry"><code class="literal">'start</code>, <code class="literal">'end</code>,
+              <code class="literal">'center</code>,
+              <code class="literal">'justify</code></td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">start-<wbr>indent:</code>,
+              <span id="characteristics-own-indexterm-12" class="indexterm"></span><code class="literal">end<span class="nb">-i</span>ndent:</code></td>
+<td class="entry">eine Länge, von der Kante des Satzspiegels aus</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-13" class="indexterm"></span><code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code></td>
+<td class="entry">eine Länge, die bei der ersten Zeile eines Absatzes
+              hinzukommt</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-14" class="indexterm"></span><code class="literal">color:</code></td>
+<td class="entry">eine Farbe (siehe unten)</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">space-<wbr>before:</code>,
+              <code class="literal">space-<wbr>after:</code></td>
+<td class="entry">eine Länge</td>
+<td class="entry">nein</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-15" class="indexterm"></span><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code></td>
+<td class="entry"><code class="literal">#t</code> oder <code class="literal">#f</code></td>
+<td class="entry">nein</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-16" class="indexterm"></span><code class="literal">break-<wbr>before:</code></td>
+<td class="entry"><code class="literal">'page</code> oder
+              <code class="literal">#f</code></td>
+<td class="entry">nein</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Auch die Maße der Seite, die
+      <a class="xref" href="stylesheet.html">Kapitel 12, „Ein vollständiges Stylesheet“</a> bei der Seitenfolge angibt
+      (<code class="literal">page<span class="nb">-w</span>idth:</code>, <code class="literal">left<span class="nb">-m</span>argin:</code>
+      und ihre Verwandten), werden vererbt.
+      <a class="xref" href="flow-objects.html">Kapitel 16, „Flow-Objekte“</a> führt jede Klasse mit allen ihren
+      Merkmalen auf.</p>
+</section>
+<section id="characteristics-relative" class="section">
+<h2 class="title"><span class="label">9.3. </span>Nach dem Geerbten fragen</h2>
+<p class="para"><span id="characteristics-relative-indexterm-1" class="indexterm"></span><span id="characteristics-relative-indexterm-2" class="indexterm"></span><span id="characteristics-relative-indexterm-3" class="indexterm"></span>Ein Titel soll anderthalbmal so groß sein wie der Text um ihn
+      herum, wie groß dieser auch ist. Ein hervorgehobenes Wort soll kursiv
+      sein, es sei denn, der Text ringsum ist schon kursiv. Für solche
+      Regeln muss ein Stylesheet fragen, was es erben würde, und für jedes
+      geerbte Merkmal gibt es zwei Prozeduren, die darauf antworten. Bei
+      <code class="literal">font<span class="nb">-s</span>ize:</code> heißen sie</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="characteristics-relative-indexterm-4" class="indexterm"></span><code class="literal">(inherited-<wbr>font<span class="nb">-s</span>ize)</code></dt>
+<dd class="listitem"><p class="para">der Wert, den das gerade erzeugte Flow-Objekt von außen
+            übernimmt: derjenige, der gilt, wenn das
+            <code class="literal">make</code> das Merkmal nicht angibt;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="characteristics-relative-indexterm-5" class="indexterm"></span><code class="literal">(actual-<wbr>font<span class="nb">-s</span>ize)</code></dt>
+<dd class="listitem"><p class="para">der Wert, der für das gerade erzeugte Flow-Objekt gilt,
+            einschließlich dessen, was dieses <code class="literal">make</code>
+            angibt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="characteristics-relative-indexterm-6" class="indexterm"></span>und bei den anderen entsprechend:
+      <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>,
+      <code class="literal">(actual-<wbr>line-<wbr>spacing)</code>. Das Stylesheet
+      <code class="filename">relative.dsl</code> gibt außer der Größe und dem
+      Zeilenabstand der Grundschrift und einem Einzug nichts absolut
+      an:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">2</span> (inherited-font-size))
+    <span class="a">line-spacing:</span> (* <span class="n">1.2</span> (actual-font-size))
+    (process-children)))
+
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">1.5</span> (inherited-font-size))
+    <span class="a">line-spacing:</span> (* <span class="n">1.2</span> (actual-font-size))
+    (process-children)))
+
+(<span class="k">element</span> intro
+  (<span class="k">make</span> paragraph
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))
+
+(<span class="k">element</span> item (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step (<span class="k">make</span> paragraph (process-children)))
+
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">0.8</span> (inherited-font-size))
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">10mm</span>)
+    (process-children)))
+
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> (<span class="k">if</span> (equal? (inherited-font-posture) 'italic)
+                      'upright
+                      'italic)
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"22pt"</span> <span class="a">line-spacing</span>=<span class="s">"26.4pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16.5pt"</span> <span class="a">line-spacing</span>=<span class="s">"19.8pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"upright"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">Der Titel des Buchs ist zweimal 11 Punkt groß, und sein
+      Zeilenabstand beträgt das 1,2-Fache seiner eigenen Größe:
+      <code class="literal">(actual-<wbr>font<span class="nb">-s</span>ize)</code> im Wert von
+      <code class="literal">line<span class="nb">-s</span>pacing:</code> ergibt die 22 Punkt, die dasselbe
+      <code class="literal">make</code> gerade verlangt hat. Die Regel für
+      <code class="literal">em</code> ist die erste in diesem Buch, deren
+      Entscheidung davon abhängt, was sie erbt: In der Einleitung, die
+      kursiv ist, wird das hervorgehobene Wort aufrecht gesetzt.
+      Ändern Sie die 11 Punkt bei der Seitenfolge, und alle anderen
+      Schriftgrößen richten sich danach.</p>
+<p class="para">Eine Bedeutung haben diese Prozeduren nur dort, wo ein Flow-Objekt
+      gerade seine Merkmale bekommt, und nur dort dürfen sie aufgerufen
+      werden: im Wert eines Merkmals. Das Stylesheet
+      <code class="filename">outside.dsl</code> ruft eine von ihnen im Inhalt eines
+      <code class="literal">make</code> auf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (literal <span class="s">"The size is "</span>
+             (number-&#62;string (/ (inherited-font-size) <span class="n">1pt</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o outside.fot -d outside.dsl xml.dcl soup.xml</kbd>
+dazzle:outside.dsl:6:32:E: procedure can only be used in evaluation of characteristic value</pre>
+<p class="para">Das ist auch der Grund, warum <code class="filename">initial.dsl</code>
+      weiter oben so aussieht, wie es aussieht: Es verpackt jede Frage in
+      die Prozedur <code class="literal">debug</code>, auf der die Werkbank aufbaut,
+      und stellt sie im Wert des Merkmals, nach dem es fragt.</p>
+</section>
+<section id="characteristics-style" class="section">
+<h2 class="title"><span class="label">9.4. </span>Stile mit einem Namen</h2>
+<p class="para">Die beiden Regeln für Titel in <code class="filename">inherit.dsl</code>
+      wiederholen sich, und ein richtiges Stylesheet hat ein Dutzend Arten
+      von Überschriften. Aus Merkmalen, die zusammengehören, kann man einen
+      Wert bilden, einen <dfn class="firstterm">Stil</dfn><span id="characteristics-style-indexterm-1" class="indexterm"></span>, und ihm einen Namen
+      geben. Ein <code class="literal">make</code> übernimmt einen Stil mit dem
+      Schlüsselwort <span id="characteristics-style-indexterm-2" class="indexterm"></span><code class="literal">use:</code>. Das Stylesheet
+      <code class="filename">style.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> heading
+  (<span class="k">style</span>
+    <span class="a">font-family-name:</span> <span class="s">"Helvetica"</span>
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">color:</span> (color (color-space
+                    <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>)
+                  <span class="n">0.6</span> <span class="n">0.1</span> <span class="n">0.1</span>)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> heading
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    <span class="a">line-spacing:</span> <span class="n">24pt</span>
+    (process-children)))
+
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> heading
+    <span class="a">font-size:</span> <span class="n">14pt</span>
+    <span class="a">line-spacing:</span> <span class="n">18pt</span>
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"20pt"</span> <span class="a">line-spacing</span>=<span class="s">"24pt"</span> <span class="a">font-family-name</span>=<span class="s">"Helvetica"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span> <span class="a">color</span>=<span class="s">"#991A1A"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"14pt"</span> <span class="a">line-spacing</span>=<span class="s">"18pt"</span> <span class="a">font-family-name</span>=<span class="s">"Helvetica"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span> <span class="a">color</span>=<span class="s">"#991A1A"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
+<p class="para">Was ein <code class="literal">make</code> selbst angibt, geht dem vor, was
+      in seinem Stil steht. Eine Regel kann also einen Stil verwenden und in
+      einem Punkt von ihm abweichen.</p>
+<p class="para">Ein Stil ist ein Bündel von Merkmalen, die vererbt werden sollen,
+      und nur geerbte Merkmale können darin stehen. Das Stylesheet
+      <code class="filename">not<span class="nb">-i</span>nherited.dsl</code> nimmt
+      <code class="literal">space-<wbr>before:</code> und
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> in einen Stil auf:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o not-inherited.fot -d not-inherited.dsl xml.dcl soup.xml</kbd>
+dazzle:not-inherited.dsl:4:3:E: "space-before:" is not a valid keyword in a style expression
+dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a style expression</pre>
+<p class="para">Diese beiden bleiben beim <code class="literal">make</code>. Wenn Sie nicht
+      sicher sind, ob ein Merkmal geerbt wird, finden Sie es mit dieser
+      Meldung (kein gültiges Schlüsselwort in einem Stil) am schnellsten
+      heraus.</p>
+<p class="para"><span id="characteristics-style-indexterm-3" class="indexterm"></span>Die Farbe im Stil braucht ein Wort der Erklärung. Eine Farbe ist
+      eine eigene Art von Wert. Die Prozedur <span id="characteristics-style-indexterm-4" class="indexterm"></span><code class="literal">color</code> bildet
+      sie aus einem Farbraum und den Zahlen, die dieser Farbraum verlangt;
+      einen Farbraum bildet <span id="characteristics-style-indexterm-5" class="indexterm"></span><code class="literal">color-<wbr>space</code> aus seinem
+      genormten Namen. Für Rot, Grün und Blau, jeweils zwischen 0 und 1, ist
+      es der oben genannte Farbraum. Der Flow-Objekt-Baum zeigt das Ergebnis
+      als <code class="literal">#991A1A</code>, und auf der Seite von
+      <code class="filename">style.pdf</code> stehen die beiden Titel dunkelrot in
+      einer serifenlosen Schrift über Text in Times. In einem Stylesheet mit
+      mehr als einer Farbe definieren Sie den Farbraum einmal und darauf
+      aufbauend eine kleine Prozedur <code class="literal">rgb</code>.</p>
+</section>
+<section id="characteristics-initial" class="section">
+<h2 class="title"><span class="label">9.5. </span>Die Anfangswerte festlegen</h2>
+<p class="para"><span id="characteristics-initial-indexterm-1" class="indexterm"></span><code class="filename">style.dsl</code> macht noch etwas anders: Es gibt
+      die Grundschrift nicht bei der Seitenfolge an, sondern deklariert
+      sie:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-initial-value</span> font-family-name <span class="s">"Times New Roman"</span>)
+(<span class="k">declare-initial-value</span> font-size <span class="n">11pt</span>)
+(<span class="k">declare-initial-value</span> line-spacing <span class="n">14pt</span>)</code></pre>
+<p class="para"><span id="characteristics-initial-indexterm-2" class="indexterm"></span><code class="literal">declare-<wbr>initial-<wbr>value</code> ersetzt den Anfangswert
+      eines geerbten Merkmals für das ganze Stylesheet. Wie eine Definition
+      steht es auf der obersten Ebene, und der Name des Merkmals wird ohne
+      den Doppelpunkt geschrieben. Im Flow-Objekt-Baum zeigt die
+      Satzmaschine diese Werte an einer <code class="literal">sequence</code>, die sie
+      um alles herumlegt:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">sequence</span> <span class="a">font-family-name</span>=<span class="s">"Times New Roman"</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;</code></pre>
+<p class="para">Welchen der beiden Wege Sie wählen, ist bei einem Stylesheet mit
+      einer einzigen Seitenfolge Geschmackssache. Bei mehreren Seitenfolgen
+      stehen die Angaben mit den Deklarationen nur einmal da.</p>
+</section>
+<section id="characteristics-exercises" class="section">
+<h2 class="title"><span class="label">9.6. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Verschieben Sie in <code class="filename">inherit.dsl</code> die Angabe
+          <code class="literal">font<span class="nb">-s</span>ize: 11pt</code> aus der Regel für
+          <code class="literal">cookbook</code> in die Regel für
+          <code class="literal">step</code>. Bevor Sie das Stylesheet ausführen: In
+          welcher Größe werden die Zutaten jetzt gesetzt?</p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie eine Regel für <code class="literal">step</code>, die
+          einen Arbeitsschritt um ein Zehntel kleiner setzt als den Text um
+          ihn herum und ihn um 5 mm einzieht, gerechnet von der Stelle, an
+          der dieser Text beginnt.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie einen Stil <code class="literal">small-<wbr>print</code>,
+          8 Punkt auf Zeilen von 10 Punkt, und verwenden Sie ihn für die
+          Zutaten und für die Anmerkungen; setzen Sie die Anmerkungen
+          außerdem kursiv.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="characteristics-solutions" class="section">
+<h2 class="title"><span class="label">9.7. </span>Lösungen</h2>
+<p class="para">1. In 10 Punkt, dem Anfangswert. Die Größe gilt jetzt für die
+      Absätze der Arbeitsschritte und für das, was darin steht, und für
+      sonst nichts; die Zutaten stehen nicht in einem
+      Arbeitsschritt.</p>
+<p class="para">2. und 3. Aus dem Stylesheet
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> small-print
+  (<span class="k">style</span>
+    <span class="a">font-size:</span> <span class="n">8pt</span>
+    <span class="a">line-spacing:</span> <span class="n">10pt</span>))
+
+(<span class="k">element</span> item
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> small-print
+    (process-children)))
+
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">0.9</span> (inherited-font-size))
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">5mm</span>)
+    (process-children)))
+
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> small-print
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<p class="para">Im Flow-Objekt-Baum ist ein Arbeitsschritt
+      <code class="literal">&#60;paragraph font<span class="nb">-s</span>ize="9.9pt"
+      start-<wbr>indent="14.173pt"&#62;</code> und eine Anmerkung
+      <code class="literal">&#60;paragraph font<span class="nb">-p</span>osture="italic" font<span class="nb">-s</span>ize="8pt"
+      line<span class="nb">-s</span>pacing="10pt"&#62;</code>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="rules.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Konstruktionsregeln</span></a><a rel="next" class="next" href="sosofos.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 10. Sosofos sind Werte</span></a></nav>
+</footer>
+</body>
+</html>

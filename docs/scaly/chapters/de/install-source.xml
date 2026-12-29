@@ -1,0 +1,199 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-source">
+  <title>Aus einer Arbeitskopie der Quellen</title>
+  <para>Wer Scaly ändern will, arbeitet in einer Arbeitskopie seines
+    Repositorys und baut die drei Programme dort. Dieses Kapitel sagt, was
+    dafür nötig ist, soweit es das Installieren betrifft: was der Rechner
+    braucht, welches einzelne Skript den Build erledigt, welches das Ergebnis
+    in den <envar>PATH</envar> bringt und welches es wieder herausnimmt, und
+    wie eine Arbeitskopie und ein installiertes Scaly auf einem Rechner
+    miteinander auskommen. Wie Scaly in allen seinen Teilen gebaut wird, ist
+    das Thema von <xref linkend="dev-building"/>.</para>
+  <para>Um Scaly auf ein System zu bringen, für das es keine fertigen
+    Programme gibt, ist keine Arbeitskopie nötig: Das Installationsskript baut
+    aus demselben Seed und verlangt dasselbe LLVM
+    (<xref linkend="install-installer-seed"/>).</para>
+
+  <section xml:id="install-source-needs">
+    <title>Was eine Arbeitskopie braucht</title>
+    <para><indexterm><primary>Arbeitskopie der Quellen</primary></indexterm><indexterm><primary>LLVM</primary></indexterm>Das Repository liegt unter
+      <uri>https://github.com/rschleitzer/Scaly</uri>:</para>
+    <programlisting language="sh">git clone https://github.com/rschleitzer/Scaly
+cd Scaly</programlisting>
+    <para>Gebaut wird aus dem Seed, der im Repository selbst liegt,
+      <filename>seed/</filename>; nötig ist deshalb, was ein Build aus dem
+      Seed braucht: LLVM 21 mit seinen Headern sowie
+      <command>clang</command> mit <command>clang++</command>. Die Skripte
+      einer Arbeitskopie rufen die beiden unter diesen Namen auf; der zweite
+      kompiliert die eine Datei des Compilers, die in C++ geschrieben
+      ist.</para>
+    <programlisting language="sh">brew install llvm@21
+sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
+    <para>Die erste Zeile ist für macOS mit Homebrew, die zweite für Ubuntu.
+      Die Version ist keine Untergrenze: Es muss LLVM 21 sein. Die Skripte
+      suchen die Werkzeuge und die Bibliothek dieser Version und keiner
+      anderen, und der Compiler wird gegen diese Bibliothek gelinkt. Die
+      Skripte finden LLVM dort, wo auch das Installationsskript es findet;
+      liegt es woanders, nennt <envar>LLVM21</envar> sein
+      Verzeichnis.</para>
+    <para>Vorher muss kein Scaly installiert sein, und ein installiertes ist
+      nicht beteiligt: Die Programme werden mit den Werkzeugen von LLVM und
+      dem C-Compiler aus dem Seed gebaut.</para>
+  </section>
+
+  <section xml:id="install-source-build">
+    <title>Bauen</title>
+    <para><indexterm><primary><filename>tools/build-from-seed.sh</filename></primary></indexterm><indexterm><primary>Seed</primary></indexterm>In der Wurzel der Arbeitskopie:</para>
+    <programlisting language="sh">tools/build-from-seed.sh</programlisting>
+    <para>Das Skript prüft die Dateien des Seeds mit
+      <command>shasum</command> oder <command>sha256sum</command> an
+      <filename>seed/SHA256SUMS</filename> und bricht ab, wenn eine
+      abweicht; findet es keines der beiden Programme, meldet es, dass der
+      Seed nicht geprüft wurde. Dann baut es, in ein Verzeichnis der
+      Arbeitskopie, das git ignoriert:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="4*"/>
+        <colspec colwidth="6*"/>
+        <tbody>
+          <row>
+            <entry><filename role="made">scalyc/build/scalyc</filename></entry>
+            <entry>den Compiler</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scalyc/build/scaly</filename></entry>
+            <entry>das Werkzeug</entry>
+          </row>
+          <row>
+            <entry><filename role="made">scalyc/build/scalyls</filename></entry>
+            <entry>den Sprachserver</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>und, mit dem soeben gebauten Compiler, das Laufzeitarchiv
+      <filename role="made">/tmp/libscaly.a</filename>. Diese Programme sind
+      gegen die LLVM-Bibliothek des Rechners gelinkt, wie die, die das
+      Installationsskript aus dem Seed baut.</para>
+    <para>Ein Programm der Arbeitskopie, das mit seinem Pfad gestartet wird,
+      findet die Pakete über das aktuelle Verzeichnis: Es ist dafür gedacht,
+      in der Wurzel der Arbeitskopie gestartet zu werden. Und
+      <command>scalyc</command> linkt ein Programm gegen das Archiv in
+      <filename role="made">/tmp</filename>, das ein Neustart des Rechners
+      löschen kann. Das Skript des nächsten Abschnitts hebt beide
+      Einschränkungen auf.</para>
+    <para><filename>build.sh</filename> in der Wurzel tut mehr: Es schreibt
+      zuerst die Quellen neu, die aus der Grammatik erzeugt werden, ruft dann
+      das Skript von oben auf und bereitet die Schnittstellen der Pakete vor.
+      Es ist der Build für alle, die Scaly ändern, und
+      <xref linkend="dev-building"/> beschreibt ihn, ebenso den Build unter
+      Windows, der einen anderen Weg geht.</para>
+  </section>
+
+  <section xml:id="install-source-install">
+    <title>In den <envar>PATH</envar>: <filename>tools/install.sh</filename></title>
+    <para><indexterm><primary><filename>tools/install.sh</filename></primary></indexterm><indexterm><primary><envar>BINDIR</envar></primary></indexterm>Dies ist nicht das Installationsskript der vorigen Kapitel; es ist
+      für eine Arbeitskopie unter macOS oder Linux da.</para>
+    <programlisting language="sh">tools/install.sh</programlisting>
+    <para>Was es tut:</para>
+    <orderedlist>
+      <listitem>
+        <para>Gibt es noch kein
+          <filename role="made">scalyc/build/scalyc</filename>, baut es
+          zuerst aus dem Seed.</para>
+      </listitem>
+      <listitem>
+        <para>Es baut das Laufzeitarchiv in die Arbeitskopie,
+          <filename role="made">lib/libscaly.a</filename>, wo ein Neustart es
+          nicht entfernt.</para>
+      </listitem>
+      <listitem>
+        <para>Es schreibt drei kleine Skripte namens
+          <command>scalyc</command>, <command>scaly</command> und
+          <command>scalyls</command> nach
+          <filename role="made">/usr/local/bin</filename>. Jedes setzt
+          <envar>SCALY_HOME</envar> auf die Arbeitskopie, sofern die Variable
+          nicht schon gesetzt ist, und startet das Programm dieses Namens in
+          <filename role="made">scalyc/build/</filename> des Verzeichnisses,
+          das die Variable nennt. Ist <envar>SCALY_HOME</envar> gesetzt,
+          findet das Programm die Pakete und das Archiv der Arbeitskopie von
+          jedem Verzeichnis aus.</para>
+      </listitem>
+    </orderedlist>
+    <para><indexterm><primary>Passwort</primary></indexterm>Dürfen Sie nicht nach
+      <filename role="made">/usr/local/bin</filename> schreiben, verschiebt
+      das Skript die drei Dateien dorthin mit <command>sudo</command>, das
+      nach Ihrem Passwort fragt. Ein Verzeichnis, das Ihnen gehört, braucht
+      keines:</para>
+    <programlisting language="sh">BINDIR="$HOME/.local/bin" tools/install.sh</programlisting>
+    <para>Am Ende meldet das Skript, ob dieses Verzeichnis in Ihrem
+      <envar>PATH</envar> steht; es trägt es nicht dort ein.</para>
+    <para>Die drei Skripte sind keine Kopien der Programme. Sie zeigen in die
+      Arbeitskopie. Wird ein Programm neu gebaut, läuft von da an das neue,
+      ohne dass dieses Skript noch einmal ausgeführt werden muss; und wird
+      eine Arbeitskopie verschoben oder entfernt, bleiben drei Skripte
+      zurück, die nichts mehr starten.</para>
+  </section>
+
+  <section xml:id="install-source-uninstall">
+    <title>Und wieder heraus: <filename>tools/uninstall.sh</filename></title>
+    <para><indexterm><primary><filename>tools/uninstall.sh</filename></primary></indexterm><indexterm><primary>Entfernen</primary></indexterm>Das andere Skript macht das rückgängig, mit demselben
+      <envar>BINDIR</envar>, falls eines angegeben war:</para>
+    <programlisting language="sh">tools/uninstall.sh</programlisting>
+    <para>Es entfernt jedes der drei Skripte, wenn das Installationsskript
+      der Arbeitskopie es geschrieben hat – es sucht die Zeile, in der das
+      steht –, und lässt eine Datei dieses Namens liegen, die etwas anderes
+      ist; mit <envar>FORCE</envar><literal>=1</literal>
+      entfernt es auch sie. <command>sudo</command> benutzt es nur, wenn in
+      das Verzeichnis nicht geschrieben werden darf. Es entfernt das
+      Laufzeitarchiv und die Objektdateien in
+      <filename role="made">lib/</filename>, die es kennt, und die in
+      <filename role="made">/tmp</filename>. Findet sich danach noch ein
+      <command>scalyc</command> im <envar>PATH</envar>, meldet es, welches.
+      Die Programme in <filename role="made">scalyc/build/</filename> und die
+      Quellen bleiben, wie sie sind.</para>
+  </section>
+
+  <section xml:id="install-source-beside">
+    <title>Eine Arbeitskopie neben einem installierten Scaly</title>
+    <para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm><indexterm><primary><envar>PATH</envar></primary><secondary>eine Arbeitskopie und ein installiertes Scaly</secondary></indexterm>Keines von beiden ändert die Programme des anderen. Gemeinsam haben
+      sie die Namen der drei Befehle, das Verzeichnis
+      <filename role="made">.scaly</filename> in Ihrem Benutzerverzeichnis mit
+      seinem Cache und seinen geholten Paketen, und eine Variable.</para>
+    <variablelist>
+      <varlistentry>
+        <term>Die Namen</term>
+        <listitem>
+          <para>Welches <command>scaly</command> mit einem bloßen
+            <userinput>scaly</userinput> gestartet wird, entscheidet der
+            <envar>PATH</envar>: das erste darin. Die Zeile, die das
+            Installationsskript von scaly.io schreibt, stellt sein Verzeichnis
+            an den Anfang; in einer Shell, die diese Zeile liest, wird also
+            das installierte Scaly vor den Skripten in
+            <filename role="made">/usr/local/bin</filename> gefunden.
+            <userinput>command -v scaly</userinput> gibt aus, welches eine
+            Shell nimmt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Der Cache</term>
+        <listitem>
+          <para>Beide kompilieren Pakete in denselben Cache. Das ist
+            unbedenklich: Ein Eintrag wird unter einem Schlüssel aufbewahrt,
+            in den der Compiler eingeht, der ihn erzeugt hat
+            (<xref linkend="mod-package-cache"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_HOME</envar></term>
+        <listitem>
+          <para>Die Skripte der Arbeitskopie setzen die Variable nur für das
+            Programm, das sie starten. Exportieren Sie sie stattdessen in
+            Ihrer Shell, liest jedes Scaly-Programm, das aus dieser Shell
+            gestartet wird, die Pakete des Verzeichnisses, das sie nennt –
+            auch die installierten Programme
+            (<xref linkend="install-keeping-place"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</chapter>

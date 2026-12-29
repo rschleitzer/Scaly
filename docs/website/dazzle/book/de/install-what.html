@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Was es zu installieren gibt – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="book-install.html" title="Installation">
+<link rel="next" href="install-programs.html" title="Kapitel 2. Die Programme installieren">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-what.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 1. Was es zu installieren gibt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-programs.html" title="Kapitel 2. Die Programme installieren"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-what.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Was es zu installieren gibt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-what.html#install-what-forms"><span class="label">1.1. </span>Die Formen, in denen es dazzle gibt</a></li>
+<li class="section"><a href="install-what.html#appendix-building-install-release"><span class="label">1.2. </span>Was ein Release enthält</a></li>
+<li class="section"><a href="install-what.html#install-what-needs"><span class="label">1.3. </span>Was ein Rechner braucht</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-what-indexterm-1" class="indexterm"></span><span id="install-what-indexterm-2" class="indexterm"></span><span id="install-what-indexterm-3" class="indexterm"></span><span id="install-what-indexterm-4" class="indexterm"></span><span id="install-what-indexterm-5" class="indexterm"></span><span id="install-what-indexterm-6" class="indexterm"></span><span id="install-what-indexterm-7" class="indexterm"></span><span id="install-what-indexterm-8" class="indexterm"></span><span id="install-what-indexterm-9" class="indexterm"></span><span id="install-what-indexterm-10" class="indexterm"></span>dazzle wird fertig gebaut ausgeliefert. Nichts davon muss
+    kompiliert werden, und nichts muss vorher installiert sein: keine
+    Laufzeitumgebung, kein TeX, keine Bibliothek des Systems außer der,
+    die jedes Programm verwendet. Dieses Kapitel sagt, was es zu
+    installieren gibt, für welche Rechner es gedacht ist und was ein
+    Release enthält. Die folgenden Kapitel zeigen, wie die Teile einzeln
+    installiert werden, wie der Rechner eingerichtet wird, damit dazzle
+    auf ihm arbeitet, und wie alles wieder entfernt wird.</p>
+<section id="install-what-forms" class="section">
+<h2 class="title"><span class="label">1.1. </span>Die Formen, in denen es dazzle gibt</h2>
+<p class="para"><span id="install-what-forms-indexterm-1" class="indexterm"></span>dazzle besteht aus drei Programmen. <b class="command">dazzle</b>
+      ist die Satzmaschine: Sie liest ein Dokument und ein Stylesheet und
+      setzt Seiten oder schreibt Text. <b class="command">onsgmls</b> ist ihr
+      Parser allein; er gibt aus, was er aus einem SGML- oder
+      XML-Dokument gelesen hat. <b class="command">dssslls</b> ist der
+      Sprachserver, den ein Editor startet, um ein Stylesheet zu prüfen,
+      während es geschrieben wird. Ein Release liefert die Programme in
+      vier Formen aus, und jede wird für sich installiert:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 31%"><col style="width: 46%"><col style="width: 23%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">Für wen</th>
+<th class="entry" scope="col">Installiert in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Die drei Programme für eine Kommandozeile, ein Archiv
+              für jedes von sechs Systemen</td>
+<td class="entry">wer Dokumente setzt oder Code erzeugt, von Hand oder
+              in einem Build</td>
+<td class="entry"><a class="xref" href="install-programs.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Erweiterung für Visual Studio Code, ein Paket für
+              jedes System, mit dem Sprachserver und der Satzmaschine
+              darin</td>
+<td class="entry">wer in diesem Editor Stylesheets schreibt; die
+              Erweiterung braucht keine Programme, die daneben
+              installiert sind</td>
+<td class="entry"><a class="xref" href="install-editor.html">Kapitel 4</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Programme als WebAssembly, ein Archiv für alle
+              Systeme</td>
+<td class="entry">wer die Satzmaschine, den Parser oder den Sprachserver
+              in eine Webseite einbaut oder unter node ausführt</td>
+<td class="entry"><a class="xref" href="install-web.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry">Diese Bücher, je ein PDF, auf Englisch und auf
+              Deutsch</td>
+<td class="entry">wer sie ohne Netz liest</td>
+<td class="entry"><a class="xref" href="install-what.html#appendix-building-install-release">Abschnitt 1.2</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine fünfte Form sind die Quellen. Aus ihnen werden die
+      Programme mit den Werkzeugen der Sprache gebaut, in der sie
+      geschrieben sind, nämlich Scaly. Das ist der Weg für ein System,
+      für das es kein Archiv gibt
+      (<a class="xref" href="install-programs.html#appendix-building-install-scaly">Abschnitt 2.6</a>). Im
+      <cite class="citetitle">Entwicklerhandbuch</cite> werden die Programme aus
+      einer Arbeitskopie gebaut (<a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</section>
+<section id="appendix-building-install-release" class="section">
+<h2 class="title"><span class="label">1.2. </span>Was ein Release enthält</h2>
+<p class="para"><span id="appendix-building-install-release-indexterm-1" class="indexterm"></span><span id="appendix-building-install-release-indexterm-2" class="indexterm"></span>Die Releases stehen auf der Seite
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazzle/<wbr>releases</code>. Ein
+      Release ist nach dem Datum und dem Commit der Quellen benannt, aus
+      denen es gebaut wurde,
+      <code class="literal"><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var></code>,
+      und ebenso seine Dateien. An den Versionen der Pakete lassen sich
+      zwei Releases nicht unterscheiden: Eine Version wird mit einem
+      Release veröffentlicht, und bis zum nächsten wird an ihr
+      weitergearbeitet. Ein Programm aus einem Release meldet alle drei
+      Angaben, seine Version, das Datum und den Commit; ein von Hand
+      gebautes meldet nur die Version.</p>
+<p class="para">Ein Release hat für jedes von sechs Systemen ein Archiv mit den
+      Programmen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 60%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">System</th>
+<th class="entry" scope="col">Der Name des Archivs endet auf</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">macOS 26 auf Apple-Chips</td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>arm64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">macOS 15 und neuer auf Intel</td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>x86_64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux auf x86-64 mit der C-Bibliothek glibc 2.34 oder
+              neuer (RHEL 9 und seine Nachbauten, Debian 12, Ubuntu 22.04
+              und was danach kam)</td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>x86_64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux auf arm64, ebenso</td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>aarch64<wbr>.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows 10 und neuer auf x64</td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>x86_64.zip</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows 11 auf arm64</td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>arm64.zip</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Jeder dieser Namen beginnt mit
+      <code class="filename">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var></code>.
+      Ausgepackt ergibt jedes Archiv ein einziges Verzeichnis, das so
+      heißt wie das Archiv und diese Dateien enthält:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">dazzle</code>,
+              <code class="filename">onsgmls</code>,
+              <code class="filename">dssslls</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-3" class="indexterm"></span>die Satzmaschine, der Parser und der Sprachserver;
+              unter Windows jeweils mit der Endung
+              <code class="filename">.exe</code>. Sie brauchen nichts neben sich
+              und dürfen überall liegen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">xml.dcl</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-4" class="indexterm"></span>die SGML-Deklaration für XML, die Datei, die in jeder
+              Kommandozeile vor einem XML-Dokument genannt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dsssl/</code></td>
+<td class="entry">der Katalog und die drei Dokumenttypen, mit denen ein
+              Stylesheet gelesen wird, samt dem Prolog mit den
+              Definitionen. Die Satzmaschine trägt das alles in sich und
+              braucht keine dieser Dateien. Sie sind für
+              <b class="command">onsgmls</b> da und für jedes andere
+              SGML-Werkzeug, das ein Stylesheet lesen soll; ein solches
+              Werkzeug erfährt von ihnen durch
+              <span id="appendix-building-install-release-indexterm-5" class="indexterm"></span><code class="literal">SGML_CATALOG_<wbr>FILES</code>
+              (<a class="xref" href="install-working.html#install-working-catalogs">Abschnitt 3.5</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">VERSION</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-6" class="indexterm"></span>um welchen Build es sich handelt: in der ersten Zeile
+              die Version der Satzmaschine, das Datum, der Commit und das
+              System, in der zweiten die Version des Pakets, das PDF
+              schreibt, mit dem Stand seiner Quellen. Die dritte
+              Zeile ist die Adresse des Repositorys, und eine vierte
+              nennt, womit die Programme trainiert wurden:
+              <span class="quote">„profiles trained on
+              https://github.com/rschleitzer/Scaly at“</span> (Profile,
+              trainiert mit dem Stand) und einen Commit dieses
+              Repositorys. Wurden die Programme eines
+              Archivs mit dem gebaut, was auf einem anderen System
+              gemessen wurde (<a class="xref" href="dev-release.html">Kapitel 19, „Ein Release“ im Buch <cite>Entwicklerhandbuch</cite></a>), steht das
+              in einer weiteren Zeile.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">README.txt</code>,
+              <code class="filename">LICENSE</code></td>
+<td class="entry">was im Archiv liegt, in einem Dutzend Zeilen, und die
+              Lizenz (<a class="xref" href="appendix-heritage.html#appendix-heritage-licence">Abschnitt E.4, „Die Lizenz“ im Buch <cite>Benutzerhandbuch</cite></a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="appendix-building-install-release-indexterm-7" class="indexterm"></span>Neben den sechs Archiven hat ein Release dieselben Programme
+      für eine Webseite (<a class="xref" href="install-web.html#appendix-building-web">Abschnitt 5.1</a>), die
+      Erweiterung für Visual Studio Code in sieben Paketen
+      (<a class="xref" href="install-editor.html#appendix-building-editor">Abschnitt 4.1</a>) und diese Bücher als
+      drei PDF-Dateien, gesetzt von der Satzmaschine dieses Release:
+      <code class="filename">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>install.pdf</code>
+      ist dieses Buch; derselbe Name mit
+      <code class="filename"><span class="nb">-u</span>ser.pdf</code> und
+      <code class="filename"><span class="nb">-d</span>eveloper.pdf</code> am Ende steht für das
+      <cite class="citetitle">Benutzerhandbuch</cite> und das
+      <cite class="citetitle">Entwicklerhandbuch</cite>. Die Namen
+      derselben drei Bücher auf Deutsch enden auf
+      <code class="filename"><span class="nb">-i</span>nstall<wbr>.de.pdf</code>,
+      <code class="filename"><span class="nb">-u</span>ser.de.pdf</code> und
+      <code class="filename"><span class="nb">-d</span>eveloper<wbr>.de.pdf</code>. Neben jeder Datei liegt
+      eine zweite, an deren Namen <code class="filename">.sha256</code> angehängt
+      ist; sie enthält die Prüfsumme der ersten. Die Datei
+      <code class="filename">SHA256SUMS</code> enthält die Prüfsummen aller
+      Dateien.</p>
+<p class="para">Die Bücher lassen sich auch im Netz lesen, als Seiten unter
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>dazzle<span class="nb">/b</span>ook/</code>. Dort stehen die Bücher
+      des neuesten Release; die PDF-Dateien eines Release dagegen sind
+      die Bücher auf dem Stand, den sie hatten, als es entstand.</p>
+</section>
+<section id="install-what-needs" class="section">
+<h2 class="title"><span class="label">1.3. </span>Was ein Rechner braucht</h2>
+<p class="para"><span id="install-what-needs-indexterm-1" class="indexterm"></span>Nötig sind eines der sechs Systeme aus der Tabelle und Platz
+      für etwa zehn Megabyte. Die Skripte, die die Programme
+      installieren, fragen nach keinem Passwort und brauchen keine
+      Administratorrechte. Das Netz brauchen sie nur, um ein einziges
+      Archiv und dessen Prüfsumme zu holen; auf einem Rechner ohne Netz
+      wird ein Archiv, das Sie dorthin mitbringen, aus dem Verzeichnis
+      installiert, in dem es liegt
+      (<a class="xref" href="install-programs.html#appendix-building-install-checksum">Abschnitt 2.4</a>). Die
+      Programme selbst verwenden das Netz nie.</p>
+<p class="para">Drei Dinge bringt dazzle nicht mit. Ein Rechner hat sie schon,
+      oder er bekommt sie ein für alle Mal
+      (<a class="xref" href="install-working.html">Kapitel 3</a>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Schriften</em> für Seiten. Die
+          Satzmaschine setzt ein PDF in den Schriften, die der Rechner
+          hat; hat er keine, nimmt sie die vierzehn, die jedes
+          Leseprogramm für PDF kennt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Trennmuster</em> für Wörter, die am
+          Zeilenende getrennt werden. Sie sind für jede Sprache die
+          Arbeit anderer und stehen unter eigenen Lizenzen; mit dazzle
+          kommen keine.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Dokumenttypen</em>. Die Satzmaschine bringt
+          den mit, mit dem ein Stylesheet gelesen wird. Der Dokumenttyp
+          der Dokumente, der von DocBook oder ein eigener, liegt dort, wo
+          die Dokumente ihn angeben oder wohin ein Katalog den Parser
+          schickt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Für einen Rechner mit einem anderen als diesen sechs Systemen
+      müssen die Programme gebaut werden. Dazu braucht es die
+      Scaly-Werkzeuge und git; was noch nötig ist, steht in
+      <a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-programs.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Die Programme installieren</span></a></nav>
+</footer>
+</body>
+</html>

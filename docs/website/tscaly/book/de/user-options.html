@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang A. Die Optionen – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="user-performance.html" title="Kapitel 7. Leistung, und wie sie gemessen wird">
+<link rel="next" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../user-options.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang A. Die Optionen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="user-performance.html" title="Kapitel 7. Leistung, und wie sie gemessen wird"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-index.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../user-options.html">English</a></nav>
+</header>
+<main id="text">
+<section id="user-options" class="appendix">
+<h1 class="title"><span class="label">Anhang A. </span>Die Optionen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="user-options.html#user-options-reading"><span class="label">A.1. </span>Wie die Tabellen zu lesen sind</a></li>
+<li class="section"><a href="user-options.html#user-options-compiler"><span class="label">A.2. </span>Die Optionen des Compilers</a><ol>
+<li class="section"><a href="user-options.html#user-options-command-line-options"><span class="label">A.2.1. </span>Kommandozeilenoptionen (Command-line Options)</a></li>
+<li class="section"><a href="user-options.html#user-options-output-formatting"><span class="label">A.2.2. </span>Formatierung der Ausgabe (Output Formatting)</a></li>
+<li class="section"><a href="user-options.html#user-options-compiler-diagnostics"><span class="label">A.2.3. </span>Diagnosen des Compilers (Compiler Diagnostics)</a></li>
+<li class="section"><a href="user-options.html#user-options-projects"><span class="label">A.2.4. </span>Projekte (Projects)</a></li>
+<li class="section"><a href="user-options.html#user-options-emit"><span class="label">A.2.5. </span>Emit</a></li>
+<li class="section"><a href="user-options.html#user-options-type-checking"><span class="label">A.2.6. </span>Typprüfung (Type Checking)</a></li>
+<li class="section"><a href="user-options.html#user-options-watch-and-build-modes"><span class="label">A.2.7. </span>Überwachungs- und Build-Modus (Watch and Build Modes)</a></li>
+<li class="section"><a href="user-options.html#user-options-language-and-environment"><span class="label">A.2.8. </span>Sprache und Umgebung (Language and Environment)</a></li>
+<li class="section"><a href="user-options.html#user-options-modules"><span class="label">A.2.9. </span>Module (Modules)</a></li>
+<li class="section"><a href="user-options.html#user-options-javascript-support"><span class="label">A.2.10. </span>Unterstützung für JavaScript (JavaScript Support)</a></li>
+<li class="section"><a href="user-options.html#user-options-interop-constraints"><span class="label">A.2.11. </span>Einschränkungen für das Zusammenspiel (Interop Constraints)</a></li>
+<li class="section"><a href="user-options.html#user-options-completeness"><span class="label">A.2.12. </span>Vollständigkeit (Completeness)</a></li>
+<li class="section"><a href="user-options.html#user-options-editor-support"><span class="label">A.2.13. </span>Unterstützung für Editoren (Editor Support)</a></li>
+<li class="section"><a href="user-options.html#user-options-without-a-group"><span class="label">A.2.14. </span>Ohne Gruppe</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-options.html#user-options-watch"><span class="label">A.3. </span>Die Optionen des Überwachens</a></li>
+<li class="section"><a href="user-options.html#user-options-build"><span class="label">A.4. </span>Die Optionen eines Builds</a></li>
+<li class="section"><a href="user-options.html#user-options-shared"><span class="label">A.5. </span>Was ein Build mit einer Kompilierung gemeinsam hat</a></li>
+<li class="section"><a href="user-options.html#user-options-keys"><span class="label">A.6. </span>Die Schlüsselwörter</a></li>
+<li class="section"><a href="user-options.html#user-options-codes"><span class="label">A.7. </span>Die Codes, auf die der Probelauf stieß</a></li>
+<li class="section"><a href="user-options.html#user-options-again"><span class="label">A.8. </span>Wie die Tabellen entstehen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-options-indexterm-1" class="indexterm"></span><span id="user-options-indexterm-2" class="indexterm"></span>Dieser Anhang führt jede Option auf, die die Kommandozeile der
+    Portierung deklariert. Die Portierung hat die Optionen in einer einzigen
+    Datei, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TsOptionDecls<wbr>.scaly</code>,
+    die nicht von Hand geschrieben ist:
+    <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code> generiert sie
+    aus den Deklarationen des Originals. Die Datei hat drei Tabellen: 125
+    Deklarationen für den Compiler, darunter <code class="option"><span class="nb">--h</span>elp</code> zweimal,
+    einmal für jeden seiner Kurznamen; 7 für das Überwachen; 7 für einen
+    Build.</p>
+<p class="para">Auch die Tabellen dieses Anhangs hat ein Skript aus dieser Datei
+    generiert, sodass keine Zeile abgetippt ist. Die beiden rechten Spalten
+    stammen aber nicht aus der Datei, sondern aus einem Probelauf, in dem
+    dasselbe Skript dem Compiler jede Option einmal übergeben hat (<a class="xref" href="user-options.html#user-options-again">Abschnitt A.8</a>). Eine Option steht in diesem Anhang, weil
+    die Portierung sie deklariert. Das heißt, dass die Kommandozeile den Namen
+    kennt. Es heißt nicht, dass die Option tut, was ihr Name verspricht: Was
+    über diesen einen Probelauf hinaus ausprobiert wurde, steht Option für
+    Option in <a class="xref" href="user-command-line.html">Kapitel 2</a> und <a class="xref" href="user-compiling.html">Kapitel 3</a>, und was insgesamt portiert ist, in <a class="xref" href="user-ported.html">Kapitel 5</a>.</p>
+<section id="user-options-reading" class="section">
+<h2 class="title"><span class="label">A.1. </span>Wie die Tabellen zu lesen sind</h2>
+<p class="para">Eine Option wird mit zwei Bindestrichen oder mit einem geschrieben,
+      in beliebiger Groß- und Kleinschreibung; gibt es einen Kurznamen, steht
+      er hinter dem Namen. Wie der Wert geschrieben wird, ergibt sich
+      aus der Art (<a class="xref" href="user-command-line.html#user-command-line-arguments">Abschnitt 2.6</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">boolescher Wert</dt>
+<dd class="listitem"><p class="para">Ein Schalter: Er ist eingeschaltet, wenn er genannt wird, oder
+            es folgt ihm <code class="literal">true</code> oder
+            <code class="literal">false</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zeichenkette, Zahl</dt>
+<dd class="listitem"><p class="para">Das nächste Argument ist der Wert.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">eines von</dt>
+<dd class="listitem"><p class="para">Das nächste Argument ist ein Schlüsselwort aus einer festen Menge
+            (<a class="xref" href="user-options.html#user-options-keys">Abschnitt A.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Liste von Zeichenketten, Liste von Schlüsselwörtern</dt>
+<dd class="listitem"><p class="para">Das nächste Argument wird an seinen Kommas geteilt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Objekt, Liste von Objekten</dt>
+<dd class="listitem"><p class="para">Ein Wert, der sich nur in einer Konfigurationsdatei schreiben
+            lässt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="user-options-reading-indexterm-1" class="indexterm"></span>Der Probelauf ist für jede Option derselbe. Für die Spalte
+      <span class="quote">„Auf der Kommandozeile“</span> wurde eine Datei von zwei Zeilen, die
+      keinen Fehler enthält, mit der Option hinter dem Dateinamen kompiliert:
+      ein Schalter allein, eine Zahl als <code class="literal">1</code>, von einer Menge
+      von Schlüsselwörtern das erste, eine Liste mit einem Element und jeder
+      Text als <code class="literal">x</code> (die Locale als <code class="literal">en</code>). Eine
+      Option des Überwachens wurde bei einem Projekt hinter
+      <code class="option"><span class="nb">--w</span>atch</code> angegeben, eine Option eines Builds bei
+      demselben Projekt hinter <code class="option"><span class="nb">--b</span>uild</code>. Für die Spalte
+      <span class="quote">„In <code class="filename made">tsconfig.json</code>“</span> wurde
+      dieselbe Datei als Projekt kompiliert, dessen Konfigurationsdatei
+      die Option setzt, unter <code class="literal">compilerOptions</code> oder – mit
+      <code class="option"><span class="nb">--w</span>atch</code> auf der Kommandozeile – unter
+      <code class="literal">watchOptions</code>, mit demselben Wert in der Form, die
+      JSON dafür hat. Die Optionen eines Builds wurden dort nicht ausprobiert,
+      und in ihren Zellen steht ein Bindestrich. Die übrigen Zellen sagen, was
+      der Schritt geantwortet hat:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">angenommen</dt>
+<dd class="listitem"><p class="para">Der Exit-Status war <code class="literal">Success</code> (Erfolg). Bei
+            einer Option, die ändert, was eine Kompilierung tut, heißt das nur,
+            dass sie gelesen wurde und die Kompilierung durchlief; bei einer
+            Option, die ein eigener Befehl ist – <code class="option"><span class="nb">--h</span>elp</code>,
+            <code class="option"><span class="nb">--i</span>nit</code>, <code class="option"><span class="nb">--s</span>howConfig</code> –, dass der
+            Befehl ausgeführt wurde. Drei Optionen zeigen, wie wenig das Wort
+            besagen kann: <code class="option"><span class="nb">--g</span>enerateCpuProfile</code> wird
+            angenommen, und der Schritt schreibt das JavaScript, aber kein
+            Profil; <code class="option"><span class="nb">--b</span>uilders</code> wird angenommen, und die
+            Quellen des Treibers fragen sie nirgends ab;
+            <code class="option"><span class="nb">--c</span>heckers</code> wird angenommen und ändert die Anzahl
+            der Checker nicht (<a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">ein Code wie <code class="literal">TS5069</code></dt>
+<dd class="listitem"><p class="para">Der Schritt hat einen Fehler gemeldet, und dies ist der Code
+            des ersten. Die meisten dieser Codes sagen, dass die Option eine
+            andere Option neben sich braucht, dass sie nur auf die
+            Kommandozeile oder nur in die Konfigurationsdatei gehört oder dass
+            sie einen wirklichen Pfad oder Namen braucht, wo der Probelauf
+            <code class="literal">x</code> angab; die Texte stehen in <a class="xref" href="user-options.html#user-options-codes">Abschnitt A.7</a>. <span class="quote">„erzeugt“</span> hinter dem
+            Code sagt, dass der Status
+            <code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code> (Diagnosen
+            vorhanden, Ausgabedateien geschrieben) war: Das Schreiben der Dateien
+            wurde nicht unterbunden (<a class="xref" href="user-diagnostics.html#user-diagnostics-status">Abschnitt 4.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">hält an</dt>
+<dd class="listitem"><p class="para">Der Schritt endete mit <code class="literal">==== UNPORTED</code> und
+            der angegebenen Kennung (<a class="xref" href="user-diagnostics.html#user-diagnostics-unported">Abschnitt 4.7</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Bei keinem Probelauf ist das Programm selbst abgebrochen.</p>
+</section>
+<section id="user-options-compiler" class="section">
+<h2 class="title"><span class="label">A.2. </span>Die Optionen des Compilers</h2>
+<p class="para">Die Gruppen sind die des Originals, in der Reihenfolge, in der
+      sie in der Tabelle der Portierung zum ersten Mal vorkommen; es
+      sind die Überschriften, unter denen <code class="option"><span class="nb">--a</span>ll</code>
+      die Optionen mit ihren Beschreibungen ausgibt (<a class="xref" href="user-command-line.html#user-command-line-help">Abschnitt 2.7.1</a>). Eine Option,
+      <code class="option"><span class="nb">--i</span>gnoreDeprecations</code>, hat in der Tabelle keine Gruppe;
+      sie steht als letzte, unter einer Überschrift, die nur dieser Anhang
+      hat. Eine Option, bei deren Art <span class="quote">„nur <code class="filename made">tsconfig.json</code>“</span> steht, kann auf der
+      Kommandozeile zurückgenommen, aber nicht gesetzt werden.</p>
+<section id="user-options-command-line-options" class="section">
+<h3 class="title"><span class="label">A.2.1. </span>Kommandozeilenoptionen (Command-line Options)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--a</span>ll</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--c</span>heckers</code></td>
+<td class="entry">Zahl</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--h</span>elp</code>, <code class="option"><span class="nb">-h</span></code>, <code class="option"><span class="nb">-?</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry"><code class="literal">TS6266</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--i</span>gnoreConfig</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry"><code class="literal">TS6266</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--i</span>nit</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--l</span>istFilesOnly</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry"><code class="literal">TS6266</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--l</span>ocale</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry"><code class="literal">TS6266</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--p</span>profDir</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--p</span>roject</code>, <code class="option"><span class="nb">-p</span></code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">TS5042</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--q</span>uiet</code>, <code class="option"><span class="nb">-q</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--s</span>howConfig</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry"><code class="literal">TS6266</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--s</span>ingleThreaded</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--v</span>ersion</code>, <code class="option"><span class="nb">-v</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-command-line-options-indexterm-14" class="indexterm"></span><code class="option"><span class="nb">--w</span>atch</code>, <code class="option"><span class="nb">-w</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry"><code class="literal">TS6266</code>, erzeugt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-output-formatting" class="section">
+<h3 class="title"><span class="label">A.2.2. </span>Formatierung der Ausgabe (Output Formatting)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-output-formatting-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--n</span>oErrorTruncation</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-output-formatting-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--p</span>reserveWatchOutput</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-output-formatting-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--p</span>retty</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-compiler-diagnostics" class="section">
+<h3 class="title"><span class="label">A.2.3. </span>Diagnosen des Compilers (Compiler Diagnostics)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--d</span>iagnostics</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--e</span>xplainFiles</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--e</span>xtendedDiagnostics</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--g</span>enerateCpuProfile</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--g</span>enerateTrace</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--l</span>istEmittedFiles</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--l</span>istFiles</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--n</span>oCheck</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-compiler-diagnostics-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--t</span>raceResolution</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-projects" class="section">
+<h3 class="title"><span class="label">A.2.4. </span>Projekte (Projects)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-projects-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--c</span>omposite</code></td>
+<td class="entry">boolescher Wert, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6230</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-projects-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--d</span>isableReferencedProjectLoad</code></td>
+<td class="entry">boolescher Wert, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6230</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-projects-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--d</span>isableSolutionSearching</code></td>
+<td class="entry">boolescher Wert, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6230</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-projects-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--d</span>isableSourceOfProjectReferenceRedirect</code></td>
+<td class="entry">boolescher Wert, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6230</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-projects-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--i</span>ncremental</code>, <code class="option"><span class="nb">-i</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5074</code>, erzeugt</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-projects-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--t</span>sBuildInfoFile</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-emit" class="section">
+<h3 class="title"><span class="label">A.2.5. </span>Emit</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--d</span>eclaration</code>, <code class="option"><span class="nb">-d</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--d</span>eclarationDir</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--d</span>eclarationMap</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--d</span>ownlevelIteration</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5102</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5102</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--e</span>mitBOM</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--e</span>mitDeclarationOnly</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--i</span>mportHelpers</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--i</span>nlineSourceMap</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--i</span>nlineSources</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5051</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5051</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--m</span>apRoot</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--n</span>ewLine</code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--n</span>oEmit</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--n</span>oEmitHelpers</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-14" class="indexterm"></span><code class="option"><span class="nb">--n</span>oEmitOnError</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-15" class="indexterm"></span><code class="option"><span class="nb">--o</span>utDir</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-16" class="indexterm"></span><code class="option"><span class="nb">--o</span>utFile</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">hält an: <code class="literal">removed-<wbr>option</code></td>
+<td class="entry">hält an: <code class="literal">removed-<wbr>option</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-17" class="indexterm"></span><code class="option"><span class="nb">--p</span>reserveConstEnums</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-18" class="indexterm"></span><code class="option"><span class="nb">--r</span>emoveComments</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-19" class="indexterm"></span><code class="option"><span class="nb">--s</span>ourceMap</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-20" class="indexterm"></span><code class="option"><span class="nb">--s</span>ourceRoot</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">TS5051</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5051</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-emit-indexterm-21" class="indexterm"></span><code class="option"><span class="nb">--s</span>tripInternal</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-type-checking" class="section">
+<h3 class="title"><span class="label">A.2.6. </span>Typprüfung (Type Checking)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowUnreachableCode</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowUnusedLabels</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--a</span>lwaysStrict</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--d</span>eduplicatePackages</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--e</span>xactOptionalPropertyTypes</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--n</span>oFallthroughCasesInSwitch</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--n</span>oImplicitAny</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--n</span>oImplicitOverride</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--n</span>oImplicitReturns</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--n</span>oImplicitThis</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--n</span>oPropertyAccessFromIndexSignature</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--n</span>oUncheckedIndexedAccess</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--n</span>oUnusedLocals</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-14" class="indexterm"></span><code class="option"><span class="nb">--n</span>oUnusedParameters</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-15" class="indexterm"></span><code class="option"><span class="nb">--s</span>tableTypeOrdering</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-16" class="indexterm"></span><code class="option"><span class="nb">--s</span>trict</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-17" class="indexterm"></span><code class="option"><span class="nb">--s</span>trictBindCallApply</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-18" class="indexterm"></span><code class="option"><span class="nb">--s</span>trictBuiltinIteratorReturn</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-19" class="indexterm"></span><code class="option"><span class="nb">--s</span>trictFunctionTypes</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-20" class="indexterm"></span><code class="option"><span class="nb">--s</span>trictNullChecks</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-21" class="indexterm"></span><code class="option"><span class="nb">--s</span>trictPropertyInitialization</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-type-checking-indexterm-22" class="indexterm"></span><code class="option"><span class="nb">--u</span>seUnknownInCatchVariables</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-watch-and-build-modes" class="section">
+<h3 class="title"><span class="label">A.2.7. </span>Überwachungs- und Build-Modus (Watch and Build Modes)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-watch-and-build-modes-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--a</span>ssumeChangesOnlyAffectDirectDependencies</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-language-and-environment" class="section">
+<h3 class="title"><span class="label">A.2.8. </span>Sprache und Umgebung (Language and Environment)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--e</span>mitDecoratorMetadata</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5052</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5052</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--e</span>xperimentalDecorators</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--j</span>sx</code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--j</span>sxFactory</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--j</span>sxFragmentFactory</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">TS5052</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5052</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--j</span>sxImportSource</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--l</span>ib</code></td>
+<td class="entry">Liste von Schlüsselwörtern</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--l</span>ibReplacement</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--m</span>oduleDetection</code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--n</span>oLib</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS2318</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS2318</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--r</span>eactNamespace</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--t</span>arget</code>, <code class="option"><span class="nb">-t</span></code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-language-and-environment-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--u</span>seDefineForClassFields</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-modules" class="section">
+<h3 class="title"><span class="label">A.2.9. </span>Module (Modules)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowArbitraryExtensions</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowImportingTsExtensions</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5096</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5096</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowUmdGlobalAccess</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--b</span>aseUrl</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">hält an: <code class="literal">removed-<wbr>option</code></td>
+<td class="entry">hält an: <code class="literal">removed-<wbr>option</code></td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--c</span>ustomConditions</code></td>
+<td class="entry">Liste von Zeichenketten</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--m</span>odule</code>, <code class="option"><span class="nb">-m</span></code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--m</span>oduleResolution</code></td>
+<td class="entry">eines von</td>
+<td class="entry"><code class="literal">TS5110</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5110</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--m</span>oduleSuffixes</code></td>
+<td class="entry">Liste von Zeichenketten</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--n</span>oResolve</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--n</span>oUncheckedSideEffectImports</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--p</span>aths</code></td>
+<td class="entry">Objekt, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6064</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--r</span>esolveJsonModule</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--r</span>esolvePackageJsonExports</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-14" class="indexterm"></span><code class="option"><span class="nb">--r</span>esolvePackageJsonImports</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-15" class="indexterm"></span><code class="option"><span class="nb">--r</span>ewriteRelativeImportExtensions</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-16" class="indexterm"></span><code class="option"><span class="nb">--r</span>ootDir</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">TS6059</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS6059</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-17" class="indexterm"></span><code class="option"><span class="nb">--r</span>ootDirs</code></td>
+<td class="entry">Liste von Zeichenketten, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6064</code></td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-18" class="indexterm"></span><code class="option"><span class="nb">--t</span>ypeRoots</code></td>
+<td class="entry">Liste von Zeichenketten</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-modules-indexterm-19" class="indexterm"></span><code class="option"><span class="nb">--t</span>ypes</code></td>
+<td class="entry">Liste von Zeichenketten</td>
+<td class="entry"><code class="literal">TS2688</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS2688</code>, erzeugt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-javascript-support" class="section">
+<h3 class="title"><span class="label">A.2.10. </span>Unterstützung für JavaScript (JavaScript Support)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-javascript-support-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowJs</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-javascript-support-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--c</span>heckJs</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-javascript-support-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--m</span>axNodeModuleJsDepth</code></td>
+<td class="entry">Zahl</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-interop-constraints" class="section">
+<h3 class="title"><span class="label">A.2.11. </span>Einschränkungen für das Zusammenspiel (Interop Constraints)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--a</span>llowSyntheticDefaultImports</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--e</span>rasableSyntaxOnly</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--e</span>sModuleInterop</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--f</span>orceConsistentCasingInFileNames</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--i</span>solatedDeclarations</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+<td class="entry"><code class="literal">TS5069</code>, erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--i</span>solatedModules</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--p</span>reserveSymlinks</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-interop-constraints-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--v</span>erbatimModuleSyntax</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-completeness" class="section">
+<h3 class="title"><span class="label">A.2.12. </span>Vollständigkeit (Completeness)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-completeness-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--s</span>kipDefaultLibCheck</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-completeness-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--s</span>kipLibCheck</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-editor-support" class="section">
+<h3 class="title"><span class="label">A.2.13. </span>Unterstützung für Editoren (Editor Support)</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-editor-support-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--d</span>isableSizeLimit</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-editor-support-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--p</span>lugins</code></td>
+<td class="entry">Liste von Objekten, nur <code class="filename made">tsconfig.json</code></td>
+<td class="entry"><code class="literal">TS6064</code></td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-without-a-group" class="section">
+<h3 class="title"><span class="label">A.2.14. </span>Ohne Gruppe</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-without-a-group-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--i</span>gnoreDeprecations</code></td>
+<td class="entry">Zeichenkette</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="user-options-watch" class="section">
+<h2 class="title"><span class="label">A.3. </span>Die Optionen des Überwachens</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--e</span>xcludeDirectories</code></td>
+<td class="entry">Liste von Zeichenketten</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--e</span>xcludeFiles</code></td>
+<td class="entry">Liste von Zeichenketten</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--f</span>allbackPolling</code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--s</span>ynchronousWatchDirectory</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--w</span>atchDirectory</code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--w</span>atchFile</code></td>
+<td class="entry">eines von</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-watch-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--w</span>atchInterval</code></td>
+<td class="entry">Zahl</td>
+<td class="entry">angenommen</td>
+<td class="entry">angenommen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-build" class="section">
+<h2 class="title"><span class="label">A.4. </span>Die Optionen eines Builds</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 20%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">In <code class="filename made">tsconfig.json</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--b</span>uild</code>, <code class="option"><span class="nb">-b</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--b</span>uilders</code></td>
+<td class="entry">Zahl</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--c</span>lean</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--d</span>ry</code>, <code class="option"><span class="nb">-d</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--f</span>orce</code>, <code class="option"><span class="nb">-f</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--s</span>topBuildOnErrors</code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+<tr class="row"><td class="entry"><span id="user-options-build-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--v</span>erbose</code>, <code class="option"><span class="nb">-v</span></code></td>
+<td class="entry">boolescher Wert</td>
+<td class="entry">angenommen</td>
+<td class="entry">-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-options-shared" class="section">
+<h2 class="title"><span class="label">A.5. </span>Was ein Build mit einer Kompilierung gemeinsam hat</h2>
+<p class="para"><span id="user-options-shared-indexterm-1" class="indexterm"></span>Hinter <code class="option"><span class="nb">--b</span>uild</code> nimmt die Kommandozeile die
+      Optionen eines Builds an, die Optionen des Überwachens und die ersten 28
+      Deklarationen aus der Tabelle des Compilers; jede andere Option des
+      Compilers wird dort abgelehnt (<a class="xref" href="user-command-line.html#user-command-line-build">Abschnitt 2.8</a>). Die gemeinsamen Optionen
+      sind:</p>
+<p class="para">
+
+      <code class="option"><span class="nb">--h</span>elp</code>,
+      <code class="option"><span class="nb">--w</span>atch</code>,
+      <code class="option"><span class="nb">--p</span>reserveWatchOutput</code>,
+      <code class="option"><span class="nb">--l</span>istFiles</code>,
+      <code class="option"><span class="nb">--e</span>xplainFiles</code>,
+      <code class="option"><span class="nb">--l</span>istEmittedFiles</code>,
+      <code class="option"><span class="nb">--p</span>retty</code>,
+      <code class="option"><span class="nb">--t</span>raceResolution</code>,
+      <code class="option"><span class="nb">--d</span>iagnostics</code>,
+      <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code>,
+      <code class="option"><span class="nb">--g</span>enerateCpuProfile</code>,
+      <code class="option"><span class="nb">--g</span>enerateTrace</code>,
+      <code class="option"><span class="nb">--i</span>ncremental</code>,
+      <code class="option"><span class="nb">--d</span>eclaration</code>,
+      <code class="option"><span class="nb">--d</span>eclarationMap</code>,
+      <code class="option"><span class="nb">--e</span>mitDeclarationOnly</code>,
+      <code class="option"><span class="nb">--s</span>ourceMap</code>,
+      <code class="option"><span class="nb">--i</span>nlineSourceMap</code>,
+      <code class="option"><span class="nb">--n</span>oCheck</code>,
+      <code class="option"><span class="nb">--d</span>eduplicatePackages</code>,
+      <code class="option"><span class="nb">--n</span>oEmit</code>,
+      <code class="option"><span class="nb">--a</span>ssumeChangesOnlyAffectDirectDependencies</code>,
+      <code class="option"><span class="nb">--l</span>ocale</code>,
+      <code class="option"><span class="nb">--q</span>uiet</code>,
+      <code class="option"><span class="nb">--s</span>ingleThreaded</code>,
+      <code class="option"><span class="nb">--p</span>profDir</code>,
+      <code class="option"><span class="nb">--c</span>heckers</code>.
+
+    </p>
+</section>
+<section id="user-options-keys" class="section">
+<h2 class="title"><span class="label">A.6. </span>Die Schlüsselwörter</h2>
+<p class="para"><span id="user-options-keys-indexterm-1" class="indexterm"></span>Die Optionen der Art <span class="quote">„eines von“</span> und die eine
+      Liste von Schlüsselwörtern nehmen die folgenden an. Bei den Optionen des
+      Compilers stammen die Schlüsselwörter aus der eigenen Tabelle der
+      Portierung, an der die Kommandozeile einen Wert prüft;
+      für die drei Optionen des Überwachens hat die Portierung keine
+      solche Tabelle, sondern nur den Text, den ihre Hilfe ausgibt, und der steht hier. Deshalb nimmt die
+      Kommandozeile der Portierung für sie jedes Wort an und liest es, als
+      fehlte der Wert (<code class="methodname">CommandLine<wbr>.enum_<wbr>value</code> in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>commandline<wbr>.scaly</code>;
+      für jede der drei mit einem Wort ausprobiert, das kein Schlüsselwort
+      ist). Das Original dagegen hat für jede der drei eine Menge von
+      Schlüsselwörtern und lehnt ein Wort ab, das nicht dazugehört
+      (<code class="code">commandLineOptionEnumMap</code> in
+      <code class="filename made">internal/<wbr>tsoptions/<wbr>commandlineoption.go</code>
+      und <code class="code">convertJsonOptionOfEnumType</code> in
+      <code class="filename made">internal/<wbr>tsoptions/<wbr>commandlineparser.go</code>
+      der Referenz).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--t</span>arget</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">es6</code>, <code class="literal">es2015</code>, <code class="literal">es2016</code>, <code class="literal">es2017</code>, <code class="literal">es2018</code>, <code class="literal">es2019</code>, <code class="literal">es2020</code>, <code class="literal">es2021</code>, <code class="literal">es2022</code>, <code class="literal">es2023</code>, <code class="literal">es2024</code>, <code class="literal">es2025</code>, <code class="literal">esnext</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--m</span>odule</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">commonjs</code>, <code class="literal">es6</code>, <code class="literal">es2015</code>, <code class="literal">es2020</code>, <code class="literal">es2022</code>, <code class="literal">esnext</code>, <code class="literal">node16</code>, <code class="literal">node18</code>, <code class="literal">node20</code>, <code class="literal">nodenext</code>, <code class="literal">preserve</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--l</span>ib</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">es5</code>, <code class="literal">es6</code>, <code class="literal">es2015</code>, <code class="literal">es7</code>, <code class="literal">es2016</code>, <code class="literal">es2017</code>, <code class="literal">es2018</code>, <code class="literal">es2019</code>, <code class="literal">es2020</code>, <code class="literal">es2021</code>, <code class="literal">es2022</code>, <code class="literal">es2023</code>, <code class="literal">es2024</code>, <code class="literal">es2025</code>, <code class="literal">esnext</code>, <code class="literal">dom</code>, <code class="literal">dom.iterable</code>, <code class="literal">dom.asynciterable</code>, <code class="literal">webworker</code>, <code class="literal">webworker<wbr>.importscripts</code>, <code class="literal">webworker<wbr>.iterable</code>, <code class="literal">webworker<wbr>.asynciterable</code>, <code class="literal">scripthost</code>, <code class="literal">es2015.core</code>, <code class="literal">es2015<wbr>.collection</code>, <code class="literal">es2015<wbr>.generator</code>, <code class="literal">es2015<wbr>.iterable</code>, <code class="literal">es2015<wbr>.promise</code>, <code class="literal">es2015<wbr>.proxy</code>, <code class="literal">es2015<wbr>.reflect</code>, <code class="literal">es2015<wbr>.symbol</code>, <code class="literal">es2015<wbr>.symbol<wbr>.wellknown</code>, <code class="literal">es2016<wbr>.array<wbr>.include</code>, <code class="literal">es2016.intl</code>, <code class="literal">es2017<wbr>.arraybuffer</code>, <code class="literal">es2017.date</code>, <code class="literal">es2017<wbr>.object</code>, <code class="literal">es2017<wbr>.sharedmemory</code>, <code class="literal">es2017<wbr>.string</code>, <code class="literal">es2017.intl</code>, <code class="literal">es2017<wbr>.typedarrays</code>, <code class="literal">es2018<wbr>.asyncgenerator</code>, <code class="literal">es2018<wbr>.asynciterable</code>, <code class="literal">es2018.intl</code>, <code class="literal">es2018<wbr>.promise</code>, <code class="literal">es2018<wbr>.regexp</code>, <code class="literal">es2019<wbr>.array</code>, <code class="literal">es2019<wbr>.object</code>, <code class="literal">es2019<wbr>.string</code>, <code class="literal">es2019<wbr>.symbol</code>, <code class="literal">es2019.intl</code>, <code class="literal">es2020<wbr>.bigint</code>, <code class="literal">es2020.date</code>, <code class="literal">es2020<wbr>.promise</code>, <code class="literal">es2020<wbr>.sharedmemory</code>, <code class="literal">es2020<wbr>.string</code>, <code class="literal">es2020<wbr>.symbol<wbr>.wellknown</code>, <code class="literal">es2020.intl</code>, <code class="literal">es2020<wbr>.number</code>, <code class="literal">es2021<wbr>.promise</code>, <code class="literal">es2021<wbr>.string</code>, <code class="literal">es2021<wbr>.weakref</code>, <code class="literal">es2021.intl</code>, <code class="literal">es2022<wbr>.array</code>, <code class="literal">es2022<wbr>.error</code>, <code class="literal">es2022.intl</code>, <code class="literal">es2022<wbr>.object</code>, <code class="literal">es2022<wbr>.string</code>, <code class="literal">es2022<wbr>.regexp</code>, <code class="literal">es2023<wbr>.array</code>, <code class="literal">es2023<wbr>.collection</code>, <code class="literal">es2023.intl</code>, <code class="literal">es2024<wbr>.arraybuffer</code>, <code class="literal">es2024<wbr>.collection</code>, <code class="literal">es2024<wbr>.object</code>, <code class="literal">es2024<wbr>.promise</code>, <code class="literal">es2024<wbr>.regexp</code>, <code class="literal">es2024<wbr>.sharedmemory</code>, <code class="literal">es2024<wbr>.string</code>, <code class="literal">es2025<wbr>.collection</code>, <code class="literal">es2025<wbr>.float16</code>, <code class="literal">es2025.intl</code>, <code class="literal">es2025<wbr>.iterator</code>, <code class="literal">es2025<wbr>.promise</code>, <code class="literal">es2025<wbr>.regexp</code>, <code class="literal">esnext<wbr>.asynciterable</code>, <code class="literal">esnext<wbr>.symbol</code>, <code class="literal">esnext<wbr>.bigint</code>, <code class="literal">esnext<wbr>.weakref</code>, <code class="literal">esnext<wbr>.object</code>, <code class="literal">esnext<wbr>.regexp</code>, <code class="literal">esnext<wbr>.string</code>, <code class="literal">esnext<wbr>.float16</code>, <code class="literal">esnext<wbr>.iterator</code>, <code class="literal">esnext<wbr>.promise</code>, <code class="literal">esnext<wbr>.array</code>, <code class="literal">esnext<wbr>.collection</code>, <code class="literal">esnext.date</code>, <code class="literal">esnext<wbr>.decorators</code>, <code class="literal">esnext<wbr>.disposable</code>, <code class="literal">esnext<wbr>.error</code>, <code class="literal">esnext.intl</code>, <code class="literal">esnext<wbr>.sharedmemory</code>, <code class="literal">esnext<wbr>.temporal</code>, <code class="literal">esnext<wbr>.typedarrays</code>, <code class="literal">decorators</code>, <code class="literal">decorators<wbr>.legacy</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--j</span>sx</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">preserve</code>, <code class="literal">react-<wbr>native</code>, <code class="literal">react<span class="nb">-j</span>sx</code>, <code class="literal">react-<wbr>jsxdev</code>, <code class="literal">react</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--m</span>oduleResolution</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">node16</code>, <code class="literal">nodenext</code>, <code class="literal">bundler</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--n</span>ewLine</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">crlf</code>, <code class="literal">lf</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--m</span>oduleDetection</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">auto</code>, <code class="literal">legacy</code>, <code class="literal">force</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--w</span>atchFile</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">fixedpollinginterval</code>, <code class="literal">prioritypollinginterval</code>, <code class="literal">dynamicprioritypolling</code>, <code class="literal">fixedchunksizepolling</code>, <code class="literal">usefsevents</code>, <code class="literal">usefseventsonparentdirectory</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--w</span>atchDirectory</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">usefsevents</code>, <code class="literal">fixedpollinginterval</code>, <code class="literal">dynamicprioritypolling</code>, <code class="literal">fixedchunksizepolling</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--f</span>allbackPolling</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">fixedinterval</code>, <code class="literal">priorityinterval</code>, <code class="literal">dynamicpriority</code>, <code class="literal">fixedchunksize</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="user-options-codes" class="section">
+<h2 class="title"><span class="label">A.7. </span>Die Codes, auf die der Probelauf stieß</h2>
+<p class="para">Die Texte sind die aus der Meldungstabelle der Portierung, mit den
+      Stellen, die der Compiler ausfüllt (<a class="xref" href="user-diagnostics.html#user-diagnostics-codes">Abschnitt 4.3</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS2318</code></dt>
+<dd class="listitem"><p class="para">Cannot find global type '{0}'. (Der globale Typ ‚{0}‘ wurde
+            nicht gefunden.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS2688</code></dt>
+<dd class="listitem"><p class="para">Cannot find type definition file for '{0}'. (Die
+            Typdefinitionsdatei für ‚{0}‘ wurde nicht gefunden.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5042</code></dt>
+<dd class="listitem"><p class="para">Option 'project' cannot be mixed with source files on a
+            command line. (Die Option ‚project‘ lässt sich auf einer
+            Kommandozeile nicht mit Quelldateien kombinieren.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5051</code></dt>
+<dd class="listitem"><p class="para">Option '{0} can only be used when either option
+            '--inlineSourceMap' or option '--sourceMap' is provided. (Die
+            Option ‚{0}‘ kann nur verwendet werden, wenn entweder die Option
+            ‚--inlineSourceMap‘ oder die Option ‚--sourceMap‘ angegeben
+            ist.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5052</code></dt>
+<dd class="listitem"><p class="para">Option '{0}' cannot be specified without specifying option
+            '{1}'. (Die Option ‚{0}‘ kann nicht ohne die Option ‚{1}‘
+            angegeben werden.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5069</code></dt>
+<dd class="listitem"><p class="para">Option '{0}' cannot be specified without specifying option
+            '{1}' or option '{2}'. (Die Option ‚{0}‘ kann nicht ohne die
+            Option ‚{1}‘ oder die Option ‚{2}‘ angegeben werden.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5074</code></dt>
+<dd class="listitem"><p class="para">Option '--incremental' is only valid with a known
+            configuration file (like 'tsconfig.json') or when
+            '--tsBuildInfoFile' is explicitly provided. (Die Option
+            ‚--incremental‘ ist nur mit einer bekannten Konfigurationsdatei
+            (wie ‚tsconfig.json‘) gültig oder wenn ‚--tsBuildInfoFile‘
+            ausdrücklich angegeben ist.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5096</code></dt>
+<dd class="listitem"><p class="para">Option 'allowImportingTsExtensions' can only be used when
+            one of 'noEmit', 'emitDeclarationOnly', or
+            'rewriteRelativeImportExtensions' is set. (Die Option
+            ‚allowImportingTsExtensions‘ kann nur verwendet werden, wenn
+            ‚noEmit‘, ‚emitDeclarationOnly‘ oder
+            ‚rewriteRelativeImportExtensions‘ eingeschaltet ist.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5102</code></dt>
+<dd class="listitem"><p class="para">Option '{0}' has been removed. Please remove it from your
+            configuration. (Die Option ‚{0}‘ wurde entfernt. Bitte entfernen
+            Sie sie aus Ihrer Konfiguration.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS5110</code></dt>
+<dd class="listitem"><p class="para">Option 'module' must be set to '{0}' when option
+            'moduleResolution' is set to '{1}'. (Die Option ‚module‘ muss
+            den Wert ‚{0}‘ haben, wenn die Option ‚moduleResolution‘ den
+            Wert ‚{1}‘ hat.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS6059</code></dt>
+<dd class="listitem"><p class="para">File '{0}' is not under 'rootDir' '{1}'. 'rootDir' is
+            expected to contain all source files. (Die Datei ‚{0}‘ liegt
+            nicht unter ‚rootDir‘ ‚{1}‘. ‚rootDir‘ soll alle Quelldateien
+            enthalten.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS6064</code></dt>
+<dd class="listitem"><p class="para">Option '{0}' can only be specified in 'tsconfig.json' file
+            or set to 'null' on command line. (Die Option ‚{0}‘ kann nur in
+            der Datei ‚tsconfig.json‘ angegeben oder auf der Kommandozeile
+            auf ‚null‘ gesetzt werden.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS6230</code></dt>
+<dd class="listitem"><p class="para">Option '{0}' can only be specified in 'tsconfig.json' file
+            or set to 'false' or 'null' on command line. (Die Option ‚{0}‘
+            kann nur in der Datei ‚tsconfig.json‘ angegeben oder auf der
+            Kommandozeile auf ‚false‘ oder ‚null‘ gesetzt werden.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">TS6266</code></dt>
+<dd class="listitem"><p class="para">Option '{0}' can only be specified on command line. (Die
+            Option ‚{0}‘ kann nur auf der Kommandozeile angegeben
+            werden.)</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="user-options-again" class="section">
+<h2 class="title"><span class="label">A.8. </span>Wie die Tabellen entstehen</h2>
+<p class="para"><span id="user-options-again-indexterm-1" class="indexterm"></span>Das Skript ist
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>options/<wbr>options.py</code>, ein Skript
+      des Buchs und kein Teil der Portierung. Zwei seiner Befehle sind
+      Beispiele wie alle anderen dieses Handbuchs:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt sie erneut aus und prüft
+      sie an dem, was sie ergaben, als der Anhang geschrieben wurde. Der erste
+      gibt aus, was die Datei der Portierung deklariert, für jede Option eine
+      Zeile und eine zweite mit ihrer Gruppe:</p>
+<pre class="screen">
+$ python3 options.py list ../../../packages/tsbase/0.1.0/tsbase/TsOptionDecls.scaly
+compiler help                               boolean         -h, command line only, also with --build, in the short help
+                                            category: Command-line Options
+compiler help                               boolean         -?, command line only, also with --build
+                                            category: Command-line Options
+compiler watch                              boolean         -w, command line only, also with --build, in the short help
+                                            category: Command-line Options
+compiler preserveWatchOutput                boolean         also with --build
+                                            category: Output Formatting
+...</pre>
+<p class="para">Bringt ein neueres Original eine Option mit oder nimmt es eine weg,
+      wird die Datei der Portierung neu generiert, dieser Befehl gibt eine
+      andere Liste aus, und das Beispiel schlägt fehl: Daran ist zu erkennen,
+      dass der Anhang nicht mehr auf dem neuesten Stand ist. Der zweite Befehl ist
+      der Probelauf:</p>
+<pre class="screen">
+$ python3 options.py try ../../../packages/tsbase/0.1.0/tsbase/TsOptionDecls.scaly
+compiler help                                            command line: Success; tsconfig.json: TS6266, files written
+compiler watch                                           command line: Success; tsconfig.json: TS6266, files written
+compiler preserveWatchOutput                             command line: Success; tsconfig.json: Success
+...
+compiler incremental                                     command line: TS5074, files written; tsconfig.json: Success
+compiler declaration                                     command line: Success; tsconfig.json: Success
+compiler declarationMap                                  command line: TS5069, files written; tsconfig.json: TS5069, files written
+compiler emitDeclarationOnly                             command line: TS5069, files written; tsconfig.json: TS5069, files written
+...</pre>
+<p class="para">Er schlägt fehl, wenn eine Option anders antwortet, als die Tabellen
+      sagen. Die Tabellen selbst, die Liste der gemeinsamen Optionen, die
+      Schlüsselwörter und die Codes sind das, was das Skript für
+      <b class="command">rows</b>, <b class="command">shared</b>,
+      <b class="command">keys</b> und <b class="command">codes</b> ausgibt, aus der
+      Datei der Portierung und aus dem aufgezeichneten Probelauf; im Quelltext
+      dieses Anhangs stehen sie zwischen Kommentaren, die den Befehl
+      nennen.</p>
+<p class="para">Über die Tabelle hinaus folgen drei einzelne Probeläufe, die zeigen, was
+      ihre Codes bedeuten: eine Option, die TypeScript 7 entfernt hat und die
+      die Portierung selbst meldet, mit der Meldung, die das Original dafür
+      hat (wo, sagt <a class="xref" href="user-compiling.html#user-compiling-modules">Abschnitt 3.6</a>); eine Option, die
+      nur in die Konfigurationsdatei gehört; und dieselbe Option, zurückgenommen,
+      was erlaubt ist:</p>
+<pre class="screen">
+$ python3 ../lib/scenario.py run plain hello.ts --downlevelIteration --noEmit
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS5102: Option 'downlevelIteration' has been removed. Please remove it from your configuration.
+!!! List files start
+!!! List files end
+$ python3 ../lib/scenario.py run plain hello.ts --composite
+== scenario, step 0
+exit status: DiagnosticsPresent_OutputsSkipped
+error TS6230: Option 'composite' can only be specified in 'tsconfig.json' file or set to 'false' or 'null' on command line.
+$ python3 ../lib/scenario.py run plain hello.ts --composite false --noEmit
+== scenario, step 0
+exit status: Success
+!!! List files start
+!!! List files end</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="user-performance.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Leistung, und wie sie gemessen wird</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 10. Das Paket tsdriver – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-compiler.html" title="Teil III. Der Compiler">
+<link rel="prev" href="dev-emit.html" title="Kapitel 9. Transformer, Printer und Emitter">
+<link rel="next" href="part-dev-keeping.html" title="Teil IV. Die Pflege">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-driver.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-compiler.html">Teil III. Der Compiler</a></li><li><span aria-current="page">Kapitel 10. Das Paket tsdriver</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-emit.html" title="Kapitel 9. Transformer, Printer und Emitter"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-compiler.html" title="Teil III. Der Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-keeping.html" title="Teil IV. Die Pflege"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-driver.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-driver" class="chapter">
+<h1 class="title"><span class="label">Kapitel 10. </span>Das Paket tsdriver</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-driver.html#dev-driver-modules"><span class="label">10.1. </span>Die Module und was jedes portiert</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-system"><span class="label">10.2. </span>Das System: ein Dateibaum im Speicher und eine Uhr</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-replay"><span class="label">10.3. </span>Das Programm, das nachspielt</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-run"><span class="label">10.4. </span>Der Weg eines Laufs</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-options"><span class="label">10.5. </span>Optionen: die Kommandozeile und die Konfigurationsdatei</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-program"><span class="label">10.6. </span>Das Programm und sein Lader</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-check"><span class="label">10.7. </span>Das Prüfen, und eine einzige Reihenfolge der Diagnosen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-emitting"><span class="label">10.8. </span>Das Erzeugen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-incremental"><span class="label">10.9. </span>Inkrementelle Programme und die Build-Info</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-build"><span class="label">10.10. </span>Der Build mehrerer Projekte</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-watch"><span class="label">10.11. </span>Der Überwachungsmodus ohne Überwacher</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-help"><span class="label">10.12. </span>Hilfe, Version und eine neue Konfigurationsdatei</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-machine"><span class="label">10.13. </span>Was der Treiber vom Rechner liest</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-yardstick"><span class="label">10.14. </span>Der Maßstab des Treibers</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-must"><span class="label">10.15. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-driver.html#dev-driver-clock"><span class="label">10.15.1. </span>Die Uhr tickt, wo die der Referenz tickt, und sonst nirgends</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-through-system"><span class="label">10.15.2. </span>Was ein Befehl liest und schreibt, geht durch das System</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-stop"><span class="label">10.15.3. </span>Was der Treiber nicht kann, ist ein Stopp mit einer Kennung, und der erste bleibt</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-lifo"><span class="label">10.15.4. </span>Gearbeitet wird in der Reihenfolge der Arbeitsgruppe der Referenz, gelesen werden die Ergebnisse in der des Programms</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-first-reach"><span class="label">10.15.5. </span>Was davon abhängt, wer eine Datei zuerst erreicht hat, entscheidet <code class="function">collect_<wbr>files</code></a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-same-bytes"><span class="label">10.15.6. </span>Ein Checker und mehrere liefern dieselben Bytes</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-pool-off"><span class="label">10.15.7. </span>Der Pool ist ausgeschaltet, solange kein Treiber ihn einschaltet</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-never-submits"><span class="label">10.15.8. </span>Eine Aufgabe des parallelen Durchlaufs reicht nie selbst etwas ein, und die Sperre des Laders wird zuerst genommen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-scratch-page"><span class="label">10.15.9. </span>Eine Auflösung arbeitet auf einer Speicherseite, die zurückgegeben wird; was sie überleben muss, wird kopiert</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-raw-map"><span class="label">10.15.10. </span>Die unbearbeitete Map der Kommandozeile behält, was geschrieben wurde</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-version"><span class="label">10.15.11. </span>Die Version ist ein einziger Text in mehreren Dateien</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-driver-indexterm-1" class="indexterm"></span><span id="dev-driver-indexterm-2" class="indexterm"></span>Das Paket <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code> ist die
+    oberste Schicht der Portierung: die Kommandozeile von TypeScripts
+    <b class="command">tsc</b>, das Lesen einer
+    <code class="filename made">tsconfig.json</code>, das Programm, das aus
+    Ausgangsdateien gebaut wird, der inkrementelle Zustand, der Build
+    mehrerer Projekte und der Überwachungsmodus. Es ist ein eigenes Paket
+    über dem Checker, und seine Paketdatei sagt, warum: Nach einer
+    Änderung am Treiber wird der Checker nicht noch einmal kompiliert.
+    Alles darunter –
+    Scanner, Parser, Binder, Checker, Transformer und Printer – antwortet
+    für eine Datei oder ein Programm, das ihm jemand übergibt; dieser
+    Jemand ist der Treiber.</p>
+<p class="para">Dieses Kapitel geht das Paket in der Reihenfolge durch, in der ein
+    Befehl es durchläuft: zuerst das System, in dem ein Befehl läuft, das
+    Programm, das Befehle nachspielt, der Weg eines
+    <code class="literal">run</code> von seinen Argumenten bis zum Exit-Status, die
+    Optionen, das Programm und sein Lader, das Prüfen und das Erzeugen;
+    danach die drei größeren Betriebsarten – inkrementell, Build,
+    Überwachung. Der Maßstab, der das alles sichert, und die Regeln, die
+    eine Änderung einhalten muss, stehen am Schluss. Was ein Transformer
+    oder der Printer mit einer Datei macht, steht in
+    <a class="xref" href="dev-emit.html">Kapitel 9</a>; der Checker und die Tabelle der Dateien
+    stehen in <a class="xref" href="dev-checker.html">Kapitel 8</a>.</p>
+<section id="dev-driver-modules" class="section">
+<h2 class="title"><span class="label">10.1. </span>Die Module und was jedes portiert</h2>
+<p class="para"><span id="dev-driver-modules-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver<wbr>.scaly</code>
+      deklariert zehn Module; jedes ist eine Datei in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/</code>. Der
+      Kommentar am Kopf einer Datei nennt, was sie von der Referenz
+      portiert. Die Pfade unten sind die der Referenz, unter ihrem
+      Verzeichnis <code class="filename made">internal/</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>tsoptions<wbr>.scaly</code><span id="dev-driver-modules-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Lesen einer Konfigurationsdatei:
+          <code class="filename made">internal/<wbr>tsoptions/<wbr>tsconfigparsing.go</code>
+          und der Abgleich der Platzhalter aus
+          <code class="filename made">vfs<span class="nb">/v</span>fsmatch/</code>. Die Records
+          sind <code class="classname">TsOptions</code>,
+          <code class="classname">TsConfigParser</code>,
+          <code class="classname">TsParsedCommandLine</code>,
+          <code class="classname">ProjectReference</code> und die Familie
+          <code class="classname">TsGlobPattern</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code><span id="dev-driver-modules-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Aufbau eines Programms:
+          <code class="filename made">internal/<wbr>compiler/<wbr>fileloader.go</code> und
+          <code class="filename made">internal/<wbr>compiler/<wbr>filesparser.go</code>, die
+          erklärenden Diagnosen aus
+          <code class="filename made">internal/<wbr>compiler/<wbr>processingDiagnostic.go</code>
+          und <code class="code">verifyCompilerOptions</code> aus
+          <code class="filename made">internal/<wbr>compiler/<wbr>program.go</code>. Der
+          Record ist <code class="classname">ProgramLoader</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code><span id="dev-driver-modules-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das System, in dem ein Befehl läuft, so wie die
+          Tests der Referenz es implementieren
+          (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>sys.go</code>):
+          <code class="classname">ExecSystem</code>,
+          <code class="classname">VfsFile</code>,
+          <code class="classname">CompileStats</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>commandline<wbr>.scaly</code><span id="dev-driver-modules-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Parser der Kommandozeile,
+          <code class="filename made">internal/<wbr>tsoptions/<wbr>commandlineparser.go</code>:
+          <code class="classname">CommandLine</code> und
+          <code class="classname">ParsedCommandLine</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code><span id="dev-driver-modules-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Programm des Treibers über dem System:
+          <code class="code">NewProgram</code>,
+          <code class="code">GetDiagnosticsOfAnyProgram</code> und
+          <code class="code">Program.Emit</code> aus
+          <code class="filename made">internal/<wbr>compiler/<wbr>program.go</code>. Die
+          Records sind <code class="classname">DriverProgram</code> und
+          <code class="classname">ConfigFiles</code> sowie, für den Pool der
+          Checker, <code class="classname">CheckJob</code> und
+          <code class="classname">PoolRun</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code><span id="dev-driver-modules-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Verzeichnis
+          <code class="filename made">execute/<wbr>incremental/</code>: das
+          inkrementelle Programm, seine Momentaufnahme, die Behandlung
+          der betroffenen und der noch zu erzeugenden Dateien und die
+          Build-Info in beiden Richtungen. Die Records sind
+          <code class="classname">IncProgram</code>,
+          <code class="classname">IncSnapshot</code>,
+          <code class="classname">AffectedFilesHandler</code>,
+          <code class="classname">EmitFilesHandler</code>,
+          <code class="classname">ToBuildInfo</code> und
+          <code class="classname">ToSnapshot</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code><span id="dev-driver-modules-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="filename made">internal/<wbr>execute/<wbr>tsc/<wbr>help.go</code>
+          und <code class="filename made">internal/<wbr>execute/<wbr>tsc/<wbr>init.go</code>:
+          <code class="classname">Help</code>,
+          <code class="classname">HelpWriter</code> und
+          <code class="classname">Init</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code><span id="dev-driver-modules-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Der Befehl selbst,
+          <code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code> mit dem
+          Verzeichnis <code class="filename made">execute<span class="nb">/t</span>sc/</code>:
+          <code class="classname">Execute</code> und
+          <code class="classname">Reporter</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code><span id="dev-driver-modules-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="filename made">internal/<wbr>execute/<wbr>watcher.go</code>
+          und der Watch-Manager aus
+          <code class="filename made">execute/<wbr>watchmanager/</code>, über
+          dem Backend der Tests der Referenz
+          (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>mock_<wbr>watch_<wbr>backend.go</code>):
+          <code class="classname">Watcher</code> und
+          <code class="classname">WatchManager</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code><span id="dev-driver-modules-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Verzeichnis
+          <code class="filename made">execute/<wbr>build/</code>: der
+          Orchestrator von <b class="command">ts<span class="nb">c -b</span></b>, seine Aufgaben und
+          ihr Aktualitätsstatus.
+          <code class="classname">Orchestrator</code>,
+          <code class="classname">BuildTask</code>,
+          <code class="classname">BuildStatus</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein eigenes Programm hat das Paket nicht. Das Programm, das es
+      ausführt, ist
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>; es
+      liegt bei den anderen Programmen der Suite und nennt
+      <code class="literal">tsdriver</code> unter seinen Paketen. Zwei Dinge, die
+      der Treiber braucht, liegen unter ihm, weil auch andere Programme
+      sie lesen: Die Tabelle der Optionsdeklarationen ist die generierte
+      Datei
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TsOptionDecls<wbr>.scaly</code>
+      (<a class="xref" href="dev-driver.html#dev-driver-options">Abschnitt 10.5</a>), und die Meldungstabelle ist
+      <code class="classname">DiagnosticMessages</code> im selben Paket. Die
+      übersetzten Meldungen (<code class="classname">Localization</code>), der
+      JSON-Leser und der Schreiber der Diagnosen stehen im Paket
+      <code class="literal">tscaly</code>.</p>
+</section>
+<section id="dev-driver-system" class="section">
+<h2 class="title"><span class="label">10.2. </span>Das System: ein Dateibaum im Speicher und eine Uhr</h2>
+<p class="para"><span id="dev-driver-system-indexterm-1" class="indexterm"></span><span id="dev-driver-system-indexterm-2" class="indexterm"></span>Der Befehl der Referenz greift nicht unmittelbar auf den Rechner
+      zu. Ihm wird ein System übergeben – ein Dateisystem, eine Uhr, eine
+      Umgebung und ein Ort, an den er schreibt –, und die Tests der
+      Referenz übergeben ihm ein eigenes, in dem die Dateien Einträge
+      einer Map sind und die Uhr bei jeder Frage um eine Sekunde
+      weitergeht. <code class="classname">ExecSystem</code> ist dieses System der
+      Tests und nicht das eines wirklichen Rechners. Der Grund ist die
+      Messung: Die Baselines, an denen der Treiber geprüft wird
+      (<a class="xref" href="dev-driver.html#dev-driver-yardstick">Abschnitt 10.14</a>), wurden mit ihm
+      aufgezeichnet.</p>
+<p class="para"><span id="dev-driver-system-indexterm-3" class="indexterm"></span>Eine Datei des Systems ist ein
+      <code class="classname">VfsFile</code>: ihr Pfad
+      (<code class="property">path</code>), ihr Text (<code class="property">text</code>),
+      eine Änderungszeit (<code class="property">mtime</code>) und die Angabe, ob
+      sie ein symbolischer Link ist (<code class="property">is_link</code> mit
+      <code class="property">link_target</code>) oder eine gewöhnliche Datei. Eine
+      gewöhnliche Datei kann noch auf der Platte des Rechners liegen: Ist
+      <code class="property">disk_path</code> nicht leer, wird der Text erst
+      gelesen, wenn zum ersten Mal jemand nach ihm fragt
+      (<code class="methodname">ExecSystem<wbr>.text_of</code>). So kann ein Szenario
+      ein ganzes Verzeichnis nennen, und gelesen wird nur, was ein
+      Programm erreicht. Gefunden wird eine Datei nach ihrem Pfad über
+      eine Hash-Kette (<code class="methodname">ExecSystem<wbr>.find_<wbr>index</code>).
+      Ob beim Vergleich zweier Pfade die Groß- und Kleinschreibung zählt,
+      gibt das Szenario an (<code class="property">case_sensitive</code>).</p>
+<p class="para"><span id="dev-driver-system-indexterm-4" class="indexterm"></span>Die Uhr ist ein Zähler von Ticks:</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">procedure</span> now(<span class="k">mutable</span> <span class="n">this</span>) <span class="k">returns</span> int
+    {
+        clock := clock + <span class="n">1</span>
+        clock
+    }</code></pre>
+<p class="para"><code class="methodname">ExecSystem<wbr>.put_file</code> gibt einer Datei
+      den nächsten Tick als Änderungszeit;
+      <code class="methodname">ExecSystem<wbr>.touch_<wbr>emitted</code> gibt einer Datei,
+      die ein Befehl erzeugt hat, noch einen, wenn der Befehl fertig ist;
+      und der Befehl fragt <code class="function">now</code>, wo der Befehl der
+      Referenz seine Uhr fragt. Die Zeit des Rechners kommt darin nicht
+      vor. Das ist Absicht: Die Änderungszeiten gehören zu dem, was die
+      Baselines zeigen, und der Build mehrerer Projekte entscheidet nach
+      ihnen, was auf dem neuesten Stand ist
+      (<a class="xref" href="dev-driver.html#dev-driver-clock">Abschnitt 10.15.1</a>).</p>
+<p class="para">Das Übrige am System ist Buchführung derselben Art:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.read_file</code>,
+        <code class="methodname">ExecSystem<wbr>.write_file</code>,
+        <code class="methodname">ExecSystem<wbr>.file_<wbr>exists</code>,
+        <code class="methodname">ExecSystem<wbr>.directory_<wbr>exists</code> und
+        <code class="methodname">ExecSystem<wbr>.remove_file</code> sind das
+        Dateisystem. Eine Datei, die durch
+        <code class="methodname">ExecSystem<wbr>.write_file</code> geht, wird in
+        <code class="property">written</code> vermerkt; danach kennzeichnet die
+        Antwort beim Nachspielen die Dateien, die der Befehl eines Schritts
+        geschrieben hat.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-system-indexterm-5" class="indexterm"></span>Die Vorgabebibliotheken werden zu Beginn eines Szenarios
+        unter <code class="property">default_<wbr>library_path</code> geschrieben, und
+        jede bleibt in <code class="property">default_libs</code> vermerkt, bis
+        etwas sie liest oder schreibt. Die Baselines kennzeichnen eine
+        solche Datei anders als eine, die ein Programm benutzt hat.
+        Deshalb ist ein Lesen durch das System ein Ereignis und nicht nur
+        eine Antwort.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.get_<wbr>environment_<wbr>variable</code>
+        antwortet aus den Namen und Werten, die das Szenario angegeben
+        hat (<code class="literal">env</code>), nicht aus der Umgebung des
+        Prozesses.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.write</code> hängt an
+        <code class="property">output</code> an. Was ein Befehl sagt – Diagnosen,
+        Hilfe, Auflistungen und Statuszeilen –, landet dort und wird nicht
+        ausgegeben. Ausgenommen sind die drei Variablen aus
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Abschnitt 10.13</a>, die den Checker etwas ausgeben
+        lassen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-system-indexterm-6" class="indexterm"></span><code class="methodname">ExecSystem.stop</code> vermerkt die Kennung
+        dessen, worauf ein Befehl als Erstes gestoßen ist und was die
+        Portierung nicht kann
+        (<a class="xref" href="dev-driver.html#dev-driver-stop">Abschnitt 10.15.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.take_<wbr>snapshot</code>
+        bewahrt die Änderungszeiten vom Beginn eines Schritts auf; nach
+        ihnen fragt <code class="methodname">ExecSystem<wbr>.touch_<wbr>emitted</code>.
+        <code class="methodname">ExecSystem<wbr>.take_<wbr>post_<wbr>snapshot</code> bewahrt
+        die gewöhnlichen Dateien vom Ende eines Schritts auf, und
+        <code class="methodname">ExecSystem<wbr>.changed_<wbr>paths</code> vergleicht den
+        Baum mit ihnen. Von diesem Vergleich lebt der Überwachungsmodus
+        (<a class="xref" href="dev-driver.html#dev-driver-watch">Abschnitt 10.11</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Datei mit der Build-Info wird auf ihrem Weg durch das
+      System besonders behandelt, so wie das Dateisystem der Tests der
+      Referenz sie behandelt:
+      <code class="methodname">ExecSystem<wbr>.write_file</code> parst den Text,
+      ersetzt die Version darin durch das Wort
+      <code class="literal">FakeTSVersion</code> und schreibt zuvor noch eine zweite
+      Datei daneben, <code class="literal">.readable<wbr>.baseline.txt</code>, in der
+      statt der Nummern der Dateien ihre Namen stehen
+      (<code class="methodname">ReadableBuildInfo<wbr>.convert</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>buildinfojson<wbr>.scaly</code>);
+      <code class="methodname">ExecSystem<wbr>.read_file</code> setzt die Version
+      wieder ein.</p>
+<p class="para"><span id="dev-driver-system-indexterm-7" class="indexterm"></span>Ein Record der Datei stammt nicht aus den Tests:
+      <code class="classname">CompileStats</code> enthält die Zeiten, die
+      <code class="option"><span class="nb">--d</span>iagnostics</code> ausgibt, und die kommen von der
+      monotonen Uhr des Rechners. Sie werden mit Absicht von
+      <code class="function">now</code> getrennt gehalten: Die Ticks sind die der
+      Referenz, und der Maßstab lässt den Block mit der Statistik weg,
+      bevor er vergleicht.</p>
+</section>
+<section id="dev-driver-replay" class="section">
+<h2 class="title"><span class="label">10.3. </span>Das Programm, das nachspielt</h2>
+<p class="para"><span id="dev-driver-replay-indexterm-1" class="indexterm"></span><span id="dev-driver-replay-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> ist
+      die Portierung der Schleife des Testprogramms der Referenz
+      (<code class="filename made">internal/<wbr>execute/<wbr>tsctests/<wbr>runner.go</code>):
+      Das Programm liest eine Szenariendatei, baut für jedes Szenario ein
+      <code class="classname">ExecSystem</code>, wendet die Änderungen eines
+      Schritts an, führt den Befehl des Schritts aus und gibt aus, was der
+      Befehl hinterlassen hat. In <a class="xref" href="install-first-run.html">Kapitel 3, „Ein erster Lauf“ im Buch <cite>Installation</cite></a> wird
+      eine solche Datei von Hand
+      geschrieben; <span id="dev-driver-replay-indexterm-3" class="indexterm"></span>dies sind alle ihre Wörter, wie
+      <code class="function">run_scenario</code> und
+      <code class="function">apply_edit</code> sie lesen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cwd</code>, <code class="literal">case</code>, <code class="literal">root</code>, <code class="literal">env</code>, <code class="literal">deflib</code></dt>
+<dd class="listitem"><p class="para">Die Einstellungen eines Szenarios, vor seinem
+          ersten Schritt: das Arbeitsverzeichnis (ohne das Wort ist es
+          <code class="filename made"><span class="nb">/h</span>ome<span class="nb">/s</span>rc/<wbr>workspaces/<wbr>project</code>);
+          ob sich Pfade durch Groß- und Kleinschreibung unterscheiden;
+          eine Wurzel nach Art von Windows, unter der dann auch die
+          Vorgabebibliotheken liegen; eine Umgebungsvariable, ihr Wert
+          hinter einem Tabulator; und der Text, den jede Datei der
+          Vorgabebibliotheken hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">step</code></dt>
+<dd class="listitem"><p class="para">Beginnt einen Schritt. Beim ersten wird das
+          System angelegt, und vor dem Befehl des Schritts 0 werden die
+          Vorgabebibliotheken geschrieben
+          (<code class="function">ensure_<wbr>default_libs</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">write</code>, <code class="literal">file</code>, <code class="literal">file<span class="nb">-a</span>s</code>, <code class="literal">delete</code>, <code class="literal">touch</code>, <code class="literal">link</code></dt>
+<dd class="listitem"><p class="para">Die Änderungen eines Schritts: eine Datei, deren
+          Text im Szenario steht; eine Datei, deren Text unter demselben
+          oder einem anderen Namen auf der Platte des Rechners liegt;
+          eine Datei, die gelöscht wird; eine Änderungszeit, die auf den
+          nächsten Tick gestellt wird; ein symbolischer
+          Link.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">run</code></dt>
+<dd class="listitem"><p class="para">Der Befehl des Schritts: Die Argumente, durch das
+          Zeichen U+001F getrennt, werden an
+          <code class="methodname">Execute<wbr>.command_line</code>
+          übergeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">cycle</code></dt>
+<dd class="listitem"><p class="para">Der Befehl eines Schritts im Überwachungsmodus.
+          Eine neue Kommandozeile gibt es nicht; dem Überwacher, den ein
+          früheres <code class="literal">run</code> hinterlassen hat, wird
+          mitgeteilt, was sich geändert hat
+          (<a class="xref" href="dev-driver.html#dev-driver-watch">Abschnitt 10.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">unsupported</code></dt>
+<dd class="listitem"><p class="para">Eine Änderung aus einer Baseline, die der
+          Schreiber des Szenarios nicht ausdrücken konnte. Der Schritt
+          hält mit der Kennung
+          <code class="literal">scenario-<wbr>edit-<wbr>unsupported</code>
+          an.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Szenario mit zwei Schritten zeigt, was beim Nachspielen
+      ausgegeben wird. Der erste Schritt schreibt ein Projekt mit zwei
+      Dateien, eine davon mit einem Fehler; der zweite schreibt die
+      berichtigte Datei. Der Helfer für die Beispiele der Bücher baut das
+      Szenario aus zwei Verzeichnissen:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py make --name steps --env NO_COLOR=1 --lib ../lib/small-lib.d.ts first --listEmittedFiles + second --listEmittedFiles &#62; steps.scenario</kbd></pre>
+<p class="para">Hinter dem Bibliothekstext lautet es:</p>
+<pre class="programlisting">
+<code class="language-sh">step <span class="n">0</span>
+write <span class="n">72</span> /home/src/workspaces/project/area.ts
+import { side } from <span class="s">"./side"</span>;
+<span class="k">export</span> const area: string = side * side;
+
+write <span class="n">23</span> /home/src/workspaces/project/side.ts
+<span class="k">export</span> const side = <span class="n">3</span>;
+
+write <span class="n">96</span> /home/src/workspaces/project/tsconfig.json
+{
+    <span class="s">"compilerOptions"</span>: { <span class="s">"target"</span>: <span class="s">"es2022"</span>, <span class="s">"module"</span>: <span class="s">"es2022"</span> },
+    <span class="s">"files"</span>: [<span class="s">"area.ts"</span>]
+}
+
+run --listEmittedFiles
+step <span class="n">1</span>
+write <span class="n">72</span> /home/src/workspaces/project/area.ts
+import { side } from <span class="s">"./side"</span>;
+<span class="k">export</span> const area: number = side * side;
+
+run --listEmittedFiles
+==== TSCALY-END</code></pre>
+<p class="para">Die Antwort enthält den ganzen Baum vor und nach jedem Befehl,
+      jede Datei mit ihrem Text. Der folgende Befehl behält davon nur die
+      Zeilen, mit denen ein Teil beginnt, die Zeilen der gewöhnlichen
+      Dateien ohne deren Text und das, was der Befehl geschrieben
+      hat:</p>
+<pre class="screen">
+<kbd class="userinput">tscaly_exec --batch steps.scenario | grep -E '^(====|[FS] |TSFILE)| error TS'</kbd></pre>
+<pre class="screen">
+==== TSCALY-SCENARIO steps
+==== TSCALY-STEP 0
+==== PRE
+F 1 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+==== EXIT DiagnosticsPresent_OutputsGenerated
+==== OUTPUT 209
+area.ts(2,14): error TS2322: Type 'number' is not assignable to type 'string'.
+TSFILE: /home/src/workspaces/project/side.js
+TSFILE: /home/src/workspaces/project/area.js
+==== POST
+F 1 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+F 104 0 526 /home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+F 124 1 23 /home/src/workspaces/project/side.js
+F 125 1 64 /home/src/workspaces/project/area.js
+==== TSCALY-STEP 1
+==== PRE
+F 126 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+F 104 0 526 /home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+F 124 0 23 /home/src/workspaces/project/side.js
+F 125 0 64 /home/src/workspaces/project/area.js
+==== EXIT Success
+==== OUTPUT 130
+TSFILE: /home/src/workspaces/project/side.js
+TSFILE: /home/src/workspaces/project/area.js
+==== POST
+F 126 0 72 /home/src/workspaces/project/area.ts
+F 2 0 23 /home/src/workspaces/project/side.ts
+F 3 0 96 /home/src/workspaces/project/tsconfig.json
+F 104 0 526 /home/src/tslibs/TS/Lib/lib.es2022.full.d.ts
+F 139 1 23 /home/src/workspaces/project/side.js
+F 140 1 64 /home/src/workspaces/project/area.js
+==== SHADOW-FILE 23 /home/src/workspaces/project/side.js
+==== SHADOW-FILE 64 /home/src/workspaces/project/area.js
+==== SHADOW-OUTPUT 130
+TSFILE: /home/src/workspaces/project/side.js
+TSFILE: /home/src/workspaces/project/area.js
+==== TSCALY-END</pre>
+<p class="para"><span id="dev-driver-replay-indexterm-4" class="indexterm"></span>Eine Zeile, die mit <code class="literal">F</code> beginnt, steht für
+      eine gewöhnliche Datei: ihre Änderungszeit, eine 1, wenn der Befehl
+      dieses Schritts sie geschrieben hat, ihre Länge in Byte und ihr
+      Pfad. In einem Baum gibt es noch zwei Arten von Zeilen:
+      <code class="literal">L</code> steht für eine Vorgabebibliothek, die noch
+      niemand gelesen hat – der Befehl oben lässt diese Zeilen weg –, und
+      <code class="literal">S</code> für einen symbolischen Link; in diesem Szenario
+      gibt es keinen. Dreierlei lässt sich an der Antwort über den
+      Treiber ablesen.</p>
+<p class="para">Die Uhr: Die drei Dateien des Schritts 0 haben die Zeiten 1, 2
+      und 3, dann folgen die Bibliotheken, und die beiden erzeugten
+      Dateien haben 124 und 125. Die Änderung des Schritts 1 bekommt den
+      nächsten Tick, 126, und die Dateien des zweiten Befehls haben 139
+      und 140. Von den zwölf Ticks dazwischen entfallen zehn auf Stellen,
+      an denen der Befehl nach der Zeit gefragt hat, und zwei auf das
+      Schreiben der beiden Dateien; 139 und 140 sind die Ticks, die die
+      beiden Dateien noch einmal bekommen, wenn der Befehl fertig ist
+      (<code class="methodname">ExecSystem<wbr>.touch_<wbr>emitted</code>; auch die Tests
+      der Referenz stellen die Zeit dessen weiter, was erzeugt
+      wurde).</p>
+<p class="para">Die Bibliotheken: Vor dem ersten Befehl ist keine Bibliothek
+      eine gewöhnliche Datei. Danach ist es eine,
+      <code class="filename made">lib.es2022<wbr>.full.d.ts</code>: Das Programm
+      hat sie gelesen, weil die Zielversion es so verlangt, und seit dem
+      Lesen gilt sie nicht mehr als Vorgabebibliothek.</p>
+<p class="para">Der Exit-Status: Der erste Befehl meldet einen Fehler und
+      schreibt seine Dateien trotzdem; das ist der Status
+      <code class="literal">DiagnosticsPresent_<wbr>OutputsGenerated</code> (Diagnosen
+      vorhanden, Ausgabedateien geschrieben). Die Zeilen von
+      <code class="option"><span class="nb">--l</span>istEmittedFiles</code> nennen die beiden
+      Ausgabedateien in der Reihenfolge des Programms, die importierte
+      Datei zuerst.</p>
+<p class="para"><span id="dev-driver-replay-indexterm-5" class="indexterm"></span>Die Zeilen, die mit <code class="literal">==== SHADOW</code> beginnen,
+      gehören zu einer Prüfung aus dem Testprogramm der Referenz, die auch
+      dieses Programm vornimmt: Für jeden Schritt nach dem ersten baut es ein
+      frisches System, wendet alle Änderungen bis zu diesem Schritt an und
+      führt den Befehl einmal aus (<code class="function">run_shadow</code>). Die
+      Dateien und die Ausgabe dieses Laufs von Grund auf werden hinter dem
+      Schritt ausgegeben, und der Maßstab vergleicht sie mit den Dateien
+      des Schritts selbst: Ein inkrementeller Lauf muss hinterlassen, was
+      ein Lauf von Grund auf hinterlässt.</p>
+<p class="para">Ein Schritt kann noch weitere Teile haben:
+      <code class="literal">==== WATCH</code>, die offenen Registrierungen eines
+      Watch-Managers; <code class="literal">==== PROGRAMS</code>, was das
+      Testprogramm der Referenz über ein inkrementelles Programm
+      aufzeichnet; und <code class="literal">==== UNPORTED</code> (nicht portiert)
+      mit einer Kennung, das anstelle von <code class="literal">==== EXIT</code>
+      steht, wenn der Befehl angehalten hat. Ein Szenario endet bei seinem
+      ersten Stopp. Ein Schritt, dessen Befehl <code class="literal">cycle</code>
+      ist, hat kein <code class="literal">==== EXIT</code>.</p>
+<p class="para">Unter <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> gibt das Programm keine
+      Bäume aus, macht keine Momentaufnahmen und führt keinen
+      Schatten-Build aus. Es schaltet den Pool der Checker ein
+      (<a class="xref" href="dev-driver.html#dev-driver-check">Abschnitt 10.7</a>) und beendet den Prozess nach
+      dem letzten Szenario, ohne Speicher zurückzugeben.</p>
+</section>
+<section id="dev-driver-run" class="section">
+<h2 class="title"><span class="label">10.4. </span>Der Weg eines Laufs</h2>
+<p class="para"><span id="dev-driver-run-indexterm-1" class="indexterm"></span><span id="dev-driver-run-indexterm-2" class="indexterm"></span><code class="methodname">Execute<wbr>.command_line</code> ist die Portierung
+      von <code class="code">CommandLine</code> aus der Referenz
+      (<code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code>). Die
+      Routine nimmt das System und die Argumente und antwortet mit einem
+      Exit-Status. Ist das erste Argument <code class="option"><span class="nb">-b</span></code> oder
+      <code class="option"><span class="nb">--b</span>uild</code> (oder eine der beiden anderen
+      Schreibweisen, die die Routine zulässt), werden die Argumente als
+      Build-Befehl geparst
+      (<code class="methodname">CommandLine<wbr>.parse_<wbr>build</code>), und es geht mit
+      <code class="methodname">Orchestrator<wbr>.compile</code> weiter
+      (<a class="xref" href="dev-driver.html#dev-driver-build">Abschnitt 10.10</a>). Andernfalls parst
+      <code class="methodname">CommandLine<wbr>.parse</code> sie, und
+      <code class="methodname">Execute<wbr>.tsc_<wbr>compilation</code> entscheidet, in
+      dieser Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Fehler der Kommandozeile werden gemeldet; der
+        Status ist
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>
+        (Diagnosen vorhanden, Ausgabedateien
+        ausgelassen).</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--i</span>nit</code>,
+        <code class="option"><span class="nb">--v</span>ersion</code>, <code class="option"><span class="nb">--h</span>elp</code> und
+        <code class="option"><span class="nb">--a</span>ll</code> beantwortet
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code>
+        (<a class="xref" href="dev-driver.html#dev-driver-help">Abschnitt 10.12</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Konfigurationsdatei wird ermittelt: die, die
+        <code class="option"><span class="nb">--p</span>roject</code> nennt, oder, wenn auf der Kommandozeile
+        keine Datei steht, eine
+        <code class="filename made">tsconfig.json</code> im Arbeitsverzeichnis
+        oder in einem Verzeichnis darüber
+        (<code class="methodname">Execute<wbr>.find_<wbr>config_file</code>). Stehen Dateien
+        auf der Kommandozeile und wurde zugleich eine Konfigurationsdatei
+        gefunden, ist das ein Fehler, sofern nicht
+        <code class="option"><span class="nb">--i</span>gnoreConfig</code> angegeben ist. Gibt es weder Dateien
+        noch eine Konfigurationsdatei, werden die Version und die Hilfe
+        ausgegeben, und der Status ist
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Konfigurationsdatei wird durch das System
+        gelesen und geparst (<a class="xref" href="dev-driver.html#dev-driver-options">Abschnitt 10.5</a>). Eine
+        Datei, die sich nicht lesen lässt, ergibt eine Diagnose und den
+        Status
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsGenerated</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">--s</span>howConfig</code> gibt die
+        Konfiguration so aus, wie sie verstanden wurde, und der Befehl
+        endet; bei einer Konfigurationsdatei mit Fehlern hält er an
+        (<code class="literal">show<span class="nb">-c</span>onfig-<wbr>with-<wbr>errors</code>).</p>
+</li>
+<li class="listitem"><p class="para">Mit <code class="option"><span class="nb">--w</span>atch</code> wird ein
+        <code class="classname">Watcher</code> angelegt, im System aufbewahrt und
+        gestartet; der Befehl antwortet sofort.</p>
+</li>
+<li class="listitem"><p class="para">Mit <code class="literal">incremental</code> oder
+        <code class="literal">composite</code> führt der Weg über
+        <code class="methodname">Execute<wbr>.perform_<wbr>incremental_<wbr>compilation</code>
+        (<a class="xref" href="dev-driver.html#dev-driver-incremental">Abschnitt 10.9</a>), sonst über
+        <code class="methodname">Execute<wbr>.perform_<wbr>compilation</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-driver-run-indexterm-3" class="indexterm"></span><code class="methodname">Execute<wbr>.perform_<wbr>compilation</code> ist die
+      einfache Kompilierung; die drei anderen Wege sind Abwandlungen
+      davon:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">DriverProgram<wbr>.create</code> und
+        <code class="function">load</code> bauen das Programm
+        (<a class="xref" href="dev-driver.html#dev-driver-program">Abschnitt 10.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">diagnostics_<wbr>of_<wbr>any_<wbr>program</code>
+        sammelt die Diagnosen
+        (<a class="xref" href="dev-driver.html#dev-driver-check">Abschnitt 10.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">emit</code> schreibt die
+        Ausgabedateien, sofern nicht <code class="option"><span class="nb">--l</span>istFilesOnly</code>
+        angegeben ist
+        (<a class="xref" href="dev-driver.html#dev-driver-emitting">Abschnitt 10.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Diagnosen werden sortiert, und gleiche werden
+        zu einer zusammengefasst
+        (<code class="methodname">DriverProgram<wbr>.sort_<wbr>and_<wbr>deduplicate</code>).
+        Dann werden sie gemeldet; danach folgen die Auflistungen der
+        Dateien und im aufbereiteten Format die Zusammenfassung der
+        Fehler.</p>
+</li>
+<li class="listitem"><p class="para">Ohne Diagnose ist der Status
+        <code class="constant">ExitStatusSuccess</code> (Erfolg). Mit Diagnosen
+        ist er
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>,
+        wenn der Emit ausgelassen wurde, und sonst
+        <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsGenerated</code>.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-driver-run-indexterm-4" class="indexterm"></span>Es gibt sechs Status, die der Referenz, mit deren Nummern 0
+      bis 5. Drei davon sind noch nicht genannt:
+      <code class="constant">ExitStatusProjectReferenceCycle_<wbr>OutputsSkipped</code>
+      (Projektverweise im Kreis, Ausgabedateien ausgelassen)
+      ist eine Antwort des Builds mehrerer Projekte;
+      <code class="constant">ExitStatusInvalidProject_<wbr>OutputsSkipped</code>
+      (ungültiges Projekt, Ausgabedateien ausgelassen) kommt in
+      der Portierung nirgends als Antwort vor; und mit dem letzten,
+      <code class="constant">ExitStatusNotImplemented</code> (nicht
+      implementiert), 5, antwortet die Portierung immer dann, wenn das
+      System die Kennung eines Stopps enthält.</p>
+<p class="para"><span id="dev-driver-run-indexterm-5" class="indexterm"></span><span id="dev-driver-run-indexterm-6" class="indexterm"></span>Wie eine Diagnose geschrieben wird, bestimmen zwei boolesche
+      Werte. Die Referenz legt für ihre Reporter Closures an; hier hat ein
+      <code class="classname">Reporter</code> die Felder
+      <code class="property">quiet</code> und <code class="property">pretty</code>, und
+      <code class="methodname">Execute<wbr>.report</code> ruft einen von zwei
+      Schreibern aus
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code>
+      auf: Der eine schreibt die Zeile mit Datei, Position und Code, der
+      andere das Format mit Farben und der Zeile des Quelltexts. Vorgabe
+      ist das aufbereitete Format
+      (<code class="methodname">Execute<wbr>.default_<wbr>is_<wbr>pretty</code>), sofern nicht
+      in der Umgebung des Szenarios <code class="envar">NO_COLOR</code> steht oder die
+      Option <code class="literal">pretty</code> etwas anderes sagt; deshalb setzen
+      die Szenarien dieses Buchs diese Variable.</p>
+</section>
+<section id="dev-driver-options" class="section">
+<h2 class="title"><span class="label">10.5. </span>Optionen: die Kommandozeile und die Konfigurationsdatei</h2>
+<p class="para"><span id="dev-driver-options-indexterm-1" class="indexterm"></span><span id="dev-driver-options-indexterm-2" class="indexterm"></span>Beide Leser arbeiten mit derselben Tabelle von Deklarationen,
+      <code class="classname">TsOptionDecls</code>. Die Datei ist generiert:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code> liest aus
+      der Referenz die Deklarationen der Compiler-, Überwachungs- und
+      Build-Optionen, die Maps der aufgezählten Werte und die
+      switch-Anweisung, die einem Feld den geparsten Wert zuweist. Der
+      Kopf der Datei sagt, dass man sie nicht bearbeiten soll. Nach
+      einer Deklaration fragt man mit Funktionen, die einen Index nehmen
+      (<code class="methodname">TsOptionDecls<wbr>.name_of</code>,
+      <code class="methodname">TsOptionDecls<wbr>.kind_of</code>,
+      <code class="methodname">TsOptionDecls<wbr>.index_of</code> und so weiter); für
+      die Überwachungsoptionen gibt es eine Familie derselben Gestalt und
+      für die Build-Optionen eine weitere.</p>
+<p class="para"><span id="dev-driver-options-indexterm-3" class="indexterm"></span>Die Optionen, unter denen ein Programm läuft, sind ein
+      <code class="classname">TsOptions</code>: die Felder, die
+      <em class="emphasis">belegt</em> sind, als Paare aus dem Namen einer
+      Deklaration und einem umgewandelten Wert, in der Reihenfolge, in der
+      sie zugewiesen wurden. Ein Feld, dem sein Nullwert zugewiesen wird,
+      fällt wieder heraus (<code class="methodname">TsOptions.put</code>), denn
+      wenn die Referenz eine erweiterte Konfiguration zusammenführt, fragt
+      sie, ob ein Feld seinen Nullwert hat. Gelesen wird über den Namen:
+      <code class="methodname">TsOptions<wbr>.tristate_of</code> antwortet mit 1, 0
+      oder -1 für wahr, falsch und nicht belegt,
+      <code class="methodname">TsOptions<wbr>.text_of</code> mit dem Text eines
+      Werts.</p>
+<p class="para"><span id="dev-driver-options-indexterm-4" class="indexterm"></span><span id="dev-driver-options-indexterm-5" class="indexterm"></span>Beginnt ein Argument der Kommandozeile mit einem Bindestrich, wird es
+      von <code class="methodname">CommandLine<wbr>.find_decl</code> nachgeschlagen:
+      zuerst unter den Kurznamen, dann unter den Namen, ohne Rücksicht auf
+      Groß- und Kleinschreibung; von zwei Deklarationen mit demselben Namen
+      gewinnt die letzte. Bestimmt ist eine Deklaration durch eine Tabelle
+      und einen Index (<code class="constant">OptionTableCompiler</code>,
+      <code class="constant">OptionTableWatch</code>,
+      <code class="constant">OptionTableBuild</code>). Der Wert wird nach der Art der
+      Deklaration geparst
+      (<code class="methodname">CommandLine<wbr>.parse_<wbr>option_<wbr>value</code>); ein
+      Argument ohne Bindestrich ist eine Datei. Das Ergebnis, eine
+      <code class="classname">ParsedCommandLine</code>, enthält die Optionen
+      zweimal: als <code class="property">options</code> und als
+      <code class="property">raw</code>, die Map dessen, was geschrieben wurde
+      (<a class="xref" href="dev-driver.html#dev-driver-raw-map">Abschnitt 10.15.10</a>). Zwei Dinge aus dem Parser der
+      Referenz sind nicht portiert und führen zu einem Stopp: eine
+      Antwortdatei (ein Argument, das mit <code class="literal">@</code> beginnt;
+      <code class="literal">command-<wbr>line-<wbr>response<span class="nb">-f</span>ile</code>) und eine Option, deren
+      Wert eine Liste oder ein einzelnes Element ist
+      (<code class="literal">command-<wbr>line-<wbr>list-<wbr>or-<wbr>element</code>).</p>
+<p class="para"><span id="dev-driver-options-indexterm-6" class="indexterm"></span><span id="dev-driver-options-indexterm-7" class="indexterm"></span><span id="dev-driver-options-indexterm-8" class="indexterm"></span>Eine Konfigurationsdatei wird von
+      <code class="methodname">ConfigFiles<wbr>.parse</code> gelesen: Die Routine nimmt
+      jede Datei des Systems in eine Tabelle von Dateien auf und übergibt
+      den Text einem <code class="classname">TsConfigParser</code>. Geparst wird der
+      Text vom eigenen Parser der Portierung in dessen JSON-Modus
+      (<code class="methodname">TsConfigParser<wbr>.parse_json</code>). Das Ergebnis ist
+      daher ein Syntaxbaum, und die Diagnosen einer Konfiguration haben
+      Positionen in deren Text. Der Baum wird in einen JSON-Wert
+      umgewandelt; dabei wird jede Eigenschaft von
+      <code class="literal">compilerOptions</code> in der Tabelle der Deklarationen
+      nachgeschlagen und zugewiesen. Dann geht es weiter wie in der
+      Referenz:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-driver-options-indexterm-9" class="indexterm"></span><code class="literal">extends</code> ist eine Zeichenkette oder eine Liste
+        von Zeichenketten. Ein absoluter oder relativer Name ist ein
+        Pfad, an den <code class="literal">.json</code> angehängt wird, wenn es den
+        Namen, wie er geschrieben ist, nicht gibt; jeder andere Name ist
+        ein Modul, das
+        <code class="methodname">ModuleResolver<wbr>.resolve_<wbr>config</code> auflöst.
+        Jede Datei, die so erweitert wird, wird auf dieselbe Weise
+        geparst, ihr eigenes <code class="literal">extends</code> zuerst, und
+        zusammengeführt wird in der Reihenfolge, in der die Namen
+        dastehen; die eigenen
+        Optionen der Datei gehen dem Ergebnis vor. Erweitert eine
+        Konfiguration über andere sich selbst, ergibt das die Diagnose
+        über einen Zirkelbezug; gefunden wird er mit einem Stack von
+        Pfaden, von dem jeder Zweig eine Kopie
+        bekommt.</p>
+</li>
+<li class="listitem"><p class="para">Die Optionen der Kommandozeile werden über die der
+        Datei gelegt.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-options-indexterm-10" class="indexterm"></span><code class="literal">files</code>, <code class="literal">include</code> und
+        <code class="literal">exclude</code> ergeben die Ausgangsdateien
+        (<code class="function">get_file_<wbr>names_<wbr>from_<wbr>config_<wbr>specs</code>). Die
+        Platzhalter werden von der Portierung des entsprechenden Codes der
+        Referenz abgeglichen, <code class="classname">TsGlobPattern</code> und
+        <code class="classname">TsGlobMatcher</code>, und der Durchlauf
+        (<code class="function">read_directory</code>) geht über die Tabelle der
+        Dateien, nicht über eine Platte.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-options-indexterm-11" class="indexterm"></span>Aus <code class="literal">references</code> wird eine Liste von
+        <code class="classname">ProjectReference</code>: der absolut gemachte
+        Pfad, der Pfad, wie er geschrieben ist, und ob der Verweis als
+        zirkulär gekennzeichnet ist.</p>
+</li>
+</ul>
+</div>
+<p class="para">Heraus kommt eine
+      <code class="classname">TsParsedCommandLine</code>: Optionen, Dateinamen,
+      Verweise, die Angaben, wie sie geschrieben sind, und die erweiterten
+      Dateien, die gelesen wurden. Der Parser hat zwei eigene Stopps:
+      <code class="literal">tsconfig-<wbr>json-<wbr>parse</code>, wenn der JSON-Modus des
+      Parsers auf etwas gestoßen ist, was er nicht kann, und
+      <code class="literal">tsconfig-<wbr>extends-<wbr>resolution</code>.</p>
+</section>
+<section id="dev-driver-program" class="section">
+<h2 class="title"><span class="label">10.6. </span>Das Programm und sein Lader</h2>
+<p class="para"><span id="dev-driver-program-indexterm-1" class="indexterm"></span><code class="classname">DriverProgram</code> ist das Programm einer
+      einzelnen Kompilierung: das System, die Optionen, die Tabelle der
+      Dateien (<code class="classname">ProgramFiles</code>,
+      <a class="xref" href="dev-checker.html#dev-checker-program">Abschnitt 8.3</a>), die Namen der
+      Ausgangsdateien, der Lader, der Checker, die Bibliotheksdateien und
+      was durch Projektverweise hinzukommt.
+      <code class="methodname">DriverProgram.load</code> baut es, in dieser
+      Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Bei einem Optionswert, den TypeScript 7 entfernt hat –
+        einer <code class="literal">baseUrl</code>, einem <code class="literal">outFile</code>,
+        den Modulformaten <code class="literal">amd</code>, <code class="literal">system</code>
+        und <code class="literal">umd</code>, den älteren Arten der Modulauflösung –,
+        hält der Befehl mit der Kennung <code class="literal">removed-<wbr>option</code> an
+        (<code class="function">uses_removed_<wbr>option</code>).</p>
+</li>
+<li class="listitem"><p class="para">Jede Datei des Systems, die nicht unter
+        <code class="property">default_<wbr>library_path</code> liegt, wird in die
+        Tabelle eingetragen, als Pfad mit ihrem unbearbeiteten Text, und
+        ein symbolischer Link als Link. Geparst wird hier
+        nichts.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-driver-program-indexterm-2" class="indexterm"></span>Die Kette der Bibliotheksdateien wird durch das System gelesen
+        (<code class="function">load_lib_<wbr>chain</code>): die Namen, die die Option
+        <code class="literal">lib</code> angibt, oder die eine Datei, für die die
+        Zielversion steht; unter <code class="literal">noLib</code> keine. Verweist
+        eine Datei selbst auf Bibliotheken, kommen diese vor ihr. Fehlt eine
+        Bibliothek im System, hält der Befehl mit
+        <code class="literal">lib<span class="nb">-f</span>ile-<wbr>missing</code> an.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="classname">ProgramLoader</code> beginnt
+        seinen Durchlauf bei den Namen der Ausgangsdateien (siehe
+        unten).</p>
+</li>
+<li class="listitem"><p class="para">Die Dateien werden gebunden, zuerst die des
+        Programms und danach die Bibliotheken
+        (<code class="methodname">ProgramLoader<wbr>.bind_all</code>,
+        <code class="function">bind_lib_<wbr>chain</code>).</p>
+</li>
+<li class="listitem"><p class="para">Der Checker wird für diese Dateien angelegt, die
+        Optionen werden geprüft
+        (<code class="methodname">ProgramLoader<wbr>.verify_<wbr>compiler_<wbr>options</code>),
+        und der Checker wird initialisiert.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-driver-program-indexterm-3" class="indexterm"></span><span id="dev-driver-program-indexterm-4" class="indexterm"></span>Der Lader findet heraus, welche Dateien zum Programm gehören.
+      Er legt einen <code class="classname">LoaderNode</code> für jeden Pfad an,
+      den er erreicht, und eine <code class="classname">LoaderEdge</code> für jeden
+      Weg, auf dem er dorthin gelangt ist: eine Ausgangsdatei, einen
+      Import, eine Referenzdirektive, die eine Datei oder Typen nennt,
+      eine Typdirektive, die sich aus den Optionen ergibt. Eine
+      Referenzdirektive, die eine Bibliothek nennt, erzeugt keine Kante:
+      Ihr Name wird aufbewahrt (<code class="property">lib_ref_<wbr>names</code>), und
+      nach dem Durchlauf liest <code class="function">load</code> die Kette der
+      Bibliotheken noch einmal, mit diesen Namen zuerst. Eine Datei wird
+      geparst, wenn der Durchlauf sie zum ersten Mal erreicht
+      (<code class="methodname">ProgramLoader<wbr>.ensure_<wbr>parsed</code>); eine Datei
+      des Systems, nach der nichts fragt, wird also nie geparst. Für eine
+      erreichte Datei liest
+      <code class="methodname">ProgramLoader<wbr>.load_node</code> die
+      Referenzdirektiven und löst die Importe mit dem Modul-Resolver auf;
+      jede Auflösung arbeitet auf einer eigenen Speicherseite, die
+      zurückgegeben wird, sobald die Antwort da ist
+      (<a class="xref" href="dev-driver.html#dev-driver-scratch-page">Abschnitt 10.15.9</a>).</p>
+<p class="para">Nach dem Durchlauf geht
+      <code class="methodname">ProgramLoader<wbr>.collect_<wbr>files</code> noch einmal über
+      den Graphen, in die Tiefe zuerst, eine Datei nach den Dateien, zu
+      denen sie führt. Dieser Durchgang gibt dem Programm seine Reihenfolge,
+      und er entscheidet alles, was davon abhängt, welche Kante eine Datei
+      zuerst erreicht hat: die Gründe, aus denen eine Datei im Programm ist,
+      die Diagnosen über Namen, die sich nur in der Groß- und
+      Kleinschreibung unterscheiden, die Zeilen eines Trace und die Frage,
+      welches von zwei Exemplaren eines Pakets behalten wird
+      (<a class="xref" href="dev-driver.html#dev-driver-first-reach">Abschnitt 10.15.5</a>).</p>
+<p class="para">Der Durchlauf selbst geschieht auf eine von zwei Arten. Der
+      einfache, <code class="methodname">ProgramLoader<wbr>.start</code>, nimmt die
+      Kanten eines Knotens von der letzten zur ersten, weil die Referenz sie
+      in eine Arbeitsgruppe einreiht, die mit einem einzigen Thread ein
+      Stack ist (<a class="xref" href="dev-driver.html#dev-driver-lifo">Abschnitt 10.15.4</a>). Der andere,
+      <code class="methodname">ProgramLoader<wbr>.start_<wbr>parallel</code>, wird verwendet,
+      wenn ein Treiber den Pool der Checker eingeschaltet hat und die Option
+      <code class="literal">singleThreaded</code> nicht angegeben ist
+      (<code class="methodname">DriverProgram<wbr>.preparse_size</code>), oder wenn
+      <code class="envar">TSCALY_<wbr>PREPARSE</code> eine Anzahl von Workern nennt, aber
+      nie, während ein Trace aufgezeichnet wird: Aufgaben parsen Dateien auf
+      eigenen Speicherseiten außerhalb jeder Sperre und lösen sie unter der
+      Sperre des Laders auf, eine nach der anderen
+      (<a class="xref" href="dev-driver.html#dev-driver-never-submits">Abschnitt 10.15.8</a>). Beide Durchläufe
+      hinterlassen denselben Graphen, und <code class="function">collect_<wbr>files</code>
+      liest ihn auf dieselbe Weise.</p>
+</section>
+<section id="dev-driver-check" class="section">
+<h2 class="title"><span class="label">10.7. </span>Das Prüfen, und eine einzige Reihenfolge der Diagnosen</h2>
+<p class="para"><span id="dev-driver-check-indexterm-1" class="indexterm"></span><code class="methodname">DriverProgram<wbr>.diagnostics_<wbr>of_<wbr>any_<wbr>program</code>
+      sammelt in der Reihenfolge der gleichnamigen Funktion der Referenz:
+      zuerst die Diagnosen der Konfigurationsdatei; dann die syntaktischen
+      jeder Datei, und wenn es welche gibt, nichts weiter; dann die des
+      Programms selbst, über Optionen und Dateien; dann die globalen; und
+      nur wenn sich außer denen der Konfiguration nichts gefunden hat, die
+      semantischen und danach noch einmal die globalen. Für die
+      semantischen werden zuerst die Bibliotheken geprüft und dann die
+      Dateien in der Reihenfolge des Programms, und die Diagnosen jeder
+      Datei werden entnommen, sobald sie geprüft ist. Was die Prüfung
+      einer Bibliothek in der Bibliothek selbst findet, wird nicht
+      gesammelt (<code class="methodname">DriverProgram<wbr>.semantic_lib</code>).
+      Unter <code class="literal">noEmit</code> wird ein Programm, das
+      Deklarationsdateien schreiben würde und bis dahin keine Diagnose
+      hat, auch nach den Diagnosen dieses Emits gefragt. Solange
+      <code class="literal">checkJs</code> nicht belegt ist und eine
+      JavaScript-Datei keinen Kommentar enthält, der die Prüfung ein- oder
+      ausschaltet, trägt sie nur die Diagnosen bei, die die Referenz für
+      einfaches JavaScript meldet
+      (<code class="methodname">DriverProgram<wbr>.is_<wbr>plain_<wbr>js_<wbr>error</code>).</p>
+<p class="para"><span id="dev-driver-check-indexterm-2" class="indexterm"></span>Im semantischen Teil können mehrere Checker arbeiten
+      (<a class="xref" href="dev-checker.html#dev-checker-pool">Abschnitt 8.9</a>). Der Treiber nummeriert, was zu
+      prüfen ist: Eine <dfn class="firstterm">Position</dfn> ist der Platz einer
+      Bibliothek oder einer Datei in diesem Durchlauf, die Bibliotheken
+      zuerst. <code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> gibt die
+      Position <var class="replaceable">p</var> dem Checker
+      <var class="replaceable">p</var> modulo der Anzahl der Checker, führt den
+      Anteil des Checkers 0 im eigenen Thread aus und die übrigen in
+      Workern, und wartet. Danach liest
+      <code class="methodname">DriverProgram<wbr>.check_<wbr>parallel</code> die Diagnosen
+      Position für Position, die jeder Datei von dem Checker, der sie
+      geprüft hat. Die Reihenfolge des Ergebnisses ist deshalb die der
+      Positionen, was auch immer die Worker in der Zwischenzeit getan haben;
+      und wenn ein Checker angehalten hat, zählt der Stopp an der
+      niedrigsten Position.</p>
+<p class="para">Wie viele Checker es gibt, sagt
+      <code class="methodname">DriverProgram<wbr>.pool_size</code>: einen, sofern kein
+      Treiber den Pool eingeschaltet hat
+      (<code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>; unter
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> ruft <b class="command">tscaly_exec</b>
+      diese Routine auf). Ist er eingeschaltet, sind es vier, unter der
+      Option <code class="literal">singleThreaded</code> einer, oder so viele, wie
+      die Option <code class="literal">checkers</code> angibt.
+      <code class="envar">TSCALY_<wbr>CHECKERS</code> tritt für eine Messung an die Stelle
+      dieser Zahl, ob ein Treiber den Pool eingeschaltet hat oder nicht.
+      In jedem Fall gibt es nie mehr Checker als Positionen und nie mehr
+      als 256, und während ein Trace aufgezeichnet wird, gibt es nur
+      einen.</p>
+<p class="para">Ein Programm aus sechs Dateien mit je zwei Fehlern zeigt, dass
+      man der Antwort die Anzahl der Checker nicht ansieht. Die Antwort
+      des einen Checkers wird aufbewahrt und die der vier mit ihr
+      verglichen. <b class="command">cmp</b> gibt nichts aus und sagt damit,
+      dass beide aus denselben Bytes bestehen:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py make --name pool --env NO_COLOR=1 --lib ../lib/small-lib.d.ts pool &#62; pool.scenario</kbd>
+<kbd class="userinput">TSCALY_CHECKERS=1 tscaly_exec --bench-batch pool.scenario &#62; one.answer</kbd>
+<kbd class="userinput">TSCALY_CHECKERS=4 tscaly_exec --bench-batch pool.scenario | cmp - one.answer</kbd>
+<kbd class="userinput">grep -c ' error TS' one.answer</kbd></pre>
+<pre class="screen">
+12</pre>
+<p class="para">Nach dem Sammeln sortiert der Befehl.
+      <code class="methodname">DriverProgram<wbr>.compare</code> ordnet zwei Diagnosen
+      nach dem Namen der Datei, der Position, dem Ende, dem Code und dann
+      nach den Argumenten und dem, was an der Meldung hängt.
+      <code class="methodname">DriverProgram<wbr>.sort_<wbr>and_<wbr>deduplicate</code> ist eine
+      stabile Sortierung nach dieser Ordnung, die aus jeder Folge
+      gleicher Diagnosen eine einzige macht und deren Zusatzinformationen zusammenlegt. Die
+      ersten Zeilen der aufbewahrten Antwort stehen in dieser
+      Reihenfolge:</p>
+<pre class="screen">
+<kbd class="userinput">sed -n '4,8p' one.answer</kbd></pre>
+<pre class="screen">
+==== EXIT DiagnosticsPresent_OutputsSkipped
+==== OUTPUT 952
+a.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.
+a.ts(2,14): error TS2322: Type 'string' is not assignable to type 'number'.
+b.ts(1,14): error TS2322: Type 'number' is not assignable to type 'string'.</pre>
+</section>
+<section id="dev-driver-emitting" class="section">
+<h2 class="title"><span class="label">10.8. </span>Das Erzeugen</h2>
+<p class="para"><span id="dev-driver-emitting-indexterm-1" class="indexterm"></span><code class="methodname">DriverProgram.emit</code> ist die Portierung
+      von <code class="code">Program.Emit</code> aus der Referenz. Unter
+      <code class="literal">noEmitOnError</code> fragt die Routine zuerst nach den
+      Diagnosen und schreibt nichts, wenn es welche gibt. Andernfalls ruft
+      sie für jede Datei des Programms, zu der etwas erzeugt werden darf,
+      <code class="methodname">DriverProgram<wbr>.emit_one</code> auf. Diese legt
+      einen <code class="classname">Emitter</code> für das JavaScript und einen
+      für die Deklarationsdatei an und antwortet mit einem
+      <code class="classname">FileEmitOutput</code>: Pfaden und Texten, die noch
+      nicht geschrieben sind. Was im Emitter geschieht, ist das Thema von
+      <a class="xref" href="dev-emit.html">Kapitel 9</a>.</p>
+<p class="para">Gearbeitet wird von der letzten Datei zur ersten; geschrieben
+      werden die Ergebnisse von der ersten zur letzten, eine Source-Map vor
+      der Datei, zu der sie gehört (<a class="xref" href="dev-driver.html#dev-driver-lifo">Abschnitt 10.15.4</a>).
+      Jedes Schreiben geht durch
+      <code class="methodname">ExecSystem<wbr>.write_file</code>. Konnten die
+      Transformer oder der Printer eine Datei nicht verarbeiten, hält der
+      ganze Befehl mit der Kennung des Emitters an. Das Erzeugen benutzt nur
+      den ersten Checker: Ihn fragen die Transformer und das Erzeugen der
+      Deklarationen.</p>
+</section>
+<section id="dev-driver-incremental" class="section">
+<h2 class="title"><span class="label">10.9. </span>Inkrementelle Programme und die Build-Info</h2>
+<p class="para"><span id="dev-driver-incremental-indexterm-1" class="indexterm"></span><span id="dev-driver-incremental-indexterm-2" class="indexterm"></span>Ein <code class="classname">IncProgram</code> enthält ein
+      <code class="classname">DriverProgram</code> und eine Erinnerung an das
+      Programm davor. Diese Erinnerung ist ein
+      <code class="classname">IncSnapshot</code>: für jede Datei eine Version und
+      eine Signatur (<code class="classname">IncFileInfo</code>), die Map, die
+      festhält, welche Datei auf welche verweist, die je Datei aufbewahrten
+      Diagnosen, die Menge der geänderten Dateien und das, was noch zu
+      erzeugen ist. Die Maps der Referenz, deren Schlüssel ein Pfad ist,
+      sind hier eine <code class="classname">PathMap</code>: eine Liste von
+      Schlüsseln und eine Liste von Werten, die Eintrag für Eintrag
+      durchsucht werden, und zu jedem Platz ein Vermerk, ob er noch benutzt
+      wird.</p>
+<p class="para">Der Weg von
+      <code class="methodname">Execute<wbr>.perform_<wbr>incremental_<wbr>compilation</code>
+      weicht an drei Stellen vom einfachen ab. Erstens liest
+      <code class="methodname">ToSnapshot.read</code>, bevor das Programm geladen
+      wird, die Build-Info eines früheren Laufs und macht daraus eine
+      Momentaufnahme – oder antwortet mit null, wenn es keine solche Datei
+      gibt, wenn sie sich nicht parsen lässt, eine andere Version hat oder
+      keine Dateien nennt. Zweitens vergleicht danach
+      <code class="methodname">IncProgram<wbr>.create</code>: Die Version einer Datei
+      ist der Hashwert ihres Textes – XXH3 mit 128 Bit aus
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>xxh3<wbr>.scaly</code> –,
+      gefolgt von einem Bindestrich und dem Text selbst
+      (<code class="methodname">IncOptions<wbr>.compute_hash</code> mit
+      <code class="property">hash_with_text</code>, das die Referenz in ihren Tests
+      einschaltet und <code class="methodname">IncProgram<wbr>.create</code> immer).
+      In die Menge der geänderten Dateien kommt eine Datei, wenn die alte
+      Momentaufnahme sie nicht enthält oder wenn sie dort eine andere
+      Version hat, ein anderes Modulformat, eine andere Antwort auf die
+      Frage, ob sie den globalen Geltungsbereich berührt, oder eine andere
+      Menge von Dateien, auf die sie verweist. Drittens gehen die Fragen
+      nach den Diagnosen und dem Emit an das inkrementelle Programm, das
+      für die unveränderten Dateien aus der Momentaufnahme
+      antwortet.</p>
+<p class="para"><span id="dev-driver-incremental-indexterm-3" class="indexterm"></span>Welche anderen Dateien eine Änderung erreicht, entscheiden
+      Signaturen
+      (<code class="methodname">AffectedFilesHandler<wbr>.files_<wbr>affected_by</code>).
+      Die Signatur einer Datei ist ein Hashwert der Deklarationsdatei, die
+      zu ihr erzeugt würde, zusammen mit den Diagnosen dieses Emits; der
+      Text der Deklarationen wird dafür hergestellt und nicht geschrieben.
+      Bei einer Deklarationsdatei ist die Version zugleich die Signatur.
+      Ist die Signatur einer geänderten Datei dieselbe wie vorher, wird
+      nur diese Datei noch einmal geprüft. Ist sie eine andere, sind die
+      Dateien betroffen, die auf sie verweisen, und durch jede von ihnen
+      geht der Durchlauf nur weiter, wenn sich auch ihre eigene Signatur
+      geändert hat. Eine Datei, die den globalen Geltungsbereich berührt,
+      betrifft alle Dateien; unter <code class="literal">isolatedModules</code>
+      betrifft eine Datei nur sich selbst.</p>
+<p class="para"><span id="dev-driver-incremental-indexterm-4" class="indexterm"></span><span id="dev-driver-incremental-indexterm-5" class="indexterm"></span>Die Build-Info ist die Momentaufnahme als Datei,
+      <code class="literal">.tsbuildinfo</code>. Einen Record gibt es für sie nicht:
+      Wo die Referenz ein Struct hat, baut die Portierung einen Baum von
+      JSON-Werten in der Reihenfolge der Felder dieses Structs
+      (<code class="methodname">ToBuildInfo<wbr>.convert</code>) und schreibt ihn
+      kompakt (<code class="methodname">JsonText<wbr>.to_text</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>buildinfojson<wbr>.scaly</code>);
+      eine leere Liste lässt sie weg, wie der Encoder der Referenz es tut.
+      Übereinstimmen muss der Text, und ein Baum, der in der Reihenfolge
+      der Felder gebaut ist, ergibt denselben Text. Einen Namen hat die
+      Datei nur unter <code class="literal">incremental</code>, unter
+      <code class="literal">composite</code> oder in einem Build
+      (<code class="methodname">ConfigFiles<wbr>.build_<wbr>info_<wbr>file_<wbr>name_of</code>): den,
+      den <code class="literal">tsBuildInfoFile</code> nennt, oder einen, der aus
+      dem Namen der Konfigurationsdatei abgeleitet ist, unter
+      <code class="literal">outDir</code>, wenn es angegeben ist. Geschrieben wird
+      sie von <code class="methodname">IncProgram<wbr>.emit_<wbr>build_info</code>, durch
+      das System, und nur, wenn die Momentaufnahme sagt, dass sich etwas
+      daran geändert hat
+      (<code class="property">build_<wbr>info_<wbr>emit_<wbr>pending</code>).</p>
+<p class="para">Ein Projekt mit <code class="literal">composite</code> merkt sich außerdem
+      die Signatur jeder Deklarationsdatei, die es geschrieben hat, und
+      <code class="function">skip_dts_<wbr>output_<wbr>of_<wbr>composite</code> schreibt keine noch
+      einmal, deren Signatur unverändert ist. Daran kann ein Projekt, das
+      von ihm abhängt, erkennen, dass sich nichts geändert hat, worauf es
+      angewiesen ist.</p>
+</section>
+<section id="dev-driver-build" class="section">
+<h2 class="title"><span class="label">10.10. </span>Der Build mehrerer Projekte</h2>
+<p class="para"><span id="dev-driver-build-indexterm-1" class="indexterm"></span><span id="dev-driver-build-indexterm-2" class="indexterm"></span><code class="methodname">Orchestrator<wbr>.compile</code> beantwortet
+      <b class="command">ts<span class="nb">c -b</span></b>. Aus den Projekten, die auf der Kommandozeile genannt
+      sind – aus dem Arbeitsverzeichnis, wenn keines genannt ist –, werden
+      Aufgaben (<code class="classname">BuildTask</code>), und ebenso aus jedem
+      Projekt, auf das eines von ihnen verweist
+      (<code class="methodname">Orchestrator<wbr>.create_<wbr>build_<wbr>tasks</code>).
+      <code class="methodname">Orchestrator<wbr>.setup_<wbr>build_task</code> bringt sie in
+      eine Reihenfolge, in die Tiefe zuerst: Eine Aufgabe wird hinter den
+      Aufgaben, auf die sie verweist, an <code class="property">order</code>
+      angehängt. Wird eine Aufgabe noch einmal angetroffen, während sie
+      selbst noch eingerichtet wird, ist das ein Zyklus. Sofern der Verweis
+      nicht als zirkulär gekennzeichnet ist, wird der Zyklus gemeldet; der
+      Status ist dann
+      <code class="constant">ExitStatusProjectReferenceCycle_<wbr>OutputsSkipped</code>,
+      und gebaut wird nichts.</p>
+<p class="para"><code class="methodname">Orchestrator<wbr>.build_<wbr>or_<wbr>clean</code> geht die
+      Reihenfolge in einer einzigen Schleife durch, ein Projekt nach dem
+      anderen. Die Referenz baut die Aufgaben in einer Arbeitsgruppe und
+      meldet sie der Reihe nach; mit nur einem Builder ist das die
+      Reihenfolge des Graphen, jeder Bericht hinter seinem Build, und so
+      macht es die Portierung. Die Option <code class="literal">builders</code> ist
+      deklariert und wird nicht gelesen.</p>
+<p class="para"><span id="dev-driver-build-indexterm-3" class="indexterm"></span><span id="dev-driver-build-indexterm-4" class="indexterm"></span>Für jede Aufgabe ermittelt
+      <code class="methodname">Orchestrator<wbr>.up_<wbr>to_<wbr>date_<wbr>status</code> einen
+      <code class="classname">BuildStatus</code>, eine von sechzehn Arten in der
+      Reihenfolge der Referenz, von
+      <code class="constant">UpToDateConfigFileNotFound</code> bis
+      <code class="constant">UpToDateSolution</code>. Die Fragen werden in einer
+      festen Reihenfolge gestellt, und die erste, die zutrifft, gibt die
+      Antwort: keine Konfiguration; ein Projekt, das Verweise und keine
+      eigenen Dateien hat; Fehler in einem vorgelagerten Projekt, unter
+      <code class="literal">stopBuildOnErrors</code>; <code class="option"><span class="nb">--f</span>orce</code>;
+      keine Build-Info (<code class="constant">UpToDateOutputMissing</code>); eine
+      Build-Info einer anderen Version; eine Build-Info, die Fehler
+      festgehalten hat. Bei einem inkrementellen Projekt folgen: eine
+      Build-Info, die keine Dateien nennt
+      (<code class="constant">UpToDateOutOfDateOptions</code>); eine, die noch
+      Diagnosen oder geänderte, noch zu prüfende Dateien enthält; eine mit
+      einem ausstehenden Emit
+      (<code class="constant">UpToDateOutOfDateBuildInfoWithPendingEmit</code>);
+      eine, die unter Optionen geschrieben wurde, die weniger erzeugten
+      als die jetzigen
+      (<code class="methodname">Orchestrator<wbr>.is_<wbr>emit_<wbr>pending</code>). Dann kommt
+      der Vergleich von Zeiten und Texten: eine Ausgangsdatei, die fehlt;
+      eine Ausgangsdatei, die neuer ist als die Build-Info und deren Text
+      auch einen anderen Hashwert ergibt als die Version, die die
+      Build-Info für sie hat
+      (<code class="constant">UpToDateInputFileNewer</code>); eine Ausgangsdatei
+      der Build-Info, die keine mehr ist
+      (<code class="constant">UpToDateOutOfDateRoots</code>); die beiden ersten
+      dieser Fragen für die übrigen Dateien, die die Build-Info nennt; bei
+      einem nicht inkrementellen Projekt eine Ausgabedatei, die fehlt oder
+      älter ist als die neueste Eingabedatei; ein vorgelagertes Projekt
+      mit einer Eingabedatei, die nicht älter ist als die älteste
+      Ausgabedatei, es sei denn, die letzte Änderung seiner
+      Deklarationsdateien ist älter; eine Konfigurationsdatei oder eine
+      von ihr erweiterte, die neuer ist; eine
+      <code class="filename made">package.json</code>, die die Build-Info
+      nennt und die neuer oder verschwunden ist, oder eine, die sie als
+      fehlend nennt und die es gibt. Die Zeiten sind die Ticks des
+      Systems, erfragt über einen Cache
+      (<code class="methodname">Orchestrator<wbr>.mtime_of</code>).</p>
+<p class="para">Einen Status, der keinen Build verlangt, behandelt
+      <code class="methodname">Orchestrator<wbr>.handle_<wbr>status_<wbr>that_<wbr>doesnt_<wbr>require_<wbr>build</code>;
+      jeder andere führt zu
+      <code class="methodname">Orchestrator<wbr>.compile_<wbr>and_emit</code>. Diese
+      Routine baut ein <code class="classname">DriverProgram</code> und ein
+      <code class="classname">IncProgram</code> für das Projekt und geht den
+      inkrementellen Weg; die Ausgabe wird dabei im eigenen Puffer der
+      Aufgabe gesammelt. Zwei Arten sind nur dem Namen nach ein Build
+      (<code class="methodname">BuildStatus<wbr>.is_<wbr>pseudo_<wbr>build</code>,
+      <code class="constant">UpToDateWithInputFileText</code> und
+      <code class="constant">UpToDateWithUpstreamTypes</code>): Wenn eine
+      Eingabedatei neuer, ihr Text aber derselbe ist wie vorher, oder wenn
+      ein vorgelagertes Projekt gebaut wurde und seine
+      Deklarationsdateien dieselben sind wie vorher, werden die Zeiten der
+      Ausgabedateien weitergestellt, und kompiliert wird nichts.</p>
+<p class="para">Die vier Optionen des Builds sind Flags des Orchestrators.
+      <code class="property">verbose</code> gibt die Liste der Projekte aus und zu
+      jedem Status eine Meldung; <code class="property">dry</code> sagt, was gebaut
+      würde, und baut nichts; <code class="property">force</code> antwortet mit
+      <code class="constant">UpToDateForceBuild</code> und liest keine alte
+      Build-Info; <code class="property">clean</code> entfernt die Ausgabedateien
+      und die Build-Info
+      (<code class="methodname">Orchestrator<wbr>.clean_<wbr>project</code>) oder listet
+      sie unter <code class="property">dry</code> auf.</p>
+</section>
+<section id="dev-driver-watch" class="section">
+<h2 class="title"><span class="label">10.11. </span>Der Überwachungsmodus ohne Überwacher</h2>
+<p class="para"><span id="dev-driver-watch-indexterm-1" class="indexterm"></span><span id="dev-driver-watch-indexterm-2" class="indexterm"></span><span id="dev-driver-watch-indexterm-3" class="indexterm"></span>Nichts in der Portierung wartet darauf, dass sich eine Datei ändert.
+      Der Überwacher der Referenz hat eine Hauptschleife und Sperren; ihre
+      Tests ersetzen den Teil, der auf das Betriebssystem lauscht, durch ein
+      Backend, dem mitgeteilt wird, was sich geändert hat, und das eine
+      Runde ausführt, wenn der Test es verlangt. Die Portierung hat dieses
+      Backend und sonst nichts: keinen Thread, keinen Timer, keine
+      regelmäßige Abfrage.</p>
+<p class="para">Ein <code class="classname">WatchManager</code> enthält die offenen
+      Registrierungen, jede ein Verzeichnis mit der Angabe, ob es rekursiv
+      überwacht wird (<code class="classname">WatchedDir</code>), und die
+      Ereignisse, die eingetroffen sind, seit zuletzt welche abgeholt
+      wurden. Ein <code class="classname">Watcher</code> enthält die geparste
+      Kommandozeile, die Konfiguration, das letzte Programm und die Pfade,
+      die er gesehen hat. <code class="option"><span class="nb">--w</span>atch</code> legt einen an, bewahrt
+      ihn im System auf (<code class="property">watcher</code>) und startet ihn
+      (<code class="methodname">Watcher<wbr>.start</code>). Dabei liest er die
+      Momentaufnahme aus einer früheren Build-Info, wenn es eine gibt, und
+      führt den ersten Build aus; danach antwortet der Befehl, und das
+      Szenario geht zu seinem nächsten Schritt über.</p>
+<p class="para"><span id="dev-driver-watch-indexterm-4" class="indexterm"></span>Ein Schritt, dessen Befehl <code class="literal">cycle</code> ist, tut,
+      was der Test der Referenz zwischen zwei Builds tut:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">ExecSystem<wbr>.changed_<wbr>paths</code>
+        vergleicht den Baum mit dem Baum nach dem letzten Schritt und
+        antwortet mit den Dateien, die hinzugekommen sind, neu geschrieben
+        wurden oder eine neue Änderungszeit haben, und danach mit denen,
+        die verschwunden sind.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">WatchManager<wbr>.send_<wbr>changed_<wbr>paths</code>
+        macht aus jedem Pfad und aus jedem Verzeichnis darüber ein
+        Ereignis und behält die, die eine offene Registrierung
+        abdeckt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Watcher<wbr>.do_<wbr>cycle</code> holt die
+        Ereignisse ab, sieht nach, ob sich eine Konfigurationsdatei
+        geändert hat
+        (<code class="methodname">Watcher<wbr>.recheck_<wbr>ts_<wbr>config</code>), und fragt,
+        ob eine Änderung dieses Programm überhaupt betrifft
+        (<code class="methodname">Watcher<wbr>.is_<wbr>relevant_<wbr>change</code>). Wenn ja,
+        oder wenn sich die Konfiguration geändert hat, meldet die Routine
+        den Status und ruft
+        <code class="methodname">Watcher<wbr>.do_<wbr>build</code>
+        auf.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="methodname">Watcher<wbr>.do_<wbr>build</code> baut das ganze
+      Programm von Neuem – <code class="methodname">DriverProgram<wbr>.create</code>
+      und <code class="function">load</code> –, und keine geparste Datei wird aus
+      dem vorigen Build übernommen. Übernommen wird die Momentaufnahme:
+      Das neue <code class="classname">IncProgram</code> bekommt die des alten,
+      und so wird nur das noch einmal geprüft und erzeugt, was eine
+      Änderung betrifft. Danach werden die Registrierungen an das neue
+      Programm angeglichen
+      (<code class="methodname">WatchManager<wbr>.reconcile_<wbr>watches</code>).</p>
+<p class="para">Ein Build im Überwachungsmodus geht denselben Weg, mit einem
+      <code class="classname">Orchestrator</code> im Feld
+      <code class="property">build_<wbr>watcher</code> des Systems:
+      <code class="methodname">Orchestrator<wbr>.do_<wbr>cycle</code> findet die Aufgaben,
+      die von den Ereignissen betroffen sind, baut den Graphen neu, wenn
+      sich eine Konfiguration geändert hat, und führt
+      <code class="methodname">Orchestrator<wbr>.build_<wbr>or_<wbr>clean</code> aus.</p>
+<p class="para">Die Zeilen, die ein Überwacher über seinen Zustand schreibt,
+      enthalten eine Uhrzeit. Die Referenz formatiert dort die Zeit ihrer
+      Uhr; die Portierung nimmt einen Tick und schreibt den festen Text
+      <code class="literal">12:00:00 AM</code>. Verglichen wird keines von beiden:
+      Die Tests der Referenz schreiben vor dem Aufzeichnen
+      <code class="literal">HH:MM:SS AM</code> an diese Stelle, und der Maßstab
+      stellt die Zeile der Portierung ebenso dar.</p>
+</section>
+<section id="dev-driver-help" class="section">
+<h2 class="title"><span class="label">10.12. </span>Hilfe, Version und eine neue Konfigurationsdatei</h2>
+<p class="para"><span id="dev-driver-help-indexterm-1" class="indexterm"></span><code class="methodname">Help.print_<wbr>version</code> beantwortet
+      <code class="option"><span class="nb">--v</span>ersion</code>.
+      <code class="methodname">Help.print_help</code> beantwortet
+      <code class="option"><span class="nb">--h</span>elp</code> mit der kurzen Übersicht – den gängigen
+      Befehlen und den Optionen, deren Deklaration sie dafür
+      kennzeichnet – und <code class="option"><span class="nb">--a</span>ll</code> mit jeder Option, nach
+      Namen sortiert und unter ihrer Kategorie, dahinter die
+      Überwachungsoptionen und die Build-Optionen.
+      <code class="methodname">Help.print_<wbr>build_help</code> beantwortet
+      <b class="command">ts<span class="nb">c -b --h</span>elp</b>. In der Datei stehen nur die
+      Kommandozeilen der Beispiele, nicht die Sätze: Jeder Satz ist eine
+      Meldung aus der Tabelle der Diagnosen
+      (<code class="classname">DiagnosticMessages</code>, abgefragt mit
+      <code class="methodname">Localization<wbr>.text_of</code>), und was über eine
+      Option gesagt wird – ihr Typ, ihre möglichen Werte, ihre Vorgabe –,
+      kommt aus <code class="classname">TsOptionDecls</code>.</p>
+<p class="para">Die Referenz setzt ihre Hilfe aus Stücken zusammen, und eine
+      ihrer Regeln blickt auf das vorletzte Stück zurück. Der
+      <code class="classname">HelpWriter</code> der Portierung merkt sich deshalb
+      von den letzten beiden Stücken, ob sie eine Zeile beendet haben, und
+      sonst nichts. Die Breite des Terminals und die Angabe, ob Farben
+      verwendet werden, liest er aus der Umgebung des Szenarios.</p>
+<p class="para"><span id="dev-driver-help-indexterm-2" class="indexterm"></span><code class="methodname">Init.write_<wbr>config_file</code> beantwortet
+      <code class="option"><span class="nb">--i</span>nit</code>: Die Routine schreibt durch das System eine
+      <code class="filename made">tsconfig.json</code> in das
+      Arbeitsverzeichnis, sofern dort noch keine liegt.</p>
+</section>
+<section id="dev-driver-machine" class="section">
+<h2 class="title"><span class="label">10.13. </span>Was der Treiber vom Rechner liest</h2>
+<p class="para"><span id="dev-driver-machine-indexterm-1" class="indexterm"></span>Dateien, Zeit und Umgebung sieht ein Befehl durch das System. An den
+      folgenden Stellen fragt das Paket oder etwas, das es aufruft,
+      stattdessen den Rechner; keine davon gehört zu dem, was eine Baseline
+      zeigt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>CHECKERS</code><span id="dev-driver-machine-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Anzahl der Checker, gleich, was die
+          Optionen sagen und ob ein Treiber den Pool eingeschaltet hat
+          (<code class="function">checkers_<wbr>from_<wbr>environment</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>PREPARSE</code><span id="dev-driver-machine-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Anzahl der Worker für den parallelen Durchlauf
+          des Laders
+          (<code class="methodname">ProgramLoader<wbr>.preparse_<wbr>workers</code>),
+          ebenfalls für eine Messung; eine Zahl in dieser Variable schaltet
+          den Durchlauf auch dann ein, wenn kein Treiber es getan hat
+          (<code class="methodname">ProgramLoader<wbr>.preparse_<wbr>roots</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>POISON</code><span id="dev-driver-machine-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Schaltet den Poison-Modus für die Speicherseiten der
+          Laufzeit ein (<code class="methodname">Page.enable_<wbr>poison</code>): Eine
+          Speicherseite, die zurückgegeben wird, wird zuvor überschrieben,
+          sodass das Lesen über eine Referenz, die in sie zeigt, bei der
+          ersten Benutzung fehlschlägt
+          (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>LOC_DIR</code><span id="dev-driver-machine-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="dev-driver-machine-indexterm-6" class="indexterm"></span>Das Verzeichnis der übersetzten Meldungen. Unter der Option
+          <code class="literal">locale</code> liest
+          <code class="methodname">Localization.load</code> die gepackte Datei der
+          Referenz für diese Sprache von der Platte des Rechners: aus diesem
+          Verzeichnis, sonst aus dem Submodul, wie es von der Wurzel des
+          Repositorys oder vom Verzeichnis des Pakets aus zu sehen ist. Wird
+          die Datei dort nicht gefunden, hält der Befehl mit
+          <code class="literal">locale-<wbr>messages</code> an.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-driver-machine-indexterm-7" class="indexterm"></span><span id="dev-driver-machine-indexterm-8" class="indexterm"></span><span id="dev-driver-machine-indexterm-9" class="indexterm"></span>Drei weitere Variablen liest der Checker, und vom Treiber aus wirken
+      sie ebenfalls. Jede lässt ihn Zeilen auf der Standardausgabe des
+      Prozesses ausgeben, statt sie an das Feld
+      <code class="property">output</code> des Systems anzuhängen: bei
+      <code class="envar">TSCALY_<wbr>STATS</code> Zeilen, die mit <code class="literal">stat</code>
+      beginnen, mit Anzahl und Größe dessen, was ein Programm angelegt hat
+      (<code class="methodname">Checker<wbr>.stats_<wbr>enabled</code>,
+      <code class="methodname">Checker<wbr>.report_stat</code>); bei
+      <code class="envar">TSCALY_<wbr>PROGRESS</code> eine Zeile <code class="literal">check</code> mit
+      der Nummer und dem Pfad jeder Datei, wenn deren Prüfung beginnt
+      (<code class="methodname">Checker<wbr>.report_<wbr>progress</code>); bei
+      <code class="envar">TSCALY_<wbr>DEBUG_<wbr>STOPS</code> eine Zeile <code class="literal">stop</code>
+      mit der Kennung jedes Stopps, den ein Checker vermerkt hat
+      (<code class="methodname">Checker<wbr>.print_<wbr>new_<wbr>stops</code>). Beim Nachspielen
+      stehen diese Zeilen mitten in der Antwort; eine Antwort, die unter
+      einer dieser Variablen entstanden ist, taugt also nicht zum
+      Vergleichen. Drei weitere Variablen aus der Datei des Checkers,
+      <code class="envar">TSCALY_<wbr>LIB_DIR</code>, <code class="envar">TSCALY_LIB</code> und
+      <code class="envar">TSCALY_<wbr>DEBUG_LIBS</code>, gehören zu Routinen, die für die
+      Dump-Programme Bibliotheken von der Platte des Rechners laden. Der
+      Treiber ruft sie nicht auf; er liest seine Bibliotheken durch das
+      System.</p>
+<p class="para">Außerdem gibt es die monotone Uhr von
+      <code class="classname">CompileStats</code>; die Zählwerte der Laufzeit für
+      den Speicher, die <code class="option"><span class="nb">--d</span>iagnostics</code> und
+      <code class="option"><span class="nb">--e</span>xtendedDiagnostics</code> einschalten
+      (<code class="methodname">Page.enable_<wbr>statistics</code>); die Anzahl der
+      Prozessoren, nach der sich der Umfang des parallelen Parsens und
+      Bindens richtet, wenn ein Treiber den Pool eingeschaltet hat
+      (<code class="methodname">DriverProgram<wbr>.preparse_size</code>); und die
+      Platte hinter einer Datei, die ein Szenario mit
+      <code class="literal">file</code> oder <code class="literal">file<span class="nb">-a</span>s</code> genannt
+      hat.</p>
+</section>
+<section id="dev-driver-yardstick" class="section">
+<h2 class="title"><span class="label">10.14. </span>Der Maßstab des Treibers</h2>
+<p class="para"><span id="dev-driver-yardstick-indexterm-1" class="indexterm"></span>Den Treiber sichert
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>
+      (<a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>). Die Tests, mit denen die
+      Referenz ihre Kommandozeile prüft, schreiben für jedes Szenario eine
+      Baseline: die Dateien, die da waren, den Befehl, den Exit-Status,
+      die Ausgabe, was sich im Baum geändert hat, und dasselbe noch einmal
+      für jede Änderung. Nachgespielt werden die Baselines aus vier
+      Verzeichnissen:
+      <code class="filename made">tsc</code>,
+      <code class="filename made">tsbuild</code>,
+      <code class="filename made">tscWatch</code> und
+      <code class="filename made">tsbuildWatch</code>. Eine Baseline ist ihr
+      eigenes Szenario: Das Skript liest den Baum und die Änderungen aus
+      ihr heraus, schreibt alle Szenarien in eine einzige Datei, führt
+      damit einmal <b class="command">tscaly_exe<span class="nb">c --b</span>atch</b> aus, stellt die
+      rohe Antwort nach den Regeln des Testprogramms der Referenz dar und
+      vergleicht jeden Schritt mit dem Text der Baseline. Ein Szenario
+      stimmt überein, ist nicht portiert, schlägt fehl oder stürzt
+      ab.</p>
+<p class="para">Das Skript gehört nicht zu den Maßstäben des Laufskripts;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> ruft es nicht auf.
+      Man führt es von Hand aus, im Verzeichnis
+      <code class="filename">packages/<wbr>tscaly/</code>, nachdem das Programm gebaut
+      ist, das es steuert:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tests/casedriver.py --selftest         <span class="c"># no compiler needed</span>
+python3 tests/casedriver.py --filter tsbuild/
+python3 tests/casedriver.py                    <span class="c"># every scenario</span></code></pre>
+<p class="para"><code class="option"><span class="nb">--s</span>elftest</code> braucht keinen Compiler: Für jede
+      Baseline stellt das Skript den Baum dar, den es aus ihr gelesen hat,
+      und prüft ihn an dem Text, aus dem er stammt. Das zeigt, dass eine
+      später gefundene Abweichung am Treiber liegt und nicht am Skript.
+      <code class="option"><span class="nb">--b</span>inary</code> nennt das Programm. Ohne die Option sucht
+      das Skript nach
+      <code class="filename made">tests/<wbr>out/<wbr>tscaly_exec</code> unter
+      <code class="filename">packages/<wbr>tscaly/</code>, und wenn es dort keine Datei
+      dieses Namens gibt, führt es nichts aus: Es zählt die Szenarien und
+      gibt sie alle als nicht portiert aus. <code class="option"><span class="nb">--v</span>erdicts</code>
+      nennt eine Datei, die für jedes Szenario eine Zeile bekommt;
+      <code class="option"><span class="nb">--s</span>how</code> nennt einen Teil des Namens eines Szenarios,
+      dessen Abweichung ausgegeben wird.</p>
+<p class="para">Ein zweites Skript,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>, prüft
+      allein das Lesen der Konfigurationsdateien: Was
+      <b class="command">tscaly_dump</b> für eine Konfiguration antwortet,
+      wird an der Funktion der Referenz selbst geprüft, und zwar für jeden
+      Fall der Ablage, der eine Konfigurationsdatei mitbringt, und für
+      eine Liste von Konfigurationen, die im Skript stehen – Platzhalter,
+      der Vorrang der Endungen, Ketten von <code class="literal">extends</code>, ein
+      Zirkelbezug und andere. Es vergleicht die Optionen als Menge und die
+      Dateinamen in ihrer Reihenfolge. Auch dieses Skript führt man von
+      Hand aus, und es braucht mehr als das des Treibers: die Ablage eines
+      Laufs der Suite, aus der es die Fälle nimmt, und eine Go-Toolchain,
+      mit der es das Orakel baut.</p>
+</section>
+<section id="dev-driver-must" class="section">
+<h2 class="title"><span class="label">10.15. </span>Was gelten muss</h2>
+<section id="dev-driver-clock" class="section">
+<h3 class="title"><span class="label">10.15.1. </span>Die Uhr tickt, wo die der Referenz tickt, und sonst nirgends</h3>
+<p class="para"><span id="dev-driver-clock-indexterm-1" class="indexterm"></span>Ein Aufruf von <code class="methodname">ExecSystem.now</code> steht im
+        Treiber überall dort, wo der Befehl der Referenz sein System nach
+        der Zeit fragt, und an keiner anderen Stelle. Jeder Aufruf ist ein
+        Tick, und die Ticks sind die Änderungszeiten von allem, was danach
+        geschrieben wird. Ein Aufruf zu viel oder zu wenig zeigt sich
+        nirgends in seiner Nähe als Fehler: Die Ausgabedateien des Befehls
+        bekommen andere Zeiten, eine Baseline, die eine Datei mit neuer
+        Änderungszeit aufführt, stimmt nicht mehr überein, und ein Build
+        hält ein Projekt für veraltet, das auf dem neuesten Stand ist, oder
+        umgekehrt. Wird eine Routine portiert, die eine Zeitmessung enthält, behält sie
+        deshalb den Aufruf, auch wenn hier nichts die Antwort liest; und
+        Zeit, die die Portierung selbst messen will, wird vom Rechner
+        genommen und in <code class="classname">CompileStats</code> aufbewahrt. So
+        viele dieser Aufrufe enthält die Datei des Befehls:</p>
+<pre class="screen">
+<kbd class="userinput">grep -c 'sys.now()' ../../../packages/tsdriver/0.1.0/tsdriver/execute.scaly</kbd></pre>
+<pre class="screen">
+16</pre>
+<p class="para">Das sichert
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>: In den
+        Baselines der Builds steht, welche Eingabedatei neuer ist als welche
+        Ausgabedatei.</p>
+</section>
+<section id="dev-driver-through-system" class="section">
+<h3 class="title"><span class="label">10.15.2. </span>Was ein Befehl liest und schreibt, geht durch das System</h3>
+<p class="para">Eine Routine des Treibers, die eine Datei braucht, fragt
+        <code class="methodname">ExecSystem<wbr>.read_file</code>; eine, die eine Datei
+        anlegt, ruft <code class="methodname">ExecSystem<wbr>.write_file</code> auf; und
+        was ein Benutzer sehen soll, wird an <code class="property">output</code>
+        angehängt. Das System tut mehr, als die Bytes aufzubewahren: Nach
+        dem Lesen gilt eine Bibliothek nicht mehr als Vorgabebibliothek, ein
+        Schreiben wird in <code class="property">written</code> vermerkt und
+        verbraucht einen Tick, eine Build-Info bekommt ihre zweite Datei.
+        Ein Text, der am System vorbeiginge, wäre richtig, und die Baseline
+        wiche trotzdem ab. Die Ausnahmen sind die aus
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Abschnitt 10.13</a>, und eine neue gehört in diese
+        Liste.</p>
+<p class="para">Das sichert der Vergleich der Bäume in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>, das den
+        Eingabebaum jedes Schritts als eigenes Ergebnis zählt.</p>
+</section>
+<section id="dev-driver-stop" class="section">
+<h3 class="title"><span class="label">10.15.3. </span>Was der Treiber nicht kann, ist ein Stopp mit einer Kennung, und der erste bleibt</h3>
+<p class="para"><span id="dev-driver-stop-indexterm-1" class="indexterm"></span>Die Regel der Durchgänge darunter (<a class="xref" href="dev-checker.html#dev-checker-said">Abschnitt 8.10.1</a>)
+        gilt auch ganz oben. Ist eine Option, eine Gestalt einer
+        Konfiguration oder ein Zweig der Referenz nicht geschrieben, wird
+        <code class="methodname">ExecSystem.stop</code> mit einer Kennung
+        aufgerufen, und ein Stopp des Parsers, des Binders, des Checkers,
+        des Laders oder des Emitters wird bis dorthin hinaufgereicht. Das
+        System behält die erste Kennung. Jede Routine, die anhalten kann,
+        sagt es in ihrer Antwort – null, falsch oder
+        <code class="constant">ExitStatusNotImplemented</code> –, und wer sie
+        aufruft, fragt danach, bevor er weitermacht. Täte er es nicht, gäbe
+        er die Diagnosen eines halbfertigen Programms aus, mit einem
+        Exit-Status, der wie eine Antwort aussieht.
+        <b class="command">tscaly_exec</b> gibt <code class="literal">==== UNPORTED</code>
+        mit der Kennung aus und beendet das Szenario.</p>
+<p class="para">Das sichert die Anzahl der nicht portierten Szenarien, die der
+        Maßstab neben den übereinstimmenden ausgibt.</p>
+</section>
+<section id="dev-driver-lifo" class="section">
+<h3 class="title"><span class="label">10.15.4. </span>Gearbeitet wird in der Reihenfolge der Arbeitsgruppe der Referenz, gelesen werden die Ergebnisse in der des Programms</h3>
+<p class="para"><span id="dev-driver-lifo-indexterm-1" class="indexterm"></span>Die Referenz reiht ihre Aufgaben – die Kanten des Durchlaufs ihres
+        Laders, die zu bindenden Dateien, die zu erzeugenden Dateien – in
+        eine Arbeitsgruppe ein, und in einem Test hat diese Gruppe einen
+        einzigen Thread und nimmt die Aufgabe, die zuletzt eingereiht wurde.
+        Diese Reihenfolge ist zu sehen: an den Zeilen eines Trace, an der
+        Datei, die eine Diagnose nennt, wenn etwas ein zweites Mal erreicht
+        wird, an den Zeiten der Ausgabedateien. Die Portierung geht deshalb
+        die Kanten eines Knotens von der letzten zur ersten durch
+        (<code class="methodname">ProgramLoader<wbr>.start</code>), bindet die Dateien
+        des Programms von der letzten zur ersten
+        (<code class="methodname">ProgramLoader<wbr>.bind_all</code>) und erzeugt zu
+        ihnen ebenso von der letzten zur ersten
+        (<code class="methodname">DriverProgram.emit</code>); die Ergebnisse liest
+        sie von der ersten zur letzten, wo die Referenz sie so verwertet.
+        Die beiden Reihenfolgen gehören zusammen: Dreht man beide um, nennen
+        die Meldungen eines Builds die falsche Ausgabedatei.</p>
+<p class="para">Das sichert
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>: Dessen
+        Baselines zeigen die Zeilen der Traces und die Meldungen der
+        Builds.</p>
+</section>
+<section id="dev-driver-first-reach" class="section">
+<h3 class="title"><span class="label">10.15.5. </span>Was davon abhängt, wer eine Datei zuerst erreicht hat, entscheidet <code class="function">collect_<wbr>files</code></h3>
+<p class="para">Der Durchlauf kann rückwärts geschehen oder parallel, in einer
+        Reihenfolge, die niemand angeben kann. Was davon abhängt, auf
+        welchem Weg eine Datei zuerst erreicht wurde – der Grund, aus dem
+        sie im Programm ist, der Name, an dessen Groß- und Kleinschreibung
+        die anderen geprüft werden, welches Exemplar eines Pakets bleibt –,
+        wird deshalb nicht während des Durchlaufs entschieden, sondern von
+        <code class="methodname">ProgramLoader<wbr>.collect_<wbr>files</code>, am fertigen
+        Graphen; die Kanten werden dabei in der Reihenfolge durchgegangen,
+        in der sie geschrieben stehen. Eine Angabe dieser Art, die in
+        <code class="methodname">ProgramLoader<wbr>.load_node</code> festgelegt wird,
+        ist bei der einen Art des Durchlaufs richtig und bei der anderen
+        falsch.</p>
+<p class="para">Für den einfachen Durchlauf sichert das der Maßstab. Im
+        Maßstab, wie er jetzt ist, läuft der parallele Durchlauf nicht
+        (<a class="xref" href="dev-driver.html#dev-driver-pool-off">Abschnitt 10.15.7</a>). Seine Antworten werden von
+        Hand an denen des einfachen geprüft, so wie unter
+        <a class="xref" href="dev-driver.html#dev-driver-check">Abschnitt 10.7</a> vier Checker an einem geprüft
+        werden: Dieselben Szenarien werden mit und ohne
+        <code class="envar">TSCALY_<wbr>PREPARSE</code> nachgespielt und die beiden Antworten
+        verglichen.</p>
+</section>
+<section id="dev-driver-same-bytes" class="section">
+<h3 class="title"><span class="label">10.15.6. </span>Ein Checker und mehrere liefern dieselben Bytes</h3>
+<p class="para"><span id="dev-driver-same-bytes-indexterm-1" class="indexterm"></span>Die Diagnosen eines Pools werden nach Positionen gesammelt,
+        die jeder Datei von dem Checker, der sie geprüft hat, und von
+        mehreren Stopps gilt für den Befehl der an der niedrigsten
+        Position. Nichts, was ein Worker tut, darf in der Reihenfolge in
+        die Ausgabe gelangen, in der die Worker fertig wurden. Eine
+        Tabelle, die sich die Checker teilen und die erst bei Bedarf
+        gefüllt wird, ist entweder aufgebaut, bevor die Worker starten
+        (<code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> tut das für
+        die Tabellen der Listen und der Zeilenanfänge einer Datei), oder
+        sie ist eine der Speicherzellen, um die es in
+        <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Abschnitt 8.10.11</a> geht.</p>
+<p class="para">Das wird von Hand gesichert: mit den beiden Befehlen aus
+        <a class="xref" href="dev-driver.html#dev-driver-check">Abschnitt 10.7</a>, an einem Programm, das groß
+        genug ist, um jedem Checker Arbeit zu geben.</p>
+</section>
+<section id="dev-driver-pool-off" class="section">
+<h3 class="title"><span class="label">10.15.7. </span>Der Pool ist ausgeschaltet, solange kein Treiber ihn einschaltet</h3>
+<p class="para"><code class="varname">checker_<wbr>pool_on</code> ist falsch, bis
+        <code class="methodname">DriverProgram<wbr>.enable_<wbr>checker_pool</code>
+        aufgerufen wird, und das geschieht nur unter
+        <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code>. Ohne diesen Aufruf gibt es einen
+        einzigen Checker und den einfachen Durchlauf, sofern nicht eine
+        der beiden Variablen für eine Messung etwas anderes sagt
+        (<code class="envar">TSCALY_<wbr>CHECKERS</code>,
+        <code class="envar">TSCALY_<wbr>PREPARSE</code>,
+        <a class="xref" href="dev-driver.html#dev-driver-machine">Abschnitt 10.13</a>). Das Testgerüst für die
+        Compiler-Tests der Referenz lässt seine Programme in einem
+        einzigen Thread laufen, wenn ihm nichts anderes gesagt wird
+        (<code class="filename made">internal/<wbr>testutil/<wbr>testutil.go</code>),
+        und die Antworten, die die Maßstäbe vergleichen, sind die eines
+        einzigen Checkers; nichts in der Suite prüft einen Lauf mit vier
+        Checkern an ihnen. Das parallele Parsen des Laders und das
+        parallele Binden hängen am selben Schalter
+        (<code class="methodname">DriverProgram<wbr>.preparse_size</code>), und beide
+        sind wie der Pool ausgeschaltet, während ein Trace aufgezeichnet
+        wird.</p>
+<p class="para">Das sichert das Programm:
+        <b class="command">tscaly_exe<span class="nb">c --b</span>atch</b> ruft die Routine nie auf.
+        Nichts sichert, dass die beiden Variablen nicht gesetzt sind, wo
+        ein Maßstab läuft; darauf muss achten, wer ihn
+        startet.</p>
+</section>
+<section id="dev-driver-never-submits" class="section">
+<h3 class="title"><span class="label">10.15.8. </span>Eine Aufgabe des parallelen Durchlaufs reicht nie selbst etwas ein, und die Sperre des Laders wird zuerst genommen</h3>
+<p class="para"><span id="dev-driver-never-submits-indexterm-1" class="indexterm"></span>Im parallelen Durchlauf parst eine Aufgabe ihre Datei außerhalb jeder
+        Sperre und löst sie unter der eigenen Sperre des Laders auf
+        (<code class="function">enter_<wbr>loader</code>,
+        <code class="function">leave_<wbr>loader</code>); dort wird alles, was der
+        sequenzielle Durchlauf geschrieben hat, eines nach dem anderen
+        geschrieben. Zweierlei steht dabei nicht frei. Erstens übergibt eine
+        Aufgabe dem Pool keine neuen Aufgaben: Sie legt die Knoten, die sie
+        gefunden hat, an der Front des Laders ab, und der Thread des
+        Durchlaufs, der einzige, der einreicht, bringt sie von dort in den
+        Pool (<code class="methodname">ProgramLoader<wbr>.pump_<wbr>tasks</code>), während er
+        keine Sperre hält. Der Pool nimmt Aufgaben je Gruppe nur von einem
+        Thread an, und das Einreichen kann blockieren. Würde eine Aufgabe
+        unter der Sperre einreichen, könnte sie blockieren und dabei die
+        Sperre weiter halten, auf die dann jeder Worker wartet. Zweitens ist die
+        Sperre des Laders nicht die, die die bei Bedarf gefüllten Tabellen
+        der Bäume verwenden (<code class="function">enter_<wbr>shared</code>,
+        <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>): Die Auflösung unter ihr
+        gelangt zu einer Routine, die jene andere nimmt, und die darf
+        niemand zweimal nehmen. Die Reihenfolge ist immer: zuerst die Sperre
+        des Laders und innerhalb davon die gemeinsame.</p>
+<p class="para">Das sichert allein ein Lauf: Ein Verstoß gegen eines von beiden
+        zeigt sich als Programm, das nicht endet.</p>
+</section>
+<section id="dev-driver-scratch-page" class="section">
+<h3 class="title"><span class="label">10.15.9. </span>Eine Auflösung arbeitet auf einer Speicherseite, die zurückgegeben wird; was sie überleben muss, wird kopiert</h3>
+<p class="para"><code class="methodname">ProgramLoader<wbr>.resolve_one</code> belegt eine
+        Speicherseite, legt darauf den Resolver und alle Pfade an, die er
+        versucht, und gibt die Seite frei, sobald die Antwort da ist. Ein
+        großes Programm löst viele tausend Importe auf, und was eine
+        Auflösung aufbaut, nützt der nächsten nichts. Was den Aufruf
+        überleben muss – der aufgelöste Name in einer Kante, eine Zeile
+        eines Trace, eine Diagnose –, wird vor der Freigabe auf die eigene
+        Speicherseite des Laders kopiert. Ein Slice, das noch in die
+        freigegebene Seite zeigt, liest, was auch immer als Nächstes
+        dorthin geschrieben wird (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+<p class="para">Das sichert ein Lauf des Maßstabs, bei dem
+        <code class="envar">SCALY_<wbr>POISON</code> gesetzt ist: Dann schlägt ein solches
+        Lesen bei der ersten Benutzung fehl und nicht nur hin und
+        wieder.</p>
+</section>
+<section id="dev-driver-raw-map" class="section">
+<h3 class="title"><span class="label">10.15.10. </span>Die unbearbeitete Map der Kommandozeile behält, was geschrieben wurde</h3>
+<p class="para"><code class="methodname">TsOptions.put</code> nimmt ein Feld, dem
+        sein Nullwert zugewiesen wird, wieder heraus. Die Map
+        <code class="property">raw</code> einer
+        <code class="classname">ParsedCommandLine</code> wird ohne diesen Schritt
+        gefüllt (<code class="methodname">CommandLine<wbr>.raw_set</code>): Sie behält
+        ein ausdrückliches <code class="literal">null</code> und eine leere Liste,
+        alles in der Reihenfolge, in der es geschrieben wurde. Genau das
+        brauchen ihre Leser:
+        <code class="option"><span class="nb">--i</span>nit</code> schreibt die neue Konfigurationsdatei aus
+        der Map, wie sie dasteht
+        (<code class="methodname">Init.generate</code>); wenn die Kommandozeile
+        über eine Konfigurationsdatei gelegt wird, bedeutet ein
+        <code class="literal">null</code> „das hier zurücksetzen“
+        (<code class="methodname">TsOptions<wbr>.merge</code>); und der Build liest
+        dort seine eigenen Flags
+        (<code class="methodname">CommandLine<wbr>.raw_true</code>).
+        <code class="option"><span class="nb">--s</span>howConfig</code> gehört nicht dazu: Es gibt die
+        umgewandelten Optionen aus
+        (<code class="methodname">Execute<wbr>.show_<wbr>config</code>). Wer die
+        umgewandelten Optionen liest, wo die unbearbeitete Map gemeint
+        ist, verliert das <code class="literal">null</code> und die leere
+        Liste.</p>
+<p class="para">Das sichern die Szenarien aus
+        <code class="filename made">tsc<span class="nb">/c</span>ommandLine</code> im Maßstab,
+        darunter die von <code class="option"><span class="nb">--i</span>nit</code>.</p>
+</section>
+<section id="dev-driver-version" class="section">
+<h3 class="title"><span class="label">10.15.11. </span>Die Version ist ein einziger Text in mehreren Dateien</h3>
+<p class="para"><span id="dev-driver-version-indexterm-1" class="indexterm"></span>Die Version, die der Treiber ausgibt und schreibt, ist das
+        Literal <code class="literal">7.0.0<span class="nb">-d</span>ev</code>. Mit dieser Version wurden
+        die Baselines aufgezeichnet; im Quelltext des festgelegten
+        Commits selbst steht eine andere.
+        <code class="methodname">Help.version</code> antwortet mit ihr, und
+        dasselbe Literal steht noch einmal dort, wo eine Build-Info
+        geschrieben, gelesen und beurteilt wird und wo das System es gegen
+        <code class="literal">FakeTSVersion</code> austauscht:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -n <span class="s">'"7\.0\.0-dev"'</span> packages/tsdriver/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsdriver/*.scaly</code></pre>
+<p class="para">Wer den Text ändert, ändert alle diese Zeilen und
+        <code class="literal">TS_VERSION</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>, das die
+        Version so darstellt wie die Tests der Referenz. Wird eine
+        dieser Zeilen vergessen, sieht jede Build-Info so aus, als hätte
+        eine andere Version sie geschrieben. Der Build antwortet darauf mit
+        <code class="constant">UpToDateTsVersionOutputOfDate</code>, und der
+        inkrementelle Weg liest überhaupt keinen alten Zustand.</p>
+<p class="para">Das sichern die inkrementellen Szenarien und die Build-Szenarien
+        des Maßstabs.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-emit.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 9. Transformer, Printer und Emitter</span></a><a rel="next" class="next" href="part-dev-keeping.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil IV. Die Pflege</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1426 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-editors">
+  <title>Die Erweiterungen der Editoren und die Hilfen für den Debugger</title>
+  <para><indexterm significance="preferred"><primary><filename>editors/</filename></primary></indexterm>Zwei
+    Erweiterungen bringen Scaly in einen Editor: eine für VS Code in
+    <filename>editors/vscode/</filename>, geschrieben in TypeScript, und
+    eine für Visual Studio in <filename>editors/visualstudio/</filename>,
+    geschrieben in C#. Keine von beiden kennt die Sprache. Beide starten den
+    Sprachserver (<xref linkend="dev-lsp"/>) und reichen seine Antworten an
+    den Editor weiter, färben eine Datei mit einer Grammatik ein, die aus der
+    Grammatik der Sprache erzeugt ist, und rufen zum Bauen und zum Testen das
+    Werkzeug <command>scaly</command> auf. Was ein Benutzer von ihnen sieht,
+    steht in <xref linkend="editors"/>, und wie sie installiert werden, in
+    <xref linkend="install-editors"/>. Dieses Kapitel ist für alle, die sie
+    ändern: woraus jede besteht, woher die erzeugten Dateien kommen, wie jede
+    gebaut und zum Herunterladen bereitgestellt wird, und welche zwei
+    Dateien die Typen der Standardbibliothek in einem Debugger lesbar
+    machen – <filename>tools/lldb/scaly.py</filename> für lldb und
+    <filename>packages/scaly/0.2.1/scaly/win32/scaly.natvis</filename> für
+    den Debugger von Visual Studio.</para>
+
+  <section xml:id="dev-editors-vscode">
+    <title>Die Erweiterung für VS Code</title>
+    <para><indexterm significance="preferred"><primary><filename>editors/vscode/</filename></primary></indexterm>Die
+      Erweiterung besteht aus einem Manifest, einer Quelldatei und zwei
+      erzeugten Dateien mit Daten:</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>editors/vscode/package.json</filename></term>
+        <listitem>
+          <para>Das
+            Manifest: der Name <literal>scaly</literal>, die Version, was die
+            Erweiterung dem Editor beisteuert, wann sie aktiviert wird, und
+            die Skripte, mit denen sie gebaut wird
+            (<xref linkend="dev-editors-vscode-build"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>editors/vscode/src/extension.ts</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>editors/vscode/src/extension.ts</filename></primary></indexterm>Der
+            gesamte Code: der Client des Sprachservers, das Debuggen, die
+            Tasks und drei Befehle. Zur Laufzeit hängt er nur von einem
+            einzigen Paket ab, <literal>vscode-languageclient</literal>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>editors/vscode/syntaxes/scaly.tmLanguage.json</filename>,
+          <filename>editors/vscode/language-configuration.json</filename></term>
+        <listitem>
+          <para>Die TextMate-Grammatik, mit der der Editor eine Datei
+            einfärbt, bevor die semantischen Tokens des Servers da sind und
+            wo sie nichts sagen; und was der Editor auch ohne einen Server
+            wissen muss: Kommentare, Klammern, Paare, die sich von selbst
+            schließen, was ein Wort ist, wo ein Block eingerückt wird. Beide
+            Dateien sind erzeugt
+            (<xref linkend="dev-editors-highlight"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>editors/vscode/tsconfig.json</filename>,
+          <filename>editors/vscode/package-lock.json</filename>,
+          <filename>editors/vscode/.vscodeignore</filename>,
+          <filename>editors/vscode/.vscode/launch.json</filename></term>
+        <listitem>
+          <para>Was der Build liest: die Optionen des Compilers, die
+            Versionen der Abhängigkeiten, was in der gepackten Erweiterung
+            fehlt, und die Konfiguration „Run Scaly Extension“ (die
+            Scaly-Erweiterung ausführen), die ein zweites VS Code startet, in
+            dem die Erweiterung aus dem Verzeichnis geladen ist.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>editors/vscode/icon.png</filename>,
+          <filename>editors/vscode/icon.svg</filename>,
+          <filename>editors/vscode/LICENSE</filename>,
+          <filename>editors/vscode/THIRD-PARTY-NOTICES.txt</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>editors/vscode/THIRD-PARTY-NOTICES.txt</filename></primary></indexterm>Das
+            Symbol, die MIT-Lizenz der Erweiterung und der Hinweis, zu dem
+            das Symbol verpflichtet: Seine Eidechse ist von einem Emoji aus
+            Noto Emoji abgeleitet, dessen Bilder unter der Apache License 2.0
+            stehen, und die Datei nennt die Quelle, den Commit und das, was
+            geändert wurde. Wer das Bild ändert, sorgt dafür, dass dieser
+            Hinweis weiter stimmt. Die Erweiterung für Visual Studio enthält
+            dasselbe Symbol und dieselbe Datei
+            (<xref linkend="dev-editors-vs-projects"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+
+    <section xml:id="dev-editors-vscode-manifest">
+      <title>Was das Manifest beisteuert</title>
+      <para><indexterm><primary><filename>editors/vscode/package.json</filename></primary><secondary>was sie beisteuert</secondary></indexterm>Unter
+        <literal>contributes</literal> steht im Manifest:</para>
+      <itemizedlist>
+        <listitem>
+          <para>die Sprache <literal>scaly</literal> für Dateien, die auf
+            <filename role="made">.scaly</filename> enden, mit ihrer
+            Sprachkonfiguration, und die Grammatik des Scopes
+            <literal>source.scaly</literal>;</para>
+        </listitem>
+        <listitem>
+          <para>Haltepunkte für diese Sprache und ein Debugger vom Typ
+            <literal>scaly</literal> mit den Attributen für einen Start
+            (<literal>source</literal>, <literal>program</literal>,
+            <literal>args</literal>, <literal>cwd</literal>,
+            <literal>env</literal>, <literal>stopOnEntry</literal>,
+            <literal>initCommands</literal>) und denen für das Anhängen an
+            einen Prozess (<literal>program</literal>,
+            <literal>pid</literal>, <literal>initCommands</literal>), dazu
+            eine Anfangskonfiguration und zwei Snippets;</para>
+        </listitem>
+        <listitem>
+          <para><indexterm><primary>Diagnosen</primary><secondary>der Problem-Matcher der Erweiterung für VS Code</secondary></indexterm>eine Task-Definition vom Typ <literal>scaly</literal>,
+            deren <literal>command</literal> entweder <literal>run</literal>,
+            <literal>build</literal> oder <literal>test</literal> ist, mit
+            einem optionalen <literal>file</literal>, und der Problem-Matcher
+            <literal>scaly</literal>, der eine Zeile der Form
+            <literal>file:line:column: error: text</literal> (oder
+            <literal>warning</literal>) liest;</para>
+        </listitem>
+        <listitem>
+          <para>ein Befehl für die Befehlspalette,
+            <literal>scaly.restartServer</literal>;</para>
+        </listitem>
+        <listitem>
+          <para>sechs Einstellungen: <literal>scaly.server.path</literal>,
+            <literal>scaly.compiler.path</literal> und
+            <literal>scaly.tool.path</literal> für die drei Programme,
+            <literal>scaly.home</literal>,
+            <literal>scaly.debugAdapter.path</literal> und
+            <literal>scaly.formatters.path</literal>.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Das Manifest verlangt VS Code 1.91 oder neuer. Die Erweiterung
+        wird aktiviert, wenn eine Datei der Sprache geöffnet wird, wenn der
+        Arbeitsbereich eine <filename role="made">.scaly</filename>-Datei
+        enthält, wenn nach einem Task vom Typ <literal>scaly</literal>
+        gefragt wird und wenn eine Debug-Konfiguration vom Typ
+        <literal>scaly</literal> aufgelöst oder nach den
+        Anfangskonfigurationen gefragt wird. Einen Test-Controller steuert
+        sie nicht bei: Getestet wird in VS Code mit dem Task
+        <literal>test</literal>.</para>
+    </section>
+
+    <section xml:id="dev-editors-vscode-server">
+      <title>Wie der Server gefunden und gestartet wird</title>
+      <para><indexterm><primary>Sprachserver</primary><secondary>gestartet von der Erweiterung für VS Code</secondary></indexterm><indexterm><primary><function>resolveServerPath</function></primary></indexterm><indexterm><primary>Installationsskript</primary><secondary>wo die Erweiterung für VS Code nach einem Programm sucht</secondary></indexterm><function>activate</function>
+        startet den Client und registriert alles Übrige.
+        <function>buildClient</function> erzeugt einen
+        <classname>LanguageClient</classname>, dessen Server ein Programm
+        ist, mit dem er über dessen Standardeingabe und Standardausgabe
+        spricht; zuständig ist er für Dokumente mit dem Schema
+        <literal>file</literal> und der Sprache <literal>scaly</literal>.
+        Welches Programm das ist, entscheidet
+        <function>resolveServerPath</function>: Hat
+        <literal>scaly.server.path</literal> einen anderen Wert als die
+        Vorgabe <literal>scalyls</literal>, wird dieser Wert genommen, wie er
+        ist; sonst <command>scalyls</command>, wenn
+        <function>onPath</function> es im <envar>PATH</envar> findet (unter
+        Windows mit den Endungen aus <envar>PATHEXT</envar>); sonst das, was
+        <function>installedProgram</function> dort findet, wohin das
+        Installationsskript es
+        legt – <filename role="made">~/.scaly/bin/scalyls</filename>, unter
+        Windows
+        <filename role="made">%USERPROFILE%\.scaly\toolchain\libexec\scalyls.exe</filename>
+        und danach
+        <filename role="made">%USERPROFILE%\.scaly\bin\scalyls.exe</filename>.
+        Den letzten Schritt gibt es, weil ein Editor, der vor der
+        Installation von Scaly gestartet wurde, den <envar>PATH</envar> nicht
+        sieht, den das Installationsskript erweitert hat. Wird der Server
+        nirgends gefunden, so erscheint eine Fehlermeldung, die den
+        Befehl des Installationsskripts und die Einstellung nennt.</para>
+      <para><indexterm><primary><envar>SCALY_HOME</envar></primary><secondary>gesetzt von der Erweiterung für VS Code</secondary></indexterm>Der
+        Server bekommt die Umgebung des Editors, und
+        <envar>SCALY_HOME</envar> nur dann, wenn
+        <function>resolveScalyHome</function> einen Wert dafür hat: die
+        Einstellung <literal>scaly.home</literal>, sonst das erste
+        Verzeichnis des Arbeitsbereichs, das
+        <filename role="made">packages/scaly</filename> enthält – also eine
+        Arbeitskopie dieses Repositorys, damit alle, die am Compiler arbeiten,
+        ihre Antworten aus den Paketen des Quellbaums bekommen. Andernfalls
+        setzt die Erweiterung die Variable nicht, und der installierte Server
+        findet seine eigenen Pakete.
+        <function>resolveToolPath</function> und
+        <function>resolveCompilerPath</function> finden
+        <command>scaly</command> und <command>scalyc</command> in denselben
+        drei Schritten.</para>
+      <para><indexterm><primary><literal>scaly.openPath</literal>, <literal>scaly.runFile</literal></primary><secondary>was sie tun</secondary></indexterm>Registriert
+        werden drei Befehle. <literal>scaly.restartServer</literal> hält den
+        Client an und startet einen neuen, der die Einstellungen noch einmal
+        liest. <literal>scaly.openPath</literal>
+        (<function>openPath</function>) und
+        <literal>scaly.runFile</literal> (<function>runFile</function>) sind
+        die Befehle, die die Code-Lenses des Servers nennen
+        (<filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename>):
+        Der erste öffnet die Datei, deren Pfad die Code-Lens ihm übergibt; der
+        zweite schickt <command>scalyc</command> <option>--jit</option> mit
+        der Datei an ein Terminal namens „Scaly“, das jedes Mal
+        wiederverwendet wird;
+        das Programm und die Datei stehen dabei jeweils in einfachen
+        Anführungszeichen (<xref linkend="dev-editors-lens-commands"/>).</para>
+    </section>
+
+    <section xml:id="dev-editors-vscode-tasks">
+      <title>Tasks</title>
+      <para><indexterm><primary>Tasks der Erweiterung für VS Code</primary></indexterm><indexterm><primary><classname>ScalyTaskProvider</classname></primary></indexterm><classname>ScalyTaskProvider</classname>
+        bietet für die Scaly-Datei im aktiven Editor drei Tasks an und löst
+        einen Task auf, den eine <filename role="made">tasks.json</filename>
+        nennt. Dessen <literal>file</literal> kann ein absoluter Pfad sein oder
+        einer relativ zum Verzeichnis des Tasks; fehlt es, so ist die Datei des
+        aktiven Editors gemeint. <function>scalyTask</function> erzeugt jeden
+        Task: das Werkzeug, das <function>resolveToolPath</function> gefunden
+        hat, ausgeführt im Verzeichnis der Datei, mit dem Problem-Matcher
+        <literal>$scaly</literal>. Für einen Task, den
+        <filename role="made">tasks.json</filename> nennt, wird aus dem so
+        erzeugten Task nur übernommen, was ausgeführt wird: Der Name und die
+        Gruppe sind die, die in der Datei stehen, und ebenso die
+        Problem-Matcher, wenn dort welche stehen.</para>
+      <informaltable>
+        <tgroup cols="2">
+          <thead>
+            <row><entry>Befehl</entry><entry>was ausgeführt wird</entry></row>
+          </thead>
+          <tbody>
+            <row><entry><literal>run</literal></entry><entry><command>scaly run</command> <replaceable>Datei</replaceable></entry></row>
+            <row><entry><literal>build</literal></entry><entry><command>scaly build</command> <option>-g</option> <replaceable>Datei</replaceable> <option>-o</option> <replaceable>Programm</replaceable>, ein Task der Build-Gruppe</entry></row>
+            <row><entry><literal>test</literal></entry><entry><command>scaly test</command> <replaceable>Datei</replaceable>, ein Task der Test-Gruppe</entry></row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>Wie das Programm eines Builds heißt, bestimmt
+        <function>outputOf</function>: wie die Datei ohne ihre Endung, und es
+        liegt neben der Datei, unter Windows mit
+        <filename role="made">.exe</filename>.</para>
+    </section>
+
+    <section xml:id="dev-editors-vscode-debug">
+      <title>Debuggen</title>
+      <para><indexterm><primary>Debuggen</primary><secondary>in VS Code</secondary></indexterm><indexterm><primary><command>lldb-dap</command></primary><secondary>wie die Erweiterung ihn findet</secondary></indexterm>Einen
+        eigenen Debug-Adapter hat die Erweiterung nicht. Unter macOS und
+        Linux ist der Adapter <command>lldb-dap</command>, der mit LLVM und
+        mit Apples Entwicklerwerkzeugen kommt; die Debug-Information stammt
+        vom Compiler (<xref linkend="dev-emitter"/>).
+        <classname>ScalyDebugAdapterFactory</classname> liefert das Programm,
+        das <function>resolveDebugAdapter</function> findet: die Einstellung
+        <literal>scaly.debugAdapter.path</literal>, sonst das erste aus
+        <function>lldbDapCandidates</function>, das vorhanden
+        ist – <command>lldb-dap</command> und
+        <command>lldb-dap-21</command> im <envar>PATH</envar>, dann
+        <filename role="made">/opt/homebrew/opt/llvm@21/bin</filename> und
+        <filename role="made">/usr/lib/llvm-21/bin</filename>, die
+        Command Line Tools, Xcode –, sonst unter macOS das, was
+        <command>xcrun --find lldb-dap</command> nennt.</para>
+      <para><indexterm><primary><classname>ScalyDebugConfigurationProvider</classname></primary></indexterm><classname>ScalyDebugConfigurationProvider</classname>
+        bearbeitet eine Konfiguration in zwei Schritten, so wie VS Code
+        danach fragt. Im ersten füllt
+        <methodname>resolveDebugConfiguration</methodname> eine leere
+        Konfiguration – die Taste F5 ohne eine
+        <filename role="made">launch.json</filename> – mit einem Start, dessen
+        <literal>source</literal> die Datei im aktiven Editor ist. Fehlt
+        <literal>cwd</literal>, so wird dafür das Verzeichnis der Datei im
+        aktiven Editor eingesetzt, wenn die Konfiguration eine Quelldatei hat,
+        und das Verzeichnis des Arbeitsbereichs, wenn sie keine hat. Nennt die
+        Konfiguration keine <literal>initCommands</literal> und findet
+        <function>resolveFormatterScript</function> die Formatierer, so kommt
+        ein Befehl hinein, der sie lädt
+        (<xref linkend="dev-editors-lldb"/>). Stehen
+        <literal>initCommands</literal> da, und sei es als leere Liste, so
+        bleiben sie, wie sie sind. Im zweiten Schritt, in dem die Variablen
+        schon ersetzt sind, nimmt <function>buildBeforeLaunch</function> das
+        <literal>source</literal> aus einem Start heraus, benennt das
+        <literal>program</literal> nach der Quelldatei, wenn keines angegeben
+        ist, führt den Build-Task aus und wartet auf sein Ende
+        (<function>runToEnd</function>). Ein Build, der nicht 0 liefert,
+        bricht den Start mit einer Meldung ab; die Fehler stehen durch den
+        Problem-Matcher des Tasks im Bedienfeld Problems (Probleme).</para>
+      <para><indexterm><primary>Debuggen</primary><secondary>unter Windows in VS Code</secondary></indexterm><indexterm><primary><function>visualStudioLaunch</function></primary></indexterm>Unter
+        Windows schreibt <option>-g</option> CodeView in eine
+        <filename role="made">.pdb</filename>-Datei neben dem Programm, und
+        der Debugger, der sie liest, ist der von Visual Studio. VS Code hat
+        ihn als Debug-Typ <literal>cppvsdbg</literal> aus der
+        C/C++-Erweiterung von Microsoft. Hier endet der erste Schritt in
+        <function>visualStudioLaunch</function>. Diese Funktion macht aus der
+        Konfiguration eine dieses Typs – aus <literal>env</literal> wird eine
+        Liste <literal>environment</literal>, aus
+        <literal>stopOnEntry</literal> wird
+        <literal>stopAtEntry</literal>, aus <literal>pid</literal> wird
+        <literal>processId</literal>, und die Quelldatei bleibt als
+        <literal>scalySource</literal> erhalten –, oder sie meldet, dass die
+        C/C++-Erweiterung fehlt, und bietet an, sie zu installieren. VS Code
+        fragt danach die Provider des neuen Typs, und zwischen den beiden
+        Schritten wechselt es den Typ nicht. Deshalb ist der Build des zweiten
+        Schritts ein zweiter Provider,
+        <classname>ScalyVisualStudioBuild</classname>, der für
+        <literal>cppvsdbg</literal> registriert ist. Er ruft
+        <function>buildBeforeLaunch</function> für den Schlüssel
+        <literal>scalySource</literal> auf und lässt jede Konfiguration ohne
+        diesen Schlüssel unangetastet. Der Adapter, die Formatierer und
+        <literal>initCommands</literal> spielen unter Windows keine Rolle; die
+        Ansichten der Typen kommen aus der
+        <filename role="made">.pdb</filename>-Datei
+        (<xref linkend="dev-editors-natvis"/>).</para>
+    </section>
+
+    <section xml:id="dev-editors-vscode-build">
+      <title>Wie sie gebaut und gepackt wird</title>
+      <para><indexterm><primary>Bauen</primary><secondary>die Erweiterung für VS Code</secondary></indexterm><indexterm><primary><filename>editors/vscode/package.json</filename></primary><secondary>ihre Skripte</secondary></indexterm>Der
+        ganze Build besteht aus den Skripten des Manifests. Sie brauchen node
+        und dessen Paketmanager, und der erste Schritt holt die
+        Abhängigkeiten, die die Lock-Datei nennt:</para>
+      <programlisting language="sh">cd editors/vscode
+npm install
+npm run compile
+npm run package</programlisting>
+      <variablelist>
+        <varlistentry>
+          <term><literal>compile</literal>, <literal>watch</literal></term>
+          <listitem>
+            <para>Der TypeScript-Compiler mit
+              <filename>editors/vscode/tsconfig.json</filename>: streng, von
+              <filename role="made">src/</filename> nach
+              <filename role="made">out/</filename>, mit Source-Maps. Seine
+              Einstellung für Module ist <literal>node16</literal>, weil der
+              Client des Sprachservers seine Teile über eine Zuordnung
+              <literal>exports</literal> nennt, die die ältere Auflösung nicht
+              liest; geschrieben wird trotzdem CommonJS. Nur diese beiden
+              Skripte rufen den TypeScript-Compiler auf, und
+              <literal>compile</literal> ist das, das „Run Scaly Extension“
+              ausführt, bevor es den zweiten Editor startet.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>bundle</literal></term>
+          <listitem>
+            <para><command>esbuild</command> macht aus der Quelldatei und dem
+              Client des Sprachservers eine einzige minifizierte Datei
+              <filename role="made">out/extension.js</filename>, das
+              <literal>main</literal> des Manifests; das Modul
+              <literal>vscode</literal> bleibt außen vor, der Editor stellt es
+              bereit. Die gepackte Erweiterung hat kein
+              <filename role="made">node_modules/</filename>:
+              <filename>editors/vscode/.vscodeignore</filename> lässt es
+              ebenso weg wie die Quellen, die Source-Maps und
+              <filename>editors/vscode/icon.svg</filename>. Eine Abhängigkeit
+              gelangt also nur durch diese eine Datei zu einem
+              Benutzer.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>formatters</literal></term>
+          <listitem>
+            <para>Kopiert <filename>tools/lldb/scaly.py</filename> nach
+              <filename role="made">editors/vscode/lldb/scaly.py</filename>
+              (<xref linkend="dev-editors-formatter-copy"/>).</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>vscode:prepublish</literal>, <literal>package</literal></term>
+          <listitem>
+            <para><indexterm><primary><command>vsce</command></primary></indexterm><literal>package</literal>
+              führt <command>vsce package</command> über
+              <command>npx</command> aus.
+              <literal>vscode:prepublish</literal> ist
+              <literal>bundle</literal> und danach
+              <literal>formatters</literal>. Kein Skript des Manifests ruft es
+              auf: Es trägt den Namen, nach dem das Packwerkzeug sucht, bevor
+              es packt, und darauf verlässt sich das README der Erweiterung,
+              <filename>editors/vscode/README.md</filename>, wenn es sagt, dass
+              die Formatierer beim Packen hineinkopiert werden. Gesucht wird
+              das Archiv in <filename>editors/vscode/</filename>, unter einem Namen, der mit
+              dem Namen aus dem Manifest beginnt,
+              <filename role="made">scaly-<replaceable>Version</replaceable>.vsix</filename>
+              (<xref linkend="dev-editors-pack-first"/>).</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para><indexterm><primary>Version</primary><secondary>der Erweiterung für VS Code</secondary></indexterm><indexterm><primary><filename>tools/publish-install.sh</filename></primary><secondary>stellt die Erweiterung für VS Code bereit</secondary></indexterm>Das
+        Archiv, <filename role="made">out/</filename>,
+        <filename role="made">node_modules/</filename> und die kopierten
+        Formatierer sind nicht im Repository
+        (<filename>editors/vscode/.gitignore</filename>). Die Version der
+        Erweiterung ist das Feld <literal>version</literal> in
+        <filename>editors/vscode/package.json</filename>, eine eigene Nummer
+        neben der des Compilers. Nichts vergleicht sie mit irgendetwas: Auch
+        die Lock-Datei nennt eine Version der Erweiterung, und zwar eine
+        ältere. Kein Skript des Quellbaums übergibt die Erweiterung an einen
+        Marketplace. Zum Herunterladen stellt sie
+        <filename>tools/publish-install.sh</filename> bereit
+        (<xref linkend="dev-release"/>), unter einem Namen, der bleibt
+        (<xref linkend="dev-editors-stable-names"/>,
+        <xref linkend="dev-editors-pack-first"/>).</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-editors-highlight">
+    <title>Die erzeugte Grammatik</title>
+    <para><indexterm significance="preferred"><primary><filename>codegen/highlight.scm</filename></primary></indexterm><indexterm><primary>Syntaxhervorhebung</primary><secondary>die erzeugten Dateien</secondary></indexterm>Eine
+      Datei wird zweimal eingefärbt: sofort vom Editor mit der
+      TextMate-Grammatik, danach durch die semantischen Tokens des Servers,
+      der weiß, was ein Name bedeutet. Beide brauchen dieselben
+      Listen – die Schlüsselwörter, die Zeichen, aus denen ein Operator
+      besteht, die Wörter, die Operatoren sind –, und beide bekommen sie von
+      derselben Stelle. <command>./mkp</command> in der Wurzel des Quellbaums
+      setzt <filename>scaly.sgm</filename>, die Grammatik der Sprache, mit dem
+      Stylesheet <filename>codegen/scaly.dsl</filename> (alles darüber steht
+      in <xref linkend="dev-grammar"/>), und die eine Regel in
+      <filename>codegen/rules.scm</filename> schreibt acht Dateien, darunter
+      den Parser und den Syntaxbaum. Vier der acht schreibt sie mit den
+      Prozeduren aus <filename>codegen/highlight.scm</filename>:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <thead>
+          <row><entry>Prozedur</entry><entry>Datei</entry></row>
+        </thead>
+        <tbody>
+          <row><entry><function>generate-highlight</function></entry><entry><filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename>: was die Hervorhebung des Servers und seine Vervollständigung abfragen</entry></row>
+          <row><entry><function>generate-textmate</function></entry><entry><filename>editors/vscode/syntaxes/scaly.tmLanguage.json</filename></entry></row>
+          <row><entry><function>generate-language-configuration</function></entry><entry><filename>editors/vscode/language-configuration.json</filename></entry></row>
+          <row><entry><function>generate-words</function></entry><entry><filename>docs/book/words.js</filename>: die Wörter, die die Seiten der Referenz in einem Listing einfärben</entry></row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Drei der vier beginnen mit zwei Zeilen, in denen steht, dass sie
+      erzeugt sind und nicht bearbeitet werden sollen. Die TextMate-Grammatik
+      ist reines JSON und sagt davon nichts. Was sich die Prozeduren
+      teilen:</para>
+    <variablelist>
+      <varlistentry>
+        <term><function>keyword-list</function></term>
+        <listitem>
+          <para>Die Elemente <tag>keyword</tag> aus
+            <filename>scaly.sgm</filename>. Ein Schlüsselwort, das in der
+            Grammatik hinzukommt, ist nach dem nächsten
+            <command>./mkp</command> in beiden Schichten eingefärbt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>op-chars</function></term>
+        <listitem>
+          <para><indexterm><primary><function>op-chars</function></primary></indexterm>Elf
+            Zeichen, jedes mit seinem Byte und seiner Schreibweise:
+            <literal>- + * / = % &amp; | ~ &lt; &gt;</literal>. Die Sprache
+            hat keine eigene Klasse von Tokens für Operatoren: Ein Operator
+            ist ein Bezeichner, der nur aus diesen Zeichen besteht, und
+            deshalb ist die Tabelle die ganze Definition
+            (<xref linkend="dev-editors-one-table"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>word-operators</function>,
+          <function>constant-words</function>,
+          <function>self-words</function>,
+          <function>reserved-words</function></term>
+        <listitem>
+          <para>Die Wörter, die nicht in der Grammatik stehen:
+            <literal>and</literal>, <literal>not</literal>,
+            <literal>or</literal>, <literal>xor</literal>, die für den Lexer
+            Bezeichner sind und durch ihren Namen Operatoren;
+            <literal>false</literal>, <literal>null</literal>,
+            <literal>true</literal> und <literal>this</literal>, die für einen
+            Wert stehen und keine Schlüsselwörter sind; und vier
+            Schlüsselwörter, die reserviert sind, ohne etwas zu bedeuten, und
+            die die Vervollständigung auslässt. Diese Listen sind in
+            <filename>codegen/highlight.scm</filename> von Hand geschrieben,
+            jede mit einem Kommentar, der die Stelle im Compiler nennt, nach
+            der sie sich richtet.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename></primary></indexterm>Die
+      Datei des Servers ist ein Namensraum <literal>grammar</literal> mit fünf
+      Funktionen: vier Prädikaten, <function>is_keyword</function>,
+      <function>is_op_char</function>, <function>is_word_operator</function>
+      und <function>is_value_word</function>, jedes mit einem Vergleich je Wort
+      oder Byte, und <function>completion_words</function> mit den Wörtern, die
+      die Vervollständigung neben den Namen im Gültigkeitsbereich anbietet.
+      Die TextMate-Grammatik ist eine Vorlage, in der vier Alternativen und
+      eine Zeichenklasse erzeugt werden. Ihre neun Gruppen werden in der
+      Reihenfolge versucht, in der sie dastehen: Kommentare
+      (<literal>;</literal> bis zum Ende der Zeile, <literal>;*</literal> bis
+      <literal>*;</literal>), Zeichenketten in drei Arten von
+      Anführungszeichen, Zahlen, Schlüsselwörter, Wortoperatoren, Konstanten,
+      <literal>this</literal>, Typen – ein Wort, das mit einem Großbuchstaben
+      beginnt – und Folgen von Operatorzeichen. Die Sprachkonfiguration wird
+      wegen eines einzigen Felds erzeugt, <literal>wordPattern</literal>, das
+      die Operatorzeichen ebenfalls braucht: Eine Folge von ihnen ist für
+      einen Doppelklick ein Wort, und der Zirkumflex vor dem Namen einer
+      Lebensdauer gehört zu keinem Wort.</para>
+    <para><filename>codegen/highlight.scm</filename> wird von einem
+      SGML-Parser gelesen, bevor es Scheme ist: Die Datei bleibt ASCII, und ein
+      Zeilenende in einer Zeichenkette wird als Zeilenende geschrieben, denn
+      die Syntax der Zeichenketten von DSSSL hat keine Escape-Sequenz dafür.
+      Ein umgekehrter Schrägstrich eines regulären Ausdrucks wird in der
+      JSON-Datei zu zweien und in der Scheme-Zeichenkette, die sie schreibt, zu
+      vieren.</para>
+  </section>
+
+  <section xml:id="dev-editors-vs">
+    <title>Die Erweiterung für Visual Studio</title>
+    <para><indexterm significance="preferred"><primary><filename>editors/visualstudio/</filename></primary></indexterm>Die
+      Erweiterung ist für Visual Studio 2026 und für ein Verzeichnis, das
+      geöffnet wird, wie es ist: Einen Projekttyp für Scaly gibt es nicht. Sie
+      fügt der Sprache nichts hinzu; sie schließt den Server, die Grammatik
+      der Erweiterung für VS Code, <command>scaly build</command>, den nativen
+      Debugger und <command>scaly test</command> an die Stellen an, die Visual
+      Studio dafür hat. Was ein Benutzer bekommt und wo die Grenzen liegen,
+      steht in <filename>editors/visualstudio/README.md</filename>.</para>
+
+    <section xml:id="dev-editors-vs-projects">
+      <title>Zwei Projekte, ein Archiv</title>
+      <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/</filename></primary></indexterm><indexterm><primary><filename>editors/visualstudio/Scaly.TestAdapter/</filename></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/</filename>
+        ist die Erweiterung, eine Assembly für das .NET Framework 4.7.2, die
+        Visual Studio in seinen eigenen Prozess lädt.
+        <filename>editors/visualstudio/Scaly.TestAdapter/</filename> ist eine
+        eigene Assembly, weil ein Testadapter nicht in Visual Studio läuft,
+        sondern im Testhost. Die Projektdatei dazu,
+        <filename>editors/visualstudio/Scaly.TestAdapter/Scaly.TestAdapter.csproj</filename>,
+        hat nur wenige Zeilen, und eine davon ist eine Regel: Die Assembly
+        heißt <literal>Scaly.TestAdapter</literal>, weil die Testplattform
+        Adapter an dieser Endung des Namens erkennt und lädt. Das erste
+        Projekt baut das zweite und nimmt dessen Bibliothek mit. So gibt es ein
+        einziges Archiv,
+        <filename role="made">scaly-visualstudio.vsix</filename>, für x64 und
+        arm64.</para>
+      <variablelist>
+        <varlistentry>
+          <term><filename>editors/visualstudio/Scaly.VisualStudio/Scaly.VisualStudio.csproj</filename></term>
+          <listitem>
+            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/Scaly.VisualStudio.csproj</filename></primary><secondary>woraus die Erweiterung besteht</secondary></indexterm>Das
+              Projekt. Die Erweiterung folgt dem neueren Modell,
+              VisualStudio.Extensibility, und läuft im Prozess von Visual
+              Studio (<literal>VssdkCompatibleExtension</literal>). Denn eine
+              Grammatik wird durch eine
+              <filename role="made">.pkgdef</filename>-Datei registriert, und
+              die Teile für ein geöffnetes Verzeichnis und für den Test
+              Explorer (Test-Explorer) sind MEF-Teile; das Modell außerhalb
+              des Prozesses bietet beides nicht. Das Projekt holt sich die
+              Grammatik, die Sprachkonfiguration, das Symbol und die
+              Lizenzhinweise als verlinkten Inhalt aus
+              <filename>editors/vscode/</filename>
+              (<xref linkend="dev-editors-one-grammar"/>) und die MIT-Lizenz
+              aus <filename>editors/visualstudio/LICENSE</filename>. Es
+              kompiliert
+              <filename>editors/visualstudio/Scaly.TestAdapter/ScalyModules.cs</filename>
+              als eigene Datei mit ein. Die Schnittstellen des Test Explorers
+              nimmt es beim Kompilieren so, wie sie in dem Visual Studio
+              liegen, das baut, und liefert sie nicht mit.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></term>
+          <listitem>
+            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/source.extension.vsixmanifest</filename></primary></indexterm><indexterm><primary>Version</primary><secondary>der Erweiterung für Visual Studio</secondary></indexterm>Die
+              Identität <literal>scaly-visualstudio</literal> und die Version
+              der Erweiterung – sie steht im Attribut
+              <tag class="attribute">Version</tag> von <tag>Identity</tag> und
+              nirgends sonst im Quellbaum –, die Versionen von
+              Visual Studio, in die sie sich installieren lässt (18.0 und
+              neuer, unter 19.0), einmal für jede Architektur, und ihre vier
+              Assets: die <filename role="made">.pkgdef</filename>-Datei, das
+              Bildmanifest, die Assembly des Projekts als MEF-Komponente und
+              <filename role="made">Scaly.TestAdapter.dll</filename> als
+              <literal>UnitTestExtension</literal>.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><filename>editors/visualstudio/Scaly.VisualStudio/scaly.pkgdef</filename></term>
+          <listitem>
+            <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/scaly.pkgdef</filename></primary></indexterm>Vier
+              Einträge für die Registry von Visual Studio: das Verzeichnis
+              <filename role="made">Grammars</filename> der installierten
+              Erweiterung als Ablage von TextMate-Grammatiken, die
+              Sprachkonfiguration für den Scope
+              <literal>source.scaly</literal>, das Verzeichnis der Erweiterung
+              als ein Ort, an dem Assemblies gefunden werden, und das Symbol
+              einer <filename role="made">.scaly</filename>-Datei als Moniker,
+              also als eine GUID und eine Nummer.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><filename>editors/visualstudio/Scaly.VisualStudio/scaly.imagemanifest</filename></term>
+          <listitem>
+            <para>Sagt, welches Bild zu diesem Moniker gehört: dieselbe GUID
+              und Nummer, und das Symbol als Ressource in der Assembly der
+              Erweiterung. Die GUID steht in beiden Dateien, und wer die eine
+              ändert, ändert auch die andere.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><filename>editors/visualstudio/Scaly.VisualStudio/.vsextension/string-resources.json</filename></term>
+          <listitem>
+            <para>Die Texte, die der Code zwischen Prozentzeichen nennt: die
+              Namen und Beschreibungen der Einstellungen und die Namen des
+              Servers und des Befehls.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </section>
+
+    <section xml:id="dev-editors-vs-programs">
+      <title>Die Einstellungen, und wie die Programme gefunden werden</title>
+      <para><indexterm><primary><classname>ScalyPrograms</classname></primary></indexterm><indexterm><primary><envar>SCALY_HOME</envar></primary><secondary>gesetzt von der Erweiterung für Visual Studio</secondary></indexterm><indexterm><primary><classname>ScalySettings</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/ScalyExtension.cs</filename>
+        enthält die Klasse der Erweiterung, die verlangt, im Prozess von Visual
+        Studio zu laufen, und <classname>ScalySettings</classname>: vier
+        Einstellungen, die Text enthalten, unter Tools (Extras), Options
+        (Optionen),
+        Scaly – der Server, das Werkzeug, <envar>SCALY_HOME</envar> und ein
+        Tripel für die Zielplattform –, jede ohne Angabe leer.</para>
+      <para><filename>editors/visualstudio/Scaly.VisualStudio/ScalyPrograms.cs</filename>
+        ist die Datei, die von allen anderen Teilen befragt wird.
+        <methodname>ScalyPrograms.FindAsync</methodname> findet ein Programm in
+        denselben Schritten wie die Erweiterung für VS Code. Eine Einstellung,
+        die nicht leer ist, ist die Antwort, und liegt dort keine Datei, so
+        gilt das Programm als nicht gefunden – einen Ausweichweg nach einer
+        falschen Einstellung gibt es nicht. Eine leere Einstellung bedeutet:
+        der Name des Programms mit <filename role="made">.exe</filename> im
+        <envar>PATH</envar>, dann in
+        <filename role="made">%USERPROFILE%\.scaly\toolchain\libexec</filename>,
+        dann in <filename role="made">%USERPROFILE%\.scaly\bin</filename>.
+        <methodname>ScalyPrograms.HomeAsync</methodname> liefert die
+        Einstellung, sonst das geöffnete Verzeichnis, wenn es
+        <filename role="made">packages\scaly</filename> enthält, sonst nichts.
+        <methodname>ScalyPrograms.TargetAsync</methodname> liefert das
+        Tripel.</para>
+      <para>Gelesen werden die Einstellungen über ein Objekt, das Visual
+        Studio nur den Teilen übergibt, die es selbst erzeugt. Der Provider des
+        Sprachservers hinterlegt es in
+        <property>ScalyPrograms.Extensibility</property>, wenn er mit dem
+        ersten Scaly-Dokument erzeugt wird, und der Befehl tut es, wenn er
+        ausgeführt wird. Bis dahin – solange noch keine Scaly-Datei im Editor
+        geöffnet wurde – erscheint eine Einstellung als leer, und
+        <property>ScalyPrograms.SettingsError</property> sagt, warum; ein Build
+        gibt das als Warnung aus. Sobald das Objekt zum ersten Mal da ist,
+        abonniert die Klasse die Einstellungen. Ändert sich danach das Werkzeug
+        oder das Home, so belegt sie
+        <property>ScalyPrograms.SettingsChangedAt</property> neu und löst
+        <property>ScalyPrograms.SettingsChanged</property> aus, worauf die
+        Testcontainer lauschen
+        (<xref linkend="dev-editors-vs-tests"/>).</para>
+    </section>
+
+    <section xml:id="dev-editors-vs-server">
+      <title>Der Client des Sprachservers</title>
+      <para><indexterm><primary>Sprachserver</primary><secondary>gestartet von der Erweiterung für Visual Studio</secondary></indexterm><indexterm><primary><classname>ScalyLanguageServerProvider</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Language/ScalyLanguageServerProvider.cs</filename>
+        deklariert den Dokumenttyp <literal>scaly</literal> für
+        <filename role="made">.scaly</filename> und einen Provider dafür.
+        <methodname>CreateServerConnectionAsync</methodname> findet
+        <command>scalyls</command>, startet es ohne Fenster im geöffneten
+        Verzeichnis, mit <envar>SCALY_HOME</envar>, falls es einen Wert dafür
+        gibt, und liefert seine beiden Datenströme als Verbindung. Wird der
+        Server nicht gefunden, so meldet das ein Dialog, und zwar nur
+        einmal je Sitzung, denn die Frage kommt mit jedem Dokument wieder.
+        <methodname>OnServerInitializationResultAsync</methodname> schaltet den
+        Provider aus, wenn die Initialisierung des Servers gescheitert ist,
+        damit ein Server, der nicht starten kann, nicht wieder und wieder
+        gestartet wird. Welche Anfragen gesendet werden, entscheidet Visual
+        Studio und nicht diese Datei: Nach Code-Lenses und nach einer
+        Aufrufhierarchie fragt es einen Server nicht.</para>
+    </section>
+
+    <section xml:id="dev-editors-vs-build">
+      <title>Build, Start und Starteinstellungen</title>
+      <para><indexterm><primary>Bauen</primary><secondary>eine Scaly-Datei in Visual Studio</secondary></indexterm><indexterm><primary><methodname>ScalyBuild.BuildAsync</methodname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Workspace/ScalyBuild.cs</filename>
+        enthält den Build und die drei Teile, die ihn anbieten.
+        <methodname>ScalyBuild.BuildAsync</methodname> führt
+        <command>scaly build</command> <option>-g</option> für eine einzelne
+        Datei in deren Verzeichnis aus, mit <option>--target</option>, wenn die
+        Einstellung ein Tripel nennt, und mit <option>-o</option> und dem
+        Programm, das <methodname>ScalyBuild.ProgramOf</methodname> nennt: dem
+        Namen der Quelldatei mit der Endung
+        <filename role="made">.exe</filename>. Jede Zeile, die das Werkzeug
+        schreibt, kommt in den Bereich Build (Erstellen), in der Reihenfolge,
+        in der sie eintrifft, und eine Zeile der Form
+        <literal>file:line:column: error: text</literal> außerdem in die Error
+        List (Fehlerliste)
+        (<xref linkend="dev-editors-diagnostic-line"/>). Die Teile daneben
+        werden für die Schnittstellen exportiert, die Visual Studio für ein
+        geöffnetes Verzeichnis hat:
+        <classname>ScalyFileScannerFactory</classname> sagt von jeder
+        Scaly-Datei, dass sie sich bauen lässt und das Startelement sein kann;
+        <classname>ScalyBuildContextProviderFactory</classname> gibt ihr einen
+        Kontext zum Bauen und einen zum Neubauen; und
+        <classname>ScalyBuildActionProviderFactory</classname> beantwortet
+        beide Befehle mit derselben Aktion, denn ein Build ist immer
+        vollständig.</para>
+      <para><indexterm><primary>Debuggen</primary><secondary>in Visual Studio</secondary></indexterm><indexterm><primary><classname>ScalyDebugLaunchTargetProvider</classname></primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Workspace/ScalyDebugLaunch.cs</filename>
+        enthält den Start.
+        <classname>ScalyDebugLaunchTargetProvider</classname> baut zuerst die
+        Datei, damit das Programm nie älter ist als seine Quelldatei, und endet
+        ohne einen Start, wenn der Build scheitert. Danach startet er das
+        Programm mit der nativen Debug-Engine und den Start-Flags, die Visual
+        Studio ihm übergeben hat. Die Argumente, das Arbeitsverzeichnis und die
+        Umgebung kommen aus den Starteinstellungen; ein Wert in der
+        <filename role="made">.vs\launch.vs.json</filename> des Verzeichnisses
+        (<literal>args</literal>, <literal>currentDir</literal>,
+        <literal>env</literal>) geht demselben Wert der Einstellungen vor. Der
+        Debugger nimmt eine ganze Umgebung entgegen und keine Ergänzungen.
+        Deshalb übergibt ihm der Provider die eigene Umgebung von Visual
+        Studio, über die er die Variablen des Programms gelegt hat.</para>
+      <para><indexterm><primary><classname>ScalyLaunchSettings</classname></primary></indexterm><indexterm><primary>Starteinstellungen in Visual Studio</primary></indexterm><filename>editors/visualstudio/Scaly.VisualStudio/Workspace/ScalyLaunchSettings.cs</filename>
+        bewahrt diese Einstellungen in einer Textdatei des Verzeichnisses auf,
+        <filename role="made">.vs\scaly\launch.txt</filename>: für jede Datei
+        ein Abschnitt, benannt nach dem Pfad der Datei vom geöffneten
+        Verzeichnis aus, mit Schrägstrichen, und darin eine Zeile
+        <literal>args=</literal>, eine Zeile <literal>cwd=</literal> und je
+        Variable eine Zeile <literal>env=</literal>. Sind die Einstellungen
+        leer, so verschwindet ihr Abschnitt.
+        <filename>editors/visualstudio/Scaly.VisualStudio/Workspace/ScalyLaunchSettingsCommand.cs</filename>
+        enthält den Befehl, der sie bearbeitet und der gezeigt wird, wenn der
+        Name der ausgewählten Datei auf <filename role="made">.scaly</filename>
+        endet; seinen Platz in zwei Kontextmenüs, dem des Solution Explorers
+        (Projektmappen-Explorer) für eine Datei eines geöffneten Verzeichnisses
+        und dem des Editors, jedes benannt durch die GUID und die Nummer, die
+        Visual Studio diesem Menü gibt (<classname>ScalyMenus</classname>); und
+        den Dialog mit drei Feldern.</para>
+    </section>
+
+    <section xml:id="dev-editors-vs-tests">
+      <title>Tests: die Container und der Adapter</title>
+      <para><indexterm><primary>Testen</primary><secondary>im Test Explorer von Visual Studio</secondary></indexterm><indexterm><primary><classname>ScalyTestContainerDiscoverer</classname></primary></indexterm>Der
+        Test Explorer arbeitet in zwei Hälften, und ebenso ist es hier. In
+        Visual Studio sagt
+        <filename>editors/visualstudio/Scaly.VisualStudio/Testing/ScalyTestContainers.cs</filename>,
+        welche Dateien Tests enthalten können.
+        <classname>ScalyTestContainerDiscoverer</classname> geht die
+        Scaly-Dateien des Verzeichnisses durch, lässt diejenigen aus, die von
+        einer anderen Datei als Modul geladen werden, und bietet eine Datei als
+        Container an, wenn in ihr oder in einem von ihr geladenen Modul eine
+        Zeile steht, mit der
+        eine Funktion oder Prozedur namens <literal>test</literal> oder
+        <literal>test_<replaceable>Name</replaceable></literal> beginnt. Ein
+        Container trägt einen Stempel: den Zeitpunkt, zu dem die Datei oder
+        eines ihrer Module zuletzt geschrieben wurde, oder den der letzten
+        Änderung an der Einstellung für das Werkzeug oder für das Home, falls
+        dieser später liegt. Denn der Test
+        Explorer ermittelt die Tests eines Containers nur dann neu, wenn dessen
+        Stempel neuer ist, und eine geänderte Einstellung ändert keine Datei.
+        Wann wieder zu fragen ist, sagen ein Beobachter des Verzeichnisses und
+        das Ereignis der Einstellungen.
+        <classname>ScalyRunSettings</classname> schreibt das Werkzeug und das
+        Home, die die Builds verwenden, in die
+        Testlaufeinstellungen, als ein Element <tag>ScalyAdapter</tag> mit den
+        Kindelementen <tag>Tool</tag> und <tag>Home</tag>: Das ist der einzige
+        Weg von der Erweiterung zum Adapter, der in einem anderen Prozess
+        läuft.</para>
+      <para><indexterm><primary><filename>editors/visualstudio/Scaly.TestAdapter/ScalyTestAdapter.cs</filename></primary></indexterm><indexterm><primary><command>scaly test</command></primary><secondary>aufgerufen vom Testadapter</secondary></indexterm>Im
+        Testhost ermittelt
+        <filename>editors/visualstudio/Scaly.TestAdapter/ScalyTestAdapter.cs</filename>
+        die Tests und führt sie aus.
+        <methodname>ScalyRun.From</methodname> liest jenes Element und sucht
+        selbst nach
+        <command>scaly</command>, wenn darin keine Datei genannt ist, die
+        es gibt. <methodname>ScalyTests.Discover</methodname> ruft
+        <command>scaly test</command> <replaceable>Datei</replaceable>
+        <option>--list</option> auf und macht einen Test aus jeder Zeile mit
+        drei Feldern, die durch Tabulatoren getrennt sind: dem Namen, der Datei,
+        in der er steht, und seiner Zeile. Jeder Test bekommt außerdem eine
+        Eigenschaft, die der Test Explorer als seinen Ort im Baum liest – das
+        Verzeichnis dieser Datei, die Datei, der Name –; ohne sie teilt der Test
+        Explorer den Namen an seinen Punkten. Liefert das Werkzeug etwas anderes
+        als 0 oder eine Zeile, die mit <literal>no tests:</literal> (keine
+        Tests) beginnt – ein älteres Werkzeug hält die Option für einen
+        Filter –, so werden die Tests stattdessen aus dem Text der Datei und
+        ihrer Module gelesen, mit einem Muster, das eine über mehrere Zeilen
+        geschriebene Signatur übersieht und keinen Namensraum erkennt; eine
+        Meldung sagt es. <methodname>ScalyTests.Run</methodname> führt die Tests
+        einer Datei in einem einzigen Aufruf von <command>scaly test</command>
+        aus, mit dem Namen des Tests als Filter, wenn genau einer verlangt
+        wurde, und liest die Ergebnisse aus den Zeilen <literal>test
+        <replaceable>Name</replaceable> ... ok</literal> und
+        <literal>FAIL</literal>. Ein Test, der etwas ausgibt, schiebt seine
+        eigenen Zeilen zwischen seinen Namen und sein Ergebnis. Endet ein Lauf
+        mitten in einem Test, so gilt dieser Test als fehlgeschlagen; seine
+        Meldung ist das, was hinter seinem Namen stand, und das, was das
+        Werkzeug in seinen Fehlerstrom geschrieben hat, und die Tests dahinter
+        gelten als nicht ausgeführt. Ein Test, zu dem es gar keine Zeile gibt,
+        gilt als fehlgeschlagen, mit der ganzen Ausgabe; so sieht es bei einer
+        Datei aus, die sich nicht kompilieren lässt.
+        <classname>ScalyTestDiscoverer</classname> und
+        <classname>ScalyTestExecutor</classname> sind die beiden Klassen, nach
+        denen die Testplattform sucht. Die Adresse des Executors,
+        <literal>executor://scaly/v1</literal>, steht hier und in der Datei der
+        Container und ist an beiden Stellen dieselbe.</para>
+      <para><indexterm><primary><filename>editors/visualstudio/Scaly.TestAdapter/ScalyModules.cs</filename></primary><secondary>was sie beantwortet</secondary></indexterm><filename>editors/visualstudio/Scaly.TestAdapter/ScalyModules.cs</filename>
+        beantwortet, welche Dateien Module welcher anderen sind
+        (<methodname>ScalyModules.Children</methodname>,
+        <methodname>ScalyModules.ModuleFiles</methodname>,
+        <methodname>ScalyModules.Closure</methodname>). Die Datei liest den Text
+        Zeile für Zeile, ohne Kommentare und ohne den Inhalt von Zeichenketten,
+        und verfolgt die geschweiften Klammern der offenen
+        <literal>define</literal>-Blöcke, um zu wissen, in welchem Verzeichnis die
+        Datei eines Moduls liegt
+        (<xref linkend="dev-editors-modules-rule"/>).</para>
+    </section>
+
+    <section xml:id="dev-editors-vs-scripts">
+      <title>Die beiden Skripte</title>
+      <para><indexterm significance="preferred"><primary><filename>editors/visualstudio/build.sh</filename></primary></indexterm><filename>editors/visualstudio/build.sh</filename>
+        baut das Archiv unter Windows, aus der Git Bash. Das Skript braucht ein
+        Visual Studio 2026 mit dem Workload „Visual Studio extension
+        development“ (Entwicklung von Visual-Studio-Erweiterungen):
+        <command>dotnet build</command> findet die Targets nicht, mit denen eine
+        Erweiterung gebaut wird, und deshalb verwendet das Skript das MSBuild
+        von Visual Studio selbst. Seine Schritte:</para>
+      <orderedlist>
+        <listitem>
+          <para>Es liest <option>--exp</option> und die Konfiguration; ohne
+            Angabe ist sie <literal>Debug</literal>.</para>
+        </listitem>
+        <listitem>
+          <para>Es fragt <command>vswhere</command>, das dort liegt, wohin der
+            Visual Studio Installer es legt, nach der neuesten Installation mit
+            diesem Workload, Vorschauversionen eingeschlossen, und endet mit
+            einer Meldung, wenn es keine gibt.</para>
+        </listitem>
+        <listitem>
+          <para>Es nimmt das MSBuild dieser Installation für die Architektur des
+            Rechners: das für arm64, wenn es da ist, sonst das für x64, sonst
+            das einfache.</para>
+        </listitem>
+        <listitem>
+          <para>Es baut das Projekt der Erweiterung mit
+            <option>-restore</option>, das die Pakete holt, die die Projekte
+            nennen, und mit der Konfiguration; mit <option>--exp</option>
+            zusätzlich mit den beiden Eigenschaften, die die Erweiterung in der
+            Experimental Instance (experimentelle Instanz) bereitstellen. Für
+            den
+            Aufruf ist <envar>MSYS_NO_PATHCONV</envar> gesetzt, sonst würde die
+            Git Bash die Schalter, die mit einem Schrägstrich beginnen, in Pfade
+            umschreiben.</para>
+        </listitem>
+        <listitem>
+          <para>Nach einer Bereitstellung lässt es diese Instanz ihre
+            Konfiguration neu aufbauen, denn eine Erweiterung, die ohne das
+            Installationsprogramm kam, wird beim nächsten Start nicht immer
+            bemerkt.</para>
+        </listitem>
+        <listitem>
+          <para>Seine letzte Zeile ist der Pfad des Archivs,
+            <filename role="made">Scaly.VisualStudio/bin/<replaceable>Konfiguration</replaceable>/net472/scaly-visualstudio.vsix</filename>.</para>
+        </listitem>
+      </orderedlist>
+      <para><indexterm significance="preferred"><primary><filename>editors/visualstudio/publish.sh</filename></primary></indexterm><filename>editors/visualstudio/publish.sh</filename>
+        stellt das Archiv zum Herunterladen bereit. Ohne Argument ruft es
+        <filename>editors/visualstudio/build.sh</filename> für
+        <literal>Release</literal> auf und nimmt die letzte Zeile von dessen
+        Ausgabe als die Datei – aus diesem Grund ist die letzte Zeile des Builds
+        so, wie sie ist. Mit einer Datei als Argument nimmt es diese, gebaut auf
+        einem anderen Rechner. Die Version liest es aus dem Manifest im Archiv,
+        allein für sein Protokoll. Mit <option>--dry-run</option> als erstem
+        Argument nennt es die Datei, die Version und die Größe und lädt nichts
+        hoch. Andernfalls braucht es das Kommandozeilenprogramm
+        <command>aws</command>, angemeldet für den Bucket der Website: Es
+        kopiert die Datei unter den Schlüssel
+        <filename role="made">downloads/scaly-visualstudio.vsix</filename> und
+        erklärt diesen Pfad im Cache vor der Website für ungültig. Kein Skript
+        des Quellbaums übergibt das Archiv an einen Marketplace.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-editors-debugger">
+    <title>Die Hilfen für den Debugger</title>
+    <para><indexterm><primary>Debuggen</primary><secondary>die Ansichten der Typen der Standardbibliothek</secondary></indexterm>Die
+      Debug-Information beschreibt die Typen der Standardbibliothek so, wie
+      sie sind, und so, wie sie sind, lassen sie sich nicht lesen: Ein
+      <classname>String</classname> ist ein einzelner Zeiger auf einen Puffer,
+      der mit seiner Länge beginnt, ein <classname>Vector</classname> eine
+      Länge und ein Zeiger. Zwei Dateien machen daraus Text und Elemente, eine
+      für jede Familie von Debuggern. Eine Union braucht keine von beiden: Ihre
+      Kennung ist schon in der Debug-Information eine Aufzählung über die
+      Varianten, und jeder Debugger gibt den Namen der Variante aus
+      (<xref linkend="dev-emitter"/>).</para>
+
+    <section xml:id="dev-editors-lldb">
+      <title>Die Formatierer für lldb</title>
+      <para><indexterm significance="preferred"><primary><filename>tools/lldb/scaly.py</filename></primary></indexterm><filename>tools/lldb/scaly.py</filename>
+        ist die einzige Datei in <filename>tools/lldb/</filename>, ein
+        Python-Modul für den Skript-Interpreter von lldb. Geladen wird sie mit
+        <literal>command script import</literal> und dem Pfad der Datei: in
+        einer Sitzung getippt, in eine Initialisierungsdatei von lldb
+        geschrieben oder von einem Debug-Adapter geschickt, bevor das Ziel
+        angelegt wird; so macht es die Erweiterung für VS Code. Ist die Datei
+        geladen, dann registriert ihre Funktion
+        <function>__lldb_init_module</function> die folgenden Formatierer und
+        gibt eine Zeile aus, die das meldet:</para>
+      <informaltable>
+        <tgroup cols="2">
+          <thead>
+            <row><entry>Typ</entry><entry>was gezeigt wird</entry></row>
+          </thead>
+          <tbody>
+            <row><entry><classname>String</classname></entry><entry><function>string_summary</function>: der Text in Anführungszeichen. Die Funktion liest die Länge, wie <function>_read_varint</function> sie dekodiert, sieben Bits je Byte, und dann so viele Bytes; eine leere Zeichenkette hat einen Nullzeiger.</entry></row>
+            <row><entry><classname>Vector</classname></entry><entry><classname>VectorChildren</classname>: die Elemente als Kinder, aus <property>length</property> und <property>data</property>; dazu eine Zusammenfassung, die sie zählt.</entry></row>
+            <row><entry><classname>Array</classname></entry><entry><classname>ArrayChildren</classname>: die Elemente aus <property>length</property> und <property>buffer</property>; dieselbe Zusammenfassung.</entry></row>
+            <row><entry><classname>List</classname></entry><entry><classname>ListChildren</classname>: die Elemente, auf dem Weg von <property>head</property> über <property>next</property>, wobei aus jeder Zelle ihr <property>element</property> genommen wird.</entry></row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>Der Typ der Elemente ist der Typ, auf den der Zeiger zeigt; ein
+        Provider funktioniert deshalb für jede Instanziierung. Mehr als
+        <constant>MAX_ELEMENTS</constant> Kinder werden nicht erzeugt, und keine
+        Zeichenkette wird gelesen, die länger ist als
+        <constant>MAX_STRING</constant>. So kann eine unsinnige Länge oder eine
+        Liste, die in sich selbst zurückführt, den Debugger nicht hängen lassen.
+        Andere Typen der Bibliothek – eine <classname>HashMap</classname>, ein
+        <classname>StringBuilder</classname>, ein
+        <classname>Slice</classname> – haben hier keinen Formatierer und zeigen
+        ihre Felder.</para>
+      <para>Welche Datei die Erweiterung für VS Code nimmt, bestimmt
+        <function>resolveFormatterScript</function>: die aus der Einstellung
+        <literal>scaly.formatters.path</literal>, wenn diese angegeben ist – und
+        gar keine Datei, wenn die Einstellung eine nennt, die es nicht gibt;
+        sonst <filename role="made">tools/lldb/scaly.py</filename> unter der
+        Einstellung <literal>scaly.home</literal>, unter
+        <envar>SCALY_HOME</envar>, unter dem ersten Verzeichnis des
+        Arbeitsbereichs; sonst das Exemplar, das die Erweiterung
+        mitbringt.</para>
+    </section>
+
+    <section xml:id="dev-editors-natvis">
+      <title>Die Ansichten für den Debugger von Visual Studio</title>
+      <para><indexterm significance="preferred"><primary><filename>packages/scaly/0.2.1/scaly/win32/scaly.natvis</filename></primary></indexterm><indexterm><primary>natvis</primary></indexterm><filename>packages/scaly/0.2.1/scaly/win32/scaly.natvis</filename>
+        leistet dasselbe für ein Windows-Programm, als Datei mit Regeln in XML. Sie
+        zeigt einen <classname>String</classname> und einen
+        <classname>StringBuilder</classname> als Text, einen
+        <classname>Vector</classname>, einen <classname>Slice</classname> und
+        ein <classname>Array</classname> mit ihrer Länge und ihren Elementen und
+        eine <classname>List</classname> als ihre Elemente. Ihre Regel für eine
+        Zeichenkette liest ein Längenpräfix aus einem, zwei oder drei Bytes; das
+        genügt für eine Zeichenkette unter zwei Megabyte, und eine längere wird
+        nicht ganz gezeigt.</para>
+      <para><indexterm><primary><function>natvis_file</function></primary></indexterm><indexterm><primary><filename>packages/scaly/0.2.1/scaly/win32/scaly.natvis</filename></primary><secondary>beim Linken in die Debug-Datei des Programms gebracht</secondary></indexterm>Niemand
+        lädt diese Datei. Sie liegt im Standardpaket, und beim Linken eines
+        Programms kommt sie in dessen
+        <filename role="made">.pdb</filename>-Datei: In
+        <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename> sucht
+        <function>natvis_file</function> sie unter dem Verzeichnis der
+        Standardbibliothek, und die Linkzeile eines Windows-Programms, das
+        mit <option>-g</option> gebaut wird, bekommt die Linker-Option
+        <literal>-natvis:</literal> mit ihrem Pfad. Jeder Debugger, der die
+        <filename role="made">.pdb</filename>-Datei liest, hat dann die
+        Ansichten, ohne dass etwas einzustellen ist – Visual Studio,
+        <literal>cppvsdbg</literal> in VS Code, WinDbg. Enthalten die
+        vorhandenen Pakete die Datei nicht, so liefert die Funktion eine leere
+        Zeichenkette, und das Programm wird ohne die Ansichten gelinkt, ohne ein
+        Wort darüber. Die Erweiterung für Visual Studio nennt die Datei
+        nirgends.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-editors-must">
+    <title>Was gelten muss</title>
+
+    <section xml:id="dev-editors-generated">
+      <title>Die Grammatik und die Sprachkonfiguration werden in ihrem Generator geändert</title>
+      <para><indexterm><primary>Syntaxhervorhebung</primary><secondary>im Generator geändert</secondary></indexterm><filename>editors/vscode/syntaxes/scaly.tmLanguage.json</filename>,
+        <filename>editors/vscode/language-configuration.json</filename> und
+        <filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename>
+        werden nie von Hand bearbeitet. Eine Änderung wird in
+        <filename>codegen/highlight.scm</filename> gemacht oder ergibt sich von
+        selbst aus einem Schlüsselwort in <filename>scaly.sgm</filename>; danach
+        schreibt <command>./mkp</command> die Dateien, und sie werden zusammen
+        mit der Änderung eingecheckt.</para>
+      <para>Eine von Hand bearbeitete Datei wird vom nächsten
+        <command>./mkp</command> überschrieben, das eine Satzmaschine hat, und
+        <filename>build.sh</filename> führt das Skript aus, bevor es den
+        Compiler baut. Bis dahin schlägt im Editor nichts fehl: Ob die
+        TextMate-Grammatik stimmt, sieht nur, wer auf die Farben schaut, und ein
+        falsches <literal>wordPattern</literal> macht den Doppelklick und das
+        Feld zum Umbenennen schlechter, ohne dass eine Meldung erscheint.</para>
+      <para><indexterm><primary><filename>tests/dazzle/codegen/run.sh</filename></primary></indexterm>Das
+        sichert <filename>tests/dazzle/codegen/run.sh</filename>: Die Suite
+        erzeugt die Dateien noch einmal in einem eigenen Verzeichnis und
+        vergleicht jede Byte für Byte mit der im Repository, darunter die drei
+        dieses Abschnitts und <filename>docs/book/words.js</filename>. Sie ist
+        ein Schritt in der Bahn der Messlatte für die Satzmaschine; die Bahn
+        wird namentlich übersprungen, wenn das Repository der Satzmaschine nicht
+        da ist (<xref linkend="dev-testing"/>).</para>
+    </section>
+
+    <section xml:id="dev-editors-one-table">
+      <title>Beide Hervorhebungen lesen eine einzige Tabelle, und der Zirkumflex steht nicht darin</title>
+      <para><indexterm><primary>Syntaxhervorhebung</primary><secondary>die beiden Schichten stimmen überein</secondary></indexterm><indexterm><primary><function>op-chars</function></primary></indexterm>Was
+        ein Operatorzeichen ist, steht für die Editoren an einer einzigen
+        Stelle, in <function>op-chars</function>: Das Byte geht in die Funktion
+        <function>is_op_char</function> des Servers ein, die Schreibweise in die
+        Zeichenklasse der TextMate-Grammatik und in die von
+        <literal>wordPattern</literal>. Ebenso speisen die Wortlisten aus
+        denselben Definitionen die Prädikate des Servers und die Alternativen
+        der Grammatik. Eine Liste, die eine der Schichten braucht, kommt dort
+        hinzu und wird nicht an einer zweiten Stelle ausgeschrieben.</para>
+      <para>Die Tabelle muss mit dem Lexer übereinstimmen
+        (<filename>packages/scalyc/0.2.1/scalyc/compiler/lexer.scaly</filename>,
+        <function>scan_operator</function>), und in beiden fehlt der Zirkumflex
+        mit Absicht: Er ist das Zeichen einer Lebensdauer. Ein Et-Zeichen davor
+        ist also ein Operator, und der Zirkumflex gehört nicht dazu. Stünde er
+        in der Klasse, dann färbten beide Schichten die zwei Zeichen als einen
+        einzigen Operator ein und einen Zirkumflex vor dem Namen einer
+        Lebensdauer als einen eigenen. Wird eine Liste für eine Schicht ein
+        zweites Mal geschrieben, dann entwickeln sich die beiden Schichten
+        auseinander.</para>
+      <para>Dass die drei Dateien aus einer Tabelle kommen, sichert der
+        Byte-Vergleich aus <xref linkend="dev-editors-generated"/>. Für die
+        Schicht des Servers verlangt <filename>tests/lsp/run.sh</filename> die
+        semantischen Tokens eines Texts, in dem die vier Wortoperatoren, die
+        vier
+        Wörter für Werte und ein Zirkumflex stehen: Die Wortoperatoren kommen
+        als Operatoren zurück, die Wörter für Werte als Schlüsselwörter, und
+        kein
+        Token enthält einen Zirkumflex (<xref linkend="dev-lsp"/>). Die Farben
+        der TextMate-Grammatik prüft kein Test; sie stimmen, weil die Grammatik
+        aus derselben Tabelle geschrieben wird. Über diese Wörter hinaus
+        vergleicht nichts die Tabelle und die Listen mit dem Lexer und dem
+        Compiler: Die Kommentare in <filename>codegen/highlight.scm</filename>
+        nennen die Stellen, an denen nachzusehen ist.</para>
+    </section>
+
+    <section xml:id="dev-editors-one-grammar">
+      <title>Visual Studio färbt mit den Dateien der Erweiterung für VS Code ein</title>
+      <para><indexterm><primary><filename>editors/visualstudio/Scaly.VisualStudio/Scaly.VisualStudio.csproj</filename></primary><secondary>die verlinkten Dateien</secondary></indexterm>Das
+        Projekt für Visual Studio hat keine eigene Grammatik. Es verlinkt
+        <filename>editors/vscode/syntaxes/scaly.tmLanguage.json</filename>,
+        <filename>editors/vscode/language-configuration.json</filename>,
+        <filename>editors/vscode/icon.png</filename> und
+        <filename>editors/vscode/THIRD-PARTY-NOTICES.txt</filename> und nimmt
+        sie beim Bauen in sein Archiv auf. Diese vier Dateien werden also nicht
+        verschoben oder umbenannt, ohne dass die Projektdatei folgt, und der
+        Name des Scopes, <literal>source.scaly</literal>, wird nicht geändert,
+        ohne dass
+        <filename>editors/visualstudio/Scaly.VisualStudio/scaly.pkgdef</filename>
+        folgt, das ihm die Sprachkonfiguration zuordnet.</para>
+      <para>Eine Kopie wäre eine zweite Grammatik, die zu pflegen ist, und der
+        Byte-Vergleich würde nur die erste sichern. Eine verschobene Datei fehlt
+        erst dem Build der Erweiterung für Visual Studio, der von Hand und nur
+        unter Windows ausgeführt wird. Ein geänderter Name des Scopes lässt gar
+        nichts scheitern: Die Sprachkonfiguration ist dann für einen Scope
+        registriert, den keine Grammatik hat. Kein Test sichert das eine oder
+        das andere: Das Archiv wird gebaut und angesehen.</para>
+    </section>
+
+    <section xml:id="dev-editors-launch-keys">
+      <title>Ein Attribut für den Start ist eines, das der Debug-Adapter kennt</title>
+      <para><indexterm><primary><filename>tests/debuginfo/dap_smoke.py</filename></primary></indexterm><indexterm><primary><command>lldb-dap</command></primary><secondary>die Attribute für den Start</secondary></indexterm>Die
+        Attribute, die das Manifest für einen Start deklariert, werden
+        <command>lldb-dap</command> übergeben, wie sie sind; nur
+        <literal>source</literal> gehört der Erweiterung selbst und wird vorher
+        herausgenommen. Ihre Namen sind die des Adapters, und wird ein Attribut
+        hinzugefügt oder umbenannt, so muss der Adapter es unter diesem Namen
+        annehmen. Dass <literal>initCommands</literal> ausgeführt wird, bevor
+        das
+        Ziel angelegt wird, ist die Grundlage dafür, dass die Formatierer
+        geladen werden können.</para>
+      <para>Keine Typprüfung sieht einen falschen Schlüssel: Das Manifest ist
+        JSON, und für den Compiler der Erweiterung ist die Konfiguration ein
+        Objekt mit beliebigen Schlüsseln. Der Fehler zeigt sich erst, wenn
+        jemand debuggt.</para>
+      <para>Das sichert <filename>tests/debuginfo/dap_smoke.py</filename>, der
+        letzte Schritt von <filename>tests/debuginfo/run.sh</filename>: Der Test
+        spricht das Protokoll mit einem echten <command>lldb-dap</command>, mit
+        <literal>program</literal>, <literal>args</literal>,
+        <literal>cwd</literal>, <literal>stopOnEntry</literal> und einem
+        <literal>initCommands</literal>, das
+        <filename>tools/lldb/scaly.py</filename> importiert. Er setzt einen
+        Haltepunkt in der Quelldatei und liest Variablen zurück: eine Zahl, die
+        Kennung der Union unter ihrem Namen, die Zeichenkette als Text, den
+        Vektor als seine Zusammenfassung. Das Manifest und den Code der
+        Erweiterung liest er nicht. Was er schickt, steht im Test
+        selbst – <literal>env</literal> ist nicht darunter –, und ein neues
+        Attribut wird auch dort hinzugefügt. Der Schritt entfällt, ohne dass
+        eine Zeile es meldet, wenn kein <command>lldb-dap</command> oder kein
+        <command>python3</command> gefunden wird, und die Suite sucht den
+        Adapter in einer eigenen Liste, die kürzer ist als die der Erweiterung.</para>
+    </section>
+
+    <section xml:id="dev-editors-lens-commands">
+      <title>Ein Befehl, den eine Code-Lens nennt, wird registriert und nicht beigesteuert</title>
+      <para><indexterm><primary><literal>scaly.openPath</literal>, <literal>scaly.runFile</literal></primary><secondary>registriert, nicht beigesteuert</secondary></indexterm>Die
+        Code-Lenses des Servers tragen die Namen zweier Befehle und als Argument
+        einen Pfad. Die Erweiterung registriert beide in
+        <function>activate</function> und führt keinen von ihnen unter
+        <literal>commands</literal> im Manifest auf. Bekommt eine Code-Lens im
+        Server einen dritten Befehl, so wird er hier unter demselben Namen
+        registriert, in derselben Änderung.</para>
+      <para>Eine Code-Lens, deren Befehl niemand registriert hat, kann nichts
+        aufrufen. Ein Befehl, den das Manifest aufführt, wird in der
+        Befehlspalette angeboten; von dort wird er ohne den Pfad aufgerufen und
+        kann nicht funktionieren. Der Server kann auch nicht stattdessen
+        einen Befehl des Editors nennen: Der Befehl, der eine Datei
+        öffnet, nimmt ein Objekt entgegen, während eine Anfrage eine
+        Zeichenkette transportieren kann.</para>
+      <para>Kein Test sichert das. <filename>tests/lsp/run.sh</filename>
+        sichert, was der Server sendet (<xref linkend="dev-lsp"/>), nicht, dass
+        ein Editor den Befehl hat; Visual Studio fragt überhaupt nicht nach
+        Code-Lenses.</para>
+    </section>
+
+    <section xml:id="dev-editors-layouts">
+      <title>Die Formatierer und die Ansichten richten sich nach den Feldern der Typen des Laufzeitsystems</title>
+      <para><indexterm><primary><filename>tools/lldb/scaly.py</filename></primary><secondary>folgt den Layouts des Laufzeitsystems</secondary></indexterm><indexterm><primary><filename>packages/scaly/0.2.1/scaly/win32/scaly.natvis</filename></primary><secondary>folgt den Layouts des Laufzeitsystems</secondary></indexterm>Beide
+        Dateien lesen die Felder der Typen der Standardbibliothek unter ihrem
+        Namen. Wer einen Typ unter
+        <filename>packages/scaly/0.2.1/scaly/containers/</filename> ändert
+        (<xref linkend="dev-runtime"/>), ändert deshalb auch beide Dateien. Was
+        jede liest:</para>
+      <informaltable>
+        <tgroup cols="3">
+          <thead>
+            <row><entry>Typ</entry><entry>gelesene Felder</entry><entry>gelesen von</entry></row>
+          </thead>
+          <tbody>
+            <row><entry><classname>String</classname></entry><entry><property>data</property> und die Länge vor den Bytes, auf die es zeigt</entry><entry>beiden</entry></row>
+            <row><entry><classname>Vector</classname></entry><entry><property>length</property>, <property>data</property></entry><entry>beiden</entry></row>
+            <row><entry><classname>Array</classname></entry><entry><property>length</property>, <property>capacity</property> (nur die Ansichten), <property>buffer</property></entry><entry>beiden</entry></row>
+            <row><entry><classname>List</classname>, <classname>Node</classname></entry><entry><property>head</property>; <property>element</property>, <property>next</property></entry><entry>beiden</entry></row>
+            <row><entry><classname>Slice</classname></entry><entry><property>length</property>, <property>data</property></entry><entry>den Ansichten</entry></row>
+            <row><entry><classname>StringBuilder</classname></entry><entry><property>buffer</property>, ein <classname>Array</classname></entry><entry>den Ansichten</entry></row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>Die Länge einer Zeichenkette ist das Einzige, was nach seiner
+        Position gelesen wird: eine Zahl mit sieben Bits je Byte am Anfang des
+        Puffers, höchstens <constant>PACKED_SIZE</constant> Bytes davon.
+        <function>_read_varint</function> dekodiert sie ganz, die Bedingungen
+        der Ansichten bis zu drei Bytes. Wer ändert, wie
+        <classname>String</classname> seine Länge schreibt, ändert auch beide
+        Leser.</para>
+      <para>Schiefgehen kann zweierlei. Ein Feld, das umbenannt wurde, fehlt:
+        Der Formatierer sagt es in der Zusammenfassung oder zeigt keine Kinder,
+        und der Ausdruck einer Ansicht lässt sich nicht auswerten. Ein Feld, das
+        seinen Namen behalten und seine Bedeutung geändert hat, wird gelesen wie
+        zuvor, und der Debugger zeigt falsche Werte, ohne dass etwas darauf
+        hinweist.</para>
+      <para><indexterm><primary><filename>tests/debuginfo/run.sh</filename></primary><secondary>die Formatierer</secondary></indexterm>Zum
+        Teil sichert das <filename>tests/debuginfo/run.sh</filename>, sofern ein
+        <command>lldb</command> gefunden wird, das startet: Die Suite lädt
+        <filename>tools/lldb/scaly.py</filename>, fragt nach einer Zeichenkette
+        und einem Vektor aus
+        <filename>tests/debuginfo/probe.scaly</filename> und verlangt die Zeile,
+        die meldet, dass die Formatierer geladen sind, die Zeichenkette als
+        Text, die Anzahl und zwei Elemente. Der Schritt, der den Adapter
+        verwendet, fragt noch einmal nach denselben beiden. Ein
+        <classname>Array</classname> und eine <classname>List</classname>
+        kommen in keinem Test vor. Die Ansichten
+        prüft überhaupt keiner: Keine Suite startet einen Debugger, der sie
+        liest, und nichts prüft, ob das Linken die Datei in die
+        <filename role="made">.pdb</filename>-Datei gebracht hat.</para>
+    </section>
+
+    <section xml:id="dev-editors-type-names">
+      <title>Die Hilfen finden einen Typ unter dem Namen, den der Compiler ihm gibt</title>
+      <para><indexterm><primary><function>di_display_name</function></primary></indexterm><indexterm><primary>Debuggen</primary><secondary>der Name eines generischen Typs</secondary></indexterm>Ein
+        Formatierer und eine Ansicht werden für Namen von Typen registriert, und
+        diese Namen sind die, die <function>di_display_name</function> in
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>
+        in die Debug-Information schreibt: eine Instanziierung eines generischen
+        Typs mit ihren Argumenten in eckigen Klammern, wie in
+        <literal>Vector[int]</literal>; für eine Windows-Zielplattform in
+        spitzen Klammern, <literal>Vector&lt;int&gt;</literal>; und den
+        kodierten Namen (Name Mangling), wenn dem lesbaren seine Argumente
+        fehlen würden. Die
+        Muster in <filename>tools/lldb/scaly.py</filename> nehmen alle drei
+        Schreibweisen und den bloßen Namen an; die Ansichten passen auf
+        <literal>Vector&lt;*&gt;</literal>, mit dem einzigen Platzhalter, den
+        ihr Format hat. Wer ändert, wie ein Typ für einen Debugger heißt,
+        ändert auch diese Muster und Regeln.</para>
+      <para>Die Namen sind keine Verzierung. lldb hält zwei Typen desselben
+        Namens für einen Typ; Instanziierungen, die sich den bloßen Namen
+        teilen, werden deshalb mit einem einzigen Elementtyp gelesen, mit
+        der falschen Schrittweite. Und ein Name, auf den kein Muster passt,
+        lässt die rohen Felder stehen, was so aussieht, als wäre die Datei nicht
+        geladen.</para>
+      <para><indexterm><primary><filename>tests/target/run.sh</filename></primary></indexterm>Das
+        sichert <filename>tests/debuginfo/run.sh</filename>: Die Suite verlangt
+        von der Debug-Information zwei verschiedene Namen für Instanziierungen
+        von <classname>Vector</classname> und liest, wenn lldb da ist, die
+        Elemente eines Vektors mit dem Formatierer. Die Schreibweise für
+        Windows sichert <filename>tests/target/run.sh</filename>, dessen
+        Funktion <function>check_codeview</function> für die beiden
+        Windows-Tripel kompiliert und in der Objektdatei nach
+        CodeView-Abschnitten und dem Namen
+        <literal>Vector&lt;int&gt;</literal> sucht, sofern ein
+        <command>llvm-objdump</command> gefunden wird. Unter Windows selbst
+        stellt <filename>tests/debuginfo/codeview.sh</filename> der
+        <filename role="made">.pdb</filename>-Datei dieselben Fragen.</para>
+    </section>
+
+    <section xml:id="dev-editors-formatter-copy">
+      <title>Die Formatierer in der gepackten Erweiterung sind eine Kopie, die beim Packen entsteht</title>
+      <para><indexterm><primary><filename>tools/lldb/scaly.py</filename></primary><secondary>die Kopie in der Erweiterung für VS Code</secondary></indexterm>Eine
+        Installation von Scaly hat kein <filename>tools/</filename>, und deshalb
+        bringt die Erweiterung für VS Code die Formatierer selbst mit: Das
+        Skript <literal>formatters</literal> kopiert
+        <filename>tools/lldb/scaly.py</filename> in das Verzeichnis der
+        Erweiterung, und <function>resolveFormatterScript</function> nimmt diese
+        Kopie zuletzt, nach jedem Ort, an dem eine Arbeitskopie die Datei hätte.
+        Geändert wird die Datei allein in <filename>tools/lldb/</filename>, und
+        die Kopie wird nicht eingecheckt.</para>
+      <para>Die Kopie erzeugt nur das Skript <literal>formatters</literal>, und
+        dieses wird von keinem anderen Skript ausgeführt als von
+        <literal>vscode:prepublish</literal>: auf dem Weg zu einem Archiv. Eine
+        Erweiterung, die nur nach <literal>compile</literal> aus dem Verzeichnis
+        ausgeführt wird, hat keine Kopie; sie findet die Datei über den
+        Arbeitsbereich oder über das Home, oder sie lädt keine
+        Formatierer und sagt nichts dazu. Eine Änderung an den Formatierern
+        erreicht die Benutzer mit dem nächsten Archiv, das gepackt und
+        veröffentlicht wird, nicht mit einem Release des Compilers.</para>
+      <para>Kein Test sichert die Kopie. Die Suite lädt die Datei aus dem
+        Quellbaum.</para>
+    </section>
+
+    <section xml:id="dev-editors-diagnostic-line">
+      <title>Die Form der Zeile einer Diagnose steht an drei Stellen</title>
+      <para><indexterm><primary>Diagnosen</primary><secondary>die Zeile, die die Editoren lesen</secondary></indexterm>Das
+        Werkzeug meldet einen Fehler als
+        <literal>file:line:column: error: text</literal>. Zwei Muster lesen
+        diese Zeile: der Problem-Matcher in
+        <filename>editors/vscode/package.json</filename> und
+        <property>ScalyBuild.Diagnostic</property> in
+        <filename>editors/visualstudio/Scaly.VisualStudio/Workspace/ScalyBuild.cs</filename>,
+        beide mit demselben regulären Ausdruck. Zusammengesetzt wird die Zeile
+        in <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename> (die
+        Diagnosen stehen in <xref linkend="dev-planner"/>); wer sie dort ändert,
+        ändert beide Muster.</para>
+      <para>Eine Zeile, die nicht mehr passt, wird zwar noch ausgegeben, im
+        Terminal und im Bereich Build. Aber das Bedienfeld Problems und die
+        Error
+        List bleiben leer, und nichts führt von einem Fehler zu seiner Stelle.
+        Ein Build, der vor einem Start scheitert, sagt dann nur, dass er
+        gescheitert ist.</para>
+      <para>Kein Test prüft die Muster an der Ausgabe des
+        Compilers.</para>
+    </section>
+
+    <section xml:id="dev-editors-test-output">
+      <title>Der Testadapter liest, was <command>scaly test</command> ausgibt</title>
+      <para><indexterm><primary><command>scaly test</command></primary><secondary>die Zeilen, die der Testadapter liest</secondary></indexterm>Der
+        Adapter hat keinen anderen Zugang zu den Tests als die Ausgabe des
+        Werkzeugs, und er liest drei Formen: von <command>scaly test</command>
+        <option>--list</option> eine Zeile aus Name, Datei und Zeile, durch
+        Tabulatoren getrennt; die Zeile, die mit <literal>no tests:</literal>
+        beginnt; und von einem Lauf
+        <literal>test <replaceable>Name</replaceable> ... </literal>, gefolgt,
+        in dieser Zeile oder allein in einer späteren, von <literal>ok</literal>
+        oder von <literal>FAIL</literal> mit dem, was der Test geliefert hat, in
+        runden Klammern. Die ersten beiden schreibt
+        <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>, die dritte
+        entsteht dort, wo die Tests ausgeführt werden, in
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly</filename>.
+        Wer eine davon ändert, ändert auch
+        <filename>editors/visualstudio/Scaly.TestAdapter/ScalyTestAdapter.cs</filename>;
+        und da das Werkzeug eines Benutzers älter oder neuer sein kann als die
+        Erweiterung, liest der Adapter die Form weiterhin, die er vorher gelesen
+        hat.</para>
+      <para>Kann der Adapter eine Liste nicht lesen, so gilt sie als keine
+        Liste, und die Tests werden aus der Quelldatei gelesen, ohne
+        Namensräume. Kann er ein Ergebnis nicht lesen, so nimmt er an, dass der
+        Test den Lauf beendet hat: Der letzte Test gilt als fehlgeschlagen, und
+        die anderen werden als nicht ausgeführt gezeigt. Kann er die Zeile eines
+        Tests überhaupt nicht lesen, so bleibt jeder Test ohne Ergebnis, und ein
+        Test ohne Ergebnis wird als fehlgeschlagen gezeigt, mit der ganzen
+        Ausgabe als Meldung: rot, obwohl alle bestanden sind.</para>
+      <para>Kein Test sichert das. <filename>tests/tool/run.sh</filename>
+        sichert, was das Werkzeug ausgibt (<xref linkend="dev-cli"/>); nichts
+        führt den Adapter aus.</para>
+    </section>
+
+    <section xml:id="dev-editors-modules-rule">
+      <title>Wo die Datei eines Moduls liegt, bestimmt die Regel des Compilers, noch einmal aus dem Text gelesen</title>
+      <para><indexterm><primary><filename>editors/visualstudio/Scaly.TestAdapter/ScalyModules.cs</filename></primary><secondary>folgt der Regel des Compilers</secondary></indexterm><filename>editors/visualstudio/Scaly.TestAdapter/ScalyModules.cs</filename>
+        enthält die Regel des Compilers für die Datei eines
+        <literal>module</literal> ein zweites Mal, ohne zu kompilieren: Die
+        Datei des Moduls liegt neben dem Programm; bei den eigenen Modulen
+        eines Moduls in dem Verzeichnis, das nach dessen Datei benannt ist; und
+        für jedes <literal>define</literal>, in dem die Deklaration steht, ein
+        Verzeichnis tiefer, sofern das Verzeichnis nicht schon dessen Namen
+        trägt. Die Regel des Compilers steht in
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename>
+        (<function>handle_namespace</function>;
+        <xref linkend="dev-modeler"/>), und wer sie dort ändert, ändert sie auch
+        hier. Die Datei wird in beide Assemblies kompiliert – die Container
+        befragen sie in Visual Studio, der Adapter befragt sie im Testhost, wenn
+        er die Quelldatei liest –, und so können die beiden einander nicht
+        widersprechen.</para>
+      <para>Weichen die beiden Regeln voneinander ab, so bietet der Test
+        Explorer die Datei eines Moduls als eigenes Programm an, oder ein
+        Programm, dessen Tests alle in einem Modul stehen, das es lädt, wird gar nicht
+        angeboten.</para>
+      <para>Kein Test sichert das.</para>
+    </section>
+
+    <section xml:id="dev-editors-install-places">
+      <title>Wohin das Installationsskript die Programme legt, steht in drei Dateien</title>
+      <para><indexterm><primary>Installationsskript</primary><secondary>die drei Dateien, in denen steht, wohin es die Programme legt</secondary></indexterm>Findet
+        ein Editor ein Programm nicht im <envar>PATH</envar>, so sucht er dort,
+        wohin die Installationsskripte es legen
+        (<xref linkend="install-installer"/>):
+        <function>installedProgram</function> in
+        <filename>editors/vscode/src/extension.ts</filename>,
+        <methodname>ScalyPrograms.Installed</methodname> in
+        <filename>editors/visualstudio/Scaly.VisualStudio/ScalyPrograms.cs</filename>
+        und <methodname>ScalyRun.FindScaly</methodname> im Testadapter, der die
+        Erweiterung nicht fragen kann. Legt ein Installationsskript die
+        Programme anderswohin, so müssen alle drei folgen.</para>
+      <para>Sonst funktioniert die Erweiterung für alle, die den Editor aus
+        einer Shell mit dem neuen <envar>PATH</envar> starten, und für
+        niemanden, der ihn gleich nach der Installation vom Desktop aus startet: Dann heißt es,
+        der Server fehle, obwohl er installiert ist.</para>
+      <para>Kein Test sichert das; die Schranke der Installationsskripte
+        (<filename>tests/install/</filename>) startet keinen Editor.</para>
+    </section>
+
+    <section xml:id="dev-editors-stable-names">
+      <title>Die beiden Archive werden unter Namen veröffentlicht, die bleiben</title>
+      <para><indexterm><primary>Veröffentlichen</primary><secondary>die Archive der Erweiterungen, unter Namen, die bleiben</secondary></indexterm>Welche
+        Version es auch hat, ein Archiv wird unter
+        <filename role="made">downloads/scaly-vscode.vsix</filename> oder
+        <filename role="made">downloads/scaly-visualstudio.vsix</filename> auf
+        der Website bereitgestellt: das erste von
+        <filename>tools/publish-install.sh</filename>, das zweite von
+        <filename>editors/visualstudio/publish.sh</filename>. Das Tutorial, die
+        README-Dateien und die Seiten der Website verlinken auf diese beiden
+        Namen.</para>
+      <para>Ein Name mit einer Version darin würde jeden dieser Links mit der
+        nächsten Version falsch machen. Der Preis dafür ist, dass der Name nicht
+        sagt, welche Version dort liegt: Das Skript für Visual Studio gibt die
+        Version aus, die es aus dem Archiv gelesen hat, das andere den Namen der
+        Datei, die es genommen hat.</para>
+      <para>Kein Test prüft die Links an den Skripten.</para>
+    </section>
+
+    <section xml:id="dev-editors-pack-first">
+      <title>Veröffentlicht wird für VS Code das neueste Archiv, das im Verzeichnis liegt</title>
+      <para><indexterm><primary><filename>tools/publish-install.sh</filename></primary><secondary>nimmt das neueste Archiv der Erweiterung für VS Code</secondary></indexterm><indexterm><primary>Veröffentlichen</primary><secondary>das Archiv der Erweiterung für VS Code, zuerst gepackt</secondary></indexterm><filename>tools/publish-install.sh</filename>
+        baut die Erweiterung nicht. Es nimmt aus
+        <filename>editors/vscode/</filename> die Datei
+        <filename role="made">scaly-<replaceable>Version</replaceable>.vsix</filename>,
+        die zuletzt geschrieben wurde, und lädt nichts dergleichen hoch, wenn es
+        keine gibt. Eine Änderung an der Erweiterung wird deshalb mit
+        <literal>npm run package</literal> gepackt, bevor das Skript ausgeführt
+        wird.</para>
+      <para>Die Archive sind nicht im Repository; welches „das neueste“ ist,
+        hängt also vom Verzeichnis auf einem einzelnen Rechner ab. Wer
+        veröffentlicht, ohne gepackt zu haben, liefert noch einmal das Archiv
+        eines früheren Datums aus oder, aus einer frischen Arbeitskopie, gar
+        keines, und das Skript sagt nichts dazu; von dem Archiv, das es nimmt,
+        nennt es den Dateinamen.</para>
+      <para>Kein Test sichert das.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-editors-tests">
+    <title>Tests</title>
+    <para><indexterm><primary>Testen</primary><secondary>die Erweiterungen der Editoren</secondary></indexterm>Was
+      gesichert ist, und wodurch:</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>tests/dazzle/codegen/run.sh</filename></term>
+        <listitem>
+          <para>Die erzeugte Grammatik, die Sprachkonfiguration und die
+            Wortlisten des Servers sind Byte für Byte das, was der Generator
+            schreibt (<xref linkend="dev-editors-generated"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/debuginfo/run.sh</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>tests/debuginfo/run.sh</filename></primary><secondary>was sie ohne eine Zeile auslässt</secondary></indexterm>Ein
+            Schritt in der Compiler-Bahn der Messlatte. Neben der
+            Debug-Information selbst (<xref linkend="dev-emitter"/>) sichert die
+            Suite, wenn ein <command>lldb</command> startet, die Formatierer für
+            eine Zeichenkette und einen Vektor, und wenn ein
+            <command>lldb-dap</command> gefunden wird, eine Debug-Sitzung über
+            das Protokoll mit den Attributen für den Start und den
+            <literal>initCommands</literal>, die die Erweiterung für VS Code
+            schickt (<xref linkend="dev-editors-launch-keys"/>,
+            <xref linkend="dev-editors-layouts"/>). Ohne ein
+            <command>lldb</command> im <envar>PATH</envar> und ohne den Adapter
+            entfallen diese Schritte, und die Suite sagt es nicht; sie sagt es
+            nur, wenn ein <command>lldb</command> oder ein Adapter gefunden wird
+            und nicht startet. Die ganze Suite, diese Schritte eingeschlossen,
+            wird namentlich übersprungen, wenn kein
+            <command>llvm-dwarfdump</command> gefunden wird, unter Windows kein
+            <command>llvm-pdbutil</command>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/target/run.sh</filename></term>
+        <listitem>
+          <para>Für die Windows-Tripel, dass <option>-g</option> CodeView
+            liefert und eine Instanziierung so benennt, dass die Ansichten
+            darauf passen (<xref linkend="dev-editors-type-names"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/lsp/run.sh</filename></term>
+        <listitem>
+          <para>Der Server und mit ihm die Prädikate der erzeugten Datei
+            <filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename>, so
+            wie seine semantischen Tokens und seine Vervollständigung sie
+            verwenden (<xref linkend="dev-lsp"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Keinen Test haben: das ganze
+      <filename>editors/vscode/src/extension.ts</filename> – keine Suite
+      kompiliert es, lädt es in einen Editor oder packt es; das ganze
+      <filename>editors/visualstudio/</filename>, die beiden Skripte
+      eingeschlossen, die nur auf einem Windows-Rechner mit Visual Studio
+      laufen; die Ansichten in
+      <filename>packages/scaly/0.2.1/scaly/win32/scaly.natvis</filename>; und
+      die Formatierer für ein <classname>Array</classname> und eine
+      <classname>List</classname>. Dass eine Änderung daran stimmt,
+      wird nachgewiesen, indem man die Erweiterung baut und benutzt: in dem
+      zweiten VS Code, das „Run
+      Scaly Extension“ startet, und in der Experimental Instance, in der
+      <filename>editors/visualstudio/build.sh</filename> sie mit
+      <option>--exp</option> bereitstellt. Die Bahn der Messlatte, die in
+      <filename>tools/bar.sh</filename> <literal>vscode</literal> heißt, ist
+      kein Test der Erweiterung: Es gibt sie nur, wenn zwei Variablen ein
+      Szenario und eine Vergleichsausgabe nennen. Sie baut dann ein
+      Benchmark-Programm aus einem anderen Repository, führt es mit dem Szenario
+      aus und vergleicht die ersten Zeilen seiner Ausgabe mit der
+      Vergleichsausgabe.</para>
+  </section>
+</chapter>

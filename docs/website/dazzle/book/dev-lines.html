@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-fot.html" title="Chapter 11. The Flow Object Tree and Its Backends">
 <link rel="next" href="dev-layout.html" title="Chapter 13. The Layout of Pages">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-lines.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 12. Paragraphs and Lines</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-fot.html" title="Chapter 11. The Flow Object Tree and Its Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-layout.html" title="Chapter 13. The Layout of Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-lines.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-lines" class="chapter">
@@ -307,8 +309,9 @@
         <code class="function">start_link</code> writes where the address is kept
         into <code class="property">link</code> and
         <code class="function">start_<wbr>score</code> the kind of the score into
-        <code class="property">score_type</code> (or its length into
-        <code class="property">score_<wbr>length</code>), and each then calls
+        <code class="property">score_type</code> (or, where the type is given as
+        a length, that length into <code class="property">score_<wbr>length</code>),
+        and each then calls
         <code class="function">fo_start</code>. Whatever text is made inside has
         the link or the score in its snapshot, and the line draws both
         from there (<a class="xref" href="dev-lines.html#dev-lines-set">Section 12.7</a>).</p>
@@ -353,7 +356,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="constant">PN_MARK</code></td>
 <td class="entry"><code class="function">start_node</code>, and for a heading <code class="function">start_<wbr>paragraph</code></td>
-<td class="entry"><code class="property">i0</code> the element that begins here; <code class="property">i1</code> how that element sets its text (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>)</td>
+<td class="entry"><code class="property">i0</code> the element that begins here, for a heading -2 minus the number of the heading; <code class="property">i1</code> how that element sets its text (<a class="xref" href="dev-pages.html#dev-pages-marks">Section 14.7</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="constant">PN_FIELD</code></td>
 <td class="entry"><code class="function">start_<wbr>line_<wbr>field</code></td>
@@ -790,8 +793,9 @@
             byte in the pool, which is how the page description later
             says which character of the document the gap is. One thing
             more is decided here: where the atom right before is
-            already a <code class="constant">PAT_SPACE</code> of text that is
-            not verbatim, no second one is made. The pool has one blank
+            already a <code class="constant">PAT_SPACE</code> with
+            <code class="constant">PAF_STRETCHES</code>, no second one is made.
+            The pool has one blank
             for a run of white space only within one text; this joins
             the blank that ends one text with the blank that begins the
             next, for instance of two literals in a row. The test looks
@@ -1159,7 +1163,7 @@
         whether the line before was broken for its width, the count of
         lines at a hyphen, <code class="property">keep_at</code> and
         <code class="property">keep_y</code>, and how many marks waited. With
-        these it tries taking back no line, then one, then two: enough
+        these it tries taking back no line, then one, then two, and so on: enough
         lines must stay here for the orphans, and
         <code class="function">lines_<wbr>ahead</code> must count enough lines for
         the widows from where the paragraph would go on, in the width
@@ -1186,7 +1190,8 @@
         (<code class="property">whole</code>). What staying together means on
         the page is <a class="xref" href="dev-layout.html#dev-layout-keeps">Section 13.7</a> and
         <a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5, “Keeping lines together” in <cite>User's Guide</cite></a>.</p>
-<p class="para">So the decisions about a line are made in four places, and
+<p class="para">So the decisions about a line are made in several places,
+        and
         a change belongs in the one that owns the decision:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -1899,7 +1904,7 @@
         where a reader would part it.</p>
 <p class="para">The consequence reaches further than line breaking. Every
         place, weak ones too, ends a text atom, and an atom is a text
-        operation: a name is set in as many pieces as it has places,
+        operation: a name is set in one piece more than it has places,
         whether a line ends at any of them or not
         (<a class="xref" href="dev-lines.html#dev-lines-walk">Section 12.8</a>). Pairs do not kern across
         two operations. And whoever looks for an operation whose text
@@ -1916,14 +1921,15 @@
         the text: the same atoms broken for another width have the
         sign elsewhere or not at all. An atom put into the list for it
         would be found again when lines are taken back and broken
-        anew, as text. So the sign is three fields --
+        anew, as text. So the sign is three fields,
         <code class="property">glyph_at</code>, <code class="property">glyph_<wbr>length</code>
         and <code class="property">glyph_<wbr>width</code>, with
         <code class="property">glyph_font</code> and
-        <code class="property">glyph_<wbr>chars</code> for how it is set -- that
-        <code class="function">flush_<wbr>lines</code> clears at the beginning of
-        every round and <code class="function">set_line</code> clears when it
-        has read them: they are good for the next line set and no
+        <code class="property">glyph_<wbr>chars</code> for how it is set. A
+        <code class="property">glyph_<wbr>length</code> of 0 is no sign:
+        <code class="function">flush_<wbr>lines</code> sets it to 0 at the beginning
+        of every round and <code class="function">set_line</code> when it has
+        read it, so the fields are good for the next line set and no
         other.</p>
 <p class="para">The room for the sign has to be taken off before the word
         is parted, and whether there is a sign depends on the text the
@@ -1947,8 +1953,8 @@
 <p class="para"><code class="function">lines_<wbr>ahead</code> is asked how many lines
         the rest of a paragraph will make, sometimes several times for
         one line, and for a width the paragraph may never be set in.
-        It may therefore change nothing that the answer does not
-        depend on anyway. <code class="function">part_word</code> changes the
+        It may therefore change only what the answer depends on anyway.
+        <code class="function">part_word</code> changes the
         atoms: it adds one, and everything behind moves by seven
         numbers. So it is called from <code class="function">flush_<wbr>lines</code>
         alone, where the end of the atoms is a variable that is read

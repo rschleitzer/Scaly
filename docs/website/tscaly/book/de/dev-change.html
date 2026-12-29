@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 12. Der Weg einer Änderung – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-keeping.html" title="Teil IV. Die Pflege">
+<link rel="prev" href="dev-upstream.html" title="Kapitel 11. Dem Original folgen">
+<link rel="next" href="dev-release.html" title="Kapitel 13. Ein Release herausgeben">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-change.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-keeping.html">Teil IV. Die Pflege</a></li><li><span aria-current="page">Kapitel 12. Der Weg einer Änderung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-upstream.html" title="Kapitel 11. Dem Original folgen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Teil IV. Die Pflege"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-release.html" title="Kapitel 13. Ein Release herausgeben"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-change.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Kapitel 12. </span>Der Weg einer Änderung</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">12.1. </span>Von der Funktion der Referenz zu der der Portierung</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop"><span class="label">12.2. </span>Was noch nicht getan ist, wird gemeldet: der Stopp</a></li>
+<li class="section"><a href="dev-change.html#dev-change-owes"><span class="label">12.3. </span>Was nach einer Änderung fällig ist</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">12.4. </span>Die READMEs sind die öffentliche Aufstellung</a></li>
+<li class="section"><a href="dev-change.html#dev-change-licence"><span class="label">12.5. </span>Die Lizenzgrenze</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">12.6. </span>Was öffentlich ist</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">12.7. </span>Der Commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">12.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-reference-order"><span class="label">12.8.1. </span>Die Portierung folgt der Reihenfolge und den Namen der Referenz, auch wenn eine andere Form besser aussieht</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop-said"><span class="label">12.8.2. </span>Ein Stopp wird gemeldet, nie als ein Wert zurückgegeben, der schon etwas bedeutet</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stage2-once"><span class="label">12.8.3. </span>Stufe 1, während die Änderung entsteht, Stufe 2 einmal vor dem Commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-no-code-out"><span class="label">12.8.4. </span>Kein Code wandert von tscaly nach Scaly</a></li>
+<li class="section"><a href="dev-change.html#dev-change-spdx"><span class="label">12.8.5. </span>Eine Quelldatei der Portierung beginnt mit ihrer Lizenzzeile</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme-true"><span class="label">12.8.6. </span>Macht eine Änderung einen Satz eines README unwahr, ändert sie ihn mit, und die Zahlen des README tragen ihr Datum</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public-tree"><span class="label">12.8.7. </span>Der Quellbaum ist öffentlich und englisch und nennt kein Dokument, das nicht in ihm liegt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-one-line"><span class="label">12.8.8. </span>Ein Commit ist eine Zeile, die sagt, was die Portierung jetzt tut</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>Die Kapitel vor diesem sagen, wie die Portierung gebaut ist und
+    wie sie gemessen wird. Dieses folgt einer einzelnen Änderung von
+    ihrem Anfang bis zu ihrem Commit: wo sie beginnt (in der Referenz,
+    nicht in der Portierung), wie aus dem Code der Referenz Code der
+    Portierung wird, was mit dem geschieht, was noch nicht portiert ist,
+    welche Instrumente die Änderung bestehen muss und was sie in der
+    öffentlichen Aufstellung hinterlässt – in den READMEs, in den
+    Lizenzvermerken und in der Zeile des Commits.</p>
+<section id="dev-change-way" class="section">
+<h2 class="title"><span class="label">12.1. </span>Von der Funktion der Referenz zu der der Portierung</h2>
+<p class="para"><span id="dev-change-way-indexterm-1" class="indexterm"></span>Eine Änderung am Compiler beginnt mit einer Funktion der
+      Referenz. Die Referenz liegt im Submodul
+      (<a class="xref" href="dev-upstream.html">Kapitel 11</a>), und dort wird sie an Ort und
+      Stelle gelesen: die Funktion, die Funktionen, die sie aufruft, und
+      die Kommentare darüber, denn auch sie werden portiert. Die
+      Portierung ist eine Übersetzung, Zeile für Zeile. Sie ist kein
+      zweiter Entwurf: Wo die Referenz drei Bedingungen in einer
+      bestimmten Reihenfolge prüft, prüft die Portierung dieselben drei
+      in dieser Reihenfolge, auch wenn eine andere ordentlicher aussieht.
+      Denn oft liegt das Verhalten gerade in der Reihenfolge – welche von
+      zwei Diagnosen gemeldet wird, welcher Knoten zuerst erreicht
+      wird.</p>
+<p class="para"><span id="dev-change-way-indexterm-2" class="indexterm"></span>Die Funktion behält ihren Namen, in der Schreibweise der
+      Portierung: Wörter in Kleinbuchstaben mit Unterstrichen. Aus dieser
+      Funktion der Referenz</p>
+<pre class="programlisting">
+<code class="language-go"><span class="k">func</span> (c *Checker) checkExpression(node *ast.Node) *Type {
+	<span class="k">return</span> c.checkExpressionEx(node, CheckModeNormal)
+}</code></pre>
+<p class="para">wird in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; checkExpression, whole. The only mode any caller in this port passes.</span>
+<span class="k">procedure</span> check_expression(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> node: ref[AstNode]) <span class="k">returns</span> ref[Type]?
+    <span class="n">this</span>.check_expression_ex(node, CheckModeNormal)</code></pre>
+<p class="para">Der Kommentar nennt die Funktion der Referenz und sagt, wie
+      viel davon da ist. Das ist keine Höflichkeit. Die Instrumente, die
+      sagen, wie weit die Portierung ist, finden eine Funktion der
+      Referenz an ihrem so geschriebenen Namen
+      (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code>,
+      <a class="xref" href="dev-testing.html#dev-testing-work-list">Abschnitt 3.15</a>), und wer die Portierung
+      neben der Referenz liest, findet das Gegenstück, indem er nach
+      einem einzigen Wort sucht. Eine Funktion der Referenz liegt in dem
+      Modul, das für ihr Paket steht: Welches Modul das ist und in
+      welchem der drei Pakete es liegt, steht in
+      <a class="xref" href="dev-overview.html">Kapitel 1</a>.</p>
+<p class="para">Wie etwas aus Go in Scaly geschrieben wird – ein Interface, ein
+      Slice, eine Map, mehrere Ergebnisse, eine Closure, ein
+      <code class="code">defer</code> –, ist jeweils einmal entschieden und mit dem
+      Grund festgehalten, in <a class="xref" href="dev-port.html">Kapitel 4</a>; was das Speichermodell
+      von einer portierten Funktion verlangt, steht in
+      <a class="xref" href="dev-memory.html">Kapitel 5</a>, und auf welche Weise eine
+      Übersetzung, die richtig aussieht, falsch sein kann, in
+      <a class="xref" href="dev-traps.html">Kapitel 6</a>. Eine Änderung hält sich an diese
+      Entscheidungen. Trifft sie auf ein Konstrukt von Go, das keine
+      davon abdeckt, kommt die Entscheidung, die dafür fällt, dort als
+      neuer Eintrag hinzu, in derselben Änderung.</p>
+<p class="para">Manche Dateien der Portierung werden überhaupt nicht von Hand
+      geschrieben: Die Tabellen der Arten, Flags, Schlüsselwörter,
+      Diagnosen, Optionen und Unicode-Bereiche werden von Generatoren aus
+      den Quellen der Referenz geschrieben. Eine Änderung an einer dieser Dateien ist
+      eine Änderung an ihrem Generator
+      (<a class="xref" href="dev-upstream.html#dev-upstream-generators">Abschnitt 11.4</a>,
+      <a class="xref" href="dev-upstream.html#dev-upstream-generated">Abschnitt 11.7.3</a>).</p>
+</section>
+<section id="dev-change-stop" class="section">
+<h2 class="title"><span class="label">12.2. </span>Was noch nicht getan ist, wird gemeldet: der Stopp</h2>
+<p class="para"><span id="dev-change-stop-indexterm-1" class="indexterm"></span><span id="dev-change-stop-indexterm-2" class="indexterm"></span>Eine Funktion eines Compilers ruft viele andere auf, und eine
+      Änderung portiert nicht alle davon. Kommt die Portierung an einen
+      Aufruf, einen Zweig oder eine Art von Knoten, wofür der Code noch
+      nicht da ist, dann rät sie nicht und überspringt auch nichts. Sie
+      meldet einen <dfn class="firstterm">Stopp</dfn>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.record_unported(<span class="s">"get-base-types-no-symbol"</span>, <span class="n">0</span>)</code></pre>
+<p class="para">Das erste Argument ist eine Kennung, ein Name für die Stelle in
+      Kleinbuchstaben mit Bindestrichen, oft der Name der Funktion der
+      Referenz, die dort fehlt. Das zweite ist ein Detail, eine
+      Zahl, an der sich unterscheiden lässt, womit dieselbe Stelle
+      erreicht wurde: die Art des Knotens, die Flags des Typs. Der
+      Binder, der Checker, der Printer und der Emitter haben jeweils ein
+      <code class="function">record_<wbr>unported</code>; der Parser meldet seine
+      Stopps auf eigene Weise, mit der Position, an der er angehalten
+      hat, und die Programme geben sie in derselben Form aus.</p>
+<p class="para">Was bei einem Stopp im Checker geschieht
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>):
+      Er wird gezählt, das Ereignis wird an ein Protokoll angehängt, und
+      der erste Stopp einer Datei wird eigens aufbewahrt. Der Durchlauf geht
+      dahinter weiter. Ist die Datei fertig, gibt ein Programm, das einen
+      Stopp vermerkt findet, die Zeile</p>
+<pre class="programlisting">
+<code class="language-sh">UNPORTED <var class="replaceable">number</var> <var class="replaceable">tag</var> <var class="replaceable">detail</var></code></pre>
+<p class="para">aus, und an diesem Maßstab stimmt die Einheit weder überein,
+      noch schlägt sie fehl (<a class="xref" href="dev-testing.html#dev-testing-outcomes">Abschnitt 3.5</a>). Was
+      die Zeile zeigt, ist der aufbewahrte erste Stopp; das Protokoll
+      aller Stopps lesen
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>frontier.sh</code>.</p>
+<p class="para">Der gemeldete Stopp und <code class="literal">UNPORTED</code> sind also
+      dasselbe, von zwei Seiten gesehen: Der Stopp ist das, was der Code
+      der Portierung an der Stelle meldet, und mit
+      <code class="literal">UNPORTED</code> zählt die Suite eine Einheit, die
+      dorthin gekommen ist. Eine Änderung, die den fehlenden Code
+      portiert, nimmt den Stopp heraus, und die Einheiten, die dort
+      anhielten, kommen bis zum nächsten Stopp oder bis zu einem
+      Vergleich. Ein Stopp, den keine Einheit des Korpus erreicht, kostet
+      nichts und bleibt dort stehen, wo die Referenz Code hat und die
+      Portierung nicht: Er hält fest, dass die Portierung von diesem Code
+      weiß.</p>
+<p class="para">Zu einem Stopp gehört eine Notiz, der Kommentar darüber, die
+      sagt, warum der Code nicht da ist: welche Funktion fehlt oder warum
+      der Zweig noch nicht erreicht werden kann. Eine solche Notiz ist
+      ein Argument, und seine Voraussetzungen sind Tatsachen über andere
+      Teile der Portierung, die sich ändern.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>expiredstops.py</code> liest
+      die Notizen auf die eine Voraussetzung hin, die ein Programm prüfen
+      kann – eine als fehlend genannte Funktion, die es inzwischen
+      gibt –, und listet diese Notizen auf, damit sie noch einmal gelesen
+      werden.</p>
+</section>
+<section id="dev-change-owes" class="section">
+<h2 class="title"><span class="label">12.3. </span>Was nach einer Änderung fällig ist</h2>
+<p class="para"><span id="dev-change-owes-indexterm-1" class="indexterm"></span>Jede Änderung an den Quellen der Portierung wird an der Referenz
+      geprüft, bevor der Commit angelegt wird. Die erste Zeile der
+      folgenden Tabelle ist die Regel dieses Projekts für jede Änderung.
+      Die übrigen Zeilen sind keine Regeln, die sonst irgendwo stünden:
+      Sie sind hier daraus abgeleitet, was jedes Instrument sehen kann
+      und die erste Zeile nicht, so wie <a class="xref" href="dev-testing.html">Kapitel 3</a> es
+      für jedes beschreibt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was geändert wurde</th>
+<th class="entry" scope="col">Was ausgeführt wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">irgendetwas in den drei Paketen</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> mit Stufe 1, immer wieder, während die Änderung entsteht, bis es mit <code class="literal">OK</code> endet; dann <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> für diesen Lauf; dann einmal Stufe 2, vor dem Commit</td>
+</tr>
+<tr class="row"><td class="entry">die Transformer, der Printer, der Emitter; wie die Optionen zu ihnen gelangen; wie die Dateien eines Programms gefunden werden</td>
+<td class="entry">außerdem <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> und <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code>, nach dem Lauf der Stufe 2</td>
+</tr>
+<tr class="row"><td class="entry">die Kommandozeile, das Bauen mehrerer Projekte, das Überwachen, der inkrementelle Zustand</td>
+<td class="entry">außerdem <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code></td>
+</tr>
+<tr class="row"><td class="entry">wie eine <code class="filename made">tsconfig.json</code> gelesen wird</td>
+<td class="entry">außerdem <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code></td>
+</tr>
+<tr class="row"><td class="entry">Pfade; Zahlen und ihr Text; die Operatoren auf Zahlen; der Name eines Literaltyps; der Hashwert</td>
+<td class="entry">der Gegenvergleich dieser Funktion (<a class="xref" href="dev-testing.html#dev-testing-cross-checks">Abschnitt 3.12</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Generator</td>
+<td class="entry">der Generator, und ein Blick darauf, was er anders geschrieben hat; dann dasselbe wie für das Paket, in dem die Datei liegt</td>
+</tr>
+<tr class="row"><td class="entry">ein Instrument der Suite</td>
+<td class="entry">was zeigt, dass das Instrument fehlschlagen kann (<a class="xref" href="dev-testing.html#dev-testing-refuter">Abschnitt 3.16.9</a>), und ein Vergleich seiner Ausgabe mit der vorherigen</td>
+</tr>
+<tr class="row"><td class="entry">die Quellen des Orakels</td>
+<td class="entry">die eigenen Prüfungen des Orakels (<a class="xref" href="dev-testing.html#dev-testing-instruments">Abschnitt 3.13</a>); neu gebaut wird das Orakel vom Laufskript selbst, weil sich sein Stempel geändert hat</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Auf die erste Zeile kommt es jeden Tag an, und ihre Reihenfolge
+      hat einen Grund. Stufe 1 ist die Stufe, die nach jeder Bearbeitung
+      noch einmal läuft; sie enthält die Testvorlagen, die für das
+      geschrieben wurden, was der Portierung beigebracht wurde. Die
+      Prüfung der Diagnosen dauert mit der Ablage, die dieser Lauf
+      hinterließ, weniger als eine Sekunde und sieht, was der Maßstab
+      nicht sehen kann, solange eine Einheit noch nicht portiert ist.
+      Stufe 2 läuft einmal, wenn Stufe 1 grün ist und bevor am Quellbaum
+      weitergearbeitet wird: Sie hat etwa zehnmal so viele Fälle, und was
+      sie findet, wird gefunden, solange die Änderung, die es verursacht
+      hat, noch die einzige ist.</p>
+<p class="para">Ob eine Änderung die Prüfung besteht, entscheidet ein Vergleich
+      zweier Läufe, nicht ein grünes Wort allein. Von einer Änderung wird
+      erwartet, dass sich die Urteile in eine Richtung bewegen: Einheiten
+      wechseln von <code class="literal">UNPORTED</code> oder
+      <code class="literal">FAIL</code> zu <code class="literal">MATCH</code>. Eine Einheit,
+      die <code class="literal">MATCH</code> verliert, ist ein Fehler der Änderung,
+      auch wenn die Summen gestiegen sind. Genau dafür bewahrt das
+      Laufskript die Urteile des vorigen Laufs auf und die des letzten
+      ganzen Laufs der Stufe 2
+      (<a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py transitions packages/tscaly/tests/out/verdicts-stage2.txt</code></pre>
+<p class="para">Eine Änderung, zu der ein neuer Vergleich gehört – ein weiteres
+      Artefakt, ein neuer Gegenvergleich, ein neues Programm, das
+      mit Baselines vergleicht –, bringt die Gegenprobe mit, die zeigt,
+      dass der Vergleich fehlschlagen kann
+      (<a class="xref" href="dev-testing.html#dev-testing-refuter">Abschnitt 3.16.9</a>), und trägt einen neuen
+      Maßstab an jeder Stelle ein, die die Maßstäbe aufzählt
+      (<a class="xref" href="dev-testing.html#dev-testing-columns">Abschnitt 3.16.5</a>). Eine Änderung, die einen
+      Fehler behebt, der durch einen Fall aus dem Korpus der Referenz
+      gefunden wurde, bringt eine Testvorlage dafür mit
+      (<a class="xref" href="dev-testing.html#dev-testing-fixture-own">Abschnitt 3.16.8</a>).</p>
+</section>
+<section id="dev-change-readme" class="section">
+<h2 class="title"><span class="label">12.4. </span>Die READMEs sind die öffentliche Aufstellung</h2>
+<p class="para"><span id="dev-change-readme-indexterm-1" class="indexterm"></span>Die READMEs sagen jemandem, der nur das Repository hat, was die
+      Portierung ist. Macht eine Änderung einen ihrer Sätze unwahr, ist
+      mit ihr die Berichtigung fällig.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">README.md</code></dt>
+<dd class="listitem"><p class="para">Was portiert ist und was nicht, in je einem Satz; wie der
+            Compiler gebaut wird, mit der Zeit und dem Speicher, die das
+            kostet; wie die Suite ausgeführt wird, mit dem, was sie
+            braucht, und den Maßstäben, die sie hat; wo die Messungen
+            stehen. Eine Änderung, die einen weiteren Teil des Compilers
+            portiert oder einen Maßstab hinzufügt, ändert hier einen
+            Satz. Den Namen des Versionsverzeichnisses des Pakets
+            <code class="literal">tscaly</code> ändert das Skript, das eine Version
+            beginnt; es schreibt jede Nennung des alten Namens im
+            Quellbaum um
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code>,
+            <a class="xref" href="dev-release.html">Kapitel 13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>README.md</code><span id="dev-change-readme-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Herkunft: das Repository des Originals, der
+            festgelegte Commit mit seinem Git-Tag und seinem Datum, die
+            Lizenz des Originals. Die Änderungserklärung. Warum es die
+            Portierung gibt. Der Aufbau der drei Pakete. Das Submodul und
+            seine beiden Zwecke. Die Lizenzgrenze.
+            <code class="filename">packages/<wbr>tsbase/<wbr>README.md</code> und
+            <code class="filename">packages/<wbr>tsdriver/<wbr>README.md</code> verweisen
+            hierher.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code><span id="dev-change-readme-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Messungen: ein wirkliches Projekt, geprüft vom
+            ursprünglichen Compiler, von der Referenz und von der
+            Portierung, mit den Befehlen, die messen, und dem, was
+            gemessen wurde, unter einer Überschrift, die das Datum
+            trägt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-change-readme-indexterm-4" class="indexterm"></span>Eine Zahl in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code> ist eine
+      Messung und wird als solche geschrieben: mit dem Datum, an dem sie
+      gemacht wurde, den Versionen dessen, was gemessen wurde, und des
+      Scaly-Compilers, der die Portierung gebaut hat, mit dem Rechner und
+      dem Befehl. (Die wenigen Zahlen der beiden anderen READMEs – wie
+      lange ein Build dauert und wie viel Speicher er braucht, wie groß
+      die Submodule sind – sind runde Werte ohne Datum.) Wird neu
+      gemessen, ersetzen die neuen Zahlen die alten; eine Tabelle, die
+      Alt und Neu nebeneinander zeigt, wird nicht geführt, weil die alten
+      Zahlen an einem anderen Quellbaum gemessen wurden. Ein Zählwert der
+      Suite – wie viele Einheiten, wie viele übereinstimmen – steht in
+      gar keinem README: Ihn gibt der Befehl aus, den das README zeigt,
+      und er ändert sich mit jeder Testvorlage
+      (<a class="xref" href="user-conformance.html">Kapitel 6, „Wie seine Antworten mit denen des Originals übereinstimmen“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, wie er zu lesen
+      ist).</p>
+</section>
+<section id="dev-change-licence" class="section">
+<h2 class="title"><span class="label">12.5. </span>Die Lizenzgrenze</h2>
+<p class="para"><span id="dev-change-licence-indexterm-1" class="indexterm"></span><span id="dev-change-licence-indexterm-2" class="indexterm"></span>tscaly steht unter der Apache License 2.0, weil auch der
+      Compiler, aus dem es entstanden ist, unter ihr steht. Scaly – Compiler,
+      Laufzeit, Standardbibliothek – steht unter der MIT-Lizenz und liegt
+      in einem eigenen Repository. Beide begegnen sich in jeder
+      portierten Datei, die ein vom Code Microsofts abgeleitetes
+      Werk ist und die Bibliothek von Scaly verwendet. Die eine Regel, die
+      daraus folgt, steht in
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>:</p>
+<blockquote class="blockquote">
+<p class="para">Kein Code wandert aus tscaly in den Compiler, die Laufzeit
+        oder die Standardbibliothek von Scaly. Gedanken und Ideen ja;
+        wörtlicher Code nein.</p>
+</blockquote>
+<p class="para">Auf die Richtung kommt es an. Code unter der MIT-Lizenz darf in
+      einem Werk unter der Apache-Lizenz verwendet werden; dieser Weg ist
+      offen, und jede portierte Datei geht ihn. Der umgekehrte Weg ist
+      das Risiko, und man geht ihn aus Versehen: Beim Portieren sieht
+      eine kleine Hilfsroutine – eine Routine für Zeichenketten, eine
+      Menge von Bits, eine Tabelle, die wächst – nach etwas aus, das die
+      Standardbibliothek haben sollte. Unverändert hinübergenommen,
+      brächte sie ein Stück eines Werks, das von dem Microsofts
+      abgeleitet ist, in die Standardbibliothek und änderte die
+      Bedingungen dieses Stücks, ohne dass es jemand beschlossen hätte.
+      Gehört eine Hilfsroutine wirklich in die Bibliothek, wird sie dort
+      neu geschrieben, nach dem, was sie leisten soll, nicht nach der
+      Datei hier.</p>
+<p class="para">Woran zu erkennen ist, dass eine Datei zum abgeleiteten Werk
+      gehört:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-change-licence-indexterm-3" class="indexterm"></span>Jede Quelldatei der Portierung beginnt mit der Zeile
+          <code class="literal">; SPDX<span class="nb">-L</span>icense-<wbr>Identifier: Apache<span class="nb">-2</span>.0</code>. Die
+          Programme des Orakels und fast alle Skripte der Suite und der
+          Werkzeuge tragen denselben Bezeichner in einem Kommentar ihrer
+          eigenen Sprache, in ihren ersten Zeilen. Eine neue Datei
+          bekommt diese Zeile vor allem anderen.</p>
+</li>
+<li class="listitem"><p class="para">Die Änderungserklärung in
+          <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> gilt für alle
+          Dateien zusammen: Jede Datei ist gegenüber ihrem Gegenstück im
+          Original verändert, keine ist eine Kopie, und die Portierung
+          ändert die Sprache, das Speichermodell und die Art, wie
+          Aufrufe verzweigen. Die Dateien führen kein eigenes Protokoll ihrer
+          Änderungen.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code> nennt das
+          Werk, von dem die Portierung abgeleitet ist, mit seinem Commit
+          und gibt die Vermerke des Originals weiter. Bei jedem der drei
+          Pakete liegen die Lizenz und der Vermerk
+          (<code class="filename">packages/<wbr>tsbase/<wbr>NOTICE.txt</code>,
+          <code class="filename">packages/<wbr>tsdriver/<wbr>NOTICE.txt</code>), sodass auch
+          ein Paket sie noch hat, das für sich allein genommen
+          wird.</p>
+</li>
+<li class="listitem"><p class="para">Nichts aus der Referenz wird in das Repository kopiert:
+          keine Quelldatei, kein Fall, keine Baseline
+          (<a class="xref" href="dev-upstream.html">Kapitel 11</a>). Die Referenz ist als Submodul
+          vorhanden und wird dort gelesen, wo sie liegt.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">12.6. </span>Was öffentlich ist</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Das Repository ist öffentlich, und zwar alles darin und seine
+      ganze Geschichte. Es enthält die Portierung, ihre Suite, ihre
+      Werkzeuge, die READMEs mit den Dateien für Lizenz und Vermerk und
+      diese Bücher; sein Text ist englisch, und die Bücher gibt es auch
+      auf Deutsch. Arbeitsnotizen enthält es nicht: kein Tagebuch
+      darüber, wie etwas gefunden wurde, keinen Plan dessen, was als
+      Nächstes kommt, keine Aufzeichnung einer Arbeitssitzung. Was ein
+      späterer Leser aus einer solchen Notiz braucht – der Grund einer
+      Entscheidung, die Falle hinter einer Regel –, steht dort, wo er
+      danach suchen wird: als Kommentar über dem Code, den es erklärt,
+      oder als Abschnitt des Entwicklerhandbuchs
+      (<a class="xref" href="dev-books.html">Kapitel 14</a>).</p>
+<p class="para">Einige Meldungen, die die Skripte der Suite ausgeben, und ein
+      Eintrag ihrer Liste akzeptierter Abweichungen tragen ein Zeichen
+      der Form <code class="literal">§3.5v</code>. Es bezieht sich auf einen
+      Abschnitt von Notizen, die nicht zu diesem Repository gehören.
+      Lesen Sie ein solches Zeichen als „dazu gab es eine längere
+      Begründung“: Was die Meldung sagen muss, sagt sie selbst, und die
+      Regeln, die aus diesen Begründungen hervorgingen, stehen in diesen
+      Büchern. Ein Kommentar trägt kein solches Zeichen und nennt kein
+      Dokument, das nicht im Quellbaum liegt. (Ein Paragrafenzeichen
+      hinter dem Namen eines öffentlichen Standards,
+      <code class="literal">ECMA<span class="nb">-2</span>62 §7.1.12.1</code>, ist das des Standards
+      selbst.)</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">12.7. </span>Der Commit</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Ein Commit dieses Repositorys ist eine Zeile ohne Rumpf. Die
+      Zeile ist kurz – fünfzig Zeichen sind das Maß, und bis auf eine
+      Handvoll halten es alle Zeilen der Geschichte ein –, und sie sagt,
+      was getan wurde, als einfacher Satz im Imperativ oder als Aussage
+      darüber, was jetzt wahr ist, in den Worten der Portierung und nicht
+      in denen des Arbeitstags:</p>
+<pre class="programlisting">
+<code class="language-sh">Fix a lost assignment <span class="k">in</span> the printer
+Check files on a pool of checkers
+Cache tscaly reference oracle answers
+Runner: build the <span class="k">test</span> programs side by side
+Bench: measured again with Scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">15</span>
+README: how to get the stage-<span class="n">2</span> corpus</code></pre>
+<p class="para">Betrifft die Änderung etwas rund um die Portierung und nicht
+      die Portierung selbst, beginnt die Zeile damit und mit einem
+      Doppelpunkt: <code class="literal">Runner:</code>, <code class="literal">Bench:</code>,
+      <code class="literal">README:</code>, <code class="literal">Tests:</code>,
+      <code class="literal">tools:</code> oder dem Namen eines Programms
+      (<code class="literal">tscaly_dump:</code>). Einige Zeilen nennen auf
+      dieselbe Weise einen Teil der Portierung
+      (<code class="literal">Checker:</code>, <code class="literal">Printer:</code>). Ein
+      Release zeigt sich in der Geschichte des Repositorys als eine
+      Zeile, die eine Version veröffentlicht, und eine Zeile, die die
+      nächste beginnt (<a class="xref" href="dev-release.html">Kapitel 13</a>).</p>
+<p class="para">Die Zeilen aus den ersten Wochen der Geschichte tragen die
+      Nummer des Abschnitts der Arbeit (slice), zu dem sie gehören
+      (<code class="literal">Port the TypeScript class parser, slice 6</code>);
+      insgesamt ist das etwa jede fünfte Zeile. Die späteren tragen
+      keine, und eine neue Zeile hat keine: keine Nummer eines Abschnitts
+      der Arbeit, keinen Namen einer Notiz und keinen Bericht darüber,
+      wie der Fehler gefunden wurde; was man später über die Änderung
+      wissen muss, steht im Kommentar des Codes. Ebenso wenig bekommt ein
+      Commit unter seiner ersten Zeile eine weitere; der eine Commit der
+      Geschichte, der eine solche Zeile hat, ist kein Vorbild.</p>
+</section>
+<section id="dev-change-must" class="section">
+<h2 class="title"><span class="label">12.8. </span>Was gelten muss</h2>
+<section id="dev-change-reference-order" class="section">
+<h3 class="title"><span class="label">12.8.1. </span>Die Portierung folgt der Reihenfolge und den Namen der Referenz, auch wenn eine andere Form besser aussieht</h3>
+<p class="para">Eine portierte Funktion trägt den Namen der Referenz in der
+        Schreibweise der Portierung, tut dasselbe wie die der Referenz in
+        derselben Reihenfolge und hat einen Kommentar, der ihr Original
+        nennt. Zweierlei hängt davon ab. Die Suite vergleicht Ausgaben,
+        in denen die Reihenfolge sichtbar ist: die Reihenfolge der Kinder
+        eines Knotens, die Reihenfolge, in der die Knoten des
+        Flussgraphen erreicht und damit nummeriert werden, die Nummer
+        eines Symbols, wenn sie Teil eines Namens ist. Eine Portierung, die
+        dasselbe in einer anderen Reihenfolge tut, zeigt an den
+        Maßstäben Unterschiede an Stellen, die weit von der Ursache
+        entfernt liegen. Und die Portierung geht mit dem Original weiter: Wird der
+        festgelegte Commit weitergesetzt
+        (<a class="xref" href="dev-upstream.html">Kapitel 11</a>), überträgt man eine Änderung an
+        einer Funktion der Referenz, indem man beide nebeneinander liest,
+        und das gelingt nur, solange beide dieselbe Gestalt
+        haben.</p>
+<p class="para">Wo die Portierung abweichen muss – Regionen anstelle des
+        Garbage-Collectors, Summentypen und Mustervergleich anstelle des
+        Aufrufs über Interfaces, wie
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> die Änderung
+        beschreibt, und das, was für Goroutinen einsteht
+        (<a class="xref" href="dev-port.html">Kapitel 4</a>, <a class="xref" href="dev-memory.html">Kapitel 5</a>) –,
+        ist der Unterschied eine der festgehaltenen Entscheidungen, und
+        der Kommentar sagt, welche. Ein Unterschied in dem, was die
+        Portierung <em class="emphasis">antwortet</em>, ist dagegen überhaupt
+        keine Frage des Stils: Er ist ein Fehlschlag an einem Maßstab
+        oder ein Eintrag in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> mit dem
+        Wort <code class="literal">DIVERGENCE:</code> (Abweichung) und seiner
+        Begründung (<a class="xref" href="dev-testing.html#dev-testing-accepted">Abschnitt 3.16.4</a>).</p>
+</section>
+<section id="dev-change-stop-said" class="section">
+<h3 class="title"><span class="label">12.8.2. </span>Ein Stopp wird gemeldet, nie als ein Wert zurückgegeben, der schon etwas bedeutet</h3>
+<p class="para">Die Stelle, an der Code fehlt, ruft
+        <code class="function">record_<wbr>unported</code> auf. Sie gibt nicht null,
+        false, eine leere Liste oder den Typ „any“ zurück, in der
+        Hoffnung, dass der Aufrufer damit zurechtkommt. Jeder dieser
+        Werte ist eine gewöhnliche Antwort irgendeiner Funktion der
+        Referenz – null heißt „einen solchen Namensraum gibt es nicht“,
+        eine leere Liste „keine Member“ –, und ein Aufrufer, der ihn
+        bekommt, macht weiter, wie die Referenz bei dieser Antwort
+        weitermachen würde, und meldet, was die Referenz nie meldet. Die
+        Einheit schlägt dann fehl oder, schlimmer, sie stimmt beim
+        heutigen Korpus überein.</p>
+<p class="para">Dasselbe gilt für eine Abfrage, die um einen fehlenden Teil
+        herum geschrieben wird: Gibt sie den Wert zurück, den die
+        Funktion ohnehin zurückgäbe, ändert sie nichts und meldet nichts.
+        Und ein Stopp wird überall gemeldet, wo das Fehlende die Ausgabe
+        ändern könnte, nicht nur dort, wo es zum Absturz käme: Eine
+        Auslassung, die ändern kann, was ausgegeben wird, ist genau der
+        Fall, für den es den Stopp gibt
+        (<a class="xref" href="dev-testing.html#dev-testing-unported">Abschnitt 3.16.3</a>).</p>
+<p class="para">Einen Teil davon sichern zwei Skripte.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> prüft, ob der
+        erste Stopp im Protokoll einer Einheit die Kennung ihrer Zeile
+        <code class="literal">UNPORTED</code> hat und ob eine Einheit ohne Stopp
+        keine solche Zeile hat.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> äußert
+        sich auch zu einer Einheit, die angehalten hat, und findet die
+        Diagnose, die die Portierung wegen eines falschen „da ist nichts“
+        erfunden hat. Kein Instrument sieht einen fehlenden Zweig, der
+        einen gewöhnlichen Wert zurückgab und an keiner Ausgabe des
+        Korpus etwas änderte; einen solchen findet man, indem man die
+        Portierung neben der Referenz liest.</p>
+</section>
+<section id="dev-change-stage2-once" class="section">
+<h3 class="title"><span class="label">12.8.3. </span>Stufe 1, während die Änderung entsteht, Stufe 2 einmal vor dem Commit</h3>
+<p class="para">Für eine Änderung wird kein Commit angelegt, solange nur die
+        erste Stufe gelaufen ist. Die erste Stufe ist absichtlich klein;
+        die Konstrukte, zu denen nur wenige von vielen tausend Fällen
+        kommen, sind nicht in ihr, und eine Änderung, die dort grün ist
+        und bei einem solchen Konstrukt falsch, findet die zweite Stufe
+        oder niemand. Ebenso wenig läuft die zweite Stufe nach jeder
+        Bearbeitung: Sie dauert mehrmals so lange, und wer bei
+        jeder Bearbeitung auf sie wartet, liest das Ergebnis bald nicht
+        mehr. Sie läuft einmal: wenn die erste grün ist, vor dem Commit
+        und bevor die nächste Änderung beginnt.</p>
+<p class="para">Der Lauf der Stufe 2 ist auch der, dessen Urteile für den
+        Vergleich mit dem nächsten aufbewahrt werden
+        (<code class="filename made">verdicts-<wbr>stage2.txt</code>). Wird ein
+        Commit ohne ihn angelegt, fehlt der nächsten Änderung die Liste,
+        an der sie zu prüfen ist.</p>
+</section>
+<section id="dev-change-no-code-out" class="section">
+<h3 class="title"><span class="label">12.8.4. </span>Kein Code wandert von tscaly nach Scaly</h3>
+<p class="para"><span id="dev-change-no-code-out-indexterm-1" class="indexterm"></span>Das ist die Regel aus <a class="xref" href="dev-change.html#dev-change-licence">Abschnitt 12.5</a> als
+        Handlungsanweisung: Eine Hilfsroutine, die hier geschrieben
+        wurde, bleibt hier. Sollte die Standardbibliothek sie haben, wird
+        sie dort nach ihrer Spezifikation noch einmal geschrieben, ohne
+        dass die Datei dieses Repositorys dabei geöffnet ist, und der
+        Commit dort sagt das. Was sonst schiefgeht, ist kein Test, der
+        fehlschlägt – nichts schlägt fehl –, sondern ein Stück
+        eines abgeleiteten Werks unter der Apache-Lizenz in einer
+        Bibliothek,
+        die von sich sagt, sie stehe unter der MIT-Lizenz. Kein Skript
+        dieses Repositorys kann in das andere hineinsehen; für die Regel
+        sorgt, wer die Änderung vornimmt.</p>
+</section>
+<section id="dev-change-spdx" class="section">
+<h3 class="title"><span class="label">12.8.5. </span>Eine Quelldatei der Portierung beginnt mit ihrer Lizenzzeile</h3>
+<p class="para">Die erste Zeile jeder <code class="literal">.scaly</code>-Datei in
+        den drei Paketen ist
+        <code class="literal">; SPDX<span class="nb">-L</span>icense-<wbr>Identifier: Apache<span class="nb">-2</span>.0</code>, und die
+        Änderungserklärung in
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> stützt sich
+        darauf, dass dieser Satz für jede Datei stimmt. Ein Befehl sagt,
+        ob es so ist; er gibt die Dateien aus, denen die Zeile fehlt, und
+        in dem Commit, den diese Bücher beschreiben, gibt er nichts
+        aus:</p>
+<pre class="programlisting">
+<code class="language-sh">git ls-files <span class="s">'*.scaly'</span> | <span class="k">while</span> <span class="k">read</span> f; <span class="k">do</span>
+  head -<span class="n">1</span> <span class="s">"$f"</span> | grep -q <span class="s">'^; SPDX-License-Identifier: Apache-2.0'</span> || <span class="k">echo</span> <span class="s">"$f"</span>
+<span class="k">done</span></code></pre>
+<p class="para">Eine Datei, die ein Generator schreibt, bekommt die Zeile von
+        ihrem Generator.</p>
+</section>
+<section id="dev-change-readme-true" class="section">
+<h3 class="title"><span class="label">12.8.6. </span>Macht eine Änderung einen Satz eines README unwahr, ändert sie ihn mit, und die Zahlen des README tragen ihr Datum</h3>
+<p class="para">Die READMEs sind kurz, und jeder ihrer Sätze ist eine
+        Behauptung, nach der jemand handeln wird: dass ein Teil portiert
+        ist, dass die Quellen in einem bestimmten Verzeichnis liegen,
+        dass die Suite diese Maßstäbe hat, dass ein Build so lange
+        dauert. Eine Änderung, die eine davon falsch macht, ändert sie im
+        selben Commit; einen stehen gebliebenen Satz findet der Nächste,
+        der sich auf ihn verlässt. Kein Test sichert ein README; deshalb
+        sind die Stellen anzusehen, die veralten: der Name des
+        Versionsverzeichnisses in der Übersicht des Aufbaus in
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>; die Liste der
+        Maßstäbe; der festgelegte Commit und sein Git-Tag, die in mehr
+        als einer Datei stehen
+        (<a class="xref" href="dev-upstream.html#dev-upstream-places">Abschnitt 11.6.1</a>).</p>
+<p class="para">Eine gemessene Zahl wird ersetzt, wenn neu gemessen wird,
+        samt Datum, Versionen und Befehl, und sonst nicht angetastet.
+        Eine Zahl ohne ihr Datum wird für die von heute gehalten.</p>
+</section>
+<section id="dev-change-public-tree" class="section">
+<h3 class="title"><span class="label">12.8.7. </span>Der Quellbaum ist öffentlich und englisch und nennt kein Dokument, das nicht in ihm liegt</h3>
+<p class="para">Alles ist auf Englisch geschrieben, ausgenommen die deutsche
+        Reihe dieser Bücher (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 14.7</a>).
+        Keine Arbeitsnotiz, kein Plan und keine Aufzeichnung einer
+        Arbeitssitzung kommt in einen Commit, und kein Kommentar, keine
+        Testvorlage und kein Commit nennt so etwas; mit den Zeichen, die
+        einige Meldungen der Skripte noch tragen
+        (<a class="xref" href="dev-change.html#dev-change-public">Abschnitt 12.6</a>), macht diese Regel Schluss.
+        Der Grund einer Regel steht bei der Regel. Was sonst schiefgeht,
+        ist jedes Mal wenig und gibt sich nicht von selbst: Ein Leser
+        folgt einem Verweis auf den Abschnitt eines Dokuments, das er
+        nicht haben kann, und erfährt nur, dass es die Begründung
+        gibt.</p>
+</section>
+<section id="dev-change-one-line" class="section">
+<h3 class="title"><span class="label">12.8.8. </span>Ein Commit ist eine Zeile, die sagt, was die Portierung jetzt tut</h3>
+<p class="para">Eine Zeile, fünfzig Zeichen als Maß, kein Rumpf, keine Nummer
+        eines Abschnitts der Arbeit, keine angehängten Zeilen irgendeiner
+        Art. Die Geschichte des Repositorys wird als Liste gelesen –
+        <b class="command">gi<span class="nb">t l</span>o<span class="nb">g --o</span>neline</b> ist das einzige
+        Änderungsprotokoll –, und eine Zeile, die „more work on the
+        checker“ (weitere Arbeit am Checker) sagt, trägt zu dieser Liste
+        nichts bei, während „Check affected files on the pool“ (betroffene
+        Dateien im Pool prüfen) ihr sagt, was der Compiler von diesem
+        Commit an tut. Was nicht in eine Zeile passt, gehört in einen
+        Kommentar im Code, wo es liest, wer diesen Code als Nächster
+        ändert.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-upstream.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 11. Dem Original folgen</span></a><a rel="next" class="next" href="dev-release.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 13. Ein Release herausgeben</span></a></nav>
+</footer>
+</body>
+</html>

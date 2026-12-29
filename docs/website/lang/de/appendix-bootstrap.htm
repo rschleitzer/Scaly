@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang C. Die Geschichte des Bootstraps und der Seed – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-user.htm" title="Benutzerhandbuch">
+<link rel="prev" href="stdlib.htm" title="Anhang B. Standardbibliothek und Pakete">
+<link rel="next" href="appendix-heritage.htm" title="Anhang D. Auf den Schultern von Riesen">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../appendix-bootstrap.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang C. Die Geschichte des Bootstraps und der Seed</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="stdlib.htm" title="Anhang B. Standardbibliothek und Pakete"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.htm" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="appendix-heritage.htm" title="Anhang D. Auf den Schultern von Riesen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../appendix-bootstrap.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="appendix-bootstrap" class="appendix">
+<h1 class="title"><span class="label">Anhang C. </span>Die Geschichte des Bootstraps und der Seed</h1>
+<p class="para"><span id="appendix-bootstrap-indexterm-1" class="indexterm"></span><span id="appendix-bootstrap-indexterm-2" class="indexterm"></span><span id="appendix-bootstrap-indexterm-3" class="indexterm"></span>Scaly ist in sich selbst geschrieben: Sein Compiler ist in
+    Scaly geschrieben. Gibt es noch keinen Compiler, dann wird er aus dem
+    eingecheckten <em class="emphasis">Seed</em> gebaut: den drei Programmen, vom
+    Compiler als LLVM IR in Textform erzeugt, sieben Dateien unter
+    <code class="filename">seed/</code> mit ihren Prüfsummen. Der Seed ist die einzige
+    Wurzel des Bootstraps. Üblicherweise wird der Compiler aus diesem Seed
+    gebaut. Dafür braucht es LLVM 21 mit seinen Entwicklungsdateien und einen
+    C-Compiler mit seinem Gegenstück für C++ – in der Regel clang –, der die
+    wenigen C- und Assemblerdateien des Laufzeitsystems und eine C++-Datei des
+    Compilers kompiliert. Ein einziger Seed deckt jede
+    64-Bit-Little-Endian-Zielplattform ab, auch Windows, und der
+    Release-Workflow baut die Programme daraus nativ unter macOS, Linux und
+    Windows, jeweils auf x86-64 und auf AArch64.</p>
+<p class="para">Wer Scaly installiert, begegnet dem Seed in einem einzigen Fall: auf
+    einem macOS oder einem Linux, für das das Installationsskript keine
+    fertigen Programme hat oder auf dem sie nicht starten
+    (<a class="xref" href="tools.htm#tools-install-ready">Abschnitt A.1.1</a>). Das Installationsskript prüft dann
+    die Dateien des Seeds an ihren Prüfsummen, lässt LLVM daraus Objektcode
+    erzeugen, kompiliert die nativen Dateien daneben und linkt die drei
+    Programme – nach demselben Rezept, nach dem auch in einer Arbeitskopie
+    der Quellen gebaut wird. Der Seed kommt mit jeder Installation, gleich
+    auf welchem Weg ihre Programme entstanden sind, und liegt in
+    <code class="filename">~<span class="nb">/.</span>scaly/<wbr>toolchain<span class="nb">/s</span>eed</code>.
+    <a class="xref" href="install-installer.htm">Kapitel 2, „Die Installationsskripte, Schritt für Schritt“ im Buch <cite>Installation</cite></a> geht diesen Weg durch, und
+    <a class="xref" href="install-verifying.htm">Kapitel 6, „Prüfen, was Sie bekommen haben“ im Buch <cite>Installation</cite></a> sagt, wie ein Download und der Seed
+    darin geprüft werden.</p>
+<p class="para">Erneuert wird der Seed mit <code class="filename">tools/<wbr>seed.sh</code>: Das
+    Skript führt mit dem eingecheckten Seed einen Bootstrap aus, erzeugt
+    mit dem so gewonnenen Compiler die Quellen des Compilers neu als LLVM IR
+    und weist den <em class="emphasis">Fixpunkt</em> nach – der Seed muss sich
+    selbst bytegleich reproduzieren –, bevor
+    <code class="filename">tools/<wbr>install-<wbr>seed.sh</code> die neuen Dateien an ihren
+    Platz legt. IR in Textform lässt sich vergleichen und überprüfen; deshalb
+    liefert Scaly sie aus und nicht undurchsichtige Binärdateien für jede
+    Plattform. Die vollständige Checkliste für das Ausliefern des Seeds steht
+    in <code class="filename">RELEASING.md</code> im Repository.</p>
+<p class="para">Ursprünglich ging der Bootstrap des in sich selbst geschriebenen
+    Compilers von einer Referenzimplementierung in C++ aus. Dieser
+    C++-Compiler der Stufe 0 wurde im Juli 2026 ausgemustert, als der Seed
+    sich selbst genügte: Seine Quellen sind unter
+    <code class="filename">retired/<wbr>scalyc0/</code> als historische Referenz
+    eingefroren, nichts baut ihn, und die heutige Sprache kann er nicht
+    parsen. An C++ ist im Compiler eine Datei übrig, rund hundert Zeilen, die
+    LLVM das Ausnahmemodell einer WebAssembly-Zielplattform mitteilen, was
+    sich über die C-Schnittstelle von LLVM nicht sagen lässt; darüber hinaus
+    kommt C++ nur noch als Kontrolle des Seeds vor.</p>
+<p class="para"><span id="appendix-bootstrap-indexterm-4" class="indexterm"></span><span id="appendix-bootstrap-indexterm-5" class="indexterm"></span><span id="appendix-bootstrap-indexterm-6" class="indexterm"></span>Ein Compiler, der sich selbst kompiliert, könnte etwas in sich
+    tragen, das nicht in seinen Quellen steht, und es durch jeden Seed
+    weitergeben – das ist das Thema von Ken Thompsons
+    <em class="emphasis">Reflections on Trusting Trust</em>. Deshalb enthält das
+    Repository den Compiler auch als C++, unter <code class="filename">trust/</code>,
+    geschrieben vom zweiten Backend des Compilers
+    (<code class="literal">scalyc <span class="nb">--e</span>mit<span class="nb">-c</span>pp</code>) aus demselben Plan, den das
+    LLVM-Backend liest, und neu geschrieben, sooft der Seed neu geschrieben
+    wird. <code class="filename">trust/<wbr>check.sh</code> baut aus diesem C++ einen
+    Compiler, mit einem C++-Compiler Ihrer Wahl, lässt ihn den Seed erzeugen
+    und vergleicht das Ergebnis Byte für Byte mit
+    <code class="filename">seed/</code>; stimmen beide überein, ist der Seed das, was in
+    den Quellen steht. Das ist David A. Wheelers <em class="emphasis">Diverse
+    Double-Compiling</em>. Der Release-Workflow führt diese Prüfung mit
+    GCC aus, in einem Container ohne clang, bevor er irgendetwas baut;
+    <code class="filename">trust/<wbr>README.md</code> sagt, was die Prüfung beweist und
+    worauf man weiterhin vertrauen muss (den C++-Compiler, libLLVM 21, die
+    wenigen C- und Assemblerdateien des Laufzeitsystems und das C++
+    selbst).</p>
+<p class="para">Hosts mit einem anderen Datenmodell (32 Bit oder Big-Endian) deckt der
+    Seed nicht ab; um einen davon zu unterstützen, müsste der Compiler Größen
+    und Ausrichtungen allgemein erzeugen statt mit seinen festen
+    64-Bit-Konstanten, und für dieses Datenmodell müsste ein eigener Seed
+    erstellt werden.</p>
+<p class="para">Wie der Seed entsteht, wann er erneuert wird und was ihn an die Quellen
+    bindet, ist das Thema von <a class="xref" href="dev-seed.htm">Kapitel 3, „Der Seed und der Bootstrap“ im Buch <cite>Entwicklerhandbuch</cite></a>, für alle, die am
+    Compiler arbeiten.</p>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="stdlib.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang B. Standardbibliothek und Pakete</span></a><a rel="next" class="next" href="appendix-heritage.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang D. Auf den Schultern von Riesen</span></a></nav>
+</footer>
+</body>
+</html>

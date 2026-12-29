@@ -13,6 +13,7 @@
 <link rel="prev" href="extensions.html" title="Chapter 37. Extensions">
 <link rel="next" href="browser.html" title="Chapter 39. The Engine in a Web Page">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/language-server.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 38. Writing Stylesheets in an Editor</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="extensions.html" title="Chapter 37. Extensions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/language-server.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="language-server" class="chapter">
@@ -337,18 +339,19 @@ dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
           knows the mistake for what it is and says what to write
           instead.</p>
 </li>
-<li class="listitem"><p class="para">The server has three levels where the engine has one. An
-          <em class="emphasis">error</em> is what the engine says while it
-          loads the stylesheet, whatever the document: the run would
-          not be clean. A <em class="emphasis">warning</em> is what the
-          engine would say only when the definition concerned is used:
+<li class="listitem"><p class="para">The server has four levels where the engine has one. An
+          <em class="emphasis">error</em> is what the engine says while it loads
+          the stylesheet, whatever the document: the run would not be clean.
+          A <em class="emphasis">warning</em> is what the engine would say only
+          when the definition concerned is used:
           <code class="literal">half<span class="nb">-l</span>ine</code> and the misspelled
-          <code class="literal">quading:</code> are inside
-          <code class="literal">block</code>, and the engine reports them here
-          only because a rule calls it. A <em class="emphasis">hint</em> is
-          no mistake at all: nothing uses
-          <code class="literal">small<span class="nb">-s</span>ize</code> and <code class="literal">twice</code>,
-          which the engine never mentions.</p>
+          <code class="literal">quading:</code> are inside <code class="literal">block</code>,
+          and the engine reports them here only because a rule calls it. A
+          <em class="emphasis">hint</em> is no mistake at all: nothing uses
+          <code class="literal">small<span class="nb">-s</span>ize</code> and <code class="literal">twice</code>, which
+          the engine never mentions. The fourth,
+          <em class="emphasis">information</em>, does not occur here: it is a
+          remark on something that is right under a condition.</p>
 </li>
 <li class="listitem"><p class="para">The engine needed a document to say any of it, and found
           the problems of the rules only because the memo has the
@@ -396,12 +399,11 @@ open.dsl:7:10: error: "subject" is not defined: no file of this specification de
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o /dev/null -d open.dsl xml.dcl memo.xml</kbd>
 dazzle:open.dsl:7:0:E: missing closing parenthesis</pre>
-<p class="para">The
-      other two follow from it: what was meant as the next rule is, as
-      the file stands, an expression inside the first, where
-      <code class="literal">element</code> is no form and would have to be a
-      procedure. While a parenthesis is open, read the first message and
-      disregard those behind it.</p>
+<p class="para">The other two lines of the server follow from it: what was meant
+      as the next rule is, as the file stands, an expression inside the
+      first, where <code class="literal">element</code> is no form and would have to
+      be a procedure. While a parenthesis is open, read the first message
+      and disregard those behind it.</p>
 <p class="para">What the server does <em class="emphasis">not</em> see is the type
       of a value. That a characteristic is given a string where it wants
       a length, or a procedure a number where it wants a node, the engine
@@ -1273,12 +1275,11 @@ $ <kbd class="userinput">code --install-extension dsssl-vscode-<var class="repla
 </ul>
 </div>
 <p class="para">The script <code class="filename">ask.py</code> is the smallest editor
-      of this kind, and its first forty lines are all there is to the
-      protocol's outer form. A message is a JSON object, preceded by a
-      line that says how many bytes it has; a request carries a number,
-      and the answer carries the same number; what comes without being
-      asked for, the problems of a file among it, is kept as it
-      comes.</p>
+      of this kind, and the forty lines of it shown here are all there is to
+      the protocol's outer form. A message is a JSON object, preceded by a
+      line that says how many bytes it has; a request carries a number, and
+      the answer carries the same number; what comes without being asked
+      for, the problems of a file among it, is kept as it comes.</p>
 <pre class="programlisting">
 <code class="language-python"><span class="k">class</span> Server:
     <span class="s">""</span><span class="s">"The server as a process, and the framing of the protocol."</span><span class="s">""</span>

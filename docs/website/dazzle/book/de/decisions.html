@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Entscheidungen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="definitions.html" title="Kapitel 3. Namen und Prozeduren">
+<link rel="next" href="lists.html" title="Kapitel 5. Listen und Rekursion">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../decisions.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 4. Entscheidungen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="definitions.html" title="Kapitel 3. Namen und Prozeduren"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="lists.html" title="Kapitel 5. Listen und Rekursion"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../decisions.html">English</a></nav>
+</header>
+<main id="text">
+<section id="decisions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Entscheidungen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="decisions.html#decisions-if"><span class="label">4.1. </span><code class="literal">if</code>: einer von zwei Werten</a></li>
+<li class="section"><a href="decisions.html#decisions-truth"><span class="label">4.2. </span>Was als wahr gilt</a></li>
+<li class="section"><a href="decisions.html#decisions-cond"><span class="label">4.3. </span><code class="literal">cond</code> und <code class="literal">case</code>: einer von
+      vielen</a></li>
+<li class="section"><a href="decisions.html#decisions-andor"><span class="label">4.4. </span><code class="literal">and</code> und <code class="literal">or</code></a></li>
+<li class="section"><a href="decisions.html#decisions-exercises"><span class="label">4.5. </span>Übungen</a></li>
+<li class="section"><a href="decisions.html#decisions-solutions"><span class="label">4.6. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Ein Stylesheet entscheidet unentwegt: Ein erster Absatz wird nicht
+    eingezogen, eine linke Seite hat ihre Seitenzahl links, ein fehlendes
+    Attribut bekommt einen Vorgabewert. Dieses Kapitel behandelt die
+    Ausdrücke, die zwischen Werten wählen: <code class="literal">if</code>,
+    <code class="literal">cond</code> und <code class="literal">case</code>, dazu die beiden, die
+    nach reiner Logik aussehen und doch mehr sind, <code class="literal">and</code> und
+    <code class="literal">or</code>. Außerdem erfahren Sie genau, was als wahr
+    gilt.</p>
+<section id="decisions-if" class="section">
+<h2 class="title"><span class="label">4.1. </span><code class="literal">if</code>: einer von zwei Werten</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">if</span> <var class="replaceable">test</var> <var class="replaceable">then</var> <var class="replaceable">else</var>)</code></pre>
+<p class="para"><span id="decisions-if-indexterm-1" class="indexterm"></span>Ein <span id="decisions-if-indexterm-2" class="indexterm"></span><code class="literal">if</code> hat drei Teile. Zuerst wird die Bedingung
+      ausgewertet. Ist sie wahr, so ist der Wert des Ganzen der Wert des
+      zweiten Teils, sonst der Wert des dritten. Die Datei
+      <code class="filename">if.dsl</code> definiert zwei Prozeduren, die etwas
+      entscheiden,</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (page-side n)
+  (<span class="k">if</span> (even? n) <span class="s">"left"</span> <span class="s">"right"</span>))
+
+(<span class="k">define</span> (plural n word)
+  (<span class="k">if</span> (= n <span class="n">1</span>)
+      (string-append <span class="s">"1 "</span> word)
+      (string-append (number-&#62;string n) <span class="s">" "</span> word <span class="s">"s"</span>)))</code></pre>
+<p class="para">und probiert sie aus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">if</span> (&#60; <span class="n">1</span> <span class="n">2</span>) <span class="s">"yes"</span> <span class="s">"no"</span>)        ==&#62; <span class="s">"yes"</span>
+(<span class="k">if</span> (&#62; <span class="n">1</span> <span class="n">2</span>) <span class="s">"yes"</span> <span class="s">"no"</span>)        ==&#62; <span class="s">"no"</span>
+(page-side <span class="n">7</span>)                  ==&#62; <span class="s">"right"</span>
+(page-side <span class="n">8</span>)                  ==&#62; <span class="s">"left"</span>
+(plural <span class="n">1</span> <span class="s">"page"</span>)              ==&#62; <span class="s">"1 page"</span>
+(plural <span class="n">12</span> <span class="s">"page"</span>)             ==&#62; <span class="s">"12 pages"</span>
+(+ <span class="n">100</span> (<span class="k">if</span> (even? <span class="n">7</span>) <span class="n">10</span> <span class="n">20</span>))   ==&#62; <span class="n">120</span></code></pre>
+<p class="para">Wenn Sie die <code class="literal">if</code>-Anweisung anderer Sprachen
+      kennen, achten Sie auf den Unterschied. Dieses <code class="literal">if</code>
+      ist ein Ausdruck. Es wählt nicht, welche von zwei Handlungen ausgeführt
+      wird; es <em class="emphasis">hat</em> einen von zwei Werten. Deshalb kann
+      es überall stehen, wo ein Wert stehen kann: als Rumpf einer Prozedur
+      oder, wie in der letzten Zeile der Liste, als Argument mitten in einer
+      Summe. In anderen Sprachen schreibt man dafür
+      <code class="literal">test ? a : b</code>. Und weil es in jedem Fall einen Wert
+      haben muss, hat es immer beide Teile: Schreiben Sie den Teil
+      <var class="replaceable">else</var> auch dann, wenn es dort scheinbar nichts
+      zu sagen gibt. Spätere Kapitel zeigen, was dieses
+      <span class="quote">„Nichts“</span> bei jeder Art von Wert ist: die leere
+      Zeichenkette, die leere Liste, das Flow-Objekt, das nichts
+      erzeugt.</p>
+<p class="para">Nur einer der beiden Teile wird ausgewertet, nämlich der gewählte.
+      Das ist wichtig, wenn der andere einen Fehler ergäbe:
+      <code class="literal">(if (= b 0) 0 (/ a b))</code> teilt niemals durch
+      null.</p>
+</section>
+<section id="decisions-truth" class="section">
+<h2 class="title"><span class="label">4.2. </span>Was als wahr gilt</h2>
+<p class="para"><span id="decisions-truth-indexterm-1" class="indexterm"></span>Die Bedingung eines <code class="literal">if</code> muss kein Wahrheitswert
+      sein. Die Regel ist kurz: <span id="decisions-truth-indexterm-2" class="indexterm"></span><code class="literal">#f</code> ist falsch, und
+      <em class="emphasis">jeder andere Wert</em> ist wahr. Die Datei
+      <code class="filename">truth.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">if</span> <span class="n">#f</span> <span class="s">"true"</span> <span class="s">"false"</span>)         ==&#62; <span class="s">"false"</span>
+(<span class="k">if</span> <span class="n">#t</span> <span class="s">"true"</span> <span class="s">"false"</span>)         ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> <span class="n">0</span> <span class="s">"true"</span> <span class="s">"false"</span>)          ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> <span class="s">""</span> <span class="s">"true"</span> <span class="s">"false"</span>)         ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> <span class="s">"no"</span> <span class="s">"true"</span> <span class="s">"false"</span>)       ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> (string-&#62;number <span class="s">"12"</span>) <span class="s">"a number"</span> <span class="s">"not a number"</span>) ==&#62; <span class="s">"a number"</span>
+(<span class="k">if</span> (string-&#62;number <span class="s">"twelve"</span>) <span class="s">"a number"</span> <span class="s">"not a number"</span>)
+  ==&#62; <span class="s">"not a number"</span></code></pre>
+<p class="para">Die Zahl 0 ist wahr. Die leere Zeichenkette ist wahr. Das ist
+      anders als in C, Python oder JavaScript, und diese Regel sollten Sie
+      auswendig lernen, denn die Sprache baut darauf auf: Viele Prozeduren
+      liefern <code class="literal">#f</code>, um <span class="quote">„gibt es nicht“</span> zu
+      sagen, und sonst einen brauchbaren Wert. Eine davon ist
+      <span id="decisions-truth-indexterm-3" class="indexterm"></span><code class="literal">string<span class="nb">-&#62;</span>number</code>. Sie liefert die Zahl, die eine
+      Zeichenkette darstellt, oder <code class="literal">#f</code>, wenn sie keine
+      darstellt. Das Ergebnis der Prozedur lässt sich deshalb als Bedingung
+      verwenden, wie es die letzten beiden Ausdrücke tun. Die Prozedur,
+      die ein Attribut eines Elements liest (<a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a>), arbeitet genauso: Sie
+      liefert den Wert des Attributs oder <code class="literal">#f</code>, wenn das
+      Element kein solches Attribut hat.</p>
+</section>
+<section id="decisions-cond" class="section">
+<h2 class="title"><span class="label">4.3. </span><code class="literal">cond</code> und <code class="literal">case</code>: einer von
+      vielen</h2>
+<p class="para"><span id="decisions-cond-indexterm-1" class="indexterm"></span>Gibt es mehr als zwei Möglichkeiten, so wird ein
+      <code class="literal">if</code> in einem <code class="literal">if</code> in einem
+      <code class="literal">if</code> bald unlesbar. <span id="decisions-cond-indexterm-2" class="indexterm"></span><code class="literal">cond</code> führt
+      Bedingungen mit ihren Werten auf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">cond</span> (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
+      (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
+      ...
+      (<span class="k">else</span> <var class="replaceable">expression</var>))</code></pre>
+<p class="para">Die Bedingungen werden von oben nach unten geprüft. Die erste, die
+      wahr ist, entscheidet: Ihr Ausdruck wird ausgewertet, und das ist der
+      Wert des <code class="literal">cond</code>. Der Zweig, der mit
+      <code class="literal">else</code> beginnt, kommt zum Zug, wenn keine Bedingung
+      wahr war.</p>
+<p class="para"><span id="decisions-cond-indexterm-3" class="indexterm"></span><code class="literal">case</code> ist für den häufigen Fall gedacht, dass ein
+      Wert mit Konstanten verglichen wird:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">case</span> <var class="replaceable">expression</var>
+  ((<var class="replaceable">constant</var> ...) <var class="replaceable">expression</var>)
+  ...
+  (<span class="k">else</span> <var class="replaceable">expression</var>))</code></pre>
+<p class="para">Der Wert des ersten Ausdrucks wird der Reihe nach unter den
+      Konstanten jedes Zweigs gesucht. Die Konstanten eines Zweigs stehen in
+      Klammern, auch wenn es nur eine ist.</p>
+<p class="para">Die Datei <code class="filename">cond.dsl</code> definiert mit jeder der
+      beiden Formen zwei Prozeduren:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (size n)
+  (<span class="k">cond</span> ((&#60; n <span class="n">10</span>)  <span class="s">"small"</span>)
+        ((&#60; n <span class="n">100</span>) <span class="s">"medium"</span>)
+        (<span class="k">else</span>      <span class="s">"large"</span>)))
+
+(<span class="k">define</span> (sign n)
+  (<span class="k">cond</span> ((&#60; n <span class="n">0</span>) <span class="n">-1</span>)
+        ((= n <span class="n">0</span>) <span class="n">0</span>)
+        (<span class="k">else</span> <span class="n">1</span>)))
+
+(<span class="k">define</span> (heading-size level)
+  (<span class="k">case</span> level
+    ((<span class="n">1</span>)   <span class="n">24</span>)
+    ((<span class="n">2</span>)   <span class="n">18</span>)
+    ((<span class="n">3</span> <span class="n">4</span>) <span class="n">14</span>)
+    (<span class="k">else</span>  <span class="n">12</span>)))
+
+(<span class="k">define</span> (unit-name abbreviation)
+  (<span class="k">case</span> abbreviation
+    ((<span class="s">"g"</span>)  <span class="s">"gram"</span>)
+    ((<span class="s">"kg"</span>) <span class="s">"kilogram"</span>)
+    ((<span class="s">"ml"</span>) <span class="s">"millilitre"</span>)
+    (<span class="k">else</span>   abbreviation)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(size <span class="n">7</span>)                       ==&#62; <span class="s">"small"</span>
+(size <span class="n">70</span>)                      ==&#62; <span class="s">"medium"</span>
+(size <span class="n">700</span>)                     ==&#62; <span class="s">"large"</span>
+(sign <span class="n">-5</span>)                      ==&#62; <span class="n">-1</span>
+(heading-size <span class="n">1</span>)               ==&#62; <span class="n">24</span>
+(heading-size <span class="n">4</span>)               ==&#62; <span class="n">14</span>
+(heading-size <span class="n">9</span>)               ==&#62; <span class="n">12</span>
+(unit-name <span class="s">"kg"</span>)               ==&#62; <span class="s">"kilogram"</span>
+(unit-name <span class="s">"cup"</span>)              ==&#62; <span class="s">"cup"</span></code></pre>
+<p class="para">In <code class="literal">size</code> kommt es auf die Reihenfolge der Zweige
+      an: Bis zur zweiten Bedingung kommen nur Zahlen, die nicht unter 10
+      liegen; sie braucht das also nicht eigens zu prüfen. In
+      <code class="literal">heading<span class="nb">-s</span>ize</code> teilen sich die Ebenen 3 und 4 einen
+      Zweig. <code class="literal">unit<span class="nb">-n</span>ame</code> vergleicht Zeichenketten und
+      gibt in seinem <code class="literal">else</code> zurück, was ihm übergeben
+      wurde.</p>
+<p class="para">Und wenn kein Zweig passt und es kein <code class="literal">else</code> gibt?
+      Das Stylesheet <code class="filename">no<span class="nb">-c</span>lause.dsl</code> enthält ein
+      <code class="literal">size</code> ohne den letzten Zweig und fragt damit nach der
+      Größe von 700:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d no-clause.dsl xml.dcl empty.xml</kbd>
+dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
+<p class="para">Ein Ausdruck muss einen Wert haben, und hier hat er keinen.
+      Dasselbe geschieht bei einem <code class="literal">case</code>. Schließen Sie ein
+      <code class="literal">cond</code> oder ein <code class="literal">case</code> mit einem
+      <code class="literal">else</code> ab, es sei denn, Sie sind sicher, dass
+      die Zweige alles abdecken. Und wenn die Meldung erscheint (kein Zweig
+      hat gepasst), suchen Sie nach dem Fall, an den Sie nicht gedacht
+      haben.</p>
+</section>
+<section id="decisions-andor" class="section">
+<h2 class="title"><span class="label">4.4. </span><code class="literal">and</code> und <code class="literal">or</code></h2>
+<p class="para"><span id="decisions-andor-indexterm-1" class="indexterm"></span>In <a class="xref" href="expressions.html#expressions-booleans">Abschnitt 2.5</a> haben
+      <span id="decisions-andor-indexterm-2" class="indexterm"></span><code class="literal">and</code> und <span id="decisions-andor-indexterm-3" class="indexterm"></span><code class="literal">or</code> Wahrheitswerte
+      verknüpft. Mit der Regel darüber, was wahr ist, zeigt sich, dass sie
+      mehr können. Beide werten ihre Teile von links nach rechts aus und
+      hören auf, sobald die Antwort feststeht, und beide liefern den Wert,
+      der den Ausschlag gegeben hat:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">and</code> hört beim ersten Teil auf, der
+          <code class="literal">#f</code> ist, und sein Wert ist dann
+          <code class="literal">#f</code>. Gibt es keinen solchen Teil, so hat es
+          den Wert des letzten Teils.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">or</code> hört beim ersten Teil auf, der nicht
+          <code class="literal">#f</code> ist, und sein Wert ist der Wert dieses Teils.
+          Sind alle Teile <code class="literal">#f</code>, so gilt das auch für
+          das <code class="literal">or</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Datei <code class="filename">andor.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (title-or-default title)
+  (<span class="k">or</span> title <span class="s">"Untitled"</span>))
+
+(<span class="k">define</span> (safe-ratio a b)
+  (<span class="k">and</span> (not (= b <span class="n">0</span>))
+       (/ a b)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">and</span> <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                    ==&#62; <span class="n">3</span>
+(<span class="k">and</span> <span class="n">1</span> <span class="n">#f</span> <span class="n">3</span>)                   ==&#62; <span class="n">#f</span>
+(<span class="k">or</span> <span class="n">#f</span> <span class="n">2</span> <span class="n">3</span>)                    ==&#62; <span class="n">2</span>
+(<span class="k">or</span> <span class="n">#f</span> <span class="n">#f</span>)                     ==&#62; <span class="n">#f</span>
+(title-or-default <span class="s">"Tomato Soup"</span>) ==&#62; <span class="s">"Tomato Soup"</span>
+(title-or-default <span class="n">#f</span>)          ==&#62; <span class="s">"Untitled"</span>
+(safe-ratio <span class="n">10</span> <span class="n">4</span>)              ==&#62; <span class="n">2.5</span>
+(safe-ratio <span class="n">10</span> <span class="n">0</span>)              ==&#62; <span class="n">#f</span>
+(<span class="k">or</span> (string-&#62;number <span class="s">"x12"</span>) <span class="n">0</span>)  ==&#62; <span class="n">0</span></code></pre>
+<p class="para">Daraus ergeben sich zwei Wendungen, von denen Stylesheets voll
+      sind. <code class="literal">(or <var class="replaceable">Wert</var>
+      <var class="replaceable">Vorgabe</var>)</code> liest sich als
+      <span class="quote">„der Wert oder, wenn es keinen gibt, die Vorgabe“</span>; so geht
+      man gewöhnlich mit einem Attribut um, das fehlen kann. Und
+      <code class="literal">(and <var class="replaceable">Bedingung</var>
+      <var class="replaceable">Wert</var>)</code> liest sich als <span class="quote">„der
+      Wert, aber nur, wenn die Bedingung erfüllt ist“</span>. Weil
+      <code class="literal">and</code> vorzeitig aufhört, wird der Wert gar nicht erst
+      berechnet, wenn die Bedingung nicht erfüllt ist. Eben das bewahrt
+      <code class="literal">safe<span class="nb">-r</span>atio</code> davor, durch null zu teilen.</p>
+</section>
+<section id="decisions-exercises" class="section">
+<h2 class="title"><span class="label">4.5. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Definieren Sie mit <code class="literal">if</code> eine Prozedur
+          <code class="literal">absolute</code>, die eine Zahl ohne ihr Vorzeichen
+          liefert.<sup class="footnote-call"><a id="decisions-exercises-footnote-1-call" href="decisions.html#decisions-exercises-footnote-1" role="doc-noteref">1</a></sup></p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie eine Prozedur <code class="literal">largest</code>, die von
+          drei Zahlen die größte liefert, ohne <code class="literal">max</code> zu
+          verwenden.</p>
+</li>
+<li class="listitem"><p class="para">Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist.
+          Ausgenommen sind die Jahre, die durch 100 teilbar sind; von diesen
+          sind aber die durch 400 teilbaren doch wieder Schaltjahre.
+          Definieren Sie das Prädikat <code class="literal">leap<span class="nb">-y</span>ear?</code> mit
+          <code class="literal">and</code>, <code class="literal">or</code> und
+          <code class="literal">not</code> und ohne <code class="literal">if</code>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Rezept ist als <code class="literal">"starter"</code> (Vorspeise),
+          <code class="literal">"main"</code> (Hauptgericht) oder
+          <code class="literal">"dessert"</code> (Nachspeise) gekennzeichnet.
+          Definieren Sie eine Prozedur <code class="literal">course<span class="nb">-n</span>ame</code>, die
+          für jedes der drei eine Überschrift liefert und für alles andere
+          <code class="literal">"Other things"</code> (Sonstiges).</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie eine Prozedur <code class="literal">number-<wbr>or<span class="nb">-z</span>ero</code>,
+          die die Zahl liefert, die eine Zeichenkette darstellt, und 0, wenn
+          die Zeichenkette keine Zahl darstellt.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="decisions-solutions" class="section">
+<h2 class="title"><span class="label">4.6. </span>Lösungen</h2>
+<p class="para">Die Definitionen aus <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (absolute n)
+  (<span class="k">if</span> (&#60; n <span class="n">0</span>) (- n) n))
+
+(<span class="k">define</span> (largest a b c)
+  (<span class="k">cond</span> ((<span class="k">and</span> (&#62;= a b) (&#62;= a c)) a)
+        ((&#62;= b c) b)
+        (<span class="k">else</span> c)))
+
+(<span class="k">define</span> (leap-year? year)
+  (<span class="k">or</span> (= (remainder year <span class="n">400</span>) <span class="n">0</span>)
+      (<span class="k">and</span> (= (remainder year <span class="n">4</span>) <span class="n">0</span>)
+           (not (= (remainder year <span class="n">100</span>) <span class="n">0</span>)))))
+
+(<span class="k">define</span> (course-name course)
+  (<span class="k">case</span> course
+    ((<span class="s">"starter"</span>) <span class="s">"To begin with"</span>)
+    ((<span class="s">"main"</span>)    <span class="s">"Main courses"</span>)
+    ((<span class="s">"dessert"</span>) <span class="s">"To finish"</span>)
+    (<span class="k">else</span>        <span class="s">"Other things"</span>)))
+
+(<span class="k">define</span> (number-or-zero s)
+  (<span class="k">or</span> (string-&#62;number s) <span class="n">0</span>))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(absolute <span class="n">-12</span>)                 ==&#62; <span class="n">12</span>
+(absolute <span class="n">12</span>)                  ==&#62; <span class="n">12</span>
+(largest <span class="n">3</span> <span class="n">9</span> <span class="n">4</span>)                ==&#62; <span class="n">9</span>
+(largest <span class="n">9</span> <span class="n">9</span> <span class="n">1</span>)                ==&#62; <span class="n">9</span>
+(leap-year? <span class="n">1900</span>)              ==&#62; <span class="n">#f</span>
+(leap-year? <span class="n">2000</span>)              ==&#62; <span class="n">#t</span>
+(leap-year? <span class="n">2024</span>)              ==&#62; <span class="n">#t</span>
+(course-name <span class="s">"dessert"</span>)        ==&#62; <span class="s">"To finish"</span>
+(course-name <span class="s">"snack"</span>)          ==&#62; <span class="s">"Other things"</span>
+(number-or-zero <span class="s">"250"</span>)         ==&#62; <span class="n">250</span>
+(number-or-zero <span class="s">"a pinch"</span>)     ==&#62; <span class="n">0</span></code></pre>
+<p class="para"><code class="literal">leap<span class="nb">-y</span>ear?</code> braucht kein <code class="literal">if</code>,
+      denn die Antwort <em class="emphasis">ist</em> bereits der Wahrheitswert der
+      Bedingung. <code class="literal">(if <var class="replaceable">Bedingung</var> #t
+      #f)</code> zu schreiben ist eine Angewohnheit, die man besser früh
+      ablegt.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="decisions-exercises-footnote-1" class="footnote" value="1"><p class="para">Die Sprache hat dafür <code class="literal">abs</code>; hier geht es um die Übung.</p>
+<a class="footnote-back" href="#decisions-exercises-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="definitions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Namen und Prozeduren</span></a><a rel="next" class="next" href="lists.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Listen und Rekursion</span></a></nav>
+</footer>
+</body>
+</html>

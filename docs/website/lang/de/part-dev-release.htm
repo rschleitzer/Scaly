@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil V. Releases, die Website und die Bücher – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-developer.htm" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-web.htm" title="Kapitel 16. Scaly im Browser">
+<link rel="next" href="dev-release.htm" title="Kapitel 17. Ein Release">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-release.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil V. Releases, die Website und die Bücher</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-web.htm" title="Kapitel 16. Scaly im Browser"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.htm" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-release.htm" title="Kapitel 17. Ein Release"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-release.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="part-dev-release" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil V. </span>Releases, die Website und die Bücher</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-release.htm"><span class="label">Kapitel 17. </span>Ein Release</a><ol>
+<li class="section"><a href="dev-release.htm#dev-release-what"><span class="label">17.1. </span>Woraus ein Release besteht</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-version"><span class="label">17.2. </span>Die Version</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-dist"><span class="label">17.3. </span>Das Archiv mit den Paketen und dem Seed</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-bindist"><span class="label">17.4. </span>Die Archive mit den Programmen</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-repro"><span class="label">17.5. </span>Noch einmal dieselben Bytes</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-workflow"><span class="label">17.6. </span>Der Workflow</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-upload"><span class="label">17.7. </span>Das Hochladen</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-installers"><span class="label">17.8. </span>Die Installationsskripte, von einem Release aus gesehen</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-gate"><span class="label">17.9. </span>Die Suite der Installationsskripte</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-pins"><span class="label">17.10. </span>Was festgelegt ist</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-steps"><span class="label">17.11. </span>Die Schritte in ihrer Reihenfolge</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must"><span class="label">17.12. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>Was es sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-portal.htm"><span class="label">Kapitel 18. </span>Die Website scaly.io</a><ol>
+<li class="section"><a href="dev-portal.htm#dev-portal-site"><span class="label">18.1. </span>Was im Verzeichnis der Website liegt, und wer es schreibt</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-books"><span class="label">18.2. </span>Die Bücher der Website</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-cards"><span class="label">18.3. </span>Die Karten der Handbücher eines Projekts</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-own"><span class="label">18.4. </span>Womit die Bücher dieses Repositorys gesetzt werden</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-deploy"><span class="label">18.5. </span>Die Website bereitstellen</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-must"><span class="label">18.6. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-portal.htm#dev-portal-tests"><span class="label">18.7. </span>Was die Website sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.htm"><span class="label">Kapitel 19. </span>Wie diese Bücher entstehen</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-set"><span class="label">19.1. </span>Die Reihe und ihre Dateien</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated"><span class="label">19.2. </span>Die Kapitel, die ein Generator schreibt</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-programs"><span class="label">19.3. </span>Programme, die noch einmal ausgeführt werden</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-checks"><span class="label">19.4. </span>Die Prüfungen</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-setting"><span class="label">19.5. </span>Die Bücher setzen: ein Befehl</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit"><span class="label">19.6. </span>Die Kopie der Ausstattung</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-adding"><span class="label">19.7. </span>Ein Kapitel hinzufügen, und ein Buch</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages"><span class="label">19.8. </span>Eine Reihe in einer anderen Sprache</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-must"><span class="label">19.9. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-tests"><span class="label">19.10. </span>Was die Bücher sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.htm"><span class="label">Kapitel 20. </span>Wie eine Änderung entsteht</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-generated"><span class="label">20.1. </span>Eine erzeugte Datei wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-published"><span class="label">20.2. </span>Eine veröffentlichte Version ändert sich nicht</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-owes"><span class="label">20.3. </span>Was nach einer Änderung fällig ist</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>Der Quellbaum ist öffentlich</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>Was in diesen Quellbaum kommen darf</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>Die beiden Aufstellungen an der Wurzel</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>Was ein Commit sagt</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-web.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 16. Scaly im Browser</span></a><a rel="next" class="next" href="dev-release.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 17. Ein Release</span></a></nav>
+</footer>
+</body>
+</html>

@@ -25,7 +25,9 @@
         <row>
           <entry><filename>docs/scaly-book.xml</filename></entry>
           <entry>the document: a set of three books, every chapter an
-            entity</entry>
+            entity; the same set in German is
+            <filename>docs/scaly-book.de.xml</filename>
+            (<xref linkend="dev-books-languages"/>)</entry>
         </row>
         <row>
           <entry><filename>docs/scaly/chapters/</filename></entry>
@@ -279,7 +281,7 @@
     <title>The Checks</title>
     <para><indexterm><primary><filename>docs/tools/build.py</filename></primary></indexterm><indexterm><primary>checks of the books</primary></indexterm>One command holds the set without an engine:</para>
     <programlisting language="sh">python3 docs/tools/build.py --check</programlisting>
-    <para>It holds three things itself and then runs the two scripts
+    <para>It holds four things itself and then runs the two scripts
       beside it:</para>
     <itemizedlist>
       <listitem><para>every entity of the set names a file that is
@@ -292,6 +294,9 @@
         <filename>docs/website/lang/</filename> is still made: a book,
         a part, a chapter, an appendix or an index of the set has the
         ID the page is named after;</para></listitem>
+      <listitem><para>the generated chapters of a set in another
+        language are what the English ones and the translations give
+        (<xref linkend="dev-books-units"/>);</para></listitem>
       <listitem><para><filename>docs/tools/names.py</filename>: what
         the Developer's Guide marks up as a name of the sources is one
         (<xref linkend="dev-books-names"/>);</para></listitem>
@@ -299,12 +304,11 @@
         set in another language is the English one chapter by chapter
         (<xref linkend="dev-books-languages"/>).</para></listitem>
     </itemizedlist>
-    <para>No chapter of this set is made from a template, so the script
-      has nothing to build; called without the option it says so. That
-      the document is valid is asked of <command>xmllint</command>,
-      where the set lies beside
+    <para>Called without the option, the script writes those generated
+      chapters. That the document is valid is asked of
+      <command>xmllint</command>, where the set lies beside
       <filename>docs/docbook/</filename>:</para>
-    <programlisting language="sh">cd docs &amp;&amp; xmllint --noout --valid scaly-book.xml</programlisting>
+    <programlisting language="sh">cd docs &amp;&amp; xmllint --noout --valid scaly-book.xml scaly-book.de.xml</programlisting>
   </section>
 
   <section xml:id="dev-books-setting">
@@ -332,7 +336,9 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
       listing has a Run button and a line says so. With
       <envar>SET_PDFS</envar> naming where the PDFs lie, the first page
       leads to all of them and every page of a book to the PDF of its
-      book. For
+      book. Every page has a switch to the same page in the other
+      language, unless <envar>SET_ALTERNATES</envar> says
+      <literal>no</literal>. For
       <literal>pdf</literal> it writes
       <filename role="made">scaly-install.pdf</filename>,
       <filename role="made">scaly-user.pdf</filename> and
@@ -394,7 +400,7 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
 
   <section xml:id="dev-books-adding">
     <title>Adding a Chapter, and a Book</title>
-    <para><indexterm><primary>chapter</primary><secondary>adding one</secondary></indexterm>A new chapter is four steps:</para>
+    <para><indexterm><primary>chapter</primary><secondary>adding one</secondary></indexterm>A new chapter is five steps:</para>
     <orderedlist>
       <listitem><para>the file,
         <filename role="made">docs/scaly/chapters/<replaceable>id</replaceable>.xml</filename>,
@@ -402,6 +408,8 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
       <listitem><para>an entity for it in the internal subset of
         <filename>docs/scaly-book.xml</filename>, and the reference to
         that entity where the chapter stands in its book;</para></listitem>
+      <listitem><para>the same two for its German text
+        (<xref linkend="dev-books-languages"/>);</para></listitem>
       <listitem><para><command>python3 docs/tools/build.py
         --check</command>;</para></listitem>
       <listitem><para>the set once to pages and once to PDFs, without
@@ -418,35 +426,79 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
 
   <section xml:id="dev-books-languages">
     <title>A Set in Another Language</title>
-    <para><indexterm><primary>languages of the books</primary></indexterm><indexterm><primary><filename>docs/tools/languages.py</filename></primary></indexterm>The set is written in English. A set in another language is a
-      second document beside it,
-      <filename role="made">docs/scaly-book.de.xml</filename> for
-      German, whose root says the language
-      (<tag class="attribute">xml:lang</tag>) and whose entities have
-      the names of the English ones and name the files of the same
-      names in a directory of the language:
-      <filename role="made">docs/scaly/chapters/de/tutorial.xml</filename>
-      for <filename>docs/scaly/chapters/tutorial.xml</filename>.
-      <command>docs/tools/set.sh html
-      <replaceable>directory</replaceable> de</command> sets it into
-      <filename role="made"><replaceable>directory</replaceable>/de/</filename>
-      under the same names, and the script of the site lays that
-      directory under the English pages and writes a second line into
-      every card. There is no such set yet: asked for one, the script
-      says so and fails, and
-      <filename>docs/tools/languages.py</filename> says there is
-      nothing to hold.</para>
-    <para>One thing a second language still needs: the ways out of a
-      page that <filename>docs/dsssl/scaly-html.dsl</filename> and
-      <filename>docs/book/book.js</filename> write (the fonts of the
-      site, the tour, the way back to scaly.io, the icon, the compiler
-      a Run button starts) are addresses
-      from the directory of the English pages, one directory above
-      where the pages of another language lie.</para>
+    <para><indexterm><primary>languages of the books</primary></indexterm><indexterm><primary><filename>docs/tools/languages.py</filename></primary></indexterm>The set is in English and in German. The English one is
+      written first, and the German one follows it chapter by chapter
+      (<xref linkend="dev-books-languages-step"/>). A set in another
+      language is a second document beside the English one,
+      <filename>docs/scaly-book.de.xml</filename> for German, whose root
+      says the language (<tag class="attribute">xml:lang</tag>) and
+      whose entities have the names of the English ones and name the
+      files of the same names in a directory of the language beside the
+      English file:
+      <filename>docs/scaly/chapters/de/tutorial.xml</filename> for
+      <filename>docs/scaly/chapters/tutorial.xml</filename>,
+      <filename>docs/scaly/de/grammar.xml</filename> for
+      <filename>docs/scaly/grammar.xml</filename>. A third language
+      would be a third document; asked for a language there is no set
+      in, <filename>docs/tools/set.sh</filename> says so and
+      fails.</para>
+    <para><indexterm><primary>language switch of the pages</primary></indexterm><command>docs/tools/set.sh html
+      <replaceable>directory</replaceable> de</command> writes the pages
+      into <filename role="made"><replaceable>directory</replaceable>/de/</filename>
+      under the names the English ones have, and the PDFs likewise. At
+      the head of every page stands a switch to the same page in the
+      other language. The script asks the engine first which pages the
+      other set has (<varname>%html-pages-list%</varname>) and names them
+      for the run (<varname>%html-alternates%</varname>), so no switch
+      leads to a page that is not there. The words the stylesheets write
+      are those of the language the set says; the few of
+      <filename>docs/dsssl/scaly-html.dsl</filename> and of
+      <filename>docs/book/book.js</filename> stand there in both.
+      <filename>docs/books.sh</filename> lays the directory of the
+      language under the English pages and writes a second line into
+      every card.</para>
+    <para>The pages of another language lie one directory deeper. What a
+      page leads to outside the books, the fonts of the site, the tour,
+      scaly.io itself, is an address from the site's top, and the script
+      says for the run how a page gets there, as the parameter
+      <varname>%site%</varname>.
+      <filename>docs/book/book.js</filename> reads the way off the link
+      to scaly.io at the head of the page, and finds the icon and the
+      compiler of a Run button by it.</para>
     <para><citetitle>Machine Learning with Scaly</citetitle> has its
       two languages another way, which stays as it is: both in one
       directory, the German pages with <literal>.de</literal> in their
       names (<filename role="made">field.de.htm</filename>).</para>
+
+    <section xml:id="dev-books-units">
+      <title>The Generated Chapters in Another Language</title>
+      <para><indexterm><primary>translation of a generated chapter</primary></indexterm><indexterm><primary><filename>docs/scaly/de/units.txt</filename></primary></indexterm>The five files <command>./mkp</command> writes are English, and
+        any build may change them. Their German is therefore not
+        written as chapters but as units:
+        <filename>docs/scaly/de/units.txt</filename> has every title,
+        every paragraph, every head of a column and every word behind an
+        entry of the index of those files, in English and in German.
+        <command>python3 docs/tools/build.py</command> writes
+        <filename>docs/scaly/de/generated-*.xml</filename> and
+        <filename>docs/scaly/de/grammar.xml</filename> from the English
+        files and the units; programs, results, productions and IDs are
+        taken as they are. A unit is found by its English text, so a
+        text that changed has no translation, and the chapter is not
+        written until it has one.</para>
+      <para>Whoever changes a text in <filename>tests/*.sgm</filename>,
+        or the grammar, does three things after
+        <command>./mkp</command>:</para>
+      <programlisting language="sh"># lays the changed texts into docs/scaly/de/units.txt
+python3 docs/tools/build.py --units de
+# there: translate what says ???, take out what stands under "no longer used"
+$EDITOR docs/scaly/de/units.txt
+# writes the German chapters
+python3 docs/tools/build.py</programlisting>
+      <para>Where only a program or a production changed, the last
+        command is enough. <command>python3 docs/tools/build.py
+        --check</command> says which of them is owed, and names the
+        unit.</para>
+    </section>
   </section>
 
   <section xml:id="dev-books-must">
@@ -490,7 +542,8 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
         <filename>docs/book/words.js</filename> in a scratch directory
         and fails where a committed file is not what the generators
         give; <filename>docs/scaly/grammar.xml</filename> is not among
-        the files it compares.</para>
+        the files it compares. A text changed there owes its German
+        unit (<xref linkend="dev-books-units"/>).</para>
     </section>
 
     <section xml:id="dev-books-listings">
@@ -619,8 +672,15 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
         holds a set in another language against the English one: the
         entities by name and in order, what the set is made of, and in
         every chapter the elements that have an ID, element by element,
-        and the listings and screens by number and language. A title is
-        translated; an ID is not.</para>
+        the listings and screens, character for character, the places
+        the references lead to, and the names marked up as a file, a
+        function or a variable: so the German Developer's Guide names
+        what <filename>docs/tools/names.py</filename> held in the
+        English one. A title is translated; an ID, a program and a name
+        are not. A change to an English chapter is made in the German
+        one in the same commit: the check sees an ID, a listing or a
+        name that only one of them has, and it cannot see a sentence
+        that says something else.</para>
     </section>
   </section>
 
@@ -638,8 +698,8 @@ DAZZLE=<replaceable>engine</replaceable> docs/tools/set.sh pdf  <replaceable>dir
           <row>
             <entry><command>python3 docs/tools/build.py --check</command></entry>
             <entry>the set against its files, the IDs, the pages of the
-              site, the names of the Developer's Guide, a second
-              language</entry>
+              site, the names of the Developer's Guide, the German
+              set</entry>
           </row>
           <row>
             <entry><filename>docs/tools/set.sh</filename></entry>

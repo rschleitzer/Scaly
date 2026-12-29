@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 17. Die Programme für eine Webseite – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine">
+<link rel="prev" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine">
+<link rel="next" href="dev-lsp.html" title="Kapitel 18. Der Sprachserver">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-web.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-around.html">Teil V. Rund um die Satzmaschine</a></li><li><span aria-current="page">Kapitel 17. Die Programme für eine Webseite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-lsp.html" title="Kapitel 18. Der Sprachserver"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-web.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-web" class="chapter">
+<h1 class="title"><span class="label">Kapitel 17. </span>Die Programme für eine Webseite</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-web.html#dev-web-pieces"><span class="label">17.1. </span>Was gebaut wird, und woraus</a></li>
+<li class="section"><a href="dev-web.html#dev-web-build"><span class="label">17.2. </span>Der Build</a></li>
+<li class="section"><a href="dev-web.html#dev-web-host"><span class="label">17.3. </span>Der Host</a></li>
+<li class="section"><a href="dev-web.html#dev-web-library"><span class="label">17.4. </span>Aus einem Programm wird eine Bibliothek</a></li>
+<li class="section"><a href="dev-web.html#dev-web-files"><span class="label">17.5. </span>Die Dateien und die Umgebung einer Instanz</a></li>
+<li class="section"><a href="dev-web.html#dev-web-two-pages"><span class="label">17.6. </span>Die beiden Webseiten</a></li>
+<li class="section"><a href="dev-web.html#dev-web-rules"><span class="label">17.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-web.html#dev-web-same-program"><span class="label">17.7.1. </span>Das Programm in einer Webseite ist das Programm</a></li>
+<li class="section"><a href="dev-web.html#dev-web-names"><span class="label">17.7.2. </span>Die Namen der Dateien und ihrer Exporte bleiben</a></li>
+<li class="section"><a href="dev-web.html#dev-web-host-scalys"><span class="label">17.7.3. </span>Der Host gehört zu Scaly, und der Build kopiert ihn</a></li>
+<li class="section"><a href="dev-web.html#dev-web-no-wait"><span class="label">17.7.4. </span>Ein Modul wartet nie</a></li>
+<li class="section"><a href="dev-web.html#dev-web-once"><span class="label">17.7.5. </span>Die Umgebung und das Arbeitsverzeichnis bekommt der Konstruktor</a></li>
+<li class="section"><a href="dev-web.html#dev-web-ended"><span class="label">17.7.6. </span>Eine Instanz, die beendet ist, wird verworfen</a></li>
+<li class="section"><a href="dev-web.html#dev-web-memory"><span class="label">17.7.7. </span>Ein Lauf gibt zurück, was er genommen hat</a></li>
+<li class="section"><a href="dev-web.html#dev-web-entries"><span class="label">17.7.8. </span>Jede Einsprungstelle einer Bibliothek nennt alle globalen Variablen, in die sie schreibt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-web.html#dev-web-tests"><span class="label">17.8. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-web-indexterm-1" class="indexterm"></span><span id="dev-web-indexterm-2" class="indexterm"></span>Die drei Programme dieses Repositorys laufen in einer Webseite so,
+    wie sie auf einer Kommandozeile laufen: nach WebAssembly kompiliert,
+    mit einem Dateisystem, das die Webseite anstelle der Platte im
+    Speicher hält. Was eine Webseite mit ihnen anfängt, behandelt ein
+    Kapitel des Benutzerhandbuchs (<a class="xref" href="browser.html">Kapitel 39, „Die Satzmaschine in einer Webseite“ im Buch <cite>Benutzerhandbuch</cite></a>). Dieses
+    Kapitel handelt vom Verzeichnis <code class="filename">web/</code>: was dort
+    gebaut wird und woraus, welche wenigen Dateien eigens für eine
+    Webseite geschrieben sind und welche vielen nicht, auf welchem Host
+    ein Modul läuft und woher dieser kommt, wie aus einem Programm eine
+    Bibliothek wird, die bestehen bleibt, welche Dateien und welche
+    Umgebung eine Instanz bekommt, und was gelten muss, wenn sich daran
+    etwas ändert. Die Satzmaschine, die ein Dokument zwischen zwei
+    Aufrufen <em class="emphasis">aufbewahrt</em>, für eine Webseite, die
+    bearbeitet, was sie setzt, baut auf dem auf, was hier steht, und hat
+    ein eigenes Kapitel (<a class="xref" href="dev-session.html">Kapitel 15</a>). Den
+    Sprachserver, wie eine Webseite ihn behält, beschreibt
+    <a class="xref" href="dev-lsp.html#dev-lsp-page">Abschnitt 18.6</a>.</p>
+<section id="dev-web-pieces" class="section">
+<h2 class="title"><span class="label">17.1. </span>Was gebaut wird, und woraus</h2>
+<p class="para"><span id="dev-web-pieces-indexterm-1" class="indexterm"></span>Ein Verzeichnis, aus dem eine Webseite ausgeliefert wird, enthält
+      WebAssembly-Module und JavaScript-Module. Jedes davon ist entweder
+      aus einem Quelltext gebaut, aus dem auch ein natives Programm
+      entsteht, oder aus diesem Repository kopiert oder aus der
+      Scaly-Installation kopiert, mit der gebaut wurde:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 21%"><col style="width: 36%"><col style="width: 43%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">woher</th>
+<th class="entry" scope="col">was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">dazzle.wasm</code></td>
+<td class="entry">das Programm des Pakets
+              <code class="filename">packages/<wbr>dazzle/</code>,
+              <code class="filename made">programs/<wbr>dazzle<wbr>.scaly</code> in
+              dessen Version</td>
+<td class="entry">die Satzmaschine als das Programm, das sie auf einer
+              Kommandozeile ist: gestartet, einmal ausgeführt,
+              beendet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">onsgmls.wasm</code></td>
+<td class="entry">das Programm von <code class="filename">packages/<wbr>opensp/</code>,
+              <code class="filename made">programs/<wbr>onsgmls<wbr>.scaly</code></td>
+<td class="entry">der Parser, ebenso</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.wasm</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code></td>
+<td class="entry">die Satzmaschine als Bibliothek: eine Instanz, die
+              für jeden Lauf aufgerufen wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.mjs</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ngine.mjs</code>, kopiert</td>
+<td class="entry">was eine Webseite von dieser Bibliothek benutzt:
+              <code class="classname">Engine</code> und
+              <code class="classname">Session</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dssslls.wasm</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code></td>
+<td class="entry">der Sprachserver als Bibliothek</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dssslls.mjs</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>, kopiert</td>
+<td class="entry">was eine Webseite davon benutzt:
+              <code class="classname">Server</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">wasi.mjs</code>,
+              <code class="filename made">library.mjs</code>,
+              <code class="filename made">run.mjs</code></td>
+<td class="entry">die Standardbibliothek der Scaly-Installation,
+              kopiert</td>
+<td class="entry">der Host: ein Modul, das einem Programm antwortet,
+              eines, das eine Bibliothek behält, und eines, das ein
+              Programm unter node von einer Kommandozeile aus
+              steuert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">pages.mjs</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code></td>
+<td class="entry">Seiten, nach der Seitenbeschreibung der Satzmaschine
+              auf ein Canvas gezeichnet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zweierlei an dieser Tabelle verdient einen zweiten Blick. In
+      keinem Paket steht eine Zeile, die für eine Webseite da ist: Die
+      beiden Programme werden aus genau den Dateien gebaut, aus denen auch
+      die nativen Programme gebaut werden, nur für ein anderes Zielsystem,
+      und die beiden Bibliotheken bestehen aus sechzig und aus
+      zweihundertsechzig Zeilen Scaly, die Prozeduren der Pakete
+      aufrufen. Und drei der Dateien, ohne die eine Webseite nicht
+      auskommt, liegen gar nicht in diesem Repository
+      (<a class="xref" href="dev-web.html#dev-web-host-scalys">Abschnitt 17.7.3</a>).</p>
+<p class="para">Daneben liegen die beiden Webseiten, die zu dazzle gehören,
+      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>index.html</code> und
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>index.html</code>. Zu jeder gehört ein
+      Skript von zwei Zeilen, <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>build.sh</code>
+      und <code class="filename">web<span class="nb">/d</span>azzle/<wbr>build.sh</code>, das in das eigene
+      Verzeichnis der Webseite baut
+      (<a class="xref" href="dev-web.html#dev-web-two-pages">Abschnitt 17.6</a>).</p>
+</section>
+<section id="dev-web-build" class="section">
+<h2 class="title"><span class="label">17.2. </span>Der Build</h2>
+<p class="para"><span id="dev-web-build-indexterm-1" class="indexterm"></span><span id="dev-web-build-indexterm-2" class="indexterm"></span><span id="dev-web-build-indexterm-3" class="indexterm"></span>Ein einziges Skript baut das alles,
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code>, ein Programm nach dem
+      anderen:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+web/build.sh onsgmls out      <span class="c"># onsgmls.wasm, wasi.mjs, run.mjs</span>
+web/build.sh dazzle  out      <span class="c"># dazzle.wasm, engine.wasm, engine.mjs,</span>
+                              <span class="c"># wasi.mjs, run.mjs, library.mjs</span>
+web/build.sh dssslls out      <span class="c"># dssslls.wasm, dssslls.mjs, wasi.mjs,</span>
+                              <span class="c"># library.mjs</span></code></pre>
+<p class="para">Ein drittes Argument nennt den Compiler. Fehlt es, so nimmt das
+      Skript den, den <code class="filename">tests/<wbr>toolchain.sh</code> findet, wie
+      jedes Skript der Tests (<a class="xref" href="dev-building.html">Kapitel 2</a>). Es tut der
+      Reihe nach Folgendes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es sucht ein wasi-sdk: das Verzeichnis, das
+          <code class="envar">WASI_SDK</code> nennt, sonst das letzte
+          <code class="filename made">wasi<span class="nb">-s</span>dk<span class="nb">-*</span></code> unter
+          <code class="filename made">opt</code> im Benutzerverzeichnis.
+          Ist keines da, meldet es das und endet mit dem Status 3, den
+          jede Suite, die für eine Webseite baut, als „namentlich
+          überspringen“ liest.</p>
+</li>
+<li class="listitem"><p class="para">Es sucht das Verzeichnis
+          <code class="filename made">web</code> der Standardbibliothek in
+          der Scaly-Installation: unter <code class="envar">SCALY_HOME</code> oder
+          unter der Installation, in der das Laufzeitarchiv
+          <code class="envar">LIBSCALY</code> liegt, und zwar in der höchsten Version
+          des Pakets, die es dort gibt. Enthält es kein
+          <code class="filename made">wasi.mjs</code>, so ist das ein Fehler
+          mit dem Status 1.</p>
+</li>
+<li class="listitem"><p class="para">Es macht das clang des wasi-sdk, mit dessen eigenem
+          Systemverzeichnis (sysroot), zum C-Compiler des
+          Scaly-Werkzeugs. Dazu dient ein Skript von zwei Zeilen in einem
+          temporären Verzeichnis, das <code class="envar">SCALY_CC</code> nennt.
+          (Unter Windows nennt die Variable das clang selbst: Das Werkzeug
+          startet den C-Compiler dort über den Befehlsinterpreter des
+          Systems, der kein Shell-Skript ausführt, und die
+          Konfigurationsdatei neben diesem clang nennt dasselbe
+          Systemverzeichnis.) Die Pakete haben C neben ihrem Scaly, und
+          die Laufzeitbibliothek ist in C geschrieben. All das kompiliert
+          dieser Compiler für die Webseite.</p>
+</li>
+<li class="listitem"><p class="para">Es baut. Ein Programm entsteht mit
+          <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --t</span>arge<span class="nb">t w</span>asm32-<wbr>wasip<span class="nb">1 --r</span>elease</b>
+          aus dem Quelltext des Programms, dessen Versionsverzeichnis
+          <code class="filename">tools/<wbr>version.sh</code> angibt; eine Bibliothek
+          ebenso, mit <code class="option"><span class="nb">--l</span>ibrary</code> und einem der beiden
+          Quelltexte unter <code class="filename">web/</code>. Für
+          <code class="literal">dazzle</code> tut es beides nacheinander: Die
+          Satzmaschine wird zweimal kompiliert.</p>
+</li>
+<li class="listitem"><p class="para">Es kopiert den Host neben das Gebaute, dazu das Modul dieses
+          Repositorys, das eine Bibliothek behält.</p>
+</li>
+</ol>
+</div>
+<p class="para">Vorher muss der Stack vergrößert werden wie vor jedem Build der
+      Satzmaschine: Beim Kompilieren des Pakets geht die Rekursion tiefer,
+      als die üblichen acht Megabyte fassen. Das Skript tut das nicht
+      selbst; die Skripte der Tests, die es aufrufen, tun es.</p>
+<p class="para">In den Quellbaum schreibt das Skript nur, wenn man es verlangt:
+      Das Verzeichnis, in das es baut, ist sein zweites Argument. Die
+      Skripte der beiden Webseiten nennen dort das eigene Verzeichnis der
+      Webseite, und was sie darin hinterlassen, ist keine Datei des
+      Repositorys.</p>
+</section>
+<section id="dev-web-host" class="section">
+<h2 class="title"><span class="label">17.3. </span>Der Host</h2>
+<p class="para"><span id="dev-web-host-indexterm-1" class="indexterm"></span><span id="dev-web-host-indexterm-2" class="indexterm"></span><span id="dev-web-host-indexterm-3" class="indexterm"></span><span id="dev-web-host-indexterm-4" class="indexterm"></span>Ein Modul, das für <code class="literal">wasm32-<wbr>wasip1</code> gebaut ist,
+      erreicht die Welt über die paar Dutzend Aufrufe von WASI Preview 1
+      und über nichts sonst. Wer es instanziiert, muss diese Aufrufe
+      beantworten. Die drei Dateien, die das tun, gehören zu Scaly und
+      sind für jedes in dieser Sprache geschriebene Programm
+      dieselben:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">wasi.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">MemoryFiles</code> ist das Dateisystem:
+            eine Zuordnung von absoluten Pfaden zu Bytes. Eine Webseite
+            schreibt vor einem Lauf hinein und liest danach daraus. In
+            <code class="property">written</code>, <code class="property">made</code> und
+            <code class="property">removed</code> hält das Dateisystem fest, was
+            das Programm geschrieben, angelegt und entfernt hat. Wird es
+            nach einem Pfad gefragt, den es nicht hat, so fragt es drei
+            Ausweichfunktionen, die ihm die Webseite mitgeben kann,
+            <code class="property">fallback</code>,
+            <code class="property">fallback_list</code> und
+            <code class="property">fallback_kind</code>, und behält deren Antwort.
+            <code class="classname">Wasi</code> ist ein einzelner Lauf eines
+            Programms: seine Argumente, seine Umgebung, sein
+            Arbeitsverzeichnis, seine Dateien, seine Standardeingabe als
+            Bytes. Die Klasse liefert die Importe, die ein Modul verlangt,
+            startet die Instanz und gibt den Exit-Status zurück. Was das
+            Programm auf seine Standardausgabe und seine
+            Standardfehlerausgabe geschrieben hat, wird danach von ihr
+            abgefragt (<code class="methodname">stdout_text</code>,
+            <code class="methodname">stderr_text</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">library.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">Library</code> behält die Instanz eines
+            Moduls, das selbst keinen Start hat, und ruft auf, was das
+            Modul exportiert. Die Klasse legt Bytes des Hosts für die
+            Dauer eines Aufrufs in den Speicher des Moduls
+            (<code class="methodname">put</code>), liest, was ein Aufruf in die
+            Standardausgabe und die Standardfehlerausgabe geschrieben
+            hat, und verwirft die Instanz, wenn ein Aufruf das Programm
+            beendet hat (<a class="xref" href="dev-web.html#dev-web-ended">Abschnitt 17.7.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">run.mjs</code></dt>
+<dd class="listitem"><p class="para">führt unter node ein Programmmodul von einer Kommandozeile
+            aus, auf demselben Host: Die Dateien, die das Programm nennt,
+            werden von der Platte in ein
+            <code class="classname">MemoryFiles</code> gelesen, sobald es sie
+            nennt, und was es geschrieben hat, kommt auf die Platte
+            zurück, wenn es endet. So geben die Suiten einem Modul die
+            Tests des nativen Programms
+            (<a class="xref" href="dev-web.html#dev-web-tests">Abschnitt 17.8</a>), und so probiert man ein
+            Modul von Hand aus:</p>
+<pre class="programlisting">
+<code class="language-sh">node out/run.mjs --argv0 dazzle out/dazzle.wasm \
+     -t fot -d hello.dsl xml.dcl hello.xml</code></pre>
+<p class="para"><code class="option"><span class="nb">--a</span>rgv0</code> gibt den Namen an, den das
+            Programm für seinen eigenen hält und mit dem jede Meldung
+            beginnt, die es schreibt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Mehr brauchen die beiden Programme nicht. Eine Webseite
+      instanziiert das Modul für jeden Lauf einmal, denn im Speicher einer
+      Instanz steht, was ihr Lauf zurückgelassen hat:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> files = <span class="k">new</span> MemoryFiles({ <span class="s">'/work/doc.sgm'</span>: text, <span class="s">'/work/doc.dtd'</span>: dtd });
+<span class="k">const</span> wasi = <span class="k">new</span> Wasi({ args: [<span class="s">'onsgmls'</span>, <span class="s">'doc.sgm'</span>], cwd: <span class="s">'/work'</span>, files });
+<span class="k">const</span> instance = <span class="k">await</span> WebAssembly.instantiate(module, wasi.imports());
+<span class="k">const</span> status = wasi.start(instance);</code></pre>
+<p class="para">Das Modul selbst wird einmal kompiliert und behalten.</p>
+</section>
+<section id="dev-web-library" class="section">
+<h2 class="title"><span class="label">17.4. </span>Aus einem Programm wird eine Bibliothek</h2>
+<p class="para"><span id="dev-web-library-indexterm-1" class="indexterm"></span><span id="dev-web-library-indexterm-2" class="indexterm"></span><span id="dev-web-library-indexterm-3" class="indexterm"></span><span id="dev-web-library-indexterm-4" class="indexterm"></span>Eine Webseite, die ein Dokument bei jeder Änderung neu setzt,
+      müsste das Programm jedes Mal instanziieren und mit der Instanz
+      alles neu aufbauen, was das Programm braucht, bevor es an die Arbeit
+      geht. Deshalb wird die Satzmaschine ein zweites Mal gebaut, als
+      Bibliothek. Deren Quelltext, <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>,
+      deklariert die Pakete, die er verwendet, und definiert Prozeduren,
+      die als <code class="literal">extern</code> gekennzeichnet sind und einen
+      Rumpf haben: Diese exportiert das Modul. Die erste davon ist das
+      ganze Programm als ein einziger Aufruf:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> dazzle_run(arguments: pointer[u8], count: i32) <span class="k">returns</span> i32
+    <span class="k">mutable</span> APP_INPUT_CS, OUTPUT_ENC, STDERR_ENC, html_prog, mif_prog,
+            msg_prog, tex_prog, tfb_prog, xt_extensions_on <span class="k">extern</span> {
+    ...
+    dazzle.Cli.run((n + <span class="n">1</span>) <span class="k">as</span> int, arguments_of_run) <span class="k">as</span> i32
+}</code></pre>
+<p class="para">Die Argumente kommen als eine einzige Folge von Bytes, jedes
+      Argument mit einem Nullbyte abgeschlossen, und
+      <var class="parameter">count</var> gibt an, wie viele es sind. Die
+      Prozedur macht daraus den Vektor, mit dem ein Programm gestartet
+      wird, mit dem Namen <code class="literal">dazzle</code> davor und einem
+      Nullzeiger dahinter, und ruft <code class="methodname">Cli.run</code> auf,
+      dieselbe Prozedur, die auch das <code class="function">main</code> des
+      Programms aufruft. Sie liefert den Status, mit dem das Programm
+      geendet hätte. Nichts von der Kommandozeile ist ein zweites Mal
+      geschrieben: Lernt das Programm eine Option, so hat die Bibliothek
+      sie mit ihrem nächsten Build (<a class="xref" href="dev-cli.html">Kapitel 16</a>).</p>
+<p class="para">Auf der anderen Seite steht <code class="classname">Engine</code> aus
+      <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>, etwa dreißig Zeilen um eine
+      <code class="classname">Library</code> herum:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> engine = <span class="k">new</span> Engine(module, { env, cwd: <span class="s">'/work'</span>, files });
+<span class="k">const</span> { status, stdout, stderr } =
+  <span class="k">await</span> engine.run([<span class="s">'-t'</span>, <span class="s">'canvas'</span>, <span class="s">'-o'</span>, <span class="s">'a.json'</span>, <span class="s">'-d'</span>, <span class="s">'a.dsl'</span>, <span class="s">'a.xml'</span>]);
+files.read(<span class="s">'/work/a.json'</span>);        <span class="c">// what the run wrote</span>
+files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the next document</span>
+<span class="k">await</span> engine.run([...]);           <span class="c">// the same instance</span></code></pre>
+<p class="para"><code class="methodname">Engine.run</code> lehnt ein Argument ab, das
+      ein Nullzeichen enthält, fügt die Argumente mit Nullbytes dazwischen
+      zusammen, legt sie in den Speicher des Moduls und ruft
+      <code class="function">dazzle_run</code> auf. Der
+      <code class="property">status</code> der Antwort ist die Zahl, mit der das
+      Programm geendet hätte. Ist der Aufruf nicht zurückgekehrt, so steht
+      dort der Exit-Status oder ein Text, der mit <code class="literal">trap:</code>
+      beginnt (<a class="xref" href="dev-web.html#dev-web-ended">Abschnitt 17.7.6</a>). Die Texte sind allein die
+      dieses Laufs. <code class="methodname">Engine<wbr>.memory_<wbr>bytes</code> gibt an,
+      wie groß der Speicher der Instanz ist, und
+      <code class="property">instances</code>, wie viele Instanzen es bisher gab.
+      <code class="methodname">Engine.drop</code> verwirft die Instanz, sodass
+      der nächste Lauf eine neue erzeugt.</p>
+<p class="para">Die übrigen Exporte von <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>,
+      von <code class="function">dazzle_<wbr>prepare</code> bis
+      <code class="function">dazzle_<wbr>reserve</code>, und die Klasse
+      <code class="classname">Session</code>, die auf ihnen aufbaut, halten
+      zwischen zwei Aufrufen ein Stylesheet geladen und einen Umbruch
+      bereit. Davon handelt <a class="xref" href="dev-session.html">Kapitel 15</a>. Auf dieselbe
+      Weise wird aus dem Sprachserver eine Bibliothek, mit einem einzigen
+      Export, den eine Webseite aufruft,
+      <code class="function">dssslls_<wbr>message</code>
+      (<a class="xref" href="dev-lsp.html#dev-lsp-page">Abschnitt 18.6</a>).</p>
+</section>
+<section id="dev-web-files" class="section">
+<h2 class="title"><span class="label">17.5. </span>Die Dateien und die Umgebung einer Instanz</h2>
+<p class="para"><span id="dev-web-files-indexterm-1" class="indexterm"></span><span id="dev-web-files-indexterm-2" class="indexterm"></span>Ein Programm in einer Webseite findet, was die Webseite ihm gegeben
+      hat, und es findet es dort, wo ein Programm auf einer Platte suchen
+      würde. Mehr muss man nicht wissen, aber daraus ergeben sich Folgen,
+      auf die man nach und nach stößt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Pfade sind absolut, und es gibt eine einzige
+          Wurzel.</em> Die Webseite wählt ein Arbeitsverzeichnis,
+          üblicherweise <code class="filename made"><span class="nb">/w</span>ork</code>, legt das
+          Dokument, das Stylesheet und alles, was diese hereinholen,
+          darunter ab und nennt sie in den Argumenten von dort aus, wie
+          eine Kommandozeile es täte.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Was der Parser neben einer Datei sucht, muss da
+          sein, oder es muss feststehen, dass es nicht da
+          ist.</em> Neben jeder Datei, die er liest, fragt er nach
+          einer Datei <code class="filename made">catalog</code>
+          (<a class="xref" href="dev-parser.html">Kapitel 5</a>). In einem
+          <code class="classname">MemoryFiles</code> ohne
+          Ausweichfunktionen ist ein Pfad, der nicht da ist, einfach nicht
+          da, und das ist richtig so. Eine Ausweichfunktion, die Dateien
+          holt, muss eine solche Frage schnell und mit nichts
+          beantworten.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Satzmaschine schreibt eigene
+          Dateien.</em> Sie führt den Katalog und die Dokumenttypen
+          mit, mit denen ein Stylesheet gelesen wird, und legt sie bei
+          ihrem ersten Lauf in
+          <code class="filename made">.cache/<wbr>dazzle</code> ab, unter dem
+          Verzeichnis, das <code class="envar">HOME</code> nennt
+          (<a class="xref" href="dev-cli.html">Kapitel 16</a>). In einer Webseite kommen diese
+          Dateien in den Speicher. Die Webseite der Satzmaschine gibt
+          jedem Lauf dafür ein Benutzerverzeichnis, <code class="literal">HOME: '<span class="nb">/h</span>ome'</code>, und
+          legt dieses Verzeichnis in ihren Dateien an. Eine Satzmaschine,
+          die behalten wird, schreibt die Dateien einmal und findet sie
+          beim nächsten Lauf vor.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Schriften sind Dateien in einem Verzeichnis, das
+          die Umgebung nennt.</em> Die Satzmaschine listet das
+          Verzeichnis auf, das <code class="envar">DAZZLE_<wbr>FONTS</code> nennt, und
+          liest daraus, was sie braucht. Ebenso liegen die Trennmuster
+          unter <code class="envar">DAZZLE_<wbr>HYPHENATION</code>. Eine Webseite legt die
+          Dateien dort ab und gibt das Verzeichnis an, wenn sie die
+          Instanz erzeugt. Ohne Schriftdateien setzt die Satzmaschine in
+          den vierzehn Standardschriften eines PDF, deren Maße sie
+          mitführt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Kodierung wird angegeben wie auf einer
+          Kommandozeile.</em> Für ein Dokument in XML bekommt
+          <code class="envar">SP_ENCODING</code> den Wert <code class="literal">utf<span class="nb">-8</span></code>. In
+          der Webseite der Satzmaschine steht am Anfang
+          <code class="literal">SP_CHARSET_<wbr>FIXED=YES SP_ENCODING=XML</code> in dem
+          Feld, das ein Leser ändern kann; dasselbe geben die Suiten der
+          Satzmaschine an. Die Variablen stehen im Benutzerhandbuch
+          (<a class="xref" href="command-line.html#command-line-environment">Abschnitt 33.12, „Die Umgebung“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Was ein Lauf geschrieben hat, wird aus denselben
+          Dateien gelesen:</em> die mit <code class="option"><span class="nb">-o</span></code> genannte
+          Ausgabe, jede Datei, die eine Transformation geschrieben hat,
+          und mit <code class="option"><span class="nb">--a</span>part</code> die Seiten einzeln.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Umgebung und das Arbeitsverzeichnis bekommt der Konstruktor,
+      ein einziges Mal (<a class="xref" href="dev-web.html#dev-web-once">Abschnitt 17.7.5</a>). Die Dateien
+      bleiben bei der Satzmaschine und dürfen sich zwischen zwei Läufen
+      ändern: Ein Lauf liest, was in diesem Augenblick in ihnen
+      steht.</p>
+</section>
+<section id="dev-web-two-pages" class="section">
+<h2 class="title"><span class="label">17.6. </span>Die beiden Webseiten</h2>
+<p class="para"><span id="dev-web-two-pages-indexterm-1" class="indexterm"></span><span id="dev-web-two-pages-indexterm-2" class="indexterm"></span><span id="dev-web-two-pages-indexterm-3" class="indexterm"></span><code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>index.html</code> ist der Parser mit ein
+      paar Dateien, in die man tippen kann: Die Webseite führt
+      <b class="command">onsgmls</b> mit den Argumenten einer Zeile aus, die
+      der Leser ändern kann, und zeigt das ESIS, die Meldungen und die
+      Dateien, die der Lauf geschrieben hat.
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>index.html</code> ist die Satzmaschine, die
+      Seiten setzt: Die Webseite führt <b class="command">dazzl<span class="nb">e -t c</span>anvas</b>
+      als Programm aus, mit einer neuen Instanz für jeden Lauf, und
+      zeichnet die Seitenbeschreibung mit
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>. Beide bestehen aus einer
+      einzigen HTML-Datei, die ihr Skript enthält, und keine verwendet die
+      Bibliothek: Sie zeigen die Programme, wie sie sind, und sind die
+      kleinsten Webseiten, die man lesen kann, bevor man eine andere
+      schreibt.</p>
+<p class="para"><code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> ist das eine Modul der
+      beiden Webseiten, das auch andere übernehmen. Es exportiert
+      <code class="function">load_fonts</code>,
+      <code class="function">load_images</code>,
+      <code class="function">page_size</code>,
+      <code class="function">page_links</code> und
+      <code class="function">draw_page</code> und zeichnet jedes Zeichen dort, wo
+      der Umbruch es hingestellt hat, eines nach dem anderen nach den
+      Vorschüben aus der Beschreibung – nie dort, wo der Browser es
+      hinstellen würde, wenn er den Text selbst anordnete. Nur deshalb
+      gleicht eine Seite auf einem Canvas der Seite des PDF. Es gibt dafür
+      eine Bedingung, die das Modul nicht prüfen kann: Eine Schrift, mit
+      der der Umbruch gemessen hat, muss aus derselben Datei gezeichnet
+      werden. Was die Beschreibung enthält, steht in <a class="xref" href="dev-pages.html">Kapitel 14</a>.</p>
+<p class="para">Eine Webseite wird über HTTP ausgeliefert. Von einer Adresse, die
+      mit <code class="literal">file:</code> beginnt, lädt ein Browser kein Modul.
+      Wer die Datei direkt öffnet, sieht deshalb eine leere Seite, und nur
+      in der Konsole steht eine Meldung.</p>
+</section>
+<section id="dev-web-rules" class="section">
+<h2 class="title"><span class="label">17.7. </span>Was gelten muss</h2>
+<section id="dev-web-same-program" class="section">
+<h3 class="title"><span class="label">17.7.1. </span>Das Programm in einer Webseite ist das Programm</h3>
+<p class="para"><span id="dev-web-same-program-indexterm-1" class="indexterm"></span>Keine Datei der Pakete fragt, ob sie in einer Webseite läuft, und
+        keine soll damit anfangen. Was in einer Webseite anders ist, hat
+        der Host zu beantworten: wo eine Datei liegt, wie spät es ist, dass
+        sich nichts starten lässt. Der Grund sind die Tests. Die Suiten der
+        Satzmaschine und das Korpus des Parsers laufen über
+        <code class="filename made">run.mjs</code> ein zweites Mal mit den
+        Modulen, mit den Testvorlagen und den aufgezeichneten Ausgaben der
+        nativen Programme: Ein PDF oder eine Seitenbeschreibung, die in
+        einer Webseite entsteht, ist Byte für Byte die der Kommandozeile.
+        Ein Zweig für die Webseite wäre Code, den die Hälfte dieser Läufe
+        nie erreicht.</p>
+<p class="para">Wenn eine Webseite wirklich nicht kann, was ein Prozess kann,
+        entsteht der Unterschied dort, wo die Bibliothek entsteht, und
+        nicht im Paket: <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code> definiert
+        die eine Routine der C-Bibliothek, mit der der Server ein Programm
+        starten würde, und belegt einen Schalter, den der Server abfragt
+        (<a class="xref" href="dev-lsp.html#dev-lsp-starts">Abschnitt 18.8.11</a>). Das sichern
+        <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code> und
+        <code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>.</p>
+</section>
+<section id="dev-web-names" class="section">
+<h3 class="title"><span class="label">17.7.2. </span>Die Namen der Dateien und ihrer Exporte bleiben</h3>
+<p class="para"><span id="dev-web-names-indexterm-1" class="indexterm"></span>Eine Webseite nimmt diese Dateien unter ihren Namen von dort, wo
+        sie das Archiv eines Release ausgepackt oder die Dateien gebaut
+        hat, und niemand hier bekommt diese Webseite zu sehen. dazy, der
+        Editor, der auf dieser Satzmaschine aufbaut, ist das öffentliche
+        Beispiel: Er baut die Satzmaschine aus einer Arbeitskopie von
+        dazzle bei einem Commit, den er nennt, mit
+        <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>azzle</b> und
+        <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls</b>, nimmt
+        <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> unter diesem Pfad und
+        gibt neun Dateien unter ihren Namen weiter:
+        <code class="filename made">dazzle.wasm</code>,
+        <code class="filename made">engine.wasm</code>,
+        <code class="filename made">wasi.mjs</code>,
+        <code class="filename made">library.mjs</code>,
+        <code class="filename made">engine.mjs</code>,
+        <code class="filename made">run.mjs</code>,
+        <code class="filename made">pages.mjs</code>,
+        <code class="filename made">dssslls.wasm</code> und
+        <code class="filename made">dssslls.mjs</code>.</p>
+<p class="para">Viererlei wird deshalb nicht stillschweigend geändert, und wenn
+        es sich ändern muss, steht das im Commit und im README
+        (<a class="xref" href="dev-change.html#dev-change-readers">Abschnitt 21.3</a>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die Namen dieser Dateien, und dass
+            <b class="command">web<span class="nb">/b</span>uild.sh</b> mit einem Programm und einem
+            Verzeichnis sie dorthin schreibt;</p>
+</li>
+<li class="listitem"><p class="para">was die JavaScript-Module exportieren:
+            <code class="classname">Engine</code>,
+            <code class="classname">Session</code> und
+            <code class="function">shift_page</code> aus
+            <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>;
+            <code class="classname">Server</code> und
+            <code class="function">framed</code> aus
+            <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>; die fünf Funktionen aus
+            <code class="filename">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code>;</p>
+</li>
+<li class="listitem"><p class="para">die Felder der Antworten ihrer Methoden
+            (<code class="property">status</code>, <code class="property">stdout</code>,
+            <code class="property">stderr</code> eines Laufs und die Felder der
+            Antwort einer Sitzung, die
+            <a class="xref" href="dev-session.html">Kapitel 15</a> aufzählt);</p>
+</li>
+<li class="listitem"><p class="para">die Routinen, die die beiden Bibliotheken exportieren, für
+            eine Webseite, die eine Bibliothek mit einem eigenen Host
+            behält.</p>
+</li>
+</ul>
+</div>
+<p class="para">Neues kommt neben das, was es schon gab: ein neuer Export, ein
+        neues Feld einer Antwort, eine neue Datei. Eine Webseite, die für
+        eine ältere Satzmaschine geschrieben ist, läuft dann weiterhin, und
+        eine Webseite, die das Neue will, fragt, ob es da ist. Kein Test
+        prüft einen Namen als solchen. Gesichert sind die Namen dadurch,
+        dass die Suiten unter ihnen importieren und dass
+        <code class="filename">tools/<wbr>release-<wbr>web.sh</code> die Dateien aufzählt, die
+        es einpackt.</p>
+</section>
+<section id="dev-web-host-scalys" class="section">
+<h3 class="title"><span class="label">17.7.3. </span>Der Host gehört zu Scaly, und der Build kopiert ihn</h3>
+<p class="para"><span id="dev-web-host-scalys-indexterm-1" class="indexterm"></span><code class="filename made">wasi.mjs</code>,
+        <code class="filename made">library.mjs</code> und
+        <code class="filename made">run.mjs</code> liegen nicht in diesem
+        Repository. Sie gehören zur Standardbibliothek von Scaly, liegen in
+        dessen Installation, und <code class="filename">web<span class="nb">/b</span>uild.sh</code> kopiert
+        sie neben das, was es baut. Die Laufzeitbibliothek in einem Modul
+        und der Host darunter sind zwei Hälften einer Sache, und sie werden
+        aus derselben Installation genommen, damit sie
+        zusammenpassen.</p>
+<p class="para">Daraus folgt dreierlei. Ein Mangel des Hosts oder ein
+        WASI-Aufruf, den er nicht beantwortet, wird in Scaly behoben, und
+        die Korrektur kommt mit dessen nächster Version hierher. Ein
+        Verzeichnis, das mit einem bestimmten Scaly gebaut wurde, enthält
+        dessen Host: Dateien aus zwei Builds werden nicht gemischt. Und ein
+        Release der Module gibt in seiner Datei
+        <code class="filename made">VERSION</code> an, welches dazzle es ist;
+        der Host darin ist aber der des Scaly, das der bauende Rechner
+        geholt hat (<a class="xref" href="dev-release.html#dev-release-web">Abschnitt 19.4</a>). Fehlt in der
+        Installation <code class="filename made">library.mjs</code>, so
+        scheitert das Skript mit einer Meldung, die die Datei nennt. Das
+        ist dann ein Scaly aus der Zeit, bevor es Bibliotheken
+        baute.</p>
+</section>
+<section id="dev-web-no-wait" class="section">
+<h3 class="title"><span class="label">17.7.4. </span>Ein Modul wartet nie</h3>
+<p class="para">Jeder WASI-Aufruf wird sofort beantwortet: Der Host hat keine
+        Möglichkeit, ein Modul im Haupt-Thread einer Webseite schlafen zu
+        lassen, und ein Modul lässt sich nicht mitten in einem Aufruf
+        verlassen. Daraus folgt dreierlei.</p>
+<p class="para">Eine Datei, die das Programm öffnet, ist schon vor dem Lauf im
+        <code class="classname">MemoryFiles</code>, oder eine der
+        Ausweichfunktionen liefert sie, ohne zu warten. Eine Webseite, die
+        ihre Dateien aus dem Netz holt, holt sie vorher.</p>
+<p class="para">Ein Programm, das auf seine Eingabe wartet, kann in einer
+        Webseite kein Programm sein. Deshalb wird der Sprachserver nur als
+        Bibliothek gebaut: Das Programm liest seine Standardeingabe und
+        wartet dort auf die nächste Nachricht; der Bibliothek wird immer
+        nur eine Nachricht übergeben, und dann kehrt sie zurück
+        (<a class="xref" href="dev-lsp.html#dev-lsp-page">Abschnitt 18.6</a>).</p>
+<p class="para">Und nichts Neues in den Paketen darf warten: kein Schlafen,
+        kein Lesen aus einer Pipe, kein Programm, das gestartet und auf
+        dessen Ende gewartet wird. So etwas funktioniert in jedem nativen
+        Test und hält die Webseite an. Das sichern die Suiten, die mit den
+        Modulen laufen; eine Suite, die es nur nativ gibt, sichert es
+        nicht.</p>
+</section>
+<section id="dev-web-once" class="section">
+<h3 class="title"><span class="label">17.7.5. </span>Die Umgebung und das Arbeitsverzeichnis bekommt der Konstruktor</h3>
+<p class="para"><span id="dev-web-once-indexterm-1" class="indexterm"></span>Die C-Bibliothek in einem Modul liest die Umgebung und das
+        Arbeitsverzeichnis einmal, wenn die Instanz erzeugt wird. Die
+        Instanz einer Bibliothek bleibt bestehen; jeder ihrer Läufe sieht
+        von beidem also das, was der erste gesehen hat.
+        <code class="classname">Engine</code>, <code class="classname">Session</code> und
+        <code class="classname">Server</code> nehmen <code class="property">env</code> und
+        <code class="property">cwd</code> deshalb in ihren Konstruktoren entgegen
+        und nirgends sonst. Eine Webseite, die die Schriften eines anderen
+        Verzeichnisses oder eine andere Kodierung will, erzeugt eine andere
+        Satzmaschine.</p>
+<p class="para">Die Falle ist die Methode, die zu fehlen scheint. Eine Option
+        von <code class="methodname">Engine.run</code>, die eine Umgebung
+        entgegennimmt, sähe richtig aus und würde nach dem ersten Lauf
+        nichts mehr ändern. Wie man es macht, zeigen die Suiten, die eine
+        Satzmaschine behalten: Die Dokumente von
+        <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> werden in Gruppen
+        gesetzt, mit einer Instanz für alle, die sich ihre Schriftdateien
+        teilen, denn das Verzeichnis der Schriften gehört zur
+        Instanz.</p>
+</section>
+<section id="dev-web-ended" class="section">
+<h3 class="title"><span class="label">17.7.6. </span>Eine Instanz, die beendet ist, wird verworfen</h3>
+<p class="para"><span id="dev-web-ended-indexterm-1" class="indexterm"></span>Ein Aufruf, der das Programm beendet, durch einen Exit, einen Trap
+        oder eine Panik der Laufzeitbibliothek, lässt die Instanz dort
+        stehen, wo sie angehalten hat. Ihr Stack ist nicht abgebaut, und
+        ihr Speicher ist in keinem Zustand, in dem es weitergehen könnte.
+        Der Host verwirft sie. Der nächste Aufruf bekommt eine neue, deren
+        globale Variablen so sind, wie der Quelltext sie schreibt. Der
+        Aufrufer erfährt es durch den Status: Er ist der Exit-Status oder
+        ein Text, der mit <code class="literal">trap:</code> beginnt. Was ein Modul
+        dieses Repositorys außerhalb der Instanz dazu aufbewahrt, muss dann
+        neu entstehen, und beide Module sorgen dafür: Eine Sitzung setzt
+        das ganze Dokument (<a class="xref" href="dev-session.html">Kapitel 15</a>), und dem Server
+        einer Webseite wird noch einmal mitgeteilt, was der Instanz davor
+        mitgeteilt worden war
+        (<a class="xref" href="dev-lsp.html#dev-lsp-kept-messages">Abschnitt 18.8.14</a>).</p>
+<p class="para">Ein Speicher von WebAssembly kann wachsen, aber nie schrumpfen. Eine
+        Webseite, die ein einziges sehr großes Dokument gesetzt hat, behält
+        dessen Speicher für immer, wenn sie nichts anderes angibt: Mit
+        <code class="property">recycle_<wbr>above</code>, einer Anzahl von Bytes, wird
+        eine Instanz nach einem Lauf verworfen, der ihren Speicher größer
+        als diesen Wert zurückgelassen hat. Ohne Angabe ist das
+        ausgeschaltet, und gedacht ist es für eine Satzmaschine, die
+        zwischen zwei Läufen nichts aufbewahrt.</p>
+<p class="para">Das sichert <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>: Ein
+        Dokument, das keines ist, liefert seinen Status und seine
+        Meldungen, der Lauf danach ergibt wieder die aufgezeichnete
+        Ausgabe, ohne eine Meldung, und nach dem Verwerfen setzt eine neue
+        Instanz dieselben Seiten.</p>
+</section>
+<section id="dev-web-memory" class="section">
+<h3 class="title"><span class="label">17.7.7. </span>Ein Lauf gibt zurück, was er genommen hat</h3>
+<p class="para"><span id="dev-web-memory-indexterm-1" class="indexterm"></span><span id="dev-web-memory-indexterm-2" class="indexterm"></span>Eine Instanz zu behalten lohnt sich, weil es nichts kostet: Was ein
+        Lauf an Speicher angefordert hat, hat er zurückgegeben, wenn der
+        Aufruf zurückkehrt. Tausend Läufe brauchen also so viel Speicher
+        wie der größte von ihnen. Dafür sorgt die Sprache, deren Regionen
+        mit der Prozedur enden, die sie angelegt hat. Es gilt aber nur,
+        solange nichts in der Satzmaschine unbeabsichtigt etwas in einer
+        globalen Variablen von einem Lauf für den nächsten aufbewahrt. Eine
+        Webseite, die bei jedem Tastendruck setzt, bekäme einen solchen
+        Speicherverlust binnen einer Stunde zu spüren.</p>
+<p class="para">Eines kommt hinzu; es geht auf die Laufzeitbibliothek zurück und
+        ist begrenzt. Von den Blöcken, die größer als eine Speicherseite
+        sind und die ein Lauf freigegeben hat, behält die Laufzeitbibliothek
+        von Scaly bis zu vier, zusammen zwei Megabyte, für die nächste
+        Anforderung, und welche vier das sind, hängt davon ab, in welcher
+        Reihenfolge sie freigegeben wurden. Der Speicher einer Instanz, die
+        behalten wird, ist also der ihres größten Laufs und höchstens diese
+        zwei Megabyte mehr. Er kommt erst spät zur Ruhe, in Stufen von
+        einigen Speicherseiten des Moduls, und in welcher Runde das
+        geschieht, hängt von allem ab, was vorher angefordert wurde: vom
+        Build, von der Länge eines Verzeichnisnamens, von der Umgebung, die
+        die Instanz kopiert. Wird der Laufzeitbibliothek gesagt, dass sie
+        nichts behalten soll (mit <code class="envar">SCALY_<wbr>POISON</code> in der
+        Umgebung der Instanz; das ist für Tests da und kostet Zeit), so
+        wird jeder Block sofort zurückgegeben, und der Speicher ist eine
+        feste Zahl.</p>
+<p class="para">Das sichert <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>. Die
+        Suite setzt vierzehn Dokumente der PDF-Suite je hundertmal, alle,
+        die sich ihre Schriftdateien teilen, in einer Instanz, eines nach
+        dem anderen im selben Speicher, und prüft jede Seitenbeschreibung
+        an der aufgezeichneten. (<code class="envar">ROUNDS</code> legt eine andere
+        Anzahl fest.) Über den Speicher macht sie zwei Aussagen, und keine
+        hängt von der Shell ab, aus der der Test gestartet wird.
+        <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> nimmt
+        <code class="envar">SCALY_<wbr>POISON</code> aus der Umgebung heraus, die es
+        weitergibt, und gibt die Variable den Instanzen, die es misst,
+        selbst: Wird nichts behalten, so ist der Speicher nach der letzten
+        Runde aufs Byte genau so groß wie nach der zehnten. Außerdem setzt
+        der Test eine Gruppe noch einmal so, wie eine Webseite sie hat,
+        ohne diese Variable und mit einer zusätzlichen langen Variablen in
+        der Umgebung: die drei Dokumente, die mit dem Verzeichnis
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> gesetzt werden. Dort
+        darf der Speicher nach der letzten Runde größer sein als nach der
+        zehnten, aber höchstens um die zwei Megabyte, die die
+        Laufzeitbibliothek behalten darf, und die Seiten sind
+        dieselben.</p>
+<p class="para">Trifft die erste Aussage nicht zu, so geht also Speicher
+        verloren: Eine globale Variable der Satzmaschine bewahrt etwas von
+        einem Lauf für den nächsten auf. Der Verlust wächst mit den Runden,
+        und wird <code class="envar">ROUNDS</code> auf das Dreifache gesetzt, so zeigt
+        er sich dreimal so groß. Die zweite Aussage allein ließe einen
+        kleinen Verlust durchgehen. Eine Messung dagegen, die kein Wachstum
+        zulässt, während die Laufzeitbibliothek etwas behält, würde in der
+        einen oder anderen Runde an einer Stufe fehlschlagen, die kein
+        Verlust ist. Eine neue Speichermessung wird deshalb auf eine dieser
+        beiden Arten angelegt: Soll sie „kein Wachstum“ besagen, so wird
+        das Behalten in der gemessenen Instanz ausgeschaltet, und zwar vom
+        Test und nicht von der Shell; soll sie von einer Instanz sprechen,
+        wie eine Webseite sie hat, so nennt sie eine Schranke
+        (<a class="xref" href="dev-testing.html#dev-testing-environment">Abschnitt 3.11.7</a>).</p>
+</section>
+<section id="dev-web-entries" class="section">
+<h3 class="title"><span class="label">17.7.8. </span>Jede Einsprungstelle einer Bibliothek nennt alle globalen Variablen, in die sie schreibt</h3>
+<p class="para"><span id="dev-web-entries-indexterm-1" class="indexterm"></span>Scaly prüft, was eine Prozedur schreibt. Eine globale Variable, in
+        die irgendwo unterhalb einer Prozedur geschrieben wird, steht in
+        der <code class="literal">mutable</code>-Angabe dieser Prozedur und in der
+        jeder Prozedur darüber, bis ganz nach oben. Bei einem Programm ist
+        ganz oben <code class="function">main</code>, bei einer Bibliothek jede
+        exportierte Prozedur. Daher kommt die lange Angabe von
+        <code class="function">dazzle_run</code> weiter oben, die sich an jedem
+        Export von <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> wiederholt, der
+        zur Kommandozeile führt, und daher kommt
+        <code class="literal">mutable workspace, xt_extensions_on</code> an
+        <code class="function">dssslls_<wbr>message</code>.</p>
+<p class="para">Kommt in der Satzmaschine eine globale Variable hinzu, in die
+        ein Lauf schreibt, so lässt sich das native Programm deshalb bauen,
+        und der Build für eine Webseite scheitert mit einer Meldung, die
+        die Einsprungstelle und die Variable nennt. Die Korrektur ist ein
+        Wort in jeder Angabe, die der Compiler nennt, in
+        <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> und, wenn der Server die
+        Variable erreicht, in <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>. Nur
+        der Build der Bibliotheken findet das – ein Grund mehr dafür, dass
+        die Suiten für eine Webseite in
+        <code class="filename">tests/<wbr>run.sh</code> stehen.</p>
+<p class="para">Noch etwas gehört hierher: Eine Routine der C-Bibliothek, die
+        eine solche Datei für sich selbst deklariert, wird mit den Typen
+        von C deklariert, eine Größe also als <code class="literal">c_size</code>,
+        wie bei <code class="function">malloc</code> in
+        <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>. Der Typ, den die Sprache
+        selbst für eine Größe hat, ist auf diesem Zielsystem nicht der von
+        C. Eine Deklaration damit lässt sich linken und endet dann mit
+        einem Trap.</p>
+</section>
+</section>
+<section id="dev-web-tests" class="section">
+<h2 class="title"><span class="label">17.8. </span>Die Tests, die es sichern</h2>
+<p class="para"><span id="dev-web-tests-indexterm-1" class="indexterm"></span><span id="dev-web-tests-indexterm-2" class="indexterm"></span><span id="dev-web-tests-indexterm-3" class="indexterm"></span>Sie alle stehen in <code class="filename">tests/<wbr>run.sh</code>, und jeder wird
+      namentlich übersprungen, wenn ihm sein Werkzeug fehlt: ein wasi-sdk,
+      ein node, das startet (<code class="filename">tests/<wbr>node.sh</code> stellt das
+      fest, indem es node ausführt), für die letzten beiden ein Chrome und
+      python. Die
+      Suiten selbst beschreibt <a class="xref" href="dev-testing.html">Kapitel 3</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">das Korpus des Parsers mit
+            <code class="filename made">onsgmls.wasm</code> unter
+            <code class="filename made">run.mjs</code>: dasselbe ESIS, das
+            das native Programm schreibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">dreizehn der Suiten der Satzmaschine mit
+            <code class="filename made">dazzle.wasm</code> als ihrem
+            Programm. Ein vorgeschaltetes Skript von zwei Zeilen startet
+            dafür node mit <code class="filename made">run.mjs</code> und
+            gibt den Namen des Programms weiter. Die eine ausgelassene
+            Suite ist die von
+            <code class="filename">tests/<wbr>dazzle/<wbr>framemark/</code>. Sie prüft den
+            Speicher eines Stackrahmens, der zurückgegeben wird, und die
+            beiden Schalter dafür
+            (<a class="xref" href="dev-testing.html#dev-testing-engine">Abschnitt 3.5</a>), und sie läuft nur mit
+            dem nativen Programm.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code></dt>
+<dd class="listitem"><p class="para">die Bibliothek, die behalten wird:
+            <code class="classname">Engine</code> mit
+            <code class="filename made">engine.wasm</code>, wie oben
+            beschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>,
+          <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code></dt>
+<dd class="listitem"><p class="para">die Sitzung (<a class="xref" href="dev-session.html">Kapitel 15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">der Sprachserver als Bibliothek
+            (<a class="xref" href="dev-lsp.html#dev-lsp-tests">Abschnitt 18.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>page.sh</code>,
+          <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">die beiden Webseiten selbst, in einem Chrome ohne Fenster.
+            Jede der beiden Suiten baut ihre Webseite in ein temporäres
+            Verzeichnis, liefert sie an einem freien Port aus, der nur auf
+            diesem Rechner erreichbar ist, und lädt eine Seite der Tests
+            (<code class="filename">tests/<wbr>sgml/<wbr>page/<wbr>check.html</code>,
+            <code class="filename">tests/<wbr>dazzle/<wbr>page/<wbr>check.html</code>). Diese
+            steuert die wirkliche Webseite in einem Frame, wie ein Leser es
+            täte, und schreibt für jede Prüfung eine Zeile.
+            <code class="filename">tests/<wbr>dump-<wbr>dom.sh</code> liest die Zeilen aus
+            dem Dokument, mit dem Chrome endet, und beendet ein Chrome, das
+            nicht von selbst endet.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Außerdem prüft <code class="filename">tools/<wbr>release-<wbr>web.sh</code>, was es
+      einpackt, bevor es das tut: Das Modul der Satzmaschine erzeugt aus dem
+      ersten Dokument des Benutzerhandbuchs den Flow-Objekt-Baum, den das
+      Buch zeigt, und nennt die Version, mit der es gestempelt wurde, und
+      das Modul des Sprachservers besteht
+      <code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code>
+      (<a class="xref" href="dev-release.html#dev-release-web">Abschnitt 19.4</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-around.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil V. Rund um die Satzmaschine</span></a><a rel="next" class="next" href="dev-lsp.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 18. Der Sprachserver</span></a></nav>
+</footer>
+</body>
+</html>

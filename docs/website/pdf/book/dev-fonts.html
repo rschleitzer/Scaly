@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-file.html" title="Chapter 2. How the File Is Written">
 <link rel="next" href="dev-images.html" title="Chapter 4. Images and Forms">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-fonts.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 3. Fonts</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-file.html" title="Chapter 2. How the File Is Written"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-images.html" title="Chapter 4. Images and Forms"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-fonts.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="dev-fonts" class="chapter">
@@ -100,8 +102,8 @@
       <code class="constant">PDF_TIMES</code> 4, <code class="constant">PDF_COURIER</code>
       8 -- plus <code class="constant">PDF_BOLD</code> 1 plus
       <code class="constant">PDF_ITALIC</code> 2. Nothing is kept for one; every
-      function of <code class="classname">PdfFont</code> takes the number and
-      computes. <code class="constant">PDF_FONT_<wbr>COUNT</code>, 12, is where the
+      function of <code class="classname">PdfFont</code> about a font takes the
+      number and computes. <code class="constant">PDF_FONT_<wbr>COUNT</code>, 12, is where the
       numbers of the fonts given begin, and every procedure of the
       document that takes a font asks first on which side of it the
       number lies. A number below 0 is no font, and neither is one
@@ -1285,7 +1287,7 @@
         <code class="filename">tests/<wbr>lines<wbr>.scaly</code> read the tables of a
         second, third and fourth font of one document;
         <code class="filename">tests/<wbr>damaged<wbr>.scaly</code> reads and embeds
-        three behind the bytes of five that were refused;
+        four behind the bytes of four that were refused;
         <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> sets its pages, clears
         the document and sets them again with the same fonts.</p>
 </section>

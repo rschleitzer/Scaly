@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Ausdrücke – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="first-run.html" title="Kapitel 1. Ein erster Lauf">
+<link rel="next" href="definitions.html" title="Kapitel 3. Namen und Prozeduren">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../expressions.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 2. Ausdrücke</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="first-run.html" title="Kapitel 1. Ein erster Lauf"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="definitions.html" title="Kapitel 3. Namen und Prozeduren"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../expressions.html">English</a></nav>
+</header>
+<main id="text">
+<section id="expressions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Ausdrücke</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="expressions.html#expressions-workbench"><span class="label">2.1. </span>Eine Werkbank</a></li>
+<li class="section"><a href="expressions.html#expressions-calls"><span class="label">2.2. </span>Eine Prozedur aufrufen</a></li>
+<li class="section"><a href="expressions.html#expressions-numbers"><span class="label">2.3. </span>Zahlen</a></li>
+<li class="section"><a href="expressions.html#expressions-strings"><span class="label">2.4. </span>Zeichenketten</a></li>
+<li class="section"><a href="expressions.html#expressions-booleans"><span class="label">2.5. </span>Wahr und falsch</a></li>
+<li class="section"><a href="expressions.html#expressions-values"><span class="label">2.6. </span>Ausdrücke und sonst nichts</a></li>
+<li class="section"><a href="expressions.html#expressions-markup"><span class="label">2.7. </span>Eine Falle: Das Stylesheet ist ein Dokument</a></li>
+<li class="section"><a href="expressions.html#expressions-exercises"><span class="label">2.8. </span>Übungen</a></li>
+<li class="section"><a href="expressions.html#expressions-solutions"><span class="label">2.9. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="expressions-indexterm-1" class="indexterm"></span>Alles, was in einem Stylesheet etwas berechnet, ist ein
+    <dfn class="firstterm">Ausdruck</dfn><span id="expressions-indexterm-2" class="indexterm"></span>: die Größe einer Schrift, der Text einer
+    Überschrift, die Entscheidung, ob ein Absatz eingezogen wird. Die
+    Ausdruckssprache von DSSSL ist ein kleiner Dialekt von Scheme, einer
+    Sprache aus der Lisp-Familie, und sie sieht anders aus als die Sprachen,
+    mit denen die meisten Programmierer vertraut sind. Dieses Kapitel fängt ganz von vorn
+    an, mit Zahlen, Text und Wahrheitswerten, und setzt voraus, dass Sie noch
+    nie ein Lisp gesehen haben. Außerdem richtet es die Werkbank ein, auf der
+    die nächsten Kapitel alles ausprobieren.</p>
+<section id="expressions-workbench" class="section">
+<h2 class="title"><span class="label">2.1. </span>Eine Werkbank</h2>
+<p class="para"><span id="expressions-workbench-indexterm-1" class="indexterm"></span>Viele Sprachen bringen eine Eingabeaufforderung mit, an der man
+      einen Ausdruck eintippt und seinen Wert sieht. dazzle hat keine: Ein
+      Ausdruck eines Stylesheets wird ausgewertet, wenn ein Dokument
+      verarbeitet wird, und nicht vorher. Die Werkbank dieses Lehrgangs
+      besteht deshalb aus einem Dokument, das kleiner nicht sein könnte, und
+      einem Stylesheet, dessen einzige Regel auswertet, was wir sehen
+      wollen.</p>
+<p class="para">Das Dokument, <code class="filename">empty.xml</code>, ist ein einziges
+      leeres Element:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> empty [
+  <span class="d">&#60;!ELEMENT</span> empty EMPTY&#62;
+]&#62;
+&#60;<span class="t">empty</span>/&#62;</code></pre>
+<p class="para">Das Stylesheet, <code class="filename">first.dsl</code>:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+<span class="c">;; The workbench: (try ...) reports the value of each of its arguments.</span>
+(<span class="k">define</span> debug
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::debug"</span>))
+(<span class="k">define</span> (try <span class="n">#!rest</span> values)
+  (<span class="k">let</span> loop ((rest values))
+    (<span class="k">if</span> (null? rest)
+        (empty-sosofo)
+        (<span class="k">let</span> ((shown (debug (car rest))))
+          (loop (cdr rest))))))
+
+(<span class="k">root</span>
+  (try
+    (+ <span class="n">1</span> <span class="n">2</span>)))</code></pre></div>
+<p class="para">Worauf es ankommt, steht am Ende. Mit <code class="literal">root</code>
+      beginnt die Regel für das Dokument als Ganzes; nach ihr sucht die
+      Satzmaschine zuerst. <code class="literal">try</code> ist die Werkbank: Sie
+      wertet jeden der Ausdrücke aus, die dahinter stehen, und meldet deren
+      Werte. Hier ist es ein einziger Ausdruck,
+      <code class="literal">(+ 1 2)</code>.</p>
+<p class="para">Die Zeilen vor der Regel definieren <code class="literal">try</code>. Sie
+      verwenden Teile der Sprache, die erst die nächsten drei Kapitel
+      erklären; übernehmen Sie diese Zeilen bis dahin, wie sie sind. Eines
+      lässt sich schon jetzt sagen: Mit einem Semikolon beginnt ein
+      <dfn class="firstterm">Kommentar</dfn><span id="expressions-workbench-indexterm-2" class="indexterm"></span>. Er reicht bis zum Ende der Zeile und
+      hat für die Satzmaschine keine Bedeutung.</p>
+<p class="para">Führen Sie das Stylesheet aus:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl empty.xml</kbd>
+dazzle:first.dsl:10:21:I: debug "3"</pre>
+<p class="para">Das Backend ist diesmal <code class="option"><span class="nb">-t s</span>gml</code>, das Text auf die
+      Standardausgabe schreibt. Die Werkbank erzeugt nichts, also wird dort
+      auch nichts geschrieben. Was wir sehen, ist eine Meldung. Sie hat die
+      Form der Fehlermeldungen aus <a class="xref" href="first-run.html#first-run-errors">Abschnitt 1.7</a>, mit
+      <code class="literal">I</code> für Information. Die Stelle, die sie nennt, ist
+      die Stelle in der Werkbank, an der gemeldet wird, und jedes Mal
+      dieselbe. Am Ende der Meldung steht zwischen Anführungszeichen der Wert
+      unseres Ausdrucks: <code class="literal">3</code>.</p>
+<p class="para">Von hier an druckt dieses Buch die Meldungen nicht mehr ab. Es
+      zeigt die Ausdrücke einer Werkbankdatei, in jeder Zeile einen, und
+      dahinter, nach einem Pfeil, den Wert, den die Satzmaschine dafür
+      gemeldet hat:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(+ <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">3</span></code></pre>
+<p class="para"><span id="expressions-workbench-indexterm-3" class="indexterm"></span>Jede solche Zeile in diesem Buch ist durch einen Lauf mit der
+      Datei entstanden, die daneben genannt wird. Die Dateien liegen im
+      Verzeichnis <code class="filename">examples</code>, das zum Buch gehört, für
+      jedes Kapitel in einem eigenen Unterverzeichnis. Um einen eigenen
+      Ausdruck auszuprobieren, schreiben Sie ihn an die Stelle von
+      <code class="literal">(+ 1 2)</code> oder dahinter: Die Werkbank nimmt so viele
+      Ausdrücke an, wie Sie ihr geben.</p>
+</section>
+<section id="expressions-calls" class="section">
+<h2 class="title"><span class="label">2.2. </span>Eine Prozedur aufrufen</h2>
+<p class="para">Sehen Sie sich <span id="expressions-calls-indexterm-1" class="indexterm"></span><code class="literal">(+ 1 2)</code> noch einmal an. In den
+      meisten Sprachen schreibt man <code class="literal">1 + 2</code>, mit dem
+      Operator zwischen den Dingen, mit denen er rechnet. In DSSSL steht der
+      Operator vorn, und das Ganze ist in Klammern eingeschlossen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<var class="replaceable">procedure</var> <var class="replaceable">argument</var> <var class="replaceable">argument</var> ...)</code></pre>
+<p class="para">Das ist ein <dfn class="firstterm">Prozeduraufruf</dfn><span id="expressions-calls-indexterm-2" class="indexterm"></span>. Was als Erstes
+      hinter der öffnenden Klammer steht, gibt an, was zu tun ist; das ist
+      die <dfn class="firstterm">Prozedur</dfn>. Alles Weitere gibt an, womit sie
+      arbeiten soll; das sind die <dfn class="firstterm">Argumente</dfn><span id="expressions-calls-indexterm-3" class="indexterm"></span>. Getrennt werden
+      sie durch Leerzeichen oder Zeilenenden, nie durch Kommas.
+      <code class="literal">+</code> ist eine Prozedur wie jede andere und hat nur
+      zufällig einen kurzen Namen.</p>
+<p class="para">Fast alles in der Sprache hat diese eine Form, und genau das ist
+      der Grund, sie so zu wählen. Sie müssen keine Tabelle mit dem
+      Vorrang der Operatoren lernen, und nie ist zweifelhaft, was wozu gehört: Die Klammern zeigen
+      es. Hier ist die Datei <code class="filename">arithmetic.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(+ <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">3</span>
+(- <span class="n">10</span> <span class="n">3</span>)                       ==&#62; <span class="n">7</span>
+(* <span class="n">4</span> <span class="n">5</span>)                        ==&#62; <span class="n">20</span>
+(/ <span class="n">20</span> <span class="n">4</span>)                       ==&#62; <span class="n">5</span>
+(+ <span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>)                    ==&#62; <span class="n">10</span>
+(* <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>)                      ==&#62; <span class="n">24</span>
+(- <span class="n">5</span>)                          ==&#62; <span class="n">-5</span>
+(* <span class="n">2</span> (+ <span class="n">3</span> <span class="n">4</span>))                  ==&#62; <span class="n">14</span>
+(+ (* <span class="n">2</span> <span class="n">3</span>) (* <span class="n">4</span> <span class="n">5</span>))            ==&#62; <span class="n">26</span>
+(/ (+ <span class="n">10</span> <span class="n">20</span> <span class="n">30</span>) <span class="n">3</span>)             ==&#62; <span class="n">20</span></code></pre>
+<p class="para">Drei Dinge verdienen einen zweiten Blick.</p>
+<p class="para">Eine Prozedur kann mehr als zwei Argumente annehmen, wenn das
+      sinnvoll ist: <code class="literal">(+ 1 2 3 4)</code> addiert vier
+      Zahlen.</p>
+<p class="para"><span id="expressions-calls-indexterm-4" class="indexterm"></span><code class="literal">(- 5)</code>, mit nur einem Argument, ergibt dessen
+      negativen Wert.</p>
+<p class="para">Ein Argument darf selbst ein Prozeduraufruf sein. Um
+      <span id="expressions-calls-indexterm-5" class="indexterm"></span><code class="literal">(* 2 (+ 3 4))</code> auszuwerten, wertet die Satzmaschine
+      zuerst die Argumente aus: <code class="literal">2</code> ergibt 2, und
+      <code class="literal">(+ 3 4)</code> ergibt 7. Dann multipliziert sie. Bei
+      <code class="literal">2 * 3 + 4 * 5</code> muss man beim Lesen wissen, dass die
+      Multiplikation zuerst kommt;
+      <code class="literal">(+ (* 2 3) (* 4 5))</code> zeigt es selbst. Ausdrücke
+      lassen sich so tief verschachteln wie nötig, und man liest sie von
+      innen nach außen.</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para">Die Klammern sind niemals Zierde. In anderen Sprachen ist
+        <code class="literal">(3)</code> dasselbe wie <code class="literal">3</code>. In DSSSL
+        beginnt mit einer Klammer ein Aufruf, <code class="literal">3</code> ist aber
+        keine Prozedur, und die Satzmaschine antwortet
+        <samp class="computeroutput">unexpected token "3"</samp> (unerwartetes
+        Token „3“). Schreiben Sie eine Klammer dort, wo ein Aufruf beginnt, und
+        nirgends sonst.</p>
+</aside>
+</section>
+<section id="expressions-numbers" class="section">
+<h2 class="title"><span class="label">2.3. </span>Zahlen</h2>
+<p class="para"><span id="expressions-numbers-indexterm-1" class="indexterm"></span>Zahlen sind ganze Zahlen oder Zahlen mit Nachkommastellen. Man
+      schreibt sie, wie man es erwartet, nur mit einem Punkt, wo im
+      Deutschen ein Komma steht. Die Datei
+      <code class="filename">numbers.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="n">42</span>                             ==&#62; <span class="n">42</span>
+<span class="n">-7</span>                             ==&#62; <span class="n">-7</span>
+<span class="n">3.25</span>                           ==&#62; <span class="n">3.25</span>
+<span class="n">.5</span>                             ==&#62; <span class="n">0.5</span>
+<span class="n">1e3</span>                            ==&#62; <span class="n">1000</span>
+(/ <span class="n">7</span> <span class="n">2</span>)                        ==&#62; <span class="n">3.5</span>
+(/ <span class="n">6</span> <span class="n">3</span>)                        ==&#62; <span class="n">2</span>
+(/ <span class="n">1</span> <span class="n">3</span>)                        ==&#62; <span class="n">0.333333</span>
+(* <span class="n">4</span> <span class="n">2.5</span>)                      ==&#62; <span class="n">10</span>
+(+ <span class="n">0.1</span> <span class="n">0.2</span>)                    ==&#62; <span class="n">0.3</span>
+(quotient <span class="n">7</span> <span class="n">2</span>)                 ==&#62; <span class="n">3</span>
+(remainder <span class="n">7</span> <span class="n">2</span>)                ==&#62; <span class="n">1</span>
+(max <span class="n">3</span> <span class="n">8</span> <span class="n">5</span>)                    ==&#62; <span class="n">8</span>
+(min <span class="n">3</span> <span class="n">8</span> <span class="n">5</span>)                    ==&#62; <span class="n">3</span>
+(abs <span class="n">-4</span>)                       ==&#62; <span class="n">4</span>
+(round <span class="n">2.4</span>)                    ==&#62; <span class="n">2</span>
+(floor <span class="n">2.7</span>)                    ==&#62; <span class="n">2</span>
+(ceiling <span class="n">2.2</span>)                  ==&#62; <span class="n">3</span>
+(expt <span class="n">2</span> <span class="n">10</span>)                    ==&#62; <span class="n">1024</span></code></pre>
+<p class="para">Auch eine hingeschriebene Zahl ist ein Ausdruck, und ihr Wert ist
+      sie selbst.</p>
+<p class="para">Die Division mit <span id="expressions-numbers-indexterm-2" class="indexterm"></span><code class="literal">/</code> ergibt den echten
+      Quotienten: Sieben geteilt durch zwei ist 3,5, und wenn die Division
+      aufgeht, ist das Ergebnis wieder eine ganze Zahl. Wollen Sie die
+      ganzzahlige Division aus der Schule, so nehmen Sie
+      <span id="expressions-numbers-indexterm-3" class="indexterm"></span><code class="literal">quotient</code>, und <span id="expressions-numbers-indexterm-4" class="indexterm"></span><code class="literal">remainder</code> für den
+      Rest.</p>
+<p class="para">Eine Zahl mit Nachkommastellen wird mit sechs gültigen Ziffern
+      angezeigt, ein Drittel erscheint also als <code class="literal">0.333333</code>.
+      Die Satzmaschine rechnet mit mehr Stellen, als sie zeigt.</p>
+<p class="para">Die übrigen Prozeduren der Liste tun, was ihre Namen sagen.
+      <span id="expressions-numbers-indexterm-5" class="indexterm"></span><code class="literal">max</code> und <span id="expressions-numbers-indexterm-6" class="indexterm"></span><code class="literal">min</code> nehmen beliebig viele
+      Argumente an. <span id="expressions-numbers-indexterm-7" class="indexterm"></span><code class="literal">round</code>, <span id="expressions-numbers-indexterm-8" class="indexterm"></span><code class="literal">floor</code> und
+      <span id="expressions-numbers-indexterm-9" class="indexterm"></span><code class="literal">ceiling</code> führen zu einer ganzen Zahl: zur
+      nächstgelegenen, zur nächstkleineren, zur nächstgrößeren.
+      <span id="expressions-numbers-indexterm-10" class="indexterm"></span><code class="literal">expt</code> erhebt das erste Argument in die Potenz, die
+      das zweite angibt.</p>
+</section>
+<section id="expressions-strings" class="section">
+<h2 class="title"><span class="label">2.4. </span>Zeichenketten</h2>
+<p class="para">Ein Stück Text ist eine <dfn class="firstterm">Zeichenkette</dfn><span id="expressions-strings-indexterm-1" class="indexterm"></span> und
+      wird zwischen doppelte Anführungszeichen geschrieben. Die Datei
+      <code class="filename">strings.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="s">"hello"</span>                        ==&#62; <span class="s">"hello"</span>
+(string-append <span class="s">"type"</span> <span class="s">"setting"</span>) ==&#62; <span class="s">"typesetting"</span>
+(string-append <span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span>)    ==&#62; <span class="s">"abc"</span>
+(string-length <span class="s">"hello"</span>)        ==&#62; <span class="n">5</span>
+(substring <span class="s">"typesetting"</span> <span class="n">4</span> <span class="n">7</span>)  ==&#62; <span class="s">"set"</span>
+(substring <span class="s">"typesetting"</span> <span class="n">0</span> <span class="n">4</span>)  ==&#62; <span class="s">"type"</span>
+(string-length <span class="s">""</span>)             ==&#62; <span class="n">0</span>
+<span class="s">"She said \"no\"."</span>             ==&#62; <span class="s">"She said \"no\"."</span>
+(number-&#62;string <span class="n">42</span>)            ==&#62; <span class="s">"42"</span>
+(number-&#62;string <span class="n">3.5</span>)           ==&#62; <span class="s">"3.5"</span>
+(string-&#62;number <span class="s">"42"</span>)          ==&#62; <span class="n">42</span>
+(string-append <span class="s">"Page "</span> (number-&#62;string (+ <span class="n">1</span> <span class="n">2</span>))) ==&#62; <span class="s">"Page 3"</span></code></pre>
+<p class="para"><span id="expressions-strings-indexterm-2" class="indexterm"></span><code class="literal">string-<wbr>append</code> hängt Zeichenketten aneinander;
+      keine andere Prozedur ruft ein Stylesheet so oft auf.
+      <span id="expressions-strings-indexterm-3" class="indexterm"></span><code class="literal">string-<wbr>length</code> zählt die Zeichen.
+      <span id="expressions-strings-indexterm-4" class="indexterm"></span><code class="literal">substring</code> schneidet ein Stück heraus. Die erste der
+      beiden Zahlen ist die Position, an der das Stück beginnt, die zweite
+      die Position, vor der es endet, und gezählt werden die Positionen von 0
+      an. <code class="literal">(substring "typesetting" 4 7)</code> besteht also aus
+      den Zeichen an den Positionen 4, 5 und 6.</p>
+<p class="para"><span id="expressions-strings-indexterm-5" class="indexterm"></span>Ein Anführungszeichen innerhalb einer Zeichenkette schreibt man
+      <code class="literal">\"</code>, einen umgekehrten Schrägstrich
+      <code class="literal">\\</code>. Die Satzmaschine zeigt eine Zeichenkette so, wie
+      Sie sie schreiben würden: mit den Anführungszeichen darum und den
+      umgekehrten Schrägstrichen darin.</p>
+<p class="para"><span id="expressions-strings-indexterm-6" class="indexterm"></span>An Namen wie <code class="literal">string-<wbr>append</code> und
+      <span id="expressions-strings-indexterm-7" class="indexterm"></span><code class="literal">number<span class="nb">-&#62;</span>string</code> sehen Sie, wie DSSSL die Dinge
+      benennt: in Kleinbuchstaben, mit Bindestrichen zwischen den Wörtern und
+      mit <code class="literal"><span class="nb">-&#62;</span></code> im Namen einer Prozedur, die eine Art von
+      Wert in eine andere umwandelt. Fast jedes Zeichen darf in einem Namen
+      vorkommen; deshalb sind die Leerzeichen um die Namen wichtig.
+      <code class="literal">(+ 1 2)</code> ist ein Aufruf von <code class="literal">+</code>. In
+      <code class="literal">(+1 2)</code> dagegen liest die Satzmaschine die Zahl +1,
+      wo eine Prozedur stehen müsste, und lehnt den Ausdruck ab.</p>
+<p class="para"><span id="expressions-strings-indexterm-8" class="indexterm"></span>Eine Zahl ist keine Zeichenkette, und die Satzmaschine wandelt das
+      eine nicht von sich aus in das andere um. Das Stylesheet
+      <code class="filename">wrong-<wbr>type.dsl</code> versucht, eine Zahl an eine
+      Zeichenkette anzuhängen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string-append <span class="s">"Page "</span> (+ <span class="n">1</span> <span class="n">2</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d wrong-type.dsl xml.dcl empty.xml</kbd>
+dazzle:wrong-type.dsl:4:11:E: 2nd argument for primitive "string-append" of wrong type: "3" not a string</pre>
+<p class="para">Die Meldung nennt die Prozedur, das Argument und was daran falsch
+      war (es ist keine Zeichenkette). Meldungen dieser Art werden Sie beim
+      Lernen am häufigsten sehen. Abhilfe schafft hier
+      <code class="literal">number<span class="nb">-&#62;</span>string</code>, wie in der letzten Zeile der Liste
+      oben und in <code class="filename">literal.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string-append <span class="s">"Page "</span> (number-&#62;string (+ <span class="n">1</span> <span class="n">2</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d literal.dsl xml.dcl empty.xml</kbd>
+Page 3</pre>
+<p class="para">Dies ist auch das erste Stylesheet des Kapitels, das etwas erzeugt:
+      <code class="literal">literal</code> macht aus einer Zeichenkette Text des
+      Ergebnisses, und das Backend hat ihn auf die Standardausgabe
+      geschrieben.</p>
+</section>
+<section id="expressions-booleans" class="section">
+<h2 class="title"><span class="label">2.5. </span>Wahr und falsch</h2>
+<p class="para"><span id="expressions-booleans-indexterm-1" class="indexterm"></span><span id="expressions-booleans-indexterm-2" class="indexterm"></span><span id="expressions-booleans-indexterm-3" class="indexterm"></span><span id="expressions-booleans-indexterm-4" class="indexterm"></span>Die dritte grundlegende Art von Wert ist der
+      <dfn class="firstterm">Wahrheitswert</dfn><span id="expressions-booleans-indexterm-5" class="indexterm"></span>, auch boolescher Wert genannt. Es
+      gibt zwei davon: <span id="expressions-booleans-indexterm-6" class="indexterm"></span><code class="literal">#t</code> steht für wahr,
+      <span id="expressions-booleans-indexterm-7" class="indexterm"></span><code class="literal">#f</code> für falsch. Vergleiche liefern solche Werte. Die
+      Datei <code class="filename">booleans.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="n">#t</span>                             ==&#62; <span class="n">#t</span>
+<span class="n">#f</span>                             ==&#62; <span class="n">#f</span>
+(&#60; <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">#t</span>
+(&#62; <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">#f</span>
+(&#60;= <span class="n">3</span> <span class="n">3</span>)                       ==&#62; <span class="n">#t</span>
+(= <span class="n">3</span> <span class="n">3.0</span>)                      ==&#62; <span class="n">#t</span>
+(&#60; <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                      ==&#62; <span class="n">#t</span>
+(&#60; <span class="n">1</span> <span class="n">3</span> <span class="n">2</span>)                      ==&#62; <span class="n">#f</span>
+(string=? <span class="s">"apple"</span> <span class="s">"apple"</span>)     ==&#62; <span class="n">#t</span>
+(string=? <span class="s">"apple"</span> <span class="s">"Apple"</span>)     ==&#62; <span class="n">#f</span>
+(equal? <span class="s">"apple"</span> <span class="s">"apple"</span>)       ==&#62; <span class="n">#t</span>
+(equal? <span class="n">3</span> <span class="n">3</span>)                   ==&#62; <span class="n">#t</span>
+(not <span class="n">#t</span>)                       ==&#62; <span class="n">#f</span>
+(not (&#60; <span class="n">1</span> <span class="n">2</span>))                  ==&#62; <span class="n">#f</span>
+(<span class="k">and</span> (&#60; <span class="n">1</span> <span class="n">2</span>) (&#60; <span class="n">2</span> <span class="n">3</span>))          ==&#62; <span class="n">#t</span>
+(<span class="k">and</span> (&#60; <span class="n">1</span> <span class="n">2</span>) (&#62; <span class="n">2</span> <span class="n">3</span>))          ==&#62; <span class="n">#f</span>
+(<span class="k">or</span> (&#62; <span class="n">1</span> <span class="n">2</span>) (&#60; <span class="n">2</span> <span class="n">3</span>))           ==&#62; <span class="n">#t</span>
+(number? <span class="n">42</span>)                   ==&#62; <span class="n">#t</span>
+(number? <span class="s">"42"</span>)                 ==&#62; <span class="n">#f</span>
+(string? <span class="s">"42"</span>)                 ==&#62; <span class="n">#t</span>
+(even? <span class="n">10</span>)                     ==&#62; <span class="n">#t</span>
+(zero? <span class="n">0</span>)                      ==&#62; <span class="n">#t</span></code></pre>
+<p class="para">Zahlen vergleicht man mit <span id="expressions-booleans-indexterm-8" class="indexterm"></span><code class="literal">=</code>,
+      <code class="literal">&#60;</code>, <code class="literal">&#62;</code>,
+      <code class="literal">&#60;=</code> und <code class="literal">&#62;=</code>. Wie
+      <code class="literal">+</code> nehmen diese Prozeduren mehr als zwei Argumente
+      an: <code class="literal">(&#60; 1 2 3)</code> fragt, ob die Zahlen in
+      aufsteigender Reihenfolge stehen.</p>
+<p class="para"><span id="expressions-booleans-indexterm-9" class="indexterm"></span>Zeichenketten vergleicht man mit <span id="expressions-booleans-indexterm-10" class="indexterm"></span><code class="literal">string=?</code>; dabei
+      werden Groß- und Kleinbuchstaben unterschieden.
+      <span id="expressions-booleans-indexterm-11" class="indexterm"></span><code class="literal">equal?</code> vergleicht zwei beliebige Werte und ergibt
+      wahr, wenn beide von derselben Art sind und gleich aussehen.</p>
+<p class="para">Eine Prozedur, die mit Ja oder Nein antwortet, heißt
+      <dfn class="firstterm">Prädikat</dfn><span id="expressions-booleans-indexterm-12" class="indexterm"></span>, und nach Konvention endet ihr
+      Name mit einem Fragezeichen: <code class="literal">number?</code>,
+      <code class="literal">string?</code>, <code class="literal">even?</code>,
+      <code class="literal">zero?</code>. Das Fragezeichen gehört zum Namen und hat
+      weiter keine Bedeutung.</p>
+<p class="para"><span id="expressions-booleans-indexterm-13" class="indexterm"></span><code class="literal">not</code> kehrt einen Wahrheitswert um.
+      <code class="literal">and</code> ergibt wahr, wenn alle Argumente wahr sind,
+      <code class="literal">or</code>, wenn mindestens eines wahr ist. Über diese
+      beiden ist noch mehr zu sagen; das geschieht in
+      <a class="xref" href="decisions.html">Kapitel 4, „Entscheidungen“</a>.</p>
+</section>
+<section id="expressions-values" class="section">
+<h2 class="title"><span class="label">2.6. </span>Ausdrücke und sonst nichts</h2>
+<p class="para"><span id="expressions-values-indexterm-1" class="indexterm"></span>Wenn Sie von einer Sprache wie C, Java oder Python kommen, sind Sie
+      in einem Programm zwei Arten von Dingen gewohnt: Ausdrücke, die einen
+      Wert haben, und Anweisungen, die etwas tun, etwa einer Variablen etwas
+      zuweisen, eine Zeile ausgeben, einen Block wiederholen. DSSSL hat keine
+      Anweisungen. Alles, was in einem Stylesheet ausgewertet wird, ist ein
+      Ausdruck, und beim Auswerten geschieht nur eines: Der Ausdruck ergibt
+      seinen Wert. Ein Ausdruck kann nichts ausgeben, keine Variable ändern
+      und keine Datei hinter dem Rücken der Satzmaschine schreiben.</p>
+<p class="para">Das klingt nach einer Einschränkung, und es ist auch eine; sie
+      wurde mit Absicht gewählt. Weil ein Ausdruck nichts weiter tut, als
+      einen Wert zu haben, kann ihn die Satzmaschine auswerten, wann und so oft sie es
+      braucht, und der Wert ist jedes Mal derselbe. Ein Stylesheet in einer
+      solchen Sprache gibt nicht Schritt für Schritt an, was zu tun ist; es
+      gibt an, was das Ergebnis ist. Das macht ein Stylesheet zu einer
+      Beschreibung und nicht zu einem Programm im üblichen Sinn. Die späteren
+      Kapitel kommen darauf zurück: wenn etwas wiederholt werden muss
+      (<a class="xref" href="lists.html">Kapitel 5, „Listen und Rekursion“</a>) und wenn es darum geht, wie eine
+      Regel Seiten erzeugen kann, ohne etwas auszugeben
+      (<a class="xref" href="sosofos.html">Kapitel 10, „Sosofos sind Werte“</a>).</p>
+</section>
+<section id="expressions-markup" class="section">
+<h2 class="title"><span class="label">2.7. </span>Eine Falle: Das Stylesheet ist ein Dokument</h2>
+<p class="para"><span id="expressions-markup-indexterm-1" class="indexterm"></span><span id="expressions-markup-indexterm-2" class="indexterm"></span>Eines, worauf Sie beim Schreiben von Ausdrücken achten müssen, hat
+      mit der Sprache nichts zu tun. Ein Stylesheet ist ein SGML-Dokument,
+      wie seine erste Zeile besagt, und derselbe Parser, der Ihre Dokumente
+      liest, liest auch das Stylesheet. Für diesen Parser beginnt mit einem
+      <code class="literal">&#60;</code>, auf das ein Buchstabe folgt, ein Tag, und mit
+      einem <code class="literal">&#38;</code>, auf das ein Buchstabe folgt, eine
+      Entitätsreferenz, sogar mitten in einer Zeichenkette. Im Stylesheet
+      <code class="filename">markup.dsl</code> geschieht beides:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string-append <span class="s">"&#60;b&#62;"</span> <span class="s">"R&#38;D"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d markup.dsl xml.dcl empty.xml</kbd>
+dazzle:markup.dsl:4:29:E: element "B" undefined
+dazzle:markup.dsl:4:35:W: cannot generate system identifier for general entity "D"
+dazzle:markup.dsl:4:35:E: general entity "D" not defined and no default entity
+dazzle:markup.dsl:4:36:E: reference to entity "D" for which no system identifier could be generated
+dazzle:markup.dsl:4:34: entity was defined here
+R</pre>
+<p class="para">In keiner dieser Meldungen ist von Zeichenketten die Rede: Der
+      Parser hat <code class="literal">&#60;b&#62;</code> für ein Tag gehalten und
+      <code class="literal">&#38;D</code> für eine Referenz auf eine Entität
+      <code class="literal">D</code>, lange bevor die Ausdruckssprache den Text zu
+      sehen bekam. Was von den beiden Zeichenketten für die Ausdruckssprache
+      übrig blieb, ist das <samp class="computeroutput">R</samp> in der
+      letzten Zeile, der Ausgabe des Stylesheets.</p>
+<p class="para"><span id="expressions-markup-indexterm-3" class="indexterm"></span>Es gibt zwei Auswege, und beide stehen in
+      <code class="filename">markup-<wbr>right.dsl</code>. Entweder schreiben Sie die
+      beiden Zeichen als Zeichenreferenzen mit ihren Nummern,
+      <code class="literal">&#38;#60;</code> und <code class="literal">&#38;#38;</code>, oder Sie
+      schließen den Code in einen CDATA-Abschnitt ein, in dem der Parser kein
+      Markup erkennt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (try
+    (string-append <span class="s">"&#38;#60;b&#62;"</span> <span class="s">"R&#38;#38;D"</span>)
+    &#60;![CDATA[(string-append <span class="s">"&#60;b&#62;"</span> <span class="s">"R&#38;D"</span>)]]&#62;
+    (&#60; <span class="n">1</span> <span class="n">2</span>)
+    (&#60;= <span class="n">1</span> <span class="n">2</span>)))</code></pre>
+<p class="para">Beide Zeichenketten ergeben <code class="literal">"&#60;b&#62;R&#38;D"</code>.
+      Die Namen <code class="literal">&#38;lt;</code> und
+      <code class="literal">&#38;amp;</code>, die es in XML immer gibt, sind in einem
+      Stylesheet nicht definiert; nehmen Sie die Nummern.</p>
+<p class="para">Die letzten beiden Ausdrücke der Datei zeigen, dass die
+      Vergleichsprozeduren ungefährlich sind, so wie man sie gewöhnlich
+      schreibt: Ein <code class="literal">&#60;</code>, auf das ein Leerzeichen oder ein
+      <code class="literal">=</code> folgt, ist kein Markup. Achtgeben müssen Sie auf
+      ein <code class="literal">&#60;</code> unmittelbar vor einem Buchstaben, einem
+      Schrägstrich, einem Ausrufezeichen oder einem Fragezeichen und auf ein
+      <code class="literal">&#38;</code> unmittelbar vor einem Buchstaben oder einem
+      <code class="literal">#</code>. Solche Stellen sind in Stylesheets für den
+      Satz selten und in Stylesheets, die HTML oder Programmcode erzeugen,
+      häufig. In <a class="xref" href="first-transformation.html">Kapitel 13, „Eine erste Transformation“</a>
+      begegnen sie uns wieder.</p>
+</section>
+<section id="expressions-exercises" class="section">
+<h2 class="title"><span class="label">2.8. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Wie viele Sekunden hat ein Tag? Schreiben Sie den Ausdruck, und
+          lassen Sie die Werkbank rechnen.</p>
+</li>
+<li class="listitem"><p class="para">Drei Kapitel haben 17, 21 und 22 Seiten. Berechnen Sie die
+          durchschnittliche Länge eines Kapitels.</p>
+</li>
+<li class="listitem"><p class="para">Welcher Rest bleibt, wenn man 1000 durch 7 teilt?</p>
+</li>
+<li class="listitem"><p class="para">Hängen Sie die Zeichenketten <code class="literal">"dazzle"</code> und
+          <code class="literal">"book"</code> mit einem Leerzeichen dazwischen
+          aneinander, und berechnen Sie im selben Ausdruck die Länge des
+          Ergebnisses.</p>
+</li>
+<li class="listitem"><p class="para">Schneiden Sie das Wort <span class="quote">„sheet“</span> aus
+          <code class="literal">"stylesheet"</code> heraus.</p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie mit <code class="literal">and</code> einen Ausdruck, der
+          wahr ist, wenn 15 zwischen 10 und 20 liegt, beide Grenzen
+          eingeschlossen.</p>
+</li>
+<li class="listitem"><p class="para">Bilden Sie die Zeichenkette <code class="literal">"42 pages"</code> (42
+          Seiten) aus den Zahlen 7 und 6 und der Zeichenkette
+          <code class="literal">" pages"</code>.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="expressions-solutions" class="section">
+<h2 class="title"><span class="label">2.9. </span>Lösungen</h2>
+<p class="para">Die Datei <code class="filename">exercises.dsl</code> enthält alle Lösungen
+      in der Reihenfolge der Übungen; die vierte braucht zwei Zeilen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(* <span class="n">60</span> <span class="n">60</span> <span class="n">24</span>)                   ==&#62; <span class="n">86400</span>
+(/ (+ <span class="n">17</span> <span class="n">21</span> <span class="n">22</span>) <span class="n">3</span>)             ==&#62; <span class="n">20</span>
+(remainder <span class="n">1000</span> <span class="n">7</span>)             ==&#62; <span class="n">6</span>
+(string-append <span class="s">"dazzle"</span> <span class="s">" "</span> <span class="s">"book"</span>) ==&#62; <span class="s">"dazzle book"</span>
+(string-length (string-append <span class="s">"dazzle"</span> <span class="s">" "</span> <span class="s">"book"</span>)) ==&#62; <span class="n">11</span>
+(substring <span class="s">"stylesheet"</span> <span class="n">5</span> <span class="n">10</span>)  ==&#62; <span class="s">"sheet"</span>
+(<span class="k">and</span> (&#62;= <span class="n">15</span> <span class="n">10</span>) (&#60;= <span class="n">15</span> <span class="n">20</span>))    ==&#62; <span class="n">#t</span>
+(string-append (number-&#62;string (* <span class="n">7</span> <span class="n">6</span>)) <span class="s">" pages"</span>) ==&#62; <span class="s">"42 pages"</span></code></pre>
+<p class="para">Bei der sechsten leistet <code class="literal">(&#60;= 10 15 20)</code>
+      dasselbe mit einem einzigen Vergleich.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="first-run.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Ein erster Lauf</span></a><a rel="next" class="next" href="definitions.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Namen und Prozeduren</span></a></nav>
+</footer>
+</body>
+</html>

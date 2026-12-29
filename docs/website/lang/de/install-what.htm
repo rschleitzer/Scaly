@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Was es zu installieren gibt – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-install.htm" title="Installation">
+<link rel="prev" href="book-install.htm" title="Installation">
+<link rel="next" href="install-installer.htm" title="Kapitel 2. Die Installationsskripte, Schritt für Schritt">
+<link rel="index" href="index-install.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-what.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-install.htm">Installation</a></li><li><span aria-current="page">Kapitel 1. Was es zu installieren gibt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.htm" data-book="0" data-label="Stichwort suchen"><a href="index-install.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.htm" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.htm" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-installer.htm" title="Kapitel 2. Die Installationsskripte, Schritt für Schritt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-what.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-install.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Was es zu installieren gibt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-what.htm#install-what-programs"><span class="label">1.1. </span>Drei Programme</a></li>
+<li class="section"><a href="install-what.htm#install-what-beside"><span class="label">1.2. </span>Was mit den Programmen kommt</a></li>
+<li class="section"><a href="install-what.htm#install-what-systems"><span class="label">1.3. </span>Die Systeme, und was jedes bekommt</a></li>
+<li class="section"><a href="install-what.htm#install-what-needs"><span class="label">1.4. </span>Was ein Rechner haben muss</a></li>
+<li class="section"><a href="install-what.htm#install-what-where"><span class="label">1.5. </span>Woher es kommt</a></li>
+</ol>
+</nav>
+<p class="para">Scaly wird mit einem einzigen Befehl installiert, in ein einziges
+    Verzeichnis, das Ihnen gehört, und ohne die Rechte eines
+    Administrators. Dieses Kapitel sagt, was dieser Befehl mitbringt, für
+    welche Systeme es fertige Programme gibt, was ein Rechner vorher haben
+    muss und woher alles kommt. Die folgenden Kapitel behandeln die
+    Installationsskripte Schritt für Schritt
+    (<a class="xref" href="install-installer.htm">Kapitel 2</a>), eine neuere Version und den Weg
+    zurück (<a class="xref" href="install-keeping.htm">Kapitel 3</a>), die Erweiterungen für zwei
+    Editoren (<a class="xref" href="install-editors.htm">Kapitel 4</a>), eine Arbeitskopie der
+    Quellen (<a class="xref" href="install-source.htm">Kapitel 5</a>) und was sich an einem
+    Download prüfen lässt (<a class="xref" href="install-verifying.htm">Kapitel 6</a>).</p>
+<section id="install-what-programs" class="section">
+<h2 class="title"><span class="label">1.1. </span>Drei Programme</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">scaly</b></dt>
+<dd class="listitem"><p class="para"><span id="install-what-programs-indexterm-1" class="indexterm"></span>Das Werkzeug, und das Programm, das Sie am häufigsten starten
+            werden: <kbd class="userinput">scaly run</kbd> kompiliert ein
+            Programm und führt es aus, <kbd class="userinput">scaly build</kbd>
+            erzeugt ein ausführbares Programm,
+            <kbd class="userinput">scaly test</kbd> führt die Tests einer Datei
+            aus, und <b class="command">scaly</b> allein ist die REPL. Seine
+            Befehle stehen in <a class="xref" href="tools.htm">Anhang A, „Die Werkzeuge“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">scalyc</b></dt>
+<dd class="listitem"><p class="para">Der Compiler für sich allein, mit der Kommandozeile eines
+            C-Compilers (<code class="option"><span class="nb">-o</span></code>, <code class="option"><span class="nb">-c</span></code>,
+            <code class="option"><span class="nb">-S</span></code>, <code class="option"><span class="nb">-O</span>2</code>): das Programm, das
+            ein Build-System aufruft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">scalyls</b></dt>
+<dd class="listitem"><p class="para"><span id="install-what-programs-indexterm-2" class="indexterm"></span>Der Sprachserver. Ein Editor startet ihn, nicht Sie selbst
+            (<a class="xref" href="install-editors.htm">Kapitel 4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">In die fertigen Programme ist LLVM schon hineingelinkt, und sie
+      laden nichts als die Bibliotheken des Systems selbst. Mit ihnen wird
+      kein LLVM installiert, und wer sie benutzt, braucht keines.</p>
+</section>
+<section id="install-what-beside" class="section">
+<h2 class="title"><span class="label">1.2. </span>Was mit den Programmen kommt</h2>
+<p class="para">Neben die Programme legt das Installationsskript, was sie lesen
+      und was die Lizenz verlangt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Pakete, als Quellen</dt>
+<dd class="listitem"><p class="para"><span id="install-what-beside-indexterm-1" class="indexterm"></span>Die Standardbibliothek <code class="literal">scaly</code> und die
+            Standardpakete <code class="literal">http</code>,
+            <code class="literal">https</code>, <code class="literal">tls</code>,
+            <code class="literal">json</code>, <code class="literal">compress</code>,
+            <code class="literal">pg</code>, <code class="literal">redis</code>,
+            <code class="literal">h3</code>, <code class="literal">sqlite</code> und
+            <code class="literal">tds</code>. Sie werden als Quelldateien
+            installiert, mit jedem Versionsverzeichnis, das ein Paket hat.
+            Ein Paket wird kompiliert, wenn ein Programm es zum ersten Mal
+            benutzt, und das Ergebnis wird in einem Cache aufbewahrt
+            (<a class="xref" href="install-installer.htm#install-installer-layout">Abschnitt 2.4</a>). Die Quellen des
+            Compilers, des Werkzeugs und des Sprachservers sind nicht
+            dabei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Laufzeitarchiv</dt>
+<dd class="listitem"><p class="para"><span id="install-what-beside-indexterm-2" class="indexterm"></span>Die kompilierte Standardbibliothek als ein einziges Archiv
+            (<code class="filename made">libscaly.a</code>, unter Windows
+            <code class="filename made">libscaly.lib</code>), gegen das
+            <kbd class="userinput">scalyc <span class="nb">-o</span></kbd> ein Programm linkt.
+            <kbd class="userinput">scaly build</kbd> nimmt seine Pakete
+            stattdessen aus dem Cache.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Seed</dt>
+<dd class="listitem"><p class="para"><span id="install-what-beside-indexterm-3" class="indexterm"></span>Die drei Programme als LLVM IR: sieben Textdateien mit ihren
+            Prüfsummen. Passen zu einem Rechner keine fertigen Programme,
+            baut das Installationsskript die Programme aus diesen Dateien
+            (<a class="xref" href="install-installer.htm#install-installer-seed">Abschnitt 2.7</a>); passen sie, liegt
+            der Seed ungenutzt da. Neben ihm liegt eine C++-Datei,
+            <code class="filename made">wasm_eh.cpp</code>, die dieser Build
+            ebenfalls kompiliert. Was der Seed ist, sagt
+            <a class="xref" href="appendix-bootstrap.htm">Anhang C, „Die Geschichte des Bootstraps und der Seed“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Lizenzen und die Version</dt>
+<dd class="listitem"><p class="para"><code class="filename">LICENSE</code>, die Lizenz von Scaly selbst
+            (MIT); <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code>, die
+            Lizenzen der Software, die in die Programme gelinkt ist; und
+            <code class="filename">VERSION</code>, eine Zeile mit der Version der
+            Toolchain.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="install-what-systems" class="section">
+<h2 class="title"><span class="label">1.3. </span>Die Systeme, und was jedes bekommt</h2>
+<p class="para"><span id="install-what-systems-indexterm-1" class="indexterm"></span><span id="install-what-systems-indexterm-2" class="indexterm"></span>Eine Version der Toolchain besteht aus sieben Archiven. Eines ist
+      für alle Systeme gleich: Es enthält die Pakete und den Seed. Die
+      sechs anderen enthalten die Programme, jedes für ein System
+      gebaut:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 45%"><col style="width: 55%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Archiv</th>
+<th class="entry" scope="col">Für</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var><wbr>.tar.gz</code></td>
+<td class="entry">jedes System: die Pakete, der Seed, die Lizenzen,
+              <code class="filename">VERSION</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>darwin-<wbr>arm64<wbr>.tar.gz</code></td>
+<td class="entry">macOS 26 und neuer auf Apple Silicon</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>darwin-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry">macOS 15 und neuer auf Intel</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>linux-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry">Linux mit glibc 2.35 oder neuer auf x86-64, auf einem
+              Prozessor der Stufe x86-64-v2 (SSE4.2 und POPCNT, die
+              Prozessoren seit 2009 haben)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>linux-<wbr>aarch64<wbr>.tar.gz</code></td>
+<td class="entry">Linux mit glibc 2.35 oder neuer auf arm64</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>windows-<wbr>x86_64.zip</code></td>
+<td class="entry">Windows 10 und neuer auf x64</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr>windows-<wbr>arm64.zip</code></td>
+<td class="entry">Windows auf arm64</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Archive für Linux werden unter AlmaLinux 9 gebaut, dem ältesten
+      System, für das sie gedacht sind; denn ein Linux-Programm startet
+      mit der C-Bibliothek, gegen die es gelinkt wurde, und mit neueren.
+      Deshalb starten ihre Programme unter RHEL 9 und den daraus
+      nachgebauten Systemen, unter Debian 12, unter Ubuntu 22.04 und unter
+      allem, was neuer ist. RHEL 9 steht in dieser Aufzählung, obwohl seine
+      C-Bibliothek die Nummer 2.34 trägt: Sie enthält die Funktion aus
+      2.35, die die Programme verlangen.</p>
+<p class="para"><span id="install-what-systems-indexterm-3" class="indexterm"></span>Das Installationsskript für macOS und Linux richtet sich nicht
+      nach dem Namen eines Systems. Es fragt nach dem Archiv für das System
+      und den Prozessor, die der Rechner meldet, packt es aus und lässt den
+      Compiler darin ein Programm von einer Zeile kompilieren. Gelingt
+      das, werden diese Programme genommen. Gibt es kein solches Archiv
+      oder startet der Compiler nicht – ein älteres macOS, eine ältere
+      C-Bibliothek –, baut das Installationsskript die drei Programme auf
+      dem Rechner, aus dem Seed. Das ist der zweite Weg, und er braucht
+      LLVM 21 (<a class="xref" href="install-installer.htm#install-installer-seed">Abschnitt 2.7</a>). Das
+      Installationsskript meldet, welchen Weg es geht und warum.</p>
+<p class="para">Unter Windows gibt es nur einen Weg. Das Installationsskript
+      nimmt die fertigen Programme oder installiert nichts; aus dem Seed
+      baut es nicht.</p>
+</section>
+<section id="install-what-needs" class="section">
+<h2 class="title"><span class="label">1.4. </span>Was ein Rechner haben muss</h2>
+<p class="para"><span id="install-what-needs-indexterm-1" class="indexterm"></span>Zum Installieren unter macOS und Linux: <b class="command">curl</b>
+      oder <b class="command">wget</b>, und <b class="command">tar</b>. Ohne sie
+      bricht das Installationsskript sofort ab. Mit
+      <b class="command">sha256sum</b> oder <b class="command">shasum</b> prüft
+      es, was es geholt hat; fehlen beide, installiert es ungeprüft und
+      meldet das (<a class="xref" href="install-verifying.htm#install-verifying-installer">Abschnitt 6.1</a>).</p>
+<p class="para">Zum Installieren unter Windows: Windows PowerShell 5.1 und das
+      Programm <b class="command">tar.exe</b> aus dem Systemverzeichnis, das
+      Windows seit Windows 10, Version 1803, mitbringt.</p>
+<p class="para"><span id="install-what-needs-indexterm-2" class="indexterm"></span>Um ein Programm zu <em class="emphasis">bauen</em>, braucht ein Rechner
+      etwas, das es linkt: unter macOS und Linux einen C-Compiler (die
+      Programme von Scaly rufen <b class="command">clang</b> auf, wenn ihnen
+      nichts anderes gesagt wird; unter macOS kommt er mit den Command Line
+      Tools von Apple), unter Windows die Visual Studio Build Tools. Unter macOS
+      und Linux kompiliert derselbe C-Compiler auch die C-Dateien, die ein
+      Paket mitbringen kann. Ein Programm mit
+      <kbd class="userinput">scaly run</kbd> auszuführen, Tests mit
+      <kbd class="userinput">scaly test</kbd> laufen zu lassen und die REPL zu
+      benutzen verlangt nichts davon: Hier wird das Programm im Werkzeug
+      selbst kompiliert und ausgeführt. Deshalb lässt sich Scaly auf einem
+      Rechner ohne C-Compiler installieren, und das Installationsskript
+      holt danach einen, wenn man es ihm nicht untersagt
+      (<a class="xref" href="install-installer.htm#install-installer-tools">Abschnitt 2.6</a>).</p>
+<p class="para">Soll Scaly aus dem Seed gebaut werden, müssen LLVM 21 und ein
+      C-Compiler da sein, bevor das Installationsskript gestartet wird;
+      auf diesem Weg holt es keines von beiden
+      (<a class="xref" href="install-installer.htm#install-installer-seed">Abschnitt 2.7</a>).</p>
+<p class="para"><b class="command">git</b> ist zum Installieren nicht nötig: Die
+      Installationsskripte rufen es nicht auf. Das Werkzeug ruft es für
+      alles auf, was aus einem git-Repository geholt wird: für ein Paket,
+      das ein Programm mit seiner Herkunft deklariert
+      (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1, „Pakete aus einem git-Repository“ im Buch <cite>Benutzerhandbuch</cite></a>), und für ein Programm, das
+      mit <kbd class="userinput">scaly install</kbd> gebaut wird
+      (<a class="xref" href="tools.htm#tut-install-program">Abschnitt A.2.2, „Ein Programm installieren“ im Buch <cite>Benutzerhandbuch</cite></a>). Auch für
+      <kbd class="userinput">scaly next</kbd> und
+      <kbd class="userinput">scaly publish</kbd>, die in einem git-Repository mit
+      Paketen arbeiten, ruft das Werkzeug es auf.</p>
+</section>
+<section id="install-what-where" class="section">
+<h2 class="title"><span class="label">1.5. </span>Woher es kommt</h2>
+<p class="para"><span id="install-what-where-indexterm-1" class="indexterm"></span>Alles, was ein Installationsskript an Dateien von Scaly holt, kommt
+      von einer einzigen Stelle, <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>downloads/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 45%"><col style="width: 55%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">latest</code></td>
+<td class="entry">eine Zeile: die neueste Version</td>
+</tr>
+<tr class="row"><td class="entry">die sieben Archive</td>
+<td class="entry">wie die Tabelle oben sie nennt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">SHA256SUMS-<wbr><var class="replaceable">Version</var></code></td>
+<td class="entry">die SHA-256 der Dateien dieser Version; für die neueste
+              Version liegt dieselbe Datei auch unter dem Namen
+              <code class="filename made">SHA256SUMS</code> dort</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">Archiv</var><wbr>.buildinfo</code>, <code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr><var class="replaceable">System</var><wbr>.profdata</code></td>
+<td class="entry">zu jedem Archiv mit Programmen, woraus und womit es
+              erzeugt wurde; kein Installationsskript liest diese Dateien
+              (<a class="xref" href="install-verifying.htm#install-verifying-rebuild">Abschnitt 6.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code></td>
+<td class="entry">die Lizenzen dessen, was in die Programme gelinkt ist,
+              zum Lesen vor dem Installieren</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr>vscode.vsix</code>, <code class="filename made">scaly-<wbr>visualstudio.vsix</code></td>
+<td class="entry">die Erweiterungen für die Editoren
+              (<a class="xref" href="install-editors.htm">Kapitel 4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die beiden Installationsskripte selbst liegen unter
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>install.sh</code> und
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>install.ps1</code>, und im Repository als
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> und
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code>. Sie sind Text; jedes
+      lässt sich lesen, bevor man es ausführt. Die Seite
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>download/</code> zeigt den Befehl für das
+      System, auf dem sie geöffnet wird.</p>
+<p class="para"><span id="install-what-where-indexterm-2" class="indexterm"></span>Die Toolchain hat eine eigene Version, eine Nummer wie
+      <code class="literal">0.2.38</code>. Eine Version, die erschienen ist, ändert
+      sich nicht mehr: Ihre Archive bleiben Byte für Byte, wie sie waren.
+      Wird von einem Installationsskript keine bestimmte Version verlangt,
+      liest es <code class="filename made">latest</code> und nimmt die
+      Version, die dort steht. Die Pakete haben eigene Versionen, die nicht
+      die der Toolchain sind
+      (<a class="xref" href="modules.htm#mod-package-versions">Abschnitt 21.3.3, „Versionen, und was Veröffentlichen heißt“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para">Die Quellen liegen im Repository
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>Scaly</code>. Wozu eine
+      Arbeitskopie gut ist und was sie braucht, sagt
+      <a class="xref" href="install-source.htm">Kapitel 5</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-installer.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Die Installationsskripte, Schritt für Schritt</span></a></nav>
+</footer>
+</body>
+</html>

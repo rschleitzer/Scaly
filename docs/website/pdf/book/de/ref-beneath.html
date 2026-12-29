@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 14. Die Module darunter – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="ref-images.html" title="Kapitel 13. Bilder in der Datei">
+<link rel="next" href="not-here.html" title="Anhang A. Was nicht enthalten ist">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-beneath.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 14. Die Module darunter</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-images.html" title="Kapitel 13. Bilder in der Datei"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="not-here.html" title="Anhang A. Was nicht enthalten ist"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-beneath.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-beneath" class="chapter">
+<h1 class="title"><span class="label">Kapitel 14. </span>Die Module darunter</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-beneath.html#ref-beneath-inflate"><span class="label">14.1. </span><code class="classname">PdfInflate</code>: DEFLATE dekodieren</a></li>
+<li class="section"><a href="ref-beneath.html#ref-beneath-truetype"><span class="label">14.2. </span><code class="classname">PdfTrueType</code>: eine Schriftdatei lesen</a></li>
+<li class="section"><a href="ref-beneath.html#ref-beneath-objects"><span class="label">14.3. </span><code class="classname">PdfObjects</code>: die Objekte eines PDF lesen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-beneath-indexterm-1" class="indexterm"></span>Ein Dokument baut auf drei weiteren Typen des Pakets auf:
+    einem, der Schriftdateien liest, dem Decoder für komprimierte Daten
+    und einem, der die Objekte eines PDF liest. Scaly verbirgt sie
+    nicht; ein Programm kann sie also nennen und aufrufen. Sie sind die
+    eigenen Werkzeuge des Pakets, gemacht für das, was
+    <code class="classname">PdfDocument</code> von ihnen braucht, und für nicht
+    mehr. Ihre Gestalt darf sich von einer Version zur nächsten ändern,
+    anders als die eines Dokuments. Dieses Kapitel beschreibt, was jeder
+    dieser Typen ist, und nennt seine wichtigsten Einstiegspunkte; wie
+    sie arbeiten, steht in <a class="xref" href="dev-fonts.html">Kapitel 3, „Schriften“ im Buch <cite>Entwicklerhandbuch</cite></a> und
+    <a class="xref" href="dev-images.html">Kapitel 4, „Bilder und Form-Objekte“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<p class="para">Zwei der drei sind nur Namen für eine Gruppe von Prozeduren, die
+    für den Typ aufgerufen werden und mit Puffern arbeiten, die der
+    Aufrufer ihnen übergibt; vom dritten, dem Decoder, legt ein Programm einen
+    Wert an.</p>
+<section id="ref-beneath-inflate" class="section">
+<h2 class="title"><span class="label">14.1. </span><code class="classname">PdfInflate</code>: DEFLATE dekodieren</h2>
+<p class="para"><span id="ref-beneath-inflate-indexterm-1" class="indexterm"></span><span id="ref-beneath-inflate-indexterm-2" class="indexterm"></span><span id="ref-beneath-inflate-indexterm-3" class="indexterm"></span>Das Modul <code class="literal">pdf.Inflate</code> dekodiert die
+      Komprimierung von PNG-Dateien, zlib und gzip (DEFLATE, RFC 1951)
+      und schreibt die Lauflängenkodierung von PDF. Von diesem Typ wird
+      ein Wert angelegt, denn das Dekodieren braucht Tabellen:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">var</span> inflate PdfInflate()
+<span class="k">procedure</span> run(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8], <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">procedure</span> run_lengths(data: Slice[u8], <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><code class="function">run</code> dekodiert <code class="literal">data</code>, den
+      reinen DEFLATE-Stream – hinter den zwei Bytes eines zlib-Kopfs,
+      falls er einen hat –, und hängt den Inhalt an
+      <code class="literal">out</code> an. Für einen Stream, der beschädigt ist
+      oder zu früh endet, antwortet die Prozedur mit falsch; was bis dahin
+      dekodiert wurde, bleibt in <code class="literal">out</code>. Die Komprimierung
+      verweist auf zuvor Dekodiertes zurück, und ein Stream sieht nur,
+      was er selbst geschrieben hat: Enthielt <code class="literal">out</code>
+      schon Bytes, so gilt ein Stream als beschädigt, wenn einer seiner
+      Verweise bis zu ihnen zurückreicht.
+      <code class="function">run_lengths</code> wird für den Typ aufgerufen und hängt
+      <code class="literal">data</code> so kodiert an, wie der Filter
+      RunLengthDecode eines PDF-Readers es liest. Eine Prozedur, die mit
+      DEFLATE komprimiert, gibt es nicht.</p>
+</section>
+<section id="ref-beneath-truetype" class="section">
+<h2 class="title"><span class="label">14.2. </span><code class="classname">PdfTrueType</code>: eine Schriftdatei lesen</h2>
+<p class="para"><span id="ref-beneath-truetype-indexterm-1" class="indexterm"></span>Das Modul <code class="literal">pdf.TrueType</code> liest
+      TrueType- und OpenType-Schriftdateien. Es baut aus einer Schrift
+      nichts auf: Die Bytes der Datei liegen in einem Puffer des
+      Aufrufers, und eine Schrift ist ein Datensatz aus Zahlen – wo in
+      diesem Puffer ihre Tabellen liegen und dazu die wenigen Werte, die
+      ein PDF verlangt –, der an eine Liste des Aufrufers angehängt wird.
+      Jede Frage zur Schrift wird dann aus den Bytes beantwortet; dafür
+      werden der Puffer, die Liste und die Stelle des Datensatzes darin
+      übergeben. <code class="classname">PdfDocument</code> führt einen solchen
+      Puffer und eine solche Liste für die Schriften, die ihm übergeben
+      werden.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> parse(data: Slice[u8], file: size_t, <span class="k">mutable</span> records: ref[Array[int]], <span class="k">mutable</span> names: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">function</span> glyph(data: Slice[u8], records: ref[Array[int]], r: size_t, ch: u32) <span class="k">returns</span> int
+<span class="k">function</span> advance(data: Slice[u8], records: ref[Array[int]], r: size_t, glyph: int) <span class="k">returns</span> int
+<span class="k">function</span> kern(data: Slice[u8], records: ref[Array[int]], r: size_t, first: int, second: int) <span class="k">returns</span> int
+<span class="k">procedure</span> name_as(data: Slice[u8], table: size_t, which: int, all: bool, <span class="k">mutable</span> to: ref[Array[u8]])
+<span class="k">procedure</span> subset(data: Slice[u8], records: ref[Array[int]], r: size_t, <span class="k">mutable</span> used: ref[Array[u8]], used_at: size_t, <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><code class="function">parse</code> liest die Schriftdatei, die in
+      <code class="literal">data</code> bei <code class="literal">file</code> beginnt, und
+      hängt ihren Datensatz an <code class="literal">records</code> und ihren
+      PostScript-Namen an <code class="literal">names</code> an. Für alles, was
+      keine für das Paket brauchbare Schrift ist
+      (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Abschnitt 12.3</a>), antwortet die Prozedur mit
+      falsch und hängt nichts an. <code class="function">glyph</code> liefert die
+      Nummer der Glyphe eines Zeichens, und 0, wenn es keine gibt oder wenn
+      sie jenseits der Glyphen liegt, die die Schrift zählt;
+      <code class="function">advance</code>
+      liefert die Breite einer Glyphe und <code class="function">kern</code> die
+      Unterschneidung zweier Glyphen, in den Einheiten der Schrift.
+      <code class="function">name_as</code> hängt einen der Namen einer Schrift an
+      – <code class="literal">which</code> ist 1 für die Familie, 6 für den
+      PostScript-Namen –, und zwar aus der Namenstabelle, die bei
+      <code class="literal">table</code> beginnt: als UTF-8, wenn
+      <code class="literal">all</code> wahr ist, sonst in ASCII mit einem
+      Fragezeichen für jedes andere Zeichen.
+      <code class="function">subset</code> schreibt die Schrift neu, nur mit den
+      Umrissen der Glyphen, die als benutzt markiert sind.
+      <code class="function">single</code> schreibt die Schriftdatei einer Schrift
+      mit PostScript-Umrissen: die Bytes, wie sie übergeben wurden, oder
+      bei einer Schriftsammlung die Tabellen der ersten Schrift als eigene
+      Datei. Sie alle lesen eine Schrift nur so weit, wie deren eigene
+      Datei reicht. Die Felder eines Datensatzes werden durch Konstanten
+      benannt, die mit <code class="literal">PTT_</code> beginnen;
+      <code class="constant">PTT_SIZE</code> gibt an, wie viele Zahlen ein
+      Datensatz hat.</p>
+</section>
+<section id="ref-beneath-objects" class="section">
+<h2 class="title"><span class="label">14.3. </span><code class="classname">PdfObjects</code>: die Objekte eines PDF lesen</h2>
+<p class="para"><span id="ref-beneath-objects-indexterm-1" class="indexterm"></span>Das Modul <code class="literal">pdf.Objects</code> liest eine PDF-Datei
+      so weit, wie es nötig ist, um ihre erste Seite in ein anderes
+      Dokument zu übernehmen: Es findet Objekte an ihren Köpfen, folgt
+      Verweisen, schlägt Schlüssel in Dictionarys nach, dekodiert einen
+      Stream und kopiert einen Wert mit allem, worauf er verweist. Ein
+      allgemeines Modul zum Lesen von PDF ist es nicht.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> first_page(data: Slice[u8]) <span class="k">returns</span> size_t
+<span class="k">procedure</span> media_box(data: Slice[u8], <span class="k">mutable</span> x: ref[int], <span class="k">mutable</span> y: ref[int], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool
+<span class="k">procedure</span> page_box(data: Slice[u8], <span class="k">mutable</span> x: ref[int], <span class="k">mutable</span> y: ref[int], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int], <span class="k">mutable</span> turn: ref[int]) <span class="k">returns</span> bool
+<span class="k">procedure</span> lookup(data: Slice[u8], dict: size_t, key: Slice[u8]) <span class="k">returns</span> size_t
+<span class="k">procedure</span> resolve(data: Slice[u8], from: size_t) <span class="k">returns</span> size_t
+<span class="k">procedure</span> stream_data(data: Slice[u8], dict: size_t, <span class="k">mutable</span> out: ref[Array[u8]]) <span class="k">returns</span> bool
+<span class="k">procedure</span> copy_direct(data: Slice[u8], from: size_t, <span class="k">mutable</span> out: ref[Array[u8]], depth: int) <span class="k">returns</span> bool</code></pre>
+<p class="para">Sie alle erwarten als <code class="literal">data</code> die Bytes der
+      ganzen Datei und geben Stellen darin an:
+      <code class="function">first_page</code> liefert, wo das Dictionary der
+      ersten Seite beginnt, <code class="function">lookup</code>, wo in dem
+      Dictionary an einer Stelle der Wert eines Schlüssels beginnt, und
+      <code class="function">resolve</code> die Stelle eines Werts, nachdem jedem
+      Verweis gefolgt wurde; 0 heißt durchweg <span class="quote">„nicht
+      gefunden“</span>. Eine Seite, deren Dictionary in der Datei nicht zu
+      Ende geht, wird nicht gefunden. Gibt es in der Datei zu einer Nummer
+      mehrere Objekte, so wird das letzte gefunden. Übersprungen wird ein
+      Wert nur bis zu einer Tiefe von
+      <code class="constant">PDF_NESTED_MOST</code>, das sind 256 ineinander
+      verschachtelte Arrays und Dictionarys: Geht ein Wert tiefer, so gilt
+      er als bis zum Ende der Datei reichend, und hinter ihm wird nichts
+      gefunden. Kopiert wird ein Wert samt dem, worauf er verweist, nur
+      32 Ebenen tief und höchstens bis zum
+      <code class="constant">PDF_COPIED_MOST</code>-Fachen der Dateilänge, dem
+      256-Fachen. <code class="function">media_box</code> liefert die MediaBox der
+      ersten Seite in Tausendsteln eines Punkts,
+      <code class="function">page_box</code> das, was ein PDF-Reader von der Seite
+      zeigt: diese Box, auf die CropBox beschnitten, mit ihrer linken
+      unteren Ecke und ihrer Größe vor jeder Drehung, und in
+      <code class="literal">turn</code> die Gradzahl, um die die Seite im
+      Uhrzeigersinn gedreht gezeigt wird.
+      <code class="function">stream_data</code> dekodiert einen Stream ohne Filter
+      oder einen, der nur FlateDecode und keinen Prädiktor hat, und
+      antwortet für jeden anderen mit falsch.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-images.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 13. Bilder in der Datei</span></a><a rel="next" class="next" href="not-here.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang A. Was nicht enthalten ist</span></a></nav>
+</footer>
+</body>
+</html>

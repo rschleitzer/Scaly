@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil VI. Releases und die Bücher – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-lsp.html" title="Kapitel 18. Der Sprachserver">
+<link rel="next" href="dev-release.html" title="Kapitel 19. Ein Release">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-release.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil VI. Releases und die Bücher</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-lsp.html" title="Kapitel 18. Der Sprachserver"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-release.html" title="Kapitel 19. Ein Release"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-release.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-release" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil VI. </span>Releases und die Bücher</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-release.html"><span class="label">Kapitel 19. </span>Ein Release</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-files"><span class="label">19.1. </span>Woraus ein Release besteht</a></li>
+<li class="section"><a href="dev-release.html#dev-release-script"><span class="label">19.2. </span>Das Skript, das ein Archiv baut</a></li>
+<li class="section"><a href="dev-release.html#dev-release-training"><span class="label">19.3. </span>Das Profil, und woran es trainiert wird</a></li>
+<li class="section"><a href="dev-release.html#dev-release-web"><span class="label">19.4. </span>Das Web-Archiv</a></li>
+<li class="section"><a href="dev-release.html#dev-release-vsix"><span class="label">19.5. </span>Die Pakete der Erweiterung</a></li>
+<li class="section"><a href="dev-release.html#dev-release-book"><span class="label">19.6. </span>Die Bücher</a></li>
+<li class="section"><a href="dev-release.html#dev-release-versions"><span class="label">19.7. </span>Versionen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-workflow"><span class="label">19.8. </span>Der Workflow</a></li>
+<li class="section"><a href="dev-release.html#dev-release-publish"><span class="label">19.9. </span>Der Plan, und die Herausgabe eines Release</a></li>
+<li class="section"><a href="dev-release.html#dev-release-installers"><span class="label">19.10. </span>Die Installationsskripte</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proof"><span class="label">19.11. </span>Der Nachweis, auf einem Rechner, der nichts gebaut hat</a></li>
+<li class="section"><a href="dev-release.html#dev-release-rules"><span class="label">19.12. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">19.13. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Kapitel 20. </span>Wie diese Bücher entstehen</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">20.1. </span>Die Reihe und ihre Dateien</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">20.2. </span>Kapitel aus Vorlagen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">20.3. </span>Beispiele, die noch einmal ausgeführt werden</a></li>
+<li class="section"><a href="dev-books.html#dev-books-reference"><span class="label">20.4. </span>Die Tabellen der Referenz</a></li>
+<li class="section"><a href="dev-books.html#dev-books-index"><span class="label">20.5. </span>Ein Stichwortverzeichnis für jedes Buch</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">20.6. </span>Die Prüfungen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">20.7. </span>Die Bücher setzen: ein Befehl</a></li>
+<li class="section"><a href="dev-books.html#dev-books-fonts"><span class="label">20.8. </span>Die Schriften der Bücher eines Release</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">20.9. </span>Die Kopie der Ausstattung, die zu den Büchern gehört</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">20.10. </span>Ein Kapitel hinzufügen, und ein Buch</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">20.11. </span>Eine Reihe in einer anderen Sprache</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tests"><span class="label">20.12. </span>Was die Bücher sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Kapitel 21. </span>Wie eine Änderung entsteht</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">21.1. </span>Das README ist die Aufstellung dessen, was enthalten ist und was nicht</a></li>
+<li class="section"><a href="dev-change.html#dev-change-standard"><span class="label">21.2. </span>dazzle und die Norm</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readers"><span class="label">21.3. </span>Worauf andere sich stützen, wird nicht ohne ein Wort unbrauchbar gemacht</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">21.4. </span>Der Quellbaum ist öffentlich</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">21.5. </span>Was ein Commit sagt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-suites"><span class="label">21.6. </span>Welche Suiten nach einer Änderung fällig sind</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-lsp.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 18. Der Sprachserver</span></a><a rel="next" class="next" href="dev-release.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 19. Ein Release</span></a></nav>
+</footer>
+</body>
+</html>

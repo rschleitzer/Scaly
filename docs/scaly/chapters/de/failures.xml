@@ -1,0 +1,685 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="failures">
+  <title>Wenn ein Programm scheitert</title>
+  <para>Auch in einem Programm, das der Compiler angenommen hat, kann noch
+    etwas schiefgehen, während es läuft: Es liest einen Platz, den es nicht
+    gibt, es verlässt sich auf eine Referenz, die nichts ist, das System hat
+    keinen Speicher mehr. Dieses Kapitel sagt, was Scaly dann tut – welche
+    Laufzeitfehler es bemerkt, was das Programm meldet und mit welchem
+    Status es endet, wie ein Laufzeitfehler abgefangen wird, sodass das
+    Programm weiterläuft, und welche Laufzeitfehler sich nicht abfangen
+    lassen. Am Ende steht, was Scaly <emphasis>nicht</emphasis>
+    bemerkt.</para>
+  <para>Diese Laufzeitfehler sind nicht die Fehler, die eine Routine mit
+    <code>throws</code> deklariert (<xref linkend="types-errors"/>). Ein
+    geworfener Fehler ist ein Wert, um den sich der Aufrufer kümmern muss,
+    und der Compiler achtet darauf. Ein Laufzeitfehler, wie ihn dieses
+    Kapitel meint, ist nirgends deklariert: Jede Indizierung kann einen
+    auslösen, und niemand wird gezwungen, ihn abzufangen.
+    <xref linkend="failures-thrown"/> stellt die beiden einander
+    gegenüber.</para>
+
+  <section xml:id="failures-stops">
+    <title>Was ein Programm beendet</title>
+    <para><indexterm><primary>Index außerhalb der Grenzen</primary></indexterm>Der Laufzeitfehler, dem man zuerst begegnet, ist ein Index
+      außerhalb seines Containers. Scaly prüft den Index eines
+      <code>Array</code>, eines <code>Vector</code> und eines
+      <code>Slice</code>, wenn ein Element gelesen und wenn eines geschrieben
+      wird, und ein Programm, das die Prüfung nicht besteht, endet
+      dort:</para>
+    <programlisting>var a Array[int]()
+a.add(1)
+print "reading"
+let x a[3]
+print "read `x`"</programlisting>
+<screen>$ scaly run slots.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+reading
+exit status 15</screen>
+    <para>Die Meldung nennt den Container, den Index und die Länge, die der
+      Container hatte. Sie geht an die Standardfehlerausgabe; der Status ist
+      15. Dass die Meldung <emphasis>über</emphasis> der Zeile steht, die das
+      Programm vor seinem Scheitern ausgegeben hat, liegt an der Reihenfolge
+      der beiden Ausgaben, nicht der Ereignisse: Was ein Programm ausgibt,
+      wird gesammelt und erst an seinem Ende geschrieben, wenn die Ausgabe in
+      eine Datei oder an ein anderes Programm geht, wie es bei dieser
+      Bildschirmausgabe der Fall war. In einem Terminal erscheinen die Zeilen
+      in der Reihenfolge, in der sie geschrieben wurden.</para>
+    <para><indexterm><primary><code>null</code></primary></indexterm>Der zweite Laufzeitfehler ist eine Referenz, von der es hieß, sie sei da, und die
+      nicht da ist. <code>x as ref[T]</code> macht aus einer Referenz, die
+      nichts sein darf, eine, die da ist, und prüft das:</para>
+    <programlisting>define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+{
+    let sure p as ref[Point]
+    sure.x
+}
+
+print "reading"
+print "`x_of(null)`"</programlisting>
+<screen>$ scaly run sure.scaly || echo "exit status $?"
+Scaly: null unwrapped as ref in _Z4x_of6OptionIR5PointE
+reading
+exit status 21</screen>
+    <para>Die Meldung nennt die Routine, in der die Umwandlung steht, und
+      zwar mit dem Namen, unter dem der Linker sie kennt:
+      <code>x_of</code> steht darin, mit den Typen ihrer Parameter dahinter.
+      Der Status ist 21.</para>
+    <para><indexterm><primary><code>exit</code> (Routine)</primary></indexterm>Ein Programm endet auch dort, wo es das selbst verlangt:
+      <code>exit(n)</code> beendet es mit Status <code>n</code>, und was es
+      bis dahin ausgegeben hat, wird noch geschrieben.</para>
+    <programlisting>print "leaving"
+exit(3)
+print "not reached"</programlisting>
+<screen>$ scaly run leave.scaly || echo "exit status $?"
+leaving
+exit status 3</screen>
+  </section>
+
+  <section xml:id="failures-statuses">
+    <title>Die Status</title>
+    <para><indexterm><primary>Exit-Status</primary></indexterm>Ein Programm, das bis zu seinem Ende gelaufen ist, endet mit Status
+      0. Die Laufzeitfehler, die Scaly bemerkt, haben je einen eigenen
+      Status. Ein Skript, das das Programm gestartet hat, kann sie also
+      unterscheiden, ohne die Meldung zu lesen:</para>
+    <informaltable>
+      <tgroup cols="4">
+        <colspec colwidth="1*"/>
+        <colspec colwidth="5*"/>
+        <colspec colwidth="5*"/>
+        <colspec colwidth="3*"/>
+        <thead>
+          <row>
+            <entry>Status</entry>
+            <entry>die Meldung beginnt mit</entry>
+            <entry>was geschehen ist</entry>
+            <entry>abgefangen als</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>11</entry>
+            <entry><computeroutput>String.get_length: malformed string length prefix at</computeroutput> oder einer anderen Routine von <code>String</code> anstelle von <code>get_length</code></entry>
+            <entry>worauf ein <code>String</code> zeigt, ist keine Zeichenkette</entry>
+            <entry>nicht abfangbar</entry>
+          </row>
+          <row>
+            <entry>15</entry>
+            <entry><computeroutput>Array[]: index out of bounds</computeroutput>, ebenso <code>Vector[]</code> und <code>Slice[]</code> sowie <code>at</code> und <code>put</code> der drei, wie in <computeroutput>Vector.put:</computeroutput></entry>
+            <entry>ein Index außerhalb seines Containers</entry>
+            <entry><code>OutOfBounds</code></entry>
+          </row>
+          <row>
+            <entry>18</entry>
+            <entry><computeroutput>Region.deserialize:</computeroutput>, <computeroutput>Region.serialize:</computeroutput>, <computeroutput>ReceivedRegion.fix:</computeroutput> oder <computeroutput>ReceivedRegion.fix_value:</computeroutput></entry>
+            <entry>eine von anderswo empfangene Region, oder eine, die gesendet werden soll, ist in sich nicht stimmig</entry>
+            <entry><code>InvalidRegion</code></entry>
+          </row>
+          <row>
+            <entry>19</entry>
+            <entry><computeroutput>Page.allocate: this page is OVERSIZED</computeroutput></entry>
+            <entry>von einer Speicherseite, die ein einziges großes Objekt enthält, wurde Speicher verlangt</entry>
+            <entry>nicht abfangbar</entry>
+          </row>
+          <row>
+            <entry>21</entry>
+            <entry><computeroutput>Scaly: null unwrapped as ref in</computeroutput></entry>
+            <entry><code>as ref[T]</code> traf auf null</entry>
+            <entry><code>NullReference</code></entry>
+          </row>
+          <row>
+            <entry>22</entry>
+            <entry><computeroutput>Array.add: adding</computeroutput> … <computeroutput>wraps around</computeroutput> oder <computeroutput>Array.extend:</computeroutput></entry>
+            <entry>eine Länge wuchs über das hinaus, was eine Länge fassen kann</entry>
+            <entry><code>SizeOverflow</code></entry>
+          </row>
+          <row>
+            <entry>23</entry>
+            <entry><computeroutput>Page.allocate_oversized: out of memory asking for</computeroutput>; anstelle des ersten Namens kann <code>Page.create_stack_bucket</code>, <code>Page.create_heap_bucket</code> oder <code>Region.deserialize</code> stehen</entry>
+            <entry>das System gab keinen Speicher mehr her</entry>
+            <entry><code>OutOfMemory</code></entry>
+          </row>
+          <row>
+            <entry>103</entry>
+            <entry><computeroutput>Fiber.create: stack mmap: refused, asked for</computeroutput></entry>
+            <entry>das System verweigerte den Speicher für einen Stack</entry>
+            <entry><code>ResourceExhausted</code></entry>
+          </row>
+          <row>
+            <entry>106</entry>
+            <entry><computeroutput>Scheduler.poll_io: deadlock -- nothing can make progress</computeroutput>, oder <code>Scheduler.run</code> oder <code>Scheduler.join</code> anstelle des ersten Namens</entry>
+            <entry>nichts kann weiterlaufen: Alles, was übrig ist, wartet auf etwas, das nicht geschehen kann</entry>
+            <entry><code>Deadlock</code></entry>
+          </row>
+          <row>
+            <entry>108</entry>
+            <entry><computeroutput>fiber stack overflow (guard page hit)</computeroutput></entry>
+            <entry>ein Task rief sich selbst zu tief auf</entry>
+            <entry>nicht abfangbar</entry>
+          </row>
+          <row>
+            <entry>110</entry>
+            <entry>nichts</entry>
+            <entry>in einen geschlossenen Kanal wurde gesendet</entry>
+            <entry>nicht abfangbar</entry>
+          </row>
+          <row>
+            <entry>139</entry>
+            <entry>nichts von Scaly</entry>
+            <entry>das System beendete das Programm, weil es Speicher las, der ihm nicht gehört (<xref linkend="failures-not-caught"/>)</entry>
+            <entry>nicht abfangbar</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Mit jedem Status der Tabelle endete unter macOS ein Programm, das mit
+      <command>scaly run</command> lief, und zwar mit der ersten Meldung der
+      jeweiligen Tabellenzeile; die anderen Meldungen
+      einer Tabellenzeile sind die, die das Laufzeitsystem für denselben
+      Status hat. Mit Status 15 und 21 endeten die beiden Programme oben, mit
+      106 und 108 die mit den Tasks in <xref linkend="failures-tasks"/>. Mit
+      Status 139 sagt die Shell, dass Signal 11 das Programm beendet hat; es
+      ist die Zahl des Systems, nicht die von Scaly. Mit Status 11 und 19
+      endeten zwei Programme, die selbst mit Zeigern und Speicherseiten
+      umgehen: Das eine ließ einen <code>String</code> auf Bytes zeigen, die
+      keine Zeichenkette sind, das andere bestimmte eine Speicherseite aus
+      einer Adresse in einem großen Puffer und verlangte Speicher von
+      ihr.</para>
+    <para>Die Tabelle ist nicht vollständig. <code>ResourceExhausted</code>
+      steht für alles, was das System verweigert, und jede verweigerte
+      Ressource hat einen eigenen Status: Neben dem Status 103 der Tabelle
+      beendet das Laufzeitsystem ein Programm mit 104 bei der Schutzseite
+      eines Stacks, mit 109 bei einem Thread, mit 111 oder 112 bei einer Pipe
+      und mit 113, wenn eine Tabelle eines Knotens in einem Cluster voll ist.
+      Für dieses Buch wurde kein Programm dazu gebracht, damit zu enden, und
+      auch nicht mit den wenigen Status, die das Laufzeitsystem für den Fall
+      hat, dass seine eigene Arbeit mit dem System misslingt; alle stehen in
+      <xref linkend="dev-runtime"/>.</para>
+    <para>Mit Status 2, 4 und 14 enden <command>scaly run</command> und
+      <command>scaly build</command>, wenn der Compiler das Programm nicht
+      annimmt; dann ist nichts gelaufen (<xref linkend="pitfalls"/>). Nichts
+      gelaufen ist auch, wenn ein Programm eine C-Routine deklariert
+      (<xref linkend="def-extern"/>), die es nirgends gibt:
+      <command>scaly run</command> endete mit Status 127 und einer Meldung,
+      die mit <computeroutput>JIT session error: Symbols not
+      found</computeroutput> (Symbole nicht gefunden) beginnt, und
+      <command>scaly build</command> mit Status 9, nach der eigenen Meldung
+      des Linkers.</para>
+  </section>
+
+  <section xml:id="failures-catch">
+    <title>Einen Laufzeitfehler abfangen</title>
+    <para><indexterm><primary><code>try</code> (Schlüsselwort)</primary></indexterm>Ein Laufzeitfehler wird dort abgefangen, wo das Programm etwas
+      dagegen tun kann, und zwar mit dem <code>try</code>, das auch geworfene
+      Fehler behandelt (<xref linkend="types-errors-try"/>). Ein
+      <code>when</code>-Zweig nennt die Art des Laufzeitfehlers, und seine
+      Bindung enthält, was die Meldung gesagt hätte:</para>
+    <programlisting>var a Array[int]()
+a.add(1)
+try let x a[3]
+    when e: OutOfBounds
+        print "no slot `e.index` among `e.length`"
+print "going on"</programlisting>
+<screen>no slot 3 among 1
+going on</screen>
+    <para>Das <code>try</code> muss nicht unmittelbar an der Indizierung
+      stehen. Es fängt ab, was in der Operation scheitert, die es schützt,
+      und sei es noch so tief in den Routinen, die diese Operation aufruft.
+      Ein Programm kann also auch einen Aufruf von fremdem Code
+      schützen. Ein <code>else</code> nimmt jede Art:</para>
+    <programlisting>function third(a: Array[int]) returns int
+    a[2]
+
+function third_or_zero(a: Array[int]) returns int
+{
+    try let x third(a)
+    else
+        return 0
+    x
+}
+
+var a Array[int]()
+a.add(1)
+print "`third_or_zero(a)`"
+a.add(2)
+a.add(3)
+print "`third_or_zero(a)`"</programlisting>
+<screen>0
+3</screen>
+    <para><indexterm><primary>Laufzeitfehler, Arten von</primary></indexterm>Diese Arten lassen sich in einem <code>when</code>-Zweig nennen, und
+      das enthalten ihre Bindungen:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="2*"/>
+        <colspec colwidth="5*"/>
+        <thead>
+          <row>
+            <entry>Art</entry>
+            <entry>Felder</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><code>OutOfBounds</code></entry>
+            <entry><code>index</code>, <code>length</code></entry>
+          </row>
+          <row>
+            <entry><code>NullReference</code></entry>
+            <entry><code>where</code>: die Routine, als C-Zeichenkette</entry>
+          </row>
+          <row>
+            <entry><code>InvalidRegion</code></entry>
+            <entry><code>what</code>, <code>address</code></entry>
+          </row>
+          <row>
+            <entry><code>SizeOverflow</code></entry>
+            <entry><code>added</code>, <code>length</code></entry>
+          </row>
+          <row>
+            <entry><code>OutOfMemory</code></entry>
+            <entry><code>what</code>, <code>bytes</code></entry>
+          </row>
+          <row>
+            <entry><code>ResourceExhausted</code></entry>
+            <entry><code>what</code>, <code>requested</code></entry>
+          </row>
+          <row>
+            <entry><code>Deadlock</code></entry>
+            <entry><code>what</code></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Ein Feld, das eine C-Zeichenkette ist – <code>where</code> und jedes
+      <code>what</code> –, wird durch Konstruktion zu einem
+      <code>String</code>:</para>
+    <programlisting>define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+{
+    let sure p as ref[Point]
+    sure.x
+}
+
+try let n x_of(null)
+    when e: NullReference
+        print "a null in `String(e.where)`"
+print "going on"</programlisting>
+<screen>a null in _Z4x_of6OptionIR5PointE
+going on</screen>
+
+    <section xml:id="failures-catch-care">
+      <title>Vier Dinge, die man heute über <code>try</code> wissen muss</title>
+      <para>Dieser Abschnitt beschreibt, was der Compiler dieses Buchs mit
+        einem <code>try</code> tut, und zeigt es jeweils an einem Programm.
+        Nichts davon ist eine Regel der Sprache, auf die man ein Programm
+        bauen sollte.</para>
+      <para><emphasis>Zweige ohne ein <code>else</code> lassen die anderen
+        Arten durch – stillschweigend.</emphasis> Ist ein Laufzeitfehler von
+        einer Art, die kein Zweig nennt, und gibt es kein <code>else</code>,
+        wird das Programm nicht angehalten, und es erfährt auch nichts davon:
+        Es läuft hinter dem <code>try</code> weiter. Hier liegt ein Index außerhalb
+        der Grenzen, der einzige Zweig wartet auf null, und die Funktion
+        liefert ihr Ergebnis, als wäre nichts geschehen:</para>
+      <programlisting>function fourth(a: Array[int]) returns int
+{
+    try let x a[3]
+        when e: NullReference
+            return 0 - 1
+    7
+}
+
+var a Array[int]()
+a.add(1)
+print "went on and answered `fourth(a)`"</programlisting>
+<screen>went on and answered 7</screen>
+      <para>Schließen Sie deshalb ein <code>try</code>, das Laufzeitfehler
+        abfängt, mit einem <code>else</code> ab, es sei denn, seine Zweige
+        nennen jede Art, an der die Operation scheitern kann.</para>
+      <para><emphasis>Ein Zweig, der nicht hinausführt, läuft ohne einen Wert
+        weiter.</emphasis> Nach einem abgefangenen Laufzeitfehler hat die
+        Bindung des <code>try</code> nie einen Wert bekommen. Ein Zweig, der
+        zurückkehrt, wie der in <code>third_or_zero</code> oben, bekommt das
+        nie zu spüren. Gibt ein Zweig nur etwas aus und lässt das Programm zu
+        einer Zeile weiterlaufen, die die Bindung liest, so liest diese Zeile
+        eine Zahl ohne Bedeutung: Das folgende Programm gab bei jedem
+        <command>scaly run</command> eine andere aus.</para>
+      <programlisting role="fragment">var a Array[int]()
+a.add(1)
+try let x a[3]
+else
+    print "no such slot"
+print "x is `x`"</programlisting>
+      <para><emphasis>Zweige zusammen mit einem <code>else</code> gehören in
+        eine Routine.</emphasis> Zwischen den Anweisungen eines Programms selbst
+        ist ein <code>try</code> mit einem <code>when</code>-Zweig und einem
+        <code>else</code> mehr, als <command>scaly run</command> heute
+        bewältigt, ob dort nun ein Laufzeitfehler abgefangen oder ein
+        geworfener Fehler behandelt wird. Der Befehl lehnt das
+        Programm nicht ab; er scheitert selbst, mit Status 134 und einer
+        Meldung, die für seine Entwickler gedacht ist:</para>
+      <programlisting role="fragment">var a Array[int]()
+a.add(1)
+try let x a[3]
+    when e: NullReference
+        print "a null"
+    else
+        print "something else"
+print "going on"</programlisting>
+      <programlisting role="fragment">Basic Block in function 'main' does not have terminator!
+label %try.unmatched
+LLVM ERROR: Broken module found, compilation aborted!</programlisting>
+      <para><command>scaly build</command> baute dasselbe Programm, und das
+        gebaute Programm fing den Laufzeitfehler in seinem
+        <code>else</code> ab. Dieselben Zeilen in einer Prozedur laufen auch
+        unter <command>scaly run</command> und fangen den Laufzeitfehler ab.
+        Auf oberster Ebene kommt dieser Befehl mit Zweigen allein zurecht, wie
+        die Programme oben zeigen, und ebenso mit einem <code>else</code>
+        allein.</para>
+      <para><emphasis>Ein <code>try</code> um eine Routine mit
+        <code>throws</code> behandelt, was die Routine wirft, und fängt keinen
+        Laufzeitfehler ab.</emphasis> Sein <code>else</code> nimmt den
+        geworfenen Fehler und lässt einen Laufzeitfehler in der Routine
+        durch: Beim ersten Aufruf unten liefert das <code>else</code> das
+        Ergebnis, der zweite beendet das Programm.</para>
+      <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function third(a: Array[int]) returns int throws Problem
+{
+    if a.length = 0
+        throw Problem.Empty(0)
+    a[2]
+}
+
+function third_or_zero(a: Array[int]) returns int
+{
+    try let x third(a)
+    else
+        return 0
+    x
+}
+
+var a Array[int]()
+print "`third_or_zero(a)`"
+a.add(1)
+print "`third_or_zero(a)`"</programlisting>
+<screen>$ scaly run throwing.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 2, length 1)
+0
+exit status 15</screen>
+      <para>Auch kann kein Zweig eines solchen <code>try</code> neben den
+        Varianten des geworfenen Fehlers eine Art von Laufzeitfehler nennen;
+        der Compiler meldet dann <computeroutput>unknown variant:
+        OutOfBounds</computeroutput> (unbekannte Variante). Abgefangen wird
+        ein Laufzeitfehler eine Routine weiter außen, von einem
+        <code>try</code> um eine Routine, die nichts wirft:</para>
+      <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function third(a: Array[int]) returns int throws Problem
+{
+    if a.length = 0
+        throw Problem.Empty(0)
+    a[2]
+}
+
+function third_or_zero(a: Array[int]) returns int
+{
+    try let x third(a)
+    else
+        return 0
+    x
+}
+
+function third_or_less(a: Array[int]) returns int
+{
+    try let x third_or_zero(a)
+    else
+        return 0 - 1
+    x
+}
+
+var a Array[int]()
+print "`third_or_less(a)`"
+a.add(1)
+print "`third_or_less(a)`"</programlisting>
+<screen>0
+-1</screen>
+    </section>
+  </section>
+
+  <section xml:id="failures-thrown">
+    <title>Geworfene Fehler sind etwas anderes</title>
+    <para><indexterm><primary><code>throws</code> (Schlüsselwort)</primary></indexterm>Ein Fehler, den eine Routine mit <code>throws</code> deklariert,
+      gehört zu ihrer Signatur (<xref linkend="types-errors-throws"/>). Ein
+      Programm, dessen Aufruf ihn übergeht, scheitert nicht erst später: Der
+      Compiler nimmt es gar nicht an:</para>
+    <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n &gt; 9
+        throw Problem.TooLong(n)
+    n
+}
+
+let v check(0)
+print "`v`"</programlisting>
+<screen>$ scaly run unhandled.scaly || echo "exit status $?"
+unhandled.scaly:12:1: error: the error of this throws call is not handled: the value bound here is the Result wrapper read as a success, not the callee's result -- wrap the call in a try, or choose over it and rethrow
+exit status 4</screen>
+    <para>Mit seinem <code>try</code> liest sich der Aufruf wie das
+      Abfangen eines Laufzeitfehlers – dasselbe Schlüsselwort,
+      <code>when</code>-Zweige, die die Varianten des deklarierten Fehlers
+      nennen, ein <code>else</code> für den Rest:</para>
+    <programlisting>define Problem union(Empty: int, TooLong: int)
+
+function check(n: int) returns int throws Problem
+{
+    if n = 0
+        throw Problem.Empty(0)
+    if n &gt; 9
+        throw Problem.TooLong(n)
+    n
+}
+
+function checked(n: int) returns int
+{
+    try let v check(n)
+        when e: TooLong
+            return 9
+        else
+            return 0
+    v
+}
+
+print "`checked(5)`, `checked(0)` and `checked(12)`"</programlisting>
+<screen>5, 0 and 9</screen>
+    <para>Auch hier darf das <code>else</code> nicht fehlen. Der Compiler
+      dieses Buchs nahm ein <code>try</code> um <code>check</code> an, das
+      nur den einen Zweig für <code>TooLong</code> und kein <code>else</code>
+      hatte, und bei einem Fehler <code>Empty</code> lief dann dieser Zweig,
+      mit dem Wert dieses Fehlers in der Bindung des Zweigs.</para>
+    <para>Der Unterschied liegt darin, wer handeln muss. Mit einem geworfenen
+      Fehler sagt die Routine <quote>Das kann vorkommen, kümmere dich
+      darum</quote>, und das ist der richtige Weg für alles, dessen
+      Behandlung man von einem Aufrufer erwarten kann: eine Datei, die nicht
+      da ist, eine Eingabe, die sich nicht parsen lässt. Ein Laufzeitfehler
+      sagt, dass das Programm selbst falsch ist, und ihn abzufangen ist
+      etwas für die Stellen, an denen es trotzdem weitergehen muss – für
+      einen Server, der lieber eine Anfrage verliert als alle.</para>
+  </section>
+
+  <section xml:id="failures-parallel">
+    <title>In einer Schleife, die skaliert</title>
+    <para><indexterm><primary>Schleifen, parallele</primary></indexterm>Die Runden eines <code>for</code> können gleichzeitig auf mehreren
+      Kernen laufen (<xref linkend="scaling-loops"/>), und ein Programm darf
+      sich deswegen nicht anders verhalten. Eine Runde, die scheitert, beendet
+      das Programm mit derselben Meldung und demselben Status wie in einer
+      Schleife, die der Reihe nach läuft. Der Compiler lässt die Runden der
+      folgenden Schleife nebeneinander laufen, wie <option>--task-plan</option>
+      meldet, und ihre fünfte Runde schreibt auf einen Platz, den es nicht
+      gibt:</para>
+    <programlisting>function cube(x: int) returns int
+    x * x * x
+
+var cubes Vector[int](4)
+print "filling"
+for i in 5
+    cubes.put(i, cube(i))
+print "filled"</programlisting>
+<screen>$ scaly run filling.scaly || echo "exit status $?"
+Vector.put: index out of bounds (index 4, length 4)
+filling
+exit status 15
+$ scalyc --task-plan filling.scaly
+task-plan: 1 for-loops, 1 parallelizable
+task-plan: filling.scaly:6:1: parallel</screen>
+    <para>Ein <code>try</code> um die Routine, die die Schleife enthält,
+      fängt den Laufzeitfehler einer Runde ab, auf welchem Kern die Runde
+      auch lief:</para>
+    <programlisting>function cube(x: int) returns int
+    x * x * x
+
+procedure fill(mutable cubes: Vector[int], n: int) returns int
+{
+    for i in n
+        cubes.put(i, cube(i))
+    n
+}
+
+var cubes Vector[int](4)
+try let filled fill(cubes, 5)
+    when e: OutOfBounds
+        print "no slot `e.index` among `e.length`"
+print "going on"</programlisting>
+<screen>no slot 4 among 4
+going on</screen>
+    <para>Scheitern mehrere Runden, so kommt ein einziger Laufzeitfehler an;
+      schreiben Sie nichts, was davon abhängt, welcher es ist.</para>
+  </section>
+
+  <section xml:id="failures-tasks">
+    <title>In einem Task</title>
+    <para><indexterm><primary>Tasks</primary></indexterm>Ein Task – eine Routine, die mit <code>Scheduler.spawn</code>
+      gestartet wurde, wie die Handler und Clients in
+      <xref linkend="scaling-connections"/> – hat einen eigenen Stack und
+      damit auch eigene <code>try</code>. Ein Task fängt ab, was in ihm
+      scheitert, und läuft weiter:</para>
+    <programlisting>procedure worker()
+{
+    var a Array[int]()
+    a.add(1)
+    try let x a[3]
+        when e: OutOfBounds
+            print "the task caught slot `e.index`"
+    print "the task goes on"
+}
+
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+Scheduler.spawn(&amp;worker)
+Scheduler.run()
+print "all tasks are done"</programlisting>
+<screen>the task caught slot 3
+the task goes on
+all tasks are done</screen>
+    <para>Was ein Task nicht abfängt, beendet das ganze Programm, nicht nur
+      den Task, und ein <code>try</code> außerhalb des Tasks reicht nicht in
+      ihn hinein – nicht einmal eines um den Aufruf, der die Tasks
+      ausführt:</para>
+    <programlisting>procedure worker()
+{
+    var a Array[int]()
+    a.add(1)
+    let x a[3]
+    print "not reached"
+}
+
+let page Page.allocate_page()
+let sched Scheduler.create(page)
+Scheduler.spawn(&amp;worker)
+try Scheduler.run()
+else
+    print "caught outside the task"
+print "not reached either"</programlisting>
+<screen>$ scaly run taskout.scaly || echo "exit status $?"
+Array[]: index out of bounds (index 3, length 1)
+exit status 15</screen>
+    <para>Zwei Laufzeitfehler gibt es nur mit Tasks und den Kanälen zwischen
+      ihnen. Ein Task, dessen Rekursion über seinen Stack hinausgeht, beendet
+      das Programm mit <computeroutput>fiber stack overflow (guard page
+      hit)</computeroutput> (Stacküberlauf eines Fibers, Schutzseite
+      getroffen) und Status 108, und kein <code>try</code> fängt das ab. Und
+      wenn alles, was übrig ist, auf etwas wartet, das nicht geschehen kann –
+      etwa ein Programm, das aus einem Kanal empfängt, in den niemand sendet
+      –, endet das Programm mit der Deadlock-Meldung der Tabelle und Status
+      106; diese Art kann ein <code>try</code> nennen.</para>
+  </section>
+
+  <section xml:id="failures-not-caught">
+    <title>Was sich nicht abfangen lässt</title>
+    <para><indexterm><primary>Speicherzugriffsfehler</primary></indexterm>Ein <code>try</code> fängt die sieben Arten aus
+      <xref linkend="failures-catch"/> ab. Die anderen Laufzeitfehler, die Scaly
+      bemerkt – in der Tabelle der Status heißen sie „nicht abfangbar“ –,
+      beenden das Programm, gleich welches <code>try</code> um sie herum steht.
+      Und wenn das System das Programm beendet, wird das Programm nicht mehr
+      gefragt. Zwei Wege führen dorthin, die weder C noch das Rechnen mit
+      Zeigern brauchen:</para>
+    <itemizedlist>
+      <listitem><para>Das Lesen durch eine <code>ref[T]?</code>, die nichts
+        ist, ohne Prüfung. Der Compiler lässt zu, dass eine optionale Referenz
+        so gelesen wird, wie sie dasteht; ist sie null, wird Speicher gelesen,
+        der nicht dem Programm gehört. Ein <code>try</code> um das Lesen
+        ändert nichts: Das Programm unten endete mit Status 139 und ohne
+        Meldung.</para></listitem>
+      <listitem><para>Eine Rekursion, die nie endet, außerhalb eines Tasks.
+        Der Stack wird aufgebraucht, und das System beendet das Programm auf
+        dieselbe Weise, mit demselben Status.</para></listitem>
+    </itemizedlist>
+    <programlisting role="fragment">define Point(var x: int)
+
+function x_of(p: ref[Point]?) returns int
+    p.x
+
+try let n x_of(null)
+else
+    print "caught"
+print "going on"</programlisting>
+    <para>Gegen das Erste hilft es, die Referenz zu prüfen oder sie mit
+      <code>as ref[T]</code> umzuwandeln; scheitert die Umwandlung, gibt es
+      eine Meldung, und der Laufzeitfehler lässt sich abfangen
+      (<xref linkend="failures-stops"/>).</para>
+  </section>
+
+  <section xml:id="failures-unnoticed">
+    <title>Was Scaly nicht bemerkt</title>
+    <para><indexterm><primary>ganze Zahlen</primary></indexterm>Manches, wofür andere Sprachen ein Programm anhalten, bleibt
+      unbemerkt, und das Programm läuft mit dem Ergebnis weiter:</para>
+    <programlisting>let big 9223372036854775807
+let more big + 1
+let zero 0.0
+print "`more` and `1.0 / zero`"</programlisting>
+<screen>-9223372036854775808 and inf</screen>
+    <para>Eine ganze Zahl, die über ihren Typ hinauswächst, springt ans andere
+      Ende des Wertebereichs; eine Gleitkommadivision durch null liefert
+      unendlich. Zwei weitere Fälle haben kein Ergebnis, das den Namen
+      verdient. Eine <emphasis>ganzzahlige</emphasis> Division durch null
+      wird nicht geprüft: Auf dem Rechner, auf dem die Programme dieses Buchs
+      liefen, lief ein Programm, das 7 durch eine Null teilte, einfach weiter
+      und gab bei jedem Lauf eine andere Zahl aus. Auch <code>unwrap()</code>
+      wird bei einer Option, die nichts ist, nicht geprüft: Bei einer
+      <code>Option[int]</code>, die <code>None</code> war, lieferte es eine
+      Zahl ohne Bedeutung, und das Programm lief weiter. Prüfen Sie einen
+      Divisor, der null sein kann, und fragen Sie eine Option mit
+      <code>is_none()</code> ab, oder geben Sie <code>unwrap_or</code> den
+      Wert mit, den es stattdessen liefern soll.</para>
+    <para>Es wird auch nicht jeder Index geprüft. Die Prüfung aus
+      <xref linkend="failures-stops"/> ist die der drei Container; der Index
+      eines Arrays fester Größe, <code>var buf int[2]</code>, wird nicht
+      geprüft: Ein Programm, das <code>buf[5]</code> las, lief mit dem weiter,
+      was gerade hinter dem Array lag, einer Zahl ohne Bedeutung.</para>
+  </section>
+
+</chapter>

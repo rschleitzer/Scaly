@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Größen, Symbole und Schlüsselwörter – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="lists.html" title="Kapitel 5. Listen und Rekursion">
+<link rel="next" href="tree.html" title="Kapitel 7. Das Dokument als Baum">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../quantities.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 6. Größen, Symbole und Schlüsselwörter</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="lists.html" title="Kapitel 5. Listen und Rekursion"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="tree.html" title="Kapitel 7. Das Dokument als Baum"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../quantities.html">English</a></nav>
+</header>
+<main id="text">
+<section id="quantities" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Größen, Symbole und Schlüsselwörter</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="quantities.html#quantities-lengths"><span class="label">6.1. </span>Längen mit Maßeinheiten</a></li>
+<li class="section"><a href="quantities.html#quantities-arithmetic"><span class="label">6.2. </span>Mit Längen rechnen</a></li>
+<li class="section"><a href="quantities.html#quantities-symbols"><span class="label">6.3. </span>Symbole</a></li>
+<li class="section"><a href="quantities.html#quantities-keywords"><span class="label">6.4. </span>Schlüsselwörter</a></li>
+<li class="section"><a href="quantities.html#quantities-characters"><span class="label">6.5. </span>Zeichen</a></li>
+<li class="section"><a href="quantities.html#quantities-kinds"><span class="label">6.6. </span>Die bisherigen Arten von Werten</a></li>
+<li class="section"><a href="quantities.html#quantities-exercises"><span class="label">6.7. </span>Übungen</a></li>
+<li class="section"><a href="quantities.html#quantities-solutions"><span class="label">6.8. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Zahlen, Zeichenketten, Wahrheitswerte, Listen und Prozeduren hat
+    DSSSL von Scheme übernommen. In diesem Kapitel kommen die Arten von
+    Werten hinzu, die DSSSL hat, weil es eine Sprache für den Satz ist:
+    Längen, die ihre Maßeinheit mit sich führen und beim Rechnen
+    berücksichtigen, Symbole, die eine von mehreren Möglichkeiten benennen,
+    und Schlüsselwörter, die ein Argument benennen. Am Ende folgen noch die
+    Zeichen. Damit ist die Ausdruckssprache so weit vollständig, dass es mit
+    den Dokumenten weitergehen kann.</p>
+<section id="quantities-lengths" class="section">
+<h2 class="title"><span class="label">6.1. </span>Längen mit Maßeinheiten</h2>
+<p class="para">Eine Seite ist 210 Millimeter breit, eine Schrift 11 Punkt groß,
+      ein Rand einen Zoll breit. Ein Stylesheet ist voll von Längen, und sie
+      haben verschiedene Maßeinheiten. In den meisten Sprachen ist eine
+      Länge eine bloße Zahl, und wer programmiert, muss sich selbst merken,
+      in welcher Maßeinheit sie gemeint ist. In DSSSL ist eine Länge ein
+      Wert eigener Art, eine <dfn class="firstterm">Größe</dfn><span id="quantities-lengths-indexterm-1" class="indexterm"></span>, und wird als Zahl
+      geschrieben, der die Maßeinheit unmittelbar folgt. Die Datei
+      <code class="filename">lengths.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="n">12pt</span>                           ==&#62; <span class="n">12pt</span>
+<span class="n">0.5pt</span>                          ==&#62; <span class="n">0.5pt</span>
+<span class="n">1in</span>                            ==&#62; <span class="n">72pt</span>
+<span class="n">1pica</span>                          ==&#62; <span class="n">12pt</span>
+<span class="n">1cm</span>                            ==&#62; <span class="n">28.3465pt1</span>
+<span class="n">10mm</span>                           ==&#62; <span class="n">28.3465pt1</span>
+<span class="n">2.54cm</span>                         ==&#62; <span class="n">72pt1</span></code></pre>
+<p class="para"><span id="quantities-lengths-indexterm-2" class="indexterm"></span>Diese Maßeinheiten kennt die Sprache:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Maßeinheit</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">m</code></td>
+<td class="entry">Meter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cm</code></td>
+<td class="entry">Zentimeter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mm</code></td>
+<td class="entry">Millimeter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">in</code></td>
+<td class="entry">Zoll (inch), 2,54 cm</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pt</code></td>
+<td class="entry">Punkt, der 72. Teil eines Zolls</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pica</code></td>
+<td class="entry">Pica, 12 Punkt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zwischen der Zahl und der Maßeinheit steht kein Leerzeichen:
+      <code class="literal">12pt</code> ist eine Länge, <code class="literal">12 pt</code> ist
+      die Zahl 12, gefolgt von einem Namen.</p>
+<p class="para">Die Satzmaschine zeigt jede Länge in Punkt, gleich in welcher
+      Maßeinheit sie geschrieben wurde: Ein Zoll ist
+      <code class="literal">72pt</code>. Längen, die in Metern, Zentimetern oder
+      Millimetern geschrieben sind, erscheinen mit einer weiteren Ziffer
+      hinter der Maßeinheit, zum Beispiel <code class="literal">28.3465pt1</code> für
+      einen Zentimeter. So schreibt die Satzmaschine eine Größe, die sie als
+      Zahl mit Nachkommastellen speichert; die Ziffer gibt an, in welcher
+      Potenz die Länge steht, 1 bei einer gewöhnlichen Länge. Lesen Sie
+      <code class="literal">28.3465pt1</code> als 28,3465 Punkt. In dieser Form zeigt
+      die Satzmaschine Werte an; Sie selbst schreiben sie nie.</p>
+</section>
+<section id="quantities-arithmetic" class="section">
+<h2 class="title"><span class="label">6.2. </span>Mit Längen rechnen</h2>
+<p class="para"><span id="quantities-arithmetic-indexterm-1" class="indexterm"></span>Die Rechenprozeduren aus <a class="xref" href="expressions.html">Kapitel 2, „Ausdrücke“</a>
+      lassen sich auch auf Längen anwenden und achten dabei auf die
+      Maßeinheiten. Die Datei
+      <code class="filename">arithmetic.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(+ <span class="n">1in</span> <span class="n">12pt</span>)                   ==&#62; <span class="n">84pt</span>
+(- <span class="n">1in</span> <span class="n">12pt</span>)                   ==&#62; <span class="n">60pt</span>
+(* <span class="n">2</span> <span class="n">12pt</span>)                     ==&#62; <span class="n">24pt</span>
+(/ <span class="n">1in</span> <span class="n">2</span>)                      ==&#62; <span class="n">36pt</span>
+(* <span class="n">1.5</span> <span class="n">10pt</span>)                   ==&#62; <span class="n">15pt1</span>
+(- <span class="n">210mm</span> <span class="n">50mm</span>)                 ==&#62; <span class="n">453.543pt1</span>
+(max <span class="n">10pt</span> <span class="n">1pica</span>)               ==&#62; <span class="n">12pt</span>
+(&#60; <span class="n">1cm</span> <span class="n">1in</span>)                    ==&#62; <span class="n">#t</span>
+(= <span class="n">1in</span> <span class="n">72pt</span>)                   ==&#62; <span class="n">#t</span>
+(/ <span class="n">1in</span> <span class="n">1pt</span>)                    ==&#62; <span class="n">72</span>
+(/ <span class="n">210mm</span> <span class="n">1in</span>)                  ==&#62; <span class="n">8.26772</span>
+(/ (- <span class="n">210mm</span> <span class="n">50mm</span>) <span class="n">1mm</span>)         ==&#62; <span class="n">160</span>
+(* <span class="n">2cm</span> <span class="n">3cm</span>)                    ==&#62; <span class="n">4821.13pt2</span></code></pre>
+<p class="para">Die Regeln sind die der Physik.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Längen lassen sich addieren, subtrahieren und vergleichen, in
+          beliebig gemischten Maßeinheiten: Ein Zoll und zwölf Punkt sind 84
+          Punkt.</p>
+</li>
+<li class="listitem"><p class="para">Eine Länge, mit einer Zahl multipliziert oder durch eine Zahl
+          geteilt, ergibt eine Länge. So leitet man gewöhnlich ein Maß aus
+          einem anderen ab: einen Zeilenabstand vom 1,2-Fachen der
+          Schriftgröße, die Hälfte der Seitenbreite.</p>
+</li>
+<li class="listitem"><p class="para">Eine Länge, durch eine Länge geteilt, ergibt eine reine Zahl:
+          Diese Zahl besagt, wie oft die eine in die andere passt. Wer durch eine
+          Maßeinheit teilt, erhält deshalb aus einer Länge die Anzahl dieser
+          Einheiten:
+          <code class="literal">(/ <var class="replaceable">Länge</var> 1mm)</code> ist
+          die Länge in Millimetern.</p>
+</li>
+<li class="listitem"><p class="para">Eine Länge mal eine Länge ergibt einen Flächeninhalt; gezeigt
+          wird er mit <code class="literal">pt2</code>. Sie werden ihn selten
+          brauchen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was die Regeln verbieten, ist der klassische Fehler. Das
+      Stylesheet <code class="filename">mixed.dsl</code> addiert eine Länge und eine
+      Zahl:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (number-&#62;string (debug (+ <span class="n">12pt</span> <span class="n">2</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d mixed.dsl xml.dcl empty.xml</kbd>
+dazzle:mixed.dsl:7:34:E: incompatible dimensions</pre>
+<p class="para">Zwölf Punkt plus zwei ist weder eine Länge noch eine Zahl, und das
+      meldet die Satzmaschine auch, nämlich unverträgliche Dimensionen.
+      (Das <span id="quantities-arithmetic-indexterm-2" class="indexterm"></span><code class="literal">debug</code> in dieser Datei ist die Prozedur, auf
+      der die Werkbank aufbaut: Es meldet den Wert seines Arguments und gibt
+      ihn zurück. Hier bekommt es nie einen.)</p>
+<p class="para">Eine Länge ist keine Zahl, auch dann nicht, wenn eine Anzahl von
+      Punkten gemeint ist. Die Datei <code class="filename">own.dsl</code> zeigt die
+      Prädikate und einige Definitionen von der Art, mit der jedes
+      Stylesheet beginnt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-unit</span> px (/ <span class="n">1in</span> <span class="n">96</span>))
+
+(<span class="k">define</span> %page-width%  <span class="n">210mm</span>)
+(<span class="k">define</span> %margin%      <span class="n">25mm</span>)
+(<span class="k">define</span> %text-width%  (- %page-width% (* <span class="n">2</span> %margin%)))
+
+(<span class="k">define</span> (in-mm length)
+  (string-append (number-&#62;string (/ length <span class="n">1mm</span>)) <span class="s">" mm"</span>))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="n">96px</span>                           ==&#62; <span class="n">72pt</span>
+<span class="n">10px</span>                           ==&#62; <span class="n">7.5pt</span>
+%text-width%                   ==&#62; <span class="n">453.543pt1</span>
+(/ %text-width% <span class="n">1mm</span>)           ==&#62; <span class="n">160</span>
+(in-mm %text-width%)           ==&#62; <span class="s">"160 mm"</span>
+(in-mm <span class="n">1in</span>)                    ==&#62; <span class="s">"25.4 mm"</span>
+(quantity? <span class="n">12pt</span>)               ==&#62; <span class="n">#t</span>
+(number? <span class="n">12pt</span>)                 ==&#62; <span class="n">#f</span>
+(quantity? <span class="n">12</span>)                 ==&#62; <span class="n">#t</span>
+(number? <span class="n">12</span>)                   ==&#62; <span class="n">#t</span></code></pre>
+<p class="para"><span id="quantities-arithmetic-indexterm-3" class="indexterm"></span><code class="literal">define<span class="nb">-u</span>nit</code> deklariert eine eigene Maßeinheit
+      mithilfe einer Größe; hier ist ein Pixel der 96. Teil eines Zolls, wie
+      in den Webbrowsern. Wie eine Definition steht es auf der obersten
+      Ebene des Stylesheets.</p>
+<p class="para"><span id="quantities-arithmetic-indexterm-4" class="indexterm"></span>Die Namen zwischen Prozentzeichen sind gewöhnliche Namen. Mit den
+      Prozentzeichen kennzeichnen Autoren von Stylesheets üblicherweise die
+      Werte, die zum Ändern gedacht sind, wenn jemand das Stylesheet
+      anpasst: die Maße der Seite, die Schriften, die Schalter.</p>
+<p class="para"><span id="quantities-arithmetic-indexterm-5" class="indexterm"></span><code class="literal">in<span class="nb">-m</span>m</code> bildet aus einer Länge eine Zeichenkette,
+      indem es sie zuerst in eine Zahl umwandelt.
+      <span id="quantities-arithmetic-indexterm-6" class="indexterm"></span><code class="literal">number<span class="nb">-&#62;</span>string</code> nimmt nur Zahlen an; eine Länge muss
+      durch eine Maßeinheit geteilt werden, bevor sie sich ausgeben
+      lässt.</p>
+<p class="para">Die letzten vier Zeilen zeigen, wie sich die Arten zueinander
+      verhalten: Jede Zahl ist eine Größe, und zwar eine ohne Maßeinheit,
+      aber eine Länge ist keine Zahl.</p>
+</section>
+<section id="quantities-symbols" class="section">
+<h2 class="title"><span class="label">6.3. </span>Symbole</h2>
+<p class="para"><span id="quantities-symbols-indexterm-1" class="indexterm"></span>Eine Schrift ist aufrecht oder kursiv. Ein Absatz wird
+      linksbündig, rechtsbündig, zentriert oder im Blocksatz gesetzt. Für
+      solche Entscheidungen, bei denen es nur wenige feste Möglichkeiten
+      gibt, haben andere Sprachen Aufzählungstypen oder verwenden
+      Zeichenketten. DSSSL hat <dfn class="firstterm">Symbole</dfn><span id="quantities-symbols-indexterm-2" class="indexterm"></span>. Ein Symbol
+      ist ein Name, der als Wert verwendet wird: Er steht für nichts als
+      sich selbst. Geschrieben wird es mit einem Apostroph davor, so wie Sie
+      seit <a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“</a> <code class="literal">'italic</code>
+      (kursiv) schreiben. Die Datei <code class="filename">symbols.dsl</code>
+      definiert</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (opposite side)
+  (<span class="k">case</span> side
+    ((left)  'right)
+    ((right) 'left)
+    (<span class="k">else</span>    side)))</code></pre>
+<p class="para">und probiert aus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">'italic                        ==&#62; italic
+(symbol? 'italic)              ==&#62; <span class="n">#t</span>
+(symbol? <span class="s">"italic"</span>)             ==&#62; <span class="n">#f</span>
+(equal? 'bold 'bold)           ==&#62; <span class="n">#t</span>
+(equal? 'bold 'Bold)           ==&#62; <span class="n">#f</span>
+(symbol-&#62;string 'bold)         ==&#62; <span class="s">"bold"</span>
+(string-&#62;symbol <span class="s">"bold"</span>)        ==&#62; bold
+'(start center end)            ==&#62; (start center end)
+(opposite 'left)               ==&#62; right
+(opposite 'top)                ==&#62; top
+(<span class="k">if</span> (even? <span class="n">7</span>) 'left 'right)    ==&#62; right</code></pre>
+<p class="para">Der Apostroph ist der aus <a class="xref" href="lists.html#lists-quote">Abschnitt 5.2</a>, und er
+      bewirkt hier dasselbe wie dort: Er hält die Satzmaschine davon ab, das
+      Folgende auszuwerten. Ein Name ohne Apostroph wird nachgeschlagen, wie
+      <code class="literal">page<span class="nb">-w</span>idth</code> in
+      <a class="xref" href="definitions.html">Kapitel 3, „Namen und Prozeduren“</a>; ein Name mit Apostroph wird als Wert
+      genommen. Den Apostroph zu vergessen ist das häufigste Versehen
+      überhaupt. Das Stylesheet <code class="filename">unquoted.dsl</code> verlangt
+      <code class="literal">font<span class="nb">-p</span>osture: italic</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o unquoted.fot -d unquoted.dsl xml.dcl empty.xml</kbd>
+dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
+<p class="para">Immer wenn die Satzmaschine meldet, eine Variable sei nicht
+      definiert, und Sie den Namen als Wert gemeint haben, fehlt ein
+      Apostroph.</p>
+<p class="para">Ein Symbol ist keine Zeichenkette. Es hat keine Zeichen, in die es
+      sich zerlegen ließe, sondern nur eine Identität: Zwei Symbole sind
+      gleich, wenn sie gleich geschrieben sind, wobei Groß- und
+      Kleinbuchstaben als verschieden gelten. In einer quotierten Liste
+      brauchen die Glieder keinen eigenen Apostroph, wie
+      <code class="literal">'(start center end)</code> zeigt. Aus demselben Grund
+      stehen die Konstanten eines <span id="quantities-symbols-indexterm-3" class="indexterm"></span><code class="literal">case</code> ohne Apostroph:
+      Das <code class="literal">(left)</code> in <code class="literal">opposite</code> ist eine
+      Liste von Konstanten, kein Ausdruck.</p>
+<p class="para">Welche Symbole etwas bedeuten, hängt davon ab, wo sie verwendet
+      werden. Die Satzmaschine kennt <code class="literal">'italic</code> als
+      Schriftlage und <code class="literal">'center</code> als eine Art, einen Absatz
+      zu setzen; <code class="literal">'left</code> und <code class="literal">'top</code> im
+      Beispiel sind unsere eigenen.
+      <a class="xref" href="characteristics.html">Kapitel 9, „Merkmale und Vererbung“</a> führt die Symbole auf, die ein erstes
+      Stylesheet braucht.</p>
+</section>
+<section id="quantities-keywords" class="section">
+<h2 class="title"><span class="label">6.4. </span>Schlüsselwörter</h2>
+<p class="para">Die dritte Art von Namen hat am Ende einen Doppelpunkt:
+      <code class="literal">font<span class="nb">-s</span>ize:</code>. Das ist ein
+      <dfn class="firstterm">Schlüsselwort</dfn><span id="quantities-keywords-indexterm-1" class="indexterm"></span>, und es hat nur einen Zweck: Es
+      gibt an, zu welchem Argument der Wert gehört, der ihm folgt. Die Datei
+      <code class="filename">keywords.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="a">font-size:</span>                     ==&#62; <span class="a">font-size:</span>
+(keyword? <span class="a">font-size:</span>)          ==&#62; <span class="n">#t</span>
+(keyword? 'font-size)          ==&#62; <span class="n">#f</span>
+(keyword-&#62;string <span class="a">font-size:</span>)   ==&#62; <span class="s">"font-size"</span>
+(string-&#62;keyword <span class="s">"space-before"</span>) ==&#62; <span class="a">space-before:</span></code></pre>
+<p class="para">Ein Schlüsselwort braucht keinen Apostroph; wie eine Zahl ist es
+      sein eigener Wert. Schlüsselwörter haben Sie an zwei Stellen gesehen.
+      Eine Prozedur, die mit <code class="literal">#!key</code> definiert ist, wird
+      mit ihnen aufgerufen (<a class="xref" href="definitions.html#definitions-arguments">Abschnitt 3.6</a>). Und
+      jedes <code class="literal">make</code> gibt mit ihnen an, für welche
+      Eigenschaft eines Flow-Objekts ein Wert bestimmt ist:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">make</span> paragraph
+  <span class="a">font-size:</span> <span class="n">18pt</span>
+  <span class="a">font-posture:</span> 'italic
+  (process-children))</code></pre>
+<p class="para">In diesem einen Ausdruck stehen die drei Arten von Namen
+      nebeneinander. Es lohnt sich, sie auf einen Blick unterscheiden zu
+      können:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Geschrieben</th>
+<th class="entry" scope="col">Ist ein</th>
+<th class="entry" scope="col">Und bedeutet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">paragraph</code>,
+              <code class="literal">process-<wbr>children</code>,
+              <code class="literal">page<span class="nb">-w</span>idth</code></td>
+<td class="entry">Name</td>
+<td class="entry">das, als was er definiert wurde: hier eine
+              Flow-Objekt-Klasse, eine Prozedur, eine Länge</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'italic</code></td>
+<td class="entry">Symbol</td>
+<td class="entry">sich selbst: eine von mehreren Möglichkeiten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code></td>
+<td class="entry">Schlüsselwort</td>
+<td class="entry">dass der nächste Wert das Argument dieses Namens
+              ist</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="quantities-characters" class="section">
+<h2 class="title"><span class="label">6.5. </span>Zeichen</h2>
+<p class="para"><span id="quantities-characters-indexterm-1" class="indexterm"></span>Eine Zeichenkette besteht aus Zeichen, und auch ein einzelnes
+      Zeichen ist ein Wert. Es wird mit <code class="literal">#\</code> davor
+      geschrieben. Die Datei <code class="filename">characters.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="n">#\a</span>                            ==&#62; <span class="n">#\a</span>
+<span class="n">#\A</span>                            ==&#62; <span class="n">#\A</span>
+<span class="n">#\space</span>                        ==&#62; <span class="n">#\</span> 
+(char? <span class="n">#\a</span>)                    ==&#62; <span class="n">#t</span>
+(string-ref <span class="s">"hello"</span> <span class="n">1</span>)         ==&#62; <span class="n">#\e</span>
+(string <span class="n">#\o</span> <span class="n">#\k</span>)               ==&#62; <span class="s">"ok"</span>
+(string-&#62;list <span class="s">"abc"</span>)           ==&#62; (<span class="n">#\a</span> <span class="n">#\b</span> <span class="n">#\c</span>)
+(list-&#62;string (list <span class="n">#\x</span> <span class="n">#\y</span>))  ==&#62; <span class="s">"xy"</span>
+(char=? <span class="n">#\a</span> <span class="n">#\a</span>)               ==&#62; <span class="n">#t</span></code></pre>
+<p class="para">Zeichen, die man nicht sieht, haben Namen, zum Beispiel
+      <code class="literal">#\space</code> für das Leerzeichen. (Die Satzmaschine
+      zeigt es, wie es ist; deshalb endet die dritte Zeile des Listings mit
+      einem Leerzeichen.) <span id="quantities-characters-indexterm-2" class="indexterm"></span><code class="literal">string<span class="nb">-&#62;</span>list</code> zerlegt eine
+      Zeichenkette in ihre Zeichen, und damit lässt sich eine Zeichenkette
+      durchgehen wie jede Liste; <span id="quantities-characters-indexterm-3" class="indexterm"></span><code class="literal">list<span class="nb">-&#62;</span>string</code> und
+      <span id="quantities-characters-indexterm-4" class="indexterm"></span><code class="literal">string</code> setzen Zeichen wieder zusammen. Stylesheets,
+      die Seiten setzen, sehen sich selten einzelne Zeichen an. Wer mit
+      einem Stylesheet Programmcode erzeugt, tut es ständig, etwa um aus
+      <code class="literal">page<span class="nb">-w</span>idth</code> den Namen
+      <code class="literal">PageWidth</code> zu machen;
+      <a class="xref" href="generators.html">Kapitel 31, „Einen Generator schreiben“</a> kommt darauf zurück.</p>
+</section>
+<section id="quantities-kinds" class="section">
+<h2 class="title"><span class="label">6.6. </span>Die bisherigen Arten von Werten</h2>
+<p class="para"><span id="quantities-kinds-indexterm-1" class="indexterm"></span><span id="quantities-kinds-indexterm-2" class="indexterm"></span>Jeder Wert ist von genau einer Art, und zu jeder Art gehört ein
+      Prädikat, das sie erkennt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Geschrieben</th>
+<th class="entry" scope="col">Prädikat</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Zahl</td>
+<td class="entry"><code class="literal">42</code>, <code class="literal">3.5</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-3" class="indexterm"></span><code class="literal">number?</code></td>
+</tr>
+<tr class="row"><td class="entry">Größe</td>
+<td class="entry"><code class="literal">12pt</code>, <code class="literal">25mm</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-4" class="indexterm"></span><code class="literal">quantity?</code> (auch bei Zahlen
+              wahr)</td>
+</tr>
+<tr class="row"><td class="entry">Zeichenkette</td>
+<td class="entry"><code class="literal">"soup"</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-5" class="indexterm"></span><code class="literal">string?</code></td>
+</tr>
+<tr class="row"><td class="entry">Wahrheitswert</td>
+<td class="entry"><code class="literal">#t</code>, <code class="literal">#f</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-6" class="indexterm"></span><code class="literal">boolean?</code></td>
+</tr>
+<tr class="row"><td class="entry">Symbol</td>
+<td class="entry"><code class="literal">'italic</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-7" class="indexterm"></span><code class="literal">symbol?</code></td>
+</tr>
+<tr class="row"><td class="entry">Schlüsselwort</td>
+<td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-8" class="indexterm"></span><code class="literal">keyword?</code></td>
+</tr>
+<tr class="row"><td class="entry">Zeichen</td>
+<td class="entry"><code class="literal">#\a</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-9" class="indexterm"></span><code class="literal">char?</code></td>
+</tr>
+<tr class="row"><td class="entry">Liste</td>
+<td class="entry"><code class="literal">'(1 2 3)</code>,
+              <code class="literal">'()</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-10" class="indexterm"></span><code class="literal">list?</code>, <code class="literal">null?</code>,
+              <span id="quantities-kinds-indexterm-11" class="indexterm"></span><code class="literal">pair?</code></td>
+</tr>
+<tr class="row"><td class="entry">Prozedur</td>
+<td class="entry"><code class="literal">(lambda (x) x)</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-12" class="indexterm"></span><code class="literal">procedure?</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zwei Arten fehlen noch, und gerade für sie gibt es Stylesheets:
+      die Knotenliste, die ein Stück des Dokuments ist
+      (<a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a>), und das Sosofo, das ein Stück des
+      Ergebnisses ist (<a class="xref" href="rules.html">Kapitel 8, „Konstruktionsregeln“</a>).</p>
+</section>
+<section id="quantities-exercises" class="section">
+<h2 class="title"><span class="label">6.7. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">text<span class="nb">-w</span>idth</code> wie in den
+          Übungen von <a class="xref" href="definitions.html">Kapitel 3, „Namen und Prozeduren“</a>, und rufen Sie es
+          diesmal mit Längen auf: eine Seite von 210 mm mit Rändern von
+          25 mm. Wie viele Millimeter breit ist der Text?</p>
+</li>
+<li class="listitem"><p class="para">Ein gebräuchlicher Zeilenabstand ist das 1,2-Fache der
+          Schriftgröße. Definieren Sie <code class="literal">leading</code> (so nennen
+          ihn englische Drucker), und probieren Sie es mit 10 und 11 Punkt
+          aus.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">in<span class="nb">-p</span>oints</code>, das für eine
+          Länge eine Zeichenkette wie <code class="literal">"72pt"</code>
+          liefert.</p>
+</li>
+<li class="listitem"><p class="para">Ein Dokument gibt mit einem der Wörter
+          <code class="literal">"left"</code> (links), <code class="literal">"right"</code>
+          (rechts) und <code class="literal">"centre"</code> (Mitte) an, wie ein
+          Absatz gesetzt werden soll. Die Satzmaschine verlangt eines der
+          Symbole <code class="literal">'start</code>, <code class="literal">'end</code>,
+          <code class="literal">'center</code> und <code class="literal">'justify</code>
+          (Blocksatz). Definieren Sie <code class="literal">quadding<span class="nb">-o</span>f</code>, das
+          die Wörter übersetzt und für jedes andere Wort
+          <code class="literal">'justify</code> liefert.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">spell</code>, das die Liste der
+          Buchstaben eines Worts liefert, jeden als eigene
+          Zeichenkette.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="quantities-solutions" class="section">
+<h2 class="title"><span class="label">6.8. </span>Lösungen</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (text-width page-width margin)
+  (- page-width (* <span class="n">2</span> margin)))
+
+(<span class="k">define</span> (leading font-size)
+  (* <span class="n">1.2</span> font-size))
+
+(<span class="k">define</span> (in-points length)
+  (string-append (number-&#62;string (/ length <span class="n">1pt</span>)) <span class="s">"pt"</span>))
+
+(<span class="k">define</span> (quadding-of word)
+  (<span class="k">case</span> word
+    ((<span class="s">"left"</span>)   'start)
+    ((<span class="s">"right"</span>)  'end)
+    ((<span class="s">"centre"</span>) 'center)
+    (<span class="k">else</span>       'justify)))
+
+(<span class="k">define</span> (spell word)
+  (map string (string-&#62;list word)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(text-width <span class="n">210mm</span> <span class="n">25mm</span>)        ==&#62; <span class="n">453.543pt1</span>
+(/ (text-width <span class="n">210mm</span> <span class="n">25mm</span>) <span class="n">1mm</span>) ==&#62; <span class="n">160</span>
+(leading <span class="n">10pt</span>)                 ==&#62; <span class="n">12pt1</span>
+(leading <span class="n">11pt</span>)                 ==&#62; <span class="n">13.2pt1</span>
+(in-points <span class="n">1in</span>)                ==&#62; <span class="s">"72pt"</span>
+(in-points <span class="n">1pica</span>)              ==&#62; <span class="s">"12pt"</span>
+(quadding-of <span class="s">"centre"</span>)         ==&#62; center
+(quadding-of <span class="s">"anything"</span>)       ==&#62; justify
+(spell <span class="s">"pan"</span>)                  ==&#62; (<span class="s">"p"</span> <span class="s">"a"</span> <span class="s">"n"</span>)</code></pre>
+<p class="para">In <code class="literal">quadding<span class="nb">-o</span>f</code> sind die Konstanten des
+      <code class="literal">case</code> Zeichenketten und seine Werte Symbole; die
+      Werte sind Ausdrücke und brauchen ihren Apostroph. In
+      <code class="literal">spell</code> wird <code class="literal">string</code> an
+      <code class="literal">map</code> übergeben, als die Prozedur, die aus einem
+      Zeichen eine Zeichenkette bildet.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="lists.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Listen und Rekursion</span></a><a rel="next" class="next" href="tree.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Das Dokument als Baum</span></a></nav>
+</footer>
+</body>
+</html>

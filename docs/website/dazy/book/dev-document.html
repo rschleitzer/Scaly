@@ -540,21 +540,22 @@ document.loosen()
       it: a new step forgets what could be taken again. A step that was
       refused is not recorded and is in no group.
       <code class="methodname">Document<wbr>.next_<wbr>group</code> draws a line: the
-      steps taken from now on are another group than those before. Who
-      draws the lines is the session's caller
+      steps taken from now on are another group than those before. The
+      document draws no line of itself. Whoever uses the session does
       (<code class="methodname">Session<wbr>.group</code>): the editor draws one at
-      the head of a command (<a class="xref" href="dev-editor.html">Chapter 12</a>), and by where
-      it draws them it decides what one undo takes back. A run of
+      the head of a command (<a class="xref" href="dev-editor.html">Chapter 12</a>), and so decides
+      what one undo takes back. A run of
       characters typed may be one group, and a command of twenty steps
       is one.</p>
 <p class="para"><code class="methodname">Document.undo</code> applies the inverses of
       the last group, last first, and
       <code class="methodname">Document.redo</code> the steps of the group last
-      taken back. Neither applies what was written when the step was
-      first taken. Taking a step back <em class="emphasis">answers</em> the
-      step that takes it again, and that answer is written over
-      <code class="property">forth</code>; taking it again answers the inverse,
-      which is written over <code class="property">back</code>. The history is
+      taken back. Both write the history anew as they go. An inverse is a
+      step like any other, so applying it is <em class="emphasis">answered</em>
+      with its own inverse: the step that takes the first one again. That
+      answer is written into <code class="property">forth</code> in the place of the
+      step that stood there; and when the step is taken again, the answer to
+      that is written into <code class="property">back</code>. The history is
       thus always made of what the tree last said, with the nodes the
       tree last detached.</p>
 <p class="para"><span id="dev-document-history-indexterm-5" class="indexterm"></span>The session does not call those two. It wants to see each

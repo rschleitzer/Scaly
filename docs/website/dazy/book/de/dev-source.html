@@ -43,16 +43,17 @@
 <li class="section"><a href="dev-source.html#dev-source-must"><span class="label">6.10. </span>Was gelten muss</a><ol>
 <li class="section"><a href="dev-source.html#dev-source-no-hole"><span class="label">6.10.1. </span>Die Fragmente einer Datei haben keine Lücke, und der Leser gibt auf, wo er nicht sagen kann, was ein Byte ist</a></li>
 <li class="section"><a href="dev-source.html#dev-source-number"><span class="label">6.10.2. </span>Ein gelesener Knoten wird an seiner Nummer erkannt, und was Nummern neu vergibt, sagt es der Quelle</a></li>
-<li class="section"><a href="dev-source.html#dev-source-three"><span class="label">6.10.3. </span>Was vor einem Knoten stand, sind drei Dinge, und wer nach „dem Leerraum davor“ fragt, nimmt das mittlere</a></li>
-<li class="section"><a href="dev-source.html#dev-source-read"><span class="label">6.10.4. </span>Wo ein Knoten endete und welche Datei er war, sagt das Gelesene, nicht der Baum</a></li>
-<li class="section"><a href="dev-source.html#dev-source-target"><span class="label">6.10.5. </span>Nichts wird angehängt, bevor gefragt ist, welche Datei gerade geschrieben wird</a></li>
-<li class="section"><a href="dev-source.html#dev-source-whole"><span class="label">6.10.6. </span>Was als ein Ganzes geschrieben war, wird ganz erhalten oder gar nicht</a></li>
-<li class="section"><a href="dev-source.html#dev-source-single"><span class="label">6.10.7. </span>Ein verschobenes Element behält seine Bytes nur, wenn es aus einer einzigen Datei gelesen wurde und keine Entität in ihm ist</a></li>
-<li class="section"><a href="dev-source.html#dev-source-again-read"><span class="label">6.10.8. </span>Eine Datei mehr oder eine Datei weniger heißt: Die Dateien werden geschrieben und noch einmal gelesen, nie wird eine Quelle an Ort und Stelle geändert</a></li>
-<li class="section"><a href="dev-source.html#dev-source-not-steps"><span class="label">6.10.9. </span>Eine Datei, die kommt oder geht, ist kein Schritt des Dokuments</a></li>
-<li class="section"><a href="dev-source.html#dev-source-names"><span class="label">6.10.10. </span>Ob ein Pfad eine Datei des Dokuments ist, wird anhand des Namens gefragt, den sie von dort aus hat, wo das Dokument liegt</a></li>
-<li class="section"><a href="dev-source.html#dev-source-file-names"><span class="label">6.10.11. </span>Der Name einer Datei wird an names_file geprüft, bevor irgendetwas aus ihm gemacht wird</a></li>
-<li class="section"><a href="dev-source.html#dev-source-live"><span class="label">6.10.12. </span>Eine Datei, deren Element mit der Referenz auf sie gegangen ist, wird nicht geschrieben</a></li>
+<li class="section"><a href="dev-source.html#dev-source-pieces"><span class="label">6.10.3. </span>Gelesene Zeichen werden erkannt, wo immer sie stehen, und was einen Text schneidet oder zwei zusammensetzt, gibt das an</a></li>
+<li class="section"><a href="dev-source.html#dev-source-three"><span class="label">6.10.4. </span>Was vor einem Knoten stand, sind drei Dinge, und wer nach „dem Leerraum davor“ fragt, nimmt das mittlere</a></li>
+<li class="section"><a href="dev-source.html#dev-source-read"><span class="label">6.10.5. </span>Wo ein Knoten endete und welche Datei er war, sagt das Gelesene, nicht der Baum</a></li>
+<li class="section"><a href="dev-source.html#dev-source-target"><span class="label">6.10.6. </span>Nichts wird angehängt, bevor gefragt ist, welche Datei gerade geschrieben wird</a></li>
+<li class="section"><a href="dev-source.html#dev-source-whole"><span class="label">6.10.7. </span>Was als ein Ganzes geschrieben war, wird ganz erhalten oder gar nicht</a></li>
+<li class="section"><a href="dev-source.html#dev-source-single"><span class="label">6.10.8. </span>Ein verschobenes Element behält seine Bytes nur, wenn es aus einer einzigen Datei gelesen wurde und keine Entität in ihm ist</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again-read"><span class="label">6.10.9. </span>Eine Datei mehr oder eine Datei weniger heißt: Die Dateien werden geschrieben und noch einmal gelesen, nie wird eine Quelle an Ort und Stelle geändert</a></li>
+<li class="section"><a href="dev-source.html#dev-source-not-steps"><span class="label">6.10.10. </span>Eine Datei, die kommt oder geht, ist kein Schritt des Dokuments</a></li>
+<li class="section"><a href="dev-source.html#dev-source-names"><span class="label">6.10.11. </span>Ob ein Pfad eine Datei des Dokuments ist, wird anhand des Namens gefragt, den sie von dort aus hat, wo das Dokument liegt</a></li>
+<li class="section"><a href="dev-source.html#dev-source-file-names"><span class="label">6.10.12. </span>Der Name einer Datei wird an names_file geprüft, bevor irgendetwas aus ihm gemacht wird</a></li>
+<li class="section"><a href="dev-source.html#dev-source-live"><span class="label">6.10.13. </span>Eine Datei, deren Element mit der Referenz auf sie gegangen ist, wird nicht geschrieben</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-source.html#dev-source-tests"><span class="label">6.11. </span>Die Tests, die es sichern</a></li>
@@ -380,6 +381,34 @@
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term">Ein Text in Stücken oder einer, der aus mehreren zusammengesetzt ist</dt>
+<dd class="listitem"><p class="para"><span id="dev-source-writing-indexterm-3" class="indexterm"></span><span id="dev-source-writing-indexterm-4" class="indexterm"></span>Ein Schritt schneidet einen Text in zwei Teile, wenn ein
+            Element hineinkommt, wenn Wörter in eines gelegt werden, wenn
+            ein Absatz geteilt wird; er setzt Texte zusammen, wenn ein
+            Absatz mit dem davor verbunden wird oder Tags wegfallen. Welcher Knoten
+            die Zeichen hat, sagt dann nichts mehr darüber, was gelesen
+            wurde; deshalb sagt der Baum es für die Zeichen selbst:
+            <code class="property">origin</code> eines Texts besteht aus Folgen
+            von Zeichen, jede mit dem Text, in dem sie gelesen wurde,
+            und ihrer Stelle darin.
+            <code class="methodname">Source<wbr>.whereabouts</code> stellt einmal
+            für jeden Stand des Dokuments fest, welcher Text des
+            Dokuments die Zeichen jedes gelesenen Texts hat. Ist es ein
+            einziger und hat er keine Zeichen aus einem anderen, dann ist
+            er jener Text, geändert, wie oben. Sonst schreibt
+            <code class="methodname">Source<wbr>.characters_out</code> Folge für
+            Folge: <code class="methodname">Source<wbr>.piece_out</code> die
+            Fragmente der Zeichen einer Folge, eine Referenz oder einen
+            markierten Abschnitt dann, wenn die Folge alles davon hat, und <code class="methodname">Source<wbr>.fresh</code>, was nicht gelesen
+            wurde.</p>
+<p class="para">Ein Kommentar in einem solchen Text wird einmal
+            geschrieben. Er steht hinter dem Zeichen, hinter dem er
+            stand, in welchem Stück auch immer; ist dieses Zeichen fort,
+            steht er vor dem nächsten, das noch im Dokument steht, und wenn
+            keines mehr da ist, hinter dem letzten.</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term">Ein Element, das gelesen wurde</dt>
 <dd class="listitem"><p class="para">Als Start-Tag wird sein Fragment geschrieben, wenn
             <code class="methodname">Source<wbr>.tag_of</code> noch sagt, was
@@ -668,8 +697,10 @@
       Zeichen jenseits von ASCII in seiner UTF-8-Form. Das trifft</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">jeden Knoten, der nicht gelesen wurde: was getippt,
-          hereingeholt oder eingefügt wurde;</p>
+<li class="listitem"><p class="para">jedes Element und jedes Zeichen, das nicht gelesen wurde: was
+          getippt, hereingeholt oder eingefügt wurde – auch wenn es aus dem
+          Dokument selbst eingefügt wird, denn die Zwischenablage hat die
+          Zeichen und nicht, wie sie geschrieben waren;</p>
 </li>
 <li class="listitem"><p class="para">was in einem gelesenen Text neu ist, und die ganze Mitte
           eines Texts, dessen alte und neue Form mehr als 200 Schritte
@@ -684,8 +715,9 @@
           verweist, sobald sich irgendeines seiner Attribute geändert
           hat;</p>
 </li>
-<li class="listitem"><p class="para">ein Element, das über mehr als eine Datei hinweg gelesen
-          wurde und jetzt anderswo steht;</p>
+<li class="listitem"><p class="para">ein Element, das über mehr als eine Datei hinweg gelesen wurde
+          und jetzt anderswo steht, und was ein Schnitt von einem Text
+          abtrennt, der über mehr als eine Datei hinweg gelesen wurde;</p>
 </li>
 <li class="listitem"><p class="para">nachdem eine Datei hinzugekommen oder weggefallen ist:
           alles, was zu diesem Zeitpunkt nicht im Dokument war.</p>
@@ -805,8 +837,48 @@
         an dem, was sie sein muss, nimmt dann die Teilung zurück und
         prüft sie an der gelesenen Datei.</p>
 </section>
+<section id="dev-source-pieces" class="section">
+<h3 class="title"><span class="label">6.10.3. </span>Gelesene Zeichen werden erkannt, wo immer sie stehen, und was einen Text schneidet oder zwei zusammensetzt, gibt das an</h3>
+<p class="para"><span id="dev-source-pieces-indexterm-1" class="indexterm"></span>Ein Element wird an seiner Nummer erkannt, ein Text nicht: Ein
+        Schritt, der mitten in einem Text etwas ändert, lässt dessen
+        Zeichen in zwei Knoten zurück, und einer, der ein Zeichen vor das
+        erste tippt, lässt sie alle in einem anderen Knoten zurück als
+        dem, der gelesen wurde. Die Nummer eines Texts sagt also nichts
+        über seine Zeichen, und dass ein Knoten neu ist, ist kein Grund,
+        etwas so zu schreiben, „wie der Baum es schreibt“. Gefragt wird
+        <code class="property">origin</code> des Baums, und jede
+        Prozedur, die Zeichen von einem Text in einen anderen bringt,
+        führt es mit (<code class="methodname">Tree.runs_of</code>): heute
+        <code class="methodname">Tree.cut</code>,
+        <code class="methodname">Tree.seam</code> und
+        <code class="methodname">Tree.copy_to</code>. Eine neue, die es nicht
+        tut, beschädigt nichts, was man auf der Seite sieht: Das Dokument
+        ist dasselbe. Aber die Referenzen, die markierten Abschnitte und
+        die Kommentare hinter der geänderten Stelle gehen in der Datei
+        verloren; geschrieben werden die Zeichen, für die sie stehen. Und
+        den Schritt zurückzunehmen bringt sie nicht wieder, denn der Baum,
+        der dabei entsteht, ist der richtige.</p>
+<p class="para">Ob ein Kind eines Elements eines der Kinder ist, die das Element
+        hatte, wird danach geprüft, <em class="emphasis">wofür es steht</em>
+        (<code class="methodname">Source<wbr>.stands_for</code>): Ein Text, der die
+        Zeichen eines Texts hat, der nicht mehr im Dokument ist, steht an
+        dessen Stelle, mit dem, was davor stand. Die Folgen nennen die
+        Texte EINES Lesens. <code class="methodname">Source.hold</code> nimmt
+        sie jedem Text des Baums, bevor es neu sagt, was gelesen wurde;
+        ein zweites Lesen, das die alten stehen ließe, schriebe die Bytes
+        einer anderen Stelle.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>files.mjs</code> prüft fünfzehn
+        Änderungen, die einen Text schneiden oder Texte zusammensetzen,
+        jede an der Datei, die entstehen muss, und nach dem Zurücknehmen
+        an der gelesenen; dann zufällig gezogene Schritte, jeden auf dem
+        Ergebnis des vorigen: Was geschrieben wird, wird als dasselbe Dokument
+        gelesen, jedes Zeichen, das als Referenz gelesen wurde, ist noch
+        eine, kein Kommentar steht zweimal da.
+        <code class="function">test_source</code> macht zwei solche Änderungen, mit
+        <code class="methodname">Session<wbr>.compact</code> dazwischen.</p>
+</section>
 <section id="dev-source-three" class="section">
-<h3 class="title"><span class="label">6.10.3. </span>Was vor einem Knoten stand, sind drei Dinge, und wer nach „dem Leerraum davor“ fragt, nimmt das mittlere</h3>
+<h3 class="title"><span class="label">6.10.4. </span>Was vor einem Knoten stand, sind drei Dinge, und wer nach „dem Leerraum davor“ fragt, nimmt das mittlere</h3>
 <p class="para"><span id="dev-source-three-indexterm-1" class="indexterm"></span><span id="dev-source-three-indexterm-2" class="indexterm"></span>Bevor Dateien ein Element sein konnten, waren die Fragmente
         von <code class="property">n_lead</code> bis <code class="property">n_open</code>
         einfach das, was vor einem Knoten stand. Seitdem können es drei
@@ -852,7 +924,7 @@
         der Kapitel, wie sie waren.</p>
 </section>
 <section id="dev-source-read" class="section">
-<h3 class="title"><span class="label">6.10.4. </span>Wo ein Knoten endete und welche Datei er war, sagt das Gelesene, nicht der Baum</h3>
+<h3 class="title"><span class="label">6.10.5. </span>Wo ein Knoten endete und welche Datei er war, sagt das Gelesene, nicht der Baum</h3>
 <p class="para"><span id="dev-source-read-indexterm-1" class="indexterm"></span><span id="dev-source-read-indexterm-2" class="indexterm"></span><code class="methodname">Source<wbr>.end_of</code>,
         <code class="methodname">Source<wbr>.module_at</code> und
         <code class="methodname">Source<wbr>.past_tail</code> werden nach Knoten
@@ -885,7 +957,7 @@
         Datei des Kapitels nicht mehr lebendig ist.</p>
 </section>
 <section id="dev-source-target" class="section">
-<h3 class="title"><span class="label">6.10.5. </span>Nichts wird angehängt, bevor gefragt ist, welche Datei gerade geschrieben wird</h3>
+<h3 class="title"><span class="label">6.10.6. </span>Nichts wird angehängt, bevor gefragt ist, welche Datei gerade geschrieben wird</h3>
 <p class="para">Ein einziger Gang durch den Baum bedient jede Datei, deshalb
         vergleicht jede Stelle, die an die Ausgabe anhängt, zuerst
         <code class="property">target</code> mit <code class="property">want</code>:
@@ -912,13 +984,14 @@
         einer Datei).</p>
 </section>
 <section id="dev-source-whole" class="section">
-<h3 class="title"><span class="label">6.10.6. </span>Was als ein Ganzes geschrieben war, wird ganz erhalten oder gar nicht</h3>
+<h3 class="title"><span class="label">6.10.7. </span>Was als ein Ganzes geschrieben war, wird ganz erhalten oder gar nicht</h3>
 <p class="para">Eine Referenz, ein markierter Abschnitt und das Ende einer
         Zeile sind jeweils mehrere Bytes für Zeichen, die sich nicht aus
         ihnen herausschneiden lassen.
-        <code class="methodname">Source<wbr>.text_out</code> sieht sich deshalb
-        jedes Fragment <code class="constant">SF_WHOLE</code> an, bevor es
-        schreibt: Sind nicht alle seine Zeichen erhalten, eines hinter
+        <code class="methodname">Source<wbr>.text_out</code> und
+        <code class="methodname">Source<wbr>.piece_out</code> sehen sich deshalb jedes
+        Fragment <code class="constant">SF_WHOLE</code> an, bevor sie schreiben:
+        Sind nicht alle seine Zeichen erhalten, eines hinter
         dem anderen, ist keines von ihnen erhalten, und sie werden
         geschrieben, wie der Baum sie schreibt. Ein markierter
         Abschnitt, in dem ein Zeichen geändert wurde, wird zu reinem
@@ -930,7 +1003,7 @@
         prüft beide Dateien.</p>
 </section>
 <section id="dev-source-single" class="section">
-<h3 class="title"><span class="label">6.10.7. </span>Ein verschobenes Element behält seine Bytes nur, wenn es aus einer einzigen Datei gelesen wurde und keine Entität in ihm ist</h3>
+<h3 class="title"><span class="label">6.10.8. </span>Ein verschobenes Element behält seine Bytes nur, wenn es aus einer einzigen Datei gelesen wurde und keine Entität in ihm ist</h3>
 <p class="para">Ein Absatz, der verschoben wird, wird an seiner neuen Stelle
         mit den Bytes geschrieben, aus denen er gelesen wurde – so
         bleiben ein Tag über zwei Zeilen und eine Referenz darin
@@ -948,7 +1021,7 @@
         (<a class="xref" href="dev-source.html#dev-source-modules">Abschnitt 6.5</a>).</p>
 </section>
 <section id="dev-source-again-read" class="section">
-<h3 class="title"><span class="label">6.10.8. </span>Eine Datei mehr oder eine Datei weniger heißt: Die Dateien werden geschrieben und noch einmal gelesen, nie wird eine Quelle an Ort und Stelle geändert</h3>
+<h3 class="title"><span class="label">6.10.9. </span>Eine Datei mehr oder eine Datei weniger heißt: Die Dateien werden geschrieben und noch einmal gelesen, nie wird eine Quelle an Ort und Stelle geändert</h3>
 <p class="para"><span id="dev-source-again-read-indexterm-1" class="indexterm"></span><span id="dev-source-again-read-indexterm-2" class="indexterm"></span>Der Baum ist vorher und nachher derselbe, und der Leser
         entscheidet, ob die Dateien, wie sie für den neuen Zustand
         geschrieben wurden, dieser Baum sind. Das macht aus jedem Fehler
@@ -1009,7 +1082,7 @@
         hat.</p>
 </section>
 <section id="dev-source-not-steps" class="section">
-<h3 class="title"><span class="label">6.10.9. </span>Eine Datei, die kommt oder geht, ist kein Schritt des Dokuments</h3>
+<h3 class="title"><span class="label">6.10.10. </span>Eine Datei, die kommt oder geht, ist kein Schritt des Dokuments</h3>
 <p class="para">Aufteilen, Zusammenlegen und Umbenennen lassen den Baum
         unangetastet, deshalb steht nichts davon im Verlauf: Ein Schritt
         zurück nimmt sie nicht zurück, das tut der entgegengesetzte
@@ -1026,7 +1099,7 @@
         wurde, steht vor der Datei des Kapitels hinter ihm.</p>
 </section>
 <section id="dev-source-names" class="section">
-<h3 class="title"><span class="label">6.10.10. </span>Ob ein Pfad eine Datei des Dokuments ist, wird anhand des Namens gefragt, den sie von dort aus hat, wo das Dokument liegt</h3>
+<h3 class="title"><span class="label">6.10.11. </span>Ob ein Pfad eine Datei des Dokuments ist, wird anhand des Namens gefragt, den sie von dort aus hat, wo das Dokument liegt</h3>
 <p class="para"><span id="dev-source-names-indexterm-1" class="indexterm"></span><span id="dev-source-names-indexterm-2" class="indexterm"></span>Der Pfad einer Datei wird auf zwei Arten angegeben. Die Quelle
         hat ihn so, wie der Parser die Entität aufgelöst hat
         (<code class="property">paths</code>): mit oder ohne das Verzeichnis, aus
@@ -1049,7 +1122,7 @@
         sagt dann von einer Datei des Dokuments, sie sei keine.</p>
 </section>
 <section id="dev-source-file-names" class="section">
-<h3 class="title"><span class="label">6.10.11. </span>Der Name einer Datei wird an names_file geprüft, bevor irgendetwas aus ihm gemacht wird</h3>
+<h3 class="title"><span class="label">6.10.12. </span>Der Name einer Datei wird an names_file geprüft, bevor irgendetwas aus ihm gemacht wird</h3>
 <p class="para"><span id="dev-source-file-names-indexterm-1" class="indexterm"></span>Der Name einer neuen Datei kommt von einer Seite, und er geht
         zwei Wege: zwischen die Anführungszeichen einer Deklaration in
         der eigenen Datei des Dokuments und zu dem, der die Datei ins
@@ -1073,7 +1146,7 @@
         <code class="constant">FS_NAME</code>.</p>
 </section>
 <section id="dev-source-live" class="section">
-<h3 class="title"><span class="label">6.10.12. </span>Eine Datei, deren Element mit der Referenz auf sie gegangen ist, wird nicht geschrieben</h3>
+<h3 class="title"><span class="label">6.10.13. </span>Eine Datei, deren Element mit der Referenz auf sie gegangen ist, wird nicht geschrieben</h3>
 <p class="para">Das Löschen eines Kapitels, das eine Datei ist, darf die
         Datei auf der Platte nicht leeren: Der Schritt kann
         zurückgenommen werden, und bis dahin ist die Datei einfach kein
@@ -1105,8 +1178,9 @@
             einer Referenz, zwei Wörter in einem Text, ein Zeichen in
             einem markierten Abschnitt, Markup-Zeichen getippt, ein
             Attribut in einem Tag mit Leerzeichen um sein
-            Gleichheitszeichen, ein Element mit seiner Zeile
-            herausgenommen, ein Absatz geteilt, die Sitzung auf frischen
+            Gleichheitszeichen, ein Element mit seiner Zeile herausgenommen,
+            ein Absatz geteilt, ein Element vor einer Referenz in einen Text
+            gelegt, die Sitzung auf frischen
             Speicher umgezogen – jedes Mal entsteht die Datei, die es
             sein muss, und nach dem Zurücknehmen wieder die gelesene
             Datei.</p>
@@ -1150,9 +1224,11 @@
       wie gelesen; ein Zeichen, in Texte quer durch jedes dieser
       Dokumente getippt, macht eine einzige Zeile einer einzigen Datei um
       ein Byte länger, und nach dem Zurücknehmen ist jede Datei wieder
-      wie gelesen; elf Änderungen stehen jeweils so in den Dateien, wie
-      sie dort stehen müssen; ein Element wird zu einer Datei und ist
-      wieder keine. Bekommt dieser Test ein Verzeichnis und ein eigenes
+      wie gelesen; elf Änderungen stehen jeweils so in den Dateien, wie sie
+      dort stehen müssen; ein Element wird zu einer Datei und ist wieder
+      keine; ein Text, in Stücke geschnitten und zusammengesetzt, behält
+      seine Referenzen (<a class="xref" href="dev-source.html#dev-source-pieces">Abschnitt 6.10.3</a>).
+      Bekommt dieser Test ein Verzeichnis und ein eigenes
       Dokument, sagt er, ob dieses Dokument erhalten ist – mit
       dem Grund, der Datei und der Zeile, wenn es das nicht ist – und
       was das Öffnen und das Schreiben gekostet haben:</p>

@@ -64,7 +64,7 @@ WORDS = {
     'en': {'name': 'English', 'read': 'Read it here', 'pdf': 'PDF', 'pages': '%d pages',
            'index': 'Index', 'all': 'All of them, with their contents', 'point': '.'},
     'de': {'name': 'Deutsch', 'read': 'Hier lesen', 'pdf': 'PDF', 'pages': '%d Seiten',
-           'index': 'Register', 'all': 'Alle, mit ihrem Inhalt', 'point': ','},
+           'index': 'Stichwortverzeichnis', 'all': 'Alle, mit ihrem Inhalt', 'point': ','},
 }
 
 

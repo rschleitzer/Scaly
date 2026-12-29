@@ -13,6 +13,7 @@
 <link rel="prev" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor">
 <link rel="next" href="appendix-procedures.html" title="Appendix A. The Procedures of the Expression Language">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/browser.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 39. The Engine in a Web Page</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-procedures.html" title="Appendix A. The Procedures of the Expression Language"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/browser.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="browser" class="chapter">
@@ -606,10 +608,9 @@ left behind: 0 - stylesheet read 1 time</pre>
         stands at the foot of all three, but there the stylesheet put
         it as a string, computed by a rule from the text of the title.
         <code class="literal">type</code> evaluates no rule, so the feet still
-        say <span class="quote">“Harbour log”</span>, and the session reports that
-        the second page does not show the word <span class="quote">“week”</span>. The
-        setting at the end says all three pages, and then it
-        does.</p>
+        say <span class="quote">“Harbour log”</span>, and the example prints that the
+        second page does not show the word <span class="quote">“week”</span>. The setting
+        at the end says all three pages, and then it does.</p>
 <p class="para">So <code class="literal">type</code> and <code class="literal">change</code>
         are for the time between a key and the next
         <code class="literal">set</code>. Their pages are right wherever the
@@ -629,20 +630,23 @@ left behind: 0 - stylesheet read 1 time</pre>
         difference is: in the element <code class="literal">parent</code>, from
         the element <code class="literal">at</code> on,
         <code class="literal">now</code> elements stand where
-        <code class="literal">was</code> stood. All four are numbers of elements
-        as above, and the counts include the elements inside those that
-        came or went. Splitting the paragraph that is element 7, in the
-        entry that is element 5, puts two elements where one was. Every
-        other element must be what it was.</p>
-<p class="para">The answer is that of <code class="literal">set</code>, with three
-        members more. <code class="literal">resumed</code> says whether the engine
-        could go on from what it kept for an element around the change,
-        or had to process the document from its root.
-        <code class="literal">declared</code> says whether the document type was
-        read again; where its declaration is, character for character,
-        the one of the run before, it is not, which for a large document
-        type is most of the time such a change would take. And
-        <code class="literal">shift</code> repeats the three numbers where
+        <code class="literal">was</code> stood. <code class="literal">parent</code> and
+        <code class="literal">at</code> are numbers of elements as above; the other
+        two are counts, and they include the elements inside those that came
+        or went. Splitting the paragraph that is element 7, in the entry
+        that is element 5, puts two elements where one was. Every other
+        element must be what it was.</p>
+<p class="para">Where the session cannot do it, the status is
+        <code class="literal">'whole'</code>, as for a key, and the page calls
+        <code class="literal">set</code>. Otherwise the answer is that of
+        <code class="literal">set</code>, with three members more.
+        <code class="literal">resumed</code> says whether the engine could go on from
+        what it kept for an element around the change, or had to process the
+        document from its root. <code class="literal">declared</code> says whether the
+        document type was read again; where its declaration is, character
+        for character, the one of the run before, it is not, which for a
+        large document type is most of the time such a change would take.
+        And <code class="literal">shift</code> repeats the three numbers where
         elements came or went, for a reason of its own.</p>
 <p class="para">The reason is this. After the split, every element behind
         the new paragraph has a number one higher than before, and the

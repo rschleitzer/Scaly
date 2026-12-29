@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 19. Ein Release – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="prev" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="next" href="dev-books.html" title="Kapitel 20. Wie diese Bücher entstehen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-release.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-release.html">Teil VI. Releases und die Bücher</a></li><li><span aria-current="page">Kapitel 19. Ein Release</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-books.html" title="Kapitel 20. Wie diese Bücher entstehen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-release.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-release" class="chapter">
+<h1 class="title"><span class="label">Kapitel 19. </span>Ein Release</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-release.html#dev-release-files"><span class="label">19.1. </span>Woraus ein Release besteht</a></li>
+<li class="section"><a href="dev-release.html#dev-release-script"><span class="label">19.2. </span>Das Skript, das ein Archiv baut</a></li>
+<li class="section"><a href="dev-release.html#dev-release-training"><span class="label">19.3. </span>Das Profil, und woran es trainiert wird</a></li>
+<li class="section"><a href="dev-release.html#dev-release-web"><span class="label">19.4. </span>Das Web-Archiv</a></li>
+<li class="section"><a href="dev-release.html#dev-release-vsix"><span class="label">19.5. </span>Die Pakete der Erweiterung</a></li>
+<li class="section"><a href="dev-release.html#dev-release-book"><span class="label">19.6. </span>Die Bücher</a></li>
+<li class="section"><a href="dev-release.html#dev-release-versions"><span class="label">19.7. </span>Versionen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-workflow"><span class="label">19.8. </span>Der Workflow</a></li>
+<li class="section"><a href="dev-release.html#dev-release-publish"><span class="label">19.9. </span>Der Plan, und die Herausgabe eines Release</a></li>
+<li class="section"><a href="dev-release.html#dev-release-installers"><span class="label">19.10. </span>Die Installationsskripte</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proof"><span class="label">19.11. </span>Der Nachweis, auf einem Rechner, der nichts gebaut hat</a></li>
+<li class="section"><a href="dev-release.html#dev-release-rules"><span class="label">19.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-one-script"><span class="label">19.12.1. </span>Jede Datei eines Release stammt unverändert von einem Skript</a></li>
+<li class="section"><a href="dev-release.html#dev-release-tree"><span class="label">19.12.2. </span>Das Skript stempelt den Quellbaum, in dem es läuft</a></li>
+<li class="section"><a href="dev-release.html#dev-release-trains"><span class="label">19.12.3. </span>Eine Änderung am Trainingsmaterial kann hier ein Release scheitern lassen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-material"><span class="label">19.12.4. </span>Ein Profil gehört zu seinem Material, und das Archiv nennt es</a></li>
+<li class="section"><a href="dev-release.html#dev-release-profile-fits"><span class="label">19.12.5. </span>Ein Profil passt zu jeder Funktion, oder es ist ausgeliehen und wird so ausgewiesen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-intel"><span class="label">19.12.6. </span>Der Strang des Intel-Mac hängt an dem des anderen Mac</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proved"><span class="label">19.12.7. </span>Herausgegeben wird, was nachgewiesen wurde, System für System</a></li>
+<li class="section"><a href="dev-release.html#dev-release-never-replaced"><span class="label">19.12.8. </span>Eine Datei an einem erschienenen Release wird nie ersetzt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-plan-first"><span class="label">19.12.9. </span>Die Stränge kommen aus dem Plan, und die zwei Skripte werden ausprobiert, bevor etwas gebaut wird</a></li>
+<li class="section"><a href="dev-release.html#dev-release-artifact-names"><span class="label">19.12.10. </span>Was Teil eines Release ist, trägt den Namen dafür, und nichts anderes trägt ihn</a></li>
+<li class="section"><a href="dev-release.html#dev-release-oldest"><span class="label">19.12.11. </span>Ein Programm wird für das älteste zugesagte System gelinkt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-line-ends"><span class="label">19.12.12. </span>Die Dateien sind auf jedem System so, wie sie im Repository sind</a></li>
+<li class="section"><a href="dev-release.html#dev-release-installer-prefix"><span class="label">19.12.13. </span>Ein Installationsskript schreibt nichts außerhalb seines Verzeichnisses und entfernt nur, was es dort abgelegt hat</a></li>
+<li class="section"><a href="dev-release.html#dev-release-shell"><span class="label">19.12.14. </span>Zwei Fallen der Shell in einem Schritt eines Workflows</a></li>
+<li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">19.12.15. </span>Was Byte für Byte gleich ist, und was nicht</a></li>
+<li class="section"><a href="dev-release.html#dev-release-fonts"><span class="label">19.12.16. </span>Die Bücher eines Release werden unter Linux gesetzt, in Schriften, die jeder weitergeben darf</a></li>
+<li class="section"><a href="dev-release.html#dev-release-languages"><span class="label">19.12.17. </span>Die Bücher werden einzeln genannt, die Sprachen werden gefunden</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">19.12.18. </span>Die Programme sind nicht signiert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">19.13. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>Ein Release von dazzle besteht aus Dateien, die an einem Git-Tag
+    des Repositorys hängen: die drei Programme für sechs Systeme,
+    dieselben Programme für eine Webseite, die Erweiterung für Visual
+    Studio Code als ein Paket für jedes System und das dazzle-Buch als
+    ein PDF für jedes seiner drei Bücher, auf Englisch und auf Deutsch,
+    jede Datei mit ihrer Prüfsumme daneben. Wer dazzle installiert,
+    bekommt einige davon (<a class="xref" href="install-what.html">Kapitel 1, „Was es zu installieren gibt“ im Buch <cite>Installation</cite></a>). Dieses Kapitel
+    beschreibt, wie sie entstehen: das Skript, das ein Archiv der
+    Programme baut, mit einem Profil, das es zuvor an der Arbeit eines
+    anderen Repositorys trainiert; die Skripte für das Web-Archiv, die
+    Pakete der Erweiterung und die Bücher; der Workflow, der sie
+    ausführt, mit einem Rechner für jedes System, und jedes Archiv auf
+    einem Rechner nachweist, der nichts gebaut hat; die zwei Skripte, die
+    entscheiden, was ein Lauf baut und was herausgegeben wird, sodass ein
+    Release auch dann erscheint, wenn ein Rechner gerade nicht zu haben
+    ist; die Installationsskripte; und was an einem Release Byte für Byte
+    gleich ist, wo immer es gebaut wird, und was nicht.</p>
+<section id="dev-release-files" class="section">
+<h2 class="title"><span class="label">19.1. </span>Woraus ein Release besteht</h2>
+<p class="para"><span id="dev-release-files-indexterm-1" class="indexterm"></span>Ein Release ist nach dem Datum und dem Commit des Quellbaums
+      benannt, aus dem es gebaut wurde,
+      <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>6<span class="nb">-8</span>9dfd6c</code>. Die Pakete haben eigene
+      Versionen, aber eine Version wird mit einem Release veröffentlicht,
+      und dazwischen wird an ihr gearbeitet. Zwei Archive lassen sich
+      deshalb am Datum und am Commit unterscheiden, und
+      <b class="command">dazzl<span class="nb">e -v</span></b> gibt sie bei einem Programm aus einem
+      Release hinter der Version aus.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr><var class="replaceable">System</var><wbr>.tar.gz</code>
+          (unter Windows <code class="filename made">.zip</code>)</dt>
+<dd class="listitem"><p class="para">Die Programme für ein System:
+            <b class="command">dazzle</b>, <b class="command">onsgmls</b> und
+            <b class="command">dssslls</b>, und daneben, was ein erster Lauf
+            braucht: die Lizenz, ein
+            <code class="filename made">README.txt</code> von einem Dutzend
+            Zeilen, <code class="filename made">xml.dcl</code>, die
+            Deklaration, die jeder Lauf über ein XML-Dokument als Erstes
+            nennt, das Verzeichnis
+            <code class="filename made">dsssl/</code> mit dem Katalog und
+            den Dokumenttypen, mit denen ein Stylesheet gelesen wird, und
+            eine Datei <code class="filename made">VERSION</code>. Die
+            Systeme sind
+            <code class="literal">darwin-<wbr>arm64</code>,
+            <code class="literal">darwin-<wbr>x86_64</code>,
+            <code class="literal">linux-<wbr>x86_64</code>,
+            <code class="literal">linux-<wbr>aarch64</code>,
+            <code class="literal">windows-<wbr>x86_64</code> und
+            <code class="literal">windows-<wbr>arm64</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>web<wbr>.tar.gz</code></dt>
+<dd class="listitem"><p class="para">Die Programme als WebAssembly mit den Modulen, die sie in
+            einer Seite in Gang halten, für jedes System dasselbe Archiv
+            (<a class="xref" href="dev-release.html#dev-release-web">Abschnitt 19.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dsssl-<wbr><var class="replaceable">Version</var>-<wbr><var class="replaceable">Zielsystem</var>.vsix</code>,
+          <code class="filename made">dsssl-<wbr><var class="replaceable">Version</var>.vsix</code></dt>
+<dd class="listitem"><p class="para">Die Erweiterung: sechs Pakete, jedes mit den Programmen
+            eines Systems, und ein siebtes ohne Programm
+            (<a class="xref" href="dev-release.html#dev-release-vsix">Abschnitt 19.5</a>). Die Version ist die der
+            Erweiterung selbst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>install.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper.pdf</code></dt>
+<dd class="listitem"><p class="para">Das dazzle-Buch, eine Datei für jedes seiner drei Bücher,
+            von der Satzmaschine des Release gesetzt
+            (<a class="xref" href="dev-release.html#dev-release-book">Abschnitt 19.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>install<wbr>.de.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.de.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper<wbr>.de.pdf</code></dt>
+<dd class="listitem"><p class="para">Dieselben drei Bücher auf Deutsch. Die Datei eines Buchs
+            in einer anderen Sprache nennt die Sprache vor ihrer Endung
+            (<a class="xref" href="dev-release.html#dev-release-languages">Abschnitt 19.12.17</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">SHA256SUMS</code></dt>
+<dd class="listitem"><p class="para">Die Prüfsummen aller dieser Dateien, geschrieben nach dem,
+            was an dem Release hängt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename made">VERSION</code> nennt, woraus ein
+      Archiv gebaut wurde, je eine Zeile: dazzle mit Version, Datum und
+      Commit und dem System; das Paket pdf mit seiner Version und dem
+      Git-Baum des Verzeichnisses dieser Version; die Adresse des
+      Repositorys; den Commit des Materials, an dem die Profile trainiert
+      wurden; und, wenn die Profile von einem anderen System stammen, von
+      welchem, und wie viele Funktionen ohne ihre Zählwerte gebaut wurden.
+      Die erste Zeile ist das, was die Satzmaschine über sich selbst
+      ausgibt.</p>
+</section>
+<section id="dev-release-script" class="section">
+<h2 class="title"><span class="label">19.2. </span>Das Skript, das ein Archiv baut</h2>
+<p class="para"><span id="dev-release-script-indexterm-1" class="indexterm"></span><span id="dev-release-script-indexterm-2" class="indexterm"></span><span id="dev-release-script-indexterm-3" class="indexterm"></span>Das Archiv der Programme entsteht durch
+      <code class="filename">tools/<wbr>release.sh</code>, auf dem Rechner eines
+      Entwicklers ebenso wie im Workflow, und zwar für das System, auf dem
+      das Skript läuft:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/release.sh [outdir]          <span class="c"># default dist/</span></code></pre>
+<p class="para">Das Skript tut sechs Dinge und bricht beim ersten ab, das
+      misslingt:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Der Stempel.</em> Die Zeile im Quelltext der
+          Kommandozeile, in der die Version steht, wird für die Dauer des
+          Laufs so umgeschrieben, dass sie die Version, das Datum und den
+          Commit nennt (<a class="xref" href="dev-release.html#dev-release-tree">Abschnitt 19.12.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Mit Zählern.</em>
+          <b class="command">dazzle</b> und <b class="command">onsgmls</b> werden
+          so gebaut, dass sie zählen, was sie tun
+          (<b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --p</span>go<span class="nb">-t</span>rain</b>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Training.</em> Die zählenden Programme
+          erledigen eine größere Menge wirklicher Arbeit, und was sie
+          dabei gezählt haben, wird für jedes der beiden zu einem Profil
+          zusammengeführt
+          (<a class="xref" href="dev-release.html#dev-release-training">Abschnitt 19.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Programme.</em> Beide werden noch einmal
+          gebaut, jetzt mit ihren Profilen
+          (<b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --p</span>go</b>), sodass der Compiler
+          weiß, welche Wege viel benutzt werden.
+          <b class="command">dssslls</b> wird einmal gebaut, optimiert und
+          ohne Profil: Ein Editor wartet auf dieses Programm von
+          Tastendruck zu Tastendruck, nicht minutenlang.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Prüfungen.</em> Die Satzmaschine muss
+          den Stempel ausgeben. Sie führt die Trainingsläufe noch einmal
+          aus und muss dabei die erzeugten Dateien des
+          Trainingsmaterials Byte für Byte so hinterlassen, wie sie dort
+          im Repository liegen. Der Parser muss zu jedem Dokument des
+          Trainings das ESIS schreiben, das der zählende Parser
+          geschrieben hat. Der Sprachserver muss ausgeben, was er weiß,
+          und darunter müssen die drei Arten von Namen und die
+          Erweiterungen der Satzmaschine sein. Und die Satzmaschine muss
+          ihre vierzehn Suiten bestehen
+          (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Archiv</em>, gepackt mit dem, was neben
+          den Programmen liegt, und seine Prüfsumme.</p>
+</li>
+</ol>
+</div>
+<p class="para">Das Skript braucht Scaly, das im Suchpfad liegt oder von
+      <code class="envar">SCALY</code> genannt wird; das Werkzeug, das rohe Profile
+      zusammenführt, aus dem LLVM, mit dem Scaly gebaut wurde, und das
+      clang dieses LLVM, das ein Programm mit Zählern linkt; und git. Das
+      Werkzeug nennt <code class="envar">PROFDATA</code>. Ein beliebiges aus dem
+      Suchpfad kann zu einem anderen LLVM gehören und lehnt dann das rohe
+      Profil wegen dessen Version ab; deshalb sucht das Skript zuerst nach
+      dem richtigen. Was ein Build-Rechner dem Skript mitzuteilen
+      hat, gibt er über die Umgebung an:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>TRAIN</code></td>
+<td class="entry">eine Arbeitskopie des Trainingsmaterials, an der
+              trainiert wird, statt dass eine geholt wird. In sie wird
+              geschrieben: Nehmen Sie einen Klon, der eigens dafür
+              angelegt ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>PROFILES_OUT</code></td>
+<td class="entry">ein Verzeichnis, in das dieser Lauf seine Profile
+              schreibt, für einen Rechner, der nicht trainieren
+              kann</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>PROFILES</code></td>
+<td class="entry">ein solches Verzeichnis, das auf einem anderen Rechner
+              geschrieben wurde: Dieser Lauf baut nichts mit Zählern und
+              trainiert nichts
+              (<a class="xref" href="dev-release.html#dev-release-profile-fits">Abschnitt 19.12.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>SYSTEM</code></td>
+<td class="entry">der Name des Systems im Archiv, für einen Rechner, den
+              das Skript für einen anderen hielte: Eine Shell, die unter
+              Windows auf arm64 emuliert wird, meldet den Prozessor, für
+              den sie emuliert wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_SKIP</code></td>
+<td class="entry">Suiten des fünften Schritts, die dieser Rechner nicht
+              ausführen kann, namentlich; jede wird in der Ausgabe als
+              übersprungen gemeldet, nie stillschweigend
+              ausgelassen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_DAY</code>,
+              <code class="envar">RELEASE_<wbr>COMMIT</code></td>
+<td class="entry">das Datum und der Commit, für einen Build, der den
+              Quellbaum ohne dessen Geschichte hat</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-release-training" class="section">
+<h2 class="title"><span class="label">19.3. </span>Das Profil, und woran es trainiert wird</h2>
+<p class="para"><span id="dev-release-training-indexterm-1" class="indexterm"></span><span id="dev-release-training-indexterm-2" class="indexterm"></span><span id="dev-release-training-indexterm-3" class="indexterm"></span>Ein Programm, das mit einem Profil gebaut wird, ist schneller,
+      wenn das Profil von wirklicher Arbeit stammt: um ein Achtel bis ein
+      Sechstel bei Codegeneratoren, an denen die Satzmaschine nie
+      trainiert worden war; das ergab eine Messung. Das Profil von dazzle
+      stammt von wirklicher Arbeit: Trainiert wird die Satzmaschine an
+      dem, wofür das Repository von Scaly selbst sie einsetzt. Scaly
+      erzeugt seinen Parser, seine Syntax und mehrere seiner Tests mit
+      DSSSL-Stylesheets aus einer Grammatik und setzt mit solchen
+      Stylesheets sein Sprachbuch. Das sind Codegeneratoren und ein Buch
+      von einigem Umfang, von jemand anderem für dessen eigenen Zweck
+      geschrieben, und so soll ein Benchmark sein.</p>
+<p class="para">Das Skript holt dieses Repository auf dem Stand, den es beim Lauf
+      gerade hat (<code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>Scaly</code>,
+      den neuesten Commit und nichts von der Geschichte), es sei denn,
+      <code class="envar">SCALY_<wbr>TRAIN</code> nennt eine Arbeitskopie. Vier Dinge nimmt
+      es daraus, jedes unter seinem Namen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename made">mkp</code> auf der obersten Ebene,
+          ein Skript, das die Generatoren ausführt. Es wird in der
+          Arbeitskopie gestartet, und <code class="envar">DAZZLE</code> nennt ihm die
+          Satzmaschine, die trainiert wird.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made">docs<span class="nb">/b</span>ooks.sh</code>, gestartet in
+          <code class="filename made">docs</code> mit dem Argument
+          <code class="literal">lang</code>: Es setzt das Sprachbuch als
+          HTML-Seiten und als PDF. Außerdem führt es die Listings dieses
+          Buchs mit dem Scaly-Werkzeug aus, das ihm
+          <code class="envar">SCALY</code> nennt. Ein Stand des Materials aus der Zeit
+          vor diesem Skript hat an seiner Stelle
+          <code class="filename made">docs<span class="nb">/h</span>tml.sh</code> und
+          <code class="filename made">docs<span class="nb">/p</span>df.sh</code>, und das
+          Release-Skript nimmt diese beiden, wenn es das erste der beiden
+          findet.</p>
+</li>
+<li class="listitem"><p class="para">Die Dokumente, die in diesen Läufen gelesen werden, für den
+          Parser: <code class="filename made">scaly.sgm</code> und vier
+          Dateien unter <code class="filename made">tests</code>, dazu
+          <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, eine
+          Reihe von drei Büchern in DocBook mit ihrem Dokumenttyp, in der
+          jedes Kapitel eine Entität ist (in einem Stand des Materials aus
+          der Zeit vor der Reihe
+          <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>spec.xml</code>, das
+          Sprachbuch allein). Jedes Dokument wird einmal zu seinem ESIS
+          geparst, das aufbewahrt wird, und noch einmal mit
+          <code class="option"><span class="nb">-s</span></code>, also nur geparst.</p>
+</li>
+<li class="listitem"><p class="para">Die erzeugten Dateien, die dort im Repository liegen.
+          Nachdem die Satzmaschine mit Profil die Läufe wiederholt hat,
+          darf git außerhalb von
+          <code class="filename made">docs</code> keine geänderte Datei
+          finden.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Läufe schreiben auf jedem System Zeilenvorschübe: Das Skript
+      setzt dafür <code class="envar">SP_LINE_TERM</code> auf <code class="literal">lf</code>.
+      Denn so liegen die Dateien, die sie neu erzeugen, im Repository, und
+      sie werden Byte für Byte verglichen; unter Windows würde die
+      Satzmaschine eine Zeile sonst mit zwei Zeichen beenden.</p>
+<p class="para">Das Skript nennt den Stand des Materials, an dem es trainiert
+      hat, in seiner Ausgabe und in
+      <code class="filename made">VERSION</code> im Archiv. Diese Zeile ist
+      kein Zierrat (<a class="xref" href="dev-release.html#dev-release-material">Abschnitt 19.12.4</a>).</p>
+</section>
+<section id="dev-release-web" class="section">
+<h2 class="title"><span class="label">19.4. </span>Das Web-Archiv</h2>
+<p class="para"><span id="dev-release-web-indexterm-1" class="indexterm"></span><span id="dev-release-web-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>release-<wbr>web.sh</code> stempelt die Version ein
+      wie das andere Skript, baut mit <code class="filename">web<span class="nb">/b</span>uild.sh</code>
+      die drei Programme in ein einziges Verzeichnis
+      (<a class="xref" href="dev-web.html#dev-web-build">Abschnitt 17.2</a>) und legt neben das, was dabei
+      geschrieben wurde, <code class="filename made">pages.mjs</code>, die
+      Lizenz, <code class="filename made">xml.dcl</code>, eine Datei
+      <code class="filename made">VERSION</code> von zwei Zeilen und ein
+      <code class="filename made">README.md</code>, das die Zeilen zeigt,
+      mit denen eine Seite die Satzmaschine einbindet. Das Verzeichnis
+      heißt wie das Archiv, und in dieses Verzeichnis wird das Archiv
+      ausgepackt: Wer eine Seite betreibt, liefert es aus, wie es ist,
+      oder legt seine Dateien zwischen die eigenen.</p>
+<p class="para">Bevor das Skript packt, prüft es zwei Dinge unter node. Das
+      Modul der Satzmaschine, ausgeführt von
+      <code class="filename made">run.mjs</code>, muss aus dem ersten
+      Dokument des Benutzerhandbuchs Byte für Byte den Flow-Objekt-Baum
+      erzeugen, den jenes Buch zeigt, und muss den Stempel ausgeben. Und
+      das Modul des Sprachservers muss
+      <code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code> bestehen, die Suite dessen,
+      was eine Seite ihn fragt. Das Skript braucht Scaly mit seinem
+      Compiler daneben, ein wasi-sdk und ein node, das startet.</p>
+</section>
+<section id="dev-release-vsix" class="section">
+<h2 class="title"><span class="label">19.5. </span>Die Pakete der Erweiterung</h2>
+<p class="para"><span id="dev-release-vsix-indexterm-1" class="indexterm"></span><span id="dev-release-vsix-indexterm-2" class="indexterm"></span><span id="dev-release-vsix-indexterm-3" class="indexterm"></span><code class="filename">tools/<wbr>release-<wbr>vsix.sh</code> baut nichts. Es bekommt
+      ein Verzeichnis, in dem Archive der Programme liegen, und schreibt
+      für jedes System, zu dem es dort ein Archiv findet, ein Paket der
+      Erweiterung, das <b class="command">dssslls</b>,
+      <b class="command">dazzle</b> und
+      <code class="filename made">xml.dcl</code> aus diesem Archiv in seinem
+      Verzeichnis <code class="filename made">bin/</code> hat, und dazu ein
+      Paket ohne Programm. So packt ein einziger Rechner die Pakete für
+      alle sechs Systeme.</p>
+<p class="para">Die Namen hinter der Version sind die Zielsysteme, unter denen
+      Visual Studio Code ein System kennt, und das sind nicht die Namen
+      der Archive: <code class="literal">darwin<span class="nb">-x</span>64</code> für
+      <code class="literal">darwin-<wbr>x86_64</code>,
+      <code class="literal">linux<span class="nb">-x</span>64</code> und <code class="literal">linux-<wbr>arm64</code> für
+      die beiden von Linux, <code class="literal">win32<span class="nb">-x</span>64</code> und
+      <code class="literal">win32-<wbr>arm64</code> für die beiden von Windows. Die Paare
+      stehen ausgeschrieben in diesem Skript und noch einmal in
+      <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>, das das Paket finden
+      muss, das zu einem Archiv gehört.</p>
+<p class="para">Das Skript kopiert die Dateien der Erweiterung, die git kennt,
+      in ein temporäres Verzeichnis und packt dort. So gerät nichts, was
+      ein Entwickler in <code class="filename">editors/<wbr>vscode/</code> liegen
+      gelassen hat, in ein Paket, und in den Quellbaum wird nichts
+      geschrieben. Das Skript holt die Pakete, die der Einstieg der
+      Erweiterung braucht, so wie die Lock-Datei sie festlegt
+      (<b class="command">np<span class="nb">m c</span>i</b>, ohne deren Skripte), und packt mit einem
+      Packprogramm, dessen Version im Skript steht. Wenn das Verzeichnis
+      der Erweiterung seine Pakete schon hat und <code class="envar">VSCE</code> ein
+      Packprogramm nennt, nimmt es beides und braucht kein Netz. Nach jedem
+      Paket listet es auf, was darin ist, und scheitert, wenn der Server
+      fehlt oder, außer bei den Paketen für Windows, nicht als ausführbar
+      gekennzeichnet ist.</p>
+</section>
+<section id="dev-release-book" class="section">
+<h2 class="title"><span class="label">19.6. </span>Die Bücher</h2>
+<p class="para"><span id="dev-release-book-indexterm-1" class="indexterm"></span><span id="dev-release-book-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>release-<wbr>book.sh</code> erzeugt die drei PDFs und
+      drei weitere für jede andere Sprache, in der der Quellbaum die Bücher
+      hat, und zwar mit der Satzmaschine, die <code class="envar">DAZZLE</code> nennt.
+      In einem Release ist das die Satzmaschine, die eben gebaut und so
+      installiert wurde, wie ein Benutzer sie installiert: Das Setzen der
+      Bücher ist eine weitere Prüfung dieser Satzmaschine. Selbst tut das
+      Skript wenig. Zuerst führt es
+      <b class="command">book<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b> aus: Die Kapitel
+      müssen dem entsprechen, was ihre Vorlagen ergeben, und die Prüfungen
+      daneben müssen gelungen sein. Dann ruft es
+      <b class="command">book<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h p</span>df</b> auf, das eine Skript, das
+      die Bücher für jeden setzt, der sie haben will
+      (<a class="xref" href="dev-books.html">Kapitel 20</a>). Hinzu kommt hier, was ein Release
+      braucht: Das Skript benennt die Dateien nach dem Release, schreibt
+      die Prüfsummen und verlangt, dass jedes PDF mindestens so viele
+      Seiten hat, wie eine Zahl im Skript für dieses Buch vorgibt. Diese
+      Zahl wird mit den Büchern von Hand angehoben und ist eine
+      Untergrenze, kein Maß.</p>
+<p class="para">Die Bücher der Reihe werden in zwei Skripten einzeln genannt,
+      jeweils mit dem, was in der ID des Buchs hinter
+      <code class="literal">book-</code> steht: hier in der Liste
+      <code class="varname">BOOKS</code> und in der gleichnamigen Liste in
+      <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>. Das hier beschriebene
+      Skript bricht ab, wenn die Reihe ein Buch hat, das in seiner Liste
+      fehlt, damit ein Buch, das zur Reihe hinzukommt, nicht
+      stillschweigend in einem Release fehlen kann. Die andere Liste wird
+      von Hand nachgezogen, und ein Buch, das sie nicht nennt, hängt an
+      keinem Release.</p>
+</section>
+<section id="dev-release-versions" class="section">
+<h2 class="title"><span class="label">19.7. </span>Versionen</h2>
+<p class="para"><span id="dev-release-versions-indexterm-1" class="indexterm"></span><span id="dev-release-versions-indexterm-2" class="indexterm"></span>Ein Paket dieses Repositorys ist ein Verzeichnis mit einem
+      Unterverzeichnis für jede Version, und kein Skript nennt eine
+      Version: <b class="command">tools/<wbr>version.s<span class="nb">h d</span>azzle</b> antwortet mit
+      der höchsten, die es gibt, also der, an der gearbeitet wird, und
+      jedes Skript fragt dort. Eine veröffentlichte Version ändert sich
+      nicht. Deshalb beginnt die erste Änderung nach der Veröffentlichung
+      einer Version die nächste:
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> bekommt ein Paket und
+      eine Nummer, benennt das Verzeichnis um und schreibt um, was die alte
+      Nummer nennt: die Deklarationen der anderen Pakete und Programme im
+      Repository und die Zeile, mit der ein Programm des Pakets seine
+      Version angibt, wo immer im Paket sie steht. Die Zeile der
+      Satzmaschine steht im Modul ihrer Kommandozeile
+      (<code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>,
+      <code class="function">dazzle_<wbr>version</code>), die des Sprachservers in
+      <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>server<wbr>.scaly</code>
+      (<code class="function">dssslls_<wbr>version</code>). Das Skript lehnt einen
+      Quellbaum mit Änderungen in diesem Paket ab, ebenso eine Nummer, die
+      nicht höher ist, und es bricht ab, wenn ein selbst schon
+      veröffentlichtes Paket dasjenige deklariert, das die neue Nummer
+      bekommen soll: Jenes bekommt dann zuerst seine nächste Version. Und
+      das Skript scheitert, wenn die Zeile der Satzmaschine nicht so
+      aussieht, wie ein Release sie suchen wird
+      (<a class="xref" href="dev-release.html#dev-release-tree">Abschnitt 19.12.2</a>).
+      <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> prüft das Skript für
+      jedes der drei Pakete, in einem Repository, das aus einer Kopie der
+      Pakete angelegt wird: Im Quellbaum selbst wird das Skript nie
+      ausprobiert. Die 26 Prüfungen des Tests sind für jedes Paket: dass
+      das Skript mit Erfolg endet, dass das Verzeichnis den neuen Namen hat
+      und <code class="filename">tools/<wbr>version.sh</code> mit der neuen Nummer
+      antwortet, dass keine Datei die alte deklariert und ebenso viele die
+      neue deklarieren, wie zuvor die alte deklariert haben, und dass keine
+      Zeile des Pakets die alte Nummer als die eigene angibt; für die
+      Satzmaschine: dass <code class="filename made">Cli.scaly</code> die
+      Zeile mit der neuen Nummer hat und dass
+      <code class="filename">tools/<wbr>release.sh</code> und
+      <code class="filename">tools/<wbr>release-<wbr>web.sh</code> diese Zeile noch so suchen,
+      wie der Test sie kennt; dass das Modul des Sprachservers die Zeile
+      mit seiner Version hat; dass eine anders geschriebene Zeile, die das
+      Skript nicht umschreiben kann, es mit einem Fehler enden lässt; und
+      die drei Ablehnungen: eine Nummer, die nicht höher ist, eine, die
+      nicht aus drei Zahlen besteht, ein Paket mit Änderungen ohne Commit.
+      Der Test läuft bei jedem Lauf von <code class="filename">tests/<wbr>run.sh</code>
+      mit und wird auf einem Rechner ohne git namentlich
+      übersprungen.</p>
+</section>
+<section id="dev-release-workflow" class="section">
+<h2 class="title"><span class="label">19.8. </span>Der Workflow</h2>
+<p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> wird von Hand
+      gestartet und hat diese Jobs:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">plan</code></dt>
+<dd class="listitem"><p class="para">erprobt zuerst die zwei Skripte, die über ein Release
+            entscheiden, an einem Stellvertreter
+            (<a class="xref" href="dev-release.html#dev-release-plan-first">Abschnitt 19.12.9</a>) und führt dann
+            <code class="filename">tools/<wbr>release-<wbr>plan.sh</code> aus: Das Skript
+            gibt an, wie das Release heißt und welche der späteren Jobs
+            mit welchen Strängen laufen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">darwin-<wbr>arm64</code>,
+          <code class="literal">darwin-<wbr>x86_64</code>, <code class="literal">linux</code>,
+          <code class="literal">windows</code></dt>
+<dd class="listitem"><p class="para">ein Strang für jedes System: Der Rechner wird vorbereitet,
+            dann läuft <b class="command">tools/<wbr>release.sh</b>, unverändert.
+            Die beiden Stränge für Linux bauen in einem Container des
+            ältesten Systems, für das das Archiv zugesagt ist
+            (<a class="xref" href="dev-release.html#dev-release-oldest">Abschnitt 19.12.11</a>). Die beiden für Windows
+            packen das LLVM aus, das sie brauchen, und überspringen die
+            Suiten der Satzmaschine: Diese gelingen unter der Shell dieses
+            Systems noch nicht und werden einzeln als übersprungen
+            gemeldet. Der Strang des Intel-Mac nimmt die Profile des anderen
+            Mac (<a class="xref" href="dev-release.html#dev-release-intel">Abschnitt 19.12.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">web</code></dt>
+<dd class="listitem"><p class="para"><b class="command">tools/<wbr>release-<wbr>web.sh</b>, unter Linux, mit
+            einem wasi-sdk, das nur mit der richtigen Prüfsumme genommen
+            wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">proof</code></dt>
+<dd class="listitem"><p class="para">ein Strang für jedes System, auf einem Rechner, der nichts
+            gebaut hat (<a class="xref" href="dev-release.html#dev-release-proof">Abschnitt 19.11</a>). Ein Strang,
+            der gelingt, gibt die Prüfsumme des Archivs weiter, das er
+            nachgewiesen hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">book</code></dt>
+<dd class="listitem"><p class="para">installiert das Archiv für Linux mit
+            <code class="filename">install.sh</code>, wie ein Benutzer es täte, und
+            setzt mit dieser Satzmaschine die drei Bücher in jeder
+            Sprache.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">extension</code></dt>
+<dd class="listitem"><p class="para">prüft den Einstieg der Erweiterung
+            (<code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>) und packt: ein
+            Paket für jedes Archiv, das dieser Lauf hat, und eines
+            dazu.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">publish</code></dt>
+<dd class="listitem"><p class="para">gibt mit <code class="literal">publish</code> das Release heraus
+            (<a class="xref" href="dev-release.html#dev-release-publish">Abschnitt 19.9</a>). Ohne diese Eingabe
+            probt der Job die Herausgabe: Dasselbe Skript gibt dieselben
+            Dateien an einen Stellvertreter heraus, ein Verzeichnis, und
+            das Protokoll zeigt, was an dem Release hinge und was in
+            seinem Text stünde. So meldet auch ein Lauf, von dem keine
+            Veröffentlichung verlangt war, ob er hätte veröffentlichen
+            können.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Jobs reichen einander ihre Dateien als Artefakte des Laufs
+      weiter, die drei Tage lang aufbewahrt werden. Scaly wird dort geholt,
+      wo auch seine Benutzer es holen, in der neuesten Version oder in
+      der, die die Eingabe nennt. Die Eingaben:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 83%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">publish</code></td>
+<td class="entry">alles als Release herausgeben, benannt nach Datum und
+              Commit. Ohne diese Eingabe baut der Lauf die Archive, weist
+              sie nach, probt die Herausgabe und hinterlässt nichts als
+              sein Protokoll: So wird eine
+              Änderung an einem Skript oder am Workflow
+              ausprobiert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">skip</code></td>
+<td class="entry">Suiten der Satzmaschine, die ein Rechner nicht ausführen
+              kann, namentlich:
+              <code class="envar">RELEASE_SKIP</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">without</code></td>
+<td class="entry">Systeme, ohne die ein Release herausgegeben werden darf,
+              wenn ihr Strang nicht gelungen ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">only</code></td>
+<td class="entry">nur diese Systeme bauen, ohne Web-Archiv und ohne
+              Bücher; mit <code class="literal">publish</code>: sie an das Release
+              dieses Commits hängen, das es schon geben muss</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scaly</code></td>
+<td class="entry">die Version von Scaly, mit der gebaut wird; leer: die
+              neueste</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="programlisting">
+<code class="language-sh">gh workflow run release                     <span class="c"># build, prove, rehearse</span>
+gh workflow run release -f publish=<span class="n">true</span>     <span class="c"># ... and lay it out</span>
+gh workflow run release -f publish=<span class="n">true</span> \
+   -f without=<span class="s">"darwin-arm64 darwin-x86_64"</span>  <span class="c"># ... even without the Macs</span>
+gh workflow run release --ref <span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">89dfd6c</span> \
+   -f only=<span class="s">"darwin-arm64 darwin-x86_64"</span> -f publish=<span class="n">true</span>
+                                            <span class="c"># hand them in later</span></code></pre>
+</section>
+<section id="dev-release-publish" class="section">
+<h2 class="title"><span class="label">19.9. </span>Der Plan, und die Herausgabe eines Release</h2>
+<p class="para"><span id="dev-release-publish-indexterm-1" class="indexterm"></span><span id="dev-release-publish-indexterm-2" class="indexterm"></span><span id="dev-release-publish-indexterm-3" class="indexterm"></span>Alles, was bei einem Release entschieden wird, steht in zwei
+      Skripten, damit der Workflow nichts entscheidet.</p>
+<p class="para"><code class="filename">tools/<wbr>release-<wbr>plan.sh</code> bekommt die Eingaben
+      als <code class="option"><span class="nb">--o</span>nly</code> und <code class="option"><span class="nb">--w</span>ithout</code> und
+      schreibt Zeilen aus einem Namen und einem Wert, so wie ein Schritt
+      eines Workflows seine Ausgaben weitergibt. In einem Quellbaum auf
+      dem Commit dieses Kapitels und ohne weitere Angaben ausgeführt,
+      schrieb das Skript Folgendes; die letzten beiden Listen sind hier
+      gekürzt:</p>
+<pre class="screen">
+tag=2026-12-26-89dfd6c
+whole=true
+systems=darwin-arm64 darwin-x86_64 linux-x86_64 linux-aarch64 windows-x86_64 windows-arm64
+arm64=archive
+intel=true
+linux=true
+linux_legs={"include":[{"system":"linux-x86_64","runner":"ubuntu-24.04"},{"system":"linux-aarch64","runner":"ubuntu-24.04-arm"}]}
+windows=true
+windows_legs={"include":[...]}
+proofs={"include":[...]}</pre>
+<p class="para"><code class="literal">whole</code> gibt an, ob dieser Lauf alles baut oder
+      nur die Systeme von <code class="option"><span class="nb">--o</span>nly</code>; die drei Listen sind
+      die Matrizen der Jobs, die Stränge haben
+      (<a class="xref" href="dev-release.html#dev-release-plan-first">Abschnitt 19.12.9</a>). Bei den Jobs, deren
+      Stränge eine Matrix sind, nennt dieses Skript und nicht der Workflow
+      den Rechner, auf dem jedes System gebaut wird, und für Windows das
+      LLVM, das ausgepackt wird; die beiden Stränge für einen Mac sind im
+      Workflow eigene Jobs. Das Skript veröffentlicht nichts; mit
+      <code class="option"><span class="nb">--p</span>ublish</code> und <code class="option"><span class="nb">--o</span>nly</code> fragt es, ob
+      es das Release gibt, dem etwas nachgereicht werden soll, und das ist
+      die einzige Frage, die es nach außen stellt.</p>
+<p class="para"><code class="filename">tools/<wbr>release-<wbr>publish.sh</code> bekommt ein
+      Verzeichnis mit dem, was gebaut wurde, und ein Verzeichnis mit
+      Nachweisen. Seine Regeln stehen auch in seinem Kopf:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein System wird herausgegeben, wenn sein Archiv dasjenige
+          ist, das bei einem Nachweis installiert wurde, und dann zusammen
+          mit dem Paket der Erweiterung für dieses System. Gilt das für
+          ein System nicht, so bricht das Skript ab, bevor irgendetwas
+          geschrieben ist, es sei denn, <code class="option"><span class="nb">--w</span>ithout</code> nennt
+          dieses System.</p>
+</li>
+<li class="listitem"><p class="para">Ein vollständiger Lauf gibt außerdem das Web-Archiv, die drei
+          Bücher und das Paket der Erweiterung ohne Programm heraus; fehlt
+          eines davon, gibt er nichts heraus. Die Bücher in einer anderen
+          Sprache gibt er heraus, wenn er sie gesetzt hat, und dann alle
+          drei dieser Sprache oder nichts
+          (<a class="xref" href="dev-release.html#dev-release-languages">Abschnitt 19.12.17</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Release wird als Vorabversion angelegt und bleibt eine,
+          solange Dateien daran gehängt werden. Zu einem Release, das
+          erschienen ist, kommt nur noch etwas hinzu
+          (<a class="xref" href="dev-release.html#dev-release-never-replaced">Abschnitt 19.12.8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made">SHA256SUMS</code> und der Text des
+          Release werden zuletzt geschrieben, und zwar nach dem, was dann
+          am Release hängt: Jede Datei wird zurückgeholt und an der
+          Prüfsumme daneben geprüft, und der Text nennt die Systeme, die
+          das Release hat, und die, die ihm noch fehlen.</p>
+</li>
+<li class="listitem"><p class="para">Ein Release, das ein vollständiger Lauf herausgegeben hat,
+          wird zum neuesten, also zu dem, das die Installationsskripte
+          finden. Eines, dem Systeme nachgereicht werden, bleibt, was es
+          war.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-release-installers" class="section">
+<h2 class="title"><span class="label">19.10. </span>Die Installationsskripte</h2>
+<p class="para"><span id="dev-release-installers-indexterm-1" class="indexterm"></span><span id="dev-release-installers-indexterm-2" class="indexterm"></span><span id="dev-release-installers-indexterm-3" class="indexterm"></span><code class="filename">install.sh</code> und
+      <code class="filename">install.ps1</code> auf der obersten Ebene des
+      Repositorys sind das, was ein Benutzer ausführt
+      (<a class="xref" href="install-programs.html">Kapitel 2, „Die Programme installieren“ im Buch <cite>Installation</cite></a>). Jeder Benutzer holt sie vom
+      Hauptbranch, und zwar von dem Augenblick an, in dem eine Änderung an
+      ihnen hochgeladen ist. Sie gehören also zu jedem Release, das
+      erschienen ist, nicht erst zum nächsten.</p>
+<p class="para">Beide tun dasselbe in derselben Reihenfolge. Sie ermitteln das
+      System des Rechners, nicht das der Shell: Eine Shell, die auf einem
+      Apple-Chip übersetzt läuft, und eine PowerShell für den einen Prozessor
+      auf einem Windows für den anderen nennen das falsche, und deshalb
+      wird der Rechner selbst gefragt. Sie ermitteln das Release:
+      das genannte oder das neueste; welches das neueste ist, erkennen sie
+      daran, wohin die Adresse des neuesten Release führt. Sie holen das
+      Archiv und die Prüfsumme daneben und lehnen ein Archiv ohne
+      Prüfsumme ab. Sie packen in dem Verzeichnis aus, in das sie
+      installieren. Sie starten die Satzmaschine einmal,
+      mit <code class="option"><span class="nb">-v</span></code> und ohne Eingabe, und legen erst dann die
+      Dateien an ihre Stelle. (Die Satzmaschine liest, nachdem sie ihre
+      Version ausgegeben hat, noch ein Dokument; wer sie nur der Version
+      wegen startet, gibt ihr deshalb eine leere Eingabe. Die Texte für
+      Benutzer nennen <b class="command">dazzl<span class="nb">e --h</span>elp</b> als den Weg, sich
+      zu vergewissern, dass die Satzmaschine gefunden wird.) Unter macOS
+      und Linux wird die Zeile, die die Programme in den Suchpfad aufnähme,
+      genannt, aber nirgends hingeschrieben; unter Windows wird das
+      Verzeichnis in den Suchpfad des Benutzers eingetragen, wenn man es
+      dem Skript nicht untersagt.</p>
+<p class="para"><code class="option"><span class="nb">--f</span>rom</code> (<code class="envar">DAZZLE_<wbr>INSTALL_BASE</code>)
+      nennt anstelle der Releases ein Verzeichnis oder eine Adresse, wo
+      das Archiv und seine Prüfsumme liegen, und
+      <code class="option"><span class="nb">--p</span>refix</code> (<code class="envar">DAZZLE_<wbr>PREFIX</code>) das
+      Verzeichnis, in das installiert wird. Mit diesen beiden läuft das
+      echte Installationsskript mit einem Archiv, das noch nicht
+      veröffentlicht ist. Mehr braucht der Nachweis nicht, und mehr braucht
+      auch ein Entwickler nicht, der ein Archiv ausprobieren will.</p>
+</section>
+<section id="dev-release-proof" class="section">
+<h2 class="title"><span class="label">19.11. </span>Der Nachweis, auf einem Rechner, der nichts gebaut hat</h2>
+<p class="para"><span id="dev-release-proof-indexterm-1" class="indexterm"></span><span id="dev-release-proof-indexterm-2" class="indexterm"></span>Ein Archiv, das jede Prüfung des Skripts bestanden hat, von dem
+      es gebaut wurde, läuft dort, wo es ausgepackt wird, vielleicht
+      trotzdem nicht: Eine Bibliothek, die es verlangt, gibt es dort
+      nicht, im Archiv fehlt eine Datei, das Installationsskript kennt
+      das System nicht. Deshalb wird jedes Archiv auf einem Rechner
+      seines Systems installiert und benutzt, der kein Scaly und keinen
+      Compiler hat und von den Quellen nur die beiden
+      Installationsskripte, die Beispiele des ersten Kapitels aus dem
+      Benutzerhandbuch und den Test mit seinem Client und seiner
+      Testvorlage. <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code> braucht
+      node und sonst nichts und tut, was jemand tut, der dazzle gerade
+      installiert hat:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">das Installationsskript des Systems, mit einem temporären
+          Verzeichnis als Benutzerverzeichnis: Die Programme und die
+          Dateien neben ihnen sind da, von der Installation ist nichts
+          übrig geblieben, und die Satzmaschine meldet die Version, die
+          in der Datei <code class="filename made">VERSION</code> des
+          Archivs steht;</p>
+</li>
+<li class="listitem"><p class="para">die Befehle aus dem ersten Kapitel des Buchs, wie das Buch
+          sie druckt, mit der installierten Satzmaschine im Suchpfad:
+          Geschrieben wird, was das Buch zeigt. Ein Befehl wird ohne
+          Shell gestartet, auf sechs Systemen auf dieselbe Weise;
+          deshalb wird einer, der eine Shell braucht, namentlich
+          übersprungen. Vier oder mehr müssen übrig bleiben;</p>
+</li>
+<li class="listitem"><p class="para">der Parser liest das erste Dokument;</p>
+</li>
+<li class="listitem"><p class="para">der Sprachserver gibt aus, was er weiß, als JSON;</p>
+</li>
+<li class="listitem"><p class="para">der Sprachserver, gestartet, wie ein Editor ihn startet:
+          Er meldet die Probleme eines Stylesheets mit drei Fehlern,
+          jedes an seiner Stelle, führt die Satzmaschine aus und lässt
+          sie ein PDF erzeugen;</p>
+</li>
+<li class="listitem"><p class="para">die Dateinamen von Windows und Zeilenenden aus zwei Zeichen
+          (<code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code>, unter Windows mit
+          den eigenen Namen des Systems);</p>
+</li>
+<li class="listitem"><p class="para">die Hilfe des Installationsskripts, als Datei und durch
+          eine Pipe, und eine zweite Installation an einer anderen
+          Stelle, in einem Verzeichnis mit einem Leerzeichen im Namen;
+          sie wird wieder entfernt, ohne dass die Programme der ersten
+          oder der Katalog verschwinden, den die Satzmaschine angelegt
+          hat;</p>
+</li>
+<li class="listitem"><p class="para">das Installationsskript noch einmal, um alles zu
+          entfernen: Nichts bleibt zurück.</p>
+</li>
+</ol>
+</div>
+<p class="para">Unter Windows beendet die Satzmaschine ihre Zeilen mit zwei
+      Zeichen und nennt sich selbst womöglich mit der Endung ihrer
+      Datei; beides wird herausgenommen, bevor ein Text an dem des Buchs
+      geprüft wird. Der Nachweis lässt sich von Hand mit jedem
+      Verzeichnis ausführen, in dem ein Archiv und seine Prüfsumme
+      liegen:</p>
+<pre class="programlisting">
+<code class="language-sh">node tests/release/proof.mjs dist scratch</code></pre>
+</section>
+<section id="dev-release-rules" class="section">
+<h2 class="title"><span class="label">19.12. </span>Was gelten muss</h2>
+<section id="dev-release-one-script" class="section">
+<h3 class="title"><span class="label">19.12.1. </span>Jede Datei eines Release stammt unverändert von einem Skript</h3>
+<p class="para">Der Workflow bereitet Rechner vor und ruft Skripte aus
+        <code class="filename">tools/</code> auf. Er selbst baut nichts, packt
+        nichts, benennt nichts um und entscheidet nichts. So lässt sich
+        auf dem Rechner eines Entwicklers mit einem einzigen Befehl ein
+        Archiv bauen und ein Fehler des Release finden, und was an einem
+        Release falsch ist, liegt an einer Datei, die sich ausführen und
+        testen lässt. Ein Schritt, der in den Workflow zu gehören
+        scheint, eine Datei mehr im Archiv, ein anderer Name, eine Regel
+        dafür, was herausgegeben wird: All das kommt in ein Skript, und zwar
+        hinter eine Umgebungsvariable, wenn nur ein Build-Rechner es
+        braucht. Von den Jobs darf nur der letzte, der ein Release
+        herausgibt, in das Repository schreiben; alle anderen lesen
+        nur.</p>
+</section>
+<section id="dev-release-tree" class="section">
+<h3 class="title"><span class="label">19.12.2. </span>Das Skript stempelt den Quellbaum, in dem es läuft</h3>
+<p class="para"><span id="dev-release-tree-indexterm-1" class="indexterm"></span>Die Version, die ein Programm meldet, ist eine Zeile von
+        <code class="filename made">Cli.scaly</code> im Paket der
+        Satzmaschine. Für die Dauer eines Laufs schreibt
+        <code class="filename">tools/<wbr>release.sh</code> diese Zeile im Quellbaum
+        um und stellt die Datei am Ende wieder her, wie auch immer der
+        Lauf endet; <code class="filename">tools/<wbr>release-<wbr>web.sh</code> tut
+        dasselbe. Die Skripte suchen die Zeile nach ihrem genauen
+        Wortlaut, in dem die Version, die
+        <code class="filename">tools/<wbr>version.sh</code> nennt, zwischen
+        Anführungszeichen steht, und brechen ab, wenn die Zeile nicht da
+        ist. Wer ändert, wie die Satzmaschine ihre Version meldet, ändert
+        deshalb beide Skripte und dazu
+        <code class="filename">tools/<wbr>next-<wbr>version.sh</code>: Dieses dritte Skript
+        schreibt die Zeile um, wenn das Paket seine nächste Version
+        bekommt, und endet mit einem Fehler, wenn es sie nicht so
+        vorgefunden hat, wie die beiden anderen sie suchen werden.
+        Die Zeile der Satzmaschine steht in einem Modul des Pakets,
+        nicht in einer Programmdatei: Bleibt sie stehen, wenn das Paket
+        eine neue Nummer bekommt, so meldet
+        <b class="command">dazzl<span class="nb">e -v</span></b> die alte, und
+        das nächste Release bricht bei seinem ersten Schritt mit „the
+        version line ... is not where it was“ ab (die Versionszeile steht
+        nicht mehr, wo sie stand). Alle drei suchen denselben Text;
+        <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> schlägt fehl,
+        wenn eines von ihnen allein geändert wird.</p>
+<p class="para">Für alle, die das Skript von Hand ausführen, folgt daraus
+        zweierlei. Es wird in einem Klon ausgeführt, der eigens dafür
+        angelegt ist, nicht in dem Quellbaum, in dem man arbeitet: Es
+        baut, was immer dort liegt, auch halbfertige Änderungen, und
+        eine Viertelstunde lang ist eine Datei des Quellbaums nicht so,
+        wie git sie kennt. Und das Paket pdf wird so genommen, wie
+        dieser Quellbaum es hat: Eine Arbeitskopie, die als
+        <code class="filename made">packages<span class="nb">/p</span>df</code> verlinkt ist, darf
+        keine Änderung ohne Commit haben, und
+        <code class="filename made">VERSION</code> nennt den Git-Baum der
+        eingebauten Version, sodass dieselben Dateien denselben Namen
+        ergeben, wo immer das Skript läuft.</p>
+</section>
+<section id="dev-release-trains" class="section">
+<h3 class="title"><span class="label">19.12.3. </span>Eine Änderung am Trainingsmaterial kann hier ein Release scheitern lassen</h3>
+<p class="para"><span id="dev-release-trains-indexterm-1" class="indexterm"></span>Das Trainingsmaterial ist ein anderes Repository. Das Skript
+        ruft zwei von dessen Skripten unter ihrem Namen auf und
+        erwartet, dass die Dateien, die sie neu erzeugen, dort im
+        Repository liegen. Nichts in jenem Repository führt dieses
+        Skript aus. Eine Änderung dort – ein umbenanntes Skript, ein
+        anders gesetztes Buch, eine erzeugte Datei, die nicht mehr im
+        Repository liegt – besteht deshalb jeden Test jenes Repositorys
+        und lässt hier das nächste Release scheitern, in allen Strängen
+        zugleich, bei „a training run“ (ein Trainingslauf).</p>
+<p class="para">Die Regel hat zwei Seiten. Wer ändert, wie Scaly seine
+        Generatoren ausführt oder sein Sprachbuch setzt, probiert dieses
+        Skript mit der Änderung aus, bevor sie dort hochgeladen
+        wird:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone --depth <span class="n">1</span> https://github.com/rschleitzer/dazzle release-try
+git clone the-changed-Scaly train
+<span class="k">cd</span> release-try
+SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code></pre>
+<p class="para">Das dauert auf einem Laptop eine Viertelstunde und ist bis
+        auf den Nachweis der ganze Weg eines Archivs. Und wer hier den
+        dritten Schritt ändert, sorgt dafür, dass er an einem älteren
+        Stand des Materials ebenso trainieren kann wie am neuesten:
+        Ein System, das einem Release nachgereicht wird, und ein
+        Rechner, der Profile ausleiht, trainieren an dem Stand, an dem
+        das Release trainiert wurde, und der kann aus der Zeit vor der
+        Änderung stammen. Deshalb kennt das Skript noch immer die zwei Skripte,
+        die das Material vor
+        <code class="filename made">docs<span class="nb">/b</span>ooks.sh</code> hatte.</p>
+<p class="para">Gesichert wird das durch einen Lauf des Workflows ohne
+        <code class="literal">publish</code> und durch nichts sonst: Die Suiten
+        dieses Repositorys trainieren nicht.</p>
+</section>
+<section id="dev-release-material" class="section">
+<h3 class="title"><span class="label">19.12.4. </span>Ein Profil gehört zu seinem Material, und das Archiv nennt es</h3>
+<p class="para">Das Profil entscheidet, was der Compiler inline einsetzt und
+        was er klein baut, und es besteht aus Zählungen dessen, was die
+        Trainingsläufe getan haben. Ändert sich das Material, so ändern
+        sich die Programme, bei denselben Quellen und obwohl jede Prüfung
+        grün ist. Das ist vorgekommen: An dem Tag, an dem das Buch, an
+        dem trainiert wird, seine Stichwörter bekam, kosteten seine
+        HTML-Seiten fünfmal so viel Arbeit. Dieser eine Lauf machte nun
+        den größten Teil des zusammengeführten Profils aus, weit weniger
+        Blöcke galten als viel benutzt, und die Satzmaschine fiel um ein
+        Achtel kleiner aus. Langsamer war sie bei nichts, was gemessen
+        wurde.</p>
+<p class="para">Zwei Archive eines Commits, an zwei Tagen gebaut, müssen also
+        nicht gleich groß sein. Macht die Größe einen Sprung, so sieht
+        man zuerst in der Zeile von
+        <code class="filename made">VERSION</code> nach, die mit „profiles
+        trained on“ (Profile trainiert an) beginnt, und sucht erst dann
+        in der Satzmaschine. Der Commit ist nicht festgelegt: Ein
+        Release trainiert am Material seines Tages, und diese Zeile
+        hält es fest. Ein nachgereichtes System wird an dem Stand
+        trainiert, den das Material am Tag seines Laufs hat; soll es mit
+        dem des Release gebaut werden, holen Sie jenen Commit und nennen ihn
+        mit <code class="envar">SCALY_<wbr>TRAIN</code>.</p>
+</section>
+<section id="dev-release-profile-fits" class="section">
+<h3 class="title"><span class="label">19.12.5. </span>Ein Profil passt zu jeder Funktion, oder es ist ausgeliehen und wird so ausgewiesen</h3>
+<p class="para"><span id="dev-release-profile-fits-indexterm-1" class="indexterm"></span><span id="dev-release-profile-fits-indexterm-2" class="indexterm"></span>Ein Profil, das in demselben Lauf trainiert wurde, der es
+        verwendet, passt genau zum Programm. Eine einzige Warnung des
+        Compilers, das Profil einer Funktion sei veraltet oder ihr
+        Kontrollfluss habe sich geändert, bedeutet, dass das im vierten
+        Schritt gebaute Programm nicht mehr dem im dritten trainierten
+        entspricht, und das Skript bricht ab.</p>
+<p class="para">Ein Rechner kann nicht trainieren: Für den Intel-Mac ist kein
+        LLVM der nötigen Version zu haben, weder von einer
+        Paketverwaltung gebaut noch veröffentlicht. Sein Archiv wird mit
+        den Profilen des Mac mit Apple-Chip gebaut. Das funktioniert,
+        weil ein Profil die Blöcke des Codes zählt, den der Compiler
+        erzeugt, bevor ein Prozessor gewählt ist, und dieser Code ist
+        für beide derselbe, bis auf wenige Funktionen: zwanzig von den
+        dreitausend der Satzmaschine und neun von den neunhundert des
+        Parsers, als es gemessen wurde. Diese wenigen werden ohne ihre
+        Zählwerte gebaut. Bei einem ausgeliehenen Profil nimmt das Skript
+        bis zu hundert Funktionen eines Programms hin, zu denen das Profil
+        nicht passt. Es nennt deren Zahl in seiner Ausgabe und in
+        <code class="filename made">VERSION</code> und bricht bei mehr ab:
+        Das wäre das Profil eines anderen Programms. Es bricht auch ab,
+        wenn das Profil zu einem anderen Commit gehört; den Commit nennt
+        eine Datei <code class="filename made">trained</code> im
+        Verzeichnis. Das Skript trainiert nichts, holt aber das Material auf genau dem
+        Commit, an dem die Profile trainiert wurden, weil bei der
+        Prüfung des Parsers dessen ESIS an dem ausgeliehenen geprüft
+        wird.</p>
+<p class="para">Die Prüfungen des fünften Schritts sind in beiden Fällen
+        dieselben, und sie laufen auf dem Rechner, der ausgeliehen hat.
+        Es gibt noch einen anderen Weg, der nicht gebaut ist: Der Mac,
+        der trainieren kann, linkt ein Programm mit Zählern auch
+        für den anderen Prozessor und könnte es trainieren, indem das
+        System es übersetzt ausführt. Das ergäbe ein Profil, das
+        vollständig passt, um den Preis weiterer Minuten auf dem Rechner,
+        der am schwersten zu bekommen ist.</p>
+</section>
+<section id="dev-release-intel" class="section">
+<h3 class="title"><span class="label">19.12.6. </span>Der Strang des Intel-Mac hängt an dem des anderen Mac</h3>
+<p class="para">Weil ein Strang mit dem baut, was ein anderer geschrieben
+        hat, sind die beiden an drei Stellen miteinander verbunden, und
+        jede dieser Stellen muss die Verbindung kennen. Der Workflow
+        startet den Intel-Strang nur, wenn der andere gelungen ist, und
+        das liegt an dem, was in der Bedingung des Strangs
+        <em class="emphasis">nicht</em> steht: Der Strang braucht den
+        anderen, und sein <code class="literal">if</code> fragt nur den Plan und
+        nennt keine Statusfunktion. So gilt die eigene Regel des
+        Workflows, dass ein Job läuft, wenn alles gelungen ist, was er
+        braucht. Die Jobs hinter den Strängen haben ein
+        <code class="literal">!cancelled()</code>, um auch ohne einen
+        gescheiterten Strang weiterzumachen. Stünde es auch in der
+        Bedingung des Intel-Strangs, würde der
+        Intel-Strang auch nach dem Scheitern des anderen starten und
+        keine Profile finden, die er holen könnte: Der andere Strang
+        gibt sie erst in seinem letzten Schritt weiter, nach dem Build
+        und dessen Prüfungen. Der Plan lehnt <code class="literal">without</code>
+        für <code class="literal">darwin-<wbr>arm64</code> allein ab, gleich am Anfang
+        des Laufs: Ohne diesen Strang gibt es auch für den anderen keine
+        Profile, und ein Lauf, der das erst an seinem Ende erfährt, hat
+        alles umsonst gebaut. Und bei <code class="literal">only</code> für den
+        Intel-Mac allein lässt der Plan den anderen Strang um seiner
+        Profile willen laufen (<code class="literal">arm64=profiles</code>): Das
+        ganze Skript läuft, und sein Archiv wird weder weitergegeben
+        noch nachgewiesen noch herausgegeben.</p>
+<p class="para">Die Profile sind ein Artefakt des Laufs und gehören zu keinem
+        Release. Mit Absicht beginnt der Name ihres Artefakts anders als
+        die Namen der Dateien eines Release
+        (<a class="xref" href="dev-release.html#dev-release-artifact-names">Abschnitt 19.12.10</a>).</p>
+</section>
+<section id="dev-release-proved" class="section">
+<h3 class="title"><span class="label">19.12.7. </span>Herausgegeben wird, was nachgewiesen wurde, System für System</h3>
+<p class="para"><span id="dev-release-proved-indexterm-1" class="indexterm"></span>Bei einem Release geht es nicht um alles oder nichts. An einem
+        bestimmten Tag ist für ein System vielleicht kein Rechner zu
+        haben: Ein Job, den kein Rechner übernommen hat, wird nach einer
+        Viertelstunde aufgegeben, und bei einer Art von Rechnern kommt
+        das vor. Der Workflow ist darauf angelegt.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Auf einem Rechner, der schwer zu bekommen ist, läuft so
+            wenig wie möglich: die zwei Stränge, die für einen Mac
+            bauen, und ihre zwei Nachweise. Das Web-Archiv, die Bücher, die Pakete der
+            Erweiterung und die Herausgabe laufen unter Linux. Der
+            Nachweis für einen Mac, dessen Strang kein Archiv gebaut hat,
+            wird gar nicht erst an einen Mac geschickt: Er läuft dort, wo
+            am schnellsten ein Rechner zu haben ist, scheitert in seinem
+            ersten Schritt und nennt den Grund.</p>
+</li>
+<li class="listitem"><p class="para">Ein Strang, der scheitert, hält keinen anderen an. Die
+            Jobs hinter den Strängen laufen auch dann, wenn ein früherer
+            gescheitert ist, und <code class="literal">publish</code> entscheidet
+            nach den Dateien
+            <code class="filename made">proved-<wbr><var class="replaceable">System</var></code>:
+            Jede enthält die Prüfsummenzeile des Archivs, das ein
+            Nachweis installiert hat, und ein System wird nur übernommen,
+            wenn diese Zeile die Prüfsumme des Archivs nennt, das
+            vorliegt. Ein Nachweis aus einem früheren Versuch bürgt nicht
+            für ein neu gebautes Archiv.</p>
+</li>
+<li class="listitem"><p class="para">Ein System, das weder nachgewiesen noch in
+            <code class="literal">without</code> genannt ist, hält die Herausgabe
+            an, bevor irgendetwas geschrieben wird. Ist es dort genannt,
+            erscheint das Release ohne dieses System, der Text des
+            Release nennt es, und das Installationsskript findet für
+            dieses System kein Archiv und sagt, bei welchem Release es
+            gesucht hat.</p>
+</li>
+<li class="listitem"><p class="para">Nachgereicht wird das System später: indem die
+            gescheiterten Jobs jenes Laufs noch einmal ausgeführt werden,
+            innerhalb der drei Tage, die seine Dateien aufbewahrt werden,
+            oder jederzeit durch einen Lauf mit <code class="literal">only</code>
+            auf dem Git-Tag des Release, sodass der Commit und der
+            Workflow die des Release sind.</p>
+</li>
+</ul>
+</div>
+<p class="para">Bevor Sie einen Lauf mit <code class="literal">without</code> starten,
+        versuchen Sie, die gescheiterten Jobs noch einmal auszuführen:
+        Was gebaut wurde, ist aufbewahrt, die fehlenden Stränge werden
+        gebaut, und das Release wird vollständig herausgegeben.</p>
+</section>
+<section id="dev-release-never-replaced" class="section">
+<h3 class="title"><span class="label">19.12.8. </span>Eine Datei an einem erschienenen Release wird nie ersetzt</h3>
+<p class="para">Solange ein Release herausgegeben wird, ist es eine
+        Vorabversion, und seine Dateien dürfen in beliebiger Reihenfolge
+        und auch wiederholt daran gehängt werden. Ist es erschienen, kann
+        jemand jede seiner Dateien schon geholt haben, und die
+        Installationsskripte haben Benutzern ihre Prüfsummen genannt. Von
+        da an fügt das Skript nur noch hinzu. Hat eine Datei eines
+        späteren Laufs denselben Namen wie eine, die schon dort hängt, so
+        wird sie verworfen, mit einer Zeile, die sagt, ob es dieselbe
+        Datei war oder eine andere.</p>
+<p class="para">Das macht die beiden Wege sicher, ein System nachzureichen.
+        Werden die gescheiterten Jobs eines Laufs noch einmal ausgeführt,
+        packen sie alle sieben Pakete der Erweiterung neu, und der Lauf,
+        der ein einzelnes System nachreicht, erzeugt ein eigenes Paket
+        ohne Programm; auf keinem der beiden Wege wird ersetzt, was
+        erschienen ist.
+        Gesichert wird das durch
+        <code class="filename">tests/<wbr>release/<wbr>layout.sh</code>: Der Test gibt ein
+        Release heraus, reicht auf beiden Wegen ein System nach und sieht
+        nach, was der Stellvertreter als ersetzt vermerkt hat.</p>
+</section>
+<section id="dev-release-plan-first" class="section">
+<h3 class="title"><span class="label">19.12.9. </span>Die Stränge kommen aus dem Plan, und die zwei Skripte werden ausprobiert, bevor etwas gebaut wird</h3>
+<p class="para"><span id="dev-release-plan-first-indexterm-1" class="indexterm"></span>Welche Systeme ein Lauf baut, wird ein einziges Mal
+        entschieden, im Job <code class="literal">plan</code>, der die Matrizen der
+        späteren Jobs als seine Ausgaben schreibt. Der naheliegende
+        andere Weg, eine feste Matrix und am Job eine Bedingung, die die
+        Matrix fragt, ob dieser Strang gewünscht ist, funktioniert nicht:
+        Die Bedingung eines Jobs wird ausgewertet, bevor die Matrix
+        entfaltet wird, und kann sie nicht fragen. Und eine Matrix darf
+        nicht leer sein: Läuft kein Strang einer Art, so schreibt der
+        Plan die ganze Matrix, und die eigene Bedingung des Jobs, eine
+        Ausgabe mit dem Wert <code class="literal">false</code>, verhindert, dass
+        er startet. Zu einem neuen System gehören ein Name in der Liste
+        der Systeme, die in beiden Skripten und in deren Test steht; ein
+        Rechner dafür im Plan; sein Zielsystem in den zwei Tabellen der
+        Pakete der Erweiterung; ein Job oder ein Strang im Workflow; und
+        ein Fall in jedem der Installationsskripte.</p>
+<p class="para">Die zwei Skripte entscheiden ganz am Ende eines Laufs
+        darüber, wofür alle Rechner vor ihnen gearbeitet haben. Ein
+        Fehler in ihnen, der sich erst dort zeigt, ist von der teuersten
+        Art. Deshalb werden sie ganz am Anfang ausprobiert, in der ersten
+        Minute: <code class="filename">tests/<wbr>release/<wbr>layout.sh</code> führt den
+        Plan für die Läufe aus, die sich anstoßen lassen, und das
+        Veröffentlichen mit
+        <code class="filename">tests/<wbr>release/<wbr>stand<span class="nb">-i</span>n<span class="nb">/g</span>h</code>, einem
+        Stellvertreter für das Kommandozeilenprogramm des Hub, der ein
+        Release als Verzeichnis aufbewahrt. Seine Fälle sind die, die
+        einem Release begegnen: jedes System gebaut und nachgewiesen;
+        eines nicht gebaut, mit und ohne Erlaubnis, darauf zu verzichten;
+        ein solches System, nachgereicht auf beiden Wegen; ein Archiv,
+        das kein Nachweis installiert hat; eine abgebrochene Herausgabe.
+        Der Test baut nichts, braucht eine Shell und ein Werkzeug, das
+        eine Prüfsumme berechnet, und gehört zu
+        <code class="filename">tests/<wbr>run.sh</code>:</p>
+<pre class="screen">
+release-layout: PASS (99 checks)</pre>
+<p class="para">Der Stellvertreter kennt genau die Aufrufe, die in den zwei
+        Skripten vorkommen, und endet bei jedem anderen mit Status 2. Ein
+        neuer Aufruf in einem der Skripte oder eine neue Option eines
+        Aufrufs wird deshalb zuerst dem Stellvertreter hinzugefügt; ein
+        Skript, das über ihn hinausgewachsen ist, scheitert in jener
+        ersten Minute und nicht bei einem wirklichen Release. Der Test
+        muss auf einem nackten System laufen, auch im Container der
+        Linux-Stränge: Er verwendet kein Werkzeug, das einem solchen
+        System fehlt, und die eine Prüfung, die python verlangt, wird
+        ohne python namentlich übersprungen.</p>
+</section>
+<section id="dev-release-artifact-names" class="section">
+<h3 class="title"><span class="label">19.12.10. </span>Was Teil eines Release ist, trägt den Namen dafür, und nichts anderes trägt ihn</h3>
+<p class="para">Der Job, der ein Release herausgibt, nimmt jedes Artefakt des
+        Laufs, dessen Name mit <code class="literal">release-</code> beginnt, und
+        die Nachweise nach dem Namensanfang <code class="literal">proved-</code>.
+        Ein Artefakt, das nicht Teil eines Release ist, darf nicht so
+        beginnen: Die Profile, die ein Strang einem anderen leiht, heißen
+        <code class="literal">profiles-<wbr>darwin</code>. Und bei jedem Hochladen ist
+        angegeben, dass es Vorhandenes ersetzt: Ein noch einmal
+        ausgeführter Job legt seine Dateien über die des vorigen Versuchs; ein zweites
+        Hochladen unter demselben Namen würde sonst abgelehnt. Der Job
+        der Erweiterung prüft die Zahl der gepackten Pakete an der Zahl
+        der gefundenen Archive, ein Paket mehr als Archive, und nicht an
+        der Zahl sieben: Ein Lauf, der einen Strang verloren hat, hat
+        weniger.</p>
+</section>
+<section id="dev-release-oldest" class="section">
+<h3 class="title"><span class="label">19.12.11. </span>Ein Programm wird für das älteste zugesagte System gelinkt</h3>
+<p class="para">Ein Programm, das auf einem Build-Rechner gelinkt wird,
+        verlangt die C-Bibliothek dieses Rechners, wenn es nicht gegen
+        eine ältere gebaut wird. Unter Linux werden die Programme deshalb
+        in einem Container des ältesten Systems gebaut, für das das
+        Archiv zugesagt ist. Dessen C-Bibliothek ist die glibc 2.34, und
+        der Container ist auf die Pakete einer einzigen Unterversion dieses Systems
+        festgelegt, weil mit „der neuesten“ auch der Compiler wechselt.
+        Ein Schritt des Strangs liest dann die Symbole der drei Programme
+        und scheitert, wenn eines eine neuere Bibliothek als 2.34
+        verlangt. Diese Zahl steht an vier Stellen, im README, im Kopf
+        und in den Meldungen von <code class="filename">install.sh</code>, in der
+        Prüfung des Workflows und im Buch Installation, und wird an allen
+        geändert oder an keiner.</p>
+<p class="para">Um das andere Ende kümmern sich die Installationsskripte: Die
+        Satzmaschine wird einmal gestartet, bevor irgendetwas an seinen
+        Platz gelegt wird, und wenn sie nicht startet, sagt die Meldung,
+        was das Archiv braucht und was der Rechner hat.</p>
+</section>
+<section id="dev-release-line-ends" class="section">
+<h3 class="title"><span class="label">19.12.12. </span>Die Dateien sind auf jedem System so, wie sie im Repository sind</h3>
+<p class="para">An drei Stellen gäbe es unter Windows sonst Unterschiede, und
+        jede hat einmal zu einem Fehlschlag geführt. Die Arbeitskopie:
+        Ein git, das beim Auschecken Zeilenenden umwandelt, gibt dem
+        Archiv eine Deklaration, die niemand geschrieben hat, und der
+        Prüfung des Trainings Dateien, die niemand erzeugt hat. Deshalb
+        stellen die Stränge und die Nachweise git so ein, dass es die
+        Zeilenenden unangetastet lässt, und das Skript holt das Material
+        auf dieselbe Weise. Die eigenen Zeilenenden der Satzmaschine in
+        den Trainingsläufen (<code class="envar">SP_LINE_TERM</code>, siehe oben).
+        Und die Prüfsumme neben einer Datei: Ein Werkzeug kennzeichnet
+        eine Datei mit einem Sternchen vor ihrem Namen als binär, und
+        eine Prüfung anderswo sucht dann nach einer Datei dieses Namens;
+        jedes Skript schreibt die Zeile mit zwei Leerzeichen.</p>
+</section>
+<section id="dev-release-installer-prefix" class="section">
+<h3 class="title"><span class="label">19.12.13. </span>Ein Installationsskript schreibt nichts außerhalb seines Verzeichnisses und entfernt nur, was es dort abgelegt hat</h3>
+<p class="para"><span id="dev-release-installer-prefix-indexterm-1" class="indexterm"></span>Die Installationsskripte sagen zu, dass man sie gefahrlos aus
+        einer einzigen Zeile heraus ausführen kann. Vier Regeln sorgen
+        dafür, dass es dabei bleibt.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Alles entsteht innerhalb des
+            Installationsverzeichnisses</em>, auch das temporäre
+            Verzeichnis des Laufs, und ein Lauf, der scheitert,
+            hinterlässt kein Verzeichnis, das er angelegt hat. In das
+            Profil einer Shell wird nie geschrieben.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Entfernt wird nach Namen.</em>
+            <code class="option"><span class="nb">--u</span>ninstall</code> entfernt die Dateien, die das
+            Installationsskript abgelegt hat, eine nach der anderen, und
+            ein Verzeichnis nur, wenn es danach leer ist. Das
+            Installationsverzeichnis als Ganzes entfernt es nie: Es kann
+            ein Benutzerverzeichnis sein. Und es tut nichts, wenn in dem
+            Verzeichnis keine Datei
+            <code class="filename made">VERSION</code> von dazzle
+            liegt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der eigene Cache der Satzmaschine verschwindet
+            nur mit dem üblichen Installationsverzeichnis.</em> Der
+            Katalog, den die Satzmaschine unter dem Benutzerverzeichnis
+            anlegt, gehört jedem dazzle dieses Benutzers und nicht einer
+            einzelnen Installation; eine Installation an einer anderen
+            Stelle wird ohne ihn entfernt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nichts, was früher installiert wurde, wird
+            ersetzt, bevor die neue Satzmaschine auf diesem Rechner
+            gestartet ist.</em></p>
+</li>
+</ul>
+</div>
+<p class="para">Eine kleinere Falle derselben Dateien: Die Hilfe steht in
+        jedem Skript zweimal, am Kopf für alle, die die Datei lesen, und
+        in einem Text, den das Skript ausgibt; denn ein Skript, das durch
+        eine Pipe gekommen ist, hat keine Datei, aus der es eine Hilfe
+        lesen könnte. Eine Änderung an einer Option wird an beiden
+        Stellen gemacht, und im README. Und das Buch Installation zeigt
+        die Hilfe und die Ausgabe der Installationsskripte in
+        aufgezeichneten Beispielen, denen aus
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>45-<wbr>installing/</code>: Hat sich eine
+        Meldung geändert, muss die Aufzeichnung neu gemacht werden
+        (<a class="xref" href="dev-books.html">Kapitel 20</a>).</p>
+<p class="para">Gesichert wird das durch den Nachweis, der nach
+        Zurückgebliebenem sucht, ein zweites Mal an anderer Stelle
+        installiert und das wieder entfernt und die Hilfe auf beiden
+        Wegen abruft.</p>
+</section>
+<section id="dev-release-shell" class="section">
+<h3 class="title"><span class="label">19.12.14. </span>Zwei Fallen der Shell in einem Schritt eines Workflows</h3>
+<p class="para">Beide sind bei jedem Durchlesen unbemerkt geblieben und wurden
+        erst durch einen Lauf gefunden.</p>
+<p class="para">Ein mit <code class="literal">!</code> verneinter Befehl lässt einen
+        Schritt nie scheitern: Die Regel der Shell, die ein Skript bei
+        einem scheiternden Befehl beendet, beachtet einen verneinten
+        nicht. „Dieses Programm darf noch nicht da sein“ wird deshalb als
+        Bedingung geschrieben, die den Schritt beendet, und nicht als
+        Verneinung.</p>
+<p class="para">Bekommt eine Suche, die beim ersten Treffer aufhört
+        (<b class="command">gre<span class="nb">p -q</span></b>), über eine Pipe einen langen Text, so
+        beendet sie sich, bevor der Schreiber fertig ist. Der Schreiber
+        meldet dann „Broken pipe“ (unterbrochene Pipe) im Protokoll oder
+        lässt den Schritt scheitern, wenn ein Fehler an beliebiger Stelle
+        einer Pipe zählt. Die Skripte verwerfen die Ausgabe einer solchen
+        Suche und lassen sie bis zum Ende lesen.</p>
+</section>
+<section id="dev-release-same-bytes" class="section">
+<h3 class="title"><span class="label">19.12.15. </span>Was Byte für Byte gleich ist, und was nicht</h3>
+<p class="para"><span id="dev-release-same-bytes-indexterm-1" class="indexterm"></span>Was die Programme <em class="emphasis">schreiben</em>, wird bei
+        jedem Release Byte für Byte geprüft: die erzeugten Dateien des
+        Trainingsmaterials, von der Satzmaschine mit Profil geschrieben;
+        das ESIS des Parsers mit Profil an dem des zählenden; das erste
+        Dokument des Buchs, wie das Modul der Satzmaschine es ausgibt, an
+        der Ausgabe der nativen Satzmaschine; und durch die Suiten jede
+        aufgezeichnete Ausgabe jedes Backends. Ein Profil ändert, wie
+        schnell ein Programm ist, nie, was es schreibt, und eben das
+        sichern diese Prüfungen.</p>
+<p class="para">Die Dateien eines Release sind <em class="emphasis">nicht</em>
+        darauf angelegt, zweimal gleich auszufallen. Die Programme hängen
+        vom Profil ab, das vom Material des Tages stammt, und vom
+        Compiler des Rechners. Die Archive enthalten die Zeiten ihres
+        Builds. Ein PDF enthält die Schriften des Rechners, auf dem es
+        gesetzt wurde. Nirgends wird hier behauptet, dass zwei Builds
+        eines Commits dieselbe Datei ergeben, und niemand sollte sie
+        vergleichen, um herauszufinden, ob ein Release echt ist.</p>
+<p class="para">Zu erkennen ist eine Datei an der Prüfsumme, die neben ihr
+        veröffentlicht ist, und dahinter steht die Kette des Workflows:
+        Ein Nachweis gibt die Prüfsumme genau des Archivs
+        weiter, das er installiert hat, <code class="literal">publish</code> hängt
+        ein Archiv nur dann an das Release, wenn diese Prüfsumme die der
+        Datei ist, und holt danach alles wieder zurück und prüft jede
+        Datei noch einmal an der Prüfsumme daneben, bevor es
+        <code class="filename made">SHA256SUMS</code> schreibt. Eine
+        Prüfsumme auf demselben Server wie ihre Datei deckt eine
+        beschädigt heruntergeladene Datei auf, kein gefälschtes Release;
+        das README sagt das den Benutzern, und in
+        <a class="xref" href="dev-release.html#dev-release-unsigned">Abschnitt 19.12.18</a> steht, was daran etwas
+        ändern würde.</p>
+</section>
+<section id="dev-release-fonts" class="section">
+<h3 class="title"><span class="label">19.12.16. </span>Die Bücher eines Release werden unter Linux gesetzt, in Schriften, die jeder weitergeben darf</h3>
+<p class="para">Ein PDF enthält die Schriften des Rechners, auf dem es gesetzt
+        wird. Die Stylesheets der Bücher verlangen Times New Roman,
+        Helvetica und Courier New, und wenn es die nicht gibt, nimmt die
+        Satzmaschine die Liberation-Schriften, die deren Breiten haben,
+        und DejaVu für ein Zeichen, das jene nicht haben. Die Bücher
+        eines Release werden auf einem Linux-Rechner des Workflows
+        gesetzt, mit den Paketen, die das System selbst für diese
+        Schriften hat; so bettet das, was veröffentlicht wird, nur
+        Schriften ein, deren Lizenz das erlaubt.
+        <code class="envar">RELEASE_<wbr>BOOK_<wbr>FONTS</code> nennt ein Muster, auf das eine
+        der Schriften jedes Buchs passen muss; im Workflow steht dort
+        <code class="literal">Liberation</code>, und auf einem Rechner, auf den die
+        Schriften nicht gelangt sind, bricht das Skript dort ab, statt
+        Bücher in den vierzehn Standardschriften eines PDF auszuliefern.
+        Die Ausgabe nennt für jedes Buch die Seiten und die
+        Schriften.</p>
+<p class="para">Das hat zwei Folgen. Die Seiten eines Buchs aus einem Release
+        sind andere als die, die dieselben Quellen auf einem Rechner mit
+        anderen Schriften ergeben: Eine Seitenzahl, die aus dem einen
+        Buch zitiert wird, gilt für das andere nicht. Und nur ein Fehler
+        der Satzmaschine lässt das Skript abbrechen; was die Satzmaschine
+        sonst meldet, etwa über eine Schrift, die sie anstelle einer
+        anderen genommen hat, wird in der Ausgabe gezeigt, und wer das
+        Release herausgibt, soll es lesen.</p>
+</section>
+<section id="dev-release-languages" class="section">
+<h3 class="title"><span class="label">19.12.17. </span>Die Bücher werden einzeln genannt, die Sprachen werden gefunden</h3>
+<p class="para"><span id="dev-release-languages-indexterm-1" class="indexterm"></span>Ein Release enthält die Bücher jeder Sprache, in der der
+        Quellbaum eine Reihe hat: die englische und je eine weitere für
+        jedes
+        <code class="filename made">book<span class="nb">/d</span>azzle-<wbr>book<wbr>.<var class="replaceable">Sprache</var>.xml</code>
+        (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 20.11</a>). Kein Skript hat eine
+        Liste der Sprachen. <code class="filename">tools/<wbr>release-<wbr>book.sh</code>
+        findet sie anhand der Namen dieser Dokumente, und
+        <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>, neben dem keine
+        Quellen liegen, wenn es läuft, anhand der Namen der Dateien:
+        <code class="filename made">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>user<wbr>.de.pdf</code>
+        ist ein Buch in der Sprache <code class="literal">de</code>. Die englischen
+        Dateien behalten die Namen ohne Sprache: Adressen außerhalb des
+        Repositorys nennen diese Namen.</p>
+<p class="para">Eine Reihe in einer Sprache liegt als Dokument im Quellbaum,
+        oder es gibt sie nicht. Ein Quellbaum ohne zweite Reihe ist
+        deshalb kein Fehler: Er ergibt die drei englischen Dateien, und
+        die erste Zeile, die <code class="filename">tools/<wbr>release-<wbr>book.sh</code>
+        ausgibt, nennt die Sprachen, die es setzt. Aber wenn es eine
+        Sprache gibt, dann vollständig. Jede Reihe wird an der Liste der
+        Bücher, den Schriften und der Mindestzahl von Seiten geprüft, an
+        denen auch die englische geprüft wird, und ein Fehler der Satzmaschine in
+        einer von ihnen lässt das Skript abbrechen; und ist von einer
+        Sprache ein Buch unter den Dateien, so verlangt
+        <code class="filename">tools/<wbr>release-<wbr>publish.sh</code> alle drei, bevor es
+        irgendetwas schreibt. Sonst würde eine Datei, die zwischen zwei
+        Jobs verloren geht, dem Release stillschweigend fehlen; denn
+        nichts anderes dort weiß, dass sie erzeugt wurde.</p>
+<p class="para">An einer Stelle stehen Wörter für eine Sprache; sie werden
+        von Hand geschrieben, wenn eine dritte hinzukommt: die Zeile über
+        ihre Bücher im Text eines Release, in
+        <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>. Ohne diese Wörter
+        nennt die Zeile die Sprache mit ihrem Kürzel.</p>
+<p class="para">Gesichert wird das durch
+        <code class="filename">tests/<wbr>release/<wbr>layout.sh</code>: ein Release mit den
+        deutschen Büchern, eines, dem ein deutsches Buch fehlt oder bei
+        dem eines beschädigt ist, eines ganz ohne sie und eines in einer
+        dritten Sprache.</p>
+</section>
+<section id="dev-release-unsigned" class="section">
+<h3 class="title"><span class="label">19.12.18. </span>Die Programme sind nicht signiert</h3>
+<p class="para"><span id="dev-release-unsigned-indexterm-1" class="indexterm"></span>Kein Zertifikat sagt, wer die Programme gebaut hat: Für macOS
+        hat die Plattform sie nicht beglaubigt, und es gibt kein
+        Zertifikat, das Windows kennt. (Auf einem Apple-Chip signiert der
+        Linker ein Programm ohne Identität, denn ohne Signatur startet
+        dieses System nichts; für jemanden bürgt diese Signatur nicht.)
+        Von den Skripten installiert, starten die Programme, weil eine
+        Datei, die ein Skript geholt hat, keine Kennzeichnung trägt, dass
+        sie aus dem Netz kommt. Ein Archiv, das mit einem Browser geholt wurde,
+        trägt sie, und beim Auspacken geht die Kennzeichnung auf das
+        Ausgepackte über; bekommen die Installationsskripte ein solches
+        Archiv mit <code class="option"><span class="nb">--f</span>rom</code>, so nehmen sie den Dateien,
+        die sie auspacken, die Kennzeichnung ab: Damit hat der Benutzer
+        entschieden, ihnen zu vertrauen. Ist Windows so eingestellt, dass
+        es überhaupt kein unsigniertes Programm startet, so ändert daran
+        kein Skript etwas. Das README sagt all das den Benutzern, und in
+        den Köpfen der Installationsskripte steht es auch.</p>
+<p class="para">Ein signiertes Release bräuchte drei Dinge, die es nicht
+        gibt. Für jede Plattform ein Zertifikat ihrer Art, als Geheimnis
+        des Repositorys, das den Strängen dieses Systems zur Verfügung
+        steht. Einen weiteren Schritt <em class="emphasis">im Skript</em>,
+        innerhalb des sechsten, zwischen den Programmen und dem Archiv: Ein
+        einziger Lauf von <code class="filename">tools/<wbr>release.sh</code> packt das
+        Archiv und schreibt seine Prüfsumme, und eine nachträglich
+        aufgebrachte Signatur würde die Dateien ändern, zu denen die
+        Prüfsumme schon geschrieben ist. Und für macOS den Weg über den
+        Notardienst der Plattform, bevor das Archiv nachgewiesen wird,
+        damit der Nachweis die Datei installiert, die veröffentlicht
+        wird. Die Nachweise selbst blieben, wie sie sind; die
+        Installationsskripte würden dem Ausgepackten dann die
+        Kennzeichnung aus dem Netz lassen, weil das System die Signatur
+        prüfen könnte.</p>
+</section>
+</section>
+<section id="dev-release-tests" class="section">
+<h2 class="title"><span class="label">19.13. </span>Die Tests, die es sichern</h2>
+<p class="para">Ein Release wird durch die Suiten gesichert, die die Skripte
+      ausführen, durch <code class="filename">tests/<wbr>release/<wbr>layout.sh</code> und
+      <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> in jedem Lauf von
+      <code class="filename">tests/<wbr>run.sh</code> und durch den Workflow selbst:
+      Jeder Lauf ohne <code class="literal">publish</code> geht den ganzen Weg, vom
+      Bauen über den Nachweis bis zur geprobten Herausgabe, und kostet
+      nichts als Rechenzeit. Nach einer
+      Änderung an einem Skript des Release, am Workflow oder an einem
+      Installationsskript ist ein solcher Lauf fällig
+      (<a class="xref" href="dev-change.html#dev-change-suites">Abschnitt 21.6</a>).</p>
+<p class="para">Drei Dinge lassen sich ohne Workflow von Hand ausprobieren: der
+      Test der Herausgabe, der Nachweis mit einem Verzeichnis, in dem ein
+      Archiv liegt, und ein Installationsskript mit diesem
+      Verzeichnis:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/release/layout.sh scratch
+node tests/release/proof.mjs dist scratch
+sh install.sh --from dist --prefix scratch/dazzle</code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-release.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil VI. Releases und die Bücher</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 20. Wie diese Bücher entstehen</span></a></nav>
+</footer>
+</body>
+</html>

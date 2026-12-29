@@ -1,0 +1,1350 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-lsp">
+  <title>Der Sprachserver</title>
+  <para><indexterm significance="preferred"><primary>Sprachserver</primary></indexterm><indexterm><primary><command>scalyls</command></primary><see>Sprachserver</see></indexterm>Der
+    Sprachserver ist das Programm <command>scalyls</command>: Ein Editor
+    startet es, schreibt Anfragen des Language Server Protocol in dessen
+    Standardeingabe und liest die Antworten aus dessen Standardausgabe. Was
+    ein Benutzer davon sieht, steht in <xref linkend="editors"/>; dieses
+    Kapitel ist für alle, die den Server ändern. Es sagt, wie und warum er
+    auf zwei Prozesse aufgeteilt ist, welches Modul welche Anfrage
+    beantwortet und woraus, wo der Server den Compiler fragt und wo er ein
+    Programm selbst liest, was er bekanntermaßen falsch oder gar nicht
+    beantwortet, was gelten muss, wenn er geändert wird, und welche Suite das
+    sichert.</para>
+  <para><indexterm><primary><filename>packages/scalyls/</filename></primary></indexterm>Der Server ist ein eigenes
+    Paket, <filename>packages/scalyls/</filename>. Dessen Wurzeldatei
+    <filename>packages/scalyls/0.2.1/scalyls.scaly</filename> deklariert die
+    siebzehn Module, die in
+    <filename>packages/scalyls/0.2.1/scalyls/</filename> liegen, und
+    <filename>packages/scalyls/0.2.1/main.scaly</filename> ist das Programm.
+    Es deklariert außer dem eigenen Paket drei weitere: <code>scaly</code>,
+    das Standardpaket; <code>scalyc</code>, den Compiler, dessen Parser,
+    Modeler und Planner der Server als Bibliothek aufruft; und
+    <code>json</code>, mit dem er liest, was der Editor schickt. Der ganze
+    Compiler ist also in den Server gelinkt, auch sein Emitter, und der
+    Server braucht LLVM überall dort, wo der Compiler es braucht, obwohl er
+    nie eine Zeile Code erzeugt. Wie die drei Programme gebaut werden, steht
+    in <xref linkend="dev-building"/>; die Wurzeldateien des Servers gehören
+    zum Seed (<xref linkend="dev-seed"/>).</para>
+  <para>Optionen hat das Programm nicht. Es sieht sich seine Argumente nicht
+    an, mit einer Ausnahme, die nicht für Menschen gedacht ist (der Worker,
+    siehe unten), und wartet auf eine Nachricht in seiner Standardeingabe,
+    womit auch immer es gestartet wurde.</para>
+
+  <section xml:id="dev-lsp-processes">
+    <title>Zwei Prozesse: der Server und sein Worker</title>
+    <para><indexterm significance="preferred"><primary>Worker des Sprachservers</primary></indexterm><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/worker.scaly</filename></primary></indexterm><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/server.scaly</filename></primary></indexterm>Die
+      Stufen des Compilers laufen hier über einen Text, der gerade getippt
+      wird, und bei einem solchen Text können sie immer noch hart scheitern
+      oder nicht zurückkehren. Ein Server, der sie in seinem eigenen Prozess
+      ausführte, wäre beim ersten Dokument dieser Art weg und mit ihm jede
+      Antwort, auf die der Editor wartet. Deshalb ist die Arbeit
+      geteilt:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Der <emphasis>Server</emphasis>, also der Prozess, den der
+          Editor gestartet hat, übernimmt den Transport und das Verteilen der
+          Anfragen und nichts, was an einem Dokument scheitern kann.
+          <function>server.run</function> liest eine Nachricht nach der
+          anderen (<function>server.process_one</function>),
+          <function>server.handle_message</function> sieht sich deren
+          <literal>method</literal> an und ruft den Handler dieser Anfrage
+          auf, und der Handler packt den Inhalt der Anfrage in einige
+          Zeichenketten und fragt den Worker. Zwei Dinge bewahrt der Server
+          auf: den Text jedes geöffneten Dokuments
+          (<filename>packages/scalyls/0.2.1/scalyls/docstore.scaly</filename>)
+          und die Wurzel des Arbeitsbereichs, die ihm bei
+          <literal>initialize</literal> mitgeteilt wurde.</para>
+      </listitem>
+      <listitem>
+        <para>Der <emphasis>Worker</emphasis> ist ein zweiter Prozess, der
+          parst, das Modell baut, plant und scannt. Ein Worker bedient viele
+          Anfragen, eine nach der anderen, und bewahrt zwischen ihnen auf,
+          was die nächste Antwort schnell macht (das Symbolverzeichnis
+          des Arbeitsbereichs, siehe unten). Er lebt, bis der Server ihn
+          aufgibt: wenn er ein Budget überschreitet, wenn er endet und – ein
+          Preis der Übertragung in Frames – wenn seine Antwort leer ist (alle
+          drei Fälle siehe unten).</para>
+      </listitem>
+    </itemizedlist>
+    <para><indexterm><primary><option>--scalyls-worker</option></primary></indexterm>Der Worker ist dasselbe Programm,
+      noch einmal gestartet. <function>worker.spawn</function> fordert beim
+      Shim des Laufzeitsystems einen Kindprozess an
+      (<function>scaly_proc_spawn_self</function> in
+      <filename>packages/scaly/0.2.1/scaly/fiber/eio.c</filename> und
+      <filename>packages/scaly/0.2.1/scaly/fiber/eio_windows.c</filename>).
+      Der Shim startet die ausführbare Datei des Servers selbst, mit
+      <option>--scalyls-worker</option> und den beiden Enden eines
+      Pipe-Paars als Argumenten. <function>main</function> ruft
+      <function>worker.run_if_worker</function> auf, sobald geklärt ist, wo
+      die Pakete liegen (<function>cli.adopt_home</function>), und bevor es
+      ein Byte liest. Standardeingabe und Standardausgabe des Kindprozesses
+      sind das Null-Gerät: Ein Worker, der die Ausgabe des Editors offen
+      hielte, ließe den Editor auf ein Dateiende warten, obwohl der Server
+      schon weg ist.</para>
+    <para>Zwischen den beiden ist eine Anfrage kein JSON. Sie besteht aus
+      vier Frames in derselben Form mit vorangestellter Länge, die auch das
+      Protokoll benutzt (<function>rpc.write_message_fd</function>,
+      <function>rpc.read_message_fd</function>): einem Buchstaben, der die
+      Art der Anfrage nennt; der Adresse des Dokuments; dem Text des
+      Dokuments, wie der Server ihn hat (leer, wenn er keinen hat: dann liest
+      der Worker die Datei); und einem gepackten Argument – meist der
+      Position, als <literal>line character</literal> in Dezimalzahlen. Die
+      Antwort ist ein einziger Frame: bei den meisten Arten das JSON des
+      Ergebnisses, das nur noch mit der Nummer der Anfrage in den Umschlag
+      gelegt werden muss. <function>worker.exchange</function> führt für den
+      Server einen solchen Austausch aus, und
+      <function>worker.serve_request</function> ist die Gegenseite, mit einem
+      <literal>if kind = ...</literal> für jeden Buchstaben außer
+      <literal>d</literal>: Die Diagnosen sind das, was am Ende der Prozedur
+      übrig bleibt.</para>
+    <para><indexterm><primary>Budget einer Anfrage an den Worker</primary><secondary>die drei, die es gibt</secondary></indexterm><indexterm><primary><envar>SCALYLS_BUDGET_MS</envar></primary></indexterm>Der Server wartet nur eine begrenzte Zeit auf eine Antwort. Wie
+      lange, bestimmt <function>worker.budget_for_kind</function>. Die
+      Funktion liefert für jeden Buchstaben eine von drei Konstanten:
+      <constant>ANALYZE_TIMEOUT_MS</constant> (30 Sekunden) für das, was nur
+      das geöffnete Dokument liest, und für die beiden Arten, die dessen
+      Paket planen, die Diagnosen und die Code-Lenses;
+      <constant>COMPLETION_TIMEOUT_MS</constant> (20 Sekunden) für die beiden
+      Arten, die den Planner ausführen, um einen Typ zu erfahren; und
+      <constant>WORKSPACE_TIMEOUT_MS</constant> (60 Sekunden) für jede Art,
+      die die Dateien des Arbeitsbereichs durchlaufen kann. Die
+      Umgebungsvariable <envar>SCALYLS_BUDGET_MS</envar> setzt eine einzige
+      Zahl von Millisekunden an die Stelle aller drei; ein Wert, der keine
+      positive Zahl ist, wird ignoriert. Ist die Zeit um, dann schreibt der
+      Server eine Zeile in seine Standardfehlerausgabe, beendet den Worker
+      gewaltsam (<function>worker.shutdown</function>) und gibt dem Editor
+      die <emphasis>Ausweichantwort</emphasis> dieser Anfrage: eine leere
+      Liste, ein leeres Objekt oder <literal>null</literal>, also eine
+      wohlgeformte Antwort. Endet der Worker mitten in einer Anfrage, dann
+      startet der Server einen neuen und fragt noch einmal; endet auch der,
+      dann ist die Ausweichantwort die Antwort. Die nächste Anfrage findet
+      keinen Worker vor und startet einen
+      (<function>worker.ensure</function>). Dass ein Worker geendet hat,
+      erkennt der Server an einem Frame ohne ein einziges Byte
+      (<function>rpc.read_message_fd</function> liefert am Ende der Pipe die
+      leere Zeichenkette), und eine Antwort, die die leere Zeichenkette
+      <emphasis>ist</emphasis>, liest er genauso: Eine Anfrage, auf die der
+      Worker zu Recht mit nichts antwortet – die Platzierung für eine
+      Hover-Anzeige, wo keine Konstruktion steht, eine Definition, die nicht
+      gefunden wird, der Vorbereitungsschritt einer Umbenennung, der ablehnt –,
+      wird ein zweites Mal gestellt, an einen neuen Worker, und auch der wird
+      aufgegeben. Der Editor bekommt die richtige Antwort,
+      <literal>null</literal>; das Symbolverzeichnis des Arbeitsbereichs ist
+      mit dem Worker verloren, und keine Zeile meldet es. Die Zeile in der
+      Standardfehlerausgabe nennt die Art der Anfrage mit ihrem Buchstaben;
+      so sieht sie für die Diagnosen aus, bei einem Server, der mit einem
+      Budget von einer Millisekunde gestartet wurde:</para>
+    <screen>scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning worker</screen>
+    <para><indexterm><primary><envar>SCALYLS_PROF</envar></primary></indexterm>Eine zweite Variable lässt den Worker
+      ausgeben, was eine Anfrage ihn an Dateien des Arbeitsbereichs gekostet
+      hat. Ist <envar>SCALYLS_PROF</envar> gesetzt, dann schreibt
+      <function>worker.serve_one</function> nach jeder Anfrage eine Zeile
+      <literal>PROF</literal> in die Standardfehlerausgabe
+      (<function>symbols.prof_dump</function>): wie viele Verzeichnisse
+      aufgelistet wurden (<literal>find</literal>), wie viele Dateien gelesen
+      und gehasht wurden (<literal>read</literal>), wie oft die Symbole einer
+      Datei übernommen wurden, ohne die Datei zu lesen, weil dieselbe Anfrage
+      sie sich schon angesehen hatte (<literal>fresh</literal>), wie viele Male
+      die Symbole einer Datei nach einer Signatur durchsucht wurden
+      (<literal>sigscan</literal>) und wie viele Kilobyte davon
+      (<literal>scanKB</literal>).</para>
+    <para><indexterm><primary>Diagnosen</primary><secondary>wann sie berechnet werden</secondary></indexterm>Die Diagnosen sind das Einzige, wonach
+      niemand fragt. <literal>textDocument/didOpen</literal> und
+      <literal>textDocument/didChange</literal> bewahren nur den Text auf
+      und vermerken, dass für das Dokument eine Analyse fällig ist
+      (<function>docstore.mark_dirty</function>). Nach jeder Nachricht prüft
+      <function>server.process_one</function>, ob der Editor schon mehr
+      geschrieben hat (<function>worker.stdin_has_input</function>); nur
+      wenn nicht, führt <function>server.flush_dirty</function> die fälligen
+      Analysen aus und hört auf, sobald der Editor wieder schreibt. Eine
+      Folge schnell getippter Zeichen kostet eine einzige Analyse, und eine
+      Anfrage, die mitten in dieser Folge kommt, wird vor der Analyse
+      beantwortet.</para>
+  </section>
+
+  <section xml:id="dev-lsp-exchange">
+    <title>Ein Austausch</title>
+    <para>Der Server lässt sich von Hand steuern: Eine Nachricht besteht aus
+      einer Kopfzeile <literal>Content-Length:</literal> mit der Anzahl der
+      Bytes, einer leeren Zeile, beide mit Wagenrücklauf und Zeilenvorschub
+      beendet, und dem JSON. Es folgt, was ein installierter Server einem
+      Skript geantwortet hat, das die mit <literal>&gt;&gt;&gt;</literal>
+      gekennzeichneten Nachrichten schrieb und jeden Frame, den es
+      zurückbekam, hinter <literal>&lt;&lt;&lt;</literal> ausgab; das JSON
+      ist hier mit einem Leerzeichen hinter jedem Komma und jedem Doppelpunkt
+      wiedergegeben, das die Frames selbst nicht haben. Die Antwort auf
+      <literal>initialize</literal> ist weggelassen; was sie ankündigt, steht
+      im nächsten Abschnitt. Die Adresse nennt keine Datei, die es gibt; alles
+      wird also aus dem Text beantwortet, den die Nachrichten
+      mitbringen.</para>
+    <screen>&gt;&gt;&gt; {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"rootUri": "file:///work"}}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "method": "initialized", "params": {}}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"uri": "file:///work/ok.scaly", "languageId": "scaly", "version": 1, "text": "function answer() returns int\n{\n    return 42\n}\n"}}}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": "file:///work/ok.scaly", "diagnostics": []}}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "id": 2, "method": "textDocument/documentSymbol", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}}}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "id": 2, "result": [{"name": "answer", "kind": 12, "range": {"start": {"line": 0, "character": 0}, "end": {"line": 4, "character": 0}}, "selectionRange": {"start": {"line": 0, "character": 0}, "end": {"line": 4, "character": 0}}, "children": []}]}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "id": 3, "method": "textDocument/hover", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}, "position": {"line": 0, "character": 10}}}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "id": 3, "result": {"contents": {"kind": "markdown", "value": "function answer() returns int"}}}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "method": "textDocument/didChange", "params": {"textDocument": {"uri": "file:///work/ok.scaly", "version": 2}, "contentChanges": [{"text": "function f() returns int\n{\n    return nope()\n}\n"}]}}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": "file:///work/ok.scaly", "diagnostics": [{"range": {"start": {"line": 2, "character": 4}, "end": {"line": 2, "character": 5}}, "severity": 1, "message": "function not found: nope"}]}}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "id": 4, "method": "textDocument/implementation", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}, "position": {"line": 0, "character": 10}}}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "id": 4, "result": null}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "method": "textDocument/didClose", "params": {"textDocument": {"uri": "file:///work/ok.scaly"}}}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"uri": "file:///work/ok.scaly", "diagnostics": []}}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "id": 5, "method": "shutdown"}
+&lt;&lt;&lt; {"jsonrpc": "2.0", "id": 5, "result": null}
+&gt;&gt;&gt; {"jsonrpc": "2.0", "method": "exit"}</screen>
+    <para>Vier Dinge aus diesem Kapitel sind darin zu sehen. Auf das Öffnen
+      und das Ändern eines Dokuments folgt eine Benachrichtigung mit den
+      Diagnosen, keine Antwort. Die Diagnose steht an der Stelle, die der
+      Planner nennt, hier ein Zeichen breit. Eine Anfrage, für die der Server
+      keinen Handler hat – hier <literal>textDocument/implementation</literal>
+      –, wird mit <literal>null</literal> beantwortet
+      (<xref linkend="dev-lsp-must-answer"/>). Und wird ein Dokument
+      geschlossen, dann nimmt der Server dessen Diagnosen mit einer leeren
+      Liste weg.</para>
+  </section>
+
+  <section xml:id="dev-lsp-modules">
+    <title>Die Module</title>
+    <para><indexterm><primary>Sprachserver</primary><secondary>Module</secondary></indexterm>Alle Pfade liegen unter
+      <filename>packages/scalyls/0.2.1/scalyls/</filename>. Der Kommentar am
+      Kopf jeder Datei beschreibt ausführlich, wie sie angelegt ist; die Liste
+      sagt, wozu jede da ist und auf welcher Seite der Pipe sie läuft.</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/rpc.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/rpc.scaly</filename></primary></indexterm>Der Transport: Ein Frame wird von der
+            Standardeingabe gelesen (<function>rpc.read_message</function>)
+            oder in die Standardausgabe geschrieben
+            (<function>rpc.write_message</function>), und für die Pipes zum
+            Worker geht dasselbe mit jedem beliebigen Deskriptor. Der Kopf
+            wird Byte für Byte mit einem einfachen <function>read</function>
+            gelesen, ohne eigenen Puffer; darauf verlässt sich die Frage
+            „Hat der Editor schon mehr geschrieben?“. In das JSON sieht
+            dieses Modul nicht hinein. Beide Seiten.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/server.scaly</filename></term>
+        <listitem>
+          <para>Die Schleife, das Verteilen nach <literal>method</literal>,
+            ein Handler für jede Anfrage, die Antwort auf
+            <literal>initialize</literal>
+            (<function>server.initialize_response</function>) und die
+            Umschläge. Nur der Server.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/docstore.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/docstore.scaly</filename></primary></indexterm>Die geöffneten Dokumente: zu jeder
+            Adresse der letzte Text, den der Editor geschickt hat, und ob die
+            Analyse fällig ist; dazu die Wurzel des Arbeitsbereichs. Platz ist
+            für <constant>DOC_CAP</constant> Dokumente (256); ein weiteres
+            wird nicht aufbewahrt, und Anfragen dazu lesen die Datei. Nur der
+            Server.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/worker.scaly</filename></term>
+        <listitem>
+          <para>Beide Seiten der Pipe: für den Server das Starten, Fragen und
+            Beenden des Workers, und die Schleife des Workers
+            (<function>worker.serve</function>), die jede Art von Anfrage dem
+            Modul übergibt, das sie beantwortet.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/diagnostics.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/diagnostics.scaly</filename></primary></indexterm>Führt einen Text durch Parser, Modeler und
+            Planner und liefert, was sie melden, als Benachrichtigungen
+            <literal>textDocument/publishDiagnostics</literal>
+            (<function>diagnostics.publish_diagnostics</function>). Hier sind
+            auch zwei Fragen zu Hause, die andere Module stellen: welche
+            Datei die Wurzeldatei des Pakets ist, zu dem eine Datei als Modul
+            gehört (<function>diagnostics.package_root</function>), und unter
+            welchem Namen diese Wurzeldatei geplant wird
+            (<function>diagnostics.root_program_name</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/symbols.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/symbols.scaly</filename></primary></indexterm>Das mit Abstand größte Modul. Hier steht alles,
+            was ohne einen Plan aus dem Syntaxbaum oder aus den Bytes des
+            Textes beantwortet wird: Gliederung, Hover-Anzeige, Definition und
+            Typdefinition, Referenzen, Hervorhebungen und Umbenennen,
+            Vervollständigung, Signaturhilfe, Bereiche zum Einklappen und zum
+            Auswählen, die Aufrufhierarchie, die Tokens für das Einfärben, die
+            Schnellkorrekturen, die Suche im Arbeitsbereich – und die Helfer,
+            die die anderen Module benutzen
+            (<function>symbols.position_to_offset</function>,
+            <function>symbols.uri_to_path</function>,
+            <function>symbols.list_scaly_files</function>,
+            <function>symbols.repaired_source</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/symindex.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/symindex.scaly</filename></primary></indexterm><indexterm significance="preferred"><primary>Verzeichnis der Symbole des Arbeitsbereichs</primary></indexterm>Das Gedächtnis des Workers zwischen zwei Anfragen: zu
+            jeder geparsten Datei des Arbeitsbereichs der Hash ihres Inhalts
+            und die Liste ihrer Symbole, ein Eintrag je Zeile. Eine Datei
+            wird nur dann wieder geparst, wenn ihr Inhalt einen anderen Hash
+            ergibt; eine Anfrage liest und hasht jede Datei höchstens einmal
+            (<function>symindex.begin_request</function>) und bewahrt die
+            Dateiliste eines Verzeichnisses für den Rest der Anfrage auf. Wird
+            der Worker gewaltsam beendet, ist das Symbolverzeichnis
+            verloren.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/scope.scaly</filename></term>
+        <listitem>
+          <para>Für die Vervollständigung: die Namen, die ein Rumpf an der
+            Schreibmarke bindet – Parameter, die <literal>let</literal> und
+            <literal>var</literal> darüber in den umgebenden Blöcken, die
+            Variable einer Schleife, eine Bindung mit
+            <literal>when</literal> –, allein aus dem Syntaxbaum.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/semantic.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/semantic.scaly</filename></primary></indexterm>Der Typ, den der Planner dem Ausdruck an einer
+            Position gegeben hat: Aus dem Dokument werden Modell und Plan
+            gebaut, und der Plan wird nach dem Knoten durchlaufen, dessen
+            Spanne die Position am engsten umschließt
+            (<function>semantic.resolve_at</function>,
+            <function>semantic.walk_plan</function>). Hover-Anzeige und
+            Vervollständigung fragen danach.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/nameset.scaly</filename></term>
+        <listitem>
+          <para>Eine Hashtabelle, die zu einem Namen angibt, als was er
+            eingefärbt wird (Typ oder Funktion); sie wird für eine einzige
+            Anfrage nach den Tokens angelegt und an deren Ende
+            freigegeben.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename></primary></indexterm>Welches Wort ein Schlüsselwort ist
+            (<function>grammar.is_keyword</function>), welche Bytes einen
+            Operator bilden, welche Wörter Operatoren oder Werte sind, und die
+            Wörter, die die Vervollständigung anbietet. Aus der Grammatik
+            erzeugt (<xref linkend="dev-lsp-must-generated"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/format.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/format.scaly</filename></primary></indexterm><indexterm><primary>Formatierer</primary></indexterm>Der Formatierer
+            (<function>format.format_edits</function>): Er schreibt den
+            Leerraum am Anfang jeder Zeile neu und entfernt den an ihrem
+            Ende; dazu scannt er die Tokens, ohne zu parsen. Er verbindet oder
+            umbricht nie eine Zeile, denn in Scaly trennt ein Zeilenende
+            Konstrukte; die Anzahl der Zeilen ist vorher und nachher dieselbe,
+            und darauf beruht, dass die Änderungen Zeile für Zeile einander
+            zugeordnet werden.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename></primary></indexterm><indexterm significance="preferred"><primary>Code-Lenses</primary></indexterm>Stellt die Liste der Code-Lenses zusammen
+            (<function>codelens.lenses</function>) und liefert selbst die vier
+            Familien, die keinen Plan brauchen: das Banner über einer
+            erzeugten Datei; die Datei, zu der eine Deklaration mit
+            <literal>package</literal> oder <literal>module</literal> führt,
+            oder den Satz, dass sie zu keiner führt; was eine globale Variable
+            mit <literal>mutable</literal> oder <literal>shared</literal> ist;
+            und <literal>Run (scalyc --jit)</literal> über einer Datei mit
+            Anweisungen auf oberster Ebene. Für die drei Familien, die einen
+            Plan brauchen, plant das Modul ein einziges Mal und übergibt ihnen
+            das Ergebnis
+            (<function>codelens.planned_fragment</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/tasklens.scaly</filename></term>
+        <listitem>
+          <para>Eine Code-Lens über jedem <literal>for</literal>: ob die
+            Schleife parallel oder sequentiell läuft, und wenn sequentiell,
+            welches Konstrukt sie als erstes blockiert, so wie der
+            <classname>TaskPlanner</classname> des Compilers entschieden hat
+            (<xref linkend="dev-scaling"/>); oder dass der Plan kein Urteil
+            über sie enthält (<literal>no verdict: not planned in this
+            root</literal>, kein Urteil: von dieser Wurzeldatei aus nicht
+            geplant).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/instlens.scaly</filename></term>
+        <listitem>
+          <para>Eine Code-Lens über einer mit <literal>function</literal> oder
+            <literal>procedure</literal> deklarierten Routine, die der Plan
+            mehrfach enthält – wie
+            viele Definitionen erzeugt werden und für welche Typen – oder gar
+            nicht (<literal>not emitted in this root</literal>, von dieser
+            Wurzeldatei aus nicht erzeugt). Über einer gewöhnlichen steht
+            nichts.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/storelens.scaly</filename></term>
+        <listitem>
+          <para>Eine Code-Lens über einem <literal>set</literal>, das einen
+            Wert, der einen Puffer aus einer Region mitführt, durch einen
+            Zeigerparameter schreibt, und zwar in einer Routine, die keine
+            Seite ihres Aufrufers hat, auf der dieser Puffer erhalten bliebe:
+            eine Markierung für eine Stelle, die von Hand zu prüfen ist, kein
+            Urteil (<xref linkend="dev-memory"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyls/0.2.1/scalyls/placehints.scaly</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>packages/scalyls/0.2.1/scalyls/placehints.scaly</filename></primary></indexterm>Wo jede Konstruktion angelegt wird – auf dem
+            Stack, in der eigenen Region der Routine, auf der Seite des
+            Aufrufers, auf einer benannten Seite –, nach der Regel des
+            Emitters selbst aus dem Plan gelesen und für jeweils eine Datei
+            aufbewahrt, unter ihrem Pfad und dem Hash ihres Inhalts. Die
+            Hover-Anzeige zeigt es als eigenen Absatz
+            (<function>placehints.hover_note</function>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="dev-lsp-requests">
+    <title>Welche Anfrage woraus beantwortet wird</title>
+    <para><indexterm><primary>Sprachserver</primary><secondary>Anfragen, die er beantwortet</secondary></indexterm>Die Antwort auf <literal>initialize</literal>
+      kündigt an, was die Tabelle unten aufzählt, mit diesen Besonderheiten:
+      Änderungen eines Dokuments nimmt der Server inkrementell entgegen
+      (<literal>textDocumentSync</literal> 2: Jede Änderung ist ein Bereich
+      mit seinem neuen Text oder ein ganzer Text, und
+      <function>server.apply_change</function> wendet sie der Reihe nach auf
+      den aufbewahrten Text an); die Vervollständigung wird durch einen Punkt
+      ausgelöst und holt die Dokumentation eines Eintrags mit einer zweiten
+      Anfrage; die Signaturhilfe wird durch eine öffnende runde Klammer und
+      ein Komma ausgelöst; das Umbenennen hat einen Vorbereitungsschritt; die
+      Tokens gibt es nur für ein ganzes Dokument; eine Code-Lens ist fertig,
+      wenn sie kommt – einen Schritt, der sie auflöst, gibt es nicht. Als Arten
+      von Tokens werden <literal>keyword</literal>,
+      <literal>type</literal>, <literal>function</literal>,
+      <literal>variable</literal>, <literal>operator</literal>,
+      <literal>string</literal>, <literal>number</literal>,
+      <literal>comment</literal>, <literal>parameter</literal> und
+      <literal>property</literal> angekündigt, als Modifikatoren
+      <literal>declaration</literal>, <literal>readonly</literal>,
+      <literal>static</literal> und <literal>defaultLibrary</literal>. Der
+      Server nennt sich selbst <literal>scalyls</literal>, mit der Version
+      seines Pakets.</para>
+    <para>In der Tabelle ist „der Text“ der Text des geöffneten Dokuments,
+      wie der Editor ihn zuletzt geschickt hat, mit allem, was nicht
+      gespeichert ist, oder die Datei, wenn der Server keinen solchen Text
+      hat. „Parsen“ heißt: nur der Parser des Compilers; „ein Plan“ heißt:
+      Parser, Modeler und Planner. Der Buchstabe ist die Art der Anfrage
+      zwischen Server und Worker und zugleich der Name, unter dem ein Abbruch
+      gemeldet wird; das Budget ist die Konstante, die
+      <function>worker.budget_for_kind</function> dafür liefert.</para>
+    <informaltable>
+      <tgroup cols="4">
+        <colspec colwidth="27*"/>
+        <colspec colwidth="7*"/>
+        <colspec colwidth="50*"/>
+        <colspec colwidth="16*"/>
+        <thead>
+          <row>
+            <entry>Anfrage</entry>
+            <entry>Art</entry>
+            <entry>Beantwortet aus</entry>
+            <entry>Budget</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>Diagnosen (unaufgefordert gesendet)</entry>
+            <entry><literal>d</literal></entry>
+            <entry>für den Syntaxfehler: Parsen des Textes; für den Rest: ein Plan – der Wurzeldatei des Pakets, aus den Dateien gelesen, wenn das Dokument ein Modul eines Pakets ist, sonst des Textes (<function>diagnostics.publish_diagnostics</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/documentSymbol</literal></entry>
+            <entry><literal>s</literal></entry>
+            <entry>Parsen des reparierten Textes (<function>symbols.document_symbols</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/hover</literal></entry>
+            <entry><literal>x</literal>, <literal>h</literal>, <literal>q</literal></entry>
+            <entry>drei Fragen: der geplante Typ (<function>semantic.semantic_type_framed</function>); wenn es keinen gibt, die Deklaration, die den Zeiger der Maus umgibt, durch Parsen (<function>symbols.hover_packed</function>); und die Allokation der Konstruktion unter dem Zeiger der Maus (<function>placehints.hover_note</function>), als Absatz angefügt</entry>
+            <entry>completion, analyze, workspace</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/definition</literal></entry>
+            <entry><literal>g</literal></entry>
+            <entry>Parsen des Textes; dann das Symbolverzeichnis der Dateien unter dem Verzeichnis des Dokuments, dann das der Verzeichnisse der Pakete (<function>symbols.definition_workspace_packed</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/typeDefinition</literal></entry>
+            <entry><literal>u</literal></entry>
+            <entry>der Typ des Namens an der Schreibmarke, aus dem Syntaxbaum aufgelöst, dann nachgeschlagen wie eine Definition (<function>symbols.type_definition_packed</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/references</literal>, <literal>textDocument/rename</literal></entry>
+            <entry><literal>r</literal>, <literal>n</literal></entry>
+            <entry>ein Scan der Bytes nach ganzen Tokens des Namens, im Text und in den Dateien unter der Wurzel des Arbeitsbereichs (<function>symbols.references_packed</function>, <function>symbols.rename_packed</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/documentHighlight</literal>, <literal>textDocument/prepareRename</literal></entry>
+            <entry><literal>l</literal>, <literal>p</literal></entry>
+            <entry>derselbe Scan, nur über den Text</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/completion</literal></entry>
+            <entry><literal>c</literal></entry>
+            <entry>hinter einem Punkt die Member des Konzepts, zu dem der Empfänger gehört, sonst das, was die Datei deklariert, was an der Schreibmarke im Gültigkeitsbereich liegt, und die Schlüsselwörter; Parsen des reparierten Textes, der unveränderte Text für den Empfänger, der gerade getippt wird, ein Plan, wenn nur der Planner den Typ des Empfängers bestimmen kann (<function>symbols.completion_packed</function>)</entry>
+            <entry>completion</entry>
+          </row>
+          <row>
+            <entry><literal>completionItem/resolve</literal></entry>
+            <entry><literal>v</literal></entry>
+            <entry>Parsen der einen Datei, die <literal>data</literal> des Eintrags nennt, für den Kommentar über der Deklaration (<function>symbols.completion_documentation</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/signatureHelp</literal></entry>
+            <entry><literal>f</literal></entry>
+            <entry>Parsen des Textes für den Aufruf, der die Schreibmarke umgibt; die Deklaration der Routine aus dem Text oder dem Symbolverzeichnis (<function>symbols.signature_packed</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/semanticTokens/full</literal></entry>
+            <entry><literal>t</literal></entry>
+            <entry>ein Scan der Bytes; Schlüsselwörter aus den erzeugten Tabellen; ein verwendeter Name wird danach eingefärbt, als was die Datei und die Dateien um sie herum ihn deklarieren (<function>symbols.semantic_tokens</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/foldingRange</literal></entry>
+            <entry><literal>o</literal></entry>
+            <entry>Parsen des reparierten Textes (<function>symbols.folding_ranges</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/selectionRange</literal></entry>
+            <entry><literal>e</literal></entry>
+            <entry>ein Gang durch die Klammern des Textes (<function>symbols.selection_ranges_packed</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/formatting</literal></entry>
+            <entry><literal>m</literal></entry>
+            <entry>ein Scan der Tokens des Textes (<function>format.format_edits</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/codeAction</literal></entry>
+            <entry><literal>a</literal></entry>
+            <entry>die Meldungen der Diagnosen, die die Anfrage selbst mitbringt, und der Text für die Änderung; ohne eine Diagnose antwortet der Server selbst mit einer leeren Liste (<function>symbols.code_actions_packed</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/codeLens</literal></entry>
+            <entry><literal>z</literal></entry>
+            <entry>der Pfad und Parsen des Textes für vier Familien; ein einziger Plan – der Wurzeldatei des Pakets, aus den Dateien, oder des Textes – für die anderen drei (<function>codelens.lenses</function>)</entry>
+            <entry>analyze</entry>
+          </row>
+          <row>
+            <entry><literal>textDocument/prepareCallHierarchy</literal>, <literal>callHierarchy/incomingCalls</literal>, <literal>callHierarchy/outgoingCalls</literal></entry>
+            <entry><literal>k</literal>, <literal>i</literal>, <literal>j</literal></entry>
+            <entry>ein Scan nach Routinen und nach Aufrufen, <literal>name(</literal>, im Text und, für die Aufrufer, in den Dateien unter der Wurzel des Arbeitsbereichs (<function>symbols.incoming_calls</function>, <function>symbols.outgoing_calls</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+          <row>
+            <entry><literal>workspace/symbol</literal></entry>
+            <entry><literal>w</literal></entry>
+            <entry>das Symbolverzeichnis aller Dateien unter der Wurzel des Arbeitsbereichs, so wie die Dateien auf der Platte liegen (<function>symbols.workspace_symbols</function>)</entry>
+            <entry>workspace</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para><indexterm><primary>Inlay-Hinweise</primary></indexterm>Eine Anfrage wird beantwortet, aber nicht angekündigt:
+      <literal>textDocument/inlayHint</literal> (Art
+      <literal>y</literal>, <function>placehints.merged</function>) liefert
+      die Namen von Parametern, die Typen von Bindungen und die
+      Platzierungen; <literal>initialize</literal> nennt dafür aber keinen
+      Anbieter, und ein Editor, der sich nach den angekündigten Fähigkeiten
+      richtet, fragt nicht danach. Was ein Editor von der Platzierung zeigt,
+      ist der Absatz in der Hover-Anzeige.</para>
+    <para><indexterm><primary>Arbeitsbereich des Sprachservers</primary></indexterm>An drei Orten wird nach einem Namen gesucht,
+      der nicht im Dokument steht. Die <emphasis>Wurzel des
+      Arbeitsbereichs</emphasis> ist die, die <literal>initialize</literal>
+      genannt hat (<function>server.capture_workspace_root</function>:
+      <literal>rootUri</literal>, sonst <literal>rootPath</literal>, sonst
+      das erste aus <literal>workspaceFolders</literal>); Referenzen,
+      Umbenennen, die Aufrufer und die Suche nach einem Symbol durchlaufen
+      sie; gibt es keine, dann durchlaufen Referenzen und Umbenennen das
+      Verzeichnis des Dokuments. <emphasis>Das Verzeichnis des
+      Dokuments</emphasis> ist der Ort, an dem eine Definition gesucht wird,
+      nachdem das Dokument selbst durchsucht ist. Und die
+      <emphasis>Pakete</emphasis>
+      (<function>symbols.package_search_dir</function>): das Verzeichnis
+      <filename role="made">packages</filename> der Installation, die
+      <envar>SCALY_HOME</envar> nennt; das eigene des Projekts – der längste
+      Anfang des Dokumentpfads, der mit einem Verzeichnis
+      <filename role="made">packages</filename> endet –; und der Ort, an dem
+      das Werkzeug geholte Pakete aufbewahrt. Das Verzeichnis der
+      Installation kommt zuerst, so wie der Compiler sucht. Ein
+      installierter Server setzt <envar>SCALY_HOME</envar> beim Start für
+      sich selbst, wenn die Variable nicht gesetzt ist und die Pakete neben
+      dem Programm liegen (<function>cli.adopt_home</function>, die Regel
+      des Compilers selbst). Der Gang durch die Verzeichnisse
+      (<function>symbols.list_scaly_files</function>) nimmt jede
+      <filename role="made">.scaly</filename>-Datei mit, aber nichts unter
+      einem Verzeichnis namens <filename role="made">interface</filename>,
+      und folgt einem symbolischen Link nur dann, wenn dieser die Wurzel
+      ist, die ihm übergeben wurde.</para>
+  </section>
+
+  <section xml:id="dev-lsp-adding">
+    <title>Der Weg einer Anfrage durch den Code</title>
+    <para><indexterm><primary>Sprachserver</primary><secondary>eine Anfrage hinzufügen</secondary></indexterm>Jede Anfrage berührt dieselben Stellen in
+      derselben Reihenfolge, und eine neue wird hinzugefügt, indem man sie
+      durchgeht:</para>
+    <orderedlist>
+      <listitem>
+        <para>ein Zweig für ihre <literal>method</literal> in
+          <function>server.handle_message</function>, der den Handler nur
+          unter der Bedingung <literal>if has_id</literal> aufruft und dann
+          zurückkehrt;</para>
+      </listitem>
+      <listitem>
+        <para>der Handler in
+          <filename>packages/scalyls/0.2.1/scalyls/server.scaly</filename>: Er
+          entnimmt den Parametern die Adresse und die Position, holt mit
+          <function>docstore.get</function> den Text, ruft die Prozedur des
+          Workers für diese Anfrage auf und schreibt die Antwort in einem
+          Umschlag – <function>server.document_symbol_response</function> für
+          ein Ergebnis, das es immer gibt (eine Liste, ein Objekt),
+          <function>server.hover_response</function> oder
+          <function>server.definition_response</function> für eines, das leer
+          sein kann und dann <literal>null</literal> ist;</para>
+      </listitem>
+      <listitem>
+        <para>eine Prozedur in
+          <filename>packages/scalyls/0.2.1/scalyls/worker.scaly</filename>,
+          die aus einem einzigen Aufruf von
+          <function>worker.exchange</function> mit dem Buchstaben und der
+          Ausweichantwort besteht, eine Zeile für den Buchstaben in
+          <function>worker.budget_for_kind</function>
+          (<xref linkend="dev-lsp-must-budget"/>) und ein Zweig in
+          <function>worker.serve_request</function>, der das Modul aufruft,
+          das die Antwort berechnet – mit dem reparierten Text oder mit dem
+          Text, wie er ist (<xref linkend="dev-lsp-must-repair"/>);</para>
+      </listitem>
+      <listitem>
+        <para>die Fähigkeit in
+          <function>server.initialize_response</function>, damit ein Editor
+          überhaupt danach fragt;</para>
+      </listitem>
+      <listitem>
+        <para>eine Prüfung in <filename>tests/lsp/run.sh</filename>
+          (<xref linkend="dev-lsp-tests"/>).</para>
+      </listitem>
+    </orderedlist>
+    <para>Die Antwort ist JSON, das von Hand in einen
+      <classname>StringBuilder</classname> geschrieben wird; Zeichenketten aus
+      dem Programm gehen durch <function>JsonWriter.quote</function> des
+      JSON-Pakets. Eine Position in einer Antwort
+      entsteht aus einem Offset, indem Zeilenvorschübe und Bytes gezählt
+      werden, wie es <function>diagnostics.diag_object</function> tut.</para>
+  </section>
+
+  <section xml:id="dev-lsp-compiler">
+    <title>Was er mit dem Compiler teilt und wo er selbst liest</title>
+    <para><indexterm><primary>Sprachserver</primary><secondary>und der Compiler</secondary></indexterm>Der Server hat keinen eigenen Parser, kein
+      eigenes Modell der Typen und keine eigene Prüfung. Wenn er etwas davon
+      braucht, ruft er auf, was der Compiler hat, als Paket:</para>
+    <itemizedlist>
+      <listitem>
+        <para>den Parser (<classname>Parser</classname>,
+          <function>parse_program</function>) und den Syntaxbaum, den dieser
+          erzeugt, für alles, was in der Tabelle Parsen heißt
+          (<xref linkend="dev-grammar"/>);</para>
+      </listitem>
+      <listitem>
+        <para>den Modeler (<function>Modeler.build_program</function>) und
+          den Planner (<function>plan_program</function>) für die Diagnosen,
+          den geplanten Typ und die Code-Lenses (<xref
+          linkend="dev-modeler"/>, <xref linkend="dev-planner"/>). Die
+          Diagnosen sind die Liste <property>diagnostics</property> des
+          Planners, aus der auch der Compiler selbst meldet; die
+          unverbindliche Liste des Planners wird nicht gezeigt;</para>
+      </listitem>
+      <listitem>
+        <para>den Plan selbst (<classname>Plan</classname>,
+          <classname>PlannedFunction</classname>, die Lebensdauern) für die
+          Code-Lenses und die Platzierungen und den
+          <classname>TaskPlanner</classname> für das Urteil über eine
+          Schleife.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Der Emitter wird nie aufgerufen. Mehr teilt der Server nicht mit dem
+      Compiler, und daraus folgt die erste Grenze: Ein Plan ist immer der
+      Plan eines <emphasis>Programms</emphasis>. Eine Datei, die ein Modul
+      eines Pakets ist, lässt sich nicht allein planen – die Namen ihrer
+      Schwestermodule würden alle fehlen. Der Server plant deshalb
+      stattdessen die Wurzeldatei des Pakets
+      (<xref linkend="dev-lsp-must-root"/>), und der Modeler liest die Module
+      einer Wurzeldatei aus den Dateien, nicht aus dem Editor.</para>
+    <para>Wenn ein Plan zu teuer oder nicht zu haben ist, liest der Server das
+      Programm selbst, und dafür, dass diese Lesarten stimmen, muss er selbst
+      sorgen:</para>
+    <itemizedlist>
+      <listitem>
+        <para><emphasis>Scans der Bytes</emphasis>: Referenzen, Umbenennen und
+          Hervorhebungen suchen nach ganzen Tokens eines Namens, überspringen
+          Kommentare und Zeichenkettenliterale, bleiben bei einem lokalen
+          Namen innerhalb seiner Routine und überspringen eine Routine, die
+          den Namen neu bindet; auch die Tokens für das Einfärben, der
+          Formatierer, die Bereiche zum Auswählen und die Aufrufhierarchie
+          sind Scans. Ein Scan antwortet auch bei einem Text, der sich nicht
+          parsen lässt, und deshalb sind es Scans.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Typen, aus dem Syntaxbaum gelesen</emphasis>:
+          Definition, Typdefinition, Signaturhilfe und die Vervollständigung
+          von Membern finden den Typ eines Empfängers danach, wie er im Text
+          deklariert oder konstruiert ist
+          (<function>symbols.scoping_type_at</function>,
+          <function>symbols.resolve_variable_type</function>). Das ist eine
+          zweite, schwächere Lesart dessen, was der Planner genau weiß; sie
+          bleibt, weil sie nur einmal Parsen kostet, während der erste Plan
+          in einem Worker Sekunden kostet.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Regeln des Compilers, ein zweites Mal
+          geschrieben</emphasis>: welche Datei die Wurzeldatei eines Pakets
+          ist (<function>diagnostics.package_root</function>: Eine Datei
+          <filename role="made">dir/name.scaly</filename> gehört zu
+          <filename role="made">dir.scaly</filename>, wenn es diese gibt, und
+          so weiter nach oben), wo die Datei zu einer Deklaration mit
+          <literal>module</literal> gesucht wird (die Code-Lens dafür, in
+          <filename>packages/scalyls/0.2.1/scalyls/codelens.scaly</filename>),
+          wo Pakete liegen. In jedem dieser Fälle ist der Modeler maßgebend
+          (<filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename>),
+          und eine Änderung dort wird hier von Hand nachgezogen.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Die Meldungen des Compilers, als Text
+          gelesen</emphasis>: Eine Schnellkorrektur wird an einem Stück der
+          Meldung einer Diagnose erkannt
+          (<xref linkend="dev-lsp-must-messages"/>).</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="dev-lsp-limits">
+    <title>Was er falsch oder gar nicht beantwortet</title>
+    <para><indexterm significance="preferred"><primary>Sprachserver</primary><secondary>Grenzen</secondary></indexterm>Jeder dieser Punkte steckt im Code, wie er
+      ist, und die meisten nennt der Kommentar an der jeweiligen Stelle. Sie
+      stehen hier, damit eine Meldung darüber als das erkannt wird, was sie
+      ist, und damit keine Änderung einen davon mit einer Antwort überdeckt,
+      die nur richtig aussieht: Wenn der Server etwas nicht wissen kann, dann
+      ist die Regel im Code, nichts zu antworten.</para>
+    <variablelist>
+      <varlistentry>
+        <term>Eine Spalte ist eine Anzahl von Bytes</term>
+        <listitem>
+          <para><function>symbols.position_to_offset</function> geht zur Zeile
+            und von dort um <literal>character</literal> Bytes vorwärts, und
+            die Positionen in den Antworten entstehen auf dieselbe Weise, mit
+            einer Ausnahme: Der Formatierer zählt die Stelle, an der der
+            Leerraum am Ende einer Zeile beginnt, in UTF-16-Einheiten
+            (<function>format.utf16_length</function>). Das Protokoll zählt
+            UTF-16-Einheiten, solange keine andere Kodierung vereinbart ist,
+            und der Server vereinbart keine. Steht in einer Zeile vor der
+            gefragten Stelle ein Zeichen außerhalb von ASCII, dann meinen
+            Server und Editor verschiedene Stellen: Nach den Vorkommen eines
+            Namens gefragt, vor dem sechs solche Buchstaben zu je zwei Bytes
+            stehen, antwortet der Server bei der Spalte, die ein Editor
+            schickt, mit nichts und findet sie sechs Spalten weiter.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Eine leere Antwort kann ein Abbruch sein</term>
+        <listitem>
+          <para>Eine Anfrage, deren Worker zweimal geendet oder sein Budget
+            überschritten hat, wird mit der Ausweichantwort beantwortet –
+            keine Code-Lenses, keine Definition, keine Diagnosen –, und der
+            Editor kann das nicht von „es gibt keine“ unterscheiden. Nur die
+            Standardfehlerausgabe des Servers meldet es, und zwar beim
+            Budget. Auch der Server selbst kann die beiden nicht
+            unterscheiden, in umgekehrter Richtung: Eine Antwort des Workers,
+            die die leere Zeichenkette ist, hält er für einen Worker, der
+            geendet hat (<xref linkend="dev-lsp-processes"/>). Jede Anfrage,
+            die nichts findet und auf die <literal>null</literal> die Antwort
+            ist, kostet deshalb den Worker und das Symbolverzeichnis, das er
+            aufbewahrt hat – und ebenso jede Hover-Anzeige, wenn es zur
+            Platzierung, nach der sie als Drittes fragt, nichts zu sagen
+            gibt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Die Diagnosen eines Moduls eines Pakets beschreiben die gespeicherten Dateien</term>
+        <listitem>
+          <para><indexterm><primary>Diagnosen</primary><secondary>der gespeicherten Dateien</secondary></indexterm>Nur der Syntaxfehler gilt für den Text im Editor. Alle
+            anderen kommen aus dem Plan der Wurzeldatei, der die Dateien
+            liest: Ihre Zeilen sind die des gespeicherten Textes und können
+            neben der falschen Zeile stehen, bis die Datei gespeichert wird,
+            und was getippt und nicht gespeichert ist, wird nicht geprüft. Von
+            mehreren Syntaxfehlern wird nur der erste gemeldet.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Referenzen und Umbenennen kennen keine Typen</term>
+        <listitem>
+          <para>Zwei gleichnamige Member in zwei Konzepten sind für den Scan
+            ein einziger Name: Beide werden aufgelistet, beide werden
+            umbenannt. Ob die Deklaration zu den Referenzen gehören soll
+            (<literal>includeDeclaration</literal>), wird nicht beachtet; sie
+            gehört immer dazu.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Eine Definition wird nach dem Namen gefunden, eingeengt durch den Empfänger, wenn dessen Typ im Text steht</term>
+        <listitem>
+          <para>Überladungen werden nicht unterschieden: Geantwortet wird mit
+            dem ersten Member dieses Namens im Konzept. Von einem Empfänger,
+            der ein Feld oder das Ergebnis eines Aufrufs ist, wird hier kein
+            Typ bestimmt, und die Antwort ist dann die erste Deklaration
+            dieses Namens, auf die die Suche trifft. In einer anderen Datei
+            wird die Suche auf die Datei eingeengt, in der das Konzept des
+            Empfängers steht, nicht auf das Konzept.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Der geplante Typ in einer Hover-Anzeige hat Lücken</term>
+        <listitem>
+          <para>Bei einem Namen in der Mitte einer Kette
+            <literal>a.b.c.d</literal> wird der geplante Typ nicht angegeben
+            (der Plan hat für das Glied einer Kette keine Spanne; auf welchem
+            Glied der Zeiger der Maus steht, wird an den beiden Zeichen
+            rechts und links des Tokens entschieden,
+            <function>semantic.chain_position</function>), und die
+            Hover-Anzeige weicht auf die umgebende Deklaration aus. In einem
+            Modul eines Pakets ist der Typ eines Namens aus einem
+            Schwestermodul nur über den Plan der Wurzeldatei zu erfahren
+            (<function>semantic.resolve_through_root</function>), und danach
+            wird nur gefragt, solange der Text im Editor mit der
+            gespeicherten Datei übereinstimmt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Code-Lenses und Platzierungen verschwinden, während eine Datei geändert wird</term>
+        <listitem>
+          <para>Die Code-Lenses aus einem Plan werden im gespeicherten Text
+            zugeordnet und im Text des Editors gezeichnet; dabei entspricht
+            das erste <literal>for</literal> dem ersten und so weiter.
+            Enthalten die beiden Texte nicht gleich viele davon, dann
+            antwortet die Familie mit nichts, bis die Datei gespeichert
+            wird. Die Platzierung in der Hover-Anzeige gibt es nur, solange
+            der Text mit der gespeicherten Datei übereinstimmt. Die
+            Code-Lens, die Definitionen zählt, gibt es nur für
+            <literal>function</literal> und
+            <literal>procedure</literal>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Die Suche nach einem Symbol sieht nicht, was nicht gespeichert ist</term>
+        <listitem>
+          <para><literal>workspace/symbol</literal> wird aus den Dateien
+            beantwortet; eine Deklaration, die getippt und nicht gespeichert
+            ist, wird nicht gefunden, eine, die gelöscht und nicht
+            gespeichert ist, immer noch.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Der Formatierer beachtet keine Optionen</term>
+        <listitem>
+          <para>Die Optionen der Anfrage (die Breite eines Tabulators,
+            Leerzeichen oder Tabulatoren) werden nicht gelesen: Eingerückt
+            wird um vier Leerzeichen. Geändert wird nur der Leerraum an den
+            beiden Enden einer Zeile.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Was nicht bedient wird</term>
+        <listitem>
+          <para>Keinen Handler gibt es für
+            <literal>textDocument/implementation</literal>, für
+            <literal>textDocument/declaration</literal>, für das Formatieren
+            eines Bereichs, für die Tokens eines Bereichs oder als Differenz
+            und für das Auflösen einer Code-Lens. Jede dieser Anfragen wird
+            mit <literal>null</literal> beantwortet.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="dev-lsp-must">
+    <title>Was gelten muss</title>
+
+    <section xml:id="dev-lsp-must-answer">
+      <title>Jede Anfrage wird beantwortet und eine Benachrichtigung nie</title>
+      <para><indexterm><primary>Anfragen ohne Handler</primary></indexterm>Eine Nachricht mit einer <literal>id</literal> ist eine
+        Anfrage und bekommt genau eine Antwort; eine ohne ist eine
+        Benachrichtigung und bekommt keine. Das Ende von
+        <function>server.handle_message</function> beantwortet jede Anfrage,
+        die keiner der Zweige darüber übernommen hat, mit
+        <literal>null</literal>
+        (<function>server.null_result_response</function>). Ein Client darf
+        eine Anfrage schicken, die der Server nie angekündigt hat, und
+        unbegrenzt auf die Antwort warten: Schweigen schaltet dann nicht ein
+        Leistungsmerkmal ab, sondern hält den Client an. Und einen Frame,
+        der auf eine Benachrichtigung hin geschrieben wird, liest der Client
+        als Antwort auf etwas anderes. Ein neuer Handler antwortet deshalb
+        auf jedem Weg, auch wenn er nichts findet. Die Prüfung <literal>lsp
+        unhandled request answers null</literal> sichert beide Hälften: vier
+        Anfragen, die der Server nicht bedient, jede mit
+        <literal>null</literal> beantwortet, und drei Benachrichtigungen,
+        die er nicht kennt, keine beantwortet.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-worker">
+      <title>Was ein Dokument liest, läuft im Worker</title>
+      <para>Der Serverprozess parst das JSON einer Nachricht und nichts von
+        einem Programm: Auf seiner Seite wird kein Parser für Scaly, kein
+        Modeler und kein Planner aufgerufen. Was eine neue Anfrage von einem
+        Dokument braucht, wird über <function>worker.exchange</function>
+        erfragt, mit einem eigenen Buchstaben, einem Zweig in
+        <function>worker.serve_request</function> und einer Ausweichantwort,
+        die eine wohlgeformte Antwort ist. Sonst beendet ein Dokument, an
+        dem der Compiler scheitert, den Server, und dem Editor fehlen auf
+        einen Schlag alle Leistungsmerkmale. Die Prüfung <literal>lsp worker
+        crash isolation</literal> beendet den Worker mitten in einer Sitzung
+        gewaltsam und fragt weiter.</para>
+      <para>Und was der Worker entscheidet, wird nicht ein zweites Mal im
+        Server entschieden, wo die beiden Entscheidungen auseinanderlaufen
+        könnten. Welche Korrektur es zu einer Diagnose gibt, legt allein der
+        Worker fest; der Server reicht die Diagnosen der Anfrage als Zeilen
+        weiter (<function>server.diagnostics_packed</function>) und sieht in
+        keine Meldung hinein.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-budget">
+      <title>Das Budget einer Art von Anfrage passt zu dem, was sie durchlaufen kann</title>
+      <para><indexterm><primary>Budget einer Anfrage an den Worker</primary><secondary>eines wählen</secondary></indexterm>Ein neuer Buchstabe bekommt seine Zeile in
+        <function>worker.budget_for_kind</function> und in der Tabelle im
+        Kommentar darüber. Zu beantworten ist nicht die Frage, wie schnell
+        sich die Anfrage anfühlen soll, sondern ob ihr Handler den
+        Arbeitsbereich durchlaufen oder den ersten Plan eines Workers
+        ausführen kann. Wird ein Budget überschritten, dann wird der Worker
+        gewaltsam beendet, und das Symbolverzeichnis des Arbeitsbereichs ist
+        mit ihm verloren. Ein zu kleines Budget für eine Anfrage, die das
+        Symbolverzeichnis aufbaut, führt deshalb nicht zu einer langsameren
+        Antwort, sondern nie zu einer: Der nächste Versuch beginnt mit einem
+        leeren Symbolverzeichnis und endet an derselben Stelle, und jede
+        andere Anfrage dazwischen bezahlt für einen neuen Worker. Ein Abbruch
+        meldet sich in der Standardfehlerausgabe, und diese Zeile bleibt: Nur
+        an ihr ist zu erkennen, ob eine Antwort leer oder kaputt ist.</para>
+      <para>Die Prüfung <literal>lsp worker budget</literal> setzt
+        <envar>SCALYLS_BUDGET_MS</envar> auf eine Millisekunde, um den Abbruch
+        zu sehen, entfernt die Variable, um die Tabelle zu sehen, und setzt
+        sie auf ein Wort, um zu sehen, dass ein Wert, der keine Zahl ist, die
+        Überwachung nicht abschaltet.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-fixture">
+      <title>Eine Prüfung schreibt in ein eigenes Verzeichnis</title>
+      <para><indexterm><primary><filename>tests/lsp/run.sh</filename></primary><secondary>der Arbeitsbereich einer Prüfung</secondary></indexterm>Ein Block der Suite, der Dateien schreibt, schreibt sie in ein
+        Verzeichnis, das kein anderer Block hat: Die meisten Blöcke nehmen
+        ein eigenes unter <filename role="made">/tmp/lsp_ws/</filename>, das
+        sie zuerst leeren, einige ein temporäres Verzeichnis, das für den
+        Lauf angelegt wird. Mehrere Anfragen sind Fragen an einen
+        <emphasis>Arbeitsbereich</emphasis> – die Referenzen eines Namens
+        werden im Verzeichnis des Dokuments gesucht, nicht nur im Dokument.
+        In einem Verzeichnis, das sich Prüfungen teilen, zählt eine Prüfung
+        auf „drei Referenzen“ deshalb auch die Deklarationen in den Dateien
+        ihrer Nachbarn mit, jede davon zu Recht. Ein solcher Fehlschlag ist
+        kein Fehler des Servers; er zeigt sich nur auf einem System, auf dem
+        der Gang durch die Dateien die Nachbarn findet, und weil der erste
+        fehlgeschlagene Block den Lauf beendet, verdeckt er jede Prüfung,
+        die danach kommt. Ein neuer Block nimmt ein Verzeichnis, das kein
+        anderer hat.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-stack">
+      <title>Die Schleife des Workers läuft auf einem Stack, dessen Größe sie selbst bestimmt</title>
+      <para><indexterm><primary><envar>SCALYC_STACK_BUDGET</envar></primary></indexterm>Der Planner begrenzt seine
+        Rekursion nach dem Stack, auf dem er läuft, und ein Plan eines großen
+        Pakets braucht mehr, als der Client dem Server beim Start womöglich
+        mitgegeben hat. Deshalb arbeitet der Worker nicht in seinem
+        Haupt-Thread: <function>worker.serve_on_worker_stack</function> startet
+        einen Thread mit <constant>WORKER_STACK_BYTES</constant> Stack (64
+        MiB) und teilt dem Planner sein Budget über
+        <envar>SCALYC_STACK_BUDGET</envar> mit, vier Fünftel davon. Ohne
+        diesen Thread beendet die Schutzprüfung des Planners den Worker bei
+        einem großen Paket, wenn der Stack klein ist, und der Editor bekommt die
+        Ausweichantwort: keine Code-Lenses, wo es welche gibt, und nichts, was
+        den Grund zeigt. Was immer dem Worker hinzugefügt wird, läuft in
+        diesem Thread. Die Prüfung <literal>lsp answer independent of the
+        client stack</literal> startet den Server mit einer kleinen Grenze für
+        den Stack und vergleicht die Anzahl der Code-Lenses mit dem, was er
+        ohne die Grenze antwortet. Sie fragt nach einer Datei aus einer
+        Arbeitskopie von dazzle neben dem Quellbaum
+        (<envar>DAZZLE_REPO</envar>, sonst
+        <filename role="made">../dazzle</filename>). Gibt es keine, und ebenso
+        unter Windows, wo der Stack beim Linken des Programms festgelegt wird,
+        gibt sie eine Zeile <literal>SKIP</literal> aus und zählt als
+        bestanden.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-root">
+      <title>Ein Modul eines Pakets wird über dessen Wurzeldatei geplant, unter deren Namen</title>
+      <para><indexterm><primary>Wurzel eines Pakets, im Sprachserver</primary></indexterm>Wer einen Plan braucht, ruft zuerst
+        <function>diagnostics.package_root</function> auf. Bei einer Datei,
+        die ein Modul ist, wird die Wurzeldatei geparst und geplant, und
+        zwar unter dem Namen, den
+        <function>diagnostics.root_program_name</function> liefert – dem
+        Namen, den der Compiler verwenden würde. Wird ein Modul allein
+        geplant, dann fehlen alle seine Schwestermodule: Jeder Aufruf in
+        eines davon wird als nicht gefunden gemeldet, und das Urteil über
+        eine Schleife, die eine Routine daraus aufruft, kippt von parallel
+        zu blockiert, und das ist falsch, nicht bloß unvollständig. Wird die
+        Wurzeldatei unter einem anderen Namen geplant, dann werden die
+        Schwestermodule zwar gefunden, aber alle als nicht sichtbar
+        gemeldet, weil der Name der Wurzeldatei Teil des Pfads ist, mit dem
+        ein <literal>use</literal> verglichen wird. Vier Stellen gehen
+        diesen Weg: <function>diagnostics.package_report</function>,
+        <function>semantic.root_resolve</function>,
+        <function>codelens.root_planned_fragment</function> und die
+        Platzierungen in
+        <filename>packages/scalyls/0.2.1/scalyls/placehints.scaly</filename>.
+        Das sichern die Prüfungen <literal>lsp package-root
+        diagnostics</literal> und <literal>lsp semantic hover through the
+        package root</literal>.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-saved">
+      <title>Eine Stelle aus dem Plan einer Wurzeldatei ist eine Stelle in der gespeicherten Datei</title>
+      <para>Der Modeler liest die Module einer Wurzeldatei aus den Dateien.
+        Jeder Offset in einem solchen Plan zählt also die Bytes des
+        gespeicherten Textes, während die Position einer Anfrage den Text im
+        Editor zählt. Die beiden sind nur gleich, solange nichts ungespeichert
+        ist. Wer den Plan einer Wurzeldatei benutzt, muss festlegen, was er
+        tut, wenn sie sich unterscheiden, und die drei Antworten, die es
+        darauf gibt, dürfen nicht vermischt werden: Eine Diagnose wird an der
+        gespeicherten Stelle gezeigt (sie steht vielleicht eine Zeile daneben,
+        und das wird hingenommen); eine Code-Lens wird im gespeicherten Text
+        zugeordnet und am entsprechenden Konstrukt im Text des Editors
+        gezeichnet oder gar nicht, wenn die Anzahlen verschieden sind; einen
+        geplanten Typ und eine Platzierung gibt es nur, wenn die beiden Texte
+        gleich sind (<function>semantic.resolve_through_root</function>). Ein
+        Offset aus dem Plan einer Wurzeldatei, der als Stelle im Text des
+        Editors verwendet wird, trifft, was immer dort jetzt steht – eine
+        Antwort, die richtig aussieht und von etwas anderem handelt.</para>
+      <para>Eine Spanne in einem Plan besteht aus zwei Offsets und nennt keine
+        Datei, und eine Funktion, die für ein anderes Modul instanziiert
+        wurde, trägt die Datei, die sie angefordert hat. Wer einen Plan
+        benutzt, verbindet eine geplante Funktion deshalb über ihren Anfang
+        <emphasis>und</emphasis> ihren Namen mit dem Text, an einer Stelle, an
+        der im Text das Schlüsselwort der Routine steht
+        (<filename>packages/scalyls/0.2.1/scalyls/instlens.scaly</filename>),
+        und sagt nichts, wenn zwei Routinen dann immer noch
+        zusammenfallen.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-sibling">
+      <title>Eine Analyse sagt etwas zu jedem Modul ihrer Wurzeldatei, aber nicht zu einem anderen, das geöffnet ist</title>
+      <para><indexterm><primary>Diagnosen</primary><secondary>der anderen Module einer Wurzeldatei</secondary></indexterm>Die Antwort einer Analyse ist eine Liste von
+        Benachrichtigungen, eine je Zeile: zuerst die des Dokuments, dann eine
+        für jedes andere Modul der Wurzeldatei – auch für ein Modul ohne
+        Befund, mit einer leeren Liste, denn ein Befund, den es nicht mehr
+        gibt, verschwindet nur, wenn das gesagt wird.
+        <function>server.write_notifications</function> schreibt jede als
+        eigenen Frame, außer der für ein Schwestermodul, das im Editor
+        geöffnet ist (<function>server.write_notification</function>). Die
+        Benachrichtigung für ein Schwestermodul entsteht aus dessen Datei; die
+        eigene Analyse des geöffneten Schwestermoduls kennt den Syntaxfehler
+        in dessen ungespeichertem Text, und die Benachrichtigung aus der Datei
+        würde genau den Befund auslöschen, den sein Benutzer gerade ansieht.
+        Entscheiden kann das nur der Server, denn nur er weiß, was geöffnet
+        ist. Das sichert <literal>lsp package-root diagnostics</literal>
+        mit.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-repair">
+      <title>Eine Anfrage, die nur liest, repariert den Text; eine, die ihn schreibt oder über ihn meldet, tut es nicht</title>
+      <para><indexterm significance="preferred"><primary>Reparatur beim Parsen</primary></indexterm>Ein Text mit einer einzigen unfertigen Zeile lässt sich nicht
+        parsen, und das ist der gewöhnliche Zustand eines Textes, der gerade
+        getippt wird. Deshalb parst jeder Zweig des Workers, der durch Parsen
+        antwortet und nichts ändert, den Text, den
+        <function>symbols.repaired_source</function> liefert: Die Zeile, auf die der
+        Syntaxfehler zeigt, wird mit Leerzeichen überschrieben – die Länge
+        bleibt, jeder Offset meint weiterhin dasselbe Byte –, höchstens zwei
+        Zeilen, und wenn das nicht hilft, bleibt es beim Text, wie er ist.
+        Eine neue Anfrage, die auf dem Parsen beruht, nimmt den reparierten
+        Text; sonst schaltet eine einzige Zeile, die gerade getippt wird, sie
+        für das ganze Dokument ab.</para>
+      <para>Mit Absicht nicht repariert wird für den Syntaxfehler der Diagnosen
+        (er ist die einzige Tatsache über den Text, zu der man nichts raten
+        muss); für das Umbenennen und seinen Vorbereitungsschritt (sie
+        schreiben den Text); für die Tokens, die Referenzen und die
+        Hervorhebungen (Scans, die ohne Reparatur funktionieren; eine
+        geleerte Zeile verlöre ihre Farben); für den Formatierer, die Bereiche
+        zum Auswählen, die Aufrufhierarchie und die Schnellkorrekturen (auch
+        das sind Scans); für die Code-Lenses und die Platzierung. Die
+        Vervollständigung nimmt beide Texte, weil der Empfänger, den sie
+        braucht, genau in der Zeile steht, die die Reparatur leert. Und wenn
+        die Diagnosen eines Dokuments, das zu keinem Paket gehört, aus einem
+        reparierten Text geplant werden, muss jeder Befund durch
+        <function>symbols.trust_repaired_diagnostic</function>: Die Reparatur
+        kann eben den Namen gelöscht haben, dessen Fehlen der Planner dann
+        meldet. Die Prüfungen: <literal>lsp mid-edit parse repair</literal>,
+        <literal>lsp diagnostics past a parse error</literal>.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-memory">
+      <title>Was eine Anfrage überlebt, liegt auf keiner Speicherseite</title>
+      <para>Beide Prozesse führen eine Schleife aus, die nie zurückkehrt.
+        Eine Nachricht wird deshalb in einem eigenen Helfer gelesen und
+        bearbeitet (<function>server.process_one</function>,
+        <function>worker.serve_one</function>), damit die Speicherseite
+        dieses Aufrufs mit allem, was die Bearbeitung angelegt hat, bei der
+        Rückkehr zurückgegeben wird; würde in der Schleife selbst gelesen,
+        dann bliebe jede Nachricht, solange der Prozess lebt. Was von einer
+        Anfrage zur nächsten bleiben muss – die geöffneten Dokumente, das
+        Symbolverzeichnis, die Platzierungen einer Datei –, liegt außerhalb
+        der Regionen in Speicher von <function>malloc</function>, wird
+        hineinkopiert und freigegeben, wenn es ersetzt wird (<xref
+        linkend="dev-memory"/>). Was neu hinzukommt und über Anfragen hinweg
+        aufbewahrt wird, wird ebenso gebaut, und eine Variable des Pakets
+        auf Modulebene ist <literal>mutable</literal>, also eine je Thread,
+        weil die Schleife des Workers in einem eigenen Thread läuft.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-scoped">
+      <title>Ein Member wird erst im Konzept seines Empfängers gesucht und dann nach dem Namen</title>
+      <para><function>symbols.definition_workspace_packed</function> ruft
+        <function>symbols.scoping_type_at</function> vor jeder Suche nach dem
+        Namen auf, auch vor der Suche im Dokument selbst. Der Name einer
+        Methode ist nicht eindeutig – ein Name wie
+        <literal>append</literal> ist viele Male deklariert –, und die Suche
+        nach dem Namen antwortet mit dem ersten, auf den sie trifft, und der
+        steht oft genug in derselben Datei: eine falsche Antwort, die richtig
+        aussieht. Die Reihenfolge ist die Regel; käme die Frage nach dem
+        Konzept erst nach der Suche in der Datei, dann würde sie nie gestellt.
+        Der Typ wird aus dem Text gelesen und nicht aus einem Plan, weil ein
+        Sprung, der den ersten Plan eines Workers bezahlt, sein Budget
+        überschreiten und das Symbolverzeichnis mit sich nehmen kann. Die
+        ausgehenden Aufrufe der Aufrufhierarchie werden auf dieselbe Weise auf
+        das Konzept eingeengt. Die Prüfung: <literal>lsp definition scoped by
+        the receiver type</literal>.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-order">
+      <title>Eine Antwort über mehrere Dateien hängt nicht davon ab, welche Datei zuerst aufgelistet wird</title>
+      <para>Die Suche in den Dateien eines Verzeichnisses folgt der
+        Reihenfolge, in der das Verzeichnis sie auflistet, und die bestimmt
+        das Dateisystem: Zwei Systeme listen denselben Verzeichnisbaum
+        verschieden auf. Haben mehrere Dateien ein Symbol mit dem gefragten
+        Namen, dann entscheidet dessen Art und nicht der Platz in der Liste:
+        Eine Variante einer Union ist nur dann die Antwort auf die Frage
+        nach einer Definition, wenn nichts den Namen definiert
+        (<function>symbols.find_definition_in_dir</function>,
+        <function>symbols.def_kind_in_ws_blob</function>). Eine neue Suche,
+        die den ersten Treffer nimmt, liegt auf dem einen System richtig und
+        auf dem anderen falsch. Die Prüfung <literal>lsp module-vs-define
+        definition</literal> sichert dieselbe Regel für ihren anderen Fall:
+        Eine Anweisung <literal>module</literal> mit diesem Namen, in einer
+        Datei, die vor der Datei mit der Definition aufgelistet wird, ist
+        nur dann die Antwort, wenn nichts den Namen definiert. Für die Regel
+        über die Variante gibt es in der Suite keine Prüfung. Wegen
+        derselben Art von Fehler folgt der Gang einem symbolischen Link,
+        wenn dieser die Wurzel ist, die ihm übergeben wurde – ein
+        Arbeitsbereich, der über einen solchen Link geöffnet ist, würde
+        sonst keine einzige Datei auflisten, und jede Antwort über mehrere
+        Dateien fiele so aus, als hätte der Arbeitsbereich nur eine. Das
+        sichert <literal>lsp symlinked workspace root</literal>.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-generated">
+      <title>Die Tabellen der Schlüsselwörter sind erzeugt, und die Liste der erzeugten Dateien folgt <command>./mkp</command></title>
+      <para><indexterm><primary>Sprachserver</primary><secondary>erzeugte Dateien und seine Liste davon</secondary></indexterm><filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename>
+        wird von <command>./mkp</command> aus der Grammatik geschrieben, durch
+        <filename>codegen/highlight.scm</filename>; geändert wird sie dort und
+        nie von Hand (<xref linkend="dev-grammar"/>). Ein Schlüsselwort, das
+        in die Grammatik kommt, wird dann ohne eine Änderung am Server
+        eingefärbt und vervollständigt.</para>
+      <para>Umgekehrt sagt der Server, welche Dateien erzeugt sind:
+        <function>codelens.generated_banner</function> stellt an den Anfang
+        jeder erzeugten Datei eine Code-Lens, die ihren Generator nennt. Diese
+        Tabelle ist eine Kopie der Liste in <filename>mkp</filename>, und
+        entschieden wird nach dem Ende des Pfads. Wird ein Generator
+        verschoben oder kommt eine erzeugte Datei hinzu, dann werden die
+        Tabelle und die Liste geändert; sonst
+        nennt die Code-Lens eine Datei, die nicht der Generator ist, oder eine
+        erzeugte Datei hat keine Warnung. Die Prüfung <literal>lsp codeLens
+        plan-free</literal> prüft die Tabelle an Dateien des
+        Quellbaums.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-messages">
+      <title>Eine Schnellkorrektur wird von der Meldung des Planners abgelesen</title>
+      <para><indexterm><primary>Schnellkorrekturen</primary></indexterm>Der Planner hat entschieden, was falsch ist, und es
+        gemeldet; eine Diagnose über einen Namen, der definiert und nicht
+        sichtbar ist, endet mit der <literal>use</literal>-Zeile, die
+        hinzuzufügen ist. Die Schnellkorrekturen
+        (<function>symbols.code_actions_packed</function>) erkennen eine
+        Diagnose an einem Stück ihrer Meldung und berechnen nur die Änderung;
+        den Planner fragen sie nie noch einmal, damit es nicht zwei Antworten
+        gibt, die auseinanderlaufen können. Der Preis: Die Meldungen in
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename>
+        sind eine Schnittstelle, die nirgends deklariert ist. Eine Meldung,
+        die neu formuliert wird, schaltet ihre Korrektur ab, und nichts zeigt
+        es – eine leere Liste von Aktionen bekommt ein Editor an jeder
+        gewöhnlichen Stelle. Wer den Wortlaut einer Diagnose ändert, sucht ihn
+        deshalb mit grep im Server. Und eine Korrektur wird nur angeboten,
+        wenn bei ihrer Änderung nichts zu raten ist: Ein Editor wendet sie
+        ungelesen an. Die Prüfungen <literal>lsp codeAction use
+        quickfix</literal> und <literal>lsp codeAction gate fixes</literal>
+        gehen den ganzen Weg, von der Diagnose des Compilers durch den Server
+        bis zur Änderung.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-version">
+      <title>Der Server nennt die Version, nach der das Verzeichnis seines Pakets heißt</title>
+      <para><function>server.initialize_response</function> enthält die Version
+        als Literal, und sie ist der Name des Verzeichnisses unter
+        <filename>packages/scalyls/</filename>. Geht das Paket zu seiner
+        nächsten Version über (<xref linkend="dev-packages"/>), dann geht das
+        Literal mit. Die Prüfung des Lebenszyklus in der Suite
+        (<literal>lsp server lifecycle+diagnostics</literal>) vergleicht, was
+        der Server nennt, mit dem, was <filename>tools/version.sh</filename>
+        für <literal>scalyls</literal> ausgibt.</para>
+    </section>
+
+    <section xml:id="dev-lsp-must-stdout">
+      <title>In der Standardausgabe stehen Frames und sonst nichts</title>
+      <para>Ein Frame ist in Bytes gezählt; ein Byte zu viel verschiebt also
+        jeden Frame danach. Der Serverprozess schreibt nur mit
+        <function>rpc.write_message</function> in seine Standardausgabe; was
+        er sonst zu sagen hat, kommt in die Standardfehlerausgabe. Die
+        Standardausgabe des Workers ist das Null-Gerät, sodass nichts, was die
+        Stufen des Compilers dort vielleicht ausgeben, den Editor erreicht.
+        Unter Windows werden Standardeingabe und Standardausgabe zuerst auf
+        binär umgeschaltet (<function>scaly_proc_stdio_binary</function>),
+        sonst ginge jeder Zeilenvorschub eines Frames als zwei Bytes hinaus.
+        Das JSON einer Antwort wird mit einem
+        <classname>StringBuilder</classname> zusammengesetzt, der lokal in der
+        Funktion liegt, die es zurückgibt, und ein langes Stück wird Byte für
+        Byte angehängt: Die Kommentare am Kopf von
+        <filename>packages/scalyls/0.2.1/scalyls/server.scaly</filename> und
+        <filename>packages/scalyls/0.2.1/scalyls/symbols.scaly</filename>
+        sagen, was bei den kürzeren Formen schiefgeht.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-lsp-tests">
+    <title>Die Suite <filename>tests/lsp/</filename></title>
+    <para><indexterm significance="preferred"><primary><filename>tests/lsp/run.sh</filename></primary><secondary>was es baut und wie es läuft</secondary></indexterm><indexterm><primary>Sprachserver</primary><secondary>seine Suite</secondary></indexterm>Ein einziges Skript sichert den Server:
+      <filename>tests/lsp/run.sh</filename>, mit dem Compiler, mit dem gebaut
+      wird, als erstem Argument (ohne Argument der Compiler der Stufe, die der
+      Bootstrap hinterlässt; <xref linkend="dev-testing"/>). Es braucht Python
+      3 und LLVM 21, das es auf demselben Weg findet wie die anderen Skripte
+      (<filename>tools/llvm-env.sh</filename>, <envar>LLVM21</envar>).</para>
+    <programlisting language="sh">tests/lsp/run.sh scalyc/build/scalyc</programlisting>
+    <para>Es lässt die Wurzeldateien des Compilers, des Standardpakets, des
+      Servers und des JSON-Pakets und das Hauptprogramm des Servers einmal
+      kompilieren und linkt daraus vier Programme: den Server, als
+      <filename role="made">/tmp/scalyls</filename>, und drei kleine aus dem
+      Verzeichnis der Suite – <filename>tests/lsp/json_test.scaly</filename>
+      (das JSON-Paket, wie der Server es benutzt, und die Helfer für die
+      Frames), <filename>tests/lsp/echo.scaly</filename> (der Transport: ein
+      Frame hinein, derselbe Frame heraus) und
+      <filename>tests/lsp/format_test.scaly</filename> (der Formatierer,
+      ausgeführt mit einer Datei, die in der Umgebung genannt ist). Nennt
+      <envar>SCALYLS_PREBUILT</envar> einen schon gebauten Server, dann wird
+      dieser kopiert, und nur die kleinen Programme werden gelinkt; die
+      Messlatte führt die Suite so aus, und zwar mit einem großen
+      <envar>SCALYLS_BUDGET_MS</envar>, weil neben den anderen Bahnen ein
+      Budget überschritten wird, das für einen unbelasteten Rechner bemessen
+      ist (<filename>tools/bar.sh</filename>).</para>
+    <para>Fast alles andere besteht aus Python-Blöcken im Skript: Jeder
+      startet den Server, schreibt ihm Frames, wie ein Editor es täte, und
+      sieht sich an, was zurückkommt; jeder Block ist eine Prüfung mit einem
+      Namen, und die Namen sind die, die dieses Kapitel nennt. Ein Block gibt
+      für alles, was er sich angesehen hat, <literal>PASS</literal> oder
+      <literal>FAIL</literal> aus und endet mit einem Status; das Skript gibt
+      <literal>PASS</literal> und den Namen der Prüfung aus und an seinem Ende
+      die beiden Anzahlen. Es läuft unter <literal>set -e</literal>: Schlägt
+      ein Block im Vordergrund fehl, dann endet der Lauf an dieser Stelle, und
+      die Prüfungen danach laufen nicht. Ein roter Lauf sagt also über die
+      Prüfungen, zu denen er nicht gekommen ist, überhaupt nichts. Die
+      langsamsten – bei denen ein Server für jede Anfrage ein ganzes Paket
+      plant – laufen neben den übrigen im Hintergrund und werden vor dem
+      Zählen eingesammelt: Erst dann wird gezeigt, was ein solcher Block
+      ausgegeben hat; er zählt allein durch seinen Exit-Status, und einer, der
+      fehlschlägt, wird gezählt und beendet den Lauf nicht.</para>
+    <para>Drei Dinge daran, wie die Prüfungen geschrieben sind, sollten so
+      bleiben:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Der Server wird <emphasis>Nachricht für Nachricht</emphasis>
+          gesteuert: eine schreiben, ihre Antwort lesen. Würden alle auf
+          einmal geschrieben, dann ergäben das Öffnen und das Ändern eines
+          Dokuments zu Recht eine einzige Analyse, und die Prüfung sicherte
+          das Verhalten bei einem Stapel von Nachrichten statt bei einem
+          Editor. Für dieses Zusammenfassen gibt es eine eigene Prüfung,
+          <literal>lsp typing-burst coalescing</literal>.</para>
+      </listitem>
+      <listitem>
+        <para>Eine Prüfung liest die Standardfehlerausgabe des Servers. Ein
+          Abbruch ist eine wohlgeformte leere Antwort, und eine Prüfung auf
+          „keine Diagnosen“ wäre damit bestanden; deshalb schlägt die erste
+          Prüfung fehl, wenn die Fehlerausgabe meldet, dass eine Anfrage ihr
+          Budget überschritten hat, und wenn ein Frame ausbleibt, gibt sie
+          Zeilen aus, die mit <literal>STALL</literal> beginnen: wie lange sie
+          gewartet hat, ob der Server lebt, und die Prozesse von Server und
+          Worker.</para>
+      </listitem>
+      <listitem>
+        <para>Der Formatierer wird am Quellbaum geprüft: Eine Datei der Pakete
+          zweimal zu formatieren ergibt dasselbe, wie sie einmal zu
+          formatieren, und das bei allen (<literal>lsp formatter
+          corpus</literal>).</para>
+      </listitem>
+    </itemizedlist>
+    <para><indexterm><primary><filename>tests/lsp/win/sitecustomize.py</filename></primary></indexterm>Unter Windows laufen dieselben Blöcke.
+      <filename>tests/lsp/win/sitecustomize.py</filename> kommt dort in den
+      Suchpfad von Python und gibt ihnen, wofür sie geschrieben wurden: ein
+      <function>select</function>, das an einer Pipe wartet, Text, der mit
+      Zeilenvorschüben geschrieben wird, Pfade ohne Laufwerk, sodass eine
+      Adresse aus <literal>file://</literal> und einem Pfad wohlgeformt ist,
+      und eine Junction, wenn ein Block einen symbolischen Link auf ein
+      Verzeichnis verlangt.</para>
+    <para>Hängt eine Antwort vom Rechner ab – von der Größe eines Stacks, von
+      der Zeit, die eine Anfrage braucht, von einer Wurzel, die über einen
+      symbolischen Link erreicht wird –, dann stellt die Prüfung diese
+      Bedingung selbst her: die Prüfung des Budgets über
+      <envar>SCALYLS_BUDGET_MS</envar>, die Prüfung des Stacks, indem sie den
+      Server unter einer kleinen Grenze startet, die Prüfung des Links, indem
+      sie einen anlegt. Eine Prüfung für einen neuen Fehler dieser Art wird
+      ebenso gebaut; sonst ist sie auf dem Rechner bestanden, auf dem sie
+      geschrieben wurde, und sagt nichts über den nächsten.</para>
+  </section>
+</chapter>

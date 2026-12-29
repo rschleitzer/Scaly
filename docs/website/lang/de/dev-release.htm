@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 17. Ein Release – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher">
+<link rel="prev" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher">
+<link rel="next" href="dev-portal.htm" title="Kapitel 18. Die Website scaly.io">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-release.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-release.htm">Teil V. Releases, die Website und die Bücher</a></li><li><span aria-current="page">Kapitel 17. Ein Release</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-portal.htm" title="Kapitel 18. Die Website scaly.io"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-release.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-release" class="chapter">
+<h1 class="title"><span class="label">Kapitel 17. </span>Ein Release</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-release.htm#dev-release-what"><span class="label">17.1. </span>Woraus ein Release besteht</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-version"><span class="label">17.2. </span>Die Version</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-dist"><span class="label">17.3. </span>Das Archiv mit den Paketen und dem Seed</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-bindist"><span class="label">17.4. </span>Die Archive mit den Programmen</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-repro"><span class="label">17.5. </span>Noch einmal dieselben Bytes</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-workflow"><span class="label">17.6. </span>Der Workflow</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-upload"><span class="label">17.7. </span>Das Hochladen</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-installers"><span class="label">17.8. </span>Die Installationsskripte, von einem Release aus gesehen</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-gate"><span class="label">17.9. </span>Die Suite der Installationsskripte</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-pins"><span class="label">17.10. </span>Was festgelegt ist</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-steps"><span class="label">17.11. </span>Die Schritte in ihrer Reihenfolge</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must"><span class="label">17.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-release.htm#dev-release-must-version"><span class="label">17.12.1. </span>Eine veröffentlichte Version ändert sich nicht: Ein Release beginnt damit, dass <code class="filename">VERSION</code> angehoben wird</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-trust"><span class="label">17.12.2. </span>Kein Archiv wird aus einem Seed gebaut, der nicht aus dem C++ herauskommt</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-oldest"><span class="label">17.12.3. </span>Ein Archiv wird auf dem ältesten System gebaut, für das es versprochen ist</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-load"><span class="label">17.12.4. </span>Die ausgelieferten Programme laden nichts als die eigenen Bibliotheken des Systems</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>Ein mit Profil gebautes Programm ersetzt das aus dem Seed nur, wenn es dasselbe erzeugt und ein Programm im eigenen Prozess ausführt</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>Das Profil ist eine Eingabe eines Release und wird neben dem Archiv aufbewahrt</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>Alle sechs Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.8. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.9. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-license"><span class="label">17.12.10. </span>Die Installationsskripte und die Lizenzseite zeigen <code class="filename">LICENSE</code> Wort für Wort</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-payload"><span class="label">17.12.11. </span>Ein neues Standardpaket kommt in die Liste von <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-point"><span class="label">17.12.12. </span>Ein Container ist auf eine Nebenversion festgelegt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>Was es sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span><span id="dev-release-indexterm-2" class="indexterm"></span>Ein Release von Scaly besteht aus sieben Archiven unter einer
+    Version: den drei Programmen für sechs Systeme, in die LLVM
+    hineingelinkt ist, und einem Archiv, das jedes System nimmt, mit den
+    Paketen und dem Seed. Die Installationsskripte auf scaly.io holen sie
+    (<a class="xref" href="install-installer.htm">Kapitel 2, „Die Installationsskripte, Schritt für Schritt“ im Buch <cite>Installation</cite></a>). Dieses Kapitel sagt, wie die
+    Archive erzeugt werden und was in ihnen ist, wodurch ein Archiv
+    dieselben Bytes hat, wenn es noch einmal erzeugt wird, was der Workflow
+    tut, der die sechs baut, und was das Skript tut, das alles auf die
+    Website bringt. Es beschreibt die Installationsskripte so, wie jemand
+    sie kennen muss, der ein Release herausgibt, die Suite, die sie
+    sichert, was festgelegt ist, und die Schritte in ihrer Reihenfolge.
+    <code class="filename">RELEASING.md</code> an der Wurzel enthält dieselben
+    Schritte als Liste; die eigenen Versionen der Pakete und was an ihnen
+    geprüft wird, sind das Thema von <a class="xref" href="dev-packages.htm">Kapitel 13</a>, die
+    Website ist das von <a class="xref" href="dev-portal.htm">Kapitel 18</a>.</p>
+<section id="dev-release-what" class="section">
+<h2 class="title"><span class="label">17.1. </span>Woraus ein Release besteht</h2>
+<p class="para"><span id="dev-release-what-indexterm-1" class="indexterm"></span>Jedes Archiv trägt die Version in seinem Namen, und die sechs mit
+      Programmen tragen dazu das System, wie die Installationsskripte
+      danach fragen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 36%"><col style="width: 29%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Archiv</th>
+<th class="entry" scope="col">gebaut auf</th>
+<th class="entry" scope="col">worauf es festgelegt ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>darwin-<wbr>arm64<wbr>.tar.gz</code></td>
+<td class="entry">dem Runner <code class="literal">macos<span class="nb">-2</span>6</code>, mit dem LLVM von
+              Homebrew</td>
+<td class="entry">das macOS des Runners, 26, für das Homebrew sein LLVM
+              baut; keine Prüfung liest es ab</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>darwin-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry">dem Runner <code class="literal">macos-<wbr>15-<wbr>intel</code></td>
+<td class="entry">das macOS des Runners, 15, ebenso</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>linux-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry">einem Container mit AlmaLinux 9.8</td>
+<td class="entry">kein Symbol einer C-Bibliothek, die neuer ist als
+              glibc 2.35; ein Prozessor der Stufe x86-64-v2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>linux-<wbr>aarch64<wbr>.tar.gz</code></td>
+<td class="entry">einem Container mit AlmaLinux 9.8</td>
+<td class="entry">kein Symbol einer C-Bibliothek, die neuer ist als
+              glibc 2.35</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>windows-<wbr>x86_64.zip</code></td>
+<td class="entry">dem Runner <code class="literal">windows<span class="nb">-2</span>025</code></td>
+<td class="entry">keine Bibliothek, die zu laden wäre, außer denen von
+              Windows</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr>windows-<wbr>arm64.zip</code></td>
+<td class="entry">dem Runner <code class="literal">windows-<wbr>11<span class="nb">-a</span>rm</code></td>
+<td class="entry">ebenso</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scaly-<wbr><var class="replaceable">v</var><wbr>.tar.gz</code></td>
+<td class="entry">einem beliebigen Rechner</td>
+<td class="entry">für jedes System dasselbe: Pakete und Seed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Neben jedem der sechs liegen zwei Dateien, mit denen es sich noch
+      einmal erzeugen lässt: seine
+      <code class="filename made">.buildinfo</code> und das Profil, mit dem
+      die Programme optimiert wurden
+      (<a class="xref" href="dev-release.htm#dev-release-repro">Abschnitt 17.5</a>). Neben allen zusammen liegen
+      die Prüfsummen, <code class="filename made">SHA256SUMS</code> und
+      dieselbe Datei als
+      <code class="filename made">SHA256SUMS-<var class="replaceable">v</var></code>,
+      die Datei <code class="filename made">latest</code>, in der die neueste
+      Version steht und sonst nichts, und die beiden Lizenzdateien. Das
+      alles liegt auf der Website unter <code class="literal">downloads/</code>; die
+      beiden Installationsskripte liegen in der Wurzel der Website.</p>
+<p class="para">Ein Release der Toolchain ist kein Release der Pakete. Jedes
+      Paket hat eine eigene Version, ein Verzeichnis
+      <code class="filename made">packages/<wbr><var class="replaceable">Name</var>/<wbr><var class="replaceable">Version</var>/</code>,
+      und wird mit <b class="command">scal<span class="nb">y p</span>ublish</b> veröffentlicht, das
+      eine Zeile in die Liste des Pakets schreibt
+      (<code class="filename">packages/<wbr>json/<wbr>published</code> beim Paket json):
+      <a class="xref" href="dev-packages.htm">Kapitel 13</a>. Ein Release enthält die Pakete, wie
+      sie in dem Quellbaum stehen, aus dem es entsteht, und nicht jedes
+      Release veröffentlicht eines.</p>
+</section>
+<section id="dev-release-version" class="section">
+<h2 class="title"><span class="label">17.2. </span>Die Version</h2>
+<p class="para"><span id="dev-release-version-indexterm-1" class="indexterm"></span><span id="dev-release-version-indexterm-2" class="indexterm"></span><span id="dev-release-version-indexterm-3" class="indexterm"></span>Die Version der Toolchain steht in der einzigen Zeile der Datei
+      <code class="filename">VERSION</code> an der Wurzel. Die Skripte, die Archive
+      erzeugen, der Workflow, das Hochladen und die Suite der
+      Installationsskripte lesen sie dort, wenn ihnen keine angegeben wird.
+      Die Installationsskripte fragen nach keiner Version: Sie lesen
+      <code class="filename made">latest</code> und nehmen, was dort steht,
+      sofern nicht <code class="envar">SCALY_<wbr>VERSION</code> eine andere nennt.</p>
+<p class="para">Die Version der Toolchain ist eine eigene Nummer neben der der
+      Standardbibliothek. Jedes Paket deklariert die Standardbibliothek mit
+      einer Version; deren Versionslinie wechselt daher nur, wenn die Deklarationen der
+      Bibliothek unverträglich werden. Was jemand bekommt, der die
+      Programme benutzt, ändert sich weit öfter.</p>
+<p class="para">Eine veröffentlichte Version ändert sich nicht
+      (<a class="xref" href="dev-release.htm#dev-release-must-version">Abschnitt 17.12.1</a>). Dass eine Version
+      veröffentlicht ist, sagt ihre
+      <code class="filename made">SHA256SUMS-<var class="replaceable">v</var></code>
+      auf der Website: Der Workflow und das Hochladen fragen beide nach
+      dieser Datei und lehnen die Version ab, wenn es sie gibt.</p>
+</section>
+<section id="dev-release-dist" class="section">
+<h2 class="title"><span class="label">17.3. </span>Das Archiv mit den Paketen und dem Seed</h2>
+<p class="para"><span id="dev-release-dist-indexterm-1" class="indexterm"></span><span id="dev-release-dist-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>make-<wbr>dist.sh</code> packt, was für jedes
+      System gleich ist:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/make-dist.sh [version] [outdir]     <span class="c"># default: the VERSION file, dist</span></code></pre>
+<pre class="screen">
+make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
+  packages: scaly http https tls json compress pg redis h3 sqlite tds
+  publish with: tools/publish-install.sh 0.2.38</pre>
+<p class="para">Im Archiv sind</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename made">seed/</code>: die sieben Dateien
+          des Seeds und ihr Manifest
+          (<a class="xref" href="dev-seed.htm#dev-seed-files">Abschnitt 3.1</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made">native/<wbr>wasm_<wbr>eh.cpp</code>: die eine
+          C++-Datei des Compilers, die das Installationsskript kompiliert,
+          wenn es aus dem Seed baut;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made">packages/</code>: die
+          Standardbibliothek und die Standardpakete als Quellen, von jedem
+          alle Versionsverzeichnisse. Es sind die Pakete aus der Liste
+          <code class="varname">PACKAGES</code> des Skripts. Die Pakete des Compilers
+          und des Sprachservers gehören nicht dazu: Deren Code reist als
+          Seed mit. Auch <code class="filename">packages/<wbr>scalygpu/</code> steht
+          nicht in der Liste;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">LICENSE</code>,
+          <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code> und eine Datei
+          <code class="filename made">VERSION</code> mit der Version, die dem
+          Skript angegeben wurde.</p>
+</li>
+</ul>
+</div>
+<p class="para">Das Skript packt, was unter <code class="filename">seed/</code>
+      eingecheckt ist; einen Seed schreibt es nicht. Es scheitert, wenn
+      eine Datei des Seeds, das Manifest, <code class="filename">LICENSE</code> oder
+      ein Paket seiner Liste fehlt.</p>
+</section>
+<section id="dev-release-bindist" class="section">
+<h2 class="title"><span class="label">17.4. </span>Die Archive mit den Programmen</h2>
+<p class="para"><span id="dev-release-bindist-indexterm-1" class="indexterm"></span><span id="dev-release-bindist-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>make-<wbr>bindist.sh</code> baut die drei
+      Programme für das System, auf dem es läuft, und packt sie:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/make-bindist.sh [version] [outdir]     <span class="c"># default: the VERSION file, dist</span></code></pre>
+<p class="para">Das Archiv enthält
+      <code class="filename made">libexec/<wbr>scalyc</code>,
+      <code class="filename made">libexec/<wbr>scaly</code>,
+      <code class="filename made">libexec/<wbr>scalyls</code>, das Laufzeitarchiv
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> und die beiden
+      Lizenzdateien; benannt ist es nach <b class="command">unam<span class="nb">e -s</span></b> in
+      Kleinbuchstaben und <b class="command">unam<span class="nb">e -m</span></b>. Das Skript arbeitet
+      in zwei Schritten und prüft danach, was es erzeugt hat.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Aus dem Seed, mit hineingelinktem LLVM:
+          <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, wobei
+          <code class="envar">SCALY_<wbr>STATIC_LLVM</code> auf 1 gesetzt ist
+          (<a class="xref" href="dev-seed.htm#dev-seed-build">Abschnitt 3.2</a>). Das ergibt alle drei
+          Programme und das Laufzeitarchiv.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-release-bindist-indexterm-3" class="indexterm"></span><span id="dev-release-bindist-indexterm-4" class="indexterm"></span>Der Compiler und das Werkzeug noch einmal, aus ihren Quellen
+          und mit einem Profil. Ein Profil sagt, wie oft jeder Zweig des
+          Compilers in einem Trainingslauf genommen wurde, und ein
+          Optimierer, der es hat, ordnet den Code danach an. Es wirkt nur,
+          wenn der Compiler aus seinen Quellen kompiliert wird; das Rezept
+          für den Seed kann es deshalb nicht verwenden. Das Profil ist die
+          Datei, die <code class="envar">SCALY_<wbr>PGO_<wbr>PROFILE</code> nennt, sonst eines,
+          das unterwegs von <code class="filename">tools/<wbr>make-<wbr>profile.sh</code>
+          erzeugt wird: Dieses Skript baut den Compiler instrumentiert und
+          lässt ihn aus seinem eigenen Paket und der Standardbibliothek IR
+          erzeugen. Dann baut das
+          Werkzeug aus Schritt 1 beide Programme mit <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d
+          --p</span>go <var class="replaceable">Profil</var> --export</b> und
+          denselben statischen Bibliotheken. Ist
+          <code class="envar">SCALY_<wbr>PGO_<wbr>PROFILE</code> auf <code class="literal">none</code>
+          gesetzt, entfällt der Schritt, und das Skript meldet, dass die
+          Programme dadurch langsamer sind. Lässt sich das Profil nicht
+          erzeugen, scheitert das Skript; es packt nicht stillschweigend
+          die langsameren Programme. Der Sprachserver bleibt der aus
+          Schritt 1.</p>
+</li>
+</ol>
+</div>
+<p class="para">Die Programme aus Schritt 2 treten erst nach zwei Prüfungen an
+      die Stelle derer aus Schritt 1
+      (<a class="xref" href="dev-release.htm#dev-release-must-profiled">Abschnitt 17.12.5</a>), und gepackt wird das
+      Archiv nur, wenn die Programme nichts von LLVM laden
+      (<a class="xref" href="dev-release.htm#dev-release-must-load">Abschnitt 17.12.4</a>).</p>
+<p class="para"><span id="dev-release-bindist-indexterm-5" class="indexterm"></span><span id="dev-release-bindist-indexterm-6" class="indexterm"></span>Unter Linux ruft
+      <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>linux.sh</code> das Skript auf, in
+      einem Container: Ein Linux-Programm läuft mit der C-Bibliothek, gegen
+      die es gelinkt wurde, und mit neueren; das System, auf dem ein Archiv
+      gebaut wird, ist also das älteste, auf dem es läuft. Außerhalb des
+      Containers braucht das aufrufende Skript docker. Es übergibt den
+      Quellbaum, also die Dateien, die git kennt, und die neuen, die es nicht ignoriert,
+      einem Container mit dem Image, das
+      <code class="filename">tools/<wbr>alma-<wbr>pin.sh</code> nennt (oder
+      <code class="envar">SCALY_<wbr>FLOOR_<wbr>IMAGE</code>), dazu in Variablen den Commit,
+      dessen Zeit und den Digest des Images, denn der Quellbaum kommt ohne
+      seine Geschichte hinein. Im Container beschränkt es diesen auf
+      die festgelegten Pakete (<a class="xref" href="dev-release.htm#dev-release-pins">Abschnitt 17.10</a>),
+      installiert
+      clang, lld und LLVM mit dessen statischen Bibliotheken und baut die
+      statische Bibliothek von Zstandard aus dessen Release, geprüft an
+      einer SHA-256 im Skript. Dann lässt es
+      <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code> laufen und liest danach
+      die Symbole der Programme, die es gepackt hat: Verlangt eines eine
+      neuere glibc als <code class="varname">GLIBC_<wbr>FLOOR</code>, scheitert der
+      Build.</p>
+<p class="para"><span id="dev-release-bindist-indexterm-7" class="indexterm"></span><span id="dev-release-bindist-indexterm-8" class="indexterm"></span><code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>windows.sh</code> leistet
+      dasselbe für Windows und läuft in Git Bash, mit folgenden
+      Unterschieden. Es braucht die statischen Bibliotheken von LLVM,
+      ausgepackt in dem Verzeichnis, das
+      <code class="envar">SCALY_<wbr>STATIC_<wbr>LLVM_DIR</code> nennt, oder dort, wo es ohne
+      diese Variable sucht, und scheitert ohne sie. Das Archiv ist ein Zip
+      mit <code class="filename made">libexec/<wbr>scalyc.exe</code>,
+      <code class="filename made">scaly.exe</code> und
+      <code class="filename made">scalyls.exe</code>, mit
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.lib</code> und mit einem
+      Dritten: den Objektdateien zu den Dateien der Standardbibliothek in C
+      und Assembler, fertig erzeugt von
+      <code class="filename">tools/<wbr>native-<wbr>objects.sh</code>, unter
+      <code class="filename made">packages/<wbr>scaly/<wbr><var class="replaceable">Version</var>/<wbr>_native/<wbr>windows-<wbr><var class="replaceable">Architektur</var>/</code>.
+      Das Installationsskript packt das Zip über dem ausgepackten Archiv mit
+      den Paketen aus; so landen die Objektdateien im Verzeichnis der
+      Standardbibliothek, und
+      <b class="command">scal<span class="nb">y b</span>uild</b> linkt sie, ohne einen C-Compiler zu
+      verlangen. In Schritt 2 erzeugt das Werkzeug die optimierte
+      Objektdatei, und das Linken übernimmt
+      <code class="filename">tools/<wbr>win-<wbr>link.sh</code>, über einen Treiber, der in
+      <code class="envar">SCALY_CC</code> übergeben wird.</p>
+</section>
+<section id="dev-release-repro" class="section">
+<h2 class="title"><span class="label">17.5. </span>Noch einmal dieselben Bytes</h2>
+<p class="para"><span id="dev-release-repro-indexterm-1" class="indexterm"></span><span id="dev-release-repro-indexterm-2" class="indexterm"></span><span id="dev-release-repro-indexterm-3" class="indexterm"></span>Ein Archiv wird so erzeugt, dass dieselbe Datei entsteht, wenn es
+      aus demselben Commit, mit denselben Werkzeugen und demselben Profil
+      ein zweites Mal erzeugt wird. Was dazu nötig ist, enthält
+      <code class="filename">tools/<wbr>repro.sh</code>, das die Skripte oben
+      einlesen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">repro_<wbr>epoch</code></dt>
+<dd class="listitem"><p class="para">Die eine Zeit, die jeder Eintrag trägt: die des Commits
+            oder <code class="envar">SOURCE_<wbr>DATE_<wbr>EPOCH</code>, wenn diese
+            Variable gesetzt ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">repro_<wbr>tar_gz</code>,
+          <code class="function">repro_zip</code></dt>
+<dd class="listitem"><p class="para">Das Archiv mit seinen Einträgen in der Reihenfolge ihrer
+            Namen, nach Bytes geordnet, mit dieser Zeit, mit neu gesetzten
+            Zugriffsrechten, ohne einen Benutzer des Rechners als
+            Eigentümer und ohne Namen und Zeit im gzip-Kopf. Das Zip schreibt
+            <code class="literal">zipfile</code> aus Python, das nur schreibt, was
+            ihm gesagt wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">repro_ar</code>,
+          <code class="function">repro_<wbr>coff_<wbr>untime</code></dt>
+<dd class="listitem"><p class="para">Das Laufzeitarchiv noch einmal, mit den deterministischen
+            Köpfen von <b class="command">llvm<span class="nb">-a</span>r</b>, und der auf null gesetzte
+            Zeitstempel im Kopf einer COFF-Objektdatei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">repro_<wbr>buildinfo</code></dt>
+<dd class="listitem"><p class="para">Die <code class="filename made">.buildinfo</code> neben einem
+            Archiv, je eine Zeile für: die Version, das System, den Commit
+            (mit dem Wort <code class="literal">dirty</code> dahinter, wenn der
+            Quellbaum Änderungen hatte), die Zeit, die Versionen von LLVM,
+            clang und dem Linker und was das System sonst über seine
+            Werkzeuge zu sagen hat, die SHA-256 des Profils oder
+            <code class="literal">none</code> und die SHA-256 jeder Datei im
+            Archiv.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Für einen erneuten Build wird das Profil nicht neu erzeugt: Ein
+      zweimal erzeugtes Profil muss nicht dieselbe Datei sein. Es ist
+      deshalb eine Eingabe eines Release und wird neben dem Archiv
+      aufbewahrt, als
+      <code class="filename made">scaly-<wbr><var class="replaceable">v</var>-<wbr><var class="replaceable">System</var><wbr>.profdata</code>
+      (<a class="xref" href="dev-release.htm#dev-release-must-profile">Abschnitt 17.12.6</a>).</p>
+<p class="para"><span id="dev-release-repro-indexterm-4" class="indexterm"></span><code class="filename">tools/<wbr>verify-<wbr>archive.sh</code> erzeugt ein Archiv,
+      das ausgeliefert wurde, noch einmal und vergleicht:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/verify-archive.sh &#60;version&#62; [system] [--from &#60;dir&#62;]</code></pre>
+<p class="para">Das Skript nimmt das Archiv, dessen
+      <code class="filename made">.buildinfo</code> und das Profil von der
+      Website oder aus dem angegebenen Verzeichnis und prüft das Profil an
+      der Prüfsumme in der Buildinfo. Den dort genannten Commit checkt es
+      in einen Worktree der Arbeitskopie aus, in der es läuft, und lässt
+      dort das Skript für das System des Archivs laufen, mit diesem Profil
+      und der Zeit, die die Buildinfo nennt (ein Linux-Archiv im Container,
+      ein Windows-Archiv unter Windows). Es meldet, worin die Werkzeuge
+      dieses Builds von denen abweichen, die das Archiv erzeugt haben, und
+      vergleicht die Bytes. Sein Status ist 0, wenn sie gleich sind; 1,
+      wenn sie sich unterscheiden, wobei es die abweichenden Dateien nennt;
+      und 2, wenn es nicht neu bauen konnte: weil ein Archiv, eine
+      Buildinfo oder ein Profil nicht da ist, ein Profil eine andere
+      Prüfsumme hat als die festgehaltene, ein Commit nicht in der
+      Arbeitskopie ist, der erneute Build scheitert oder ein Archiv aus
+      einem Quellbaum mit Änderungen entstanden ist, den kein Commit noch
+      einmal ergibt.</p>
+</section>
+<section id="dev-release-workflow" class="section">
+<h2 class="title"><span class="label">17.6. </span>Der Workflow</h2>
+<p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> baut die sechs
+      Archive mit den Programmen, jedes auf einem Rechner seines Systems,
+      und sonst nichts. Er wird von Hand gestartet, für die Version aus der
+      Datei <code class="filename">VERSION</code> oder eine, die ihm als Eingabe
+      <code class="literal">version</code> angegeben wird, und baut den Commit, bei
+      dem er gestartet wurde. Er hat vier Jobs:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">trust</code></dt>
+<dd class="listitem"><p class="para">Lässt <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code> laufen
+            (<a class="xref" href="dev-seed.htm#dev-seed-trust">Abschnitt 3.6</a>). Jeder andere Job wartet
+            darauf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">prepare</code></dt>
+<dd class="listitem"><p class="para">Lehnt eine Version ab, die auf der Website veröffentlicht
+            ist. Sonst entfernt er ein GitHub-Release
+            <code class="literal">v<var class="replaceable">Version</var></code>, das ein
+            früherer Lauf hinterlassen hat, samt seinem Git-Tag und legt es
+            bei diesem Commit neu an, als Vorabversion.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">posix</code></dt>
+<dd class="listitem"><p class="para">Vier Stränge, einer je System, und keiner hält an, weil ein
+            anderer scheitert. Unter macOS installiert ein Strang LLVM und
+            Zstandard mit Homebrew und lässt
+            <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code> laufen; unter Linux
+            liefert der Runner nur docker für
+            <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>linux.sh</code>. Ein Strang
+            scheitert, wenn das Archiv nicht den Namen hat, nach dem das
+            Installationsskript auf diesem Rechner fragt. Dann wird das
+            Archiv ausgepackt, und sein Compiler erzeugt IR aus
+            <code class="filename">tests/<wbr>aot/<wbr>hello<wbr>.scaly</code>, ohne dass ein
+            Bibliothekspfad gesetzt ist oder ein LLVM danebenliegt; bei
+            <code class="literal">linux-<wbr>x86_64</code> dasselbe noch einmal unter
+            <b class="command">qemu<span class="nb">-x</span>86_6<span class="nb">4 -c</span>p<span class="nb">u N</span>ehalem</b>, einem Prozessor
+            der Stufe x86-64-v2 und nichts Neuerem, auf dem ein Befehl
+            jenseits dieser Stufe das Programm beendet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">windows</code></dt>
+<dd class="listitem"><p class="para">Zwei Stränge. Jeder packt das Release von LLVM für Windows
+            aus, den Compiler und die statischen Bibliotheken, ohne es zu
+            installieren, lässt
+            <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>windows.sh</code> laufen und
+            startet den ausgepackten Compiler, ohne dass LLVM im Suchpfad
+            liegt. Dann baut er
+            <code class="filename">tests/<wbr>tool/<wbr>umlaut<wbr>.scaly</code> und führt es aus,
+            als Programm und im Prozess des Werkzeugs: Ein Dateiname mit
+            Zeichen außerhalb von ASCII muss ankommen, wie er geschrieben
+            ist, und das kann nur ein Windows-Rechner zeigen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der letzte Schritt jedes Strangs hängt das Archiv, seine
+      Buildinfo und sein Profil an das GitHub-Release. Artefakte eines
+      Laufs bewahrt der Workflow nicht auf. Das Archiv mit den Paketen und
+      dem Seed entsteht hier nicht: Es ist kein Build, und erzeugt wird es
+      beim Hochladen.</p>
+<p class="para">Wird ein Commit hochgeladen, läuft kein Workflow. Erprobt wird ein
+      Commit von der Messlatte, auf dem Rechner eines Entwicklers
+      (<a class="xref" href="dev-testing.htm">Kapitel 4</a>); von einem Release prüft der Workflow
+      den Seed am C++, und im Übrigen baut er.</p>
+</section>
+<section id="dev-release-upload" class="section">
+<h2 class="title"><span class="label">17.7. </span>Das Hochladen</h2>
+<p class="para"><span id="dev-release-upload-indexterm-1" class="indexterm"></span><span id="dev-release-upload-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>publish-<wbr>install.sh</code> bringt ein Release
+      auf die Website:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/publish-install.sh [version] [--run &#60;id&#62;] [--dry-run] [--partial] [--overwrite]</code></pre>
+<p class="para">Das Skript braucht das Kommandozeilenprogramm für die Ablage der
+      Website und mit <code class="option"><span class="nb">--r</span>un</code> das von GitHub. Der Reihe
+      nach:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Mit <code class="option"><span class="nb">--r</span>un</code> fragt es, ob dieser Lauf des
+          Workflows gelungen ist, holt die Dateien des GitHub-Release nach
+          <code class="filename made">dist/</code> und meldet es, wenn der
+          Lauf einen anderen Commit gebaut hat als den ausgecheckten, und
+          dazu, ob <code class="filename">packages/</code> oder
+          <code class="filename">seed/</code> in den beiden verschieden
+          sind.</p>
+</li>
+<li class="listitem"><p class="para">Es prüft die Lizenzseite und beide Installationsskripte an
+          <code class="filename">LICENSE</code>
+          (<a class="xref" href="dev-release.htm#dev-release-must-license">Abschnitt 17.12.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">Es erzeugt mit <code class="filename">tools/<wbr>make-<wbr>dist.sh</code> das
+          Archiv mit den Paketen und dem Seed, aus dem Quellbaum, in dem es
+          läuft.</p>
+</li>
+<li class="listitem"><p class="para">Es sucht in <code class="filename made">dist/</code> die sechs
+          Archive, zu jedem die Buildinfo und das Profil, das diese nennt,
+          und bricht ab, wenn etwas davon fehlt, sofern nicht
+          <code class="option"><span class="nb">--p</span>artial</code> angegeben ist.</p>
+</li>
+<li class="listitem"><p class="para">Es lehnt eine Version ab, die veröffentlicht ist, sofern
+          nicht <code class="option"><span class="nb">--o</span>verwrite</code> angegeben ist.</p>
+</li>
+<li class="listitem"><p class="para">Es schreibt die Prüfsummen der sieben Archive und dessen, was
+          neben den sechs liegt, und lädt hoch: die beiden Lizenzdateien,
+          die Prüfsummen unter beiden Namen, die Archive, die
+          Buildinfo-Dateien und die Profile; dann
+          <code class="filename made">latest</code>; dann die beiden
+          Installationsskripte; und eine gepackte Erweiterung für Visual
+          Studio Code, wenn in <code class="filename">editors/<wbr>vscode/</code> eine
+          liegt, unter einem gleichbleibenden Namen.</p>
+</li>
+<li class="listitem"><p class="para">Es lässt den Cache der Website die Pfade vergessen, die es
+          hochgeladen hat, und kennzeichnet mit <code class="option"><span class="nb">--r</span>un</code> das
+          GitHub-Release als das neueste und nicht länger als
+          Vorabversion.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code> geht diese Schritte durch, gibt für
+      jede Datei, die hochgeladen würde, eine Zeile aus und sendet nichts.
+      Ob die Version veröffentlicht ist, wird die Website dabei nicht
+      gefragt: Danach fragt nur ein Lauf, der hochlädt.</p>
+</section>
+<section id="dev-release-installers" class="section">
+<h2 class="title"><span class="label">17.8. </span>Die Installationsskripte, von einem Release aus gesehen</h2>
+<p class="para"><span id="dev-release-installers-indexterm-1" class="indexterm"></span><span id="dev-release-installers-indexterm-2" class="indexterm"></span><span id="dev-release-installers-indexterm-3" class="indexterm"></span><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> für macOS und Linux
+      und <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code> für Windows sind
+      Dateien des Quellbaums, die mit einem Release hochgeladen werden. Was
+      ein Benutzer von ihnen sieht, steht in
+      <a class="xref" href="install-installer.htm">Kapitel 2, „Die Installationsskripte, Schritt für Schritt“ im Buch <cite>Installation</cite></a>; was ein Release bereitstellen
+      muss, folgt aus dem, was sie tun:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Jedes zeigt den Text von <code class="filename">LICENSE</code>, den es
+          in sich trägt, und installiert nichts, solange der Lizenz nicht
+          zugestimmt ist, am Terminal oder mit einem
+          <code class="envar">SCALY_<wbr>ACCEPT_<wbr>LICENSE</code>, das auf 1 gesetzt
+          ist.</p>
+</li>
+<li class="listitem"><p class="para">Jedes liest <code class="filename made">latest</code>, holt die
+          Prüfsummen dieser Version, das Archiv mit den Paketen und dem
+          Seed und das Archiv mit den Programmen für sein System und prüft
+          jedes Archiv an seiner Zeile der Prüfsummen, bevor es dieses
+          auspackt. Eine Version ohne Prüfsummen wird ungeprüft
+          installiert, und das Installationsskript meldet es; ein Archiv,
+          das nicht aufgeführt ist oder dessen Prüfsumme abweicht, beendet
+          das Skript.</p>
+</li>
+<li class="listitem"><p class="para">Jedes packt in ein Verzeichnis
+          <code class="filename made">toolchain.new</code> neben der
+          installierten Toolchain aus und erprobt dort die neuen Programme,
+          indem es ein Programm ausführt und, wenn ein C-Compiler oder die
+          Build Tools gefunden werden, eines baut. Erst dann lässt es das
+          neue Verzeichnis an die Stelle des alten treten. Ein Lauf, der
+          scheitert, lässt die Installation, wie sie war.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-release-installers-indexterm-4" class="indexterm"></span><code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> nimmt die
+          fertigen Programme nur, wenn sie starten: Der Compiler muss aus
+          einem kleinen Programm IR erzeugen. Gibt es für das System kein
+          Archiv, starten dessen Programme nicht oder ist
+          <code class="envar">SCALY_<wbr>FROM_SEED</code> auf 1 gesetzt, baut es die drei
+          Programme und das Laufzeitarchiv aus dem Seed, mit dem LLVM und
+          dem C-Compiler des Rechners. Dieser Weg ist das Rezept aus
+          <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, ein zweites Mal
+          geschrieben (<a class="xref" href="dev-release.htm#dev-release-must-route">Abschnitt 17.12.9</a>).
+          <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code> kennt keinen
+          solchen Weg: Ohne sein Zip gibt es unter Windows keine
+          Installation.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="envar">SCALY_<wbr>INSTALL_BASE</code> nennt beiden die Stelle, von
+      der sie holen, und so werden sie erprobt, bevor es ein Release
+      gibt: das Installationsskript für die Shell mit einer
+      Adresse, die auch mit <code class="literal">file:<span class="nb">//</span></code> beginnen darf und
+      unter der <code class="filename made">downloads/</code> liegt; das für
+      die PowerShell auch mit einem Verzeichnis, das die Dateien selbst
+      enthält. <code class="envar">SCALY_<wbr>PREFIX</code> nennt eine andere Stelle, an die
+      installiert wird, und <code class="envar">SCALY_<wbr>NO_<wbr>MODIFY_PATH</code> lässt den
+      Suchpfad des Benutzers, wie er ist.</p>
+</section>
+<section id="dev-release-gate" class="section">
+<h2 class="title"><span class="label">17.9. </span>Die Suite der Installationsskripte</h2>
+<p class="para"><span id="dev-release-gate-indexterm-1" class="indexterm"></span><span id="dev-release-gate-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>install/<wbr>run.sh</code> erzeugt beide Archive des
+      Quellbaums, in dem es steht, installiert sie mit
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> in ein temporäres
+      Verzeichnis und tut dort, was ein Neuling tut, von einem Verzeichnis
+      außerhalb des Quellbaums aus und ohne gesetztes
+      <code class="envar">SCALY_HOME</code>. Sein Bericht zählt die Teile, die
+      bestanden sind, und nennt jeden, der fehlgeschlagen ist:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">license</code></dt>
+<dd class="listitem"><p class="para">Das Installationsskript zeigt die Lizenz; es lehnt ab,
+            wenn es kein Terminal hat, an dem es fragen könnte, und bei
+            <code class="literal">n</code>, macht bei <code class="literal">y</code> weiter
+            und hat nichts angelegt, wenn es abgelehnt hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">payload</code></dt>
+<dd class="listitem"><p class="para">Das Archiv mit den Paketen enthält den Seed und jedes Paket
+            des Quellbaums außer den dreien, die die Suite ausnimmt, und
+            nichts, was nicht hinausgehen darf
+            (<a class="xref" href="dev-release.htm#dev-release-must-payload">Abschnitt 17.12.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">programs</code>, <code class="literal">install</code></dt>
+<dd class="listitem"><p class="para">Das Archiv mit den Programmen wird gebaut und enthält die
+            Lizenzdateien; das Installationsskript nimmt die fertigen
+            Programme, geprüft an Prüfsummen, die so geschrieben sind, wie
+            das Hochladen sie schreibt, und hinterlässt drei Links auf die
+            Programme und kein
+            <code class="filename made">toolchain.new</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scalyc</code>, <code class="literal">build</code>,
+          <code class="literal">run</code>, <code class="literal">release</code>,
+          <code class="literal">packages</code>, <code class="literal">json</code>,
+          <code class="literal">test</code>, <code class="literal">repl</code>,
+          <code class="literal">scalyls</code></dt>
+<dd class="listitem"><p class="para">Was die installierten Programme können müssen: ein Programm
+            gegen das installierte Laufzeitarchiv linken, eines bauen und
+            eines mit Argumenten ausführen, mit
+            <code class="option"><span class="nb">--r</span>elease</code> ein kleineres bauen, ein Programm
+            kompilieren, das ein Standardpaket deklariert, eines bauen und
+            ausführen, das das Paket json verwendet, einen fehlschlagenden
+            Test nennen und mit Status 1 enden, in der REPL einen Ausdruck
+            auswerten, die erste Anfrage eines Editors
+            beantworten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">moved</code>, <code class="literal">compiler</code></dt>
+<dd class="listitem"><p class="para">Das Verzeichnis der Toolchain, an eine andere Stelle
+            kopiert, baut immer noch und führt aus: Die Programme finden
+            ihre Pakete neben sich
+            (<code class="methodname">cli.adopt_home</code>). Eine Toolchain,
+            deren Datei <code class="filename made">CC</code> einen
+            C-Compiler nennt, baut mit diesem
+            (<code class="methodname">cli.adopt_<wbr>compiler</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">checksum</code></dt>
+<dd class="listitem"><p class="para">Bei einer falschen Prüfsumme für das Archiv mit den Paketen
+            bricht das Installationsskript ab, bevor es auspackt, und die
+            vorhandene Installation läuft weiterhin.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">seed</code></dt>
+<dd class="listitem"><p class="para">Bekommt das Installationsskript Programme angeboten, die
+            nicht starten, meldet es das und baut aus dem Seed; das
+            Ergebnis führt ein Programm aus und linkt eines.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-release-gate-indexterm-3" class="indexterm"></span><span id="dev-release-gate-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> ist die Suite für
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code>, ausgeführt in Git Bash
+      auf einem Windows-Rechner; überall sonst meldet sie
+      <code class="literal">install-<wbr>windows: SKIP</code> und endet ohne Fehler. Nach
+      der Installation arbeitet sie mit einem Suchpfad, in dem kein clang
+      und kein LLVM liegt, wie ihn ein Rechner hat, auf dem die Build Tools
+      installiert sind und sonst nichts, und sie sichert, dass das
+      Installationsskript weder den Suchpfad des Benutzers noch ein
+      <code class="envar">SCALY_HOME</code> geändert hat. Nicht erprobt wird, wie das
+      Installationsskript die Build Tools holt.
+      <code class="envar">INSTALL_<wbr>WINDOWS_<wbr>ARCHIVES</code> nennt ein Verzeichnis mit den
+      beiden schon erzeugten Archiven, für die Arbeit am
+      Installationsskript, ohne sie jedes Mal zu bauen.</p>
+<p class="para">Keine der beiden Suiten gehört zur Messlatte: Jede baut die
+      Programme mehrmals und optimiert dabei jedes als ganzes Programm. Die
+      Suiten schreiben nichts in den Quellbaum und lassen die eigene
+      Installation des Benutzers unangetastet. Die Builds, die sie starten,
+      schreiben aber wie jeder Build aus dem Seed das Laufzeitarchiv und
+      die Wurzel des Bootstraps nach <code class="filename made"><span class="nb">/t</span>mp</code>;
+      solange eine der Suiten läuft, darf also nichts anderes einen
+      Bootstrap ausführen.</p>
+</section>
+<section id="dev-release-pins" class="section">
+<h2 class="title"><span class="label">17.10. </span>Was festgelegt ist</h2>
+<p class="para"><span id="dev-release-pins-indexterm-1" class="indexterm"></span>Was von außerhalb des Quellbaums in den Bau eines Release eingeht,
+      ist im Quellbaum mit seiner Version genannt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>alma-<wbr>pin.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-release-pins-indexterm-2" class="indexterm"></span><span id="dev-release-pins-indexterm-3" class="indexterm"></span>Der Container der Linux-Archive und der Prüfung mit GCC.
+            <code class="varname">ALMA_RELEASE</code> ist eine Nebenversion von
+            AlmaLinux, <code class="varname">ALMA_IMAGE</code> deren Image,
+            <code class="varname">ALMA_LLVM</code> die Version, mit der die Pakete
+            von LLVM verlangt werden. In einem Container schreibt die
+            Funktion <code class="function">alma_pin</code> eine Repository-Datei
+            für diese Nebenversion, mit einer zweiten Adresse, unter der
+            die Pakete einer Nebenversion bleiben, wenn die nächste
+            endgültig erschienen ist, und schaltet die eigenen Repositorys
+            des Images ab. Beide Skripte, die einen Container starten,
+            lesen diese Datei ein
+            (<a class="xref" href="dev-release.htm#dev-release-must-point">Abschnitt 17.12.12</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">LLVM</dt>
+<dd class="listitem"><p class="para">Die Hauptversion ist <code class="varname">LLVM_MAJOR</code> in
+            <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code>
+            (<a class="xref" href="dev-seed.htm#dev-seed-must-llvm">Abschnitt 3.8.12</a>). Die genaue Version
+            steht für Linux in <code class="filename">tools/<wbr>alma-<wbr>pin.sh</code> und
+            für Windows im Workflow, wo die beiden Dateien des Release von
+            LLVM genannt sind; unter macOS ist es die, die
+            <code class="literal">llvm@21</code> von Homebrew am Tag des Builds hat,
+            und die Buildinfo hält sie fest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zstandard</dt>
+<dd class="listitem"><p class="para"><code class="varname">ZSTD_VERSION</code> und
+            <code class="varname">ZSTD_SHA256</code> in
+            <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>linux.sh</code>: das Release,
+            aus dem die statische Bibliothek im Container gebaut wird, und
+            die Prüfsumme, die dessen Archiv haben muss.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>dazzle.pin</code>,
+          <code class="filename">tools/<wbr>tscaly.pin</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-release-pins-indexterm-4" class="indexterm"></span><span id="dev-release-pins-indexterm-5" class="indexterm"></span>Je eine Zeile: der Commit des Repositorys von dazzle und der
+            des Repositorys von tscaly, mit dem die Messlatte dieses
+            Quellbaums zuletzt bestanden war. Beide sind eigene
+            Repositorys, deren Suiten die Messlatte mit dem Compiler dieses
+            Quellbaums ausführt, aus einer Arbeitskopie neben dieser
+            (<a class="xref" href="dev-testing.htm">Kapitel 4</a>). Die Messlatte liest den
+            festgelegten Commit und gibt ihn neben dem aus, bei dem die
+            Arbeitskopie steht, wenn sich die beiden unterscheiden; sie
+            checkt nichts aus und schlägt wegen des Unterschieds nicht
+            fehl. Kein Skript schreibt diese Dateien: Sie werden von Hand
+            angehoben, auf den Commit einer Messlatte, die bestanden war.
+            Sie halten für alle, die danach suchen müssen, fest, welches
+            Paar von Commits zusammen funktioniert hat; kein Archiv eines
+            Release wird aus ihnen gebaut.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-release-steps" class="section">
+<h2 class="title"><span class="label">17.11. </span>Die Schritte in ihrer Reihenfolge</h2>
+<p class="para"><span id="dev-release-steps-indexterm-1" class="indexterm"></span>Ein Release entsteht in dieser Reihenfolge; jeder Schritt ist die
+      Grundlage des nächsten.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Die Messlatte, <code class="filename">tools/<wbr>bar.sh</code>; und was sie
+          unter <code class="filename">seed/</code> und
+          <code class="filename">trust/</code> neu geschrieben hat, wird eingecheckt
+          (<a class="xref" href="dev-seed.htm#dev-seed-refresh">Abschnitt 3.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Pakete: <b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b> an der
+          Wurzel sagt, ob jede veröffentlichte Version ist, was ihre Liste
+          nennt, und ob die Nummer jeder neuen Version zu deren Änderung
+          passt; <b class="command">scal<span class="nb">y p</span>ublish</b> veröffentlicht die, die
+          fertig sind (<a class="xref" href="dev-packages.htm">Kapitel 13</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">VERSION</code> wird angehoben, eingecheckt und
+          hochgeladen.</p>
+</li>
+<li class="listitem"><p class="para">Die Suite der Installationsskripte,
+          <code class="filename">tests/<wbr>install/<wbr>run.sh</code>, und
+          <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> auf einem
+          Windows-Rechner.</p>
+</li>
+<li class="listitem"><p class="para">Der Workflow, von Hand für den hochgeladenen Commit
+          gestartet; abgewartet werden alle sechs Stränge.</p>
+</li>
+<li class="listitem"><p class="para">Das Hochladen: <b class="command">tools/<wbr>publish-<wbr>install.s<span class="nb">h --r</span>un
+          <var class="replaceable">ID</var></b>, zuerst mit
+          <code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code>, um zu sehen, was es senden
+          würde.</p>
+</li>
+<li class="listitem"><p class="para">Die Dokumentation: <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> setzt
+          die Bücher neu, die Seiten werden eingecheckt, und
+          <code class="filename">docs<span class="nb">/d</span>eploy.sh</code> stellt die Website bereit
+          (<a class="xref" href="dev-portal.htm">Kapitel 18</a>). Dieses Skript lässt
+          <code class="literal">downloads/</code> und die beiden
+          Installationsskripte unangetastet; ein Bereitstellen der Website
+          nimmt also nichts von einem Release weg.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-release-must" class="section">
+<h2 class="title"><span class="label">17.12. </span>Was gelten muss</h2>
+<section id="dev-release-must-version" class="section">
+<h3 class="title"><span class="label">17.12.1. </span>Eine veröffentlichte Version ändert sich nicht: Ein Release beginnt damit, dass <code class="filename">VERSION</code> angehoben wird</h3>
+<p class="para">Die Archive einer Version sind heraus, unter ihren Namen
+        installiert und aufbewahrt, und ihre Prüfsummen sind das, womit ein
+        sorgfältiger Benutzer verglichen hat. Deshalb wird nichts unter
+        einer Version hochgeladen, die die Website schon hat.
+        <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> fragt die Website
+        nach den Prüfsummen der Version und lehnt ab, wenn es sie gibt; der
+        Job <code class="literal">prepare</code> des Workflows fragt dasselbe, bevor
+        ein Archiv gebaut wird. Das Kennzeichen ist diese eine Datei, damit
+        sie auf der Website bleiben kann, auch wenn die Archive einer
+        Version von dort entfernt werden.</p>
+<p class="para"><code class="option"><span class="nb">--o</span>verwrite</code> beim Hochladen ist für ein
+        Hochladen da, das auf halbem Weg misslungen ist, nicht für eine
+        Änderung: Ein Archiv, das unter seinem alten Namen ersetzt wurde,
+        hat nicht mehr die Prüfsumme, die sich jemand aufgeschrieben hat,
+        und kein Installationsskript sagt einem Benutzer, warum. Wird ein
+        Fehler behoben, ist das die nächste Version.</p>
+</section>
+<section id="dev-release-must-trust" class="section">
+<h3 class="title"><span class="label">17.12.2. </span>Kein Archiv wird aus einem Seed gebaut, der nicht aus dem C++ herauskommt</h3>
+<p class="para">Die Programme eines Release werden aus dem eingecheckten Seed
+        gebaut, auf sechs Rechnern, denen niemand zusieht. Ob dieser Seed
+        das ist, was die Quellen sagen, wird einmal gefragt, bevor der
+        erste von ihnen beginnt: Der Job <code class="literal">trust</code> lässt
+        <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code> laufen, der Job
+        <code class="literal">prepare</code> setzt ihn voraus, und jeder Strang setzt
+        <code class="literal">prepare</code> voraus. Ein Commit, dessen
+        <code class="filename">seed/</code> und <code class="filename">trust/</code> nicht
+        aus denselben Quellen geschrieben wurden, bekommt kein
+        GitHub-Release und kein Archiv
+        (<a class="xref" href="dev-seed.htm#dev-seed-must-refresh">Abschnitt 3.8.2</a>). Ein Job, der dem
+        Workflow hinzugefügt wird und etwas baut, hängt wie die anderen
+        hinter <code class="literal">prepare</code>.</p>
+</section>
+<section id="dev-release-must-oldest" class="section">
+<h3 class="title"><span class="label">17.12.3. </span>Ein Archiv wird auf dem ältesten System gebaut, für das es versprochen ist</h3>
+<p class="para"><span id="dev-release-must-oldest-indexterm-1" class="indexterm"></span>Ein Programm läuft auf dem System, auf dem es gelinkt wurde, und
+        auf neueren; die Bibliotheken, die in das Programm hineingelinkt
+        sind, bringen die Untergrenze des Rechners mit, für den sie gebaut
+        wurden, auch die des Prozessors. Der Ort eines Builds ist also Teil
+        dessen, was versprochen wird, und jeder wird durch eine Prüfung
+        gesichert, nicht nur durch die Wahl des Rechners: Die
+        Linux-Archive werden im festgelegten Container gebaut, und danach liest
+        <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>linux.sh</code> ab, welche glibc
+        die Programme verlangen; der Workflow lässt den Compiler für x86-64
+        auf einem emulierten Prozessor der niedrigsten versprochenen Stufe
+        laufen; die Stränge für den Mac laufen auf den Runnern, die die
+        Tabelle in <a class="xref" href="dev-release.htm#dev-release-what">Abschnitt 17.1</a> nennt.</p>
+<p class="para">Baut man ein Archiv auf einem neueren System, entsteht es ohne
+        jede Meldung, und seine Programme starten auf keinem älteren; das
+        Installationsskript weicht dann auf jedem solchen Rechner auf den
+        Seed aus, wofür dort LLVM nötig ist, und ein Benutzer ohne LLVM hat
+        keine Installation. Wer einen Strang auf einen anderen Runner oder
+        ein anderes Image verlegt, ändert damit, was der Kopf des
+        Installationsskripts und die Website über die Systeme
+        sagen.</p>
+</section>
+<section id="dev-release-must-load" class="section">
+<h3 class="title"><span class="label">17.12.4. </span>Die ausgelieferten Programme laden nichts als die eigenen Bibliotheken des Systems</h3>
+<p class="para">Der Sinn eines Archivs mit Programmen ist, dass es auf einem
+        Rechner ohne LLVM läuft. <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code>
+        listet auf, was die drei Programme laden, und scheitert, wenn etwas
+        davon nicht zum System gehört: unter macOS alles, was nicht unter
+        <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ib</code> liegt, unter Linux eine
+        Bibliothek von LLVM, Zstandard, libxml2, zlib oder dem
+        C++-Laufzeitsystem;
+        <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>windows.sh</code> lässt eine feste
+        Liste von Bibliotheken zu, die zu Windows gehören, und keine
+        andere. Der Workflow sieht ein zweites Mal nach, von außen: Er
+        startet den ausgepackten Compiler ohne Bibliothekspfad und prüft
+        unter Windows, dass keine Bibliothek von LLVM danebenliegt.</p>
+<p class="para">Kommt beim Linken der Programme eine Bibliothek hinzu, so muss
+        sie in beiden Skripten statisch hineingelinkt werden, sonst hält
+        die Prüfung das Release an.</p>
+</section>
+<section id="dev-release-must-profiled" class="section">
+<h3 class="title"><span class="label">17.12.5. </span>Ein mit Profil gebautes Programm ersetzt das aus dem Seed nur, wenn es dasselbe erzeugt und ein Programm im eigenen Prozess ausführt</h3>
+<p class="para">Schritt 2 der Skripte für die Archive baut den Compiler und das
+        Werkzeug ein zweites Mal, auf anderem Weg: aus Quellen, durch das
+        Werkzeug, mit einem Profil. Bevor diese beiden an die Stelle der
+        Programme aus dem Seed treten, erzeugen der Compiler mit Profil und
+        der aus dem Seed beide IR aus der Standardbibliothek, und die zwei
+        Texte werden verglichen; und das Werkzeug mit Profil führt
+        <code class="filename">tests/<wbr>tool/<wbr>hello<wbr>.scaly</code> mit zwei Argumenten
+        aus, die ausgegeben werden müssen. Die erste Prüfung sichert, dass
+        das Profil geändert hat, wie schnell der Compiler ist, und nicht,
+        was er erzeugt. Die zweite ist der Grund für
+        <code class="option"><span class="nb">--e</span>xport</code>: Ein Programm, das andere in seinem
+        eigenen Prozess ausführt, muss das Laufzeitsystem als Symbole
+        behalten, die es exportiert
+        (<a class="xref" href="dev-seed.htm#dev-seed-build">Abschnitt 3.2</a>).</p>
+<p class="para">Kommt ein Weg hinzu, die ausgelieferten Programme zu bauen, oder
+        wird einer geändert, so muss er dieselben beiden Prüfungen
+        bestehen, bevor gepackt wird.</p>
+</section>
+<section id="dev-release-must-profile" class="section">
+<h3 class="title"><span class="label">17.12.6. </span>Das Profil ist eine Eingabe eines Release und wird neben dem Archiv aufbewahrt</h3>
+<p class="para">Zwei Profile, die aus denselben Quellen erzeugt sind, müssen
+        nicht dieselbe Datei sein; ein Archiv ließe sich also nicht noch
+        einmal erzeugen, wenn dafür sein Profil neu erzeugt werden müsste.
+        Das Profil, das ein Build benutzt hat, wird deshalb neben das
+        Archiv kopiert, seine SHA-256 ist eine Zeile der Buildinfo, der
+        Workflow hängt es an das GitHub-Release, das Hochladen bringt es
+        auf die Website und in die Prüfsummen, und
+        <code class="filename">tools/<wbr>verify-<wbr>archive.sh</code> baut mit dieser Datei
+        neu und lehnt eine ab, die nicht die festgehaltene Prüfsumme hat.
+        Ein Profil steuert, wie der Code angeordnet wird, nie, was ein
+        Programm tut. Eines, das nicht mehr zu den Quellen passt, kostet
+        Geschwindigkeit, und die Skripte für die Archive zählen die
+        Warnungen des Optimierers dazu und nennen die Anzahl.</p>
+<p class="para">Fehlt eine Buildinfo oder ein Profil, so meldet das Hochladen
+        das wie ein fehlendes Archiv.</p>
+</section>
+<section id="dev-release-must-six" class="section">
+<h3 class="title"><span class="label">17.12.7. </span>Alle sechs Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</h3>
+<p class="para">Ein Installationsskript liest
+        <code class="filename made">latest</code> und holt dann, was dort
+        steht. Rückte dieser Zeiger weiter, bevor die Archive da sind oder
+        während das Archiv eines Systems fehlt, so bekäme ein Benutzer
+        dieses Systems einen misslungenen Download oder unter macOS und
+        Linux einen Build aus dem Seed, wo ein fertiges Programm
+        versprochen war, und unter Windows, das keinen anderen Weg hat,
+        keine Installation. Deshalb bricht das Hochladen ab, wenn eines der
+        sechs oder etwas, das daneben gehört, nicht in
+        <code class="filename made">dist/</code> liegt, und seine Reihenfolge
+        ist fest: die Archive, dann der Zeiger, dann die
+        Installationsskripte, die sich ihrerseits geändert haben können, um
+        zu den neuen Archiven zu passen. <code class="option"><span class="nb">--p</span>artial</code> ist für
+        ein Release, das wissentlich ein System auslässt.</p>
+</section>
+<section id="dev-release-must-commit" class="section">
+<h3 class="title"><span class="label">17.12.8. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</h3>
+<p class="para">Die sechs Archive baut der Workflow aus dem Commit, bei dem er
+        gestartet wurde; das siebte erzeugt das Hochladen aus dem
+        Quellbaum, in dem es läuft. Ein Release, dessen Pakete neuer sind
+        als sein Compiler oder dessen Seed nicht der ist, aus dem seine
+        Programme kamen, lässt sich installieren und scheitert dann auf
+        eine Weise, die keine Suite gesehen hat. Das Hochladen wird deshalb
+        bei dem Commit gestartet, den der Workflow gebaut hat. Mit
+        <code class="option"><span class="nb">--r</span>un</code> vergleicht das Skript die beiden und gibt
+        einen Hinweis aus, wenn sie sich unterscheiden, und einen zweiten,
+        wenn <code class="filename">packages/</code> oder <code class="filename">seed/</code>
+        in ihnen verschieden sind; es bricht nicht ab, und deshalb liest
+        man diese Hinweise beim Probelauf.</p>
+</section>
+<section id="dev-release-must-route" class="section">
+<h3 class="title"><span class="label">17.12.9. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></h3>
+<p class="para"><span id="dev-release-must-route-indexterm-1" class="indexterm"></span>Das Installationsskript für die Shell muss auf dem Rechner eines
+        Benutzers für sich allein stehen und kann das Skript des Quellbaums
+        nicht aufrufen; es enthält das Rezept also noch einmal: die nativen
+        Dateien kompiliert, die Dateien jedes Programms zu einem Modul
+        gelinkt, optimiert und kompiliert, die beiden Eingriffe für die
+        Programme, die andere im eigenen Prozess ausführen, die Linkzeile,
+        das Laufzeitarchiv. Was sich in
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> ändert, eine weitere
+        Datei in einer Linkzeile, eine andere Option, eine andere
+        Datei des Seeds, ist in derselben Änderung auch in
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> fällig; eine Datei,
+        die dieses Skript braucht, ist es in
+        <code class="filename">tools/<wbr>make-<wbr>dist.sh</code>
+        (<a class="xref" href="dev-seed.htm#dev-seed-must-native">Abschnitt 3.8.8</a>).</p>
+<p class="para">Nichts in der Messlatte geht diesen Weg. Ein
+        Installationsskript, das zurückgeblieben ist, baut auf einem
+        Rechner ohne fertiges Archiv nicht, und nirgends im Quellbaum ist
+        etwas rot. Bemerkt wird es vom Teil <code class="literal">seed</code> von
+        <code class="filename">tests/<wbr>install/<wbr>run.sh</code>, und deshalb ist diese
+        Suite ein Schritt jedes Release. Sie bemerkt einen Weg, der nicht
+        baut oder dessen Ergebnis nicht ein Programm ausführen und eines
+        linken kann;
+        die beiden Rezepte prüft sie nicht aneinander. Eine Datei, die
+        keines jener zwei Programme braucht, kann also im Laufzeitarchiv
+        des Installationsskripts fehlen, während der Teil bestanden ist.</p>
+</section>
+<section id="dev-release-must-license" class="section">
+<h3 class="title"><span class="label">17.12.10. </span>Die Installationsskripte und die Lizenzseite zeigen <code class="filename">LICENSE</code> Wort für Wort</h3>
+<p class="para">Jedes Installationsskript bittet den Benutzer, einer Lizenz
+        zuzustimmen, die es aus seinem eigenen Text zeigt, weil vor der
+        Antwort nichts geholt wird, und die Website hat eine Seite, die sie
+        zeigt, <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>license/<wbr>index.html</code>. Damit
+        gibt es den Text noch dreimal.
+        <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> vergleicht alle drei
+        mit <code class="filename">LICENSE</code>, bevor es etwas erzeugt oder
+        hochlädt, und bricht bei einem Unterschied ab; eine Änderung an der
+        Lizenz wird an allen vier Stellen zugleich gemacht. Die Archive
+        enthalten <code class="filename">LICENSE</code> und
+        <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code>, die Lizenzen dessen,
+        was in die Programme hineingelinkt ist, und der Teil
+        <code class="literal">programs</code> der Suite der Installationsskripte
+        sichert, dass ein Archiv mit Programmen auch für sich genommen
+        beide hat.</p>
+</section>
+<section id="dev-release-must-payload" class="section">
+<h3 class="title"><span class="label">17.12.11. </span>Ein neues Standardpaket kommt in die Liste von <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></h3>
+<p class="para">Das Archiv mit den Paketen entsteht aus einer Liste im Skript
+        und nicht aus dem, was unter <code class="filename">packages/</code> liegt,
+        denn nicht alles dort geht hinaus. Ein Paket, das dem Quellbaum
+        hinzugefügt wird und der Liste nicht, fehlt in jeder Installation,
+        und ein Programm, das es deklariert, lässt sich auf dem Rechner
+        eines Benutzers nicht bauen, im Quellbaum dagegen schon. Der Teil
+        <code class="literal">payload</code> von
+        <code class="filename">tests/<wbr>install/<wbr>run.sh</code> geht die Verzeichnisse
+        unter <code class="filename">packages/</code> durch und verlangt jedes im
+        Archiv, außer dreien, die er nennt: dem des Compilers, dem des
+        Sprachservers und <code class="filename">packages/<wbr>scalygpu/</code>. Derselbe
+        Teil schlägt bei einem Eintrag aus den Quellen des Compilers oder
+        des Sprachservers fehl, bei einer Objektdatei und bei einer Datei,
+        die das <b class="command">tar</b> eines Mac neben eine andere
+        legt.</p>
+</section>
+<section id="dev-release-must-point" class="section">
+<h3 class="title"><span class="label">17.12.12. </span>Ein Container ist auf eine Nebenversion festgelegt</h3>
+<p class="para">Der Name der Hauptversion einer Distribution folgt deren
+        neuester Nebenversion und mit ihr den Versionen der Pakete, die sie
+        anbietet: Ein Image, das nur mit dem Namen der Hauptversion
+        verlangt wird, baut eines Tages mit einem anderen LLVM, ohne dass
+        sich im Quellbaum etwas geändert hat, und weder die Linux-Archive
+        noch die Prüfung mit GCC lassen sich dann noch so erzeugen, wie sie
+        waren. Deshalb nennt <code class="filename">tools/<wbr>alma-<wbr>pin.sh</code> die
+        Nebenversion, schaltet die eigenen Repositorys des Images ab und
+        verlangt die Pakete von LLVM mit ihrer genauen Version. Ein Skript,
+        das für einen Build einen Container startet, liest diese Datei ein
+        und ruft <code class="function">alma_pin</code> auf, bevor es irgendetwas
+        installiert. Eben dadurch bekommt auch
+        <code class="filename">tools/<wbr>verify-<wbr>archive.sh</code> die Werkzeuge eines
+        alten Archivs wieder.</p>
+</section>
+</section>
+<section id="dev-release-tests" class="section">
+<h2 class="title"><span class="label">17.13. </span>Was es sichert</h2>
+<p class="para">Die Skripte für die Archive prüfen ihr eigenes Ergebnis: dass die
+      Programme nichts Fremdes laden, das mit Profil gebaute Paar an dem
+      aus dem Seed, unter Linux die Untergrenze der C-Bibliothek. Der
+      Workflow fügt hinzu: den Seed, am C++ geprüft, den Compiler, auf
+      jedem System aus dem ausgepackten Archiv gestartet, den ältesten
+      Prozessor und unter Windows einen Dateinamen mit Zeichen außerhalb
+      von ASCII. <code class="filename">tests/<wbr>install/<wbr>run.sh</code> und
+      <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> sichern, dass die
+      Installationsskripte und die Archive zusammenpassen, unter macOS und
+      Linux auf beiden Wegen.
+      <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> sichert die Texte der
+      Lizenz, dass die sechs Archive da sind und dass die Version neu ist,
+      und <code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code> zeigt das Übrige.
+      <code class="filename">tools/<wbr>verify-<wbr>archive.sh</code> sichert nach einem
+      Release, dass ein Archiv das ist, was sein Commit und sein Profil
+      ergeben. Von alledem gehören nur der Build aus dem Seed und die
+      Prüfung von <code class="filename">trust/</code> zur Messlatte; das andere
+      wird für ein Release ausgeführt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-release.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil V. Releases, die Website und die Bücher</span></a><a rel="next" class="next" href="dev-portal.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 18. Die Website scaly.io</span></a></nav>
+</footer>
+</body>
+</html>

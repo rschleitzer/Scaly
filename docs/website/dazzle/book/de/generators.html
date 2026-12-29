@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 31. Einen Generator schreiben – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung">
+<link rel="prev" href="models.html" title="Kapitel 30. Modelle in XML">
+<link rel="next" href="patterns.html" title="Kapitel 32. Muster und Grenzen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../generators.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="transformation.html">Teil III. Transformation und Codegenerierung</a></li><li><span aria-current="page">Kapitel 31. Einen Generator schreiben</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="models.html" title="Kapitel 30. Modelle in XML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="patterns.html" title="Kapitel 32. Muster und Grenzen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../generators.html">English</a></nav>
+</header>
+<main id="text">
+<section id="generators" class="chapter">
+<h1 class="title"><span class="label">Kapitel 31. </span>Einen Generator schreiben</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="generators.html#generators-lines"><span class="label">31.1. </span>In der Zeile Zeichenketten, außerhalb Sosofos</a></li>
+<li class="section"><a href="generators.html#generators-types"><span class="label">31.2. </span>Von den Wörtern des Modells zu denen der Zielsprache</a></li>
+<li class="section"><a href="generators.html#generators-language"><span class="label">31.3. </span>Großbuchstaben brauchen eine Sprache</a></li>
+<li class="section"><a href="generators.html#generators-names"><span class="label">31.4. </span>Namen nach der Konvention der Zielsprache</a></li>
+<li class="section"><a href="generators.html#generators-reserved"><span class="label">31.5. </span>Reservierte Wörter</a></li>
+<li class="section"><a href="generators.html#generators-escaping"><span class="label">31.6. </span>Maskieren für die Zielsprache</a></li>
+<li class="section"><a href="generators.html#generators-separators"><span class="label">31.7. </span>Trenner</a></li>
+<li class="section"><a href="generators.html#generators-typescript"><span class="label">31.8. </span>Der Generator: TypeScript</a></li>
+<li class="section"><a href="generators.html#generators-sql"><span class="label">31.9. </span>Der Generator: SQL</a></li>
+<li class="section"><a href="generators.html#generators-whole"><span class="label">31.10. </span>Der Generator: die Dateien</a></li>
+<li class="section"><a href="generators.html#generators-blocks"><span class="label">31.11. </span>Blöcke als Listen von Zeilen</a></li>
+<li class="section"><a href="generators.html#generators-sorted"><span class="label">31.12. </span>Eine sortierte Liste</a></li>
+<li class="section"><a href="generators.html#generators-exercises"><span class="label">31.13. </span>Übungen</a></li>
+<li class="section"><a href="generators.html#generators-solutions"><span class="label">31.14. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">In diesem Kapitel entsteht ein Generator, wie man ihn für
+    ernsthafte Arbeit verwendet: Aus dem Modell des Ladens schreibt er die Typen eines
+    Programms in TypeScript und die Tabellen einer Datenbank in SQL. Die
+    Namen folgen der Konvention der jeweiligen Sprache, die Werte werden so
+    maskiert, wie sie es verlangt, und die Kommentare stammen aus dem
+    Modell. Zuerst kommen die Einzelteile, jedes mit dem Grund für seine
+    Form: Zeilen, Typen, Namen, reservierte Wörter, Maskieren, Trenner. Dann
+    wird der Generator zusammengesetzt, und es folgen zwei weitere
+    Techniken, die er nicht gebraucht hat.</p>
+<p class="para">Das Modell ist seit dem vorigen Kapitel gewachsen. Der Laden hat
+    jetzt Artikel, mit einem Feld, dessen Name Ärger machen wird, und die
+    Position einer Bestellung verweist auf einen Artikel:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"article"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;Something the shop sells.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"group"</span>&#62;
+      &#60;<span class="t">doc</span>&#62;The group of the catalog
+        the article is listed in.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">field</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"order_line"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;One article of an order.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"purchase_order"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"purchase_order"</span>
+           <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"article"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"article"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"quantity"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">default</span>=<span class="s">"1"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"unit_price_cents"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;</code></pre>
+<p class="para">Der Generator beginnt mit den Deklarationen der drei
+    Flow-Objekt-Klassen und mit der Schicht von Prozeduren über dem Modell
+    aus <a class="xref" href="models.html#models-layer">Abschnitt 30.3</a>; beides wird hier nicht
+    wiederholt.</p>
+<section id="generators-lines" class="section">
+<h2 class="title"><span class="label">31.1. </span>In der Zeile Zeichenketten, außerhalb Sosofos</h2>
+<p class="para"><span id="generators-lines-indexterm-1" class="indexterm"></span>Ein Generator hat mit zwei Arten von Werten zu tun, die beide für
+      Text stehen, und die meisten Schwierigkeiten mit Generatoren in DSSSL
+      kommen daher, dass man sie verwechselt.</p>
+<p class="para">In eine <em class="emphasis">Zeichenkette</em> kann man hineinsehen.
+      Man kann sie mit anderen verbinden, zerschneiden, messen, vergleichen,
+      Zeichen für Zeichen umwandeln, jeder Prozedur übergeben und von jeder
+      zurückbekommen. Ein <em class="emphasis">Sosofo</em> kann man nur hinter ein
+      anderes Sosofo stellen und am Ende schreiben. Welchen Text es enthält
+      oder ob es leer ist, danach lässt sich ein Sosofo nicht fragen.</p>
+<p class="para">Text sollte deshalb eine Zeichenkette bleiben, solange noch etwas
+      daraus zu berechnen ist, und erst im letzten Moment zu einem Sosofo
+      werden. Bei Programmcode gibt es dafür eine natürliche Grenze: die
+      Zeile. Innerhalb einer Zeile sind Namen umzuwandeln, die Glieder von
+      Listen durch Kommas zu trennen, Werte zu maskieren; das ist Arbeit für
+      Zeichenketten. Eine Datei besteht aus Zeilen, eine nach der anderen;
+      manche werden von Regeln erzeugt, manche lässt eine Bedingung weg; das
+      ist Arbeit für Sosofos. Der ganze Generator kennt eine einzige
+      Prozedur, die Zeichenketten in ein Sosofo verwandelt, nämlich
+      <code class="literal">line</code>, und eine, die den Leerraum am Anfang einer
+      Zeile erzeugt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> newline <span class="s">"
+"</span>)
+
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
+
+(<span class="k">define</span> (indent depth)
+  (<span class="k">if</span> (= depth <span class="n">0</span>)
+      <span class="s">""</span>
+      (string-append <span class="s">"  "</span> (indent (- depth <span class="n">1</span>)))))</code></pre>
+<p class="para"><code class="literal">(line)</code> ohne Argumente ist eine leere Zeile.
+      <code class="literal">(indent 2)</code> ergibt vier Leerzeichen. Hängt die
+      Einrückung der Zeilen, die eine Prozedur schreibt, davon ab, wo sie
+      aufgerufen wird, so nimmt die Prozedur die Tiefe als Argument und
+      übergibt <code class="literal">(indent depth)</code> an
+      <code class="literal">line</code>. So wird es die Prozedur des Generators für
+      Kommentare machen.</p>
+<p class="para">Daraus folgt die Konvention, an die sich der Rest des Kapitels
+      hält: Eine Prozedur, deren Ergebnis ein Teil einer Zeile ist, liefert
+      eine Zeichenkette. Eine Prozedur, deren Ergebnis aus einer oder
+      mehreren ganzen Zeilen besteht, liefert ein Sosofo. Regeln liefern
+      Sosofos, wie sie es müssen.</p>
+</section>
+<section id="generators-types" class="section">
+<h2 class="title"><span class="label">31.2. </span>Von den Wörtern des Modells zu denen der Zielsprache</h2>
+<p class="para"><span id="generators-types-indexterm-1" class="indexterm"></span>Im Modell steht <code class="literal">integer</code>; in TypeScript heißt das
+      <code class="literal">number</code> und in SQL <code class="literal">INTEGER</code>. Für
+      jede Zielsprache gibt es eine Prozedur, die übersetzt, und
+      <code class="literal">case</code> ist die passende Form dafür, weil sie einen
+      Wert mit Listen von Konstanten vergleicht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ts-type-name node)
+  (pascal-case (name-of node)))
+
+(<span class="k">define</span> (ts-type field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"text"</span> <span class="s">"date"</span>) <span class="s">"string"</span>)
+    ((<span class="s">"integer"</span> <span class="s">"ref"</span>) <span class="s">"number"</span>)
+    ((<span class="s">"enum"</span>) (ts-type-name (target-of field)))
+    (<span class="k">else</span> (error (string-append <span class="s">"no TypeScript type for "</span>
+                                (type-of field))))))
+
+(<span class="k">define</span> (sql-type field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"text"</span> <span class="s">"enum"</span>) <span class="s">"TEXT"</span>)
+    ((<span class="s">"integer"</span> <span class="s">"ref"</span>) <span class="s">"INTEGER"</span>)
+    ((<span class="s">"date"</span>) <span class="s">"DATE"</span>)
+    (<span class="k">else</span> (error (string-append <span class="s">"no SQL type for "</span> (type-of field))))))</code></pre>
+<p class="para">In diesen beiden Prozeduren sind die Entscheidungen über eine
+      Zielsprache festgehalten: dass ein Datum in TypeScript als Zeichenkette
+      übergeben wird, dass eine Aufzählung dort ein eigener Typ ist und in
+      SQL ein Text mit einer Einschränkung, dass ein Verweis die Nummer des
+      Datensatzes ist, auf den er zeigt.</p>
+<p class="para">Das <code class="literal">else</code> ruft in beiden
+      <span id="generators-types-indexterm-2" class="indexterm"></span><code class="literal">error</code> auf. Mit dem Dokumenttyp aus
+      <a class="xref" href="models.html#models-dtd">Abschnitt 30.2</a> kann es nie erreicht werden: Der Parser
+      lässt fünf Typen zu, und fünf werden behandelt. Es steht dort für den
+      Tag, an dem der Dokumenttyp einen sechsten Typ bekommt und eine der
+      Zielsprachen vergessen wird. Ohne das <code class="literal">else</code> würde die
+      Satzmaschine an diesem Tag melden, dass kein Zweig eines
+      <code class="literal">case</code> gepasst hat; mit ihm sagt die Meldung in den
+      eigenen Worten des Generators, was fehlt. Das ist die eine Verwendung
+      von <code class="literal">error</code>, die nach
+      <a class="xref" href="models.html#models-check">Abschnitt 30.5</a> noch übrig war.</p>
+</section>
+<section id="generators-language" class="section">
+<h2 class="title"><span class="label">31.3. </span>Großbuchstaben brauchen eine Sprache</h2>
+<p class="para">Im Modell steht <code class="literal">purchase_<wbr>order</code>. In TypeScript
+      soll der Typ <code class="literal">PurchaseOrder</code> heißen und die
+      Eigenschaft <code class="literal">purchaseOrder</code>; eine Konstante hieße
+      <code class="literal">PURCHASE_<wbr>ORDER</code>. Jede dieser Umwandlungen braucht zu
+      einem Buchstaben den Großbuchstaben, und hier hält die Ausdruckssprache
+      eine Überraschung bereit. Das Stylesheet
+      <code class="filename">nolanguage.dsl</code> fragt nach dem Großbuchstaben zu
+      <span class="quote">„a“</span>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string (char-upcase <span class="n">#\a</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nolanguage.dsl xml.dcl shop.xml</kbd>
+dazzle:E: no current language</pre>
+<p class="para">Die Prozedur gibt es, und sie weigert sich zu arbeiten. Der Grund
+      ist stichhaltig, auch wenn man ihn nicht erwartet. Welcher
+      Großbuchstabe zu einem Zeichen gehört, liegt nicht an den Zeichen
+      selbst. Es hängt von der Sprache des Texts ab: Der Großbuchstabe zu
+      <span class="quote">„i“</span> ist im Englischen ein anderer als im Türkischen. Die
+      Norm gibt deshalb den Umwandlungen zwischen Groß- und Kleinbuchstaben
+      und den Vergleichen, die Zeichenketten ordnen, keine eigene Bedeutung.
+      Sie beziehen sie aus einer <dfn class="firstterm">Sprache</dfn><span id="generators-language-indexterm-1" class="indexterm"></span>, einem
+      Objekt, das ein Stylesheet definiert, und solange keine zur Vorgabe
+      erklärt ist, schlagen sie fehl. Die Meldung nennt keine Zeile; sie
+      lautet immer gleich, wo im Stylesheet der Aufruf auch steht.</p>
+<p class="para">Eine Sprache wird mit <span id="generators-language-indexterm-2" class="indexterm"></span><code class="literal">define-<wbr>language</code> definiert
+      und mit <span id="generators-language-indexterm-3" class="indexterm"></span><code class="literal">declare-<wbr>default-<wbr>language</code> zur Vorgabe
+      erklärt. Für die Namen in einem Modell muss sie nur die sechsundzwanzig
+      Buchstaben kennen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-language</span> latin
+  (toupper (<span class="n">#\a</span> <span class="n">#\A</span>) (<span class="n">#\b</span> <span class="n">#\B</span>) (<span class="n">#\c</span> <span class="n">#\C</span>) (<span class="n">#\d</span> <span class="n">#\D</span>) (<span class="n">#\e</span> <span class="n">#\E</span>) (<span class="n">#\f</span> <span class="n">#\F</span>)
+           (<span class="n">#\g</span> <span class="n">#\G</span>) (<span class="n">#\h</span> <span class="n">#\H</span>) (<span class="n">#\i</span> <span class="n">#\I</span>) (<span class="n">#\j</span> <span class="n">#\J</span>) (<span class="n">#\k</span> <span class="n">#\K</span>) (<span class="n">#\l</span> <span class="n">#\L</span>)
+           (<span class="n">#\m</span> <span class="n">#\M</span>) (<span class="n">#\n</span> <span class="n">#\N</span>) (<span class="n">#\o</span> <span class="n">#\O</span>) (<span class="n">#\p</span> <span class="n">#\P</span>) (<span class="n">#\q</span> <span class="n">#\Q</span>) (<span class="n">#\r</span> <span class="n">#\R</span>)
+           (<span class="n">#\s</span> <span class="n">#\S</span>) (<span class="n">#\t</span> <span class="n">#\T</span>) (<span class="n">#\u</span> <span class="n">#\U</span>) (<span class="n">#\v</span> <span class="n">#\V</span>) (<span class="n">#\w</span> <span class="n">#\W</span>) (<span class="n">#\x</span> <span class="n">#\X</span>)
+           (<span class="n">#\y</span> <span class="n">#\Y</span>) (<span class="n">#\z</span> <span class="n">#\Z</span>))
+  (tolower (<span class="n">#\A</span> <span class="n">#\a</span>) (<span class="n">#\B</span> <span class="n">#\b</span>) (<span class="n">#\C</span> <span class="n">#\c</span>) (<span class="n">#\D</span> <span class="n">#\d</span>) (<span class="n">#\E</span> <span class="n">#\e</span>) (<span class="n">#\F</span> <span class="n">#\f</span>)
+           (<span class="n">#\G</span> <span class="n">#\g</span>) (<span class="n">#\H</span> <span class="n">#\h</span>) (<span class="n">#\I</span> <span class="n">#\i</span>) (<span class="n">#\J</span> <span class="n">#\j</span>) (<span class="n">#\K</span> <span class="n">#\k</span>) (<span class="n">#\L</span> <span class="n">#\l</span>)
+           (<span class="n">#\M</span> <span class="n">#\m</span>) (<span class="n">#\N</span> <span class="n">#\n</span>) (<span class="n">#\O</span> <span class="n">#\o</span>) (<span class="n">#\P</span> <span class="n">#\p</span>) (<span class="n">#\Q</span> <span class="n">#\q</span>) (<span class="n">#\R</span> <span class="n">#\r</span>)
+           (<span class="n">#\S</span> <span class="n">#\s</span>) (<span class="n">#\T</span> <span class="n">#\t</span>) (<span class="n">#\U</span> <span class="n">#\u</span>) (<span class="n">#\V</span> <span class="n">#\v</span>) (<span class="n">#\W</span> <span class="n">#\w</span>) (<span class="n">#\X</span> <span class="n">#\x</span>)
+           (<span class="n">#\Y</span> <span class="n">#\y</span>) (<span class="n">#\Z</span> <span class="n">#\z</span>)))
+
+(<span class="k">declare-default-language</span> latin)</code></pre>
+<p class="para">Die Klausel <code class="literal">toupper</code> zählt Paare aus einem
+      Zeichen und seinem Großbuchstaben auf, <code class="literal">tolower</code> die
+      Paare für die andere Richtung, und keine der beiden Klauseln wird aus
+      der anderen abgeleitet. <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">char<span class="nb">-u</span>pcase</code> schlägt sein
+      Argument in der ersten Liste nach, <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-d</span>owncase</code> in
+      der zweiten. Ein Zeichen, das nicht in der Liste steht, ist sein
+      eigener Großbuchstabe: Ziffern und der Unterstrich bleiben, wie sie
+      sind, und ebenso jeder Buchstabe, an den Sie nicht gedacht haben.
+      Kommen in den Namen Ihrer Modelle weitere Buchstaben vor, so werden
+      sie in diesen Listen ergänzt.</p>
+<p class="para">Die Deklaration ist lang und ändert sich nie. Sie ist das Erste,
+      was in eine eigene Datei kommt, wenn ein Generator aufgeteilt wird
+      (<a class="xref" href="patterns.html">Kapitel 32, „Muster und Grenzen“</a>).</p>
+<p class="para">Dieselbe Sprache bestimmt auch, wie Zeichenketten
+      <em class="emphasis">geordnet</em> werden; davon handelt
+      <a class="xref" href="generators.html#generators-sorted">Abschnitt 31.12</a>. Die Vergleiche auf Gleichheit,
+      <code class="literal">equal?</code>, <code class="literal">string=?</code> und
+      <code class="literal">char=?</code>, brauchen keine Sprache.</p>
+</section>
+<section id="generators-names" class="section">
+<h2 class="title"><span class="label">31.4. </span>Namen nach der Konvention der Zielsprache</h2>
+<p class="para"><span id="generators-names-indexterm-1" class="indexterm"></span>Sobald es Großbuchstaben gibt, wird ein Name in zwei Schritten
+      umgewandelt: Man zerlegt ihn in seine Wörter und setzt die Wörter so
+      zusammen, wie es in der Zielsprache üblich ist.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (join strings separator)
+  (<span class="k">cond</span> ((null? strings) <span class="s">""</span>)
+        ((null? (cdr strings)) (car strings))
+        (<span class="k">else</span> (string-append (car strings)
+                             separator
+                             (join (cdr strings) separator)))))
+
+(<span class="k">define</span> (words name)
+  (<span class="k">let</span> loop ((rest (string-&#62;list name)) (word '()) (done '()))
+    (<span class="k">let</span> ((closed (<span class="k">if</span> (null? word)
+                      done
+                      (cons (list-&#62;string (reverse word)) done))))
+      (<span class="k">cond</span> ((null? rest) (reverse closed))
+            ((equal? (car rest) <span class="n">#\_</span>) (loop (cdr rest) '() closed))
+            (<span class="k">else</span> (loop (cdr rest) (cons (car rest) word) done))))))
+
+(<span class="k">define</span> (upper string)
+  (list-&#62;string (map char-upcase (string-&#62;list string))))
+
+(<span class="k">define</span> (capitalized word)
+  (string-append (upper (substring word <span class="n">0</span> <span class="n">1</span>))
+                 (substring word <span class="n">1</span> (string-length word))))
+
+(<span class="k">define</span> (pascal-case name)
+  (apply string-append (map capitalized (words name))))
+
+(<span class="k">define</span> (camel-case name)
+  (<span class="k">let</span> ((all (words name)))
+    (apply string-append
+           (cons (car all) (map capitalized (cdr all))))))
+
+(<span class="k">define</span> (upper-snake name)
+  (upper name))
+
+(<span class="k">define</span> (kebab-case name)
+  (join (words name) <span class="s">"-"</span>))</code></pre>
+<p class="para"><code class="literal">words</code> ist hier die einzige Prozedur, die man
+      aufmerksam lesen muss. Sie ist eine Schleife
+      (<a class="xref" href="lists.html#lists-loop">Abschnitt 5.6</a>) über die Zeichen des Namens und führt
+      zwei Ergebnisse mit: die Zeichen des Worts, in dem sie sich gerade
+      befindet, in umgekehrter Reihenfolge, und die fertigen Wörter,
+      ebenfalls in umgekehrter Reihenfolge. An einem Unterstrich und am Ende
+      wird das Wort abgeschlossen, sofern es eines gibt; ein doppelter
+      Unterstrich erzeugt also kein leeres Wort. Alle anderen Prozeduren
+      kommen mit einer Zeile aus <code class="literal">map</code>,
+      <code class="literal">apply</code> und <code class="literal">string-<wbr>append</code> aus. Auf
+      der Werkbank, wo es in den letzten beiden Zeilen um reservierte Wörter
+      geht (<a class="xref" href="generators.html#generators-reserved">Abschnitt 31.5</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(words <span class="s">"unit_price_cents"</span>)     ==&#62; (<span class="s">"unit"</span> <span class="s">"price"</span> <span class="s">"cents"</span>)
+(words <span class="s">"email"</span>)                ==&#62; (<span class="s">"email"</span>)
+(upper <span class="s">"order_state"</span>)          ==&#62; <span class="s">"ORDER_STATE"</span>
+(capitalized <span class="s">"order"</span>)          ==&#62; <span class="s">"Order"</span>
+(pascal-case <span class="s">"purchase_order"</span>) ==&#62; <span class="s">"PurchaseOrder"</span>
+(camel-case <span class="s">"purchase_order"</span>)  ==&#62; <span class="s">"purchaseOrder"</span>
+(camel-case <span class="s">"email"</span>)           ==&#62; <span class="s">"email"</span>
+(upper-snake <span class="s">"order_state"</span>)    ==&#62; <span class="s">"ORDER_STATE"</span>
+(kebab-case <span class="s">"unit_price_cents"</span>) ==&#62; <span class="s">"unit-price-cents"</span>
+(string-append (upper-snake <span class="s">"order_state"</span>) <span class="s">"_"</span> (upper <span class="s">"shipped"</span>))
+  ==&#62; <span class="s">"ORDER_STATE_SHIPPED"</span>
+(safe <span class="s">"default"</span> '(<span class="s">"class"</span> <span class="s">"default"</span> <span class="s">"function"</span>)) ==&#62; <span class="s">"default_"</span>
+(safe <span class="s">"email"</span> '(<span class="s">"class"</span> <span class="s">"default"</span> <span class="s">"function"</span>)) ==&#62; <span class="s">"email"</span></code></pre>
+<p class="para">Umgewandelt wird nur in einer Richtung, von der Konvention des
+      Modells zu denen der Zielsprachen. Deshalb wurde die Konvention des
+      Modells so gewählt, wie sie ist (<a class="xref" href="models.html#models-what">Abschnitt 30.1</a>):
+      Wörter, die durch ein Zeichen getrennt sind, lassen sich mühelos
+      auseinandernehmen.
+      Um dagegen <code class="literal">unitPriceCents</code> oder, schlimmer noch,
+      <code class="literal">HTTPServer</code> wieder in Wörter zu zerlegen, braucht man
+      Faustregeln. Und deshalb beharrt das prüfende Stylesheet aus
+      <a class="xref" href="models.html#models-check">Abschnitt 30.5</a> auf der Konvention: Ein Name, der im
+      Modell einen Großbuchstaben hat, käme aus <code class="literal">camel<span class="nb">-c</span>ase</code>
+      unverändert heraus, und er wäre falsch.</p>
+<p class="para">Der Generator legt um diese Umwandlungen noch eine Hülle:
+      Prozeduren, die angeben, <em class="emphasis">wofür</em> ein Name da ist.
+      Eine davon ist <code class="literal">ts<span class="nb">-t</span>ype<span class="nb">-n</span>ame</code> weiter oben; die für die
+      Eigenschaft zu einem Feld sieht so aus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ts-property field)
+  (<span class="k">if</span> (equal? (type-of field) <span class="s">"ref"</span>)
+      (string-append (camel-case (name-of field)) <span class="s">"Id"</span>)
+      (camel-case (name-of field))))</code></pre>
+<p class="para">So wird die Entscheidung <span class="quote">„Ein Verweis heißt wie sein
+      Datensatz, mit <code class="literal">Id</code> dahinter“</span> an einer einzigen
+      Stelle getroffen, und jede Regel, die den Namen der Eigenschaft
+      braucht, bekommt denselben.</p>
+</section>
+<section id="generators-reserved" class="section">
+<h2 class="title"><span class="label">31.5. </span>Reservierte Wörter</h2>
+<p class="para"><span id="generators-reserved-indexterm-1" class="indexterm"></span>Der neue Datensatz hat ein Feld <code class="literal">group</code> (Gruppe).
+      Der Name passt gut zu dem, was das Feld enthält, und er ist ein Wort
+      der Sprache SQL: Eine Tabelle mit einer Spalte dieses Namens lässt sich
+      so nicht anlegen. Früher oder später hat jedes Modell einen solchen
+      Namen für irgendeine Zielsprache. Damit fertigwerden muss der
+      Generator; das Modell kann nicht die Wörter aller Sprachen meiden, für
+      die vielleicht einmal Code daraus erzeugt wird.</p>
+<p class="para">Was mit einem solchen Namen zu tun ist, hängt von der Zielsprache
+      ab. In SQL lässt sich jeder beliebige Name schreiben, nämlich zwischen
+      Anführungszeichen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> sql-reserved
+  '(<span class="s">"check"</span> <span class="s">"default"</span> <span class="s">"group"</span> <span class="s">"order"</span> <span class="s">"select"</span> <span class="s">"table"</span> <span class="s">"user"</span> <span class="s">"where"</span>))
+
+(<span class="k">define</span> (sql-name name)
+  (<span class="k">if</span> (member name sql-reserved)
+      (string-append <span class="s">"\""</span> name <span class="s">"\""</span>)
+      name))
+
+(<span class="k">define</span> (sql-column-name field)
+  (sql-name (<span class="k">if</span> (equal? (type-of field) <span class="s">"ref"</span>)
+                (string-append (name-of field) <span class="s">"_id"</span>)
+                (name-of field))))</code></pre>
+<p class="para">Die Liste ist hier kurz, damit sie auf die Seite passt. Eine echte
+      enthält die Wörter des jeweiligen Dialekts, einige hundert, und ist das
+      Zweite, was in eine eigene Datei kommt. Bietet eine Sprache keinen
+      solchen Ausweg, so wird der Name geändert, und zwar nach einer Regel,
+      durch die er nicht mit einem Namen des Modells zusammenfallen kann. Der
+      Unterstrich am Ende, den viele Generatoren verwenden, ist sicher, weil
+      das prüfende Stylesheet Namen verbieten könnte, die auf einen
+      Unterstrich enden.</p>
+<p class="para">Wie die Regel auch lautet: Sie steht in der Prozedur, die den Namen
+      erzeugt, und deshalb wird der Name überall, wo er vorkommt, gleich
+      geschrieben.</p>
+</section>
+<section id="generators-escaping" class="section">
+<h2 class="title"><span class="label">31.6. </span>Maskieren für die Zielsprache</h2>
+<p class="para"><span id="generators-escaping-indexterm-1" class="indexterm"></span>Die Anrede eines Kunden ist, wenn nichts anderes angegeben ist,
+      <code class="literal">Dear "valued" customer</code>. Als Zeichenkette in
+      TypeScript braucht sie vor jedem Anführungszeichen einen umgekehrten
+      Schrägstrich; in SQL braucht sie nichts, aber ein Apostroph müsste
+      verdoppelt werden. Schreibt man einen Wert aus dem Modell unverändert
+      in den Code, so geht das gut bis zu dem Tag, an dem jemand das eine
+      Zeichen tippt, auf das es ankommt. Dann lässt sich die erzeugte Datei
+      nicht kompilieren, oder es wird beim Kompilieren etwas anderes daraus.
+      Jeder Wert, der aus dem Modell in ein Literal der Zielsprache gelangt,
+      geht deshalb durch eine Prozedur, die deren Regeln kennt.</p>
+<p class="para">Eine allgemeine Prozedur erledigt die Arbeit für alle: Sie ersetzt
+      Zeichen nach einer Tabelle.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (replaced text table)
+  (apply string-append
+         (map (<span class="k">lambda</span> (c)
+                (<span class="k">let</span> ((entry (assoc c table)))
+                  (<span class="k">if</span> entry (cdr entry) (string c))))
+              (string-&#62;list text))))
+
+(<span class="k">define</span> (c-string text)
+  (string-append
+    <span class="s">"\""</span>
+    (replaced text (list (cons <span class="n">#\\</span> <span class="s">"\\\\"</span>)
+                         (cons <span class="n">#\</span><span class="s">" "</span>\\\<span class="s">""</span>)))
+    <span class="s">"\""</span>))
+
+(<span class="k">define</span> (sql-string text)
+  (string-append
+    <span class="s">"'"</span>
+    (replaced text (list (cons <span class="n">#\</span>' <span class="s">"''"</span>)))
+    <span class="s">"'"</span>))
+
+(<span class="k">define</span> (xml-value text)
+  (replaced text (list (cons <span class="n">#\&#38;#38</span><span class="c">; "&#38;#38;amp;")</span>
+                       (cons <span class="n">#\&#38;#60</span><span class="c">; "&#38;#38;lt;")</span>
+                       (cons <span class="n">#\</span><span class="s">" "</span>&#38;#38<span class="c">;quot;"))))</span></code></pre>
+<p class="para">Die Tabelle ist eine Liste von Paaren
+      (<a class="xref" href="lists.html#lists-tables">Abschnitt 5.7</a>), und <code class="literal">assoc</code> findet
+      das Paar zu einem Zeichen oder liefert <code class="literal">#f</code>. Diese
+      Definitionen muss man sorgfältig lesen, weil zwei Sprachen zugleich
+      maskieren. In <code class="literal">c<span class="nb">-s</span>tring</code> ist
+      <code class="literal">#\\</code> der umgekehrte Schrägstrich als Zeichen und
+      <code class="literal">#\"</code> das Anführungszeichen;
+      <code class="literal">"\\\\"</code> ist eine Zeichenkette aus zwei umgekehrten
+      Schrägstrichen und <code class="literal">"\\\""</code> eine aus einem umgekehrten
+      Schrägstrich und einem Anführungszeichen, jeweils mit den umgekehrten
+      Schrägstrichen geschrieben, die die Ausdruckssprache selbst verlangt.
+      In <code class="literal">xml<span class="nb">-v</span>alue</code> kommt eine dritte Sprache hinzu, das
+      Markup des Stylesheets (<a class="xref" href="expressions.html#expressions-markup">Abschnitt 2.7</a>): Die drei
+      Zeichen sind ein Et-Zeichen, ein Kleiner-als-Zeichen und ein
+      Anführungszeichen. <code class="literal">xml<span class="nb">-v</span>alue</code> ist die Prozedur, nach
+      der <a class="xref" href="transform-backend.html#transform-backend-escaping">Abschnitt 28.4</a> verlangt hat.</p>
+<p class="para">Beschreibungen müssen anders behandelt werden. Der Text eines
+      <code class="literal">doc</code>-Elements kommt mit den Zeilenenden und der
+      Einrückung an, die er im Modell hat, und soll zu einer einzigen Zeile
+      eines Kommentars werden:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (blank? c)
+  (member c (list <span class="n">#\space</span> <span class="n">#\U-0009</span> <span class="n">#\U-000D</span> <span class="n">#\U-000A</span>)))
+
+(<span class="k">define</span> (normalized text)
+  (<span class="k">let</span> loop ((rest (string-&#62;list text)) (out '()) (gap <span class="n">#f</span>))
+    (<span class="k">cond</span> ((null? rest) (list-&#62;string (reverse out)))
+          ((blank? (car rest)) (loop (cdr rest) out (not (null? out))))
+          (<span class="k">else</span> (loop (cdr rest)
+                      (cons (car rest) (<span class="k">if</span> gap (cons <span class="n">#\space</span> out) out))
+                      <span class="n">#f</span>)))))</code></pre>
+<p class="para"><code class="literal">normalized</code> macht aus jeder Folge von
+      Leerzeichen, Tabulatoren und Zeilenenden ein einziges Leerzeichen und
+      lässt die Folgen am Anfang und am Ende weg. Ein Zeilenende im Text
+      eines Dokuments besteht für die Satzmaschine aus zwei Zeichen
+      (<a class="xref" href="files.html#files-bytes">Abschnitt 29.8</a>); <code class="literal">blank?</code> kennt beide.
+      Das Stylesheet <code class="filename">escape.dsl</code> schreibt einige Werte
+      mit diesen Prozeduren, den letzten zwischen eckigen Klammern:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> schema
+  (sosofo-append
+    (line (c-string <span class="s">"open"</span>))
+    (line (c-string <span class="s">"Dear \"valued\" customer"</span>))
+    (line (c-string <span class="s">"C:\\shop"</span>))
+    (line (sql-string <span class="s">"open"</span>))
+    (line (sql-string <span class="s">"it's paid"</span>))
+    (line (xml-value <span class="s">"a &#38;#60; b &#38;#38; \"c\""</span>))
+    (line <span class="s">"["</span> (normalized <span class="s">"   Handed   to
+        the carrier.  "</span>) <span class="s">"]"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl shop.xml</kbd>
+"open"
+"Dear \"valued\" customer"
+"C:\\shop"
+'open'
+'it''s paid'
+a &#38;lt; b &#38;amp; &#38;quot;c&#38;quot;
+[Handed to the carrier.]</pre>
+<p class="para">Gegen eines hilft keine Tabelle von Zeichen: gegen einen Text, der
+      das Ende der Konstruktion enthält, in die er eingesetzt wird. So würde eine
+      Beschreibung, in der <code class="literal">*/</code> vorkommt, den Kommentar
+      beenden, zu dem sie wird. Solche Texte verbietet man am besten, mit
+      einer Prüfung des Modells.</p>
+</section>
+<section id="generators-separators" class="section">
+<h2 class="title"><span class="label">31.7. </span>Trenner</h2>
+<p class="para"><span id="generators-separators-indexterm-1" class="indexterm"></span>Die Glieder einer Liste werden im Code durch Kommas getrennt, und
+      hinter dem letzten steht keines. Dahin führen zwei Wege, und das
+      Stylesheet <code class="filename">separators.dsl</code> schreibt dieselben vier
+      Zeilen zweimal, um beide zu zeigen.</p>
+<p class="para">Der erste Weg bleibt bei Zeichenketten. Die Namen sind eine Liste,
+      und <code class="literal">join</code> stellt zwischen je zwei von ihnen einen
+      Trenner:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (field-names record)
+  (map name-of
+       (node-list-&#62;list (select-elements (children record) <span class="s">"field"</span>))))
+
+(<span class="k">element</span> record
+  (line (name-of (current-node))
+        <span class="s">"("</span> (join (field-names (current-node)) <span class="s">", "</span>) <span class="s">")"</span>))</code></pre>
+<p class="para">Auf dem zweiten Weg schreibt sich jedes Feld selbst, in einer
+      Regel, und fragt dabei, ob es das letzte seiner Art ist:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (text string)
+  (<span class="k">make</span> formatting-instruction <span class="a">data:</span> string))
+
+(<span class="k">mode</span> ruled
+  (<span class="k">element</span> record
+    (sosofo-append
+      (text (name-of (current-node)))
+      (text <span class="s">"("</span>)
+      (process-matching-children <span class="s">"field"</span>)
+      (line <span class="s">")"</span>)))
+
+  (<span class="k">element</span> field
+    (sosofo-append
+      (text (name-of (current-node)))
+      (<span class="k">if</span> (last-sibling?)
+          (empty-sosofo)
+          (text <span class="s">", "</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d separators.dsl xml.dcl shop.xml</kbd>
+customer(full_name, email, greeting)
+purchase_order(customer, state, placed_on)
+article(title, group, price_cents)
+order_line(purchase_order, article, quantity, unit_price_cents)
+customer(full_name, email, greeting)
+purchase_order(customer, state, placed_on)
+article(title, group, price_cents)
+order_line(purchase_order, article, quantity, unit_price_cents)</pre>
+<p class="para"><span id="generators-separators-indexterm-2" class="indexterm"></span><code class="literal">(last<span class="nb">-s</span>ibling?)</code> ist wahr für einen Knoten, auf
+      den kein Geschwisterknoten desselben Namens mehr folgt;
+      <code class="literal">(first-<wbr>sibling?)</code> ist das Gegenstück dazu. Der zweite
+      Weg braucht eine Prozedur, die Text erzeugt, ohne die Zeile zu beenden,
+      hier <code class="literal">text</code>.</p>
+<p class="para">Ziehen Sie den ersten Weg vor. Er hält die ganze Zeile in einem
+      einzigen Ausdruck zusammen, er eignet sich für jede Liste und nicht nur
+      für Geschwisterknoten eines Namens, und er funktioniert auch dann noch,
+      wenn eine Bedingung einige Glieder weglässt; <span class="quote">„der letzte
+      Geschwisterknoten“</span> ist dann womöglich einer, der nichts
+      schreibt. Der zweite Weg ist für große Glieder da, die jeweils mehrere
+      Zeilen lang sind und sich nur umständlich als eine einzige Zeichenkette
+      aufbauen ließen.</p>
+</section>
+<section id="generators-typescript" class="section">
+<h2 class="title"><span class="label">31.8. </span>Der Generator: TypeScript</h2>
+<p class="para"><span id="generators-typescript-indexterm-1" class="indexterm"></span>Die Einzelteile sind vorhanden. In der Hälfte des Stylesheets
+      <code class="filename">shop.dsl</code>, die für TypeScript zuständig ist,
+      kommen weitere Prozeduren hinzu. Eine liefert eine Zeichenkette, für
+      den Vorgabewert eines Feldes; zwei liefern einen Wahrheitswert; und
+      zwei liefern Zeilen, für den Kommentar zu einem Knoten und für die
+      Vorgabewerte eines Datensatzes:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ts-value field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"integer"</span>) (default-of field))
+    ((<span class="s">"enum"</span>) (string-append (ts-type-name (target-of field))
+                             <span class="s">"."</span>
+                             (pascal-case (default-of field))))
+    (<span class="k">else</span> (c-string (default-of field)))))
+
+(<span class="k">define</span> (ts-comment node depth)
+  (<span class="k">if</span> (doc-of node)
+      (line (indent depth) <span class="s">"/** "</span> (normalized (doc-of node)) <span class="s">" */"</span>)
+      (empty-sosofo)))
+
+(<span class="k">define</span> (has-default? field)
+  (<span class="k">if</span> (default-of field) <span class="n">#t</span> <span class="n">#f</span>))
+
+(<span class="k">define</span> (some? good? items)
+  (<span class="k">and</span> (not (null? items))
+       (<span class="k">or</span> (good? (car items))
+           (some? good? (cdr items)))))
+
+(<span class="k">define</span> (ts-defaults record)
+  (<span class="k">if</span> (some? has-default? (fields record))
+      (sosofo-append
+        (line)
+        (line <span class="s">"export const "</span> (camel-case (name-of record))
+              <span class="s">"Defaults: Partial&#60;"</span> (ts-type-name record) <span class="s">"&#62; = {"</span>)
+        (apply sosofo-append
+               (map (<span class="k">lambda</span> (field)
+                      (<span class="k">if</span> (has-default? field)
+                          (line (indent <span class="n">1</span>) (ts-property field) <span class="s">": "</span>
+                                (ts-value field) <span class="s">","</span>)
+                          (empty-sosofo)))
+                    (fields record)))
+        (line <span class="s">"};"</span>))
+      (empty-sosofo)))</code></pre>
+<p class="para">Die beiden Prozeduren, die Zeilen liefern, liefern das leere
+      Sosofo, wenn es nichts zu sagen gibt: Ein Knoten ohne Beschreibung
+      bekommt keinen Kommentar, ein Datensatz ohne Vorgabewerte kein Objekt
+      mit Vorgabewerten. Weil sie das selbst entscheiden, brauchen die
+      Regeln, die sie aufrufen, keine Bedingungen. Die Regeln bilden einen
+      Modus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> ts
+  (<span class="k">element</span> enum
+    (sosofo-append
+      (line)
+      (ts-comment (current-node) <span class="n">0</span>)
+      (line <span class="s">"export enum "</span> (ts-type-name (current-node)) <span class="s">" {"</span>)
+      (process-matching-children <span class="s">"value"</span>)
+      (line <span class="s">"}"</span>)))
+
+  (<span class="k">element</span> value
+    (sosofo-append
+      (ts-comment (current-node) <span class="n">1</span>)
+      (line (indent <span class="n">1</span>) (pascal-case (name-of (current-node)))
+            <span class="s">" = "</span> (c-string (name-of (current-node))) <span class="s">","</span>)))
+
+  (<span class="k">element</span> record
+    (sosofo-append
+      (line)
+      (ts-comment (current-node) <span class="n">0</span>)
+      (line <span class="s">"export interface "</span> (ts-type-name (current-node)) <span class="s">" {"</span>)
+      (line (indent <span class="n">1</span>) <span class="s">"id: number;"</span>)
+      (process-matching-children <span class="s">"field"</span>)
+      (line <span class="s">"}"</span>)
+      (ts-defaults (current-node))))
+
+  (<span class="k">element</span> field
+    (sosofo-append
+      (ts-comment (current-node) <span class="n">1</span>)
+      (line (indent <span class="n">1</span>)
+            (ts-property (current-node))
+            (<span class="k">if</span> (required? (current-node)) <span class="s">""</span> <span class="s">"?"</span>)
+            <span class="s">": "</span>
+            (ts-type (current-node))
+            <span class="s">";"</span>))))</code></pre>
+<p class="para">Jede Regel liest sich von oben nach unten wie das Stück Code, das
+      sie schreibt, und was die Kindelemente beitragen, steht darin an der
+      Stelle, an die es gehört. Diese Ähnlichkeit ist der größte Vorzug, wenn man einen
+      Generator so schreibt, und es lohnt einige Mühe, sie zu erhalten: Muss
+      sich der erzeugte Code ändern, so findet man die richtige Stelle, indem
+      man nach dem sucht, was aussieht wie der Code.</p>
+</section>
+<section id="generators-sql" class="section">
+<h2 class="title"><span class="label">31.9. </span>Der Generator: SQL</h2>
+<p class="para">Die Hälfte für SQL ist umgekehrt aufgebaut, und das hat einen
+      Grund. Die Spalten einer Tabelle werden durch Kommas getrennt, also
+      sind sie Zeichenketten, eine für jedes Feld, und
+      <code class="literal">join</code> fügt sie zusammen
+      (<a class="xref" href="generators.html#generators-separators">Abschnitt 31.7</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (sql-default field)
+  (<span class="k">cond</span> ((not (default-of field)) <span class="s">""</span>)
+        ((equal? (type-of field) <span class="s">"integer"</span>)
+         (string-append <span class="s">" DEFAULT "</span> (default-of field)))
+        (<span class="k">else</span>
+         (string-append <span class="s">" DEFAULT "</span> (sql-string (default-of field))))))
+
+(<span class="k">define</span> (sql-constraint field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"ref"</span>)
+     (string-append <span class="s">" REFERENCES "</span>
+                    (sql-name (name-of (target-of field))) <span class="s">" (id)"</span>))
+    ((<span class="s">"enum"</span>)
+     (string-append <span class="s">" CHECK ("</span> (sql-column-name field) <span class="s">" IN ("</span>
+                    (join (map sql-string
+                               (map name-of (values-of (target-of field))))
+                          <span class="s">", "</span>)
+                    <span class="s">"))"</span>))
+    (<span class="k">else</span> <span class="s">""</span>)))
+
+(<span class="k">define</span> (sql-column field)
+  (string-append (indent <span class="n">2</span>)
+                 (sql-column-name field)
+                 <span class="s">" "</span>
+                 (sql-type field)
+                 (<span class="k">if</span> (required? field) <span class="s">" NOT NULL"</span> <span class="s">""</span>)
+                 (sql-default field)
+                 (sql-constraint field)))
+
+(<span class="k">mode</span> sql
+  (<span class="k">element</span> record
+    (sosofo-append
+      (line)
+      (<span class="k">if</span> (doc-of (current-node))
+          (line <span class="s">"-- "</span> (normalized (doc-of (current-node))))
+          (empty-sosofo))
+      (line <span class="s">"CREATE TABLE "</span> (sql-name (name-of (current-node))) <span class="s">" ("</span>)
+      (line (join (cons (string-append (indent <span class="n">2</span>) <span class="s">"id INTEGER PRIMARY KEY"</span>)
+                        (map sql-column (fields (current-node))))
+                  (string-append <span class="s">","</span> newline)))
+      (line <span class="s">");"</span>))))</code></pre>
+<p class="para">Eine Spalte ist eine Zeichenkette aus fünf Teilen. Die letzten
+      drei sind die leere Zeichenkette, wenn es nichts beizutragen gibt. Das
+      ist derselbe Gedanke wie beim leeren Sosofo des vorigen Abschnitts,
+      eine Ebene tiefer. <code class="literal">sql<span class="nb">-c</span>onstraint</code> folgt dem Verweis
+      eines Feldes in das Modell: zum Namen der Tabelle, auf die er zeigt,
+      oder zu den Werten der Aufzählung. Diese Werte schließt die Prozedur
+      in Apostrophe ein und fügt sie zusammen. Der Trenner der Spalten
+      besteht aus einem Komma und einem Zeilenende; deshalb schreibt das
+      eine <code class="literal">line</code> der Regel so viele Zeilen, wie die
+      Tabelle Spalten hat.</p>
+</section>
+<section id="generators-whole" class="section">
+<h2 class="title"><span class="label">31.10. </span>Der Generator: die Dateien</h2>
+<p class="para"><span id="generators-whole-indexterm-1" class="indexterm"></span>Es fehlt noch die Regel, die festlegt, welche Datei was bekommt
+      (<a class="xref" href="files.html#files-directory">Abschnitt 29.4</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (notice comment schema)
+  (line comment <span class="s">" Generated from the schema "</span> (name-of schema)
+        <span class="s">". Do not edit."</span>))
+
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"generated"</span>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".ts"</span>)
+      (notice <span class="s">"//"</span> (current-node))
+      (<span class="k">with-mode</span> ts (process-children)))
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".sql"</span>)
+      (notice <span class="s">"--"</span> (current-node))
+      (<span class="k">with-mode</span> sql (process-matching-children <span class="s">"record"</span>)))))
+
+(<span class="k">element</span> doc (empty-sosofo))</code></pre>
+<p class="para"><span id="generators-whole-indexterm-2" class="indexterm"></span>Die letzte Regel vergisst man leicht. Im Modus
+      <code class="literal">ts</code> werden alle Kindelemente des Schemas verarbeitet,
+      und das erste davon ist seine Beschreibung. Der Modus hat keine Regel
+      für <code class="literal">doc</code>; hat ein Modus keine Regel, so gelten die
+      Regeln außerhalb aller Modi (<a class="xref" href="modes.html#modes-fallback">Abschnitt 11.3</a>). Gäbe es
+      dort diese Regel nicht, so schriebe die eingebaute Regel die
+      Beschreibung unverändert in die Datei.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d shop.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">Der Lauf gibt nichts aus. Die Datei
+      <code class="filename">generated/<wbr>shop.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="c">// Generated from the schema shop. Do not edit.</span>
+
+<span class="c">/** How far an order has come. */</span>
+<span class="k">export</span> <span class="k">enum</span> OrderState {
+  Open = <span class="s">"open"</span>,
+  Paid = <span class="s">"paid"</span>,
+  <span class="c">/** Handed to the carrier. */</span>
+  Shipped = <span class="s">"shipped"</span>,
+}
+
+<span class="c">/** Someone who buys. */</span>
+<span class="k">export</span> <span class="k">interface</span> Customer {
+  id: number;
+  fullName: string;
+  email: string;
+  <span class="c">/** How a letter to the customer begins. */</span>
+  greeting?: string;
+}
+
+<span class="k">export</span> <span class="k">const</span> customerDefaults: Partial&#60;Customer&#62; = {
+  greeting: <span class="s">"Dear \"valued\" customer"</span>,
+};
+
+<span class="c">/** What a customer ordered on one day. */</span>
+<span class="k">export</span> <span class="k">interface</span> PurchaseOrder {
+  id: number;
+  customerId: number;
+  state?: OrderState;
+  placedOn: string;
+}
+
+<span class="k">export</span> <span class="k">const</span> purchaseOrderDefaults: Partial&#60;PurchaseOrder&#62; = {
+  state: OrderState.Open,
+};
+
+<span class="c">/** Something the shop sells. */</span>
+<span class="k">export</span> <span class="k">interface</span> Article {
+  id: number;
+  title: string;
+  <span class="c">/** The group of the catalog the article is listed in. */</span>
+  group?: string;
+  priceCents: number;
+}
+
+<span class="c">/** One article of an order. */</span>
+<span class="k">export</span> <span class="k">interface</span> OrderLine {
+  id: number;
+  purchaseOrderId: number;
+  articleId: number;
+  quantity?: number;
+  unitPriceCents: number;
+}
+
+<span class="k">export</span> <span class="k">const</span> orderLineDefaults: Partial&#60;OrderLine&#62; = {
+  quantity: <span class="n">1</span>,
+};</code></pre>
+<p class="para">und <code class="filename">generated/<wbr>shop.sql</code>:</p>
+<pre class="programlisting">
+<code class="language-sql"><span class="c">-- Generated from the schema shop. Do not edit.</span>
+
+<span class="c">-- Someone who buys.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> customer (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    full_name TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+    email TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+    greeting TEXT <span class="k">DEFAULT</span> <span class="s">'Dear "valued" customer'</span>
+);
+
+<span class="c">-- What a customer ordered on one day.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> purchase_order (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    customer_id INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> customer (id),
+    state TEXT <span class="k">DEFAULT</span> <span class="s">'open'</span> CHECK (state <span class="k">IN</span> (<span class="s">'open'</span>, <span class="s">'paid'</span>, <span class="s">'shipped'</span>)),
+    placed_on DATE <span class="k">NOT</span> <span class="n">NULL</span>
+);
+
+<span class="c">-- Something the shop sells.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> article (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    title TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+    "<span class="k">group</span>" TEXT,
+    price_cents INTEGER <span class="k">NOT</span> <span class="n">NULL</span>
+);
+
+<span class="c">-- One article of an order.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> order_line (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    purchase_order_id INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> purchase_order (id),
+    article_id INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> article (id),
+    quantity INTEGER <span class="k">DEFAULT</span> <span class="n">1</span>,
+    unit_price_cents INTEGER <span class="k">NOT</span> <span class="n">NULL</span>
+);</code></pre>
+<p class="para">Alles, wovon dieses Kapitel gehandelt hat, steckt in diesen beiden
+      Dateien, und es lohnt sich, es darin zu suchen: die drei Konventionen
+      für Namen; den Kommentar zur Gruppe des Artikels, der im Modell aus
+      zwei eingerückten Zeilen besteht und hier aus einer; die Anrede, deren
+      Anführungszeichen für TypeScript maskiert und für SQL unangetastet
+      sind; die Spalte <code class="literal">"group"</code>; die Kommas zwischen den
+      Spalten; die Einschränkung, die die Werte der Aufzählung nennt. Diese
+      Werte stehen im Modell nur einmal, und beide Dateien stimmen darin
+      überein.</p>
+<p class="para">Eine Datenbank nimmt die zweite Datei an, wie sie ist, und hält,
+      was die Datei verspricht: Eine Bestellung bekommt den Zustand
+      <code class="literal">open</code>, wenn keiner angegeben ist, und eine mit einem
+      Zustand, der nicht zu den dreien gehört, wird abgelehnt.</p>
+</section>
+<section id="generators-blocks" class="section">
+<h2 class="title"><span class="label">31.11. </span>Blöcke als Listen von Zeilen</h2>
+<p class="para"><span id="generators-blocks-indexterm-1" class="indexterm"></span>Der Generator hat die Tiefe der Einrückung von Hand weitergegeben,
+      und er kannte nur zwei feste Tiefen. Das genügt nicht mehr, wenn das
+      Geschriebene so tief geschachtelt ist, wie das Modell es vorgibt, oder
+      wenn dasselbe Stück Code in verschiedenen Tiefen vorkommen muss. Und
+      JSON zum Beispiel erlaubt auf keiner Ebene ein Komma hinter dem letzten
+      Glied. Für solche Zielsprachen gibt es eine Technik, die den Gedanken
+      dieses Kapitels einen Schritt weiterführt: Man bewahrt nicht nur die
+      Zeile, sondern den ganzen Block in Form von Daten auf, als
+      <em class="emphasis">Liste von Zeichenketten</em>, eine für jede Zeile, und
+      macht erst ganz am Ende aus der Liste Zeilen.</p>
+<p class="para">Mit einer Liste von Zeilen lässt sich manches tun, was mit einem
+      Sosofo nicht geht. Das Stylesheet <code class="filename">json.dsl</code> hat
+      dafür vier Prozeduren:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (indented block)
+  (map (<span class="k">lambda</span> (text) (string-append <span class="s">"  "</span> text)) block))
+
+(<span class="k">define</span> (with-comma block)
+  (<span class="k">if</span> (null? (cdr block))
+      (list (string-append (car block) <span class="s">","</span>))
+      (cons (car block) (with-comma (cdr block)))))
+
+(<span class="k">define</span> (separated blocks)
+  (<span class="k">cond</span> ((null? blocks) '())
+        ((null? (cdr blocks)) (car blocks))
+        (<span class="k">else</span> (append (with-comma (car blocks))
+                      (separated (cdr blocks))))))
+
+(<span class="k">define</span> (bracketed open blocks close)
+  (append (list open)
+          (indented (separated blocks))
+          (list close)))</code></pre>
+<p class="para"><code class="literal">indented</code> rückt einen Block nach rechts, was auch
+      immer darin steht. <code class="literal">with<span class="nb">-c</span>omma</code> stellt hinter die
+      letzte Zeile eines Blocks ein Komma. <code class="literal">separated</code> macht aus mehreren
+      Blöcken einen, mit einem Komma hinter jedem außer dem letzten.
+      <code class="literal">bracketed</code> stellt Blöcke zwischen eine öffnende und
+      eine schließende Zeile, eingerückt und durch Kommas getrennt. Keine
+      Prozedur weiß, in welcher Tiefe sie aufgerufen wird: Ein Block entsteht
+      linksbündig und wird eingerückt, wenn er in einen anderen
+      kommt.</p>
+<p class="para"><span id="generators-blocks-indexterm-2" class="indexterm"></span>Das Schema als JSON ist dann eine Beschreibung seines
+      Aufbaus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (member-line name value)
+  (list (string-append (quoted name) <span class="s">": "</span> value)))
+
+(<span class="k">define</span> (json-record record)
+  (bracketed
+    <span class="s">"{"</span>
+    (list (member-line <span class="s">"name"</span> (quoted (name-of record)))
+          (bracketed
+            <span class="s">"\"fields\": {"</span>
+            (map (<span class="k">lambda</span> (field)
+                   (member-line (name-of field) (quoted (type-of field))))
+                 (parts <span class="s">"field"</span> record))
+            <span class="s">"}"</span>))
+    <span class="s">"}"</span>))
+
+(<span class="k">define</span> (json-schema schema)
+  (bracketed
+    <span class="s">"{"</span>
+    (list (member-line <span class="s">"schema"</span> (quoted (name-of schema)))
+          (bracketed
+            <span class="s">"\"records\": ["</span>
+            (map json-record (parts <span class="s">"record"</span> schema))
+            <span class="s">"]"</span>))
+    <span class="s">"}"</span>))
+
+(<span class="k">element</span> schema
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".json"</span>)
+    (apply sosofo-append
+           (map line (json-schema (current-node))))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">Die Datei <code class="filename">shop.json</code> beginnt so:</p>
+<pre class="programlisting">
+<code class="language-json">{
+  <span class="s">"schema"</span>: <span class="s">"shop"</span>,
+  <span class="s">"records"</span>: [
+    {
+      <span class="s">"name"</span>: <span class="s">"customer"</span>,
+      <span class="s">"fields"</span>: {
+        <span class="s">"full_name"</span>: <span class="s">"text"</span>,
+        <span class="s">"email"</span>: <span class="s">"text"</span>,
+        <span class="s">"greeting"</span>: <span class="s">"text"</span>
+      }
+    },
+    {
+      <span class="s">"name"</span>: <span class="s">"purchase_order"</span>,
+      <span class="s">"fields"</span>: {
+        <span class="s">"customer"</span>: <span class="s">"ref"</span>,
+        <span class="s">"state"</span>: <span class="s">"enum"</span>,
+        <span class="s">"placed_on"</span>: <span class="s">"date"</span>
+      }
+    },
+    {</code></pre>
+<p class="para">Die Felder eines Datensatzes liegen vier Ebenen tief, und in
+      <code class="literal">json<span class="nb">-r</span>ecord</code> steht keine einzige Zahl. Der Preis
+      dieser Technik ist, dass die ganze Datei als Liste im Speicher liegt,
+      bevor die erste Zeile geschrieben wird. Bei der Größe erzeugter
+      Quelltextdateien fällt das nicht ins Gewicht.</p>
+</section>
+<section id="generators-sorted" class="section">
+<h2 class="title"><span class="label">31.12. </span>Eine sortierte Liste</h2>
+<p class="para"><span id="generators-sorted-indexterm-1" class="indexterm"></span><span id="generators-sorted-indexterm-2" class="indexterm"></span><span id="generators-sorted-indexterm-3" class="indexterm"></span><span id="generators-sorted-indexterm-4" class="indexterm"></span>Ein Generator schreibt in der Reihenfolge des Modells, und meistens
+      ist das richtig: Diese Reihenfolge hat der Autor gewählt, sie ist
+      stabil, und eine Änderung am Modell verschiebt nichts, was sie nicht
+      betrifft. Hin und wieder verlangt eine Zielsprache aber eine eigene
+      Ordnung, etwa für ein Stichwortverzeichnis oder eine Liste von
+      Importen, die nach Namen sortiert sind. Die Ausdruckssprache hat keine
+      Prozedur, die sortiert, und ihr Vergleich
+      <code class="literal">string&#60;?</code> braucht eine Sprache, wie vorhin die
+      Großbuchstaben. Diesmal muss die Sprache die Ordnung ihrer
+      Zeichen angeben, in einer Klausel <code class="literal">collate</code>. Aus dem
+      Stylesheet <code class="filename">sorted.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-language</span> sorting
+  (collate
+    (order ((forward))
+           <span class="n">#\_</span> <span class="n">#\a</span> <span class="n">#\b</span> <span class="n">#\c</span> <span class="n">#\d</span> <span class="n">#\e</span> <span class="n">#\f</span> <span class="n">#\g</span> <span class="n">#\h</span> <span class="n">#\i</span> <span class="n">#\j</span> <span class="n">#\k</span> <span class="n">#\l</span> <span class="n">#\m</span>
+           <span class="n">#\n</span> <span class="n">#\o</span> <span class="n">#\p</span> <span class="n">#\q</span> <span class="n">#\r</span> <span class="n">#\s</span> <span class="n">#\t</span> <span class="n">#\u</span> <span class="n">#\v</span> <span class="n">#\w</span> <span class="n">#\x</span> <span class="n">#\y</span> <span class="n">#\z</span>)))
+
+(<span class="k">declare-default-language</span> sorting)
+
+(<span class="k">define</span> (inserted item sorted)
+  (<span class="k">cond</span> ((null? sorted) (list item))
+        ((string&#60;? item (car sorted)) (cons item sorted))
+        (<span class="k">else</span> (cons (car sorted) (inserted item (cdr sorted))))))
+
+(<span class="k">define</span> (sorted strings)
+  (<span class="k">if</span> (null? strings)
+      '()
+      (inserted (car strings) (sorted (cdr strings)))))
+
+(<span class="k">define</span> (unique sorted)
+  (<span class="k">cond</span> ((null? sorted) '())
+        ((null? (cdr sorted)) sorted)
+        ((equal? (car sorted) (car (cdr sorted))) (unique (cdr sorted)))
+        (<span class="k">else</span> (cons (car sorted) (unique (cdr sorted))))))
+
+(<span class="k">element</span> schema
+  (apply sosofo-append
+         (map line
+              (unique
+                (sorted
+                  (map name-of
+                       (node-list-&#62;list
+                         (select-elements (descendants (current-node))
+                                          <span class="s">"field"</span>))))))))</code></pre>
+<p class="para"><span id="generators-sorted-indexterm-5" class="indexterm"></span>Die Zeichen sind so geordnet, wie sie in der Klausel aufgezählt
+      sind: hier zuerst der Unterstrich, dann die Buchstaben. Sortiert wird
+      durch Einfügen, das einfachste Verfahren, das es gibt: Man sortiert
+      eine Liste, indem man ihren Rest sortiert und ihr erstes Glied dort
+      einfügt, wo es hingehört. Für einige hundert Namen ist das schnell
+      genug.</p>
+<p class="para">Den Namen <code class="literal">string&#60;?</code> kann man in einem
+      Stylesheet nicht einfach so schreiben, denn mit
+      <code class="literal">&#60;?</code> beginnt ein Stück Markup
+      (<a class="xref" href="expressions.html#expressions-markup">Abschnitt 2.7</a>). Der Rumpf dieses Stylesheets
+      ist deshalb ein einziger markierter Abschnitt: Er beginnt mit
+      <code class="literal">&#60;![CDATA[</code> und endet mit
+      <code class="literal">]]&#62;</code>, und dazwischen ist nichts Markup.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d sorted.dsl xml.dcl shop.xml</kbd>
+article
+customer
+email
+full_name
+greeting
+group
+placed_on
+price_cents
+purchase_order
+quantity
+state
+title
+unit_price_cents</pre>
+<p class="para">Das sind die Namen aller Felder, jeder einmal, in alphabetischer
+      Reihenfolge. In einem Stylesheet ist nur eine Sprache die Vorgabe; ein
+      Generator, der sowohl Großbuchstaben als auch eine Ordnung braucht,
+      schreibt die drei Klauseln in eine einzige Definition. Ein Zeichen, das
+      in der Klausel <code class="literal">collate</code> fehlt, kommt vor allen, die
+      dort stehen, und zwei solche Zeichen gelten als dasselbe. Nehmen Sie
+      also jedes Zeichen auf, das in den sortierten Texten vorkommen
+      kann.</p>
+</section>
+<section id="generators-exercises" class="section">
+<h2 class="title"><span class="label">31.13. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Schreiben Sie <code class="literal">title<span class="nb">-c</span>ase</code>; die Prozedur soll
+          für die Überschriften einer erzeugten Dokumentation aus
+          <code class="literal">purchase_<wbr>order</code> die Zeichenkette
+          <code class="literal">Purchase Order</code> machen.</p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie <code class="literal">sql<span class="nb">-i</span>nsert</code>; die Prozedur soll
+          zu einem Datensatz die Anweisung liefern, die eine Tabellenzeile
+          einfügt, mit einem Fragezeichen anstelle jedes Werts:
+          <code class="literal">INSERT INTO customer (full_name, email, greeting)
+          VALUES (?, ?, ?);</code></p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie <code class="literal">ts<span class="nb">-v</span>alues</code>; die Prozedur soll
+          zu einer Aufzählung eine Zeile TypeScript liefern, die deren Werte
+          als konstante Liste deklariert:
+          <code class="literal">export const ORDER_<wbr>STATE_<wbr>VALUES = ["open", "paid",
+          "shipped"] as const;</code></p>
+</li>
+<li class="listitem"><p class="para">Die Anweisungen der zweiten Übung sind für drei der vier
+          Datensätze falsch, aus zwei verschiedenen Gründen. Aus welchen, und
+          wie ließen sich die Anweisungen berichtigen?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="generators-solutions" class="section">
+<h2 class="title"><span class="label">31.14. </span>Lösungen</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (title-case name)
+  (join (map capitalized (words name)) <span class="s">" "</span>))
+
+(<span class="k">define</span> (sql-insert record)
+  (<span class="k">let</span> ((names (map name-of (parts <span class="s">"field"</span> record))))
+    (string-append <span class="s">"INSERT INTO "</span> (name-of record)
+                   <span class="s">" ("</span> (join names <span class="s">", "</span>) <span class="s">")"</span>
+                   <span class="s">" VALUES ("</span>
+                   (join (map (<span class="k">lambda</span> (name) <span class="s">"?"</span>) names) <span class="s">", "</span>)
+                   <span class="s">");"</span>)))
+
+(<span class="k">define</span> (quoted text)
+  (string-append <span class="s">"\""</span> text <span class="s">"\""</span>))
+
+(<span class="k">define</span> (ts-values enum)
+  (string-append <span class="s">"export const "</span> (upper-snake (name-of enum)) <span class="s">"_VALUES = ["</span>
+                 (join (map quoted (map name-of (parts <span class="s">"value"</span> enum))) <span class="s">", "</span>)
+                 <span class="s">"] as const;"</span>))</code></pre>
+<p class="para">Das Stylesheet <code class="filename">exercises.dsl</code> schreibt die
+      Ergebnisse für jeden Datensatz und für die Aufzählung aus:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d exercises.dsl xml.dcl shop.xml</kbd>
+Customer
+INSERT INTO customer (full_name, email, greeting) VALUES (?, ?, ?);
+Purchase Order
+INSERT INTO purchase_order (customer, state, placed_on) VALUES (?, ?, ?);
+Article
+INSERT INTO article (title, group, price_cents) VALUES (?, ?, ?);
+Order Line
+INSERT INTO order_line (purchase_order, article, quantity, unit_price_cents) VALUES (?, ?, ?, ?);
+export const ORDER_STATE_VALUES = ["open", "paid", "shipped"] as const;</pre>
+<p class="para">In <code class="literal">sql<span class="nb">-i</span>nsert</code> entstehen die Fragezeichen, indem
+      jeder Name auf dieselbe Zeichenkette abgebildet wird, ein kleiner Kniff
+      für <span class="quote">„so viele hiervon wie davon“</span>.</p>
+<p class="para">Sehen Sie sich für die vierte Übung die Anweisungen für den
+      Artikel, für die Bestellung und für die Position einer Bestellung an.
+      Die Spalte des Artikels heißt in der Tabelle
+      <code class="literal">"group"</code>, mit den Anführungszeichen, und die Spalten
+      der Verweise heißen <code class="literal">customer_id</code>,
+      <code class="literal">purchase_<wbr>order_id</code> und
+      <code class="literal">article_id</code>. Die Lösung hat die Namen der Spalten
+      selbst gebildet, aus <code class="literal">name<span class="nb">-o</span>f</code>, statt
+      <code class="literal">sql<span class="nb">-c</span>olumn<span class="nb">-n</span>ame</code> zu fragen, die Prozedur, die sie
+      kennt. Vor diesem Fehler hat <a class="xref" href="generators.html#generators-reserved">Abschnitt 31.5</a>
+      gewarnt, und bei Generatoren ist er der häufigste: ein Name, der an
+      zwei Stellen gebildet wird, auf zwei Arten.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="models.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 30. Modelle in XML</span></a><a rel="next" class="next" href="patterns.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 32. Muster und Grenzen</span></a></nav>
+</footer>
+</body>
+</html>

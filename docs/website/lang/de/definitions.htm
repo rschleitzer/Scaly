@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 18. Definitionen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="reference.htm" title="Teil IV. Sprachreferenz">
+<link rel="prev" href="grammar.htm" title="Kapitel 17. Grammatik">
+<link rel="next" href="expressions.htm" title="Kapitel 19. Ausdrücke">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../definitions.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="reference.htm">Teil IV. Sprachreferenz</a></li><li><span aria-current="page">Kapitel 18. Definitionen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="grammar.htm" title="Kapitel 17. Grammatik"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.htm" title="Teil IV. Sprachreferenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="expressions.htm" title="Kapitel 19. Ausdrücke"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../definitions.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="definitions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 18. </span>Definitionen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="definitions.htm#def-overview"><span class="label">18.1. </span>Überblick</a></li>
+<li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">18.2. </span>Funktionen, Prozeduren und Operatoren</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">18.3. </span>Routinen von C und für C</a><ol>
+<li class="section"><a href="definitions.htm#def-library"><span class="label">18.3.1. </span>Eine Bibliothek</a></li>
+</ol>
+</li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">18.4. </span>Definitionen</a><ol>
+<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">18.4.1. </span>Strukturen definieren</a></li>
+<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">18.4.2. </span>Unions definieren</a></li>
+<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">18.4.3. </span>Namen von Funktionen</a></li>
+<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">18.4.4. </span>Routinen von C und für C</a></li>
+<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">18.4.5. </span>Operatoren definieren</a></li>
+<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">18.4.6. </span>Verzögerte Parameter</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<section id="def-overview" class="section">
+<h2 class="title"><span class="label">18.1. </span>Überblick</h2>
+<p class="para">Definitionen deklarieren neue Typen, die überall in einem Programm
+      verwendet werden können. Typen können Felder, Methoden und
+      verschachtelte Definitionen haben.</p>
+</section>
+<section id="def-functions-operators" class="section">
+<h2 class="title"><span class="label">18.2. </span>Funktionen, Prozeduren und Operatoren</h2>
+<p class="para"><span id="def-functions-operators-indexterm-1" class="indexterm"></span><span id="def-functions-operators-indexterm-2" class="indexterm"></span><span id="def-functions-operators-indexterm-3" class="indexterm"></span><span id="def-functions-operators-indexterm-4" class="indexterm"></span>Eine Routine wird mit einem von drei Schlüsselwörtern eingeleitet,
+      und dieses Schlüsselwort entscheidet, wie sich die Routine verhält,
+      nicht die Schreibweise ihres Namens:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">function</em> deklariert eine reine Funktion:
+          Ihre Eingaben sind ausgeliehen und unveränderlich, und sie gibt ein
+          Ergebnis ohne Nebenwirkungen zurück. Eine Funktion wird als Präfix
+          angewendet: Ihr Name steht vor einer Argumentliste in
+          runden Klammern.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">procedure</em> <span id="def-functions-operators-indexterm-5" class="indexterm"></span>deklariert eine Routine, die ihre
+          Eingaben verändern und Nebenwirkungen haben darf (Builder, Ein- und
+          Ausgabe).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">operator</em> deklariert einen Operator: eine
+          reine Routine, die als Infix zwischen ihren beiden Operanden
+          angewendet wird (oder als Präfix, wenn der Operator unär
+          ist).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="def-functions-operators-indexterm-6" class="indexterm"></span>Die drei Formen von Bezeichnern aus dem Kapitel über die lexikalische
+      Struktur – alphanumerische Bezeichner, Operatorbezeichner und
+      Zeichenkettenbezeichner in einfachen Anführungszeichen – sind hier als
+      Namen austauschbar. Eine Funktion darf einen Namen aus Operatorzeichen
+      haben, und ein Operator darf einen Namen aus Buchstaben oder in
+      Anführungszeichen haben. Was das eine zur Funktion und das andere zum
+      Operator macht, ist das Schlüsselwort der Deklaration, nie das erste
+      Zeichen des Namens.</p>
+<pre class="programlisting">
+<code>
+function 'add seven'(n: int) returns int      ; string-named function
+    n + 7
+
+function ++(n: int) returns int               ; operator-char-named function
+    n + 1
+
+let a 'add seven'(35)                          ; applied prefix -&#62; 42
+let b ++(41)                                   ; applied prefix -&#62; 42
+let c ++ 41                                    ; one argument needs no parentheses -&#62; 42
+let c ++ 41                                    ; one argument needs no parentheses -&#62; 42
+    </code></pre>
+<p class="para"><span id="def-functions-operators-indexterm-7" class="indexterm"></span>Operatoren dürfen auch auf oberster Ebene deklariert werden, nicht
+      nur als Member eines Typs. Wie für Funktionen ist für sie jede der drei
+      Namensformen erlaubt:</p>
+<pre class="programlisting">
+<code>
+operator &#60;+&#62;(left: int, right: int) returns int    ; operator-char name
+    left + right
+
+operator 'divided by'(left: int, right: int) returns int   ; quoted name
+    left / right
+
+let c 40 &#60;+&#62; 2              ; infix -&#62; 42
+let d 84 'divided by' 2     ; infix -&#62; 42
+    </code></pre>
+<p class="para">Die eingebauten arithmetischen, vergleichenden und logischen
+      Operatoren haben ihren üblichen Vorrang. <span id="def-functions-operators-indexterm-8" class="indexterm"></span>Ein eigener Operator, den keine
+      Stufe der Operation nennt – mit einem Namen aus Buchstaben, einem Namen
+      in einfachen Anführungszeichen oder einem Symbol wie
+      <code class="literal">==</code> –, bindet am schwächsten von allen, auf einer
+      eigenen Stufe unter <code class="literal">||</code>. Die eingebaute Arithmetik in
+      einem Ausdruck verbindet sich deshalb vor ihm. Gibt es zum Beispiel
+      einen Operator <code class="literal">'minus'</code>, der seinen rechten Operanden
+      von seinem linken abzieht, dann wird
+      <code class="literal">20 'minus' 3 + 5</code> als
+      <code class="literal">20 'minus' (3 + 5)</code> gelesen und liefert
+      <code class="literal">12</code>.</p>
+<p class="para"><span id="def-functions-operators-indexterm-9" class="indexterm"></span><span id="def-functions-operators-indexterm-10" class="indexterm"></span><span id="def-functions-operators-indexterm-11" class="indexterm"></span><span id="def-functions-operators-indexterm-12" class="indexterm"></span>Der rechte Parameter eines Operators darf als <code class="literal">lazy</code>
+      (verzögert) deklariert werden: Der Operand des Aufrufers wird dann
+      unausgewertet übergeben, und der Rumpf des Operators wird dort
+      eingesetzt, wo der Operator steht. Die Standardbibliothek deklariert
+      <code class="literal">and</code> und <code class="literal">or</code> für
+      <code class="literal">bool</code> auf diese Weise; der rechte Operand wird also
+      nur ausgeführt, wenn der linke nicht schon entscheidet:</p>
+<pre class="programlisting">
+<code>
+operator and(left: bool, right: lazy bool) returns bool
+    if left: right else false
+
+let ok p &#60;&#62; null and p.x = 7   ; p.x is read only where p is there
+    </code></pre>
+<p class="para">Der rechte Operand wird dort geplant, wohin der Rumpf ihn stellt.
+      Ein Nulltest auf der linken Seite beweist deshalb für ihn, dass der
+      getestete Name nicht null ist, so wie ein <code class="literal">if</code> es für
+      seinen Zweig beweist. Auch eine freie Funktion und eine Methode dürfen
+      einen verzögerten Parameter deklarieren: Der Aufruf ist dann der Rumpf,
+      eingesetzt an der Stelle des Aufrufs. Gewöhnliche Argumente werden
+      einmal ausgewertet, in der Reihenfolge, in der sie geschrieben sind, ein
+      verzögertes dort, wo der Rumpf es nennt:</p>
+<pre class="programlisting">
+<code>
+function or_else(v: int, fallback: lazy int) returns int
+    if v &#60;&#62; 0: v else fallback
+
+let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
+    </code></pre>
+</section>
+<section id="def-extern" class="section">
+<h2 class="title"><span class="label">18.3. </span>Routinen von C und für C</h2>
+<p class="para"><span id="ix.croutines" class="indexterm"></span><span id="def-extern-indexterm-2" class="indexterm"></span><span id="def-extern-indexterm-3" class="indexterm"></span>Eine Funktion oder eine Prozedur, deren Deklaration mit
+      <code class="literal">extern</code> endet, ist eine C-Routine. Ihr Symbol ist ihr
+      eigener Name, unkodiert (ohne Name Mangling), gleich welcher Namensraum
+      sie deklariert, und sie wird aufgerufen, wie C es tut: mit ihren
+      Parametern, wie sie dastehen, ohne eine Speicherseite des Aufrufers und
+      ohne dass etwas geworfen wird. Das Schlüsselwort hat zwei Formen; was
+      ihm in seiner Zeile folgt, unterscheidet sie.</p>
+<p class="para"><em class="emphasis">Für sich allein</em> <span id="def-extern-indexterm-4" class="indexterm"></span>deklariert es eine Routine, die
+      anderswo definiert ist – in der C-Bibliothek oder in einer Objektdatei
+      oder Bibliothek, mit der das Programm gelinkt wird
+      (<code class="literal">extern c, m</code> am Kopf eines Pakets nennt
+      Bibliotheken). Die Zeile beendet die Deklaration:</p>
+<pre class="programlisting">
+<code>
+function abs(n: i32) returns i32 extern
+procedure qsort(mutable base: pointer[void], count: c_size, width: c_size, compare: pointer[void]) extern
+
+let d abs(0 - 42)                              ; 42
+    </code></pre>
+<p class="para">Eine so deklarierte <code class="literal">procedure</code> schreibt genau in
+      die Parameter, die sie mit <code class="literal">mutable</code> kennzeichnet; eine
+      <code class="literal">function</code> sagt nichts darüber, wohin sie
+      schreibt.</p>
+<p class="para"><em class="emphasis">Folgt ein Rumpf</em>, <span id="def-extern-indexterm-5" class="indexterm"></span>ist die Routine hier definiert
+      und wird <em class="emphasis">exportiert</em>: Sie ist die einzige Definition
+      ihres Namens, sie bleibt im Programm, auch wenn nichts darin sie
+      aufruft, C-Code, der mit dem Programm gelinkt ist, darf sie unter diesem
+      Namen aufrufen, und in einem WebAssembly-Modul steht sie unter den
+      Exporten, über die dessen Host sie aufruft. Der Rumpf beginnt in der
+      Zeile mit <code class="literal">extern</code> – eine einzelne Operation oder ein
+      Block, dessen öffnende geschweifte Klammer dort steht:</p>
+<pre class="programlisting">
+<code>
+function add_seven(n: i32) returns i32 extern n + 7
+
+procedure store_sum(mutable into: pointer[i64], a: i64, b: i64) extern {
+    *into := a + b
+}
+
+let n add_seven(35)                            ; a call from Scaly: 42
+    </code></pre>
+<p class="para">Diese Regel über die Zeile hält die beiden Formen auseinander: Hinter
+      <code class="literal">extern</code> beendet ein Zeilenumbruch die Routine, und die
+      nächste Zeile ist die nächste Anweisung, wie sonst auch.</p>
+<p class="para">Eine exportierte Routine kann nur sein, was ein Aufrufer in C auch
+      aufrufen könnte. Sie nimmt Zahlen und Zeiger entgegen und gibt solche
+      zurück (ein Record als Parameter wird über seine Adresse übergeben). Ihr
+      Ergebnis ist kein Record, denn der würde auf einer Speicherseite des
+      Aufrufers angelegt, die ein Aufrufer in C nicht hat. Sie wirft nichts;
+      sie ist weder generisch noch eine Methode, noch privat; und exportiert
+      werden nur Funktionen und Prozeduren, keine Operatoren und keine
+      Initialisierer. Alles andere lehnt der Compiler ab. Zwei exportierte
+      Routinen eines Programms können nicht denselben Namen haben, und keine
+      kann den Namen einer C-Routine tragen, mit der das Programm gelinkt
+      wird: Der Linker meldet die zweite Definition.</p>
+<p class="para"><span id="def-extern-indexterm-6" class="indexterm"></span><span id="def-extern-indexterm-7" class="indexterm"></span>Was eine exportierte Routine über zwei Aufrufe hinweg liest und
+      schreibt, liegt dort, wo der Zustand des Programms liegt: Eine globale
+      Variable mit <code class="literal">mutable</code> behält ihren Wert von
+      Aufruf zu Aufruf, und Speicher, der dem Aufrufer gehört, wird über die
+      Zeiger erreicht, die er übergibt.</p>
+<pre class="programlisting">
+<code>
+mutable counter: i32 0
+
+procedure bump(by: i32) returns i32 mutable counter extern {
+    counter := counter + by
+    counter
+}
+    </code></pre>
+<section id="def-library" class="section">
+<h3 class="title"><span class="label">18.3.1. </span>Eine Bibliothek</h3>
+<p class="para"><span id="ix.library" class="indexterm"></span><span id="def-library-indexterm-2" class="indexterm"></span><span id="def-library-indexterm-3" class="indexterm"></span>Eine Datei, die solche Routinen enthält und nichts auf ihrer
+        obersten Ebene, wird zu einer <em class="emphasis">Bibliothek</em> gebaut
+        statt zu einem Programm:</p>
+<pre class="programlisting">
+<code>
+scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
+      </code></pre>
+<p class="para">Das WebAssembly-Modul, das dabei geschrieben wird, hat keinen
+        eigenen Start. <span id="def-library-indexterm-4" class="indexterm"></span><span id="def-library-indexterm-5" class="indexterm"></span>Sein Host instanziiert es einmal, ruft
+        <code class="literal">_initialize</code> auf und danach die exportierten
+        Routinen, so oft er will. <code class="filename">web<span class="nb">/l</span>ibrary.mjs</code> aus der
+        Standardbibliothek ist dieser Host für eine Webseite und für node,
+        neben <code class="filename">web<span class="nb">/w</span>asi.mjs</code>, dem Host eines Programms.
+        Bisher wird eine Bibliothek nur für WebAssembly gebaut. (Auch ein
+        Paket ohne Programme heißt Bibliothek
+        (<a class="xref" href="modules.htm#mod-package">Abschnitt 21.3</a>): Ein solches Paket wird in ein
+        Scaly-Programm gelinkt, die Bibliothek hier wird von einem Host
+        aufgerufen, der keines ist.)</p>
+<p class="para"><span id="def-library-indexterm-6" class="indexterm"></span>Eine Bibliothek wird von nichts gestartet, also hat sie kein
+        Programm: Eine Anweisung auf ihrer obersten Ebene wird abgelehnt und
+        ein <code class="literal">main</code> ebenso. Was zuerst laufen soll, steht in
+        einer exportierten Routine, die der Host zuerst aufruft. Auch eine
+        Datei, die nichts exportiert, ist keine Bibliothek.</p>
+<p class="para">Jeder Aufruf führt eine Routine wie jede andere aus: Der Speicher
+        für das, was sie unterwegs anlegt, wird zurückgegeben, wenn sie endet.
+        Ein Host kann eine Bibliothek also tausendmal aufrufen und braucht
+        dafür nur den Speicher, den der größte Aufruf gebraucht hat. <span id="def-library-indexterm-7" class="indexterm"></span>Was von Aufruf zu
+        Aufruf bleiben soll, bleibt in den globalen Variablen der Bibliothek –
+        eine Zahl, wie sie ist, alles andere auf einer Speicherseite, die der
+        Bibliothek selbst gehört und die am Ende keiner Routine zurückgegeben
+        wird:</p>
+<pre class="programlisting">
+<code>
+define Notes(var lines: Array[String])
+
+mutable home: pointer[Page] null
+mutable notes: ref[Notes]? null
+
+procedure begin() mutable home, notes extern {
+    if notes &#60;&#62; null
+        return
+    let page Page.allocate_page() as pointer[Page]
+    home := page
+    notes := Notes^page(Array[String]^page())
+}
+
+procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes extern {
+    let page home
+    notes.lines.add(String^page(text as pointer[const_char], length as size_t))
+    notes.lines.length as i32
+}
+      </code></pre>
+<p class="para">Text geht als Adresse und Länge hinüber. Die Bytes des Hosts
+        bleiben die des Hosts: Er legt sie für einen Aufruf in den Speicher
+        des Moduls (<code class="literal">put</code> aus
+        <code class="filename">library.mjs</code>), und eine Routine, die sie behalten
+        will, kopiert sie, wie <code class="literal">note</code> es tut. Die Bytes der
+        Bibliothek bleiben die der Bibliothek: Eine Routine gibt ihre Adresse
+        zurück, und der Host liest sie, bevor er wieder aufruft. Was ein
+        Aufruf ausgibt, wird sofort geschrieben und nicht erst, wenn ein
+        Programm enden würde; der Host hat also die Standardausgabe jedes
+        Aufrufs, sobald dieser zurückkehrt. Ein Aufruf, der das Programm
+        beendet – <code class="literal">exit</code>, eine Panik –, beendet die Instanz;
+        den nächsten Aufruf beantwortet eine neue, deren globale Variablen so
+        sind, wie der Quelltext sie angibt.<span id="def-library-indexterm-8" class="indexterm"></span><span id="def-library-indexterm-9" class="indexterm"></span><span id="def-library-indexterm-10" class="indexterm"></span><span id="def-library-indexterm-11" class="indexterm"></span><span id="def-library-indexterm-12" class="indexterm"></span><span id="def-library-indexterm-13" class="indexterm"></span></p>
+</section>
+</section>
+<section id="category-DEFINITIONS" class="section">
+<h2 class="title"><span class="label">18.4. </span>Definitionen</h2>
+<p class="para">Definitionen deklarieren neue Typen, die im ganzen Programm benutzt werden können.</p>
+<section id="tests-STRUCTURE-DEFINITIONS" class="section">
+<h3 class="title"><span class="label">18.4.1. </span>Strukturen definieren</h3>
+<p class="para">Das Schlüsselwort define erzeugt einen neuen Strukturtyp mit benannten Feldern.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+Point(3, 4)</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Point","x":3,"y":4}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+Point(3, 4).x</code></pre>
+</td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+let p Point(3, 4)
+p.x + p.y</code></pre>
+</td>
+<td class="entry"><code class="literal">7
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+define Rectangle(origin: Point, width: int, height: int)
+Rectangle(Point(0, 0), 10, 5).width</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-UNION-DEFINITIONS" class="section">
+<h3 class="title"><span class="label">18.4.2. </span>Unions definieren</h3>
+<p class="para">Unions definieren Typen mit mehreren Varianten. Jede Variante kann einen Wert tragen, muss es aber nicht.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+Some(5)</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Option","_variant":"Some","value":5}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+None</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Option","_variant":"None"}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: String)
+Ok(42)</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Result","_variant":"Ok","value":42}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: String)
+Err("error")</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Result","_variant":"Err","value":"error"}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+Option.Some(5).value</code></pre>
+</td>
+<td class="entry"><code class="literal">5
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-FUNCTION-NAMES" class="section">
+<h3 class="title"><span class="label">18.4.3. </span>Namen von Funktionen</h3>
+<p class="para">Welche Rolle eine Routine hat, bestimmt das Schlüsselwort ihrer Deklaration und nicht die Schreibweise ihres Namens. Eine Funktion kann mit gewöhnlichen Buchstaben benannt sein, mit einem Bezeichner in einfachen Anführungszeichen (der Leerzeichen enthalten darf) oder mit Operatorzeichen; in jedem Fall ist sie eine gewöhnliche Funktion und wird angewendet, indem ihr Name vor einem Argument in runden Klammern steht.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function 'add seven'(n: int) returns int
+    n + 7
+'add seven'(35)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function ++(n: int) returns int
+    n + 1
+++(41)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-EXTERN-ROUTINES" class="section">
+<h3 class="title"><span class="label">18.4.4. </span>Routinen von C und für C</h3>
+<p class="para">Eine Routine, die mit extern endet, ist eine C-Routine: Sie trägt ihren eigenen, unkodierten Namen und wird nach der Konvention von C aufgerufen. Steht das Schlüsselwort allein, deklariert es eine Routine, die anderswo definiert ist, in der C-Bibliothek oder in einer Objektdatei, mit der das Programm gelinkt wird. Folgt ihm in seiner Zeile ein Rumpf, ist die Routine hier definiert und wird exportiert: C-Code kann sie beim Namen aufrufen, und ein WebAssembly-Modul hat sie unter seinen Exporten. Ein Aufruf aus Scaly sieht in beiden Fällen gleich aus.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function abs(n: i32) returns i32 extern
+abs(0 - 42)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function add_seven(n: i32) returns i32 extern n + 7
+add_seven(35)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function area(w: i32, h: i32) returns i32 extern {
+    w * h
+}
+area(6, 7)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-OPERATOR-DEFINITIONS" class="section">
+<h3 class="title"><span class="label">18.4.5. </span>Operatoren definieren</h3>
+<p class="para">Das Schlüsselwort operator deklariert einen Operator, der zwischen seinen beiden Operanden steht. Wie Funktionen können auch Operatoren mit Operatorzeichen, mit einem Wort oder mit einem Namen in einfachen Anführungszeichen benannt sein. Operatoren lassen sich auf oberster Ebene deklarieren, nicht nur in einem Typ. Ein Operator, den keine Stufe der Operation nennt, etwa ein mit einem Wort benannter, bindet schwächer als alle Stufen; die Arithmetik verbindet sich also zuerst.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator &#60;+&#62;(left: int, right: int) returns int
+    left + right
+40 &#60;+&#62; 2</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator 'plus'(left: int, right: int) returns int
+    left + right
+40 'plus' 2</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator 'divided by'(left: int, right: int) returns int
+    left / right
+84 'divided by' 2</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator 'minus'(left: int, right: int) returns int
+    left - right
+20 'minus' 3 + 5</code></pre>
+</td>
+<td class="entry"><code class="literal">12
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAZY-PARAMETERS" class="section">
+<h3 class="title"><span class="label">18.4.6. </span>Verzögerte Parameter</h3>
+<p class="para">Ein Parameter, vor dessen Typ <code class="literal">lazy</code> steht, erhält sein Argument unausgewertet: Der Rumpf der Routine wird dort eingesetzt, wo der Aufruf steht, und das Argument läuft dort, wo der Rumpf es nennt, und nur dort. So deklariert die Standardbibliothek <code class="literal">and</code> und <code class="literal">or</code>, und bei einer gewöhnlichen Funktion geht es ebenso.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function or_else(v: int, fallback: lazy int) returns int
+    if v &#60;&#62; 0: v else fallback
+procedure loud() returns int
+{
+    print "evaluated"
+    7
+}
+or_else(5, loud())</code></pre>
+</td>
+<td class="entry"><code class="literal">5
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function or_else(v: int, fallback: lazy int) returns int
+    if v &#60;&#62; 0: v else fallback
+or_else(0, 6 * 7)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="grammar.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 17. Grammatik</span></a><a rel="next" class="next" href="expressions.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 19. Ausdrücke</span></a></nav>
+</footer>
+</body>
+</html>

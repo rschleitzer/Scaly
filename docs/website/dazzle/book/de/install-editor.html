@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Der Sprachserver in einem Editor – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-working.html" title="Kapitel 3. Ein Rechner, auf dem dazzle arbeitet">
+<link rel="next" href="install-web.html" title="Kapitel 5. Das Archiv für eine Webseite">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-editor.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 4. Der Sprachserver in einem Editor</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-working.html" title="Kapitel 3. Ein Rechner, auf dem dazzle arbeitet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-web.html" title="Kapitel 5. Das Archiv für eine Webseite"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-editor.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-editor" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Der Sprachserver in einem Editor</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-editor.html#appendix-building-editor"><span class="label">4.1. </span>Die Erweiterung für einen Editor</a></li>
+<li class="section"><a href="install-editor.html#install-editor-programs"><span class="label">4.2. </span>Welche Programme die Erweiterung startet</a></li>
+<li class="section"><a href="install-editor.html#install-editor-other"><span class="label">4.3. </span>Ein anderer Editor</a></li>
+<li class="section"><a href="install-editor.html#install-editor-keeping"><span class="label">4.4. </span>Eine neuere Erweiterung, und die Erweiterung wieder entfernen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-editor-indexterm-1" class="indexterm"></span>Der Sprachserver <b class="command">dssslls</b> prüft ein
+    Stylesheet, während es geschrieben wird, vervollständigt Namen, sagt,
+    was ein Name bedeutet und wo er definiert ist, und lässt die
+    Satzmaschine vom Editor aus laufen. Er ist ein Programm. Ein Editor, der
+    das Language Server Protocol beherrscht, startet es und spricht mit
+    ihm über dessen Standardeingabe und Standardausgabe. Für Visual
+    Studio Code gibt es eine Erweiterung, die den Server mitbringt; jedem
+    anderen Editor wird mitgeteilt, wo das installierte Programm liegt.
+    Was der Server dann tut, ist Thema eines Kapitels im
+    <cite class="citetitle">Benutzerhandbuch</cite>
+    (<a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“ im Buch <cite>Benutzerhandbuch</cite></a>); dieses Kapitel bringt ihn in den
+    Editor.</p>
+<section id="appendix-building-editor" class="section">
+<h2 class="title"><span class="label">4.1. </span>Die Erweiterung für einen Editor</h2>
+<p class="para"><span id="appendix-building-editor-indexterm-1" class="indexterm"></span><span id="appendix-building-editor-indexterm-2" class="indexterm"></span>Für Visual Studio Code enthalten die Quellen eine Erweiterung,
+      im Verzeichnis <code class="filename">editors/<wbr>vscode</code>: ein Manifest,
+      eine Grammatik, die ein Stylesheet einfärbt, noch bevor der Server
+      geantwortet hat, und etwa dreißig Zeilen, die den Server
+      starten.</p>
+<p class="para"><span id="appendix-building-editor-indexterm-3" class="indexterm"></span>Ein Release hat die Erweiterung als Pakete, die der Editor
+      installiert, eines für jedes der sechs Systeme. Jedes enthält
+      <b class="command">dssslls</b> und <b class="command">dazzle</b> für sein
+      System und die Datei <code class="filename">xml.dcl</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable">version</var>-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">Die Version ist die der Erweiterung selbst. Nach jedem Release
+      werden dieselben Pakete auf scaly.io bereitgestellt, unter Namen
+      ohne Version, die deshalb gleich bleiben:
+      <code class="filename">dsssl-<wbr>vscode-<wbr><var class="replaceable">Zielsystem</var>.vsix</code>.
+      Von dort wird die Erweiterung installiert:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fLO https://scaly.io/downloads/dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+$ <kbd class="userinput">code --install-extension dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+PS&#62; <kbd class="userinput">iwr https://scaly.io/downloads/dsssl-vscode-<var class="replaceable">target</var>.vsix -OutFile dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+PS&#62; <kbd class="userinput">code --install-extension dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">Die Datei <code class="filename">dsssl-<wbr>vscode.txt</code> an derselben
+      Stelle nennt das Release, aus dem die Pakete stammen, und auf der
+      Seite <code class="literal">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>dazzle/<wbr>vscode/</code> stehen die
+      Zeilen für jedes System. Das Zielsystem (in den Zeilen oben
+      „target“) ist der Name, unter dem Visual Studio Code ein System
+      kennt. Er stimmt nicht immer mit dem Namen überein, den das Archiv
+      der Programme trägt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Das Archiv der Programme</th>
+<th class="entry" scope="col">Das Paket der Erweiterung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>arm64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>arm64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-d</span>arwin-<wbr>x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>x86_64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>aarch64<wbr>.tar.gz</code></td>
+<td class="entry"><code class="filename"><span class="nb">-l</span>inux-<wbr>arm64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>x86_64.zip</code></td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>in32-<wbr>x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename"><span class="nb">-w</span>indows-<wbr>arm64.zip</code></td>
+<td class="entry"><code class="filename"><span class="nb">-w</span>in32-<wbr>arm64.vsix</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Erweiterung, die aus einem solchen Paket installiert ist,
+      startet die Programme, die sie mitgebracht hat, solange ihre
+      Einstellungen keine anderen nennen. Vor einem XML-Dokument liest
+      sie die mitgebrachte <code class="filename">xml.dcl</code>, wenn im
+      Verzeichnis des Arbeitsbereichs keine liegt. Sie braucht keine
+      Installation von dazzle neben sich und holt beim ersten Gebrauch
+      nichts: Sie funktioniert ohne Netz und führt nichts aus, was sie
+      nicht selbst mitgebracht hat. Ein siebtes Paket,
+      <code class="filename">dsssl-<wbr><var class="replaceable">Version</var>.vsix</code>
+      ohne Zielsystem, enthält kein Programm und ist für alle anderen
+      Systeme gedacht. Es startet <b class="command">dssslls</b> und
+      <b class="command">dazzle</b> aus dem Suchpfad; auf scaly.io heißt es
+      <code class="filename">dsssl-<wbr>vscode.vsix</code>. Die Erweiterung ist nicht im
+      Marketplace des Editors, und deshalb kommt eine neuere nicht von
+      selbst. Sie bekommen sie, indem Sie dieselben Zeilen noch einmal
+      ausführen.</p>
+<p class="para">Keine der Befehlszeilen dieses Abschnitts wurde für dieses Buch
+      ausgeführt, denn es entstand, ohne dass etwas aus dem Netz geholt
+      wurde: Die erste braucht ein Release, die anderen brauchen, was auf
+      scaly.io liegt. Sie stehen hier so, wie die Beschreibung der
+      Erweiterung sie angibt. Wie die Erweiterung aus einer Arbeitskopie
+      gestartet wird und wie ihre Pakete entstehen, steht im
+      <cite class="citetitle">Entwicklerhandbuch</cite>
+      (<a class="xref" href="dev-lsp.html">Kapitel 18, „Der Sprachserver“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</section>
+<section id="install-editor-programs" class="section">
+<h2 class="title"><span class="label">4.2. </span>Welche Programme die Erweiterung startet</h2>
+<p class="para"><span id="install-editor-programs-indexterm-1" class="indexterm"></span>Das Paket für ein System startet die beiden Programme, die es
+      enthält. Zwei Einstellungen des Editors nennen andere,
+      <code class="literal">dsssl<wbr>.server</code> für den Sprachserver und
+      <code class="literal">dsssl<wbr>.engine</code> für die Satzmaschine, jeweils mit
+      dem Pfad eines Programms: eine Satzmaschine, die aus einer
+      Arbeitskopie gebaut wurde, oder die Programme eines anderen Release
+      in einem eigenen Verzeichnis. Im Lieferzustand stehen dort
+      <code class="literal">dssslls</code> und <code class="literal">dazzle</code>. Damit
+      sind die Programme gemeint, die die Erweiterung mitgebracht hat,
+      und beim Paket ohne Programme die aus dem Suchpfad, also die, die
+      nach <a class="xref" href="install-programs.html">Kapitel 2</a> installiert wurden. Ein
+      Editor, der aus einem Menü und nicht aus einem Terminal gestartet
+      wird, hat unter Umständen einen anderen Suchpfad als die Shell.
+      Findet die Erweiterung dann keinen Server, tragen Sie in den beiden
+      Einstellungen die vollständigen Pfade der Programme ein,
+      <code class="filename">.dazzle/<wbr>bin/<wbr>dssslls</code> und
+      <code class="filename">.dazzle/<wbr>bin/<wbr>dazzle</code> in Ihrem
+      Benutzerverzeichnis.</p>
+<p class="para">Dass die Erweiterung funktioniert, sehen Sie an einer Datei,
+      deren Name auf <code class="filename">.dsl</code> endet: Die Wörter darin
+      sind eingefärbt, ein Fehler wird unterstrichen, kurz nachdem er
+      getippt wurde, und in der Befehlsliste des Editors stehen vier
+      Befehle, die mit <span class="quote">„DSSSL:“</span> beginnen.
+      <a class="xref" href="language-server.html#language-server-editors">Abschnitt 38.11, „Einen Editor einrichten“ im Buch <cite>Benutzerhandbuch</cite></a> nennt die Befehle und die
+      übrigen Einstellungen.</p>
+</section>
+<section id="install-editor-other" class="section">
+<h2 class="title"><span class="label">4.3. </span>Ein anderer Editor</h2>
+<p class="para"><span id="install-editor-other-indexterm-1" class="indexterm"></span><span id="install-editor-other-indexterm-2" class="indexterm"></span>Jeder Editor, der das Protokoll beherrscht, kann den Server
+      verwenden, und wie ein Server eingetragen wird, steht in seinem
+      eigenen Handbuch. Die Angaben sind immer dieselben: Das Programm ist
+      <b class="command">dssslls</b>, gestartet ohne Argumente; ein
+      installiertes Release hat es in <code class="filename">.dazzle<span class="nb">/b</span>in</code>
+      neben der Satzmaschine. Die Dateien sind die der Stylesheets, und
+      die Sprache heißt <code class="literal">dsssl</code>. Alles Weitere steht in
+      <a class="xref" href="language-server.html#language-server-editors">Abschnitt 38.11, „Einen Editor einrichten“ im Buch <cite>Benutzerhandbuch</cite></a>, dazu ein Skript, das von
+      einem Terminal aus mit dem Server spricht und mit dem sich der
+      Server ganz ohne Editor ausprobieren lässt.</p>
+<p class="para">Ein Programm, das nur wissen will, was der Server über die
+      Sprache weiß, über ihre Formen, Prozeduren, Flow-Objekt-Klassen und
+      Merkmale, fragt ihn einmal und liest die Antwort:
+      <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> gibt dieses Wissen als JSON
+      aus und beendet sich
+      (<a class="xref" href="appendix-procedures.html#appendix-procedures-made">Abschnitt A.6, „Wie dieser Anhang entsteht“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-editor-keeping" class="section">
+<h2 class="title"><span class="label">4.4. </span>Eine neuere Erweiterung, und die Erweiterung wieder entfernen</h2>
+<p class="para"><span id="install-editor-keeping-indexterm-1" class="indexterm"></span>Die Erweiterung ist eine Installation für sich. Sie wird nicht
+      erneuert, wenn die Programme aus
+      <a class="xref" href="install-programs.html">Kapitel 2</a> erneuert werden. Ein neueres
+      Release von dazzle erreicht den Editor nur, wenn Sie die Zeilen von
+      oben noch einmal ausführen: Der Editor legt dann das neuere Paket
+      an die Stelle des älteren. Aus welchem Release die Pakete auf
+      scaly.io stammen, steht dort in der Datei
+      <code class="filename">dsssl-<wbr>vscode.txt</code>; welche Version der
+      Erweiterung installiert ist, zeigt die Liste der Erweiterungen im
+      Editor.</p>
+<p class="para">Entfernt wird die Erweiterung im Editor, in dieser Liste, oder
+      über die Kommandozeile des Editors, mit dem Namen, den sie dort hat.
+      Er besteht aus ihrem Herausgeber und ihrem eigenen Namen:</p>
+<pre class="screen">
+$ <kbd class="userinput">code --uninstall-extension dazzle.dsssl</kbd></pre>
+<p class="para">Außerhalb des Verzeichnisses, in dem der Editor seine
+      Erweiterungen aufbewahrt, liegt nichts von ihr; die Programme, die sie
+      mitgebracht hat, verschwinden mit ihr. Die Zeile wurde für dieses
+      Buch nicht ausgeführt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-working.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Ein Rechner, auf dem dazzle arbeitet</span></a><a rel="next" class="next" href="install-web.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Das Archiv für eine Webseite</span></a></nav>
+</footer>
+</body>
+</html>

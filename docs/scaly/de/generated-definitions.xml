@@ -1,0 +1,262 @@
+<!-- Written by docs/tools/build.py from docs/scaly/generated-definitions.xml and docs/scaly/de/units.txt: do not edit -->
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-DEFINITIONS'>
+    <title>Definitionen</title>
+    <para>Definitionen deklarieren neue Typen, die im ganzen Programm benutzt werden können.</para>
+
+    <section xml:id='tests-STRUCTURE-DEFINITIONS'>
+      <title>Strukturen definieren</title>
+      <para>Das Schlüsselwort define erzeugt einen neuen Strukturtyp mit benannten Feldern.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>define Point(x: int, y: int)
+Point(3, 4)</programlisting></entry>
+              <entry><literal>{"_type":"Point","x":3,"y":4}
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Point(x: int, y: int)
+Point(3, 4).x</programlisting></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Point(x: int, y: int)
+let p Point(3, 4)
+p.x + p.y</programlisting></entry>
+              <entry><literal>7
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Point(x: int, y: int)
+define Rectangle(origin: Point, width: int, height: int)
+Rectangle(Point(0, 0), 10, 5).width</programlisting></entry>
+              <entry><literal>10
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-UNION-DEFINITIONS'>
+      <title>Unions definieren</title>
+      <para>Unions definieren Typen mit mehreren Varianten. Jede Variante kann einen Wert tragen, muss es aber nicht.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>define Option union(Some: int, None)
+Some(5)</programlisting></entry>
+              <entry><literal>{"_type":"Option","_variant":"Some","value":5}
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Option union(Some: int, None)
+None</programlisting></entry>
+              <entry><literal>{"_type":"Option","_variant":"None"}
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Result union(Ok: int, Err: String)
+Ok(42)</programlisting></entry>
+              <entry><literal>{"_type":"Result","_variant":"Ok","value":42}
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Result union(Ok: int, Err: String)
+Err("error")</programlisting></entry>
+              <entry><literal>{"_type":"Result","_variant":"Err","value":"error"}
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Option union(Some: int, None)
+Option.Some(5).value</programlisting></entry>
+              <entry><literal>5
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-FUNCTION-NAMES'>
+      <title>Namen von Funktionen</title>
+      <para>Welche Rolle eine Routine hat, bestimmt das Schlüsselwort ihrer Deklaration und nicht die Schreibweise ihres Namens. Eine Funktion kann mit gewöhnlichen Buchstaben benannt sein, mit einem Bezeichner in einfachen Anführungszeichen (der Leerzeichen enthalten darf) oder mit Operatorzeichen; in jedem Fall ist sie eine gewöhnliche Funktion und wird angewendet, indem ihr Name vor einem Argument in runden Klammern steht.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function 'add seven'(n: int) returns int
+    n + 7
+'add seven'(35)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function ++(n: int) returns int
+    n + 1
+++(41)</programlisting></entry>
+              <entry><literal>42
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-EXTERN-ROUTINES'>
+      <title>Routinen von C und für C</title>
+      <para>Eine Routine, die mit extern endet, ist eine C-Routine: Sie trägt ihren eigenen, unkodierten Namen und wird nach der Konvention von C aufgerufen. Steht das Schlüsselwort allein, deklariert es eine Routine, die anderswo definiert ist, in der C-Bibliothek oder in einer Objektdatei, mit der das Programm gelinkt wird. Folgt ihm in seiner Zeile ein Rumpf, ist die Routine hier definiert und wird exportiert: C-Code kann sie beim Namen aufrufen, und ein WebAssembly-Modul hat sie unter seinen Exporten. Ein Aufruf aus Scaly sieht in beiden Fällen gleich aus.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function abs(n: i32) returns i32 extern
+abs(0 - 42)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function add_seven(n: i32) returns i32 extern n + 7
+add_seven(35)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function area(w: i32, h: i32) returns i32 extern {
+    w * h
+}
+area(6, 7)</programlisting></entry>
+              <entry><literal>42
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-OPERATOR-DEFINITIONS'>
+      <title>Operatoren definieren</title>
+      <para>Das Schlüsselwort operator deklariert einen Operator, der zwischen seinen beiden Operanden steht. Wie Funktionen können auch Operatoren mit Operatorzeichen, mit einem Wort oder mit einem Namen in einfachen Anführungszeichen benannt sein. Operatoren lassen sich auf oberster Ebene deklarieren, nicht nur in einem Typ. Ein Operator, den keine Stufe der Operation nennt, etwa ein mit einem Wort benannter, bindet schwächer als alle Stufen; die Arithmetik verbindet sich also zuerst.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>operator &lt;+&gt;(left: int, right: int) returns int
+    left + right
+40 &lt;+&gt; 2</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>operator 'plus'(left: int, right: int) returns int
+    left + right
+40 'plus' 2</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>operator 'divided by'(left: int, right: int) returns int
+    left / right
+84 'divided by' 2</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>operator 'minus'(left: int, right: int) returns int
+    left - right
+20 'minus' 3 + 5</programlisting></entry>
+              <entry><literal>12
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LAZY-PARAMETERS'>
+      <title>Verzögerte Parameter</title>
+      <para>Ein Parameter, vor dessen Typ <literal>lazy</literal> steht, erhält sein Argument unausgewertet: Der Rumpf der Routine wird dort eingesetzt, wo der Aufruf steht, und das Argument läuft dort, wo der Rumpf es nennt, und nur dort. So deklariert die Standardbibliothek <literal>and</literal> und <literal>or</literal>, und bei einer gewöhnlichen Funktion geht es ebenso.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function or_else(v: int, fallback: lazy int) returns int
+    if v &lt;&gt; 0: v else fallback
+procedure loud() returns int
+{
+    print "evaluated"
+    7
+}
+or_else(5, loud())</programlisting></entry>
+              <entry><literal>5
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function or_else(v: int, fallback: lazy int) returns int
+    if v &lt;&gt; 0: v else fallback
+or_else(0, 6 * 7)</programlisting></entry>
+              <entry><literal>42
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>

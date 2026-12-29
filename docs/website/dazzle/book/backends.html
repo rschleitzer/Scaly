@@ -13,6 +13,7 @@
 <link rel="prev" href="specifications.html" title="Chapter 34. Stylesheets as Documents">
 <link rel="next" href="conformance.html" title="Chapter 36. dazzle and the Standard">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/backends.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 35. The Backends</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="conformance.html" title="Chapter 36. dazzle and the Standard"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/backends.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="backends" class="chapter">
@@ -521,7 +523,7 @@ status 1</pre>
 </div>
 <p class="para"><span id="backends-pdf-classes-indexterm-8" class="indexterm"></span>The rows that say <span class="quote">“content only”</span> are the ones
         to remember, because nothing announces them. The stylesheet
-        <code class="filename">plain.dsl</code> puts one word into each of
+        <code class="filename">plain.dsl</code> puts a word or a few into each of
         several such classes, between two other words:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (line name sosofo)
@@ -682,10 +684,10 @@ status 0</pre>
 </li>
 </ul>
 </div>
-<p class="para">None of these is reported. What the backend does report is
-        content that is too high for the area it has to go into
-        (<a class="xref" href="pages.html#pages-fit">Section 18.6</a>), and whatever the parser and the
-        expression language report under every backend.</p>
+<p class="para">None of these is reported but the footnote zone. What the
+        backend does report is content that is too high for the area it has
+        to go into (<a class="xref" href="pages.html#pages-fit">Section 18.6</a>), and whatever the parser
+        and the expression language report under every backend.</p>
 </section>
 </section>
 <section id="backends-canvas" class="section">
@@ -821,10 +823,10 @@ Opening hours}<span class="c">%</span>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t mif -d notice.dsl xml.dcl notice.xml &#38;&#38; grep -c "" notice.mif</kbd>
 571</pre>
-<p class="para">The file is long for a notice of nine lines, because the
-      format spells everything out: catalogs of paragraph and
-      character formats, the master pages, the text frames on them, and
-      only then the text. The title, from its middle:</p>
+<p class="para">The file is long for a notice of ten lines, because the format
+      spells everything out: catalogs of paragraph and character formats,
+      the master pages, the text frames on them, and only then the text. The
+      title, from its middle:</p>
 <pre class="programlisting">
 <code>  &#60;Para 
     &#60;Pgf 
@@ -906,7 +908,7 @@ $ <kbd class="userinput">dazzle -t html -d "notice.dsl#online" xml.dcl notice.xm
       text with one set of characteristics a <code class="literal">SPAN</code>,
       and each has a class named after the element of the document it
       came from. The characteristics are in
-      <code class="filename">notice.css</code>, a rule for each class:</p>
+      <code class="filename">notice.css</code>, in rules for the classes:</p>
 <pre class="programlisting">
 <code class="language-css">SPAN.open, SPAN.name2, SPAN.p {
   font-family: Times New Roman;
@@ -951,10 +953,12 @@ SPAN.em {
 $ <kbd class="userinput">dazzle -t sgml -d notice.dsl xml.dcl notice.xml</kbd>
 Opening hoursThe reading room is open to everyone who signs the book
     at the door.Bags stay in the lockers.Monday9 to 17Saturday9 to 12</pre>
-<p class="para">It writes to the standard output, and <code class="option"><span class="nb">-o</span></code> has
-      no effect on it. <a class="xref" href="transformation.html">Part III, “Transformation and Code Generation”</a> is about this
-      backend, and <a class="xref" href="transform-backend.html">Chapter 28, “The Transformation Backend”</a> is its
-      reference.</p>
+<p class="para">It writes to the standard output, or to the file that
+      <code class="option"><span class="nb">-o</span></code> names.
+      <a class="xref" href="transformation.html">Part III, “Transformation and Code Generation”</a>
+      is about this backend, and
+      <a class="xref" href="transform-backend.html">Chapter 28, “The Transformation Backend”</a>
+      is its reference.</p>
 </section>
 <section id="backends-which" class="section">
 <h2 class="title"><span class="label">35.11. </span>Which one</h2>

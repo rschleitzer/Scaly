@@ -8,8 +8,10 @@ The set in a language lies beside the English one, in docs/:
   scaly-book.<language>.xml     the same set in another language (de)
   scaly/chapters/<name>.xml     a chapter
   scaly/chapters/<language>/<name>.xml      the same chapter there
-  scaly/<name>.xml              a chapter ./mkp writes
-  scaly/<language>/<name>.xml   the same chapter there
+  scaly/<name>.xml              a chapter ./mkp writes, and stdlib.xml
+  scaly/<language>/<name>.xml   the same chapter there; one ./mkp writes
+                                in English is made from that and from
+                                scaly/<language>/units.txt by build.py
 
 Without a language: every set that lies there beside the English one;
 where there is none, one line says so and the status is 0. A language
@@ -26,9 +28,14 @@ named that has no set is a failure. What is held, of each:
               and ID by ID, so that a page of one language has the name
               of the page of the other and every reference of one is a
               reference of the other (the ID of an index term is the
-              language's own: an index is made anew in each); it has as
-              many listings, each saying the same language, and as many
-              screens
+              language's own: an index is made anew in each); its
+              listings and screens are the same, character for character
+              (a program and what it prints is not translated); its
+              references lead to the same places; and what it marks up as
+              a name (filename, function, methodname, property,
+              classname, constant, envar) is what the English one does,
+              each name at least once in both -- so what names.py holds
+              of the English Developer's Guide holds of every other
 
 What differs is said a line each, with its file, and the status is 1.
 Only the standard library."""
@@ -40,6 +47,7 @@ import sys
 BOOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENTITY = re.compile(r'<!ENTITY\s+([^\s%]+)\s+SYSTEM\s+(?:"([^"]*)"|\'([^\']*)\')\s*>')
 COMMENT = re.compile(r'<!--.*?-->', re.S)
+NAMES = ('filename', 'function', 'methodname', 'property', 'classname', 'constant', 'envar')
 
 
 def text_of(path):
@@ -78,8 +86,39 @@ def with_ids(text):
 
 
 def listings(text):
-    return ['<%s%s>' % (m.group(1), ' language="%s"' % attribute('language', m.group(2)) if attribute('language', m.group(2)) else '')
-            for m in re.finditer(r'<(programlisting|screen)\b([^>]*)>', text)]
+    """The listings and screens of a chapter, as they are written."""
+    return [m.group(0) for m in re.finditer(r'<(programlisting|screen)\b[^>]*(?<!/)>.*?</\1\s*>', text, re.S)]
+
+
+def short(listing):
+    line = ' '.join(listing.split())
+    return line if len(line) < 90 else line[:80].rstrip() + ' ...'
+
+
+def names(text):
+    """What a chapter marks up as a name of the sources: each once. (One
+    with a <replaceable> in it has words in it, and they are translated.)"""
+    out = set()
+    for m in re.finditer(r'<(%s)\b([^>]*?)(?<!/)>(.*?)</\1\s*>' % '|'.join(NAMES), text, re.S):
+        if '<replaceable' not in m.group(3):
+            role = attribute('role', m.group(2))
+            out.add('<%s%s>%s' % (m.group(1), ' role="%s"' % role if role else '', ' '.join(re.sub(r'<[^>]+>', '', m.group(3)).split())))
+    return out
+
+
+def references(text):
+    """Where the references and links of a chapter lead: each place once."""
+    return {'%s of <%s>' % (at, m.group(1)) for m in re.finditer(r'<(xref|link|olink)\b([^>]*)>', text)
+            for at in [attribute('linkend', m.group(2)) or attribute('xlink:href', m.group(2)) or attribute('targetptr', m.group(2)) or '']}
+
+
+def apart(ours, theirs, limit=6):
+    """What only one of two sets has."""
+    said = []
+    for some, what in ((ours - theirs, 'lacks'), (theirs - ours, 'has, and English has not,')):
+        if some:
+            said.append('%s %s%s' % (what, ', '.join(sorted(some)[:limit]), ' and %d more' % (len(some) - limit) if len(some) > limit else ''))
+    return '; '.join(said)
 
 
 def first_difference(ours, theirs):
@@ -132,7 +171,13 @@ def held(language, failed):
         if with_ids(a) != with_ids(b):
             said(there, 'the elements with an ID are not those of %s: %s' % (file, first_difference(with_ids(a), with_ids(b))))
         if listings(a) != listings(b):
-            said(there, 'the listings are not those of %s: %s' % (file, first_difference(listings(a), listings(b))))
+            said(there, 'the listings are not those of %s: %s' % (file, first_difference([short(x) for x in listings(a)], [short(x) for x in listings(b)])
+                                                                  if [short(x) for x in listings(a)] != [short(x) for x in listings(b)] else 'one differs behind its beginning, '
+                                                                  + next(short(x) for x, y in zip(listings(a), listings(b)) if x != y)))
+        if references(a) != references(b):
+            said(there, 'its references do not lead where those of %s do: %s' % (file, apart(references(a), references(b))))
+        if names(a) != names(b):
+            said(there, 'the names it marks up are not those of %s: %s' % (file, apart(names(a), names(b))))
     known = {os.path.basename(file) for _, file in ours}
     for path in sorted(glob.glob(os.path.join(BOOK, 'scaly', 'chapters', language, '*.xml'))):
         if os.path.basename(path) not in known:
@@ -162,7 +207,7 @@ def main():
     if failed:
         print('languages: FAIL -- %d' % len(failed))
         return 1
-    print('languages: ' + '; '.join('"%s" is the English set chapter by chapter (%d chapters): the same entities, IDs and listings' % (
+    print('languages: ' + '; '.join('"%s" is the English set chapter by chapter (%d chapters): the same entities, IDs, listings, references and names' % (
         language, chapters[language]) for language in languages))
     return 0
 

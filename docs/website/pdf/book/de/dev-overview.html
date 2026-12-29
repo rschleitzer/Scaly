@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Woraus das Paket besteht – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="next" href="dev-file.html" title="Kapitel 2. Wie die Datei geschrieben wird">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-overview.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 1. Woraus das Paket besteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-file.html" title="Kapitel 2. Wie die Datei geschrieben wird"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-overview.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Woraus das Paket besteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>Das Repository</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-modules"><span class="label">1.2. </span>Die Module</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-data"><span class="label">1.3. </span>Ein Puffer, flache Datensätze</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-call"><span class="label">1.4. </span>Der Weg eines Aufrufs</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.5. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-library"><span class="label">1.5.1. </span>Das Paket braucht keine Bibliothek</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-root"><span class="label">1.5.2. </span>Ein Modul wird in der Wurzeldatei genannt, hinter den Modulen, die es braucht</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-stride"><span class="label">1.5.3. </span>Ein Datensatz wird nach seiner Konstante und seinem Kommentar gelesen</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-places"><span class="label">1.5.4. </span>Eine Stelle in einem Puffer wird als Zahl aufbewahrt</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-utf8"><span class="label">1.5.5. </span>Text ist UTF-8, und ein einziger Decoder liest ihn</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-machine"><span class="label">1.5.6. </span>Nichts hängt vom Datum oder vom Rechner ab</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Dieses Buch ist für alle, die das Paket ändern: die einen Fehler
+    beheben, etwas hinzufügen oder wissen wollen, warum es so gebaut ist,
+    wie es ist. Es setzt voraus, dass Sie programmieren können, das
+    <cite class="citetitle">Benutzerhandbuch</cite> gesehen haben und ungefähr
+    wissen, was eine PDF-Datei ist. Es setzt nicht voraus, dass Sie je in
+    eine Schriftdatei oder ein PNG hineingesehen haben. Dieses erste
+    Kapitel ist die Landkarte: wo alles liegt, welche Module es gibt und
+    die eine Art, auf die überall Daten gehalten werden.</p>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.1. </span>Das Repository</h2>
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>Das Repository enthält ein einziges Paket, seine Tests, die
+      Werkzeuge, die zwei Arten seiner Dateien generieren, und diese
+      Bücher:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-2" class="indexterm"></span>das Paket, im Verzeichnis seiner Version. Die
+            Wurzeldatei <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf<wbr>.scaly</code>
+            nennt die Module; sie liegen in
+            <code class="filename">packages/<wbr>pdf/<wbr>0.2.0<span class="nb">/p</span>df/</code>. Der Quellbaum
+            enthält ein einziges Versionsverzeichnis; für die nächste
+            Version wird dieses Verzeichnis umbenannt
+            (<a class="xref" href="dev-change.html">Kapitel 6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>pdf/<wbr>published</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>das Register der veröffentlichten Versionen: für jede
+            eine Zeile mit ihrer Nummer, dem Commit, mit dem sie
+            veröffentlicht wurde, und dem Git-Tree ihres Verzeichnisses.
+            Das Scaly-Werkzeug schreibt das Register; eine Zeile darin
+            ändert sich nicht mehr.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/</code></dt>
+<dd class="listitem"><p class="para">zwanzig Testprogramme, das Skript, das sie ausführt
+            (<code class="filename">tests/<wbr>run.sh</code>), zwei Skripte zu den
+            veröffentlichten Versionen und in
+            <code class="filename">tests<span class="nb">/d</span>ata/</code> die Schriften, Bilder und
+            PDF-Dateien, die sie lesen
+            (<a class="xref" href="dev-testing.html">Kapitel 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>metrics.py</code> generiert die
+            Breitentabelle der Standardschriften aus den Metrikdateien
+            von Adobe in <code class="filename">tools<span class="nb">/a</span>fm/</code>, und
+            <code class="filename">tools/<wbr>tinyfont.py</code> schreibt die
+            Schriften der Tests.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book/</code></dt>
+<dd class="listitem"><p class="para">diese Bücher, ihre Beispiele und die Skripte, die sie
+            prüfen und setzen (<a class="xref" href="dev-books.html">Kapitel 7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">README.md</code>, <code class="filename">LICENSE</code></dt>
+<dd class="listitem"><p class="para">in Kürze, was das Paket kann, und die Lizenz. Die Datei
+            <code class="filename">.gitattributes</code> weist git an, nie ein
+            Zeilenende zu ändern: Die Dateien hier werden Byte für Byte
+            verglichen.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-overview-modules" class="section">
+<h2 class="title"><span class="label">1.2. </span>Die Module</h2>
+<p class="para"><span id="dev-overview-modules-indexterm-1" class="indexterm"></span><span id="dev-overview-modules-indexterm-2" class="indexterm"></span>Die Wurzeldatei deklariert, dass das Paket die
+      Standardbibliothek von Scaly braucht und sonst nichts. Sie nennt
+      sieben Module, und zwar so geordnet, dass jedes nur Module braucht,
+      die vor ihm stehen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Modul</th>
+<th class="entry" scope="col">sein Typ</th>
+<th class="entry" scope="col">was es ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code></td>
+<td class="entry">keiner: zwei Tabellen</td>
+<td class="entry">die Breiten der Standardschriften und die Zeichen auf
+              den oberen Codes ihrer Kodierung; generiert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Font<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfFont</code></td>
+<td class="entry">die Standardschriften: wie eine gewählt wird, ihre
+              Kodierung, ihre Breiten; außerdem das Lesen von UTF-8 für
+              das ganze Paket</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Inflate<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfInflate</code></td>
+<td class="entry">dekodiert DEFLATE und schreibt die
+              Lauflängenkodierung von PDF</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfTrueType</code></td>
+<td class="entry">liest eine TrueType- oder OpenType-Schriftdatei:
+              Glyphen, Breiten, Unterschneidung, Zeilenmaße; und schreibt
+              eine Schrift neu, nur mit den benutzten Glyphen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>FontFiles<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfFontFiles</code></td>
+<td class="entry">die Schriftdateien eines Verzeichnisses nach Familie
+              und Schnitt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Objects<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfObjects</code></td>
+<td class="entry">liest die Objekte einer PDF-Datei, soweit es nötig
+              ist, um ihre erste Seite als Bild anzunehmen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">PdfDocument</code></td>
+<td class="entry">das Dokument: alles, was ein Aufrufer platziert, und
+              das Schreiben der Datei</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Dokument ist bei weitem das größte Modul: rund 2700 der 8400
+      Zeilen, die das Repository in Scaly und Python enthält, Tests und
+      Werkzeuge mitgezählt, die Skripte der Bücher nicht. Das Modul, das
+      Schriftdateien liest, hat etwa 1270 Zeilen, das Modul, das die
+      Objekte eines PDF liest, etwa 700 und der Decoder etwa 440; die
+      übrigen sind klein.</p>
+<p class="para"><span id="dev-overview-modules-indexterm-3" class="indexterm"></span>Die sechs Typen sind von zweierlei Art.
+      <code class="classname">PdfDocument</code>,
+      <code class="classname">PdfFontFiles</code> und
+      <code class="classname">PdfInflate</code> sind Werte mit Feldern. Werte der
+      ersten beiden Typen legt ein Programm selbst an und ruft ihre
+      Funktionen auf; ein Decoder wird innerhalb des Pakets angelegt, für
+      jeden Stream ein eigener.
+      <code class="classname">PdfFont</code>,
+      <code class="classname">PdfTrueType</code> und
+      <code class="classname">PdfObjects</code> sind nur Namen, unter denen
+      Funktionen versammelt sind. Soweit sie überhaupt ein Feld haben,
+      wird es nie benutzt, und alles, womit sie arbeiten, wird ihnen
+      übergeben. Deshalb kann das Modul, das Schriftdateien liest, jede
+      Frage zu einer Schrift beantworten, ohne dass es ein Schriftobjekt gibt: Die
+      Schrift ist ein Datensatz in einer Liste des Aufrufers.</p>
+</section>
+<section id="dev-overview-data" class="section">
+<h2 class="title"><span class="label">1.3. </span>Ein Puffer, flache Datensätze</h2>
+<p class="para"><span id="dev-overview-data-indexterm-1" class="indexterm"></span><span id="dev-overview-data-indexterm-2" class="indexterm"></span>Für eine Seite, eine Schrift, ein Bild oder einen Link gibt es
+      kein Objekt. Ein Dokument hält alles in Arrays von zweierlei Art: in
+      Puffern aus Bytes und in Listen ganzer Zahlen, in denen jedes Ding
+      als Zahlenfolge fester Länge steht, als Datensatz. Ein Datensatz
+      enthält Zahlen; für alles, was länger ist, enthält er die Stelle und
+      die Länge der zugehörigen Bytes in einem der Puffer.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">was</th>
+<th class="entry" scope="col">die Liste</th>
+<th class="entry" scope="col">Zahlen je Datensatz</th>
+<th class="entry" scope="col">seine Bytes liegen in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Seite</td>
+<td class="entry"><code class="property">page_start</code>,
+              <code class="property">page_width</code>,
+              <code class="property">page_height</code></td>
+<td class="entry">in jeder eine</td>
+<td class="entry"><code class="property">content</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Bild</td>
+<td class="entry"><code class="property">images</code></td>
+<td class="entry"><code class="constant">PDF_IMAGE_REC</code>, 11</td>
+<td class="entry"><code class="property">image_data</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Sprungziel</td>
+<td class="entry"><code class="property">dests</code></td>
+<td class="entry"><code class="constant">PDF_DEST_REC</code>, 4</td>
+<td class="entry"><code class="property">dest_names</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Link</td>
+<td class="entry"><code class="property">links</code></td>
+<td class="entry"><code class="constant">PDF_LINK_REC</code>, 8</td>
+<td class="entry"><code class="property">link_uris</code></td>
+</tr>
+<tr class="row"><td class="entry">eine Seitenbezeichnung</td>
+<td class="entry"><code class="property">labels</code></td>
+<td class="entry"><code class="constant">PDF_LABEL_REC</code>, 3</td>
+<td class="entry">keinem</td>
+</tr>
+<tr class="row"><td class="entry">ein Eintrag der Gliederung</td>
+<td class="entry"><code class="property">outlines</code></td>
+<td class="entry"><code class="constant">PDF_OUTLINE_REC</code>, 5</td>
+<td class="entry"><code class="property">outline_<wbr>texts</code></td>
+</tr>
+<tr class="row"><td class="entry">eine übergebene Schrift</td>
+<td class="entry"><code class="property">font_records</code> und
+              <code class="property">font_state</code> für das, was sich das
+              Dokument selbst zu ihr merkt</td>
+<td class="entry"><code class="constant">PTT_SIZE</code>, 47, und
+              <code class="constant">PDF_FONT_REC</code>, 3</td>
+<td class="entry"><code class="property">font_data</code>,
+              <code class="property">font_names</code></td>
+</tr>
+<tr class="row"><td class="entry">eine benutzte Glyphe</td>
+<td class="entry"><code class="property">glyph_<wbr>characters</code></td>
+<td class="entry">3</td>
+<td class="entry">ein Bit in <code class="property">glyphs_used</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Nummer, die ein Aufrufer für ein Bild oder einen Eintrag der
+      Gliederung hat, ist die Nummer des Datensatzes. Bei einer
+      übergebenen Schrift kommt <code class="constant">PDF_FONT_<wbr>COUNT</code> hinzu,
+      die Zahl der zwölf Standardschriften. Was jede Zahl eines
+      Datensatzes bedeutet, sagen die Kommentare über den Listen und bei
+      den Konstanten, in
+      <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code> und am
+      Anfang von
+      <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code>. Hat eine
+      Art von Bild für ein Feld keine Verwendung, kann darin etwas anderes
+      stehen; auch das sagen die Kommentare
+      (<a class="xref" href="dev-images.html#dev-images-kind-first">Abschnitt 4.9.6</a>).</p>
+<p class="para">Das macht den Code etwas mühsamer zu lesen – ein Feld heißt
+      <code class="literal">images[rec + 3]</code> und hat keinen Namen –, bringt
+      aber dreierlei ein. Ein Dokument ist eine Handvoll Arrays, die alle
+      im eigenen Speicher des Dokuments angelegt werden
+      (<code class="literal">Array[u8]^this()</code>); deshalb muss nichts Stück für
+      Stück freigegeben werden, und <code class="function">clear</code> besteht aus
+      wenigen Zeilen. Alles, was geschrieben wird, kommt in der
+      Reihenfolge heraus, in der es hineinkam; so bleibt die Datei von
+      Lauf zu Lauf dieselbe. Und die Module zum Lesen von Schriften und
+      PDF-Objekten arbeiten mit den Bytes dort, wo sie liegen: Eine
+      Schriftdatei wird ein einziges Mal kopiert, nach
+      <code class="property">font_data</code>, und nie zerlegt.</p>
+</section>
+<section id="dev-overview-call" class="section">
+<h2 class="title"><span class="label">1.4. </span>Der Weg eines Aufrufs</h2>
+<p class="para"><span id="dev-overview-call-indexterm-1" class="indexterm"></span>Ein Beispiel ist <code class="literal">doc.text(font, 12000, 20000, 40000,
+      "Tide")</code>. <code class="function">text</code> ruft
+      <code class="function">show_text</code> auf. Diese Prozedur hängt an
+      <code class="property">content</code> die Operatoren an, die Schrift und
+      Schriftgröße wählen, zu der Stelle gehen und den Textlauf zeigen.
+      Bei einer Standardschrift wandelt sie jedes Zeichen mit
+      <code class="function">PdfFont<wbr>.encode</code> in seinen Code um und vermerkt
+      in <code class="property">fonts_used</code>, dass die Schrift benutzt wird.
+      Bei einer übergebenen Schrift fragt sie
+      <code class="function">PdfTrueType<wbr>.glyph</code> nach der Glyphe jedes
+      Zeichens und <code class="function">PdfTrueType.kern</code> nach jedem Paar,
+      und sie vermerkt jede Glyphe in <code class="property">glyphs_used</code>.
+      Dann kehrt sie zurück. Mehr geschieht nicht, bis das Programm die
+      Datei verlangt.</p>
+<p class="para">Dann dekodiert <code class="function">finish</code>, sofern das Dokument
+      eine Seite hat, die Bilder, die bis dahin gewartet haben, gibt jedem
+      Objekt der Datei seine Nummer und schreibt die Objekte: die
+      Standardschriften mit ihrem Namen; jede übergebene Schrift über
+      <code class="function">write_font</code>, das
+      <code class="function">PdfTrueType<wbr>.subset</code> aufruft; jedes Bild über
+      <code class="function">write_<wbr>image</code>; jede Seite mit ihrem Bereich von
+      <code class="property">content</code>; die Links, die Sprungziele, die
+      Gliederung, die Tabelle der Objekte. <a class="xref" href="dev-file.html">Kapitel 2</a>
+      verfolgt das Schritt für Schritt.</p>
+<p class="para">Das Messen hat mit beidem nichts zu tun.
+      <code class="function">text_width</code> und die verwandten Funktionen ändern
+      nichts am Dokument; für eine Standardschrift brauchen sie überhaupt
+      keines.</p>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.5. </span>Was gelten muss</h2>
+<section id="dev-overview-no-library" class="section">
+<h3 class="title"><span class="label">1.5.1. </span>Das Paket braucht keine Bibliothek</h3>
+<p class="para"><span id="dev-overview-no-library-indexterm-1" class="indexterm"></span>Das Paket deklariert eine einzige Abhängigkeit, die
+        Standardbibliothek von Scaly, von der es sich auch den Inhalt
+        eines Verzeichnisses auflisten lässt. Die C-Bibliothek ruft es
+        selbst nur auf, um eine Datei zu lesen und zu schreiben:
+        <code class="literal">fopen</code>,
+        <code class="literal">fread</code>, <code class="literal">fwrite</code>,
+        <code class="literal">fclose</code>. Es gibt kein zlib, keine Bibliothek für
+        Bilder, keine für Schriften. Deshalb lässt sich das Paket überall
+        dort bauen, wo Scaly baut: Nichts ist zu installieren,
+        keine Bibliothek muss in der passenden Version vorliegen. Und
+        deshalb kann das, was es schreibt, nicht von der Bibliothek eines
+        Rechners abhängen.</p>
+<p class="para">Auch seine Gestalt hat das Paket aus diesem Grund. Ein Bild
+        wird so übernommen, wie seine Datei es enthält, weil dafür kein
+        Decoder nötig ist. Für die eine Art, bei der das nicht geht, ein
+        PNG mit Alphakanal, gibt es einen eigenen Decoder von rund 440
+        Zeilen. Komprimiert wird nichts, weil dafür die andere Hälfte von
+        zlib nötig wäre. Eine Änderung, die mit einer Bibliothek kurz
+        wäre, ändert diese Entscheidung und ist keine Einzelheit.
+        <code class="filename">tests/<wbr>run.sh</code> baut jeden Test mit
+        <b class="command">scal<span class="nb">y b</span>uild</b> und nennt dabei keine Bibliothek;
+        ein Paket, das eine brauchte, ließe sich dort nicht
+        linken.</p>
+</section>
+<section id="dev-overview-root" class="section">
+<h3 class="title"><span class="label">1.5.2. </span>Ein Modul wird in der Wurzeldatei genannt, hinter den Modulen, die es braucht</h3>
+<p class="para">Eine Datei im Verzeichnis des Pakets gehört nur dann zum Paket,
+        wenn <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf<wbr>.scaly</code> sie nennt.
+        Ein Modul, das dort nicht genannt ist, lässt sich nicht benutzen,
+        und ein Build scheitert, wenn eine andere Datei es nennt. Die
+        sieben Module stehen in der Reihenfolge ihrer Abhängigkeiten, und
+        ein neues kommt an die Stelle, die diese Reihenfolge erhält. Der
+        Kopfkommentar der Wurzeldatei sagt, was das Paket ist, und zählt
+        die Module auf; er wird mit ihnen geändert.</p>
+</section>
+<section id="dev-overview-stride" class="section">
+<h3 class="title"><span class="label">1.5.3. </span>Ein Datensatz wird nach seiner Konstante und seinem Kommentar gelesen</h3>
+<p class="para">Die Zahl der Felder eines Datensatzes ist eine Konstante, und
+        jede Schleife über eine Liste geht in Schritten dieser Weite vor.
+        Ein neues Feld kommt ans Ende seines Datensatzes, die Konstante
+        wird erhöht, und jede Stelle, die einen Datensatz anhängt, hängt
+        auch das neue Feld an: Ein Datensatz, dem eine Zahl fehlt,
+        verschiebt jeden Datensatz hinter ihm, und nichts meldet das. Bei
+        den Bildern gibt es vier solche Stellen,
+        <code class="function">add_jpeg</code>, <code class="function">add_png</code>,
+        <code class="function">add_png_<wbr>alpha</code> und
+        <code class="function">add_pdf</code>. Was jedes Feld bedeutet, sagt der
+        Kommentar über der Liste oder bei ihrer Konstante, und nur er; er
+        wird im selben Commit geändert. Wird ein Datensatz falsch gelesen,
+        schlagen die Tests fehl, die eine Datei mit Dingen dieser Art
+        erzeugen: Deren Bytes stimmen dann nicht.</p>
+</section>
+<section id="dev-overview-places" class="section">
+<h3 class="title"><span class="label">1.5.4. </span>Eine Stelle in einem Puffer wird als Zahl aufbewahrt</h3>
+<p class="para">Ein Datensatz bezeichnet seine Bytes dadurch, wo sie in ihrem
+        Puffer beginnen und wie lang sie sind, nie durch einen Zeiger oder
+        ein aufbewahrtes Slice. Die Puffer wachsen, während ein Dokument
+        gefüllt wird, und ein Array, das wächst, kann verschoben werden:
+        Eine Zahl bleibt gültig, eine Adresse nicht. Aus demselben Grund
+        zählen die Stellen im Datensatz einer Schrift vom Anfang von
+        <code class="property">font_data</code> an, dem einen Puffer aller
+        Schriftdateien, und nicht vom Anfang der eigenen Datei der
+        Schrift. Wer sich ein Slice eines Puffers holt, benutzt es sofort,
+        wie <code class="function">finish</code> es tut, wenn es die Bytes eines
+        Bildes schreibt. Zwei Slices bekommt der Aufrufer, und sie sind
+        nur eine Zeit lang gültig, wie ihre Beschreibungen sagen: das von
+        <code class="function">form_content</code>, bis das nächste Bild
+        angenommen, die Datei erzeugt oder das Dokument geleert wird,
+        und das von <code class="function">finish</code>, bis das Dokument geleert
+        wird.</p>
+</section>
+<section id="dev-overview-utf8" class="section">
+<h3 class="title"><span class="label">1.5.5. </span>Text ist UTF-8, und ein einziger Decoder liest ihn</h3>
+<p class="para">Überall, wo das Paket Text annimmt – einen Textlauf, der
+        gesetzt oder gemessen werden soll, einen Titel –, ist er UTF-8,
+        und er wird Zeichen für Zeichen mit
+        <code class="function">PdfFont<wbr>.decode</code> und
+        <code class="function">PdfFont<wbr>.decoded</code> gelesen. Keine Prozedur liest
+        die Zeichen eines Textes auf andere Weise. (Auch die Namen der
+        Schriftfamilien sind UTF-8; sie werden Byte für Byte verglichen,
+        bei den Buchstaben A bis Z ohne Rücksicht auf Groß- und
+        Kleinschreibung: <a class="xref" href="dev-fonts.html#dev-fonts-family-utf8">Abschnitt 3.11.9</a>.) Für ein
+        Byte, mit dem kein Zeichen beginnt, und für eine Folge, die zu
+        früh abbricht, liefern die beiden U+FFFD und ein Byte. So bringt
+        kein noch so beschädigter Text eine Schleife dazu, stehen zu
+        bleiben oder über sein Ende hinaus zu lesen. Eine neue Prozedur,
+        die Text annimmt, durchläuft ihn ebenso. Dann stimmen Messen und
+        Setzen darin überein, welche Zeichen es sind.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> setzt einen Textlauf mit
+        Zeichen von einem bis vier Byte und misst Textläufe mit Zeichen
+        von einem, zwei und vier Byte.</p>
+</section>
+<section id="dev-overview-machine" class="section">
+<h3 class="title"><span class="label">1.5.6. </span>Nichts hängt vom Datum oder vom Rechner ab</h3>
+<p class="para">Das Paket fragt nach keiner Uhrzeit, keinem Namen, keiner
+        Zufallszahl und keiner Einstellung des Systems, und es rechnet nur
+        mit ganzen Zahlen. Aus seiner Umgebung nimmt es allein das, was
+        ein Aufrufer ihm übergibt, und die Dateien, auf die ein
+        <code class="classname">PdfFontFiles</code> verwiesen wird – und, wenn
+        zwei Dateien eines Verzeichnisses dieselbe Familie und denselben
+        Schnitt haben, welche von ihnen das System zuerst aufführt. Was
+        daraus für die Datei folgt, ist die erste Regel in
+        <a class="xref" href="dev-file.html#dev-file-must">Abschnitt 2.7</a>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-developer.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Entwicklerhandbuch</span></a><a rel="next" class="next" href="dev-file.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Wie die Datei geschrieben wird</span></a></nav>
+</footer>
+</body>
+</html>

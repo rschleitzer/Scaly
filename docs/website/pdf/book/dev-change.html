@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-testing.html" title="Chapter 5. Tests and Tools">
 <link rel="next" href="dev-books.html" title="Chapter 7. How These Books Are Made">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-change.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 6. How a Change Is Made, and a Version Published</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html" title="Chapter 5. Tests and Tools"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.html" title="Chapter 7. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-change.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="dev-change" class="chapter">
@@ -205,7 +207,8 @@
         <a class="xref" href="ref-document.html">Chapter 9, “PdfDocument” in <cite>User's Guide</cite></a> under its declaration, a limit
         in <a class="xref" href="not-here.html">Appendix A, “What Is Not Here” in <cite>User's Guide</cite></a>, a new invariant in the chapter
         of this book it belongs to, as a section with an ID and a
-        title that says the rule. The declarations the reference
+        title that says the rule, and all of it in both languages
+        (<a class="xref" href="dev-books.html#dev-books-languages">Section 7.7</a>). The declarations the reference
         quotes are held against the source by
         <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code>, so a declaration
         that changed fails the books' check until the reference says
@@ -263,7 +266,8 @@
           written for on their title pages; that is the four lines
           <code class="tag">releaseinfo</code> of
           <code class="filename">book<span class="nb">/p</span>df-<wbr>book.xml</code>, one for the set and
-          one for each book.</p>
+          one for each book, and the same four in the German set,
+          <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>.</p>
 </li>
 <li class="listitem"><p class="para">At the root of the repository:</p>
 <pre class="programlisting">

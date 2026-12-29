@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 33. Die Kommandozeile – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="reference.html" title="Teil IV. Referenz">
+<link rel="prev" href="reference.html" title="Teil IV. Referenz">
+<link rel="next" href="specifications.html" title="Kapitel 34. Stylesheets als Dokumente">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../command-line.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="reference.html">Teil IV. Referenz</a></li><li><span aria-current="page">Kapitel 33. Die Kommandozeile</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="specifications.html" title="Kapitel 34. Stylesheets als Dokumente"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../command-line.html">English</a></nav>
+</header>
+<main id="text">
+<section id="command-line" class="chapter">
+<h1 class="title"><span class="label">Kapitel 33. </span>Die Kommandozeile</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="command-line.html#command-line-form"><span class="label">33.1. </span>Die Form eines Befehls</a></li>
+<li class="section"><a href="command-line.html#command-line-options"><span class="label">33.2. </span>Die Optionen</a></li>
+<li class="section"><a href="command-line.html#command-line-stylesheet"><span class="label">33.3. </span>Das Stylesheet</a></li>
+<li class="section"><a href="command-line.html#command-line-type"><span class="label">33.4. </span>Das Backend und seine Datei</a></li>
+<li class="section"><a href="command-line.html#command-line-variables"><span class="label">33.5. </span>Definitionen von der Kommandozeile</a></li>
+<li class="section"><a href="command-line.html#command-line-finding"><span class="label">33.6. </span>Wie der Parser findet, was ein Dokument nennt</a></li>
+<li class="section"><a href="command-line.html#command-line-catalogs"><span class="label">33.7. </span>Kataloge</a><ol>
+<li class="section"><a href="command-line.html#command-line-catalogs-which"><span class="label">33.7.1. </span>Welche Kataloge gelesen werden</a></li>
+<li class="section"><a href="command-line.html#command-line-catalogs-declaration"><span class="label">33.7.2. </span>Die SGML-Deklaration aus einem Katalog</a></li>
+</ol>
+</li>
+<li class="section"><a href="command-line.html#command-line-search"><span class="label">33.8. </span>Suchverzeichnisse und eingeschränktes Lesen</a></li>
+<li class="section"><a href="command-line.html#command-line-include"><span class="label">33.9. </span>Teile eines Dokumenttyps einschalten</a></li>
+<li class="section"><a href="command-line.html#command-line-messages"><span class="label">33.10. </span>Meldungen</a><ol>
+<li class="section"><a href="command-line.html#command-line-warnings"><span class="label">33.10.1. </span>Warnungen, und ausgeschaltete Fehler</a></li>
+</ol>
+</li>
+<li class="section"><a href="command-line.html#command-line-encoding"><span class="label">33.11. </span>Kodierungen und Zeilenenden</a></li>
+<li class="section"><a href="command-line.html#command-line-environment"><span class="label">33.12. </span>Die Umgebung</a></li>
+<li class="section"><a href="command-line.html#command-line-status"><span class="label">33.13. </span>Der Exit-Status</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel ist die Referenz für den Aufruf von
+    <b class="command">dazzle</b>: die Form eines Befehls, jede Option, der Weg,
+    auf dem der Parser die Dateien findet, aus denen ein Dokument besteht,
+    die Umgebungsvariablen, die gelesen werden, und die Bedeutung des
+    Exit-Status. Jede Option wurde für dieses Kapitel ausgeführt, einmal mit
+    richtigen und einmal mit falschen Angaben. Für die falschen gilt im
+    Programm eine kurze Regel: Ein Fehler wird auf der
+    Standardfehlerausgabe gemeldet, der Exit-Status ist dann nicht 0, und
+    ein Befehl, mit dem das Programm nichts anfangen kann, liest und
+    schreibt nichts.</p>
+<p class="para">Die Beispiele verwenden einen Brief,
+    <code class="filename">letter.xml</code>, der seinen Dokumenttyp mit einem
+    öffentlichen Bezeichner und mit einem Dateinamen nennt:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> letter PUBLIC <span class="s">"-//Example//DTD Letter//EN"</span> <span class="s">"letter.dtd"</span>&#62;
+&#60;<span class="t">letter</span> <span class="a">date</span>=<span class="s">"2026-03-01"</span>&#62;
+  &#60;<span class="t">to</span>&#62;Ada&#60;/<span class="t">to</span>&#62;
+  &#60;<span class="t">p</span>&#62;The parcel has arrived (<span class="e">&#38;status;</span>).&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">letter</span>&#62;</code></pre>
+<p class="para">Der Dokumenttyp liegt als <code class="filename">dtd<span class="nb">/l</span>etter.dtd</code> in
+    einem eigenen Verzeichnis, also nicht dort, wo der Brief ihn sucht. Wie
+    man den Parser dazu bringt, ihn zu finden, ist eines der Themen dieses
+    Kapitels.</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+</pre><pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!ELEMENT</span> letter (to, p+)&#62;
+<span class="d">&#60;!ATTLIST</span> letter
+          date  CDATA  <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> to    (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA)</span>&#62;
+
+<span class="c">&#60;!-- -i draft on the command line turns this section on --&#62;</span>
+<span class="d">&#60;!ENTITY</span>  % draft <span class="s">"IGNORE"</span>&#62;
+&#60;![%draft;[
+&#60;!ENTITY  status "DRAFT"&#62;
+]]&#62;
+<span class="d">&#60;!ENTITY</span>  status <span class="s">"final"</span>&#62;</code></pre></div>
+<p class="para">Für alle Beispiele genügen zwei Stylesheets:
+    <code class="filename">plain.dsl</code> schreibt den Empfänger und die Absätze
+    als Textzeilen, und <code class="filename">page.dsl</code> setzt den Brief auf
+    eine Seite.</p>
+<section id="command-line-form" class="section">
+<h2 class="title"><span class="label">33.1. </span>Die Form eines Befehls</h2>
+<pre class="programlisting">
+<code>dazzle <var class="replaceable">options</var> <var class="replaceable">file</var> ...</code></pre>
+<p class="para"><span id="command-line-form-indexterm-1" class="indexterm"></span><span id="command-line-form-indexterm-2" class="indexterm"></span><span id="command-line-form-indexterm-3" class="indexterm"></span>Die Optionen stehen am Anfang. Das erste Argument, das keine
+      Option ist, beendet sie, und von da an ist alles eine Datei. Eine
+      Option besteht aus einem Bindestrich und einem Buchstaben; wenn sie
+      ein Argument hat, steht es dahinter, mit oder ohne Leerzeichen.
+      Optionen ohne Argument lassen sich zusammenschreiben. Die meisten
+      Optionen des Parsers haben auch einen langen Namen. Er wird mit zwei
+      Bindestrichen geschrieben und mit einem Gleichheitszeichen vor dem
+      Argument, und er darf gekürzt werden, solange er eindeutig bleibt.
+      Zwei Bindestriche allein beenden die Optionen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -vtsgml -dplain.dsl -csystem.cat -- xml.dcl letter.xml</kbd>
+dazzle:I: "dazzle" version "0.2.0"
+To Ada
+The parcel has arrived (final).</pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle --catalog=system.cat --max-err=3 -t sgml -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Eine Option, die das Programm nicht kennt, beendet den Lauf
+      sofort, und zwar mit dem Status 1:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -q -t sgml -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: invalid option "q"
+dazzle:I: Try the "--help" option for more information.
+status 1</pre>
+<p class="para"><span id="command-line-form-indexterm-4" class="indexterm"></span><span id="command-line-form-indexterm-5" class="indexterm"></span>Mehrere Dateien sind nicht mehrere Dokumente. Sie werden
+      nacheinander als <em class="emphasis">ein</em> Dokument gelesen, als hätte
+      man sie aneinandergehängt. Darauf beruht der übliche Befehl für XML:
+      <code class="filename">xml.dcl</code> ist der Anfang des Dokuments, nämlich
+      seine SGML-Deklaration, und die Datei mit dem XML ist der Rest
+      (<a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“</a>).
+      Auf dieselbe Weise lässt sich ein Dokument aufteilen. Hier steht sein
+      Prolog in einer Datei und sein Inhalt in einer anderen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d plain.dsl xml.dcl head.xml body.xml</kbd>
+To Bo
+A letter in two files.</pre>
+<p class="para"><span id="command-line-form-indexterm-6" class="indexterm"></span>Eine Datei mit dem Namen <code class="literal">-</code> ist die
+      Standardeingabe. Aus der Standardeingabe kommt das Dokument auch dann,
+      wenn gar keine Datei genannt ist.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c system.cat -d plain.dsl xml.dcl - &#60; letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Das Programm beschreibt seine Optionen selbst: zuerst die des
+      Parsers, dann die der Satzmaschine.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle --help</kbd>
+Usage: dazzle [OPTION] SYSID...
+Short options need the same arguments as their long forms.
+  -b, --encoding=NAME         Use encoding NAME for output.
+  -f, --error-file=FILE       Write error messages to file FILE.
+  -v, --version               Display the program version.
+  -h, --help                  Show this help text.
+  -c, --catalog=SYSID         Use catalog SYSID.
+  -C, --catalogs              Arguments are catalogs, use DOCUMENT entry.
+  -D, --directory=DIRECTORY   Search files in directory DIRECTORY.
+  -R, --restricted            Restrict file reading (for use in Web apps).
+  -a, --activate=NAME         Make doctype or linktype NAME active.
+  -A, --architecture=NAME     Parse wrt. architecture NAME.
+  -E, --max-errors=NUMBER     Give up after NUMBER errors.
+  -e, --open-entities         Show open entities in error messages.
+  -g, --open-elements         Show open elements in error messages.
+  -n, --error-numbers         Show error numbers in error messages.
+  -x, --references            Show references in error messages.
+  -i, --include=NAME          Define parameter entity NAME as "INCLUDE".
+  -w, --warning=TYPE          Enable warning TYPE.
+  -G                          Debug mode: an error in an expression says where it was called from.
+  -2                          Enable the DSSSL2 forms: begin, set!, more qualifiers of patterns.
+  -d FILE                     Use the DSSSL specification FILE (FILE#ID: the one with that ID).
+  -V DEFINITION               Define a variable: NAME, NAME=STRING or "(define NAME VALUE)".
+  -s                          Strict mode: no character names beyond the standard's.
+  -t TYPE                     Write output of TYPE: fot, rtf, tex, mif, html, sgml, xml, pdf or canvas.
+  -o FILE                     Write the output to FILE.
+      --locations=FILE        With -t pdf, -t canvas: write where the elements with an ID are to FILE.
+      --origins               With -t canvas: say what of the document each line sets.
+      --apart                 With -t canvas: write each page as a line of its own.</pre>
+</section>
+<section id="command-line-options" class="section">
+<h2 class="title"><span class="label">33.2. </span>Die Optionen</h2>
+<p class="para"><span id="command-line-options-indexterm-1" class="indexterm"></span>Die Optionen der Satzmaschine:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-d</span></code>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Das Stylesheet. Steht
+              <code class="literal">#<var class="replaceable">ID</var></code> hinter dem
+              Namen, so ist es die Spezifikation mit dieser ID in der Datei
+              (<a class="xref" href="command-line.html#command-line-stylesheet">Abschnitt 33.3</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t</span></code>
+              <var class="replaceable">Typ</var></td>
+<td class="entry">Das Backend
+              (<a class="xref" href="command-line.html#command-line-type">Abschnitt 33.4</a>). Ohne diese Option:
+              <code class="literal">fot</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-o</span></code>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Die Datei, die das Backend schreibt, anstelle der Datei,
+              deren Namen es selbst bilden würde
+              (<a class="xref" href="command-line.html#command-line-type">Abschnitt 33.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code>
+              <var class="replaceable">Definition</var></td>
+<td class="entry">Eine Definition, die vor denen des Stylesheets kommt
+              (<a class="xref" href="command-line.html#command-line-variables">Abschnitt 33.5</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-2</span></code></td>
+<td class="entry">Die Formen der Ausdruckssprache, die die Satzmaschine als
+              Erweiterungen gesondert führt, etwa
+              <code class="literal">begin</code> und <code class="literal">set!</code>, und
+              einige Zusätze von Mustern
+              (<a class="xref" href="conformance.html">Kapitel 36, „dazzle und die Norm“</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-G</span></code></td>
+<td class="entry">Fehlersuche: Auf einen Fehler in einem Ausdruck folgen
+              die Stellen, von denen aus der Ausdruck aufgerufen wurde
+              (<a class="xref" href="command-line.html#command-line-messages">Abschnitt 33.10</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-s</span></code></td>
+<td class="entry">Strenge: Die Zeichennamen, die die Satzmaschine über die
+              Norm hinaus kennt, darunter <code class="literal">#\space</code>, sind
+              dann unbekannt. So lässt sich prüfen, ob sich ein Stylesheet
+              auf sie verlässt.</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--o</span>rigins</code>,
+              <span id="command-line-options-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--a</span>part</code></td>
+<td class="entry">Mit <code class="option"><span class="nb">-t c</span>anvas</code>: was in der
+              Seitenbeschreibung steht und wie sie aufgeteilt ist
+              (<a class="xref" href="page-description.html#page-description-origins">Abschnitt 24.3</a>,
+              <a class="xref" href="page-description.html#page-description-apart">Abschnitt 24.5</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--l</span>ocations</code>=<var class="replaceable">Datei</var></td>
+<td class="entry">Mit <code class="option"><span class="nb">-t p</span>df</code> und
+              <code class="option"><span class="nb">-t c</span>anvas</code>: eine Datei, die angibt, wo die
+              Elemente mit einer ID beginnen
+              (<a class="xref" href="page-description.html#page-description-locations">Abschnitt 24.6</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Optionen des Parsers, die <b class="command">dazzle</b> von OpenSP
+      hat:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-c</span></code>
+              <var class="replaceable">Datei</var>,
+              <span id="command-line-options-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--c</span>atalog</code></td>
+<td class="entry">Ein Katalog. Kann mehrfach angegeben werden
+              (<a class="xref" href="command-line.html#command-line-catalogs">Abschnitt 33.7</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-C</span></code>,
+              <span id="command-line-options-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--c</span>atalogs</code></td>
+<td class="entry">Die Dateien des Befehls sind Kataloge, und einer von
+              ihnen nennt das Dokument
+              (<a class="xref" href="command-line.html#command-line-catalogs">Abschnitt 33.7</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-D</span></code>
+              <var class="replaceable">Verzeichnis</var>,
+              <span id="command-line-options-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--d</span>irectory</code></td>
+<td class="entry">Ein Verzeichnis, in dem Dateien gesucht werden, die nicht
+              dort liegen, wo ihr Name es angibt. Kann mehrfach angegeben
+              werden (<a class="xref" href="command-line.html#command-line-search">Abschnitt 33.8</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-i</span></code>
+              <var class="replaceable">Name</var>,
+              <span id="command-line-options-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--i</span>nclude</code></td>
+<td class="entry">Die Parameterentität
+              <var class="replaceable">Name</var> ist
+              <code class="literal">INCLUDE</code>
+              (<a class="xref" href="command-line.html#command-line-include">Abschnitt 33.9</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-w</span></code>
+              <var class="replaceable">Typ</var>,
+              <span id="command-line-options-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--w</span>arning</code></td>
+<td class="entry">Schaltet eine Art von Warnung ein oder eine Art von
+              Fehler aus (<a class="xref" href="command-line.html#command-line-messages">Abschnitt 33.10</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-E</span></code>
+              <var class="replaceable">Zahl</var>,
+              <span id="command-line-options-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--m</span>ax<span class="nb">-e</span>rrors</code></td>
+<td class="entry">Nach so vielen Fehlern gibt der Parser auf. Ohne diese
+              Option: 200; 0 bedeutet keine Grenze.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-e</span></code>, <code class="option"><span class="nb">-g</span></code>,
+              <code class="option"><span class="nb">-n</span></code>, <code class="option"><span class="nb">-x</span></code></td>
+<td class="entry">Mehr Angaben in jeder Meldung über das Dokument: die
+              offenen Entitäten, die offenen Elemente, die Nummer der
+              Meldung, die Abschnitte der SGML-Norm
+              (<a class="xref" href="command-line.html#command-line-messages">Abschnitt 33.10</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-f</span></code>
+              <var class="replaceable">Datei</var>,
+              <span id="command-line-options-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--e</span>rror<span class="nb">-f</span>ile</code></td>
+<td class="entry">Die Meldungen gehen in die Datei
+              <var class="replaceable">Datei</var> und nicht auf die
+              Standardfehlerausgabe
+              (<a class="xref" href="command-line.html#command-line-messages">Abschnitt 33.10</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-b</span></code>
+              <var class="replaceable">Name</var>,
+              <span id="command-line-options-indexterm-14" class="indexterm"></span><code class="option"><span class="nb">--e</span>ncoding</code></td>
+<td class="entry">Die Kodierung der Ausgabe
+              (<a class="xref" href="command-line.html#command-line-encoding">Abschnitt 33.11</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-15" class="indexterm"></span><code class="option"><span class="nb">-a</span></code>
+              <var class="replaceable">Name</var>,
+              <span id="command-line-options-indexterm-16" class="indexterm"></span><code class="option"><span class="nb">-A</span></code>
+              <var class="replaceable">Name</var></td>
+<td class="entry">Für SGML-Dokumente, die Verknüpfungstypen oder
+              Architekturen verwenden: der Verknüpfungstyp, der aktiv ist,
+              und die Architektur, nach der das Dokument gelesen wird. Beide
+              Angaben werden an den Parser weitergereicht; für XML sind sie
+              ohne Nutzen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-R</span></code>,
+              <span id="command-line-options-indexterm-17" class="indexterm"></span><code class="option"><span class="nb">--r</span>estricted</code></td>
+<td class="entry">Gelesen werden nur Dateien in den Verzeichnissen, die mit
+              <code class="option"><span class="nb">-D</span></code> genannt sind, und unterhalb davon
+              (<a class="xref" href="command-line.html#command-line-search">Abschnitt 33.8</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-18" class="indexterm"></span><code class="option"><span class="nb">-v</span></code>,
+              <span id="command-line-options-indexterm-19" class="indexterm"></span><code class="option"><span class="nb">--v</span>ersion</code></td>
+<td class="entry">Gibt die Version aus. Ist keine Datei genannt, so ist das
+              alles; ist eine genannt, geht der Lauf weiter.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-h</span></code>,
+              <code class="option"><span class="nb">--h</span>elp</code></td>
+<td class="entry">Gibt die Liste aus dem vorigen Abschnitt aus und beendet
+              den Lauf.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -v; echo "status $?"</kbd>
+dazzle:I: "dazzle" version "0.2.0"
+status 0</pre>
+<p class="para">Die Version geht auf die Standardfehlerausgabe, als Meldung der
+      Art <code class="literal">I</code>, das heißt als Information. Ein Befehl, der
+      auch ein Dokument nennt, gibt zuerst seine Version aus und tut dann
+      seine Arbeit. Das ist nützlich, wenn ein Build protokolliert
+      wird:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -v -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+dazzle:I: "dazzle" version "0.2.0"
+To Ada
+The parcel has arrived (final).</pre>
+</section>
+<section id="command-line-stylesheet" class="section">
+<h2 class="title"><span class="label">33.3. </span>Das Stylesheet</h2>
+<p class="para"><span id="command-line-stylesheet-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-d</span></code> nennt die Datei des Stylesheets. Eine Datei
+      kann mehrere Spezifikationen enthalten. Genommen wird die erste, außer
+      wenn auf den Namen <code class="literal">#</code> und die ID einer anderen folgen
+      (Einzelheiten stehen in
+      <a class="xref" href="specifications.html">Kapitel 34, „Stylesheets als Dokumente“</a>,
+      ein Beispiel in <a class="xref" href="patterns.html#patterns-choosing">Abschnitt 32.3</a>). Ist
+      <code class="option"><span class="nb">-d</span></code> zweimal angegeben, so zählt die letzte
+      Angabe.</p>
+<p class="para">Ohne <code class="option"><span class="nb">-d</span></code> gibt es kein Stylesheet. Die Satzmaschine
+      meldet das und tut sonst nichts; auch das Dokument wird nicht
+      gelesen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c system.cat xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: no DSSSL specification: use -d to specify
+status 1</pre>
+<p class="para"><span id="command-line-stylesheet-indexterm-2" class="indexterm"></span>Wer von Jade kommt, sollte zwei Dinge wissen, die Jade tat und
+      <b class="command">dazzle</b> nicht tut. Es sucht im Dokument nicht nach
+      einer Verarbeitungsanweisung, die das Stylesheet nennt
+      (<code class="literal">&#60;?xml<span class="nb">-s</span>tylesheet ...?&#62;</code> oder
+      <code class="literal">&#60;?dsssl ...?&#62;</code>). Und es probiert
+      auch nicht den Namen des Dokuments mit <code class="filename">.dsl</code>
+      anstelle seiner Endung. Das Stylesheet wird immer auf der Kommandozeile
+      genannt.</p>
+<p class="para">Gibt es die Datei des Stylesheets nicht, so endet der Lauf
+      ebenso, bevor etwas gelesen oder geschrieben wird:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c system.cat -d nosuch.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot open "nosuch.dsl" (No such file or directory)
+status 1</pre>
+<p class="para">Dasselbe geschieht, wenn der Name ein Verzeichnis bezeichnet, wenn
+      die Datei zwar da ist, aber keine Spezifikation enthält, und wenn sie
+      keine mit der verlangten ID enthält
+      (<a class="xref" href="specifications.html#specifications-choice">Abschnitt 34.3</a>). OpenJade meldet in diesen
+      Fällen die Datei und verarbeitet das Dokument dann ganz ohne Regeln.
+      Das ergibt den bloßen Text und den Status 0, und ein Build, der für
+      OpenJade geschrieben war und weder auf die Meldungen noch auf die
+      Ausgabe achtete, hat es nie bemerkt. Hier schreibt ein solcher Lauf nichts.</p>
+</section>
+<section id="command-line-type" class="section">
+<h2 class="title"><span class="label">33.4. </span>Das Backend und seine Datei</h2>
+<p class="para"><span id="command-line-type-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t</span></code> wählt das Backend mit einem der folgenden
+      Namen. Was jedes von ihnen schreibt, beschreibt
+      <a class="xref" href="backends.html">Kapitel 35, „Die Backends“</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">Schreibt</th>
+<th class="entry" scope="col">Wohin, bei <code class="filename">letter.xml</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">fot</code></td>
+<td class="entry">den Flow-Objekt-Baum, als XML</td>
+<td class="entry"><code class="filename">letter.fot</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pdf</code></td>
+<td class="entry">Seiten, als PDF</td>
+<td class="entry"><code class="filename">letter.pdf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">canvas</code></td>
+<td class="entry">dieselben Seiten, als Beschreibung in JSON</td>
+<td class="entry"><code class="filename">letter.json</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rtf</code></td>
+<td class="entry">Rich Text Format</td>
+<td class="entry"><code class="filename">letter.rtf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">tex</code></td>
+<td class="entry">Eingabe für TeX mit den Makros von JadeTeX</td>
+<td class="entry"><code class="filename">letter.tex</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mif</code></td>
+<td class="entry">Maker Interchange Format</td>
+<td class="entry"><code class="filename">letter.mif</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">html</code></td>
+<td class="entry">HTML mit einer Stilvorlage in CSS</td>
+<td class="entry"><code class="filename">letter.html</code>,
+              <code class="filename">letter.css</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sgml</code>, <code class="literal">xml</code></td>
+<td class="entry">Text, mit den Klassen der Transformation</td>
+<td class="entry">auf die Standardausgabe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Name darf auf jeden seiner Anfänge gekürzt werden, bis hin zum
+      ersten Buchstaben: <code class="option"><span class="nb">-t x</span></code> ist
+      <code class="literal">xml</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t x -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Ein Name, mit dem keiner der genannten beginnt, wird gemeldet,
+      ebenso ein leerer Name, und der Lauf endet dort. Nichts wird gelesen
+      und nichts geschrieben:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t postscript -c system.cat -d page.dsl xml.dcl letter.xml; echo "status $?"; ls letter.*</kbd>
+dazzle:E: unknown output type "postscript"
+status 1
+letter.xml</pre>
+<p class="para">An einen Namen lassen sich Optionen des Backends anhängen, jede
+      hinter einem Bindestrich. Es gibt zwei, beide für
+      <code class="literal">sgml</code> und <code class="literal">xml</code>:
+      <code class="literal">raw</code> hält Zeilenenden aus den Tags heraus
+      (<a class="xref" href="transform-backend.html#transform-backend-names">Abschnitt 28.1</a>), und
+      <code class="literal">html</code> tut das ebenfalls und schreibt dazu ein
+      Ergebnis, das als HTML gelesen wird
+      (<a class="xref" href="transform-backend.html#transform-backend-html">Abschnitt 28.5.1</a>). Eine solche Option wird
+      ausgeschrieben. Hat das Backend sie nicht, so ist das ein Fehler wie
+      ein unbekannter Name:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-htm -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: unknown option "htm" of output type "sgml"
+status 1</pre>
+<p class="para"><span id="command-line-type-indexterm-2" class="indexterm"></span>Die Datei, die ein Backend schreibt, wird nach der letzten Datei
+      des Befehls benannt. Hat deren Endung höchstens vier Zeichen, so wird
+      sie durch die neue ersetzt; sonst wird die neue Endung angehängt. Das
+      Skript <code class="filename">names.sh</code> lässt jedes Backend mit dem Brief
+      laufen und listet auf, was dabei entstanden ist:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># names.sh: the file each backend writes when no -o names one.</span>
+<span class="k">for</span> type <span class="k">in</span> fot rtf tex mif html pdf canvas; <span class="k">do</span>
+    dazzle -t <span class="e">$type</span> -c system.cat -d page.dsl xml.dcl letter.xml
+    <span class="k">echo</span> <span class="s">"$type: $(ls | grep '^letter\.' | grep -v '^letter\.xml$' | tr '\n' ' ')"</span>
+    rm -f $(ls | grep <span class="s">'^letter\.'</span> | grep -v <span class="s">'^letter\.xml$'</span>)
+<span class="k">done</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh names.sh</kbd>
+fot: letter.fot 
+rtf: letter.rtf 
+tex: letter.tex 
+mif: letter.mif 
+html: letter.css 
+pdf: letter.pdf 
+canvas: letter.json </pre>
+<p class="para">(Das HTML-Backend hat nur seine Stilvorlage geschrieben, weil
+      <code class="filename">page.dsl</code> Seiten erzeugt. Es schreibt eine
+      HTML-Datei, wenn das Stylesheet ein <code class="literal">scroll</code>
+      erzeugt.)</p>
+<p class="para"><span id="command-line-type-indexterm-3" class="indexterm"></span>Die Regel <span class="quote">„die letzte Datei des Befehls“</span> ist wörtlich
+      gemeint. Kommt das Dokument hinter <code class="filename">xml.dcl</code> aus
+      der Standardeingabe, so ist die letzte Datei die Deklaration:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -c system.cat -d page.dsl xml.dcl - &#60; letter.xml; ls *.fot</kbd>
+xml.fot</pre>
+<p class="para"><span id="command-line-type-indexterm-4" class="indexterm"></span>Ist gar keine Datei genannt, so heißt die Ausgabe
+      <code class="filename">jade<span class="nb">-o</span>ut</code> mit der jeweiligen Endung.</p>
+<p class="para"><span id="command-line-type-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-o</span></code> gibt den Namen der Datei stattdessen selbst
+      an. Bei <code class="literal">sgml</code> und <code class="literal">xml</code> nennt die
+      Option eine Datei für das, was sonst auf die Standardausgabe ginge
+      (OpenJade beachtet sie dort nicht). Das Stylesheet bestimmt nach wie
+      vor selbst die Namen der Dateien, die es mit
+      <code class="literal">entity</code> erzeugt.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -o parcel.txt -c system.cat -d plain.dsl xml.dcl letter.xml; cat parcel.txt</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Lässt sich eine Datei nicht anlegen, so wird das gemeldet, und
+      verarbeitet wird dann nichts:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -o nowhere/letter.txt -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot open output file "nowhere/letter.txt" (No such file or directory)
+status 1</pre>
+</section>
+<section id="command-line-variables" class="section">
+<h2 class="title"><span class="label">33.5. </span>Definitionen von der Kommandozeile</h2>
+<p class="para"><span id="command-line-variables-indexterm-1" class="indexterm"></span><span id="command-line-variables-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-V</span></code> legt eine Definition an, die an die Stelle der
+      gleichnamigen Definition des Stylesheets tritt. Die Option hat drei
+      Formen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Auf der Kommandozeile</th>
+<th class="entry" scope="col">Als stünde im Stylesheet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-V</span> draft</code></td>
+<td class="entry"><code class="literal">(define draft #t)</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-V</span> title=Report</code></td>
+<td class="entry"><code class="literal">(define title "Report")</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-V</span> "(define size 12pt)"</code></td>
+<td class="entry"><code class="literal">(define size 12pt)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die zweite Form ergibt immer eine Zeichenkette, auch wenn der Text
+      wie eine Zahl oder eine Länge aussieht; die dritte ergibt jeden
+      beliebigen Wert. <a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a> zeigt alle
+      drei im Einsatz, <a class="xref" href="files.html#files-apart">Abschnitt 29.7</a> zeigt einen
+      Schalter.</p>
+</section>
+<section id="command-line-finding" class="section">
+<h2 class="title"><span class="label">33.6. </span>Wie der Parser findet, was ein Dokument nennt</h2>
+<p class="para"><span id="command-line-finding-indexterm-1" class="indexterm"></span>Ein Dokument nennt andere Dateien an drei Stellen: Seine
+      Dokumenttypdeklaration nennt den Dokumenttyp, seine
+      Entitätsdeklarationen nennen Dateien, die hereingeholt werden sollen,
+      und vor alldem muss etwas angeben, nach welcher SGML-Deklaration es
+      gelesen wird. Aus jedem dieser Namen wird nach denselben wenigen
+      Regeln eine Datei.</p>
+<p class="para">Ein Name im Dokument ist ein
+      <dfn class="firstterm">Systembezeichner</dfn><span id="command-line-finding-indexterm-2" class="indexterm"></span>, und für
+      <b class="command">dazzle</b> ist ein Systembezeichner ein Dateiname und
+      nichts weiter. Ein relativer Name gilt von dem Verzeichnis aus, in dem
+      die Datei liegt, die ihn enthält, nicht von dem Verzeichnis aus, in
+      dem das Programm läuft. Adressen in einem Netz werden nicht geholt.
+      Auch die Präfixe in spitzen Klammern, mit denen die Systembezeichner
+      von OpenSP andere Arten von Speicherorten nennen können, werden nicht
+      verstanden.</p>
+<p class="para">Laut dem Brief steht sein Dokumenttyp in
+      <code class="filename">letter.dtd</code>, und neben dem Brief gibt es keine
+      solche Datei:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:letter.xml:2:65:E: cannot open "letter.dtd" (No such file or directory)
+dazzle:letter.xml:2:65:E: DTD did not contain element declaration for document type name
+dazzle:letter.xml:3:13:E: there is no attribute "date"
+dazzle:letter.xml:3:25:E: element "letter" undefined
+dazzle:letter.xml:4:5:E: element "to" undefined
+dazzle:letter.xml:5:4:E: element "p" undefined
+dazzle:letter.xml:5:30:W: cannot generate system identifier for general entity "status"
+dazzle:letter.xml:5:30:E: general entity "status" not defined and no default entity
+dazzle:letter.xml:5:36:E: reference to entity "status" for which no system identifier could be generated
+dazzle:letter.xml:5:29: entity was defined here
+To Ada
+The parcel has arrived ().
+status 1</pre>
+<p class="para">Eine Datei wurde nicht gefunden, und neun Zeilen mit den Folgen
+      schließen sich an. Lesen Sie eine solche Liste von oben: Ohne den
+      Dokumenttyp kennt der Parser kein Element, kein Attribut und keine
+      Entität, und er meldet das bei jedem Vorkommen. Der Lauf geht trotzdem
+      weiter und endet mit dem Status 1.</p>
+<p class="para">Ein Dokument kann etwas auch mit einem <dfn class="firstterm">öffentlichen
+      Bezeichner</dfn><span id="command-line-finding-indexterm-3" class="indexterm"></span> nennen, wie es der Brief mit
+      <code class="literal"><span class="nb">-//E</span>xample<span class="nb">//D</span>TD Letter<span class="nb">//E</span>N</code> tut. Das ist ein Name,
+      der auf jedem Rechner derselbe sein soll und der nichts darüber sagt,
+      wo sich das Genannte befindet. Die Stelle, an der aus beiden Arten von
+      Namen Dateien dieses Rechners werden, ist ein Katalog.</p>
+</section>
+<section id="command-line-catalogs" class="section">
+<h2 class="title"><span class="label">33.7. </span>Kataloge</h2>
+<p class="para"><span id="ix.command-line-catalogs.1" class="indexterm"></span>Ein Katalog ist eine Textdatei mit Einträgen. Jeder Eintrag
+      besteht aus einem Schlüsselwort und einem oder zwei Namen in
+      Anführungszeichen. Kommentare stehen zwischen doppelten
+      Bindestrichen. Ein relativer Dateiname in einem Katalog gilt von dem
+      Verzeichnis aus, in dem der Katalog liegt. Der Katalog
+      <code class="filename">system.cat</code> hat einen einzigen Eintrag. Er gibt
+      an, wo die Datei liegt, die in Dokumenten
+      <code class="filename">letter.dtd</code> heißt:</p>
+<pre class="programlisting">
+<code>SYSTEM "letter.dtd" "dtd/letter.dtd"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para"><span id="command-line-catalogs-indexterm-2" class="indexterm"></span>Der Eintrag für einen öffentlichen Bezeichner heißt
+      <code class="literal">PUBLIC</code>. Für sich allein hilft er dem Brief nicht.
+      Das liegt an einer Regel, die jeden einmal überrascht: Nennt ein
+      Dokument sowohl einen öffentlichen Bezeichner als auch einen
+      Dateinamen, so gilt der Dateiname, wie er dasteht, und der Katalog
+      wird nicht gefragt.</p>
+<pre class="programlisting">
+<code>PUBLIC "-//Example//DTD Letter//EN" "dtd/letter.dtd"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c public.cat -d plain.dsl xml.dcl letter.xml 2&#62;&#38;1 | head -1</kbd>
+dazzle:letter.xml:2:65:E: cannot open "letter.dtd" (No such file or directory)</pre>
+<p class="para">XML verlangt neben jedem öffentlichen Bezeichner den Dateinamen.
+      Für XML-Dokumente wären öffentliche Bezeichner nach dieser Regel also
+      nutzlos. Der Eintrag <code class="literal">OVERRIDE YES</code> kehrt die Regel
+      für die Einträge um, die auf ihn folgen. Der Katalog
+      <code class="filename">override.cat</code>:</p>
+<pre class="programlisting">
+<code>-- the document types of this project --
+OVERRIDE YES
+PUBLIC "-//Example//DTD Letter//EN" "dtd/letter.dtd"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c override.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para"><span id="command-line-catalogs-indexterm-3" class="indexterm"></span>Die Satzmaschine wertet diese Einträge aus:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eintrag</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">PUBLIC</code>
+              <var class="replaceable">Bezeichner</var>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Was diesen öffentlichen Bezeichner hat, steht in
+              <var class="replaceable">Datei</var>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SYSTEM</code>
+              <var class="replaceable">Name</var>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Was in einem Dokument
+              <var class="replaceable">Name</var> heißt, steht in
+              <var class="replaceable">Datei</var>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ENTITY</code>
+              <var class="replaceable">Name</var>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Die Entität <var class="replaceable">Name</var>, die ohne
+              Datei deklariert ist, steht in
+              <var class="replaceable">Datei</var>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DOCTYPE</code>
+              <var class="replaceable">Name</var>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Der Dokumenttyp <var class="replaceable">Name</var>, der
+              ohne Bezeichner deklariert ist, steht in
+              <var class="replaceable">Datei</var>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">OVERRIDE YES</code>,
+              <code class="literal">OVERRIDE NO</code></td>
+<td class="entry">Ob die folgenden Einträge auch dann gelten, wenn ein
+              Dokument selbst einen Dateinamen nennt. Am Anfang eines
+              Katalogs: nein.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SGMLDECL</code>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Ein Dokument, das nicht mit einer SGML-Deklaration
+              beginnt, wird nach der Deklaration in
+              <var class="replaceable">Datei</var> gelesen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DOCUMENT</code>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Das Dokument, für einen Befehl mit
+              <code class="option"><span class="nb">-C</span></code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">CATALOG</code>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Ein weiterer Katalog, der nach diesem gelesen
+              wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DELEGATE</code>
+              <var class="replaceable">Präfix</var>
+              <var class="replaceable">Datei</var></td>
+<td class="entry">Öffentliche Bezeichner, die mit
+              <var class="replaceable">Präfix</var> beginnen, werden im Katalog
+              <var class="replaceable">Datei</var> nachgeschlagen.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Eintrag <code class="literal">ENTITY</code> erlaubt es einem Dokument,
+      eine Entität zu deklarieren, ohne anzugeben, wo sie liegt, und das dem
+      Katalog zu überlassen. <code class="filename">signed.xml</code> deklariert
+      <code class="literal">&#60;!ENTITY signature SYSTEM&#62;</code> und schließt
+      seinen Absatz mit einer Referenz auf diese Entität. Im Katalog
+      <code class="filename">entity.cat</code> steht
+      <code class="literal">ENTITY signature "signature.txt"</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c entity.cat -d plain.dsl xml.dcl signed.xml</kbd>
+To Di
+Yours, the shop</pre>
+<p class="para"><code class="literal">DOCTYPE</code> leistet dasselbe für einen
+      Dokumenttyp. <code class="filename">bare.xml</code> beginnt mit
+      <code class="literal">&#60;!DOCTYPE letter SYSTEM&#62;</code>, also mit einem
+      Namen und ohne ein Wort darüber, wo die Deklarationen liegen. Im
+      Katalog <code class="filename">doctype.cat</code> steht
+      <code class="literal">DOCTYPE letter "dtd<span class="nb">/l</span>etter.dtd"</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c doctype.cat -d plain.dsl xml.dcl bare.xml</kbd>
+To Cy
+A document type without an identifier.</pre>
+<p class="para">Ein Eintrag aus den Katalogen von OpenSP wird gelesen und bleibt
+      ohne Wirkung: <code class="literal">DTDDECL</code>. Er würde die
+      SGML-Deklaration nach dem öffentlichen Bezeichner des Dokumenttyps
+      auswählen. Der Katalog <code class="filename">unsupported.cat</code> enthält
+      ihn, doch das hilft nicht:</p>
+<pre class="programlisting">
+<code>DTDDECL "-//Example//DTD Letter//EN" "xml.dcl"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c unsupported.cat -c system.cat -d plain.dsl letter.xml 2&#62;&#38;1 | head -1</kbd>
+dazzle:dtd/letter.dtd:1:25:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified</pre>
+<p class="para">(Diese Meldung erscheint, wenn ein für XML geschriebener
+      Dokumenttyp nach der SGML-Deklaration gelesen wird, die ohne Angabe
+      gilt.)</p>
+<section id="command-line-catalogs-which" class="section">
+<h3 class="title"><span class="label">33.7.1. </span>Welche Kataloge gelesen werden</h3>
+<p class="para"><span id="command-line-catalogs-which-indexterm-1" class="indexterm"></span>Bei einem Lauf liest der Parser die folgenden Kataloge. Von zwei
+        Einträgen für dieselbe Sache gilt der, den er zuerst liest:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">die mit <span id="command-line-catalogs-which-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-c</span></code> genannten, in der Reihenfolge
+            der Kommandozeile. Gibt es einen davon nicht, ist das ein
+            Fehler, der den Lauf beendet, bevor etwas gelesen wird:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c nosuch.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot open "nosuch.cat" (No such file or directory)
+status 1</pre>
+</li>
+<li class="listitem"><p class="para">eine Datei namens <code class="filename">catalog</code> im
+            Verzeichnis des Dokuments, wenn es eine gibt. Die
+            Umgebungsvariable <span id="command-line-catalogs-which-indexterm-3" class="indexterm"></span><code class="literal">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code>
+            mit dem Wert <code class="literal">NO</code> oder <code class="literal">0</code>
+            schaltet das aus. <span class="quote">„Das Dokument“</span> ist immer das,
+            was gerade geparst wird. Das Stylesheet wird als eigenes
+            Dokument geparst; für das Stylesheet ist es deshalb die Datei
+            <code class="filename">catalog</code> neben dem Stylesheet, und für eine
+            Spezifikation, die ein Stylesheet aus einer anderen Datei
+            verwendet, die Datei neben jener anderen.</p>
+</li>
+<li class="listitem"><p class="para">die in der Umgebungsvariablen
+            <span id="command-line-catalogs-which-indexterm-4" class="indexterm"></span><code class="literal">SGML_CATALOG_<wbr>FILES</code> genannten, durch
+            Doppelpunkte getrennt (unter Windows durch Semikolons).</p>
+</li>
+</ol>
+</div>
+<pre class="screen">
+$ <kbd class="userinput">SGML_CATALOG_FILES=override.cat dazzle -t sgml -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Der Katalog <code class="filename">other.cat</code> leitet
+        <code class="filename">letter.dtd</code> auf eine andere Datei um, in der die
+        Entität <code class="literal">status</code> einen anderen Text hat. Wird er
+        zuerst genannt, setzt er sich durch:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c other.cat -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (from the other catalog).</pre>
+<p class="para"><span id="command-line-catalogs-which-indexterm-5" class="indexterm"></span>Auch das Stylesheet ist ein SGML-Dokument, und die Kataloge, mit
+        denen es geparst wird, werden auf dieselbe Weise gefunden. Die
+        Kataloge der Kommandozeile und der Umgebung sind dieselben wie beim
+        Dokument, der Katalog neben der Datei ist ein eigener. Danach kommt
+        noch einer, den das Programm mitbringt: der Katalog, der angibt, wo
+        der Dokumenttyp der Stylesheets liegt. Das Programm bewahrt diesen
+        Katalog und die Dateien, die er nennt, in einem Verzeichnis
+        <code class="filename">.cache/<wbr>dazzle</code> im Benutzerverzeichnis auf. Dorthin
+        schreibt es sie, wenn es zum ersten Mal läuft. Neben dem Programm
+        muss nichts installiert sein, und in dem Verzeichnis, in dem es
+        gestartet wird, sucht das Programm nichts davon.</p>
+</section>
+<section id="command-line-catalogs-declaration" class="section">
+<h3 class="title"><span class="label">33.7.2. </span>Die SGML-Deklaration aus einem Katalog</h3>
+<p class="para"><span id="command-line-catalogs-declaration-indexterm-1" class="indexterm"></span><span id="command-line-catalogs-declaration-indexterm-2" class="indexterm"></span><span id="command-line-catalogs-declaration-indexterm-3" class="indexterm"></span><code class="literal">SGMLDECL</code> verspricht, dass
+        <code class="filename">xml.dcl</code> auf der Kommandozeile entfallen kann.
+        Das trifft zu, unter einer Bedingung, die sich aus dem vorigen
+        Absatz ergibt. In einem Katalog, der mit <span id="command-line-catalogs-declaration-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-c</span></code>
+        angegeben ist, gilt der Eintrag auch für das Stylesheet. Ein
+        Stylesheet ist aber kein XML, und sein Dokumenttyp wird dann nach
+        der falschen Deklaration gelesen:</p>
+<pre class="programlisting">
+<code>SGMLDECL "xml.dcl"
+SYSTEM   "letter.dtd" "dtd/letter.dtd"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c declared.cat -d plain.dsl letter.xml 2&#62;&#38;1 | sed 's|:.*/|:.../|' | head -3</kbd>
+dazzle:.../style-sheet.dtd:11:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:13:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:14:2:E: unknown declaration type "attlist"</pre>
+<p class="para">(Das <b class="command">sed</b> im Befehl schneidet aus jeder Meldung
+        das Verzeichnis heraus; es ist das eben beschriebene im
+        Benutzerverzeichnis.)</p>
+<p class="para">Der Eintrag funktioniert dort, wo nur das Dokument ihn sieht.
+        Eine solche Stelle ist der Katalog neben dem Dokument, vorausgesetzt,
+        das Stylesheet liegt in einem anderen Verzeichnis. Das Verzeichnis
+        <code class="filename">letters</code> enthält einen Brief und diesen
+        <code class="filename">catalog</code>:</p>
+<pre class="programlisting">
+<code>SGMLDECL "../xml.dcl"
+OVERRIDE YES
+PUBLIC "-//Example//DTD Letter//EN" "../dtd/letter.dtd"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d plain.dsl letters/ada.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Im Befehl stehen weder Deklaration noch Katalog: Ein solches
+        Verzeichnis von Dokumenten erklärt sich selbst. Die Voraussetzung
+        ist ernst zu nehmen. Wird dasselbe Stylesheet in dieses Verzeichnis
+        kopiert, liegt der Katalog auch neben dem Stylesheet, und mit dem
+        Katalog bekommt das Stylesheet die Deklaration:</p>
+<pre class="screen">
+$ <kbd class="userinput">cp plain.dsl letters/own.dsl &#38;&#38; dazzle -t sgml -d letters/own.dsl letters/ada.xml 2&#62;&#38;1 | sed 's|:.*/|:.../|' | head -n 3; rm letters/own.dsl</kbd>
+dazzle:.../style-sheet.dtd:11:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:13:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:14:2:E: unknown declaration type "attlist"</pre>
+<p class="para">Ebenso ergeht es einem Stylesheet an jedem anderen Ort, wenn
+        neben ihm eine Datei namens <code class="filename">catalog</code> mit einem
+        solchen Eintrag liegt, gleichgültig, was das Verzeichnis des
+        Dokuments enthält:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir kept &#38;&#38; cp plain.dsl kept/ &#38;&#38; echo 'SGMLDECL "../xml.dcl"' &#62; kept/catalog &#38;&#38; dazzle -t sgml -d kept/plain.dsl letters/ada.xml 2&#62;&#38;1 | sed 's|:.*/|:.../|' | head -n 3; rm -r kept</kbd>
+dazzle:.../style-sheet.dtd:11:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:13:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:14:2:E: unknown declaration type "attlist"</pre>
+<p class="para">Die Meldungen nennen den Dokumenttyp der Stylesheets und nie den
+        Katalog. Deshalb ist die Ursache beim ersten Mal schwer zu finden.
+        Eine Regel vermeidet das Problem: Ein Katalog, der eine
+        SGML-Deklaration nennt, liegt nur neben Dokumenten. Ein Verzeichnis
+        mit Stylesheets darf einen Katalog für die öffentlichen Bezeichner
+        haben, die seine Dateien verwenden; die großen Sammlungen halten es
+        so. Dieser Katalog nennt dann keine Deklaration. Ein Stylesheet, das
+        für die Dokumente eines einzigen Verzeichnisses geschrieben ist,
+        würde man eigentlich neben ihnen aufbewahren. Sobald in diesem
+        Verzeichnis aber ein Katalog mit einer Deklaration liegt, kommt das
+        Stylesheet in ein eigenes Verzeichnis. OpenJade liest seine Kataloge
+        auf dieselbe Weise.</p>
+<p class="para">Die andere Stelle, an der nur das Dokument den Eintrag sieht, ist
+        ein Katalog, der mit <span id="command-line-catalogs-declaration-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-C</span></code> angegeben wird. Mit dieser
+        Option gelten die Dateiargumente als Kataloge, und als Dokument gilt
+        die Datei, die ihr Eintrag <code class="literal">DOCUMENT</code> nennt:<span id="command-line-catalogs-declaration-indexterm-6" class="indexterm"></span></p>
+<pre class="programlisting">
+<code>SGMLDECL "xml.dcl"
+DOCUMENT "letter.xml"
+SYSTEM   "letter.dtd" "dtd/letter.dtd"</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d plain.dsl -C document.cat</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+</section>
+</section>
+<section id="command-line-search" class="section">
+<h2 class="title"><span class="label">33.8. </span>Suchverzeichnisse und eingeschränktes Lesen</h2>
+<p class="para"><span id="command-line-search-indexterm-1" class="indexterm"></span><span id="command-line-search-indexterm-2" class="indexterm"></span><span id="command-line-search-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-D</span></code> nennt ein Verzeichnis, in dem Dateien gesucht
+      werden, wenn sie nicht dort liegen, wo ihr Name es angibt. Die
+      Umgebungsvariable <span id="command-line-search-indexterm-4" class="indexterm"></span><code class="literal">SGML_SEARCH_PATH</code> nennt mehrere
+      solche Verzeichnisse, getrennt wie die Kataloge in
+      <code class="literal">SGML_CATALOG_<wbr>FILES</code>. Ein relativer Name wird zuerst
+      vom Verzeichnis der Datei aus versucht, in der er steht, und dann
+      nacheinander in jedem dieser Verzeichnisse. Für den fehlenden
+      Dokumenttyp des Briefs ist das die naheliegende Abhilfe:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -D dtd -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Ein Katalog gibt an, wo eine bestimmte Sache liegt, ein
+      Suchverzeichnis, wo alles Mögliche liegen kann. Für die Dateien eines
+      Projekts ist ein Katalog das genauere Werkzeug, und dieses Buch verwendet
+      Kataloge.</p>
+<p class="para"><span id="command-line-search-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-R</span></code> steht für eingeschränktes Lesen und macht aus
+      den Suchverzeichnissen einen Zaun: Eine Datei wird nur gelesen, wenn sie
+      in einem von ihnen oder darunter liegt, und einem Namen, der absolut ist
+      oder nach oben führt, wird nicht gefolgt. Die Option ist für ein
+      Programm gedacht, das Dokumente verarbeitet und keinen Grund hat, ihnen
+      zu vertrauen. Solche Dokumente könnten sonst jede beliebige Datei des
+      Rechners als Entität nennen. Ohne ein Verzeichnis darf nichts gelesen
+      werden, nicht einmal das, was der Befehl nennt:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -R -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot find "system.cat"; tried 
+dazzle:E: cannot find "plain.dsl"; tried 
+dazzle:E: specification document does not have the DSSSL architecture as a base architecture
+status 1</pre>
+<p class="para">Ist das Verzeichnis des Briefs angegeben, wird alles
+      gefunden:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -R -D . -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">Der Katalog und die Dokumenttypen, die das Programm für
+      Stylesheets mitbringt (<a class="xref" href="command-line.html#command-line-catalogs-which">Abschnitt 33.7.1</a>),
+      gehören ihm selbst und werden immer gelesen, gleichgültig, wo der Zaun
+      verläuft.</p>
+</section>
+<section id="command-line-include" class="section">
+<h2 class="title"><span class="label">33.9. </span>Teile eines Dokumenttyps einschalten</h2>
+<p class="para"><span id="command-line-include-indexterm-1" class="indexterm"></span><span id="command-line-include-indexterm-2" class="indexterm"></span>Ein Dokumenttyp kann Deklarationen in markierten Abschnitten
+      enthalten, die eine Parameterentität ein- oder ausschaltet. Der
+      Dokumenttyp des Briefs tut das bei seiner Entität
+      <code class="literal">status</code>. <span id="command-line-include-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-i</span></code> mit dem Namen der
+      Parameterentität deklariert sie als <code class="literal">INCLUDE</code>, bevor
+      der Dokumenttyp gelesen wird. Die Deklaration im Dokumenttyp, in der
+      <code class="literal">IGNORE</code> steht, kommt dann zu spät, um noch etwas zu
+      bewirken:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -i draft -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (DRAFT).</pre>
+<p class="para">Die Option wirkt auch auf das Stylesheet, denn es wird wie das
+      Dokument mit den Optionen der Kommandozeile geparst, und ebenso jede
+      Datei, die eine seiner Spezifikationen verwendet
+      (<a class="xref" href="specifications.html#specifications-external">Abschnitt 34.5</a>). Ein Stylesheet kann
+      deshalb zwei Varianten in eigenen markierten Abschnitten bereithalten
+      und die Wahl dem Befehl überlassen. <code class="filename">variants.dsl</code>
+      hat zwei Texte für das Wort, mit dem der Brief beginnt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY % formal <span class="s">"IGNORE"</span>&#62;
+&#60;![%formal<span class="c">;[</span>
+&#60;!ENTITY greeting <span class="s">"Dear "</span>&#62;
+]]&#62;
+&#60;!ENTITY greeting <span class="s">"To "</span>&#62;
+]&#62;
+
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
+
+(<span class="k">define</span> newline <span class="s">"
+"</span>)
+
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
+
+(<span class="k">element</span> letter
+  (sosofo-append
+    (line <span class="s">"&#38;greeting;"</span> (data (select-elements (children (current-node)) <span class="s">"to"</span>)))
+    (process-matching-children <span class="s">"p"</span>)))
+
+(<span class="k">element</span> p
+  (line (data (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c system.cat -d variants.dsl xml.dcl letter.xml; dazzle -t sgml -i formal -c system.cat -d variants.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).
+Dear Ada
+The parcel has arrived (final).</pre>
+<p class="para">Ein Name, der mit <code class="option"><span class="nb">-i</span></code> angegeben wird, ist ein und
+      derselbe Name für den Dokumenttyp und für das Stylesheet. Wählen Sie
+      Namen, die nicht zweierlei bedeuten.</p>
+</section>
+<section id="command-line-messages" class="section">
+<h2 class="title"><span class="label">33.10. </span>Meldungen</h2>
+<p class="para"><span id="command-line-messages-indexterm-1" class="indexterm"></span>Meldungen gehen auf die Standardfehlerausgabe, jede in einer
+      eigenen Zeile und mit der Stelle, auf die sie sich bezieht
+      (<a class="xref" href="appendix-messages.html">Anhang C, „Meldungen“</a>
+      erklärt die Form und die häufigen Meldungen). Das Dokument
+      <code class="filename">bad.xml</code> hat vier Fehler, einen davon in einer
+      Entität:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+</pre><pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> letter SYSTEM <span class="s">"dtd/letter.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> greeting <span class="s">"&#60;p&#62;Dear &#60;b&#62;reader&#60;/b&#62;,&#60;/p&#62;"</span>&#62;
+]&#62;
+&#60;<span class="t">letter</span>&#62;
+  &#60;<span class="t">to</span>&#62;Ada&#60;/<span class="t">to</span>&#62;
+  <span class="e">&#38;greeting;</span>
+  &#60;<span class="t">p</span>&#62;One &#60;<span class="t">i</span>&#62;two&#60;/<span class="t">i</span>&#62; three.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">ps</span>&#62;Late.&#60;/<span class="t">ps</span>&#62;
+&#60;/<span class="t">letter</span>&#62;</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d plain.dsl xml.dcl bad.xml; echo "status $?"</kbd>
+dazzle:bad.xml:5:7:E: required attribute "date" not specified
+dazzle:bad.xml:7:12:E: element "b" undefined
+dazzle:bad.xml:8:11:E: element "i" undefined
+dazzle:bad.xml:9:5:E: element "ps" undefined
+To Ada
+Dear reader,
+One two three.
+status 1</pre>
+<p class="para"><span id="command-line-messages-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-e</span></code> fügt bei einem Fehler in einer Entität hinzu,
+      wo die Referenz auf die Entität steht, und gibt die Stelle des Fehlers
+      im Text der Entität selbst an. <span id="command-line-messages-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-g</span></code> fügt die Elemente
+      hinzu, die gerade offen waren:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -e -g -t sgml -d plain.dsl xml.dcl bad.xml</kbd>
+dazzle:bad.xml:5:7:E: required attribute "date" not specified
+In entity greeting included from bad.xml:7:12
+dazzle:bad.xml:3:31:E: element "b" undefined
+dazzle:bad.xml:3:31: open elements: letter p[1] (#PCDATA[1])
+dazzle:bad.xml:8:11:E: element "i" undefined
+dazzle:bad.xml:8:11: open elements: letter p[1] (#PCDATA[1])
+dazzle:bad.xml:9:5:E: element "ps" undefined
+dazzle:bad.xml:9:5: open elements: letter (p[1])</pre>
+<p class="para"><span id="command-line-messages-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-n</span></code> fügt jeder Meldung ihre Nummer hinzu, und
+      <span id="command-line-messages-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-x</span></code> fügt, soweit der Parser sie kennt, die Abschnitte
+      von ISO 8879 hinzu, gegen die das Dokument verstößt:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -n -x -t sgml -d plain.dsl xml.dcl bad.xml</kbd>
+dazzle:bad.xml:5:7:0.127:E: required attribute "date" not specified
+dazzle:bad.xml:5:7: relevant clauses:  ISO 8879:1986 7.9p4 7.9.1.1p2
+dazzle:bad.xml:7:12:0.76:E: element "b" undefined
+dazzle:bad.xml:8:11:0.76:E: element "i" undefined
+dazzle:bad.xml:9:5:0.76:E: element "ps" undefined</pre>
+<p class="para"><span id="command-line-messages-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-E</span></code> legt fest, wie viele Fehler der Parser meldet,
+      bevor er aufgibt. Was er bis dahin nicht gelesen hat, fehlt in dem
+      Dokument, das das Stylesheet bekommt:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -E 2 -t sgml -d plain.dsl xml.dcl bad.xml</kbd>
+dazzle:bad.xml:5:7:E: required attribute "date" not specified
+dazzle:bad.xml:7:12:E: element "b" undefined
+dazzle:I: maximum number of errors (2) reached; change with -E option
+To Ada
+Dear </pre>
+<p class="para"><span id="command-line-messages-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">-f</span></code> schickt die Meldungen in eine Datei. Jeder
+      Lauf schreibt diese Datei neu.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -f messages.txt -t sgml -d plain.dsl xml.dcl bad.xml; cat messages.txt</kbd>
+To Ada
+Dear reader,
+One two three.
+dazzle:bad.xml:5:7:E: required attribute "date" not specified
+dazzle:bad.xml:7:12:E: element "b" undefined
+dazzle:bad.xml:8:11:E: element "i" undefined
+dazzle:bad.xml:9:5:E: element "ps" undefined</pre>
+<p class="para">Die fünf Optionen davor betreffen das, was der
+      <em class="emphasis">Parser</em> über das <em class="emphasis">Dokument</em>
+      meldet. Auf das, was die Satzmaschine über ein Stylesheet meldet,
+      haben sie keinen Einfluss: Dort gibt es keine Nummern und keine
+      offenen Elemente. <code class="option"><span class="nb">-f</span></code> nimmt beide Arten von Meldungen
+      auf und dazu alles, was ein Backend selbst meldet: eine Datei der
+      Ausgabe, die sich nicht schreiben lässt, oder eine Warnung des TeX-
+      oder des MIF-Backends. Nur was am Befehl selbst falsch ist, zum
+      Beispiel ein unbekannter Ausgabetyp, wird auf der
+      Standardfehlerausgabe gemeldet, bevor die Datei geöffnet wird. Das
+      Stylesheet <code class="filename">trace.dsl</code> hat einen Fehler:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (half n)
+  (/ n <span class="n">2</span>))
+
+(<span class="k">define</span> (label node)
+  (string-append <span class="s">"p"</span> (half (child-number node))))
+
+(<span class="k">element</span> p
+  (literal (label (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -f sheet.txt -t sgml -c system.cat -d trace.dsl xml.dcl letter.xml; echo; cat sheet.txt</kbd>
+AdaThe parcel has arrived (final).
+dazzle:trace.dsl:7:2:E: 2nd argument for primitive "string-append" of wrong type: "0.5" not a string</pre>
+<p class="para"><span id="command-line-messages-indexterm-8" class="indexterm"></span>Für das Stylesheet gibt es <span id="command-line-messages-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">-G</span></code>. Ein Fehler in einem
+      Ausdruck wird dort gemeldet, wo er aufgetreten ist, hier in
+      <code class="literal">label</code>, und das ist oft eine Prozedur, die von einem
+      Dutzend Regeln aufgerufen wird. Mit <code class="option"><span class="nb">-G</span></code> folgen auf die
+      Meldung die Aufrufe, die dorthin geführt haben, der innerste
+      zuerst:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -G -t sgml -c system.cat -d trace.dsl xml.dcl letter.xml; echo</kbd>
+dazzle:trace.dsl:7:2:E: 2nd argument for primitive "string-append" of wrong type: "0.5" not a string
+dazzle:trace.dsl:10:11:I: called from here
+AdaThe parcel has arrived (final).</pre>
+<section id="command-line-warnings" class="section">
+<h3 class="title"><span class="label">33.10.1. </span>Warnungen, und ausgeschaltete Fehler</h3>
+<p class="para"><span id="command-line-warnings-indexterm-1" class="indexterm"></span><span id="command-line-warnings-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-w</span></code> mit dem Namen einer Art von Warnung schaltet
+        diese Art ein; mit <code class="literal">no-</code> vor dem Namen schaltet die
+        Option sie aus. Die Option kann mehrfach angegeben werden. Der
+        Parser kennt rund achtzig solche Namen, die meisten für die
+        Feinheiten von SGML. Für XML-Dokumente sind die folgenden von Nutzen,
+        beschrieben wie in der Dokumentation von OpenSP:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">Warnt vor</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">duplicate</code></td>
+<td class="entry">einer Entität, die zweimal deklariert ist (die erste
+                Deklaration gilt)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">undefined</code></td>
+<td class="entry">einem Element, das in einem Inhaltsmodell vorkommt und
+                nicht deklariert ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">unused-<wbr>param</code></td>
+<td class="entry">einer Parameterentität, die deklariert ist und nicht
+                verwendet wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mixed</code></td>
+<td class="entry">gemischtem Inhalt, der nicht überall Text
+                zulässt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">default</code></td>
+<td class="entry">einer Referenz, für die die Vorgabe-Entität
+                eintritt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">xml</code></td>
+<td class="entry">allem, was XML nicht erlaubt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">all</code></td>
+<td class="entry">allem zusammen, wovor üblicherweise gewarnt
+                wird</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -wduplicate -t sgml -i draft -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+dazzle:dtd/letter.dtd:8:26:W: duplicate declaration of parameter entity "draft"
+dazzle:dtd/letter.dtd:12:24:W: duplicate declaration of entity "status"
+To Ada
+The parcel has arrived (DRAFT).</pre>
+<p class="para">Eine Warnung ist eine Meldung der Art <code class="literal">W</code> und
+        ändert den Status nicht.</p>
+<p class="para"><span id="command-line-warnings-indexterm-3" class="indexterm"></span><span id="command-line-warnings-indexterm-4" class="indexterm"></span>Drei Namen schalten <em class="emphasis">Fehler</em> aus, und einer
+        davon ist im Alltag nützlich. Mit <code class="literal">no<span class="nb">-v</span>alid</code> liest
+        der Parser das Dokument, ohne es an seinem Dokumenttyp zu prüfen:
+        Elemente und Attribute, die nicht deklariert sind, nimmt er, wie sie
+        kommen. So lässt sich ein Dokument verarbeiten, das wohlgeformtes XML
+        ist und keinen Dokumenttyp hat oder dessen Dokumenttyp nicht zur Hand
+        ist:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -wno-valid -t sgml -d plain.dsl xml.dcl bad.xml; echo "status $?"</kbd>
+To Ada
+Dear reader,
+One two three.
+status 0</pre>
+<p class="para">Die beiden anderen sind <code class="literal">no<span class="nb">-i</span>dref</code>, das einen
+        Verweis auf eine ID hinnimmt, die kein Element hat, und
+        <code class="literal">no<span class="nb">-s</span>ignificant</code> für eigentümliche
+        SGML-Deklarationen. Ein Name, den der Parser nicht kennt, ist ein
+        Fehler, und der Lauf endet damit:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -wloud -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: unknown warning type "loud"
+status 1</pre>
+</section>
+</section>
+<section id="command-line-encoding" class="section">
+<h2 class="title"><span class="label">33.11. </span>Kodierungen und Zeilenenden</h2>
+<p class="para"><span id="command-line-encoding-indexterm-1" class="indexterm"></span>Die Umgebungsvariable <span id="command-line-encoding-indexterm-2" class="indexterm"></span><code class="literal">SP_ENCODING</code> nennt die
+      Kodierung, in der jede Datei gelesen wird, das Dokument ebenso wie das
+      Stylesheet, und in der die Ausgabe geschrieben wird.
+      <span id="command-line-encoding-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-b</span></code> nennt eine andere Kodierung allein für die Ausgabe.
+      Ohne beides gilt eine Datei als Folge einzelner Bytes.
+      <a class="xref" href="transform-backend.html#transform-backend-encoding">Abschnitt 28.6</a> zeigt an einem Dokument mit
+      Zeichen jenseits von ASCII, was das bedeutet. Die Variable und die
+      Option nehmen diese Namen an, in Groß- oder Kleinbuchstaben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">UTF<span class="nb">-8</span></code>, <code class="literal">UTF<span class="nb">-1</span>6</code>,
+          <code class="literal">UTF<span class="nb">-3</span>2</code>, <code class="literal">UCS<span class="nb">-2</span></code>,
+          <code class="literal">UCS<span class="nb">-4</span></code>, <code class="literal">UNICODE</code> (UTF-16 mit
+          einer Bytereihenfolge-Markierung);</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">ISO<span class="nb">-8</span>859<span class="nb">-1</span></code> bis
+          <code class="literal">ISO<span class="nb">-8</span>859<span class="nb">-9</span></code>, <code class="literal">KOI8<span class="nb">-R</span></code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">EUC<span class="nb">-J</span>P</code>, <code class="literal">EUC<span class="nb">-K</span>R</code>,
+          <code class="literal">EUC<span class="nb">-C</span>N</code>, <code class="literal">SJIS</code>,
+          <code class="literal">BIG5</code>, <code class="literal">GB2312</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">XML</code>, für <code class="literal">SP_ENCODING</code>:
+          jede Datei in der Kodierung, die ihre XML-Deklaration
+          angibt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Verbreitete Namen, die nicht darunter sind, etwa
+      <code class="literal">latin1</code> oder <code class="literal">windows<span class="nb">-1</span>252</code>, sind
+      unbekannt, und ein unbekannter Name beendet den Lauf:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -b klingon -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: unknown encoding "klingon"
+status 1</pre>
+<p class="para"><span id="command-line-encoding-indexterm-4" class="indexterm"></span>Das Ende einer Zeile wird als Zeilenvorschub geschrieben, unter
+      Windows als Wagenrücklauf und Zeilenvorschub. Die Umgebungsvariable
+      <span id="command-line-encoding-indexterm-5" class="indexterm"></span><code class="literal">SP_LINE_TERM</code> legt es für einen Lauf fest, mit dem
+      Wert <code class="literal">crlf</code> oder <code class="literal">lf</code>. So lassen sich
+      Dateien für ein anderes System erzeugen als das, auf dem der Generator
+      läuft. Hier sind die Wagenrückläufe als Ausrufezeichen sichtbar
+      gemacht:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_LINE_TERM=crlf dazzle -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml | tr '\r' '!'</kbd>
+To Ada!
+The parcel has arrived (final).!</pre>
+</section>
+<section id="command-line-environment" class="section">
+<h2 class="title"><span class="label">33.12. </span>Die Umgebung</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><span id="command-line-environment-indexterm-1" class="indexterm"></span>Variable</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">SP_ENCODING</code></td>
+<td class="entry">Die Kodierung der gelesenen Dateien und der Ausgabe
+              (<a class="xref" href="command-line.html#command-line-encoding">Abschnitt 33.11</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SP_LINE_TERM</code></td>
+<td class="entry"><code class="literal">crlf</code> oder <code class="literal">lf</code>: wie
+              eine Zeile in dem endet, was geschrieben wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SGML_CATALOG_<wbr>FILES</code></td>
+<td class="entry">Kataloge, die nach denen der Kommandozeile und nach dem
+              Katalog neben dem Dokument gelesen werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code></td>
+<td class="entry"><code class="literal">NO</code> oder <code class="literal">0</code>: Die
+              Datei <code class="filename">catalog</code> neben dem Dokument wird
+              nicht gelesen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SGML_SEARCH_PATH</code></td>
+<td class="entry">Verzeichnisse, in denen Dateien gesucht werden, wie
+              <code class="option"><span class="nb">-D</span></code> sie nennt
+              (<a class="xref" href="command-line.html#command-line-search">Abschnitt 33.8</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DAZZLE_<wbr>FONTS</code></td>
+<td class="entry">Die Verzeichnisse, in denen das PDF-Backend Schriften
+              sucht, anstelle derer des Systems
+              (<a class="xref" href="fonts.html#fonts-directories">Abschnitt 19.2.1</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DAZZLE_<wbr>HYPHENATION</code></td>
+<td class="entry">Die Verzeichnisse, in denen das PDF-Backend die
+              Trennmuster einer Sprache sucht, durch Doppelpunkte getrennt.
+              Ohne diese Variable wird kein Wort nach Mustern getrennt
+              (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><span id="command-line-environment-indexterm-2" class="indexterm"></span><code class="literal">SP_FILENAMES</code></td>
+<td class="entry"><code class="literal">msdos</code> oder <code class="literal">posix</code>:
+              ob ein umgekehrter Schrägstrich in einem Dateinamen der
+              Kommandozeile oder der Umgebung Verzeichnisse trennt. Ohne
+              diese Variable gilt, was auf dem System üblich ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">HOME</code>, unter Windows
+              <code class="literal">USERPROFILE</code></td>
+<td class="entry">Wo das Programm seinen Katalog und den Dokumenttyp der
+              Stylesheets aufbewahrt, unter
+              <code class="filename">.cache/<wbr>dazzle</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Variablen <code class="literal">SP_BCTF</code>,
+      <code class="literal">SP_SYSTEM_<wbr>CHARSET</code> und
+      <span id="command-line-environment-indexterm-3" class="indexterm"></span><code class="literal">SP_CHARSET_<wbr>FIXED</code>, die OpenSPs eigene Programme
+      lesen, haben für <b class="command">dazzle</b> keine Bedeutung.</p>
+</section>
+<section id="command-line-status" class="section">
+<h2 class="title"><span class="label">33.13. </span>Der Exit-Status</h2>
+<p class="para"><span id="command-line-status-indexterm-1" class="indexterm"></span>Der Exit-Status eines Laufs ist 0 oder 1. Er ist 0, wenn das
+      Programm getan hat, was der Befehl verlangt, und keinen Fehler zu melden
+      hatte. Er ist 1 nach jedem Fehler, gleichgültig, wer ihn meldet: der
+      Parser einen Fehler des Dokuments, die Satzmaschine einen des
+      Stylesheets, ein Backend eine Datei, die es nicht schreiben konnte. Das
+      Skript <code class="filename">status.sh</code> führt jedes Backend in fünf
+      Situationen aus:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># status.sh: the exit status of a run, backend by backend.</span>
+<span class="c">#   sound     a valid document, a stylesheet without errors</span>
+<span class="c">#   invalid   a document its document type does not allow</span>
+<span class="c">#   error     a stylesheet with an error in a rule</span>
+<span class="c">#   missing   a stylesheet file that is not there</span>
+<span class="c">#   absent    a document file that is not there</span>
+run() {
+    dazzle -t <span class="e">$1</span> -o out.<span class="e">$1</span> -d <span class="e">$2</span> xml.dcl <span class="e">$3</span> &#62; /dev/null <span class="n">2</span>&#62;&#38;<span class="n">1</span>
+    <span class="k">echo</span> $?
+}
+<span class="k">printf</span> <span class="s">'%-8s%-7s%-9s%-7s%-9s%s\n'</span> type sound invalid error missing absent
+<span class="k">for</span> type <span class="k">in</span> fot rtf tex mif html sgml xml pdf canvas; <span class="k">do</span>
+    <span class="k">printf</span> <span class="s">'%-8s%-7s%-9s%-7s%-9s%s\n'</span> <span class="e">$type</span> \
+        $(run <span class="e">$type</span> page.dsl sound.xml) \
+        $(run <span class="e">$type</span> page.dsl bad.xml) \
+        $(run <span class="e">$type</span> broken.dsl sound.xml) \
+        $(run <span class="e">$type</span> nosuch.dsl sound.xml) \
+        $(run <span class="e">$type</span> page.dsl nosuch.xml)
+<span class="k">done</span>
+rm -f out.*</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh status.sh</kbd>
+type    sound  invalid  error  missing  absent
+fot     0      1        1      1        1
+rtf     0      1        1      1        1
+tex     0      1        1      1        1
+mif     0      1        1      1        1
+html    0      1        1      1        1
+sgml    0      1        1      1        1
+xml     0      1        1      1        1
+pdf     0      1        1      1        1
+canvas  0      1        1      1        1</pre>
+<p class="para">Alle Backends melden dasselbe. Die Spalten unterscheiden sich
+      darin, was geschrieben wurde:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Nach einem Fehler des <em class="emphasis">Dokuments</em> (es ist
+          nicht gültig, oder eine seiner Dateien fehlt) wird das Stylesheet
+          auf das angewandt, was der Parser lesen konnte, und die Ausgabe
+          wird geschrieben. Ein Parser für SGML macht nach einem Fehler
+          weiter, und alles, was hinter dem Parser kommt, ebenso.</p>
+</li>
+<li class="listitem"><p class="para">Nach einem Fehler des <em class="emphasis">Stylesheets</em> wird die
+          Ausgabe so weit geschrieben, wie die Regeln reichen: Eine Regel mit
+          einem Fehler wird ausgelassen, und ein Element, dessen Regel bei
+          der Ausführung scheitert, wird verarbeitet, als hätte es keine
+          (<a class="xref" href="models.html#models-check">Abschnitt 30.5</a>). Der Status besagt, dass dem
+          Ergebnis nicht zu trauen ist.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stylesheet, das es nicht gibt oder das keine Spezifikation
+          enthält, ist ein Fehler des <em class="emphasis">Befehls</em>. Es wird
+          nichts gelesen und nichts geschrieben
+          (<a class="xref" href="command-line.html#command-line-stylesheet">Abschnitt 33.3</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Zur dritten Art gehören noch weitere Fehler, und sie alle beenden
+      einen Lauf, bevor er begonnen hat: eine Option, die das Programm nicht
+      hat; ein Argument, mit dem es nichts anfangen kann, also ein unbekanntes
+      Backend oder eine unbekannte Option eines Backends, eine unbekannte
+      Kodierung oder Art von Warnung, eine Höchstzahl von Fehlern, die keine
+      Zahl ist; ein mit <code class="option"><span class="nb">-c</span></code> genannter Katalog, den es nicht
+      gibt; eine Ausgabedatei, die sich nicht anlegen lässt; ein Befehl ganz
+      ohne <code class="option"><span class="nb">-d</span></code>. <code class="option"><span class="nb">--h</span>elp</code> ergibt 0, ebenso
+      <code class="option"><span class="nb">-v</span></code>, wenn keine Datei genannt ist.</p>
+<p class="para">Eine Warnung ändert den Status nicht, eine Meldung zur Information
+      auch nicht. Ein Build kann sich deshalb allein auf den Status
+      verlassen: 0 bedeutet, dass jede Datei geschrieben wurde und dass nichts
+      darin von einer Regel stammt, die gescheitert ist.</p>
+<p class="para">OpenJade endet in mehr Fällen mit 0, und Stylesheets und Skripte,
+      die dafür geschrieben sind, wurden vielleicht unter dieser Annahme
+      getestet. Sein Status sagt nur etwas über das Dokument aus. Ein Fehler
+      des Stylesheets, ein fehlendes Stylesheet, ein unbekanntes Backend, eine
+      unbekannte Kodierung und eine Datei, die sich nicht schreiben lässt:
+      In allen diesen Fällen bleibt der Status 0, und die Meldung ist das
+      einzige Anzeichen. Wer einen solchen Build auf <b class="command">dazzle</b>
+      umstellt, wird sehen, dass er dort anhält, wo er früher mit einem
+      falschen Ergebnis weiterlief.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil IV. Referenz</span></a><a rel="next" class="next" href="specifications.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 34. Stylesheets als Dokumente</span></a></nav>
+</footer>
+</body>
+</html>

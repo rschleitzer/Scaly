@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Was installiert wird – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="book-install.html" title="Installation">
+<link rel="next" href="install-project.html" title="Kapitel 2. In ein Projekt">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-what.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 1. Was installiert wird</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-project.html" title="Kapitel 2. In ein Projekt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-what.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Was installiert wird</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-what.html#install-what-needs"><span class="label">1.1. </span>Was ein Rechner braucht</a></li>
+<li class="section"><a href="install-what.html#install-what-versions"><span class="label">1.2. </span>Die Versionen</a></li>
+<li class="section"><a href="install-what.html#install-what-where"><span class="label">1.3. </span>Woher das Paket kommt</a></li>
+</ol>
+</nav>
+<p class="para">pdf ist ein Paket für die Programmiersprache Scaly. Es ist kein
+    Programm zu installieren und vorher nichts zu bauen: Ein Paket ist ein
+    Verzeichnis mit Quelltexten, die das Werkzeug <b class="command">scaly</b>
+    holt, kompiliert und in jedes Programm linkt, das das Paket deklariert.
+    Um pdf zu installieren, genügt eine Zeile in diesem Programm. Dieses
+    Kapitel sagt, was vorher auf dem Rechner vorhanden sein muss und
+    welche Versionen es gibt; das nächste fügt die Zeile ein und
+    baut ein erstes Programm; im letzten geht es um das Repository und
+    seine Tests, für alle, die hineinsehen wollen.</p>
+<section id="install-what-needs" class="section">
+<h2 class="title"><span class="label">1.1. </span>Was ein Rechner braucht</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly</dt>
+<dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-1" class="indexterm"></span>Das Werkzeug <b class="command">scaly</b> mit seinem Compiler
+            und seiner Standardbibliothek, zu haben unter
+            <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>. Das Paket deklariert die
+            Versionslinie 0.2 der Standardbibliothek. Alle Programme und
+            Befehle dieser Bücher wurden mit der Toolchain 0.2.38
+            ausgeführt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">git</dt>
+<dd class="listitem"><p class="para"><span id="install-what-needs-indexterm-2" class="indexterm"></span>Das Werkzeug holt ein Paket mit git aus dessen Repository.
+            Deshalb muss git im <code class="envar system">PATH</code> stehen,
+            wenn ein Programm, das die Adresse des Pakets nennt, zum
+            ersten Mal gebaut wird. Spätere Builds dieses Programms
+            brauchen es nicht mehr.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="install-what-needs-indexterm-3" class="indexterm"></span>Das ist alles. Das Paket braucht keine Bibliothek: kein zlib,
+      nichts für Bilder, nichts für Schriften. Es liest und schreibt
+      Dateien und verlangt sonst nichts von einem System.</p>
+</section>
+<section id="install-what-versions" class="section">
+<h2 class="title"><span class="label">1.2. </span>Die Versionen</h2>
+<p class="para"><span id="install-what-versions-indexterm-1" class="indexterm"></span>Eine Version eines Pakets ist ein Verzeichnis in seinem
+      Repository, hier <code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code>, und ein
+      Programm nennt die Version, für die es geschrieben ist. Es gibt
+      zwei:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">0.2.0</dt>
+<dd class="listitem"><p class="para">Die Version, die diese Bücher beschreiben und die im
+            Repository liegt. An ihr wird gearbeitet: Sie ist noch nicht
+            veröffentlicht, und ein Build nimmt sie von der Spitze des
+            Hauptbranches des Repositorys, so wie sie am Tag des ersten
+            Builds ist (<a class="xref" href="install-project.html#install-project-newer">Abschnitt 2.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">0.1.0</dt>
+<dd class="listitem"><p class="para">Die erste Version und bisher die einzige veröffentlichte:
+            Ein Build, der sie verlangt, bekommt auf Dauer genau die
+            Dateien, die sie am Tag ihrer Veröffentlichung hatte. Sie kann
+            weniger – Seiten mit Text in den Standardschriften und in
+            TrueType-Schriften, Linien, gefüllte Rechtecke, Bilder in den
+            Formaten JPEG und PNG, Sprungziele und Seitenbezeichnungen –
+            und wurde für die Versionslinie 0.1 der Standardbibliothek von
+            Scaly geschrieben. Diese Bücher beschreiben sie nicht.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="install-what-versions-indexterm-2" class="indexterm"></span>Welche Versionen veröffentlicht sind, steht in der Datei
+      <code class="filename">packages/<wbr>pdf/<wbr>published</code> des Repositorys: für
+      jede eine Zeile mit dem Commit, bei dem sie veröffentlicht wurde.
+      Eine veröffentlichte Version ändert sich nicht; genau das
+      verspricht das Wort.</p>
+</section>
+<section id="install-what-where" class="section">
+<h2 class="title"><span class="label">1.3. </span>Woher das Paket kommt</h2>
+<p class="para"><span id="install-what-where-indexterm-1" class="indexterm"></span>Das Repository ist
+      <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>, und die
+      Adresse, die ein Programm nennt, ist dieselbe ohne ihren Anfang:
+      <code class="literal">github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>. Das Paket steht unter
+      der MIT-Lizenz; die Breiten der Standardschriften darin sind aus den
+      Metrikdateien von Adobe abgeleitet, die mitsamt ihrem Vermerk
+      benutzt und weitergegeben werden dürfen. Beide Texte liegen im
+      Repository.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-project.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. In ein Projekt</span></a></nav>
+</footer>
+</body>
+</html>

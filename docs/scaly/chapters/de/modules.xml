@@ -1,0 +1,560 @@
+<chapter xml:id="modules">
+  <title>Module und Pakete</title>
+
+  <section xml:id="mod-overview">
+    <title>Überblick</title>
+    <para>Ein Scaly-Programm kann auf mehrere Quelldateien verteilt sein, und es
+      kann von anderen Paketen abhängen. Build-Dateien, Manifeste oder
+      Konfigurationsdateien gibt es nicht – drei Anweisungen im Quelltext
+      selbst regeln alles:</para>
+    <itemizedlist>
+      <listitem>
+        <para><code>module</code> lädt eine weitere Quelldatei in das aktuelle
+          Programm oder Paket.</para>
+      </listitem>
+      <listitem>
+        <para><code>package</code> deklariert eine Abhängigkeit von einem
+          anderen Paket.</para>
+      </listitem>
+      <listitem>
+        <para><code>use</code> importiert einen Typ, der in einem anderen
+          Modul definiert ist: Die Datei kann ihn dann unter seinem Namen
+          konstruieren.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="mod-module">
+    <title>Module</title>
+    <para><indexterm significance="preferred"><primary>Module</primary></indexterm><indexterm significance="preferred"><primary><code>module</code> (Schlüsselwort)</primary></indexterm>Jede Quelldatei ist ein Modul. Die Anweisung
+      <code>module shapes</code> lädt die Datei
+      <filename>shapes.scaly</filename> aus dem Verzeichnis der Datei, die das
+      Modul deklariert, und macht sie zu einem Teil des Programms:</para>
+    <programlisting>; shapes.scaly
+define Box(width: int, height: int)
+{
+    function area(this) returns int
+        width * height
+}
+
+; myprog.scaly
+module shapes
+use myprog.shapes.Box
+
+let b Box(3, 4)
+if b.area() = 12
+    print "area is 12"</programlisting>
+    <para>Ein Modul darf eigene Kindmodule deklarieren. Sie liegen in einem
+      Verzeichnis, das wie das Elternmodul heißt: Deklariert
+      <filename>compiler.scaly</filename> ein <code>module lexer</code>, so
+      wird das Kindmodul aus <filename>compiler/lexer.scaly</filename>
+      geladen. Genauso sind auch die Standardbibliothek und der Compiler
+      selbst angeordnet.</para>
+    <para><indexterm><primary>Programme</primary><secondary>Anweisungen auf oberster Ebene</secondary></indexterm>Anweisungen auf oberster Ebene eines geladenen Moduls werden nicht
+      beachtet – nur seine Definitionen werden Teil des Programms. Programme
+      haben Anweisungen auf oberster Ebene, Bibliotheken bestehen allein aus
+      Definitionen.</para>
+  </section>
+
+  <section xml:id="mod-package">
+    <title>Pakete</title>
+    <para><indexterm significance="preferred"><primary>Pakete</primary></indexterm>Ein Paket wird als Quelltext verteilt. Seine Version steht in seinem
+      Pfad im Dateisystem – <filename>packages/scaly/0.2.1/</filename> –, und
+      dieser Pfad allein ist maßgeblich; ein eigenes Manifest mit der Version
+      gibt es nicht. Die Anweisung</para>
+    <programlisting>package scaly 0.2.0</programlisting>
+    <para><indexterm significance="preferred"><primary><code>package</code> (Schlüsselwort)</primary></indexterm><indexterm><primary>Pakete</primary><secondary>wo eines gesucht wird</secondary></indexterm><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>deklariert eine Abhängigkeit von diesem Paket. Gesucht wird ein Paket
+      zuerst unter den Paketen der Installation,
+      <filename>$SCALY_HOME/packages/</filename> (die installierten Programme
+      setzen <envar>SCALY_HOME</envar> selbst), und dann unter denen des
+      Projekts, <filename>./packages/</filename> in dem Verzeichnis, in dem
+      der Compiler läuft. Ein Projekt bringt also die Pakete, die der
+      Installation fehlen, dadurch mit, dass es sie neben seine Quellen legt;
+      es kann aber kein eigenes Paket vor ein installiertes desselben Namens
+      stellen. Ohne <envar>SCALY_HOME</envar> wird nur im aktuellen Verzeichnis
+      gesucht. Ist ein deklariertes Paket nirgends zu finden, scheitert das
+      Kompilieren mit einer Fehlermeldung, die die durchsuchten Stellen
+      nennt.</para>
+    <para><indexterm><primary>Versionen eines Pakets</primary></indexterm>Die Version in einer Deklaration ist ein <emphasis>Minimum</emphasis>.
+      Beim Kompilieren wird von jedem Paket eine einzige Version genommen, und
+      wenn ein Programm dasselbe Paket über mehrere Deklarationen erreicht –
+      seine eigene und die der Pakete, die es verwendet –, ist es die höchste
+      Version, die eine von ihnen nennt: Ein Programm, das
+      <literal>json 0.1.5</literal> verlangt und ein Paket verwendet, das
+      <literal>json 0.1.2</literal> verlangt, wird gebaut, und zwar mit
+      <literal>0.1.5</literal> für beide. Das gilt für Versionen, die
+      zusammenpassen – innerhalb derselben Hauptversion, und unter 1.0 innerhalb
+      derselben zweiten Zahl (den Grund nennt
+      <xref linkend="mod-package-versions"/>). Solche Versionen bilden eine
+      <emphasis>Versionslinie</emphasis>. Zwei Versionslinien eines Pakets –
+      ein Paket verlangt <literal>json 0.1</literal>, ein anderes daneben
+      <literal>json 0.2</literal> – sind für den Build zwei Pakete: Beide
+      werden kompiliert und gelinkt, jedes Paket bekommt die Linie, die es verlangt,
+      und ein Name aus <literal>json</literal>, der in einer Datei steht,
+      meint die Linie, die das Paket dieser Datei deklariert. Nicht möglich
+      sind: ein Wert der einen Linie, der einer Routine der anderen übergeben
+      wird (es sind verschiedene Typen), eine einzelne Datei, die beide Linien
+      deklariert, und zwei Linien eines Pakets, das Dateien in C oder
+      Assembler mitbringt. Jede Linie hat ihren eigenen Zustand – ein Cache
+      oder ein Zähler in einer globalen Variablen des Pakets ist je Linie
+      einmal vorhanden –, und was sich so bauen lässt, wird nicht angehoben;
+      deshalb meldet <command>scaly publish</command>, wenn es von einer
+      Abhängigkeit eine neuere Linie gibt. Sonst entscheidet nichts: Es gibt
+      keine Lock-Datei und keinen Solver, die Versionen folgen allein aus den
+      Deklarationen, und eine neue Abhängigkeit kann eine Version anheben,
+      aber nie senken. Die Wurzeldatei eines Pakets deklariert selbst die
+      Pakete, die es verwendet; ein Programm nennt also nur die Pakete, die es
+      direkt aufruft.</para>
+    <para>Das Paket <code>scaly</code> der Standardbibliothek <indexterm significance="preferred"><primary>Prelude</primary></indexterm><indexterm><primary><option>--no-prelude</option></primary></indexterm>ist das implizite
+      <emphasis>Prelude</emphasis>: Jedes Programm hängt von selbst davon ab,
+      und seine Typen sind überall ohne eine <code>use</code>-Anweisung
+      sichtbar. Mit <option>--no-prelude</option> kompilieren Sie ohne das
+      Prelude. Was die Standardbibliothek bietet, steht in
+      <xref linkend="stdlib"/>.</para>
+    <para><indexterm significance="preferred"><primary><code>print</code> (Routine)</primary></indexterm><indexterm><primary><code>println</code> (Routine)</primary></indexterm>Mit dem Prelude kommen die Routinen <code>print</code> und
+      <code>println</code>, die ebenfalls kein <code>use</code> brauchen. In
+      den Modulen eines Pakets bedeuten sie dasselbe wie in einem Programm:
+      Ein Paket, das etwas ausgibt, wird gegen ihre Deklarationen kompiliert,
+      und das Programm, in das es eingebaut wird, enthält ihre Rümpfe, und
+      zwar einmal.</para>
+    <section xml:id="mod-package-source">
+      <title>Pakete aus einem git-Repository</title>
+      <para><indexterm><primary>Pakete</primary><secondary>aus einem git-Repository</secondary></indexterm>Eine Deklaration darf nennen, woher ihr Paket kommt, als Zeichenkette
+        hinter der Version:</para>
+      <programlisting>package json 0.1.3 "github.com/someone/json"</programlisting>
+      <para>Die Quelle ist ein git-Repository, das das Paket unter
+        <filename>packages/json/0.1.3/</filename> enthält – so angeordnet wie
+        die eigenen Pakete eines Projekts. Ein Repository liefert jede
+        Version, die es veröffentlicht hat
+        (<xref linkend="mod-package-versions"/>).
+        <literal>"github.com/someone/json"</literal> steht für
+        <literal>https://github.com/someone/json.git</literal>; eine Adresse
+        mit einem Schema, eine Adresse der Form
+        <literal>user@host:path</literal> und ein lokaler Pfad werden
+        genommen, wie sie sind, und was git braucht, um an ein privates
+        Repository zu kommen, ist Sache von git. Ist eine Quelle angegeben,
+        muss auch eine Version dastehen.</para>
+      <para><command>scaly run</command>, <command>scaly test</command> und
+        <command>scaly build</command> holen, was ein Programm deklariert,
+        bevor sie es kompilieren, und ebenso, was die geholten Pakete
+        ihrerseits deklarieren; <command>scalyc</command> greift nie auf das
+        Netz zu und meldet, welche Befehle das tun. Dazu muss
+        <command>git</command> im <envar>PATH</envar> stehen. <indexterm><primary><envar>SCALY_PACKAGES</envar></primary></indexterm>Ein geholtes
+        Paket wird unter <filename>~/.scaly/packages/</filename> aufbewahrt
+        (<envar>SCALY_PACKAGES</envar> nennt eine andere Stelle), geordnet
+        nach Quelle, Name und Version und mit schreibgeschützten Dateien; in
+        das Projekt wird nichts geschrieben. Es ist die dritte Stelle, an der
+        ein Paket gesucht wird, nach der Installation und dem Verzeichnis
+        <filename>./packages/</filename> des Projekts. Wer ein Paket in dieses
+        Verzeichnis kopiert, gibt dem Projekt also eine eigene Kopie, und wer
+        die Kopie bearbeitet, passt damit eine Abhängigkeit an.</para>
+      <para>Eine Version, die in der Liste des Pakets steht, wird aus dem dort
+        genannten Commit genommen, jede andere von der Spitze des
+        Standard-Branches. Eine veröffentlichte Version ändert sich nicht
+        (<xref linkend="mod-package-versions"/>). Beim ersten Holen werden der
+        Commit und der Inhalt des Verzeichnisses der Version daneben
+        festgehalten; eine Version, die noch einmal geholt wird und nicht mehr
+        ist, was sie war, wird abgelehnt, und die Meldung nennt beide Commits.
+        Eine Version, die von einer Spitze genommen wurde, ist noch in
+        Arbeit, und sie bleibt, was sie beim Holen war, bis
+        <userinput>scaly update <replaceable>Datei</replaceable></userinput>
+        <indexterm><primary><command>scaly update</command></primary></indexterm>die Spitzen aller solchen Versionen, die das Programm verwendet, neu
+        holt und zu jeder den Commit nennt, bei dem sie vorher stand, und den,
+        bei dem sie jetzt steht; eine veröffentlichte Version lässt der Befehl,
+        wie sie ist. Ein Paket kommt aus einer einzigen Quelle: Ein Programm,
+        das es über zwei verschiedene Quellen erreicht, wird abgelehnt; zwei
+        Schreibweisen derselben Adresse dagegen sind eine Quelle.</para>
+      <para>Ein Paket darf Dateien in C oder Assembler mitbringen, und sie
+        werden auf dem Rechner kompiliert, der es baut; das Werkzeug meldet
+        das, wenn es ein solches Paket holt.</para>
+      <para><indexterm><primary>Pakete</primary><secondary>Namen von, eigene</secondary></indexterm>Was ein Paket definiert, gehört dem Paket: Zwei Pakete dürfen jedes
+        eine Funktion, einen Record mit seinen Methoden oder eine veränderliche
+        globale Variable desselben Namens definieren, und jedes behält das
+        Seine. Ein Record des einen Pakets ist ein anderer Typ als ein
+        gleichnamiger Record des anderen, und ein Name, der in einem Paket
+        geschrieben ist, meint zuerst das Eigene dieses Pakets und erst dann,
+        was ein <code>use</code> hereinholt. Ein Programm darf Werte beider
+        Typen haben, ihre Methoden aufrufen und jeden an sein Paket
+        zurückgeben; den Record des einen Pakets dem anderen zu übergeben,
+        wird abgelehnt wie jeder falsche Typ. Die Namen der Standardbibliothek
+        und die eigenen eines Programms sind nicht gekennzeichnet.</para>
+      <para><indexterm><primary>globale Variablen</primary><secondary>eines Pakets</secondary></indexterm><indexterm><primary>Konstanten</primary></indexterm>Auch die Konstanten und die veränderlichen globalen Variablen eines
+        Pakets sind seine eigenen. Eine veränderliche globale Variable ist
+        eine einzige Speicherzelle, wo immer sie gelesen wird: Ein Programm,
+        das den Zähler eines Pakets nennt, liest den Zähler, in den die
+        Routinen des Pakets schreiben. Ein bloßer Name meint zuerst die
+        globale Variable des Pakets, in dem er geschrieben ist, und erst dann
+        eine gleichnamige eines anderen Pakets; steht er dort, wo zwei
+        erreichbare Pakete ihn deklarieren und keines von beiden das eigene
+        ist, wird er abgelehnt, denn nichts sagt, welche gemeint ist.</para>
+      <para>Ein <code>use</code> erlaubt es, den Typ eines Pakets in einer
+        Konstruktion zu schreiben; als Typ einer Bindung und vor einem
+        statischen Aufruf nimmt der heutige Compiler den Namen auch ohne
+        Import an (<xref linkend="mod-use"/>). Ein Wert bringt
+        seinen Typ mit: An seine Methoden und Felder kommt man, ohne den Typ
+        zu nennen; <code>let a make_alpha(1)</code> und <code>a.grown()</code>
+        brauchen also kein <code>use</code> für das, was
+        <code>make_alpha</code> zurückgibt.</para>
+    </section>
+    <section xml:id="mod-package-cache">
+      <title>Der Cache</title>
+      <para><indexterm><primary>Cache</primary></indexterm><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm>Ein Paket wird einmal kompiliert. Beim ersten Programm, das es
+        verwendet, wird es in den Cache kompiliert, nach
+        <filename>~/.scaly/cache</filename> (<envar>SCALY_CACHE</envar> nennt
+        eine andere Stelle); jeder spätere Build linkt, was dort liegt. Neben
+        dem kompilierten Paket liegt seine
+        <emphasis>Schnittstelle</emphasis> <indexterm><primary>Schnittstelle eines Pakets</primary></indexterm>– das Paket, wie ein Aufrufer es
+        sieht: jede Deklaration und von den Rümpfen nur die der generischen
+        Typen und Routinen –, und sie liest der Compiler von da an statt der
+        Quellen. Nichts davon wird in ein Projekt oder ein Paket geschrieben,
+        und nichts davon wird je eingecheckt.</para>
+      <para>Jeder Eintrag wird unter einem Schlüssel aufbewahrt, der aus allem
+        gebildet ist, was in ihn eingegangen ist: dem Compiler, jeder Datei
+        des Pakets und den Versionen der Pakete, die es deklariert. Ein
+        Eintrag ist deshalb nie falsch, es fragt höchstens niemand mehr nach
+        ihm – ein geändertes Paket oder ein neuer Compiler lässt die Dateien
+        des vorigen Zustands zurück. <userinput>scaly clean</userinput> <indexterm><primary><command>scaly clean</command></primary></indexterm><indexterm><primary><filename>~/.scaly</filename></primary></indexterm>leert
+        den Cache; was gebraucht wird, erzeugt der nächste Build wieder. Die
+        geholten Pakete (<filename>~/.scaly/packages</filename>) und die
+        installierten Programme (<filename>~/.scaly/bin</filename>) gehören
+        nicht zum Cache und bleiben.</para>
+    </section>
+    <section xml:id="mod-package-versions">
+      <title>Versionen, und was Veröffentlichen heißt</title>
+      <para><indexterm significance="preferred" class="startofrange" xml:id="ix.pkgver"><primary>Versionen eines Pakets</primary></indexterm>Für die Versionen eines Pakets gibt es wenige Regeln, und das Werkzeug
+        prüft sie.</para>
+      <para><emphasis>Eine Version ist ein Verzeichnis.</emphasis>
+        <filename>packages/json/0.1.3/</filename> ist die Version 0.1.3 von
+        <code>json</code>, und die nächste Version ist ein weiteres
+        Verzeichnis daneben. Es gibt keine Git-Tags, keine Registry und kein
+        Manifest.</para>
+      <para><emphasis>Veröffentlicht ist, was die Liste des Pakets
+        nennt.</emphasis>
+        <indexterm><primary><filename>published</filename> (Liste eines Pakets)</primary></indexterm><indexterm><primary>Veröffentlichen eines Pakets</primary></indexterm>Neben den Verzeichnissen seiner Versionen führt ein Paket die Datei
+        <filename>packages/json/published</filename> mit einer Zeile für jede
+        veröffentlichte Version:</para>
+      <programlisting>0.1.2 8c1f0e…  5d2a97…
+0.1.3 b41c77…  0e93ab…</programlisting>
+      <para>Die Zeile nennt die Version, den Commit, in dem ihr Verzeichnis
+        lag, als sie veröffentlicht wurde, und den git-Tree dieses
+        Verzeichnisses. <command>scaly publish</command> schreibt die Zeilen;
+        sonst braucht das niemand zu tun. Ein Verzeichnis einer Version
+        <emphasis>ohne</emphasis> Zeile ist eine Version in Arbeit: Sie darf
+        sich von Commit zu Commit ändern, auch auf dem Standard-Branch, und
+        ein Programm, das sie deklariert, bekommt sie in dem Stand, in dem sie
+        geholt wurde, bis <command>scaly update</command> sie neu holt und
+        meldet, was sich verschoben hat
+        (<xref linkend="mod-package-source"/>).</para>
+      <para><emphasis>Eine veröffentlichte Version ändert sich
+        nicht.</emphasis> Ihre Zeile bleibt, wie sie ist, und ihr Verzeichnis
+        bleibt, solange es im Quellbaum liegt, der git-Tree, den die Zeile
+        nennt. Eine Korrektur, wie klein sie auch sei, ist eine neue Version:
+        Kopieren Sie das Verzeichnis, und ändern Sie die Kopie.</para>
+      <para><emphasis>Eine veröffentlichte Version darf den Quellbaum
+        verlassen.</emphasis> Die Zeile nennt den Commit, der sie enthält, und
+        ein Build, der die Version deklariert, holt diesen Commit. Ein
+        Repository muss also nicht jede Version, die es je veröffentlicht hat,
+        nebeneinander mitführen: Die Verzeichnisse, an denen gearbeitet wird,
+        liegen im Quellbaum, die anderen in der Geschichte des Repositorys. Eines zu
+        entfernen ist ein gewöhnlicher Commit, der das Verzeichnis löscht und
+        die Liste unangetastet lässt.</para>
+      <para><emphasis>Die Nummer sagt, was sich geändert hat.</emphasis> Eine
+        neue Version wird mit der davor verglichen – der höchsten niedrigeren
+        Version im Quellbaum oder in der Liste –, und zwar nach dem, was beide
+        <emphasis>deklarieren</emphasis>: jede Funktion, jede Prozedur, jeder
+        Operator und jeder Initialisierer mit Parametern und Ergebnis, jeder
+        Record mit seinen Feldern, jede Union mit ihren Varianten, jede
+        Konstante, jede globale Variable und jeder Alias. Rümpfe gehören nicht
+        dazu, auch nicht der einer generischen Routine. Die Pakete, die eine
+        Version deklariert, zählen ebenfalls, und zwar mit ihrer
+        Versionslinie: Eine Version, die von <literal>json 0.1</literal> zu
+        <literal>json 0.2</literal> übergeht, hat geändert, was sie
+        deklariert, denn ein Programm, das beide Pakete verwendet, muss
+        folgen. Eine Abhängigkeit hinzuzufügen oder fallen zu lassen ändert
+        nichts, was ein Benutzer hatte.</para>
+      <informaltable>
+        <tgroup cols="3">
+          <thead>
+            <row><entry>gegenüber der Version davor</entry><entry>ab 1.0</entry><entry>unter 1.0</entry></row>
+          </thead>
+          <tbody>
+            <row><entry>eine Deklaration ist weggefallen oder lautet anders</entry><entry>die erste Zahl steigt</entry><entry>die zweite Zahl steigt</entry></row>
+            <row><entry>Deklarationen sind hinzugekommen, keine ist weggefallen</entry><entry>die zweite Zahl steigt</entry><entry>die dritte Zahl steigt</entry></row>
+            <row><entry>nur Rümpfe</entry><entry>die dritte Zahl steigt</entry><entry>die dritte Zahl steigt</entry></row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+      <para>Eine Version unter 1.0 hat noch nichts versprochen; dort kostet
+        eine unverträgliche Änderung deshalb nur die zweite Zahl. 1.0.0 ist
+        die Aussage, dass bleiben soll, was das Paket deklariert. Ein Build
+        liest die Nummern ebenso: Die höchste verlangte Version vertritt die
+        niedrigeren, wenn nach der Tabelle nichts weggenommen wurde – ab 1.0
+        innerhalb derselben ersten Zahl, darunter innerhalb derselben zweiten.
+        <literal>0.2.0</literal> vertritt <literal>0.1.5</literal> nicht: Ein
+        Programm, das beide über zwei Pakete erreicht, wird mit beiden gebaut,
+        als zwei Versionslinien (<xref linkend="mod-package"/>).</para>
+      <para>Der Vergleich ist absichtlich streng. Deklarationen werden
+        verglichen, wie sie geschrieben sind, nur Kommentare und
+        Zeilenumbrüche ausgenommen: Ein umbenannter Parameter, der neue Wert
+        einer Konstanten, ein zusätzliches Feld in einem Record – all das
+        zählt als Deklaration, die anders lautet. Und weil in einem Paket
+        nichts privat ist, zählt jede Deklaration.</para>
+      <programlisting>scaly publish --check
+scaly publish</programlisting>
+      <para>Beide Befehle laufen in der Wurzel des Repositorys, in dem das
+        Paket liegt, und wenden sich an das Remote
+        <literal>origin</literal> (ein anderes Remote, eine Adresse oder ein
+        Pfad darf folgen). <userinput>scaly publish --check</userinput>
+        <indexterm significance="preferred"><primary><command>scaly publish</command></primary></indexterm><indexterm><primary><option>--check</option> (von <command>scaly publish</command>)</primary></indexterm>ändert nichts: Der Befehl meldet, ob jede veröffentlichte Version noch
+        das ist, was ihre Zeile nennt, ob die Liste des Remotes hier noch
+        vollständig vorhanden ist und ob die Nummer jeder neuen Version sagt,
+        was diese geändert hat. Eine Version, die ihre Änderung untertreibt,
+        wird abgelehnt, und die Meldung nennt die weggefallenen Deklarationen
+        und die Nummer, die mindestens nötig ist; auch eine neue Version, die
+        sich nicht kompilieren lässt, wird abgelehnt. Eine neue Version einer
+        anderen Versionslinie (0.2.0 nach 0.1.x, 2.0.0 nach 1.x) darf alles
+        ändern. Mit der Version davor wird sie deshalb nicht verglichen –
+        jene kann in einer Sprache geschrieben sein, die der heutige Compiler
+        nicht mehr liest. Deklariert eine neue Version ein Paket, von dem
+        inzwischen eine neuere Linie veröffentlicht ist, so steht das in einem
+        Hinweis – die Deklaration ist nicht falsch, aber kein Build nimmt die
+        neuere Linie, bevor der Autor die Deklaration anhebt. Der Befehl endet
+        mit Status 0, wenn alles in Ordnung ist, mit 1, wenn eine Regel
+        verletzt ist, und mit 2, wenn er nicht nachsehen konnte – weil es kein
+        Repository gibt oder das Remote nicht erreichbar ist. Er gehört in
+        den Testlauf des Pakets selbst; dann fällt eine Änderung an einer
+        veröffentlichten Version auf, bevor sie hochgeladen wird, und nicht
+        erst dem ersten Programm, das die Version holt.</para>
+      <para><userinput>scaly publish</userinput> <indexterm><primary>Veröffentlichen eines Pakets</primary></indexterm>prüft dasselbe und veröffentlicht
+        dann, was neu ist: Jede neue Version bekommt ihre Zeile – der Commit
+        darin ist der aktuelle, die Version muss also schon eingecheckt sein
+        –, die Liste wird eingecheckt, und beide Commits
+        werden hochgeladen. Von da an steht die Version fest.</para>
+      <para>Die nächste Version eines Pakets entsteht demnach so: Geben Sie
+        <filename>packages/json/0.1.3/</filename> die Nummer, die die Änderung
+        verlangt, arbeiten Sie dort und checken Sie ein, solange es
+        dauert, und rufen Sie <userinput>scaly publish</userinput> auf, wenn
+        die Version fertig ist. Das Verzeichnis darf kopiert werden, dann
+        liegen beide Versionen nebeneinander; es darf ebenso gut
+        <emphasis>umbenannt</emphasis> werden, denn die veröffentlichte
+        Version lebt in ihrem Commit weiter, und dann enthält der Quellbaum
+        ein Verzeichnis je Paket.
+        <userinput>scaly next json 0.1.4</userinput>, <indexterm><primary><command>scaly next</command></primary></indexterm>in der Wurzel des
+        Repositorys aufgerufen, tut genau das: Der Befehl benennt das
+        Verzeichnis mit git um und schreibt jede von git verwaltete Datei um,
+        die es nennt (ein Skript, einen Test). Er verlangt eine Arbeitskopie,
+        in der alle Änderungen eingecheckt sind, und eine höhere Nummer als
+        die vorhandene, und ein veröffentlichtes Verzeichnis eines
+        anderen Pakets lässt er, wie es veröffentlicht wurde. Ein Paket, das
+        zusammen mit einem Programm herausgegeben wird – ein Compiler mit
+        seinem Parser zum Beispiel –, veröffentlicht mit jedem Release eine
+        Version, und dazwischen wird an der nächsten gearbeitet.</para>
+      <para><emphasis>Eine deklarierte Version ist ein Minimum.</emphasis>
+        <code>package json 0.1.3</code> verlangt 0.1.3 oder eine Version, die
+        diese vertritt. Unter den Deklarationen eines Builds ist das die
+        höchste verlangte Version; und enthält eine Stelle, an der ein Paket gesucht
+        wird, kein Verzeichnis genau dieser Version, so ist es die höchste
+        dort vorhandene Version derselben Linie, die nicht niedriger ist. Die
+        Deklarationen müssen also nicht nachziehen, wenn ein Paket, das sie
+        nennen, seine nächste Version beginnt: Ein Programm, in dem
+        <code>package json 0.1.3</code> steht, lässt sich auch dann bauen,
+        wenn der Quellbaum oder die Installation nur
+        <filename>packages/json/0.1.4/</filename> enthält. Eine Version einer
+        anderen Linie vertritt nie eine verlangte, und eine niedrigere auch
+        nicht.<indexterm class="endofrange" startref="ix.pkgver"/></para>
+    </section>
+    <section xml:id="mod-package-new">
+      <title>Ein Paket beginnen</title>
+      <programlisting>scaly new shapes --lib</programlisting>
+      <para>legt <filename>shapes/packages/shapes/0.1.0/shapes.scaly</filename>
+        an: <indexterm><primary>Pakete</primary><secondary>eines beginnen</secondary></indexterm><indexterm><primary><command>scaly new</command></primary></indexterm><indexterm><primary><option>--lib</option></primary></indexterm>ein Paket mit einer Funktion und deren Test. Seine
+        Wurzeldatei deklariert die Pakete, die es verwendet – auch die
+        Standardbibliothek, die nur ein Programm ungefragt bekommt. Unter
+        einem Kommentar, der sagt, wie das Paket getestet und verwendet wird,
+        steht in der Datei:</para>
+      <programlisting>package scaly 0.2.0
+
+define shapes
+{
+    function greeting(name: String) returns String
+        "Hello, `name`!"
+
+    function test_greeting() returns int
+    {
+        if greeting("Scaly") &lt;&gt; "Hello, Scaly!"
+            return 1
+        0
+    }
+}</programlisting>
+      <para><userinput>scaly test packages/shapes/0.1.0/shapes.scaly</userinput>,
+        im Verzeichnis <filename>shapes</filename> aufgerufen, führt seine
+        Tests aus (<xref linkend="testing-packages"/>). Ein Programm in dem
+        Verzeichnis, das <filename>packages/</filename> enthält, verwendet das
+        Paket mit <code>package shapes 0.1.0</code>; ist das Verzeichnis erst
+        irgendwo ein git-Repository, kann das jedes Programm, indem es dieses
+        Repository als Quelle nennt.</para>
+    </section>
+    <section xml:id="mod-package-programs">
+      <title>Die Programme eines Pakets</title>
+      <para><indexterm><primary>Pakete</primary><secondary>Programme von</secondary></indexterm><indexterm><primary>Programme</primary><secondary>eines Pakets</secondary></indexterm><indexterm><primary><filename>programs/</filename> (Verzeichnis eines Pakets)</primary></indexterm>Auch ein Paket, das in erster Linie eine Bibliothek ist, darf
+        Programme mitbringen – ein Parser zum Beispiel seinen Validator und
+        seinen Normalisierer. Die Programme, die ein Paket anbietet, sind die
+        Dateien des Verzeichnisses <filename>programs/</filename> neben seiner
+        Wurzeldatei, jede ein Programm, das wie seine Datei heißt:</para>
+      <programlisting>packages/shapes/0.1.0/
+    shapes.scaly              the library
+    shapes/                   its modules
+    programs/
+        shapes.scaly          the program "shapes"
+        shapes_check.scaly    the program "shapes_check"</programlisting>
+      <para>Ein Programm dort ist ein gewöhnliches Programm, das das Paket
+        deklariert, zu dem es gehört, und zwar ohne Quelle – sein Paket und
+        die anderen desselben Repositorys liegen ja daneben:</para>
+      <programlisting>package shapes 0.1.0
+
+print(shapes.greeting("world"))</programlisting>
+      <para>Eines der Programme darf heißen wie das Paket. Andere
+        Programmdateien, die ein Paket enthält – Treiber für seine Tests,
+        Versuche –, bleiben außerhalb von <filename>programs/</filename> und
+        werden nicht angeboten.</para>
+      <programlisting>scaly install github.com/someone/shapes shapes 0.1.0
+scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</programlisting>
+      <para><indexterm significance="preferred"><primary><command>scaly install</command></primary></indexterm><indexterm><primary><envar>SCALY_BIN</envar></primary></indexterm>holt das Paket aus diesem Repository, baut seine Programme – alle oder
+        das genannte –, und zwar optimiert wie
+        <userinput>scaly build --release</userinput>, und legt sie neben
+        <command>scaly</command> selbst, in
+        <filename>~/.scaly/bin</filename> (<envar>SCALY_BIN</envar> nennt eine
+        andere Stelle). Ein Paket ohne <filename>programs/</filename> <indexterm><primary>Bibliotheken</primary><secondary>Pakete ohne Programme</secondary></indexterm>ist
+        eine Bibliothek, und das meldet <command>scaly install</command>
+        dann auch.</para>
+      <para><userinput>scaly install</userinput> <indexterm><primary><command>scaly uninstall</command></primary></indexterm>ohne Argumente listet auf, was
+        der Befehl installiert hat – Programm, Paket, Version und Quelle –,
+        und <userinput>scaly uninstall shapes_check</userinput> entfernt eines
+        davon. Maßgeblich ist dabei die eigene Aufstellung des Werkzeugs;
+        anderes in diesem Verzeichnis entfernt der Befehl nicht.</para>
+    </section>
+  </section>
+
+  <section xml:id="mod-use">
+    <title>Importe und Sichtbarkeit</title>
+    <para><indexterm class="startofrange" xml:id="ix.imports"><primary>Importe</primary></indexterm><indexterm><primary>Sichtbarkeit</primary><see>Importe</see></indexterm><indexterm significance="preferred"><primary><code>use</code> (Schlüsselwort)</primary></indexterm>Ein Typ, der in einem anderen Modul definiert ist – auch in einem, das
+      mit <code>module</code> in dasselbe Programm geladen wurde –, kann erst
+      dann unter seinem bloßen Namen konstruiert werden, wenn ihn die Datei
+      mit einer <code>use</code>-Anweisung auf ihrer obersten Ebene
+      importiert. Die <code>use</code>-Anweisungen am Anfang einer Datei sind
+      als Aufstellung der fremden Typen gedacht, auf die sich die Datei
+      stützt; schreiben Sie also für jeden solchen Typ eine. Der heutige
+      Compiler verlangt den Import nur bei einer Konstruktion: Ein Typ, der
+      bloß genannt wird – als Typ einer Bindung, eines Parameters, eines
+      Ergebnisses oder eines Feldes, als Typargument, hinter
+      <code>sizeof</code> oder vor dem Punkt eines Aufrufs wie
+      <code>Box.unit()</code> –, wird auch ohne Import gefunden, und nichts
+      meldet, dass eine Zeile fehlt (<option>--use-vis</option> listet solche
+      Namen auf, <xref linkend="mod-use-diagnostic"/>). Ein <code>use</code>
+      in einem <code>define</code> wird angenommen und importiert
+      nichts.</para>
+
+    <section xml:id="mod-use-default">
+      <title>Was ohne Import sichtbar ist</title>
+      <para>Drei Arten von Namen brauchen keine <code>use</code>-Anweisung, wo
+        immer sie stehen:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Typen, die <emphasis>in derselben Datei</emphasis> definiert
+            sind.</para>
+        </listitem>
+        <listitem>
+          <para>Typen des <emphasis>Preludes</emphasis> – die
+            Standardbibliothek (<code>String</code>, <code>Vector</code>,
+            <code>Option</code>, …) ist immer sichtbar.</para>
+        </listitem>
+        <listitem>
+          <para>Der Namensraum eines <emphasis>deklarierten
+            Kindmoduls</emphasis>.
+            <indexterm><primary>Namensräume</primary></indexterm>Deklariert eine Datei <code>module geometry</code> und definiert
+            <filename>geometry.scaly</filename> einen Namensraum desselben
+            Namens, so ist dieser in der deklarierenden Datei sichtbar, und
+            seine Member sind über den qualifizierten Namen erreichbar
+            (ein Typ darunter lässt sich erst konstruieren, wenn er importiert
+            ist):</para>
+          <programlisting>; geometry.scaly
+define geometry
+{
+    function unit_area() returns int
+        1
+}
+
+; myprog.scaly
+module geometry
+
+let a geometry.unit_area()   ; qualified access, no use needed</programlisting>
+        </listitem>
+      </itemizedlist>
+      <para>Um Sichtbarkeit geht es nur bei benannten Typdefinitionen. Freie
+        Funktionen sind davon nicht betroffen: Eine Funktion auf der obersten
+        Ebene eines geladenen Moduls wird ohne <code>use</code> unter ihrem
+        Namen aufgerufen, eine Funktion eines Namensraums über den Namensraum
+        – oder unter ihrem bloßen Namen, sobald ein <code>use</code> sie
+        nennt.</para>
+    </section>
+
+    <section xml:id="mod-use-explicit">
+      <title>Einen einzelnen Typ importieren</title>
+      <para>Eine <code>use</code>-Anweisung nennt einen Typ mit seinem vollen
+        Pfad, dessen Teile Punkte trennen. Der Pfad beginnt mit dem Namen des
+        Programms oder Pakets, darauf folgt der Pfad des Moduls, und am Ende
+        steht der Name des Typs:</para>
+      <programlisting>use myprog.shapes.Box            ; Box from module shapes of program myprog
+use scalyc.compiler.Modeler      ; Modeler from package scalyc</programlisting>
+      <para>Ein Modul, das nach dem einzigen Typ heißt, den es definiert – die
+        Datei <filename>Modeler.scaly</filename>, die <code>Modeler</code>
+        definiert –, wird nur einmal genannt, so wie der Pfad es schreibt;
+        Modul und Typ müssen nicht als zwei getrennte Teile des Pfads
+        erscheinen. Ein Pfad, der mit einem Modul des Programms beginnt und
+        dort ins Leere führt, wird als unbekannter <code>use</code>-Pfad
+        abgelehnt; ein einzelner Name ohne Punkt und ein Pfad, dessen erster
+        Name kein Modul des Programms ist, werden nicht geprüft.</para>
+    </section>
+
+    <section xml:id="mod-use-glob">
+      <title>Alles aus einem Modul importieren</title>
+      <para>Ein <code>*</code> am Ende importiert jeden Typ, den ein Modul
+        definiert:</para>
+      <programlisting>module shapes
+use myprog.shapes.*
+
+let b Box(3, 4)              ; Box is visible through the glob
+if b.area() = 12
+    print "glob works"</programlisting>
+      <para>Importe mit einem Glob sind bequem bei einem Modul, dessen Typen
+        überall verwendet werden. Verwendet eine Datei nur einen oder zwei
+        Namen aus einem Modul, importieren Sie besser die einzelnen
+        Typen – das dokumentiert die Abhängigkeit genauer.</para>
+    </section>
+
+    <section xml:id="mod-use-diagnostic">
+      <title>Wenn ein Typ nicht sichtbar ist</title>
+      <para>Wird ein Typ konstruiert, den es im Programm gibt, der aber nicht
+        importiert ist, scheitert das Kompilieren. Die Fehlermeldung nennt das
+        Modul, das den Typ definiert, und genau die <code>use</code>-Zeile,
+        die ihn importieren würde:</para>
+      <programlisting>myprog.scaly:3:7: error: function not found: Box - defined in
+    myprog.shapes but not visible here; add: use myprog.shapes.Box</programlisting>
+      <para><indexterm class="endofrange" startref="ix.imports"/><indexterm><primary><option>--no-use-vis</option> und <option>--use-vis</option></primary></indexterm>Zwei Optionen des Compilers helfen bei der Arbeit mit der
+        Sichtbarkeit: <option>--no-use-vis</option> schaltet die Prüfung ganz
+        aus (jeder Typ im Programm ist überall sichtbar, wie vor der
+        Einführung der Sichtbarkeit), und <option>--use-vis</option> gibt
+        einen Bericht über die Namen aus, die ohne Import erreicht werden –
+        die, die eine Datei nur nennt und die sich heute kompilieren lassen,
+        ebenso wie die, die sie konstruiert. Der Bericht dient nur als
+        Hinweis; auf eine Zeile mit Zählwerten folgt eine Zeile für jede
+        Datei und jeden Namen mit dem Modul, das den Namen definiert. Eine
+        Datei kann für einen Namen aufgeführt sein, der in einer Routine
+        steht, die sie aufruft. Beide Optionen gehören zusammen, wenn
+        vorhandener Code umgestellt wird: Mit beiden lässt sich das Programm
+        kompilieren, und der Bericht sammelt die <code>use</code>-Zeilen, die
+        es noch braucht, bevor die Prüfung wieder eingeschaltet wird.</para>
+    </section>
+  </section>
+
+</chapter>

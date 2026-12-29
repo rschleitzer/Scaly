@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-release.html" title="Chapter 13. Releasing">
 <link rel="next" href="index-developer.html" title="Index">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-books.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-keeping.html">Part IV. Keeping It</a></li><li><span aria-current="page">Chapter 14. How These Books Are Made</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.html" title="Chapter 13. Releasing"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-developer.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-books.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-books" class="chapter">
@@ -71,11 +73,14 @@
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/t</span>scaly-<wbr>book.xml</code></td>
 <td class="entry">the document: a set of three books, every chapter an
-            entity</td>
+            entity; beside it <code class="filename made">book<span class="nb">/t</span>scaly-<wbr>book<wbr>.de.xml</code>, the same set
+            in German</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/c</span>hapters/</code></td>
 <td class="entry">a file for each chapter and appendix, named as its
-            entity and as its ID</td>
+            entity and as its ID; those of the German set in a directory
+            <code class="filename made">de/</code> there, as its templates
+            are in <code class="filename">book<span class="nb">/s</span>rc/</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>rc/</code></td>
 <td class="entry">the templates of the chapters that show commands and
@@ -196,8 +201,8 @@
 <pre class="programlisting">
 <code class="language-xml">&#60;<span class="t">para</span>&#62;Asked for a set in a language that has none, the script says
   so, and its status is 1:&#60;/<span class="t">para</span>&#62;
-&#60;<span class="t">programlisting</span> <span class="a">language</span>=<span class="s">"sh"</span>&#62;@@cmd dev-books/set-german@@&#60;/<span class="t">programlisting</span>&#62;
-&#60;<span class="t">screen</span>&#62;@@exp dev-books/set-german.err@@&#60;/<span class="t">screen</span>&#62;</code></pre>
+&#60;<span class="t">programlisting</span> <span class="a">language</span>=<span class="s">"sh"</span>&#62;@@cmd dev-books/set-without@@&#60;/<span class="t">programlisting</span>&#62;
+&#60;<span class="t">screen</span>&#62;@@exp dev-books/set-without.err@@&#60;/<span class="t">screen</span>&#62;</code></pre>
 <p class="para">are the passage about a language that has no set in <a class="xref" href="dev-books.html#dev-books-languages">Section 14.7</a>. The script is given the IDs of
       the chapters to write, or none for every template there
       is:</p>
@@ -294,7 +299,7 @@ TSCALY=./tscaly_exec book/examples/run.sh install-first-run dev-books</code></pr
       into a scratch tree that is laid out as the repository is: the
       copy stands at <code class="filename made">book<span class="nb">/e</span>xamples/</code><var class="replaceable">id</var>
       there, with a copy of <code class="filename">book<span class="nb">/e</span>xamples<span class="nb">/l</span>ib/</code>
-      beside it, copies of the set document and of
+      beside it, copies of the set documents and of
       <code class="filename">book<span class="nb">/t</span>ools/</code>, <code class="filename">book<span class="nb">/s</span>tyle/</code>
       and, where the copy of the outfit is laid, <code class="filename made">book<span class="nb">/d</span>ocbook/</code> two levels up, and
       <code class="filename">README.md</code>, <code class="filename">LICENSE</code> and
@@ -511,11 +516,11 @@ names: FAIL -- 7 in 1 file</pre>
       document (<a class="xref" href="dev-books.html#dev-books-outfit">Section 14.6</a>), since the document
       type is the outfit's:</p>
 <pre class="programlisting">
-<code class="language-sh"><span class="k">cd</span> book &#38;&#38; xmllint --noout --valid tscaly-book.xml</code></pre>
-<p class="para">It says nothing when the document is valid; a reference to
+<code class="language-sh"><span class="k">cd</span> book &#38;&#38; xmllint --noout --valid tscaly-book.xml tscaly-book.de.xml</code></pre>
+<p class="para">It says nothing when the two documents are valid; a reference to
       an ID that no element has, an ID given twice and an element
       where the document type takes none are each said. The file
-      such a message names is the set's, whichever chapter the fault
+      such a message names is that of the set, whichever chapter the fault
       is in, so the place is found by what the message quotes; the
       engine says the first two with the chapter's file and line when
       the books are set, and sets nothing then. And that the examples still give what the books show is
@@ -576,18 +581,22 @@ SET_PDFS=.. book/tools/<span class="k">set</span>.sh html out/html</code></pre>
 </div>
 </dl>
 </div>
-<p class="para"><span id="dev-books-setting-indexterm-5" class="indexterm"></span><span id="dev-books-setting-indexterm-6" class="indexterm"></span>The pages name no PDF unless <code class="envar">SET_PDFS</code> says
+<p class="para"><span id="dev-books-setting-indexterm-5" class="indexterm"></span><span id="dev-books-setting-indexterm-6" class="indexterm"></span><span id="dev-books-setting-indexterm-7" class="indexterm"></span>The pages name no PDF unless <code class="envar">SET_PDFS</code> says
       where the files lie, as a page is to say it: <code class="literal">.</code>
       beside the pages, <code class="literal">..</code>, or an address -- a
       directory, never a file. Then the first page leads to all three
       and the page of each book to its own.
       <code class="envar">SET_PDF_<wbr>PREFIX</code> is what the name of each PDF
-      begins with, <code class="literal">tscaly-</code> unless it is given: for
+      begins with, <code class="literal">tscaly-</code> unless it is given, and
+      <code class="envar">SET_PDF_<wbr>SUFFIX</code> what stands between the name of the
+      book and the ending, nothing unless it is given: for
       <code class="literal">pdf</code> the files written, for
-      <code class="literal">html</code> the files the pages lead to. Whoever
-      hands the books out under other names says the two and changes
-      no stylesheet.</p>
-<p class="para"><span id="dev-books-setting-indexterm-7" class="indexterm"></span><code class="envar">SET_FONTS</code>, for <code class="literal">pdf</code>, is a
+      <code class="literal">html</code> the files the pages lead to. The suffix
+      tells the books of two languages apart where they hang side by
+      side (<code class="filename made">tscaly-<wbr>user<wbr>.de.pdf</code>).
+      Whoever hands the books out under other names says the three and
+      changes no stylesheet.</p>
+<p class="para"><span id="dev-books-setting-indexterm-8" class="indexterm"></span><code class="envar">SET_FONTS</code>, for <code class="literal">pdf</code>, is a
       pattern one of the fonts of each file must match; a machine
       without the fonts that are wanted then fails instead of handing
       out books in others. A third argument names a language (<a class="xref" href="dev-books.html#dev-books-languages">Section 14.7</a>), and
@@ -600,7 +609,7 @@ SET_PDFS=.. book/tools/<span class="k">set</span>.sh html out/html</code></pre>
       and the first five, and fails nothing: the books are to be set
       without any such line, and a line that appears is read and its
       cause mended.</p>
-<p class="para"><span id="dev-books-setting-indexterm-8" class="indexterm"></span><span id="dev-books-setting-indexterm-9" class="indexterm"></span>The two stylesheets say little. For print: the contents name
+<p class="para"><span id="dev-books-setting-indexterm-9" class="indexterm"></span><span id="dev-books-setting-indexterm-10" class="indexterm"></span>The two stylesheets say little. For print: the contents name
       chapters and their sections and nothing below, and a title page
       shows the title, the subtitle and the line about the draft on
       its front and the abstract and the notice of the licence on its
@@ -631,7 +640,10 @@ python3 docbook/outfit.py --check <var class="replaceable">tscaly</var>/book/doc
       what a newer outfit makes of the books before it is taken,
       <code class="envar">OUTFIT</code> names that script for one run of
       <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code>: the books are then set
-      with the outfit beside the script, and a line says so. The same
+      with the outfit beside the script, and a line says so. The books
+      want an outfit of version 16 or newer: an older one has not the
+      link from a page to the other language, and the script says that
+      it knows no page of the other set. The same
       variable is how the books are set where no copy is laid, in an
       export of a commit for one; without the variable and without a
       copy, the script looks for a checkout of dazy beside this
@@ -639,7 +651,10 @@ python3 docbook/outfit.py --check <var class="replaceable">tscaly</var>/book/doc
 </section>
 <section id="dev-books-languages" class="section">
 <h2 class="title"><span class="label">14.7. </span>A Set in Another Language</h2>
-<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The books are written in English. A set in another language
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The books are in English and in German. The English set is
+      the one a change is made in first, and the German set follows it
+      chapter by chapter (<a class="xref" href="dev-books.html#dev-books-languages-step">Section 14.9.10</a>).
+      A set in another language
       is a second document at the top of <code class="filename">book/</code>,
       <code class="filename made">book<span class="nb">/t</span>scaly-<wbr>book<wbr>.de.xml</code> for
       German, with its chapters in
@@ -648,25 +663,40 @@ python3 docbook/outfit.py --check <var class="replaceable">tscaly</var>/book/doc
       under the names the English ones have;
       <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> writes a chapter
       <code class="literal">de/</code><var class="replaceable">id</var> from the
-      template of that name, with the same examples.
+      template of that name, with the same examples: a listing and
+      what a command printed are not translated. The words the
+      stylesheets write -- <span class="quote">“Chapter”</span>, <span class="quote">“Table of
+      Contents”</span>, the quotation marks -- they take from the
+      language the set says.
       <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> takes the language as
       its third argument and writes into a directory of that name
       under the one it is given, so the pages and files of a language
-      have the names of the English ones.</p>
-<p class="para">No such set is written yet, and the tools say so. The check
-      passes with one line:</p>
+      have the names of the English ones:</p>
 <pre class="programlisting">
-<code class="language-sh">python3 ../../tools/languages.py</code></pre>
-<pre class="screen">
-languages: no set beside the English one (tscaly-book.&#60;language&#62;.xml): nothing to hold</pre>
+<code class="language-sh">book/tools/<span class="k">set</span>.sh html <var class="replaceable">out-dir</var> de     <span class="c"># the pages, in </span><var class="replaceable">out-dir</var>/de/
+book/tools/<span class="k">set</span>.sh pdf <var class="replaceable">out-dir</var> de      <span class="c"># </span><var class="replaceable">out-dir</var>/de/tscaly-install.pdf ...</code></pre>
 <p class="para">Asked for a set in a language that has none, the script says
       so, and its status is 1:</p>
 <pre class="programlisting">
-<code class="language-sh">sh ../../tools/<span class="k">set</span>.sh html pages de</code></pre>
+<code class="language-sh">sh ../../tools/<span class="k">set</span>.sh html pages fr</code></pre>
 <pre class="screen">
-set: FAIL -- there is no set in "de": book/tscaly-book.de.xml is not there</pre>
-<p class="para">Once a set is there, <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>
-      holds it against the English one: the root says the language;
+set: FAIL -- there is no set in "fr": book/tscaly-book.fr.xml is not there</pre>
+<p class="para"><span id="dev-books-languages-indexterm-3" class="indexterm"></span>The pages of the two sets have the same names, because the
+      IDs are the same, and every page leads to the same page in the
+      other language: at its head stands a link by the name that
+      language has in itself, from
+      <code class="filename made">dev<span class="nb">-b</span>ooks.html</code> to
+      <code class="filename made">de<span class="nb">/d</span>ev-<wbr>books.html</code> and from there
+      to <code class="filename made">..<span class="nb">/d</span>ev<span class="nb">-b</span>ooks.html</code>. The link is
+      the outfit's; the script hands it the languages
+      <code class="filename">book/</code> has a set in, and their pages, which it
+      asks the engine for in a run of its own. A page the other set has
+      not gets no link. With
+      <kbd class="userinput">SET_ALTERNATES=no</kbd> the pages have none, for
+      whoever hands out one language alone.</p>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>
+      holds every set that lies beside the English one against it: the
+      root says the language;
       the entities are the English set's, in its order, each naming
       the file of the same name in the language's directory; the
       books, parts and indexes with their IDs are the same; a chapter
@@ -674,11 +704,24 @@ set: FAIL -- there is no set in "de": book/tscaly-book.de.xml is not there</pre>
       the same elements that have an ID in the same order, as many
       listings saying the same languages and as many screens; and a
       chapter made from a template in one language is made from one in
-      the other, with the same directives in the same order.</p>
+      the other, with the same directives in the same order. A
+      language named that has no set is a failure:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 ../../tools/languages.py fr</code></pre>
+<pre class="screen">
+tscaly-book.fr.xml: there is no set in "fr"
+languages: FAIL -- 1</pre>
+<p class="para">Nothing here is made for German alone. A third language is a
+      third document with its chapters and templates, and it needs its
+      words twice: its file of words in the outfit, and its row in
+      the table <code class="code">%book<span class="nb">-w</span>ords%</code> of
+      <code class="filename">book<span class="nb">/s</span>tyle/<wbr>tscaly-<wbr>book-<wbr>html.dsl</code>, which has the
+      words of the lines that lead to the PDFs; without that row they
+      are English.</p>
 </section>
 <section id="dev-books-adding" class="section">
 <h2 class="title"><span class="label">14.8. </span>Adding a Chapter</h2>
-<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>A new chapter touches four places, and the checks find the
+<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>A new chapter touches these places, and the checks find the
       one that was forgotten:</p>
 <div class="orderedlist">
 <ol type="1">
@@ -694,6 +737,11 @@ set: FAIL -- there is no set in "de": book/tscaly-book.de.xml is not there</pre>
 <li class="listitem"><p class="para">Declare the entity at the head of
           <code class="filename">book<span class="nb">/t</span>scaly-<wbr>book.xml</code> and name it where
           the chapter stands in its book.</p>
+</li>
+<li class="listitem"><p class="para">Do the same for the German set: its document, and the
+          chapter or its template in the directory
+          <code class="filename made">de/</code>, under the same name and
+          with the same IDs.</p>
 </li>
 <li class="listitem"><p class="para">Run the checks of <a class="xref" href="dev-books.html#dev-books-checks">Section 14.4</a>,
           the examples, and set the books to both forms; read what
@@ -896,9 +944,21 @@ set: FAIL -- there is no set in "de": book/tscaly-book.de.xml is not there</pre>
         on a page arrives nowhere, and the second language falls
         behind section by section without anybody seeing it.
         <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> holds it, run by
-        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>;
-        while there is one language it has nothing to hold and says
-        so.</p>
+        <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>,
+        for every set that lies beside the English one.</p>
+<p class="para">What no check holds is the prose: that a sentence changed in
+        English was changed in German. So a change to an English
+        chapter is made in the German chapter of the same name in the
+        same commit. Where that was not done, the history says what
+        there is to translate: <kbd class="userinput">git log <span class="nb">-1</span> <span class="nb">--f</span>ormat=%h <span class="nb">--</span>
+        book<span class="nb">/c</span>hapters/<wbr>de/<wbr>dev-<wbr>books.xml</kbd> names the commit
+        that last wrote the German chapter, and <kbd class="userinput">git
+        diff</kbd> from it, asked about the English file, shows
+        what changed since; for a chapter with a template the two files
+        are those under <code class="filename">book<span class="nb">/s</span>rc/</code>. The answer is
+        good only as long as a German chapter is committed when it is in
+        step: a commit for a comma in between moves the mark past
+        changes nobody translated.</p>
 </section>
 </section>
 </section>

@@ -1,0 +1,1171 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-modeler">
+  <title>Von der Syntax zum Modell</title>
+  <para><indexterm significance="preferred"><primary>Modeler</primary></indexterm><indexterm significance="preferred"><primary>Modell eines Programms</primary></indexterm>Der Parser liefert einen Syntaxbaum: einen Knoten für jede Regel
+    der Grammatik, die gepasst hat, und das für eine einzelne Datei
+    (<xref linkend="dev-grammar"/>). Der Modeler macht daraus ein
+    <emphasis>Modell</emphasis>, und damit arbeitet der Rest des
+    Compilers: ein ganzes Programm, in dem jede Datei gelesen ist, die
+    seine <code>module</code>-Zeilen nennen, und jedes Paket gefunden und
+    geladen, das seine <code>package</code>-Zeilen deklarieren. Es besteht
+    aus Records, die sagen, was eine Sache ist, und nicht mehr, wie sie
+    geschrieben war. Der Modeler bestimmt keinen Typ und löst keinen Namen
+    auf; das ist die Arbeit des Planners (<xref linkend="dev-planner"/>).
+    Er entscheidet aber, welche Dateien das Programm ausmachen, und davon
+    handelt dieses Kapitel zum größten Teil.</para>
+  <para>Es geht um fünf Dateien unter
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/</filename>:</para>
+  <variablelist>
+    <varlistentry>
+      <term><filename>packages/scalyc/0.2.1/scalyc/compiler/Model.scaly</filename></term>
+      <listitem>
+        <para>Die Records des Modells und sonst nichts: Die Datei enthält
+          keine Routine.</para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term><filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename></term>
+      <listitem>
+        <para>Der Namensraum <classname>Modeler</classname>: der Gang durch
+          die Syntax, das Laden von Modulen und Paketen, die Wahl von
+          Version und Verzeichnis eines Pakets und das Lesen der
+          Schnittstelle eines Pakets aus dem Cache.</para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term><filename>packages/scalyc/0.2.1/scalyc/compiler/Interface.scaly</filename></term>
+      <listitem>
+        <para>Der Schreiber für die Schnittstelle eines Pakets: das Paket,
+          wie ein anderes Paket es sieht.</para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term><filename>packages/scalyc/0.2.1/scalyc/compiler/ConceptIndex.scaly</filename>,
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/FunctionIndex.scaly</filename></term>
+      <listitem>
+        <para>Zwei Hashtabellen, über die der Planner die Definitionen und
+          Routinen des Modells findet, sobald sie registriert sind.</para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <para>Der Modeler hat zwei Aufrufer. Der Compiler ruft ihn für die Datei
+    auf, die ihm übergeben wird (<methodname>cli.run</methodname> in
+    <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>); auch der
+    Sprachserver ruft ihn auf (<xref linkend="dev-lsp"/>). Beide bekommen
+    ein <classname>Program</classname>.</para>
+
+  <section xml:id="dev-modeler-model">
+    <title>Das Modell</title>
+    <para><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Model.scaly</filename></primary></indexterm>Das Modell ist ein Baum aus einfachen Records und Unions. Von
+      oben gelesen:</para>
+    <variablelist>
+      <varlistentry>
+        <term><classname>Program</classname></term>
+        <listitem>
+          <para><indexterm significance="preferred"><primary><classname>Program</classname></primary></indexterm>Der Gegenstand einer Kompilierung. <property>module_</property>
+            ist das Modul der Datei, die dem Compiler übergeben wurde;
+            <property>packages</property> enthält das Wurzelmodul jedes
+            geladenen Pakets; <property>statements</property> sind die
+            Anweisungen auf oberster Ebene der Datei, also der Rumpf des
+            Programms selbst; <property>declared</property> hält fest, wer
+            welches Paket deklariert hat
+            (<xref linkend="dev-modeler-packages"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><classname>Module</classname></term>
+        <listitem>
+          <para><indexterm significance="preferred"><primary><classname>Module</classname></primary></indexterm>Eine Datei. Zu einem Modul gehören die Datei
+            <property>file</property>, aus der es gelesen wurde, sein Name
+            <property>name</property>, die Module
+            <property>modules</property>, die es deklariert (jedes wieder
+            ein <classname>Module</classname> und bereits geladen), seine
+            <property>uses</property> und seine
+            <property>members</property>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><classname>Member</classname></term>
+        <listitem>
+          <para>Was auf der obersten Ebene einer Datei oder in einer
+            Definition steht: ein <classname>Concept</classname>, eine
+            <classname>Function</classname>, ein
+            <classname>Operator</classname>. (Die vierte Variante,
+            <literal>Package</literal>, wird immer nur leer angelegt: Sie
+            steht dort, wo eine Deklaration nichts zur Liste der Member
+            beiträgt, wie es bei einer <code>package</code>-Zeile der Fall
+            ist.)</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><classname>Concept</classname></term>
+        <listitem>
+          <para><indexterm significance="preferred"><primary><classname>Concept</classname></primary></indexterm>Alles, was ein <code>define</code> erzeugt, und auch die
+            globalen Variablen eines Moduls, die mit <code>mutable</code>
+            und <code>shared</code> deklariert sind: ein Name
+            (<property>name</property>), die generischen Parameter
+            (<property>parameters</property>), die Attribute
+            (<property>attributes</property>) und eine
+            <classname>Definition</classname>, und zwar eine von
+            diesen: <classname>Structure</classname> (ein Record mit
+            Eigenschaften, Initialisierern und Membern),
+            <classname>Union</classname>,
+            <classname>Namespace</classname> (ein <code>define</code> mit
+            Rumpf und ohne Felder), <classname>Global</classname> (eine
+            Konstante oder eine globale Variable),
+            <classname>Type</classname> (ein Alias),
+            <classname>Delegate</classname> (ein benannter Funktionstyp)
+            oder <classname>Intrinsic</classname>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><classname>Function</classname>,
+          <classname>Operator</classname>,
+          <classname>Initializer</classname></term>
+        <listitem>
+          <para>Eine Routine: ihre Eingabe <property>input</property> (ein
+            Vektor aus <classname>Item</classname>, jedes ein Name mit
+            einem Typ), was sie zurückgibt
+            (<property>returns_</property>) und was sie wirft
+            (<property>throws_</property>), dazu eine
+            <classname>Implementation</classname> (ein
+            <classname>Initializer</classname> hat nur eine Eingabe und
+            eine Implementierung). Funktion und Prozedur sind beide eine
+            <classname>Function</classname>; das Feld
+            <property>pure</property> unterscheidet sie. Die
+            Implementierung ist bei einer Routine mit Rumpf eine
+            <classname>Action</classname>, und sonst sagt sie, wo der Rumpf
+            ist: <classname>Extern</classname> (in C),
+            <classname>Linked</classname> (im eigenen Archiv des Pakets; so
+            steht es in einer erzeugten Schnittstelle),
+            <classname>Intrinsic</classname> oder
+            <classname>Instruction</classname>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><classname>Statement</classname>,
+          <classname>Operand</classname>,
+          <classname>Expression</classname></term>
+        <listitem>
+          <para>Die Rümpfe. Eine Anweisung ist eine
+            <classname>Action</classname> (eine Operation, und wenn sie
+            zuweist, mit einem Ziel <property>target</property>), ein
+            <classname>Binding</classname> oder eines von
+            <classname>Break</classname>, <classname>Continue</classname>,
+            <classname>Return</classname>, <classname>Throw</classname>.
+            Eine Operation ist ein <emphasis>Vektor von
+            Operanden</emphasis> in der Reihenfolge, in der sie geschrieben
+            wurden; ein <classname>Operand</classname> ist eine
+            <classname>Expression</classname> mit den Namen der Member, die
+            ihr nach Punkten folgen. Ausdrücke sind die Konstanten, ein
+            <classname>Type</classname> (das ist auf dieser Stufe auch ein
+            bloßer Name), Tupel, Vektoren
+            (<classname>Matrix</classname>), Blöcke, die
+            Kontrollstrukturen sowie <classname>SizeOf</classname>,
+            <classname>AlignOf</classname>, <classname>Is</classname>,
+            <classname>As</classname>, <classname>New</classname> und
+            <classname>Lambda</classname>.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para><indexterm><primary><classname>Operand</classname></primary></indexterm>Dass eine Operation eine flache Reihe ist, muss man beim Lesen
+      des Modells im Kopf behalten. <code>a + b * c</code> kommt beim
+      Planner als fünf Operanden an, jeder davon ein Name, denn der Lexer
+      liest einen Operator als Bezeichner wie jeden anderen. Welche davon
+      Operatoren sind, welcher eine Funktion ist, die mit dem Folgenden
+      aufgerufen wird, und was woran bindet, wird erst dort an den Typen
+      abgelesen. Der Modeler kann das nicht: Er kennt keinen Typ.</para>
+    <para><indexterm significance="preferred"><primary><classname>Span</classname></primary></indexterm>Fast jeder Record, der von einer Stelle in einem Quelltext
+      stammt, hat einen <classname>Span</classname>: zwei Byte-Offsets in
+      den Text seiner Datei (eine <classname>Action</classname> und ein
+      <classname>Module</classname> haben keinen). Zeile und Spalte werden
+      erst dann aus einem Offset berechnet, wenn eine Meldung geschrieben
+      wird. <classname>Lifetime</classname> ist die Lebensdauer-Marke, mit
+      der ein Typ oder eine Routine geschrieben wurde
+      (<xref linkend="dev-memory"/>).</para>
+    <para><indexterm><primary>Symboltabellen des Modells</primary></indexterm>Ein <classname>Module</classname>, eine
+      <classname>Structure</classname>, eine <classname>Union</classname>
+      und ein <classname>Namespace</classname> haben außerdem jeweils eine
+      Tabelle <property>symbols</property>, die einem Namen ein
+      <classname>Nameable</classname> zuordnet. Der Modeler füllt sie, wenn
+      er Member hinzufügt; von mehreren Membern eines Namens behält er den
+      ersten. Der Planner schlägt Namen dort nicht nach: Er durchläuft
+      <property>members</property> und führt eigene Register
+      (<xref linkend="dev-modeler-indexes"/>).</para>
+  </section>
+
+  <section xml:id="dev-modeler-walk">
+    <title>Wie der Modeler die Syntax durchläuft</title>
+    <para><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename></primary></indexterm><indexterm><primary><methodname>Modeler.build_program</methodname></primary></indexterm>Der Einstieg ist
+      <methodname>Modeler.build_program_selected</methodname>
+      (<methodname>Modeler.build_program</methodname> tut dasselbe, ohne
+      dass vorher Versionen gewählt sind). Die Routine nimmt den Namen der
+      Datei, den Namen des Programms und die
+      <classname>ProgramSyntax</classname>, die der Parser erzeugt hat, und
+      tut fünf Dinge in dieser Reihenfolge:</para>
+    <orderedlist>
+      <listitem>
+        <para>Sie wählt die Version jedes Pakets, das das Programm erreicht
+          (<function>select_versions</function>), sofern der Aufrufer die
+          Wahl nicht mitgibt.</para>
+      </listitem>
+      <listitem>
+        <para>Zu jeder <code>package</code>-Zeile der Datei lädt sie das
+          Paket und davor die Pakete, die dessen eigene Wurzel deklariert
+          (<function>handle_package_decl</function>).</para>
+      </listitem>
+      <listitem>
+        <para>Sie baut das Modul der Datei selbst
+          (<function>build_module</function>); dabei werden die Dateien
+          ihrer <code>module</code>-Zeilen geladen.</para>
+      </listitem>
+      <listitem>
+        <para>Sie fügt hinzu, was jedes Programm hat, ohne es zu sagen: das
+          Prelude und die Standardbibliothek als Paket
+          (<xref linkend="dev-modeler-modules"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Sie überführt die Anweisungen auf oberster Ebene der Datei in
+          das Modell (<function>handle_statements</function>).</para>
+      </listitem>
+    </orderedlist>
+    <para>Darunter enthält die Datei für jede Art von Syntaxknoten eine
+      Routine, die nach ihr benannt ist:
+      <function>handle_declaration</function> sieht sich eine Deklaration
+      an und reicht sie weiter, an
+      <function>handle_definition</function> (ein <code>define</code>; die
+      Routine liest den Kopf und ruft dann für den Rumpf
+      <function>handle_class</function>,
+      <function>handle_namespace</function>,
+      <function>handle_union</function> oder
+      <function>handle_delegate</function> auf), an
+      <function>build_function</function> (eine Funktion oder eine
+      Prozedur) oder an <function>handle_operator</function>;
+      <function>handle_statement</function>,
+      <function>handle_operand</function> und
+      <function>handle_expression</function> sind für die Rümpfe da. Jede
+      nimmt einen Syntaxknoten und liefert einen Record des Modells; keine
+      merkt sich einen Zustand. Gemeinsam ist ihnen nur der Zähler der
+      Fehler, <varname>modeler_error_count</varname>, eine globale Variable
+      des Moduls; deshalb nennt ihn fast jede Routine der Datei in ihrer
+      Signatur (<xref linkend="dev-modeler-errors"/>).</para>
+    <para><indexterm><primary><code>private</code> (Schlüsselwort)</primary></indexterm>Eine Deklaration, die mit <code>private</code> beginnt, wird mit
+      einem Flag an <function>handle_export</function> übergeben, und das
+      Flag landet im Feld <property>private_</property> dessen, was
+      entsteht. Mehr tut der Modeler damit nicht. Der Planner kopiert es in
+      den Plan und lehnt eine private Routine ab, die zugleich nach C
+      exportiert wird; der Emitter gibt einer privaten Funktion interne
+      Linkage (<xref linkend="dev-emitter"/>).</para>
+    <para>Meistens ist der Gang durch die Syntax eine bloße Übertragung. An
+      einigen Stellen schreibt der Modeler aber etwas, das in dieser Form
+      nicht im Quelltext stand, und wer ein Modell liest, sollte sie
+      kennen:</para>
+    <itemizedlist>
+      <listitem>
+        <para><indexterm><primary>Interpolation in Zeichenketten</primary></indexterm>Ein Zeichenketten-Literal mit einem Ausdruck zwischen
+          Backticks wird in Quelltext umgeschrieben, der die Stücke an
+          einen <code>StringBuilder</code> anhängt, und dieser Text wird
+          wie jeder andere geparst und in das Modell überführt
+          (<function>handle_interpolated_string</function>). Die Positionen
+          der eingebetteten Ausdrücke bleiben erhalten; eine Meldung über
+          einen von ihnen zeigt deshalb in das Literal
+          (<filename>tests/regress/xfail_interpolation_location.scaly</filename>).</para>
+      </listitem>
+      <listitem>
+        <para>Aus einer Zerlegung, <code>let (a, b) t</code>, werden
+          mehrere Bindungen: eine für das Tupel, unter einem Namen, den
+          kein Quelltext schreiben kann, und eine für jeden Namen, jeweils an
+          die Komponente an seiner Position
+          (<function>decomposition_statements</function>;
+          <filename>tests/regress/tuple_decomposition.scaly</filename>).</para>
+      </listitem>
+      <listitem>
+        <para>Ein Initialisierer eines Records bekommt vor seinem eigenen
+          Rumpf für jedes Feld, das einen Vorgabewert deklariert, eine
+          Zuweisung dieses Werts
+          (<function>with_field_defaults</function>). Sie wird in das
+          Modell geschrieben und nicht erst später ergänzt, damit alles,
+          was den Rumpf eines Initialisierers liest, die Zuweisungen sieht,
+          die das Programm ausführen wird
+          (<filename>tests/regress/init_field_defaults.scaly</filename>).</para>
+      </listitem>
+      <listitem>
+        <para>Eine Zuweisung in einer Bedingung oder einem Ausdruck wird
+          hier abgelehnt (<function>refuse_assignment</function>), ebenso
+          eine Zerlegung an einer Stelle, an der ihr keine Anweisung folgen
+          kann (<function>refuse_decomposition</function>).</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="dev-modeler-modules">
+    <title>Dateien und Module</title>
+    <para><indexterm><primary>Moduldateien</primary><secondary>wie eine gefunden wird</secondary></indexterm><indexterm><primary><code>module</code> (Schlüsselwort)</primary></indexterm>Eine Zeile <code>module name</code> lädt eine Datei,
+      <filename role="made"><replaceable>Pfad</replaceable>/<replaceable>Name</replaceable>.scaly</filename>
+      (<function>handle_module_decl</function>, dann
+      <function>build_referenced_module</function>, das sie liest, parst
+      und in das Modell überführt). Für eine Zeile auf der obersten Ebene
+      eines Programms ist der <replaceable>Pfad</replaceable> das
+      Verzeichnis der deklarierenden Datei; für ein Modul, das selbst
+      geladen wurde, ist er das nach diesem Modul benannte Verzeichnis
+      neben dessen Datei; und ein <code>define</code> mit Rumpf hängt
+      seinen eigenen Namen an, sofern der Pfad nicht schon darauf endet
+      (<function>handle_namespace</function>). Diese letzte Regel erlaubt
+      es der Wurzel eines Pakets,
+      <filename>packages/scaly/0.2.1/scaly.scaly</filename>,
+      <code>define scaly { module memory ... }</code> zu schreiben und
+      <filename>packages/scaly/0.2.1/scaly/memory.scaly</filename> zu
+      finden. Was man als Benutzer davon sieht, steht in
+      <xref linkend="mod-module"/>.</para>
+    <para><indexterm><primary>Prelude</primary></indexterm>Dreierlei kommt in ein Programm, ohne dass eine seiner Zeilen es
+      nennt:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Das Prelude,
+          <filename>packages/scaly/0.2.1/scaly/prelude.scaly</filename> aus
+          der Standardbibliothek der Installation, wird samt seinen Rümpfen
+          in das Modell überführt und als weiteres Untermodul unter das
+          Modul des Programms gehängt. Wird kein Prelude gefunden, so ist
+          das ein Fehler.</para>
+      </listitem>
+      <listitem>
+        <para>Die Standardbibliothek wird als Paket geladen, als hätte die
+          Datei sie deklariert, sofern sie es nicht selbst getan
+          hat.</para>
+      </listitem>
+      <listitem>
+        <para>Mit <option>--no-prelude</option> geschieht beides nicht.
+          Dann werden aber stattdessen die Module
+          <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>
+          und <filename>packages/scaly/0.2.1/scaly/logic.scaly</filename>
+          unter das Modul des Programms gehängt, es sei denn, die Wurzel
+          deklariert die Bibliothek oder ist selbst die Bibliothek: Die
+          Operatoren sind dort definiert und nirgends im Compiler, und
+          eine Wurzel ohne diese Module hätte deshalb keine.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Wo die Standardbibliothek liegt, sagt
+      <function>stdlib_directory</function>: Es ist die höchste Version
+      unter <filename role="made">packages/scaly/</filename> der
+      Installation.</para>
+  </section>
+
+  <section xml:id="dev-modeler-packages">
+    <title>Pakete: wo eines gefunden und welche Version genommen wird</title>
+    <para><indexterm><primary>Pakete</primary><secondary>wie eines gefunden wird</secondary></indexterm><indexterm><primary><code>package</code> (Schlüsselwort)</primary></indexterm>Eine Zeile <code>package name version</code>, mit oder ohne
+      Quelle hinter der Version, ist alles, was ein Programm über eine
+      Abhängigkeit sagt; für alle, die eine schreiben, beschreibt sie
+      <xref linkend="mod-package"/>. Der Modeler beantwortet dazu zwei
+      Fragen, und beide Antworten hängen allein von den Quelltexten und den
+      Verzeichnissen ab: Keine Datei hält eine Wahl fest.</para>
+    <para><indexterm significance="preferred"><primary><function>package_directory</function></primary></indexterm><emphasis>Wo.</emphasis>
+      <function>package_directory</function> sucht an drei Stellen, in
+      dieser Reihenfolge:</para>
+    <orderedlist>
+      <listitem>
+        <para>in der Installation:
+          <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>
+          unter dem Verzeichnis, das <envar>SCALY_HOME</envar> nennt
+          (<function>scaly_home_base</function>);</para>
+      </listitem>
+      <listitem>
+        <para>im Projekt:
+          <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>
+          unter dem Verzeichnis, in dem der Compiler läuft, oder unter dem,
+          das <envar>SCALY_PROJECT</envar> nennt
+          (<function>project_base</function>);</para>
+      </listitem>
+      <listitem>
+        <para>bei einer Deklaration mit Quelle dort, wohin das Werkzeug
+          gelegt hat, was es geholt hat
+          (<function>fetched_directory</function>): unter
+          <envar>SCALY_PACKAGES</envar>, sonst unter
+          <filename role="made">~/.scaly/packages</filename>, in einem
+          Verzeichnis, das aus Host und Pfad der Quelle gebildet ist
+          (<function>source_path</function>; die Funktion macht aus den
+          verschiedenen Schreibweisen einer Adresse einen einzigen
+          Ort).</para>
+      </listitem>
+    </orderedlist>
+    <para>Ohne <envar>SCALY_HOME</envar> ist das aktuelle Verzeichnis
+      selbst die Installation, und ein Verzeichnis, das
+      <envar>SCALY_PROJECT</envar> nennt, wird dann vor ihr durchsucht. An
+      der dritten Stelle wird genau die gewählte Version gesucht; nur an
+      den ersten beiden darf eine höhere sie vertreten (siehe
+      unten). Der Compiler sucht nur: Geholt wird ein Paket vom Werkzeug
+      (<xref linkend="dev-cli"/>). Steht eine Deklaration ohne Quelle in
+      einer Datei, die selbst geholt wurde, so ist die Quelle dieser Datei
+      gemeint (<function>inherited_source</function>): Die Pakete eines
+      Repositorys nennen einander ohne Quelle.</para>
+    <para><indexterm significance="preferred"><primary><function>select_versions</function></primary></indexterm><indexterm><primary>Versionen eines Pakets</primary><secondary>wie eine gewählt wird</secondary></indexterm><emphasis>Welche Version.</emphasis> Eine deklarierte Version ist
+      ein Minimum. <function>select_versions</function> liest jede
+      Deklaration, die von der Wurzel aus erreichbar ist, auch die in den
+      Wurzeln der deklarierten Pakete, und behält für jedes Paket die
+      höchste Version, die irgendwo verlangt wird, unter den Versionen, die
+      zusammenpassen. Zwei Versionen passen zusammen, wenn ihre ersten
+      Zahlen übereinstimmen und unterhalb von 1.0 auch ihre zweiten
+      (<function>version_compatible</function>); eine solche Gruppe ist
+      eine Versionslinie des Pakets, in den Quellen
+      <emphasis>line</emphasis> genannt. Zwei Versionslinien eines Pakets
+      sind für den Compiler zwei Pakete, und beide werden geladen, jede für
+      die Deklarationen ihrer Linie. In zwei Fällen ist das dagegen ein
+      Fehler: wenn eine einzelne Datei beide deklariert, und bei der
+      Standardbibliothek, von der ein Programm nur eine hat.</para>
+    <para><indexterm><primary>Versionen eines Pakets</primary><secondary>das Minimum und die Verzeichnisse</secondary></indexterm>Als Minimum gilt die Version auch gegenüber den Verzeichnissen.
+      Hat die deklarierte Version an einer Stelle kein Verzeichnis, so
+      nimmt <function>version_at</function> die höchste dort vorhandene
+      Version ihrer Versionslinie, die nicht niedriger ist. Deshalb kann in
+      jedem Paket weiterhin <code>package scaly 0.2.0</code> stehen,
+      während im Quellbaum
+      <filename>packages/scaly/0.2.1/</filename> liegt.</para>
+    <para><function>handle_package_decl</function> lädt das Paket dann ein
+      einziges Mal. Die Routine führt Buch in einem einzigen Array von
+      Zeichenketten, das durch den ganzen Ladevorgang hindurch
+      weitergereicht wird. Darin sagt das erste Zeichen eines Eintrags, was
+      er ist: <literal>=</literal> steht vor einem Paket und der dafür
+      gewählten Version, <literal>@</literal> vor einem Paket und der einen
+      Quelle, aus der es kommt, <literal>&gt;</literal> vor einer
+      deklarierenden Datei und dem, was sie deklariert hat. Ohne Zeichen
+      stehen ein Paket und eine Version da, die geladen sind oder gerade
+      geladen werden; daran endet auch ein Zyklus von Deklarationen. Die
+      Einträge mit <literal>&gt;</literal> werden zu
+      <property>declared</property> des <classname>Program</classname>: Der
+      Planner braucht sie, um zu wissen, welche Versionslinie eines Pakets
+      ein Name meint, der in einer bestimmten Datei steht.</para>
+  </section>
+
+  <section xml:id="dev-modeler-interface">
+    <title>Die Schnittstelle eines Pakets</title>
+    <para><indexterm significance="preferred"><primary>Schnittstelle eines Pakets</primary></indexterm><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Interface.scaly</filename></primary></indexterm>Ein Paket wird einmal kompiliert, und zwar in Objektdateien, die
+      das Werkzeug aufbewahrt. Ein Programm, das es benutzt, braucht seine
+      Rümpfe nicht noch einmal: Es braucht, was das Paket deklariert. Der
+      Lader liest deshalb die Quelltexte eines Pakets nicht, wenn er
+      stattdessen seine <emphasis>Schnittstelle</emphasis> lesen kann:
+      denselben Modulbaum, Datei für Datei, in dem jede nicht generische
+      Routine ihren Rumpf verloren hat und stattdessen
+      <code>linked</code> dasteht.</para>
+    <para>Ein Paket aus zwei Dateien zeigt, was bleibt und was wegfällt.
+      Seine zweite Datei:</para>
+    <programlisting language="scaly">define Box
+(
+    width: int
+    height: int
+)
+{
+    function area(this) returns int
+        width * height
+}
+
+define Pair[T]
+(
+    first: T
+    second: T
+)
+{
+    function swapped(this) returns Pair[T]
+        Pair[T](second, first)
+}</programlisting>
+    <para>und dieselbe Datei seiner Schnittstelle, wie
+      <command>scalyc</command> <option>--emit-interface</option> sie
+      geschrieben hat:</para>
+    <programlisting language="scaly">define Box
+(
+    width: int
+    height: int
+)
+{
+    function area(this) @ret_param_0 true @deep true @deep_ret_0 true @ret_reach_0 true returns int linked
+}
+
+define Pair[T]
+(
+    first: T
+    second: T
+)
+{
+    function swapped(this) returns Pair[T]
+        Pair[T](second, first)
+}</programlisting>
+    <para>Der generische Record behält seinen Rumpf, denn eine generische
+      Routine wird dort kompiliert, wo sie benutzt wird, und für die Typen,
+      mit denen sie benutzt wird. Die andere Routine behält ihren Kopf, und
+      zwischen ihrer Parameterliste und dem, was sie zurückgibt, stehen
+      <emphasis>Angaben</emphasis>, als Attribute geschrieben: was der
+      Compiler aus einem Rumpf ableitet und wovon ein Aufrufer abhängt,
+      etwa ob die Routine ein Argument über ihren eigenen Frame hinaus
+      ablegt und wo ihr Ergebnis lebt. Diese Angaben werden vom Planner
+      und von der Zählung der Schreibzugriffe berechnet
+      (<methodname>Planner.interface_facts</methodname>,
+      <methodname>WriteCensus.interface_facts</methodname>; was sie
+      bedeuten, steht in <xref linkend="dev-memory"/>) und kommen beim
+      Schreiber der Schnittstelle als Liste von
+      <classname>InterfaceFact</classname> an, jede mit
+      einer Kennung dafür, worum es geht, einer Datei, einem Bytebereich
+      und einem Text. <methodname>Interface.write</methodname> nimmt nur
+      noch den Eingriff am Text vor: Für jede Datei des Pakets wendet die
+      Routine die Angaben als Ersetzungen an
+      (<methodname>Interface.transform</methodname>) und schreibt das
+      Ergebnis. Eine globale Variable mit <code>mutable</code> oder
+      <code>shared</code> verliert auf dieselbe Weise ihren Anfangswert;
+      Konstanten, Typaliase, externe Funktionen und Kommentare bleiben,
+      wie sie sind. Das Prelude kommt ganz, mit allen Rümpfen, in die
+      Schnittstelle der Standardbibliothek, weil es in jedes Programm
+      hineinkompiliert wird.</para>
+    <para><indexterm><primary>Schnittstelle eines Pakets</primary><secondary>die Positionen</secondary></indexterm>Ein entfernter Rumpf hinterlässt keine Zeilen; deshalb stimmen
+      die Zeilen einer Schnittstelle nicht mit denen des Quelltexts
+      überein. Neben den Dateien liegt eine weitere,
+      <filename role="made">positions</filename>, die angibt, wo sie im
+      Quelltext stehen. Für das Paket von oben:</para>
+    <screen>; where the lines of this interface stand in the package's sources,
+; written by compiler/Interface.scaly: after a file's path, the interface
+; line starting at the first byte is the source's line starting at the second
+shapes.scaly
+157 95
+shapes/Box.scaly
+155 107</screen>
+    <para>Liest der Lader eine Datei einer Schnittstelle, so gibt er dem
+      Lexer die Zahlenpaare dieser Datei
+      (<function>interface_positions</function>,
+      <function>use_positions</function> des Lexers), und der Lexer zählt
+      von jedem dieser Bytes an so, wie der Quelltext zählt. Als
+      <property>file</property> des Moduls trägt der Lader die Datei des
+      <emphasis>Quelltexts</emphasis> ein
+      (<function>interface_source_file</function>). Danach ist ein
+      <classname>Span</classname> des Moduls ein Offset in den Quelltext,
+      und eine Meldung oder eine Antwort des Sprachservers nennt Datei,
+      Zeile und Spalte des Quelltexts. Nur was in der Zeile eines Kopfes
+      hinter den eingefügten Attributen steht, ist um deren Bytes nach
+      hinten verschoben.</para>
+
+    <section xml:id="dev-modeler-interface-where">
+      <title>Wo eine Schnittstelle liegt</title>
+      <para><indexterm><primary>Schnittstelle eines Pakets</primary><secondary>im Build-Cache</secondary></indexterm><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm>Im Cache und nirgends sonst:
+        <function>cache_root</function> ist das Verzeichnis, das
+        <envar>SCALY_CACHE</envar> nennt, sonst
+        <filename role="made">~/.scaly/cache</filename>. Dort ist eine
+        Schnittstelle ein Verzeichnis
+        <filename role="made"><replaceable>Name</replaceable>-<replaceable>Version</replaceable>-<replaceable>Schlüssel</replaceable>.iface</filename>,
+        in dem die Dateien unter
+        <filename role="made">interface/</filename> liegen
+        (<function>interface_home</function>), zum Beispiel
+        <filename role="made">shapes-0.1.0-5bd1ddca6e99525a.iface</filename>.
+        Der Schlüssel ist ein Hash über alles, woraus die Schnittstelle
+        entsteht:</para>
+      <itemizedlist>
+        <listitem>
+          <para>den Compiler, der sie geschrieben hat
+            (<varname>scaly_package_stamp</varname>; der Emitter belegt
+            diese Variable, wenn er den Compiler kompiliert);</para>
+        </listitem>
+        <listitem>
+          <para>jede Datei des Pakets, Name und Inhalt
+            (<function>package_files</function>,
+            <function>files_sum</function>), ausgenommen Dateien und
+            Verzeichnisse, deren Name mit <literal>_</literal> oder
+            <literal>.</literal> beginnt, und ein Verzeichnis
+            <filename role="made">interface/</filename> auf seiner
+            obersten Ebene;</para>
+        </listitem>
+        <listitem>
+          <para>das Verzeichnis des Pakets, in einer einheitlichen
+            Schreibweise (<function>canonical_dir</function>);</para>
+        </listitem>
+        <listitem>
+          <para>was das Paket seinerseits deklariert und was jede dieser
+            Abhängigkeiten für das Paket ist
+            (<function>dependency_text</function>): die gewählte Version
+            und die Prüfsumme <emphasis>ihrer</emphasis> Schnittstelle im
+            Cache (<function>interface_sum</function>), oder die ihrer
+            Dateien, wenn der Cache keine Schnittstelle für sie
+            hat.</para>
+        </listitem>
+      </itemizedlist>
+      <para><function>cached_interface</function> berechnet den Schlüssel
+        für das Paket, das geladen werden soll, und sieht nach, ob das
+        Verzeichnis da ist; <function>interface_or_source</function>
+        liefert dieses Verzeichnis oder das des Pakets selbst. Ein Leser
+        muss sich deshalb nie fragen, ob eine Schnittstelle noch gilt. Hat
+        sich irgendetwas geändert, woraus sie entstanden ist, so ist der
+        Schlüssel ein anderer, das Verzeichnis wird nicht gefunden, und das
+        Paket wird aus seinen Quelltexten gelesen.</para>
+      <para><indexterm><primary><option>--emit-interface</option></primary></indexterm><indexterm><primary><filename>tools/interfaces.sh</filename></primary></indexterm>Geschrieben wird eine Schnittstelle von
+        <command>scalyc</command> <option>--emit-interface</option>
+        <replaceable>Wurzel</replaceable>
+        (<methodname>cli.emit_interface</methodname>), und zwar in den
+        Cache oder in das Verzeichnis, das <option>-o</option> nennt. Im
+        Cache wird sie zuerst neben ihren Platz geschrieben und dann als
+        Ganzes dorthin verschoben, damit ein Leser nie auf eine halbe
+        trifft; eine Datei <filename role="made">origin</filename> darin
+        nennt das Verzeichnis des Pakets. Das Werkzeug fordert zu jedem
+        Paket, das es kompiliert, eine Schnittstelle an
+        (<xref linkend="dev-cli"/>). Die Suiten dieses Repositorys
+        kompilieren meist mit <command>scalyc</command> und ohne das
+        Werkzeug; für sie schreibt
+        <filename>tools/interfaces.sh</filename> die Schnittstellen der
+        Pakete dieses Quellbaums, eine nach der anderen;
+        <filename>build.sh</filename> und die Messlatte führen dieses
+        Skript aus.</para>
+      <para><indexterm><primary><option>--emit-surface</option></primary></indexterm><option>--emit-surface</option> schreibt mit demselben Code
+        etwas Kleineres: jede Routine auf ihren Kopf gekürzt, auch eine
+        generische, und keine Angaben. Das Ergebnis enthält, was ein
+        Paket deklariert, und nichts von dem, was ein Rumpf entscheidet;
+        <command>scaly publish</command> vergleicht daran zwei Versionen
+        eines Pakets (<xref linkend="dev-packages"/>).</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-modeler-use">
+    <title><code>use</code>, und was eine Datei nennen darf</title>
+    <para><indexterm><primary><code>use</code> (Schlüsselwort)</primary><secondary>im Compiler</secondary></indexterm><indexterm><primary>Importe</primary><secondary>wo sie durchgesetzt werden</secondary></indexterm>Für den Modeler ist eine <code>use</code>-Zeile ein Pfad:
+      <function>handle_use</function> macht daraus ein
+      <classname>Use</classname> mit den Namen zwischen den Punkten, und
+      <function>build_module</function> nimmt es in die
+      <property>uses</property> des Moduls auf. Nachgeschlagen wird nichts.
+      Es zählen die Zeilen auf der obersten Ebene einer Datei. Die
+      Grammatik lässt <code>use</code>-Zeilen auch am Anfang eines Rumpfs
+      in geschweiften Klammern zu. Die eines Records kommen in die
+      <property>uses</property> seiner <classname>Structure</classname>,
+      die eines Namensraums fallen weg (ein
+      <classname>Namespace</classname> hat kein solches Feld, und
+      <function>handle_namespace</function> liest sie nicht), und der
+      Planner liest nur die <property>uses</property> von Modulen: Eine
+      <code>use</code>-Zeile innerhalb eines <code>define</code> macht
+      nichts sichtbar. Die Regel, die man als Benutzer kennt, dass nämlich
+      ein Typ eines anderen Moduls verborgen ist, bis die Datei ihn
+      importiert (<xref linkend="mod-use"/>), ist Sache des Planners. Sie
+      stützt sich auf zweierlei, was der Planner aufzeichnet, während er
+      das Modell registriert:</para>
+    <itemizedlist>
+      <listitem>
+        <para>für jedes Konzept, woher es kommt: die Datei und den mit
+          Punkten geschriebenen Pfad des Moduls, das es enthält
+          (<methodname>Planner.register_concept</methodname>, für ein
+          ganzes Modul aufgerufen von
+          <function>register_module_concepts</function>);</para>
+      </listitem>
+      <listitem>
+        <para>für jede Datei ihre <code>use</code>-Zeilen, jeweils als
+          letzten Namen und den Pfad davor, einen Glob als den Namen
+          <literal>*</literal>
+          (<function>record_module_uses</function>).</para>
+      </listitem>
+    </itemizedlist>
+    <para>Wird ein Name nachgeschlagen
+      (<methodname>Planner.lookup_concept</methodname>) und gefunden, so
+      prüft der Planner, ob die Datei, die er gerade plant, ihn schreiben
+      darf (<function>use_vis_check</function>, das sich seine Antwort für
+      ein Konzept und eine Datei merkt, und
+      <function>use_vis_visible</function>, das entscheidet). Ein Konzept
+      ist sichtbar, wenn es aus derselben Datei stammt, wenn es zur
+      Standardbibliothek gehört, wenn es der Namensraum eines Moduls ist,
+      das die Datei selbst deklariert, oder wenn eine
+      <code>use</code>-Zeile der Datei es nennt oder das Modul, in dem es
+      steht, mit einem Glob importiert. Eine <code>use</code>-Zeile aus
+      einem einzelnen Namen, ohne Pfad davor, macht ein Konzept dieses
+      Namens sichtbar, wo immer es definiert ist. Auch ein Konzept, das der
+      Planner außerhalb des Gangs durch ein Modul registriert hat und
+      dessen Herkunft er nicht kennt, ist sichtbar. Ein Konzept, das nicht
+      sichtbar ist, gilt als <emphasis>nicht gefunden</emphasis>, und es
+      folgt die gewöhnliche Meldung, an die ein Hinweis angehängt ist
+      (<function>use_vis_hint</function>):</para>
+    <screen>hidden.scaly:3:7: error: function not found: Box - defined in hidden.boxes but not visible here; add: use hidden.boxes.Box</screen>
+    <para>Der Code enthält drei Verfeinerungen, und jede hat ihren
+      Grund:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Geprüft wird dort, wo der Planner das Konzept zu einem Namen
+          braucht, den die Datei <emphasis>schreibt</emphasis>, und es über
+          <methodname>Planner.lookup_concept</methodname> nachschlägt. Eine
+          solche Stelle ist eine Konstruktion, <code>Box(3, 4)</code> in
+          der Datei, von der die Meldung oben stammt. Nicht geprüft wird,
+          während die Member zum Typ eines Werts nachgeschlagen werden (das
+          Feld <property>value_access</property> des Planners): Ein Member,
+          den man über einen Wert erreicht, wird gefunden, ob die Datei den
+          Typ des Werts importiert oder nicht; der Wert bringt seinen Typ
+          mit. Ebenso wenig wird nach der Sichtbarkeit gefragt,
+          wo ein Name als geschriebener Typ geprüft wird: Diese Prüfung
+          (<function>report_unknown_type</function>) zieht jedes
+          registrierte Konzept heran, sichtbar oder nicht
+          (<function>lookup_concept_any</function>). Nennt die Typangabe
+          einer Bindung, eines Parameters, eines Felds oder eines
+          Ergebnisses ein Konzept, das die Datei nicht importiert, so lehnt
+          diese Prüfung sie also nicht ab.</para>
+      </listitem>
+      <listitem>
+        <para>Während eine generische Definition instanziiert wird, fällt
+          die Prüfung immer positiv aus: Ihr Rumpf wird mitten in der
+          Planung einer anderen Datei geplant und muss die Namen seines
+          eigenen Moduls sehen.</para>
+      </listitem>
+      <listitem>
+        <para>Funktionen und Operatoren unterliegen der Prüfung überhaupt
+          nicht.</para>
+      </listitem>
+    </itemizedlist>
+    <para><indexterm><primary><option>--no-use-vis</option> und <option>--use-vis</option></primary></indexterm>Zwei Optionen des Compilers belegen zwei Felder des Planners:
+      <option>--no-use-vis</option> schaltet
+      <property>use_vis_enforce</property> aus, und jedes Konzept ist
+      überall sichtbar; <option>--use-vis</option> schaltet
+      <property>use_vis_measure</property> ein, und der Compiler zählt
+      jedes Nachschlagen, das die Regel ablehnen würde, und gibt diese
+      Fälle aus. Für die Datei, von der die Meldung oben stammt:</para>
+    <screen>use-vis: 905 visible, 8 invisible lookups, 1 distinct
+use-vis MISS: hidden.scaly: Box (origin hidden.boxes)</screen>
+  </section>
+
+  <section xml:id="dev-modeler-indexes">
+    <title>Wie der Planner findet, was das Modell definiert</title>
+    <para><indexterm significance="preferred"><primary><classname>ConceptIndex</classname></primary></indexterm><indexterm significance="preferred"><primary><classname>FunctionIndex</classname></primary></indexterm><indexterm><primary>Register der Konzepte</primary></indexterm>Der Planner kopiert alle Konzepte, Funktionen und Operatoren des
+      Modells in drei Arrays, in der Reihenfolge, in der er auf sie trifft,
+      und findet sie über ihren Namen wieder. Namen werden sehr oft
+      nachgeschlagen. Würde dafür jedes Mal ein Array durchsucht, so wüchse
+      der Aufwand für die Planung eines großen Programms, etwa des
+      Compilers selbst, mit dem Quadrat seiner Größe. Neben jedem Array
+      steht deshalb eine Hashtabelle, die einen <emphasis>Index in das
+      Array</emphasis> liefert (einen Index, weil das Array umzieht, wenn
+      es wächst).</para>
+    <para><classname>ConceptIndex</classname> liefert zu einem Namen einen
+      einzigen Index. <methodname>ConceptIndex.insert</methodname>
+      überschreibt, und deshalb liefert
+      <methodname>ConceptIndex.lookup</methodname> das Konzept, das zuletzt
+      unter einem Namen registriert wurde;
+      <methodname>ConceptIndex.insert_if_absent</methodname> behält
+      dagegen das erste, für die Tabellen, die das brauchen. Planner und
+      Emitter verwenden den Typ für viel mehr Tabellen als das Register der
+      Konzepte; er ist im Compiler die Zuordnung von einer Zeichenkette zu
+      einer Zahl.</para>
+    <para><classname>FunctionIndex</classname> liefert alle Einträge zu
+      einem Namen, in der Reihenfolge, in der sie registriert wurden: Eine
+      Funktion darf mehrmals mit anderen Parametern definiert sein, und der
+      Aufrufer wählt nach den Typen der Argumente unter ihnen aus. Ein
+      Platz der Tabelle enthält den ersten und den letzten Index eines
+      Namens, und ein zweites Array verkettet die Einträge dazwischen
+      (<methodname>FunctionIndex.lookup_head</methodname>,
+      <methodname>FunctionIndex.next_of</methodname>).</para>
+    <para>Beide sind Tabellen mit offener Adressierung und fester Größe,
+      deren Speicher von <function>malloc</function> kommt, und nicht die
+      <code>HashMap</code> der Standardbibliothek. Sind sie voll oder
+      lassen sie sich nicht anlegen, so beenden sie den Compiler mit
+      einer Meldung, statt etwas Falsches zu liefern.</para>
+  </section>
+
+  <section xml:id="dev-modeler-stage">
+    <title>Die Stufe für sich betrachten</title>
+    <para><indexterm><primary><option>--model</option></primary></indexterm><command>scalyc</command> <option>--model</option>
+      <replaceable>Datei</replaceable> hält nach dem Modeler an. Der Aufruf
+      gibt kein Modell aus; er meldet, ob sich eines bauen ließ, und dazu
+      gehört, dass jedes Modul und jedes Paket gefunden und geparst
+      wurde:</para>
+    <screen>Model built successfully</screen>
+    <para>Bei einer Datei, deren <code>module</code>-Zeile keine vorhandene
+      Datei nennt, gibt der Aufruf mit derselben Option die Meldung des
+      Modelers aus und endet mit Status 2:</para>
+    <screen>nomodule.scaly:1:1: error: no module file nosuch.scaly for module nosuch</screen>
+    <para><indexterm><primary><methodname>Modeler.test</methodname></primary></indexterm>Die eigenen Tests des Modelers stehen in der Prozedur
+      <methodname>Modeler.test</methodname> am Ende seiner Datei: Sie parst
+      kleine Texte, baut aus jedem ein Programm und vergleicht Felder des
+      Modells; sie liefert die Nummer der ersten Prüfung, die fehlschlägt,
+      oder 0. <function>test</function> in
+      <filename>packages/scalyc/0.2.1/scalyc/compiler.scaly</filename> ruft
+      sie zusammen mit den Tests des Lexers, des Parsers, des Planners und
+      des Emitters auf.</para>
+  </section>
+
+  <section xml:id="dev-modeler-must">
+    <title>Was gelten muss</title>
+    <para>Die folgenden Regeln sind diejenigen, die eine Änderung an diesen Dateien
+      am ehesten bricht, ohne dass eine Suite es sofort meldet. Jede nennt
+      den Test, der sie sichert; wie die Suiten ausgeführt werden, steht in
+      <xref linkend="dev-testing"/>.</para>
+
+    <section xml:id="dev-modeler-errors">
+      <title>Eine Datei, die fehlt oder sich nicht parsen lässt, ist ein Fehler an ihrer eigenen Stelle, nie ein leeres Modul</title>
+      <para><indexterm><primary>Moduldateien</primary><secondary>eine, die fehlt</secondary></indexterm><indexterm significance="preferred"><primary><varname>modeler_error_count</varname></primary></indexterm><function>build_referenced_module</function> liefert ein leeres
+        Modul, wenn es seine Datei nicht lesen oder nicht parsen kann,
+        damit der Gang durch die Syntax weitergehen kann. Ein leeres Modul
+        ist ein gültiges Modell. Bliebe es dabei, so würde ein Programm,
+        dessen Modul oder Paket fehlt, bis zum Planner kompiliert und
+        scheiterte dort mit „function not found“ (Funktion nicht gefunden)
+        an einem Namen, der ganz offensichtlich definiert ist, und in der
+        falschen Datei; oder es scheiterte gar nicht und liefe ohne das,
+        was die Datei definieren sollte.</para>
+      <para>Jeder solche Fall wird deshalb dort gemeldet, wo er auftritt,
+        und gezählt: <function>report_module_error</function> nennt
+        Datei, Zeile und Spalte eines Parserfehlers in der Datei, die ihn
+        enthält; <function>report_load_error</function> meldet ein Paket oder
+        ein Prelude, das nicht gefunden wurde;
+        <function>handle_module_decl</function> meldet eine
+        <code>module</code>-Zeile ohne ihre Datei an dieser Zeile. Jede
+        dieser Routinen erhöht <varname>modeler_error_count</varname>, und
+        der Compiler ruft unmittelbar nach dem Bau des Modells
+        <methodname>Modeler.had_errors</methodname> auf und endet mit
+        Status 2, bevor der Planner läuft. Kommt ein neuer Weg hinzu, auf
+        dem der Modeler eine Datei aufgibt, so muss auch er den Zähler
+        erhöhen; ein Weg, der nur das leere Modul zurückgibt, bringt den
+        stillen Fehlschlag zurück.</para>
+      <para>Das sichern <filename>tests/regress/xfail_missing_module.scaly</filename>,
+        <filename>tests/regress/xfail_package_not_found.scaly</filename>
+        und <filename>tests/regress/xfail_submodule_parse.scaly</filename>
+        (mit seinem Modul
+        <filename>tests/regress/xfail_submodule_helper.scaly</filename>):
+        Jedes dieser Testprogramme muss beim Kompilieren mit dem Text
+        scheitern, den seine Zeile <literal>; xfail:</literal> nennt.</para>
+    </section>
+
+    <section xml:id="dev-modeler-cut">
+      <title>Ein Vektor, dessen Größe vor dem Durchlauf feststeht, wird auf das Geschriebene gekürzt</title>
+      <para>Mehrere Routinen legen ihre Ergebnisvektoren so lang an wie die
+        Liste der Syntaxknoten und füllen jeden nur mit seinem Anteil:
+        <function>build_module</function> die Uses und die Member,
+        <function>handle_namespace</function> die Member,
+        <function>handle_class</function> die Initialisierer und die
+        Member. Jede belegt <property>length</property> mit der Anzahl, die
+        sie geschrieben hat, bevor sie den Vektor weitergibt. Die Plätze
+        dahinter enthalten, was gerade im Speicher stand, und jeder Leser
+        geht bis <property>length</property>: Ungekürzt würde das Ende der
+        Initialisierer als Initialisierer ohne Argumente geplant, und jeder
+        Record ohne einen eigenen bekäme einen. Eine neue Liste, die im
+        selben Durchlauf gefüllt wird, wird ebenso gekürzt. Die Regel steht
+        im Code an den drei Stellen; ein Test ist dort nicht
+        genannt.</para>
+    </section>
+
+    <section xml:id="dev-modeler-installed-first">
+      <title>Die Pakete der Installation kommen vor denen des Projekts</title>
+      <para><indexterm><primary>Pakete</primary><secondary>installierte vor denen des Projekts</secondary></indexterm><function>package_directory</function> sucht zuerst in
+        der Installation und im Verzeichnis
+        <filename role="made">packages/</filename> des Projekts nur dann,
+        wenn die Installation das Paket nicht hat. Die Reihenfolge ist
+        Absicht. Ein Programm bekommt in jedem Fall das Prelude und das
+        Laufzeitarchiv der Installation; ein Projekt darf deshalb nicht in
+        der Lage sein, der installierten Standardbibliothek eine eigene
+        voranzustellen.
+        Dass ein Verzeichnis neben dem Programm einem geholten vorgeht, hat
+        den umgekehrten Grund: Um eine Abhängigkeit zu patchen, kopiert man
+        sie in das Projekt und bearbeitet sie dort.</para>
+      <para>Das sichert der Teil <emphasis>project</emphasis> von
+        <filename>tests/tool/run.sh</filename>: Ein Paket, das nur das
+        Projekt hat, wird gefunden; eines, das dort den Namen eines
+        installierten trägt, verdeckt das installierte nicht; und eines,
+        das an keiner der beiden Stellen liegt, wird mit beiden Stellen
+        gemeldet. Der Teil <emphasis>source</emphasis> sichert die dritte
+        Stelle, und dass ein lokales Verzeichnis ihr vorgeht.</para>
+    </section>
+
+    <section xml:id="dev-modeler-minimum">
+      <title>Eine deklarierte Version ist ein Minimum, und die Wahl wird allein aus den Quelltexten getroffen</title>
+      <para><indexterm><primary>Versionen eines Pakets</primary><secondary>was die Wahl sichert</secondary></indexterm>Es gibt keine Lock-Datei und keinen Solver. Ein Build nimmt von
+        einem Paket die höchste Version, die eine der erreichten
+        Deklarationen verlangt, innerhalb einer Versionslinie, und jeder
+        kann sie aus den Wurzeln berechnen. Eine Abhängigkeit hinzuzufügen
+        kann eine Version deshalb anheben, aber nie senken. Damit das so
+        bleibt, muss Folgendes gewahrt sein:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Die Wahl wird <emphasis>einmal für das Programm</emphasis>
+            getroffen und jedem Paket mitgegeben, das dafür kompiliert wird
+            (der Parameter <parameter>selected</parameter> von
+            <methodname>Modeler.build_program_selected</methodname>). Ein
+            Paket, das nur unter seinen eigenen Deklarationen wählte,
+            könnte eine ältere Version einer Abhängigkeit nehmen als das
+            Programm, in das es gelinkt wird.</para>
+        </listitem>
+        <listitem>
+          <para>Welche Versionen zusammenpassen, sagt allein
+            <function>version_compatible</function>. Die Auswahl, die Suche
+            nach dem Verzeichnis (<function>version_at</function>) und die
+            Prüfung des Laders auf ein doppelt geladenes Paket rufen
+            dafür diese eine Funktion auf.</para>
+        </listitem>
+        <listitem>
+          <para>Ein Paket kommt aus einer einzigen Quelle. Zwei
+            Deklarationen, die für ein Paket zwei Orte nennen, sind ein
+            Fehler (<function>handle_package_decl</function> vergleicht die
+            Orte in der Schreibweise, die
+            <function>source_path</function> liefert).</para>
+        </listitem>
+      </itemizedlist>
+      <para>Das sichern die Teile <emphasis>fetch</emphasis> (die höchste
+        verlangte Version wird genommen, vom Programm und von den Paketen,
+        die dafür gebaut werden; zwei Quellen werden abgelehnt, zwei
+        Schreibweisen derselben Quelle gelten als eine) und
+        <emphasis>diamond</emphasis> (zwei Versionslinien eines Pakets in
+        einem Programm; eine Datei, die beide deklariert, wird abgelehnt)
+        von <filename>tests/tool/run.sh</filename>.</para>
+    </section>
+
+    <section xml:id="dev-modeler-packages-segment">
+      <title>Ein Paket liegt in einem Verzeichnis namens <filename role="made">packages</filename>, ob geholt oder nicht</title>
+      <para><function>fetched_directory</function> legt ein geholtes Paket
+        unter
+        <filename role="made"><replaceable>Quelle</replaceable>/packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>
+        ab, so wie es in seinem Repository liegt, obwohl schon das
+        Verzeichnis darüber sagt, welches Paket es ist. Der Planner erkennt
+        das Paket einer Datei am letzten
+        <filename role="made">/packages/</filename> in ihrem Pfad
+        (<methodname>Planner.package_dir_of</methodname>); ohne dieses
+        Segment würden alle Pakete, die an den vorgegebenen Ort geholt
+        wurden, für ein und dasselbe gehalten, und eine Konstante des einen
+        wäre in einem anderen ein unbekannter Bezeichner. Wer ändert, wohin
+        Pakete gelegt werden, ändert beide Routinen. Das sichern die Teile
+        <emphasis>source</emphasis> und <emphasis>fetch</emphasis> von
+        <filename>tests/tool/run.sh</filename>.</para>
+    </section>
+
+    <section xml:id="dev-modeler-interface-key">
+      <title>Eine Schnittstelle wird über einen Schlüssel aus allem gefunden, woraus sie entsteht, und nie aus einem Quellbaum gelesen</title>
+      <para><indexterm><primary>Schnittstelle eines Pakets</primary><secondary>ihr Schlüssel</secondary></indexterm>Im Cache ist nie etwas veraltet, weil dort alles nur über einen
+        Schlüssel gefunden wird, in dem steckt, woraus es entstanden ist
+        (<xref linkend="dev-modeler-interface-where"/>). Für eine Änderung
+        hat die Regel drei Folgen:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Kommt etwas hinzu, wovon der Inhalt einer Schnittstelle
+            abhängt, so gehört es in den Schlüssel, den
+            <function>interface_home</function> bildet. Warum, zeigen die
+            Abhängigkeiten: Stünden nur ihre Versionen im Schlüssel und
+            würde in einem Paket, an dem gerade gearbeitet wird, ein Record
+            unter derselben Version geändert, so blieben Schnittstelle und
+            Objektdatei eines Pakets, das es benutzt, im Cache, und das
+            Programm stürzte ab. Der Schlüssel enthält, was eine
+            Abhängigkeit <emphasis>ist</emphasis>: die Prüfsumme ihrer
+            Schnittstelle. Die Prüfsumme ihrer Dateien enthält er nicht,
+            wenn eine Schnittstelle da ist; sonst würde nach der Änderung
+            eines Rumpfs jedes darüberliegende Paket neu
+            kompiliert.</para>
+        </listitem>
+        <listitem>
+          <para>Schreiber und Leser berechnen denselben Schlüssel.
+            <methodname>cli.emit_interface</methodname> und das Werkzeug
+            rufen <function>interface_home</function> und
+            <function>dependency_text</function> des Modelers auf; keine
+            zweite Routine bildet den Namen. Das Verzeichnis geht durch
+            <function>canonical_dir</function> in den Schlüssel ein, weil
+            der Schreiber es als Datei auf einer Kommandozeile nennt und
+            der Leser als <envar>SCALY_HOME</envar> und einen
+            Pfad.</para>
+        </listitem>
+        <listitem>
+          <para>Ein Verzeichnis <filename role="made">interface/</filename>
+            neben den Quelltexten eines Pakets wird nicht gelesen, und
+            <function>package_files</function> nimmt es von der Prüfsumme
+            aus. Bei einer Schnittstelle in einem Quellbaum wäre kein
+            Verlass darauf, dass sie zu den Quelltexten daneben
+            gehört.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Das sichern die Teile <emphasis>dependent</emphasis> (in einem
+        lokalen Paket wird ein Record geändert: Das Paket, das es benutzt,
+        wird neu kompiliert) und <emphasis>body</emphasis> (ein Rumpf wird
+        geändert, die Schnittstelle bleibt gleich: Das darüberliegende
+        Paket kommt aus dem Cache, und das Programm hat den neuen Rumpf)
+        von <filename>tests/tool/run.sh</filename>.</para>
+    </section>
+
+    <section xml:id="dev-modeler-interface-order">
+      <title>Die Schnittstellen von Paketen werden in der Reihenfolge ihrer Abhängigkeiten geschrieben</title>
+      <para>Der Schlüssel einer Schnittstelle enthält die Prüfsummen der
+        Schnittstellen von allem, was das Paket deklariert. Wird sie
+        geschrieben, bevor eine davon existiert, so liegt sie unter einem
+        Schlüssel, der aus den <emphasis>Dateien</emphasis> der
+        Abhängigkeit berechnet ist. Kein späterer Leser fragt noch einmal
+        nach diesem Schlüssel, denn er findet die Schnittstelle der
+        Abhängigkeit: Die Arbeit ist verloren, und das Paket wird aus seinen
+        Quelltexten gelesen. Das Werkzeug kompiliert die Pakete eines Programms von
+        selbst in dieser Reihenfolge
+        (<function>prepare_packages</function> in
+        <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>). In
+        <filename>tools/interfaces.sh</filename> ist die Reihenfolge
+        ausgeschrieben, in der Variablen <varname>PKGS</varname>, und das
+        Skript verweigert den Lauf, wenn ein Paket der Liste eines
+        deklariert, das hinter ihm steht: Ein neues Paket des Quellbaums
+        wird dort eingetragen, und zwar hinter dem, was es
+        deklariert.</para>
+    </section>
+
+    <section xml:id="dev-modeler-interface-same">
+      <title>Aus einer Wurzel wird mit einer Schnittstelle dasselbe erzeugt wie mit den Quelltexten</title>
+      <para><indexterm><primary><filename>tools/interface/roundtrip.sh</filename></primary></indexterm><indexterm><primary><envar>SCALY_REQUIRE_INTERFACES</envar></primary></indexterm>Eine Schnittstelle steht für die Quelltexte; ein Programm, das
+        mit ihr kompiliert wird, muss deshalb genauso herauskommen wie mit
+        ihnen. Tut es das nicht, so fehlt der Schnittstelle eine Angabe:
+        etwas, was der Compiler aus einem Rumpf herausliest und wovon der
+        Code eines Aufrufers abhängt. Leitet der Planner nach einer
+        Änderung etwas Neues dieser Art ab, so ist in der Schnittstelle ein
+        Attribut dafür fällig
+        (<filename>packages/scalyc/0.2.1/scalyc/compiler/Interface.scaly</filename>
+        zählt die vorhandenen im Kommentar an seinem Kopf auf) und im
+        Planner das Lesen dieses Attributs: Bei einer Routine, bei der
+        <code>linked</code> steht, gibt es keinen Rumpf, aus dem es sich
+        ableiten ließe, nur die <property>attributes</property> ihrer
+        <classname>Function</classname>.</para>
+      <para><filename>tools/interface/roundtrip.sh</filename>
+        <replaceable>Paket</replaceable>
+        <replaceable>Wurzel</replaceable> ist der Nachweis für ein
+        einzelnes Paar: Das Skript erzeugt den Code der Wurzel einmal im
+        Quellbaum, wo das Paket aus seiner Schnittstelle gelesen wird,
+        sofern <filename>tools/interfaces.sh</filename> sie in den Cache
+        geschrieben hat, und einmal mit Links auf die Pakete des Quellbaums
+        unter einem anderen Verzeichnis, für das der Cache keine
+        Schnittstelle hat, und vergleicht beides Byte für Byte. Es wird von
+        Hand ausgeführt; kein Skript des Quellbaums ruft es auf.</para>
+      <para>Eine Stelle verlässt sich nicht darauf.
+        <filename>tools/seed.sh</filename> erzeugt den Code der Wurzeln des
+        Sprachservers, die Bibliothekspakete benutzen, mit gesetztem
+        <envar>SCALY_REQUIRE_INTERFACES</envar>, und
+        <function>handle_package_decl</function> meldet dann ein Paket, das
+        es aus seinen Quelltexten lesen müsste, als Fehler. Der Seed darf
+        nicht davon abhängen, was ein Cache zufällig enthält
+        (<xref linkend="dev-seed"/>).</para>
+    </section>
+
+    <section xml:id="dev-modeler-use-path">
+      <title>Eine <code>use</code>-Zeile, die nichts nennt, ist ein Fehler</title>
+      <para><indexterm><primary><code>use</code> (Schlüsselwort)</primary><secondary>ein Pfad, an dem nichts liegt</secondary></indexterm>Eine <code>use</code>-Zeile behauptet, dass ein Name an einem
+        bestimmten Ort liegt. Würde eine Zeile angenommen, an deren Pfad
+        nichts liegt, so bliebe sie wirkungslos, und der Aufruf, den sie
+        ermöglichen sollte, würde ohne ein Wort falsch kompiliert. Deshalb
+        geht <methodname>Planner.check_use_paths</methodname> am Ende von
+        <methodname>Planner.plan_program</methodname> alle aufgezeichneten
+        Zeilen durch und meldet jede, der kein registriertes Konzept, kein
+        Modul und keine Funktion entspricht:</para>
+      <screen>wrong.scaly:2:1: error: unknown use path: wrong.nowhere.Box</screen>
+      <para>Was als Entsprechung zählt, ist bewusst weiter gefasst als „das
+        Konzept unter genau diesem Pfad“
+        (<function>use_path_names_origin</function>): Der Pfad vor dem
+        letzten Namen darf das Modul sein, in dem ein Konzept dieses Namens
+        steht, oder das diesem Modul übergeordnete, denn ein Modul heißt
+        oft nach dem einen Typ, den es enthält; die Zeile darf ein Modul
+        oder eine Funktion nennen; sie darf ein Glob sein; und ihr Pfad
+        darf das Ende des vollständigen Pfads sein. Außerdem wird eine
+        Zeile nur beurteilt, wenn der Planner ein Modul durchlaufen hat,
+        dessen Pfad der erste Name der Zeile ist oder auf ihn endet. Welche
+        Pakete eine Kompilierung registriert, hängt nämlich von ihrer
+        Wurzel ab, und die Prüfung darf nicht davon abhängen. Zwei Arten
+        von Zeilen werden deshalb nie gemeldet: eine aus einem einzelnen
+        Namen, die keinen Pfad behauptet, und eine innerhalb eines
+        <code>define</code>, die der Planner nie liest.</para>
+      <para>Das sichern <filename>tests/regress/xfail_unknown_use_path.scaly</filename>
+        (der Fehler) und
+        <filename>tests/regress/use_path_forms.scaly</filename> (Formen,
+        die sich weiterhin kompilieren lassen müssen: ein Konzept in seinem
+        Modul, eines in einem nach ihm benannten Modul, ein Modul, eine
+        Funktion, ein Glob).</para>
+    </section>
+
+    <section xml:id="dev-modeler-use-strict">
+      <title>Ein Konzept, das nicht sichtbar ist, wird nicht gefunden, und die Meldung sagt, welche Zeile fehlt</title>
+      <para><indexterm><primary>Importe</primary><secondary>was die Regel sichert</secondary></indexterm>Die Prüfung sitzt im Nachschlagen selbst und nicht in einem
+        eigenen Durchlauf: Bei einem Konzept, das die Datei nicht nennen
+        darf, liefert <methodname>Planner.lookup_concept</methodname>
+        nichts, genau wie bei einem Namen, den niemand definiert hat.
+        Folgen muss darauf die Meldung mit ihrem Hinweis. Der Planner hat
+        Stellen, die einen Namen anders zu lesen versuchen, wenn das
+        Nachschlagen gescheitert ist, und eine solche Stelle kommt bei
+        einem verborgenen Konzept ebenso zum Zug wie bei einem fehlenden.
+        Hält eine von ihnen den Namen eines verborgenen Records für die
+        Variante einer Union, deren Nutzlast diesen Typ hat, und kehrt sie
+        vor der Meldung zurück, so lässt sich das Programm ohne ein Wort
+        kompilieren und konstruiert das Falsche. Ein Ausweichweg hinter
+        einem gescheiterten Nachschlagen stellt nur seine eigene, eng
+        gefasste Frage und überlässt alles andere der Meldung, die den
+        Hinweis enthält.</para>
+      <para>Bringen zwei Globs zwei gleich geschriebene Namen in eine
+        Datei, so ist das dort ein Fehler, wo der Name geschrieben wird;
+        ein ausdrückliches <code>use</code> für einen der beiden
+        entscheidet.</para>
+      <para>Das sichern, alle unter <filename>tests/regress/</filename>:
+        <filename>tests/regress/xfail_use_vis_hidden.scaly</filename>
+        (verborgen, mit dem Hinweis) und
+        <filename>tests/regress/use_vis_glob.scaly</filename> (ein Glob);
+        <filename>tests/regress/xfail_variant_vis_hidden.scaly</filename>
+        (die Nutzlast der Variante);
+        <filename>tests/regress/member_of_unused_type.scaly</filename> (ein
+        Member über einen Wert);
+        <filename>tests/regress/xfail_glob_ambiguity.scaly</filename> und
+        <filename>tests/regress/glob_ambig_disambig.scaly</filename> (zwei
+        Globs, und die ausdrückliche Zeile, die entscheidet).</para>
+    </section>
+
+    <section xml:id="dev-modeler-use-more">
+      <title>An einer <code>use</code>-Zeile kann mehr hängen als die Sichtbarkeit</title>
+      <para>Die <code>use</code>-Zeilen der Wurzeldatei werden ein zweites
+        Mal aufgezeichnet, unter ihren letzten Namen
+        (<methodname>Planner.record_program_uses</methodname>). Die jedes
+        anderen Moduls kommen in dieselbe Liste, während dieses Modul
+        geplant wird, und die Liste entscheidet mit darüber, wie ein mit
+        Punkt geschriebener Aufruf wie <code>File.exists(path)</code>
+        deklariert wird, wenn sein Ziel in einem anderen Paket liegt. Eine
+        Zeile, die unbenutzt aussieht, weil kein Typ dieses Namens in der
+        Datei steht, kann eine von diesen sein.
+        <filename>packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly</filename>
+        sagt das von den eigenen Zeilen für <code>File</code>,
+        <code>Directory</code>, <code>Path</code> und
+        <code>Console</code>. In den Quelltexten des Compilers wird keine
+        <code>use</code>-Zeile hinzugefügt oder entfernt, nur um
+        aufzuräumen; eine Änderung an einer davon kann verändern, was
+        erzeugt wird, und wird dann wie eine solche Änderung geprüft
+        (<xref linkend="dev-seed"/>).</para>
+    </section>
+
+    <section xml:id="dev-modeler-last-wins">
+      <title>Nachgeschlagen wird das Konzept, das zuletzt unter einem Namen registriert wurde</title>
+      <para><indexterm><primary><classname>ConceptIndex</classname></primary></indexterm><indexterm><primary>Register der Konzepte</primary></indexterm>Ein <code>define</code> mit Feldern und einem Rumpf in einem
+        Namensraum desselben Namens wird zweimal unter einem Namen
+        registriert: zuerst der Namensraum, danach der Record. Alles, was
+        dann nach dem Namen fragt, will den Record. Aus diesem Grund
+        überschreibt <methodname>ConceptIndex.insert</methodname>. Nur
+        <methodname>Planner.register_concept</methodname> fügt dem Register
+        etwas hinzu und ruft die Routine dafür auf, im Gleichschritt mit
+        den Arrays, in denen die Herkunft jedes Konzepts steht: Derselbe
+        Index muss in ihnen allen dasselbe Konzept bedeuten. Eine Tabelle,
+        die den ersten Eintrag eines Namens braucht, verwendet
+        <methodname>ConceptIndex.insert_if_absent</methodname>; wer die
+        beiden vertauscht, ändert stillschweigend, welche Definition ein
+        Name bedeutet.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-modeler-suites">
+    <title>Welche Suiten den Modeler sichern</title>
+    <para><indexterm><primary>Modeler</primary></indexterm>Keine Suite gehört dem Modeler allein; ihn sichert, was auf ihm
+      aufbaut.</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>tests/regress/</filename></term>
+        <listitem>
+          <para>Dateien, von denen jede einen behobenen Fehler festhält;
+            die zu diesem Kapitel gehören, sind oben bei ihren Regeln
+            genannt. Eine Datei, deren Name mit <literal>xfail_</literal>
+            beginnt, muss beim Kompilieren mit dem Text scheitern, den ihre
+            Zeile <literal>; xfail:</literal> nennt
+            (<filename>tests/regress/run.py</filename>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/tool/run.sh</filename></term>
+        <listitem>
+          <para>Alles über Pakete: wo eines gefunden und welche Version
+            genommen wird, Quellen, der Cache und seine Schlüssel. Das
+            Skript baut kleine Pakete in einem temporären Verzeichnis und
+            steuert <command>scaly</command>; seine Teile sind an seinem
+            Kopf aufgezählt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/selfhosted/</filename>,
+          <filename>tests/lsp/</filename></term>
+        <listitem>
+          <para>Jedes Programm der ersten Suite geht durch den Modeler, und
+            die zweite sichert den Sprachserver, den anderen Aufrufer des
+            Modelers.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><methodname>Modeler.test</methodname></term>
+        <listitem>
+          <para>Die Prüfungen der Felder des Modells für kleine Texte
+            (<xref linkend="dev-modeler-stage"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+</chapter>

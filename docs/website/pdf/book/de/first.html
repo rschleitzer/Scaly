@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Das erste Dokument – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="prev" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="next" href="text.html" title="Kapitel 2. Text in den Standardschriften">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../first.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-tour.html">Teil I. Ein Rundgang</a></li><li><span aria-current="page">Kapitel 1. Das erste Dokument</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="text.html" title="Kapitel 2. Text in den Standardschriften"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../first.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="first" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Das erste Dokument</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="first.html#first-program"><span class="label">1.1. </span>Eine Seite, ein Wort und eine Linie</a></li>
+<li class="section"><a href="first.html#first-units"><span class="label">1.2. </span>Längen sind Tausendstel eines Punkts</a></li>
+<li class="section"><a href="first.html#first-file"><span class="label">1.3. </span>Was in der Datei steht</a></li>
+<li class="section"><a href="first.html#first-order"><span class="label">1.4. </span>Die Reihenfolge der Aufrufe</a></li>
+</ol>
+</nav>
+<p class="para">Dieser Teil ist ein Rundgang. Er beginnt mit dem kleinsten
+    Programm, das ein PDF schreibt, und endet mit Seiten, die eigene
+    Schriften, Bilder, Links und eine Gliederung haben. Jedes Programm
+    darin ist vollständig: Es wurde genau so kompiliert und ausgeführt,
+    wie es dasteht, und was es ausgegeben hat und was in der geschriebenen
+    Datei steht, wird unverändert gezeigt. Die Kapitel des zweiten Teils
+    sagen dann alles über jede einzelne Prozedur.</p>
+<p class="para">Wie das Paket in Ihr Programm kommt, beschreibt
+    <a class="xref" href="install-project.html">Kapitel 2, „In ein Projekt“ im Buch <cite>Installation</cite></a>: mit einer Zeile, die es
+    deklariert.</p>
+<section id="first-program" class="section">
+<h2 class="title"><span class="label">1.1. </span>Eine Seite, ein Wort und eine Linie</h2>
+<p class="para"><span id="first-program-indexterm-1" class="indexterm"></span><span id="first-program-indexterm-2" class="indexterm"></span>Ein Dokument ist ein Wert des Typs
+      <code class="classname">PdfDocument</code>. Ein Programm öffnet darin eine
+      Seite, setzt Seitenelemente darauf, schließt die Seite und lässt am
+      Ende die Datei schreiben:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">595276</span>, <span class="n">841890</span>)                  <span class="c">; A4</span>
+<span class="k">let</span> font PdfFont.select(<span class="s">"Times"</span>, <span class="n">true</span>, <span class="n">false</span>)   <span class="c">; bold, upright</span>
+doc.text(font, <span class="n">24000</span>, <span class="n">72000</span>, <span class="n">100000</span>, <span class="s">"Hello"</span>)
+doc.line(<span class="n">72000</span>, <span class="n">110000</span>, <span class="n">523276</span>, <span class="n">110000</span>, <span class="n">500</span>)
+doc.end_page()
+<span class="k">if</span> doc.write(String(<span class="s">"first.pdf"</span>))
+    print <span class="s">"first.pdf: `doc.page_count()` page"</span></code></pre>
+<p class="para">Die ersten beiden Zeilen deklarieren, woraus das Programm
+      besteht: aus der Standardbibliothek von Scaly und aus dem Paket, mit
+      der Adresse, von der es geholt wird. Die beiden Zeilen, die mit
+      <code class="literal">use</code> beginnen, nennen die zwei Typen, von denen im
+      Programm die Rede ist, damit es sie mit ihren kurzen Namen
+      ansprechen kann.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">begin_page</code></dt>
+<dd class="listitem"><p class="para"><span id="first-program-indexterm-3" class="indexterm"></span>öffnet eine Seite mit einer Breite und einer Höhe. Die
+            beiden Zahlen sind die eines Blatts im Format A4. Jede Seite
+            nennt ihre eigene Größe; ein Dokument kann Seiten
+            verschiedener Größe haben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">PdfFont<wbr>.select</code></dt>
+<dd class="listitem"><p class="para">liefert eine der Standardschriften, die ein PDF-Reader
+            mitbringt, ausgewählt nach dem Namen einer Familie und danach,
+            ob die Schrift fett und ob sie kursiv ist. Eine Schrift ist
+            eine Nummer; das Programm merkt sie sich und übergibt sie jedem
+            Aufruf, der Text setzt oder misst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">text</code></dt>
+<dd class="listitem"><p class="para">setzt einen Textlauf: Übergeben werden die Schrift, ihre
+            Größe, die Stelle, an der der Textlauf beginnt, und der Text
+            selbst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">line</code></dt>
+<dd class="listitem"><p class="para">zieht eine Gerade von einem Punkt zu einem anderen, in
+            einer bestimmten Stärke.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">end_page</code></dt>
+<dd class="listitem"><p class="para">schließt die Seite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">write</code></dt>
+<dd class="listitem"><p class="para"><span id="first-program-indexterm-4" class="indexterm"></span>schreibt die Datei und antwortet, ob das gelungen ist. Bis
+            dahin steht nichts auf der Platte: Das Dokument behält, was
+            ihm gesagt wird, und erzeugt die Datei erst am Ende.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wird das Programm gebaut und ausgeführt, gibt es aus:</p>
+<pre class="screen">
+first.pdf: 1 page</pre>
+<p class="para">Die Seite, die es geschrieben hat, ist weiß. Auf ihr steht, einen
+      Zoll von der linken Kante entfernt, das Wort <span class="quote">„Hello“</span> in einer
+      fetten Times und darunter eine dünne Linie, die einen Zoll vor der
+      rechten Kante endet.</p>
+</section>
+<section id="first-units" class="section">
+<h2 class="title"><span class="label">1.2. </span>Längen sind Tausendstel eines Punkts</h2>
+<p class="para"><span id="first-units-indexterm-1" class="indexterm"></span><span id="first-units-indexterm-2" class="indexterm"></span>Jede Länge, die das Paket erwartet, ist eine ganze Zahl von
+      Tausendsteln eines Punkts. Ein Punkt ist der typografische Punkt, den
+      PDF verwendet: 72 davon ergeben einen Zoll. Ein Zoll ist also 72000,
+      eine Schriftgröße von zwölf Punkt ist 12000, und die Linie des
+      Programms oben hat die Stärke 500: einen halben Punkt. So gibt es
+      keine Brüche zu runden und nichts, was sich zwischen zwei Rechnern
+      unterscheidet.</p>
+<p class="para"><span id="first-units-indexterm-3" class="indexterm"></span>Eine Position wird von der linken oberen Ecke der Seite aus
+      gemessen: x nach rechts, y nach unten, so wie man liest. Das Wort des
+      ersten Programms beginnt 72000 von der linken und 100000 von der
+      oberen Kante entfernt. PDF selbst zählt anders, nämlich von unten; das Paket
+      rechnet die Zahlen beim Schreiben um.</p>
+<p class="para"><span id="first-units-indexterm-4" class="indexterm"></span>Das y eines Textes ist die Lage seiner Grundlinie, der Linie,
+      auf der die Buchstaben stehen: Das <span class="quote">„H“</span> von
+      <span class="quote">„Hello“</span> ragt von 100000 aus nach oben, und ein
+      <span class="quote">„g“</span> würde darunter reichen. Ein Text, der bei y 0
+      gesetzt würde, stünde oberhalb der Seite.</p>
+<p class="para"><span id="first-units-indexterm-5" class="indexterm"></span>Ein Programm, das in Millimetern denkt, rechnet einmal um. Ein
+      Zoll hat 25,4 Millimeter, also ist ein Millimeter 72000 / 25,4
+      Tausendstel eines Punkts:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="c">; millimetres as thousandths of a point: an inch is 25.4 mm and 72000 units</span>
+<span class="k">function</span> mm(length: int) <span class="k">returns</span> int
+    (length * <span class="n">720000</span> + <span class="n">127</span>) / <span class="n">254</span>
+
+<span class="k">let</span> width mm(<span class="n">210</span>)
+<span class="k">let</span> height mm(<span class="n">297</span>)
+<span class="k">let</span> margin mm(<span class="n">25</span>)
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(width, height)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="c">; the first baseline: a margin from the top, and the size of the text below it</span>
+doc.text(font, <span class="n">12000</span>, margin, margin + <span class="n">12000</span>, <span class="s">"25 mm from the left edge"</span>)
+<span class="c">; a rule along the bottom margin, half a point thick</span>
+doc.line(margin, height - margin, width - margin, height - margin, <span class="n">500</span>)
+doc.end_page()
+doc.write(String(<span class="s">"first-units.pdf"</span>))
+print <span class="s">"the page: `width` by `height`, the margin: `margin`"</span></code></pre>
+<pre class="screen">
+the page: 595276 by 841890, the margin: 70866</pre>
+<p class="para">Die Funktion rundet auf die nächste ganze Einheit. Deshalb
+      ergeben 210 und 297 Millimeter genau die Werte 595276 und 841890, die
+      das erste Programm für A4 angegeben hat. Auf der Seite, die dieses
+      Programm schreibt, steht eine Textzeile, deren Buchstaben 25 Millimeter von der linken Kante
+      entfernt beginnen und unter dem oberen Rand hängen, und eine Linie verläuft
+      entlang des unteren Rands. <a class="xref" href="ref-units.html">Kapitel 8</a> nennt die
+      Zahlen der üblichen Papierformate und alles Übrige über
+      Einheiten.</p>
+</section>
+<section id="first-file" class="section">
+<h2 class="title"><span class="label">1.3. </span>Was in der Datei steht</h2>
+<p class="para"><span id="first-file-indexterm-1" class="indexterm"></span><span id="first-file-indexterm-2" class="indexterm"></span>Auf diesem Rundgang wird eine Datei stets so gezeigt, wie ein
+      kleines Skript aus dem Repository des Pakets sie liest:
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> folgt der Tabelle der
+      Datei zu jedem Objekt, zählt die Seiten und meldet, was es gefunden
+      hat. Zur Datei des ersten Programms meldet es:</p>
+<pre class="screen">
+version 1.4
+bytes 784 sum 53333
+pages 1
+page 1: 595.276 x 841.89 points, 77 bytes of content, 0 links
+font Times-Bold (standard)</pre>
+<p class="para">Die Datei ist ein PDF der Version 1.4 und kürzer als ein
+      Kilobyte. Sie hat eine Seite von 595,276 mal 841,89 Punkt, deren
+      Inhalt – die beiden Seitenelemente – ein paar Dutzend Bytes
+      umfasst. Sie nennt eine einzige Schrift, die Standardschrift
+      Times-Bold, die sie nicht enthält: Ein PDF-Reader hat diese Schrift
+      oder einen Schriftschnitt, der sie vertritt.</p>
+<p class="para"><span id="first-file-indexterm-3" class="indexterm"></span>Die Zeile <code class="literal">bytes</code> verdient einen zweiten
+      Blick. Die Datei enthält kein Datum, keinen Namen eines Rechners und
+      keine zufällig gezogene Zahl. Deshalb schreiben dieselben Aufrufe
+      dieselben Bytes, heute und auf einem anderen System. Die Zahl hinter
+      <code class="literal">sum</code> ist die Summe aller Bytes der Datei modulo
+      65521; wenn Sie das Programm ausführen, hat Ihre Datei diese Länge
+      und diese Summe.</p>
+</section>
+<section id="first-order" class="section">
+<h2 class="title"><span class="label">1.4. </span>Die Reihenfolge der Aufrufe</h2>
+<p class="para"><span id="first-order-indexterm-1" class="indexterm"></span>Seitenelemente gehören zu der Seite, die gerade offen ist. Das
+      Paket wacht nicht über die Reihenfolge der Aufrufe; auf sie muss das
+      Programm achten:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Was vor dem ersten <code class="function">begin_page</code> gesetzt
+          wird, steht auf keiner Seite und nicht in der Datei.</p>
+</li>
+<li class="listitem"><p class="para">Was nach <code class="function">end_page</code> gesetzt wird, kommt
+          noch auf die Seite, die zuletzt offen war. Eine Seite endet dort,
+          wo die nächste beginnt.</p>
+</li>
+<li class="listitem"><p class="para">Die Seitenelemente liegen auf der Seite in der Reihenfolge,
+          in der sie gesetzt wurden: Ein späteres verdeckt ein
+          früheres.</p>
+</li>
+<li class="listitem"><p class="para">Sobald <code class="function">write</code> oder
+          <code class="function">finish</code> die Datei erzeugt hat, nimmt das
+          Dokument keine Seiten mehr an
+          (<a class="xref" href="twice.html">Kapitel 7</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Das Paket setzt Seitenelemente an die Stelle, die ihm genannt
+      wird. Es umbricht einen Text weder in Zeilen noch in Seiten: Ein Textlauf,
+      der länger ist, als die Seite breit ist, läuft über ihre Kante
+      hinaus. Wie ein Textlauf gemessen wird, bevor er gesetzt wird, ist
+      das Thema des nächsten Kapitels.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-tour.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. Ein Rundgang</span></a><a rel="next" class="next" href="text.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Text in den Standardschriften</span></a></nav>
+</footer>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-base.html" title="Chapter 7. The Package tsbase: Scanner, Tree and Parser">
 <link rel="next" href="dev-emit.html" title="Chapter 9. Transformers, Printer and Emitter">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-checker.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-compiler.html">Part III. The Compiler</a></li><li><span aria-current="page">Chapter 8. Binder, Program and Checker</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-base.html" title="Chapter 7. The Package tsbase: Scanner, Tree and Parser"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-compiler.html" title="Part III. The Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-emit.html" title="Chapter 9. Transformers, Printer and Emitter"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-checker.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-checker" class="chapter">
@@ -1320,8 +1322,10 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         d.regular_type := rt
         t.data := TypeData.Literal(d)
     }</code></pre>
-<p class="para">An assignment to a field of the binding is not that write;
-        the comment at the setters says what it does instead: it stores
+<p class="para">An assignment to a field of the binding is not that write,
+        and the compiler refuses it
+        (<a class="xref" href="dev-port.html#dev-port-payload">Section 4.3.2</a>); the comments at the
+        setters are older and say what it did before that: it stored
         through the first eight bytes of the payload. Each slot
         that is filled late has a setter of this shape
         (<code class="function">set_literal_<wbr>regular_type</code>,

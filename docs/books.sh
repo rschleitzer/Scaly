@@ -12,8 +12,10 @@
 #           (scaly-book.xml) into website/lang/: the pages of all three
 #           in that one directory, with scaly-install.pdf,
 #           scaly-user.pdf and scaly-developer.pdf beside them (and
-#           scaly-spec.pdf, the name the User's Guide has had); and the
-#           cards of the three on website/scaly/index.html
+#           scaly-spec.pdf, the name the User's Guide has had); the same set
+#           in German (scaly-book.de.xml) into website/lang/de/ under the
+#           same names; and the cards of the three on
+#           website/scaly/index.html
 #   ml      Machine Learning with Scaly in English and in German
 #           (scaly-ml.xml, scaly-ml.de.xml), both into website/ml/ -- the
 #           German pages beside the English ones as field.de.htm,

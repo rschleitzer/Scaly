@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. PdfDocument – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="ref-units.html" title="Kapitel 8. Einheiten, Koordinaten und Farben">
+<link rel="next" href="ref-font.html" title="Kapitel 10. PdfFont: die Standardschriften">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-document.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 9. PdfDocument</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-units.html" title="Kapitel 8. Einheiten, Koordinaten und Farben"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-font.html" title="Kapitel 10. PdfFont: die Standardschriften"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-document.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-document" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>PdfDocument</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-document.html#ref-document-pages"><span class="label">9.1. </span>Ein Dokument und seine Seiten</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-begin-page"><span class="label">9.1.1. </span><code class="function">begin_page</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-end-page"><span class="label">9.1.2. </span><code class="function">end_page</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-page-count"><span class="label">9.1.3. </span><code class="function">page_count</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-clear"><span class="label">9.1.4. </span><code class="function">clear</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-set-title"><span class="label">9.1.5. </span><code class="function">set_title</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-setting"><span class="label">9.2. </span>Text</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-text"><span class="label">9.2.1. </span><code class="function">text</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-spaced-text"><span class="label">9.2.2. </span><code class="function">spaced_text</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-unkerned-text"><span class="label">9.2.3. </span><code class="function">unkerned_text</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-show-text"><span class="label">9.2.4. </span><code class="function">show_text</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-set-color"><span class="label">9.2.5. </span><code class="function">set_color</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-fonts"><span class="label">9.3. </span>Übergebene Schriften, und das Messen</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-add-font"><span class="label">9.3.1. </span><code class="function">add_font</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-text-width"><span class="label">9.3.2. </span><code class="function">text_width</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-unkerned-width"><span class="label">9.3.3. </span><code class="function">unkerned_<wbr>width</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-kern"><span class="label">9.3.4. </span><code class="function">kern</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-advance"><span class="label">9.3.5. </span><code class="function">advance</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-units"><span class="label">9.3.6. </span><code class="function">units</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-line-height"><span class="label">9.3.7. </span><code class="function">line_height</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-descent"><span class="label">9.3.8. </span><code class="function">descent</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-underline"><span class="label">9.3.9. </span><code class="function">underline</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-score-thickness"><span class="label">9.3.10. </span><code class="function">score_<wbr>thickness</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-strike"><span class="label">9.3.11. </span><code class="function">strike</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-cap-height"><span class="label">9.3.12. </span><code class="function">cap_height</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-has-character"><span class="label">9.3.13. </span><code class="function">has_character</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-has-math"><span class="label">9.3.14. </span><code class="function">has_math</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-math-value"><span class="label">9.3.15. </span><code class="function">math_value</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-shapes"><span class="label">9.4. </span>Linien und Formen</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-line"><span class="label">9.4.1. </span><code class="function">line</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-dashed-line"><span class="label">9.4.2. </span><code class="function">dashed_line</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-fill-rectangle"><span class="label">9.4.3. </span><code class="function">fill_rectangle</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-circle"><span class="label">9.4.4. </span><code class="function">circle</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-fill-circle"><span class="label">9.4.5. </span><code class="function">fill_circle</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-paths"><span class="label">9.5. </span>Pfade</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-begin-path"><span class="label">9.5.1. </span><code class="function">begin_path</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-move-to"><span class="label">9.5.2. </span><code class="function">move_to</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-line-to"><span class="label">9.5.3. </span><code class="function">line_to</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-curve-to"><span class="label">9.5.4. </span><code class="function">curve_to</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-close-path"><span class="label">9.5.5. </span><code class="function">close_path</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-end-path"><span class="label">9.5.6. </span><code class="function">end_path</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-state"><span class="label">9.6. </span>Der Grafikzustand</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-save"><span class="label">9.6.1. </span><code class="function">save</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-restore"><span class="label">9.6.2. </span><code class="function">restore</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-clip"><span class="label">9.6.3. </span><code class="function">clip</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-turn"><span class="label">9.6.4. </span><code class="function">turn</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-images"><span class="label">9.7. </span>Bilder</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-add-jpeg"><span class="label">9.7.1. </span><code class="function">add_jpeg</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-add-png"><span class="label">9.7.2. </span><code class="function">add_png</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-add-pdf"><span class="label">9.7.3. </span><code class="function">add_pdf</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-image"><span class="label">9.7.4. </span><code class="function">image</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-image-count"><span class="label">9.7.5. </span><code class="function">image_<wbr>count</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-image-width"><span class="label">9.7.6. </span><code class="function">image_<wbr>width</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-image-height"><span class="label">9.7.7. </span><code class="function">image_<wbr>height</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-is-form"><span class="label">9.7.8. </span><code class="function">is_form</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-form-x"><span class="label">9.7.9. </span><code class="function">form_x</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-form-turn"><span class="label">9.7.10. </span><code class="function">form_turn</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-probe"><span class="label">9.7.11. </span><code class="function">probe</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-pdf-size"><span class="label">9.7.12. </span><code class="function">pdf_size</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-resolution"><span class="label">9.7.13. </span><code class="function">resolution</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-navigation"><span class="label">9.8. </span>Sprungziele, Links, Gliederung, Seitenbezeichnungen</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-add-destination"><span class="label">9.8.1. </span><code class="function">add_destination</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-destination-page"><span class="label">9.8.2. </span><code class="function">destination_page</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-add-link"><span class="label">9.8.3. </span><code class="function">add_link</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-add-goto"><span class="label">9.8.4. </span><code class="function">add_goto</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-add-outline"><span class="label">9.8.5. </span><code class="function">add_outline</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-set-outline-open"><span class="label">9.8.6. </span><code class="function">set_outline_open</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-add-page-label"><span class="label">9.8.7. </span><code class="function">add_page_<wbr>label</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-file"><span class="label">9.9. </span>Die Datei</a><ol>
+<li class="section"><a href="ref-document.html#ref-document-finish"><span class="label">9.9.1. </span><code class="function">finish</code></a></li>
+<li class="section"><a href="ref-document.html#ref-document-write"><span class="label">9.9.2. </span><code class="function">write</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-document.html#ref-document-others"><span class="label">9.10. </span>Was ein Programm nicht aufruft</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-document-indexterm-1" class="indexterm"></span>Ein <code class="classname">PdfDocument</code> ist eine PDF-Datei, solange sie
+    entsteht: ihre Seiten mit allem, was darauf steht, die Schriften und
+    Bilder, die ihr übergeben wurden, ihre Sprungziele, ihre Links, ihre
+    Gliederung und ihre Seitenbezeichnungen. Es ist der Typ des Moduls
+    <code class="literal">pdf.Document</code>:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">use</span> pdf.Document.PdfDocument</code></pre>
+<p class="para">Dieses Kapitel führt alle Prozeduren und Funktionen des Typs auf,
+    die ein Programm aufruft, jede unter ihrer Deklaration, wie sie im
+    Quelltext steht. In einer Deklaration ist <code class="literal">this</code> das
+    Dokument, für das der Aufruf gilt, und <code class="literal">mutable this</code>
+    besagt, dass der Aufruf es ändert; was danach folgt, sind die Argumente
+    des Aufrufs. Was die Zahlen bedeuten – Längen, Positionen, Farben, die
+    Nummern von Schriften und Bildern –, steht in
+    <a class="xref" href="ref-units.html">Kapitel 8</a> und wird nicht bei jeder Prozedur
+    wiederholt.</p>
+<p class="para"><span id="ref-document-indexterm-2" class="indexterm"></span><span id="ref-document-indexterm-3" class="indexterm"></span>Kein Aufruf hält das Programm an, welche Zahl, welcher Name oder
+    welcher Text ihm auch übergeben wird. Was nicht angenommen werden kann,
+    wird abgelehnt, und die Ablehnung ist eine Antwort: -1 für die Bytes
+    einer Datei, keine Bytes und der Wert falsch für ein Dokument ohne
+    Seite. Ein Aufruf, der eine Schrift oder ein Bild nennt, die
+    es nicht gibt, tut nichts, und die Antwort auf eine Frage danach ist 0,
+    der Wert falsch oder nichts, oder aber der Wert, der bei der Frage
+    genannt ist. Auf anderem Weg wird nichts davon gemeldet. Ein Programm
+    muss also prüfen, was die Prozeduren liefern, die eine Datei
+    annehmen.</p>
+<section id="ref-document-pages" class="section">
+<h2 class="title"><span class="label">9.1. </span>Ein Dokument und seine Seiten</h2>
+<p class="para"><span id="ref-document-pages-indexterm-1" class="indexterm"></span>Ein Dokument wird leer angelegt und gehört dem Programm, das es
+      angelegt hat:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">var</span> doc PdfDocument()</code></pre>
+<section id="ref-document-begin-page" class="section">
+<h3 class="title"><span class="label">9.1.1. </span><code class="function">begin_page</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> begin_page(<span class="k">mutable</span> <span class="n">this</span>, width: int, height: int)</code></pre>
+<p class="para"><span id="ref-document-begin-page-indexterm-1" class="indexterm"></span>Beginnt eine Seite mit einer Breite und einer Höhe in
+        Tausendsteln eines Punkts. Von da an ist die Seite offen:
+        Seitenelemente werden auf sie gesetzt, und Positionen werden von
+        ihrer linken oberen Ecke aus gemessen. Die aktuelle Farbe ist wieder
+        Schwarz, und es gilt kein Zeichenabstand, was auch immer auf der
+        Seite davor galt. Ist noch eine Seite offen, wenn eine neue begonnen
+        wird, so endet die offene dort.</p>
+</section>
+<section id="ref-document-end-page" class="section">
+<h3 class="title"><span class="label">9.1.2. </span><code class="function">end_page</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> end_page(<span class="k">mutable</span> <span class="n">this</span>)</code></pre>
+<p class="para"><span id="ref-document-end-page-indexterm-1" class="indexterm"></span>Vermerkt, dass keine Seite offen ist. In der Datei ändert das
+        nichts: Ein Seitenelement, das danach gesetzt wird, kommt trotzdem
+        auf die Seite, die zuletzt offen war, und eine Seite endet dort, wo
+        die nächste beginnt oder die Datei erzeugt wird. Dasselbe gilt für
+        ein Sprungziel und einen Link. Ein Seitenelement, das vor dem ersten
+        <code class="function">begin_page</code> gesetzt wird, steht auf keiner
+        Seite und nicht in der Datei.</p>
+</section>
+<section id="ref-document-page-count" class="section">
+<h3 class="title"><span class="label">9.1.3. </span><code class="function">page_count</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> page_count(<span class="n">this</span>) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-page-count-indexterm-1" class="indexterm"></span>Liefert, wie viele Seiten bisher begonnen wurden; 0 bei einem
+        neuen Dokument.</p>
+</section>
+<section id="ref-document-clear" class="section">
+<h3 class="title"><span class="label">9.1.4. </span><code class="function">clear</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> clear(<span class="k">mutable</span> <span class="n">this</span>)</code></pre>
+<p class="para"><span id="ref-document-clear-indexterm-1" class="indexterm"></span>Vergisst die Seiten mit allem, was darauf steht, die
+        angenommenen Bilder, die Sprungziele, die Links, die
+        Seitenbezeichnungen, die Einträge der Gliederung, welche Glyphen der
+        übergebenen Schriften benutzt wurden, und die Datei, falls sie schon
+        erzeugt war. Behalten wird, was dem Dokument gilt und nicht seinen
+        Seiten: die übergebenen Schriften, deren Nummern gültig bleiben, der
+        Titel und was mit <code class="function">set_outline_open</code> festgelegt
+        wurde. Die Prozedur ist für ein Programm gedacht, das seine Seiten
+        zweimal setzt (<a class="xref" href="twice.html">Kapitel 7</a>): Der zweite Durchgang macht
+        dieselben Aufrufe wie der erste, auch die von
+        <code class="function">add_outline</code>, und die Nummern der Bilder und der
+        Einträge beginnen wieder bei 0.</p>
+</section>
+<section id="ref-document-set-title" class="section">
+<h3 class="title"><span class="label">9.1.5. </span><code class="function">set_title</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> set_title(<span class="k">mutable</span> <span class="n">this</span>, text: Slice[u8])</code></pre>
+<p class="para"><span id="ref-document-set-title-indexterm-1" class="indexterm"></span>Legt den Titel in den Angaben der Datei über sich selbst fest;
+        ein PDF-Reader zeigt ihn bei den Eigenschaften der Datei. Der Text
+        ist UTF-8; ein Titel mit einem Zeichen außerhalb von ASCII wird in
+        der Zwei-Byte-Form geschrieben, die ein PDF dafür hat. Ein zweiter
+        Aufruf ersetzt den Titel. Hat ein Dokument keinen Titel, steht auch
+        in der Datei keiner.</p>
+</section>
+</section>
+<section id="ref-document-setting" class="section">
+<h2 class="title"><span class="label">9.2. </span>Text</h2>
+<p class="para">Text wird in einer Schrift und einer Schriftgröße auf der offenen
+      Seite gesetzt. Die Schrift wird mit der Nummer einer Standardschrift
+      oder einer übergebenen Schrift angegeben, die Größe in Tausendsteln
+      eines Punkts; x und y bezeichnen die Stelle, an der die Grundlinie des
+      Textlaufs beginnt. Ein Textlauf wird gesetzt, wie er übergeben wird,
+      und zwar in einer Zeile: Nichts bricht ihn um, und keines seiner
+      Zeichen rückt die Position nach unten.</p>
+<section id="ref-document-text" class="section">
+<h3 class="title"><span class="label">9.2.1. </span><code class="function">text</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> text(<span class="k">mutable</span> <span class="n">this</span>, font: int, size: int, x: int, y: int, text: Slice[u8])</code></pre>
+<p class="para"><span id="ref-document-text-indexterm-1" class="indexterm"></span>Setzt einen Textlauf, der bei x beginnt und dessen Grundlinie
+        bei y liegt. In einer übergebenen Schrift werden die Zeichenpaare
+        unterschnitten, wie die Schrift es angibt
+        (<a class="xref" href="ref-fonts.html">Kapitel 12</a>). Ein leerer Text setzt nichts, und
+        ebenso wenig eine Nummer, zu der es keine Schrift gibt: eine ab 12,
+        die keine übergebene Schrift hat, oder eine unter 0, etwa die -1
+        eines abgelehnten <code class="function">add_font</code>.</p>
+<p class="para">In einer Standardschrift wird ein Zeichen, das ihr fehlt, als
+        Fragezeichen gesetzt, auch ein Tabulator und ein Zeilenende. In einer
+        übergebenen Schrift wird ein solches Zeichen als die Glyphe gesetzt,
+        die die Schrift für fehlende Zeichen hat.</p>
+</section>
+<section id="ref-document-spaced-text" class="section">
+<h3 class="title"><span class="label">9.2.2. </span><code class="function">spaced_text</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> spaced_text(<span class="k">mutable</span> <span class="n">this</span>, font: int, size: int, x: int, y: int, text: Slice[u8], spacing: int)</code></pre>
+<p class="para"><span id="ref-document-spaced-text-indexterm-1" class="indexterm"></span>Tut dasselbe, fügt aber nach jedem Zeichen des Textlaufs, auch
+        nach dem letzten und nach einem Leerzeichen, den Abstand
+        <code class="literal">spacing</code> in Tausendsteln eines Punkts hinzu; ein
+        negativer Abstand rückt die Zeichen zusammen. Die Funktionen, die
+        messen, rechnen ihn nicht mit. Der Abstand gehört zu diesem Textlauf:
+        Das nächste <code class="function">text</code> setzt ohne ihn.</p>
+</section>
+<section id="ref-document-unkerned-text" class="section">
+<h3 class="title"><span class="label">9.2.3. </span><code class="function">unkerned_text</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> unkerned_text(<span class="k">mutable</span> <span class="n">this</span>, font: int, size: int, x: int, y: int, text: Slice[u8], spacing: int)</code></pre>
+<p class="para"><span id="ref-document-unkerned-text-indexterm-1" class="indexterm"></span>Setzt einen Textlauf, in dem kein Paar unterschnitten wird:
+        Jedes Zeichen rückt um seinen eigenen Vorschub und um
+        <code class="literal">spacing</code> weiter; 0 bedeutet keinen zusätzlichen
+        Abstand. Die Breite des Textlaufs ist die, die
+        <code class="function">unkerned_<wbr>width</code> liefert. In einer
+        Standardschrift ist die Prozedur dasselbe wie
+        <code class="function">spaced_text</code>.</p>
+</section>
+<section id="ref-document-show-text" class="section">
+<h3 class="title"><span class="label">9.2.4. </span><code class="function">show_text</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> show_text(<span class="k">mutable</span> <span class="n">this</span>, font: int, size: int, x: int, y: int, text: Slice[u8], spacing: int, pairs: bool)</code></pre>
+<p class="para"><span id="ref-document-show-text-indexterm-1" class="indexterm"></span>Diese Prozedur wird von den drei vorigen aufgerufen: Sie setzt
+        einen Textlauf mit einem Abstand und unterschneidet seine Paare, wenn
+        <code class="literal">pairs</code> wahr ist.</p>
+</section>
+<section id="ref-document-set-color" class="section">
+<h3 class="title"><span class="label">9.2.5. </span><code class="function">set_color</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> set_color(<span class="k">mutable</span> <span class="n">this</span>, red: int, green: int, blue: int)</code></pre>
+<p class="para"><span id="ref-document-set-color-indexterm-1" class="indexterm"></span>Legt die aktuelle Farbe fest: Rot, Grün und Blau, jeweils von 0
+        bis 255; eine kleinere Zahl zählt als 0, eine größere als 255. In
+        dieser Farbe erscheint der Text, der danach auf der offenen Seite
+        gesetzt wird, und was <code class="function">line</code>,
+        <code class="function">dashed_line</code> und <code class="function">circle</code>
+        danach auf ihr zeichnen; jede Seite beginnt mit Schwarz. Die gefüllten
+        Formen und die Pfade bringen ihre eigenen Farben mit und lassen die
+        aktuelle, wie sie ist. Ein Aufruf mit der Farbe, die ohnehin gilt,
+        schreibt nichts in die Datei. Nach einem
+        <code class="function">restore</code> hat die Seite wieder die Farbe, die vor
+        dem <code class="function">save</code> galt, was auch immer dazwischen
+        festgelegt wurde, und nach einem <code class="function">end_path</code> die
+        Farbe, die vor dem <code class="function">begin_path</code> galt.</p>
+</section>
+</section>
+<section id="ref-document-fonts" class="section">
+<h2 class="title"><span class="label">9.3. </span>Übergebene Schriften, und das Messen</h2>
+<p class="para">Die Funktionen dieses Abschnitts erwarten die Nummer einer
+      Schrift. Wo nichts anderes steht, ist das die Nummer einer
+      Standardschrift oder einer übergebenen Schrift. Zu einer Nummer unter 0
+      und zu einer ab 12, die keine übergebene Schrift hat, gibt es keine
+      Schrift; was die Funktionen dafür liefern, ist bei jeder vermerkt. Nur
+      <code class="function">add_font</code> ändert das Dokument.</p>
+<section id="ref-document-add-font" class="section">
+<h3 class="title"><span class="label">9.3.1. </span><code class="function">add_font</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_font(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-add-font-indexterm-1" class="indexterm"></span>Nimmt die Bytes einer TrueType- oder einer
+        OpenType-Schriftdatei an und liefert die Nummer der Schrift: 12 für
+        die erste Schrift, die diesem Dokument übergeben wird, 13 für die
+        nächste. Die Bytes werden kopiert; das Programm braucht sie nicht zu
+        behalten. Eine Schrift steht nur dann in der Datei, wenn auf
+        einer Seite Text in ihr gesetzt wird.</p>
+<p class="para">Ergeben die Bytes keine Schrift, die das Paket verwenden kann, so
+        ist die Antwort -1 (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Abschnitt 12.3</a>). Eine solche
+        Datei bekommt keine Nummer, und die nächste übergebene Schrift
+        bekommt die nächste Nummer, als wäre der Versuch nicht gewesen. Zur
+        -1 gibt es keine Schrift: Ein Programm, das mit ihr weiterarbeitet,
+        setzt keinen Text, und jede Breite, die es misst, ist 0.</p>
+</section>
+<section id="ref-document-text-width" class="section">
+<h3 class="title"><span class="label">9.3.2. </span><code class="function">text_width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> text_width(<span class="n">this</span>, font: int, size: int, text: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-text-width-indexterm-1" class="indexterm"></span>Liefert die Breite eines Textlaufs in einer Schrift und einer
+        Größe, in der Einheit der Größe: wie weit
+        <code class="function">text</code> mit ihm weiterrückt, bei einer übergebenen
+        Schrift einschließlich der Unterschneidung. In einer Standardschrift
+        zählt ein Zeichen, das ihr fehlt, wie das Fragezeichen, das dafür
+        gesetzt wird, in einer übergebenen Schrift wie ihre Glyphe für
+        fehlende Zeichen. 0 für eine Nummer, zu der es keine Schrift
+        gibt.</p>
+</section>
+<section id="ref-document-unkerned-width" class="section">
+<h3 class="title"><span class="label">9.3.3. </span><code class="function">unkerned_<wbr>width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> unkerned_width(<span class="n">this</span>, font: int, size: int, text: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-unkerned-width-indexterm-1" class="indexterm"></span>Liefert die Breite eines Textlaufs ohne Unterschneidung: die
+        Summe der Vorschübe seiner Zeichen, so wie
+        <code class="function">unkerned_text</code> ihn setzt. Bei einer
+        Standardschrift ist sie dieselbe wie bei
+        <code class="function">text_width</code>. 0 für eine Nummer, zu der es keine
+        Schrift gibt.</p>
+</section>
+<section id="ref-document-kern" class="section">
+<h3 class="title"><span class="label">9.3.4. </span><code class="function">kern</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> kern(<span class="n">this</span>, font: int, first: u32, second: u32) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-kern-indexterm-1" class="indexterm"></span>Liefert die Unterschneidung zweier Zeichen, die aufeinander
+        folgen, in den eigenen Einheiten der Schrift: um wie viel das zweite
+        über den Vorschub des ersten hinaus weiterrückt, negativ, wenn es
+        näher heranrückt. 0 für ein Paar, das die Schrift nicht
+        unterschneidet, für eine Standardschrift und für eine Nummer, zu der
+        es keine Schrift gibt.</p>
+</section>
+<section id="ref-document-advance" class="section">
+<h3 class="title"><span class="label">9.3.5. </span><code class="function">advance</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> advance(<span class="n">this</span>, font: int, ch: u32) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-advance-indexterm-1" class="indexterm"></span>Liefert den Vorschub eines einzelnen Zeichens in den eigenen
+        Einheiten der Schrift: um wie viel ein Text nach dem Zeichen
+        weiterrückt. Für ein Zeichen, das einer Standardschrift fehlt, ist es
+        der Vorschub des Fragezeichens, für eines, das einer übergebenen
+        Schrift fehlt, der Vorschub ihrer Glyphe für fehlende Zeichen. 0 für
+        eine Nummer, zu der es keine Schrift gibt.</p>
+</section>
+<section id="ref-document-units" class="section">
+<h3 class="title"><span class="label">9.3.6. </span><code class="function">units</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> units(<span class="n">this</span>, font: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-units-indexterm-1" class="indexterm"></span>Liefert, wie viele Einheiten einer Schrift ihre Größe ausmachen:
+        1000 bei einer Standardschrift, die Einheiten pro Geviert bei einer
+        übergebenen Schrift, 1000 für eine Nummer, zu der es keine Schrift
+        gibt.</p>
+</section>
+<section id="ref-document-line-height" class="section">
+<h3 class="title"><span class="label">9.3.7. </span><code class="function">line_height</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> line_height(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-line-height-indexterm-1" class="indexterm"></span>Liefert die Höhe einer Zeile, die in der Schrift und einer Größe
+        ohne zusätzlichen Raum gesetzt ist, in der Einheit der Größe: was
+        eine Textverarbeitung den Zeilenabstand der Schrift nennt. Bei einer
+        übergebenen Schrift besteht sie aus der Oberlänge, der Unterlänge und
+        dem Zwischenraum zwischen den Zeilen, wie die Schriftdatei sie angibt
+        (<a class="xref" href="ref-fonts.html#ref-fonts-line">Abschnitt 12.6</a>). Bei einer Standardschrift und für
+        eine Nummer, zu der es keine Schrift gibt, ist es das 1,15-Fache der
+        Größe.</p>
+</section>
+<section id="ref-document-descent" class="section">
+<h3 class="title"><span class="label">9.3.8. </span><code class="function">descent</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> descent(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-descent-indexterm-1" class="indexterm"></span>Liefert, wie weit die Zeile einer Schrift in einer Größe unter
+        ihre Grundlinie reicht, als positive Länge in der Einheit der Größe.
+        Bei einer Standardschrift stammt der Wert aus den Metriken der
+        Schrift: das 0,207-Fache der Größe bei Helvetica, das 0,217-Fache bei
+        Times, das 0,157-Fache bei Courier. Ein Fünftel der Größe für eine
+        Nummer, zu der es keine Schrift gibt.</p>
+</section>
+<section id="ref-document-underline" class="section">
+<h3 class="title"><span class="label">9.3.9. </span><code class="function">underline</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> underline(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-underline-indexterm-1" class="indexterm"></span>Liefert, wie weit unter der Grundlinie eine Unterstreichung
+        liegt, in einer Größe und deren Einheit, wie die Schrift es angibt.
+        Ein Zehntel der Größe, wenn sie es nicht angibt, bei einer
+        Standardschrift und für eine Nummer, zu der es keine Schrift
+        gibt.</p>
+</section>
+<section id="ref-document-score-thickness" class="section">
+<h3 class="title"><span class="label">9.3.10. </span><code class="function">score_<wbr>thickness</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> score_thickness(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-score-thickness-indexterm-1" class="indexterm"></span>Liefert, wie stark eine Unterstreichung oder eine
+        Durchstreichung ist, wie die Schrift es angibt; ein Zwanzigstel der
+        Größe, wenn sie es nicht angibt, bei einer Standardschrift und für
+        eine Nummer, zu der es keine Schrift gibt.</p>
+</section>
+<section id="ref-document-strike" class="section">
+<h3 class="title"><span class="label">9.3.11. </span><code class="function">strike</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> strike(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-strike-indexterm-1" class="indexterm"></span>Liefert, wie weit über der Grundlinie eine Durchstreichung
+        liegt, wie die Schrift es angibt; drei Zehntel der Größe, wenn sie es
+        nicht angibt, bei einer Standardschrift und für eine Nummer, zu der
+        es keine Schrift gibt.</p>
+</section>
+<section id="ref-document-cap-height" class="section">
+<h3 class="title"><span class="label">9.3.12. </span><code class="function">cap_height</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> cap_height(<span class="n">this</span>, font: int, size: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-cap-height-indexterm-1" class="indexterm"></span>Liefert die Höhe der Großbuchstaben, wie die Schrift sie
+        angibt; sieben Zehntel der Größe, wenn sie nichts angibt, bei einer
+        Standardschrift und für eine Nummer, zu der es keine Schrift
+        gibt.</p>
+</section>
+<section id="ref-document-has-character" class="section">
+<h3 class="title"><span class="label">9.3.13. </span><code class="function">has_character</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> has_character(<span class="n">this</span>, font: int, ch: u32) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-document-has-character-indexterm-1" class="indexterm"></span>Liefert, ob eine Schrift ein Zeichen hat: bei einer
+        Standardschrift, ob das Zeichen zu denen gehört, die sie setzen kann
+        (<a class="xref" href="ref-font.html#ref-font-characters">Abschnitt 10.3</a>), bei einer übergebenen
+        Schrift, ob ihre Zeichentabelle zu einer Glyphe führt, die in der
+        Schrift enthalten ist. Für eine Nummer, zu der es keine Schrift gibt,
+        antwortet die Funktion mit falsch.</p>
+</section>
+<section id="ref-document-has-math" class="section">
+<h3 class="title"><span class="label">9.3.14. </span><code class="function">has_math</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> has_math(<span class="n">this</span>, font: int) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-document-has-math-indexterm-1" class="indexterm"></span>Liefert, ob eine übergebene Schrift für Formeln gemacht ist:
+        ob sie eine Tabelle namens MATH hat. Bei einer Standardschrift und
+        für eine Nummer, zu der es keine Schrift gibt, antwortet die Funktion
+        mit falsch.</p>
+</section>
+<section id="ref-document-math-value" class="section">
+<h3 class="title"><span class="label">9.3.15. </span><code class="function">math_value</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> math_value(<span class="n">this</span>, font: int, k: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-math-value-indexterm-1" class="indexterm"></span>Liefert eine der Konstanten aus der Tabelle MATH einer Schrift
+        in den eigenen Einheiten der Schrift; welche davon
+        <code class="literal">k</code> nennt, steht in
+        <a class="xref" href="ref-fonts.html#ref-fonts-math">Abschnitt 12.8</a>. 0 für eine Schrift ohne diese
+        Tabelle, für eine Standardschrift, für eine Nummer, zu der es keine
+        Schrift gibt, und für ein <code class="literal">k</code>, das keine Konstante
+        nennt.</p>
+</section>
+</section>
+<section id="ref-document-shapes" class="section">
+<h2 class="title"><span class="label">9.4. </span>Linien und Formen</h2>
+<section id="ref-document-line" class="section">
+<h3 class="title"><span class="label">9.4.1. </span><code class="function">line</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> line(<span class="k">mutable</span> <span class="n">this</span>, x1: int, y1: int, x2: int, y2: int, thickness: int)</code></pre>
+<p class="para"><span id="ref-document-line-indexterm-1" class="indexterm"></span>Zeichnet eine gerade Linie von (x1, y1) nach (x2, y2) in der
+        aktuellen Farbe und in der Stärke <code class="literal">thickness</code>. Ihre
+        Enden sind an ihren beiden Punkten gerade abgeschnitten.</p>
+</section>
+<section id="ref-document-dashed-line" class="section">
+<h3 class="title"><span class="label">9.4.2. </span><code class="function">dashed_line</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> dashed_line(<span class="k">mutable</span> <span class="n">this</span>, x1: int, y1: int, x2: int, y2: int, thickness: int, pattern: Slice[int], phase: int)</code></pre>
+<p class="para"><span id="ref-document-dashed-line-indexterm-1" class="indexterm"></span>Zeichnet eine solche Linie mit einem Strichmuster.
+        <code class="literal">pattern</code> enthält abwechselnd die Längen der Striche
+        und der Lücken dazwischen und beginnt mit einem Strich; das Muster
+        wiederholt sich entlang der Linie. Bei einer ungeraden Zahl von
+        Längen tauschen Striche und Lücken mit jeder Wiederholung die Plätze.
+        <code class="literal">phase</code> gibt an, wie weit im Muster die Linie
+        beginnt. Ein leeres Muster ergibt eine durchgezogene Linie. Das
+        Muster gilt nur für diese eine Linie.</p>
+</section>
+<section id="ref-document-fill-rectangle" class="section">
+<h3 class="title"><span class="label">9.4.3. </span><code class="function">fill_rectangle</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> fill_rectangle(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, width: int, height: int, red: int, green: int, blue: int)</code></pre>
+<p class="para"><span id="ref-document-fill-rectangle-indexterm-1" class="indexterm"></span>Füllt das Rechteck, dessen linke obere Ecke (x, y) ist, in der
+        Farbe, die mit übergeben wird: Rot, Grün und Blau, wie
+        <code class="function">set_color</code> sie erwartet. Die aktuelle Farbe
+        bleibt, wie sie war. Um das Rechteck läuft keine Linie; wer eine
+        will, zeichnet sie mit vier Aufrufen von <code class="function">line</code>
+        oder als Pfad.</p>
+</section>
+<section id="ref-document-circle" class="section">
+<h3 class="title"><span class="label">9.4.4. </span><code class="function">circle</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> circle(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, radius: int, thickness: int)</code></pre>
+<p class="para"><span id="ref-document-circle-indexterm-1" class="indexterm"></span>Zeichnet die Linie eines Kreises um (x, y) in der aktuellen
+        Farbe und in der übergebenen Stärke. Der Kreis besteht aus vier Kurven
+        zu je einem Viertel und weicht von einem echten Kreis um weniger als
+        drei Zehntausendstel seines Radius ab.</p>
+</section>
+<section id="ref-document-fill-circle" class="section">
+<h3 class="title"><span class="label">9.4.5. </span><code class="function">fill_circle</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> fill_circle(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, radius: int, red: int, green: int, blue: int)</code></pre>
+<p class="para"><span id="ref-document-fill-circle-indexterm-1" class="indexterm"></span>Füllt einen Kreis um (x, y) in der Farbe, die mit übergeben
+        wird; die aktuelle Farbe bleibt, wie sie war.</p>
+</section>
+</section>
+<section id="ref-document-paths" class="section">
+<h2 class="title"><span class="label">9.5. </span>Pfade</h2>
+<p class="para"><span id="ref-document-paths-indexterm-1" class="indexterm"></span>Ein Pfad wird begonnen, bekommt seine Punkte und wird ausgemalt,
+      in dieser Reihenfolge, und dazwischen wird nichts anderes gesetzt:
+      kein Text und keine andere Form. Ein Pfad ist von
+      <code class="function">begin_path</code> bis <code class="function">end_path</code>
+      offen. Ist keiner offen, so tun die Punkte und
+      <code class="function">end_path</code> nichts. Ein Pfad muss auf seiner Seite
+      beendet werden: Ist er noch offen, wenn die nächste Seite begonnen oder
+      die Datei erzeugt wird, so wird er nicht ausgemalt, und der Inhalt
+      seiner Seite bleibt unvollständig.</p>
+<p class="para">Womit ein Pfad ausgemalt wird, legt
+      <code class="function">begin_path</code> fest. Ein
+      <code class="function">set_color</code> bei offenem Pfad ersetzt dessen beide
+      Farben, die der Füllung und die der Linie, und gilt nur bis zum Ende
+      des Pfads: Danach gilt wieder die Farbe, die davor galt. Der Aufruf
+      gehört vor das erste <code class="function">move_to</code>, denn ein PDF erlaubt
+      zwischen den Punkten eines Pfads keinen Farbwechsel.</p>
+<section id="ref-document-begin-path" class="section">
+<h3 class="title"><span class="label">9.5.1. </span><code class="function">begin_path</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> begin_path(<span class="k">mutable</span> <span class="n">this</span>, fill: int, stroke: int, thickness: int, cap: int, join: int)</code></pre>
+<p class="para"><span id="ref-document-begin-path-indexterm-1" class="indexterm"></span>Beginnt einen Pfad und legt fest, wie er ausgemalt wird.
+        <code class="literal">fill</code> und <code class="literal">stroke</code> sind die Farbe,
+        mit der er gefüllt wird, und die Farbe seiner Linie, jeweils als
+        <code class="literal">0xRRGGBB</code> oder -1 für keine. Solange ein Pfad offen
+        ist, tut der Aufruf nichts, und der offene Pfad geht weiter.
+        <code class="literal">thickness</code> ist die Stärke der Linie.
+        <code class="literal">cap</code> gibt an, wie die Enden der Linie aussehen: 0
+        am letzten Punkt gerade abgeschnitten, 1 rund, 2 eckig und um die
+        halbe Stärke über den Punkt hinausragend. <code class="literal">join</code>
+        gibt an, wie ihre Ecken aussehen: 0 spitz, 1 rund, 2 abgeschnitten.
+        Eine spitze Ecke wird trotzdem abgeschnitten, wenn ihre Spitze weiter
+        als das Vierfache der Stärke reichen würde. Die letzten drei
+        Argumente werden nur verwendet, wenn eine Farbe für die Linie
+        übergeben wird.</p>
+</section>
+<section id="ref-document-move-to" class="section">
+<h3 class="title"><span class="label">9.5.2. </span><code class="function">move_to</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> move_to(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int)</code></pre>
+<p class="para"><span id="ref-document-move-to-indexterm-1" class="indexterm"></span>Der Pfad geht bei (x, y) weiter, ohne dass eine Linie dorthin
+        führt: So beginnt der Pfad, und so beginnt jedes seiner weiteren
+        Teilstücke.</p>
+</section>
+<section id="ref-document-line-to" class="section">
+<h3 class="title"><span class="label">9.5.3. </span><code class="function">line_to</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> line_to(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int)</code></pre>
+<p class="para"><span id="ref-document-line-to-indexterm-1" class="indexterm"></span>Eine Gerade von der Stelle, an der der Pfad steht, nach
+        (x, y).</p>
+</section>
+<section id="ref-document-curve-to" class="section">
+<h3 class="title"><span class="label">9.5.4. </span><code class="function">curve_to</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> curve_to(<span class="k">mutable</span> <span class="n">this</span>, x1: int, y1: int, x2: int, y2: int, x: int, y: int)</code></pre>
+<p class="para"><span id="ref-document-curve-to-indexterm-1" class="indexterm"></span>Eine kubische Kurve von der Stelle, an der der Pfad steht, nach
+        (x, y). Sie geht in Richtung auf (x1, y1) ab und kommt aus der
+        Richtung von (x2, y2) an; das sind die beiden Kontrollpunkte einer
+        Bézierkurve.</p>
+</section>
+<section id="ref-document-close-path" class="section">
+<h3 class="title"><span class="label">9.5.5. </span><code class="function">close_path</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> close_path(<span class="k">mutable</span> <span class="n">this</span>)</code></pre>
+<p class="para"><span id="ref-document-close-path-indexterm-1" class="indexterm"></span>Eine Gerade zurück zum Punkt des letzten
+        <code class="function">move_to</code>, die das Teilstück schließt: Sein erster
+        und sein letzter Punkt bilden dann eine Ecke und nicht zwei
+        Enden.</p>
+</section>
+<section id="ref-document-end-path" class="section">
+<h3 class="title"><span class="label">9.5.6. </span><code class="function">end_path</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> end_path(<span class="k">mutable</span> <span class="n">this</span>, fill: bool, stroke: bool, even_odd: bool)</code></pre>
+<p class="para"><span id="ref-document-end-path-indexterm-1" class="indexterm"></span>Malt den Pfad aus und beendet ihn. <code class="literal">fill</code>: Er
+        wird gefüllt; <code class="literal">stroke</code>: Seine Linie wird gezeichnet,
+        und zwar über der Füllung, wenn beides verlangt ist; keines von
+        beiden: Es wird nichts gemalt. <code class="literal">even_odd</code> wählt die
+        Regel, nach der ein Punkt innerhalb des Pfads liegt: Mit dem Wert
+        falsch gilt die Nicht-Null-Regel, nach der Teilstücke mit demselben
+        Umlaufsinn gemeinsam innen liegen; mit dem Wert wahr gilt die
+        Gerade-ungerade-Regel, nach der ein Teilstück innerhalb eines anderen
+        ein Loch ist. Die Farben sind die von
+        <code class="function">begin_path</code>; ein Pfad, der ohne Füllfarbe
+        begonnen und hier gefüllt wird, wird in der Farbe gefüllt, die die
+        Seite hatte, und für seine Linie gilt dasselbe. Eine solche Linie,
+        die ohne Linienfarbe begonnen wurde, hat auch keine eigene Stärke und
+        keine eigenen Enden und Ecken: Sie ist so stark wie die Linie, die
+        <code class="function">line</code> oder <code class="function">circle</code> zuletzt auf
+        der Seite gezeichnet hat, und einen Punkt stark, wenn es keine solche
+        gab; eine gestrichelte Linie zählt nicht, und nach einem
+        <code class="function">restore</code> zählt auch nicht, was seit dem
+        zugehörigen <code class="function">save</code> gezeichnet wurde. Nach dem Pfad
+        gilt wieder die Farbe, die vor ihm die aktuelle war, was auch immer
+        festgelegt wurde, während er offen war. Ohne einen offenen Pfad tut
+        der Aufruf nichts.</p>
+</section>
+</section>
+<section id="ref-document-state" class="section">
+<h2 class="title"><span class="label">9.6. </span>Der Grafikzustand</h2>
+<p class="para"><span id="ref-document-state-indexterm-1" class="indexterm"></span>Zum Zustand, in dem eine Seite gezeichnet wird, gehören unter
+      anderem der Bereich, außerhalb dessen nichts zu sehen ist, und die Art,
+      wie Positionen gedreht und skaliert werden. Der Bereich lässt sich nur
+      verkleinern, und eine Drehung oder Skalierung kommt nur zu den
+      vorherigen hinzu; der Weg zurück besteht darin, den Zustand vorher zu
+      sichern und ihn nachher wiederherzustellen.</p>
+<section id="ref-document-save" class="section">
+<h3 class="title"><span class="label">9.6.1. </span><code class="function">save</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> save(<span class="k">mutable</span> <span class="n">this</span>)</code></pre>
+<p class="para"><span id="ref-document-save-indexterm-1" class="indexterm"></span>Sichert den Grafikzustand. Diese Aufrufe dürfen verschachtelt
+        sein; zu jedem gehört sein <code class="function">restore</code> auf derselben
+        Seite.</p>
+</section>
+<section id="ref-document-restore" class="section">
+<h3 class="title"><span class="label">9.6.2. </span><code class="function">restore</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> restore(<span class="k">mutable</span> <span class="n">this</span>)</code></pre>
+<p class="para"><span id="ref-document-restore-indexterm-1" class="indexterm"></span>Stellt den Zustand wieder her, wie er beim vorigen
+        <code class="function">save</code> war: die Beschneidung, die Drehung und auch
+        die Farbe und den Zeichenabstand. Das Paket schreibt die Farbe und
+        den Zeichenabstand deshalb neu, wenn sie das nächste Mal festgelegt
+        werden, gleich welchen Wert sie haben. Es zählt nicht mit, wie oft
+        gesichert wurde: Ein <code class="function">restore</code> ohne ein
+        <code class="function">save</code> davor kommt in die Seite, und ein
+        PDF-Reader kann die Datei bemängeln.</p>
+</section>
+<section id="ref-document-clip" class="section">
+<h3 class="title"><span class="label">9.6.3. </span><code class="function">clip</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> clip(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, width: int, height: int)</code></pre>
+<p class="para"><span id="ref-document-clip-indexterm-1" class="indexterm"></span>Von hier an wird nichts mehr außerhalb des Rechtecks gezeichnet,
+        dessen linke obere Ecke (x, y) ist. Ein zweites
+        <code class="function">clip</code> verkleinert den Bereich auf das, was beiden
+        Rechtecken gemeinsam ist. Das gilt bis zum
+        <code class="function">restore</code>, das zum <code class="function">save</code> davor
+        gehört, oder bis zum Ende der Seite.</p>
+</section>
+<section id="ref-document-turn" class="section">
+<h3 class="title"><span class="label">9.6.4. </span><code class="function">turn</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> turn(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, degrees: int, scale_x: int, scale_y: int)</code></pre>
+<p class="para"><span id="ref-document-turn-indexterm-1" class="indexterm"></span>Was von hier an gezeichnet wird, wird vom Punkt (x, y) aus
+        skaliert – waagerecht um <code class="literal">scale_x</code> und senkrecht um
+        <code class="literal">scale_y</code>, in Tausendsteln, wobei 1000 nichts
+        ändert – und dann um diesen Punkt gegen den Uhrzeigersinn gedreht, um
+        <code class="literal">degrees</code>, also 90, 180 oder 270 Grad. Jede andere
+        Gradzahl dreht nichts; mit 0 skaliert der Aufruf nur. Der Punkt
+        selbst bleibt, wo er ist. Das gilt bis zum
+        <code class="function">restore</code>, das zum <code class="function">save</code> davor
+        gehört, und ein zweites <code class="function">turn</code> vorher wirkt
+        innerhalb des ersten.</p>
+</section>
+</section>
+<section id="ref-document-images" class="section">
+<h2 class="title"><span class="label">9.7. </span>Bilder</h2>
+<p class="para">Ein Bild wird aus den Bytes seiner Datei angenommen; die Antwort
+      ist seine Nummer, und mit dieser Nummer wird es platziert. Welche
+      Dateien angenommen werden und wie jede in das PDF kommt, steht in
+      <a class="xref" href="ref-images.html">Kapitel 13</a>. Jedes Bild, das ein Dokument angenommen
+      hat, wird in die Datei geschrieben, ob es platziert wurde oder
+      nicht.</p>
+<section id="ref-document-add-jpeg" class="section">
+<h3 class="title"><span class="label">9.7.1. </span><code class="function">add_jpeg</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_jpeg(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-add-jpeg-indexterm-1" class="indexterm"></span>Nimmt eine JPEG-Datei an und liefert die Nummer des Bildes, oder
+        -1, wenn es kein JPEG ist, das ein PDF-Reader dekodiert: Ein solches
+        JPEG hat eine, drei oder vier Farbkomponenten zu je acht Bit und
+        gehört zur Baseline-, zur erweitert sequenziellen oder zur
+        progressiven Art. Abgelehnt wird auch eine Datei, die vor ihrer
+        Endmarke abgeschnitten ist, und eine, der der Scan fehlt, der
+        kodierte Bildinhalt selbst. Der Bildinhalt wird nicht dekodiert;
+        Schäden in seinen Daten bleiben deshalb unbemerkt
+        (<a class="xref" href="ref-images.html#ref-images-refused">Abschnitt 13.2</a>). Die Bytes werden
+        kopiert.</p>
+</section>
+<section id="ref-document-add-png" class="section">
+<h3 class="title"><span class="label">9.7.2. </span><code class="function">add_png</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_png(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-add-png-indexterm-1" class="indexterm"></span>Nimmt eine PNG-Datei an und liefert die Nummer des Bildes, oder
+        -1, wenn es kein PNG ist, wenn es im Interlace-Verfahren gespeichert
+        ist, wenn es sechzehn Bit und einen Alphakanal hat oder wenn die Datei
+        nicht bis zu ihrem End-Chunk reicht. Hat das Bild einen Alphakanal,
+        so wird auch eine Datei abgelehnt, deren Kopf mehr Pixel angibt, als
+        ihre komprimierten Bytes enthalten können. Eine Datei, deren
+        Bildzeilen beschädigt sind, wird angenommen
+        (<a class="xref" href="ref-images.html#ref-images-refused">Abschnitt 13.2</a>).</p>
+</section>
+<section id="ref-document-add-pdf" class="section">
+<h3 class="title"><span class="label">9.7.3. </span><code class="function">add_pdf</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_pdf(<span class="k">mutable</span> <span class="n">this</span>, data: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-add-pdf-indexterm-1" class="indexterm"></span>Nimmt die erste Seite einer PDF-Datei als Bild an und liefert
+        dessen Nummer, oder -1, wenn es kein PDF ist oder eines, das das
+        Paket nicht liest (<a class="xref" href="ref-images.html#ref-images-pdf">Abschnitt 13.4</a>). Eine Datei,
+        deren Seite Arrays und Dictionarys enthält, die mehr als 256 Ebenen
+        tief ineinander verschachtelt sind, wird ebenfalls abgelehnt, auch
+        von <code class="function">pdf_size</code> und <code class="function">probe</code>. Für
+        das, was die Seite neben ihren Zeichenanweisungen braucht, ihre
+        Ressourcen, zieht allein <code class="function">add_pdf</code> die Grenze
+        schon bei 32 Ebenen, wobei jeder Verweis, dem es folgt, als eine
+        weitere zählt. Außerdem lehnt es eine Seite ab, deren Ressourcen,
+        ausgeschrieben mit allem, worauf sie verweisen, mehr als 256-mal so
+        lang wären wie die Datei.</p>
+<p class="para"><span id="ref-document-add-pdf-indexterm-2" class="indexterm"></span><span id="ref-document-add-pdf-indexterm-3" class="indexterm"></span>Angenommen wird, was ein PDF-Reader von der Seite zeigt: ihre
+        MediaBox, auf ihre CropBox beschnitten, wenn sie eine hat, und so
+        gedreht, wie die Seite es angibt.</p>
+</section>
+<section id="ref-document-image" class="section">
+<h3 class="title"><span class="label">9.7.4. </span><code class="function">image</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> image(<span class="k">mutable</span> <span class="n">this</span>, number: int, x: int, y: int, width: int, height: int)</code></pre>
+<p class="para"><span id="ref-document-image-indexterm-1" class="indexterm"></span>Platziert das Bild <code class="literal">number</code> auf der offenen
+        Seite und streckt es auf das Rechteck, dessen linke obere Ecke (x, y)
+        ist. Die Seite eines PDF steht darin so gedreht, wie
+        <code class="function">form_turn</code> es liefert. Eine Nummer, zu der das
+        Dokument kein Bild hat, platziert nichts.</p>
+</section>
+<section id="ref-document-image-count" class="section">
+<h3 class="title"><span class="label">9.7.5. </span><code class="function">image_<wbr>count</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> image_count(<span class="n">this</span>) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-image-count-indexterm-1" class="indexterm"></span>Liefert, wie viele Bilder das Dokument angenommen hat; das
+        nächste, das es annimmt, bekommt diese Nummer.</p>
+</section>
+<section id="ref-document-image-width" class="section">
+<h3 class="title"><span class="label">9.7.6. </span><code class="function">image_<wbr>width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> image_width(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-image-width-indexterm-1" class="indexterm"></span>Liefert die Breite eines Bildes in seinen eigenen Pixeln. Bei
+        einem Bild, das die Seite eines PDF ist, ist es die Breite der Box
+        dieser Seite in Tausendsteln eines Punkts, vor jeder Drehung: Wenn
+        <code class="function">form_turn</code> 90 oder 270 liefert, ist das die Höhe
+        der Seite, wie sie gezeigt wird. 0 für eine Nummer, zu der es kein
+        Bild gibt, auch für die -1 einer abgelehnten Datei.</p>
+</section>
+<section id="ref-document-image-height" class="section">
+<h3 class="title"><span class="label">9.7.7. </span><code class="function">image_<wbr>height</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> image_height(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-image-height-indexterm-1" class="indexterm"></span>Liefert auf dieselbe Weise die Höhe.</p>
+</section>
+<section id="ref-document-is-form" class="section">
+<h3 class="title"><span class="label">9.7.8. </span><code class="function">is_form</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> is_form(<span class="n">this</span>, number: int) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-document-is-form-indexterm-1" class="indexterm"></span>Liefert, ob das Bild <code class="literal">number</code> die Seite eines
+        PDF ist; für jedes andere Bild und für eine Nummer, zu der es kein
+        Bild gibt, antwortet die Funktion mit falsch.</p>
+</section>
+<section id="ref-document-form-x" class="section">
+<h3 class="title"><span class="label">9.7.9. </span><code class="function">form_x</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> form_x(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-form-x-indexterm-1" class="indexterm"></span><span id="ref-document-form-x-indexterm-2" class="indexterm"></span><span id="ref-document-form-x-indexterm-3" class="indexterm"></span>Für ein Bild, das die Seite eines PDF ist:
+        <code class="function">form_x</code> und <code class="function">form_y</code> liefern
+        die linke untere Ecke der Box der Seite in Tausendsteln eines Punkts,
+        <code class="function">form_content</code> liefert die Zeichenanweisungen der
+        Seite, dekodiert. Die Box ist der Teil der Seite, der angenommen
+        wird, in den eigenen Koordinaten der Seite, wie auch die
+        Zeichenanweisungen; ihre Größe ist die, die
+        <code class="function">image_<wbr>width</code> und
+        <code class="function">image_<wbr>height</code> liefern. Die drei Funktionen sind
+        für ein Programm gedacht, das eine solche Seite selbst zeichnet, wo
+        kein PDF-Reader ist. Für eine Nummer, für die
+        <code class="function">is_form</code> mit falsch antwortet, ist die Ecke 0,
+        und die Zeichenanweisungen sind leer. Das Slice, das
+        <code class="function">form_content</code> liefert, liegt im Puffer des
+        Dokuments für seine Bilder: Es ist gültig, bis das nächste Bild
+        übergeben, die Datei erzeugt oder das Dokument geleert wird.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> form_y(<span class="n">this</span>, number: int) <span class="k">returns</span> int
+<span class="k">function</span> form_content(<span class="n">this</span>, number: int) <span class="k">returns</span> Slice[u8]</code></pre>
+</section>
+<section id="ref-document-form-turn" class="section">
+<h3 class="title"><span class="label">9.7.10. </span><code class="function">form_turn</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> form_turn(<span class="n">this</span>, number: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-form-turn-indexterm-1" class="indexterm"></span><span id="ref-document-form-turn-indexterm-2" class="indexterm"></span>Für ein Bild, das die Seite eines PDF ist: um wie viel Grad im
+        Uhrzeigersinn gedreht die Seite gezeigt wird, 0, 90, 180 oder 270,
+        wie ihre Datei es unter dem Namen Rotate angibt. Steht dort etwas
+        anderes als ein Vielfaches von 90, so wird die Seite ungedreht
+        gezeigt, und die Antwort ist 0; ebenso für eine Nummer, für die
+        <code class="function">is_form</code> mit falsch antwortet.
+        <code class="function">image</code> dreht die Seite von selbst. Ein Programm
+        braucht die Antwort, wenn es die Seite nach
+        <code class="function">form_content</code> zeichnet und wenn es ein Rechteck
+        wählt, das das Seitenverhältnis bewahrt: Bei 90 und 270 ist die Seite
+        so breit, wie <code class="function">image_<wbr>height</code> es liefert, und so
+        hoch, wie <code class="function">image_<wbr>width</code> es liefert.</p>
+</section>
+<section id="ref-document-probe" class="section">
+<h3 class="title"><span class="label">9.7.11. </span><code class="function">probe</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> probe(data: Slice[u8], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-document-probe-indexterm-1" class="indexterm"></span>Wird für den Typ aufgerufen,
+        <code class="literal">PdfDocument<wbr>.probe(...)</code>, ohne ein Dokument. Liest
+        die Größe eines Bildes aus dem Kopf seiner Datei in
+        <code class="literal">width</code> und <code class="literal">height</code>, die mit
+        <code class="literal">&#38;</code> übergeben werden, und liefert, ob das
+        gelungen ist: bei einem JPEG oder einem PNG die Pixel, bei einem PDF
+        die Größe seiner ersten Seite, wie <code class="function">pdf_size</code> sie
+        liefert, auf ganze Punkte gerundet. Angenommen wird dabei nichts, und
+        bei einem JPEG oder einem PNG wird nichts geprüft, was hinter der
+        Größe steht: Auch eine Datei, die <code class="function">add_jpeg</code> oder
+        <code class="function">add_png</code> ablehnt, etwa eine mit Interlacing oder
+        eine abgeschnittene, lässt sich so befragen.</p>
+</section>
+<section id="ref-document-pdf-size" class="section">
+<h3 class="title"><span class="label">9.7.12. </span><code class="function">pdf_size</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> pdf_size(data: Slice[u8], <span class="k">mutable</span> width: ref[int], <span class="k">mutable</span> height: ref[int]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-document-pdf-size-indexterm-1" class="indexterm"></span>Wird für den Typ aufgerufen. Liest die Größe der ersten Seite
+        eines PDF in Tausendsteln eines Punkts und liefert, ob das gelungen
+        ist; wenn es kein PDF ist, das das Paket liest, antwortet die
+        Prozedur mit falsch. Es ist die Größe der Seite, wie ein PDF-Reader
+        sie zeigt: die ihrer MediaBox, auf ihre CropBox beschnitten, und mit
+        vertauschter Breite und Höhe, wenn die Seite um 90 oder 270 Grad
+        gedreht ist. Die Zeichenanweisungen der Seite und das, was sie
+        brauchen, werden nicht geprüft; eine Seite, die
+        <code class="function">add_pdf</code> ihretwegen ablehnt, hat also trotzdem
+        eine Größe.</p>
+</section>
+<section id="ref-document-resolution" class="section">
+<h3 class="title"><span class="label">9.7.13. </span><code class="function">resolution</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> resolution(data: Slice[u8], <span class="k">mutable</span> across: ref[int], <span class="k">mutable</span> down: ref[int])</code></pre>
+<p class="para"><span id="ref-document-resolution-indexterm-1" class="indexterm"></span>Wird für den Typ aufgerufen. Liest die Auflösung, die eine
+        Bilddatei angibt, waagerecht und senkrecht, in Tausendsteln eines
+        Pixels pro Zoll: bei einem PNG, was sein Chunk
+        <code class="literal">pHYs</code> in Pixeln pro Meter angibt, bei einem JPEG
+        die Dichte aus seinem JFIF-Kopf in Punkten pro Zoll oder pro
+        Zentimeter. Gibt eine Datei keine Auflösung an, so sind beide Werte
+        72000, ebenso bei allen anderen Bytes: 72 Pixel pro Zoll, ein Pixel
+        pro Punkt.</p>
+</section>
+</section>
+<section id="ref-document-navigation" class="section">
+<h2 class="title"><span class="label">9.8. </span>Sprungziele, Links, Gliederung, Seitenbezeichnungen</h2>
+<section id="ref-document-add-destination" class="section">
+<h3 class="title"><span class="label">9.8.1. </span><code class="function">add_destination</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_destination(<span class="k">mutable</span> <span class="n">this</span>, name: Slice[u8], y: int)</code></pre>
+<p class="para"><span id="ref-document-add-destination-indexterm-1" class="indexterm"></span>Gibt der Höhe <code class="literal">y</code> der offenen Seite einen
+        Namen, für Links, für Einträge der Gliederung und für den Befehl
+        <span class="quote">„Gehe zu“</span>, den ein PDF-Reader selbst hat. Ein Name, der
+        schon vergeben ist, behält seine erste Stelle, und der Aufruf tut
+        nichts. Vor dem ersten <code class="function">begin_page</code> gibt es keine
+        Seite, auf der das Sprungziel liegen könnte, und nichts wird
+        hinzugefügt.</p>
+</section>
+<section id="ref-document-destination-page" class="section">
+<h3 class="title"><span class="label">9.8.2. </span><code class="function">destination_page</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> destination_page(<span class="n">this</span>, name: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-destination-page-indexterm-1" class="indexterm"></span>Liefert die Seite, auf der ein benanntes Sprungziel liegt, wobei
+        die erste Seite 0 ist, oder -1 für einen Namen, den kein Sprungziel
+        hat.</p>
+</section>
+<section id="ref-document-add-link" class="section">
+<h3 class="title"><span class="label">9.8.3. </span><code class="function">add_link</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_link(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, width: int, height: int, uri: Slice[u8])</code></pre>
+<p class="para"><span id="ref-document-add-link-indexterm-1" class="indexterm"></span>Macht das Rechteck auf der offenen Seite, dessen linke obere
+        Ecke (x, y) ist, zu einem Link, der <code class="literal">uri</code> öffnet,
+        eine Adresse wie <code class="literal">https:<span class="nb">//</span><wbr>scaly.io/</code>. Ein Link
+        zeichnet nichts und hat keinen Rahmen. Vor dem ersten
+        <code class="function">begin_page</code> wird nichts hinzugefügt.</p>
+</section>
+<section id="ref-document-add-goto" class="section">
+<h3 class="title"><span class="label">9.8.4. </span><code class="function">add_goto</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_goto(<span class="k">mutable</span> <span class="n">this</span>, x: int, y: int, width: int, height: int, name: Slice[u8])</code></pre>
+<p class="para"><span id="ref-document-add-goto-indexterm-1" class="indexterm"></span>Macht ein solches Rechteck zu einem Link, der zum benannten
+        Sprungziel <code class="literal">name</code> führt, auf welcher Seite es auch
+        liegt und ob es vorher oder nachher angelegt wird. Legt niemand ein
+        Sprungziel dieses Namens an, bleibt ein Link, der nichts tut. Vor dem
+        ersten <code class="function">begin_page</code> wird nichts
+        hinzugefügt.</p>
+</section>
+<section id="ref-document-add-outline" class="section">
+<h3 class="title"><span class="label">9.8.5. </span><code class="function">add_outline</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_outline(<span class="k">mutable</span> <span class="n">this</span>, parent: int, title: Slice[u8], destination: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-document-add-outline-indexterm-1" class="indexterm"></span>Fügt der Gliederung einen Eintrag hinzu: seinen Titel in UTF-8
+        und den Namen des Sprungziels, zu dem er führt und das vorher oder
+        nachher angelegt werden kann. <code class="literal">parent</code> ist die
+        Nummer des Eintrags, unter dem er steht, oder -1 für die oberste
+        Ebene; auch mit einer Nummer, die kein zuvor hinzugefügter Eintrag
+        hat, kommt er auf die oberste Ebene. Die Antwort ist die Nummer des
+        neuen Eintrags. Die Einträge stehen in der Reihenfolge, in der sie
+        hinzugefügt werden, jeder zusammen mit denen, die unter demselben
+        Eintrag stehen. Eine offene Seite braucht der Aufruf nicht.</p>
+</section>
+<section id="ref-document-set-outline-open" class="section">
+<h3 class="title"><span class="label">9.8.6. </span><code class="function">set_outline_open</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> set_outline_open(<span class="k">mutable</span> <span class="n">this</span>, levels: int)</code></pre>
+<p class="para"><span id="ref-document-set-outline-open-indexterm-1" class="indexterm"></span>Legt fest, wie viele Ebenen der Gliederung ein PDF-Reader
+        aufgeklappt zeigen soll, wenn er die Datei öffnet: Bei 0 sind nur die
+        Einträge der obersten Ebene zu sehen, bei 1 auch die Einträge
+        darunter, und so weiter. Wird die Prozedur nie aufgerufen, gilt
+        1.</p>
+</section>
+<section id="ref-document-add-page-label" class="section">
+<h3 class="title"><span class="label">9.8.7. </span><code class="function">add_page_<wbr>label</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_page_label(<span class="k">mutable</span> <span class="n">this</span>, page: int, style: u8, first: int)</code></pre>
+<p class="para"><span id="ref-document-add-page-label-indexterm-1" class="indexterm"></span>Ab der Seite <code class="literal">page</code>, wobei die erste Seite 0
+        ist, nummeriert ein PDF-Reader die Seiten in einer bestimmten Zählart
+        und beginnt mit der Zahl <code class="literal">first</code>. Die Zählart
+        ist der Code eines Buchstabens: D (<code class="literal">0x44</code>) steht für
+        Dezimalzahlen, r (<code class="literal">0x72</code>) und R
+        (<code class="literal">0x52</code>) für kleine und große römische Zahlen, a
+        (<code class="literal">0x61</code>) und A (<code class="literal">0x41</code>) für
+        Buchstaben. Bei jeder anderen Zählart und bei einer Seite unter 0
+        wird nichts hinzugefügt. Eine Seite, die zweimal angegeben wird, behält
+        ihre erste Bezeichnung.</p>
+<p class="para">Die Bezeichnungen dürfen in beliebiger Reihenfolge hinzugefügt
+        werden: In der Datei stehen sie in der Reihenfolge ihrer Seiten, wie
+        ein PDF es verlangt. Gibt es Bezeichnungen, aber keine für die Seite
+        0, so bekommt die Datei eine dafür, dezimal ab 1; so nummeriert ein
+        PDF-Reader auch Seiten ohne Bezeichnungen. <code class="literal">first</code>
+        wird geschrieben, wie es übergeben wird, und ein PDF verlangt dort 1
+        oder mehr; auch ob das Dokument die angegebene Seite hat, wird nicht
+        geprüft. Eine offene Seite braucht der Aufruf nicht.</p>
+</section>
+</section>
+<section id="ref-document-file" class="section">
+<h2 class="title"><span class="label">9.9. </span>Die Datei</h2>
+<section id="ref-document-finish" class="section">
+<h3 class="title"><span class="label">9.9.1. </span><code class="function">finish</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> finish(<span class="k">mutable</span> <span class="n">this</span>) <span class="k">returns</span> Slice[u8]</code></pre>
+<p class="para"><span id="ref-document-finish-indexterm-1" class="indexterm"></span>Erzeugt die Datei und liefert ihre Bytes. Das Slice gehört dem
+        Dokument und ist gültig, solange das Dokument nicht geleert wird. Die
+        Datei wird nur einmal erzeugt: Ein zweiter Aufruf liefert dieselben
+        Bytes, und Seiten, die nach dem ersten begonnen werden, zählt
+        <code class="function">page_count</code> zwar mit, sie stehen aber in keiner
+        Datei. Erst nach <code class="function">clear</code> lässt sich aus dem
+        Dokument wieder eine Datei erzeugen.</p>
+<p class="para"><span id="ref-document-finish-indexterm-2" class="indexterm"></span>Ein Dokument, in dem keine Seite begonnen wurde, ergibt keine
+        Datei, die ein PDF-Reader annimmt: Die Antwort sind keine Bytes, ein
+        Slice der Länge 0. Erzeugt wird dann nichts; es können immer noch
+        Seiten begonnen werden, und danach kann die Datei noch einmal
+        verlangt werden.</p>
+</section>
+<section id="ref-document-write" class="section">
+<h3 class="title"><span class="label">9.9.2. </span><code class="function">write</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> write(<span class="k">mutable</span> <span class="n">this</span>, path: String) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-document-write-indexterm-1" class="indexterm"></span>Erzeugt die Datei, wie <code class="function">finish</code> es tut, und
+        schreibt sie nach <code class="literal">path</code>. Die Prozedur antwortet mit
+        wahr, wenn die Datei vollständig geschrieben wurde, und mit falsch,
+        wenn sie sich nicht anlegen lässt. Eine Datei, die dort schon liegt,
+        wird überschrieben. Bei einem Dokument ohne Seite antwortet die
+        Prozedur mit falsch und legt keine Datei an; welcher der beiden Fälle
+        vorliegt, zeigt <code class="function">page_count</code>.</p>
+</section>
+</section>
+<section id="ref-document-others" class="section">
+<h2 class="title"><span class="label">9.10. </span>Was ein Programm nicht aufruft</h2>
+<p class="para"><span id="ref-document-others-indexterm-1" class="indexterm"></span>Der Typ hat mehr Prozeduren als diese, nämlich die, die er selbst
+      aufruft. Scaly verbirgt sie nicht, und ein Programm lässt sie
+      unangetastet. Es sind die Prozeduren, die Werte schreiben (alle,
+      deren Namen mit <code class="literal">put</code> beginnen, dazu
+      <code class="function">hex_digit</code>, <code class="function">component</code> und
+      <code class="function">color_<wbr>operands</code>), diejenigen, die Objekte schreiben
+      (<code class="function">begin_<wbr>object</code>, <code class="function">write_font</code>,
+      <code class="function">write_<wbr>image</code>, <code class="function">write_<wbr>outline</code>,
+      <code class="function">image_<wbr>object</code>), die Teile anderer Prozeduren
+      (<code class="function">circle_path</code>, <code class="function">add_link_of</code>,
+      <code class="function">add_png_<wbr>alpha</code>, <code class="function">score_<wbr>value</code>,
+      <code class="function">be32</code>) und das Dekodieren der Bilder, bevor die
+      Datei erzeugt wird (<code class="function">decode_<wbr>images</code>,
+      <code class="function">decode_<wbr>alpha</code>). Die Felder eines Dokuments sind
+      seine Puffer und Listen; ein Programm liest keines davon. Wie all das
+      arbeitet, steht in <a class="xref" href="dev-file.html">Kapitel 2, „Wie die Datei geschrieben wird“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<p class="para"><span id="ref-document-others-indexterm-2" class="indexterm"></span>Auch die Konstanten des Moduls sind für seinen eigenen Gebrauch.
+      Eine Konstante nützt auch einem Aufrufer:
+      <code class="constant">PDF_FONT_<wbr>COUNT</code> aus dem Modul
+      <code class="literal">pdf.Font</code>, 12, ist die Nummer der ersten übergebenen
+      Schrift, und eine Schriftnummer darunter gehört zu einer
+      Standardschrift.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-units.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Einheiten, Koordinaten und Farben</span></a><a rel="next" class="next" href="ref-font.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 10. PdfFont: die Standardschriften</span></a></nav>
+</footer>
+</body>
+</html>

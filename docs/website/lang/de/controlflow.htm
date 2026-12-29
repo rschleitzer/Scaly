@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 20. Kontrollfluss – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="reference.htm" title="Teil IV. Sprachreferenz">
+<link rel="prev" href="expressions.htm" title="Kapitel 19. Ausdrücke">
+<link rel="next" href="modules.htm" title="Kapitel 21. Module und Pakete">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../controlflow.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="reference.htm">Teil IV. Sprachreferenz</a></li><li><span aria-current="page">Kapitel 20. Kontrollfluss</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="expressions.htm" title="Kapitel 19. Ausdrücke"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.htm" title="Teil IV. Sprachreferenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="modules.htm" title="Kapitel 21. Module und Pakete"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../controlflow.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="controlflow" class="chapter">
+<h1 class="title"><span class="label">Kapitel 20. </span>Kontrollfluss</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="controlflow.htm#cf-overview"><span class="label">20.1. </span>Überblick</a></li>
+<li class="section"><a href="controlflow.htm#category-IF-EXPRESSIONS"><span class="label">20.2. </span>Ausdrücke mit if</a><ol>
+<li class="section"><a href="controlflow.htm#tests-IF-BASIC"><span class="label">20.2.1. </span>Ein einfaches if</a></li>
+<li class="section"><a href="controlflow.htm#tests-IF-WITH-BINDINGS"><span class="label">20.2.2. </span>if mit Bindungen</a></li>
+<li class="section"><a href="controlflow.htm#tests-IF-ELSE-IF-STATEMENT"><span class="label">20.2.3. </span>Ketten aus else if ohne abschließendes else</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-WHILE-LOOPS"><span class="label">20.3. </span>while-Schleifen</a><ol>
+<li class="section"><a href="controlflow.htm#tests-WHILE-BASIC"><span class="label">20.3.1. </span>Eine einfache while-Schleife</a></li>
+<li class="section"><a href="controlflow.htm#tests-WHILE-ACCUMULATION"><span class="label">20.3.2. </span>Mit while aufsummieren</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-FOR-LOOPS"><span class="label">20.4. </span>for-Schleifen</a><ol>
+<li class="section"><a href="controlflow.htm#tests-FOR-BASIC"><span class="label">20.4.1. </span>Eine einfache for-Schleife</a></li>
+<li class="section"><a href="controlflow.htm#tests-FOR-ACCUMULATION"><span class="label">20.4.2. </span>Mit for aufsummieren</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-BREAK-CONTINUE"><span class="label">20.5. </span>break und continue</a><ol>
+<li class="section"><a href="controlflow.htm#tests-BREAK-STATEMENTS"><span class="label">20.5.1. </span>Anweisungen mit break</a></li>
+<li class="section"><a href="controlflow.htm#tests-CONTINUE-STATEMENTS"><span class="label">20.5.2. </span>Anweisungen mit continue</a></li>
+<li class="section"><a href="controlflow.htm#tests-NESTED-LOOPS"><span class="label">20.5.3. </span>Verschachtelte Schleifen</a></li>
+<li class="section"><a href="controlflow.htm#tests-LABELED-LOOPS"><span class="label">20.5.4. </span>break und continue mit Marke</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-REPEAT-LOOPS"><span class="label">20.6. </span>repeat-Schleifen</a><ol>
+<li class="section"><a href="controlflow.htm#tests-REPEAT-BASIC"><span class="label">20.6.1. </span>repeat und der Wert von break</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-VAR-SET"><span class="label">20.7. </span>Veränderliche Variablen</a><ol>
+<li class="section"><a href="controlflow.htm#tests-VAR-BASIC"><span class="label">20.7.1. </span>var und die Zuweisung</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#cf-match"><span class="label">20.8. </span>Match</a></li>
+</ol>
+</nav>
+<section id="cf-overview" class="section">
+<h2 class="title"><span class="label">20.1. </span>Überblick</h2>
+<p class="para"><span id="cf-overview-indexterm-1" class="indexterm"></span><span id="cf-overview-indexterm-2" class="indexterm"></span><span id="cf-overview-indexterm-3" class="indexterm"></span><span id="cf-overview-indexterm-4" class="indexterm"></span><span id="cf-overview-indexterm-5" class="indexterm"></span>Bedingungen und Schleifen sind Ausdrücke wie jedes andere Konstrukt:
+      Ein <code class="literal">if</code> mit beiden Zweigen hat einen Wert, und eine
+      <code class="literal">repeat</code>-Schleife liefert den Operanden des
+      <code class="literal">break</code>, das sie beendet. Eine Bedingung braucht keine
+      runden Klammern. Ein Rumpf aus einer einzigen Anweisung braucht keine
+      geschweiften Klammern; ein längerer ist ein Block in geschweiften
+      Klammern, der in einer eigenen Zeile beginnt.
+      <code class="literal">if cond stmt</code> ohne ein <code class="literal">else</code> führt
+      die Anweisung aus, wenn die Bedingung <em class="emphasis">true</em> ist,
+      und der Ablauf geht hinter ihr weiter.</p>
+<p class="para">Bedingungen werden als Ketten aus
+      <code class="literal">and</code>/<code class="literal">or</code> geschrieben. <span id="cf-overview-indexterm-6" class="indexterm"></span><span id="cf-overview-indexterm-7" class="indexterm"></span>Ein Nulltest
+      beweist für alles, was in der Kette auf ihn folgt, dass der getestete
+      Name nicht null ist: In <code class="literal">p &#60;&#62; null and p.x = 7</code>
+      liest die rechte Seite <code class="literal">p.x</code> nur, wenn es
+      <code class="literal">p</code> gibt.</p>
+<p class="para"><span id="cf-overview-indexterm-8" class="indexterm"></span><span id="cf-overview-indexterm-9" class="indexterm"></span><span id="cf-overview-indexterm-10" class="indexterm"></span>Vier Methodennamen gehören bei einem Wert, der fehlen kann, der
+      Option selbst: <code class="literal">unwrap</code>, <code class="literal">unwrap_or</code>,
+      <code class="literal">is_some</code> und <code class="literal">is_none</code>. Deklariert der
+      Typ hinter einem <code class="literal">ref[T]?</code> selbst eine Methode mit einem
+      dieser Namen, dann entscheidet ein Nulltest, welche gemeint ist: Hinter
+      einem Test, der den Namen als nicht null erwiesen hat, ist es die Methode
+      von <code class="literal">T</code>, wie bei jeder anderen Methode von
+      <code class="literal">T</code>; ohne einen solchen Test ist es die der
+      Option.<span id="cf-overview-indexterm-11" class="indexterm"></span><span id="cf-overview-indexterm-12" class="indexterm"></span><span id="cf-overview-indexterm-13" class="indexterm"></span><span id="cf-overview-indexterm-14" class="indexterm"></span><span id="cf-overview-indexterm-15" class="indexterm"></span><span id="cf-overview-indexterm-16" class="indexterm"></span><span id="cf-overview-indexterm-17" class="indexterm"></span><span id="cf-overview-indexterm-18" class="indexterm"></span><span id="cf-overview-indexterm-19" class="indexterm"></span><span id="cf-overview-indexterm-20" class="indexterm"></span><span id="cf-overview-indexterm-21" class="indexterm"></span><span id="cf-overview-indexterm-22" class="indexterm"></span></p>
+<pre class="programlisting">
+<code>if kept = null
+    return 0
+kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
+
+let b other.unwrap()   ; the option's: the Box, without a test</code></pre>
+<p class="para">Das <code class="literal">unwrap</code> der Option testet nichts. Auch bei
+      einem Wert, der fehlt, liefert es etwas, und was das Programm daraus
+      liest, ist ohne Bedeutung oder beendet das Programm ohne eine Meldung
+      (<a class="xref" href="failures.htm#failures-unnoticed">Abschnitt 14.8</a>,
+      <a class="xref" href="failures.htm#failures-not-caught">Abschnitt 14.7</a>).</p>
+</section>
+<section id="category-IF-EXPRESSIONS" class="section">
+<h2 class="title"><span class="label">20.2. </span>Ausdrücke mit if</h2>
+<p class="para">Ausdrücke mit if werten eine Bedingung aus und geben einen von zwei Werten zurück.</p>
+<section id="tests-IF-BASIC" class="section">
+<h3 class="title"><span class="label">20.2.1. </span>Ein einfaches if</h3>
+<p class="para">Der Ausdruck mit if nimmt eine boolesche Bedingung und zwei Zweige.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">if true : 1 else 2</code></td>
+<td class="entry"><code class="literal">1
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">if false : 1 else 2</code></td>
+<td class="entry"><code class="literal">2
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">if 5 &#62; 3 : 10 else 20</code></td>
+<td class="entry"><code class="literal">10
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-IF-WITH-BINDINGS" class="section">
+<h3 class="title"><span class="label">20.2.2. </span>if mit Bindungen</h3>
+<p class="para">Ausdrücke mit if können Werte aus let-Bindungen benutzen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let x 5
+if x &#62; 3 : x * 2 else x</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let a 7
+let b 3
+if a &#62; b : a else b</code></pre>
+</td>
+<td class="entry"><code class="literal">7
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-IF-ELSE-IF-STATEMENT" class="section">
+<h3 class="title"><span class="label">20.2.3. </span>Ketten aus else if ohne abschließendes else</h3>
+<p class="para">Eine if-Anweisung darf ein else if anhängen, ohne mit einem else zu enden. Eine solche Kette ergibt keinen Wert; trifft keine Bedingung zu, geht es hinter der Anweisung weiter, und alle Bindungen behalten ihre bisherigen Werte. (Regression: Der Emitter führte die Werte der Zweige früher in einem toten Phi-Knoten zusammen, an dem die Prüfung von LLVM scheiterte, wenn der Wert des inneren Zweigs erst innerhalb dieses Zweigs berechnet wurde.)</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function clamp(dmin: int) returns int
+{
+    var adj 7
+    if dmin &#62; 100
+        adj := 0
+    else if dmin &#62; 50
+        adj := dmin + 1
+    adj
+}
+clamp(200) * 10000 + clamp(60) * 100 + clamp(10)</code></pre>
+</td>
+<td class="entry"><code class="literal">6107
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-WHILE-LOOPS" class="section">
+<h2 class="title"><span class="label">20.3. </span>while-Schleifen</h2>
+<p class="para">while-Schleifen wiederholen sich, solange eine Bedingung wahr ist.</p>
+<section id="tests-WHILE-BASIC" class="section">
+<h3 class="title"><span class="label">20.3.1. </span>Eine einfache while-Schleife</h3>
+<p class="para">Eine while-Schleife wertet ihren Rumpf immer wieder aus, solange die Bedingung wahr ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 0
+while x &#60; 3 : x := x + 1
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 10
+while x &#60; 5 : x := x + 1
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-WHILE-ACCUMULATION" class="section">
+<h3 class="title"><span class="label">20.3.2. </span>Mit while aufsummieren</h3>
+<p class="para">while-Schleifen können Werte über ihre Iterationen hinweg ansammeln.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var sum 0
+var i 1
+while i &#60;= 3 : { sum := sum + i: i := i + 1 }
+sum</code></pre>
+</td>
+<td class="entry"><code class="literal">6
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var result 1
+var n 5
+while n &#62; 0 : { result := result * n: n := n - 1 }
+result</code></pre>
+</td>
+<td class="entry"><code class="literal">120
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-FOR-LOOPS" class="section">
+<h2 class="title"><span class="label">20.4. </span>for-Schleifen</h2>
+<p class="para">for-Schleifen durchlaufen einen Bereich ganzer Zahlen.</p>
+<section id="tests-FOR-BASIC" class="section">
+<h3 class="title"><span class="label">20.4.1. </span>Eine einfache for-Schleife</h3>
+<p class="para">Eine for-Schleife läuft von 0 bis n-1, wobei n der Ausdruck für den Bereich ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var count 0
+for i in 3 : count := count + 1
+count</code></pre>
+</td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 42
+for i in 0 : x := 0
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-FOR-ACCUMULATION" class="section">
+<h3 class="title"><span class="label">20.4.2. </span>Mit for aufsummieren</h3>
+<p class="para">for-Schleifen können mit der Schleifenvariablen Werte ansammeln.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var sum 0
+for i in 5 : sum := sum + i
+sum</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var prod 1
+for i in 4 : prod := prod * (i + 1)
+prod</code></pre>
+</td>
+<td class="entry"><code class="literal">24
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-BREAK-CONTINUE" class="section">
+<h2 class="title"><span class="label">20.5. </span>break und continue</h2>
+<p class="para">break verlässt eine Schleife vorzeitig, continue springt zur nächsten Runde.</p>
+<section id="tests-BREAK-STATEMENTS" class="section">
+<h3 class="title"><span class="label">20.5.1. </span>Anweisungen mit break</h3>
+<p class="para">break verlässt die innerste umgebende Schleife.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var sum 0
+for i in 10 : { if i = 3 : break else sum := sum + i }
+sum</code></pre>
+</td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 0
+while x &#60; 100 : { x := x + 1: if x = 5 : break }
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">5
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-CONTINUE-STATEMENTS" class="section">
+<h3 class="title"><span class="label">20.5.2. </span>Anweisungen mit continue</h3>
+<p class="para">continue überspringt den Rest der laufenden Runde und macht mit der nächsten weiter.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var sum 0
+for i in 6 : { if i % 2 = 1 : continue else sum := sum + i }
+sum</code></pre>
+</td>
+<td class="entry"><code class="literal">6
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var sum 0
+var i 0
+while i &#60; 10 : { let current i: i := i + 1: if current % 2 = 1 : continue else sum := sum + current }
+sum</code></pre>
+</td>
+<td class="entry"><code class="literal">20
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-NESTED-LOOPS" class="section">
+<h3 class="title"><span class="label">20.5.3. </span>Verschachtelte Schleifen</h3>
+<p class="para">Ohne weitere Angabe wirken break und continue nur auf die innerste Schleife.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var count 0
+for i in 3 : { for j in 10 : { if j = 2 : break else count := count + 1 } }
+count</code></pre>
+</td>
+<td class="entry"><code class="literal">6
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var count 0
+for i in 3 : { for j in 5 : { if j % 2 = 1 : continue else count := count + 1 } }
+count</code></pre>
+</td>
+<td class="entry"><code class="literal">9
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LABELED-LOOPS" class="section">
+<h3 class="title"><span class="label">20.5.4. </span>break und continue mit Marke</h3>
+<p class="para">Eine Schleife kann nach ihrem Doppelpunkt eine Marke tragen, geschrieben <code class="literal">label NAME</code>. Aus einer verschachtelten Schleife heraus verlässt <code class="literal">break loop NAME</code> die so benannte Schleife, und <code class="literal">continue loop NAME</code> springt zu deren nächster Runde, statt auf die innerste Schleife zu wirken.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var count 0
+for i in 3 : label outer { for j in 5 : { if j = 2 : break loop outer else count := count + 1 } }
+count</code></pre>
+</td>
+<td class="entry"><code class="literal">2
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var count 0
+for i in 3 : label outer { for j in 5 : { if j = 0 : continue loop outer else count := count + 100 } }
+count</code></pre>
+</td>
+<td class="entry"><code class="literal">0
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-REPEAT-LOOPS" class="section">
+<h2 class="title"><span class="label">20.6. </span>repeat-Schleifen</h2>
+<p class="para">Eine repeat-Schleife führt ihren Rumpf endlos aus und wird nur durch break (oder return) verlassen. Weil break der einzige Ausgang ist, macht ein break mit einem Wert (<code class="literal">break v</code>) das repeat zu einem Ausdruck, der diesen Wert ergibt.</p>
+<section id="tests-REPEAT-BASIC" class="section">
+<h3 class="title"><span class="label">20.6.1. </span>repeat und der Wert von break</h3>
+<p class="para">Der Wert eines repeat-Ausdrucks ist der Operand des break, das ihn verlässt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var i 0
+let answer repeat { if i = 5 : break i + 100 else i := i + 1 }
+answer</code></pre>
+</td>
+<td class="entry"><code class="literal">105
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var i 0
+repeat { if i = 3 : break else i := i + 1 }
+i</code></pre>
+</td>
+<td class="entry"><code class="literal">3
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-VAR-SET" class="section">
+<h2 class="title"><span class="label">20.7. </span>Veränderliche Variablen</h2>
+<p class="para">Einer mit var eingeführten Bindung kann ein neuer Wert zugewiesen werden, einer mit let eingeführten nicht. Die Zuweisung wird nach der Tradition von Algol <code class="literal">target := source</code> geschrieben und ist eine eigene Anweisung: Sie führt keinen Namen ein und ist nie Teil einer Bedingung. Das Gleichheitszeichen vergleicht immer.</p>
+<section id="tests-VAR-BASIC" class="section">
+<h3 class="title"><span class="label">20.7.1. </span>var und die Zuweisung</h3>
+<p class="para">var erzeugt eine veränderliche Variable, und <code class="literal">:=</code> weist ihr einen Wert zu.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 5
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">5
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 5
+x := 10
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var x 3
+x := x + 1
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">4
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>var a 2
+var b 3
+a := a * b
+a</code></pre>
+</td>
+<td class="entry"><code class="literal">6
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="cf-match" class="section">
+<h2 class="title"><span class="label">20.8. </span>Match</h2>
+<p class="para"><code class="literal">match</code> <span id="cf-match-indexterm-1" class="indexterm"></span><span id="cf-match-indexterm-2" class="indexterm"></span>vergleicht einen Wert mit einer Liste
+      von <code class="literal">case</code>-Alternativen und nimmt die erste, die
+      gleich ist; eine Alternative darf mehrere Werte nennen,
+      und <code class="literal">else</code> nimmt den Rest. Es funktioniert mit Zahlen,
+      Zeichen und Zeichenketten; Zeichenketten vergleicht es nach ihrem
+      Inhalt:</p>
+<pre class="programlisting">
+<code>
+function kind(n: int) returns int
+    match n
+        case 1: 10
+        case 2 case 3: 20
+        else 0
+
+let word "b"
+match word
+    case "a": print "A"
+    case "b": print "B"
+    else print "?"
+</code></pre>
+<p class="para">Eine Union wird mit <code class="literal">choose</code> nach ihren Varianten
+      unterschieden; das steht unter
+      <a class="xref" href="types.htm#types-unions">Abschnitt 16.12</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="expressions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 19. Ausdrücke</span></a><a rel="next" class="next" href="modules.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 21. Module und Pakete</span></a></nav>
+</footer>
+</body>
+</html>

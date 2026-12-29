@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil III. Das Laufzeitsystem und die Pakete – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-developer.htm" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-cli.htm" title="Kapitel 11. Die Frontends">
+<link rel="next" href="dev-runtime.htm" title="Kapitel 12. Das Standardpaket und das Laufzeitsystem">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-runtime.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil III. Das Laufzeitsystem und die Pakete</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-cli.htm" title="Kapitel 11. Die Frontends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.htm" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-runtime.htm" title="Kapitel 12. Das Standardpaket und das Laufzeitsystem"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-runtime.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="part-dev-runtime" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil III. </span>Das Laufzeitsystem und die Pakete</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-runtime.htm"><span class="label">Kapitel 12. </span>Das Standardpaket und das Laufzeitsystem</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-package"><span class="label">12.1. </span>Was jedes Programm bekommt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-modules"><span class="label">12.2. </span>Die Module</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-native"><span class="label">12.3. </span>Die nativen Dateien, und warum es jede gibt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure"><span class="label">12.4. </span>Wie ein Laufzeitfehler ein Programm beendet oder abgefangen wird</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must"><span class="label">12.5. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-tests"><span class="label">12.6. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-packages.htm"><span class="label">Kapitel 13. </span>Pakete</a><ol>
+<li class="section"><a href="dev-packages.htm#dev-packages-layout"><span class="label">13.1. </span>Wie ein Paket im Quellbaum liegt</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-published"><span class="label">13.2. </span>Die Liste der veröffentlichten Versionen</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-versions"><span class="label">13.3. </span>Versionen, und wie die nächste beginnt</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-interfaces"><span class="label">13.4. </span>Die Schnittstellen der Pakete des Quellbaums</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-native"><span class="label">13.5. </span>Ein Paket mit C daneben</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-list"><span class="label">13.6. </span>Die Pakete, die es gibt</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-must"><span class="label">13.7. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-packages.htm#dev-packages-tests"><span class="label">13.8. </span>Was die Pakete sichert</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-cli.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 11. Die Frontends</span></a><a rel="next" class="next" href="dev-runtime.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 12. Das Standardpaket und das Laufzeitsystem</span></a></nav>
+</footer>
+</body>
+</html>

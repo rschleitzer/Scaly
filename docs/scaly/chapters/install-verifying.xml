@@ -58,7 +58,7 @@
       exchanged by itself. They do not tell you who made the archives.
       Neither installer verifies a signature, and the release publishes
       checksums, not signatures. What stands in for a signature is the
-      last two sections of this chapter: the seed can be derived from
+      subject of two later sections of this chapter: the seed can be derived from
       sources you can read, and the programs from the seed.</para>
   </section>
 

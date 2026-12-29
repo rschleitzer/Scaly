@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 21. Module und Pakete – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="reference.htm" title="Teil IV. Sprachreferenz">
+<link rel="prev" href="controlflow.htm" title="Kapitel 20. Kontrollfluss">
+<link rel="next" href="tools.htm" title="Anhang A. Die Werkzeuge">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../modules.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="reference.htm">Teil IV. Sprachreferenz</a></li><li><span aria-current="page">Kapitel 21. Module und Pakete</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="controlflow.htm" title="Kapitel 20. Kontrollfluss"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.htm" title="Teil IV. Sprachreferenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="tools.htm" title="Anhang A. Die Werkzeuge"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../modules.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="modules" class="chapter">
+<h1 class="title"><span class="label">Kapitel 21. </span>Module und Pakete</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="modules.htm#mod-overview"><span class="label">21.1. </span>Überblick</a></li>
+<li class="section"><a href="modules.htm#mod-module"><span class="label">21.2. </span>Module</a></li>
+<li class="section"><a href="modules.htm#mod-package"><span class="label">21.3. </span>Pakete</a><ol>
+<li class="section"><a href="modules.htm#mod-package-source"><span class="label">21.3.1. </span>Pakete aus einem git-Repository</a></li>
+<li class="section"><a href="modules.htm#mod-package-cache"><span class="label">21.3.2. </span>Der Cache</a></li>
+<li class="section"><a href="modules.htm#mod-package-versions"><span class="label">21.3.3. </span>Versionen, und was Veröffentlichen heißt</a></li>
+<li class="section"><a href="modules.htm#mod-package-new"><span class="label">21.3.4. </span>Ein Paket beginnen</a></li>
+<li class="section"><a href="modules.htm#mod-package-programs"><span class="label">21.3.5. </span>Die Programme eines Pakets</a></li>
+</ol>
+</li>
+<li class="section"><a href="modules.htm#mod-use"><span class="label">21.4. </span>Importe und Sichtbarkeit</a><ol>
+<li class="section"><a href="modules.htm#mod-use-default"><span class="label">21.4.1. </span>Was ohne Import sichtbar ist</a></li>
+<li class="section"><a href="modules.htm#mod-use-explicit"><span class="label">21.4.2. </span>Einen einzelnen Typ importieren</a></li>
+<li class="section"><a href="modules.htm#mod-use-glob"><span class="label">21.4.3. </span>Alles aus einem Modul importieren</a></li>
+<li class="section"><a href="modules.htm#mod-use-diagnostic"><span class="label">21.4.4. </span>Wenn ein Typ nicht sichtbar ist</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<section id="mod-overview" class="section">
+<h2 class="title"><span class="label">21.1. </span>Überblick</h2>
+<p class="para">Ein Scaly-Programm kann auf mehrere Quelldateien verteilt sein, und es
+      kann von anderen Paketen abhängen. Build-Dateien, Manifeste oder
+      Konfigurationsdateien gibt es nicht – drei Anweisungen im Quelltext
+      selbst regeln alles:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="code">module</code> lädt eine weitere Quelldatei in das aktuelle
+          Programm oder Paket.</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">package</code> deklariert eine Abhängigkeit von einem
+          anderen Paket.</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">use</code> importiert einen Typ, der in einem anderen
+          Modul definiert ist: Die Datei kann ihn dann unter seinem Namen
+          konstruieren.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="mod-module" class="section">
+<h2 class="title"><span class="label">21.2. </span>Module</h2>
+<p class="para"><span id="mod-module-indexterm-1" class="indexterm"></span><span id="mod-module-indexterm-2" class="indexterm"></span>Jede Quelldatei ist ein Modul. Die Anweisung
+      <code class="code">module shapes</code> lädt die Datei
+      <code class="filename">shapes<wbr>.scaly</code> aus dem Verzeichnis der Datei, die das
+      Modul deklariert, und macht sie zu einem Teil des Programms:</p>
+<pre class="programlisting">
+<code>; shapes.scaly
+define Box(width: int, height: int)
+{
+    function area(this) returns int
+        width * height
+}
+
+; myprog.scaly
+module shapes
+use myprog.shapes.Box
+
+let b Box(3, 4)
+if b.area() = 12
+    print "area is 12"</code></pre>
+<p class="para">Ein Modul darf eigene Kindmodule deklarieren. Sie liegen in einem
+      Verzeichnis, das wie das Elternmodul heißt: Deklariert
+      <code class="filename">compiler<wbr>.scaly</code> ein <code class="code">module lexer</code>, so
+      wird das Kindmodul aus <code class="filename">compiler/<wbr>lexer<wbr>.scaly</code>
+      geladen. Genauso sind auch die Standardbibliothek und der Compiler
+      selbst angeordnet.</p>
+<p class="para"><span id="mod-module-indexterm-3" class="indexterm"></span>Anweisungen auf oberster Ebene eines geladenen Moduls werden nicht
+      beachtet – nur seine Definitionen werden Teil des Programms. Programme
+      haben Anweisungen auf oberster Ebene, Bibliotheken bestehen allein aus
+      Definitionen.</p>
+</section>
+<section id="mod-package" class="section">
+<h2 class="title"><span class="label">21.3. </span>Pakete</h2>
+<p class="para"><span id="mod-package-indexterm-1" class="indexterm"></span>Ein Paket wird als Quelltext verteilt. Seine Version steht in seinem
+      Pfad im Dateisystem – <code class="filename">packages/<wbr>scaly<span class="nb">/0</span>.2.1/</code> –, und
+      dieser Pfad allein ist maßgeblich; ein eigenes Manifest mit der Version
+      gibt es nicht. Die Anweisung</p>
+<pre class="programlisting">
+<code>package scaly 0.2.0</code></pre>
+<p class="para"><span id="mod-package-indexterm-2" class="indexterm"></span><span id="mod-package-indexterm-3" class="indexterm"></span><span id="mod-package-indexterm-4" class="indexterm"></span>deklariert eine Abhängigkeit von diesem Paket. Gesucht wird ein Paket
+      zuerst unter den Paketen der Installation,
+      <code class="filename">$SCALY_<wbr>HOME/<wbr>packages/</code> (die installierten Programme
+      setzen <code class="envar">SCALY_HOME</code> selbst), und dann unter denen des
+      Projekts, <code class="filename">.<span class="nb">/p</span>ackages/</code> in dem Verzeichnis, in dem
+      der Compiler läuft. Ein Projekt bringt also die Pakete, die der
+      Installation fehlen, dadurch mit, dass es sie neben seine Quellen legt;
+      es kann aber kein eigenes Paket vor ein installiertes desselben Namens
+      stellen. Ohne <code class="envar">SCALY_HOME</code> wird nur im aktuellen Verzeichnis
+      gesucht. Ist ein deklariertes Paket nirgends zu finden, scheitert das
+      Kompilieren mit einer Fehlermeldung, die die durchsuchten Stellen
+      nennt.</p>
+<p class="para"><span id="mod-package-indexterm-5" class="indexterm"></span>Die Version in einer Deklaration ist ein <em class="emphasis">Minimum</em>.
+      Beim Kompilieren wird von jedem Paket eine einzige Version genommen, und
+      wenn ein Programm dasselbe Paket über mehrere Deklarationen erreicht –
+      seine eigene und die der Pakete, die es verwendet –, ist es die höchste
+      Version, die eine von ihnen nennt: Ein Programm, das
+      <code class="literal">json 0.1.5</code> verlangt und ein Paket verwendet, das
+      <code class="literal">json 0.1.2</code> verlangt, wird gebaut, und zwar mit
+      <code class="literal">0.1.5</code> für beide. Das gilt für Versionen, die
+      zusammenpassen – innerhalb derselben Hauptversion, und unter 1.0 innerhalb
+      derselben zweiten Zahl (den Grund nennt
+      <a class="xref" href="modules.htm#mod-package-versions">Abschnitt 21.3.3</a>). Solche Versionen bilden eine
+      <em class="emphasis">Versionslinie</em>. Zwei Versionslinien eines Pakets –
+      ein Paket verlangt <code class="literal">json 0.1</code>, ein anderes daneben
+      <code class="literal">json 0.2</code> – sind für den Build zwei Pakete: Beide
+      werden kompiliert und gelinkt, jedes Paket bekommt die Linie, die es verlangt,
+      und ein Name aus <code class="literal">json</code>, der in einer Datei steht,
+      meint die Linie, die das Paket dieser Datei deklariert. Nicht möglich
+      sind: ein Wert der einen Linie, der einer Routine der anderen übergeben
+      wird (es sind verschiedene Typen), eine einzelne Datei, die beide Linien
+      deklariert, und zwei Linien eines Pakets, das Dateien in C oder
+      Assembler mitbringt. Jede Linie hat ihren eigenen Zustand – ein Cache
+      oder ein Zähler in einer globalen Variablen des Pakets ist je Linie
+      einmal vorhanden –, und was sich so bauen lässt, wird nicht angehoben;
+      deshalb meldet <b class="command">scal<span class="nb">y p</span>ublish</b>, wenn es von einer
+      Abhängigkeit eine neuere Linie gibt. Sonst entscheidet nichts: Es gibt
+      keine Lock-Datei und keinen Solver, die Versionen folgen allein aus den
+      Deklarationen, und eine neue Abhängigkeit kann eine Version anheben,
+      aber nie senken. Die Wurzeldatei eines Pakets deklariert selbst die
+      Pakete, die es verwendet; ein Programm nennt also nur die Pakete, die es
+      direkt aufruft.</p>
+<p class="para">Das Paket <code class="code">scaly</code> der Standardbibliothek <span id="mod-package-indexterm-6" class="indexterm"></span><span id="mod-package-indexterm-7" class="indexterm"></span>ist das implizite
+      <em class="emphasis">Prelude</em>: Jedes Programm hängt von selbst davon ab,
+      und seine Typen sind überall ohne eine <code class="code">use</code>-Anweisung
+      sichtbar. Mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> kompilieren Sie ohne das
+      Prelude. Was die Standardbibliothek bietet, steht in
+      <a class="xref" href="stdlib.htm">Anhang B</a>.</p>
+<p class="para"><span id="mod-package-indexterm-8" class="indexterm"></span><span id="mod-package-indexterm-9" class="indexterm"></span>Mit dem Prelude kommen die Routinen <code class="code">print</code> und
+      <code class="code">println</code>, die ebenfalls kein <code class="code">use</code> brauchen. In
+      den Modulen eines Pakets bedeuten sie dasselbe wie in einem Programm:
+      Ein Paket, das etwas ausgibt, wird gegen ihre Deklarationen kompiliert,
+      und das Programm, in das es eingebaut wird, enthält ihre Rümpfe, und
+      zwar einmal.</p>
+<section id="mod-package-source" class="section">
+<h3 class="title"><span class="label">21.3.1. </span>Pakete aus einem git-Repository</h3>
+<p class="para"><span id="mod-package-source-indexterm-1" class="indexterm"></span>Eine Deklaration darf nennen, woher ihr Paket kommt, als Zeichenkette
+        hinter der Version:</p>
+<pre class="programlisting">
+<code>package json 0.1.3 "github.com/someone/json"</code></pre>
+<p class="para">Die Quelle ist ein git-Repository, das das Paket unter
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> enthält – so angeordnet wie
+        die eigenen Pakete eines Projekts. Ein Repository liefert jede
+        Version, die es veröffentlicht hat
+        (<a class="xref" href="modules.htm#mod-package-versions">Abschnitt 21.3.3</a>).
+        <code class="literal">"github<wbr>.com/<wbr>someone<span class="nb">/j</span>son"</code> steht für
+        <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>someone/<wbr>json.git</code>; eine Adresse
+        mit einem Schema, eine Adresse der Form
+        <code class="literal">user@host:path</code> und ein lokaler Pfad werden
+        genommen, wie sie sind, und was git braucht, um an ein privates
+        Repository zu kommen, ist Sache von git. Ist eine Quelle angegeben,
+        muss auch eine Version dastehen.</p>
+<p class="para"><b class="command">scal<span class="nb">y r</span>un</b>, <b class="command">scal<span class="nb">y t</span>est</b> und
+        <b class="command">scal<span class="nb">y b</span>uild</b> holen, was ein Programm deklariert,
+        bevor sie es kompilieren, und ebenso, was die geholten Pakete
+        ihrerseits deklarieren; <b class="command">scalyc</b> greift nie auf das
+        Netz zu und meldet, welche Befehle das tun. Dazu muss
+        <b class="command">git</b> im <code class="envar">PATH</code> stehen. <span id="mod-package-source-indexterm-2" class="indexterm"></span>Ein geholtes
+        Paket wird unter <code class="filename">~<span class="nb">/.</span>scaly/<wbr>packages/</code> aufbewahrt
+        (<code class="envar">SCALY_<wbr>PACKAGES</code> nennt eine andere Stelle), geordnet
+        nach Quelle, Name und Version und mit schreibgeschützten Dateien; in
+        das Projekt wird nichts geschrieben. Es ist die dritte Stelle, an der
+        ein Paket gesucht wird, nach der Installation und dem Verzeichnis
+        <code class="filename">.<span class="nb">/p</span>ackages/</code> des Projekts. Wer ein Paket in dieses
+        Verzeichnis kopiert, gibt dem Projekt also eine eigene Kopie, und wer
+        die Kopie bearbeitet, passt damit eine Abhängigkeit an.</p>
+<p class="para">Eine Version, die in der Liste des Pakets steht, wird aus dem dort
+        genannten Commit genommen, jede andere von der Spitze des
+        Standard-Branches. Eine veröffentlichte Version ändert sich nicht
+        (<a class="xref" href="modules.htm#mod-package-versions">Abschnitt 21.3.3</a>). Beim ersten Holen werden der
+        Commit und der Inhalt des Verzeichnisses der Version daneben
+        festgehalten; eine Version, die noch einmal geholt wird und nicht mehr
+        ist, was sie war, wird abgelehnt, und die Meldung nennt beide Commits.
+        Eine Version, die von einer Spitze genommen wurde, ist noch in
+        Arbeit, und sie bleibt, was sie beim Holen war, bis
+        <kbd class="userinput">scaly update <var class="replaceable">Datei</var></kbd>
+        <span id="mod-package-source-indexterm-3" class="indexterm"></span>die Spitzen aller solchen Versionen, die das Programm verwendet, neu
+        holt und zu jeder den Commit nennt, bei dem sie vorher stand, und den,
+        bei dem sie jetzt steht; eine veröffentlichte Version lässt der Befehl,
+        wie sie ist. Ein Paket kommt aus einer einzigen Quelle: Ein Programm,
+        das es über zwei verschiedene Quellen erreicht, wird abgelehnt; zwei
+        Schreibweisen derselben Adresse dagegen sind eine Quelle.</p>
+<p class="para">Ein Paket darf Dateien in C oder Assembler mitbringen, und sie
+        werden auf dem Rechner kompiliert, der es baut; das Werkzeug meldet
+        das, wenn es ein solches Paket holt.</p>
+<p class="para"><span id="mod-package-source-indexterm-4" class="indexterm"></span>Was ein Paket definiert, gehört dem Paket: Zwei Pakete dürfen jedes
+        eine Funktion, einen Record mit seinen Methoden oder eine veränderliche
+        globale Variable desselben Namens definieren, und jedes behält das
+        Seine. Ein Record des einen Pakets ist ein anderer Typ als ein
+        gleichnamiger Record des anderen, und ein Name, der in einem Paket
+        geschrieben ist, meint zuerst das Eigene dieses Pakets und erst dann,
+        was ein <code class="code">use</code> hereinholt. Ein Programm darf Werte beider
+        Typen haben, ihre Methoden aufrufen und jeden an sein Paket
+        zurückgeben; den Record des einen Pakets dem anderen zu übergeben,
+        wird abgelehnt wie jeder falsche Typ. Die Namen der Standardbibliothek
+        und die eigenen eines Programms sind nicht gekennzeichnet.</p>
+<p class="para"><span id="mod-package-source-indexterm-5" class="indexterm"></span><span id="mod-package-source-indexterm-6" class="indexterm"></span>Auch die Konstanten und die veränderlichen globalen Variablen eines
+        Pakets sind seine eigenen. Eine veränderliche globale Variable ist
+        eine einzige Speicherzelle, wo immer sie gelesen wird: Ein Programm,
+        das den Zähler eines Pakets nennt, liest den Zähler, in den die
+        Routinen des Pakets schreiben. Ein bloßer Name meint zuerst die
+        globale Variable des Pakets, in dem er geschrieben ist, und erst dann
+        eine gleichnamige eines anderen Pakets; steht er dort, wo zwei
+        erreichbare Pakete ihn deklarieren und keines von beiden das eigene
+        ist, wird er abgelehnt, denn nichts sagt, welche gemeint ist.</p>
+<p class="para">Ein <code class="code">use</code> erlaubt es, den Typ eines Pakets in einer
+        Konstruktion zu schreiben; als Typ einer Bindung und vor einem
+        statischen Aufruf nimmt der heutige Compiler den Namen auch ohne
+        Import an (<a class="xref" href="modules.htm#mod-use">Abschnitt 21.4</a>). Ein Wert bringt
+        seinen Typ mit: An seine Methoden und Felder kommt man, ohne den Typ
+        zu nennen; <code class="code">let a make_alpha(1)</code> und <code class="code">a.grown()</code>
+        brauchen also kein <code class="code">use</code> für das, was
+        <code class="code">make_alpha</code> zurückgibt.</p>
+</section>
+<section id="mod-package-cache" class="section">
+<h3 class="title"><span class="label">21.3.2. </span>Der Cache</h3>
+<p class="para"><span id="mod-package-cache-indexterm-1" class="indexterm"></span><span id="mod-package-cache-indexterm-2" class="indexterm"></span>Ein Paket wird einmal kompiliert. Beim ersten Programm, das es
+        verwendet, wird es in den Cache kompiliert, nach
+        <code class="filename">~<span class="nb">/.</span>scaly/<wbr>cache</code> (<code class="envar">SCALY_<wbr>CACHE</code> nennt
+        eine andere Stelle); jeder spätere Build linkt, was dort liegt. Neben
+        dem kompilierten Paket liegt seine
+        <em class="emphasis">Schnittstelle</em> <span id="mod-package-cache-indexterm-3" class="indexterm"></span>– das Paket, wie ein Aufrufer es
+        sieht: jede Deklaration und von den Rümpfen nur die der generischen
+        Typen und Routinen –, und sie liest der Compiler von da an statt der
+        Quellen. Nichts davon wird in ein Projekt oder ein Paket geschrieben,
+        und nichts davon wird je eingecheckt.</p>
+<p class="para">Jeder Eintrag wird unter einem Schlüssel aufbewahrt, der aus allem
+        gebildet ist, was in ihn eingegangen ist: dem Compiler, jeder Datei
+        des Pakets und den Versionen der Pakete, die es deklariert. Ein
+        Eintrag ist deshalb nie falsch, es fragt höchstens niemand mehr nach
+        ihm – ein geändertes Paket oder ein neuer Compiler lässt die Dateien
+        des vorigen Zustands zurück. <kbd class="userinput">scaly clean</kbd> <span id="mod-package-cache-indexterm-4" class="indexterm"></span><span id="mod-package-cache-indexterm-5" class="indexterm"></span>leert
+        den Cache; was gebraucht wird, erzeugt der nächste Build wieder. Die
+        geholten Pakete (<code class="filename">~<span class="nb">/.</span>scaly/<wbr>packages</code>) und die
+        installierten Programme (<code class="filename">~<span class="nb">/.</span>scaly<span class="nb">/b</span>in</code>) gehören
+        nicht zum Cache und bleiben.</p>
+</section>
+<section id="mod-package-versions" class="section">
+<h3 class="title"><span class="label">21.3.3. </span>Versionen, und was Veröffentlichen heißt</h3>
+<p class="para"><span id="ix.pkgver" class="indexterm"></span>Für die Versionen eines Pakets gibt es wenige Regeln, und das Werkzeug
+        prüft sie.</p>
+<p class="para"><em class="emphasis">Eine Version ist ein Verzeichnis.</em>
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> ist die Version 0.1.3 von
+        <code class="code">json</code>, und die nächste Version ist ein weiteres
+        Verzeichnis daneben. Es gibt keine Git-Tags, keine Registry und kein
+        Manifest.</p>
+<p class="para"><em class="emphasis">Veröffentlicht ist, was die Liste des Pakets
+        nennt.</em>
+        <span id="mod-package-versions-indexterm-2" class="indexterm"></span><span id="mod-package-versions-indexterm-3" class="indexterm"></span>Neben den Verzeichnissen seiner Versionen führt ein Paket die Datei
+        <code class="filename">packages/<wbr>json/<wbr>published</code> mit einer Zeile für jede
+        veröffentlichte Version:</p>
+<pre class="programlisting">
+<code>0.1.2 8c1f0e…  5d2a97…
+0.1.3 b41c77…  0e93ab…</code></pre>
+<p class="para">Die Zeile nennt die Version, den Commit, in dem ihr Verzeichnis
+        lag, als sie veröffentlicht wurde, und den git-Tree dieses
+        Verzeichnisses. <b class="command">scal<span class="nb">y p</span>ublish</b> schreibt die Zeilen;
+        sonst braucht das niemand zu tun. Ein Verzeichnis einer Version
+        <em class="emphasis">ohne</em> Zeile ist eine Version in Arbeit: Sie darf
+        sich von Commit zu Commit ändern, auch auf dem Standard-Branch, und
+        ein Programm, das sie deklariert, bekommt sie in dem Stand, in dem sie
+        geholt wurde, bis <b class="command">scal<span class="nb">y u</span>pdate</b> sie neu holt und
+        meldet, was sich verschoben hat
+        (<a class="xref" href="modules.htm#mod-package-source">Abschnitt 21.3.1</a>).</p>
+<p class="para"><em class="emphasis">Eine veröffentlichte Version ändert sich
+        nicht.</em> Ihre Zeile bleibt, wie sie ist, und ihr Verzeichnis
+        bleibt, solange es im Quellbaum liegt, der git-Tree, den die Zeile
+        nennt. Eine Korrektur, wie klein sie auch sei, ist eine neue Version:
+        Kopieren Sie das Verzeichnis, und ändern Sie die Kopie.</p>
+<p class="para"><em class="emphasis">Eine veröffentlichte Version darf den Quellbaum
+        verlassen.</em> Die Zeile nennt den Commit, der sie enthält, und
+        ein Build, der die Version deklariert, holt diesen Commit. Ein
+        Repository muss also nicht jede Version, die es je veröffentlicht hat,
+        nebeneinander mitführen: Die Verzeichnisse, an denen gearbeitet wird,
+        liegen im Quellbaum, die anderen in der Geschichte des Repositorys. Eines zu
+        entfernen ist ein gewöhnlicher Commit, der das Verzeichnis löscht und
+        die Liste unangetastet lässt.</p>
+<p class="para"><em class="emphasis">Die Nummer sagt, was sich geändert hat.</em> Eine
+        neue Version wird mit der davor verglichen – der höchsten niedrigeren
+        Version im Quellbaum oder in der Liste –, und zwar nach dem, was beide
+        <em class="emphasis">deklarieren</em>: jede Funktion, jede Prozedur, jeder
+        Operator und jeder Initialisierer mit Parametern und Ergebnis, jeder
+        Record mit seinen Feldern, jede Union mit ihren Varianten, jede
+        Konstante, jede globale Variable und jeder Alias. Rümpfe gehören nicht
+        dazu, auch nicht der einer generischen Routine. Die Pakete, die eine
+        Version deklariert, zählen ebenfalls, und zwar mit ihrer
+        Versionslinie: Eine Version, die von <code class="literal">json 0.1</code> zu
+        <code class="literal">json 0.2</code> übergeht, hat geändert, was sie
+        deklariert, denn ein Programm, das beide Pakete verwendet, muss
+        folgen. Eine Abhängigkeit hinzuzufügen oder fallen zu lassen ändert
+        nichts, was ein Benutzer hatte.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">gegenüber der Version davor</th>
+<th class="entry" scope="col">ab 1.0</th>
+<th class="entry" scope="col">unter 1.0</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Deklaration ist weggefallen oder lautet anders</td>
+<td class="entry">die erste Zahl steigt</td>
+<td class="entry">die zweite Zahl steigt</td>
+</tr>
+<tr class="row"><td class="entry">Deklarationen sind hinzugekommen, keine ist weggefallen</td>
+<td class="entry">die zweite Zahl steigt</td>
+<td class="entry">die dritte Zahl steigt</td>
+</tr>
+<tr class="row"><td class="entry">nur Rümpfe</td>
+<td class="entry">die dritte Zahl steigt</td>
+<td class="entry">die dritte Zahl steigt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Version unter 1.0 hat noch nichts versprochen; dort kostet
+        eine unverträgliche Änderung deshalb nur die zweite Zahl. 1.0.0 ist
+        die Aussage, dass bleiben soll, was das Paket deklariert. Ein Build
+        liest die Nummern ebenso: Die höchste verlangte Version vertritt die
+        niedrigeren, wenn nach der Tabelle nichts weggenommen wurde – ab 1.0
+        innerhalb derselben ersten Zahl, darunter innerhalb derselben zweiten.
+        <code class="literal">0.2.0</code> vertritt <code class="literal">0.1.5</code> nicht: Ein
+        Programm, das beide über zwei Pakete erreicht, wird mit beiden gebaut,
+        als zwei Versionslinien (<a class="xref" href="modules.htm#mod-package">Abschnitt 21.3</a>).</p>
+<p class="para">Der Vergleich ist absichtlich streng. Deklarationen werden
+        verglichen, wie sie geschrieben sind, nur Kommentare und
+        Zeilenumbrüche ausgenommen: Ein umbenannter Parameter, der neue Wert
+        einer Konstanten, ein zusätzliches Feld in einem Record – all das
+        zählt als Deklaration, die anders lautet. Und weil in einem Paket
+        nichts privat ist, zählt jede Deklaration.</p>
+<pre class="programlisting">
+<code>scaly publish --check
+scaly publish</code></pre>
+<p class="para">Beide Befehle laufen in der Wurzel des Repositorys, in dem das
+        Paket liegt, und wenden sich an das Remote
+        <code class="literal">origin</code> (ein anderes Remote, eine Adresse oder ein
+        Pfad darf folgen). <kbd class="userinput">scaly publish <span class="nb">--c</span>heck</kbd>
+        <span id="mod-package-versions-indexterm-4" class="indexterm"></span><span id="mod-package-versions-indexterm-5" class="indexterm"></span>ändert nichts: Der Befehl meldet, ob jede veröffentlichte Version noch
+        das ist, was ihre Zeile nennt, ob die Liste des Remotes hier noch
+        vollständig vorhanden ist und ob die Nummer jeder neuen Version sagt,
+        was diese geändert hat. Eine Version, die ihre Änderung untertreibt,
+        wird abgelehnt, und die Meldung nennt die weggefallenen Deklarationen
+        und die Nummer, die mindestens nötig ist; auch eine neue Version, die
+        sich nicht kompilieren lässt, wird abgelehnt. Eine neue Version einer
+        anderen Versionslinie (0.2.0 nach 0.1.x, 2.0.0 nach 1.x) darf alles
+        ändern. Mit der Version davor wird sie deshalb nicht verglichen –
+        jene kann in einer Sprache geschrieben sein, die der heutige Compiler
+        nicht mehr liest. Deklariert eine neue Version ein Paket, von dem
+        inzwischen eine neuere Linie veröffentlicht ist, so steht das in einem
+        Hinweis – die Deklaration ist nicht falsch, aber kein Build nimmt die
+        neuere Linie, bevor der Autor die Deklaration anhebt. Der Befehl endet
+        mit Status 0, wenn alles in Ordnung ist, mit 1, wenn eine Regel
+        verletzt ist, und mit 2, wenn er nicht nachsehen konnte – weil es kein
+        Repository gibt oder das Remote nicht erreichbar ist. Er gehört in
+        den Testlauf des Pakets selbst; dann fällt eine Änderung an einer
+        veröffentlichten Version auf, bevor sie hochgeladen wird, und nicht
+        erst dem ersten Programm, das die Version holt.</p>
+<p class="para"><kbd class="userinput">scaly publish</kbd> <span id="mod-package-versions-indexterm-6" class="indexterm"></span>prüft dasselbe und veröffentlicht
+        dann, was neu ist: Jede neue Version bekommt ihre Zeile – der Commit
+        darin ist der aktuelle, die Version muss also schon eingecheckt sein
+        –, die Liste wird eingecheckt, und beide Commits
+        werden hochgeladen. Von da an steht die Version fest.</p>
+<p class="para">Die nächste Version eines Pakets entsteht demnach so: Geben Sie
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> die Nummer, die die Änderung
+        verlangt, arbeiten Sie dort und checken Sie ein, solange es
+        dauert, und rufen Sie <kbd class="userinput">scaly publish</kbd> auf, wenn
+        die Version fertig ist. Das Verzeichnis darf kopiert werden, dann
+        liegen beide Versionen nebeneinander; es darf ebenso gut
+        <em class="emphasis">umbenannt</em> werden, denn die veröffentlichte
+        Version lebt in ihrem Commit weiter, und dann enthält der Quellbaum
+        ein Verzeichnis je Paket.
+        <kbd class="userinput">scaly next json 0.1.4</kbd>, <span id="mod-package-versions-indexterm-7" class="indexterm"></span>in der Wurzel des
+        Repositorys aufgerufen, tut genau das: Der Befehl benennt das
+        Verzeichnis mit git um und schreibt jede von git verwaltete Datei um,
+        die es nennt (ein Skript, einen Test). Er verlangt eine Arbeitskopie,
+        in der alle Änderungen eingecheckt sind, und eine höhere Nummer als
+        die vorhandene, und ein veröffentlichtes Verzeichnis eines
+        anderen Pakets lässt er, wie es veröffentlicht wurde. Ein Paket, das
+        zusammen mit einem Programm herausgegeben wird – ein Compiler mit
+        seinem Parser zum Beispiel –, veröffentlicht mit jedem Release eine
+        Version, und dazwischen wird an der nächsten gearbeitet.</p>
+<p class="para"><em class="emphasis">Eine deklarierte Version ist ein Minimum.</em>
+        <code class="code">package json 0.1.3</code> verlangt 0.1.3 oder eine Version, die
+        diese vertritt. Unter den Deklarationen eines Builds ist das die
+        höchste verlangte Version; und enthält eine Stelle, an der ein Paket gesucht
+        wird, kein Verzeichnis genau dieser Version, so ist es die höchste
+        dort vorhandene Version derselben Linie, die nicht niedriger ist. Die
+        Deklarationen müssen also nicht nachziehen, wenn ein Paket, das sie
+        nennen, seine nächste Version beginnt: Ein Programm, in dem
+        <code class="code">package json 0.1.3</code> steht, lässt sich auch dann bauen,
+        wenn der Quellbaum oder die Installation nur
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.4/</code> enthält. Eine Version einer
+        anderen Linie vertritt nie eine verlangte, und eine niedrigere auch
+        nicht.<span id="mod-package-versions-indexterm-8" class="indexterm"></span></p>
+</section>
+<section id="mod-package-new" class="section">
+<h3 class="title"><span class="label">21.3.4. </span>Ein Paket beginnen</h3>
+<pre class="programlisting">
+<code>scaly new shapes --lib</code></pre>
+<p class="para">legt <code class="filename">shapes/<wbr>packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</code>
+        an: <span id="mod-package-new-indexterm-1" class="indexterm"></span><span id="mod-package-new-indexterm-2" class="indexterm"></span><span id="mod-package-new-indexterm-3" class="indexterm"></span>ein Paket mit einer Funktion und deren Test. Seine
+        Wurzeldatei deklariert die Pakete, die es verwendet – auch die
+        Standardbibliothek, die nur ein Programm ungefragt bekommt. Unter
+        einem Kommentar, der sagt, wie das Paket getestet und verwendet wird,
+        steht in der Datei:</p>
+<pre class="programlisting">
+<code>package scaly 0.2.0
+
+define shapes
+{
+    function greeting(name: String) returns String
+        "Hello, `name`!"
+
+    function test_greeting() returns int
+    {
+        if greeting("Scaly") &#60;&#62; "Hello, Scaly!"
+            return 1
+        0
+    }
+}</code></pre>
+<p class="para"><kbd class="userinput">scaly test packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</kbd>,
+        im Verzeichnis <code class="filename">shapes</code> aufgerufen, führt seine
+        Tests aus (<a class="xref" href="testing.htm#testing-packages">Abschnitt 10.6</a>). Ein Programm in dem
+        Verzeichnis, das <code class="filename">packages/</code> enthält, verwendet das
+        Paket mit <code class="code">package shapes 0.1.0</code>; ist das Verzeichnis erst
+        irgendwo ein git-Repository, kann das jedes Programm, indem es dieses
+        Repository als Quelle nennt.</p>
+</section>
+<section id="mod-package-programs" class="section">
+<h3 class="title"><span class="label">21.3.5. </span>Die Programme eines Pakets</h3>
+<p class="para"><span id="mod-package-programs-indexterm-1" class="indexterm"></span><span id="mod-package-programs-indexterm-2" class="indexterm"></span><span id="mod-package-programs-indexterm-3" class="indexterm"></span>Auch ein Paket, das in erster Linie eine Bibliothek ist, darf
+        Programme mitbringen – ein Parser zum Beispiel seinen Validator und
+        seinen Normalisierer. Die Programme, die ein Paket anbietet, sind die
+        Dateien des Verzeichnisses <code class="filename">programs/</code> neben seiner
+        Wurzeldatei, jede ein Programm, das wie seine Datei heißt:</p>
+<pre class="programlisting">
+<code>packages/shapes/0.1.0/
+    shapes.scaly              the library
+    shapes/                   its modules
+    programs/
+        shapes.scaly          the program "shapes"
+        shapes_check.scaly    the program "shapes_check"</code></pre>
+<p class="para">Ein Programm dort ist ein gewöhnliches Programm, das das Paket
+        deklariert, zu dem es gehört, und zwar ohne Quelle – sein Paket und
+        die anderen desselben Repositorys liegen ja daneben:</p>
+<pre class="programlisting">
+<code>package shapes 0.1.0
+
+print(shapes.greeting("world"))</code></pre>
+<p class="para">Eines der Programme darf heißen wie das Paket. Andere
+        Programmdateien, die ein Paket enthält – Treiber für seine Tests,
+        Versuche –, bleiben außerhalb von <code class="filename">programs/</code> und
+        werden nicht angeboten.</p>
+<pre class="programlisting">
+<code>scaly install github.com/someone/shapes shapes 0.1.0
+scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</code></pre>
+<p class="para"><span id="mod-package-programs-indexterm-4" class="indexterm"></span><span id="mod-package-programs-indexterm-5" class="indexterm"></span>holt das Paket aus diesem Repository, baut seine Programme – alle oder
+        das genannte –, und zwar optimiert wie
+        <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd>, und legt sie neben
+        <b class="command">scaly</b> selbst, in
+        <code class="filename">~<span class="nb">/.</span>scaly<span class="nb">/b</span>in</code> (<code class="envar">SCALY_BIN</code> nennt eine
+        andere Stelle). Ein Paket ohne <code class="filename">programs/</code> <span id="mod-package-programs-indexterm-6" class="indexterm"></span>ist
+        eine Bibliothek, und das meldet <b class="command">scal<span class="nb">y i</span>nstall</b>
+        dann auch.</p>
+<p class="para"><kbd class="userinput">scaly install</kbd> <span id="mod-package-programs-indexterm-7" class="indexterm"></span>ohne Argumente listet auf, was
+        der Befehl installiert hat – Programm, Paket, Version und Quelle –,
+        und <kbd class="userinput">scaly uninstall shapes_<wbr>check</kbd> entfernt eines
+        davon. Maßgeblich ist dabei die eigene Aufstellung des Werkzeugs;
+        anderes in diesem Verzeichnis entfernt der Befehl nicht.</p>
+</section>
+</section>
+<section id="mod-use" class="section">
+<h2 class="title"><span class="label">21.4. </span>Importe und Sichtbarkeit</h2>
+<p class="para"><span id="ix.imports" class="indexterm"></span><span id="mod-use-indexterm-2" class="indexterm"></span><span id="mod-use-indexterm-3" class="indexterm"></span>Ein Typ, der in einem anderen Modul definiert ist – auch in einem, das
+      mit <code class="code">module</code> in dasselbe Programm geladen wurde –, kann erst
+      dann unter seinem bloßen Namen konstruiert werden, wenn ihn die Datei
+      mit einer <code class="code">use</code>-Anweisung auf ihrer obersten Ebene
+      importiert. Die <code class="code">use</code>-Anweisungen am Anfang einer Datei sind
+      als Aufstellung der fremden Typen gedacht, auf die sich die Datei
+      stützt; schreiben Sie also für jeden solchen Typ eine. Der heutige
+      Compiler verlangt den Import nur bei einer Konstruktion: Ein Typ, der
+      bloß genannt wird – als Typ einer Bindung, eines Parameters, eines
+      Ergebnisses oder eines Feldes, als Typargument, hinter
+      <code class="code">sizeof</code> oder vor dem Punkt eines Aufrufs wie
+      <code class="code">Box.unit()</code> –, wird auch ohne Import gefunden, und nichts
+      meldet, dass eine Zeile fehlt (<code class="option"><span class="nb">--u</span>se<span class="nb">-v</span>is</code> listet solche
+      Namen auf, <a class="xref" href="modules.htm#mod-use-diagnostic">Abschnitt 21.4.4</a>). Ein <code class="code">use</code>
+      in einem <code class="code">define</code> wird angenommen und importiert
+      nichts.</p>
+<section id="mod-use-default" class="section">
+<h3 class="title"><span class="label">21.4.1. </span>Was ohne Import sichtbar ist</h3>
+<p class="para">Drei Arten von Namen brauchen keine <code class="code">use</code>-Anweisung, wo
+        immer sie stehen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Typen, die <em class="emphasis">in derselben Datei</em> definiert
+            sind.</p>
+</li>
+<li class="listitem"><p class="para">Typen des <em class="emphasis">Preludes</em> – die
+            Standardbibliothek (<code class="code">String</code>, <code class="code">Vector</code>,
+            <code class="code">Option</code>, …) ist immer sichtbar.</p>
+</li>
+<li class="listitem"><p class="para">Der Namensraum eines <em class="emphasis">deklarierten
+            Kindmoduls</em>.
+            <span id="mod-use-default-indexterm-1" class="indexterm"></span>Deklariert eine Datei <code class="code">module geometry</code> und definiert
+            <code class="filename">geometry<wbr>.scaly</code> einen Namensraum desselben
+            Namens, so ist dieser in der deklarierenden Datei sichtbar, und
+            seine Member sind über den qualifizierten Namen erreichbar
+            (ein Typ darunter lässt sich erst konstruieren, wenn er importiert
+            ist):</p>
+<pre class="programlisting">
+<code>; geometry.scaly
+define geometry
+{
+    function unit_area() returns int
+        1
+}
+
+; myprog.scaly
+module geometry
+
+let a geometry.unit_area()   ; qualified access, no use needed</code></pre>
+</li>
+</ul>
+</div>
+<p class="para">Um Sichtbarkeit geht es nur bei benannten Typdefinitionen. Freie
+        Funktionen sind davon nicht betroffen: Eine Funktion auf der obersten
+        Ebene eines geladenen Moduls wird ohne <code class="code">use</code> unter ihrem
+        Namen aufgerufen, eine Funktion eines Namensraums über den Namensraum
+        – oder unter ihrem bloßen Namen, sobald ein <code class="code">use</code> sie
+        nennt.</p>
+</section>
+<section id="mod-use-explicit" class="section">
+<h3 class="title"><span class="label">21.4.2. </span>Einen einzelnen Typ importieren</h3>
+<p class="para">Eine <code class="code">use</code>-Anweisung nennt einen Typ mit seinem vollen
+        Pfad, dessen Teile Punkte trennen. Der Pfad beginnt mit dem Namen des
+        Programms oder Pakets, darauf folgt der Pfad des Moduls, und am Ende
+        steht der Name des Typs:</p>
+<pre class="programlisting">
+<code>use myprog.shapes.Box            ; Box from module shapes of program myprog
+use scalyc.compiler.Modeler      ; Modeler from package scalyc</code></pre>
+<p class="para">Ein Modul, das nach dem einzigen Typ heißt, den es definiert – die
+        Datei <code class="filename">Modeler<wbr>.scaly</code>, die <code class="code">Modeler</code>
+        definiert –, wird nur einmal genannt, so wie der Pfad es schreibt;
+        Modul und Typ müssen nicht als zwei getrennte Teile des Pfads
+        erscheinen. Ein Pfad, der mit einem Modul des Programms beginnt und
+        dort ins Leere führt, wird als unbekannter <code class="code">use</code>-Pfad
+        abgelehnt; ein einzelner Name ohne Punkt und ein Pfad, dessen erster
+        Name kein Modul des Programms ist, werden nicht geprüft.</p>
+</section>
+<section id="mod-use-glob" class="section">
+<h3 class="title"><span class="label">21.4.3. </span>Alles aus einem Modul importieren</h3>
+<p class="para">Ein <code class="code">*</code> am Ende importiert jeden Typ, den ein Modul
+        definiert:</p>
+<pre class="programlisting">
+<code>module shapes
+use myprog.shapes.*
+
+let b Box(3, 4)              ; Box is visible through the glob
+if b.area() = 12
+    print "glob works"</code></pre>
+<p class="para">Importe mit einem Glob sind bequem bei einem Modul, dessen Typen
+        überall verwendet werden. Verwendet eine Datei nur einen oder zwei
+        Namen aus einem Modul, importieren Sie besser die einzelnen
+        Typen – das dokumentiert die Abhängigkeit genauer.</p>
+</section>
+<section id="mod-use-diagnostic" class="section">
+<h3 class="title"><span class="label">21.4.4. </span>Wenn ein Typ nicht sichtbar ist</h3>
+<p class="para">Wird ein Typ konstruiert, den es im Programm gibt, der aber nicht
+        importiert ist, scheitert das Kompilieren. Die Fehlermeldung nennt das
+        Modul, das den Typ definiert, und genau die <code class="code">use</code>-Zeile,
+        die ihn importieren würde:</p>
+<pre class="programlisting">
+<code>myprog.scaly:3:7: error: function not found: Box - defined in
+    myprog.shapes but not visible here; add: use myprog.shapes.Box</code></pre>
+<p class="para"><span id="mod-use-diagnostic-indexterm-1" class="indexterm"></span><span id="mod-use-diagnostic-indexterm-2" class="indexterm"></span>Zwei Optionen des Compilers helfen bei der Arbeit mit der
+        Sichtbarkeit: <code class="option"><span class="nb">--n</span>o<span class="nb">-u</span>se<span class="nb">-v</span>is</code> schaltet die Prüfung ganz
+        aus (jeder Typ im Programm ist überall sichtbar, wie vor der
+        Einführung der Sichtbarkeit), und <code class="option"><span class="nb">--u</span>se<span class="nb">-v</span>is</code> gibt
+        einen Bericht über die Namen aus, die ohne Import erreicht werden –
+        die, die eine Datei nur nennt und die sich heute kompilieren lassen,
+        ebenso wie die, die sie konstruiert. Der Bericht dient nur als
+        Hinweis; auf eine Zeile mit Zählwerten folgt eine Zeile für jede
+        Datei und jeden Namen mit dem Modul, das den Namen definiert. Eine
+        Datei kann für einen Namen aufgeführt sein, der in einer Routine
+        steht, die sie aufruft. Beide Optionen gehören zusammen, wenn
+        vorhandener Code umgestellt wird: Mit beiden lässt sich das Programm
+        kompilieren, und der Bericht sammelt die <code class="code">use</code>-Zeilen, die
+        es noch braucht, bevor die Prüfung wieder eingeschaltet wird.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="controlflow.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 20. Kontrollfluss</span></a><a rel="next" class="next" href="tools.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang A. Die Werkzeuge</span></a></nav>
+</footer>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="prev" href="stylesheet.html" title="Chapter 12. A Complete Stylesheet">
 <link rel="next" href="typesetting.html" title="Part II. Typesetting">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/first-transformation.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 13. A First Transformation</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html" title="Chapter 12. A Complete Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="typesetting.html" title="Part II. Typesetting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/first-transformation.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="first-transformation" class="chapter">
@@ -51,8 +53,8 @@
 <p class="para"><span id="first-transformation-backend-indexterm-1" class="indexterm"></span>The backend is chosen with <code class="option"><span class="nb">-t s</span>gml</code>, and you
       have used it since <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a>, where the workbench
       needed a backend that needs nothing. It differs from the typesetting
-      backends in two ways. It writes to the standard output, not to a file
-      named with <code class="option"><span class="nb">-o</span></code>. And it knows no paragraphs and no
+      backends in two ways. It writes to the standard output where no file
+      is named with <code class="option"><span class="nb">-o</span></code>. And it knows no paragraphs and no
       pages: the flow objects it understands are text, and a handful of
       classes of its own that stand for the markup of the result.</p>
 <p class="para">The smallest transformation makes text only. The stylesheet

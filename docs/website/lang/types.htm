@@ -13,6 +13,7 @@
 <link rel="prev" href="lexical.htm" title="Chapter 15. Lexical Structure">
 <link rel="next" href="grammar.htm" title="Chapter 17. Grammar">
 <link rel="index" href="index-index.htm" title="Index">
+<link rel="alternate" hreflang="de" href="de/types.htm" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
 <script src="runnable.js" defer="defer"></script>
@@ -24,6 +25,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="reference.htm">Part IV. Language Reference</a></li><li><span aria-current="page">Chapter 16. Type System</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="lexical.htm" title="Chapter 15. Lexical Structure"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part IV. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="grammar.htm" title="Chapter 17. Grammar"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/types.htm">Deutsch</a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
@@ -428,12 +430,13 @@ init(x: int, y: int) {
 </section>
 <section id="types-constructors-complete" class="section">
 <h3 class="title"><span class="label">16.9.4. </span>Complete Initialization</h3>
-<p class="para">Every constructor should initialize all fields. The compiler does
-        not yet enforce this: a field an <code class="literal">init</code> forgets to set
-        contains an undefined value, not an implicit default (no automatic 0,
-        false, or null). Enforcement as a compile-time error is planned; until
-        then, treat a missing assignment in an
-        <code class="literal">init</code> as a bug.</p>
+<p class="para">Every constructor should initialize all fields. Where an
+        <code class="literal">init</code> consists of assignments to fields, bindings and
+        branches alone, the compiler enforces this: a field without a default
+        that it forgets is an error, <samp class="computeroutput">field 'y' is never
+        assigned</samp>. An <code class="literal">init</code> with a loop or a
+        call in it is not checked: a field it forgets contains an undefined
+        value, not an implicit default (no automatic 0, false, or null).</p>
 </section>
 <section id="types-constructors-return" class="section">
 <h3 class="title"><span class="label">16.9.5. </span>Constructor Return</h3>
@@ -475,9 +478,11 @@ inc(41)                      ; 42
 <section id="types-closures-capture" class="section">
 <h3 class="title"><span class="label">16.10.1. </span>Capturing Variables</h3>
 <p class="para"><span id="types-closures-capture-indexterm-1" class="indexterm"></span>Lambdas can capture variables from their enclosing scope. Captures
-        are <em class="emphasis">by value</em>: the lambda receives a copy at the
-        call, so later changes to the original are not seen by the closure, and
-        an assignment to a captured name inside the lambda changes
+        are <em class="emphasis">by value</em>: a lambda bound to a name receives a copy of the variable at each
+        call, and a closure of a delegate type
+        (<a class="xref" href="types.htm#types-closures-delegates">Section 16.10.2</a>) copies it when it is made,
+        so later changes to the original are not seen by it. An assignment to a
+        captured name inside the lambda changes
         only the closure's copy — the original stays untouched:</p>
 <pre class="programlisting">
 <code>

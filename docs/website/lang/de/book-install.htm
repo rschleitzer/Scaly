@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="index.html" title="Das Scaly-Buch">
+<link rel="prev" href="index.html" title="Das Scaly-Buch">
+<link rel="next" href="install-what.htm" title="Kapitel 1. Was es zu installieren gibt">
+<link rel="index" href="index-install.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../book-install.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><span aria-current="page">Installation</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.htm" data-book="0" data-label="Stichwort suchen"><a href="index-install.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="index.html" title="Das Scaly-Buch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.html" title="Das Scaly-Buch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="install-what.htm" title="Kapitel 1. Was es zu installieren gibt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../book-install.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-install.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="book-install" class="book">
+<header class="titlepage">
+<h1 class="title">Installation</h1>
+<p class="subtitle" role="doc-subtitle">Scaly auf einen Rechner bringen und dort in Gang halten</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">Wie Scaly auf einen Rechner kommt: die Systeme, für die es
+          fertige Programme gibt; was das Installationsskript holt und
+          wohin es das legt; der Weg, auf dem die Programme auf dem
+          Rechner selbst gebaut werden; eine neuere Version; wie Sie Scaly
+          wieder entfernen; die Erweiterungen für die Editoren; ein Build
+          aus einer Arbeitskopie; und wie ein Download geprüft wird.</p>
+<p class="para">Dies ist das erste der drei Bücher des
+          <cite class="citetitle">Scaly-Buchs</cite>. Wie Sie benutzen, was
+          installiert ist, steht im
+          <cite class="citetitle">Benutzerhandbuch</cite>; wie die Programme
+          gemacht sind, im <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
+</div>
+</div>
+<p class="actions"><a class="button primary" href="install-what.htm">Lesen</a><a class="button" href="scaly-install.pdf">Das PDF</a></p>
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="install-what.htm"><span class="label">Kapitel 1. </span>Was es zu installieren gibt</a><ol>
+<li class="section"><a href="install-what.htm#install-what-programs"><span class="label">1.1. </span>Drei Programme</a></li>
+<li class="section"><a href="install-what.htm#install-what-beside"><span class="label">1.2. </span>Was mit den Programmen kommt</a></li>
+<li class="section"><a href="install-what.htm#install-what-systems"><span class="label">1.3. </span>Die Systeme, und was jedes bekommt</a></li>
+<li class="section"><a href="install-what.htm#install-what-needs"><span class="label">1.4. </span>Was ein Rechner haben muss</a></li>
+<li class="section"><a href="install-what.htm#install-what-where"><span class="label">1.5. </span>Woher es kommt</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-installer.htm"><span class="label">Kapitel 2. </span>Die Installationsskripte, Schritt für Schritt</a><ol>
+<li class="section"><a href="install-installer.htm#install-installer-command"><span class="label">2.1. </span>Der Befehl</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-license"><span class="label">2.2. </span>Zuerst kommt die Frage zur Lizenz</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-steps"><span class="label">2.3. </span>Was <code class="filename">install.sh</code> tut, der Reihe nach</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-layout"><span class="label">2.4. </span>Was wo landet</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-path"><span class="label">2.5. </span>Der <code class="envar">PATH</code>, und welche Datei geschrieben wird</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-tools"><span class="label">2.6. </span>Was ein Passwort verlangt: die Build-Werkzeuge</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-seed"><span class="label">2.7. </span>Auf dem Rechner gebaut, aus dem Seed</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-nix"><span class="label">2.8. </span>NixOS</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-windows"><span class="label">2.9. </span>Windows: was <code class="filename">install.ps1</code> tut</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-variables"><span class="label">2.10. </span>Die Variablen</a></li>
+<li class="section"><a href="install-installer.htm#install-installer-stops"><span class="label">2.11. </span>Wenn das Installationsskript abbricht</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-keeping.htm"><span class="label">Kapitel 3. </span>Eine neuere Version, eine andere, und Scaly wieder entfernen</a><ol>
+<li class="section"><a href="install-keeping.htm#install-keeping-which"><span class="label">3.1. </span>Welche Version installiert ist</a></li>
+<li class="section"><a href="install-keeping.htm#install-keeping-newer"><span class="label">3.2. </span>Eine neuere Version</a></li>
+<li class="section"><a href="install-keeping.htm#install-keeping-version"><span class="label">3.3. </span>Eine bestimmte Version</a></li>
+<li class="section"><a href="install-keeping.htm#install-keeping-place"><span class="label">3.4. </span>Eine andere Stelle, und zwei Versionen nebeneinander</a></li>
+<li class="section"><a href="install-keeping.htm#install-keeping-cache"><span class="label">3.5. </span>Der Cache</a></li>
+<li class="section"><a href="install-keeping.htm#install-keeping-away"><span class="label">3.6. </span>Scaly entfernen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-editors.htm"><span class="label">Kapitel 4. </span>Die Erweiterungen für die Editoren</a><ol>
+<li class="section"><a href="install-editors.htm#install-editors-first"><span class="label">4.1. </span>Zuerst Scaly</a></li>
+<li class="section"><a href="install-editors.htm#install-editors-vscode"><span class="label">4.2. </span>Visual Studio Code</a></li>
+<li class="section"><a href="install-editors.htm#install-editors-vs"><span class="label">4.3. </span>Visual Studio</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-source.htm"><span class="label">Kapitel 5. </span>Aus einer Arbeitskopie der Quellen</a><ol>
+<li class="section"><a href="install-source.htm#install-source-needs"><span class="label">5.1. </span>Was eine Arbeitskopie braucht</a></li>
+<li class="section"><a href="install-source.htm#install-source-build"><span class="label">5.2. </span>Bauen</a></li>
+<li class="section"><a href="install-source.htm#install-source-install"><span class="label">5.3. </span>In den <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></a></li>
+<li class="section"><a href="install-source.htm#install-source-uninstall"><span class="label">5.4. </span>Und wieder heraus: <code class="filename">tools/<wbr>uninstall.sh</code></a></li>
+<li class="section"><a href="install-source.htm#install-source-beside"><span class="label">5.5. </span>Eine Arbeitskopie neben einem installierten Scaly</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-verifying.htm"><span class="label">Kapitel 6. </span>Prüfen, was Sie bekommen haben</a><ol>
+<li class="section"><a href="install-verifying.htm#install-verifying-installer"><span class="label">6.1. </span>Was die Installationsskripte selbst prüfen</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-hand"><span class="label">6.2. </span>Einen Download von Hand prüfen</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-installed"><span class="label">6.3. </span>Ansehen, was installiert ist</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-seed"><span class="label">6.4. </span>Der Seed, und der Compiler als C++</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-rebuild"><span class="label">6.5. </span>Die Programme, aus ihrem Commit noch einmal erzeugt</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-report"><span class="label">6.6. </span>Eine Sicherheitslücke melden</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-install.htm">Stichwortverzeichnis</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Das Scaly-Buch</span></a><a rel="next" class="next" href="install-what.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 1. Was es zu installieren gibt</span></a></nav>
+</footer>
+</body>
+</html>

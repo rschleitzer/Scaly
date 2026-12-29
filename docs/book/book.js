@@ -23,12 +23,17 @@
         ended: (status, ms) => `Ended with status ${status} after ${ms} ms.`, failed: 'The run failed: ',
         no_compiler: 'Could not load the compiler: ' };
 
-  // ------------------------------------------------------------- the icon
-  // (the site's own, one directory up; the stylesheets name none)
+  // The top of the site, as the link to it at the head of the page says it
+  // (docs/dsssl/scaly-html.dsl, %site%): one directory up, and for the pages
+  // of a set in another language, which lie in a directory of their own, two.
+  const site = (document.querySelector('.page-top a.portal') || { getAttribute: () => '../' }).getAttribute('href');
 
-  for (const [rel, href, more] of [['icon', '../favicon.svg', { type: 'image/svg+xml' }],
-                                   ['icon', '../favicon.ico', { sizes: '16x16 32x32' }],
-                                   ['apple-touch-icon', '../apple-touch-icon.png', {}]]) {
+  // ------------------------------------------------------------- the icon
+  // (the site's own; the stylesheets name none)
+
+  for (const [rel, href, more] of [['icon', site + 'favicon.svg', { type: 'image/svg+xml' }],
+                                   ['icon', site + 'favicon.ico', { sizes: '16x16 32x32' }],
+                                   ['apple-touch-icon', site + 'apple-touch-icon.png', {}]]) {
     const link = document.createElement('link');
     link.rel = rel;
     link.href = href;
@@ -177,8 +182,8 @@
   let compiler = null;
   function load_compiler(status) {
     if (!compiler) {
-      compiler = import(new URL('../play/load.mjs', location.href).href)
-        .then(m => m.loadCompiler(status, { base: new URL('../play/', location.href).href, isolated: false }))
+      compiler = import(new URL(site + 'play/load.mjs', location.href).href)
+        .then(m => m.loadCompiler(status, { base: new URL(site + 'play/', location.href).href, isolated: false }))
         .catch(e => { compiler = null; throw e; });
     }
     return compiler;
@@ -227,7 +232,7 @@
     tell(say.loading);
     load_compiler(t => tell(t + say.once)).then(({ module, files }) => {
       if (button.textContent !== say.stop) return;
-      const worker = new Worker(new URL('../play/worker.mjs', location.href), { type: 'module' });
+      const worker = new Worker(new URL(site + 'play/worker.mjs', location.href), { type: 'module' });
       button._worker = worker;
       const decoders = { out: new TextDecoder(), err: new TextDecoder() };
       const t0 = performance.now();

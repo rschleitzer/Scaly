@@ -108,10 +108,9 @@
       runs and the output is flushed behind it.</p>
 <p class="para"><span id="dev-server-shape-indexterm-2" class="indexterm"></span>Beside the program a build writes a starter,
       <code class="filename made">dazy</code>: on macOS and Linux a shell
-      script of one line that starts
-      <code class="filename made">dazy<span class="nb">-s</span>erve</code> with
-      <code class="option"><span class="nb">--p</span>age</code> and the directory
-      <code class="filename made">page</code> beside itself, on Windows a
+      script of two lines, which finds the directory it lies in and starts
+      the <code class="filename made">dazy<span class="nb">-s</span>erve</code> of that directory with
+      <code class="option"><span class="nb">--p</span>age</code> and the directory <code class="filename made">page</code> beside it, on Windows a
       command file that starts the program by its name and gives it
       nothing, because the program finds its page itself
       (<a class="xref" href="dev-server.html#dev-server-beside">Section 18.10.14</a>).</p>

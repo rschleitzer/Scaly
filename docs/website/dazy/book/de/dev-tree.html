@@ -141,6 +141,9 @@
 <tr class="row"><td class="entry"><code class="property">text</code>, <code class="property">length</code></td>
 <td class="entry">bei einem Text: ein Puffer von Codepunkten, und wie viele davon dem Text gehören</td>
 </tr>
+<tr class="row"><td class="entry"><code class="property">origin</code></td>
+<td class="entry">bei einem Text: welche seiner Zeichen gelesen wurden, und als welche Zeichen welches Texts; beim Lesen der Dateien eingetragen, von den Schritten mitgeführt, nur von <code class="classname">Source</code> abgefragt (<a class="xref" href="dev-source.html#dev-source-pieces">Abschnitt 6.10.3</a>)</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -307,8 +310,11 @@
       (<a class="xref" href="dev-document.html">Kapitel 5</a>).</p>
 <section id="dev-tree-steps-inside" class="section">
 <h3 class="title"><span class="label">4.5.1. </span>Wie ein Schritt ausgeführt wird</h3>
-<p class="para"><span id="dev-tree-steps-inside-indexterm-1" class="indexterm"></span><span id="dev-tree-steps-inside-indexterm-2" class="indexterm"></span>Alle sechs bestehen aus vier kleinen Prozeduren, die nur von
-        Schritten aufgerufen werden. <code class="methodname">Tree.cut</code>
+<p class="para"><span id="dev-tree-steps-inside-indexterm-1" class="indexterm"></span><span id="dev-tree-steps-inside-indexterm-2" class="indexterm"></span>Die
+        fünf Schritte, die Inhalt bewegen – alle außer dem, der ein Attribut
+        setzt –, bestehen aus einigen kleinen Prozeduren, die für einen
+        Knoten des Dokuments nur ein Schritt aufruft.
+        <code class="methodname">Tree.cut</code>
         antwortet mit dem Kind eines Behälters, das an einem Offset
         beginnt, und liegt der Offset in einem Text, schneidet es diesen
         Text dort entzwei: Das hintere Stück wird zu einem neuen
@@ -318,8 +324,10 @@
         anderen (<code class="methodname">Tree.unlink</code>,
         <code class="methodname">Tree.link</code>).
         <code class="methodname">Tree.seam</code> macht einen Text aus zweien,
-        die nebeneinander zu stehen gekommen sind: Der zweite geht in
-        dem davor auf und wird aus der Kette genommen. Ein Ersetzen zum
+        die nebeneinander zu stehen gekommen sind: Der zweite geht in dem
+        davor auf und wird aus der Kette genommen. Beide führen mit, welche
+        Zeichen gelesen wurden und wo (<code class="property">origin</code>).
+        Ein Ersetzen zum
         Beispiel prüft seine Argumente, schneidet den Behälter bei
         <code class="literal">to</code> und bei <code class="literal">from</code>,
         verschiebt den Bereich an das Ende des Fragments und das, was

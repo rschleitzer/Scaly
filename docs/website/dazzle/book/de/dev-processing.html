@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 10. Verarbeitung: Stile, Sosofos und der Verarbeitungskontext – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-language.html" title="Teil III. Die Sprache">
+<link rel="prev" href="dev-rules.html" title="Kapitel 9. Eine geladene Spezifikation: Definitionen, Regeln und Modi">
+<link rel="next" href="part-dev-backends.html" title="Teil IV. Die Backends">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-processing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-language.html">Teil III. Die Sprache</a></li><li><span aria-current="page">Kapitel 10. Verarbeitung: Stile, Sosofos und der Verarbeitungskontext</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-rules.html" title="Kapitel 9. Eine geladene Spezifikation: Definitionen, Regeln und Modi"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-language.html" title="Teil III. Die Sprache"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-backends.html" title="Teil IV. Die Backends"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-processing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-processing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 10. </span>Verarbeitung: Stile, Sosofos und der Verarbeitungskontext</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-processing.html#dev-processing-context"><span class="label">10.1. </span>Ein Kontext für einen Lauf</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-node"><span class="label">10.2. </span>Wie ein Knoten verarbeitet wird</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-children"><span class="label">10.2.1. </span>Kinder, Knotenlisten und die nächste passende Regel</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-modes"><span class="label">10.2.2. </span>Zwei Modi, und welchen davon ein Sosofo hat</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-sosofo"><span class="label">10.3. </span>Was eine Regel ergibt und wie es ausgeführt wird</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-flow-object"><span class="label">10.4. </span>Wie ein Flow-Objekt ausgeführt wird</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-nics"><span class="label">10.4.1. </span>Die Merkmale eines einzelnen Flow-Objekts</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-styles"><span class="label">10.5. </span>Merkmale und der Stil-Stack</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-style-values"><span class="label">10.5.1. </span>Ein Stil besteht aus Angaben, den Variablen, die sie brauchen, und einem Knoten</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-stack"><span class="label">10.5.2. </span>Der Stack</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-asking"><span class="label">10.5.3. </span>Fragen: <code class="literal">inherited-</code> und <code class="literal">actual-</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-ports"><span class="label">10.6. </span>Ports und Verbindungen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-tables"><span class="label">10.7. </span>Tabellen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pages"><span class="label">10.8. </span>Seitenfolgen, der Seitentyp und indirekte Sosofos</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-again"><span class="label">10.9. </span>Ein Element, für sich noch einmal verarbeitet</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-hold"><span class="label">10.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-bracket"><span class="label">10.10.1. </span>Was die Auswertung eines Knotens belegt, vergeht mit dessen Klammer: Was sie überleben muss, wird herauskopiert oder in der Arena des Laufs erzeugt</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-host"><span class="label">10.10.2. </span>Ein Datensatz, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-column-style"><span class="label">10.10.3. </span>Ein Stil, der erst nach dem Ende seiner Klammer auf den Stack gelegt wird, bewahrt die Klammer</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-captured-region"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-capture"><span class="label">10.10.5. </span>Was ein Kontext von einem Element in dessen Inhalt oder von einem Geschwisterelement zum nächsten mitnimmt, steht in <code class="classname">NodeCapture</code> oder ist ein Grund, nicht zu erfassen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-taken"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-aside"><span class="label">10.10.7. </span>Inhalt verlässt die Dokumentreihenfolge nur über <code class="methodname">FotSink<wbr>.set_save</code> und kommt nur über <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> zurück</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-rule"><span class="label">10.10.8. </span>Die Regel eines Knotens wird nach <code class="methodname">FotSink<wbr>.start_node</code> mitgeteilt, geht mit dem Inhalt durch einen Port und wird noch einmal mitgeteilt, wenn eine andere Regel die Verarbeitung an sie zurückgibt</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-characteristic"><span class="label">10.10.9. </span>Eine neue Art von Merkmal ist ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> und dessen Umkehrung in <code class="methodname">VM.ic_value_of</code>, dazu zwei weitere im Sprachserver</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-ignored"><span class="label">10.10.10. </span>Ein Merkmal der Art <code class="constant">IC_IGNORED</code> wird aufbewahrt und mitgeteilt wie jedes andere: Dass nichts daraus wird, liegt an jedem einzelnen Backend</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-saved"><span class="label">10.10.11. </span>Was ein Backend aus dem Datensatz eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-glue"><span class="label">10.10.12. </span>Der Code, der Merkmale auswertet, steht in <code class="classname">VM</code>, und jede solche Auswertung hat eine eigene virtuelle Maschine</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-dispatch"><span class="label">10.10.13. </span>Es gibt nur eine Verteilung für alle Backends: Eine neue Klasse ist ein Zweig, und was ein Backend nicht kann, endet in der Senke</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-nic"><span class="label">10.10.14. </span>Ein Datensatz mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pushpop"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-current-stack"><span class="label">10.10.16. </span>Den Stil-Stack liefert <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>; aus dem Feld wird er nie gelesen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-mode-captured"><span class="label">10.10.17. </span>Ein Sosofo, das Knoten verarbeitet, führt den Modus seiner Auswertung mit sich und wird ohne einen Modus nicht erzeugt</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-loop"><span class="label">10.10.18. </span>Ein Knoten wird nicht innerhalb seiner eigenen Verarbeitung verarbeitet: Jeder neue Weg, die Verarbeitung auf einen Knoten zu lenken, führt über <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-processing.html#dev-processing-tests"><span class="label">10.11. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-processing-indexterm-1" class="indexterm"></span><span id="dev-processing-indexterm-2" class="indexterm"></span>Ist eine Spezifikation geladen
+    (<a class="xref" href="dev-rules.html">Kapitel 9</a>), so hat die Satzmaschine dreierlei: einen
+    Grove, die Modi mit ihren zu Instruktionen kompilierten Regeln und ein
+    Backend, das auf Aufrufe wartet. Alles, was dazwischen geschieht, ist
+    die Arbeit eines einzigen Objekts, des Verarbeitungskontexts. Er
+    durchläuft den Grove, sucht zu jedem Knoten die Regel, lässt sie zu
+    einem Sosofo auswerten und führt das Sosofo als Aufrufe der
+    Builder-Schnittstelle aus (<a class="xref" href="dev-fot.html#dev-fot-interface">Abschnitt 11.1</a>).
+    Außerdem führt er den Stack der Stile, aus dem jede Frage nach einem
+    geerbten Merkmal beantwortet wird. Der Kontext steht in
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessContext<wbr>.scaly</code>.
+    Die Merkmale, ihre Umwandlungen und der Stil-Stack stehen in
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Style<wbr>.scaly</code>, und der
+    Teil davon, der Code auswerten muss, steht am Ende von
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>VM<wbr>.scaly</code>.</p>
+<p class="para">Was ein Stylesheet von alledem sieht, steht im Benutzerhandbuch:
+    die Reihenfolge, in der Knoten verarbeitet werden, in
+    <a class="xref" href="processing.html">Kapitel 15, „Regeln und das Verarbeitungsmodell“ im Buch <cite>Benutzerhandbuch</cite></a>, Sosofos als Werte in
+    <a class="xref" href="sosofos.html">Kapitel 10, „Sosofos sind Werte“ im Buch <cite>Benutzerhandbuch</cite></a>, die Vererbung in
+    <a class="xref" href="characteristics.html">Kapitel 9, „Merkmale und Vererbung“ im Buch <cite>Benutzerhandbuch</cite></a>, die Modi in
+    <a class="xref" href="modes.html">Kapitel 11, „Modi“ im Buch <cite>Benutzerhandbuch</cite></a>. Dieses Kapitel beschreibt, wie der Code das
+    macht, für alle, die den Code ändern müssen. Die Schleife der
+    Verarbeitung, der Stil-Stack und die Ports stammen von OpenJade und
+    haben ihren Aufbau behalten und, wo die Kommentare sie nennen, auch
+    ihre Namen (<a class="xref" href="dev-port.html">Kapitel 4</a>). Drei Dinge gibt es im
+    Original nicht, und von ihnen handeln die meisten Regeln am Ende des
+    Kapitels: die Speicherregionen, die an die Stelle einer
+    Speicherbereinigung treten; das, was ein Kontext bei einem Element
+    aufbewahrt, damit sich das Element allein noch einmal verarbeiten
+    lässt; und die Regel, die einem Backend für jeden Knoten mitgeteilt
+    wird.</p>
+<section id="dev-processing-context" class="section">
+<h2 class="title"><span class="label">10.1. </span>Ein Kontext für einen Lauf</h2>
+<p class="para"><span id="dev-processing-context-indexterm-1" class="indexterm"></span>Die Kommandozeile erzeugt ein Backend und darum herum einen
+      Kontext und ruft <code class="methodname">ProcessContext<wbr>.process</code> mit
+      der Wurzel des Groves auf (<a class="xref" href="dev-cli.html">Kapitel 16</a>). Für jedes
+      Backend gibt es einen Konstruktor
+      (<code class="methodname">ProcessContext.make</code> für das
+      Transformations-Backend,
+      <code class="methodname">ProcessContext<wbr>.make_fot</code>,
+      <code class="methodname">ProcessContext<wbr>.make_rtf</code>,
+      <code class="methodname">ProcessContext<wbr>.make_tex</code>,
+      <code class="methodname">ProcessContext<wbr>.make_html</code>,
+      <code class="methodname">ProcessContext<wbr>.make_mif</code>,
+      <code class="methodname">ProcessContext<wbr>.make_pdf</code>), und jeder tut nur
+      eines: Er hüllt seinen Builder in eine Senke, eine
+      <code class="classname">FotSink</code> (<a class="xref" href="dev-fot.html#dev-fot-sink">Abschnitt 11.6.1</a>), und
+      übergibt sie an
+      <code class="methodname">ProcessContext<wbr>.make_<wbr>styled</code>. Von da an kennt
+      der Kontext kein Backend mehr. Das Feld, in dem die Senke steht,
+      heißt <code class="property">sgml_fotb</code>, und die Zugriffsfunktion heißt
+      <code class="methodname">ProcessContext<wbr>.sgml_sink</code>, gleich welches
+      Backend dahintersteht. Die Namen stammen aus der Zeit, als nur das
+      Backend für den Flow-Objekt-Baum eine solche Senke hatte.</p>
+<p class="para">Ein Kontext ist ein einziger Datensatz, und seine Felder liest
+      man am besten in Gruppen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Was ausgewertet wird</dt>
+<dd class="listitem"><p class="para"><code class="property">interp</code>, die geladene Spezifikation;
+            <code class="property">vm</code>, die virtuelle Maschine, auf der die
+            Regeln laufen (<a class="xref" href="dev-interpreter.html">Kapitel 7</a>) und die auch
+            den aktuellen Knoten enthält; <code class="property">mode</code>, der
+            Modus, in dem der offene Knoten verarbeitet wird;
+            <code class="property">match_spec</code>, wie weit die Suche nach
+            seiner Regel gekommen ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wohin die Aufrufe gehen</dt>
+<dd class="listitem"><p class="para"><code class="property">sgml_fotb</code>, die Senke;
+            <code class="property">connection_<wbr>stack</code>,
+            <code class="property">connectable_<wbr>stack</code>,
+            <code class="property">connectable_<wbr>level</code>,
+            <code class="property">flow_obj_<wbr>level</code> und
+            <code class="property">principal_<wbr>queues</code>, die Ports
+            (<a class="xref" href="dev-processing.html#dev-processing-ports">Abschnitt 10.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was geerbt wird</dt>
+<dd class="listitem"><p class="para"><code class="property">style_<wbr>stack</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-styles">Abschnitt 10.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine offene Tabelle</dt>
+<dd class="listitem"><p class="para"><code class="property">table_<wbr>stack</code> und
+            <code class="property">keep_until</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-tables">Abschnitt 10.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Seiten</dt>
+<dd class="listitem"><p class="para"><code class="property">have_page_type</code> und
+            <code class="property">page_type</code>;
+            <code class="property">sequences</code> und
+            <code class="property">part_sequence</code>;
+            <code class="property">layout</code>,
+            <code class="property">indirect_<wbr>pending</code> und
+            <code class="property">indirect_told</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Schleife</dt>
+<dd class="listitem"><p class="para"><code class="property">node_stack</code> und
+            <code class="property">node_stack_<wbr>depth</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-loop">Abschnitt 10.10.18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Host, der die Satzmaschine aufbewahrt</dt>
+<dd class="listitem"><p class="para"><code class="property">captures</code>,
+            <code class="property">capture_host</code>,
+            <code class="property">uncaptured</code> und
+            <code class="property">captured_<wbr>count</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-again">Abschnitt 10.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Backend, das angibt, welche Regel was erzeugt hat</dt>
+<dd class="listitem"><p class="para"><code class="property">ruled</code> und
+            <code class="property">rule_use</code>
+            (<a class="xref" href="dev-processing.html#dev-processing-rule">Abschnitt 10.10.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-processing-context-indexterm-2" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process</code> ist kurz. Es fragt
+      den Interpreter nach dem Anfangsmodus und nach dem Anfangsstil. Der
+      Anfangsstil besteht aus den Werten, die ein Stylesheet mit
+      <code class="literal">declare-<wbr>initial-<wbr>value</code> deklariert hat
+      (<a class="xref" href="characteristics.html#characteristics-initial">Abschnitt 9.5, „Die Anfangswerte festlegen“ im Buch <cite>Benutzerhandbuch</cite></a>); sie wurden beim Laden
+      der Spezifikation zu einem einzigen Stil kompiliert. Gibt es ihn, so
+      wird er auf den Stil-Stack gelegt, und der ganze Lauf bildet, mit
+      jedem Backend, eine einzige Sequenz in diesem Stil. Dann wird die Wurzel im
+      Anfangsmodus an <code class="methodname">ProcessContext<wbr>.process_node</code>
+      übergeben, und der Rest ist Rekursion.</p>
+<p class="para">Für das PDF-Backend kennt die Kommandozeile zwei weitere
+      Einstiege. <code class="methodname">ProcessContext<wbr>.resume</code> verarbeitet
+      ein einzelnes Element in einem Kontext, der wieder in den Zustand
+      versetzt ist, in dem er dieses Element zum ersten Mal angetroffen
+      hat (<a class="xref" href="dev-processing.html#dev-processing-again">Abschnitt 10.9</a>). Und enthält das
+      Dokument ein indirektes Sosofo, so wird es zweimal verarbeitet, beim
+      zweiten Mal von einem Kontext, dem mit
+      <code class="methodname">ProcessContext<wbr>.set_<wbr>layout</code> die Seiten des
+      ersten Mals mitgegeben wurden
+      (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>).</p>
+</section>
+<section id="dev-processing-node" class="section">
+<h2 class="title"><span class="label">10.2. </span>Wie ein Knoten verarbeitet wird</h2>
+<p class="para"><span id="dev-processing-node-indexterm-1" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_node</code> nimmt einen
+      Knoten und einen Modus entgegen. Was die Prozedur tut, in der
+      Reihenfolge des Codes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Text ist nicht Sache einer Regel.</em> Ein
+          Datenknoten gibt seine Zeichen an die Senke, von dem Zeichen an,
+          für das der Knoten steht, bis zum Ende seines zusammenhängenden
+          Stücks
+          (<code class="methodname">ProcessContext<wbr>.emit_<wbr>characters_node</code>
+          nimmt dafür eine Sicht auf die Zeichen des Groves selbst und
+          kopiert nichts). Der Knoten einer SDATA-Entität gibt das eine
+          Zeichen weiter, dem die Entität zugeordnet wurde. Eine
+          Verarbeitungsanweisung, eine externe Entität für Daten, ein
+          Unterdokument und ein Nicht-SGML-Zeichen erzeugen nichts, und
+          für sie wird in keinem Modus eine Regel gesucht: Die
+          Standardregel greift bei ihnen nicht.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Vielleicht hat das Backend das Ergebnis
+          schon.</em> Außerhalb einer Tabelle wird die Senke mit
+          <code class="methodname">FotSink<wbr>.take_node</code> gefragt. Antwortet sie
+          mit wahr, so ist das, was das Element im vorigen Lauf erzeugt
+          hat, schon an seinen Platz gelegt, und weiter geschieht nichts
+          (<a class="xref" href="dev-processing.html#dev-processing-again">Abschnitt 10.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der jetzige Zustand des Kontexts wird unter
+          Umständen aufbewahrt</em>, und zwar in einer
+          <code class="classname">NodeCapture</code>, wenn das Backend es verlangt
+          (derselbe Abschnitt).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Eine Speicherklammer wird geöffnet</em>: eine
+          neue Region für alles, was die Auswertung dieses Knotens an
+          Speicher belegt (<a class="xref" href="dev-processing.html#dev-processing-bracket">Abschnitt 10.10.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Knoten wird zum aktuellen Knoten.</em>
+          Der aktuelle Knoten der virtuellen Maschine,
+          <code class="property">match_spec</code>, <code class="property">mode</code> und
+          der Verarbeitungsmodus der virtuellen Maschine werden gesichert;
+          die virtuelle Maschine bekommt den Knoten und den Modus, und der
+          Cursor beginnt von vorn.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Senke wird der Knoten mitgeteilt</em>:
+          <code class="methodname">FotSink<wbr>.start_node</code> mit dem Knoten und
+          dem Namen des Modus. Ein Backend macht daraus, was es will: einen
+          Anker, eine Marke auf der Seite, den Anfang einer
+          Aufzeichnung.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Regel wird gesucht und ausgeführt</em>
+          (siehe unten).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Alles wird wiederhergestellt</em>:
+          <code class="methodname">FotSink<wbr>.end_node</code> wird aufgerufen, die in
+          Schritt 5 gesicherten Werte und die Regionen der umgebenden
+          Klammer gelten wieder, und die Region dieser Klammer wird
+          freigegeben – es sei denn, etwas, das den Knoten überlebt, zeigt
+          in sie hinein
+          (<a class="xref" href="dev-processing.html#dev-processing-captured-region">Abschnitt 10.10.4</a>,
+          <a class="xref" href="dev-processing.html#dev-processing-column-style">Abschnitt 10.10.3</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-processing-node-indexterm-2" class="indexterm"></span>Die Suche in Schritt 7 ist eine Schleife, weil es zu einem Knoten
+      mehrere Regeln geben kann, die alle gelten.
+      <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code>
+      (<a class="xref" href="dev-rules.html#dev-rules-match">Abschnitt 9.9</a>) liefert die nächste Regel, die
+      auf den Knoten passt, und rückt den Cursor
+      <code class="property">match_spec</code>, eine
+      <code class="classname">Specificity</code>, hinter sie. Der Cursor geht
+      zuerst die Stilregeln des Modus durch und danach dessen
+      Konstruktionsregeln, und wo ein benannter Modus keine Regel hat,
+      geht er in den Anfangsmodus über (<a class="xref" href="modes.html#modes-fallback">Abschnitt 11.3, „Ein Modus gibt nur an, was anders ist“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      An ihm ist abzulesen, von welcher der beiden Arten die letzte
+      Antwort war (<code class="methodname">Specificity<wbr>.is_<wbr>style</code>) und ob
+      er in den Anfangsmodus übergegangen ist
+      (<code class="property">to_initial</code>). Verkürzt sieht die Schleife so
+      aus:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">repeat</span>
+{
+    <span class="k">let</span> rule: ref[Rule]? mode.find_match(node, host, <span class="n">this</span>.interp, &#38;<span class="n">this</span>.match_spec)
+    <span class="k">if</span> rule = <span class="n">null</span>
+    {
+        <span class="c">; no rule: the level of the style rules is closed, the children are processed</span>
+        <span class="n">this</span>.process_children(mode)
+        <span class="k">break</span>
+    }
+    <span class="k">if</span> <span class="n">this</span>.match_spec.is_style() = <span class="n">false</span>
+    {
+        <span class="c">; a construction rule: evaluated to a sosofo, the sosofo carried out</span>
+        <span class="k">let</span> obj <span class="n">this</span>.vm.eval(rule.get_rule_insn(), <span class="n">null</span>, <span class="n">null</span>)
+        <span class="k">if</span> <span class="n">this</span>.interp.is_error(obj)
+        {
+            <span class="k">if</span> mode.get_name().get_size() = <span class="n">0</span>
+                <span class="n">this</span>.process_children(mode)
+        }
+        <span class="k">else</span>
+            <span class="n">this</span>.process_sosofo(obj)
+        <span class="k">break</span>
+    }
+    <span class="c">; a style rule: evaluated to a style, pushed, and the loop goes on</span>
+    <span class="k">let</span> sobj <span class="n">this</span>.vm.eval(rule.get_rule_insn(), <span class="n">null</span>, <span class="n">null</span>)
+    ss.push_continue(sobj, <span class="n">this</span>.interp.get_host(), rule, <span class="n">this</span>.interp)
+}</code></pre>
+<p class="para">Eine Stilregel ist eine Regel, deren Rumpf mit einem
+      Schlüsselwort beginnt; der Leser lässt sie nur mit der Option
+      <code class="option"><span class="nb">-2</span></code> zu (<a class="xref" href="conformance.html#conformance-style-rules">Abschnitt 36.7.1, „Regeln“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      Jede passende Stilregel wird ausgewertet und ihr Stil auf den
+      Stil-Stack gelegt. Alle diese Stile kommen in eine einzige Ebene des
+      Stacks. Die erste Stilregel öffnet sie
+      (<code class="methodname">StyleStack<wbr>.push_<wbr>start</code>), und die Ebene wird
+      einmal geschlossen (<code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code>,
+      dann <code class="methodname">FotSink<wbr>.start_<wbr>sequence</code>), bevor die
+      Konstruktionsregel etwas aufbaut. Nach dem Knoten wird die Sequenz
+      beendet und die Ebene vom Stack genommen. Ein Stylesheet ohne
+      Stilregeln betritt diesen Zweig nie; bei ihm wird die Schleife nur
+      einmal durchlaufen.</p>
+<p class="para">Drei Fälle bei der Konstruktionsregel sollte man auswendig
+      kennen. Gibt es gar keine Regel, so werden die Kinder verarbeitet
+      (<a class="xref" href="processing.html#processing-builtin">Abschnitt 15.7, „Die eingebauten Regeln“ im Buch <cite>Benutzerhandbuch</cite></a>). Endet die Auswertung einer
+      Regel mit einem Fehler, so werden die Kinder ebenfalls verarbeitet,
+      aber nur im Anfangsmodus; in einem benannten Modus erzeugt eine
+      solche Regel nichts. Und ergibt eine Regel ein Sosofo, so wird dieses
+      Sosofo ausgeführt; davon handelt der nächste Abschnitt.</p>
+<section id="dev-processing-children" class="section">
+<h3 class="title"><span class="label">10.2.1. </span>Kinder, Knotenlisten und die nächste passende Regel</h3>
+<p class="para"><span id="dev-processing-children-indexterm-1" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>children</code> geht die
+        Kinderachse des aktuellen Knotens entlang und ruft für jedes Kind
+        <code class="methodname">ProcessContext<wbr>.process_node</code> auf. Der
+        Dokumentknoten hat keine Kinderachse; für ihn, und nur für ihn,
+        wird das Dokumentelement genommen. Deshalb erreicht
+        <code class="literal">(process-<wbr>children)</code> in einer
+        <code class="literal">root</code>-Regel das Dokumentelement und sonst nichts,
+        und die Verarbeitungsanweisungen vor und hinter ihm werden dort nie
+        verarbeitet.
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>children_trim</code> geht
+        denselben Weg, gibt aber die Daten unmittelbar weiter und lässt
+        den Leerraum an beiden Enden des Inhalts weg. Diese Prozedur hat
+        den Ausweg über das Dokumentelement nicht; beim Dokumentknoten
+        erzeugt sie also nichts. Um am Ende zu kürzen, blickt sie über die
+        Geschwister voraus
+        (<code class="methodname">ProcessContext<wbr>.only_<wbr>whitespace_<wbr>follows</code>:
+        ein Element beendet die Vorausschau, eine Verarbeitungsanweisung
+        nicht) und bricht den Durchgang dann ab.</p>
+<p class="para"><span id="dev-processing-children-indexterm-2" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>node_list</code> durchläuft
+        eine Knotenliste Stück für Stück: Nennt eine Liste jedes Zeichen
+        zusammenhängender Daten einzeln, so werden diese Daten einmal als
+        Ganzes ausgegeben und nicht für jedes Zeichen von Neuem. Jeder
+        Knoten der Liste geht durch
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code>, den
+        Schutz vor einer Schleife
+        (<a class="xref" href="dev-processing.html#dev-processing-loop">Abschnitt 10.10.18</a>).</p>
+<p class="para"><span id="dev-processing-children-indexterm-3" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.next_<wbr>match</code> ist der Grund
+        dafür, dass der Cursor ein Feld des Kontexts ist und keine lokale
+        Variable der Schleife. Die Prozedur ruft
+        <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code> noch einmal auf,
+        mit dem Cursor, wie ihn die gerade ausgewertete Regel hinterlassen
+        hat, führt wie Schritt 7 aus, was sie findet, und gibt dem Cursor
+        danach seinen alten Stand zurück. Sonst ändert sich am Kontext
+        nichts; der Knoten, der Modus und die Klammer sind die der Regel, die danach verlangt hat
+        (<a class="xref" href="processing.html#processing-next">Abschnitt 15.5, „Weitergeben: <code class="literal">next<span class="nb">-m</span>atch</code>“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="dev-processing-modes" class="section">
+<h3 class="title"><span class="label">10.2.2. </span>Zwei Modi, und welchen davon ein Sosofo hat</h3>
+<p class="para"><span id="dev-processing-modes-indexterm-1" class="indexterm"></span>„Der Modus“ steht an zwei Stellen, und sie bedeuten
+        nicht dasselbe. <code class="property">mode</code> im Kontext ist der Modus,
+        in dem der offene Knoten verarbeitet wird: In ihm sucht
+        <code class="methodname">ProcessContext<wbr>.next_<wbr>match</code>, und in ihm
+        verarbeitet ein Knoten ohne Regel seine Kinder.
+        <code class="property">processing_mode</code> in der virtuellen Maschine ist
+        der Modus, in dem der gerade ausgewertete Ausdruck steht.
+        <code class="literal">with<span class="nb">-m</span>ode</code> ändert nur den zweiten: Es wird zu
+        einer <code class="classname">PushModeInsn</code> vor seinem Rumpf und
+        einer <code class="classname">PopModeInsn</code> dahinter kompiliert, und
+        diese rufen <code class="methodname">VM.push_mode</code> und
+        <code class="methodname">VM.pop_mode</code> auf
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>).</p>
+<p class="para">Eine Prozedur, die Knoten verarbeiten lässt –
+        <code class="literal">process-<wbr>children</code>,
+        <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> und die übrigen aus
+        <a class="xref" href="processing.html#processing-procedures">Abschnitt 15.6, „Knoten verarbeiten lassen“ im Buch <cite>Benutzerhandbuch</cite></a> –, liest den Modus der
+        virtuellen Maschine in dem Augenblick, in dem sie
+        <em class="emphasis">aufgerufen</em> wird, und legt ihn in dem Sosofo
+        ab, das sie liefert. Hat die virtuelle Maschine keinen Modus, weil
+        der Ausdruck außerhalb jeder Regel ausgewertet wird, so ist der
+        Aufruf ein Fehler. Wird das Sosofo ausgeführt, möglicherweise viel
+        später und unter der Regel eines anderen Knotens, so liest
+        <code class="methodname">ProcessContext<wbr>.sosofo_mode</code> den Modus
+        wieder aus. Das ist der ganze Mechanismus von
+        <code class="literal">with<span class="nb">-m</span>ode</code>: Im Kontext wird kein Modus „auf
+        einen Stack gelegt“. In jedem Sosofo reist ein Modus mit,
+        und <code class="methodname">ProcessContext<wbr>.process_node</code> macht ihn
+        für den Knoten, mit dem diese Prozedur aufgerufen wird, zum Modus
+        des Kontexts.
+        Dasselbe gilt für den Inhalt, den ein <code class="literal">make</code> ohne
+        Inhalt von sich aus bekommt: Er ist ein
+        <code class="literal">(process-<wbr>children)</code>, das dort erzeugt wird, wo
+        das <code class="literal">make</code> ausgewertet wird.</p>
+</section>
+</section>
+<section id="dev-processing-sosofo" class="section">
+<h2 class="title"><span class="label">10.3. </span>Was eine Regel ergibt und wie es ausgeführt wird</h2>
+<p class="para"><span id="dev-processing-sosofo-indexterm-1" class="indexterm"></span><span id="dev-processing-sosofo-indexterm-2" class="indexterm"></span>Die Auswertung einer Regel ruft kein Backend auf. Sie führt
+      Instruktionen auf der virtuellen Maschine aus und hinterlässt einen
+      einzigen Wert, ein Sosofo: einen kleinen Baum, der angibt, was
+      erzeugt werden soll (<a class="xref" href="sosofos.html#sosofos-why">Abschnitt 10.5, „Warum es so gemacht ist“ im Buch <cite>Benutzerhandbuch</cite></a>). Ein Sosofo ist
+      eine Art von Wert mit einer Nummer, die besagt, welche von sechzehn
+      Arten von Sosofos es ist (<code class="constant">SOSO_APPEND</code> bis
+      <code class="constant">SOSO_NUMBER_<wbr>INDIRECT</code>, in
+      <code class="classname">ELObj</code>), und mit zwei Fächern,
+      <code class="property">parts</code> und <code class="property">aux</code>, deren
+      Bedeutung von der Nummer abhängt. Vom Sosofo als Wert handelt
+      <a class="xref" href="dev-values.html">Kapitel 8</a>. Hier geht es darum, was der Kontext
+      davon liest. <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code>
+      ist eine Kette von Vergleichen, die nach der Art entscheiden:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Erzeugt von</th>
+<th class="entry" scope="col">Ausgeführt als</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">SOSO_APPEND</code></td>
+<td class="entry"><code class="literal">sosofo-<wbr>append</code>, <code class="literal">(empty-<wbr>sosofo)</code></td>
+<td class="entry">seine Teile, einer nach dem anderen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_LITERAL</code></td>
+<td class="entry"><code class="literal">literal</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.characters</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_<wbr>CHILDREN</code>, <code class="constant">SOSO_PROCESS_<wbr>CHILDREN_TRIM</code></td>
+<td class="entry"><code class="literal">process-<wbr>children</code>, <code class="literal">process-<wbr>children<span class="nb">-t</span>rim</code>, einem <code class="literal">make</code> ohne Inhalt</td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>children</code>, <code class="methodname">ProcessContext<wbr>.process_<wbr>children_trim</code>, im Modus des Sosofos</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_<wbr>NODE_LIST</code></td>
+<td class="entry"><code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code>, <code class="literal">process-<wbr>matching-<wbr>children</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>node_list</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_NODE</code></td>
+<td class="entry"><code class="literal">process-<wbr>first-<wbr>descendant</code>, <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code> für den einen Knoten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_NEXT_<wbr>MATCH</code></td>
+<td class="entry"><code class="literal">next<span class="nb">-m</span>atch</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.next_<wbr>match</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_FLOWOBJ</code></td>
+<td class="entry"><code class="literal">make</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>flow_obj</code> (der nächste Abschnitt)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_LABEL</code>, <code class="constant">SOSO_CONTENT_MAP</code>, <code class="constant">SOSO_DISCARD_<wbr>LABELED</code></td>
+<td class="entry"><code class="literal">label:</code> und <code class="literal">content<span class="nb">-m</span>ap:</code> eines <code class="literal">make</code>, <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code></td>
+<td class="entry">eine Verbindung, die um den Inhalt herum geöffnet wird (<a class="xref" href="dev-processing.html#dev-processing-ports">Abschnitt 10.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PAGE_<wbr>NUMBER</code>, <code class="constant">SOSO_CURRENT_<wbr>NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>sosofo</code>, <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code></td>
+<td class="entry"><code class="methodname">FotSink<wbr>.page_<wbr>number</code>, <code class="methodname">FotSink<wbr>.current_<wbr>node_<wbr>page_<wbr>number</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_PAGE_TYPE</code></td>
+<td class="entry">den externen Prozeduren <code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code> und <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code></td>
+<td class="entry">einer seiner beiden Teile, je nach Seitentyp (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SOSO_GENERAL_<wbr>INDIRECT</code>, <code class="constant">SOSO_NUMBER_<wbr>INDIRECT</code></td>
+<td class="entry"><code class="literal">general-<wbr>indirect-<wbr>sosofo</code>, <code class="literal">number-<wbr>indirect-<wbr>sosofo</code></td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>indirect</code> (derselbe Abschnitt)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-processing-sosofo-indexterm-3" class="indexterm"></span><span id="dev-processing-sosofo-indexterm-4" class="indexterm"></span>Die wichtigste Art ist <code class="constant">SOSO_FLOWOBJ</code>. Ein
+      <code class="literal">make</code> wird zu einer einzigen Instruktion
+      kompiliert, einer <code class="classname">MakeFlowObjInsn</code>. Sie enthält
+      alles, was der Compiler schon ermitteln konnte: die Klasse als Zahl
+      (<code class="constant">FOC_PARAGRAPH</code> und die übrigen Konstanten mit
+      diesem Präfix in <code class="classname">ELObj</code>); die nicht geerbten
+      Merkmale, deren Werte Konstanten sind, bereits in Datensätze
+      umgewandelt; und die geerbten Merkmale als zwei Arrays von Angaben.
+      (Welches Schlüsselwort welcher Klasse wohin gehört, wird beim
+      Kompilieren entschieden: <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>.)
+      Wird die Instruktion ausgeführt, so erzeugt sie ein
+      <code class="classname">FlowObj</code>. Dieser Datensatz enthält die Klasse
+      (<code class="property">foc</code>), den Stil (<code class="property">style</code>),
+      die Merkmale abgesetzter Flow-Objekte (<code class="property">dnic</code>),
+      den eigenen Datensatz der Klasse (<code class="property">nic</code>), die
+      Instruktionen für die Merkmale, die keine Konstanten sind
+      (<code class="property">nic_code</code>), und die sechs Sosofos für Kopf- und
+      Fußzeile einer einfachen Seitenfolge (<code class="property">hf</code>). Die
+      Instruktion legt den Datensatz in ein Sosofo, neben den Inhalt. Der Inhalt
+      besteht aus den Sosofos, die seine Ausdrücke ergeben haben, oder aus
+      einem <code class="literal">(process-<wbr>children)</code>, wenn es keine solchen
+      Ausdrücke gibt und die Klasse Inhalt aufnimmt. Mehr geschieht in
+      diesem Augenblick nicht. Der Absatz wird erst „erzeugt“, wenn der
+      Kontext zu diesem Sosofo kommt, und das kann sofort geschehen,
+      später, zweimal oder nie.</p>
+</section>
+<section id="dev-processing-flow-object" class="section">
+<h2 class="title"><span class="label">10.4. </span>Wie ein Flow-Objekt ausgeführt wird</h2>
+<p class="para"><span id="dev-processing-flow-object-indexterm-1" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>flow_obj</code> zählt am
+      Anfang und am Ende mit, wie tief die Flow-Objekte ineinanderstehen
+      (<code class="methodname">ProcessContext<wbr>.start_<wbr>flow_obj</code>,
+      <code class="methodname">ProcessContext<wbr>.end_<wbr>flow_obj</code>:
+      <code class="property">flow_obj_<wbr>level</code>), und ruft dazwischen
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>flow_<wbr>obj_fot</code> auf.
+      Diese Prozedur ist eine einzige lange Kette von Zweigen, einer für
+      jede Klasse. Fast jeder Zweig ist so gebaut wie der für einen
+      Absatz:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">if</span> foc = FOC_PARAGRAPH
+{
+    <span class="n">this</span>.push_fo_style(fo)
+    <span class="k">var</span> rfo: ref[FlowObj]? fo
+    <span class="k">if</span> fo.get_nic_code() &#60;&#62; <span class="n">null</span>
+        rfo := <span class="n">this</span>.resolve_nics(fo)
+    <span class="k">if</span> rfo &#60;&#62; <span class="n">null</span>
+    {
+        <span class="k">var</span> dnic_v rfo.get_dnic()
+        <span class="k">if</span> dnic_v = <span class="n">null</span>
+            dnic_v := DisplayNIC.make(<span class="n">this</span>.interp.get_host())
+        sg.start_paragraph(dnic_v)
+        <span class="n">this</span>.process_flow_obj_content(sosofo)
+        sg.end_paragraph()
+    }
+    <span class="n">this</span>.pop_fo_style(fo)
+    <span class="k">return</span>
+}</code></pre>
+<p class="para">Der Zweig liest sich als Folge von vier Schritten. Der Stil des
+      Flow-Objekts wird auf den Stil-Stack gelegt, und damit wird dem Backend jedes geerbte
+      Merkmal mitgeteilt, das das Flow-Objekt angibt
+      (<a class="xref" href="dev-processing.html#dev-processing-styles">Abschnitt 10.5</a>). Die Merkmale, die keine
+      Konstanten sind, werden berechnet
+      (<code class="methodname">ProcessContext<wbr>.resolve_nics</code>, siehe unten).
+      Das Backend wird aufgerufen, um das Flow-Objekt zu beginnen, und
+      bekommt die Datensätze mit dessen nicht geerbten Merkmalen; der
+      Inhalt wird ausgeführt, das heißt,
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code> wird für jeden
+      Teil aufgerufen, und damit beginnt in der Regel die Rekursion in die
+      Kinder des Knotens; das Backend wird aufgerufen, um das Flow-Objekt
+      zu beenden. Und der Stil wird vom Stack genommen. Bei einer atomaren Klasse steht
+      anstelle der beiden Aufrufe ein einziger, und es gibt keinen Inhalt;
+      eine Klasse ohne eigene Merkmale überspringt den zweiten
+      Schritt.</p>
+<p class="para">Ein Backend bekommt also für ein Element der Reihe nach diese
+      Aufrufe: <code class="methodname">FotSink<wbr>.start_node</code>; wenn das
+      Backend Regeln angibt, <code class="methodname">FotSink<wbr>.node_rule</code>;
+      ein <code class="methodname">FotSink<wbr>.set_ic</code> für jedes Merkmal, das im
+      Stil des Flow-Objekts angegeben ist; den Aufruf, der das Flow-Objekt
+      beginnt; alles, was der Inhalt erzeugt; den Aufruf, der es beendet;
+      und <code class="methodname">FotSink<wbr>.end_node</code>. Zu diesen Regeln und
+      diesem Dokument</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">12pt</span>
+    <span class="a">space-before:</span> (* <span class="n">2</span> (actual-font-size))
+    (process-children)))
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> (* <span class="n">1.5</span> (inherited-font-size))
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Set &#60;<span class="t">em</span>&#62;this&#60;/<span class="t">em</span>&#62; larger.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;</code></pre>
+<p class="para">schreibt das Backend von <code class="option"><span class="nb">-t f</span>ot</code>, das jeden
+      Aufruf festhält, wie er kommt:</p>
+<pre class="screen">
+&#60;paragraph space-before="24pt" font-size="12pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;Set &#60;/text&#62;
+&#60;sequence font-size="18pt" font-posture="italic"&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;this&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; larger.&#60;/text&#62;
+&#60;/paragraph&#62;</pre>
+<p class="para">Die beiden Anker vor dem ersten Text sind die Aufrufe von
+      <code class="methodname">FotSink<wbr>.start_node</code> für
+      <code class="tag">note</code>, das keine Regel hat und nichts erzeugt hat, und für
+      <code class="tag">p</code>: Dieses Backend hält einen Anker zurück, bis etwas
+      geschrieben wird. Die 18pt wurden berechnet, während der Stil auf den
+      Stack gelegt wurde, die 24pt gleich danach, beide mit dem Mechanismus
+      aus <a class="xref" href="dev-processing.html#dev-processing-asking">Abschnitt 10.5.3</a>.</p>
+<section id="dev-processing-nics" class="section">
+<h3 class="title"><span class="label">10.4.1. </span>Die Merkmale eines einzelnen Flow-Objekts</h3>
+<p class="para"><span id="dev-processing-nics-indexterm-1" class="indexterm"></span><span id="dev-processing-nics-indexterm-2" class="indexterm"></span>Die Merkmale, die nicht geerbt werden
+        (<a class="xref" href="characteristics.html#characteristics-own">Abschnitt 9.2, „Was nicht vererbt wird“ im Buch <cite>Benutzerhandbuch</cite></a>), erreichen ein Backend als
+        Datensätze. Deklariert sind die Datensätze in
+        <code class="classname">Style</code>, nach den Strukturen der
+        Builder-Schnittstelle von OpenJade. <code class="classname">DisplayNIC</code>
+        enthält, was für jedes abgesetzte Flow-Objekt angegeben werden
+        kann: den Zusammenhalt, die Umbrüche und den Abstand davor und
+        danach, jeden der beiden Abstände als
+        <code class="classname">DisplaySpace</code> aus drei Längen, einer
+        Priorität und zwei Flags. Daneben gibt es zweiundzwanzig Datensätze
+        für die Klassen, die eigene Merkmale haben:
+        <code class="classname">TableNIC</code>,
+        <code class="classname">TableColumnNIC</code>,
+        <code class="classname">TableCellNIC</code>,
+        <code class="classname">RuleNIC</code>,
+        <code class="classname">LineFieldNIC</code>,
+        <code class="classname">CharacterNIC</code>,
+        <code class="classname">AnchorNIC</code>,
+        <code class="classname">GlyphAnnotationNIC</code>,
+        <code class="classname">EmphasizingMarkNIC</code>,
+        <code class="classname">GridNIC</code>,
+        <code class="classname">GridCellNIC</code>,
+        <code class="classname">EmbeddedTextNIC</code>,
+        <code class="classname">IncludedContainerAreaNIC</code>,
+        <code class="classname">BoxNIC</code>,
+        <code class="classname">LeaderNIC</code>,
+        <code class="classname">ExternalGraphicNIC</code> und sechs, für die das
+        Original keine Struktur dieses Namens hat:
+        <code class="classname">LinkNIC</code>,
+        <code class="classname">ScoreNIC</code>,
+        <code class="classname">PageFloatNIC</code>,
+        <code class="classname">IndexEntryNIC</code>,
+        <code class="classname">RadicalNIC</code> und
+        <code class="classname">MultiModeNIC</code>. Jeder hat die Funktion
+        <code class="function">make</code>, die die Werte liefert, die für die
+        Klasse gelten, wenn ein Stylesheet nichts angibt, und die Funktion
+        <code class="function">copy</code>.</p>
+<p class="para">Im Original hat jede Klasse von Flow-Objekten ein Mitglied mit
+        ihrem eigenen Typ. Hier gibt es für alle Klassen denselben
+        Datensatz <code class="classname">FlowObj</code>; der Datensatz der
+        einzelnen Klasse liegt deshalb hinter einem Fach, dessen Typ nicht
+        mehr zu erkennen ist. <code class="property">nic</code> ist eine
+        <code class="classname">NICRef</code>, ein Zeiger auf die leere Deklaration
+        <code class="classname">NIC</code>, und wer das Fach liest, wandelt den
+        Zeiger in den Typ um, den die Klasse hat (<code class="literal">fo.get_nic() as
+        ref[TableNIC]</code>). Welche Umwandlung die richtige ist, sagt
+        allein die Klassennummer <code class="property">foc</code>.
+        <code class="classname">NICRef</code> ist die einzige Deklaration eines
+        solchen Zeigers. Die Prozeduren von
+        <code class="classname">Convert</code>, die einen Datensatz füllen
+        (<code class="methodname">Convert<wbr>.apply_<wbr>fo_nic</code>,
+        <code class="methodname">Convert<wbr>.apply_<wbr>table_nic</code>,
+        <code class="methodname">Convert<wbr>.apply_<wbr>rule_nic</code>), nehmen einen
+        solchen Zeiger entgegen und liefern einen; gab es noch keinen
+        Datensatz, so erzeugen sie ihn.</p>
+<p class="para"><span id="dev-processing-nics-indexterm-3" class="indexterm"></span><span id="dev-processing-nics-indexterm-4" class="indexterm"></span>Ein Merkmal, dessen Wert eine Konstante ist, wird beim
+        Kompilieren der Regel umgewandelt, und ein Fehler darin wird
+        einmal gemeldet. Ein Merkmal, dessen Wert berechnet werden muss,
+        wird zu einer Nebenkette aus Instruktionen der Art
+        <code class="classname">SetNicInsn</code> kompiliert, die das Flow-Objekt
+        als <code class="property">nic_code</code> mitführt.
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> führt diese
+        Kette jedes Mal aus, wenn das Flow-Objekt ausgeführt wird, und zwar
+        mit einer Kopie: Das <code class="classname">FlowObj</code> wird kopiert
+        (<code class="methodname">FlowObj<wbr>.shallow_copy</code>), und seine
+        Datensätze werden kopiert
+        (<code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code> und das eigene
+        <code class="function">copy</code> der Datensätze). Für diese eine
+        Auswertung wird eine virtuelle Maschine erzeugt. Sie bekommt den
+        Knoten und die Variablen, mit denen das <code class="literal">make</code>
+        ausgewertet wurde (beides ist im Stil des Flow-Objekts
+        aufbewahrt), und den Stil-Stack, wie er ist,
+        <em class="emphasis">nachdem</em> der Stil daraufgelegt wurde. Jede
+        <code class="classname">SetNicInsn</code> nimmt einen Wert vom Wertestack und
+        trägt ihn umgewandelt in die Kopie ein
+        (<code class="methodname">Insn.exec_<wbr>set_nic</code>). Lässt sich ein Wert
+        nicht umwandeln, so wird das gemeldet, und es bleibt bei der
+        Vorgabe. Ein Fehlerwert beendet die Kette:
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> liefert dann
+        null, und das Flow-Objekt erzeugt überhaupt nichts, auch seinen
+        Inhalt nicht.</p>
+<p class="para">Weil der Stil des Flow-Objekts dann schon auf dem Stack liegt,
+        liest ein Ausdruck wie <code class="literal">(actual-<wbr>font<span class="nb">-s</span>ize)</code> in
+        einem nicht geerbten Merkmal, was das Flow-Objekt selbst angibt: Im
+        Beispiel oben ist der Abstand vor dem Absatz das Doppelte der 12pt
+        aus demselben <code class="literal">make</code>.
+        <code class="literal">(inherited-<wbr>font<span class="nb">-s</span>ize)</code> an dieser Stelle liest,
+        was außerhalb des Flow-Objekts galt.</p>
+<p class="para">Einige Klassen passen nicht in dieses Schema, und in den
+        Kommentaren ihrer Zweige steht, warum. Ein Flow-Objekt-Makro
+        (<code class="constant">FOC_MACRO</code>) wird zu einer Sequenz, die das
+        umschließt, was sein Rumpf ergibt, wenn er mit den gebundenen
+        Merkmalen ausgewertet wird (<code class="methodname">ProcessContext<wbr>.process_<wbr>macro</code>, auf
+        der eigenen virtuellen Maschine des Kontexts, damit der Rumpf den
+        aktuellen Knoten und den aktuellen Modus sieht). Die Klassen mit
+        Ports zeichnen einen Teil ihres Inhalts auf und übergeben ihn in
+        einer anderen Reihenfolge
+        (<a class="xref" href="dev-processing.html#dev-processing-ports">Abschnitt 10.6</a>). Die Klassen für Tabellen
+        führen einen gemeinsamen Zustand
+        (<a class="xref" href="dev-processing.html#dev-processing-tables">Abschnitt 10.7</a>). Die Seitenfolgen
+        verarbeiten auch, was nicht Inhalt ist
+        (<a class="xref" href="dev-processing.html#dev-processing-pages">Abschnitt 10.8</a>). Ein
+        <code class="literal">entity</code> des Transformations-Backends öffnet eine
+        eigene Speicherklammer
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Abschnitt 10.10.1</a>). Und eine Klasse, die
+        das gerade arbeitende Backend nicht hat, ist an
+        <code class="constant">FOC_UNKNOWN</code> gebunden: Sie läuft durch die
+        ganze Kette, ohne dass ein Zweig passt, und besteht dann nur aus
+        ihrem Inhalt; bei einem <code class="literal">make</code> ohne Inhalt sind
+        das die Kinder des Knotens.</p>
+</section>
+</section>
+<section id="dev-processing-styles" class="section">
+<h2 class="title"><span class="label">10.5. </span>Merkmale und der Stil-Stack</h2>
+<p class="para"><span id="dev-processing-styles-indexterm-1" class="indexterm"></span>Ein geerbtes Merkmal ist überall in der Satzmaschine ein
+      <code class="classname">InheritedC</code>: ein einziger Datensatz mit einem
+      Feld <code class="property">kind</code> für die Art, wo das Original eine
+      Klassenhierarchie hat. Derselbe Datensatz tritt in drei Rollen
+      auf.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Prototyp</dt>
+<dd class="listitem"><p class="para">Es gibt ihn einmal für jedes Merkmal, das die Satzmaschine
+            kennt. Er entsteht, wenn der Interpreter die Merkmale einträgt
+            (<a class="xref" href="dev-rules.html">Kapitel 9</a>), und ist vom Bezeichner des
+            Namens aus zu erreichen
+            (<code class="methodname">Identifier<wbr>.get_<wbr>inherited_c</code>). Er
+            enthält die Art, den <code class="property">index</code> – den Platz
+            des Merkmals in jeder Tabelle, die nach Merkmalen geführt
+            wird, auch in der des Stil-Stacks –, den Namen, den ein
+            Backend ausgibt (<code class="property">print_name</code>), und als
+            Nutzdaten den Anfangswert.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Angabe mit konstantem Wert</dt>
+<dd class="listitem"><p class="para">Dazu wird <code class="literal">font<span class="nb">-s</span>ize: 12pt</code>, wenn die
+            Regel kompiliert wird:
+            <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> nimmt den
+            Prototyp und den Wert und liefert einen neuen Datensatz, in
+            dem der Wert in die Nutzdaten der jeweiligen Art umgewandelt
+            ist (<code class="property">bval</code>, <code class="property">lval</code>,
+            <code class="property">sym</code>, <code class="property">sval</code>,
+            <code class="property">ls</code>, <code class="property">obj</code> oder
+            <code class="property">gst</code>). Andernfalls meldet die Prozedur
+            „invalid value for … characteristic“ (ungültiger Wert für das
+            Merkmal) und liefert null.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Angabe mit einem Wert, der zu berechnen ist</dt>
+<dd class="listitem"><p class="para">Dazu wird <code class="literal">font<span class="nb">-s</span>ize: (* 1.5
+            (inherited-<wbr>font<span class="nb">-s</span>ize))</code>:
+            <code class="methodname">InheritedC<wbr>.make_var</code> bewahrt den
+            Prototyp auf (<code class="property">proto</code>), die Instruktionen
+            des Ausdrucks (<code class="property">code</code>) und die Stelle, an
+            der er geschrieben steht (<code class="property">loc</code>).
+            <code class="methodname">InheritedC<wbr>.is_var</code> unterscheidet die
+            beiden Formen der Angabe.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Arten sind die Konstanten <code class="constant">IC_BOOL</code> bis
+      <code class="constant">IC_OPT_CHAR</code> am Anfang von
+      <code class="classname">Style</code>. Eine Länge in einem Datensatz ist eine
+      ganze Zahl in der Einheit der Satzmaschine. Diese Einheit ist mit
+      jedem Backend ein tausendstel Punkt, nur mit dem für RTF ein
+      zwanzigstel (<a class="xref" href="dev-cli.html">Kapitel 16</a>). Eine
+      <code class="classname">LengthSpec</code> besteht aus einer solchen Länge
+      und einem Faktor für die verfügbare Breite.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Ein Wert ist</th>
+<th class="entry" scope="col">Aufbewahrt in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">IC_BOOL</code></td>
+<td class="entry"><code class="literal">#t</code> oder <code class="literal">#f</code>, nichts anderes</td>
+<td class="entry"><code class="property">bval</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_LENGTH</code></td>
+<td class="entry">eine Länge</td>
+<td class="entry"><code class="property">lval</code>, in den Einheiten der Satzmaschine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_LENGTH_SPEC</code>, <code class="constant">IC_OPT_<wbr>LENGTH_SPEC</code></td>
+<td class="entry">eine Länge oder eine Länge mit einem Anteil an der verfügbaren Breite; bei der zweiten Art auch <code class="literal">#f</code></td>
+<td class="entry"><code class="property">ls</code>, eine <code class="classname">LengthSpec</code>; <code class="property">bval</code> ist wahr bei <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_SYMBOL</code></td>
+<td class="entry"><code class="literal">#f</code>, <code class="literal">#t</code> oder ein Symbol, für das die Builder-Schnittstelle eine Nummer hat</td>
+<td class="entry"><code class="property">sym</code>, ein <code class="classname">FotSym</code> aus Nummer und Name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_STRING</code>, <code class="constant">IC_PUBLIC_ID</code>, <code class="constant">IC_LETTER2</code></td>
+<td class="entry">eine Zeichenkette; eine Zeichenkette oder <code class="literal">#f</code>; zwei Großbuchstaben oder <code class="literal">#f</code></td>
+<td class="entry"><code class="property">sval</code>; <code class="property">bval</code> ist wahr bei <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_INT</code>, <code class="constant">IC_MAYBE_INT</code></td>
+<td class="entry">eine ganze Zahl; eine positive ganze Zahl oder <code class="literal">#f</code></td>
+<td class="entry"><code class="property">lval</code>, 0 bei <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_OPT_CHAR</code></td>
+<td class="entry">ein Zeichen oder <code class="literal">#f</code></td>
+<td class="entry"><code class="property">lval</code>, 0 für keines</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_COLOR</code>, <code class="constant">IC_OPT_<wbr>COLOR</code></td>
+<td class="entry">eine Farbe; eine Farbe oder <code class="literal">#f</code></td>
+<td class="entry"><code class="property">obj</code>, null bei <code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_INLINE_<wbr>SPACE</code>, <code class="constant">IC_OPT_<wbr>INLINE_<wbr>SPACE</code></td>
+<td class="entry">ein Abstand in der Zeile oder eine Länge; bei der zweiten Art auch <code class="literal">#f</code></td>
+<td class="entry"><code class="property">obj</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_BORDER</code>, <code class="constant">IC_RULE</code></td>
+<td class="entry">ein Sosofo mit einer <code class="literal">table-<wbr>border</code> oder ein Wahrheitswert; ein Sosofo mit einer <code class="literal">rule</code></td>
+<td class="entry"><code class="property">obj</code>; der Kontext fragt danach, wenn eine Rahmenlinie oder ein Bruchstrich entsteht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_GST</code></td>
+<td class="entry">eine Ersetzungstabelle für Glyphen, eine Liste solcher Tabellen oder <code class="literal">#f</code></td>
+<td class="entry"><code class="property">gst</code>; <code class="property">bval</code> ist wahr bei einer Liste</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_PAGE_<wbr>MODELS</code>, <code class="constant">IC_COLUMN_<wbr>SET_<wbr>MODEL</code>, <code class="constant">IC_LINE_DASH</code></td>
+<td class="entry">eine Liste von Seitenmodellen; ein Spaltensatzmodell oder <code class="literal">#f</code>; eine Liste von Längen</td>
+<td class="entry"><code class="property">obj</code>, die Listen in der Arena des Laufs neu angelegt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">IC_IGNORED</code></td>
+<td class="entry">alles</td>
+<td class="entry"><code class="property">obj</code>, wie angegeben (<a class="xref" href="dev-processing.html#dev-processing-ignored">Abschnitt 10.10.10</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-processing-styles-indexterm-2" class="indexterm"></span>Die Umwandlungen selbst sind die Prozeduren von
+      <code class="classname">Convert</code>
+      (<code class="methodname">Convert<wbr>.convert_<wbr>length</code>,
+      <code class="methodname">Convert<wbr>.convert_<wbr>length_spec</code>,
+      <code class="methodname">Convert<wbr>.convert_<wbr>boolean</code>,
+      <code class="methodname">Convert<wbr>.convert_enum</code> und so weiter). Sie
+      sind aus dem Original portiert, mitsamt seiner Strenge: Ein
+      Wahrheitswert ist eines der beiden Objekte und nicht „alles außer
+      <code class="literal">#f</code>“, eine Länge hat die Dimension einer Länge,
+      und der Bruchteil einer Einheit wird bei einer Länge abgeschnitten,
+      bei einer Längenangabe dagegen gerundet. Mit <code class="option"><span class="nb">-2</span></code> darf
+      eine Zeichenkette für eine Zahl, ein Symbol oder einen Wahrheitswert
+      stehen, wenn die Umwandlung das erlaubt
+      (<code class="constant">CONVERT_<wbr>ALLOW_<wbr>NUMBER</code>,
+      <code class="constant">CONVERT_<wbr>ALLOW_<wbr>SYMBOL</code>,
+      <code class="constant">CONVERT_<wbr>ALLOW_<wbr>BOOLEAN</code>). Dieselben Prozeduren
+      wandeln auch die nicht geerbten Merkmale in ihre Datensätze
+      um.</p>
+<section id="dev-processing-style-values" class="section">
+<h3 class="title"><span class="label">10.5.1. </span>Ein Stil besteht aus Angaben, den Variablen, die sie brauchen, und einem Knoten</h3>
+<p class="para"><span id="dev-processing-style-values-indexterm-1" class="indexterm"></span>Der Ausdruck <code class="literal">(style ...)</code> ergibt einen Stil als
+        Wert (<code class="classname">MakeStyleInsn</code>,
+        <a class="xref" href="characteristics.html#characteristics-style">Abschnitt 9.4, „Stile mit einem Namen“ im Buch <cite>Benutzerhandbuch</cite></a>), und jedes
+        <code class="literal">make</code> hängt einen an sein Flow-Objekt. Ein
+        solcher Wert ist ein <code class="classname">StyleObjRec</code> aus drei
+        Dingen: seinen eigenen Angaben (<code class="property">spec</code>), dem
+        Stil, den <code class="literal">use:</code> nennt
+        (<code class="property">use_chain</code>), und, nur beim Wert von
+        <code class="literal">merge-<wbr>style</code>, den Stilen, die dieser vereinigt
+        (<code class="property">merged</code>). Die Angaben sind ein
+        <code class="classname">VarStyleRec</code>. Er enthält die beiden Arrays
+        von <code class="classname">InheritedC</code>, die der Compiler angelegt
+        hat, eines für die mit <code class="literal">force!</code> geschriebenen
+        Angaben und eines für die übrigen
+        (<code class="property">force_<wbr>specs</code>, <code class="property">specs</code>).
+        Dazu kommt, was ein zu berechnender Wert braucht, wenn er
+        schließlich ausgewertet wird: in <code class="property">display</code> die
+        Werte der Variablen, auf die seine Ausdrücke verweisen, vom Stack
+        der virtuellen Maschine genommen, als der Stil entstand, und in
+        <code class="property">node</code> der Knoten, der damals der aktuelle war.
+        Ein Stil ist also eine Closure. Wenn er entsteht, werden seine
+        Ausdrücke nicht ausgewertet; später werden sie es möglicherweise
+        viele Male.</p>
+</section>
+<section id="dev-processing-stack" class="section">
+<h3 class="title"><span class="label">10.5.2. </span>Der Stack</h3>
+<p class="para"><span id="dev-processing-stack-indexterm-1" class="indexterm"></span><span id="dev-processing-stack-indexterm-2" class="indexterm"></span><span id="dev-processing-stack-indexterm-3" class="indexterm"></span>Ein <code class="classname">StyleStack</code> ist kein Stack von Stilen.
+        Er ist ein Array, <code class="property">info</code>, mit einem Platz für
+        jedes Merkmal, zu finden über dessen <code class="property">index</code>.
+        In jedem Platz steht die Angabe, die für das Merkmal gerade gilt:
+        ein <code class="classname">InheritedCInfo</code>, das mit
+        <code class="property">prev</code> auf den Eintrag zeigt, den es verdeckt.
+        Neben dem Array gibt es eine Zahl, <code class="property">level</code>, die
+        die offenen Flow-Objekte zählt, und eine Kette von
+        <code class="classname">PopList</code>, eine für jede Ebene, die einen
+        Stil auf den Stack gelegt hat, mit den Indizes der dort
+        angegebenen Merkmale (<code class="property">list</code>).</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> InheritedCInfo
+(
+    spec: ref[InheritedC]           <span class="c">; the specification</span>
+    prev: ref[InheritedCInfo]?      <span class="c">; what it shadows</span>
+    val_level: int                  <span class="c">; the level this entry was put at</span>
+    spec_level: int                 <span class="c">; the level the specification was written at</span>
+    style: ref[VarStyleRec]         <span class="c">; the style it came from: variables and node</span>
+    <span class="k">var</span> cached_value: ref[ELObj]?   <span class="c">; the value, once it was computed</span>
+    dependencies: ref[Array[int]]   <span class="c">; the characteristics that value asked for</span>
+    rule: ref[Rule]?                <span class="c">; the style rule it came from, if one</span>
+)</code></pre>
+<p class="para">Einen Stil auf den Stack zu legen erfordert drei Aufrufe.
+        <code class="methodname">StyleStack<wbr>.push_<wbr>start</code> erhöht die Ebene
+        und beginnt eine <code class="classname">PopList</code>.
+        <code class="methodname">StyleStack<wbr>.push_<wbr>continue</code> geht einen Stil
+        durch: bei einem vereinigten Stil dessen Teile in ihrer
+        Reihenfolge; sonst zuerst die Angaben mit
+        <code class="literal">force!</code>, dann die übrigen, dann ebenso die des
+        Stils, den er verwendet, und so weiter die Kette hinab. Für jede
+        Angabe prüft <code class="methodname">StyleStack<wbr>.push_spec</code> den
+        Platz. Wurde der Eintrag dort auf derselben Ebene angelegt, so
+        ist das Merkmal schon angegeben, und die neue Angabe wird
+        verworfen. Die erste setzt sich durch; deshalb gehen die eigenen
+        Merkmale eines Flow-Objekts denen des Stils vor, den es verwendet.
+        Andernfalls kommt ein neuer Eintrag auf den alten, und der Index
+        des Merkmals kommt in die Liste. (Nur ein Fall wird gemeldet: wenn
+        zwei Stilregeln gleicher Spezifität dasselbe Merkmal angeben. Die Meldung lautet
+        „characteristic … applied in style rule with same specificity“,
+        Merkmal in einer Stilregel gleicher Spezifität angegeben.)</p>
+<p class="para"><span id="dev-processing-stack-indexterm-4" class="indexterm"></span><span id="dev-processing-stack-indexterm-5" class="indexterm"></span>Der dritte Aufruf ist einer des Kontexts,
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code>, und hier
+        erfährt ein Backend von den Merkmalen. Die Prozedur geht die
+        Indizes der Ebene in der Reihenfolge durch, in der sie auf den
+        Stack gelegt wurden, und fragt für jeden
+        <code class="methodname">VM.resolve_set</code>. Eine konstante Angabe ist
+        schon selbst die Antwort. Eine zu berechnende wird ausgewertet,
+        und zwar einmal, und der Wert in
+        <code class="property">cached_<wbr>value</code> aufbewahrt; danach erzeugt
+        <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> daraus einen
+        konstanten Datensatz, genau wie es der Compiler getan hätte. Das
+        Ergebnis geht an <code class="methodname">FotSink<wbr>.set_ic</code>. Ein
+        Backend sieht also nie einen Ausdruck. Es bekommt Datensätze mit
+        umgewandelten Werten, einen Aufruf für jedes Merkmal, das ein
+        Flow-Objekt angibt, und zwar vor dem Aufruf, der das Flow-Objekt
+        beginnt; wenn ein Flow-Objekt endet, erfährt es über die Merkmale
+        nichts. Die Werte der offenen Flow-Objekte aufzubewahren und zu
+        den äußeren zurückzukehren, ist Sache des Backends (beim
+        PDF-Backend: <a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a>).</p>
+<p class="para"><code class="methodname">StyleStack.pop</code> trägt in jeden Platz,
+        der in der Liste der Ebene steht, wieder den Eintrag ein, auf den
+        <code class="property">prev</code> zeigt, und verringert die Ebene. Ein
+        Flow-Objekt ganz ohne Stil zählt nur mit (<code class="methodname">StyleStack<wbr>.push_<wbr>empty</code>,
+        <code class="methodname">StyleStack<wbr>.pop_<wbr>empty</code>), damit Ebenen und
+        Flow-Objekte im Gleichschritt bleiben.</p>
+<p class="para">Der Datensatz des Stacks und sein Array werden einmal
+        angelegt, zusammen mit dem Kontext. Jeder Eintrag und jede
+        <code class="classname">PopList</code> dagegen wird in der Region
+        angelegt, die gilt, wenn der Stil auf den Stack kommt. Das ist die
+        Speicherklammer des Knotens, dessen Regel das Flow-Objekt erzeugt
+        hat. Die Einträge werden vom Stack genommen, bevor diese Klammer
+        endet; so zeigt das Array nie in eine Region, die es nicht mehr gibt
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Abschnitt 10.10.1</a>).</p>
+</section>
+<section id="dev-processing-asking" class="section">
+<h3 class="title"><span class="label">10.5.3. </span>Fragen: <code class="literal">inherited-</code> und <code class="literal">actual-</code></h3>
+<p class="para"><span id="dev-processing-asking-indexterm-1" class="indexterm"></span><span id="dev-processing-asking-indexterm-2" class="indexterm"></span><span id="dev-processing-asking-indexterm-3" class="indexterm"></span>Für jedes Merkmal trägt der Interpreter zwei Prozeduren ein,
+        <code class="literal">inherited-</code> und <code class="literal">actual-</code>, an
+        die sich jeweils der Name des Merkmals anschließt
+        (<a class="xref" href="characteristics.html#characteristics-relative">Abschnitt 9.3, „Nach dem Geerbten fragen“ im Buch <cite>Benutzerhandbuch</cite></a>). Hinter beiden steht
+        ein einziges Primitiv, das sein Merkmal findet, indem es diesen
+        Vorsatz von seinem eigenen Namen abstreift. Aufrufen lassen
+        sich die Prozeduren nur, wenn die virtuelle Maschine einen
+        Stil-Stack hat, den sie fragen kann
+        (<code class="property">style_<wbr>stack</code> von
+        <code class="classname">VM</code>), und den hat sie nur, während sie den
+        Wert eines Merkmals auswertet. Überall sonst führt der Aufruf zu
+        der Meldung „procedure can only be used in evaluation of
+        characteristic value“ (die Prozedur lässt sich nur verwenden,
+        während der Wert eines Merkmals ausgewertet wird). An drei Stellen
+        bekommt eine virtuelle Maschine den Stack: in
+        <code class="methodname">VM.eval_<wbr>spec_<wbr>value</code> für ein geerbtes
+        Merkmal, in
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> für ein nicht
+        geerbtes und in
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>macro</code> für den
+        Rumpf eines Makros.</p>
+<p class="para"><code class="methodname">VM.stack_<wbr>inherited</code> liefert den Wert,
+        den das Merkmal ohne den Stil hätte, dessen Wert gerade berechnet
+        wird. Die fragende Angabe kennt die Ebene, auf der sie geschrieben
+        wurde (<code class="property">spec_level</code>). Die Prozedur geht vom
+        Platz des Merkmals aus die Kette hinab bis zum ersten Eintrag, der auf
+        einer niedrigeren Ebene geschrieben wurde; gibt es keinen, nimmt
+        sie den Prototyp, also den Anfangswert. Hat der gefundene Eintrag
+        schon einen berechneten Wert, so ist das die Antwort. Sonst wird
+        der Ausdruck dieses Eintrags ausgewertet, mit den Variablen und
+        dem Knoten des Stils, aus dem der Eintrag stammt.</p>
+<p class="para"><code class="methodname">VM.stack_<wbr>actual</code> liefert den Wert, den
+        das Merkmal auf der Ebene hat, die gerade auf den Stack gelegt
+        wird: den des obersten Eintrags in seinem Platz oder den des
+        Prototyps. Der oberste Eintrag kann seinerseits zu berechnen sein
+        und nach einem tatsächlichen Wert fragen. Darum führt die Prozedur
+        eine Liste der Merkmale, nach denen die laufende Auswertung
+        gefragt hat. Findet sich ein Merkmal darin ein zweites Mal, so
+        lautet die Meldung „circular use of actual value of characteristic
+        …“ (der tatsächliche Wert des Merkmals hängt von sich selbst
+        ab).</p>
+<p class="para"><span id="dev-processing-asking-indexterm-4" class="indexterm"></span>Die Liste ist mehr als ein Schutz. Sie ist das Feld
+        <code class="property">dependencies</code> des Eintrags, der ausgewertet
+        wird, und entscheidet, wie lange der Wert gilt. Ein Wert, der
+        allein aus geerbten Werten berechnet ist, stimmt so lange, wie
+        sein Eintrag auf dem Stack liegt. Hat die Berechnung dagegen nach
+        einem <em class="emphasis">tatsächlichen</em> Wert gefragt – etwa bei
+        einem Zeilenabstand vom 1,2-Fachen der tatsächlichen Schriftgröße
+        –, so ist der Wert falsch, sobald ein weiter innen liegendes
+        Flow-Objekt jenes andere Merkmal neu angibt. Deshalb tut
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code> noch
+        zweierlei. Nach jeder Angabe, deren Auswertung Abhängigkeiten
+        hinterlassen hat, ruft die Prozedur
+        <code class="methodname">StyleStack<wbr>.note_<wbr>depending</code> auf, das den
+        Index in die <code class="property">depending_list</code> der Ebene
+        einträgt. Und bevor sie dem Backend die Merkmale einer Ebene
+        mitteilt, ruft sie
+        <code class="methodname">StyleStack<wbr>.push_<wbr>end_<wbr>prologue</code> auf. Dort
+        wird jedes Merkmal geprüft, das die vorige Ebene in dieser Liste
+        hatte. Wurde eine seiner Abhängigkeiten auf der neuen Ebene
+        angegeben, so kommt das Merkmal noch einmal auf den Stack, als
+        neuer Eintrag mit derselben Angabe, demselben Stil und demselben
+        <code class="property">spec_level</code>, aber noch ohne Wert. So wird es
+        neu ausgewertet, und das Backend erfährt den neuen Wert. Wurde
+        keine angegeben, so geht das Merkmal in die Liste der neuen Ebene
+        über und wird eine Ebene weiter innen wieder geprüft. Mehr
+        steckt hinter „hängt ab von“ nicht: Ein abhängiges Merkmal folgt
+        den Flow-Objekten nach innen, und wo kein solcher Ausdruck steht,
+        kostet das nichts.</p>
+<p class="para"><span id="dev-processing-asking-indexterm-5" class="indexterm"></span>Was diese Prozeduren liefern, ist wieder ein Wert der
+        Ausdruckssprache. Bei einer berechneten Angabe ist es der Wert,
+        den ihr Ausdruck ergeben hat. Bei einer konstanten muss der
+        Datensatz in einen Wert zurückverwandelt werden, und das tut
+        <code class="methodname">VM.ic_value_of</code>, die Umkehrung von
+        <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>, mit einem Zweig
+        für jede Art
+        (<a class="xref" href="dev-processing.html#dev-processing-characteristic">Abschnitt 10.10.9</a>).</p>
+<p class="para">Auch der Kontext fragt, und zwar nach den Merkmalen, deren Wert
+        er selbst braucht:
+        <code class="methodname">ProcessContext<wbr>.border_<wbr>style_<wbr>actual</code> für
+        die Rahmenlinien einer Tabelle und ihrer Zellen,
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>page_<wbr>model_<wbr>parts</code>
+        für die Seitenmodelle einer Seitenfolge und außerdem
+        <code class="methodname">ProcessContext<wbr>.fraction_<wbr>bar_<wbr>style_<wbr>actual</code>.
+        Alle drei rufen
+        <code class="methodname">VM.stack_<wbr>actual</code> mit dem Prototyp auf, den
+        sie unter seinem Namen nachgeschlagen haben.</p>
+</section>
+</section>
+<section id="dev-processing-ports" class="section">
+<h2 class="title"><span class="label">10.6. </span>Ports und Verbindungen</h2>
+<p class="para"><span id="dev-processing-ports-indexterm-1" class="indexterm"></span><span id="dev-processing-ports-indexterm-2" class="indexterm"></span><span id="dev-processing-ports-indexterm-3" class="indexterm"></span><span id="dev-processing-ports-indexterm-4" class="indexterm"></span>Manche Flow-Objekte nehmen ihren Inhalt an mehr als einer Stelle
+      auf: Ein Tabellenteil hat neben seinen Zeilen einen Kopf und einen
+      Fuß, ein Bruch hat Zähler und Nenner, eine Seitenfolge hat die
+      Regionen ihrer Seitenmodelle (<a class="xref" href="pages.html#pages-ports">Abschnitt 18.3.1, „Was wohin fließt“ im Buch <cite>Benutzerhandbuch</cite></a>). Die
+      Norm nennt diese Stellen Ports. Der Inhalt eines Flow-Objekts geht
+      an dessen Hauptport, wenn ihn nicht ein <code class="literal">label:</code> an
+      einen anderen schickt. Ein Backend wird jedoch in einer einzigen
+      Reihenfolge aufgerufen, und die Builder-Schnittstelle will einen
+      Tabellenteil als „die Zeilen, dann der Kopf, dann der Fuß“, wo immer
+      das Stylesheet den Kopf geschrieben hat. Der Kontext muss also
+      Inhalt zurückhalten, und nur dazu dient der ganze Apparat dieses
+      Abschnitts: Er entscheidet bei jedem Aufruf, ob dieser sofort an das
+      Backend geht oder in eine Warteschlange, die später übergeben
+      wird.</p>
+<p class="para">Die Warteschlange ist ein <code class="classname">SaveFOTBuilder</code>,
+      eine Liste aufgezeichneter Aufrufe (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>),
+      und der Schalter ist <code class="methodname">FotSink<wbr>.set_save</code>:
+      Solange die Senke eine Warteschlange hat, wird jeder Aufruf, den sie
+      bekommt, dort aufgezeichnet, und kein Backend wird aufgerufen. Wie
+      der Schalter stehen muss, weiß der Kontext aus zwei Stacks.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">connectable_<wbr>stack</code></dt>
+<dd class="listitem"><p class="para">Die offenen Flow-Objekte, die Ports haben, das innerste
+            zuerst. Ein <code class="classname">ConnectableRec</code> enthält
+            seine Ports, jeder ein <code class="classname">PortRec</code> mit den
+            Etiketten, die zu ihm führen, und seiner Warteschlange
+            (<code class="property">save</code>); die Etiketten, die zu seinem
+            Hauptport führen
+            (<code class="property">principal_<wbr>port_<wbr>labels</code>); den
+            <code class="property">flow_obj_<wbr>level</code>, auf dem der Datensatz
+            angelegt wurde; und eine Kopie des Stil-Stacks, wie er damals war
+            (<code class="property">style_<wbr>stack</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">connection_<wbr>stack</code></dt>
+<dd class="listitem"><p class="para">Wohin die Aufrufe jetzt gehen. Ein
+            <code class="classname">ConnectionRec</code> nennt eine Warteschlange
+            (<code class="property">save</code>, null für das Backend selbst) und
+            einen Stil-Stack (<code class="property">style_<wbr>stack</code>, null für
+            den des Kontexts). Zuunterst im Stack liegt die
+            Basisverbindung, die der Konstruktor anlegt; bei ihr ist
+            beides null.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Zweig einer Klasse mit Ports tut Folgendes, hier für einen
+      Tabellenteil:</p>
+<pre class="programlisting">
+<code class="language-scaly">sg.start_table_part_serial(dnic_v)
+<span class="k">let</span> hdr_save SaveFOTBuilder.make(phost)
+<span class="k">let</span> ftr_save SaveFOTBuilder.make(phost)
+<span class="c">; labels: the symbols header and footer; saves: the two queues</span>
+<span class="n">this</span>.push_ports(labels, saves, phost)
+<span class="n">this</span>.process_flow_obj_content(sosofo)
+<span class="n">this</span>.pop_ports()
+sg.start_table_part_header()
+sg.emit_saved(hdr_save)
+sg.end_table_part_header()
+sg.start_table_part_footer()
+sg.emit_saved(ftr_save)
+sg.end_table_part_footer()
+sg.end_table_part_serial()</code></pre>
+<p class="para"><span id="dev-processing-ports-indexterm-5" class="indexterm"></span><span id="dev-processing-ports-indexterm-6" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.push_<wbr>ports</code> legt das
+      Connectable an. Während der Inhalt ausgeführt wird, geht alles, was
+      kein Etikett hat, wie bisher an das Backend: Das ist der Hauptport.
+      Ein Sosofo der Art <code class="constant">SOSO_LABEL</code> ruft
+      <code class="methodname">ProcessContext<wbr>.start_<wbr>connection</code> mit seinem
+      Symbol auf. Die Prozedur geht die Connectables vom innersten nach
+      außen durch und bei jedem die Etiketten. (Symbole stehen nur
+      einmal im Speicher, in der Namenstabelle; es werden also nur zwei
+      Zeiger verglichen.) Am ersten Port mit diesem Etikett legt
+      <code class="methodname">ProcessContext<wbr>.restore_<wbr>connection_port</code> eine
+      Verbindung zur Warteschlange des Ports auf den Stack, und
+      <code class="methodname">ProcessContext<wbr>.apply_<wbr>conn_<wbr>target</code> legt den
+      Schalter um. Der etikettierte Inhalt wird ausgeführt, und seine
+      Aufrufe kommen in die Warteschlange, zwischen ein
+      <code class="methodname">FotSink<wbr>.start_node</code> und ein
+      <code class="methodname">FotSink<wbr>.end_node</code> des aktuellen Knotens.
+      <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code> nimmt die
+      Verbindung vom Stack und legt den Schalter zurück. Ist der ganze
+      Inhalt ausgeführt, so nimmt der Zweig das Connectable vom Stack und
+      spielt jede Warteschlange ab, zwischen den Aufrufen, die angeben,
+      welcher Port es ist
+      (<code class="methodname">FotSink<wbr>.emit_<wbr>saved</code>). Dieselbe Gestalt, mit
+      anderen Namen, haben die Zweige von <code class="literal">fraction</code>,
+      <code class="literal">script</code>, <code class="literal">mark</code>,
+      <code class="literal">fence</code>, <code class="literal">radical</code>,
+      <code class="literal">math<span class="nb">-o</span>perator</code>, <code class="literal">multi<span class="nb">-m</span>ode</code>
+      (dessen Ports die Modi sind, die sein
+      <code class="literal">multi-<wbr>modes:</code> nennt, sodass sie erst bekannt sind,
+      wenn es ausgeführt wird) und <code class="literal">page<span class="nb">-s</span>equence</code>.</p>
+<p class="para">Vier Dinge machen das komplizierter, und jedes hat seinen
+      Datensatz.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Was an einen Port geschickt wird, erbt durch den Port</dt>
+<dd class="listitem"><p class="para">Ein Kopf, der tief in einer Gruppe von Tabellenzeilen
+            geschrieben steht, darf die Merkmale der Flow-Objekte zwischen
+            ihm und dem Tabellenteil nicht übernehmen: Er ist nicht deren
+            Inhalt.
+            Darum verwendet eine Verbindung nicht den Stil-Stack des
+            Kontexts. Ihr Connectable hat eine Kopie davon genommen, als
+            es auf den Stack kam; die Verbindung bekommt eine Kopie dieser
+            Kopie. Solange die Verbindung offen ist, werden Stile nur auf
+            diese zweite Kopie gelegt und nur von ihr heruntergenommen.
+            <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>
+            liefert den Stack der obersten Verbindung oder den des
+            Kontexts
+            (<a class="xref" href="dev-processing.html#dev-processing-current-stack">Abschnitt 10.10.16</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Port kann zweimal zugleich verbunden sein</dt>
+<dd class="listitem"><p class="para">Steht Inhalt mit dem Etikett eines Ports in anderem Inhalt
+            für denselben Port, so kann er nicht in der Warteschlange
+            aufgezeichnet werden, die gerade gefüllt wird. Das Feld
+            <code class="property">connected</code> des Ports zählt die offenen
+            Verbindungen. Die zweite und jede weitere zeichnet in einer
+            eigenen Warteschlange auf
+            (<code class="methodname">SaveFOTBuilder<wbr>.make_node</code>; diese
+            bewahrt auch den Knoten und den Modus auf, mit denen das
+            Abspielen geklammert wird). Der Port hält diese
+            Warteschlangen in <code class="property">save_queue</code>. Ist der
+            Zähler wieder bei null, so werden sie in der Reihenfolge, in
+            der sie begonnen wurden, in die Warteschlange des Ports
+            abgespielt
+            (<code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Etikett kann zum Hauptport führen</dt>
+<dd class="listitem"><p class="para"><span id="dev-processing-ports-indexterm-7" class="indexterm"></span><code class="literal">content<span class="nb">-m</span>ap:</code> gibt den Ports eines
+            Flow-Objekts andere Etiketten, und mit <code class="literal">#f</code>
+            anstelle eines Ports lässt es ein Etikett zum Hauptport
+            führen.
+            <code class="methodname">ProcessContext<wbr>.start_<wbr>map_<wbr>content</code>
+            schreibt die Etiketten des nächstgelegenen Connectables auf
+            dieser Flow-Objekt-Ebene um und legt eines ohne Ports an, wenn
+            es keines gibt. Steht Inhalt mit einem solchen Etikett
+            unmittelbar im Flow-Objekt, so geht er einfach dorthin, wohin
+            die Aufrufe gehen
+            (<code class="methodname">ProcessContext<wbr>.restore_<wbr>connection_<wbr>principal</code>).
+            Von weiter innen geht das nicht, denn dazwischen sind andere
+            Flow-Objekte offen. Der Inhalt wird aufgezeichnet und die
+            Warteschlange in einem
+            <code class="classname">PrincipalQueueRec</code> abgestellt, das die
+            Ebene des Connectables festhält.
+            <code class="methodname">ProcessContext<wbr>.end_<wbr>flow_obj</code> spielt
+            sie ab, sobald diese Ebene wieder erreicht ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Etikett kann nirgendwohin führen</dt>
+<dd class="listitem"><p class="para">Dann meldet
+            <code class="methodname">ProcessContext<wbr>.start_<wbr>connection</code> „no
+            port for label …“ (kein Port für das Etikett), und der Inhalt
+            geht dorthin, wohin die Aufrufe gehen. Da keine Verbindung auf
+            den Stack gelegt wurde, darf das zugehörige
+            <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code> auch
+            keine herunternehmen: <code class="property">n_bad_follow</code> der
+            obersten Verbindung zählt solche Etiketten, und solange der
+            Zähler über null steht, verringert ein Ende nur diesen
+            Zähler.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Zwei kleinere, verwandte Fälle benutzen dieselben Teile.
+      <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code>
+      (<code class="methodname">ProcessContext<wbr>.start_<wbr>discard_<wbr>labeled</code>) ist
+      ein Connectable mit einem einzigen Port, dessen Warteschlange nie
+      abgespielt wird. Und das <code class="literal">mark:</code> eines
+      <code class="literal">emphasizing<span class="nb">-m</span>ark</code> ist ein Sosofo, das vor dem
+      Inhalt übergeben werden muss. Der Zweig dieser Klasse legt deshalb
+      eine bloße Verbindung zu einer Warteschlange auf den Stack
+      (<code class="methodname">ProcessContext<wbr>.push_<wbr>principal_port</code>: kein
+      Connectable, keine Kopie der Stile, kein Knoten), führt das
+      Betonungszeichen aus, nimmt die Verbindung herunter und spielt
+      die Warteschlange ab.</p>
+</section>
+<section id="dev-processing-tables" class="section">
+<h2 class="title"><span class="label">10.7. </span>Tabellen</h2>
+<p class="para"><span id="dev-processing-tables-indexterm-1" class="indexterm"></span><span id="dev-processing-tables-indexterm-2" class="indexterm"></span><span id="dev-processing-tables-indexterm-3" class="indexterm"></span>Die fünf Klassen einer Tabelle
+      (<a class="xref" href="tables.html#tables-objects">Abschnitt 20.1, „Die Flow-Objekte einer Tabelle“ im Buch <cite>Benutzerhandbuch</cite></a>) werden verarbeitet wie andere
+      auch, haben aber einen gemeinsamen Zustand, denn eine Zelle braucht
+      Dinge, die anderswo angegeben wurden: den Stil ihrer Spalte, den
+      Stil ihrer Zeile und, wenn sie es nicht selbst angibt, die Spalte,
+      in der sie steht. <code class="property">table_<wbr>stack</code> ist eine Kette
+      von <code class="classname">TableRec</code>, einem für jede offene Tabelle
+      (eine Tabelle in einer Zelle ist eine zweite):</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> TableRec
+(
+    prev: ref[TableRec]?
+    host: ref[Page]                  <span class="c">; the region of the bracket the table was begun in</span>
+    <span class="k">var</span> row_style: ref[ELObj]?       <span class="c">; the style of the row open</span>
+    <span class="k">var</span> current_column: int          <span class="c">; where the next cell or column goes</span>
+    <span class="k">var</span> in_row: bool
+    <span class="k">var</span> n_columns: int               <span class="c">; the widest row so far</span>
+    <span class="k">var</span> row_connectable_level: int   <span class="c">; the ports open when the row began</span>
+    <span class="k">var</span> covered: ref[Array[int]]     <span class="c">; for each column: rows a spanning cell still covers</span>
+    <span class="k">var</span> column_styles: ref[Array[ref[Array[ref[ELObj]?]]?]]
+)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table</code></dt>
+<dd class="listitem"><p class="para">Legt einen <code class="classname">TableRec</code> auf den Stack,
+            ruft <code class="methodname">FotSink<wbr>.start_<wbr>table</code> auf und
+            erzeugt die vier Rahmenlinien der Tabelle: Für jede wird der
+            Stil, den das <code class="literal">make</code> angegeben hat, oder
+            sonst der tatsächliche Wert von
+            <code class="literal">table-<wbr>border</code> auf den Stack gelegt, ein
+            Aufruf teilt die Rahmenlinie mit, und der Stil wird wieder
+            heruntergenommen
+            (<code class="methodname">ProcessContext<wbr>.emit_<wbr>table_<wbr>border</code>).
+            Nach dem Inhalt schließt der Zweig eine offen gebliebene
+            Zeile, füllt die Zeilen, über die sich Zellen der letzten
+            Zeilen noch erstrecken
+            (<code class="methodname">ProcessContext<wbr>.cover_<wbr>spanned_rows</code>),
+            und nimmt den Datensatz vom Stack.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-p</span>art</code></dt>
+<dd class="listitem"><p class="para">Beginnt die Spalten von Neuem – ein Tabellenteil hat seine
+            eigenen – und ist das oben gezeigte Flow-Objekt mit den Ports
+            <code class="literal">header</code> und
+            <code class="literal">footer</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table-<wbr>column</code></dt>
+<dd class="listitem"><p class="para">Teilt dem Backend die Spalte mit
+            (<code class="methodname">FotSink<wbr>.table_<wbr>column</code>) und bewahrt
+            den Stil des <code class="literal">make</code> für die Zellen auf:
+            <code class="methodname">ProcessContext<wbr>.add_<wbr>table_<wbr>column</code> legt
+            ihn unter der Spalte und der Anzahl der Spalten ab, über die
+            sie sich erstreckt. Eine Spalte ohne Nummer nimmt
+            <code class="property">current_<wbr>column</code>, das dann
+            weiterrückt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-r</span>ow</code></dt>
+<dd class="listitem"><p class="para">Legt keinen Stil auf den Stack. Der Stil wird in
+            <code class="property">row_style</code> aufbewahrt und für jede Zelle
+            auf den Stack gelegt: In dem, was dem Backend mitgeteilt wird,
+            ist eine Zeile kein Vorfahr ihrer Zellen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-c</span>ell</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-processing-tables-indexterm-4" class="indexterm"></span><code class="methodname">ProcessContext<wbr>.process_<wbr>table_cell</code>
+            beginnt eine Zeile, wenn keine offen ist oder wenn die Zelle
+            es mit <code class="literal">starts<span class="nb">-r</span>ow?:</code> verlangt. Die Prozedur
+            legt den Stil der Spalte auf den Stack, in der die Zelle
+            steht, dann den Stil der Zeile, jeden als Sequenz um die
+            Zelle, und dann den eigenen Stil der Zelle. Sie wertet das
+            Merkmal aus, das möglicherweise zu berechnen ist
+            (<code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code>), und ruft
+            <code class="methodname">FotSink<wbr>.start_<wbr>table_cell</code> auf. Sie
+            hält fest, welche Spalten die Zelle überdeckt und für wie viele
+            Zeilen
+            (<code class="methodname">ProcessContext<wbr>.note_<wbr>table_cell</code>).
+            Sie erzeugt die vier Rahmenlinien der Zelle aus den
+            tatsächlichen Werten der vier Merkmale dafür und führt den
+            Inhalt aus. Zuletzt macht sie alles in umgekehrter Folge
+            wieder rückgängig.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Spalte einer Zelle muss bekannt sein, bevor ihre Stile auf
+      den Stack kommen, und die Stile müssen dort liegen, bevor die zu
+      berechnenden Merkmale ausgewertet werden. Deshalb stehen vier
+      Merkmale einer Zelle – <code class="literal">column-<wbr>number:</code>,
+      <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code>,
+      <code class="literal">starts<span class="nb">-r</span>ow?:</code> und <code class="literal">ends<span class="nb">-r</span>ow?:</code> –
+      auch dann nicht in der Nebenkette, wenn sie zu berechnen sind: Sie
+      werden in der Hauptkette ausgewertet, zusammen mit dem
+      <code class="literal">make</code>, und stehen im Datensatz, bevor der Kontext
+      das Flow-Objekt sieht.</p>
+<p class="para">In <code class="methodname">ProcessContext<wbr>.end_<wbr>table_row</code> wird
+      aus einer Tabelle ein Gitter. Für jede Spalte bis zur Breite der
+      breitesten bisherigen Zeile sieht die Prozedur in
+      <code class="property">covered</code> nach. Eine Spalte, die weder eine Zelle
+      dieser Zeile noch eine von oben hereinreichende Zelle überdeckt,
+      bekommt hier eine Zelle, mit den Vorgabewerten und ohne Inhalt. Eine
+      weitere, als <code class="property">missing</code> gekennzeichnete Zelle
+      entsteht hinter der letzten Spalte; mit ihr schließt das Backend die
+      Zeile ab. Dann verringert sich jeder Zähler um eins. Auch
+      <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code> beendet eine
+      Zeile, wenn sie unter der Verbindung begonnen wurde, die gerade
+      endet (<code class="property">row_connectable_<wbr>level</code>): Zellen, die ohne
+      eine Zeile um sie herum an einen Port geschickt werden, lassen ihre
+      Zeile nach dem Ende der Verbindung nicht offen.</p>
+<p class="para">Eine Zeile oder eine Zelle außerhalb jeder Tabelle wird gemeldet
+      („table-row flow object not inside a table“: eine
+      Tabellenzeile außerhalb einer Tabelle), und von ihr bleibt nur ihr
+      Inhalt. Was der Umbruch aus den Aufrufen macht, steht in
+      <a class="xref" href="dev-layout.html#dev-layout-tables">Abschnitt 13.10</a>.</p>
+</section>
+<section id="dev-processing-pages" class="section">
+<h2 class="title"><span class="label">10.8. </span>Seitenfolgen, der Seitentyp und indirekte Sosofos</h2>
+<p class="para"><span id="dev-processing-pages-indexterm-1" class="indexterm"></span>Eine <code class="literal">simple-<wbr>page-<wbr>sequence</code>
+      (<a class="xref" href="pages.html#pages-simple">Abschnitt 18.1, „Die einfache Seite“ im Buch <cite>Benutzerhandbuch</cite></a>) hat sechs Sosofos für ihre Kopf-
+      und Fußzeilen, und jedes kann auf einer ersten Seite und auf einer
+      Vorderseite anders ausfallen. Der Verarbeitungskontext kennt keine
+      Seiten. Deshalb führt er jedes der sechs viermal aus, einmal für jede
+      Kombination, und überlässt dem Backend die Wahl:
+      <code class="property">have_page_type</code> wird wahr,
+      <code class="property">page_type</code> läuft von 0 bis 3, und jedes Stück
+      wird mit
+      <code class="methodname">FotSink<wbr>.start_<wbr>simple_<wbr>page_<wbr>sequence_<wbr>header_<wbr>footer</code>
+      und der Nummer eingeklammert, die sich aus seinem Typ und seiner
+      Stelle ergibt. Ein Sosofo der Art
+      <code class="constant">SOSO_PAGE_TYPE</code>, wie es
+      <code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code> und
+      <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code> liefern, führt einen seiner beiden
+      Teile aus; welchen, entscheidet das Bit von
+      <code class="property">page_type</code>, nach dem es fragt. Ohne Seitentyp
+      erzeugt es nichts. Das gilt allerdings nur vor der ersten einfachen
+      Seitenfolge eines Dokuments, denn der Kontext nimmt den Seitentyp nie
+      zurück, genau wie das Original: Im Inhalt nach den Kopf- und
+      Fußzeilen und in allem, was danach kommt, antwortet ein solches
+      Sosofo für den letzten Typ, die erste Seite, die zugleich
+      Vorderseite ist.</p>
+<p class="para"><span id="dev-processing-pages-indexterm-2" class="indexterm"></span>Eine <code class="literal">page<span class="nb">-s</span>equence</code>
+      (<a class="xref" href="pages.html#pages-models">Abschnitt 18.3, „Seitenmodelle“ im Buch <cite>Benutzerhandbuch</cite></a>) hat keine eigenen Merkmale, die zu
+      berechnen wären, aber ihre Seitenmodelle enthalten Sosofos.
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>page_<wbr>model_<wbr>parts</code>
+      fragt nach den tatsächlichen Werten der vier Merkmale, die
+      Seitenmodelle nennen, und führt für jedes Modell einmal aus, was es
+      erzeugt: die Kopf- und die Fußzeile jeder Region und die
+      Dekorationsflächen. Jedes davon steht zwischen
+      <code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>model_part</code> und
+      <code class="methodname">FotSink<wbr>.end_<wbr>page_<wbr>model_part</code>, mit einer
+      Nummer, die sich aus der laufenden Nummer des Teils und seiner Art
+      ergibt (<code class="constant">MODEL_<wbr>PART_<wbr>HEADER</code>,
+      <code class="constant">MODEL_<wbr>PART_<wbr>FOOTER</code>,
+      <code class="constant">MODEL_<wbr>PART_<wbr>DECORATION</code>). Anstelle eines Sosofos
+      kann ein Modell eine Prozedur enthalten. Sie wird hier aufgerufen
+      (<code class="methodname">ProcessContext<wbr>.process_<wbr>model_<wbr>sosofo</code>), der
+      aktuelle Knoten ist dabei also der Knoten der Seitenfolge
+      (<a class="xref" href="pages.html#pages-generated">Abschnitt 18.3.2, „Kopfzeilen, Fußzeilen und Dekoration“ im Buch <cite>Benutzerhandbuch</cite></a>). Derselbe Durchgang sammelt die
+      Ports, die die Regionen aufnehmen. Sie werden zu den Ports der
+      Seitenfolge. Der Inhalt der Seitenfolge wird danach ausgeführt wie
+      der jedes Flow-Objekts mit Ports, und jede Warteschlange wird als
+      Teil der Art <code class="constant">MODEL_<wbr>PART_PORT</code> übergeben.</p>
+<p class="para"><span id="dev-processing-pages-indexterm-3" class="indexterm"></span><span id="dev-processing-pages-indexterm-4" class="indexterm"></span>Der Inhalt eines indirekten Sosofos hängt von der Seite ab, auf die
+      es gerät: von der Nummer dieser Seite oder davon, wie viele Seiten es
+      gibt. Beides kann der Kontext nicht wissen, während er verarbeitet.
+      Er löst das mit einem zweiten Lauf. Beide Arten von Seitenfolgen
+      geben sich eine Nummer, solange ihre Kopf- und Fußzeilen und die
+      Teile ihrer Modelle ausgeführt werden
+      (<code class="property">part_sequence</code>, gezählt in
+      <code class="property">sequences</code>; überall sonst -1).
+      <code class="methodname">ProcessContext<wbr>.process_<wbr>indirect</code>
+      unterscheidet dann drei Fälle. Außerhalb dessen, was ein Seitenmodell
+      oder eine Kopfzeile erzeugt, und ebenso mit jedem Backend, das keine
+      Seiten setzt (<code class="methodname">FotSink<wbr>.sets_<wbr>indirect</code>), lehnt
+      die Prozedur das Sosofo mit einer Meldung ab, einmal je Lauf. Fehlen die
+      Seiten eines ersten Laufs (<code class="property">layout</code> ist null),
+      erzeugt sie nichts und macht
+      <code class="property">indirect_<wbr>pending</code> wahr. Die Kommandozeile sieht
+      das, wenn der Kontext fertig ist, fragt den Builder nach seinen
+      Seiten (<code class="methodname">PdfFOTBuilder<wbr>.measure</code>) und
+      verarbeitet das Dokument noch einmal, mit einem neuen Builder und
+      einem neuen Kontext, der diese Zahlen bekommen hat
+      (<code class="methodname">ProcessContext<wbr>.set_<wbr>layout</code>). Liegen die
+      Zahlen vor, führt die Prozedur das Sosofo für jede Seite seiner
+      Seitenfolge einmal aus, jedes Mal zwischen
+      <code class="methodname">FotSink<wbr>.start_<wbr>page_<wbr>choice</code> mit der Seite und
+      <code class="methodname">FotSink<wbr>.end_<wbr>page_<wbr>choice</code>, und das Backend
+      setzt die Fassung der Seite, die es gerade umbricht. Die Zahlen
+      stammen aus einem Umbruch, der ohne das Sosofo entstanden ist.
+      Deshalb darf nichts, was es erzeugt, einen Seitenumbruch
+      verschieben, und aus diesem Grund ist es nur in Kopfzeilen, Fußzeilen
+      und Dekorationsflächen zugelassen.</p>
+</section>
+<section id="dev-processing-again" class="section">
+<h2 class="title"><span class="label">10.9. </span>Ein Element, für sich noch einmal verarbeitet</h2>
+<p class="para"><span id="dev-processing-again-indexterm-1" class="indexterm"></span><span id="dev-processing-again-indexterm-2" class="indexterm"></span>Ein Editor, der die Satzmaschine von einem Setzen des Dokuments bis
+      zum nächsten aufbewahrt (<a class="xref" href="dev-session.html">Kapitel 15</a>), ändert
+      einen einzigen Absatz und will die Seiten dazu haben. Die Verarbeitung ist
+      die größere Hälfte eines Laufs, und fast alles daran ergäbe dasselbe
+      wie zuvor. Das PDF-Backend bewahrt deshalb auf, was jedes Element
+      erzeugt hat, und der Kontext hilft ihm dabei auf zwei Weisen. Nach
+      beiden wird die Senke bei jedem Knoten gefragt, und eine Senke ohne
+      dieses Backend oder eine, die gerade für einen Port aufzeichnet,
+      antwortet mit Nein.</p>
+<p class="para"><em class="emphasis">Ein Element, das sich nicht geändert hat, wird
+      übernommen und nicht verarbeitet.</em> In einem Lauf über ein
+      geändertes Dokument wird
+      <code class="methodname">FotSink<wbr>.take_node</code> gefragt, bevor für einen
+      Knoten irgendetwas anderes geschieht. Hat der Builder eine
+      Aufzeichnung dessen, was das Element in diesem Modus erzeugt hat, und
+      ist das Element weder das geänderte noch eines auf dem Weg dorthin,
+      so legt der Builder die alten Knoten seines Baums an die Stelle, an
+      die die neuen kämen, und antwortet mit wahr
+      (<a class="xref" href="dev-session.html#dev-session-change">Abschnitt 15.6</a>).
+      <code class="methodname">ProcessContext<wbr>.process_node</code> kehrt sofort
+      zurück: keine Klammer, keine Regel, kein Aufruf.</p>
+<p class="para"><em class="emphasis">Das geänderte Element wird ohne das verarbeitet, worin
+      es steht.</em> Bei einer Änderung in einem Absatz eines
+      Abschnitts eines Kapitels müssten immer noch die Regeln des Buchs,
+      des Kapitels und des Abschnitts ausgewertet werden, nur um zu dem
+      Absatz zu kommen. Um das zu vermeiden, schreibt der Kontext jedes
+      Mal, wenn ein Element zur Verarbeitung ansteht, seinen eigenen
+      Zustand auf:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> NodeCapture
+(
+    style: ref[StyleStack]            <span class="c">; a copy of the style stack</span>
+    flow_obj_level: int
+    connectable: ref[ConnectableRec]?
+    connectable_level: int
+    have_page_type: bool
+    page_type: int
+    sequences: int
+    part_sequence: int
+    rule_use: int                     <span class="c">; how the rule being evaluated was come to</span>
+)</code></pre>
+<p class="para">Die Kommandozeile gibt dem Kontext ein Array für diese
+      Erfassungen und eine Region, in der sie angelegt werden
+      (<code class="methodname">ProcessContext<wbr>.set_<wbr>captures</code>). Beide gehören
+      zu dem, was zwischen den Läufen aufbewahrt wird. In Schritt 3 von
+      <code class="methodname">ProcessContext<wbr>.process_node</code> wird das Element
+      erfasst, wenn das Backend eine Nummer dafür nennt
+      (<code class="methodname">FotSink<wbr>.capture_id</code>: die Nummer, unter der
+      der Builder es kennt, <a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>) und wenn
+      der Kontext in einem Zustand ist, den eine Erfassung beschreiben kann
+      (<a class="xref" href="dev-processing.html#dev-processing-capture">Abschnitt 10.10.5</a>). Bei einer Änderung sucht
+      die Kommandozeile das innerste Element, das alles Geänderte enthält
+      und erfasst ist
+      (<code class="methodname">PdfFOTBuilder<wbr>.resume_at</code>), lässt den Builder
+      die Stelle öffnen, an der die alten Knoten dieses Elements standen,
+      und ruft <code class="methodname">ProcessContext<wbr>.resume</code> mit dem Knoten und der
+      Erfassung auf. Diese Prozedur schreibt die Felder der Erfassung in
+      den Kontext zurück, den Stil-Stack als frische Kopie, und ruft
+      <code class="methodname">ProcessContext<wbr>.process_node</code> im Anfangsmodus
+      auf. Die Regel des Elements findet dann die Stile, die Ebene der
+      Flow-Objekte, die Ports, den Seitentyp und die Regel über ihr so vor,
+      wie sie waren, und nichts um das Element herum wurde ausgewertet.
+      Kommt kein Element in Frage, wird das Dokument von seiner Wurzel an
+      verarbeitet, und jedes Element, das sich nicht geändert hat, wird
+      übernommen.</p>
+<p class="para">Einen Lauf über ein geändertes Dokument führen der Interpreter
+      und der Builder des vorigen Laufs aus, und zwar in dem Speicher, den
+      dieser Lauf hinterlassen hat. Nichts, was einer der beiden für das
+      Dokument ausgearbeitet hat, wird zwischen den beiden Läufen
+      freigegeben (<a class="xref" href="dev-session.html#dev-session-kept">Abschnitt 15.2</a>). Nur deshalb kann
+      eine Erfassung, die auf einer Speicherseite des Laufs liegt, der das
+      Dokument als Ganzes gesetzt hat, in einem späteren Lauf gelesen
+      werden.</p>
+<p class="para">Die Erfassung ist billig, weil sie wenig kopiert. Der Stil-Stack
+      ist ein Array von Zeigern. Die Einträge, auf die sie zeigen, liegen
+      in den Regionen der Klammern um das Element herum, und genau
+      deswegen werden diese Regionen aufbewahrt
+      (<a class="xref" href="dev-processing.html#dev-processing-captured-region">Abschnitt 10.10.4</a>). Die
+      Connectables werden gar nicht kopiert.</p>
+</section>
+<section id="dev-processing-hold" class="section">
+<h2 class="title"><span class="label">10.10. </span>Was gelten muss</h2>
+<section id="dev-processing-bracket" class="section">
+<h3 class="title"><span class="label">10.10.1. </span>Was die Auswertung eines Knotens belegt, vergeht mit dessen Klammer: Was sie überleben muss, wird herauskopiert oder in der Arena des Laufs erzeugt</h3>
+<p class="para"><span id="dev-processing-bracket-indexterm-1" class="indexterm"></span><span id="dev-processing-bracket-indexterm-2" class="indexterm"></span><span id="dev-processing-bracket-indexterm-3" class="indexterm"></span>Das Original hat eine Speicherbereinigung. Diese Satzmaschine belegt
+        Speicher in Regionen und gibt eine Region als Ganzes frei
+        (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Der meiste Abfall eines Laufs
+        entsteht bei der Verarbeitung: jeder Zwischenwert einer Regel, der
+        Baum des Sosofos, die Datensätze der Flow-Objekte, die Stile, die
+        virtuellen Maschinen für einzelne Auswertungen, die Einträge des
+        Stil-Stacks, die Warteschlangen der Ports. Nichts davon wird noch
+        gebraucht, wenn der Knoten fertig ist, denn bis dahin sind Aufrufe
+        daraus geworden. Deshalb legt
+        <code class="methodname">ProcessContext<wbr>.process_node</code> um jeden
+        Knoten eine Klammer:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> saved_region <span class="n">this</span>.interp.get_eval_region()
+<span class="k">let</span> parent <span class="n">this</span>.interp.get_host()
+<span class="k">let</span> scratch parent.allocate_exclusive_page()
+<span class="k">let</span> saved_memo_for <span class="n">this</span>.interp.get_memo_for()
+<span class="k">let</span> saved_memo <span class="n">this</span>.interp.get_memo_region()
+<span class="k">let</span> memo scratch.allocate_exclusive_page()
+<span class="k">let</span> saved_views <span class="n">this</span>.interp.get_view_region()
+<span class="k">let</span> views scratch.allocate_exclusive_page()
+<span class="n">this</span>.interp.set_eval_region(scratch)
+<span class="n">this</span>.interp.set_memo(scratch, memo)
+<span class="n">this</span>.interp.set_views(views)
+<span class="c">; ... the node is processed ...</span>
+<span class="n">this</span>.interp.set_eval_region(saved_region)
+<span class="n">this</span>.interp.set_memo(saved_memo_for, saved_memo)
+<span class="n">this</span>.interp.set_views(saved_views)
+parent.deallocate_exclusive_page(scratch)</code></pre>
+<p class="para"><code class="methodname">Interpreter<wbr>.get_host</code> liefert die
+        Speicherseite, auf der alles angelegt wird, was „dem Interpreter“
+        gehört. Außerhalb der Verarbeitung ist das die Arena des Laufs, die
+        so lange lebt wie der Lauf. Innerhalb einer Klammer ist es die
+        Region der Klammer (<code class="property">eval_region</code>). Die Klammern
+        sind ineinander geschachtelt wie die Rekursion, und jede Region
+        wird aus der Region um sie herum genommen. Sicher ist das Freigeben
+        durch eine einzige Invariante, die Richtung der Zeiger: Etwas in
+        einer inneren Region darf in eine äußere zeigen, nie
+        umgekehrt.</p>
+<p class="para">Eine Klammer besteht aus drei Regionen. Die zweite, die
+        Memo-Region, ist für das da, was ein Wert erst bei Bedarf ergänzt,
+        nachdem er erzeugt wurde: das Array, das eine Knotenliste auf
+        Anfrage füllt, die flache Form einer Zeichenkette, die aus Stücken
+        zusammengesetzt ist. Solcher Speicher darf nicht hinter dem Wert in
+        dessen eigener Region liegen; die Gründe dafür liegen bei der
+        Rahmenmarke (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>).
+        <code class="methodname">Interpreter<wbr>.memo_host</code> leitet ihn in die
+        Memo-Region der Klammer, wenn der Wert in dieser Klammer erzeugt
+        wurde, und sonst in die Arena des Laufs. Die dritte, die
+        Sichtenregion, enthält die Puffer der Knotenlisten, die sich beim
+        Abfragen füllen
+        (<code class="methodname">Interpreter<wbr>.view_host</code>); die Rahmenmarke
+        nimmt sie Stackrahmen für Stackrahmen zurück. Beide Regionen werden
+        aus der ersten genommen und vergehen mit ihr.</p>
+<p class="para">Was gelten muss, folgt daraus.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Was auf <code class="methodname">Interpreter<wbr>.get_host</code>
+            angelegt wird, während ein Knoten verarbeitet wird, ist weg,
+            sobald der Knoten fertig ist. Ein Backend, das etwas aus einem
+            Aufruf behält, kopiert es noch während des Aufrufs; eine
+            Warteschlange kopiert, was sie aufzeichnet, auf ihre eigene
+            Speicherseite (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Was der Interpreter selbst behalten muss, wird auf
+            <code class="methodname">Interpreter<wbr>.get_<wbr>perm_host</code> erzeugt, der
+            Arena des Laufs, gleichgültig, welche Klammer offen ist:
+            Symbole und Bezeichner, die in die Namenstabelle aufgenommen
+            werden, der Wert einer Definition, der erst während der
+            Ausführung einer Regel berechnet wird, die Nummer eines Ports
+            eines Seitenmodells
+            (<code class="methodname">Interpreter<wbr>.port_id</code>). Eine Liste, die
+            der Datensatz eines Merkmals über den Aufruf hinaus behält,
+            wird dort noch einmal erzeugt
+            (<code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> bei
+            Seitenmodellen und bei <code class="literal">line<span class="nb">-d</span>ash:</code>), denn die
+            Liste, die der Ausdruck des Stylesheets geliefert hat, liegt in
+            der Klammer.</p>
+</li>
+<li class="listitem"><p class="para">Eine neue Stelle, die eine Klammer öffnet, trägt alle drei
+            Regionen neu ein und stellt alle drei wieder her. Neben
+            <code class="methodname">ProcessContext<wbr>.process_node</code> gibt es
+            eine Stelle, die das alles tut: Der Zweig für
+            <code class="literal">entity</code> gibt dem Inhalt jeder Datei,
+            die er schreibt, eine eigene Klammer, damit eine Regel, die tausend Dateien schreibt, den
+            Abfall aller Dateien nicht festhält, bis sie zurückkehrt. Eine
+            Klammer, die die Region einträgt und
+            <code class="methodname">Interpreter<wbr>.set_memo</code> vergisst, ist
+            nicht falsch, nur verschwenderisch: Ihre Memos kommen in die
+            Arena des Laufs und bleiben dort.</p>
+</li>
+<li class="listitem"><p class="para">Die Region wird nur über
+            <code class="methodname">Interpreter<wbr>.set_<wbr>eval_<wbr>region</code>
+            gewechselt, das der Rahmenmarke Bescheid gibt. Schriebe man
+            direkt in das Feld, so ginge die Marke weiter von einer Region
+            aus, die es nicht mehr gibt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Zeiger, der die Regel verletzt, liest freigegebenen
+        Speicher. Oft fällt das nicht auf: Die Speicherseite ist noch da,
+        mit ihrem alten Inhalt, bis etwas anderes darauf angelegt wird. Teile
+        der Suiten der Satzmaschine laufen deshalb so, dass jede
+        freigegebene Speicherseite überschrieben wird
+        (<code class="envar">SCALY_<wbr>POISON</code>:
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code>,
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>). Eine Änderung
+        daran, was wo liegt, wird zuerst auf diese Weise geprüft, bevor man
+        ihr traut.</p>
+</section>
+<section id="dev-processing-host" class="section">
+<h3 class="title"><span class="label">10.10.2. </span>Ein Datensatz, den weiter innen liegende Knoten ergänzen, belegt Speicher auf seinem eigenen <code class="property">host</code></h3>
+<p class="para">Ein <code class="classname">TableRec</code>, ein
+        <code class="classname">ConnectableRec</code>, ein
+        <code class="classname">PortRec</code> und ein
+        <code class="classname">PrincipalQueueRec</code> werden in einer Klammer
+        erzeugt, und aus Klammern innerhalb dieser Klammer wird in sie
+        geschrieben: Eine Zelle, die drei Elemente weiter innen steht, trägt
+        ein, was sie in ihrer Tabelle überdeckt, ein Etikett fügt einem Port eine
+        Warteschlange hinzu. Jeder dieser Datensätze hat ein Feld
+        <code class="property">host</code>, die Region, die bei seiner Erzeugung die
+        aktuelle war. Alles, was er später zu eigen bekommt, wird dort
+        angelegt, nämlich das neue Array von Warteschlangen in
+        <code class="methodname">ProcessContext<wbr>.end_<wbr>connection</code>, die
+        Warteschlange einer zweiten Verbindung, die Liste der
+        Spaltenstile, und nicht auf
+        <code class="methodname">Interpreter<wbr>.get_host</code>, denn das ist in
+        diesem Augenblick die innere Klammer. Ein Array, das in der inneren
+        Klammer erzeugt und in den äußeren Datensatz eingehängt wird, ist
+        genau der Zeiger von außen nach innen, den die vorige Regel
+        verbietet: Er zeigt ins Leere, sobald der innere Knoten fertig ist,
+        und die nächste Zelle liest ihn.</p>
+<p class="para">Der Stack des Schleifenschutzes hat keine Klammer, zu der er
+        gehören könnte; er liegt auf der Speicherseite des Kontexts
+        selbst.</p>
+</section>
+<section id="dev-processing-column-style" class="section">
+<h3 class="title"><span class="label">10.10.3. </span>Ein Stil, der erst nach dem Ende seiner Klammer auf den Stack gelegt wird, bewahrt die Klammer</h3>
+<p class="para"><span id="dev-processing-column-style-indexterm-1" class="indexterm"></span>Ein Stil liegt in der Klammer, in der sein <code class="literal">make</code>
+        ausgewertet wurde. Das genügt, solange er auf den Stack gelegt und
+        wieder heruntergenommen wird, während diese Klammer offen ist, und
+        so ist es bei jedem Flow-Objekt außer einem. Der Stil einer
+        <code class="literal">table-<wbr>column</code> wird im
+        <code class="classname">TableRec</code> aufbewahrt, und erst die Zellen
+        legen ihn auf den Stack, lange nachdem die Spalte ausgeführt wurde.
+        Wenn die Regel der Tabelle selbst die Spalten erzeugt, ist das die
+        Klammer der Tabelle, und die ist noch offen. Aber ein Dokument kann
+        neben den Tabellenzeilen für jede Spalte ein eigenes Element haben.
+        Dann liegt der Stil in der Klammer dieses Elements, und diese ist
+        schon geschlossen, bevor die erste Zelle kommt.</p>
+<p class="para"><code class="methodname">ProcessContext<wbr>.add_<wbr>table_<wbr>column</code> belegt
+        deshalb <code class="property">keep_until</code> mit der Region der Klammer
+        der Tabelle, sobald die Prozedur einen Stil ablegt, und
+        <code class="methodname">ProcessContext<wbr>.process_node</code> sieht vor dem
+        Freigeben in dieses Feld: Solange es belegt ist und nicht die
+        eigene Region dieser Klammer nennt, wird die Region nicht
+        freigegeben. Die Klammer der Tabelle leert das Feld und gibt sich
+        selbst frei, und alles, was aus ihr genommen wurde, geht mit. Der Preis
+        dafür: Von der ersten solchen Spalte bis zum Ende des Knotens, der
+        die Tabelle erzeugt hat, wird darunter nichts freigegeben. Der Stil
+        einer Tabellenzeile wird nur verwendet, solange die Zeile offen
+        ist, und braucht nichts davon.</p>
+<p class="para">Ohne das Feld legen die Zellen einen Stil aus einer
+        freigegebenen Region auf den Stack: Die Satzmaschine stürzt in
+        <code class="methodname">StyleStack<wbr>.push_<wbr>continue</code> ab. Werden
+        freigegebene Speicherseiten überschrieben, so stürzt sie gar
+        nicht ab, sondern verliert die Merkmale der Spalte ohne ein Wort. Alles
+        Neue, das einen Wert einer Regel in einem Datensatz des Kontexts
+        ablegt und nach dem Ende des Knotens verwendet, hat dieselbe Wahl:
+        den Wert auf dem <code class="property">host</code> des Datensatzes
+        erzeugen oder die Klammer aufbewahren.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>columnstyles.dsl</code> ist
+        das Dokument mit solchen Spalten.</p>
+</section>
+<section id="dev-processing-captured-region" class="section">
+<h3 class="title"><span class="label">10.10.4. </span>Die Region einer Klammer bleibt, wenn ein Element darin erfasst wurde, und in der Klammer eines Elements, das nicht erfasst wurde, wird kein Element erfasst</h3>
+<p class="para"><span id="dev-processing-captured-region-indexterm-1" class="indexterm"></span>Eine <code class="classname">NodeCapture</code> enthält eine Kopie des
+        Arrays des Stil-Stacks, und die Einträge darin liegen in den
+        Klammern der Elemente um das erfasste herum: Jeden hat die Regel
+        eines dieser Elemente auf den Stack gelegt. Verwendet wird eine
+        Erfassung in einem späteren Lauf, wenn all diese Klammern längst
+        geschlossen sind. Sie dürfen also nicht freigegeben werden.
+        <code class="methodname">ProcessContext<wbr>.process_node</code> zählt jede
+        Erfassung in <code class="property">captured_<wbr>count</code>, merkt sich den
+        Stand beim Öffnen einer Klammer und gibt am Ende die Region nur
+        frei, wenn der Zähler noch denselben Stand hat: Wurde kein Element
+        darin erfasst, zeigt nichts hierher. Die Blätter des Dokuments, und
+        das sind die meisten seiner Elemente, werden freigegeben wie
+        eh und je.</p>
+<p class="para">Erst durch die zweite Hälfte der Regel reicht die erste aus.
+        Ein Element, das nicht erfasst wird, weil es in einer Tabelle, in
+        einem Modus oder in einem Port steht, erhöht
+        <code class="property">uncaptured</code>, solange es offen ist, und nichts
+        wird erfasst, während dieser Zähler über null steht. Sonst könnte
+        in einem nicht erfassten Element ein anderes erfasst werden, und
+        die Klammer des nicht erfassten, die nicht auf die Zahl der
+        Erfassungen sieht, würde um das erfasste herum freigegeben.</p>
+<p class="para">Ein Lauf für einen Host, der die Satzmaschine aufbewahrt, gibt
+        deshalb die Regionen seiner inneren Elemente nicht frei; das
+        gehört zu dem Preis, den ein solcher Host zahlt
+        (<a class="xref" href="dev-session.html#dev-session-memory">Abschnitt 15.11</a>). Ein Lauf, der nichts
+        erfasst, und das ist jeder Lauf der Kommandozeile für sich allein,
+        gibt jede Klammer frei außer denen der vorigen Regel.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> setzt seine
+        Änderungen ein zweites Mal und überschreibt dabei jede freigegebene
+        Speicherseite. Daran zeigt sich eine Erfassung, deren Klammer
+        verschwunden ist.</p>
+</section>
+<section id="dev-processing-capture" class="section">
+<h3 class="title"><span class="label">10.10.5. </span>Was ein Kontext von einem Element in dessen Inhalt oder von einem Geschwisterelement zum nächsten mitnimmt, steht in <code class="classname">NodeCapture</code> oder ist ein Grund, nicht zu erfassen</h3>
+<p class="para">Ein Element, das über
+        <code class="methodname">ProcessContext<wbr>.resume</code> verarbeitet wird,
+        muss den Kontext so vorfinden, wie es ihn im Lauf über das ganze
+        Dokument vorgefunden hat. Für jedes Feld des Kontexts, das während
+        der Verarbeitung eines Knotens geschrieben und während der
+        Verarbeitung eines anderen gelesen wird, muss gesorgt sein, und das
+        geht nur auf zwei Wegen: Entweder kommt es in die Erfassung und wird
+        zurückgeschrieben, oder der Zustand, in dem es darauf ankommt, ist
+        ein Zustand, in dem nichts erfasst wird. So steht es zurzeit im
+        Code:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was mitgenommen wird</th>
+<th class="entry" scope="col">Wie dafür gesorgt ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der Stil-Stack</td>
+<td class="entry">erfasst, als Kopie; zurückgeschrieben als Kopie der Kopie, weil der Lauf Stile darauf legt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">flow_obj_<wbr>level</code>, <code class="property">connectable_<wbr>stack</code>, <code class="property">connectable_<wbr>level</code></td>
+<td class="entry">erfasst</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">have_page_type</code>, <code class="property">page_type</code>, <code class="property">sequences</code>, <code class="property">part_sequence</code></td>
+<td class="entry">erfasst</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">rule_use</code></td>
+<td class="entry">erfasst (<a class="xref" href="dev-processing.html#dev-processing-rule">Abschnitt 10.10.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry">der Modus</td>
+<td class="entry">keine Erfassung in einem benannten Modus; <code class="methodname">ProcessContext<wbr>.resume</code> verarbeitet im Anfangsmodus</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">connection_<wbr>stack</code></td>
+<td class="entry">keine Erfassung, wenn die Basisverbindung nicht die einzige ist: Was an einen Port geht, wird nicht erfasst</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">table_<wbr>stack</code> und damit <code class="property">keep_until</code></td>
+<td class="entry">keine Erfassung in einer Tabelle</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">principal_<wbr>queues</code></td>
+<td class="entry">keine Erfassung, solange eine Warteschlange abgestellt ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">layout</code></td>
+<td class="entry">keine Erfassung im zweiten Lauf für indirekte Sosofos</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">uncaptured</code></td>
+<td class="entry">keine Erfassung unter einem Element, das nicht erfasst wurde</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Für eine Änderung ist die Regel eine Frage, und zwar die erste,
+        die man bei einem neuen Feld von
+        <code class="classname">ProcessContext</code> stellt: Liest es ein anderer
+        Knoten als der, der es geschrieben hat? Wenn ja, dann kommt das
+        Feld in <code class="classname">NodeCapture</code>, an die eine Stelle, die
+        ein Element erfasst, und in
+        <code class="methodname">ProcessContext<wbr>.resume</code>. Oder es kommt eine
+        Bedingung in das <code class="literal">if</code>, das entscheidet, ob erfasst
+        wird. Dieselbe Frage stellt sich beim Builder für das, was er
+        mitnimmt (<a class="xref" href="dev-session.html#dev-session-change">Abschnitt 15.6</a>), und beim Umbruch
+        (<a class="xref" href="dev-layout.html#dev-layout-carried">Abschnitt 13.16.2</a>).</p>
+<p class="para">Ein Feld ist weder erfasst noch ein Grund: der Stack des
+        Schleifenschutzes. Ein wieder aufgenommenes Element beginnt mit dem
+        Stack, wie ihn der Lauf hinterlassen hat. Eine Schleife, die durch
+        ein Element darüber läuft, wird deshalb womöglich eine Runde später
+        gefunden als in einem Lauf über das ganze Dokument. Einen
+        Unterschied bedeutet das nur bei einem Dokument, dessen Stylesheet
+        ohnehin schon fehlerhaft ist.</p>
+<p class="para">Ein vergessenes Feld führt erst nach einer Änderung zu einer
+        falschen Seite, nur bei dem Element, das wieder aufgenommen wurde,
+        und nur in Dokumenten, in denen der betreffende Zustand vorkommt.
+        Keine Suite, die Dokumente als Ganzes setzt, kann das sehen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> kann es: Der Test
+        zieht in einem Dokument aus Teilen, die wieder Teile enthalten,
+        zufällig Änderungen, lässt jede von einer aufbewahrten Satzmaschine
+        und von einem Lauf über das ganze Dokument setzen und vergleicht
+        die Seiten Byte für Byte, samt den Regeln, die sie nennen. Er zählt
+        außerdem <code class="property">resumed</code>, die Änderungen, für die
+        keine Regel um das geänderte Element herum ausgewertet wurde,
+        vergleicht diesen Zählwert mit der Zahl der Änderungen, die in
+        einem Teil lagen, und schlägt fehl, wenn sich die beiden
+        unterscheiden. Eine allzu großzügig hinzugefügte Bedingung würde
+        sonst aus jeder Änderung einen Lauf über das ganze Dokument machen,
+        der jeden Vergleich besteht und bei jedem Tastendruck die Zeit des
+        ganzen Dokuments kostet.</p>
+</section>
+<section id="dev-processing-taken" class="section">
+<h3 class="title"><span class="label">10.10.6. </span>Ein übernommenes Element wird überhaupt nicht verarbeitet: Ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</h3>
+<p class="para"><span id="dev-processing-taken-indexterm-1" class="indexterm"></span>Wenn <code class="methodname">FotSink<wbr>.take_node</code> mit wahr antwortet,
+        hat <code class="methodname">ProcessContext<wbr>.process_node</code> für das
+        Element nichts getan und tut auch nichts mehr. Jeder Zähler, den
+        der Kontext bei der Verarbeitung des Elements weitergezählt hätte,
+        steht noch, wo er stand. Für das meiste im Kontext ist das richtig,
+        denn was ein Element daran ändert, wird rückgängig gemacht, wenn
+        das Element endet. Falsch ist es für alles, was ein Element seinem
+        nächsten Geschwister hinterlässt, und genau das kommt bei einer
+        Tabelle vor: Jede Zelle ändert
+        <code class="property">current_<wbr>column</code> und
+        <code class="property">covered</code> des
+        <code class="classname">TableRec</code> für die Zellen hinter ihr. Eine
+        übernommene Zelle ließe ihre Nachbarin in der falschen Spalte
+        stehen. Der Kontext fragt deshalb gar nicht erst, solange
+        <code class="property">table_<wbr>stack</code> belegt ist: In einer Tabelle wird
+        jedes Element verarbeitet, in jedem Lauf.</p>
+<p class="para">Kommt im Kontext ein neuer Zustand dieser Art hinzu, etwa eine
+        Zählung von Listenpunkten oder eine Erinnerung an das vorige
+        Element, so ist er entweder ein zweiter Grund, nicht zu fragen,
+        und steht dann neben dem ersten, oder er wird dem Builder mitgeteilt
+        und dort zusammen mit dem Element aufgezeichnet. Der Builder hat
+        eigene Gründe, abzulehnen; sie betreffen das, was er aufgezeichnet
+        hat (<a class="xref" href="dev-session.html#dev-session-change">Abschnitt 15.6</a>).</p>
+</section>
+<section id="dev-processing-aside" class="section">
+<h3 class="title"><span class="label">10.10.7. </span>Inhalt verlässt die Dokumentreihenfolge nur über <code class="methodname">FotSink<wbr>.set_save</code> und kommt nur über <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> zurück</h3>
+<p class="para">Das PDF-Backend zeichnet als Erzeugnis jedes Elements die
+        Aufrufe auf, die zwischen dem Anfang und dem Ende seines Knotens
+        ankommen. Inhalt, der an einen Port geschickt wird, kommt nicht
+        dort an, sondern später und außerhalb seines Elements, wenn die
+        Warteschlange abgespielt wird. Eine Aufzeichnung, die davon nichts
+        weiß, würde in einem späteren Lauf als das ganze Element
+        übernommen, und was beiseitegelegt wurde, würde fehlen oder doppelt
+        erscheinen. Die Senke kennzeichnet deshalb jede Warteschlange, wenn
+        sie sich zu füllen beginnt, und teilt dem Builder mit, wenn sie
+        zurückkommt. Der Builder zeichnet ein Element nicht auf, wenn eine
+        darin begonnene Warteschlange außerhalb zurückgekommen ist oder
+        eine vorher begonnene innerhalb
+        (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>).</p>
+<p class="para">Der Anteil des Kontexts daran ist klein und streng geregelt.
+        Wohin die Aufrufe gehen, ändert er in einer einzigen Prozedur,
+        <code class="methodname">ProcessContext<wbr>.apply_<wbr>conn_<wbr>target</code>, die
+        <code class="methodname">FotSink<wbr>.set_save</code> aufruft. Zurück holt er
+        den Inhalt mit <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> und
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> und auf keinem
+        anderen Weg. Eine neue Klasse mit Ports wird mit
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>ports</code> und diesen
+        Aufrufen geschrieben, wie die anderen auch. Was nicht geschrieben
+        werden darf, ist ein zweiter Mechanismus: ein Sosofo, das in einem
+        Feld beiseitegelegt und später unter einem anderen Knoten
+        ausgeführt wird, oder eine eigene Warteschlange des Kontexts. Der
+        Inhalt käme dann verspätet beim Builder an, ohne dass der Builder
+        davon erfährt, und die erste Änderung in einem solchen Dokument
+        ergäbe eine veraltete Seite. Der Kontext erfasst außerdem nichts,
+        solange eine Verbindung offen ist
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Abschnitt 10.10.5</a>), denn ein Element,
+        dessen Aufrufe in eine Warteschlange gehen, hat im Baum des
+        Builders keine Stelle, an der es wieder aufgenommen werden
+        könnte.</p>
+</section>
+<section id="dev-processing-rule" class="section">
+<h3 class="title"><span class="label">10.10.8. </span>Die Regel eines Knotens wird nach <code class="methodname">FotSink<wbr>.start_node</code> mitgeteilt, geht mit dem Inhalt durch einen Port und wird noch einmal mitgeteilt, wenn eine andere Regel die Verarbeitung an sie zurückgibt</h3>
+<p class="para"><span id="dev-processing-rule-indexterm-1" class="indexterm"></span><span id="dev-processing-rule-indexterm-2" class="indexterm"></span>Mit <code class="option"><span class="nb">--o</span>rigins</code> gibt die Seitenbeschreibung für
+        jede Zeile, jede Marke und jeden Textlauf an, welche
+        Konstruktionsregel des Stylesheets sie erzeugt hat und von welcher
+        Regel aus diese erreicht wurde
+        (<a class="xref" href="page-description.html#page-description-rules">Abschnitt 24.3.5, „Welche Regel es erzeugt hat“ im Buch <cite>Benutzerhandbuch</cite></a>,
+        <a class="xref" href="dev-pages.html#dev-pages-rules">Abschnitt 14.10</a>). Der Builder kann das nur
+        angeben, weil der Kontext es ihm mitteilt.
+        <code class="property">ruled</code> ist wahr, wenn die Senke Regeln angibt
+        (<code class="methodname">FotSink<wbr>.says_<wbr>rules</code>). Dann tut der
+        Kontext für jeden Knoten zweierlei, und zwar in der Schleife von
+        <code class="methodname">ProcessContext<wbr>.process_node</code>, sobald
+        <code class="methodname">ProcessingMode<wbr>.find_<wbr>match</code> eine
+        Konstruktionsregel oder keine Regel geliefert hat:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.rule_use := <span class="n">this</span>.rule_taken(rule, mode,
+    <span class="n">this</span>.match_spec.to_initial <span class="k">and</span> mode.get_name().get_size() &#60;&#62; <span class="n">0</span>)
+<span class="k">if</span> sg0 &#60;&#62; <span class="n">null</span>
+    sg0.node_rule(<span class="n">this</span>.rule_use)</code></pre>
+<p class="para">Mitgeteilt wird nicht eine Regel, sondern eine
+        <em class="emphasis">Verwendung</em>: eine Regel zusammen mit der
+        Verwendung, von der aus sie erreicht wurde. Dieselbe Regel, von
+        zwei Stellen aus erreicht, ergibt also zwei Verwendungen, und eine
+        Seite kann die ganze Kette angeben. Die Tabellen der Regeln und
+        der Verwendungen führt der Builder.
+        <code class="methodname">ProcessContext<wbr>.rule_<wbr>taken</code> fragt ihn, ob
+        diese Regel unter der Verwendung, die gerade ausgewertet wird
+        (<code class="property">rule_use</code>, an der Wurzel -1), schon bekannt
+        ist (<code class="methodname">FotSink<wbr>.use_<wbr>known</code>), und fügt sie
+        hinzu, wenn sie es nicht ist. Eine Regel wird an zwei Adressen
+        erkannt, der ihrer Aktion und der des Modus, und nur einmal
+        beschrieben (<code class="methodname">FotSink<wbr>.rule_add</code>). Zur
+        Beschreibung gehören die Datei, die Zeile und das Zeichen, die
+        ihre Meldungen nennen würden, der Modus, zu dem sie gehört, und
+        ihre Art: <code class="literal">element</code>, <code class="literal">default</code>,
+        <code class="literal">id</code>, <code class="literal">root</code> oder
+        <code class="literal">none</code>, wenn keine Regel gepasst hat und die
+        Kinder verarbeitet werden. Wird eine Regel des Anfangsmodus
+        gewählt, während ein benannter Modus verarbeitet wird, so kommt
+        der Name dieses Modus hinzu. (Für eine Abfrageregel gibt es keine
+        Art, weil die Satzmaschine keine solchen Regeln hat, und eine mit
+        <code class="literal">or<span class="nb">-e</span>lement</code> geschriebene Regel ist eine
+        Elementregel.) Am Ende des Knotens hat
+        <code class="property">rule_use</code> wieder den Wert von vorher.</p>
+<p class="para">Für die Reihenfolge muss viererlei gelten.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Nach dem Beginn des Knotens und bevor die Regel
+            etwas bewirkt.</em> Der Builder heftet eine Verwendung
+            an den Knoten, den <code class="methodname">FotSink<wbr>.start_node</code>
+            geöffnet hat, und bei diesem Aufruf ist die Regel noch nicht
+            bekannt: Gesucht wird sie erst danach. Deshalb ist
+            <code class="methodname">FotSink<wbr>.node_rule</code> ein eigener Aufruf,
+            und er kommt vor
+            <code class="methodname">ProcessContext<wbr>.process_<wbr>sosofo</code> oder
+            <code class="methodname">ProcessContext<wbr>.process_<wbr>children</code>. Eine
+            Stilregel wird nicht mitgeteilt; mitgeteilt wird nur eine
+            Regel, die etwas aufbaut.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Durch einen Port, zusammen mit dem
+            Inhalt.</em> Solange die Senke aufzeichnet, wird dieser
+            Aufruf mit den übrigen aufgezeichnet
+            (<code class="constant">SV_NODE_RULE</code>). Ginge er sofort an den
+            Builder, so würde er die Regel für das nennen, was der Builder
+            gerade offen hat, und der Inhalt trüge beim Abspielen die
+            Regel dessen, der ihn abspielt. Aus demselben Grund teilt
+            <code class="methodname">ProcessContext<wbr>.connection_<wbr>start_node</code>
+            die Verwendung noch einmal mit, und zwar nach dem Knoten, den
+            die Prozedur am Anfang einer Warteschlange öffnet. Die Fragen an die
+            Tabellen und die Einträge darin werden dagegen nie
+            aufgezeichnet: Sie werden sofort beantwortet, was auch immer
+            mit dem Inhalt geschieht.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Noch einmal, wenn eine Regel die Verarbeitung
+            zurückgibt.</em>
+            <code class="methodname">ProcessContext<wbr>.next_<wbr>match</code> teilt die
+            Regel mit, zu der die Prozedur weitergeht, und zwar als von
+            der fragenden Regel aus erreicht. Ist die neue Regel fertig, so
+            stellt die Prozedur den alten Wert von
+            <code class="property">rule_use</code> wieder her
+            <em class="emphasis">und teilt der Senke die alte Verwendung noch einmal
+            mit</em>. Denn was die fragende Regel nach ihrem
+            <code class="literal">(next<span class="nb">-m</span>atch)</code> erzeugt, stammt wieder von ihr
+            selbst.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">In der Erfassung.</em> Ein wieder
+            aufgenommenes Element wird unter der Verwendung verarbeitet,
+            die es hatte. Stünde <code class="property">rule_use</code> nicht in
+            <code class="classname">NodeCapture</code>, so würde seine Regel
+            mitgeteilt, als wäre sie von nirgendwo aus erreicht, und für
+            alles, was in dem Element steht, wäre die Kette
+            abgeschnitten.</p>
+</li>
+</ul>
+</div>
+<p class="para">An einer falschen Reihenfolge scheitert kein Lauf. Sie führt
+        dazu, dass eine Seite eine andere Regel angibt als die, die eine
+        Zeile gesetzt hat, und ein Editor zeigt diese Regel seinem
+        Benutzer. <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> prüft jede
+        Art, wie eine Regel erreicht werden kann, je einmal, und zwar in
+        dem Dokument, dessen Stylesheet
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>rules.dsl</code> ist: eine
+        Wurzelregel, eine Regel in einem Modus, den eine andere verlangt,
+        einen Modus, der mit den Regeln des Anfangsmodus weitergeht, die
+        Regel einer ID, <code class="literal">next<span class="nb">-m</span>atch</code>, eine Standardregel,
+        Zellen, deren Absätze die Regel ihrer Tabellenzeile erzeugt hat,
+        und ein Element ohne Regel.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> prüft die Regeln
+        eines wieder aufgenommenen Elements an einem Lauf
+        über das ganze Dokument.</p>
+<p class="para">Eine Bemerkung zu den Namen: <code class="literal">use</code> ist ein
+        Schlüsselwort von Scaly und kann weder ein Feld noch einen
+        Parameter bezeichnen. Im Code heißt das Feld
+        <code class="property">rule_use</code>, und wo eine Verwendung übergeben
+        wird, stehen <code class="literal">how</code> und
+        <code class="literal">under</code>.</p>
+</section>
+<section id="dev-processing-characteristic" class="section">
+<h3 class="title"><span class="label">10.10.9. </span>Eine neue Art von Merkmal ist ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> und dessen Umkehrung in <code class="methodname">VM.ic_value_of</code>, dazu zwei weitere im Sprachserver</h3>
+<p class="para"><span id="dev-processing-characteristic-indexterm-1" class="indexterm"></span><span id="dev-processing-characteristic-indexterm-2" class="indexterm"></span><span id="dev-processing-characteristic-indexterm-3" class="indexterm"></span>Die meisten neuen Merkmale brauchen nichts aus diesem Kapitel:
+        Sie sind von einer Art, die es schon gibt, und was für sie zu tun
+        ist, steht in <a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>. Eine neue
+        <em class="emphasis">Art</em> wird gebraucht, wenn die Werte eine Form
+        haben, die keine der Arten annimmt. Zuletzt hinzugekommen ist die
+        Art „ein Zeichen oder <code class="literal">#f</code>“. Zu tun ist dann
+        Folgendes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Eine Konstante hinter <code class="constant">IC_OPT_CHAR</code> mit
+            der nächsten Nummer, am Anfang von
+            <code class="classname">Style</code>, mit einem Kommentar, der angibt,
+            was ein Wert ist und welches Feld von
+            <code class="classname">InheritedC</code> ihn aufnimmt. Nehmen Sie ein
+            Feld, das es schon gibt: Wäre das Feld neu, so müsste auch
+            <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> es kopieren
+            (<a class="xref" href="dev-processing.html#dev-processing-saved">Abschnitt 10.10.11</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Zweig in <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>,
+            der einen Wert in dieses Feld umwandelt und den lokalen
+            Namen <code class="literal">ok</code> wahr macht. Ohne ihn gelangt die
+            Prozedur bei jedem Wert, den es gibt, zu der Meldung
+            „invalid value for … characteristic“.</p>
+</li>
+<li class="listitem"><p class="para">Ein Zweig in <code class="methodname">VM.ic_value_of</code>, der
+            aus dem Feld wieder den Wert bildet. Ohne ihn gelangt die
+            Prozedur zu ihrer letzten Zeile, und
+            <code class="literal">inherited-</code> und <code class="literal">actual-</code>
+            liefern <code class="literal">#f</code>, bei Status 0.</p>
+</li>
+<li class="listitem"><p class="para">Im Sprachserver, nach der Nummer der Art:
+            <code class="methodname">notes.kind</code> in
+            <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>notes<wbr>.scaly</code>,
+            die Worte dafür, was ein Wert ist, und
+            <code class="methodname">Knowledge<wbr>.initial_of</code> in
+            <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>knowledge<wbr>.scaly</code>,
+            der Anfangswert, wie man ihn hinschreibt
+            (<a class="xref" href="dev-lsp.html">Kapitel 18</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Die beiden Zweige der Satzmaschine müssen Umkehrungen
+        voneinander sein, und das nicht der Ordnung halber.
+        <code class="methodname">VM.resolve_set</code> macht aus jedem berechneten
+        Wert mit <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> einen
+        Datensatz, und schon eine so schlichte Angabe wie
+        <code class="literal">x: (inherited<span class="nb">-x</span>)</code> übergibt dieser Prozedur, was
+        <code class="methodname">VM.ic_value_of</code> aus dem Datensatz darunter
+        gebildet hat. Ändert sich der Wert auf diesem Hin- und Rückweg, so
+        ändert sich ein Merkmal dadurch, dass es über einen Ausdruck geerbt
+        wird. Was der erste Zweig sonst noch zu leisten hat, zeigen die
+        Aufstellungen der Arten weiter oben: Ein Wert, der die
+        Speicherklammer überleben muss, wird in der Arena des Laufs neu
+        erzeugt.</p>
+<p class="para">Die Backends erkennen ein Merkmal daran, welches es ist
+        (an seinem <code class="property">index</code> oder, bei einer Erweiterung,
+        an <code class="property">ext_setter</code>), und nicht an seiner Art. Eine
+        neue Art erfordert für sich genommen also nichts in den Backends.
+        Zweierlei richtet sich trotzdem nach der Art. Das Backend von
+        <code class="option"><span class="nb">-t f</span>ot</code> schreibt jedes Merkmal, das ihm mitgeteilt
+        wird, und den Wert nach seiner Art; hat es für eine Art keinen
+        Zweig, so erscheint in der Ausgabe ein Name mit leerem Wert. Und
+        die Prozedur jedes Backends kehrt gleich am Anfang bei den Arten
+        zurück, mit denen nur das PDF-Backend etwas anfängt (den
+        Seitenmodellen, dem Spaltensatzmodell, dem Strichmuster einer
+        Linie): Eine neue Art dieser Sorte wird in diese Zeilen
+        aufgenommen.</p>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> liest die Tabelle
+        des Servers, die ihrerseits aus der Tabelle der Satzmaschine
+        gelesen ist, und lässt die Satzmaschine für jedes Merkmal einer
+        Erweiterung einen Wert von anderer Art ablehnen. Welchen Wert der
+        Test versucht, steht in seiner Tabelle <code class="literal">WRONG</code>
+        unter der Nummer der Art; für eine Art, die dort fehlt, ist es
+        <code class="literal">(list)</code>. Eine neue Art, die eine Liste annimmt,
+        braucht dort also eine Zeile. Die andere Richtung,
+        <code class="literal">inherited-</code> und <code class="literal">actual-</code>, wird
+        für die Arten des Originals von den Stylesheets
+        <code class="literal">toy5</code> und <code class="literal">toy6</code> aus
+        <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code> gesichert.</p>
+</section>
+<section id="dev-processing-ignored" class="section">
+<h3 class="title"><span class="label">10.10.10. </span>Ein Merkmal der Art <code class="constant">IC_IGNORED</code> wird aufbewahrt und mitgeteilt wie jedes andere: Dass nichts daraus wird, liegt an jedem einzelnen Backend</h3>
+<p class="para"><span id="dev-processing-ignored-indexterm-1" class="indexterm"></span>Der Name legt nahe, dass die Satzmaschine ein solches Merkmal
+        fallen lässt. Das tut sie nicht.
+        <code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code> nimmt dafür jeden
+        Wert an und bewahrt das Objekt auf (<code class="property">obj</code>); der
+        Stil-Stack nimmt es auf;
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>style_end</code> übergibt es
+        an <code class="methodname">FotSink<wbr>.set_ic</code>;
+        <code class="literal">inherited-</code> und <code class="literal">actual-</code>
+        liefern das Objekt. „Ignoriert“ wird es erst am anderen Ende: Die
+        Prozedur eines Backends, die die Merkmale entgegennimmt, hat dafür
+        keinen Zweig.</p>
+<p class="para">Zwei Sorten von Merkmalen sind von dieser Art. Das Original
+        nimmt eine Reihe von Merkmalen der Norm an und setzt keines davon
+        um; so sind sie auch hier eingetragen
+        (<code class="methodname">Interpreter<wbr>.iicobj</code>). Und ein
+        <code class="literal">declare-<wbr>characteristic</code> mit einem öffentlichen
+        Bezeichner, den das gerade arbeitende Backend nicht kennt, wird zu
+        einem solchen Merkmal
+        (<code class="methodname">Interpreter<wbr>.install_<wbr>extension_<wbr>inherited_c</code>),
+        damit ein Stylesheet, das für das eine Backend geschrieben ist,
+        sich auch mit einem anderen laden lässt.</p>
+<p class="para">Weil das Merkmal trotzdem ankommt, darf ein Backend es lesen:
+        Das PDF-Backend erkennt <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code>, das zur
+        ersten Sorte gehört, an seinem Index und liest das Zeichen aus dem
+        Objekt. So lässt sich ein Merkmal der Norm, das das Original
+        ignoriert, umsetzen, ohne dass sich an einem anderen Backend etwas
+        ändert. Hätte es eine eigene Art, so würde das Backend von
+        <code class="option"><span class="nb">-t f</span>ot</code> es schreiben, und die Ausgabe dieses
+        Backends wird Byte für Byte an der des Originals geprüft. Ein
+        Merkmal einer Erweiterung, das es im Original nicht gibt, bekommt
+        dagegen eine wirkliche Art.</p>
+<p class="para">Die Regel lautet: Die Aussage „daraus wird nichts“ gilt für
+        ein Merkmal und ein Backend, nicht für die Art. Der Sprachserver
+        macht diese Aussage gegenüber allen, die ein Stylesheet schreiben.
+        Er leitet sie aus der Art ab, abzüglich einer eigenen Tabelle,
+        <code class="methodname">Knowledge<wbr>.set_<wbr>under</code>. Diese Tabelle ist das
+        Einzige, was er über ein Merkmal angibt, ohne es aus der
+        Satzmaschine zu lesen. Liest ein Backend künftig ein weiteres
+        Merkmal dieser Art, so ist dort eine Zeile fällig.
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> prüft die Tabelle an
+        der Satzmaschine: Jedes der dreizehn Merkmale dieser Art wird mit
+        jedem von sechs Backends in einem Stylesheet einmal angegeben und
+        einmal nicht, und das Geschriebene muss sich genau dort
+        unterscheiden, wo laut der Tabelle ein Backend es liest. Bei einem
+        neuen Merkmal dieser Art schlägt der Test fehl und nennt es beim
+        Namen, bis die Tabelle <code class="literal">TRIED</code> des Tests einen
+        Wert enthält, mit dem es sich versuchen lässt.</p>
+</section>
+<section id="dev-processing-saved" class="section">
+<h3 class="title"><span class="label">10.10.11. </span>Was ein Backend aus dem Datensatz eines Merkmals liest, muss <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> kopieren</h3>
+<p class="para"><span id="dev-processing-saved-indexterm-1" class="indexterm"></span>Ein Datensatz, der an <code class="methodname">FotSink<wbr>.set_ic</code>
+        übergeben wird, liegt in der Speicherklammer des Knotens.
+        Solange die Senke für einen Port aufzeichnet, muss der Datensatz
+        die Klammer überleben, und
+        <code class="methodname">InheritedC<wbr>.copy_<wbr>for_save</code> erzeugt die Kopie,
+        die in die Warteschlange kommt: die skalaren Felder, wie sie sind,
+        die Zeichenketten und den Namen des Symbols auf die Speicherseite
+        der Warteschlange kopiert, die Liste der Ersetzungstabellen für
+        Glyphen als neues Array. Von <code class="property">obj</code> kopiert die
+        Prozedur, was ein Backend liest, und zwar jeweils so, wie die Art
+        es erlaubt: Eine Farbe und ein Abstand in der Zeile werden auf der
+        Speicherseite der Warteschlange neu erzeugt; die Liste von
+        <code class="literal">line<span class="nb">-d</span>ash:</code>, die Liste der Seitenmodelle und ein
+        Spaltensatzmodell werden weitergereicht, wie sie sind, weil sie
+        Werte der Spezifikation sind, die in der Arena des Laufs liegen;
+        das Zeichen von <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> wird neu
+        erzeugt. Jedes andere Objekt fehlt in der Kopie.</p>
+<p class="para">Liest ein Backend also <code class="property">obj</code> bei einer Art,
+        die diese Prozedur nicht nennt, so findet es null in allem, was
+        durch einen Port gegangen ist. Ohne die Zeilen für das Strichmuster
+        und für das Zeichen einer umbrochenen Zeile wird eine gestrichelte
+        Linie im Kopf eines Tabellenteils durchgezogen gezeichnet, und ein
+        Listing wird dort ohne das Zeichen des Stylesheets umbrochen,
+        während dieselben Flow-Objekte in den Tabellenzeilen richtig sind.
+        Wer eine Art mit einem Objekt hinzufügt oder ein Backend das Objekt
+        einer Art lesen lässt, das es bisher nicht gelesen hat, nimmt die
+        Art mit derselben Änderung in diese Prozedur auf. Die Testvorlage
+        dafür legt das Flow-Objekt in einen Kopf, denn kein Test des
+        Hauptports kann den Unterschied sehen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>ports.dsl</code> ist diese
+        Testvorlage für die beiden genannten Fälle: Eine Zeile im
+        Tabellenkopf und eine im Tabellenkörper erzeugen dieselbe Zelle,
+        und die Suite zählt zwei gestrichelte Linien und in beiden Zellen
+        das Zeichen am Ende jeder umbrochenen Zeile.</p>
+</section>
+<section id="dev-processing-glue" class="section">
+<h3 class="title"><span class="label">10.10.12. </span>Der Code, der Merkmale auswertet, steht in <code class="classname">VM</code>, und jede solche Auswertung hat eine eigene virtuelle Maschine</h3>
+<p class="para">Zwei Tatsachen des Codes entscheiden, wo eine neue Prozedur für
+        Merkmale stehen kann. Die Module verwenden einander nur in einer
+        Richtung: Die virtuelle Maschine verwendet die Instruktionen, und
+        die Instruktionen verwenden <code class="classname">Style</code>. Deshalb
+        enthält <code class="classname">Style</code> die Datensätze, die
+        Umwandlungen und den Stack. Was dagegen Code ausführen muss – die
+        fünf Prozeduren von <code class="methodname">VM.ic_value_of</code> bis
+        <code class="methodname">VM.resolve_set</code> –, steht in
+        <code class="classname">VM</code>, obwohl es der Sache nach zum Stil-Stack
+        gehört. (Dieselbe Reihenfolge ist der Grund, warum die Konstante
+        <code class="constant">CONVERT_<wbr>ALLOW_<wbr>BOOLEAN</code> und ihre beiden
+        Nachbarinnen in <code class="classname">Style</code> deklariert sind und
+        nicht neben der Prozedur des Interpreters, die sie entgegennimmt:
+        Ein Modul liest nur die Konstanten von Modulen, die vor ihm
+        deklariert sind, <a class="xref" href="dev-port.html">Kapitel 4</a>.)</p>
+<p class="para">Die zweite Tatsache: <code class="methodname">VM.eval</code> leert
+        zuerst den Stack der Maschine. Nach dem Wert eines Merkmals fragt
+        ein Primitiv, also mitten in einer Auswertung, und um die Frage zu
+        beantworten, muss ein anderer Ausdruck ausgewertet werden. Auf der
+        Maschine, die fragt, geht das nicht.
+        <code class="methodname">VM.eval_<wbr>spec_<wbr>value</code> und
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> erzeugen
+        deshalb für jede Auswertung eine Maschine
+        (<code class="methodname">VM.make</code>) und geben ihr mit, was sie
+        braucht: den Knoten und die Variablen des Stils, den Stil-Stack,
+        die Ebene, die Liste der Abhängigkeiten. Nur der Rumpf eines
+        Flow-Objekt-Makros wird auf der eigenen Maschine des Kontexts
+        ausgewertet; ihr wird dafür ein Stil-Stack geliehen. Das ist
+        möglich, weil die Maschine des Kontexts immer ruht, während ein
+        Sosofo ausgeführt wird.</p>
+<p class="para">Eine solche Maschine lebt in der Speicherklammer und mit ihr
+        ihre beiden Stacks. Wenn eine Maschine einen Stack vergrößert,
+        während die Rahmenmarke arbeitet, ist das einer der Fälle, von
+        denen die Marke erfahren muss
+        (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Die Testvorlage dafür ist
+        ein Merkmal, dessen Ausdruck vierzig Ebenen tief rekursiv ist,
+        <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>stackgrow.dsl</code>. Wird die
+        Regel verletzt, so zeigt die Testvorlage einen Absatz, der bei
+        Status 0 ein Merkmal verloren hat.</p>
+</section>
+<section id="dev-processing-dispatch" class="section">
+<h3 class="title"><span class="label">10.10.13. </span>Es gibt nur eine Verteilung für alle Backends: Eine neue Klasse ist ein Zweig, und was ein Backend nicht kann, endet in der Senke</h3>
+<p class="para"><code class="methodname">ProcessContext<wbr>.process_<wbr>flow_<wbr>obj_fot</code>
+        verzweigt nirgends nach dem Backend und darf es auch nie tun. Das
+        Transformations-Backend geht denselben Weg wie die sechs anderen:
+        Seine Flow-Objekte haben Stile, die auf den Stil-Stack gelegt
+        werden, sein Inhalt darf Etiketten für Ports tragen, und ein
+        Merkmal mit berechnetem Wert wird auch dort ausgewertet, obwohl
+        keine Prozedur dieses Backends es entgegennimmt. Deshalb wird ein
+        Fehler in einem solchen Ausdruck mit jedem Backend gleich
+        gemeldet. Was ein Backend nicht hat, das fehlt ihm in der Senke:
+        Ein Aufruf, für den es dort keinen Zweig hat, bewirkt nichts
+        (<a class="xref" href="dev-fot.html#dev-fot-sink">Abschnitt 11.6.1</a>).</p>
+<p class="para">Eine neue Klasse von Flow-Objekten besteht auf dieser Seite aus
+        einer Nummer in der Reihe der Konstanten von
+        <code class="constant">FOC_PARAGRAPH</code> an, einem Zweig in der Kette, nach
+        der Form seiner Nachbarn geschrieben, und einem Eintrag in
+        <code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code>, wenn sie keinen
+        Inhalt aufnimmt. Um den Namen und die Backends, mit denen sie
+        verfügbar ist, geht es in <a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>, um
+        ihre Schlüsselwörter in
+        <a class="xref" href="dev-interpreter.html#dev-interpreter-compiled">Abschnitt 7.3</a>, um ihre Datensätze in
+        der nächsten Regel. Der Zweig ist leicht zu vergessen, weil sich
+        nichts beschwert: Eine Klasse ohne Zweig gelangt ans Ende der Kette
+        und ergibt nur ihren Inhalt, wie eine Klasse, die zu einem anderen
+        Backend gehört. <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/</code> enthält
+        für jede Familie von Klassen ein Stylesheet und führt es mit den
+        Backends aus, die sich unterscheiden.</p>
+</section>
+<section id="dev-processing-nic" class="section">
+<h3 class="title"><span class="label">10.10.14. </span>Ein Datensatz mit nicht geerbten Merkmalen wird kopiert, bevor in ihn geschrieben wird, einmal für ein <code class="literal">make</code> und einmal bei jeder Ausführung</h3>
+<p class="para">Der Datensatz einer Klasse kommt an drei Stellen vor, und an
+        keiner davon wird zweimal in ihn geschrieben. Der Compiler erzeugt
+        einen in der Instruktion (<code class="property">nic</code> von
+        <code class="classname">MakeFlowObjInsn</code>) mit den Konstanten darin.
+        Bei einem Flow-Objekt-Makro enthält die Instruktion ein ganzes
+        Flow-Objekt als Prototyp (<code class="property">macro_<wbr>proto</code>, kopiert
+        mit <code class="methodname">FlowObj<wbr>.macro_copy</code>), denn die Merkmale
+        eines Makros sind Plätze des Flow-Objekts und kein Datensatz. Jede
+        Ausführung der Instruktion kopiert den Datensatz in das neue
+        <code class="classname">FlowObj</code>, weil die Instruktion allen Knoten
+        gemeinsam ist, für die die Regel ausgewertet wird. Und
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> kopiert den
+        Datensatz noch einmal, bevor die Nebenkette die berechneten Werte
+        hineinschreibt. Denn ein Flow-Objekt kann mehr als einmal
+        ausgeführt werden – eine Kopfzeile für vier Seitentypen, ein
+        indirektes Sosofo für jede Seite, ein Sosofo, das an einen Namen
+        gebunden und zweimal verwendet wird –, und die Berechnung der Werte
+        liest den Stil-Stack, der nicht jedes Mal derselbe ist. Ein
+        Datensatz, in den ohne die Kopie geschrieben wird, trägt die Werte der einen Verwendung in die
+        nächste.</p>
+<p class="para">Eine Klasse mit einem neuen Datensatz braucht deshalb mehr als
+        den Datensatz:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">den Datensatz mit <code class="function">make</code> (die Werte der
+            Klasse, wenn ein Stylesheet nichts angibt: der Kontext übergibt
+            einem Backend die Vorgaben, niemals null) und
+            <code class="function">copy</code> (jedes Feld; eine Zeichenkette wird
+            mit <code class="methodname">InheritedC<wbr>.pin_<wbr>string</code> auf die neue
+            Speicherseite kopiert);</p>
+</li>
+<li class="listitem"><p class="para">Zweige in <code class="methodname">Convert<wbr>.make_<wbr>fo_nic</code>,
+            <code class="methodname">Convert<wbr>.copy_<wbr>fo_nic</code>,
+            <code class="methodname">Convert<wbr>.apply_<wbr>fo_nic</code> und
+            <code class="methodname">Convert<wbr>.is_<wbr>fo_<wbr>nic_key</code>;</p>
+</li>
+<li class="listitem"><p class="para">einen Platz in der Bedingung, die entscheidet, welche
+            Klassen überhaupt kopiert werden. Sie steht zweimal da, in
+            <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code> und in
+            <code class="methodname">ProcessContext<wbr>.resolve_nics</code>, als
+            Bereich von Klassennummern von <code class="constant">FOC_LINK</code>
+            bis <code class="constant">FOC_COLUMN_<wbr>SET_<wbr>SEQUENCE</code> und daneben
+            <code class="constant">FOC_LINE_<wbr>FIELD</code>. Eine neue Klasse bekommt
+            eine Nummer hinter dem Bereich, und werden nicht beide
+            Bedingungen geändert, so wird ihr Datensatz weder erzeugt noch
+            kopiert;</p>
+</li>
+<li class="listitem"><p class="para">die Typumwandlung in ihrem Zweig der Verteilung; nur sie
+            gibt an, was hinter der <code class="classname">NICRef</code>
+            liegt;</p>
+</li>
+<li class="listitem"><p class="para">und die Kopie, die eine Warteschlange davon anlegt, wenn
+            das Flow-Objekt für einen Port aufgezeichnet wird
+            (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Stylesheets <code class="literal">bad4</code> und
+        <code class="literal">bad5</code> aus
+        <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code> sichern die beiden
+        Zeitpunkte, zu denen ein Wert umgewandelt wird: Eine falsche
+        Konstante wird einmal gemeldet, dort, wo sie geschrieben steht,
+        wenn das Stylesheet geladen wird; ein falscher berechneter Wert
+        wird für jedes Flow-Objekt, für das er berechnet wird, einmal
+        gemeldet.</p>
+</section>
+<section id="dev-processing-pushpop" class="section">
+<h3 class="title"><span class="label">10.10.15. </span>Ein Stil, der auf den Stil-Stack gelegt wird, wird auf jedem Weg wieder heruntergenommen, leer oder nicht leer wie beim Auflegen</h3>
+<p class="para">Jeder Zweig beginnt mit
+        <code class="methodname">ProcessContext<wbr>.push_<wbr>fo_<wbr>style</code> und endet mit
+        <code class="methodname">ProcessContext<wbr>.pop_<wbr>fo_<wbr>style</code>, und beide
+        entscheiden nach derselben Frage, nämlich ob das Flow-Objekt einen
+        Stil hat: Zu <code class="methodname">StyleStack<wbr>.push_<wbr>empty</code> gehört
+        <code class="methodname">StyleStack<wbr>.pop_<wbr>empty</code>, zu einem Stil, der
+        wirklich auf den Stack gelegt wurde,
+        <code class="methodname">StyleStack.pop</code>. Dazwischen kann sich
+        herausstellen, dass das Flow-Objekt nichts erzeugt –
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> hat null
+        geliefert –, und dann entfallen die Aufrufe an das Backend. Das
+        Herunternehmen entfällt nicht. Eine Zelle, die die Stile ihrer
+        Spalte und ihrer Tabellenzeile auf den Stack gelegt hat, zählt sie
+        und nimmt ebenso viele wieder herunter.</p>
+<p class="para">Die Ebene des Stacks wird bei jeder Frage nach einem Wert mit
+        den Ebenen verglichen, auf denen die Einträge geschrieben wurden.
+        Eine Ebene zu viel verschiebt deshalb von da an jede Antwort von
+        <code class="literal">inherited-</code>. Und ein Eintrag, der nicht
+        heruntergenommen wird, bleibt im Array, auch wenn die Klammer, in
+        der er liegt, schon freigegeben ist. Wird ein neuer Zweig nach dem
+        Vorbild eines alten geschrieben, so ist auf ein
+        <code class="literal">return</code> zwischen dem Auflegen und dem
+        Herunternehmen zu achten.</p>
+</section>
+<section id="dev-processing-current-stack" class="section">
+<h3 class="title"><span class="label">10.10.16. </span>Den Stil-Stack liefert <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>; aus dem Feld wird er nie gelesen</h3>
+<p class="para"><span id="dev-processing-current-stack-indexterm-1" class="indexterm"></span>Das Feld <code class="property">style_<wbr>stack</code> des Kontexts enthält nur
+        den Stack der Basisverbindung. Unter einem
+        <code class="literal">label:</code> gilt ein anderer Stack, nämlich die
+        Kopie, in der die Verbindung festhält, was ihr Flow-Objekt gesehen hat
+        (<a class="xref" href="dev-processing.html#dev-processing-ports">Abschnitt 10.6</a>). Jedes Auflegen und jedes
+        Herunternehmen, jede Frage nach einem tatsächlichen Wert und die
+        Maschine von
+        <code class="methodname">ProcessContext<wbr>.resolve_nics</code> beziehen den
+        Stack von
+        <code class="methodname">ProcessContext<wbr>.current_<wbr>style_<wbr>stack</code>. Code,
+        der das Feld liest, funktioniert mit jedem Dokument ohne Etiketten.
+        Unter einem Etikett legt er seine Stile auf einen Stack, den
+        niemand liest: Der Kopf einer Tabelle verliert die Merkmale seiner
+        eigenen Flow-Objekte oder übernimmt die der Tabellenzeilen,
+        zwischen denen er geschrieben steht.</p>
+<p class="para">An zwei Stellen wird das Feld mit Absicht gelesen, nämlich dort,
+        wo eine Erfassung angelegt wird, und dort, wo sie zurückgeschrieben
+        wird: Eine Erfassung entsteht nur auf der Basisverbindung, und der
+        Stack, den sie kopiert, ist deren Stack.</p>
+</section>
+<section id="dev-processing-mode-captured" class="section">
+<h3 class="title"><span class="label">10.10.17. </span>Ein Sosofo, das Knoten verarbeitet, führt den Modus seiner Auswertung mit sich und wird ohne einen Modus nicht erzeugt</h3>
+<p class="para">Ein Primitiv, das ein Sosofo der Arten
+        <code class="constant">SOSO_PROCESS_<wbr>CHILDREN</code> bis
+        <code class="constant">SOSO_PROCESS_NODE</code> liefert, liest den Modus der
+        virtuellen Maschine und legt ihn im Sosofo ab
+        (<a class="xref" href="dev-processing.html#dev-processing-modes">Abschnitt 10.2.2</a>). Hat die Maschine keinen
+        Modus – etwa weil der Ausdruck eine Definition ist, die beim Laden
+        des Stylesheets ausgewertet wird –, so meldet das Primitiv „attempt
+        to process node in illegal context“ (Versuch, einen Knoten in einem
+        unzulässigen Zusammenhang zu verarbeiten) und liefert einen Fehler.
+        Das tut es, bevor es seine Argumente ansieht, damit ein Aufruf, der
+        in beiderlei Hinsicht falsch ist, die Meldung über den Zusammenhang
+        ergibt. Ein neues Primitiv dieser Familie tut dasselbe in derselben
+        Reihenfolge.</p>
+<p class="para">Die Prüfung ist nicht um der Meldung willen da. Ein Sosofo ohne
+        Modus ist nicht wirkungslos:
+        <code class="methodname">ProcessContext<wbr>.sosofo_mode</code> liefert dafür
+        den Modus des Kontexts, und die Knoten werden verarbeitet, und zwar
+        in dem Modus, in dem der Kontext zufällig ist, wenn das Sosofo
+        ausgeführt wird. Der Text eines Dokuments erscheint dann zweimal.
+        Die Stylesheets <code class="literal">diag7</code>,
+        <code class="literal">diag7b</code> und <code class="literal">diag7c</code> aus
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/</code> sichern die Meldung, ihre
+        Reihenfolge und die Ausgabe.</p>
+</section>
+<section id="dev-processing-loop" class="section">
+<h3 class="title"><span class="label">10.10.18. </span>Ein Knoten wird nicht innerhalb seiner eigenen Verarbeitung verarbeitet: Jeder neue Weg, die Verarbeitung auf einen Knoten zu lenken, führt über <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code></h3>
+<p class="para"><span id="dev-processing-loop-indexterm-1" class="indexterm"></span><span id="dev-processing-loop-indexterm-2" class="indexterm"></span>Die Kinder eines Knotens können den Knoten nicht enthalten, und
+        deshalb kommt die Verarbeitung von Kindern immer an ein Ende.
+        <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code> kann jeden Knoten nennen, auch
+        den aktuellen und seine Vorfahren, und eine Regel, die das tut,
+        kommt an kein Ende.
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code> hält in
+        <code class="property">node_stack</code> fest, welche Knoten gerade über
+        eine Knotenliste verarbeitet werden, jeden als
+        <code class="classname">NodeStackEntry</code> aus dem Index des Elements,
+        der Nummer seines Groves und dem Modus. Der Modus wird als Zeiger
+        verglichen, denn derselbe Knoten in zwei Modi ist der gewöhnliche
+        Gebrauch der Modi und keine Schleife. Ein Knoten, der dort schon
+        steht, wird nicht verarbeitet; an seiner Stelle im Dokument wird
+        „node processing loop detected“ (Schleife bei der Verarbeitung
+        eines Knotens entdeckt) gemeldet. Knoten, die keinen Index eines
+        Elements haben, werden nicht festgehalten: Nichts kann sie aus
+        ihrem eigenen Inneren heraus auswählen.</p>
+<p class="para">Das Array wächst nur. Ein fertiger Knoten wird nicht
+        herausgenommen; <code class="property">node_stack_<wbr>depth</code> wird
+        verringert, und der nächste Knoten überschreibt den Platz.</p>
+<p class="para">Der Schutz liegt auf beiden Wegen, auf denen ein Stylesheet die
+        Verarbeitung auf einen Knoten lenken kann. Ein Sosofo der Art
+        <code class="constant">SOSO_PROCESS_NODE</code>, wie
+        <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code> und
+        <code class="literal">process-<wbr>first-<wbr>descendant</code> es liefern, geht
+        ebenso durch
+        <code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code> wie ein
+        Glied einer Knotenliste. Im Original ist nur die Knotenliste
+        geschützt: Nennt dort eine Regel die ID des Elements, das sie
+        gerade verarbeitet, so ruft sie sich rekursiv auf, bis der Stack
+        des Programms verbraucht ist, und der Lauf endet ohne eine Meldung
+        mit einem Speicherzugriffsfehler. Das ist eine der Stellen, an
+        denen die Portierung dem Original nicht folgt: Die Meldung wird ausgegeben,
+        der Knoten wird nicht ein zweites Mal innerhalb seiner selbst
+        verarbeitet, und der Status ist 1. Eine neue Prozedur, die ein
+        Stylesheet den zu verarbeitenden Knoten wählen lässt, bekommt
+        diesen Schutz. Die Stylesheets <code class="literal">diag4</code> und
+        <code class="literal">diag4b</code> aus
+        <code class="filename">tests/<wbr>dazzle/<wbr>engine/</code> sichern die Meldung für
+        eine Knotenliste und für eine ID.</p>
+</section>
+</section>
+<section id="dev-processing-tests" class="section">
+<h2 class="title"><span class="label">10.11. </span>Die Tests</h2>
+<p class="para"><span id="dev-processing-tests-indexterm-1" class="indexterm"></span><span id="dev-processing-tests-indexterm-2" class="indexterm"></span><span id="dev-processing-tests-indexterm-3" class="indexterm"></span><span id="dev-processing-tests-indexterm-4" class="indexterm"></span><span id="dev-processing-tests-indexterm-5" class="indexterm"></span><span id="dev-processing-tests-indexterm-6" class="indexterm"></span>Die Verarbeitung hat keine eigene Suite; jede Suite, die ein
+      Dokument setzt, durchläuft sie. Am unmittelbarsten sichern den Inhalt
+      dieses Kapitels die drei Suiten, die Aufruf für Aufruf mit dem
+      ursprünglichen Programm vergleichen, und drei Skripte unter node für
+      das, was das Original nicht hat. Wie eine Suite gestartet wird, auch
+      mit einer schon gebauten Satzmaschine, steht in
+      <a class="xref" href="dev-testing.html">Kapitel 3</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">Was sie von der Verarbeitung sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code></td>
+<td class="entry">Die Aufrufe, wie <code class="option"><span class="nb">-t f</span>ot</code> sie schreibt, geprüft an dem, was das Original schreibt. <code class="literal">toy5</code>, <code class="literal">toy6</code>: berechnete Merkmale, <code class="literal">inherited-</code> und <code class="literal">actual-</code> bei Anfangswerten und verschachtelten Ebenen, die Variablen, die ein Stil aufbewahrt, ein abhängiges Merkmal, das weiter innen neu ausgewertet wird, die zirkuläre Verwendung. <code class="literal">bad3</code>: die beiden Prozeduren außerhalb des Werts eines Merkmals. <code class="literal">toy7</code>: die Klassen für Tabellen, die Stile von Spalte und Tabellenzeile um eine Zelle, Zellen, die sich über mehrere Spalten oder Zeilen erstrecken, und die Zellen, die der Kontext erzeugt. <code class="literal">toy9</code>, <code class="literal">bad7</code>: Etiketten, neue Etiketten für Ports, ein zweimal verbundener Port, ein Etikett, das zum Hauptport führt, die Meldungen. <code class="literal">toy3</code>, <code class="literal">toy4</code>: Kopf- und Fußzeilen für die vier Seitentypen. <code class="literal">bad4</code>, <code class="literal">bad5</code>: Werte, die sich nicht umwandeln lassen, konstante und berechnete.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>flowobj/</code></td>
+<td class="entry">Ein Stylesheet für jede Familie von Klassen, mit den Backends, die sich unterscheiden. <code class="literal">math1</code> und <code class="literal">online1</code>: die Klassen mit Ports. <code class="literal">trans1</code>: die Reihenfolge der Ports mit dem Transformations-Backend. <code class="literal">trans2</code>: Mit jedem Backend wird ein Stil auf den Stack gelegt und ein berechnetes Merkmal ausgewertet. <code class="literal">trans3</code>: Flow-Objekte der Transformation durch einen aufgezeichneten Port.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>engine/</code></td>
+<td class="entry"><code class="literal">style1</code> bis <code class="literal">style5</code>: Stilregeln, die Reihenfolge derer, die gleich spezifisch sind, die Meldung über zwei, die dasselbe Merkmal angeben. <code class="literal">diag4</code>: die Schleife. <code class="literal">diag7</code> bis <code class="literal">diag7c</code>: Ohne einen Modus wird kein Sosofo erzeugt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>grove/</code></td>
+<td class="entry"><code class="literal">chars3</code>: die Knoten, für die keine Regel gesucht wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code></td>
+<td class="entry"><code class="literal">oracle/<wbr>columnstyles</code>: Spalten, die eigene Elemente sind. <code class="literal">oracle/<wbr>regions</code>, <code class="literal">oracle/<wbr>generated</code>: was Seitenmodelle erzeugen, und ihre Ports. <code class="literal">oracle/<wbr>indirect</code>: der zweite Lauf. <code class="filename">tests/<wbr>dazzle/<wbr>pdf<span class="nb">/t</span>old/</code>: was abgelehnt wird, mit der Meldung dazu (<code class="literal">indirect<span class="nb">-f</span>low</code>, <code class="literal">indirect<span class="nb">-n</span>ode</code>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code></td>
+<td class="entry">Das Dokument <code class="literal">rules</code>: jede Art, wie eine Regel erreicht wird, und die Kette, die jedes Stück der Seite angibt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code></td>
+<td class="entry">Änderungen an einem Dokument, von einer aufbewahrten Satzmaschine gesetzt und an Läufen über das ganze Dokument geprüft: was eine Erfassung enthalten muss, dass Erfassungen verwendet werden, und alles noch einmal mit überschriebenen freigegebenen Speicherseiten.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code></td>
+<td class="entry">Die Arten, wie der Sprachserver sie angibt, und die Merkmale der ignorierten Art mit jedem Backend.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die drei nativen Suiten geben je eine Zeile aus, wenn alles
+      stimmt (<code class="literal">dazzle<span class="nb">-f</span>ot: PASS</code>). Die Skripte unter node
+      geben an, was sie gezählt haben, und auf zwei dieser Zählwerte kommt
+      es nach einer Änderung am Code dieses Kapitels an. Der Test der
+      Sitzung endet, mit seinen üblichen hundertfünfzig Tastendrücken, in
+      einer Zeile, die</p>
+<pre class="screen">
+114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated</pre>
+<p class="para">enthält: Die letzten beiden Zahlen geben an, bei wie vielen
+      Änderungen die Verarbeitung wieder aufgenommen wurde und bei wie
+      vielen das möglich war. Und der Test zum Wissen des Sprachservers:</p>
+<pre class="screen">
+13 characteristics the engine keeps and hands to no backend, each set and not set under 6 backends: 1 that a backend reads all the same, as the server says</pre>
+<p class="para">Eine Änderung an der Verteilung, an einer Umwandlung oder am
+      Stil-Stack, die einen Aufruf verändert, zeigt sich zuerst in
+      <code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code>, denn dessen Ausgabe sind die
+      Aufrufe selbst. Eine Änderung daran, was wie lange lebt, zeigt sich
+      in keiner Ausgabe, bis eine Speicherseite wieder verwendet wird. Eine
+      solche Änderung wird deshalb zuerst mit gesetztem
+      <code class="envar">SCALY_<wbr>POISON</code> erprobt, und zwar mit einem Dokument, das
+      groß genug ist, dass Regionen freigegeben und wieder verwendet
+      werden. Erst danach ist den Suiten zu glauben.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-rules.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 9. Eine geladene Spezifikation: Definitionen, Regeln und Modi</span></a><a rel="next" class="next" href="part-dev-backends.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil IV. Die Backends</span></a></nav>
+</footer>
+</body>
+</html>

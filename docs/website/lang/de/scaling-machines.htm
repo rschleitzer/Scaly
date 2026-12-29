@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Mehr als ein Rechner – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling-gpu.htm" title="Kapitel 8. Die Grafikkarte">
+<link rel="next" href="working.htm" title="Teil III. Mit Scaly arbeiten">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-machines.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 9. Mehr als ein Rechner</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-gpu.htm" title="Kapitel 8. Die Grafikkarte"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="working.htm" title="Teil III. Mit Scaly arbeiten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-machines.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-machines" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Mehr als ein Rechner</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-overview"><span class="label">9.1. </span>Wo der Speicher endet</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-for"><span class="label">9.2. </span>Ein for über mehrere Rechner</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-nodes"><span class="label">9.3. </span>Knoten und Kanäle</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-messages"><span class="label">9.4. </span>Eine Nachricht ist eine Region</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-build"><span class="label">9.5. </span>Ein Programm, ein Build</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-bits"><span class="label">9.6. </span>Dieselben Bits auf jedem Prozessor</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-failure"><span class="label">9.7. </span>Wenn ein Knoten ausfällt</a></li>
+</ol>
+</nav>
+<section id="scaling-machines-overview" class="section">
+<h2 class="title"><span class="label">9.1. </span>Wo der Speicher endet</h2>
+<p class="para">Alles bisher skalierte innerhalb eines Rechners: Die Kerne der
+      früheren Kapitel teilen sich seinen Speicher, und der Compiler gibt ihnen
+      von sich aus Arbeit. <span id="scaling-machines-overview-indexterm-1" class="indexterm"></span><span id="scaling-machines-overview-indexterm-2" class="indexterm"></span>Jenseits der Grenze des Rechners ist der
+      Speicher nicht mehr gemeinsam, eine Nachricht braucht einen Bruchteil einer
+      Millisekunde statt einiger Nanosekunden, und die andere Seite antwortet
+      womöglich nicht mehr. Scaly verbirgt diese Grenze nicht. Ein
+      <code class="code">for</code>, dessen Runden rein sind, kann sie trotzdem
+      überschreiten: Das Laufzeitsystem übergibt seine Runden an Kopien des
+      Programms auf anderen Rechnern, wenn sich das lohnt, so wie es sie an die
+      Kerne und an die Grafikkarte übergibt. Alles andere sagt das Programm
+      selbst – was wohin geht –, und was es sendet, ist eine Nachricht.</p>
+<p class="para">Eine Nachricht ist eine Region
+      (<a class="xref" href="scaling-why.htm#scaling-why-regions">Abschnitt 3.4</a>): ein Wert, der auf eigenen
+      Speicherseiten aufgebaut ist, mit allem, worauf er zeigt. Beim Senden
+      werden diese Seiten verschickt, wie sie sind, und der Empfänger
+      stellt jeden Zeiger darin auf den Ort um, an dem die Speicherseiten
+      gelandet sind – mit Code, den der Compiler für jeden Nachrichtentyp
+      erzeugt. Es ist kein Code zum Serialisieren zu schreiben und kein Schema
+      mit dem Programm im Gleichschritt zu halten.</p>
+</section>
+<section id="scaling-machines-for" class="section">
+<h2 class="title"><span class="label">9.2. </span>Ein for über mehrere Rechner</h2>
+<p class="para">Das folgende Programm zählt die Primzahlen unter drei Millionen
+      blockweise: ein einfaches <code class="code">for</code> über die Blöcke, in dem jede
+      Runde die Primzahlen ihres Blocks zählt und die Anzahl auf ihren Platz
+      schreibt. Nichts darin sagt, wo die Runden laufen:</p>
+<pre class="programlisting">
+<code>function is_prime(n: int) returns bool
+{
+    if n &#60; 2
+        return false
+    var d 2
+    while d * d &#60;= n
+    {
+        if n % d = 0
+            return false
+        d := d + 1
+    }
+    true
+}
+
+function count_primes(from: int, to: int) returns int
+{
+    var count 0
+    for k in to - from
+        if is_prime(from + k)
+            count := count + 1
+    count
+}
+
+let limit 3000000
+let blocks 300
+var counts Vector[int](blocks as size_t)
+for b in blocks
+    counts.put(b as size_t, count_primes(limit * b / blocks, limit * (b + 1) / blocks))
+var total 0
+for c in counts
+    total := total + c
+print "`total` primes below `limit`"</code></pre>
+<pre class="screen">
+$ scaly build --cluster primes.scaly -o primes
+$ ./primes --scaly-helper=once &#38;
+$ ./primes --scaly-helper=once &#38;
+$ SCALY_CLUSTER=on ./primes
+216816 primes below 3000000</pre>
+<p class="para">Wird das Programm mit <code class="code"><span class="nb">--c</span>luster</code> <span id="scaling-machines-for-indexterm-1" class="indexterm"></span><span id="scaling-machines-for-indexterm-2" class="indexterm"></span>gebaut, wird jedes
+      <code class="code">for</code>, dessen Runden reisen können, dem Laufzeitsystem
+      beschrieben: welcher Teil des Programms eine Runde ausführt und was sie
+      liest und schreibt. Mit <code class="code"><span class="nb">--s</span>caly-<wbr>helper</code> <span id="scaling-machines-for-indexterm-3" class="indexterm"></span><span id="scaling-machines-for-indexterm-4" class="indexterm"></span>gestartet, führt
+      dasselbe Programm sein Hauptprogramm nicht aus: Es meldet sich im lokalen
+      Netz und wartet auf Runden. Ohne diese Option gestartet, ist es der
+      Koordinator. Ist eine seiner Schleifen schwer genug, sucht er nach
+      Helfern desselben Builds, übergibt jedem eine Portion Runden, führt
+      selbst Portionen aus und gibt einem Helfer, der eine zurückschickt, die
+      nächste. Was die Runden schreiben, kommt in den
+      Vektor des Koordinators zurück. Innerhalb einer Portion nutzt ein Helfer
+      seine eigenen Kerne, sodass das innere <code class="code">for</code> von
+      <code class="code">count_<wbr>primes</code> dort läuft, wie es hier laufen würde.</p>
+<p class="para">Runden reisen, wenn das reisen kann, was sie lesen und schreiben:
+      Zahlen und Records von Zahlen; Vektoren, Slices und Arrays davon, die als
+      Ganzes gelesen werden; und solche, in die sie mit <code class="code">put</code> an der
+      Stelle des Zählers schreiben – oder in eine eigene Zeile,
+      <code class="code">out.put(i * w + c, x)</code> mit einem <code class="code">c</code>, das bis unter
+      <code class="code">w</code> zählt, so wie eine Runde eines Trainings den Gradienten
+      ihres Beispiels ablegt. <span id="scaling-machines-for-indexterm-5" class="indexterm"></span>Eine Reduktion, ein Wert, den eine Runde
+      behält, eine Zeichenkette oder eine Referenz hält die Schleife auf diesem
+      Rechner – gemeldet wird nichts, sie läuft wie zuvor. Die Gesamtzahl dieses
+      Programms ist eine solche Reduktion, und deshalb wird sie hier addiert,
+      nach der Schleife, die hinausgegangen ist.</p>
+<p class="para">Was die Runden lesen, wird einmal gesendet. Ein Helfer bewahrt es
+      unter seinem Inhalt auf, und die nächste Portion – dieser Schleife oder
+      der nächsten, die dieselben Bytes liest, etwa des nächsten Schritts eines
+      Trainings mit denselben Daten – nennt es nur noch; was sich geändert hat,
+      reist noch einmal. Der Koordinator verfolgt nach derselben Regel, was
+      jeder Helfer aufbewahrt. So sind sich die beiden einig, ohne einander zu
+      fragen, und jenseits eines halben Gigabytes gibt ein Helfer das Älteste
+      auf.</p>
+<p class="para"><span id="scaling-machines-for-indexterm-6" class="indexterm"></span><span id="scaling-machines-for-indexterm-7" class="indexterm"></span>Ob eine Schleife hinausgeht, wird so gemessen, wie der Treiber die
+      Kerne und die Karte misst (<a class="xref" href="scaling-loops.htm#scaling-loops-when">Abschnitt 4.6</a>,
+      <a class="xref" href="scaling-gpu.htm#scaling-gpu-where">Abschnitt 8.4</a>): Eine Schleife, die auf diesem
+      Rechner weniger als 20 Millisekunden dauern würde, wird nie angeboten.
+      Die Helfer wirken mit, wenn die Schleife mit ihnen um mindestens ein
+      Fünftel früher endet, die Kosten für den Hin- und Rückweg ihrer Portionen eingerechnet;
+      und aus der Zeit, die ihre Portionen gebraucht haben, lernt das nächste
+      Angebot. Hier teilen sich die Helfer die Kerne eines einzigen Rechners
+      und gewinnen nichts – das Laufzeitsystem würde das herausfinden und die
+      Schleife zu Hause behalten. In der Mitschrift wird sie trotzdem
+      hinausgeschickt: <code class="code">SCALY_<wbr>CLUSTER=on</code> schickt jede Schleife, die reisen
+      kann, <code class="code">off</code> keine, und <code class="code">SCALY_<wbr>CLUSTER_<wbr>TRACE=1</code> zeigt
+      jede Portion und jede Entscheidung. Mit <code class="code"><span class="nb">--s</span>caly-<wbr>helper=once</code>
+      endet ein Helfer, sobald sein Koordinator ihn freigibt; ohne den Zusatz
+      dient er einem Koordinator nach dem anderen, bis er beendet wird.</p>
+<p class="para"><span id="scaling-machines-for-indexterm-8" class="indexterm"></span><span id="scaling-machines-for-indexterm-9" class="indexterm"></span><span id="scaling-machines-for-indexterm-10" class="indexterm"></span>Ein Koordinator findet seine Helfer, indem er in einer
+      Multicast-Gruppe des lokalen Netzes fragt, und ein Helfer meldet sich dort
+      auch von sich aus alle zwei Sekunden. Lässt ein Netz zu einem Rechner kein
+      Multicast durch – eine virtuelle Maschine hinter einer Bridge hört oft
+      nichts –, werden die Helfer stattdessen genannt: Ein Helfer, der mit
+      <code class="code">SCALY_<wbr>CLUSTER_<wbr>PORT=47801</code> gestartet wird, lauscht auf diesem
+      Port, und ein Koordinator, der mit
+      <code class="code">SCALY_<wbr>CLUSTER_<wbr>HELPERS=192.168.1.20:47801,192.168.1.21:47801</code>
+      gestartet wird, nimmt genau diese und sucht nicht.</p>
+<p class="para">Fällt ein Helfer weg – weil seine Verbindung geschlossen ist oder
+      weil er länger schweigt, als der Heartbeat erlaubt –, wird seine Portion
+      frei, und ein anderer führt sie aus; ist keiner mehr übrig, führt der
+      Koordinator den Rest aus. Die Runden sind rein, also hängt das Ergebnis
+      nicht davon ab, wer was ausgeführt hat. Über Rechnergrenzen hinweg haben
+      die Helfer den Schlüssel des Clusters und führen denselben Build aus wie
+      der Koordinator, so wie jeder Knoten in diesem Kapitel – auf welchem
+      Prozessor auch immer, im Rahmen der Regel für Gleitkomma
+      (<a class="xref" href="scaling-machines.htm#scaling-machines-build">Abschnitt 9.5</a>,
+      <a class="xref" href="scaling-machines.htm#scaling-machines-bits">Abschnitt 9.6</a>,
+      <a class="xref" href="scaling-machines.htm#scaling-machines-failure">Abschnitt 9.7</a>). Was keine reine Schleife ist,
+      wird weiterhin ausdrücklich formuliert, und davon handelt der Rest dieses Kapitels.</p>
+</section>
+<section id="scaling-machines-nodes" class="section">
+<h2 class="title"><span class="label">9.3. </span>Knoten und Kanäle</h2>
+<p class="para"><span id="scaling-machines-nodes-indexterm-1" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-2" class="indexterm"></span>Dieselbe Zählung, ausdrücklich formuliert, auf drei
+      Worker-Knoten. Ein Programm spielt beide Rollen: Ohne Argument gestartet,
+      koordiniert es, mit einem Argument arbeitet es. Der Koordinator lauscht
+      auf einem Port, übergibt jedem Worker, der sich verbindet, einen Anteil
+      des Bereichs und gibt aus, was zurückkommt:</p>
+<pre class="programlisting">
+<code>define Share
+(
+    from: int
+    to: int
+)
+
+define Count
+(
+    primes: int
+    range: String
+)
+
+function is_prime(n: int) returns bool
+{
+    if n &#60; 2
+        return false
+    var d 2
+    while d * d &#60;= n
+    {
+        if n % d = 0
+            return false
+        d := d + 1
+    }
+    true
+}
+
+function count_primes(from: int, to: int) returns int
+{
+    var count 0
+    for k in to - from
+        if is_prime(from + k)
+            count := count + 1
+    count
+}
+
+procedure work()
+{
+    let peer Cluster.connect("localhost", 7700, 5000)
+    if peer = null
+        return
+    var shares Remote[Share](peer, 1)
+    let counts Remote[Count](peer, 2)
+    let share shares.receive()
+    if share &#60;&#62; null
+    {
+        let n count_primes(share.from, share.to)
+        counts.send(Count(n, "`share.from` to `share.to`"))
+    }
+    Cluster.disconnect(peer)
+}
+
+procedure coordinate(workers: int, limit: int)
+{
+    let listener Cluster.listen(7700)
+    var peers Array[ref[NodePeer]]()
+    var w 0
+    while w &#60; workers
+    {
+        let peer Cluster.accept(listener)
+        if peer &#60;&#62; null
+        {
+            let shares Remote[Share](peer, 1)
+            shares.send(Share(limit * w / workers, limit * (w + 1) / workers))
+            peers.add(peer)
+            w := w + 1
+        }
+    }
+    var total 0
+    for peer in peers
+    {
+        var counts Remote[Count](peer, 2)
+        let c counts.receive()
+        if c &#60;&#62; null
+        {
+            print "`c.primes` primes from `c.range`"
+            total := total + c.primes
+        }
+        Cluster.disconnect(peer)
+    }
+    print "`total` primes below `limit`"
+}
+
+if os.arguments().length &#62; 0
+    work()
+else
+    coordinate(3, 3000000)</code></pre>
+<pre class="screen">
+$ scaly build primes.scaly -o primes
+$ ./primes work &#38;
+$ ./primes work &#38;
+$ ./primes work &#38;
+$ ./primes
+78498 primes from 0 to 1000000
+70435 primes from 1000000 to 2000000
+67883 primes from 2000000 to 3000000
+216816 primes below 3000000</pre>
+<p class="para">Hier sind die vier Knoten vier Prozesse auf einem Rechner. Auf vier
+      Rechnern nennen die Worker den Host des Koordinators statt
+      <code class="code">localhost</code>, und jeder Knoten bekommt den Schlüssel des
+      Clusters (unten, <a class="xref" href="scaling-machines.htm#scaling-machines-failure">Abschnitt 9.7</a>).
+      <code class="code">Cluster<wbr>.connect</code> <span id="scaling-machines-nodes-indexterm-3" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-4" class="indexterm"></span>versucht es so lange, wie sein letztes
+      Argument in Millisekunden angibt, denn ein Worker kann starten, bevor der
+      Koordinator lauscht; <code class="code">Cluster<wbr>.accept</code> wartet, bis sich der
+      nächste Knoten verbindet. Beide liefern die Verbindung zum anderen Knoten
+      oder <code class="code">null</code>.</p>
+<p class="para">Ein <code class="code">Remote[T]</code> <span id="scaling-machines-nodes-indexterm-5" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-6" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-7" class="indexterm"></span>ist ein Kanal zu jenem Knoten für Nachrichten
+      eines Typs. Benannt wird er durch eine Nummer, auf die sich beide Seiten
+      verständigt haben: hier 1 für die Anteile und 2 für die Anzahlen.
+      <code class="code">send</code> übergibt eine Nachricht und kehrt sofort zurück;
+      <code class="code">receive</code> wartet auf die nächste und liefert sie, oder
+      <code class="code">null</code>, wenn sich der andere Knoten verabschiedet hat oder
+      nicht mehr da ist. <code class="code">Cluster<wbr>.disconnect</code> verabschiedet sich. Der
+      Koordinator sendet erst alle Anteile und sammelt dann erst ein. So zählen
+      die drei Worker gleichzeitig – und jeder von ihnen zählt seinen Anteil mit
+      dem einfachen <code class="code">for</code> aus <a class="xref" href="scaling-loops.htm">Kapitel 4</a>, auf
+      allen Kernen seines Rechners.</p>
+</section>
+<section id="scaling-machines-messages" class="section">
+<h2 class="title"><span class="label">9.4. </span>Eine Nachricht ist eine Region</h2>
+<p class="para"><code class="code">counts<wbr>.send(Count(n, "…"))</code> baut den Record
+      <code class="code">Count</code> <span id="scaling-machines-messages-indexterm-1" class="indexterm"></span><span id="scaling-machines-messages-indexterm-2" class="indexterm"></span>und die Zeichenkette darin auf einer eigenen
+      Speicherseite auf, und das Senden verschickt diese Seite und gibt sie
+      frei. Was gesendet ist, ist beim Sender verschwunden; nichts beim
+      Empfänger kann dorthin zurückzeigen. Die Speicherseiten des
+      empfangenden Knotens enthalten dieselben Bytes an anderen Adressen, der
+      erzeugte Code stellt die Zeiger um, und <code class="code">receive</code> übergibt die
+      Nachricht der Routine, die danach gefragt hat: Von da an gehört sie zur
+      Region dieser Routine und verschwindet mit ihr, wie jeder Wert, den die
+      Routine selbst gebaut hat.</p>
+<p class="para">Weil erst das Senden die Nachricht baut, ist sein Argument die
+      Konstruktion oder ein Aufruf, der die Nachricht erzeugt. Bei einem
+      Wert, der vorher gebaut wurde, läge die Zeichenkette auf einer anderen
+      Speicherseite, die nicht mitgeschickt würde. Deshalb wird ein Name
+      abgelehnt:</p>
+<pre class="programlisting fragment">
+<code>let c Count(n, "`share.from` to `share.to`")
+counts.send(c)      ; error: send builds the message on a page of its own</code></pre>
+<p class="para"><span id="scaling-machines-messages-indexterm-3" class="indexterm"></span>Eine Nachricht kann Records, Unions, Zeichenketten und die Container
+      der Standardbibliothek enthalten – <code class="code">Vector</code>,
+      <code class="code">Array</code>, <code class="code">List</code>, <code class="code">HashMap</code> –, so tief
+      verschachtelt, wie das Programm es wünscht. Was nur in einem Prozess Sinn
+      ergibt, lässt sich nicht senden, und der Compiler meldet es: ein Delegat,
+      eine offene Datei, ein Array fester Größe.</p>
+</section>
+<section id="scaling-machines-build" class="section">
+<h2 class="title"><span class="label">9.5. </span>Ein Programm, ein Build</h2>
+<p class="para"><span id="scaling-machines-build-indexterm-1" class="indexterm"></span>Speicherseiten, die verschickt werden, wie sie sind, ergeben nur für
+      ein Programm Sinn, das seine Records auf dieselbe Weise anordnet. Deshalb
+      führen die Knoten eines Clusters alle denselben Build eines Programms aus – und
+      deshalb wird in der Mitschrift einmal gebaut und das Ergebnis viermal
+      gestartet. Zwei
+      Knoten prüfen das vor allem anderen: Jeder sendet beim Verbinden einen
+      Stempel seines Builds, und ein Knoten mit einem anderen Stempel wird
+      abgewiesen, mit beiden Stempeln in der Fehlermeldung. Eine neue Version des
+      Programms ist ein neuer Cluster.</p>
+<p class="para">Der Stempel wird aus dem Programm gebildet, wie der Compiler es
+      erzeugt, bevor daraus die Befehle eines bestimmten Prozessors werden; er nennt also
+      weder den Prozessor noch das System. Derselbe Quelltext, mit demselben
+      Compiler für einen arm64-Mac, einen x86_64-Linux-Server oder ein
+      arm64-Linux-Board gebaut, hat einen einzigen Stempel, und ihre Knoten
+      bilden einen Cluster: Auf allen ist ein Record gleich angeordnet – Zeiger
+      von 64 Bit, little-endian –, und das teilen die Knoten einander beim
+      Verbinden mit. <span id="scaling-machines-build-indexterm-2" class="indexterm"></span><span id="scaling-machines-build-indexterm-3" class="indexterm"></span>Auch ein Windows-PC gesellt sich dazu: Was sein Linker
+      zusätzlich braucht, bleibt aus dem Stempel heraus. Ein Build für
+      WebAssembly, mit Zeigern von vier Bytes, verbindet sich nur mit
+      seinesgleichen.</p>
+</section>
+<section id="scaling-machines-bits" class="section">
+<h2 class="title"><span class="label">9.6. </span>Dieselben Bits auf jedem Prozessor</h2>
+<p class="para"><span id="scaling-machines-bits-indexterm-1" class="indexterm"></span>Eine Runde muss bei einem Helfer dasselbe berechnen wie zu Hause,
+      sonst hinge das Ergebnis davon ab, wer was ausgeführt hat. Addition,
+      Subtraktion, Multiplikation, Division und Quadratwurzel werden auf jedem
+      Prozessor genau so gerundet, wie IEEE 754 es vorschreibt, und der Compiler
+      verschmilzt nie von sich aus eine Multiplikation mit einer Addition.
+      Anders ist es mit <code class="code">exp</code>, <code class="code">sin</code> oder <code class="code">log</code>
+      aus der C-Bibliothek: Jedes System nähert sie auf seine Weise an, und das
+      letzte Bit unterscheidet sich. <span id="scaling-machines-bits-indexterm-2" class="indexterm"></span>Deshalb bringt die Standardbibliothek
+      eigene mit, in Scaly aus jenen exakten Operationen geschrieben:
+      <code class="code">exp</code>, <code class="code">exp2</code>, <code class="code">expm1</code>,
+      <code class="code">log</code>, <code class="code">log2</code>, <code class="code">log10</code>,
+      <code class="code">log1p</code>, <code class="code">sin</code>, <code class="code">cos</code>,
+      <code class="code">tan</code>, <code class="code">atan</code>, <code class="code">atan2</code>,
+      <code class="code">asin</code>, <code class="code">acos</code>, <code class="code">pow</code>,
+      <code class="code">hypot</code>, <code class="code">cbrt</code>, <code class="code">sinh</code>,
+      <code class="code">cosh</code> und <code class="code">tanh</code>, für <code class="code">f64</code> und
+      <code class="code">f32</code>. Ihr Ergebnis ist bei fast jedem Argument die
+      Gleitkommazahl, die dem exakten Wert am nächsten liegt, und nie
+      weiter als etwa 0,52 Einheiten der letzten Stelle von ihm entfernt. Sie
+      sind generisch, also entsteht jede in dem Programm, das sie aufruft: Sie
+      wird inline eingesetzt, und eine Schleife, die sie aufruft, kann die Spuren (Lanes)
+      des Prozessors nutzen.</p>
+<pre class="programlisting">
+<code>let x 0.5
+print "`exp(x)` `log(x)` `sin(x)` `cos(x)`"
+print "`pow(2.0, x)` `atan2(1.0, 1.0) * 4.0`"
+let bits sin(x).to_bits()
+print "`bits`"</code></pre>
+<pre class="screen">
+1.6487212707001282 -0.6931471805599453 0.479425538604203 0.8775825618903728
+1.4142135623730951 3.141592653589793
+4602308182625945072</pre>
+<p class="para">Die letzte Zeile gibt jeder Prozessor einer Klasse so aus. Es gibt
+      zwei Klassen, und eine Operation unterscheidet sie:
+      <code class="code">x.mul_add(y, z)</code>, also <code class="code">x * y + z</code>. <span id="scaling-machines-bits-indexterm-3" class="indexterm"></span><span id="scaling-machines-bits-indexterm-4" class="indexterm"></span>Sie rundet
+      einmal, wenn der Prozessor das verschmolzene Multiplizieren und Addieren
+      (FMA) beherrscht – ein arm64-Prozessor immer, ein x86_64-Prozessor ab
+      Haswell, in einem Build für <code class="code"><span class="nb">-m</span>cpu=x86<span class="nb">-6</span>4<span class="nb">-v</span>3</code> oder für
+      <code class="code"><span class="nb">-m</span>cpu=native</code> auf einem solchen Rechner –, und zweimal, wenn
+      er es nicht beherrscht: in einem Build für das allgemeine x86_64 und in
+      WebAssembly. Die Funktionen von oben benutzen sie und kommen deshalb aus
+      einem Quelltext in zwei Ausführungen. Mit der verschmolzenen Operation
+      berechnen sie überall dieselben Bits. Ohne diese Operation sind die
+      Funktionen <em class="emphasis">gelockert</em>: ebenso schnell und mit einer
+      Abweichung von höchstens einer Einheit der letzten Stelle (zwei bei
+      <code class="code">tan</code>, <code class="code">atan2</code> und <code class="code">hypot</code>), aber nicht
+      mit denselben Bits. <code class="code">x.mul_error(y)</code>, <span id="scaling-machines-bits-indexterm-5" class="indexterm"></span>der Rundungsfehler eines Produkts, ist in
+      beiden Klassen exakt: Wo ein Ergebnis sonst leiden würde – bei
+      <code class="code">pow</code> –, benutzt ihn die Bibliothek.</p>
+<p class="para">Jeder Knoten nennt seine Klasse, wenn er gefunden wird und wenn er
+      sich verbindet. Eine Schleife, deren Runden <code class="code">mul_add</code> aufrufen
+      – selbst oder über <code class="code">exp</code>, <code class="code">sin</code> und die übrigen –,
+      geht nur an Helfer aus der Klasse des Koordinators. Jede andere Schleife
+      geht an jeden Helfer, auch die anderen Schleifen desselben Programms.
+      Steht <code class="code">relaxed</code> <span id="scaling-machines-bits-indexterm-6" class="indexterm"></span>vor einer solchen Schleife
+      (<a class="xref" href="scaling-gpu.htm#scaling-gpu-numbers">Abschnitt 8.5</a>), darf sie auch an die andere Klasse
+      gehen, und ihre Ergebnisse können sich dann in den letzten Bits
+      unterscheiden, wie auf einer Karte unter WebGPU:</p>
+<pre class="programlisting fragment">
+<code>for i in n
+    out.put(i, exp(xs[i]))      ; to helpers of this machine's class
+relaxed for i in n
+    out.put(i, exp(xs[i]))      ; to every helper</code></pre>
+<p class="para">In den Tests des Laufzeitsystems für Cluster ist ein arm64-Mac der
+      Koordinator, und die Helfer laufen als x86_64 unter Rosetta 2. Ein Helfer,
+      der für Haswell gebaut ist, übernimmt jede Schleife, und die Ergebnisse
+      sind bis auf das letzte Bit dieselben wie auf dem Mac allein. Einer, der
+      für das allgemeine x86_64 gebaut ist, übernimmt die Schleifen ohne
+      <code class="code">mul_add</code> und die gelockerte und überlässt die strenge Schleife
+      mit <code class="code">exp</code> dem Mac.</p>
+</section>
+<section id="scaling-machines-failure" class="section">
+<h2 class="title"><span class="label">9.7. </span>Wenn ein Knoten ausfällt</h2>
+<p class="para"><span id="scaling-machines-failure-indexterm-1" class="indexterm"></span>Ein Knoten, der abstürzt, sein Netz verliert oder nicht mehr
+      antwortet, sieht von der anderen Seite genauso aus wie einer, der sich
+      verabschiedet hat: Seine Kanäle schließen sich, und ein
+      <code class="code">receive</code>, das an einem von ihnen wartet, liefert
+      <code class="code">null</code>. Deshalb fragt der Koordinator
+      <code class="code">if c &#60;&#62; null</code>: Er gibt auch dann, wenn ein Worker mitten
+      in seinem Anteil abgebrochen wird, die Anzahlen der anderen aus und läuft
+      zu Ende. Ein
+      stummer Knoten fällt durch sein Schweigen auf – <span id="scaling-machines-failure-indexterm-2" class="indexterm"></span>die Knoten tauschen jede halbe
+      Sekunde einen Heartbeat aus, wenn sonst nichts fließt, und einer, der
+      zweieinhalb Sekunden schweigt, gilt als ausgefallen. Das ist ein Verdacht,
+      kein Beweis; ein Knoten, der nur langsam war, findet seine Verbindung
+      geschlossen vor.</p>
+<p class="para"><span id="scaling-machines-failure-indexterm-3" class="indexterm"></span>Das Senden wartet nie auf eine Antwort und wird nie wiederholt: Eine
+      Nachricht kommt höchstens einmal an, die Nachrichten eines Kanals in der
+      Reihenfolge, in der sie gesendet wurden, und eine Nachricht an einen
+      Knoten, der nicht mehr da ist, wird verworfen. Ob ein verlorener Anteil an
+      einen anderen Worker geschickt wird, entscheidet das Programm, nicht das
+      Laufzeitsystem. Zu den Tests des Laufzeitsystems für Cluster gehört ein
+      solches Programm: ein kleiner Transformer, der auf mehreren Knoten
+      trainiert wird. Jeder berechnet die Gradienten für seinen Teil eines
+      Batches, und ein Knoten summiert sie in fester Reihenfolge und schickt die
+      Summe zurück. Der Loss ist bis auf das letzte Bit derselbe wie auf einem
+      Knoten, und wird mitten im Lauf ein Worker abgebrochen, bringen die
+      anderen das Training zu Ende.</p>
+<p class="para"><span id="scaling-machines-failure-indexterm-4" class="indexterm"></span><span id="scaling-machines-failure-indexterm-5" class="indexterm"></span><span id="scaling-machines-failure-indexterm-6" class="indexterm"></span>Wer teilnehmen darf, entscheidet sich vor der ersten Nachricht. Ein
+      Cluster ohne Schlüssel bleibt auf einem Rechner: Ein Knoten lauscht nur
+      auf der Loopback-Schnittstelle und weist jede Gegenstelle von anderswo ab.
+      Über Rechnergrenzen hinweg hat jeder Knoten denselben Schlüssel – in der
+      Umgebung als <code class="code">SCALY_<wbr>CLUSTER_KEY</code> oder in der Datei
+      <code class="code">~<span class="nb">/.</span>scaly/<wbr>cluster.key</code> – und weist ihn beim Verbinden nach, mit
+      einem HMAC über eine Zufallsaufgabe (Challenge) der anderen Seite; ein
+      Knoten mit einem anderen Schlüssel oder ohne Schlüssel wird abgewiesen.
+      Eine Grenze sei genannt: Der Schlüssel hält Fremde fern, er verbirgt
+      nicht, was die Knoten einander mitteilen. Die Nachrichten sind nicht
+      verschlüsselt, und ein Knoten prüft bei dem, was er empfängt, die äußere
+      Form der Nachrichten, nicht ihre Bedeutung. Betreiben Sie einen Cluster
+      über mehrere Rechner deshalb nur in einem Netz, dem Sie vertrauen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-gpu.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Die Grafikkarte</span></a><a rel="next" class="next" href="working.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil III. Mit Scaly arbeiten</span></a></nav>
+</footer>
+</body>
+</html>

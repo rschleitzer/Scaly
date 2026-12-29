@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Rekursion, die sich gabelt – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling-loops.htm" title="Kapitel 4. Schleifen auf allen Kernen">
+<link rel="next" href="scaling-lanes.htm" title="Kapitel 6. Spuren">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-forks.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 5. Rekursion, die sich gabelt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-loops.htm" title="Kapitel 4. Schleifen auf allen Kernen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-lanes.htm" title="Kapitel 6. Spuren"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-forks.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-forks" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Rekursion, die sich gabelt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-overview"><span class="label">5.1. </span>Zwei Aufrufe gleichzeitig</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-shape"><span class="label">5.2. </span>Was sich gabelt</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-when"><span class="label">5.3. </span>Gabelungen, auf die niemand wartet</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-uneven"><span class="label">5.4. </span>Ein ungleichmäßiger Baum</a></li>
+</ol>
+</nav>
+<section id="scaling-forks-overview" class="section">
+<h2 class="title"><span class="label">5.1. </span>Zwei Aufrufe gleichzeitig</h2>
+<p class="para"><span id="scaling-forks-overview-indexterm-1" class="indexterm"></span><span id="scaling-forks-overview-indexterm-2" class="indexterm"></span>Eine Rekursion, die ihre Aufgabe in zwei Hälften teilt und sich für
+      jede Hälfte selbst aufruft, ist ebenso unabhängig wie die Runden einer
+      Schleife: Die beiden Aufrufe lesen ihre Argumente und nichts, was der
+      jeweils andere schreibt. Ist die Funktion als <code class="code">function</code>
+      deklariert, weiß der Compiler das, und die beiden Aufrufe dürfen auf zwei
+      Kernen laufen. Das klassische Beispiel tut nichts als aufrufen und
+      addieren:</p>
+<pre class="programlisting">
+<code>function fib(n: int) returns int
+{
+    if n &#60; 2
+        return n
+    fib(n - 1) + fib(n - 2)
+}
+
+print "fib(35) is `fib(35)`"</code></pre>
+<pre class="screen">
+$ scaly run fib.scaly
+fib(35) is 9227465
+$ scalyc --task-plan fib.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: fib.scaly:5:5: fib + fib
+$ SCALY_WORKERS=1 scaly run fib.scaly
+fib(35) is 9227465</pre>
+<p class="para">Auch hier gibt es keine Annotation. <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code>, <span id="scaling-forks-overview-indexterm-3" class="indexterm"></span>das
+      über die Schleifen einer Datei berichtet, berichtet auch über ihre
+      Rekursion: unter den Schleifen, mit einer Zeile für jedes Paar von
+      Aufrufen, das auf zwei Kernen laufen darf. Mit
+      <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> gebaut, brauchte das
+      Programm für <code class="code">fib(42)</code> 0,83 Sekunden auf einem Kern und 0,14 Sekunden auf den zehn Kernen des Laptops aus dem
+      vorigen Kapitel. Das ist sechsmal so schnell, und zwar bei einer
+      Funktion, die für das Gabeln der ungünstigste Fall ist, weil jeder Aufruf
+      fast nichts anderes tut, als wieder aufzurufen.</p>
+</section>
+<section id="scaling-forks-shape" class="section">
+<h2 class="title"><span class="label">5.2. </span>Was sich gabelt</h2>
+<p class="para"><span id="scaling-forks-shape-indexterm-1" class="indexterm"></span>Der Compiler sucht in einer Funktion, die sich selbst aufruft, nach
+      zwei Formen: nach zwei Aufrufen auf beiden Seiten eines Operators wie in
+      <code class="code">fib</code> und nach zwei aufeinanderfolgenden Bindungen, die beide
+      ein Aufruf sind und von denen die zweite die erste nicht benutzt:</p>
+<pre class="programlisting">
+<code>function count_multiples(lo: int, hi: int) returns int
+{
+    if hi - lo &#60; 4096
+    {
+        var count 0
+        var i lo
+        while i &#60; hi
+        {
+            if i % 7 = 0 or i % 11 = 0
+                count := count + 1
+            i := i + 1
+        }
+        return count
+    }
+    let mid (lo + hi) / 2
+    let left count_multiples(lo, mid)
+    let right count_multiples(mid, hi)
+    left + right
+}
+
+let n 200000000
+print "below `n`, `count_multiples(0, n)` numbers are multiples of 7 or 11"</code></pre>
+<pre class="screen">
+$ scaly run multiples.scaly
+below 200000000, 44155845 numbers are multiples of 7 or 11
+$ scalyc --task-plan multiples.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: multiples.scaly:16:5: let left count_multiples, let right count_multiples
+$ SCALY_WORKERS=1 scaly run multiples.scaly
+below 200000000, 44155845 numbers are multiples of 7 or 11</pre>
+<p class="para">Mit <kbd class="userinput">scaly run</kbd> brauchte auf diesem Laptop ein
+      Kern 0,33 Sekunden, und alle zusammen brauchten 0,09. Die Regeln sind
+      eng, und jede hat ihren Grund:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Funktion ist eine <code class="code">function</code>, damit die
+        beiden Aufrufe einander nicht sehen können.</p>
+</li>
+<li class="listitem"><p class="para">Sie ruft <em class="emphasis">sich selbst</em> auf, zweimal,
+        in einem Ausdruck oder in zwei <code class="code">let</code>-Bindungen, die
+        unmittelbar aufeinander folgen. Zwei verschiedene Funktionen
+        nebeneinander gabeln sich nicht, ebenso wenig eine Funktion, die sich
+        selbst über eine andere erreicht; von drei Aufrufen,
+        <code class="code">f(a) + f(b) + f(c)</code>, bilden nur die ersten beiden ein
+        Paar.</p>
+</li>
+<li class="listitem"><p class="para">Der Operator zwischen den Aufrufen ist weder
+        <code class="code">and</code> noch <code class="code">or</code>: Deren rechte Seite läuft nur,
+        wenn nicht schon die linke entscheidet. Liefe sie schon vorher, liefe
+        sie auch dann, wenn das Programm sie gar nicht
+        ausführt.</p>
+</li>
+<li class="listitem"><p class="para">Ihre Parameter sind Zahlen oder Zeiger, ihr Ergebnis ist
+        eine Zahl. Eine Funktion, die eine Zeichenkette oder einen Record
+        entgegennimmt oder zurückgibt, läuft, wie sie geschrieben ist: Der
+        Wert, den ein Aufruf auf einem anderen Kern aufbaut, müsste übergeben
+        werden. Schleifen tun das (<a class="xref" href="scaling-loops.htm#scaling-loops-kept">Abschnitt 4.5</a>),
+        Rekursion noch nicht.</p>
+</li>
+<li class="listitem"><p class="para">Sie ist eine freie Funktion, keine Methode, und sie kann
+        keinen Fehler werfen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Funktion, für die diese Regeln nicht gelten, läuft, wie sie
+      geschrieben ist, und mit ihr ist alles in Ordnung;
+      <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> führt für sie nur kein Paar auf:</p>
+<pre class="programlisting">
+<code>function both(n: int) returns bool
+{
+    if n &#60; 2
+        return n = 1
+    both(n - 1) and both(n - 2)
+}
+
+function three(n: int) returns int
+{
+    if n &#60; 2
+        return n
+    three(n - 1) + three(n - 2) + three(n - 3)
+}
+
+function even(n: int) returns int
+{
+    if n &#60; 2
+        return n
+    odd(n - 1) + odd(n - 2)
+}
+
+function odd(n: int) returns int
+{
+    if n &#60; 2
+        return n
+    even(n - 1) + 1
+}
+
+function name(n: int) returns String
+{
+    if n &#60; 1
+        return String("x")
+    let a name(n - 1)
+    let b name(n - 2)
+    a
+}
+
+print "`both(10)` `three(10)` `even(10)` `name(3)`"</code></pre>
+<pre class="screen">
+$ scaly run others.scaly
+false 68 31 x
+$ scalyc --task-plan others.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: others.scaly:12:5: three + three</pre>
+<p class="para"><code class="code">both</code> verbindet seine Aufrufe mit <code class="code">and</code>,
+      <code class="code">even</code> und <code class="code">odd</code> rufen einander auf, und
+      <code class="code">name</code> gibt eine Zeichenkette zurück; von den drei Aufrufen in
+      <code class="code">three</code> bilden die ersten beiden ein Paar.</p>
+</section>
+<section id="scaling-forks-when" class="section">
+<h2 class="title"><span class="label">5.3. </span>Gabelungen, auf die niemand wartet</h2>
+<p class="para"><span id="scaling-forks-when-indexterm-1" class="indexterm"></span>Eine Rekursion hat viel mehr Paare von Aufrufen, als ein Rechner
+      Kerne hat: <code class="code">fib(35)</code> führt zu etwa dreißig Millionen Aufrufen.
+      Jedes Paar an den Pool zu übergeben, würde weit mehr kosten als die
+      Additionen, die das erspart. Und bei jedem Paar zu entscheiden, ob es
+      sich lohnt, kostet ebenfalls zu viel – die Frames, die in den ersten
+      Mikrosekunden betreten werden, würden entscheiden, bevor irgendeine Uhr
+      etwas sagen könnte. Scaly tut keines von beiden.</p>
+<p class="para">Bei jedem Paar nahe dem Anfang der Rekursion vermerkt der laufende
+      Aufruf seinen ersten Aufruf als einen, den ein anderer Kern übernehmen
+      <em class="emphasis">könnte</em> – das sind ein paar Schreibzugriffe auf eine
+      Liste des eigenen Threads, ohne Sperre. Den zweiten Aufruf führt er selbst
+      aus, dann nimmt er den ersten zurück und führt auch ihn aus, wenn ihn
+      nicht inzwischen jemand übernommen hat. <span id="scaling-forks-when-indexterm-2" class="indexterm"></span><span id="scaling-forks-when-indexterm-3" class="indexterm"></span>Während eine solche Rekursion
+      läuft, schlägt jede Zehntelmillisekunde eine Uhr. Hat bei einem Schlag ein
+      Worker des Pools nichts zu tun, wird der älteste vermerkte Aufruf eines
+      Threads angeboten, und der untätige Worker übernimmt ihn: Der älteste
+      liegt dem Anfang der Rekursion am nächsten und ist das größte Stück
+      Arbeit, das noch wartet. Ein Aufruf, dessen erste Hälfte übernommen wurde,
+      wartet nicht untätig auf sie; er hilft dem Kern, der sie übernommen
+      hat.</p>
+<p class="para">Eine Gabelung entsteht also nur, wenn ein Kern frei ist, sie zu
+      übernehmen, und das Vermerken kostet ein paar Schreibzugriffe je Aufruf.
+      Unterhalb der zwölften Ebene läuft die Funktion als einfache Kopie, die
+      auch ohne diese Schreibzugriffe auskommt. Was an Kosten übrig bleibt,
+      zeigt sich, wenn die Aufrufe selbst keine Arbeit tun: Als dieser Mechanismus gebaut wurde,
+      dauerten 200 000 einzelne Läufe von <code class="code">fib(15)</code> etwa dreimal so
+      lange wie die einfache Funktion. Eine Rekursion, deren Aufrufe etwas
+      berechnen, zahlt nichts Messbares.</p>
+<p class="para"><span id="scaling-forks-when-indexterm-4" class="indexterm"></span>Drei Dinge halten eine Rekursion auf einem Kern: ein Pool mit nur
+      einem Worker (<kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd>), ein Aufruf
+      innerhalb eines <code class="code">try</code> – ein Laufzeitfehler auf einem anderen
+      Kern könnte die Stelle nicht erreichen, die ihn abfängt – und ein Build mit
+      <code class="option"><span class="nb">-g</span></code>, dessen Debugger einen einzigen Rumpf je Funktion
+      erwartet. Das Letzte weiß der Compiler schon beim Kompilieren, deshalb
+      führt <kbd class="userinput">scalyc <span class="nb">--t</span>ask<span class="nb">-p</span>lan <span class="nb">-g</span></kbd> kein Paar auf; über
+      die ersten beiden wird entschieden, wenn das Programm läuft.</p>
+</section>
+<section id="scaling-forks-uneven" class="section">
+<h2 class="title"><span class="label">5.4. </span>Ein ungleichmäßiger Baum</h2>
+<p class="para"><span id="scaling-forks-uneven-indexterm-1" class="indexterm"></span>Eine Schleife teilt ihren Bereich in gleich große Teile; eine
+      Rekursion teilt dort, wo die Aufgabe es vorgibt, und die Hälften können
+      sich um Größenordnungen unterscheiden. Die adaptive Integration ist eine
+      solche Aufgabe: Sie halbiert ein Intervall, bis zwei Schätzungen der
+      Fläche übereinstimmen. Sie geht also tief, wo sich die Funktion krümmt,
+      und hört früh auf, wo diese flach ist. Hier hat die Funktion vierzig
+      schmale Spitzen auf einer sanft ansteigenden Rampe:</p>
+<pre class="programlisting">
+<code>; forty narrow peaks on a slow ramp
+function g(x: double) returns double
+{
+    var y x * 0.1
+    var k 0
+    while k &#60; 40
+    {
+        let d x - ((k as double) * 0.0731 + 0.05)
+        y := y + 1.0 / (d * d + 0.00001 * ((k % 7 + 1) as double))
+        k := k + 1
+    }
+    y
+}
+
+function simpson(a: double, b: double) returns double
+    (b - a) / 6.0 * (g(a) + 4.0 * g((a + b) * 0.5) + g(b))
+
+function area(a: double, b: double, whole: double, eps: double, depth: int) returns double
+{
+    let m (a + b) * 0.5
+    let l simpson(a, m)
+    let r simpson(m, b)
+    let diff l + r - whole
+    if depth = 0 or (diff &#60; 15.0 * eps and diff &#62; 0.0 - 15.0 * eps)
+        return l + r + diff / 15.0
+    area(a, m, l, eps * 0.5, depth - 1) + area(m, b, r, eps * 0.5, depth - 1)
+}
+
+let total area(0.0, 3.0, simpson(0.0, 3.0), 0.0000000001, 60)
+print "the area under g from 0 to 3: `total`"</code></pre>
+<pre class="screen">
+$ scaly run area.scaly
+the area under g from 0 to 3: 23048.968067792208
+$ scalyc --task-plan area.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: area.scaly:26:5: area + area
+$ SCALY_WORKERS=1 scaly run area.scaly
+the area under g from 0 to 3: 23048.968067792208</pre>
+<p class="para">Niemand muss dem Mechanismus sagen, wo die Arbeit liegt. Ein Aufruf,
+      der sich als groß herausstellt, bleibt vermerkt, während er läuft. Er
+      wird also beim nächsten Schlag angeboten, bei dem ein Kern frei ist, wie
+      tief die Rekursion unter ihm auch reicht. Mit
+      <kbd class="userinput">scaly run</kbd> brauchte ein Kern 0,35 Sekunden, und
+      alle zusammen brauchten 0,09.</p>
+<p class="para"><span id="scaling-forks-uneven-indexterm-2" class="indexterm"></span>Das Ergebnis stimmt in jeder Ziffer mit dem sequentiellen überein.
+      Die beiden Hälften eines Intervalls werden vielleicht auf zwei Kernen
+      berechnet, aber ihre Summe wird dort gebildet, wo sie geschrieben steht,
+      linke Hälfte plus rechte Hälfte. Die Gleitkomma-Additionen geschehen
+      deshalb in beiden Fällen in derselben Reihenfolge.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-loops.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Schleifen auf allen Kernen</span></a><a rel="next" class="next" href="scaling-lanes.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Spuren</span></a></nav>
+</footer>
+</body>
+</html>

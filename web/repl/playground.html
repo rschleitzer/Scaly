@@ -239,7 +239,7 @@ const $ = id => document.getElementById(id);
 // has -- navigator.languages, the order the reader's system and browser
 // prefer. The steps in German are the tour of the book translated, then
 // the playground's chapters (playground-steps.de.htm,
-// docs/scaly-playground.de.xml); the book itself is in English.
+// docs/scaly-playground.de.xml); the book is there in both.
 const LANGS = ['en', 'de'];
 const TEXT = {
   en: {
@@ -331,6 +331,7 @@ function translatePage() {
   $('lang').setAttribute('aria-label', t('language'));
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
   for (const e of document.querySelectorAll('[data-t-label]')) e.setAttribute('aria-label', t(e.dataset.tLabel));
+  document.querySelector('[data-t=spec]').href = 'https://scaly.io/lang/' + (lang === 'de' ? 'de/' : '');
   runButton.textContent = worker ? t('stop') : t('run');
 }
 const editor = $('editor'), output = $('output'), runButton = $('run');

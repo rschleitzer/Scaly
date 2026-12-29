@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 19. Wie diese Bücher entstehen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher">
+<link rel="prev" href="dev-portal.htm" title="Kapitel 18. Die Website scaly.io">
+<link rel="next" href="dev-change.htm" title="Kapitel 20. Wie eine Änderung entsteht">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-books.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-release.htm">Teil V. Releases, die Website und die Bücher</a></li><li><span aria-current="page">Kapitel 19. Wie diese Bücher entstehen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-portal.htm" title="Kapitel 18. Die Website scaly.io"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-change.htm" title="Kapitel 20. Wie eine Änderung entsteht"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-books.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-books" class="chapter">
+<h1 class="title"><span class="label">Kapitel 19. </span>Wie diese Bücher entstehen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-books.htm#dev-books-set"><span class="label">19.1. </span>Die Reihe und ihre Dateien</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated"><span class="label">19.2. </span>Die Kapitel, die ein Generator schreibt</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-programs"><span class="label">19.3. </span>Programme, die noch einmal ausgeführt werden</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-examples"><span class="label">19.3.1. </span>Die Beispiele neben den Büchern</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-checks"><span class="label">19.4. </span>Die Prüfungen</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-setting"><span class="label">19.5. </span>Die Bücher setzen: ein Befehl</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-set-book"><span class="label">19.5.1. </span>Ein Buch der Reihe für sich</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-fonts"><span class="label">19.5.2. </span>Die Schriften der PDFs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit"><span class="label">19.6. </span>Die Kopie der Ausstattung</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-adding"><span class="label">19.7. </span>Ein Kapitel hinzufügen, und ein Buch</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages"><span class="label">19.8. </span>Eine Reihe in einer anderen Sprache</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-units"><span class="label">19.8.1. </span>Die erzeugten Kapitel in einer anderen Sprache</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-must"><span class="label">19.9. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-ids"><span class="label">19.9.1. </span>Eine ID gibt es in der Reihe einmal, und eine, die die Website hat, bleibt</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-generated-rule"><span class="label">19.9.2. </span>Ein erzeugtes Kapitel wird in seinem Generator geändert</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-listings"><span class="label">19.9.3. </span>Ein Listing des Benutzerhandbuchs ist ein ganzes Programm mit dem, was es ausgibt, oder nennt sich ein Bruchstück</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-names"><span class="label">19.9.4. </span>Was das Entwicklerhandbuch als Namen auszeichnet, ist einer</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-next"><span class="label">19.9.5. </span>Ein Pfad unterhalb eines Pakets nennt die Version, und <b class="command">scal<span class="nb">y n</span>ext</b> schreibt ihn um</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-sgml"><span class="label">19.9.6. </span>Ein Stylesheet wird als SGML gelesen: keine zwei Bindestriche in seinem Kommentar</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-outfit-copy"><span class="label">19.9.7. </span>Die Kopie der Ausstattung wird nicht hier geändert</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-tree"><span class="label">19.9.8. </span>Beim Setzen der Bücher wird nichts in den Quellbaum geschrieben</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages-step"><span class="label">19.9.9. </span>Zwei Reihen bleiben durch ihre IDs im Gleichschritt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.htm#dev-books-tests"><span class="label">19.10. </span>Was die Bücher sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-books-indexterm-1" class="indexterm"></span>Die drei Bücher sind ein einziges DocBook-Dokument, eine
+    Buchreihe. Gesetzt wird sie von einer Satzmaschine, die in Scaly
+    geschrieben ist, mit der Ausstattung für DocBook: einem Dokumenttyp,
+    den Stylesheets für den Druck und für HTML-Seiten und einer
+    SGML-Deklaration für XML. Vieles von dem, was die Bücher zeigen,
+    sichert ein Skript: Ein Programm des Benutzerhandbuchs wird
+    ausgeführt und seine Ausgabe mit dem verglichen, was darunter steht;
+    Teile von vier Kapiteln schreiben die Generatoren, die auch den Parser
+    schreiben; und was das Entwicklerhandbuch als Namen der Quellen
+    auszeichnet, wird in den Quellen gesucht. Dieses Kapitel beschreibt,
+    wo was liegt, wie ein Kapitel gesichert wird, wie die Bücher zu Seiten
+    und zu Dateien gesetzt werden und woran sich halten muss, wer ein
+    Kapitel, ein Buch oder eine Sprache hinzufügt. Wie die Seiten auf die
+    Website kommen, ist das Thema von <a class="xref" href="dev-portal.htm">Kapitel 18</a>.</p>
+<p class="para">Alles liegt unter <code class="filename">docs/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wo</th>
+<th class="entry" scope="col">Was</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code></td>
+<td class="entry">das Dokument: eine Reihe aus drei Büchern, jedes Kapitel
+            eine Entität; dieselbe Reihe auf Deutsch ist
+            <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book<wbr>.de.xml</code>
+            (<a class="xref" href="dev-books.htm#dev-books-languages">Abschnitt 19.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/</code></td>
+<td class="entry">eine Datei für jedes Kapitel und jeden Anhang, die von
+            Hand geschrieben sind, benannt nach der ID (mit einer
+            Ausnahme:
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>appendix-<wbr>tools.xml</code>
+            hat die ID <code class="literal">tools</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly/</code></td>
+<td class="entry">die Kapitel, die <b class="command">.<span class="nb">/m</span>kp</b> schreibt
+            (<code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code>,
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>), und der
+            Anhang über die Standardbibliothek,
+            <code class="filename">docs<span class="nb">/s</span>caly/<wbr>stdlib.xml</code>, der von Hand
+            geschrieben ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/d</span>sssl/</code></td>
+<td class="entry">die eigenen Stylesheets der Bücher über denen der
+            Ausstattung:
+            <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> für die
+            Seiten, <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>print.dsl</code> für
+            die PDFs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/d</span>ocbook/</code></td>
+<td class="entry">die Kopie der Ausstattung für DocBook
+            (<a class="xref" href="dev-books.htm#dev-books-outfit">Abschnitt 19.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/b</span>ook/</code></td>
+<td class="entry">das Aussehen und die Skripte der Seiten
+            (<code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.css</code>,
+            <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code>,
+            <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>) und die Schriften,
+            in denen die PDFs gesetzt werden
+            (<code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/t</span>ools/</code></td>
+<td class="entry">die Skripte: der eine Befehl, der die Bücher setzt, und
+            die Prüfungen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/e</span>xamples/</code></td>
+<td class="entry">was die Bücher zeigen und keine Suite unter
+            <code class="filename">tests/</code> ausführt, mit dem Skript, das es
+            noch einmal ausführt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Neben der Reihe liegen zwei Dokumente, die nicht zu ihr gehören.
+    <cite class="citetitle">Maschinelles Lernen mit Scaly</cite> ist ein eigenes
+    Buch, auf Englisch und auf Deutsch
+    (<code class="filename">docs<span class="nb">/s</span>caly-<wbr>ml.xml</code>,
+    <code class="filename">docs<span class="nb">/s</span>caly-<wbr>ml<wbr>.de.xml</code>, ihre Kapitel unter
+    <code class="filename">docs<span class="nb">/m</span>l/</code>); es wird mit denselben beiden
+    Stylesheets gesetzt. Die Kapitel des Playgrounds
+    (<code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground.xml</code>,
+    <code class="filename">docs<span class="nb">/s</span>caly-<wbr>playground<wbr>.de.xml</code>,
+    <code class="filename">docs<span class="nb">/p</span>layground/</code>) sind kein Buch für einen Leser:
+    Aus ihnen werden die Schritte einer Seite gesetzt
+    (<a class="xref" href="dev-web.htm">Kapitel 16</a>).</p>
+<section id="dev-books-set" class="section">
+<h2 class="title"><span class="label">19.1. </span>Die Reihe und ihre Dateien</h2>
+<p class="para"><span id="dev-books-set-indexterm-1" class="indexterm"></span><span id="dev-books-set-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code> ist ein
+      <code class="tag">set</code> von DocBook mit drei Elementen <code class="tag">book</code>, deren
+      IDs mit <code class="literal">book-</code> beginnen:
+      <code class="literal">book<span class="nb">-i</span>nstall</code>, <code class="literal">book<span class="nb">-u</span>ser</code>,
+      <code class="literal">book<span class="nb">-d</span>eveloper</code>. Jedes hat in seinem
+      <code class="tag">info</code> einen Titel, einen Untertitel und eine
+      Zusammenfassung; daraus werden die Karten auf der Website
+      geschrieben (<a class="xref" href="dev-portal.htm">Kapitel 18</a>), ein Satz, der dort
+      steht, steht also auch auf scaly.io. Das Benutzerhandbuch ist das
+      Buch, das auf der Website <cite class="citetitle">Die Programmiersprache
+      Scaly</cite> hieß: Seine Kapitel haben ihre Dateien und ihre
+      IDs behalten, als die Reihe darum herum entstand.</p>
+<p class="para"><span id="dev-books-set-indexterm-3" class="indexterm"></span>Ein Kapitel ist eine externe Entität, die in der internen
+      Teilmenge der Reihe deklariert ist, und steht in seinem Buch als
+      Referenz auf diese Entität. Seine Datei enthält ein einziges
+      Element, ein <code class="tag">chapter</code> oder ein <code class="tag">appendix</code>, mit
+      einer <code class="tag">xml:id</code>. Ein Kapitel des
+      Entwicklerhandbuchs ist eine Datei
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>dev<span class="nb">-*</span>.xml</code>, und seine ID ist
+      der Name seiner Datei.</p>
+</section>
+<section id="dev-books-generated" class="section">
+<h2 class="title"><span class="label">19.2. </span>Die Kapitel, die ein Generator schreibt</h2>
+<p class="para"><span id="dev-books-generated-indexterm-1" class="indexterm"></span><span id="dev-books-generated-indexterm-2" class="indexterm"></span>Fünf Dateien unter <code class="filename">docs<span class="nb">/s</span>caly/</code> schreibt
+      <b class="command">.<span class="nb">/m</span>kp</b> (<a class="xref" href="dev-grammar.htm">Kapitel 5</a>), zusammen
+      mit den Quellen des Parsers, mit derselben Satzmaschine und aus
+      denselben Dokumenten. <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>
+      ist die Grammatik, <code class="filename">scaly.sgm</code>, in Form von
+      Produktionen, die aufeinander verweisen; wie sie geschrieben wird,
+      steht in <code class="filename">codegen/<wbr>grammar-<wbr>doc.scm</code>, und das
+      Kapitel <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>grammar.xml</code>
+      übernimmt sie als Entität. Die vier Dateien
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> sind die literaten
+      Tests, <code class="filename">tests/<wbr>expressions.sgm</code>,
+      <code class="filename">tests/<wbr>definitions.sgm</code>,
+      <code class="filename">tests/<wbr>choose.sgm</code> und
+      <code class="filename">tests/<wbr>controlflow.sgm</code>, von den Stylesheets
+      <code class="filename">codegen/<wbr>test<span class="nb">-*</span>.dsl</code> als Abschnitte der Referenz
+      geschrieben: Der Text eines Tests ist der Text des Buchs, und das
+      Programm daneben ist dasjenige, das die Suite ausführt. Die Kapitel
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>definitions.xml</code>,
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>expressions.xml</code> und
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>controlflow.xml</code> übernehmen
+      sie. Der Lauf über die Grammatik schreibt außerdem
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>, die Wörter der Sprache, die
+      auf den Seiten in einem Listing eingefärbt werden
+      (<code class="filename">codegen/<wbr>highlight.scm</code>).</p>
+</section>
+<section id="dev-books-programs" class="section">
+<h2 class="title"><span class="label">19.3. </span>Programme, die noch einmal ausgeführt werden</h2>
+<p class="para"><span id="dev-books-programs-indexterm-1" class="indexterm"></span>Ein Programm im Benutzerhandbuch wird nicht getippt und dann
+      für richtig gehalten. Drei Suiten und ein Skript führen aus, was die
+      Bücher zeigen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>tour/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">führt jedes Programm der Rundreise des Tutorials
+          aus, also des Abschnitts <code class="literal">tut<span class="nb">-t</span>our</code> in
+          <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code>, und jedes
+          Programm der Kapitel des Playgrounds in beiden Sprachen: Jedes
+          muss mit Status 0 enden und etwas ausgeben oder zeichnen. Die
+          Suite prüft den deutschen Playground am englischen: Jeder
+          Abschnitt muss die ID seines Gegenstücks und ebenso viele
+          Programme haben (<code class="filename">tests/<wbr>tour/<wbr>parity.py</code>).
+          Und sie prüft die Lösung einer Aufgabe an dem
+          <code class="tag">screen</code>, das die Aufgabe erwartet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>book/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">führt jedes Programm der Kapitel aus, die ihm
+          angegeben werden, ohne Angabe die des Teils über das Skalieren
+          (<code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>scaling<span class="nb">-*</span>.xml</code>), und
+          vergleicht, was jedes ausgibt, mit dem <code class="tag">screen</code>
+          dahinter, einmal mit dem Pool der Worker und einmal mit einem
+          einzigen Worker. Ein <code class="tag">screen</code>, dessen erste Zeile mit
+          einem Dollarzeichen beginnt, ist eine Mitschrift: Jede solche
+          Zeile ist ein Befehl, der ausgeführt wird, und die Zeilen
+          dahinter sind das, was er ausgeben muss. Wie ein Kapitel gelesen
+          wird, steht in
+          <code class="filename">tests/<wbr>book/<wbr>listings.py</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">tut dasselbe für <cite class="citetitle">Maschinelles Lernen
+          mit Scaly</cite>, prüft das deutsche Buch am englischen und
+          setzt beide.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">führt aus, was die Kapitel zeigen, die mit der
+          Reihe geschrieben wurden
+          (<a class="xref" href="dev-books.htm#dev-books-examples">Abschnitt 19.3.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die literaten Tests brauchen keine solche Suite: Ihre Programme
+      sind die Tests (<a class="xref" href="dev-testing.htm">Kapitel 4</a>). Ein Text, der kein
+      Buch ist, wird auf dieselbe Weise gesichert:
+      <code class="filename">tests/<wbr>agents/<wbr>run.sh</code> führt jedes Programm in
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code> aus, der Seite der
+      Website, die einem Programm, das Scaly schreibt, die Sprache
+      zeigt.</p>
+<p class="para"><span id="dev-books-programs-indexterm-2" class="indexterm"></span><span id="dev-books-programs-indexterm-3" class="indexterm"></span>Werden die Seiten für die Website gesetzt, so führt
+      <code class="filename">docs<span class="nb">/r</span>unnable.py</code> jedes Listing jeder Seite, das
+      nicht als Bruchstück gekennzeichnet ist, noch einmal als Programm
+      aus, mit <b class="command">scal<span class="nb">y r</span>un</b>, und schreibt diejenigen, die
+      mit Status 0 enden, in
+      <code class="filename made">runnable.js</code>.
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> gibt genau diesen eine
+      Schaltfläche „Ausführen“, die das Listing in der Seite ausführt, mit
+      dem Compiler des Playgrounds. Ein Listing, das ein Stück eines
+      Programms, eine Kommandozeile oder der Text einer Fehlermeldung ist,
+      lässt sich nicht als Programm kompilieren und bekommt keine.</p>
+<section id="dev-books-examples" class="section">
+<h3 class="title"><span class="label">19.3.1. </span>Die Beispiele neben den Büchern</h3>
+<p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span>Die Kapitel, die mit der Reihe geschrieben wurden, zeigen
+        mehr, als die drei Suiten von sich aus erfassen, und
+        <code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt es noch einmal
+        aus. Das Skript bekommt wie die Suiten einen Compiler angegeben
+        und hat drei Teile, jeden mit einer eigenen Zeile:</p>
+<pre class="programlisting">
+<code class="language-sh">docs/examples/run.sh ~/.scaly/bin/scalyc</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">book</code></dt>
+<dd class="listitem"><p class="para">Die Kapitel des Benutzerhandbuchs, deren
+            Listings ganze Programme mit ihrer Ausgabe sind
+            (<a class="xref" href="testing.htm">Kapitel 10, „Testen“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="editors.htm">Kapitel 11, „Scaly im Editor“ im Buch <cite>Benutzerhandbuch</cite></a>,
+            <a class="xref" href="playground.htm">Kapitel 12, „Scaly im Browser“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="pitfalls.htm">Kapitel 13, „Worüber man stolpert“ im Buch <cite>Benutzerhandbuch</cite></a>,
+            <a class="xref" href="failures.htm">Kapitel 14, „Wenn ein Programm scheitert“ im Buch <cite>Benutzerhandbuch</cite></a>), werden
+            <code class="filename">tests/<wbr>book/<wbr>run.sh</code> namentlich übergeben.
+            Auch ein Programm, das abgelehnt wird oder scheitert, ist dort
+            gesichert: Sein <code class="tag">screen</code> ist eine Mitschrift, deren
+            Befehl mit
+            <code class="literal">|| echo "exit status $?"</code> endet, sodass die
+            Meldung und der Status verglichen
+            werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hand</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">docs<span class="nb">/e</span>xamples<span class="nb">/h</span>and/</code> hat je
+            ein Verzeichnis für jeden Fall, den jene Suite nicht sichert: ein
+            Programm aus zwei Dateien, eines, das durch ein Signal endet,
+            eines, an dem der Compiler selbst scheitert, eines, dessen
+            Ausgabe nichts bedeutet, eines, das das Buch beschreibt und
+            nicht abdruckt. Das Verzeichnis enthält die Dateien des
+            Programms, eine Datei <code class="literal">command</code> mit der einen
+            Zeile, die in einer Kopie des Verzeichnisses ausgeführt wird,
+            und <code class="literal">expected.txt</code> mit dem, was diese Zeile
+            geschrieben hat, und mit <code class="literal">status
+            <var class="replaceable">n</var></code> am Ende. Ein Verzeichnis ohne
+            Programm nennt eines in seinem Befehl: ein Programm einer
+            Suite unter <code class="filename">tests/</code>, mit seinem Pfad ab
+            <code class="literal">$ROOT</code>, der Wurzel des Quellbaums. Ein
+            Programm, das in einem Verzeichnis liegt, steht Zeichen für
+            Zeichen als Listing in einem der fünf Kapitel, außer wenn die
+            Datei <code class="literal">not<span class="nb">-p</span>rinted</code> des Verzeichnisses es als
+            eines nennt, das das Buch nur beschreibt; das Skript meldet
+            ein Programm, auf das keines von beiden zutrifft, und eines,
+            auf das beides zutrifft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">install</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">docs<span class="nb">/e</span>xamples/<wbr>install.sh</code>
+            führt mit einem installierten Scaly die Befehle aus, die das
+            Buch Installation zeigt, und vergleicht die Antworten mit
+            <code class="filename">docs<span class="nb">/e</span>xamples/<wbr>install<wbr>.expected</code>. Das Skript
+            installiert nichts. Ist kein Scaly installiert oder hat das
+            installierte eine andere Version, als in
+            <code class="filename">VERSION</code> steht, meldet es das, und
+            dieser Teil wird übergangen: Das Buch zeigt die Version, für
+            die es geschrieben ist.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Steht <code class="option"><span class="nb">--w</span>rite</code> hinter dem Compiler, werden die
+        erwarteten Dateien aus dem neu geschrieben, was der Lauf ergibt;
+        die Kapitel werden danach von Hand so geändert, dass sie dasselbe
+        sagen. Ein Status, den ein Signal ergibt, und der Wortlaut eines
+        Laufzeitfehlers sind die des Systems, auf dem die Beispiele
+        geschrieben wurden.</p>
+<p class="para">Das Skript ist kein Schritt der Messlatte
+        (<a class="xref" href="dev-testing.htm">Kapitel 4</a>), und
+        <b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b> ist es
+        ebenso wenig: Wer ein Kapitel ändert, führt beide aus. Was das
+        Entwicklerhandbuch zeigt, einen Befehl mit seiner Ausgabe oder ein
+        Stück Code, wird allein von
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> gesichert, das die Namen
+        darin prüft: Wer ändert, was eine solche Stelle zeigt, führt es selbst
+        noch einmal aus.</p>
+</section>
+</section>
+<section id="dev-books-checks" class="section">
+<h2 class="title"><span class="label">19.4. </span>Die Prüfungen</h2>
+<p class="para"><span id="dev-books-checks-indexterm-1" class="indexterm"></span><span id="dev-books-checks-indexterm-2" class="indexterm"></span>Ein einziger Befehl prüft die Reihe ohne Satzmaschine:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 docs/tools/build.py --check</code></pre>
+<p class="para">Vier Dinge prüft er selbst, dann führt er die beiden Skripte
+      aus, die neben ihm liegen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Jede Entität der Reihe nennt eine Datei, die es
+        gibt, und steht irgendwo, in der Reihe oder in einem Kapitel; jede
+        Datei unter <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/</code> ist ein
+        Kapitel der Reihe.</p>
+</li>
+<li class="listitem"><p class="para">Eine ID gibt es in der ganzen Reihe nur einmal
+        (<a class="xref" href="dev-books.htm#dev-books-ids">Abschnitt 19.9.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Jede Seite, die in
+        <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code> liegt, wird weiterhin
+        erzeugt: Ein Buch, ein Teil, ein Kapitel, ein Anhang oder ein
+        Stichwortverzeichnis der Reihe hat die ID, nach der die Seite
+        benannt ist.</p>
+</li>
+<li class="listitem"><p class="para">Die erzeugten Kapitel einer Reihe in einer anderen
+        Sprache stimmen mit dem überein, was die englischen und die
+        Übersetzungen ergeben
+        (<a class="xref" href="dev-books.htm#dev-books-units">Abschnitt 19.8.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code>: Was das
+        Entwicklerhandbuch als Namen der Quellen auszeichnet, ist einer
+        (<a class="xref" href="dev-books.htm#dev-books-names">Abschnitt 19.9.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>languages.py</code>: Eine
+        Reihe in einer anderen Sprache entspricht Kapitel für Kapitel der
+        englischen (<a class="xref" href="dev-books.htm#dev-books-languages">Abschnitt 19.8</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Ohne die Option aufgerufen, schreibt das Skript jene erzeugten
+      Kapitel. Ob das Dokument gültig ist, prüft
+      <b class="command">xmllint</b>, dort, wo die Reihe neben
+      <code class="filename">docs<span class="nb">/d</span>ocbook/</code> liegt:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">cd</span> docs &#38;&#38; xmllint --noout --valid scaly-book.xml scaly-book.de.xml</code></pre>
+</section>
+<section id="dev-books-setting" class="section">
+<h2 class="title"><span class="label">19.5. </span>Die Bücher setzen: ein Befehl</h2>
+<p class="para"><span id="dev-books-setting-indexterm-1" class="indexterm"></span><span id="dev-books-setting-indexterm-2" class="indexterm"></span><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> setzt die Reihe zu
+      Seiten oder zu einem PDF für jedes Buch:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</span>.sh html <var class="replaceable">directory</var> [<var class="replaceable">language</var>]
+DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</span>.sh pdf  <var class="replaceable">directory</var> [<var class="replaceable">language</var>]</code></pre>
+<p class="para">Die Satzmaschine ist das Programm <b class="command">dazzle</b>, das
+      <b class="command">.<span class="nb">/m</span>kp</b> baut, wenn das Repository der Satzmaschine
+      neben diesem liegt
+      (<code class="filename made">scalyc/<wbr>build/<wbr>dazzle</code>). Bei
+      <code class="literal">html</code> schreibt das Skript
+      <code class="filename made">index.html</code>, die erste Seite der
+      Reihe mit dem Inhaltsverzeichnis ihrer drei Bücher, und eine Seite
+      für jedes Buch und jeden Teil, für jedes Kapitel, jeden Anhang und
+      jedes Stichwortverzeichnis, benannt nach der ID ihres Elements mit
+      <code class="literal">.htm</code> dahinter (das Stichwortverzeichnis mit der
+      ID <code class="literal">index</code> ist
+      <code class="filename made">index-<wbr>index.htm</code>). Daneben schreibt
+      es die Stilvorlage und die beiden Dateien der Suche, die von den
+      Stylesheets kommen, und die Stilvorlage und die beiden Skripte aus
+      <code class="filename">docs<span class="nb">/b</span>ook/</code>. Nennt <code class="envar">SCALY</code> das
+      Werkzeug, lässt das Skript <code class="filename">docs<span class="nb">/r</span>unnable.py</code>
+      über die Seiten laufen; ohne diese Angabe hat kein Listing eine
+      Schaltfläche „Ausführen“, und eine Zeile meldet das. Nennt
+      <code class="envar">SET_PDFS</code> den Ort, an dem die PDFs liegen, führt die
+      erste Seite zu allen PDFs und jede Seite eines Buchs zum PDF dieses
+      Buchs. Jede Seite hat einen Sprachwechsel zur selben Seite in der
+      anderen Sprache, sofern <code class="envar">SET_ALTERNATES</code> nicht
+      <code class="literal">no</code> lautet. Bei <code class="literal">pdf</code> schreibt
+      das Skript <code class="filename made">scaly-<wbr>install.pdf</code>,
+      <code class="filename made">scaly-<wbr>user.pdf</code> und
+      <code class="filename made">scaly-<wbr>developer.pdf</code> und meldet zu
+      jedem, wie viele Seiten es hat und in welchen Schriften es gesetzt
+      ist. Ein Fehler, den die Satzmaschine meldet, lässt das Skript
+      scheitern; der Kopf des Skripts nennt jede Variable, die es
+      liest.</p>
+<section id="dev-books-set-book" class="section">
+<h3 class="title"><span class="label">19.5.1. </span>Ein Buch der Reihe für sich</h3>
+<p class="para"><span id="dev-books-set-book-indexterm-1" class="indexterm"></span>Ein PDF ist ein Buch. Das Skript nennt das Buch für den Lauf,
+        <code class="literal"><span class="nb">-V</span> '(define %set<span class="nb">-b</span>ook% "book<span class="nb">-u</span>ser")'</code>, und die
+        Stylesheets der Ausstattung setzen dieses Buch allein, mit eigener
+        Titelseite, eigenem Inhaltsverzeichnis, eigenen Seitenzahlen und
+        eigenem Stichwortverzeichnis. Ein Verweis, der in ein anderes Buch
+        der Reihe führt, nennt den Titel jenes Buchs und ist in der Datei
+        kein Link. Die HTML-Seiten werden für die ganze Reihe in einem
+        Lauf gesetzt, und dort ist ein solcher Verweis ein Link wie jeder
+        andere.</p>
+</section>
+<section id="dev-books-fonts" class="section">
+<h3 class="title"><span class="label">19.5.2. </span>Die Schriften der PDFs</h3>
+<p class="para"><span id="dev-books-fonts-indexterm-1" class="indexterm"></span>Der Text der PDFs ist in Latin Modern Roman gesetzt, dessen
+        Dateien in <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code> liegen, damit der
+        Text auf jedem Rechner in derselben Schrift gesetzt wird. Das
+        Skript nennt der Satzmaschine dieses Verzeichnis vor den
+        Verzeichnissen mit den Schriften des Systems
+        (<code class="envar">DAZZLE_<wbr>FONTS</code>) und scheitert, wenn auf keine der
+        Schriften eines fertigen PDF das Muster in
+        <code class="envar">SET_FONTS</code> passt, das ohne andere Angabe
+        <code class="literal">LMRoman</code> ist. Die Überschriften, die Listings
+        und einzelne Sonderzeichen werden in Schriften des Rechners
+        gesetzt.</p>
+</section>
+</section>
+<section id="dev-books-outfit" class="section">
+<h2 class="title"><span class="label">19.6. </span>Die Kopie der Ausstattung</h2>
+<p class="para"><span id="dev-books-outfit-indexterm-1" class="indexterm"></span><code class="filename">docs<span class="nb">/d</span>ocbook/</code> ist eine Kopie der
+      Ausstattung für DocBook, die zu einem anderen Projekt gehört, dem
+      Editor dazy: der Dokumenttyp
+      <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy.dtd</code> (DocBook 5.2.1 als DTD),
+      die Deklaration <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>xml.dcl</code> und die
+      Stylesheets in <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/</code>.
+      <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dazy<wbr>.outfit</code> nennt ihre Version und
+      führt jede Datei mit einer Prüfsumme auf. Ein Skript jenes Projekts,
+      <code class="filename made">docbook/<wbr>outfit.py</code>, legt eine Kopie
+      an und erneuert sie:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 <var class="replaceable">dazy</var>/docbook/outfit.py docs/docbook</code></pre>
+<p class="para">Ein Dokument nennt seinen Dokumenttyp mit dem öffentlichen
+      Bezeichner der Ausstattung und der Datei in der Kopie, und der
+      Satzmaschine wird die Deklaration vor dem Dokument übergeben:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> set PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span> <span class="s">"docbook/dazy.dtd"</span> [</code></pre>
+<p class="para"><span id="dev-books-outfit-indexterm-2" class="indexterm"></span>Was die Bücher von Scaly anders wollen, steht in den beiden
+      Stylesheets in <code class="filename">docs<span class="nb">/d</span>sssl/</code>, von denen jedes aus
+      ein paar Definitionen über denen der Ausstattung besteht: die Namen
+      der Seiten (<code class="literal">.htm</code>, die Adressen, die die Website
+      schon gehabt hat), das Aussehen und die Skripte aus
+      <code class="filename">docs<span class="nb">/b</span>ook/</code>, die Links, die aus einer Seite
+      hinausführen, die Schrift des Textes und, im Druck, die fortlaufend
+      gesetzten Kapitel.</p>
+</section>
+<section id="dev-books-adding" class="section">
+<h2 class="title"><span class="label">19.7. </span>Ein Kapitel hinzufügen, und ein Buch</h2>
+<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>Ein neues Kapitel entsteht in fünf Schritten:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">die Datei
+        <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr><var class="replaceable">ID</var>.xml</code>
+        mit einem einzigen <code class="tag">chapter</code>, das die ID
+        hat;</p>
+</li>
+<li class="listitem"><p class="para">eine Entität dafür in der internen Teilmenge von
+        <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code> und die Referenz auf
+        diese Entität an der Stelle, an der das Kapitel in seinem Buch
+        steht;</p>
+</li>
+<li class="listitem"><p class="para">dieselben beiden Schritte für seinen deutschen Text
+        (<a class="xref" href="dev-books.htm#dev-books-languages">Abschnitt 19.8</a>);</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y
+        --c</span>heck</b>;</p>
+</li>
+<li class="listitem"><p class="para">die Reihe einmal zu Seiten und einmal zu PDFs
+        gesetzt, ohne dass die Satzmaschine etwas
+        meldet.</p>
+</li>
+</ol>
+</div>
+<p class="para">Ein viertes Buch ist ein <code class="tag">book</code> der Reihe mit einer ID
+      <code class="literal">book-<var class="replaceable">Name</var></code>, einem
+      <code class="tag">info</code> mit Titel, Untertitel und Zusammenfassung und einem
+      <code class="tag">index</code> mit eigener ID. Das Skript, das die Bücher setzt,
+      findet die Bücher an ihren IDs und schreibt
+      <code class="filename made">scaly-<wbr><var class="replaceable">Name</var>.pdf</code>;
+      die Karte auf der Website wird aus dem <code class="tag">info</code>
+      geschrieben.</p>
+</section>
+<section id="dev-books-languages" class="section">
+<h2 class="title"><span class="label">19.8. </span>Eine Reihe in einer anderen Sprache</h2>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>Die Reihe gibt es auf Englisch und auf Deutsch. Die englische
+      wird zuerst geschrieben, und die deutsche folgt ihr Kapitel für
+      Kapitel (<a class="xref" href="dev-books.htm#dev-books-languages-step">Abschnitt 19.9.9</a>). Eine Reihe in
+      einer anderen Sprache ist ein zweites Dokument neben dem englischen,
+      für das Deutsche <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book<wbr>.de.xml</code>. Sein
+      Wurzelelement nennt die Sprache
+      (<code class="tag">xml:lang</code>); seine Entitäten heißen wie
+      die englischen und nennen die Dateien gleichen Namens in einem
+      Verzeichnis der Sprache neben der englischen Datei:
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>de/<wbr>tutorial.xml</code> für
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code>,
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>grammar.xml</code> für
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>. Eine dritte Sprache
+      wäre ein drittes Dokument. Wird eine Sprache verlangt, in der es
+      keine Reihe gibt, meldet <code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> das
+      und scheitert.</p>
+<p class="para"><span id="dev-books-languages-indexterm-3" class="indexterm"></span><b class="command">docs<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h h</span>tml
+      <var class="replaceable">Verzeichnis</var> de</b> schreibt die
+      Seiten nach
+      <code class="filename made"><var class="replaceable">Verzeichnis</var><span class="nb">/d</span>e/</code>
+      unter den Namen, die die englischen haben, und die PDFs ebenso. Am
+      Kopf jeder Seite steht ein Sprachwechsel zur selben Seite in der
+      anderen Sprache. Das Skript fragt die Satzmaschine zuerst, welche
+      Seiten die andere Reihe hat (<code class="varname">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>),
+      und nennt sie für den Lauf (<code class="varname">%html<span class="nb">-a</span>lternates%</code>),
+      sodass kein Sprachwechsel zu einer Seite führt, die es nicht gibt.
+      Die Wörter, die die Stylesheets schreiben, sind die der Sprache, die
+      die Reihe nennt; die wenigen Wörter in
+      <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> und in
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> stehen dort in beiden
+      Sprachen. <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> legt das Verzeichnis
+      der Sprache unter die englischen Seiten und schreibt eine zweite
+      Zeile in jede Karte.</p>
+<p class="para">Die Seiten einer anderen Sprache liegen ein Verzeichnis tiefer.
+      Alles außerhalb der Bücher, wohin eine Seite führt, die Schriften der
+      Website, die Rundreise, scaly.io selbst, hat eine Adresse ab der
+      Wurzel der Website, und das Skript gibt für den Lauf an, wie eine
+      Seite zu dieser Wurzel kommt, mit dem Parameter
+      <code class="varname">%site%</code>.
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> liest diesen Weg an dem Link
+      zu scaly.io am Kopf der Seite ab und findet damit das Symbol der
+      Website und den Compiler für die Schaltfläche „Ausführen“.</p>
+<p class="para"><cite class="citetitle">Maschinelles Lernen mit Scaly</cite> hat seine
+      beiden Sprachen auf eine andere Weise, und dabei bleibt es: beide in
+      einem Verzeichnis, die deutschen Seiten mit <code class="literal">.de</code>
+      im Namen (<code class="filename made">field<wbr>.de.htm</code>).</p>
+<section id="dev-books-units" class="section">
+<h3 class="title"><span class="label">19.8.1. </span>Die erzeugten Kapitel in einer anderen Sprache</h3>
+<p class="para"><span id="dev-books-units-indexterm-1" class="indexterm"></span><span id="dev-books-units-indexterm-2" class="indexterm"></span>Die fünf Dateien, die <b class="command">.<span class="nb">/m</span>kp</b> schreibt, sind
+        englisch, und jeder Build kann sie ändern. Ihr deutscher Text wird
+        deshalb nicht in Kapiteln geschrieben, sondern in Einheiten:
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>units.txt</code> enthält jeden Titel,
+        jeden Absatz, jeden Spaltenkopf und jedes Wort hinter einem
+        Eintrag des Stichwortverzeichnisses aus diesen Dateien, auf
+        Englisch und auf Deutsch.
+        <b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.py</b> schreibt
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>generated<span class="nb">-*</span>.xml</code> und
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>grammar.xml</code> aus den englischen
+        Dateien und den Einheiten; Programme, Ergebnisse, Produktionen und
+        IDs werden unverändert übernommen. Eine Einheit wird an ihrem
+        englischen Text erkannt. Ein Text, der sich geändert hat, hat also
+        keine Übersetzung, und das Kapitel wird erst wieder geschrieben,
+        wenn er eine hat.</p>
+<p class="para">Wer einen Text in <code class="filename">tests<span class="nb">/*</span>.sgm</code> oder die
+        Grammatik ändert, tut nach <b class="command">.<span class="nb">/m</span>kp</b>
+        dreierlei:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># lays the changed texts into docs/scaly/de/units.txt</span>
+python3 docs/tools/build.py --units de
+<span class="c"># there: translate what says ???, take out what stands under "no longer used"</span>
+<span class="e">$EDITOR</span> docs/scaly/de/units.txt
+<span class="c"># writes the German chapters</span>
+python3 docs/tools/build.py</code></pre>
+<p class="para">Hat sich nur ein Programm oder eine Produktion geändert, genügt
+        der letzte Befehl. <b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y
+        --c</span>heck</b> meldet, was davon fällig ist, und nennt die
+        Einheit.</p>
+</section>
+</section>
+<section id="dev-books-must" class="section">
+<h2 class="title"><span class="label">19.9. </span>Was gelten muss</h2>
+<section id="dev-books-ids" class="section">
+<h3 class="title"><span class="label">19.9.1. </span>Eine ID gibt es in der Reihe einmal, und eine, die die Website hat, bleibt</h3>
+<p class="para"><span id="dev-books-ids-indexterm-1" class="indexterm"></span><span id="dev-books-ids-indexterm-2" class="indexterm"></span><span id="dev-books-ids-indexterm-3" class="indexterm"></span>Die Seiten aller drei Bücher liegen in einem Verzeichnis, jede
+        nach der ID ihres Elements benannt: Das Kapitel mit der ID
+        <code class="literal">tutorial</code> ist
+        <code class="filename made">tutorial.htm</code>, und ein Abschnitt
+        darin ist eine Stelle auf dieser Seite, benannt nach der ID des
+        Abschnitts. Eine ID muss also in der ganzen Reihe einmalig sein,
+        nicht nur innerhalb eines Buchs: Zwei Kapitel mit derselben ID
+        wären eine einzige Datei. Und eine ID, die die Website gehabt hat,
+        muss bleiben: Von außen führen Links zu den Seiten, und bekommt ein
+        Kapitel eine andere ID, verschwindet seine Adresse. Zieht ein Text
+        in ein anderes Kapitel um, behält sein Abschnitt die ID; das
+        Skript der Seiten findet eine Stelle, die umgezogen ist, über die
+        Titel, die die Suche liest.</p>
+<p class="para"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b> meldet
+        eine ID, die es zweimal gibt, und eine Seite in
+        <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code>, die nicht mehr
+        geschrieben würde; <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> weigert
+        sich, Seiten an ihren Ort zu legen, wenn eine, die dort lag, nicht
+        unter ihnen ist.</p>
+</section>
+<section id="dev-books-generated-rule" class="section">
+<h3 class="title"><span class="label">19.9.2. </span>Ein erzeugtes Kapitel wird in seinem Generator geändert</h3>
+<p class="para"><code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>,
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> und
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> werden von jedem Lauf von
+        <b class="command">.<span class="nb">/m</span>kp</b> neu geschrieben, der eine Satzmaschine
+        hat, und <code class="filename">build.sh</code> beginnt mit diesem Skript: Eine
+        Änderung an einer dieser Dateien ist mit dem nächsten Build
+        verschwunden. Der Text eines Abschnitts der Referenz, der aus
+        einem literaten Test kommt, wird in
+        <code class="filename">tests<span class="nb">/*</span>.sgm</code> geändert, eine Produktion in
+        <code class="filename">scaly.sgm</code> und die Art, wie beides als DocBook
+        geschrieben wird, in <code class="filename">codegen/</code>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> erzeugt die vier
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> und
+        <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> in einem temporären
+        Verzeichnis und schlägt fehl, wenn eine Datei im Repository nicht
+        mit dem übereinstimmt, was die Generatoren ergeben;
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> ist nicht unter den
+        Dateien, die die Suite vergleicht. Nach einer Änderung an einem
+        solchen Text ist seine deutsche Einheit fällig
+        (<a class="xref" href="dev-books.htm#dev-books-units">Abschnitt 19.8.1</a>).</p>
+</section>
+<section id="dev-books-listings" class="section">
+<h3 class="title"><span class="label">19.9.3. </span>Ein Listing des Benutzerhandbuchs ist ein ganzes Programm mit dem, was es ausgibt, oder nennt sich ein Bruchstück</h3>
+<p class="para"><span id="dev-books-listings-indexterm-1" class="indexterm"></span>In den Kapiteln, die <code class="filename">tests/<wbr>book/<wbr>run.sh</code>
+        liest, ist ein <code class="tag">programlisting</code> ohne Rolle ein
+        vollständiges Programm, und die Elemente <code class="tag">screen</code>
+        dahinter sagen, was es tut: Eine Bildschirmausgabe aus einfachen
+        Zeilen ist das, was <b class="command">scal<span class="nb">y r</span>un</b> ausgibt; eine,
+        deren erste Zeile mit <code class="literal">$ </code> beginnt, ist eine
+        Mitschrift, in der jede solche Zeile ein Befehl ist und die Zeilen
+        darunter das, was der Befehl ausgibt. Ein Listing, das ein Stück
+        eines Programms, zwei Dateien oder eine Kommandozeile zeigt, trägt
+        <code class="literal">role="fragment"</code> und wird nicht ausgeführt. An
+        einem ganzen Programm ohne seine Bildschirmausgabe scheitert
+        <code class="filename">tests/<wbr>book/<wbr>listings.py</code>: Die Ausgabe steht
+        beim Listing, damit der Leser sie sieht und die Suite sie prüft.
+        Ein Listing des Benutzerhandbuchs nennt keine Sprache; das Skript
+        der Seite färbt Scaly nach den Wörtern der Grammatik ein.</p>
+</section>
+<section id="dev-books-names" class="section">
+<h3 class="title"><span class="label">19.9.4. </span>Was das Entwicklerhandbuch als Namen auszeichnet, ist einer</h3>
+<p class="para"><span id="dev-books-names-indexterm-1" class="indexterm"></span>Ein Buch über Code wird unbemerkt falsch: Eine Datei zieht
+        um, eine Funktion wird umbenannt, und das Kapitel nennt weiter den
+        alten Namen. <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> liest jedes
+        Kapitel <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>dev<span class="nb">-*</span>.xml</code> und
+        prüft, was es auszeichnet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein <code class="tag">filename</code> ist eine Datei des
+          Repositorys mit ihrem Pfad von der Wurzel aus, ein Verzeichnis
+          mit einem Schrägstrich am Ende oder ein Muster, das auf etwas
+          passt. Was ein Build erzeugt und was außerhalb des Repositorys
+          liegt, trägt <code class="literal">role="made"</code> und wird nicht
+          gesucht.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="tag">function</code>, <code class="tag">methodname</code>, <code class="tag">classname</code>,
+          <code class="tag">property</code> oder <code class="tag">constant</code> ist geschrieben,
+          wie der Quelltext den Namen schreibt: Jedes Stück zwischen
+          Punkten kommt in den Quellen als Wort vor. Die Quellen sind die
+          Pakete, die Generatoren, die Tests, die Werkzeuge, die Seiten
+          unter <code class="filename">web/</code>, die Erweiterungen, die Skripte
+          der Website und der Bücher und was die Liste am Kopf des Skripts
+          sonst noch nennt.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="tag">envar</code> kommt dort als Wort
+          vor.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="tag">programlisting</code> nennt seine Sprache,
+          und zwar eine, die die Stylesheets einfärben (die Liste steht in
+          <code class="filename">docs<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>html-<wbr>code.dsl</code>:
+          <code class="literal">scaly</code>, <code class="literal">sh</code>,
+          <code class="literal">c</code>, <code class="literal">xml</code> und andere); ein
+          <code class="tag">screen</code> nennt keine.</p>
+</li>
+<li class="listitem"><p class="para">Ein Kapitel hat die ID, nach der seine Datei
+          benannt ist, und jeder seiner Abschnitte eine ID, die mit der
+          des Kapitels beginnt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Name, den die Prüfung ablehnt, obwohl er richtig ist, etwa
+        ein Wort eines anderen Programms, wird als das ausgezeichnet, was
+        er ist: als <code class="tag">literal</code> oder <code class="tag">code</code>.</p>
+</section>
+<section id="dev-books-next" class="section">
+<h3 class="title"><span class="label">19.9.5. </span>Ein Pfad unterhalb eines Pakets nennt die Version, und <b class="command">scal<span class="nb">y n</span>ext</b> schreibt ihn um</h3>
+<p class="para"><span id="dev-books-next-indexterm-1" class="indexterm"></span><span id="dev-books-next-indexterm-2" class="indexterm"></span>Ein Pfad unterhalb eines Pakets wird mit dem Verzeichnis
+        seiner Version geschrieben, so, wie er wirklich lautet
+        (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>).
+        Beginnt ein Paket seine nächste Version, so benennt
+        <b class="command">scal<span class="nb">y n</span>ext</b> das Verzeichnis um und schreibt jede
+        Datei unter Versionsverwaltung um, die das alte nennt
+        (<a class="xref" href="dev-cli.htm#dev-cli-next">Abschnitt 11.4.7</a>): Die Kapitel sind solche Dateien,
+        und ihre Pfade folgen von selbst. In zwei Fällen muss jemand
+        nachlesen. Ein <code class="tag">screen</code>, das einen solchen Pfad als
+        Ausgabe eines Befehls zeigt, wird mit allem anderen umgeschrieben und zeigt dann
+        eine Ausgabe, die niemand gesehen hat: Nach einer neuen Version
+        werden die Kapitel, die der Befehl geändert hat, gelesen und nicht
+        nur eingecheckt. Und ein Pfad, der nicht in einem Stück
+        ausgeschrieben ist, bleibt, wie er war. Von den
+        Dateien, in denen die alte Nummer in einem Pfad steht, dem der
+        Befehl nicht gefolgt ist, nennt er die ersten zwölf; und
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> meldet ein
+        <code class="tag">filename</code> des Entwicklerhandbuchs, das jetzt nichts
+        Vorhandenes mehr nennt. Für die beiden anderen Bücher gibt es keine solche
+        Prüfung.</p>
+</section>
+<section id="dev-books-sgml" class="section">
+<h3 class="title"><span class="label">19.9.6. </span>Ein Stylesheet wird als SGML gelesen: keine zwei Bindestriche in seinem Kommentar</h3>
+<p class="para"><span id="dev-books-sgml-indexterm-1" class="indexterm"></span>Die beiden Stylesheets in <code class="filename">docs<span class="nb">/d</span>sssl/</code>
+        sind SGML-Dokumente, und der Kommentar an ihrem Kopf ist ein
+        SGML-Kommentar, den zwei Bindestriche beenden. Ein Satz mit einem
+        Gedankenstrich, der als zwei Bindestriche getippt ist, beendet den
+        Kommentar mittendrin; die Satzmaschine meldet
+        <span class="quote">„invalid comment declaration“</span> (ungültige
+        Kommentardeklaration) und setzt nichts. An die Stelle eines
+        Gedankenstrichs tritt in diesem Kommentar ein Komma oder ein
+        Doppelpunkt. Im Rumpf, in dem die Definitionen stehen, ist eine
+        Zeile, die mit Semikolons beginnt, ein Kommentar der Sprache und
+        darf enthalten, was sie will.
+        An einem solchen Fehler im Kommentar scheitert
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> mit der Meldung der
+        Satzmaschine.</p>
+</section>
+<section id="dev-books-outfit-copy" class="section">
+<h3 class="title"><span class="label">19.9.7. </span>Die Kopie der Ausstattung wird nicht hier geändert</h3>
+<p class="para"><span id="dev-books-outfit-copy-indexterm-1" class="indexterm"></span>Eine Datei in <code class="filename">docs<span class="nb">/d</span>ocbook/</code>, die in
+        diesem Repository geändert wird, hat nicht mehr die Prüfsumme, die
+        ihr Stempel nennt, und das Skript, das die Kopie erneuert,
+        überschreibt keine geänderte Kopie. Was ein Buch von Scaly anders
+        will, ist eine Definition in <code class="filename">docs<span class="nb">/d</span>sssl/</code>; was
+        der Ausstattung fehlt, wird in ihrem eigenen Projekt geändert und
+        kommt mit der nächsten Version hierher. Nach einer Erneuerung wird
+        jedes Buch neu gesetzt, und seine Seiten werden mit den früheren
+        verglichen: Eine neuere Ausstattung kann Zeilen und Seiten an
+        anderen Stellen umbrechen.</p>
+</section>
+<section id="dev-books-tree" class="section">
+<h3 class="title"><span class="label">19.9.8. </span>Beim Setzen der Bücher wird nichts in den Quellbaum geschrieben</h3>
+<p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> kopiert die Reihe, die
+        Kapitel, die Stylesheets und die Ausstattung in ein temporäres
+        Verzeichnis und startet die Satzmaschine dort; die Seiten und die
+        PDFs kommen dorthin, wohin der Aufrufer sie haben will. Ein Lauf
+        setzt also, was in der Arbeitskopie liegt, und hinterlässt keine
+        Datei, die ein späterer Commit mitnähme, und zwei Läufe
+        überschreiben sich nicht gegenseitig ihre Dateien.</p>
+</section>
+<section id="dev-books-languages-step" class="section">
+<h3 class="title"><span class="label">19.9.9. </span>Zwei Reihen bleiben durch ihre IDs im Gleichschritt</h3>
+<p class="para">Nur solange beide Reihen dieselben Bücher, Teile, Kapitel und
+        Abschnitte unter denselben IDs haben, heißt eine Seite in der einen
+        Sprache wie in der anderen und gilt ein Verweis der einen auch in
+        der anderen. <code class="filename">docs<span class="nb">/t</span>ools/<wbr>languages.py</code> prüft
+        eine Reihe in einer anderen Sprache an der englischen: die
+        Entitäten nach Namen und Reihenfolge; woraus die Reihe besteht; und
+        in jedem Kapitel die Elemente mit einer ID, Element für Element,
+        die Listings und Bildschirmausgaben, Zeichen für Zeichen, die
+        Stellen, zu denen die Verweise führen, und die Namen, die als
+        Datei, Funktion oder Variable ausgezeichnet sind. So nennt das
+        deutsche Entwicklerhandbuch dieselben Namen, die
+        <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> im englischen geprüft
+        hat. Ein Titel wird übersetzt; eine ID, ein Programm und ein Name
+        werden es nicht. Eine Änderung an einem englischen Kapitel wird im
+        selben Commit auch im deutschen vorgenommen: Die Prüfung sieht
+        eine ID, ein Listing oder einen Namen, den nur eines von beiden
+        hat; einen Satz, der etwas anderes sagt, kann sie nicht
+        sehen.</p>
+</section>
+</section>
+<section id="dev-books-tests" class="section">
+<h2 class="title"><span class="label">19.10. </span>Was die Bücher sichert</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was</th>
+<th class="entry" scope="col">Was es sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b></td>
+<td class="entry">die Reihe, geprüft an ihren Dateien, die IDs, die Seiten
+              der Website, die Namen des Entwicklerhandbuchs, die deutsche
+              Reihe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code></td>
+<td class="entry">dass sich die Reihe setzen lässt, zu Seiten und zu drei
+              PDFs, und was die Satzmaschine dazu meldet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>tour/<wbr>run.sh</code></td>
+<td class="entry">die Programme der Rundreise und der Kapitel des
+              Playgrounds</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>book/<wbr>run.sh</code></td>
+<td class="entry">die Programme des Teils über das Skalieren, mit ihrer
+              Ausgabe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">die Programme von fünf Kapiteln des Benutzerhandbuchs
+              und die Befehle des Buchs Installation; kein Schritt der
+              Messlatte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code></td>
+<td class="entry"><cite class="citetitle">Maschinelles Lernen mit Scaly</cite>,
+              in beiden Sprachen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code></td>
+<td class="entry">dass die erzeugten Kapitel, bis auf das der Grammatik,
+              mit dem übereinstimmen, was die Generatoren ergeben</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-portal.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 18. Die Website scaly.io</span></a><a rel="next" class="next" href="dev-change.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 20. Wie eine Änderung entsteht</span></a></nav>
+</footer>
+</body>
+</html>

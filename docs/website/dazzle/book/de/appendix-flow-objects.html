@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang B. Flow-Objekt-Klassen und Merkmale – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="appendix-procedures.html" title="Anhang A. Die Prozeduren der Ausdruckssprache">
+<link rel="next" href="appendix-messages.html" title="Anhang C. Meldungen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../appendix-flow-objects.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang B. Flow-Objekt-Klassen und Merkmale</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="appendix-procedures.html" title="Anhang A. Die Prozeduren der Ausdruckssprache"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="appendix-messages.html" title="Anhang C. Meldungen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../appendix-flow-objects.html">English</a></nav>
+</header>
+<main id="text">
+<section id="appendix-flow-objects" class="appendix">
+<h1 class="title"><span class="label">Anhang B. </span>Flow-Objekt-Klassen und Merkmale</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-classes"><span class="label">B.1. </span>Die Klassen</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-own"><span class="label">B.2. </span>Merkmale, die nicht geerbt werden</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-inherited"><span class="label">B.3. </span>Geerbte Merkmale</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-extensions"><span class="label">B.4. </span>Klassen und Merkmale über die Norm hinaus</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-symbols"><span class="label">B.5. </span>Symbole</a></li>
+</ol>
+</nav>
+<p class="para">Dieser Anhang führt die Flow-Objekt-Klassen auf, die die
+    Satzmaschine kennt, und die Merkmale, die sie liest, beides nach ihrer
+    eigenen Auskunft (<a class="xref" href="appendix-procedures.html#appendix-procedures-made">Abschnitt A.6</a> beschreibt,
+    wie die Listen entstehen). Er beantwortet zwei Fragen: was hinter
+    <code class="literal">make</code> stehen darf und welche Schlüsselwörter eine
+    Klasse annimmt.</p>
+<p class="para">Er beantwortet nicht, was ein Backend daraus macht. Die
+    Satzmaschine liest die ganze Formatierungssprache der Norm und übergibt
+    jedes Flow-Objekt dem Backend; was die Backends setzen, ist sehr
+    verschieden. <a class="xref" href="backends.html">Kapitel 35, „Die Backends“</a> hat für jedes eine
+    Tabelle, und <a class="xref" href="typesetting.html">Teil II, „Satz“</a> beschreibt das
+    PDF-Backend Klasse für Klasse. Die Klassen und Merkmale, die nicht in
+    der Norm stehen, darunter die des Transformations-Backends, werden von
+    einem Stylesheet deklariert;
+    <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Abschnitt B.4</a> führt sie auf, und
+    <a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a> zeigt, wie man sie verwendet.</p>
+<section id="appendix-flow-objects-classes" class="section">
+<h2 class="title"><span class="label">B.1. </span>Die Klassen</h2>
+<p class="para"><span id="ix.appendix-flow-objects-classes.1" class="indexterm"></span>Die Satzmaschine kennt 46 Klassen.
+      7 davon sind atomar: Sie nehmen keinen Inhalt
+      auf, und ein <code class="literal">make</code>, das ihnen welchen gibt, ist ein
+      Fehler. Jede Klasse nimmt außer ihren eigenen Merkmalen jedes geerbte
+      Merkmal an (sie macht vielleicht nichts damit, gibt es aber an ihren
+      Inhalt weiter), dazu die drei Schlüsselwörter <code class="literal">use:</code>,
+      <code class="literal">label:</code> und <code class="literal">content<span class="nb">-m</span>ap:</code>, die zu
+      <code class="literal">make</code> selbst gehören.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">aligned-<wbr>column</code><span id="appendix-flow-objects-classes-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Zeilen, deren Ausrichtungspunkte untereinander stehen.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">alignment-<wbr>point</code><span id="appendix-flow-objects-classes-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Punkt in einer Zeile, an dem die Zeilen eines Absatzes oder die Zellen einer Spalte ausgerichtet werden. Nimmt keinen Inhalt auf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">anchor</code><span id="appendix-flow-objects-classes-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Stelle im Text, bei der etwas bleibt, das anderswo gesetzt wird.</p>
+<p class="para">Eigene Merkmale: <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">display?:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">box</code><span id="appendix-flow-objects-classes-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Rahmen um seinen Inhalt, im Text oder abgesetzt.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>, <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">display?:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">character</code><span id="appendix-flow-objects-classes-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Zeichen mit den Eigenschaften, die das Satzprogramm von ihm braucht. Nimmt keinen Inhalt auf.</p>
+<p class="para">Eigene Merkmale: <code class="literal">space?:</code>, <code class="literal">record<span class="nb">-e</span>nd?:</code>, <code class="literal">input<span class="nb">-t</span>ab?:</code>, <code class="literal">input-<wbr>whitespace?:</code>, <code class="literal">punct?:</code>, <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">char:</code>, <code class="literal">glyph<span class="nb">-i</span>d:</code>, <code class="literal">drop<span class="nb">-a</span>fter-<wbr>line-<wbr>break?:</code>, <code class="literal">drop<span class="nb">-u</span>nless-<wbr>before-<wbr>line-<wbr>break?:</code>, <code class="literal">math<span class="nb">-c</span>lass:</code>, <code class="literal">math<span class="nb">-f</span>ont-<wbr>posture:</code>, <code class="literal">script:</code>, <code class="literal">stretch-<wbr>factor:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">column-<wbr>set-<wbr>sequence</code><span id="appendix-flow-objects-classes-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Spalten nebeneinander auf einer Seite, nach einem Spaltensatzmodell, gefüllt über ihre Ports.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">display-<wbr>group</code><span id="appendix-flow-objects-classes-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Abgesetzter Inhalt, der zusammengehalten wird, mit Abstand davor und danach.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>, <code class="literal">coalesce<span class="nb">-i</span>d:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">embedded<span class="nb">-t</span>ext</code><span id="appendix-flow-objects-classes-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Stück Text in der anderen Schreibrichtung.</p>
+<p class="para">Eigene Merkmale: <code class="literal">direction:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">emphasizing<span class="nb">-m</span>ark</code><span id="appendix-flow-objects-classes-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Text mit einem Betonungszeichen an jeder seiner Glyphen.</p>
+<p class="para">Eigene Merkmale: <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">mark:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">external-<wbr>graphic</code><span id="appendix-flow-objects-classes-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Bild aus einer Datei. Nimmt keinen Inhalt auf.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>, <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">display?:</code>, <code class="literal">scale:</code>, <code class="literal">max<span class="nb">-w</span>idth:</code>, <code class="literal">max<span class="nb">-h</span>eight:</code>, <code class="literal">entity-<wbr>system<span class="nb">-i</span>d:</code>, <code class="literal">notation-<wbr>system<span class="nb">-i</span>d:</code>, <code class="literal">position-<wbr>point<span class="nb">-x</span>:</code>, <code class="literal">position-<wbr>point<span class="nb">-y</span>:</code>, <code class="literal">escapement-<wbr>direction:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fence</code><span id="appendix-flow-objects-classes-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Inhalt zwischen zwei Zeichen, die mit ihm wachsen: runden oder eckigen Klammern, Strichen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fraction</code><span id="appendix-flow-objects-classes-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Zähler über einem Nenner, jeder in einem Port, mit einem Bruchstrich dazwischen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">glyph-<wbr>annotation</code><span id="appendix-flow-objects-classes-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Text mit kleinen Glyphen daneben, die angeben, wie er gelesen wird.</p>
+<p class="para">Eigene Merkmale: <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">grid</code><span id="appendix-flow-objects-classes-indexterm-15" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Zellen in Zeilen und Spalten in einer Formel: eine Matrix.</p>
+<p class="para">Eigene Merkmale: <code class="literal">grid<span class="nb">-n</span>-<wbr>columns:</code>, <code class="literal">grid<span class="nb">-n</span><span class="nb">-r</span>ows:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">grid<span class="nb">-c</span>ell</code><span id="appendix-flow-objects-classes-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Zelle eines Gitters.</p>
+<p class="para">Eigene Merkmale: <code class="literal">column-<wbr>number:</code>, <code class="literal">row<span class="nb">-n</span>umber:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code><span id="appendix-flow-objects-classes-indexterm-17" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Fläche fester Größe, die für sich gefüllt wird und deren Inhalt abgeschnitten, abgelehnt oder fortgesetzt wird, wenn er nicht hineinpasst.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>, <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">width:</code>, <code class="literal">display?:</code>, <code class="literal">scale:</code>, <code class="literal">position-<wbr>point<span class="nb">-x</span>:</code>, <code class="literal">position-<wbr>point<span class="nb">-y</span>:</code>, <code class="literal">escapement-<wbr>direction:</code>, <code class="literal">height:</code>, <code class="literal">contents-<wbr>rotation:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">leader</code><span id="appendix-flow-objects-classes-indexterm-18" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Inhalt, der wiederholt wird, um eine Zeile zu füllen.</p>
+<p class="para">Eigene Merkmale: <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">length:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">line<span class="nb">-f</span>ield</code><span id="appendix-flow-objects-classes-indexterm-19" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Teil einer Zeile mit einer eigenen Breite.</p>
+<p class="para">Eigene Merkmale: <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">link</code><span id="appendix-flow-objects-classes-indexterm-20" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Inhalt, der zu einem Ziel führt.</p>
+<p class="para">Eigene Merkmale: <code class="literal">destination:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">marginalia</code><span id="appendix-flow-objects-classes-indexterm-21" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Inhalt, der im Rand neben der Zeile gesetzt wird, in der er steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">mark</code><span id="appendix-flow-objects-classes-indexterm-22" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Basis mit einem Zeichen darüber oder darunter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">math<span class="nb">-o</span>perator</code><span id="appendix-flow-objects-classes-indexterm-23" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Operator mit seinen Grenzen: eine Summe, ein Integral.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">math<span class="nb">-s</span>equence</code><span id="appendix-flow-objects-classes-indexterm-24" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Formel: Ihr Inhalt wird nach den Regeln der Mathematik gesetzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">multi<span class="nb">-m</span>ode</code><span id="appendix-flow-objects-classes-indexterm-25" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Inhalt mit mehreren Darstellungen, von denen ein interaktives Leseprogramm eine zeigt.</p>
+<p class="para">Eigene Merkmale: <code class="literal">multi-<wbr>modes:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">page<span class="nb">-s</span>equence</code><span id="appendix-flow-objects-classes-indexterm-26" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Seiten nach Seitenmodellen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">paragraph</code><span id="appendix-flow-objects-classes-indexterm-27" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Zeilen aus Text, umbrochen auf die verfügbare Breite.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">paragraph-<wbr>break</code><span id="appendix-flow-objects-classes-indexterm-28" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Wechsel zwischen zwei Absätzen in einem einzigen Flow-Objekt paragraph. Nimmt keinen Inhalt auf.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">radical</code><span id="appendix-flow-objects-classes-indexterm-29" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Wurzelzeichen über seinem Inhalt, mit einem Wurzelexponenten.</p>
+<p class="para">Eigene Merkmale: <code class="literal">radical:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">rule</code><span id="appendix-flow-objects-classes-indexterm-30" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine gezeichnete Linie, im Text oder abgesetzt. Nimmt keinen Inhalt auf.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>, <code class="literal">break-<wbr>before-<wbr>priority:</code>, <code class="literal">break-<wbr>after-<wbr>priority:</code>, <code class="literal">orientation:</code>, <code class="literal">length:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">score</code><span id="appendix-flow-objects-classes-indexterm-31" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Linie über oder unter seinem Inhalt oder durch ihn hindurch.</p>
+<p class="para">Eigene Merkmale: <code class="literal">type:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">script</code><span id="appendix-flow-objects-classes-indexterm-32" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Basis mit Hoch- und Tiefstellungen um sie herum: davor und dahinter, darüber und darunter, jede in einem Port.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">scroll</code><span id="appendix-flow-objects-classes-indexterm-33" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Fluss ohne Seiten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">sequence</code><span id="appendix-flow-objects-classes-indexterm-34" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Sein Inhalt hintereinander, mit Merkmalen für alles darin.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code><span id="appendix-flow-objects-classes-indexterm-35" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Teile, nebeneinander gesetzt und aneinander ausgerichtet.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">side<span class="nb">-b</span>y-<wbr>side<span class="nb">-i</span>tem</code><span id="appendix-flow-objects-classes-indexterm-36" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Ein Teil eines side-by-side.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">sideline</code><span id="appendix-flow-objects-classes-indexterm-37" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Linie neben dem Inhalt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">simple-<wbr>page-<wbr>sequence</code><span id="appendix-flow-objects-classes-indexterm-38" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Seiten mit einheitlichem Aufbau, mit Kopf- und Fußzeilen aus je drei Teilen.</p>
+<p class="para">Eigene Merkmale: <code class="literal">left<span class="nb">-h</span>eader:</code>, <code class="literal">center-<wbr>header:</code>, <code class="literal">right-<wbr>header:</code>, <code class="literal">left<span class="nb">-f</span>ooter:</code>, <code class="literal">center-<wbr>footer:</code>, <code class="literal">right-<wbr>footer:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">subscript</code><span id="appendix-flow-objects-classes-indexterm-39" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Tiefstellung in einer Formel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">superscript</code><span id="appendix-flow-objects-classes-indexterm-40" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Hochstellung in einer Formel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table</code><span id="appendix-flow-objects-classes-indexterm-41" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Tabelle.</p>
+<p class="para">Eigene Merkmale: <code class="literal">position-<wbr>preference:</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>, <code class="literal">before-<wbr>row-<wbr>border:</code>, <code class="literal">after-<wbr>row-<wbr>border:</code>, <code class="literal">before-<wbr>column-<wbr>border:</code>, <code class="literal">after-<wbr>column-<wbr>border:</code>, <code class="literal">table-<wbr>width:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table-<wbr>border</code><span id="appendix-flow-objects-classes-indexterm-42" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Rahmenlinie einer Tabelle oder einer Zelle. Nimmt keinen Inhalt auf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-c</span>ell</code><span id="appendix-flow-objects-classes-indexterm-43" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Zelle einer Tabelle.</p>
+<p class="para">Eigene Merkmale: <code class="literal">column-<wbr>number:</code>, <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code>, <code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code>, <code class="literal">starts<span class="nb">-r</span>ow?:</code>, <code class="literal">ends<span class="nb">-r</span>ow?:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table-<wbr>column</code><span id="appendix-flow-objects-classes-indexterm-44" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Spalte einer Tabelle: ihre Nummer und ihre Breite. Nimmt keinen Inhalt auf.</p>
+<p class="para">Eigene Merkmale: <code class="literal">column-<wbr>number:</code>, <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code>, <code class="literal">width:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-p</span>art</code><span id="appendix-flow-objects-classes-indexterm-45" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Zeilen einer Tabelle, dazu ein Kopf und ein Fuß, die sich wiederholen.</p>
+<p class="para">Eigene Merkmale: <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>, <code class="literal">keep:</code>, <code class="literal">break-<wbr>before:</code>, <code class="literal">break-<wbr>after:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code>, <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">table<span class="nb">-r</span>ow</code><span id="appendix-flow-objects-classes-indexterm-46" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Eine Zeile einer Tabelle.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">unmath</code><span id="appendix-flow-objects-classes-indexterm-47" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Gewöhnlicher Text in einer Formel.<span id="appendix-flow-objects-classes-indexterm-48" class="indexterm"></span></p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="appendix-flow-objects-own" class="section">
+<h2 class="title"><span class="label">B.2. </span>Merkmale, die nicht geerbt werden</h2>
+<p class="para"><span id="ix.appendix-flow-objects-own.1" class="indexterm"></span>65 Merkmale gehören zu bestimmten Klassen und
+      gelten für das Flow-Objekt, bei dem sie stehen, nicht für das, was es
+      enthält.
+      Steht ein solches Merkmal bei einer Klasse, die es nicht hat, ist das
+      ein Fehler (<a class="xref" href="characteristics.html#characteristics-own">Abschnitt 9.2</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 25%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Gehört zu</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">after-<wbr>column-<wbr>border:</code><span id="appendix-flow-objects-own-indexterm-2" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">Die Rahmenlinie an der Seite der Tabelle, an der ihre letzte Spalte liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">after-<wbr>row-<wbr>border:</code><span id="appendix-flow-objects-own-indexterm-3" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">Die Rahmenlinie an der Seite der Tabelle, an der ihre letzte Zeile liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">before-<wbr>column-<wbr>border:</code><span id="appendix-flow-objects-own-indexterm-4" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">Die Rahmenlinie an der Seite der Tabelle, an der ihre erste Spalte liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">before-<wbr>row-<wbr>border:</code><span id="appendix-flow-objects-own-indexterm-5" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">Die Rahmenlinie an der Seite der Tabelle, an der ihre erste Zeile liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>after:</code><span id="appendix-flow-objects-own-indexterm-6" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Ein Seiten- oder Spaltenumbruch hinter dem Flow-Objekt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>after-<wbr>priority:</code><span id="appendix-flow-objects-own-indexterm-7" class="indexterm"></span></td>
+<td class="entry">10 Klassen</td>
+<td class="entry">Wie leicht hinter dem Flow-Objekt umbrochen wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>before:</code><span id="appendix-flow-objects-own-indexterm-8" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Ein Seiten- oder Spaltenumbruch vor dem Flow-Objekt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>before-<wbr>priority:</code><span id="appendix-flow-objects-own-indexterm-9" class="indexterm"></span></td>
+<td class="entry">10 Klassen</td>
+<td class="entry">Wie leicht vor dem Flow-Objekt umbrochen wird: je höher der Wert, desto weniger leicht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">center-<wbr>footer:</code><span id="appendix-flow-objects-own-indexterm-10" class="indexterm"></span></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Was in der Mitte der Fußzeile jeder Seite steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">center-<wbr>header:</code><span id="appendix-flow-objects-own-indexterm-11" class="indexterm"></span></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Was in der Mitte der Kopfzeile jeder Seite steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">char:</code><span id="appendix-flow-objects-own-indexterm-12" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Das Zeichen eines Flow-Objekts character.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">coalesce<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-own-indexterm-13" class="indexterm"></span></td>
+<td class="entry"><code class="literal">display-<wbr>group</code></td>
+<td class="entry">Ein Name; von mehreren Flow-Objekten mit demselben Namen in einem Port wird eines gesetzt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>number:</code><span id="appendix-flow-objects-own-indexterm-14" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table-<wbr>column</code>, <code class="literal">table<span class="nb">-c</span>ell</code>, <code class="literal">grid<span class="nb">-c</span>ell</code></td>
+<td class="entry">Die Spalte, in der eine Zelle oder eine Spaltenangabe steht, gezählt ab 1.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">contents-<wbr>rotation:</code><span id="appendix-flow-objects-own-indexterm-15" class="indexterm"></span></td>
+<td class="entry"><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Um wie viele Vierteldrehungen der Inhalt einer Fläche fester Größe gedreht wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">destination:</code><span id="appendix-flow-objects-own-indexterm-16" class="indexterm"></span></td>
+<td class="entry"><code class="literal">link</code></td>
+<td class="entry">Wohin ein Link führt: eine Adresse.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">direction:</code><span id="appendix-flow-objects-own-indexterm-17" class="indexterm"></span></td>
+<td class="entry"><code class="literal">embedded<span class="nb">-t</span>ext</code></td>
+<td class="entry">Die Schreibrichtung eines eingebetteten Texts.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display?:</code><span id="appendix-flow-objects-own-indexterm-18" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code>, <code class="literal">box</code>, <code class="literal">anchor</code>, <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Ob das Flow-Objekt abgesetzt ist und nicht in einer Zeile steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">drop<span class="nb">-a</span>fter-<wbr>line-<wbr>break?:</code><span id="appendix-flow-objects-own-indexterm-19" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen wegfällt, wenn es hinter einem Zeilenumbruch steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">drop<span class="nb">-u</span>nless-<wbr>before-<wbr>line-<wbr>break?:</code><span id="appendix-flow-objects-own-indexterm-20" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen wegfällt, wenn es nicht vor einem Zeilenumbruch steht: ein weiches Trennzeichen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ends<span class="nb">-r</span>ow?:</code><span id="appendix-flow-objects-own-indexterm-21" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">Ob eine Zelle, die in keiner Tabellenzeile steht, eine beendet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>system<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-own-indexterm-22" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">Die Datei eines externen Bilds, nach ihrem Systembezeichner.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">escapement-<wbr>direction:</code><span id="appendix-flow-objects-own-indexterm-23" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code>, <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Die Richtung im Koordinatensystem eines Bilds, in der eine Zeile weiterläuft.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">glyph<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-own-indexterm-24" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Die Glyphe, die ein Flow-Objekt character anstelle der Glyphe seines Zeichens zeigt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-n</span>-<wbr>columns:</code><span id="appendix-flow-objects-own-indexterm-25" class="indexterm"></span></td>
+<td class="entry"><code class="literal">grid</code></td>
+<td class="entry">Wie viele Spalten ein Gitter hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-n</span><span class="nb">-r</span>ows:</code><span id="appendix-flow-objects-own-indexterm-26" class="indexterm"></span></td>
+<td class="entry"><code class="literal">grid</code></td>
+<td class="entry">Wie viele Zeilen ein Gitter hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">height:</code><span id="appendix-flow-objects-own-indexterm-27" class="indexterm"></span></td>
+<td class="entry"><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Die Höhe einer Fläche fester Größe.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">input<span class="nb">-t</span>ab?:</code><span id="appendix-flow-objects-own-indexterm-28" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen ein Tabulator der Quelle ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">input-<wbr>whitespace?:</code><span id="appendix-flow-objects-own-indexterm-29" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen als Leerraum der Quelle gilt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">keep:</code><span id="appendix-flow-objects-own-indexterm-30" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Kein Seiten- oder Spaltenumbruch im Flow-Objekt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code><span id="appendix-flow-objects-own-indexterm-31" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Kein Umbruch zwischen dem Flow-Objekt und dem, was folgt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code><span id="appendix-flow-objects-own-indexterm-32" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Kein Umbruch zwischen dem Flow-Objekt und dem, was davor steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">left<span class="nb">-f</span>ooter:</code><span id="appendix-flow-objects-own-indexterm-33" class="indexterm"></span></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Was links in der Fußzeile jeder Seite steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">left<span class="nb">-h</span>eader:</code><span id="appendix-flow-objects-own-indexterm-34" class="indexterm"></span></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Was links in der Kopfzeile jeder Seite steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">length:</code><span id="appendix-flow-objects-own-indexterm-35" class="indexterm"></span></td>
+<td class="entry"><code class="literal">rule</code>, <code class="literal">leader</code></td>
+<td class="entry">Wie lang eine Linie oder ein leader ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mark:</code><span id="appendix-flow-objects-own-indexterm-36" class="indexterm"></span></td>
+<td class="entry"><code class="literal">emphasizing<span class="nb">-m</span>ark</code></td>
+<td class="entry">Das Betonungszeichen selbst, als Flow-Objekte.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-c</span>lass:</code><span id="appendix-flow-objects-own-indexterm-37" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Was ein Zeichen in einer Formel ist – ein gewöhnliches Zeichen, ein Operator, eine Relation und so weiter; danach richtet sich der Abstand um das Zeichen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-f</span>ont-<wbr>posture:</code><span id="appendix-flow-objects-own-indexterm-38" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Die Schriftlage, wenn font-posture sie der Formel überlässt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">max<span class="nb">-h</span>eight:</code><span id="appendix-flow-objects-own-indexterm-39" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">Die größte Höhe, die ein Bild haben darf, das auf den verfügbaren Platz skaliert wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">max<span class="nb">-w</span>idth:</code><span id="appendix-flow-objects-own-indexterm-40" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">Die größte Breite, die ein Bild haben darf, das auf den verfügbaren Platz skaliert wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?:</code><span id="appendix-flow-objects-own-indexterm-41" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Ob ein Umbruch hinter dem Flow-Objekt gegen einen Zusammenhalt dessen verstoßen darf, worin es steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?:</code><span id="appendix-flow-objects-own-indexterm-42" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Ob ein Umbruch vor dem Flow-Objekt gegen einen Zusammenhalt dessen verstoßen darf, worin es steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">multi-<wbr>modes:</code><span id="appendix-flow-objects-own-indexterm-43" class="indexterm"></span></td>
+<td class="entry"><code class="literal">multi<span class="nb">-m</span>ode</code></td>
+<td class="entry">Die Darstellungen eines multi-mode, als Liste.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code><span id="appendix-flow-objects-own-indexterm-44" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table-<wbr>column</code>, <code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">Über wie viele Spalten sich eine Zelle oder eine Spaltenangabe erstreckt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code><span id="appendix-flow-objects-own-indexterm-45" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">Über wie viele Tabellenzeilen sich eine Zelle erstreckt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">notation-<wbr>system<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-own-indexterm-46" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">Die Notation der Datei eines externen Bilds, an der ihr Format erkannt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">orientation:</code><span id="appendix-flow-objects-own-indexterm-47" class="indexterm"></span></td>
+<td class="entry"><code class="literal">rule</code></td>
+<td class="entry">In welche Richtung eine Linie läuft und damit, ob sie abgesetzt ist oder in einer Zeile steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position-<wbr>point<span class="nb">-x</span>:</code><span id="appendix-flow-objects-own-indexterm-48" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code>, <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Wo in der Breite eines Bilds der Punkt liegt, nach dem es platziert wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position-<wbr>point<span class="nb">-y</span>:</code><span id="appendix-flow-objects-own-indexterm-49" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code>, <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Wo in der Höhe eines Bilds der Punkt liegt, nach dem es platziert wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position-<wbr>preference:</code><span id="appendix-flow-objects-own-indexterm-50" class="indexterm"></span></td>
+<td class="entry">11 Klassen</td>
+<td class="entry">Wo in einem Spaltensatz das Flow-Objekt bevorzugt steht: oben, unten.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">punct?:</code><span id="appendix-flow-objects-own-indexterm-51" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen ein Satzzeichen ist, das in den Rand hineinragen darf.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">radical:</code><span id="appendix-flow-objects-own-indexterm-52" class="indexterm"></span></td>
+<td class="entry"><code class="literal">radical</code></td>
+<td class="entry">Das Zeichen, das anstelle des üblichen für die Wurzel gezeichnet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">record<span class="nb">-e</span>nd?:</code><span id="appendix-flow-objects-own-indexterm-53" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen das Ende einer Zeile der Quelle ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">right-<wbr>footer:</code><span id="appendix-flow-objects-own-indexterm-54" class="indexterm"></span></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Was rechts in der Fußzeile jeder Seite steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">right-<wbr>header:</code><span id="appendix-flow-objects-own-indexterm-55" class="indexterm"></span></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">Was rechts in der Kopfzeile jeder Seite steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">row<span class="nb">-n</span>umber:</code><span id="appendix-flow-objects-own-indexterm-56" class="indexterm"></span></td>
+<td class="entry"><code class="literal">grid<span class="nb">-c</span>ell</code></td>
+<td class="entry">Die Zeile, in der eine Zelle eines Gitters steht, gezählt ab 1.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale:</code><span id="appendix-flow-objects-own-indexterm-57" class="indexterm"></span></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code>, <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Wie stark ein Bild skaliert wird: ein Faktor, zwei Faktoren oder so groß, wie der Platz es zulässt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script:</code><span id="appendix-flow-objects-own-indexterm-58" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Das Schriftsystem, zu dem ein Zeichen gehört, als öffentlicher Bezeichner.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">space-<wbr>after:</code><span id="appendix-flow-objects-own-indexterm-59" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Der Abstand nach einem abgesetzten Flow-Objekt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">space-<wbr>before:</code><span id="appendix-flow-objects-own-indexterm-60" class="indexterm"></span></td>
+<td class="entry">12 Klassen</td>
+<td class="entry">Der Abstand vor einem abgesetzten Flow-Objekt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">space?:</code><span id="appendix-flow-objects-own-indexterm-61" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Ob ein Zeichen ein Leerzeichen ist, für das der Abstand für Leerzeichen gilt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">starts<span class="nb">-r</span>ow?:</code><span id="appendix-flow-objects-own-indexterm-62" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">Ob eine Zelle, die in keiner Tabellenzeile steht, eine beginnt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">stretch-<wbr>factor:</code><span id="appendix-flow-objects-own-indexterm-63" class="indexterm"></span></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">Wie stark ein Zeichen gedehnt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>width:</code><span id="appendix-flow-objects-own-indexterm-64" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">Die Breite der Tabelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">type:</code><span id="appendix-flow-objects-own-indexterm-65" class="indexterm"></span></td>
+<td class="entry"><code class="literal">score</code></td>
+<td class="entry">Wo die Linie eines score gezeichnet wird: über dem Text, durch ihn oder unter ihm, in einem Abstand oder als wiederholtes Zeichen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">width:</code><span id="appendix-flow-objects-own-indexterm-66" class="indexterm"></span></td>
+<td class="entry"><code class="literal">table-<wbr>column</code>, <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">Die Breite einer Spalte einer Tabelle oder einer Fläche fester Größe.<span id="appendix-flow-objects-own-indexterm-67" class="indexterm"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="appendix-flow-objects-inherited" class="section">
+<h2 class="title"><span class="label">B.3. </span>Geerbte Merkmale</h2>
+<p class="para"><span id="ix.appendix-flow-objects-inherited.1" class="indexterm"></span>170 Merkmale werden geerbt: Steht eines bei
+      einem Flow-Objekt, gilt es für alles darin, bis ein anderes
+      Flow-Objekt es neu angibt
+      (<a class="xref" href="characteristics.html#characteristics-inherit">Abschnitt 9.1</a>). Die Spalte
+      <span class="quote">„Wert“</span> sagt, welche Art von Wert die Satzmaschine
+      erwartet, oder nennt, wenn der Wert ein Symbol ist, die Symbole, die
+      der Sprachserver dort anbietet. Die Satzmaschine nimmt jedes Symbol
+      an, das sie kennt, und urteilt erst beim Setzen; die Liste ist also
+      die übliche Auswahl und keine Regel. Die Spalte
+      <span class="quote">„Anfangswert“</span> nennt den Wert, der gilt, wenn das Merkmal
+      nirgends angegeben ist. Sie ist leer, wenn sich dieser Wert nicht
+      hinschreiben lässt, etwa eine Farbe oder das Fehlen eines
+      Seitenmodells.</p>
+<p class="para"><span id="appendix-flow-objects-inherited-indexterm-2" class="indexterm"></span>Bei 12 Merkmalen steht <span class="quote">„Wird gelesen und
+      bleibt ohne Wirkung“</span>. Diese nimmt die Satzmaschine selbst
+      entgegen und gibt sie an kein Backend weiter. Bei einem Merkmal, das
+      die Satzmaschine an ein einziges Backend weitergibt, steht
+      <span class="quote">„Wirkt mit“</span> und der Name dieses Backends; mit jedem
+      anderen wird es gelesen und bleibt ohne Wirkung. Hat ein Merkmal
+      keinen der beiden Vermerke, so heißt das nicht, dass es bei einem
+      Backend etwas bewirkt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 23%"><col style="width: 17%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Anfangswert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">align-<wbr>leader?:</code><span id="appendix-flow-objects-inherited-indexterm-3" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#t</code></td>
+<td class="entry">Ob Führungspunkte von Zeile zu Zeile untereinander stehen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">alignment-<wbr>point-<wbr>offset:</code><span id="appendix-flow-objects-inherited-indexterm-4" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Wo in der Zeile, in Prozent ihrer Länge, der Ausrichtungspunkt der ersten Zeile liegt. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">allowed-<wbr>ligatures:</code><span id="appendix-flow-objects-inherited-indexterm-5" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Ligaturen, die gebildet werden dürfen. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">anchor-<wbr>keep-<wbr>with-<wbr>previous?:</code><span id="appendix-flow-objects-inherited-indexterm-6" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob ein Anker beim Ende dessen bleibt, was vor ihm steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">annotation-<wbr>glyph-<wbr>placement:</code><span id="appendix-flow-objects-inherited-indexterm-7" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Wo Glyphen einer Annotation im Verhältnis zu ihrem Text stehen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">annotation-<wbr>glyph-<wbr>style:</code><span id="appendix-flow-objects-inherited-indexterm-8" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Benannte weitere Regeln für Glyphen einer Annotation.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">asis<span class="nb">-t</span>runcate<span class="nb">-c</span>har:</code><span id="appendix-flow-objects-inherited-indexterm-9" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Zeichen, dessen Glyphe eine abgeschnittene Zeile kennzeichnet. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code><span id="appendix-flow-objects-inherited-indexterm-10" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Zeichen, dessen Glyphe am Zeilenende steht, wenn eine Zeile umbrochen wurde, die bleiben soll, wie sie geschrieben ist. Wirkt mit PDF; mit den anderen Backends wird es gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent:</code><span id="appendix-flow-objects-inherited-indexterm-11" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie weit eingerückt die Fortsetzung einer zu langen Zeile beginnt, die bleiben soll, wie sie geschrieben ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">background-<wbr>color:</code><span id="appendix-flow-objects-inherited-indexterm-12" class="indexterm"></span></td>
+<td class="entry">Eine Farbe</td>
+<td class="entry"></td>
+<td class="entry">Die Farbe hinter dem Inhalt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">background-<wbr>layer:</code><span id="appendix-flow-objects-inherited-indexterm-13" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal"><span class="nb">-1</span></code></td>
+<td class="entry">Die Ebene des Hintergrunds eines Kastens oder einer Zelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">background<span class="nb">-t</span>ile:</code><span id="appendix-flow-objects-inherited-indexterm-14" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Ein Bild, das sich über den Hintergrund eines scroll wiederholt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">binding<span class="nb">-e</span>dge:</code><span id="appendix-flow-objects-inherited-indexterm-15" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Die Kante, an der die Seiten gebunden werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">blank-<wbr>back-<wbr>page-<wbr>model:</code><span id="appendix-flow-objects-inherited-indexterm-16" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Seitenmodell einer Rückseite, die nur da ist, damit die Anzahl der Seiten gerade wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">blank-<wbr>front-<wbr>page-<wbr>model:</code><span id="appendix-flow-objects-inherited-indexterm-17" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Seitenmodell einer Vorderseite, die nur da ist, damit die Anzahl der Seiten gerade wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">border-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-18" class="indexterm"></span></td>
+<td class="entry"><code class="literal">outside</code> <code class="literal">inside</code> <code class="literal">center</code> <code class="literal">start</code> <code class="literal">end</code> <code class="literal">both</code></td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wo die Rahmenlinie einer Tabelle im Verhältnis zu der Kante liegt, die sie kennzeichnet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">border-<wbr>omit-<wbr>at-<wbr>break?:</code><span id="appendix-flow-objects-inherited-indexterm-19" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob eine Rahmenlinie wegfällt, wo die Tabelle umbrochen wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">border-<wbr>present?:</code><span id="appendix-flow-objects-inherited-indexterm-20" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#t</code></td>
+<td class="entry">Ob eine Rahmenlinie einer Tabelle gezeichnet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">border-<wbr>priority:</code><span id="appendix-flow-objects-inherited-indexterm-21" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">0</code></td>
+<td class="entry">Welche von zwei Rahmenlinien sich durchsetzt, die dieselbe Kante beanspruchen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">bottom-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-22" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Rand unten auf der Seite.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-b</span>order-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-23" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'outside</code></td>
+<td class="entry">Ob die Rahmenlinie eines Kastens innerhalb seiner Kante, außerhalb oder auf ihr gezeichnet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-c</span>orner-<wbr>radius:</code><span id="appendix-flow-objects-inherited-indexterm-24" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">3pt</code></td>
+<td class="entry">Der Radius der abgerundeten Ecken eines Kastens.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-c</span>orner-<wbr>rounded:</code><span id="appendix-flow-objects-inherited-indexterm-25" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Welche Ecken eines Kastens abgerundet sind. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code><span id="appendix-flow-objects-inherited-indexterm-26" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob ein Kasten, der über Zeilen oder Seiten umbrochen wird, an der Umbruchstelle offen bleibt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-s</span>ize-<wbr>after:</code><span id="appendix-flow-objects-inherited-indexterm-27" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">4pt</code></td>
+<td class="entry">Wie weit die Kante eines Kastens in der Zeile unter der Grundlinie liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-s</span>ize-<wbr>before:</code><span id="appendix-flow-objects-inherited-indexterm-28" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">8pt</code></td>
+<td class="entry">Wie weit die Kante eines Kastens in der Zeile über der Grundlinie liegt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box<span class="nb">-t</span>ype:</code><span id="appendix-flow-objects-inherited-indexterm-29" class="indexterm"></span></td>
+<td class="entry"><code class="literal">border</code> <code class="literal">background</code> <code class="literal">both</code></td>
+<td class="entry"><code class="literal">'border</code></td>
+<td class="entry">Ob ein Kasten eine Rahmenlinie, einen Hintergrund oder beides hat.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-a</span>fter-<wbr>column-<wbr>border:</code><span id="appendix-flow-objects-inherited-indexterm-30" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Rahmenlinie hinter einer Zelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-a</span>fter-<wbr>column-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-31" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Raum zwischen dem Inhalt einer Zelle und der Rahmenlinie hinter ihr.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-a</span>fter-<wbr>row-<wbr>border:</code><span id="appendix-flow-objects-inherited-indexterm-32" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Rahmenlinie unter einer Zelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-a</span>fter-<wbr>row-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-33" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Raum zwischen dem Inhalt einer Zelle und der Rahmenlinie unter ihr.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>ackground?:</code><span id="appendix-flow-objects-inherited-indexterm-34" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob eine Zelle mit der Hintergrundfarbe gefüllt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>efore-<wbr>column-<wbr>border:</code><span id="appendix-flow-objects-inherited-indexterm-35" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Rahmenlinie vor einer Zelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>efore-<wbr>column-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-36" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Raum zwischen dem Inhalt einer Zelle und der Rahmenlinie vor ihr.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>border:</code><span id="appendix-flow-objects-inherited-indexterm-37" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Rahmenlinie über einer Zelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-38" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Raum zwischen dem Inhalt einer Zelle und der Rahmenlinie über ihr.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-c</span>rossed:</code><span id="appendix-flow-objects-inherited-indexterm-39" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob eine Zelle durchgestrichen ist, und mit welcher Diagonale.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-r</span>ow-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-40" class="indexterm"></span></td>
+<td class="entry"><code class="literal">start</code> <code class="literal">end</code> <code class="literal">center</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Wo der Inhalt einer Zelle zwischen der Ober- und der Unterkante ihrer Tabellenzeile steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-m</span>ap:</code><span id="appendix-flow-objects-inherited-indexterm-41" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Eine Prozedur, die angibt, welches Zeichen ein Flow-Objekt character ohne Angabe zeigt. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">color:</code><span id="appendix-flow-objects-inherited-indexterm-42" class="indexterm"></span></td>
+<td class="entry">Eine Farbe</td>
+<td class="entry"></td>
+<td class="entry">Die Farbe des Texts und dessen, was gezeichnet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>set-<wbr>model:</code><span id="appendix-flow-objects-inherited-indexterm-43" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Spaltensatzmodell, das genommen wird, wenn die Zuordnung keines wählt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">contents-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-44" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Wo der Inhalt einer Fläche fester Größe in der Richtung steht, in der sie gefüllt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">country:</code><span id="appendix-flow-objects-inherited-indexterm-45" class="indexterm"></span></td>
+<td class="entry">Ein Code aus zwei Buchstaben</td>
+<td class="entry"></td>
+<td class="entry">Das Land, nach seinem Code aus ISO 3166, für alles, was beim Zeilensatz davon abhängt.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 23%"><col style="width: 17%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Anfangswert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">denominator-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-46" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wo der Nenner unter dem Bruchstrich steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-47" class="indexterm"></span></td>
+<td class="entry"><code class="literal">start</code> <code class="literal">end</code> <code class="literal">center</code> <code class="literal">inside</code> <code class="literal">outside</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Wo ein abgesetztes Flow-Objekt steht, das schmaler als sein Raum ist: am Anfang, in der Mitte, am Ende.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">end<span class="nb">-i</span>ndent:</code><span id="appendix-flow-objects-inherited-indexterm-48" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Abstand von der Kante am Ende der Zeilen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">end<span class="nb">-m</span>argin:</code><span id="appendix-flow-objects-inherited-indexterm-49" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Raum zwischen der Kante am Ende einer Fläche und ihrem Text.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">escapement-<wbr>space-<wbr>after:</code><span id="appendix-flow-objects-inherited-indexterm-50" class="indexterm"></span></td>
+<td class="entry">Ein Abstand in der Zeile</td>
+<td class="entry"></td>
+<td class="entry">Abstand hinter einem Flow-Objekt in der Zeile.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">escapement-<wbr>space-<wbr>before:</code><span id="appendix-flow-objects-inherited-indexterm-51" class="indexterm"></span></td>
+<td class="entry">Ein Abstand in der Zeile</td>
+<td class="entry"></td>
+<td class="entry">Abstand vor einem Flow-Objekt in der Zeile.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">expand<span class="nb">-t</span>abs?:</code><span id="appendix-flow-objects-inherited-indexterm-52" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl oder #f</td>
+<td class="entry"></td>
+<td class="entry">Der Abstand der Tabulatorstellen, bis zu denen ein Tabulator der Quelle reicht, oder #f.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">field-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-53" class="indexterm"></span></td>
+<td class="entry"><code class="literal">start</code> <code class="literal">end</code> <code class="literal">center</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Wo der Inhalt eines Zeilenfelds in ihm steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">field-<wbr>width:</code><span id="appendix-flow-objects-inherited-indexterm-54" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Die Breite eines Zeilenfelds.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">filling-<wbr>direction:</code><span id="appendix-flow-objects-inherited-indexterm-55" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'top<span class="nb">-t</span>o-<wbr>bottom</code></td>
+<td class="entry">Die Richtung, in der eine Fläche fester Größe gefüllt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>line-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-56" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Ob die erste Zeile nach einem Ausrichtungspunkt oder nach einem Zeichen in ihr platziert wird. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code><span id="appendix-flow-objects-inherited-indexterm-57" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie viel weiter innen oder außen die erste Zeile beginnt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>page<span class="nb">-t</span>ype:</code><span id="appendix-flow-objects-inherited-indexterm-58" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die erste Seite einer Seitenfolge eine Vorder- oder eine Rückseite ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">float-<wbr>out-<wbr>line-<wbr>numbers?:</code><span id="appendix-flow-objects-inherited-indexterm-59" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Zeilennummern zum Inhalt einer Zelle an die Seite der Tabelle rücken.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">float-<wbr>out-<wbr>marginalia?:</code><span id="appendix-flow-objects-inherited-indexterm-60" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Marginalien zum Inhalt einer Zelle an die Seite der Tabelle rücken.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">float-<wbr>out-<wbr>sidelines?:</code><span id="appendix-flow-objects-inherited-indexterm-61" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Randstriche zum Inhalt einer Zelle an die Seite der Tabelle rücken.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code><span id="appendix-flow-objects-inherited-indexterm-62" class="indexterm"></span></td>
+<td class="entry">Eine Zeichenkette</td>
+<td class="entry"><code class="literal">"iso<span class="nb">-s</span>erif"</code></td>
+<td class="entry">Die Schriftfamilie.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-n</span>ame:</code><span id="appendix-flow-objects-inherited-indexterm-63" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Eine Schrift nach ihrem Namen, anstelle von Schriftfamilie, Schriftstärke und Schriftlage.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-p</span>osture:</code><span id="appendix-flow-objects-inherited-indexterm-64" class="indexterm"></span></td>
+<td class="entry"><code class="literal">not<span class="nb">-a</span>pplicable</code> <code class="literal">upright</code> <code class="literal">oblique</code> <code class="literal">back<span class="nb">-s</span>lanted-<wbr>oblique</code> <code class="literal">italic</code> <code class="literal">back<span class="nb">-s</span>lanted-<wbr>italic</code></td>
+<td class="entry"><code class="literal">'upright</code></td>
+<td class="entry">Aufrecht, kursiv oder schräg.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-p</span>roportionate-<wbr>width:</code><span id="appendix-flow-objects-inherited-indexterm-65" class="indexterm"></span></td>
+<td class="entry"><code class="literal">not<span class="nb">-a</span>pplicable</code> <code class="literal">ultra-<wbr>condensed</code> <code class="literal">extra-<wbr>condensed</code> <code class="literal">condensed</code> <code class="literal">semi<span class="nb">-c</span>ondensed</code> <code class="literal">medium</code> <code class="literal">semi<span class="nb">-e</span>xpanded</code> <code class="literal">expanded</code> <code class="literal">extra-<wbr>expanded</code> <code class="literal">ultra-<wbr>expanded</code></td>
+<td class="entry"><code class="literal">'medium</code></td>
+<td class="entry">Wie breit die Schrift läuft, von ultraschmal bis ultrabreit.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code><span id="appendix-flow-objects-inherited-indexterm-66" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">10pt</code></td>
+<td class="entry">Die Schriftgröße.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>tructure:</code><span id="appendix-flow-objects-inherited-indexterm-67" class="indexterm"></span></td>
+<td class="entry"><code class="literal">not<span class="nb">-a</span>pplicable</code> <code class="literal">solid</code> <code class="literal">outline</code></td>
+<td class="entry"><code class="literal">'solid</code></td>
+<td class="entry">Ob die Schrift gefüllt oder nur als Umriss gezeichnet ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-w</span>eight:</code><span id="appendix-flow-objects-inherited-indexterm-68" class="indexterm"></span></td>
+<td class="entry"><code class="literal">not<span class="nb">-a</span>pplicable</code> <code class="literal">ultra-<wbr>light</code> <code class="literal">extra-<wbr>light</code> <code class="literal">light</code> <code class="literal">semi<span class="nb">-l</span>ight</code> <code class="literal">medium</code> <code class="literal">semi<span class="nb">-b</span>old</code> <code class="literal">bold</code> <code class="literal">extra<span class="nb">-b</span>old</code> <code class="literal">ultra<span class="nb">-b</span>old</code></td>
+<td class="entry"><code class="literal">'medium</code></td>
+<td class="entry">Die Schriftstärke.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footer-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-69" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Abstand der Fußzeile von der Unterkante der Seite.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">force-<wbr>first<span class="nb">-p</span>age:</code><span id="appendix-flow-objects-inherited-indexterm-70" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob eine Seitenfolge auf einer Vorder- oder einer Rückseite beginnen muss.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">force-<wbr>last<span class="nb">-p</span>age:</code><span id="appendix-flow-objects-inherited-indexterm-71" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob eine Seitenfolge auf einer Vorder- oder einer Rückseite enden muss.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">fraction<span class="nb">-b</span>ar:</code><span id="appendix-flow-objects-inherited-indexterm-72" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Linie, die zwischen Zähler und Nenner gezeichnet wird.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 23%"><col style="width: 17%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Anfangswert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>alignment<span class="nb">-m</span>ode:</code><span id="appendix-flow-objects-inherited-indexterm-73" class="indexterm"></span></td>
+<td class="entry"><code class="literal">base</code> <code class="literal">center</code> <code class="literal">top</code> <code class="literal">bottom</code> <code class="literal">font</code></td>
+<td class="entry"><code class="literal">'font</code></td>
+<td class="entry">Nach welcher Linie seiner Glyphen Text ausgerichtet wird: nach der Grundlinie, der Mitte, der Oberkante, der Unterkante.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>reorder-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-74" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Benannte Verfahren, Glyphen umzuordnen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>subst-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-75" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Benannte Verfahren, Glyphen durch andere zu ersetzen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>subst-<wbr>table:</code><span id="appendix-flow-objects-inherited-indexterm-76" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Tabellen von Glyphen, die andere ersetzen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-c</span>olumn-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-77" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wo der Inhalt der Zellen eines Gitters in der Breite ihrer Spalte steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-e</span>quidistant-<wbr>columns?:</code><span id="appendix-flow-objects-inherited-indexterm-78" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die Spalten eines Gitters gleich weit voneinander entfernt sind.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-e</span>quidistant<span class="nb">-r</span>ows?:</code><span id="appendix-flow-objects-inherited-indexterm-79" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die Zeilen eines Gitters gleich weit voneinander entfernt sind.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-p</span>osition-<wbr>cell<span class="nb">-t</span>ype:</code><span id="appendix-flow-objects-inherited-indexterm-80" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'row<span class="nb">-m</span>ajor</code></td>
+<td class="entry">Ob die Zellen eines Gitters zeilenweise, spaltenweise oder jede nach ihren Nummern platziert werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-r</span>ow-<wbr>alignment:</code><span id="appendix-flow-objects-inherited-indexterm-81" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wo der Inhalt der Zellen eines Gitters in ihrer Zeile steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hanging-<wbr>punct?:</code><span id="appendix-flow-objects-inherited-indexterm-82" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Satzzeichen an der Kante einer Zeile in den Rand hineinragen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">header-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-83" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Abstand der Kopfzeile von der Oberkante der Seite.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenate?:</code><span id="appendix-flow-objects-inherited-indexterm-84" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Wörter am Ende einer Zeile getrennt werden dürfen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation<span class="nb">-c</span>har:</code><span id="appendix-flow-objects-inherited-indexterm-85" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Zeichen, dessen Glyphe steht, wo ein Wort getrennt wird. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>exceptions:</code><span id="appendix-flow-objects-inherited-indexterm-86" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Wörter mit Trennstrichen an den Stellen, an denen sie getrennt werden dürfen; sie gehen jeder anderen Regel vor. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation<span class="nb">-k</span>eep:</code><span id="appendix-flow-objects-inherited-indexterm-87" class="indexterm"></span></td>
+<td class="entry"><code class="literal">#f</code> <code class="literal">spread</code> <code class="literal">page</code> <code class="literal">column</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Wo die beiden Teile eines getrennten Worts zusammenbleiben müssen: auf einer Doppelseite, auf einer Seite, in einer Spalte.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>ladder-<wbr>count:</code><span id="appendix-flow-objects-inherited-indexterm-88" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl oder #f</td>
+<td class="entry"></td>
+<td class="entry">Wie viele Zeilen hintereinander mit einem Trennstrich enden dürfen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-89" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Ein benanntes Verfahren der Silbentrennung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code><span id="appendix-flow-objects-inherited-indexterm-90" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">2</code></td>
+<td class="entry">Wie viele Zeichen eines getrennten Worts mindestens hinter dem Trennstrich stehen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code><span id="appendix-flow-objects-inherited-indexterm-91" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">2</code></td>
+<td class="entry">Wie viele Zeichen eines getrennten Worts mindestens vor dem Trennstrich stehen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ignore-<wbr>record<span class="nb">-e</span>nd?:</code><span id="appendix-flow-objects-inherited-indexterm-92" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die Zeilenenden der Quelle weggelassen werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">implicit-<wbr>bidi-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-93" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Ein benanntes Verfahren, die Richtung von Text zu finden, bei dem sie nicht angegeben ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code><span id="appendix-flow-objects-inherited-indexterm-94" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Zeilenumbrüche vor und hinter dem Flow-Objekt verboten sind.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">initial-<wbr>page-<wbr>models:</code><span id="appendix-flow-objects-inherited-indexterm-95" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Seitenmodelle der ersten Seiten einer Seitenfolge, der Reihe nach.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">inline-<wbr>note-<wbr>line-<wbr>count:</code><span id="appendix-flow-objects-inherited-indexterm-96" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">2</code></td>
+<td class="entry">In wie vielen kleinen Zeilen eine Anmerkung in der Zeile gesetzt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">inline-<wbr>note-<wbr>style:</code><span id="appendix-flow-objects-inherited-indexterm-97" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Benannte weitere Regeln für eine Anmerkung in der Zeile.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">inline-<wbr>space-<wbr>space:</code><span id="appendix-flow-objects-inherited-indexterm-98" class="indexterm"></span></td>
+<td class="entry">Ein Abstand in der Zeile</td>
+<td class="entry"></td>
+<td class="entry">Der Abstand, den ein Zeichen einnimmt, das ein Leerzeichen ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">input-<wbr>whitespace-<wbr>treatment:</code><span id="appendix-flow-objects-inherited-indexterm-99" class="indexterm"></span></td>
+<td class="entry"><code class="literal">preserve</code> <code class="literal">collapse</code> <code class="literal">ignore</code></td>
+<td class="entry"><code class="literal">'preserve</code></td>
+<td class="entry">Was aus dem Leerraum der Quelle wird: Er bleibt erhalten, jede Leerraumfolge wird zu einem einzigen Zeichen zusammengezogen, oder er fällt weg.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">justify-<wbr>glyph-<wbr>space-<wbr>max<span class="nb">-a</span>dd:</code><span id="appendix-flow-objects-inherited-indexterm-100" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie viel Abstand für den Blocksatz höchstens zwischen Glyphen eingefügt werden darf.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">justify-<wbr>glyph-<wbr>space-<wbr>max-<wbr>remove:</code><span id="appendix-flow-objects-inherited-indexterm-101" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie viel Abstand für den Blocksatz höchstens zwischen Glyphen weggenommen werden darf.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">justify-<wbr>spread?:</code><span id="appendix-flow-objects-inherited-indexterm-102" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die beiden Seiten einer Doppelseite auf gleicher Höhe enden sollen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">kern<span class="nb">-m</span>ode:</code><span id="appendix-flow-objects-inherited-indexterm-103" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'normal</code></td>
+<td class="entry">Wie eng Glyphen gesetzt werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">kern?:</code><span id="appendix-flow-objects-inherited-indexterm-104" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Glyphenpaare zusammen- oder auseinandergerückt werden, wie die Schrift es angibt.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 23%"><col style="width: 17%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Anfangswert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">language:</code><span id="appendix-flow-objects-inherited-indexterm-105" class="indexterm"></span></td>
+<td class="entry">Ein Code aus zwei Buchstaben</td>
+<td class="entry"></td>
+<td class="entry">Die Sprache des Texts, nach ihrem Code aus ISO 639, für alles, was beim Zeilensatz davon abhängt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">last<span class="nb">-l</span>ine-<wbr>end-<wbr>indent:</code><span id="appendix-flow-objects-inherited-indexterm-106" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie viel weiter innen oder außen die letzte Zeile endet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">last<span class="nb">-l</span>ine-<wbr>justify-<wbr>limit:</code><span id="appendix-flow-objects-inherited-indexterm-107" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie wenig Raum in der letzten Zeile übrig sein muss, damit auch sie im Blocksatz gesetzt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding:</code><span id="appendix-flow-objects-inherited-indexterm-108" class="indexterm"></span></td>
+<td class="entry"><code class="literal">relative</code> <code class="literal">start</code> <code class="literal">end</code> <code class="literal">center</code> <code class="literal">justify</code></td>
+<td class="entry"><code class="literal">'relative</code></td>
+<td class="entry">Wo die letzte Zeile eines Absatzes steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">layer:</code><span id="appendix-flow-objects-inherited-indexterm-109" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">0</code></td>
+<td class="entry">Welche Zeichnung über welcher liegt: eine höhere Ebene über einer niedrigeren.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">left<span class="nb">-m</span>argin:</code><span id="appendix-flow-objects-inherited-indexterm-110" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Rand links auf der Seite.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ligature?:</code><span id="appendix-flow-objects-inherited-indexterm-111" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Ligaturen gebildet werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-b</span>reaking-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-112" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Ein benanntes Verfahren des Zeilenumbruchs.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-c</span>ap:</code><span id="appendix-flow-objects-inherited-indexterm-113" class="indexterm"></span></td>
+<td class="entry"><code class="literal">butt</code> <code class="literal">round</code> <code class="literal">square</code></td>
+<td class="entry"><code class="literal">'butt</code></td>
+<td class="entry">Wie eine Linie endet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-c</span>omposition-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-114" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Ein benanntes Verfahren des Zeilensatzes.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-d</span>ash:</code><span id="appendix-flow-objects-inherited-indexterm-115" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Das Muster einer gestrichelten Linie: abwechselnd die Längen von Strichen und Lücken.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-j</span>oin:</code><span id="appendix-flow-objects-inherited-indexterm-116" class="indexterm"></span></td>
+<td class="entry"><code class="literal">miter</code> <code class="literal">round</code> <code class="literal">bevel</code></td>
+<td class="entry"><code class="literal">'miter</code></td>
+<td class="entry">Wie Linien an einer Ecke zusammentreffen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-m</span>iter-<wbr>limit:</code><span id="appendix-flow-objects-inherited-indexterm-117" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Wie weit eine spitze Ecke von Linien reichen darf, bevor sie abgeschnitten wird. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-n</span>umber:</code><span id="appendix-flow-objects-inherited-indexterm-118" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Was neben jeder Zeile als ihre Nummer gesetzt wird. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-n</span>umber<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-inherited-indexterm-119" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Abstand einer Zeilennummer vom Text.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-n</span>umber<span class="nb">-s</span>ide:</code><span id="appendix-flow-objects-inherited-indexterm-120" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Auf welcher Seite der Zeilen ihre Nummern stehen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-r</span>epeat:</code><span id="appendix-flow-objects-inherited-indexterm-121" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">1</code></td>
+<td class="entry">Wie viele parallele Linien gezeichnet werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-inherited-indexterm-122" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">1pt</code></td>
+<td class="entry">Der Abstand zwischen parallelen Linien, von Mitte zu Mitte.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-s</span>pacing:</code><span id="appendix-flow-objects-inherited-indexterm-123" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">12pt</code></td>
+<td class="entry">Der Abstand von einer Zeile zur nächsten.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-s</span>pacing-<wbr>priority:</code><span id="appendix-flow-objects-inherited-indexterm-124" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Wie stark der Abstand vor einer Zeile dagegen gesichert ist, an einem Umbruch wegzufallen. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-t</span>hickness:</code><span id="appendix-flow-objects-inherited-indexterm-125" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">1pt</code></td>
+<td class="entry">Wie dick eine Linie ist: die eines rule, einer Rahmenlinie, eines score, eines Kastens.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lines:</code><span id="appendix-flow-objects-inherited-indexterm-126" class="indexterm"></span></td>
+<td class="entry"><code class="literal">wrap</code> <code class="literal">asis</code> <code class="literal">asis<span class="nb">-w</span>rap</code> <code class="literal">asis<span class="nb">-t</span>runcate</code> <code class="literal">none</code></td>
+<td class="entry"><code class="literal">'wrap</code></td>
+<td class="entry">Ob Zeilen auf die Breite umbrochen werden oder bleiben, wie sie geschrieben sind.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 23%"><col style="width: 17%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Anfangswert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">marginalia-<wbr>keep-<wbr>with-<wbr>previous?:</code><span id="appendix-flow-objects-inherited-indexterm-127" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Marginalien neben dem Ende dessen stehen, was vor ihnen kommt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">marginalia<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-inherited-indexterm-128" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Abstand von Marginalien vom Text.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">marginalia<span class="nb">-s</span>ide:</code><span id="appendix-flow-objects-inherited-indexterm-129" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Auf welcher Seite der Zeile Marginalien stehen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mark<span class="nb">-d</span>istribution:</code><span id="appendix-flow-objects-inherited-indexterm-130" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob Betonungszeichen bei jeder Glyphe stehen oder gleichmäßig verteilt werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mark<span class="nb">-s</span>tyle:</code><span id="appendix-flow-objects-inherited-indexterm-131" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Benannte weitere Regeln für Betonungszeichen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-d</span>isplay<span class="nb">-m</span>ode:</code><span id="appendix-flow-objects-inherited-indexterm-132" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'display</code></td>
+<td class="entry">Ob eine Formel abgesetzt oder als Teil einer Zeile gesetzt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eader-<wbr>repeat:</code><span id="appendix-flow-objects-inherited-indexterm-133" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">1</code></td>
+<td class="entry">Wie oft das Muster eines leader mindestens wiederholt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eading:</code><span id="appendix-flow-objects-inherited-indexterm-134" class="indexterm"></span></td>
+<td class="entry">Eine Länge oder #f</td>
+<td class="entry"></td>
+<td class="entry">Der kleinste Raum zwischen Zeilen, wenn Zeilen so hoch wie ihr Inhalt sind.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing:</code><span id="appendix-flow-objects-inherited-indexterm-135" class="indexterm"></span></td>
+<td class="entry">Eine Länge oder #f</td>
+<td class="entry"></td>
+<td class="entry">Die kleinste Tiefe einer Zeile unter ihrer Grundlinie.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing:</code><span id="appendix-flow-objects-inherited-indexterm-136" class="indexterm"></span></td>
+<td class="entry">Eine Länge oder #f</td>
+<td class="entry"></td>
+<td class="entry">Die kleinste Höhe einer Zeile über ihrer Grundlinie.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">numbered-<wbr>lines?:</code><span id="appendix-flow-objects-inherited-indexterm-137" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#t</code></td>
+<td class="entry">Ob die Zeilen eines Absatzes für die Zeilennummern zählen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">numerator-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-138" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wo der Zähler über dem Bruchstrich steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">orphan-<wbr>count:</code><span id="appendix-flow-objects-inherited-indexterm-139" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">2</code></td>
+<td class="entry">Die Zeilen eines Absatzes, die am Ende einer Seite zusammenstehen müssen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">overflow-<wbr>action:</code><span id="appendix-flow-objects-inherited-indexterm-140" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Was aus Inhalt wird, der für eine Fläche fester Größe zu viel ist: abgeschnitten, als Fehler gemeldet oder fortgesetzt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-c</span>ategory:</code><span id="appendix-flow-objects-inherited-indexterm-141" class="indexterm"></span></td>
+<td class="entry"><code class="literal">any</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ein Wert, nach dem Seitenmodelle gewählt werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-h</span>eight:</code><span id="appendix-flow-objects-inherited-indexterm-142" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">792pt</code></td>
+<td class="entry">Die Höhe des Papiers.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-w</span>idth:</code><span id="appendix-flow-objects-inherited-indexterm-143" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">612pt</code></td>
+<td class="entry">Die Breite des Papiers.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position-<wbr>point-<wbr>shift:</code><span id="appendix-flow-objects-inherited-indexterm-144" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Wie weit der Text gegenüber seiner Zeile nach oben oder unten verschoben wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">principal-<wbr>mode-<wbr>simultaneous?:</code><span id="appendix-flow-objects-inherited-indexterm-145" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die Hauptdarstellung eines multi-mode zusammen mit den anderen gezeigt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quadding:</code><span id="appendix-flow-objects-inherited-indexterm-146" class="indexterm"></span></td>
+<td class="entry"><code class="literal">start</code> <code class="literal">end</code> <code class="literal">center</code> <code class="literal">justify</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Wo die Zeilen eines Absatzes stehen: am Anfang, am Ende, in der Mitte, im Blocksatz.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">repeat-<wbr>page-<wbr>models:</code><span id="appendix-flow-objects-inherited-indexterm-147" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Seitenmodelle der Seiten nach den ersten, immer wieder der Reihe nach.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">right-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-148" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Rand rechts auf der Seite.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 23%"><col style="width: 17%"><col style="width: 34%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Anfangswert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">score-<wbr>spaces?:</code><span id="appendix-flow-objects-inherited-indexterm-149" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob ein score auch unter Leerzeichen durchläuft.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script-<wbr>mid-<wbr>sub-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-150" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wie eine Tiefstellung unter einer Basis an ihr ausgerichtet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script-<wbr>mid-<wbr>sup-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-151" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'center</code></td>
+<td class="entry">Wie eine Hochstellung über einer Basis an ihr ausgerichtet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script-<wbr>post-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-152" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'independent</code></td>
+<td class="entry">Wie Hoch- und Tiefstellungen hinter einer Basis an ihr ausgerichtet werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script-<wbr>pre-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-153" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">'independent</code></td>
+<td class="entry">Wie Hoch- und Tiefstellungen vor einer Basis an ihr ausgerichtet werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">side<span class="nb">-b</span>y-<wbr>side-<wbr>overlap-<wbr>control:</code><span id="appendix-flow-objects-inherited-indexterm-154" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Was geschieht, wenn sich die Teile eines side-by-side überlappen würden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">side<span class="nb">-b</span>y-<wbr>side-<wbr>post-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-155" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Der Punkt, nach dem ein Teil an dem Teil dahinter ausgerichtet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">side<span class="nb">-b</span>y-<wbr>side-<wbr>pre-<wbr>align:</code><span id="appendix-flow-objects-inherited-indexterm-156" class="indexterm"></span></td>
+<td class="entry">Ein Symbol</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Der Punkt, nach dem ein Teil an dem Teil davor ausgerichtet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sideline<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-inherited-indexterm-157" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">4pt</code></td>
+<td class="entry">Der Abstand eines Randstrichs vom Text.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sideline<span class="nb">-s</span>ide:</code><span id="appendix-flow-objects-inherited-indexterm-158" class="indexterm"></span></td>
+<td class="entry"><code class="literal">outside</code> <code class="literal">inside</code> <code class="literal">center</code> <code class="literal">start</code> <code class="literal">end</code> <code class="literal">both</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">Auf welcher Seite des Texts ein Randstrich gezeichnet wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">span:</code><span id="appendix-flow-objects-inherited-indexterm-159" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">1</code></td>
+<td class="entry">Über wie viele Spalten eines Spaltensatzes sich ein abgesetztes Flow-Objekt erstreckt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">span<span class="nb">-w</span>eak?:</code><span id="appendix-flow-objects-inherited-indexterm-160" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob ein Flow-Objekt, das sich über Spalten erstreckt, nur das verdrängt, was hinter ihm kommt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">start-<wbr>indent:</code><span id="appendix-flow-objects-inherited-indexterm-161" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Abstand von der Kante am Anfang der Zeilen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">start-<wbr>margin:</code><span id="appendix-flow-objects-inherited-indexterm-162" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Raum zwischen der Kante am Anfang einer Fläche und ihrem Text.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>auto-<wbr>width-<wbr>method:</code><span id="appendix-flow-objects-inherited-indexterm-163" class="indexterm"></span></td>
+<td class="entry">Ein öffentlicher Bezeichner</td>
+<td class="entry"></td>
+<td class="entry">Ein benanntes Verfahren, die Breiten der Spalten einer Tabelle zu ermitteln.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>border:</code><span id="appendix-flow-objects-inherited-indexterm-164" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Die Rahmenlinie einer Tabelle oder einer Zelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>corner-<wbr>radius:</code><span id="appendix-flow-objects-inherited-indexterm-165" class="indexterm"></span></td>
+<td class="entry">Eine Länge, auch mit einem Anteil am verfügbaren Platz</td>
+<td class="entry"><code class="literal">3pt</code></td>
+<td class="entry">Der Radius der abgerundeten Ecken einer Tabelle.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>corner-<wbr>rounded:</code><span id="appendix-flow-objects-inherited-indexterm-166" class="indexterm"></span></td>
+<td class="entry"></td>
+<td class="entry"></td>
+<td class="entry">Welche Ecken einer Tabelle abgerundet sind. Wird gelesen und bleibt ohne Wirkung.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>part-<wbr>omit-<wbr>middle-<wbr>footer?:</code><span id="appendix-flow-objects-inherited-indexterm-167" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob der Fuß eines Tabellenteils wegfällt, wo der Teil umbrochen wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>part-<wbr>omit-<wbr>middle-<wbr>header?:</code><span id="appendix-flow-objects-inherited-indexterm-168" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob der Kopf eines Tabellenteils wegfällt, wo der Teil fortgesetzt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">top<span class="nb">-m</span>argin:</code><span id="appendix-flow-objects-inherited-indexterm-169" class="indexterm"></span></td>
+<td class="entry">Eine Länge</td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">Der Rand oben auf der Seite.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">truncate-<wbr>leader?:</code><span id="appendix-flow-objects-inherited-indexterm-170" class="indexterm"></span></td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">Ob die letzte Wiederholung in einem leader abgeschnitten werden darf.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">widow-<wbr>count:</code><span id="appendix-flow-objects-inherited-indexterm-171" class="indexterm"></span></td>
+<td class="entry">Eine ganze Zahl</td>
+<td class="entry"><code class="literal">2</code></td>
+<td class="entry">Die Zeilen eines Absatzes, die am Anfang einer Seite zusammenstehen müssen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">writing<span class="nb">-m</span>ode:</code><span id="appendix-flow-objects-inherited-indexterm-172" class="indexterm"></span></td>
+<td class="entry"><code class="literal">left<span class="nb">-t</span>o-<wbr>right</code> <code class="literal">right-<wbr>to<span class="nb">-l</span>eft</code> <code class="literal">top<span class="nb">-t</span>o-<wbr>bottom</code></td>
+<td class="entry"><code class="literal">'left<span class="nb">-t</span>o-<wbr>right</code></td>
+<td class="entry">Die Richtung, in der eine Zeile läuft.<span id="appendix-flow-objects-inherited-indexterm-173" class="indexterm"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="appendix-flow-objects-extensions" class="section">
+<h2 class="title"><span class="label">B.4. </span>Klassen und Merkmale über die Norm hinaus</h2>
+<p class="para"><span id="ix.appendix-flow-objects-extensions.1" class="indexterm"></span>Was nun folgt, ist einem Stylesheet erst bekannt, wenn es die
+      Klasse oder das Merkmal deklariert, mit
+      <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> oder
+      <code class="literal">declare-<wbr>characteristic</code> und einem öffentlichen
+      Bezeichner (<a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1</a>). Der Bezeichner besteht
+      aus <code class="literal">UNREGISTERED::</code>, dem Eigentümer, den die Tabelle
+      nennt, dann <code class="literal"><span class="nb">//F</span>low Object Class::</code> oder
+      <code class="literal"><span class="nb">//C</span>haracteristic::</code> und dem Namen.</p>
+<p class="para"><span class="quote">„Verfügbar mit“</span> nennt die Backends, mit denen die
+      Satzmaschine den Bezeichner kennt. Mit jedem anderen wird die
+      Deklaration trotzdem angenommen: Eine solche Klasse setzt dann ihren
+      Inhalt und nichts Eigenes, ein solches Merkmal wird gelesen und
+      bewirkt nichts. Dass ein Bezeichner mit einem Backend verfügbar ist,
+      besagt nicht, dass er bei diesem Backend etwas bewirkt; wo beides
+      auseinandergeht, steht es in der Zeile.</p>
+<p class="para">Die Satzmaschine stellt 12 Klassen
+      bereit:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 15%"><col style="width: 15%"><col style="width: 45%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Eigentümer</th>
+<th class="entry" scope="col">Verfügbar mit</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">directory</code><span id="appendix-flow-objects-extensions-indexterm-2" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Ein Verzeichnis der Ausgabe: Die Dateien, die in seinem Inhalt erzeugt werden, liegen darin (<a class="xref" href="files.html#files-directory">Abschnitt 29.4</a>). Merkmale: <code class="literal">path:</code><span id="appendix-flow-objects-extensions-indexterm-3" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">document<span class="nb">-t</span>ype</code><span id="appendix-flow-objects-extensions-indexterm-4" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Eine Dokumenttypdeklaration der Ausgabe. Nimmt keinen Inhalt auf. Merkmale: <code class="literal">system<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-extensions-indexterm-5" class="indexterm"></span>, <code class="literal">name:</code><span id="appendix-flow-objects-extensions-indexterm-6" class="indexterm"></span>, <code class="literal">public<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-extensions-indexterm-7" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">element</code><span id="appendix-flow-objects-extensions-indexterm-8" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Ein Element der Ausgabe, mit Start-Tag und End-Tag um seinen Inhalt (<a class="xref" href="transform-backend.html#transform-backend-classes">Abschnitt 28.2</a>). Merkmale: <code class="literal">attributes:</code><span id="appendix-flow-objects-extensions-indexterm-9" class="indexterm"></span>, <code class="literal">gi:</code><span id="appendix-flow-objects-extensions-indexterm-10" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">empty-<wbr>element</code><span id="appendix-flow-objects-extensions-indexterm-11" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Ein Element der Ausgabe ohne Inhalt. Nimmt keinen Inhalt auf. Merkmale: <code class="literal">attributes:</code><span id="appendix-flow-objects-extensions-indexterm-12" class="indexterm"></span>, <code class="literal">gi:</code><span id="appendix-flow-objects-extensions-indexterm-13" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">entity</code><span id="appendix-flow-objects-extensions-indexterm-14" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Eine Datei der Ausgabe: Was der Inhalt schreibt, kommt hinein (<a class="xref" href="files.html#files-entity">Abschnitt 29.2</a>). Merkmale: <code class="literal">system<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-extensions-indexterm-15" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">entity<span class="nb">-r</span>ef</code><span id="appendix-flow-objects-extensions-indexterm-16" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Eine Referenz auf eine Entität, als solche geschrieben. Nimmt keinen Inhalt auf. Merkmale: <code class="literal">name:</code><span id="appendix-flow-objects-extensions-indexterm-17" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">file<span class="nb">-c</span>opy</code><span id="appendix-flow-objects-extensions-indexterm-18" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">allen</td>
+<td class="entry">Eine Datei, die Byte für Byte neben die Ausgabe gelegt wird, etwa ein Bild, das eine Seite zeigt: source: nennt die Datei, die gelesen wird, system-id: den Namen, unter dem sie geschrieben wird. Fehlt sie, wird das gemeldet, und die Seiten werden trotzdem geschrieben. Nimmt keinen Inhalt auf. Merkmale: <code class="literal">system<span class="nb">-i</span>d:</code><span id="appendix-flow-objects-extensions-indexterm-19" class="indexterm"></span>, <code class="literal">source:</code><span id="appendix-flow-objects-extensions-indexterm-20" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">formatting-<wbr>instruction</code><span id="appendix-flow-objects-extensions-indexterm-21" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">allen</td>
+<td class="entry">Text, der in die Ausgabe geschrieben wird, wie er ist, ohne dass etwas maskiert wird. Verfügbar mit jedem Backend; geschrieben wird er vom Transformations-, vom TeX- und vom HTML-Backend. Nimmt keinen Inhalt auf. Merkmale: <code class="literal">data:</code><span id="appendix-flow-objects-extensions-indexterm-22" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">index-<wbr>entry</code><span id="appendix-flow-objects-extensions-indexterm-23" class="indexterm"></span></td>
+<td class="entry">ISOGEN</td>
+<td class="entry">MIF</td>
+<td class="entry">Eine Marke für das Stichwortverzeichnis, aus ihren Bestandteilen. Merkmale: <code class="literal">components:</code><span id="appendix-flow-objects-extensions-indexterm-24" class="indexterm"></span>, <code class="literal">page<span class="nb">-n</span>umber?:</code><span id="appendix-flow-objects-extensions-indexterm-25" class="indexterm"></span>, <code class="literal">sort<span class="nb">-s</span>tring:</code><span id="appendix-flow-objects-extensions-indexterm-26" class="indexterm"></span>, <code class="literal">starts-<wbr>page-<wbr>range?:</code><span id="appendix-flow-objects-extensions-indexterm-27" class="indexterm"></span>, <code class="literal">ends<span class="nb">-p</span>age-<wbr>range?:</code><span id="appendix-flow-objects-extensions-indexterm-28" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-f</span>loat</code><span id="appendix-flow-objects-extensions-indexterm-29" class="indexterm"></span></td>
+<td class="entry">Sebastian Rahtz</td>
+<td class="entry">TeX</td>
+<td class="entry">Inhalt, der an den Anfang einer Seite wandern darf. Wird TeX zum Platzieren übergeben. Merkmale: <code class="literal">placement:</code><span id="appendix-flow-objects-extensions-indexterm-30" class="indexterm"></span>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-f</span>ootnote</code><span id="appendix-flow-objects-extensions-indexterm-31" class="indexterm"></span></td>
+<td class="entry">Sebastian Rahtz</td>
+<td class="entry">TeX, PDF</td>
+<td class="entry">Eine Fußnote: Ihr Inhalt steht am Fuß der Seite, auf der sie aufgerufen wird (<a class="xref" href="extensions.html#extensions-footnotes">Abschnitt 37.6</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">processing-<wbr>instruction</code><span id="appendix-flow-objects-extensions-indexterm-32" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">SGML, XML</td>
+<td class="entry">Eine Verarbeitungsanweisung der Ausgabe. Nimmt keinen Inhalt auf. Merkmale: <code class="literal">data:</code><span id="appendix-flow-objects-extensions-indexterm-33" class="indexterm"></span>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="appendix-flow-objects-extensions-indexterm-34" class="indexterm"></span>Dazu kommen 42 Merkmale;
+      26 davon sind dazzles eigene,
+      für sein PDF-Backend. Alle werden geerbt. Den Anfangswert gibt jedem
+      von ihnen seine Deklaration, deshalb nennt die Tabelle keinen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 12%"><col style="width: 12%"><col style="width: 12%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Eigentümer</th>
+<th class="entry" scope="col">Verfügbar mit</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Was es angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">balance-<wbr>columns?:</code><span id="appendix-flow-objects-extensions-indexterm-35" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Bei einer abgesetzten Gruppe mit column-set: Die Spalten ihrer letzten Seite werden gleich lang.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>after-<wbr>chars:</code><span id="appendix-flow-objects-extensions-indexterm-36" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zeichenkette</td>
+<td class="entry">In einem Stück Text: die Zeichen, hinter denen eine Zeile innerhalb eines Namens enden darf, ohne dass etwas eingefügt wird (<a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>before-<wbr>chars:</code><span id="appendix-flow-objects-extensions-indexterm-37" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zeichenkette</td>
+<td class="entry">In einem Stück Text: die Zeichen, vor denen eine Zeile innerhalb eines Namens enden darf, ohne dass etwas eingefügt wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column<span class="nb">-s</span>et:</code><span id="appendix-flow-objects-extensions-indexterm-38" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zeichenkette</td>
+<td class="entry">Bei einer abgesetzten Gruppe: die Spalten, in denen ihr Inhalt gesetzt wird, als Zeichenkette aus Zahlen in Punkt (<a class="xref" href="extensions.html#extensions-own-columns">Abschnitt 37.5.1</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>page-<wbr>bottom-<wbr>margin:</code><span id="appendix-flow-objects-extensions-indexterm-39" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Bei einer einfachen Seitenfolge: der untere Rand ihrer ersten Seite, wenn er abweicht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>page-<wbr>top-<wbr>margin:</code><span id="appendix-flow-objects-extensions-indexterm-40" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Bei einer einfachen Seitenfolge: der obere Rand ihrer ersten Seite, wenn er von dem der anderen abweicht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote-<wbr>separator-<wbr>length:</code><span id="appendix-flow-objects-extensions-indexterm-41" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Die Länge der Linie über den Fußnoten einer Seite; 0pt für keine (<a class="xref" href="extensions.html#extensions-footnotes-separator">Abschnitt 37.6.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote-<wbr>separator-<wbr>space:</code><span id="appendix-flow-objects-extensions-indexterm-42" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Der Abstand, in dessen Mitte die Linie über den Fußnoten steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote-<wbr>separator-<wbr>thickness:</code><span id="appendix-flow-objects-extensions-indexterm-43" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Die Dicke der Linie über den Fußnoten einer Seite.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-extensions-indexterm-44" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Für Formeln: der Abstand zwischen den Spalten eines Gitters.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid<span class="nb">-r</span>ow<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-extensions-indexterm-45" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Für Formeln: der Abstand zwischen den Zeilen eines Gitters.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grows<span class="nb">-l</span>ine?:</code><span id="appendix-flow-objects-extensions-indexterm-46" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Ob ein Bild in der Zeile die Zeile höher macht, wenn es nicht hineinpasst.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading-<wbr>level:</code><span id="appendix-flow-objects-extensions-indexterm-47" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">Bei einem Absatz: eine Überschrift dieser Ebene, für eine Gliederung; 0 für keine (<a class="xref" href="numbering.html#numbering-outline">Abschnitt 21.7</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>next<span class="nb">-c</span>har?:</code><span id="appendix-flow-objects-extensions-indexterm-48" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Eine Zeile wird an einem weichen Trennzeichen nur umbrochen, wenn auch das Zeichen hinter dem Trennstrich noch Platz hätte.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>stretch:</code><span id="appendix-flow-objects-extensions-indexterm-49" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">In einer Zeile im Blocksatz, anstelle der Zone: Die Zeile wird an einem weichen Trennzeichen nur umbrochen, wenn sie ohne das Wort jeden Wortzwischenraum um mehr als so viele Tausendstel eines Wortzwischenraums dehnen würde.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation<span class="nb">-z</span>one:</code><span id="appendix-flow-objects-extensions-indexterm-50" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Eine Zeile wird an einem weichen Trennzeichen nur umbrochen, wenn sonst vor dem Wort mehr Raum als dieser frei bliebe (<a class="xref" href="extensions.html#extensions-own-hyphen">Abschnitt 37.5.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>zone-<wbr>indent?:</code><span id="appendix-flow-objects-extensions-indexterm-51" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Der Einzug am Anfang der Zeile zählt bei hyphenation-zone als Raum mit.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>zone-<wbr>space?:</code><span id="appendix-flow-objects-extensions-indexterm-52" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Der Raum von hyphenation-zone wird vom Ende des Worts davor gemessen, nicht vom Anfang des Worts.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">justify-<wbr>squeeze:</code><span id="appendix-flow-objects-extensions-indexterm-53" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">In Tausendsteln eines Wortzwischenraums: wie weit eine Zeile im Blocksatz zu lang sein darf; ihre Wortzwischenräume werden dann gestaucht (<a class="xref" href="extensions.html#extensions-own-squeeze">Abschnitt 37.5.3</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">justify-<wbr>squeeze-<wbr>hyphen:</code><span id="appendix-flow-objects-extensions-indexterm-54" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">Eine Grenze für justify-squeeze an einem weichen Trennzeichen: höchstens so viele Tausendstel der Silbe davor.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">justify-<wbr>squeeze<span class="nb">-w</span>ord:</code><span id="appendix-flow-objects-extensions-indexterm-55" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">Eine Grenze für justify-squeeze: höchstens so viele Tausendstel des Worts, das nicht passt, samt dem Wortzwischenraum davor.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">letter-<wbr>spacing:</code><span id="appendix-flow-objects-extensions-indexterm-56" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Abstand hinter jedem Zeichen; eine negative Länge verengt (<a class="xref" href="extensions.html#extensions-own-type">Abschnitt 37.5.2</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-h</span>eight-<wbr>factor:</code><span id="appendix-flow-objects-extensions-indexterm-57" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">Bei einem Absatz, in Tausendsteln: jede Zeile so hoch, wie ihr eigener Text es braucht, multipliziert mit dem Faktor.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-r</span>ow-<wbr>height:</code><span id="appendix-flow-objects-extensions-indexterm-58" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Bei einer Tabellenzeile: ihre Mindesthöhe (<a class="xref" href="extensions.html#extensions-own-rows">Abschnitt 37.5.6</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">over<span class="nb">-m</span>ark-<wbr>height:</code><span id="appendix-flow-objects-extensions-indexterm-59" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Für Formeln: wie hoch ein Zeichen über der Basis steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code><span id="appendix-flow-objects-extensions-indexterm-60" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, MIF, PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Ob die Spalten der letzten Seite einer einfachen Seitenfolge gleich lang werden.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code><span id="appendix-flow-objects-extensions-indexterm-61" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, MIF, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Der Abstand zwischen den Spalten einer einfachen Seitenfolge.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code><span id="appendix-flow-objects-extensions-indexterm-62" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, MIF, PDF</td>
+<td class="entry">Eine Zahl</td>
+<td class="entry">Die Anzahl der Spalten, in denen der Text einer einfachen Seitenfolge gesetzt wird (<a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code><span id="appendix-flow-objects-extensions-indexterm-63" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Zeichenkette</td>
+<td class="entry">Bei einer einfachen Seitenfolge: wie ihre Seitenzahlen geschrieben werden, in der Form, die format-number annimmt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code><span id="appendix-flow-objects-extensions-indexterm-64" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Bei einem Absatz: Eine Seitenzahl, die der Seitenzahl davor im Absatz gleich ist, wird weggelassen, samt dem, was zwischen den beiden steht (<a class="xref" href="extensions.html#extensions-own-once">Abschnitt 37.5.5</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code><span id="appendix-flow-objects-extensions-indexterm-65" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Die Seiten der Seitenfolge werden ab 1 nummeriert; ohne das Merkmal zählt eine Seitenfolge hinter der vorigen weiter (<a class="xref" href="pages.html#pages-numbers">Abschnitt 18.2</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-t</span>wo<span class="nb">-s</span>ide?:</code><span id="appendix-flow-objects-extensions-indexterm-66" class="indexterm"></span></td>
+<td class="entry">OpenJade</td>
+<td class="entry">TeX</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Seiten für beide Seiten des Papiers.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">preserve-<wbr>sdata?:</code><span id="appendix-flow-objects-extensions-indexterm-67" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">TeX</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Ob ein Zeichen, für das eine SDATA-Entität steht, dem Backend unter dem Namen der Entität übergeben wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">row<span class="nb">-h</span>eight:</code><span id="appendix-flow-objects-extensions-indexterm-68" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Bei einer Tabellenzeile: ihre genaue Höhe.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scroll-<wbr>title:</code><span id="appendix-flow-objects-extensions-indexterm-69" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">HTML</td>
+<td class="entry">Eine Zeichenkette</td>
+<td class="entry">Bei einem scroll: der Titel der Seite (<a class="xref" href="backends.html#backends-html">Abschnitt 35.9</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">subscript-<wbr>depth:</code><span id="appendix-flow-objects-extensions-indexterm-70" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Für Formeln: wie weit eine Tiefstellung nach unten rückt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">superscript-<wbr>height:</code><span id="appendix-flow-objects-extensions-indexterm-71" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Für Formeln: wie weit eine Hochstellung nach oben rückt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">text<span class="nb">-d</span>escent:</code><span id="appendix-flow-objects-extensions-indexterm-72" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Die Tiefe, die ein Stück Text verlangt, anstelle der Tiefe seiner Schrift.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">text<span class="nb">-l</span>ine-<wbr>height:</code><span id="appendix-flow-objects-extensions-indexterm-73" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Die Höhe, die ein Stück Text verlangt, anstelle der Höhe seiner Schrift.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">two<span class="nb">-s</span>ide-<wbr>start-<wbr>on-<wbr>right?:</code><span id="appendix-flow-objects-extensions-indexterm-74" class="indexterm"></span></td>
+<td class="entry">OpenJade</td>
+<td class="entry">TeX</td>
+<td class="entry">Ein Wahrheitswert</td>
+<td class="entry">Bei Seiten für beide Seiten des Papiers: ob die erste eine rechte Seite ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">under-<wbr>mark-<wbr>depth:</code><span id="appendix-flow-objects-extensions-indexterm-75" class="indexterm"></span></td>
+<td class="entry">James Clark</td>
+<td class="entry">RTF, TeX, PDF</td>
+<td class="entry">Eine Länge</td>
+<td class="entry">Für Formeln: wie tief ein Zeichen unter der Basis steht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code><span id="appendix-flow-objects-extensions-indexterm-76" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">PDF</td>
+<td class="entry">Ein Zeichen, oder <code class="literal">#f</code> für keines</td>
+<td class="entry">Das Zeichen, dessen Glyphe am Ende einer Zeile steht, wenn die Zeile innerhalb eines Worts endet, das umbrochen wurde, weil es breiter als seine Zeile ist.<span id="appendix-flow-objects-extensions-indexterm-77" class="indexterm"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="appendix-flow-objects-symbols" class="section">
+<h2 class="title"><span class="label">B.5. </span>Symbole</h2>
+<p class="para"><span id="appendix-flow-objects-symbols-indexterm-1" class="indexterm"></span>Ein Symbol als Wert eines Merkmals muss eines sein, das die
+      Satzmaschine kennt; jedes andere wird als ungültiger Wert gemeldet.
+      Die Satzmaschine kennt 118:</p>
+<p class="para"><code class="literal">after</code>, <code class="literal">against</code>, <code class="literal">asis</code>, <code class="literal">asis<span class="nb">-t</span>runcate</code>, <code class="literal">asis<span class="nb">-w</span>rap</code>, <code class="literal">back</code>, <code class="literal">back<span class="nb">-s</span>lanted-<wbr>italic</code>, <code class="literal">back<span class="nb">-s</span>lanted-<wbr>oblique</code>, <code class="literal">background</code>, <code class="literal">base</code>, <code class="literal">before</code>, <code class="literal">binary</code>, <code class="literal">bold</code>, <code class="literal">border</code>, <code class="literal">both</code>, <code class="literal">bottom</code>, <code class="literal">bottom-<wbr>to<span class="nb">-t</span>op</code>, <code class="literal">butt</code>, <code class="literal">center</code>, <code class="literal">centered</code>, <code class="literal">closing</code>, <code class="literal">collapse</code>, <code class="literal">column</code>, <code class="literal">column-<wbr>major</code>, <code class="literal">column<span class="nb">-s</span>et</code>, <code class="literal">condensed</code>, <code class="literal">display</code>, <code class="literal">end</code>, <code class="literal">error</code>, <code class="literal">escapement</code>, <code class="literal">even</code>, <code class="literal">expanded</code>, <code class="literal">explicit</code>, <code class="literal">extra<span class="nb">-b</span>old</code>, <code class="literal">extra-<wbr>condensed</code>, <code class="literal">extra-<wbr>expanded</code>, <code class="literal">extra-<wbr>light</code>, <code class="literal">final</code>, <code class="literal">font</code>, <code class="literal">force</code>, <code class="literal">front</code>, <code class="literal">glyph</code>, <code class="literal">horizontal</code>, <code class="literal">ignore</code>, <code class="literal">indent</code>, <code class="literal">independent</code>, <code class="literal">initial</code>, <code class="literal">inline</code>, <code class="literal">inner</code>, <code class="literal">inside</code>, <code class="literal">italic</code>, <code class="literal">join</code>, <code class="literal">justify</code>, <code class="literal">kern</code>, <code class="literal">lead<span class="nb">-e</span>dge</code>, <code class="literal">left</code>, <code class="literal">left<span class="nb">-t</span>o-<wbr>right</code>, <code class="literal">light</code>, <code class="literal">line<span class="nb">-p</span>rogression</code>, <code class="literal">loose</code>, <code class="literal">math</code>, <code class="literal">max</code>, <code class="literal">max<span class="nb">-u</span>niform</code>, <code class="literal">medium</code>, <code class="literal">miter</code>, <code class="literal">none</code>, <code class="literal">normal</code>, <code class="literal">not<span class="nb">-a</span>pplicable</code>, <code class="literal">oblique</code>, <code class="literal">opening</code>, <code class="literal">operator</code>, <code class="literal">ordinary</code>, <code class="literal">outline</code>, <code class="literal">outside</code>, <code class="literal">page</code>, <code class="literal">page<span class="nb">-i</span>nside</code>, <code class="literal">page<span class="nb">-o</span>utside</code>, <code class="literal">page<span class="nb">-r</span>egion</code>, <code class="literal">parent</code>, <code class="literal">pile</code>, <code class="literal">preserve</code>, <code class="literal">punctuation</code>, <code class="literal">relation</code>, <code class="literal">relative</code>, <code class="literal">repeat</code>, <code class="literal">right</code>, <code class="literal">right-<wbr>to<span class="nb">-l</span>eft</code>, <code class="literal">round</code>, <code class="literal">row<span class="nb">-m</span>ajor</code>, <code class="literal">semi<span class="nb">-b</span>old</code>, <code class="literal">semi<span class="nb">-c</span>ondensed</code>, <code class="literal">semi<span class="nb">-e</span>xpanded</code>, <code class="literal">semi<span class="nb">-l</span>ight</code>, <code class="literal">shouldered</code>, <code class="literal">solid</code>, <code class="literal">space</code>, <code class="literal">spread</code>, <code class="literal">spread-<wbr>inside</code>, <code class="literal">spread-<wbr>outside</code>, <code class="literal">square</code>, <code class="literal">start</code>, <code class="literal">sub<span class="nb">-o</span>ut</code>, <code class="literal">sup<span class="nb">-o</span>ut</code>, <code class="literal">through</code>, <code class="literal">tight</code>, <code class="literal">top</code>, <code class="literal">top<span class="nb">-t</span>o-<wbr>bottom</code>, <code class="literal">touch</code>, <code class="literal">trail<span class="nb">-e</span>dge</code>, <code class="literal">truncate</code>, <code class="literal">ultra<span class="nb">-b</span>old</code>, <code class="literal">ultra-<wbr>condensed</code>, <code class="literal">ultra-<wbr>expanded</code>, <code class="literal">ultra-<wbr>light</code>, <code class="literal">upright</code>, <code class="literal">vertical</code>, <code class="literal">with</code>, <code class="literal">wrap</code>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="appendix-procedures.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang A. Die Prozeduren der Ausdruckssprache</span></a><a rel="next" class="next" href="appendix-messages.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang C. Meldungen</span></a></nav>
+</footer>
+</body>
+</html>

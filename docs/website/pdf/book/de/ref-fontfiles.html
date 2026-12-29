@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="ref-font.html" title="Kapitel 10. PdfFont: die Standardschriften">
+<link rel="next" href="ref-fonts.html" title="Kapitel 12. Schriften in der Datei">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-fontfiles.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-font.html" title="Kapitel 10. PdfFont: die Standardschriften"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-fonts.html" title="Kapitel 12. Schriften in der Datei"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-fontfiles.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-fontfiles" class="chapter">
+<h1 class="title"><span class="label">Kapitel 11. </span>PdfFontFiles: die Schriftdateien eines Verzeichnisses</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-family"><span class="label">11.1. </span>Was eine Familie ist</a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-procedures"><span class="label">11.2. </span>Die Prozeduren</a><ol>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-scan"><span class="label">11.2.1. </span><code class="function">scan</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-add-file"><span class="label">11.2.2. </span><code class="function">add_file</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-count"><span class="label">11.2.3. </span><code class="function">count</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-find"><span class="label">11.2.4. </span><code class="function">find</code></a></li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-lower"><span class="label">11.2.5. </span><code class="function">lower</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-fontfiles.html#ref-fontfiles-others"><span class="label">11.3. </span>Was ein Programm nicht aufruft</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-fontfiles-indexterm-1" class="indexterm"></span><span id="ref-fontfiles-indexterm-2" class="indexterm"></span>Ein Text verlangt eine Schrift nach dem Namen ihrer Familie und nach
+    ihrem Schnitt; ein Dokument braucht die Bytes einer Datei. Zwischen beiden
+    vermittelt <code class="classname">PdfFontFiles</code> aus dem Modul
+    <code class="literal">pdf.FontFiles</code>: Es liest aus jeder Schriftdatei
+    eines Verzeichnisses, wie die Datei ihre Familie nennt und welchen
+    Schnitt sie angibt, und liefert zu einer Familie und einem Schnitt den
+    Pfad der Datei. Es liest Dateien und weiß nichts von Dokumenten; ein
+    einziger solcher Wert genügt für beliebig viele Dokumente.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">use</span> pdf.FontFiles.PdfFontFiles</code></pre>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">var</span> files PdfFontFiles()</code></pre>
+<section id="ref-fontfiles-family" class="section">
+<h2 class="title"><span class="label">11.1. </span>Was eine Familie ist</h2>
+<p class="para"><span id="ref-fontfiles-family-indexterm-1" class="indexterm"></span><span id="ref-fontfiles-family-indexterm-2" class="indexterm"></span>Eine Familie ist das, was eine Schriftdatei in ihrer Namenstabelle
+      als Familie angibt: der Name mit der Nummer 1, den die vier Schnitte
+      normal, fett, kursiv und fettkursiv einer Schrift gemeinsam haben.
+      Ein Schnitt außerhalb dieser vier – ein leichter, ein schmaler – hat
+      dort meist einen eigenen Familiennamen und wird unter diesem
+      gefunden. Enthält eine Datei den Namen in mehreren Sprachen und
+      Formen, geht ein englischer Windows-Name jedem anderen vor. Der Name
+      wird als UTF-8 aufbewahrt, mit jedem Zeichen, das ein Windows-Name
+      hat. Ein Name für den Macintosh, der genommen wird, wenn eine Schrift
+      keinen Windows-Namen hat, wird mit einem Fragezeichen für jedes
+      seiner Bytes außerhalb von ASCII aufbewahrt, denn diese Bytes
+      gehören zu einer anderen Kodierung.</p>
+<p class="para">Den Schnitt geben zwei Bits im Kopf der Datei an: ob die Schrift
+      fett und ob sie kursiv ist. Die Wörter im Namen einer Datei –
+      <code class="filename made">Regular</code>,
+      <code class="filename made">BdIt</code> – werden nicht beachtet, und
+      der Dateiname selbst ebenso wenig.</p>
+</section>
+<section id="ref-fontfiles-procedures" class="section">
+<h2 class="title"><span class="label">11.2. </span>Die Prozeduren</h2>
+<section id="ref-fontfiles-scan" class="section">
+<h3 class="title"><span class="label">11.2.1. </span><code class="function">scan</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> scan(<span class="k">mutable</span> <span class="n">this</span>, directory: String, depth: int)</code></pre>
+<p class="para"><span id="ref-fontfiles-scan-indexterm-1" class="indexterm"></span>Nimmt die Schriftdateien eines Verzeichnisses und der darin
+        liegenden Verzeichnisse auf, so viele Ebenen tief, wie
+        <code class="literal">depth</code> angibt: 0 ist das Verzeichnis allein, bei
+        1 kommen die Verzeichnisse darin hinzu. Als Schriftdatei gilt eine
+        Datei, deren Name auf <code class="filename made">.ttf</code> oder
+        <code class="filename made">.otf</code> endet, ganz in Klein- oder
+        ganz in Großbuchstaben, und die eine TrueType-Schrift oder eine
+        OpenType-Schrift mit PostScript-Umrissen ist und einen
+        Familiennamen hat. Alles andere wird ohne Meldung übergangen: eine
+        Datei anderer Art unter einem solchen Namen, eine Schriftsammlung
+        (<code class="filename made">.ttc</code>), ein Verzeichnis, das es
+        nicht gibt.</p>
+<p class="para">Von jeder Datei werden nur der Kopf, das Tabellenverzeichnis und
+        die Namenstabelle gelesen, ein kleiner Teil der Datei; so sind auch
+        die Schriften eines ganzen Systems schnell durchsucht. Ob der Rest
+        der Datei vollständig ist, zeigt sich, wenn sie an
+        <code class="function">add_font</code> übergeben wird; diese Prozedur kann
+        eine Schrift ablehnen, die hier aufgeführt ist
+        (<a class="xref" href="ref-fonts.html#ref-fonts-refused">Abschnitt 12.3</a>).</p>
+<p class="para">Mehrere Verzeichnisse werden mit mehreren Aufrufen
+        aufgenommen. Wird ein Verzeichnis zweimal durchsucht, stehen seine
+        Dateien zweimal in der Liste; <code class="function">count</code> zeigt das,
+        für <code class="function">find</code> spielt es keine Rolle.</p>
+</section>
+<section id="ref-fontfiles-add-file" class="section">
+<h3 class="title"><span class="label">11.2.2. </span><code class="function">add_file</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_file(<span class="k">mutable</span> <span class="n">this</span>, path: String)</code></pre>
+<p class="para"><span id="ref-fontfiles-add-file-indexterm-1" class="indexterm"></span>Nimmt eine einzelne Schriftdatei mit ihrem Pfad auf, unter denselben
+        Bedingungen, aber mit beliebiger Endung des Namens;
+        <code class="function">scan</code> ruft diese Prozedur für jede Datei auf,
+        die es findet.</p>
+</section>
+<section id="ref-fontfiles-count" class="section">
+<h3 class="title"><span class="label">11.2.3. </span><code class="function">count</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> count(<span class="n">this</span>) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-fontfiles-count-indexterm-1" class="indexterm"></span>Liefert, wie viele Schriftdateien aufgenommen wurden.</p>
+</section>
+<section id="ref-fontfiles-find" class="section">
+<h3 class="title"><span class="label">11.2.4. </span><code class="function">find</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> find(<span class="n">this</span>, family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> String</code></pre>
+<p class="para"><span id="ref-fontfiles-find-indexterm-1" class="indexterm"></span>Liefert den Pfad der Datei, die eine Familie in einem Schnitt
+        enthält, so wie <code class="function">scan</code> ihn aus dem übergebenen
+        Verzeichnis gebildet hat, oder einen leeren
+        <code class="literal">String</code>, wenn es keine gibt. Die Familie wird in
+        UTF-8 angegeben, und zwar mit ihrem ganzen Namen; bei den
+        Buchstaben A bis Z spielt die Groß- und Kleinschreibung keine
+        Rolle: <span class="quote">„tiny“</span> findet die Familie Tiny,
+        <span class="quote">„Tin“</span> findet nichts. Jeder andere Buchstabe muss so
+        geschrieben sein, wie die Schrift ihn schreibt: Eine Familie Größe
+        wird als <span class="quote">„größe“</span> und als <span class="quote">„GRößE“</span>
+        gefunden, mit einem großen Ö dagegen nicht. Der Schnitt muss genau
+        der der Schrift sein: Wird der fettkursive Schnitt einer Familie
+        verlangt, die nur eine normale und eine fette Schrift hat, liefert
+        <code class="function">find</code> den leeren Pfad und nicht die
+        nächstliegende Schrift. Passen mehrere Dateien, wird die zuerst
+        aufgenommene geliefert.</p>
+<p class="para">Ein Programm prüft die Länge des Pfads, bevor es die Datei
+        liest. Tut es das nicht, liest es nichts, übergibt an
+        <code class="function">add_font</code> kein einziges Byte und erhält von
+        dort -1.</p>
+</section>
+<section id="ref-fontfiles-lower" class="section">
+<h3 class="title"><span class="label">11.2.5. </span><code class="function">lower</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> lower(c: u8) <span class="k">returns</span> u8</code></pre>
+<p class="para"><span id="ref-fontfiles-lower-indexterm-1" class="indexterm"></span>Damit vergleicht <code class="function">find</code>: Ein ASCII-Großbuchstabe
+        wird zum Kleinbuchstaben, jedes andere Byte bleibt, wie es
+        ist.</p>
+</section>
+</section>
+<section id="ref-fontfiles-others" class="section">
+<h2 class="title"><span class="label">11.3. </span>Was ein Programm nicht aufruft</h2>
+<p class="para"><code class="function">read_file</code> und <code class="function">read</code> sind
+      die Teile von <code class="function">add_file</code>, die eine geöffnete Datei
+      lesen; sie sind nur für den Typ selbst da.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-font.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 10. PdfFont: die Standardschriften</span></a><a rel="next" class="next" href="ref-fonts.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 12. Schriften in der Datei</span></a></nav>
+</footer>
+</body>
+</html>

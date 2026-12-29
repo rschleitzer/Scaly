@@ -13,6 +13,7 @@
 <link rel="prev" href="browser.html" title="Chapter 39. The Engine in a Web Page">
 <link rel="next" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/appendix-procedures.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Appendix A. The Procedures of the Expression Language</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/appendix-procedures.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="appendix-procedures" class="appendix">
@@ -287,14 +289,14 @@
             <span class="quote">“prolog”</span> for one that the engine defines in the
             expression language itself, in the definitions it reads before
             every stylesheet (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a>):
-            89 procedures are of this kind. They can be
-            read, and they cost what an expression of the stylesheet
-            would cost (<a class="xref" href="groves.html#groves-cost">Section 14.9</a>).
+            60 procedures of the tables are of this
+            kind. They can be read, and they cost what an expression of the
+            stylesheet would cost (<a class="xref" href="groves.html#groves-cost">Section 14.9</a>).
             <span class="quote">“with <code class="option"><span class="nb">-2</span></code>”</span> for one of the
-            13 that are there only in a run with
-            that option, which turns on what the standard has beyond
-            its core (<a class="xref" href="conformance.html#conformance-expressions-two">Section 36.3.1</a>);
-            without it the name is not defined.</p>
+            13 that are there only in a run with that
+            option, which turns on what the standard has beyond its core
+            (<a class="xref" href="conformance.html#conformance-expressions-two">Section 36.3.1</a>); without it the
+            name is not defined.</p>
 </dd>
 </div>
 </dl>
@@ -928,7 +930,7 @@
 <tr class="row"><td class="entry"><code class="literal">id</code><span id="appendix-procedures-list-indexterm-116" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
-<td class="entry">The construction rule for the element with a unique identifier.</td>
+<td class="entry">The unique identifier of a node, by default the current one.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">idref-<wbr>address</code><span id="appendix-procedures-list-indexterm-117" class="indexterm"></span></td>
 <td class="entry">1</td>
@@ -1448,17 +1450,17 @@
 <tr class="row"><td class="entry"><code class="literal">q<span class="nb">-c</span>lass</code><span id="appendix-procedures-list-indexterm-214" class="indexterm"></span></td>
 <td class="entry">1 to 3</td>
 <td class="entry">prolog</td>
-<td class="entry">The nodes of a class among the descendants of a node list.</td>
+<td class="entry">The nodes of a class among the nodes of a node list and their descendants.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">q<span class="nb">-e</span>lement</code><span id="appendix-procedures-list-indexterm-215" class="indexterm"></span></td>
 <td class="entry">1 to 3</td>
 <td class="entry">prolog</td>
-<td class="entry">The elements of a name among the descendants of a node list.</td>
+<td class="entry">The elements of a name among the nodes of a node list and their descendants.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">q<span class="nb">-s</span>data</code><span id="appendix-procedures-list-indexterm-216" class="indexterm"></span></td>
 <td class="entry">1 to 3</td>
 <td class="entry">prolog</td>
-<td class="entry">The SDATA entity references of a text among the descendants of a node list.</td>
+<td class="entry">The SDATA entity references of a text among the nodes of a node list and their descendants.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">quantity<span class="nb">-&#62;</span>number</code><span id="appendix-procedures-list-indexterm-217" class="indexterm"></span></td>
 <td class="entry">1</td>
@@ -2003,8 +2005,9 @@ missing                        ==&#62; <span class="n">#f</span>
       itself, or <code class="literal">#\</code> and a name. The engine knows
       894 names, those of ISO/IEC 10646 in small
       letters with hyphens; the first of its list are
-      <code class="literal">line<span class="nb">-f</span>eed</code>, <code class="literal">carriage-<wbr>return</code>, <code class="literal">space</code>, <code class="literal">exclamation<span class="nb">-m</span>ark</code>, <code class="literal">quotation<span class="nb">-m</span>ark</code>, <code class="literal">number<span class="nb">-s</span>ign</code>, <code class="literal">dollar<span class="nb">-s</span>ign</code>, <code class="literal">percent<span class="nb">-s</span>ign</code>, <code class="literal">ampersand</code>, <code class="literal">apostrophe</code>, <code class="literal">left<span class="nb">-p</span>arenthesis</code>, <code class="literal">right-<wbr>parenthesis</code>. Any character can be written by its number,
-      as <code class="literal">#\U-</code> and four hexadecimal digits.</p>
+      <code class="literal">line<span class="nb">-f</span>eed</code>, <code class="literal">carriage-<wbr>return</code>, <code class="literal">space</code>, <code class="literal">exclamation<span class="nb">-m</span>ark</code>, <code class="literal">quotation<span class="nb">-m</span>ark</code>, <code class="literal">number<span class="nb">-s</span>ign</code>, <code class="literal">dollar<span class="nb">-s</span>ign</code>, <code class="literal">percent<span class="nb">-s</span>ign</code>, <code class="literal">ampersand</code>, <code class="literal">apostrophe</code>, <code class="literal">left<span class="nb">-p</span>arenthesis</code>, <code class="literal">right-<wbr>parenthesis</code>. Any character up to number 65535 can be written
+      by its number, as <code class="literal">#\U-</code> and four hexadecimal digits,
+      the letters among them capitals.</p>
 </section>
 <section id="appendix-procedures-made" class="section">
 <h2 class="title"><span class="label">A.6. </span>How this appendix is made</h2>

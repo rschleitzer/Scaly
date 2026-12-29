@@ -1,0 +1,226 @@
+<chapter xml:id="lexical">
+  <title>Lexikalische Struktur</title>
+
+  <section xml:id="lex-overview">
+    <title>Überblick</title>
+    <para>Dieses Kapitel beschreibt die lexikalische Struktur von Scaly: wie
+      Quelltext in Tokens zerlegt wird. Der Lexer macht aus einer Folge von
+      Zeichen eine Folge von Tokens, die dann der Parser verarbeitet.</para>
+  </section>
+
+  <section xml:id="lex-whitespace">
+    <title>Leerraum und Zeilenumbrüche</title>
+    <para>Leerraum (Leerzeichen, Tabulator) trennt Tokens und hat sonst keine
+      Bedeutung. <indexterm><primary>Zeilenumbrüche</primary></indexterm>Zeilenumbrüche dagegen gehören in Scaly zur Syntax – sie
+      können Anweisungen und Deklarationen beenden.</para>
+    <para>Sollen mehrere Anweisungen in einer Zeile stehen, kann ein
+      Doppelpunkt (<literal>:</literal>) <indexterm><primary sortas=":"><code>:</code> (Doppelpunkt)</primary></indexterm>den Zeilenumbruch ersetzen.</para>
+  </section>
+
+  <section xml:id="lex-comments">
+    <title>Kommentare</title>
+    <para><indexterm significance="preferred"><primary>Kommentare</primary></indexterm><indexterm><primary sortas=";"><code>;</code> (Kommentar)</primary></indexterm>Scaly kennt zwei Formen von Kommentaren:</para>
+    <itemizedlist>
+      <listitem>
+        <para><emphasis>Einzeilige Kommentare</emphasis> beginnen mit einem
+        Semikolon (<literal>;</literal>) und reichen bis zum Ende der
+        Zeile.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Mehrzeilige Kommentare</emphasis> beginnen mit
+        <literal>;*</literal> und enden mit <literal>*;</literal>.</para>
+      </listitem>
+    </itemizedlist>
+    <programlisting>
+; This is a single-line comment
+
+;* This is a
+   multi-line comment *;
+    </programlisting>
+  </section>
+
+  <section xml:id="lex-literals">
+    <title>Literale</title>
+
+    <section xml:id="lex-integers">
+      <title>Ganzzahlige Literale</title>
+      <para><indexterm significance="preferred" class="startofrange" xml:id="ix.literals"><primary>Literale</primary></indexterm>Ganzzahlige Literale stehen für ganze Zahlen. Sie können dezimal
+        oder hexadezimal geschrieben werden.</para>
+      <programlisting>
+42        ; decimal
+0x2A      ; hexadecimal (same value)
+      </programlisting>
+    </section>
+
+    <section xml:id="lex-floats">
+      <title>Gleitkommaliterale</title>
+      <para>Gleitkommaliterale stehen für Dezimalzahlen mit
+        Nachkommastellen oder einem Exponenten.</para>
+      <programlisting>
+3.14159       ; pi
+2.5e10        ; scientific notation
+1.0e-5        ; small number
+      </programlisting>
+    </section>
+
+    <section xml:id="lex-strings">
+      <title>Zeichenkettenliterale</title>
+      <para><indexterm><primary>Zeichenketten</primary></indexterm><indexterm><primary>Escape-Sequenzen</primary></indexterm>Zeichenkettenliterale stehen in doppelten Anführungszeichen.
+        Diese Escape-Sequenzen gibt es: <literal>\"</literal>,
+        <literal>\\</literal>, <literal>\'</literal>, <literal>\n</literal>,
+        <literal>\r</literal>, <literal>\t</literal>, <literal>\0</literal>
+        und <literal>\uXXXX</literal> (vier hexadezimale Ziffern, kodiert als
+        UTF-8).</para>
+      <programlisting>
+"Hello, World!"
+"Line 1\nLine 2"      ; with newline escape
+"Tab:\tValue"         ; with tab
+"Quote: \"nested\""   ; escaped quotes
+"\u0041"            ; Unicode escape - the letter A
+      </programlisting>
+      <para>Eine Zeichenkette kann ohne besondere Syntax über mehrere Zeilen
+        gehen – die Zeilenumbrüche gehören dann einfach zu ihrem
+        Inhalt:</para>
+      <programlisting>
+"This is a string
+that spans multiple
+lines."
+      </programlisting>
+      <para><indexterm><primary>Interpolation in Zeichenketten</primary></indexterm><indexterm><primary sortas="`"><code>`</code> (in einer Zeichenkette)</primary></indexterm>Backticks in einer Zeichenkette betten einen Ausdruck ein: Die
+        Zeichenkette wird aus ihren Teilen zusammengesetzt, und jeder
+        eingebettete Wert wird in der Textform seines Typs geschrieben – ein
+        <literal>String</literal>, ein <literal>char</literal>, die Bytes
+        eines <literal>Slice[u8]</literal>, eine ganze Zahl, ein
+        <literal>bool</literal> oder eine Gleitkommazahl, letztere als
+        kürzester Text, der beim Einlesen wieder dieselbe Zahl ergibt. Ein
+        Wert eines anderen Typs muss innerhalb der Backticks umgewandelt
+        werden, und <literal>\`</literal> schreibt den Backtick
+        selbst.</para>
+      <programlisting>
+let n 42
+let x 0.1
+"The answer is `n`, not `n + 1`, and x is `x`"
+                      ; The answer is 42, not 43, and x is 0.1
+      </programlisting>
+      <para>Innerhalb der Backticks werden die Anführungszeichen einer
+        Zeichenkette maskiert, denn ein unmaskiertes würde die umgebende
+        Zeichenkette beenden:
+        <literal>"a `twice(\"ab\")` b"</literal>.</para>
+      <para><indexterm><primary><code>Slice[T]</code></primary></indexterm><indexterm><primary><code>as_slice</code> (Methode)</primary></indexterm>Ein Parameter, der die Bytes eines Textes aufnimmt, ist ein
+        <literal>Slice[u8]</literal>, eine Sicht, die nichts besitzt. Eine
+        Zeichenkette wird ihm als ihre Sicht übergeben: Ein Literal ist von
+        Anfang an diese Sicht, und ein <literal>String</literal> – eine
+        Variable, ein Feld, eine mit Backticks zusammengesetzte Zeichenkette
+        – wird so übergeben, wie <literal>s.as_slice()</literal> ihn
+        übergäbe, und zwar für die Dauer des Aufrufs. Bei einer Bindung oder
+        einem Feld vom Typ <literal>Slice[u8]</literal> muss die Umwandlung
+        ausgeschrieben werden.</para>
+      <programlisting>
+function vowels(text: Slice[u8]) returns int
+    ...
+let name String("Ada")
+vowels(name)                    ; the view of name
+vowels("hello, `name`")         ; the view of the string built here
+let v: Slice[u8] name.as_slice()
+      </programlisting>
+    </section>
+
+    <section xml:id="lex-characters">
+      <title>Zeichenliterale</title>
+      <para><indexterm><primary><code>char</code> (Typ)</primary></indexterm>Ein Zeichen wird überall dort, wo ein <literal>char</literal>
+        erwartet wird, als Zeichenkettenliteral mit einem einzigen
+        Zeichen geschrieben – bei einem Parameter vom Typ
+        <literal>char</literal>, einer Bindung mit Typangabe oder der
+        Typumwandlung <literal>as char</literal>. Eine Escape-Sequenz zählt
+        als ein Zeichen.</para>
+      <programlisting>
+let a: char "a"        ; lowercase a
+let nl "\n" as char    ; newline character
+      </programlisting>
+    </section>
+
+    <section xml:id="lex-booleans">
+      <title>Boolesche Literale</title>
+      <para><indexterm class="endofrange" startref="ix.literals"/><indexterm><primary><code>bool</code> (Typ)</primary></indexterm><indexterm><primary><code>true</code> und <code>false</code></primary></indexterm>Die booleschen Literale sind <literal>true</literal> und
+        <literal>false</literal>.</para>
+      <programlisting>
+true
+false
+      </programlisting>
+    </section>
+
+  </section>
+
+  <section xml:id="lex-operators">
+    <title>Operatoren und besondere Symbole</title>
+
+    <section xml:id="lex-equals">
+      <title>Das Gleichheitszeichen</title>
+      <para><indexterm significance="preferred"><primary sortas="="><code>=</code> (Gleichheit)</primary></indexterm><indexterm><primary>Gleichheitszeichen</primary></indexterm>Anders als viele Programmiersprachen behält Scaly das
+        Gleichheitszeichen (<literal>=</literal>) allein dem Vergleich auf
+        Gleichheit vor. Für die Deklaration von Variablen und für Zuweisungen
+        wird es <emphasis>nicht</emphasis> verwendet.</para>
+      <programlisting>
+; Variable declaration (NO equals sign)
+var x 42                  ; declares x with value 42
+let y: i32 100            ; with type annotation
+
+; Assignment (its own sign)
+x := 43                   ; assigns 43 to x
+
+; Equality comparison
+if x = 43                 ; tests if x equals 43
+    print "x is 43"
+      </programlisting>
+      <para>Damit entfällt die klassische Verwechslung von Zuweisung und
+        Vergleich, die in Sprachen nach dem Vorbild von C zu Fehlern führt
+        (<literal>if (x = 42)</literal> gegenüber
+        <literal>if (x == 42)</literal>).</para>
+      <note>
+        <para>Weil <literal>=</literal> ein Operator wie jeder andere ist,
+          könnte die Standardbibliothek einen unären Operator
+          <literal>=</literal> definieren, der sein Argument unverändert
+          zurückgibt. Dann ließe sich <literal>let x = 42</literal> als
+          <literal>let x (= 42)</literal> parsen – für alle, denen die
+          herkömmliche Schreibweise von Deklarationen lieber ist.</para>
+      </note>
+    </section>
+
+  </section>
+
+  <section xml:id="lex-identifiers">
+    <title>Bezeichner</title>
+    <para><indexterm significance="preferred"><primary>Bezeichner</primary></indexterm>Bezeichner benennen Variablen, Funktionen, Typen und anderes. Scaly
+      kennt drei Formen von Bezeichnern:</para>
+    <itemizedlist>
+      <listitem>
+        <para><emphasis>Alphanumerische Bezeichner</emphasis> beginnen mit
+        einem Buchstaben, auf den Buchstaben, Ziffern oder Unterstriche
+        folgen.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Operatorbezeichner</emphasis> bestehen aus
+        Operatorzeichen wie <literal>+</literal>, <literal>-</literal>,
+        <literal>*</literal>, <literal>/</literal>.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Zeichenkettenbezeichner</emphasis> <indexterm><primary sortas="'"><code>'…'</code> (Bezeichner in Anführungszeichen)</primary></indexterm>stehen in einfachen
+        Anführungszeichen und können beliebige Zeichen enthalten.</para>
+      </listitem>
+    </itemizedlist>
+    <programlisting>
+myVariable        ; alphanumeric
+calculate_total   ; with underscore
+++                ; operator identifier
+'my identifier'   ; string identifier (with spaces)
+    </programlisting>
+    <para>Die Form eines Bezeichners entscheidet für sich allein nicht, was er
+      benennt. Der Name einer Variablen, einer Funktion oder eines Operators
+      kann jede der drei Formen haben; ein Name aus Operatorzeichen wie
+      <literal>++</literal> kann eine gewöhnliche Funktion benennen, und ein
+      Zeichenkettenbezeichner wie <literal>'divided by'</literal> einen
+      Operator. Was ein Name bezeichnet, legt seine Deklaration fest und nicht
+      seine Schreibweise (siehe das Kapitel über Definitionen).</para>
+  </section>
+
+</chapter>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Fallen – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-port.html" title="Teil II. Die Portierung">
+<link rel="prev" href="dev-memory.html" title="Kapitel 5. Regionen, Reinheit und was parallel läuft">
+<link rel="next" href="part-dev-compiler.html" title="Teil III. Der Compiler">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-traps.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-port.html">Teil II. Die Portierung</a></li><li><span aria-current="page">Kapitel 6. Fallen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-memory.html" title="Kapitel 5. Regionen, Reinheit und was parallel läuft"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-port.html" title="Teil II. Die Portierung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-compiler.html" title="Teil III. Der Compiler"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-traps.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-traps" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Fallen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-traps.html#dev-traps-status"><span class="label">6.1. </span>Was ein Exit-Status sagt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-must"><span class="label">6.2. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-traps.html#dev-traps-reserved"><span class="label">6.2.1. </span>Ein Name der Referenz kann ein Wort von Scaly sein, und die Meldung sagt es nicht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-prelude"><span class="label">6.2.2. </span>Ein Typ, der heißt wie einer der Standardbibliothek, bringt die Bibliothek zum Scheitern, nicht die Datei</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.4. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.5. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.6. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.7. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.8. </span>Ein put hinter das Ende beendet das Programm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.9. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.10. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.11. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.12. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.13. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.14. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-tests"><span class="label">6.4. </span>Was eine Falle findet</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-traps-indexterm-1" class="indexterm"></span>Eine Falle ist ein Fehler, der dort, wo er gemacht wird,
+    nicht wie einer aussieht. Dieses Kapitel sammelt die Fallen, auf die
+    wahrscheinlich trifft, wer in diesem Repository Scaly schreibt oder das
+    nächste Stück der Referenz portiert: Stellen, an denen die Meldung des
+    Compilers vom Fehler wegzeigt; Stellen, an denen sich eine falsche Form
+    kompilieren lässt und falsch antwortet; Stellen, an denen das Programm
+    zur Laufzeit bei der ersten Eingabe endet, die dorthin gelangt; und
+    Stellen, an denen das Go der Referenz etwas anderes bedeutet, als man
+    beim Lesen Zeile für Zeile sieht. Die Formen selbst stehen in
+    <a class="xref" href="dev-port.html">Kapitel 4</a>, die Fallen des Speichers und der Threads in
+    <a class="xref" href="dev-memory.html">Kapitel 5</a>; hier werden sie nicht wiederholt.</p>
+<p class="para">Jede Falle des Compilers, die hier folgt, wurde mit dem Compiler
+    ausprobiert, mit dem die Portierung gebaut wird, Scaly 0.2.38: an einer
+    Datei von wenigen Zeilen, gebaut mit <b class="command">scal<span class="nb">y b</span>uild</b>, und
+    zitiert ist die Meldung oder die Ausgabe, die dabei kam. Was hier über
+    den Compiler gesagt wird, gilt für diese Version. Die Dateien liegen in
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/</code>, jede mit dem Befehl, der
+    sie baut, und mit dem, was der Compiler geantwortet hat, und
+    <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-t</span>raps</b> baut sie alle noch
+    einmal und meldet, wo ein neuerer Compiler anders antwortet; ein
+    Verzeichnis, in dem gebaut wird, ist nur an der Reihe, wenn es genannt
+    wird. Eine Meldung des Compilers, die den Fehler und die Abhilfe nennt,
+    ist keine Falle; Fehler, die so abgelehnt werden, sind in
+    <a class="xref" href="dev-traps.html#dev-traps-refused">Abschnitt 6.3</a> aufgeführt.</p>
+<section id="dev-traps-status" class="section">
+<h2 class="title"><span class="label">6.1. </span>Was ein Exit-Status sagt</h2>
+<p class="para"><span id="dev-traps-status-indexterm-1" class="indexterm"></span>Das Erste, was ein Fehlschlag zeigt, ist oft eine Zahl, und
+      die Zahl sagt, zu welcher Klasse der Fehler gehört.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 11%"><col style="width: 33%"><col style="width: 56%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">von</th>
+<th class="entry" scope="col">bedeutet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><b class="command">scal<span class="nb">y b</span>uild</b></td>
+<td class="entry">die Datei lässt sich nicht parsen: <samp class="computeroutput">expected ')'</samp> (‚)‘ erwartet), <samp class="computeroutput">expected LetBinding</samp> (LetBinding erwartet), mit Zeile und Spalte</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry"><b class="command">scal<span class="nb">y b</span>uild</b></td>
+<td class="entry">die Datei lässt sich parsen, und der Compiler lehnt sie ab: eine Zeile mit <samp class="computeroutput">error:</samp> hinter der Stelle</td>
+</tr>
+<tr class="row"><td class="entry">15</td>
+<td class="entry">dem gebauten Programm</td>
+<td class="entry">ein Schreiben oder ein Lesen hinter dem Ende eines Containers: <samp class="computeroutput">Array.put: index out of bounds</samp>, <samp class="computeroutput">Array[]: index out of bounds</samp> (Index außerhalb der Grenzen)</td>
+</tr>
+<tr class="row"><td class="entry">19</td>
+<td class="entry">dem gebauten Programm</td>
+<td class="entry">ein Anlegen auf einer Speicherseite, die dafür nicht taugt (<a class="xref" href="dev-memory.html#dev-memory-anchor">Abschnitt 5.6.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">21</td>
+<td class="entry">dem gebauten Programm</td>
+<td class="entry">ein null, das als vorhandene Referenz verwendet wird: <samp class="computeroutput">Scaly: null unwrapped as ref</samp> (null als Referenz ausgepackt)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Programm der Suite, das bei einer Einheit mit 15 oder 21
+      endet, ist bei dieser Einheit auf einen Fehler der Portierung
+      gestoßen, nicht auf einen des Testgerüsts; auf welchen, sagt die
+      Zeile, die es vor seinem Ende geschrieben hat. Der Treiber hat eigene
+      Statuswerte – 2 für eine falsche Kommandozeile, 1 für eine
+      Szenariendatei, die es nicht gibt, 3 für eine, die er nicht als
+      Szenarien lesen kann –; sie gehören zu
+      <code class="filename made">tscaly_exec</code> und nicht zur
+      Laufzeit.</p>
+</section>
+<section id="dev-traps-must" class="section">
+<h2 class="title"><span class="label">6.2. </span>Was gelten muss</h2>
+<section id="dev-traps-reserved" class="section">
+<h3 class="title"><span class="label">6.2.1. </span>Ein Name der Referenz kann ein Wort von Scaly sein, und die Meldung sagt es nicht</h3>
+<p class="para"><span id="dev-traps-reserved-indexterm-1" class="indexterm"></span>Die Referenz benennt ihre Parameter, lokalen Variablen
+        und Felder mit dem Wortschatz eines Compilers, und Scaly tut das mit
+        seinen Schlüsselwörtern auch. Wer eine Signatur aus Go überträgt, trifft
+        darum auf Wörter, die hier keine Namen sein können. Die folgenden
+        wurden ausprobiert und werden als Name einer Bindung, eines
+        Parameters oder eines Feldes abgelehnt:
+        <code class="code">operator</code>, <code class="code">init</code>, <code class="code">union</code>,
+        <code class="code">returns</code>, <code class="code">use</code>, <code class="code">label</code>,
+        <code class="code">loop</code>, <code class="code">shared</code>, <code class="code">pending</code>,
+        <code class="code">relaxed</code>, <code class="code">reads</code>. Der Compiler sagt nicht,
+        dass das Wort vergeben ist. Er sagt, was er an seiner Stelle
+        erwartet hat:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> narrow(first: int, <span class="k">operator</span>: int) <span class="k">returns</span> int
+    first + <span class="k">operator</span></code></pre>
+<pre class="screen">
+reserved-parameter.scaly:1:29: expected ')'</pre>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> first <span class="n">1</span>
+<span class="k">let</span> <span class="k">union</span> <span class="n">2</span></code></pre>
+<pre class="screen">
+reserved-binding.scaly:2:5: expected LetBinding</pre>
+<p class="para">Die Position ist die des Wortes selbst – Spalte 29 ist das
+        <code class="code">o</code> von <code class="code">operator</code>, und bei einem Record,
+        dessen Felder in eigenen Zeilen stehen, ist es die Zeile des Feldes.
+        Die Regel, nach der man die Meldung liest, ist also kurz:
+        <samp class="computeroutput">expected ')'</samp> an einem Namen in
+        einer Parameterliste oder einer Liste von Feldern und
+        <samp class="computeroutput">expected LetBinding</samp> an dem Namen
+        hinter <code class="code">let</code> oder <code class="code">var</code> bedeuten ein
+        reserviertes Wort, bis das Gegenteil bewiesen ist. (Als Name einer
+        Routine ergeben dieselben Wörter wieder andere Meldungen, darunter
+        <samp class="computeroutput">expected Implementation</samp> und
+        <samp class="computeroutput">expected identifier</samp>.) Der Build
+        endet mit Status 2. Die Liste oben ist nicht vollständig und wächst
+        mit der Sprache: Ein Wort, das ein guter Name war, kann in einem
+        späteren Scaly zum Schlüsselwort werden, und dann benennt die
+        Portierung es um, wie sie es bei <code class="code">pending</code> und
+        <code class="code">relaxed</code> getan hat. Die Namen, die die Portierung
+        stattdessen verwendet, stehen in
+        <a class="xref" href="dev-port.html#dev-port-names-taken">Abschnitt 4.3.11</a>; der Sache, für die der Name in der Referenz steht,
+        wird nie eine andere Gestalt gegeben, um einem Wort
+        auszuweichen.</p>
+</section>
+<section id="dev-traps-prelude" class="section">
+<h3 class="title"><span class="label">6.2.2. </span>Ein Typ, der heißt wie einer der Standardbibliothek, bringt die Bibliothek zum Scheitern, nicht die Datei</h3>
+<p class="para"><span id="dev-traps-prelude-indexterm-1" class="indexterm"></span><span id="dev-traps-prelude-indexterm-2" class="indexterm"></span>Der zentrale Typ der Referenz heißt <code class="code">Node</code>.
+        Ein Record dieses Namens lässt sich für sich allein kompilieren. Das
+        ist vorbei, sobald das Programm ein <code class="classname">Array</code>
+        verwendet: Die Liste der Standardbibliothek, die mit deren
+        Containern hereinkommt, hat als Zelle einen generischen Record
+        desselben Namens, und an dessen Stelle tritt das <code class="code">Node</code>
+        des Programms:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">use</span> scaly.containers.Array
+
+<span class="k">define</span> Node (kind: int  flags: int  pos: int  end: int)
+
+<span class="k">var</span> list Array[int]()</code></pre>
+<pre class="screen">
+scaly/containers/List.scaly:20:5: error: the returned value does not
+conform to the declared type: ref[void] where Option[ref[int]] is declared
+scaly/containers/List.scaly:49:34: error: no matching initializer for Node
+with 2 argument(s): property pos would be left uninitialized</pre>
+<p class="para">(Zwei der fünf Meldungen, die Pfade gekürzt und die Zeilen
+        umbrochen.) Nichts darin zeigt auf die Datei, die falsch ist. Die
+        Meldungen nennen Dateien der Standardbibliothek, und sie nennen den
+        Typ <em class="emphasis">des Programms</em> und eines seiner Felder; so
+        lesen sie sich wie ein Fehler in einer Konstruktion von
+        <code class="code">Node</code>, die im Programm gar nicht vorkommt. Den Beweis
+        liefert eine Umbenennung: Mit jedem anderen Namen lässt sich
+        dieselbe Datei bauen. Darum heißt der Knoten des Baums
+        <code class="classname">AstNode</code>. Bevor ein Typ der Referenz hier
+        seinen Namen bekommt, wird der Name unter denen der
+        Standardbibliothek gesucht:
+        <b class="command">gre<span class="nb">p -r</span>h<span class="nb">o '</span>^defin<span class="nb">e [</span>A<span class="nb">-Z</span>a<span class="nb">-z</span>_][A-<wbr>Za<span class="nb">-z</span>0<span class="nb">-9</span>_]*<span class="nb">' ~</span><span class="nb">/.</span>scaly/<wbr>toolchain/<wbr>packages/<wbr>scal<span class="nb">y | s</span>or<span class="nb">t -u</span></b>
+        listet sie für ein installiertes Scaly auf. Zwei eigene Records der
+        Portierung mit demselben Namen und verschiedenen Feldern werden
+        ausdrücklich abgelehnt (<samp class="computeroutput">record Pair is laid out
+        twice with different fields</samp>, der Record Pair ist
+        zweimal mit verschiedenen Feldern angelegt): Der Name eines Records
+        auf oberster Ebene ist sein ganzer Name, in welcher Datei und in
+        welchem Paket er auch steht, und darum heißen die Nutzdaten eines
+        Knotens und die eines Typs nie gleich.</p>
+</section>
+<section id="dev-traps-trailing-comma" class="section">
+<h3 class="title"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</h3>
+<p class="para"><span id="dev-traps-trailing-comma-indexterm-1" class="indexterm"></span>Eine Tabelle von Konstanten ist ein
+        <code class="code">define NAME: int[] [ ... ]</code>. In einer einzigen Zeile
+        geschrieben, braucht sie hinter ihrem letzten Element nichts. Über
+        mehrere Zeilen geschrieben wie jede generierte Tabelle, braucht sie
+        dort ein Komma:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> PRIMES: int[] [
+    <span class="n">2</span>, <span class="n">3</span>, <span class="n">5</span>,
+    <span class="n">7</span>, <span class="n">11</span>, <span class="n">13</span>
+]</code></pre>
+<pre class="screen">
+comma.scaly:3:14: expected ']'</pre>
+<p class="para">Die Meldung verlangt die Klammer, die in der nächsten Zeile
+        steht. Mit <code class="code">13,</code> lässt sich die Datei bauen. Die Falle
+        ist, dass ein kurzer Versuch mit einer Tabelle gelingt, weil er in
+        einer Zeile steht, die generierte Tabelle mit tausend Einträgen aber
+        nicht; die Generatoren in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> schreiben das Komma, und
+        ein neuer Generator muss es auch.</p>
+</section>
+<section id="dev-traps-choose-arm" class="section">
+<h3 class="title"><span class="label">6.2.4. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</h3>
+<p class="para"><span id="dev-traps-choose-arm-indexterm-1" class="indexterm"></span>Ein <code class="code">choose</code>, das als Anweisung verwendet
+        wird, muss weder jeden Zweig seiner Union nennen noch ein
+        <code class="code">else</code> haben. Bei einem Wert, dessen Zweig nicht genannt
+        ist, tut es nichts, und dahinter geht es weiter:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> name(u: U) <span class="k">returns</span> int
+{
+    <span class="k">choose</span> u
+        <span class="k">when</span> a: A
+            <span class="k">return</span> <span class="n">1</span>
+        <span class="k">when</span> b: B
+            <span class="k">return</span> <span class="n">2</span>
+    <span class="n">0</span>
+}</code></pre>
+<p class="para">Bei einem dritten Zweig <code class="code">C</code> antwortet diese Funktion
+        mit 0, und gebaut wird sie ohne ein Wort. (Das Buch der Sprache
+        verlangt ein <code class="code">else</code>, wenn nicht jede Variante genannt
+        ist; der Compiler verlangt es bei dieser Form nicht.) Die Portierung
+        verwendet die Form mit Absicht –
+        <code class="function">identifier_<wbr>text_of</code> nennt zwei von 190 Zweigen
+        und antwortet für die übrigen mit einem leeren Text –; man kann vom
+        Compiler also nicht verlangen, sie zu verbieten. Der Preis ist, dass
+        eine Routine, die eine Art behandeln <em class="emphasis">sollte</em> und
+        es nicht tut, nicht von einer zu unterscheiden ist, die diese Art zu
+        Recht übergeht: Ein neuer Zweig von <code class="classname">NodeData</code>
+        oder <code class="classname">TypeData</code> fehlt in einer Routine, und die
+        Routine antwortet mit ihrer Vorgabe. Wäre die Vorgabe eine falsche
+        Antwort und nicht einfach „nichts“, endet die Routine mit einem
+        Stopp statt mit einem Wert. So zeigt sich der fehlende Zweig als
+        <samp class="computeroutput">UNPORTED</samp> und nicht drei Durchgänge
+        später als Abweichung.</p>
+</section>
+<section id="dev-traps-bare-function" class="section">
+<h3 class="title"><span class="label">6.2.5. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</h3>
+<p class="para"><span id="dev-traps-bare-function-indexterm-1" class="indexterm"></span>Methoden ohne Parameter werden in Go mit leeren Klammern
+        aufgerufen. Eine Portierung, die sie aus Gewohnheit weglässt – etwa
+        weil hier aus einem Feld der Referenz eine Routine geworden ist –,
+        schreibt den Namen allein. Als Bedingung lässt sich das
+        kompilieren:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> ready() <span class="k">returns</span> bool
+    <span class="n">true</span>
+
+<span class="k">var</span> n <span class="n">0</span>
+<span class="k">if</span> ready
+{
+    n := <span class="n">1</span>
+}
+<span class="k">else</span>
+{
+    n := <span class="n">2</span>
+}
+print <span class="s">"n is `n`"</span></code></pre>
+<pre class="screen">
+n is 0</pre>
+<p class="para">Keiner der beiden Zweige lief. Die Routine wurde nie aufgerufen,
+        und keine Meldung sagt es. Dasselbe gilt innerhalb eines Records für
+        ein Member, das bloß beim Namen genannt wird: Ist
+        <code class="function">ready</code> eine Methode des Records, so lässt sich
+        <code class="code">if ready</code> in einer anderen seiner Methoden bauen und
+        führt keinen der beiden Zweige aus
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>member<wbr>.scaly</code>).
+        Wird die Methode über einen Empfänger genannt, lehnt der Compiler
+        den Fehler ab – auf <code class="code">if this.ready</code> und
+        <code class="code">if b.ready</code> antwortet er
+        <samp class="computeroutput">'ready' is a method and stands here without its
+        tuple - a call takes it: 'ready()'</samp> (‚ready‘ ist
+        eine Methode und steht hier ohne ihr Tupel; zu einem Aufruf gehört
+        es: ‚ready()‘). Wo die Portierung eine Methode durch
+        <code class="code">this.</code> aufruft, wie in
+        <code class="code">if this.in_<wbr>await_<wbr>context()</code>, findet der Compiler ein
+        vergessenes Klammerpaar. Hinter einem bloßen Namen findet er es
+        nicht: bei einer freien Routine, bei einem Member, das ohne
+        <code class="code">this.</code> genannt wird, bei einer Routine eines Records,
+        die über den Record genannt wird
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>traps/<wbr>bare-<wbr>static<wbr>.scaly</code>),
+        mit Parametern oder ohne. Dass eine Diagnose deshalb nie gemeldet
+        wird, zeigt sich am Maßstab ihres Durchgangs, bei den Eingaben, die
+        diese Diagnose gebraucht hätten; näher am Fehler gibt es nichts, was
+        darauf hinweist.</p>
+</section>
+<section id="dev-traps-record-arity" class="section">
+<h3 class="title"><span class="label">6.2.6. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</h3>
+<p class="para"><span id="dev-traps-record-arity-indexterm-1" class="indexterm"></span>Ein Record wird aus den Werten seiner Felder in deren
+        Reihenfolge konstruiert, und sind es zu wenige, wird mit dem
+        Nullwert aufgefüllt (<a class="xref" href="dev-port.html#dev-port-zero">Abschnitt 4.3.8</a>). Zu viele
+        werden nicht abgelehnt:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> P (a: int  b: bool)
+
+<span class="k">let</span> p P(<span class="n">1</span>, <span class="n">true</span>, <span class="n">3</span>)</code></pre>
+<p class="para">Das lässt sich bauen, und <code class="code">p.a</code> ist danach 3: Der Wert
+        jenseits des letzten Feldes hat das erste überschrieben. Eine
+        Routine, die mit einem Argument zu viel aufgerufen wird, lässt sich
+        nicht kompilieren; diesen Fehler gibt es also nur bei Records. Er
+        entsteht genau dann, wenn ein Feld aus einem Record
+        <em class="emphasis">entfernt</em> wird, dessen Konstruktionen je ein
+        Dutzend Werte aufzählen: Eine Konstruktion, die noch die alte Anzahl
+        hat, lässt sich kompilieren und baut einen Record, dessen erstes
+        Feld falsch ist. Wurde einem Record ein Feld genommen, werden alle
+        seine Konstruktionen mit <b class="command">grep</b> gesucht und von
+        Hand abgezählt.</p>
+</section>
+<section id="dev-traps-unwrap" class="section">
+<h3 class="title"><span class="label">6.2.7. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</h3>
+<p class="para"><span id="dev-traps-unwrap-indexterm-1" class="indexterm"></span><span id="dev-traps-unwrap-indexterm-2" class="indexterm"></span>Der Compiler lehnt es ab, wenn eine optionale Referenz
+        übergeben wird, wo eine vorhandene deklariert ist
+        (<samp class="computeroutput">no 'first' takes (Option[ref[P]]) - declared:
+        first(p: ref[P])</samp>, kein ‚first‘ nimmt diesen Typ
+        entgegen), und die Portierung antwortet darauf mit
+        <code class="code">x as ref[P]</code>; in ihren Quellen steht
+        <code class="code">as ref[</code> mehr als elftausendmal
+        (<b class="command">gre<span class="nb">p -r</span>ho<span class="nb">E ' a</span><span class="nb">s r</span>ef\[<span class="nb">' --i</span>nclude='*.scaly<span class="nb">' p</span>ackage<span class="nb">s | w</span><span class="nb">c -l</span></b>;
+        das zählt auch die Umwandlungen eines rohen Zeigers mit). Auf einen
+        optionalen Wert angewandt, ist das keine Umwandlung, sondern eine
+        Zusicherung. Bei einem null beendet sie dort das Programm und nennt
+        den Namen der Routine:</p>
+<pre class="screen">
+Scaly: null unwrapped as ref in main</pre>
+<p class="para">Der Status ist 21, auch in einem Release-Build. Jedes Auspacken
+        ist also die Aussage der Portierung, dass die Referenz dort nie ein
+        nil hat – weil in der Zeile darüber eine Abfrage steht oder weil das
+        Feld der Referenz nicht als optional gekennzeichnet ist
+        (<a class="xref" href="dev-port.html#dev-port-optional">Abschnitt 4.3.9</a>). Die Referenz schreibt solche
+        Garantien selbst als Zusicherungen hin:
+        <code class="code">debug<wbr>.Assert(typeParameters[i] != nil, ...)</code> in
+        <code class="code">checkTypeArguments</code> gilt, weil der Aufrufer der Funktion
+        zuvor die Anzahl der Typargumente geprüft hat. Wer die aufgerufene
+        Funktion ohne die Abfrage des Aufrufers portiert, macht aus der
+        Zusicherung ein Programmende dieser Art – oder der Art von
+        <a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.8</a>, wenn die Garantie einem Index galt
+        –, und zwar bei der ersten Eingabe mit zu vielen Typargumenten. Eine
+        Zusicherung der Referenz wird als Vertrag ihrer Aufrufer gelesen,
+        und die Portierung einer aufgerufenen Funktion wird nicht
+        erreichbar, bevor die Absicherung ihres Aufrufers erreichbar
+        ist.</p>
+</section>
+<section id="dev-traps-put" class="section">
+<h3 class="title"><span class="label">6.2.8. </span>Ein put hinter das Ende beendet das Programm</h3>
+<p class="para"><span id="dev-traps-put-indexterm-1" class="indexterm"></span>In Go führt <code class="code">s[i] = v</code> jenseits der Länge zur
+        Panik; <code class="code">append</code> lässt das Slice wachsen. Beim
+        <code class="classname">Array</code> der Standardbibliothek ist es ebenso:
+        <code class="methodname">add</code> lässt es wachsen,
+        <code class="methodname">put</code> nicht, und ein
+        <code class="methodname">put</code> an einem Index, den es nicht gibt, gibt
+        dies aus:</p>
+<pre class="screen">
+Array.put: index out of bounds (index 3, length 1)</pre>
+<p class="para">Dann beendet es das Programm mit Status 15. Eine Tabelle, deren
+        Index eine Zahl ist, die über ihre Länge hinausgehen kann, wird
+        zuerst mit <code class="methodname">add</code> in einer Schleife
+        vergrößert, wie es die Link-Tabellen tun
+        (<a class="xref" href="dev-port.html#dev-port-links">Abschnitt 4.3.25</a>); ein Einfügen hängt an, bevor es
+        verschiebt (<a class="xref" href="dev-port.html#dev-port-slices">Abschnitt 4.3.6</a>). Derselbe Status mit
+        <samp class="computeroutput">Array[]: index out of bounds</samp>
+        bedeutet ein Lesen hinter dem Ende, das auch in Go zur Panik geführt
+        hätte, und ist in der Regel ein Zeichen dafür, dass eine Absicherung des
+        Aufrufers in der Referenz nicht portiert wurde
+        (<a class="xref" href="dev-traps.html#dev-traps-unwrap">Abschnitt 6.2.7</a>).</p>
+</section>
+<section id="dev-traps-clone" class="section">
+<h3 class="title"><span class="label">6.2.9. </span>Ein Klon kopiert die Liste, an die er anhängen wird</h3>
+<p class="para"><span id="dev-traps-clone-indexterm-1" class="indexterm"></span>Die Referenz klont ein Symbol mit einer Zeile, die nach
+        gemeinsamer Nutzung aussieht
+        (<code class="filename made">internal/<wbr>checker/<wbr>checker.go</code>):</p>
+<pre class="programlisting">
+<code class="language-go"><span class="c">// Force reallocation if anything is ever appended to declarations</span>
+result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.Declarations):len(symbol.Declarations)]</code></pre>
+<p class="para">Ein Slice von Go, dessen Kapazität auf seine Länge begrenzt ist,
+        wird vom ersten <code class="code">append</code> kopiert; bis dahin wird es
+        gemeinsam verwendet. Die Portierung hat kein solches Slice. Eine als
+        Referenz gehaltene Liste, die zugewiesen wird, bleibt für immer
+        gemeinsam, und ein <code class="methodname">add</code> an die Liste des
+        Klons ist auch ein <code class="methodname">add</code> an die Liste des
+        Symbols, das geklont wurde.
+        <code class="methodname">Checker<wbr>.clone_<wbr>symbol</code> kopiert die
+        Deklarationen darum Element für Element, und der Kommentar dort
+        sagt, warum.</p>
+<p class="para">Zur Falle macht das der Ort, an dem es sich zeigt. Das geklonte
+        Symbol gehört in diesem Fall zu einer Vorgabebibliothek, und die
+        Bibliothek wird für alle Einheiten, die ein Stapelprogramm prüft,
+        nur einmal geparst: Die Deklarationen der Einheit landen im Symbol
+        der Bibliothek und bleiben dort für die nächste Einheit. Eine
+        Einheit, die richtig ist, wenn sie allein läuft, kann dann in einem
+        Stapel hinter einer anderen falsch sein. Immer wenn eine Einheit
+        allein besteht und in der Suite fehlschlägt, wurde in etwas
+        geschrieben, was den Einheiten gemeinsam ist.</p>
+</section>
+<section id="dev-traps-one-predicate" class="section">
+<h3 class="title"><span class="label">6.2.10. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</h3>
+<p class="para"><span id="dev-traps-one-predicate-indexterm-1" class="indexterm"></span>Zwei Routinen mit demselben Namen und derselben
+        Parameterliste in einem einzigen Record lehnt der Compiler ab. Zwei
+        in zwei Records lehnt er nicht ab: <code class="code">ast.IsImportCall</code>
+        lässt sich als Routine von <code class="classname">AstNode</code> schreiben
+        und noch einmal als Routine von <code class="classname">Parser</code>, jede
+        mit eigenen Aufrufern, und dann laufen die beiden auseinander – die
+        eine bekommt einen Zweig, der der anderen fehlt, und die Aufrufer
+        der ärmeren antworten falsch bei der Syntax, für die der Zweig da
+        ist. Bevor ein Prädikat oder eine Hilfsfunktion der Referenz
+        portiert wird, sucht man den Namen in Snake-Case-Schreibweise in
+        allen drei Paketen
+        (<b class="command">gre<span class="nb">p -r</span><span class="nb">n '</span>is_import_call<span class="nb">' p</span>ackage<span class="nb">s --i</span>nclude='*.scaly'</b>).
+        Finden sich zwei, bleibt der Rumpf in der Datei, die für den größten
+        Kreis von Aufrufern erreichbar ist, und aus der anderen Routine wird
+        ein Aufruf davon: <code class="methodname">Parser<wbr>.is_<wbr>import_call</code> ist eine
+        einzige Zeile, die
+        <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code> aufruft.</p>
+</section>
+<section id="dev-traps-door" class="section">
+<h3 class="title"><span class="label">6.2.11. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</h3>
+<p class="para"><span id="dev-traps-door-indexterm-1" class="indexterm"></span>Die Referenz hat die Member eines Symbols zweimal:
+        als rohe Tabelle <code class="code">symbol<wbr>.Members</code>, die der Binder füllt,
+        und als <code class="code">c.getMembersOfSymbol(symbol)</code>, das hinzufügt,
+        was der Checker spät bindet – Member mit berechneten Namen. In
+        einer Zeile Go sehen die beiden gleich aus, und in der Portierung
+        liegt zwischen ihnen eine ganze Routine:
+        <code class="methodname">Symbol<wbr>.members_of</code> ist die rohe Tabelle,
+        <code class="methodname">Checker<wbr>.get_<wbr>members_<wbr>of_<wbr>symbol</code> die
+        vollständige. Wer die rohe Tabelle liest, wo die Referenz die
+        Routine aufruft, schreibt etwas, das sich kompilieren lässt und für
+        jedes Symbol ohne spät gebundene Member richtig ist; bei einem
+        Interface, dessen einziges Member einen berechneten Namen hat, ist
+        die rohe Tabelle leer (den Fall beschreibt der Kommentar über
+        <code class="methodname">Checker<wbr>.get_<wbr>members_<wbr>of_<wbr>symbol</code>). Die
+        Portierung einer Zeile ruft die Portierung der Funktion auf, die
+        diese Zeile aufruft, auch wenn sich ein kürzerer Weg anbietet – und
+        wenn eine Routine portiert wird, die eine Tabelle vervollständigt,
+        wird jede Stelle, die bisher die rohe Tabelle liest, noch einmal
+        durchgesehen.</p>
+</section>
+<section id="dev-traps-bool-switch" class="section">
+<h3 class="title"><span class="label">6.2.12. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</h3>
+<p class="para"><span id="dev-traps-bool-switch-indexterm-1" class="indexterm"></span>Zwischen den drei Arten der
+        <code class="code">for</code>-Anweisung entscheidet die Referenz mit einem
+        switch, dessen Fälle Ausdrücke sind, die Token verbrauchen
+        (<code class="filename made">internal/<wbr>parser/<wbr>parser.go</code>):</p>
+<pre class="programlisting">
+<code class="language-go"><span class="k">switch</span> {
+<span class="k">case</span> awaitToken != <span class="n">nil</span> &#38;&#38; p.parseExpected(ast.KindOfKeyword) ||
+    awaitToken == <span class="n">nil</span> &#38;&#38; p.parseOptional(ast.KindOfKeyword):
+    ...
+<span class="k">case</span> p.parseOptional(ast.KindInKeyword):</code></pre>
+<p class="para">(Der erste Fall ist im Quelltext eine einzige Zeile.) Das ist
+        keine Tabelle von Bedingungen, sondern eine Folge von Aufrufen: Steht
+        ein <code class="code">await</code> da, ist das <code class="code">of</code> vorgeschrieben,
+        und sein Fehlen wird gemeldet; andernfalls darf es
+        fehlen. Der zweite Fall wird nur ausgewertet, wenn der erste falsch
+        war, und erst nach allem, was der erste verbraucht hat. Die Portierung
+        schreibt die Kette aus: ein <code class="code">is_of</code>, das auf zwei Wegen
+        zugewiesen und dann abgefragt wird, danach das <code class="code">in</code>
+        (<code class="methodname">Parser<wbr>.parse_<wbr>for_<wbr>or_<wbr>for_<wbr>in_<wbr>or_<wbr>for_<wbr>of_<wbr>statement</code>).
+        Wer die Fälle in einer anderen Reihenfolge auswertet oder sie alle
+        auswertet, parst dieselben Programme und meldet bei den fehlerhaften
+        andere Fehler; der Maßstab des Parsers vergleicht die Diagnosen und sieht
+        es dort.</p>
+</section>
+<section id="dev-traps-comments" class="section">
+<h3 class="title"><span class="label">6.2.13. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</h3>
+<p class="para"><span id="dev-traps-comments-indexterm-1" class="indexterm"></span>Die Quellen sind ausführlich kommentiert, und die
+        Kommentare entstanden, während die Portierung wuchs. Manche sagen,
+        was bei einem früheren Stand richtig war: Der Kopf von
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>
+        sagt, eine Diagnose trage eine Position, ein Ende und einen Code,
+        und die Tabelle der Meldungen sei nicht portiert, während die
+        Records darunter Argumente für Meldungen tragen und
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticMessages<wbr>.scaly</code>
+        ebendiese Tabelle ist; der Kommentar über
+        <code class="function">run_unit_at</code> sagt, die Portierung habe keine
+        globalen Variablen, wenige Zeilen über einem Aufruf, der eine
+        zurücksetzt. Ein Kommentar, der einen Abschnitt mit
+        Paragrafenzeichen und Nummer anführt, verweist auf Arbeitsnotizen,
+        die nicht im Repository sind. Und ein Kommentar, der sagt, eine
+        Routine werde nur von einer Stelle aufgerufen oder ein Fall könne
+        nicht vorkommen, traf auf die Aufrufer zu, die damals portiert
+        waren. Bevor sich eine Entscheidung auf einen solchen Satz stützt,
+        werden die Aufrufer neu gezählt (<b class="command">grep</b> nach dem
+        Namen der Routine), und die Referenz wird an der Stelle
+        gelesen.</p>
+</section>
+<section id="dev-traps-probe" class="section">
+<h3 class="title"><span class="label">6.2.14. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</h3>
+<p class="para"><span id="dev-traps-probe-indexterm-1" class="indexterm"></span>Scaly ähnelt mehreren Sprachen und ist keine von ihnen:
+        Was man von Go, C++ oder Swift her erwartet, ist oft genug richtig,
+        dass man sich darauf verlässt, aber nicht immer. Ob die Sprache eine
+        Form hat und was diese Form tut, entscheiden eine Datei von zehn
+        Zeilen und
+        <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d p</span>robe<wbr>.scal<span class="nb">y -o p</span>robe</b>, nicht der
+        Schluss von einer benachbarten Regel. Jede Aussage über den Compiler
+        in diesem Kapitel ist so entstanden. Drei Ergebnisse solcher
+        Versuche, die ein Neuling nicht erraten würde: Das unäre
+        Komplement <code class="code">~</code> gibt es; <code class="code"><span class="nb">-1</span></code> ist ein Literal,
+        obwohl die Portierung meist <code class="code">0 - 1</code> schreibt; und eine
+        Kette von sechzig Zweigen, ein <code class="code">if</code> und neunundfünfzig
+        <code class="code">else if</code>, lässt sich bauen und läuft, obwohl die
+        Hauptroutine des Scanners als Folge unabhängiger
+        <code class="code">if</code>-Blöcke geschrieben ist, von denen jeder selbst
+        zurückkehrt.</p>
+<p class="para">Vorsicht ist beim Versuch selbst geboten: Der Status eines Builds
+        ist nur dann der des Builds, wenn in einer Pipeline nichts dahinter
+        steht. <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d x</span>.scal<span class="nb">y 2</span>&#62;&#38;<span class="nb">1 | h</span>ead</b> endet
+        mit dem Status von <b class="command">head</b>, 0, was immer der
+        Compiler gesagt hat, und ein Skript, das diesen Status abfragt,
+        macht mit dem Programm des vorigen Builds weiter.</p>
+</section>
+</section>
+<section id="dev-traps-refused" class="section">
+<h2 class="title"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</h2>
+<p class="para"><span id="dev-traps-refused-indexterm-1" class="indexterm"></span>Diese Fehler lehnt der Compiler mit einer Meldung ab, die sie
+      beim Namen nennt; sie sind hier aufgeführt, damit sich niemand von
+      Hand gegen sie absichert. Jeder wird mit Status 4 abgelehnt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Zuweisung, geschrieben wie in einer anderen Sprache</dt>
+<dd class="listitem"><p class="para"><code class="code">n = 5</code>: <samp class="computeroutput">the result
+          of operator '=' is discarded - this statement has no effect
+          ('=' compares, it does not assign - write 'target :=
+          value')</samp> (‚=‘ vergleicht und weist nicht zu; das
+          Ergebnis wird verworfen). <code class="code">written: true</code>:
+          <samp class="computeroutput">this statement is only a value and does
+          nothing - an assignment is written 'target := value' (a ':'
+          after a name ends the statement)</samp> (die Anweisung
+          ist nur ein Wert und tut nichts).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">this.</code> vor einem Member, das ohne <code class="code">this</code> deklariert ist</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">wrong number of arguments for
+          twice: got 1, expected 0 (the receiver fills the first
+          parameter of a member that does not declare
+          this)</samp> (falsche Anzahl von Argumenten: Der
+          Empfänger füllt den ersten Parameter). Ein solches Member wird
+          mit seinem bloßen Namen aufgerufen oder mit dem Namen seines
+          Records davor.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Methode mit dem Namen eines Feldes</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">method count of Box has the
+          name of a field; the field shadows it, so every call drops
+          its arguments and answers the field</samp> (das Feld
+          verdeckt die Methode; jeder Aufruf verliert seine Argumente und
+          liefert das Feld). Darauf trifft eine Portierung, die aus einem
+          Feld eine Methode macht und das Feld behält.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Routine, die zweimal geschrieben ist</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">function answer of this file
+          is written twice with one parameter list; both mangle to one
+          symbol, the first body is kept and every call reaches
+          it</samp> (zweimal mit derselben Parameterliste
+          geschrieben; der erste Rumpf bleibt, und jeder Aufruf erreicht
+          ihn). Das gilt innerhalb einer Datei und innerhalb eines Records
+          (<samp class="computeroutput">function answer of Box is written
+          twice</samp>); zu mehreren Records siehe
+          <a class="xref" href="dev-traps.html#dev-traps-one-predicate">Abschnitt 6.2.10</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Methode, über ihren Empfänger genannt, ohne ihre Klammern</dt>
+<dd class="listitem"><p class="para"><samp class="computeroutput">'ready' is a method and stands
+          here without its tuple - a call takes it:
+          'ready()'</samp>. Ein bloßer Name wird nicht abgelehnt
+          (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Abschnitt 6.2.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Zuweisung in die Bindung eines <code class="code">when</code></dt>
+<dd class="listitem"><p class="para">Wird abgelehnt, und die Meldung nennt die Abhilfe
+          (<a class="xref" href="dev-port.html#dev-port-payload">Abschnitt 4.3.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine globale Variable, die geschrieben und nicht genannt wird; eine Funktion, die eine liest oder etwas ausgibt</dt>
+<dd class="listitem"><p class="para">Wird abgelehnt, und die Meldung nennt den Namen der
+          globalen Variablen und den Aufruf, der sie erreicht
+          (<a class="xref" href="dev-memory.html#dev-memory-clause">Abschnitt 5.6.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-traps-tests" class="section">
+<h2 class="title"><span class="label">6.4. </span>Was eine Falle findet</h2>
+<p class="para">Die Fehler des vorigen Abschnitts findet der Compiler. Die
+      Laufzeit findet das Auspacken eines null und das Schreiben hinter das
+      Ende, bei der Eingabe, die dorthin gelangt, mit einer Zeile, die den
+      Fehler nennt. Die Maßstäbe aus <a class="xref" href="dev-testing.html">Kapitel 3</a> finden
+      eine falsche Antwort, wenn sie ändert, was ein Durchgang für eine
+      Einheit des Korpus ausgibt, und zählen einen Stopp als nicht portiert;
+      einen Fehler, den keine Einheit des Korpus erreicht, finden sie nicht.
+      Für diese letzte Klasse – einen fehlenden Zweig mit harmloser Vorgabe,
+      einen Record, der auf einem Weg, den kein Test nimmt, mit einem Wert
+      zu viel konstruiert wird – gibt es nur zweierlei: das Lesen der
+      Änderung, bei dem sie an der Referenz geprüft wird, und die
+      Gewohnheiten, die dieses Kapitel nennt: suchen, bevor man schreibt;
+      die Konstruktionen zählen; die Sprache ausprobieren; mit einem Stopp
+      enden statt mit einer Vorgabe.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-memory.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Regionen, Reinheit und was parallel läuft</span></a><a rel="next" class="next" href="part-dev-compiler.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil III. Der Compiler</span></a></nav>
+</footer>
+</body>
+</html>

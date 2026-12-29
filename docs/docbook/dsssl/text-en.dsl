@@ -5,7 +5,8 @@
 ;; its title. "label-" is what stands before a title in its heading.
 
 (define %words-en%
-  '(("set" "Set")
+  '(("language-name" "English")
+    ("set" "Set")
     ("book" "Book")
     ("part" "Part")
     ("reference" "Reference")
@@ -97,6 +98,7 @@
     ("html-next" "Next")
     ("html-up" "Up")
     ("html-home" "Start")
+    ("html-languages" "Languages")
     ("html-on-this-page" "On this page")
     ("html-footnote-back" "Back to the text")
     ("html-letters" "Letters")

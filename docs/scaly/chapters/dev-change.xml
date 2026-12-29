@@ -426,7 +426,9 @@
           in a second language as that language's edition: the German
           book on machine learning in <filename>docs/ml/de/</filename>,
           the German chapters of the playground in
-          <filename>docs/playground/de/</filename>, and the German words
+          <filename>docs/playground/de/</filename>, the German text of
+          this book in <filename>docs/scaly/chapters/de/</filename> and
+          <filename>docs/scaly/de/</filename>, and the German words
           a page says to a reader who reads German. The programs in them
           stay as they are in English: the suite of that book holds the
           programs and what they print in the two editions against each

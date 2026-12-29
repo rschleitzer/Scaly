@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Was tscaly ist – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="book-user.html" title="Benutzerhandbuch">
+<link rel="next" href="user-command-line.html" title="Kapitel 2. Die Kommandozeile">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../user-intro.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Kapitel 1. Was tscaly ist</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="user-command-line.html" title="Kapitel 2. Die Kommandozeile"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../user-intro.html">English</a></nav>
+</header>
+<main id="text">
+<section id="user-intro" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Was tscaly ist</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="user-intro.html#user-intro-why"><span class="label">1.1. </span>Warum es diese Portierung gibt</a></li>
+<li class="section"><a href="user-intro.html#user-intro-ported"><span class="label">1.2. </span>Was portiert ist</a></li>
+<li class="section"><a href="user-intro.html#user-intro-form"><span class="label">1.3. </span>Welche Form es heute hat</a></li>
+<li class="section"><a href="user-intro.html#user-intro-licence"><span class="label">1.4. </span>Lizenz</a></li>
+<li class="section"><a href="user-intro.html#user-intro-books"><span class="label">1.5. </span>Die drei Bücher</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-intro-indexterm-1" class="indexterm"></span><span id="user-intro-indexterm-2" class="indexterm"></span><span id="user-intro-indexterm-3" class="indexterm"></span><span id="user-intro-indexterm-4" class="indexterm"></span><span id="user-intro-indexterm-5" class="indexterm"></span>tscaly ist eine Portierung des TypeScript-Compilers von Go nach
+    Scaly. Der portierte Compiler ist microsoft/typescript-go, der in Go
+    geschriebene TypeScript-Compiler, also TypeScript 7. Diese Bücher
+    nennen ihn das Original, und die Kopie davon, an der die Portierung
+    geprüft wird, nennen sie die Referenz. Die Portierung folgt dem
+    Original auf dem Stand eines bestimmten Commits,
+    <code class="literal">2bd066d87f5bafd315be9f40889d0a60b9e58e0b</code>; das ist
+    sein Release 7.0.2
+    (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>). Sie ist Zeile für
+    Zeile nach den Quellen des Originals geschrieben, aber in einer
+    anderen Sprache: Scaly verwaltet den Speicher in Regionen, die der
+    Scaly-Compiler selbst herleitet, während Go den Abfall einsammelt, und
+    Scaly hat Summentypen und Mustervergleich, wo der Kern des Originals
+    über Interfaces verzweigt.</p>
+<p class="para">Dieses Handbuch beschreibt das Programm, wie es heute ist. Es
+    beschreibt weder die Sprache TypeScript noch <b class="command">tsc</b>
+    so, wie es dessen eigenes Handbuch tut: Eine Option, eine Diagnose
+    oder eine erzeugte Datei kommt hier vor, weil sie mit der Portierung
+    ausprobiert wurde und das ergab, was hier abgedruckt ist.</p>
+<section id="user-intro-why" class="section">
+<h2 class="title"><span class="label">1.1. </span>Warum es diese Portierung gibt</h2>
+<p class="para"><span id="user-intro-why-indexterm-1" class="indexterm"></span>Das Repository nennt drei Gründe
+      (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>). Erstens: Alles,
+      was zuvor in Scaly geschrieben wurde, war auch in Scaly entworfen.
+      Ob das Speichermodell und das Nebenläufigkeitsmodell der Sprache
+      tragen, zeigt erst ein großes Programm, das niemand hier entworfen
+      hat und das von Grund auf mit Garbage-Collector und Goroutinen
+      gebaut ist. Zweitens: Der Lauf eines Compilers ist genau die Art
+      von Arbeit, für die Speicherregionen gemacht sind, und für diesen
+      Compiler sind Zahlen veröffentlicht, an denen man sich messen
+      kann. Drittens bringt das Original eine Suite mit aufgezeichneten
+      Antworten mit; wie weit die Portierung mit ihm übereinstimmt, lässt
+      sich also messen und muss nicht behauptet werden.</p>
+<p class="para">Wer TypeScript kompilieren will, hat dafür das Original. Die
+      Portierung bietet dazu denselben Compiler in einer zweiten
+      Fassung. Ihre Antworten lassen sich Stück für Stück neben die
+      des Originals legen (<a class="xref" href="user-conformance.html">Kapitel 6</a>), und ihre
+      Zeit und ihr Speicherbedarf lassen sich im Vergleich mit ihm messen
+      (<a class="xref" href="user-performance.html">Kapitel 7</a>).</p>
+</section>
+<section id="user-intro-ported" class="section">
+<h2 class="title"><span class="label">1.2. </span>Was portiert ist</h2>
+<p class="para"><span id="user-intro-ported-indexterm-1" class="indexterm"></span>Mit den Worten des Repositorys: der Scanner, der Parser, der
+      Binder, der Checker, die Transformer, der Emitter samt dem Erzeugen
+      der Deklarationen und der Treiber für die Kommandozeile. Nicht
+      portiert ist der Sprachdienst. Fehlt innerhalb der portierten Teile
+      noch ein Konstrukt, so wird es nicht stillschweigend übergangen:
+      Die Kompilierung hält an und meldet, welches es ist (<a class="xref" href="user-diagnostics.html#user-diagnostics-unported">Abschnitt 4.7</a>). Die genaue Aufstellung,
+      Teil für Teil und mit den Zahlen der Suite, steht in <a class="xref" href="user-ported.html">Kapitel 5</a>.</p>
+<p class="para">Die Quellen bestehen aus drei Paketen, von denen jedes auf dem
+      vorigen aufbaut: <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code> mit
+      den Tabellen der Konstanten, dem Scanner, dem Syntaxbaum und dem
+      Parser; <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> mit dem Binder,
+      dem Programm, dem Checker, dem Printer und dem Emitter; und
+      <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code> mit den Optionen, der
+      Konfigurationsdatei, der Kommandozeile, dem Bauen mehrerer Projekte
+      und dem Überwachen. Das Buch <a class="xref" href="book-developer.html">„Entwicklerhandbuch“</a> geht
+      sie durch.</p>
+</section>
+<section id="user-intro-form" class="section">
+<h2 class="title"><span class="label">1.3. </span>Welche Form es heute hat</h2>
+<p class="para"><span id="user-intro-form-indexterm-1" class="indexterm"></span><span id="user-intro-form-indexterm-2" class="indexterm"></span>Die Portierung wird als ein einziges Programm gebaut,
+      <b class="command">tscaly_exec</b> (<a class="xref" href="install-building.html">Kapitel 2, „Den Compiler bauen“ im Buch <cite>Installation</cite></a>). Es ist der ganze Compiler, aber es
+      ist kein <b class="command">tsc</b>, das man in einem Verzeichnis voller
+      Quellen startet. Offen gesagt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Programm nimmt eine einzige Datei entgegen, eine
+          Szenariendatei. Diese Datei beschreibt einen Dateibaum und,
+          Schritt für Schritt, die Kommandozeilen, die darin auszuführen
+          sind.</p>
+</li>
+<li class="listitem"><p class="para">Die Kommandozeile von <b class="command">tsc</b> steckt darin:
+          Eine Zeile der Szenariendatei übergibt ihr die Argumente, und
+          sie wertet sie aus, liest eine <code class="filename made">tsconfig.json</code>, prüft, erzeugt, baut
+          Projekte in ihrer Reihenfolge und überwacht, wie es die des
+          Originals tut.</p>
+</li>
+<li class="listitem"><p class="para">Die Dateien, die sie liest und schreibt, sind die des Baums
+          in der Szenariendatei. Diese enthält den Text einer Datei oder
+          nennt die Stelle auf der Platte des Rechners, von der er zu
+          lesen ist. Was eine Kompilierung erzeugt, wird ausgegeben, und
+          zwar im Baum nach dem Befehl; auf die Platte des Rechners wird
+          nichts geschrieben.</p>
+</li>
+<li class="listitem"><p class="para">Die Vorgabebibliotheken – die Deklarationen von
+          <code class="literal">Array</code>, <code class="literal">Promise</code> und allem
+          Übrigen – liegen nicht im Repository. Ein Szenario bringt einen
+          kleinen Stellvertreter mit oder nennt die echten, wenn die
+          Referenz geholt wurde.</p>
+</li>
+</ul>
+</div>
+<p class="para">Der Grund dafür ist der Zweck, für den das Programm gemacht
+      wurde. Es ist in der Suite das Programm für den Maßstab des
+      Treibers: Es spielt die aufgezeichneten Tests für die Kommandozeile
+      des Originals mit der Kommandozeile der Portierung nach (<a class="xref" href="dev-testing.html">Kapitel 3, „Die Golden-Master-Suite“ im Buch <cite>Entwicklerhandbuch</cite></a>). Diese Tests laufen in einem Dateisystem
+      im Speicher, mit einer Uhr, die tickt, wenn sie gefragt wird; dieses
+      System wurde zusammen mit dem Treiber portiert. Ein Programm, das
+      wie <b class="command">tsc</b> die Dateien eines Verzeichnisses auf der
+      Platte kompiliert und seine Ausgabedateien dorthin schreibt, gibt
+      es im Repository nicht.</p>
+<p class="para">Für den Leser heißt das: Zwischen einer TypeScript-Datei und
+      der Antwort des Compilers liegt ein Schritt mehr, die
+      Szenariendatei. <a class="xref" href="install-first-run.html">Kapitel 3, „Ein erster Lauf“ im Buch <cite>Installation</cite></a> geht diesen
+      Schritt einmal von Hand; <a class="xref" href="user-command-line.html">Kapitel 2</a>
+      beschreibt die Datei und das Programm Wort für Wort und bringt ein
+      kleines Skript mit, das die Szenariendatei aus einem Verzeichnis
+      mit Quellen schreibt und die Antwort des Programms liest. Mit diesem
+      Skript genügt für eine Kompilierung eine einzige Zeile, und mit
+      solchen Zeilen arbeitet der Rest dieses Handbuchs.</p>
+</section>
+<section id="user-intro-licence" class="section">
+<h2 class="title"><span class="label">1.4. </span>Lizenz</h2>
+<p class="para"><span id="user-intro-licence-indexterm-1" class="indexterm"></span><span id="user-intro-licence-indexterm-2" class="indexterm"></span>tscaly wird wie das Original unter der Apache License,
+      Version 2.0, verbreitet: <code class="filename">LICENSE</code> liegt in der
+      Wurzel des Repositorys, und derselbe Text liegt mit einem Vermerk
+      in jedem der drei Pakete. tscaly ist ein abgeleitetes Werk von
+      microsoft/typescript-go, Copyright Microsoft Corporation; für die
+      Portierung gilt: Copyright 2026 Ralf Schleitzer
+      (<code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>, wo auch die
+      Vermerke des Originals vollständig stehen). Jede Datei der
+      Portierung ist ein geändertes Werk und keine ist eine Kopie: Die
+      Änderungserklärung in <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>
+      sagt das für alle zusammen, und jede portierte Datei nennt die
+      Lizenz in ihrer ersten Zeile.</p>
+<p class="para">Die Referenz – das Original auf dem Stand des Commits, dem die
+      Portierung folgt, samt seinen Tests – gehört nicht zu den Dateien
+      des Repositorys. Sie ist ein Submodul, das ein Klon nur auf
+      ausdrücklichen Wunsch holt, und nichts daraus wird in das
+      Repository kopiert (<code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>,
+      unter „The submodule“; <a class="xref" href="install-suite.html">Kapitel 4, „Die Suite ausführen“ im Buch <cite>Installation</cite></a>).</p>
+<p class="para">Scaly selbst, die Sprache mit ihrem Compiler, ihrer Laufzeit
+      und ihrer Standardbibliothek, ist ein eigenes Werk unter der
+      MIT-Lizenz und liegt in einem anderen Repository. Das README der
+      Portierung nennt die eine Regel, die daraus folgt: Kein Code
+      wandert aus der Portierung nach Scaly.</p>
+</section>
+<section id="user-intro-books" class="section">
+<h2 class="title"><span class="label">1.5. </span>Die drei Bücher</h2>
+<p class="para"><span id="user-intro-books-indexterm-1" class="indexterm"></span>Dieses Handbuch ist das zweite von drei Büchern.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Buch <a class="xref" href="book-install.html">„Installation“</a> sagt, was gebraucht
+          wird, baut den Compiler, lässt ihn ein erstes Mal laufen und
+          führt die Suite aus.</p>
+</li>
+<li class="listitem"><p class="para">Das vorliegende Handbuch macht dort weiter. In <a class="xref" href="user-command-line.html">Kapitel 2</a> geht es um das Programm und die
+          Kommandozeile darin, in <a class="xref" href="user-compiling.html">Kapitel 3</a> darum,
+          was eine Kompilierung prüft und erzeugt, und in <a class="xref" href="user-diagnostics.html">Kapitel 4</a> darum, was sie meldet und wie.
+          <a class="xref" href="user-ported.html">Kapitel 5</a>, <a class="xref" href="user-conformance.html">Kapitel 6</a> und <a class="xref" href="user-performance.html">Kapitel 7</a> messen die Portierung am Original:
+          was von ihm vorhanden ist, wie ihre Antworten im Vergleich
+          ausfallen, wie schnell sie ist und was sie kostet. <a class="xref" href="user-options.html">Anhang A</a> führt jede Option auf.</p>
+</li>
+<li class="listitem"><p class="para">Das Buch <a class="xref" href="book-developer.html">„Entwicklerhandbuch“</a> sagt, wie die
+          Portierung gemacht ist und was gelten muss, wenn man sie
+          ändert.</p>
+</li>
+</ul>
+</div>
+<p class="para">Alle drei gibt es auf Englisch und auf Deutsch. Die HTML-Seiten
+      heißen in beiden Sprachen gleich, und am Kopf jeder Seite führt ein
+      Link zu derselben Seite in der anderen Sprache.</p>
+<p class="para">Die Befehle, die diese Bücher zeigen, wurden ausgeführt, und
+      ihre Ausgabe ist die, die das Programm geliefert hat. Sie werden
+      zusammen mit den Büchern aufbewahrt, und ein Skript des Repositorys
+      führt sie noch einmal aus und vergleicht (<a class="xref" href="dev-books.html">Kapitel 14, „Wie diese Bücher entstehen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-user.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Benutzerhandbuch</span></a><a rel="next" class="next" href="user-command-line.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Die Kommandozeile</span></a></nav>
+</footer>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-testing.html" title="Chapter 3. The Tests">
 <link rel="next" href="part-dev-parser.html" title="Part II. The Parser">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-port.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 4. A Port, and How It Is Kept One</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-parser.html" title="Part II. The Parser"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-port.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-port" class="chapter">
@@ -343,7 +345,8 @@ tools/dssslgen.py --check</code></pre>
             where six conditions say nothing made in the frame can
             still be reached (the head of
             <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FrameMark<wbr>.scaly</code>
-            has them; <code class="envar">DAZZLE_<wbr>FRAME_MARK</code><code class="literal">=0</code>
+            has them, and says when the fourth may be lifted;
+            <code class="envar">DAZZLE_<wbr>FRAME_MARK</code><code class="literal">=0</code>
             and <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>rame<span class="nb">-m</span>ark</code> switch it off, and
             <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code> holds
             that it is on and that both switches work).
@@ -656,8 +659,8 @@ tools/dssslgen.py --check</code></pre>
       with the original: the corpus for the parser, the suites of
       the interpreter and of the backends the original has.
       The rules of this chapter are of the kind a suite holds only
-      in sum; each names the test that fails first when it is
-      broken.</p>
+      in sum; where one test fails first when a rule is broken, the rule
+      names it.</p>
 </section>
 </section>
 </main>

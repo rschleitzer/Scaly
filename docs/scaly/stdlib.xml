@@ -6,7 +6,8 @@
     <para><indexterm significance="preferred"><primary>standard library</primary></indexterm><indexterm><primary>prelude</primary></indexterm>The standard library is the package <literal>scaly</literal>. Every
       program sees all of it without a <literal>use</literal> — it is the
       prelude — unless it is compiled with <literal>--no-prelude</literal>.
-      Its modules:</para>
+      Among
+      its modules are:</para>
     <variablelist>
       <varlistentry>
         <term><literal>scaly.memory</literal></term>
@@ -102,7 +103,8 @@
       </varlistentry>
       <varlistentry>
         <term><literal>scalygpu</literal></term>
-        <listitem><para><indexterm><primary><code>scalygpu</code> (package)</primary></indexterm>A tensor tape resident on the GPU (Metal).</para></listitem>
+        <listitem><para><indexterm><primary><code>scalygpu</code> (package)</primary></indexterm>A tensor tape resident on the GPU (Metal). This one lies
+          in the repository alone: the installers do not bring it.</para></listitem>
       </varlistentry>
     </variablelist>
   </section>

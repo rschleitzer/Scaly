@@ -1172,12 +1172,13 @@
 <section id="dev-print-older" class="section">
 <h3 class="title"><span class="label">21.10.2. </span>What Only a Newer Engine Does Is Said Under "With an Older Engine"</h3>
 <p class="para"><span id="dev-print-older-indexterm-1" class="indexterm"></span>A copy of the outfit stays in a book for years and is set by
-        whatever engine is on the machine. The stylesheets ask the engine
-        for things by characteristics it has declared, keeps, a displayed
-        box, columns, a page said once, a language, the places of a name,
-        and an older engine takes each of them without a word and does
-        nothing. <em class="emphasis">A stylesheet cannot tell the two
-        apart.</em> So:</p>
+        whatever engine is on the machine. Much of what the stylesheets
+        ask of it they ask through characteristics: that lines are kept together, a
+        displayed box, columns, a page said once, a language, the places
+        where a name may end a line. An older engine takes a characteristic
+        it cannot carry out without a word and does nothing with it, and
+        <em class="emphasis">a stylesheet cannot tell whether the engine that sets it
+        is such an older one.</em> So:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">A new default that is right only with the newer engine is
@@ -1192,8 +1193,9 @@
 <li class="listitem"><p class="para">The tests are run with the older program too.
             <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> with it must fail
             only in checks of the new thing, and still set every
-            document without a message. A failure anywhere else means a
-            rule now needs what it only asked for before.</p>
+            document without a message. A failure anywhere else means that a
+            rule no longer only profits from something new in the engine but
+            fails without it.</p>
 </li>
 </ul>
 </div>
@@ -1201,10 +1203,11 @@
         (<a class="xref" href="dev-print.html#dev-print-names-external">Section 21.4.7</a>), and the tests then
         skip by name what the engine says it cannot do. One thing more
         follows for every test: the pages of a document differ from one
-        engine to the next, as headings begin to stay with their text
-        and words to be parted, so a test that holds a page number or a
-        place on a page against a constant is looked at with the engine
-        in mind before the stylesheet is blamed.</p>
+        engine to the next, because a newer one keeps a heading with its
+        text or parts words where an older one did not. Where a test that
+        holds a page number or a place on a page against a constant fails,
+        ask first whether the engine is another, and only then what is wrong
+        in the stylesheet.</p>
 </section>
 <section id="dev-print-stamp" class="section">
 <h3 class="title"><span class="label">21.10.3. </span>A Change to Any of These Files Owes the Outfit Its Stamp</h3>

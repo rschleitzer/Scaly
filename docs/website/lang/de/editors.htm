@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 11. Scaly im Editor – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="working.htm" title="Teil III. Mit Scaly arbeiten">
+<link rel="prev" href="testing.htm" title="Kapitel 10. Testen">
+<link rel="next" href="playground.htm" title="Kapitel 12. Scaly im Browser">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../editors.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="working.htm">Teil III. Mit Scaly arbeiten</a></li><li><span aria-current="page">Kapitel 11. Scaly im Editor</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="testing.htm" title="Kapitel 10. Testen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="working.htm" title="Teil III. Mit Scaly arbeiten"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="playground.htm" title="Kapitel 12. Scaly im Browser"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../editors.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="editors" class="chapter">
+<h1 class="title"><span class="label">Kapitel 11. </span>Scaly im Editor</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="editors.htm#editors-server"><span class="label">11.1. </span>Was der Sprachserver beantwortet</a><ol>
+<li class="section"><a href="editors.htm#editors-server-errors"><span class="label">11.1.1. </span>Fehler während des Tippens</a></li>
+<li class="section"><a href="editors.htm#editors-server-hover"><span class="label">11.1.2. </span>Hover-Anzeige</a></li>
+<li class="section"><a href="editors.htm#editors-server-navigation"><span class="label">11.1.3. </span>Suchen und Umbenennen</a></li>
+<li class="section"><a href="editors.htm#editors-server-completion"><span class="label">11.1.4. </span>Vervollständigung und die Parameter eines Aufrufs</a></li>
+<li class="section"><a href="editors.htm#editors-server-fixes"><span class="label">11.1.5. </span>Schnellkorrekturen</a></li>
+<li class="section"><a href="editors.htm#editors-server-lenses"><span class="label">11.1.6. </span>Was der Compiler entschieden hat, über dem Code</a></li>
+<li class="section"><a href="editors.htm#editors-server-colours"><span class="label">11.1.7. </span>Farben und Formatieren</a></li>
+</ol>
+</li>
+<li class="section"><a href="editors.htm#editors-vscode"><span class="label">11.2. </span>Die Erweiterung für Visual Studio Code</a><ol>
+<li class="section"><a href="editors.htm#editors-vscode-settings"><span class="label">11.2.1. </span>Einstellungen</a></li>
+<li class="section"><a href="editors.htm#editors-vscode-tasks"><span class="label">11.2.2. </span>Tasks</a></li>
+</ol>
+</li>
+<li class="section"><a href="editors.htm#editors-visualstudio"><span class="label">11.3. </span>Die Erweiterung für Visual Studio</a></li>
+<li class="section"><a href="editors.htm#editors-debugging"><span class="label">11.4. </span>Debuggen</a><ol>
+<li class="section"><a href="editors.htm#editors-debugging-vscode"><span class="label">11.4.1. </span>In Visual Studio Code</a></li>
+<li class="section"><a href="editors.htm#editors-debugging-terminal"><span class="label">11.4.2. </span>Im Terminal</a></li>
+</ol>
+</li>
+<li class="section"><a href="editors.htm#editors-other"><span class="label">11.5. </span>Ein anderer Editor</a></li>
+</ol>
+</nav>
+<p class="para">Ein Editor kennt Scaly durch ein einziges Programm, den Sprachserver
+    <b class="command">scalyls</b>, den jede Installation mitbringt
+    (<a class="xref" href="tools.htm#tools-scalyls">Abschnitt A.5</a>). Zwei Erweiterungen starten ihn und
+    ergänzen, was ein Editor sonst noch braucht: eine für Visual Studio Code
+    auf jedem System und eine für Visual Studio unter Windows.
+    <a class="xref" href="tutorial.htm#tut-vscode">Abschnitt 2.2</a> und <a class="xref" href="tutorial.htm#tut-windows">Abschnitt 2.3</a> führen
+    Schritt für Schritt durch beide; dieses Kapitel ist die Referenz dazu. Es
+    sagt, was der Server beantwortet, was jede Erweiterung mitbringt – jeden
+    Befehl und jede Einstellung – und wie ein Programm debuggt wird. Woher
+    die Erweiterungen kommen und was sie brauchen, steht in
+    <a class="xref" href="install-editors.htm">Kapitel 4, „Die Erweiterungen für die Editoren“ im Buch <cite>Installation</cite></a>.</p>
+<section id="editors-server" class="section">
+<h2 class="title"><span class="label">11.1. </span>Was der Sprachserver beantwortet</h2>
+<p class="para"><span id="editors-server-indexterm-1" class="indexterm"></span><span id="editors-server-indexterm-2" class="indexterm"></span>Der Server enthält den Compiler: Was er über ein Programm sagt,
+      ist die Lesart des Compilers selbst und keine zweite Meinung. Von einer
+      Datei, die für sich allein steht, liest er den Text so, wie er im Editor
+      steht, gespeichert oder nicht. Wo eine der folgenden Antworten
+      stattdessen die gespeicherten Dateien beschreibt, steht es
+      dabei.</p>
+<section id="editors-server-errors" class="section">
+<h3 class="title"><span class="label">11.1.1. </span>Fehler während des Tippens</h3>
+<p class="para"><span id="editors-server-errors-indexterm-1" class="indexterm"></span><span id="editors-server-errors-indexterm-2" class="indexterm"></span>Nach jeder Änderung kompiliert der Server den Text bis zum
+        Plan – jeder Name ist dann aufgelöst, jeder Typ abgeleitet – und
+        meldet, was der Compiler gefunden hat, mit der Meldung des Compilers.
+        Zu einem falsch geschriebenen Aufruf steht im Editor
+        <samp class="computeroutput">function not found: doubel</samp> (Funktion
+        nicht gefunden), genau wie auf der Kommandozeile.</p>
+<p class="para">Eine Datei, die von einer anderen mit <code class="code">module</code> geladen
+        wird (<a class="xref" href="modules.htm#mod-module">Abschnitt 21.2</a>), lässt sich nicht allein kompilieren:
+        Die Namen ihrer Schwestermodule würden fehlen. Liegt ein Modul in
+        einem Verzeichnis, das nach der ladenden Datei benannt ist –
+        <code class="filename">shapes/<wbr>area<wbr>.scaly</code>, mit
+        <code class="filename">shapes<wbr>.scaly</code> neben dem Verzeichnis
+        <code class="filename">shapes/</code>, wie es bei den Modulen eines Pakets
+        ist –, dann findet der Server diese Datei, von dort aus die nächste
+        darüber und so weiter, und er kompiliert von dieser Wurzeldatei aus.
+        Die Fehler aller Module der Wurzeldatei werden dann zusammen gemeldet,
+        jeder in seiner Datei und Zeile, auch für Dateien, die nicht geöffnet
+        sind. Die Wurzeldatei und ihre Module werden so gelesen, wie sie
+        zuletzt gespeichert wurden: Ein Fehler in einem Namen oder einem Typ
+        bleibt stehen, bis die Datei gespeichert wird; nur ein Syntaxfehler
+        folgt dem Text im Editor sofort.</p>
+<p class="para">Ein Modul, das neben der ladenden Datei liegt –
+        <code class="filename">shapes<wbr>.scaly</code> neben
+        <code class="filename">myprog<wbr>.scaly</code> –, wird auf diesem Weg nicht
+        zugeordnet, sondern allein kompiliert. Ein Name, den es aus einem
+        Schwestermodul bezieht, wird im Editor dann als nicht gefunden
+        gemeldet, obwohl das Programm sich kompilieren lässt.</p>
+<p class="para">Die Wurzeldatei selbst – ein Programm oder die Wurzeldatei eines
+        Pakets – wird unter dem Namen <code class="literal">document</code> kompiliert
+        und nicht unter dem Namen, den der Compiler ihr gibt, nämlich dem der
+        Datei. Bemerkbar macht sich das, wenn eine Wurzeldatei einen Typ
+        aus einem ihrer eigenen Module importiert: Der Compiler verlangt
+        <code class="code">use myprog<wbr>.shapes.Box</code>
+        (<a class="xref" href="modules.htm#mod-use-explicit">Abschnitt 21.4.2</a>). Der Server erkennt in dieser
+        Zeile den Import nicht, meldet <code class="code">Box</code> als nicht sichtbar und
+        verlangt <code class="code">use document<wbr>.shapes.Box</code> – eine Zeile, die der
+        Compiler ablehnt. Recht hat der Compiler; der Fehler im Editor ist
+        keiner.</p>
+</section>
+<section id="editors-server-hover" class="section">
+<h3 class="title"><span class="label">11.1.2. </span>Hover-Anzeige</h3>
+<p class="para"><span id="editors-server-hover-indexterm-1" class="indexterm"></span>Ruht der Zeiger der Maus auf einem Namen, erscheint, was der
+        Compiler über diesen Namen weiß. Bei einer Deklaration ist das die
+        Signatur und darunter der Kommentar, der über der Deklaration steht,
+        mit seinen Zeilenumbrüchen:</p>
+<pre class="programlisting fragment">
+<code>function double(n: int) returns int
+
+Doubles a number.
+The second line of the comment.</code></pre>
+<p class="para">Bei einer Verwendung ist es der Typ: bei einer Bindung ihr Typ,
+        bei einem Aufruf der Typ, den der Aufruf liefert. <span id="editors-server-hover-indexterm-2" class="indexterm"></span>Beim Typnamen einer
+        Konstruktion sagt eine zweite Zeile, wo der Wert angelegt wird – die
+        einzige Stelle, an der die Entscheidung des Compilers über den
+        Speicher zu sehen ist:</p>
+<pre class="programlisting fragment">
+<code>Point
+
+Allocation: stack, in this frame; it dies with it.</code></pre>
+<pre class="programlisting fragment">
+<code>Vector[int]
+
+Allocation: region, this function's own region; released when it returns.</code></pre>
+<p class="para">Die Zeile über die Allokation erscheint, solange der Text im
+        Editor mit der gespeicherten Datei übereinstimmt, und kehrt mit dem
+        nächsten Speichern zurück.</p>
+</section>
+<section id="editors-server-navigation" class="section">
+<h3 class="title"><span class="label">11.1.3. </span>Suchen und Umbenennen</h3>
+<p class="para"><span id="editors-server-navigation-indexterm-1" class="indexterm"></span><span id="editors-server-navigation-indexterm-2" class="indexterm"></span><span id="editors-server-navigation-indexterm-3" class="indexterm"></span>Der Server beantwortet, wo ein Name definiert ist, auch über
+        Dateigrenzen hinweg und bis in die Quellen der Standardbibliothek, die
+        die Installation mitbringt; wo der Typ eines Werts definiert ist; und
+        wo ein Name verwendet wird. In der aktuellen Datei hebt er die
+        Verwendungen hervor. Er benennt einen Namen an seiner Deklaration und
+        an jeder Verwendung um und teilt dem Editor vorher mit, welches Wort
+        umbenannt würde. Verwendungen werden nach dem Wort gefunden, nicht
+        nach seiner Bedeutung: ein Parameter oder eine Bindung einer Routine
+        innerhalb dieser Routine, jeder andere Name in allen
+        <code class="filename">.scaly</code>-Dateien des geöffneten Verzeichnisses.
+        Definieren zwei dieser Dateien je eine Funktion <code class="code">double</code>,
+        dann stehen unter den Verwendungen der einen auch die der anderen, und
+        wer die eine umbenennt, benennt beide um. Sehen Sie sich deshalb an,
+        was eine Umbenennung ändern wird, bevor sie ausgeführt wird.</p>
+<p class="para"><span id="editors-server-navigation-indexterm-4" class="indexterm"></span>Zu einer Datei liefert er die Gliederung – Funktionen und
+        Prozeduren, Definitionen mit ihren Methoden – und die Bereiche, die
+        ein Editor einklappen kann; zum Arbeitsbereich die Symbole nach ihrem
+        Namen. Er sagt, welches Konstrukt eine Stelle umgibt, sodass ein
+        Editor eine Auswahl Schritt für Schritt erweitern kann, und er
+        beantwortet die Fragen einer Aufrufhierarchie: wer eine Routine
+        aufruft und was eine Routine aufruft.</p>
+</section>
+<section id="editors-server-completion" class="section">
+<h3 class="title"><span class="label">11.1.4. </span>Vervollständigung und die Parameter eines Aufrufs</h3>
+<p class="para"><span id="editors-server-completion-indexterm-1" class="indexterm"></span><span id="editors-server-completion-indexterm-2" class="indexterm"></span>Die Vervollständigung bietet die Namen an, die an der
+        Schreibmarke erreichbar sind – Parameter, die Bindungen darüber, die
+        Routinen und Definitionen der Datei –, dazu die Schlüsselwörter; nach
+        einem <code class="literal">.</code> die Felder und Methoden des Werts, der
+        davor steht. Neben dem Namen eines Eintrags steht seine Signatur
+        (<samp class="computeroutput">function(n: int) returns int</samp>).
+        Während ein Aufruf getippt wird, nennt der Server nach
+        <code class="literal">(</code> und nach jedem <code class="literal">,</code> die Parameter
+        der aufgerufenen Routine und den, der an der Reihe ist.</p>
+<p class="para">Inlay-Hinweise bietet der Server nicht an: In die Zeilen eines
+        Programms wird nichts hineingeschrieben.</p>
+</section>
+<section id="editors-server-fixes" class="section">
+<h3 class="title"><span class="label">11.1.5. </span>Schnellkorrekturen</h3>
+<p class="para"><span id="editors-server-fixes-indexterm-1" class="indexterm"></span>Für vier der Fehler, die der Compiler meldet, bietet der Server
+        die Korrektur gleich mit an, und zwar nur dort, wo dabei nichts zu
+        raten ist.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">Add: use shapes.area.Box</span> (hinzufügen)</dt>
+<dd class="listitem"><p class="para">Für einen Namen, der in einem anderen Modul
+            definiert und nicht importiert ist
+            (<a class="xref" href="modules.htm#mod-use-diagnostic">Abschnitt 21.4.4</a>): Die
+            <code class="code">use</code>-Zeile wird am Kopf der Datei eingefügt. In einer
+            Wurzeldatei nennt die angebotene Zeile aus dem oben genannten
+            Grund <code class="literal">document</code>
+            (<span class="guimenuitem">Add: use document.shapes.Box</span>), und der
+            Compiler nimmt sie nicht an: Dort muss der eigene Name der
+            Wurzeldatei stehen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">Assign: a := ...</span> (zuweisen)</dt>
+<dd class="listitem"><p class="para">Für eine Anweisung <code class="code">a = b</code>, die
+            vergleicht und das Ergebnis wegwirft: Aus ihr wird
+            <code class="code">a := b</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">Parenthesize the argument of print</span> (das Argument von print einklammern)</dt>
+<dd class="listitem"><p class="para">Für einen Aufruf ohne runde Klammern, dessen Argument
+            selbst ein Aufruf ist: Aus <code class="code">print helper(2)</code> wird
+            <code class="code">print(helper(2))</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">Change to count</span> (in count ändern)</dt>
+<dd class="listitem"><p class="para">Für einen unbekannten Bezeichner, einen unbekannten
+            Typ oder ein unbekanntes Ziel einer Zuweisung, wenn ein Name, der
+            anderswo in der Datei steht, ihm ähnlich ist – eine Änderung
+            führt vom einen zum anderen, bei einem Namen aus fünf oder mehr
+            Buchstaben dürfen es zwei sein – und der unbekannte Name in seiner
+            Zeile nur einmal steht. Angeboten werden bis zu drei Namen, der ähnlichste
+            zuerst.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="editors-server-lenses" class="section">
+<h3 class="title"><span class="label">11.1.6. </span>Was der Compiler entschieden hat, über dem Code</h3>
+<p class="para"><span id="editors-server-lenses-indexterm-1" class="indexterm"></span>Eine Code-Lens ist eine Zeile in kleiner Schrift, die ein Editor
+        über einer Zeile des Codes anzeigt. Der Server nutzt sie für das, was
+        ein Scaly-Programm nicht sagt und der Compiler entscheidet:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">runs in parallel</span> (läuft parallel), <span class="guilabel">runs sequentially: …</span> (läuft sequentiell: …)</dt>
+<dd class="listitem"><p class="para"><span id="editors-server-lenses-indexterm-2" class="indexterm"></span>Über jedem <code class="code">for</code>: ob seine Runden auf allen Kernen
+            laufen, und wenn nicht, was sie an ihre Reihenfolge bindet – zum
+            Beispiel <samp class="computeroutput">runs sequentially: transitively impure
+            call add</samp> (mittelbar unreiner Aufruf von add). Es
+            ist das Urteil von <kbd class="userinput">scalyc <span class="nb">--t</span>ask<span class="nb">-p</span>lan</kbd>
+            (<a class="xref" href="scaling-loops.htm">Kapitel 4</a>). In einem Modul, das über seine
+            Wurzeldatei kompiliert wird, gelten die Urteile für die
+            gespeicherte Datei: Sie bleiben bei ihren Schleifen, während der
+            Text geändert wird; kommt durch eine Änderung ein
+            <code class="code">for</code> hinzu oder fällt eines weg, dann verschwinden
+            sie, bis die Datei gespeichert wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">3 definitions emitted: T, int, bool</span> (3 Definitionen erzeugt)</dt>
+<dd class="listitem"><p class="para">Über einer generischen Routine: wie viele
+            Definitionen der Compiler für sie erzeugt und für welche
+            Typen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">opens shapes.scaly</span> (öffnet), <span class="guilabel">missing module file: shapes.scaly</span> (Moduldatei fehlt)</dt>
+<dd class="listitem"><p class="para">An einer <code class="code">module</code>-Deklaration: die Datei,
+            die sie lädt und die ein Klick öffnet – oder dass es keine solche
+            Datei gibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">package root: packages/json/0.2.0/json.scaly</span> (Wurzel des Pakets)</dt>
+<dd class="listitem"><p class="para">An einer <code class="code">package</code>-Deklaration: die
+            Wurzeldatei des Pakets, das sie nennt; ein Klick öffnet
+            sie.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">thread-local: one cell per thread</span> (threadlokal: eine Speicherzelle je Thread), <span class="guilabel">process-global: the declarer owns the race discipline</span> (prozessglobal: Wer deklariert, muss selbst Wettläufe verhindern)</dt>
+<dd class="listitem"><p class="para">An einer globalen Variablen mit
+            <code class="code">mutable</code> und an einer mit <code class="code">shared</code>: welche
+            Threads ihre Speicherzelle sehen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">Run (scalyc --jit)</span> (ausführen)</dt>
+<dd class="listitem"><p class="para">Am Anfang einer Datei mit Anweisungen auf oberster
+            Ebene, also eines Programms: Ein Klick führt es aus
+            (<a class="xref" href="editors.htm#editors-vscode">Abschnitt 11.2</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Editor zeigt Code-Lenses, wenn er danach fragt: Visual Studio
+        Code tut es, Visual Studio nicht.</p>
+</section>
+<section id="editors-server-colours" class="section">
+<h3 class="title"><span class="label">11.1.7. </span>Farben und Formatieren</h3>
+<p class="para"><span id="editors-server-colours-indexterm-1" class="indexterm"></span><span id="editors-server-colours-indexterm-2" class="indexterm"></span>Über die Farben hinaus, die ein Editor einer Datei nach ihrer
+        Grammatik gibt, ordnet der Server jedes Wort danach ein, was es im
+        Programm ist: Schlüsselwort, Typ, Funktion, Variable, Parameter,
+        Eigenschaft, Operator, Zeichenkette, Zahl oder Kommentar. Er
+        kennzeichnet die Stelle, an der ein Name deklariert wird, jeden Namen,
+        dem nicht noch einmal etwas zugewiesen werden kann – eine Bindung mit
+        <code class="code">let</code> und jede ihrer Verwendungen –, eine globale Variable
+        und einen Namen, der aus einem Paket kommt, das das Programm
+        verwendet. Wie das alles aussieht, bestimmt das Farbschema des
+        Editors.</p>
+<p class="para">Das Formatieren eines Dokuments legt die Einrückung seiner
+        Zeilen fest und entfernt die Leerzeichen an ihren Enden. Es verbindet nie
+        zwei Zeilen und umbricht nie eine: In Scaly beendet das
+        Ende einer Zeile ein Konstrukt.</p>
+</section>
+</section>
+<section id="editors-vscode" class="section">
+<h2 class="title"><span class="label">11.2. </span>Die Erweiterung für Visual Studio Code</h2>
+<p class="para"><span id="editors-vscode-indexterm-1" class="indexterm"></span>Die Erweiterung <em class="emphasis">Scaly</em> macht
+      <code class="filename">.scaly</code> zu einer Sprache des Editors, färbt sie
+      ein, startet <b class="command">scalyls</b> dafür, bietet Tasks an, die die
+      Datei im Editor ausführen, bauen und testen, und bringt einen Debugger
+      mit (<a class="xref" href="editors.htm#editors-debugging">Abschnitt 11.4</a>). Sie ist aktiv, sobald eine
+      <code class="filename">.scaly</code>-Datei geöffnet wird oder das geöffnete
+      Verzeichnis eine enthält.</p>
+<p class="para"><span id="editors-vscode-indexterm-2" class="indexterm"></span>Der Befehlspalette fügt sie einen Befehl hinzu,
+      <span class="guimenuitem">Scaly: Restart Language Server</span> (den
+      Sprachserver neu starten), der den Server beendet und wieder startet –
+      etwa nachdem eine andere Version von Scaly installiert wurde. Ein Klick
+      auf die Code-Lens <span class="guilabel">Run (scalyc --jit)</span>
+      führt <kbd class="userinput">scalyc <span class="nb">--j</span>it</kbd> mit der Datei in einem
+      Terminal des Editors aus, das <span class="guilabel">Scaly</span> heißt und jedes
+      Mal dasselbe ist; das Programm wird im Speicher kompiliert.</p>
+<section id="editors-vscode-settings" class="section">
+<h3 class="title"><span class="label">11.2.1. </span>Einstellungen</h3>
+<p class="para"><span id="editors-vscode-settings-indexterm-1" class="indexterm"></span>Die Einstellungen sagen, wo die Programme sind. Nach einer
+        gewöhnlichen Installation muss keine davon angegeben werden: Jedes
+        Programm wird im <code class="envar">PATH</code> gesucht und danach in
+        <code class="filename">~<span class="nb">/.</span>scaly<span class="nb">/b</span>in</code> (unter Windows dort, wohin das
+        Installationsskript die Programme legt).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 31%"><col style="width: 15%"><col style="width: 54%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Einstellung</th>
+<th class="entry" scope="col">Vorgabe</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">scaly<wbr>.server.path</code></td>
+<td class="entry"><code class="literal">scalyls</code></td>
+<td class="entry">der Sprachserver</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">scaly<wbr>.tool.path</code></td>
+<td class="entry"><code class="literal">scaly</code></td>
+<td class="entry">das Werkzeug, für die Tasks und um ein Programm zu bauen, bevor es debuggt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">scaly<wbr>.compiler.path</code></td>
+<td class="entry"><code class="literal">scalyc</code></td>
+<td class="entry">der Compiler, für die Code-Lens <span class="guilabel">Run (scalyc --jit)</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">scaly.home</code></td>
+<td class="entry">leer</td>
+<td class="entry"><code class="envar">SCALY_HOME</code> für den Server: wo die Standardbibliothek und die Pakete der Installation sind. Bleibt die Einstellung leer, wird ein Verzeichnis des Arbeitsbereichs genommen, das <code class="filename">packages/<wbr>scaly</code> enthält, also eine Arbeitskopie von Scaly selbst; gibt es keines, findet der installierte Server seine eigenen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">scaly<wbr>.debugAdapter.path</code></td>
+<td class="entry">leer</td>
+<td class="entry"><b class="command">lldb<span class="nb">-d</span>ap</b>, unter macOS und Linux. Bleibt die Einstellung leer, wird es im <code class="envar">PATH</code> gesucht, dann in einer Installation von LLVM 21, dann in Apples Command Line Tools und in Xcode.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">scaly<wbr>.formatters.path</code></td>
+<td class="entry">leer</td>
+<td class="entry">die Datei, mit der der Debugger Zeichenketten und Container lesbar anzeigt. Bleibt die Einstellung leer, wird das Exemplar genommen, das die Erweiterung mitbringt, es sei denn, <code class="code">scaly.home</code>, <code class="envar">SCALY_HOME</code> oder das erste Verzeichnis des Arbeitsbereichs enthält <code class="filename">tools/<wbr>lldb/<wbr>scaly.py</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Code-Lenses werden für Scaly-Dateien mit der Einstellung
+        ausgeschaltet, die der Editor selbst dafür hat:</p>
+<pre class="programlisting fragment">
+<code>"[scaly]": { "editor.codeLens": false }</code></pre>
+</section>
+<section id="editors-vscode-tasks" class="section">
+<h3 class="title"><span class="label">11.2.2. </span>Tasks</h3>
+<p class="para"><span id="editors-vscode-tasks-indexterm-1" class="indexterm"></span>Für die <code class="filename">.scaly</code>-Datei im aktiven Editor gibt
+        es drei Tasks, ohne dass dafür etwas geschrieben werden muss
+        (<a class="xref" href="tutorial.htm#tut-vscode-tasks">Abschnitt 2.2.4</a>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 78%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Task</th>
+<th class="entry" scope="col">Führt im Verzeichnis der Datei aus</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span class="guimenuitem">scaly: run</span> (ausführen)</td>
+<td class="entry"><kbd class="userinput">scaly run <var class="replaceable">Datei</var></kbd></td>
+</tr>
+<tr class="row"><td class="entry"><span class="guimenuitem">scaly: build</span> (bauen)</td>
+<td class="entry"><kbd class="userinput">scaly build <span class="nb">-g</span> <var class="replaceable">Datei</var> <span class="nb">-o</span> <var class="replaceable">Datei ohne .scaly</var></kbd> (unter Windows steht <code class="filename">.exe</code> an der Stelle dieser Endung); für den Editor ist es ein Build-Task</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guimenuitem">scaly: test</span> (testen)</td>
+<td class="entry"><kbd class="userinput">scaly test <var class="replaceable">Datei</var></kbd>; für den Editor ist es ein Test-Task</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Fehler, die der Compiler in der Ausgabe eines Tasks meldet,
+        kommen in das Bedienfeld <span class="guilabel">Problems</span> (Probleme): Die
+        Erweiterung bringt den Problem-Matcher <code class="literal">$scaly</code> mit,
+        der Zeilen der Form
+        <samp class="computeroutput"><var class="replaceable">Datei</var>:<wbr><var class="replaceable">Zeile</var>:<wbr><var class="replaceable">Spalte</var>: error: <var class="replaceable">Meldung</var></samp>
+        liest. Ein Syntaxfehler wird ohne das Wort
+        <samp class="computeroutput">error:</samp> ausgegeben
+        (<samp class="computeroutput">words<wbr>.scaly:4:1: expected '}'</samp>);
+        diese Form erkennt der Problem-Matcher nicht, und der Fehler bleibt im
+        Terminal. Ein Task, der in <code class="filename">.vscode/<wbr>tasks.json</code>
+        geschrieben wird, hat den Typ <code class="literal">scaly</code>, ein
+        <code class="literal">command</code> – <code class="literal">run</code>,
+        <code class="literal">build</code> oder <code class="literal">test</code> – und, wenn nicht
+        die Datei des aktiven Editors gemeint ist, ein
+        <code class="literal">file</code>: einen Pfad, der vom Verzeichnis des
+        Arbeitsbereichs ausgeht, oder einen vollständigen:</p>
+<pre class="programlisting fragment">
+<code>{
+    "type": "scaly",
+    "command": "test",
+    "file": "words.scaly"
+}</code></pre>
+</section>
+</section>
+<section id="editors-visualstudio" class="section">
+<h2 class="title"><span class="label">11.3. </span>Die Erweiterung für Visual Studio</h2>
+<p class="para"><span id="editors-visualstudio-indexterm-1" class="indexterm"></span>In Visual Studio unter Windows arbeitet Scaly mit einem Verzeichnis,
+      das geöffnet wird, wie es ist (<span class="guimenu">File</span> &#62;
+      <span class="guimenu">Open</span> &#62; <span class="guimenuitem">Folder</span>,
+      also Datei, Öffnen, Verzeichnis), ohne eine Projektdatei.
+      <a class="xref" href="tutorial.htm#tut-windows-vs">Abschnitt 2.3.2</a> führt hindurch. Die Erweiterung bringt
+      mit:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">den Editor für <code class="filename">.scaly</code>-Dateien, der
+        sie nach derselben Grammatik einfärbt wie Visual Studio
+        Code;</p>
+</li>
+<li class="listitem"><p class="para">den Sprachserver: Fehler im Editor und in der
+        <span class="guilabel">Error List</span> (Fehlerliste), die Hover-Anzeige, den
+        Sprung zu einer Definition, die Suche nach Referenzen, das Umbenennen,
+        die Suche über alle Symbole, die Vervollständigung, die Parameter
+        eines Aufrufs, das Einklappen und die semantischen
+        Farben;</p>
+</li>
+<li class="listitem"><p class="para"><span class="guimenuitem">Build</span> (bauen) an einer
+        <code class="filename">.scaly</code>-Datei im Solution Explorer
+        (Projektmappen-Explorer), das <kbd class="userinput">scaly build <span class="nb">-g</span></kbd>
+        ausführt und das Programm neben die Datei schreibt; die Fehler kommen
+        in die <span class="guilabel">Error List</span>;</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">F5</kbd>, das die Datei baut und das Programm
+        im Debugger startet, mit Haltepunkten im
+        <code class="filename">.scaly</code>-Quelltext, und
+        <kbd class="keycap">Strg</kbd>+<kbd class="keycap">F5</kbd>, das sie baut und das
+        Programm ohne Debugger ausführt;</p>
+</li>
+<li class="listitem"><p class="para"><span class="guimenuitem">Scaly Launch Settings...</span>
+        (Starteinstellungen) an einer <code class="filename">.scaly</code>-Datei, für
+        die Argumente, das Arbeitsverzeichnis und die Umgebung, mit denen
+        beide Tasten das Programm starten
+        (<a class="xref" href="tutorial.htm#tut-windows-vs-args">Abschnitt 2.3.2.6</a>);</p>
+</li>
+<li class="listitem"><p class="para">die Tests jeder <code class="filename">.scaly</code>-Datei des
+        Verzeichnisses im <span class="guilabel">Test Explorer</span>
+        (Test-Explorer), gefunden mit <kbd class="userinput">scaly test
+        <var class="replaceable">Datei</var> <span class="nb">--l</span>ist</kbd> und ausgeführt mit
+        <b class="command">scal<span class="nb">y t</span>est</b>
+        (<a class="xref" href="tutorial.htm#tut-windows-vs-test">Abschnitt 2.3.2.7</a>,
+        <a class="xref" href="testing.htm">Kapitel 10</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Programme werden im <code class="envar">PATH</code> gesucht und danach dort,
+      wohin das Installationsskript sie legt. Unter <span class="guimenu">Tools</span>
+      (Extras) &#62; <span class="guimenuitem">Options</span> (Optionen) &#62;
+      <span class="guimenuitem">Scaly</span> lassen sie sich ausdrücklich angeben,
+      ebenso <code class="envar">SCALY_HOME</code> und eine Zielplattform, für die gebaut
+      wird. Visual Studio fragt einen Sprachserver weder nach Code-Lenses noch
+      nach einer Aufrufhierarchie und zeigt deshalb beides nicht.
+      <a class="xref" href="tutorial.htm#tut-windows-vs-limits">Abschnitt 2.3.2.8</a> sagt, was sein Debugger von
+      einem Scaly-Programm zeigt.</p>
+</section>
+<section id="editors-debugging" class="section">
+<h2 class="title"><span class="label">11.4. </span>Debuggen</h2>
+<p class="para"><span id="editors-debugging-indexterm-1" class="indexterm"></span><span id="editors-debugging-indexterm-2" class="indexterm"></span>Ein Programm wird mit dem Debugger seines Systems debuggt und dafür
+      mit <code class="option"><span class="nb">-g</span></code> gebaut: <kbd class="userinput">scaly build <span class="nb">-g</span> area.scaly <span class="nb">-o</span>
+      area</kbd>. Die Option fügt hinzu, was ein Debugger braucht, um
+      Quelltextzeilen, den Aufrufstack und die Variablen unter ihrem Namen zu
+      zeigen. Unter macOS liegt es in einem Verzeichnis neben dem Programm,
+      <code class="filename">area.dSYM</code>; unter Windows schreibt der Linker es in
+      eine <code class="filename">.pdb</code>-Datei neben dem Programm. Auch ohne
+      <code class="option"><span class="nb">-g</span></code> läuft ein Programm im Debugger, aber kein
+      Haltepunkt findet dann seine Zeile.</p>
+<section id="editors-debugging-vscode" class="section">
+<h3 class="title"><span class="label">11.4.1. </span>In Visual Studio Code</h3>
+<p class="para"><span id="editors-debugging-vscode-indexterm-1" class="indexterm"></span><span id="editors-debugging-vscode-indexterm-2" class="indexterm"></span>Die Erweiterung bringt einen Debugger vom Typ
+        <code class="literal">scaly</code> mit und erlaubt Haltepunkte in
+        <code class="filename">.scaly</code>-Dateien. Steht eine
+        <code class="filename">.scaly</code>-Datei im Editor und gibt es keine
+        <code class="filename">launch.json</code>, dann baut <kbd class="keycap">F5</kbd> diese
+        Datei mit <code class="option"><span class="nb">-g</span></code> und startet das Programm im Debugger;
+        <a class="xref" href="tutorial.htm#tut-vscode-launch">Abschnitt 2.2.5</a> und die Abschnitte danach führen
+        durch eine Sitzung. Unter macOS und Linux steht dahinter der Debugger
+        <b class="command">lldb<span class="nb">-d</span>ap</b>, der mit Apples Command Line Tools, mit
+        Xcode und mit LLVM kommt. Unter Windows ist es der Debugger von Visual
+        Studio, den Visual Studio Code durch Microsofts C/C++-Erweiterung
+        bekommt; fehlt sie, dann meldet es der erste Druck auf
+        <kbd class="keycap">F5</kbd> und bietet an, sie zu installieren.</p>
+<p class="para">Eine Konfiguration in <code class="filename">.vscode/<wbr>launch.json</code>
+        kann diese Attribute haben:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 82%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Attribut</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">source</code></td>
+<td class="entry">eine Scaly-Datei, die vor dem Start mit <code class="option"><span class="nb">-g</span></code> gebaut wird; scheitert der Build, wird das Programm nicht gestartet, und seine Fehler stehen im Bedienfeld <span class="guilabel">Problems</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">program</code></td>
+<td class="entry">die ausführbare Datei, die debuggt wird. Mit <code class="literal">source</code> zusammen ist es die Datei, die der Build schreibt – ohne Angabe neben der Quelldatei; ohne <code class="literal">source</code> ein Programm, das auf andere Weise mit <code class="option"><span class="nb">-g</span></code> gebaut wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">args</code></td>
+<td class="entry">die Argumente des Programms, eine Liste</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cwd</code></td>
+<td class="entry">sein Arbeitsverzeichnis; ohne Angabe das Verzeichnis der Datei im Editor, wenn die Konfiguration ein <code class="literal">source</code> hat, und das Verzeichnis des Arbeitsbereichs, wenn sie keines hat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">env</code></td>
+<td class="entry">Variablen für seine Umgebung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">stopOnEntry</code></td>
+<td class="entry">am Anfang des Programms anhalten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">initCommands</code></td>
+<td class="entry">Befehle für <b class="command">lldb</b>, bevor das Programm geladen wird. Ohne Angabe lädt die Erweiterung hier ihre Formatierer; bei einer leeren Liste lädt sie keine</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Konfiguration mit <code class="literal">"request": "attach"</code> kann
+        <code class="literal">program</code>, <code class="literal">pid</code> und
+        <code class="literal">initCommands</code> haben und debuggt einen Prozess, der
+        schon läuft.</p>
+<p class="para"><span id="editors-debugging-vscode-indexterm-3" class="indexterm"></span>Die Formatierer machen die Werte der Standardbibliothek lesbar:
+        Ein <code class="code">String</code> erscheint als sein Text, ein
+        <code class="code">Vector</code>, ein <code class="code">Array</code> und eine
+        <code class="code">List</code> mit ihren Elementen. Die Variante, die in einer
+        Union liegt, erscheint auch ohne die Formatierer unter ihrem Namen.
+        <a class="xref" href="tutorial.htm#tut-vscode-limits">Abschnitt 2.2.10</a> zählt auf, was der Debugger zeigt
+        und was nicht.</p>
+</section>
+<section id="editors-debugging-terminal" class="section">
+<h3 class="title"><span class="label">11.4.2. </span>Im Terminal</h3>
+<p class="para"><span id="editors-debugging-terminal-indexterm-1" class="indexterm"></span>Nichts davon braucht einen Editor. Ein Programm, das mit
+        <code class="option"><span class="nb">-g</span></code> gebaut wurde, debuggt <b class="command">lldb</b> wie
+        ein C-Programm, mit den Zeilen der
+        <code class="filename">.scaly</code>-Datei. Als Beispiel dient dieses Programm,
+        <code class="filename">area.scaly</code>:</p>
+<pre class="programlisting">
+<code>function area(w: int, h: int) returns int
+{
+    var result w * h
+    result
+}
+
+var width 8
+var height 5
+let name "rectangle"
+var a area(width, height)
+print "`name`: `a`"</code></pre>
+<pre class="screen">
+rectangle: 40</pre>
+<p class="para">Eine Sitzung auf einem Mac, die in der Funktion anhält und dann
+        deren Variablen und den Weg dorthin zeigt, sieht so aus; die Zeilen,
+        in denen <b class="command">lldb</b> den Prozess und das Ziel nennt, sind
+        weggelassen:</p>
+<pre class="programlisting fragment">
+<code>$ scaly build -g area.scaly -o area
+$ lldb area
+(lldb) breakpoint set --file area.scaly --line 4
+Breakpoint 1: where = area`area(int, int) + 20 at area.scaly:4:5, address = 0x00000001000007dc
+(lldb) run
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x00000001000007dc area`area(w=8, h=5) at area.scaly:4:5
+   1    function area(w: int, h: int) returns int
+   2    {
+   3        var result w * h
+-&#62; 4        result
+            ^
+   5    }
+   6
+   7    var width 8
+(lldb) frame variable
+(long) w = 8
+(long) h = 5
+(long) result = 40
+(lldb) bt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+   * frame #0: 0x00000001000007dc area`area(w=8, h=5) at area.scaly:4:5
+     frame #1: 0x0000000100000de8 area`main at area.scaly:10:1
+     frame #2: 0x000000018c184d7c dyld`start + 6652</code></pre>
+<p class="para">Die Anweisungen auf oberster Ebene eines Programms sind sein
+        <code class="code">main</code>. Die Formatierer sind eine Datei für
+        <b class="command">lldb</b>, <code class="filename">tools/<wbr>lldb/<wbr>scaly.py</code> im
+        Repository von Scaly, und die Erweiterung für Visual Studio Code
+        bringt ein Exemplar davon mit. Ist das Programm in seiner letzten
+        Zeile angehalten, gibt <kbd class="userinput">frame variable</kbd> für
+        <code class="code">name</code> die erste der folgenden Zeilen aus; sind die Formatierer mit
+        <kbd class="userinput">command script import
+        <var class="replaceable">Pfad</var><span class="nb">/s</span>caly.py</kbd> geladen, wird
+        daraus die zweite:</p>
+<pre class="programlisting fragment">
+<code>(String) name = (data = "\trectangle")
+(String) name = "rectangle"</code></pre>
+</section>
+</section>
+<section id="editors-other" class="section">
+<h2 class="title"><span class="label">11.5. </span>Ein anderer Editor</h2>
+<p class="para"><span id="editors-other-indexterm-1" class="indexterm"></span>Ein Editor, der das Language Server Protocol spricht, braucht keine
+      Erweiterung von uns: Er wird so eingestellt, dass er für Dateien mit der
+      Endung <code class="filename">.scaly</code> das Programm
+      <b class="command">scalyls</b> ohne Argumente startet und über dessen
+      Standardeingabe und Standardausgabe mit ihm spricht. Der installierte
+      Server findet die Standardbibliothek von selbst. Was ein solcher Editor
+      von den Antworten oben zeigt, ist seine Sache; die Code-Lens
+      <span class="guilabel">Run (scalyc --jit)</span> und die Code-Lenses, die eine
+      Datei öffnen, sind Befehle der Erweiterung für Visual Studio Code und
+      bewirken anderswo nichts. Wie der Server gemacht ist, ist das Thema von
+      <a class="xref" href="dev-lsp.htm">Kapitel 14, „Der Sprachserver“ im Buch <cite>Entwicklerhandbuch</cite></a>; um die Erweiterungen geht es in
+      <a class="xref" href="dev-editors.htm">Kapitel 15, „Die Erweiterungen der Editoren und die Hilfen für den Debugger“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="testing.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 10. Testen</span></a><a rel="next" class="next" href="playground.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 12. Scaly im Browser</span></a></nav>
+</footer>
+</body>
+</html>

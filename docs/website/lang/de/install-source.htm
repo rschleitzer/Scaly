@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Aus einer Arbeitskopie der Quellen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-install.htm" title="Installation">
+<link rel="prev" href="install-editors.htm" title="Kapitel 4. Die Erweiterungen für die Editoren">
+<link rel="next" href="install-verifying.htm" title="Kapitel 6. Prüfen, was Sie bekommen haben">
+<link rel="index" href="index-install.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-source.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-install.htm">Installation</a></li><li><span aria-current="page">Kapitel 5. Aus einer Arbeitskopie der Quellen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.htm" data-book="0" data-label="Stichwort suchen"><a href="index-install.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-editors.htm" title="Kapitel 4. Die Erweiterungen für die Editoren"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.htm" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-verifying.htm" title="Kapitel 6. Prüfen, was Sie bekommen haben"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-source.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-install.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="install-source" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Aus einer Arbeitskopie der Quellen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-source.htm#install-source-needs"><span class="label">5.1. </span>Was eine Arbeitskopie braucht</a></li>
+<li class="section"><a href="install-source.htm#install-source-build"><span class="label">5.2. </span>Bauen</a></li>
+<li class="section"><a href="install-source.htm#install-source-install"><span class="label">5.3. </span>In den <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></a></li>
+<li class="section"><a href="install-source.htm#install-source-uninstall"><span class="label">5.4. </span>Und wieder heraus: <code class="filename">tools/<wbr>uninstall.sh</code></a></li>
+<li class="section"><a href="install-source.htm#install-source-beside"><span class="label">5.5. </span>Eine Arbeitskopie neben einem installierten Scaly</a></li>
+</ol>
+</nav>
+<p class="para">Wer Scaly ändern will, arbeitet in einer Arbeitskopie seines
+    Repositorys und baut die drei Programme dort. Dieses Kapitel sagt, was
+    dafür nötig ist, soweit es das Installieren betrifft: was der Rechner
+    braucht, welches einzelne Skript den Build erledigt, welches das Ergebnis
+    in den <code class="envar">PATH</code> bringt und welches es wieder herausnimmt, und
+    wie eine Arbeitskopie und ein installiertes Scaly auf einem Rechner
+    miteinander auskommen. Wie Scaly in allen seinen Teilen gebaut wird, ist
+    das Thema von <a class="xref" href="dev-building.htm">Kapitel 2, „Scaly bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<p class="para">Um Scaly auf ein System zu bringen, für das es keine fertigen
+    Programme gibt, ist keine Arbeitskopie nötig: Das Installationsskript baut
+    aus demselben Seed und verlangt dasselbe LLVM
+    (<a class="xref" href="install-installer.htm#install-installer-seed">Abschnitt 2.7</a>).</p>
+<section id="install-source-needs" class="section">
+<h2 class="title"><span class="label">5.1. </span>Was eine Arbeitskopie braucht</h2>
+<p class="para"><span id="install-source-needs-indexterm-1" class="indexterm"></span><span id="install-source-needs-indexterm-2" class="indexterm"></span>Das Repository liegt unter
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>Scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/Scaly
+<span class="k">cd</span> Scaly</code></pre>
+<p class="para">Gebaut wird aus dem Seed, der im Repository selbst liegt,
+      <code class="filename">seed/</code>; nötig ist deshalb, was ein Build aus dem
+      Seed braucht: LLVM 21 mit seinen Headern sowie
+      <b class="command">clang</b> mit <b class="command">clang++</b>. Die Skripte
+      einer Arbeitskopie rufen die beiden unter diesen Namen auf; der zweite
+      kompiliert die eine Datei des Compilers, die in C++ geschrieben
+      ist.</p>
+<pre class="programlisting">
+<code class="language-sh">brew install llvm@<span class="n">21</span>
+sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-dev lld-<span class="n">21</span> clang</code></pre>
+<p class="para">Die erste Zeile ist für macOS mit Homebrew, die zweite für Ubuntu.
+      Die Version ist keine Untergrenze: Es muss LLVM 21 sein. Die Skripte
+      suchen die Werkzeuge und die Bibliothek dieser Version und keiner
+      anderen, und der Compiler wird gegen diese Bibliothek gelinkt. Die
+      Skripte finden LLVM dort, wo auch das Installationsskript es findet;
+      liegt es woanders, nennt <code class="envar">LLVM21</code> sein
+      Verzeichnis.</p>
+<p class="para">Vorher muss kein Scaly installiert sein, und ein installiertes ist
+      nicht beteiligt: Die Programme werden mit den Werkzeugen von LLVM und
+      dem C-Compiler aus dem Seed gebaut.</p>
+</section>
+<section id="install-source-build" class="section">
+<h2 class="title"><span class="label">5.2. </span>Bauen</h2>
+<p class="para"><span id="install-source-build-indexterm-1" class="indexterm"></span><span id="install-source-build-indexterm-2" class="indexterm"></span>In der Wurzel der Arbeitskopie:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/build-from-seed.sh</code></pre>
+<p class="para">Das Skript prüft die Dateien des Seeds mit
+      <b class="command">shasum</b> oder <b class="command">sha256sum</b> an
+      <code class="filename">seed<span class="nb">/S</span>HA256SUMS</code> und bricht ab, wenn eine
+      abweicht; findet es keines der beiden Programme, meldet es, dass der
+      Seed nicht geprüft wurde. Dann baut es, in ein Verzeichnis der
+      Arbeitskopie, das git ignoriert:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code></td>
+<td class="entry">den Compiler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scalyc/<wbr>build/<wbr>scaly</code></td>
+<td class="entry">das Werkzeug</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">scalyc/<wbr>build/<wbr>scalyls</code></td>
+<td class="entry">den Sprachserver</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">und, mit dem soeben gebauten Compiler, das Laufzeitarchiv
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. Diese Programme sind
+      gegen die LLVM-Bibliothek des Rechners gelinkt, wie die, die das
+      Installationsskript aus dem Seed baut.</p>
+<p class="para">Ein Programm der Arbeitskopie, das mit seinem Pfad gestartet wird,
+      findet die Pakete über das aktuelle Verzeichnis: Es ist dafür gedacht,
+      in der Wurzel der Arbeitskopie gestartet zu werden. Und
+      <b class="command">scalyc</b> linkt ein Programm gegen das Archiv in
+      <code class="filename made"><span class="nb">/t</span>mp</code>, das ein Neustart des Rechners
+      löschen kann. Das Skript des nächsten Abschnitts hebt beide
+      Einschränkungen auf.</p>
+<p class="para"><code class="filename">build.sh</code> in der Wurzel tut mehr: Es schreibt
+      zuerst die Quellen neu, die aus der Grammatik erzeugt werden, ruft dann
+      das Skript von oben auf und bereitet die Schnittstellen der Pakete vor.
+      Es ist der Build für alle, die Scaly ändern, und
+      <a class="xref" href="dev-building.htm">Kapitel 2, „Scaly bauen“ im Buch <cite>Entwicklerhandbuch</cite></a> beschreibt ihn, ebenso den Build unter
+      Windows, der einen anderen Weg geht.</p>
+</section>
+<section id="install-source-install" class="section">
+<h2 class="title"><span class="label">5.3. </span>In den <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></h2>
+<p class="para"><span id="install-source-install-indexterm-1" class="indexterm"></span><span id="install-source-install-indexterm-2" class="indexterm"></span>Dies ist nicht das Installationsskript der vorigen Kapitel; es ist
+      für eine Arbeitskopie unter macOS oder Linux da.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/install.sh</code></pre>
+<p class="para">Was es tut:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Gibt es noch kein
+          <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>, baut es
+          zuerst aus dem Seed.</p>
+</li>
+<li class="listitem"><p class="para">Es baut das Laufzeitarchiv in die Arbeitskopie,
+          <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code>, wo ein Neustart es
+          nicht entfernt.</p>
+</li>
+<li class="listitem"><p class="para">Es schreibt drei kleine Skripte namens
+          <b class="command">scalyc</b>, <b class="command">scaly</b> und
+          <b class="command">scalyls</b> nach
+          <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code>. Jedes setzt
+          <code class="envar">SCALY_HOME</code> auf die Arbeitskopie, sofern die Variable
+          nicht schon gesetzt ist, und startet das Programm dieses Namens in
+          <code class="filename made">scalyc/<wbr>build/</code> des Verzeichnisses,
+          das die Variable nennt. Ist <code class="envar">SCALY_HOME</code> gesetzt,
+          findet das Programm die Pakete und das Archiv der Arbeitskopie von
+          jedem Verzeichnis aus.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="install-source-install-indexterm-3" class="indexterm"></span>Dürfen Sie nicht nach
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code> schreiben, verschiebt
+      das Skript die drei Dateien dorthin mit <b class="command">sudo</b>, das
+      nach Ihrem Passwort fragt. Ein Verzeichnis, das Ihnen gehört, braucht
+      keines:</p>
+<pre class="programlisting">
+<code class="language-sh">BINDIR=<span class="s">"$HOME/.local/bin"</span> tools/install.sh</code></pre>
+<p class="para">Am Ende meldet das Skript, ob dieses Verzeichnis in Ihrem
+      <code class="envar">PATH</code> steht; es trägt es nicht dort ein.</p>
+<p class="para">Die drei Skripte sind keine Kopien der Programme. Sie zeigen in die
+      Arbeitskopie. Wird ein Programm neu gebaut, läuft von da an das neue,
+      ohne dass dieses Skript noch einmal ausgeführt werden muss; und wird
+      eine Arbeitskopie verschoben oder entfernt, bleiben drei Skripte
+      zurück, die nichts mehr starten.</p>
+</section>
+<section id="install-source-uninstall" class="section">
+<h2 class="title"><span class="label">5.4. </span>Und wieder heraus: <code class="filename">tools/<wbr>uninstall.sh</code></h2>
+<p class="para"><span id="install-source-uninstall-indexterm-1" class="indexterm"></span><span id="install-source-uninstall-indexterm-2" class="indexterm"></span>Das andere Skript macht das rückgängig, mit demselben
+      <code class="envar">BINDIR</code>, falls eines angegeben war:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/uninstall.sh</code></pre>
+<p class="para">Es entfernt jedes der drei Skripte, wenn das Installationsskript
+      der Arbeitskopie es geschrieben hat – es sucht die Zeile, in der das
+      steht –, und lässt eine Datei dieses Namens liegen, die etwas anderes
+      ist; mit <code class="envar">FORCE</code><code class="literal">=1</code>
+      entfernt es auch sie. <b class="command">sudo</b> benutzt es nur, wenn in
+      das Verzeichnis nicht geschrieben werden darf. Es entfernt das
+      Laufzeitarchiv und die Objektdateien in
+      <code class="filename made">lib/</code>, die es kennt, und die in
+      <code class="filename made"><span class="nb">/t</span>mp</code>. Findet sich danach noch ein
+      <b class="command">scalyc</b> im <code class="envar">PATH</code>, meldet es, welches.
+      Die Programme in <code class="filename made">scalyc/<wbr>build/</code> und die
+      Quellen bleiben, wie sie sind.</p>
+</section>
+<section id="install-source-beside" class="section">
+<h2 class="title"><span class="label">5.5. </span>Eine Arbeitskopie neben einem installierten Scaly</h2>
+<p class="para"><span id="install-source-beside-indexterm-1" class="indexterm"></span><span id="install-source-beside-indexterm-2" class="indexterm"></span>Keines von beiden ändert die Programme des anderen. Gemeinsam haben
+      sie die Namen der drei Befehle, das Verzeichnis
+      <code class="filename made">.scaly</code> in Ihrem Benutzerverzeichnis mit
+      seinem Cache und seinen geholten Paketen, und eine Variable.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Namen</dt>
+<dd class="listitem"><p class="para">Welches <b class="command">scaly</b> mit einem bloßen
+            <kbd class="userinput">scaly</kbd> gestartet wird, entscheidet der
+            <code class="envar">PATH</code>: das erste darin. Die Zeile, die das
+            Installationsskript von scaly.io schreibt, stellt sein Verzeichnis
+            an den Anfang; in einer Shell, die diese Zeile liest, wird also
+            das installierte Scaly vor den Skripten in
+            <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code> gefunden.
+            <kbd class="userinput">command <span class="nb">-v</span> scaly</kbd> gibt aus, welches eine
+            Shell nimmt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Cache</dt>
+<dd class="listitem"><p class="para">Beide kompilieren Pakete in denselben Cache. Das ist
+            unbedenklich: Ein Eintrag wird unter einem Schlüssel aufbewahrt,
+            in den der Compiler eingeht, der ihn erzeugt hat
+            (<a class="xref" href="modules.htm#mod-package-cache">Abschnitt 21.3.2, „Der Cache“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_HOME</code></dt>
+<dd class="listitem"><p class="para">Die Skripte der Arbeitskopie setzen die Variable nur für das
+            Programm, das sie starten. Exportieren Sie sie stattdessen in
+            Ihrer Shell, liest jedes Scaly-Programm, das aus dieser Shell
+            gestartet wird, die Pakete des Verzeichnisses, das sie nennt –
+            auch die installierten Programme
+            (<a class="xref" href="install-keeping.htm#install-keeping-place">Abschnitt 3.4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-editors.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Die Erweiterungen für die Editoren</span></a><a rel="next" class="next" href="install-verifying.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Prüfen, was Sie bekommen haben</span></a></nav>
+</footer>
+</body>
+</html>

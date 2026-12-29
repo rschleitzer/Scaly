@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 13. Bilder in der Datei – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="ref-fonts.html" title="Kapitel 12. Schriften in der Datei">
+<link rel="next" href="ref-beneath.html" title="Kapitel 14. Die Module darunter">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-images.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 13. Bilder in der Datei</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-fonts.html" title="Kapitel 12. Schriften in der Datei"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-beneath.html" title="Kapitel 14. Die Module darunter"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-images.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-images" class="chapter">
+<h1 class="title"><span class="label">Kapitel 13. </span>Bilder in der Datei</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-images.html#ref-images-kinds"><span class="label">13.1. </span>Welche Dateien angenommen werden und wie sie hineinkommen</a></li>
+<li class="section"><a href="ref-images.html#ref-images-refused"><span class="label">13.2. </span>Welche Dateien abgelehnt werden</a></li>
+<li class="section"><a href="ref-images.html#ref-images-alpha"><span class="label">13.3. </span>Transparenz</a></li>
+<li class="section"><a href="ref-images.html#ref-images-pdf"><span class="label">13.4. </span>Ein PDF als Bild</a></li>
+<li class="section"><a href="ref-images.html#ref-images-size"><span class="label">13.5. </span>In welcher Größe ein Bild erscheint</a></li>
+<li class="section"><a href="ref-images.html#ref-images-once"><span class="label">13.6. </span>Ein Bild steht einmal in der Datei, und immer</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel beschreibt, welche Bilddateien ein Dokument annimmt,
+    was von jeder in das PDF kommt und in welcher Größe ein Bild
+    erscheint. Wie die Dateien gelesen werden, ist das Thema von
+    <a class="xref" href="dev-images.html">Kapitel 4, „Bilder und Form-Objekte“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<section id="ref-images-kinds" class="section">
+<h2 class="title"><span class="label">13.1. </span>Welche Dateien angenommen werden und wie sie hineinkommen</h2>
+<p class="para"><span id="ref-images-kinds-indexterm-1" class="indexterm"></span>Das Paket hat keine Bibliothek, mit der es Bilder dekodieren
+      könnte, und braucht meist auch keine: Ein PDF kann die Daten eines
+      JPEG und eines PNG fast so enthalten, wie sie in deren Dateien
+      stehen. Deshalb kommt ein Bild unverändert in die Datei, wo immer
+      das möglich ist, so klein, wie seine Datei war, und von seiner
+      Qualität geht unterwegs nichts verloren.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">die Datei</th>
+<th class="entry" scope="col">angenommen von</th>
+<th class="entry" scope="col">was in das PDF kommt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ein JPEG mit acht Bit pro Komponente, in Grau, in Farbe
+              oder mit vier Komponenten</td>
+<td class="entry"><code class="function">add_jpeg</code></td>
+<td class="entry">die Datei, wie sie ist</td>
+</tr>
+<tr class="row"><td class="entry">ein PNG in Grau oder in Farbe ohne Alphakanal, mit jeder
+              Bittiefe, die es bei PNG gibt</td>
+<td class="entry"><code class="function">add_png</code></td>
+<td class="entry">seine komprimierten Bildzeilen, wie sie sind</td>
+</tr>
+<tr class="row"><td class="entry">ein PNG mit einer Palette</td>
+<td class="entry"><code class="function">add_png</code></td>
+<td class="entry">seine komprimierten Bildzeilen und seine Palette, wie sie
+              sind</td>
+</tr>
+<tr class="row"><td class="entry">ein PNG mit acht Bit und einem Alphakanal, in Grau oder
+              in Farbe</td>
+<td class="entry"><code class="function">add_png</code></td>
+<td class="entry">seine Farben und seine Transparenz, dekodiert und neu
+              kodiert, als zwei Bilder</td>
+</tr>
+<tr class="row"><td class="entry">die erste Seite eines PDF</td>
+<td class="entry"><code class="function">add_pdf</code></td>
+<td class="entry">ihre Zeichenanweisungen, dekodiert, und was diese
+              nennen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Andere Arten von Bildern gibt es nicht: kein GIF, kein TIFF, kein
+      WebP.</p>
+<p class="para"><span id="ref-images-kinds-indexterm-2" class="indexterm"></span><span id="ref-images-kinds-indexterm-3" class="indexterm"></span>Ein JPEG mit vier Komponenten wird als Bild in Cyan, Magenta, Gelb und
+      Schwarz geschrieben. Die Programme von Adobe speichern die vier
+      invertiert und kennzeichnen ihre Dateien mit einem eigenen Segment,
+      das mit dem Wort <code class="literal">Adobe</code> beginnt: Hat eine Datei
+      dieses Segment, weist das PDF den Reader an, die Invertierung der
+      Werte rückgängig zu machen. Ohne das Segment werden die Werte so
+      gezeigt, wie die Datei sie enthält.</p>
+<p class="para"><span id="ref-images-kinds-indexterm-4" class="indexterm"></span>Das PDF gibt zu einem Bild seine Pixel an und ob diese grau sind,
+      aus Rot, Grün und Blau bestehen oder aus den vier Druckfarben, und
+      sonst nichts. Ein Farbprofil und ein Gammawert, die eine Datei
+      enthält, werden darin nicht genannt – bei einem PNG bleiben sie
+      zurück wie alles außer den Bildzeilen und der Palette –, und ebenso
+      wenig die Auflösung, die <code class="function">resolution</code> für das
+      Programm liest.</p>
+</section>
+<section id="ref-images-refused" class="section">
+<h2 class="title"><span class="label">13.2. </span>Welche Dateien abgelehnt werden</h2>
+<p class="para"><span id="ref-images-refused-indexterm-1" class="indexterm"></span>Wird eine Datei abgelehnt, ist die Antwort -1, und nichts von ihr
+      kommt in das Dokument. Jede Prozedur lehnt eine Datei ab, die nicht
+      von der Art ist, die sie annimmt, und ebenso die hier genannten
+      Dateien; welche <code class="function">add_pdf</code> ablehnt, steht in
+      <a class="xref" href="ref-images.html#ref-images-pdf">Abschnitt 13.4</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">JPEG</dt>
+<dd class="listitem"><p class="para"><span id="ref-images-refused-indexterm-2" class="indexterm"></span><span id="ref-images-refused-indexterm-3" class="indexterm"></span><code class="function">add_jpeg</code> folgt den Segmenten der Datei durch
+            ihre Scans bis zu der Marke, die das Bild beendet, ohne ein
+            Pixel zu dekodieren. Angenommen wird eine Datei mit einem Frame
+            und mindestens einem Scan; der Frame ist Baseline, erweitert
+            sequenziell oder progressiv und hat acht Bit pro Komponente und
+            eine, drei oder vier Komponenten: das, was ein PDF-Reader
+            dekodiert und was Kameras und Programme schreiben. Abgelehnt
+            werden ein verlustfreies, ein hierarchisches und ein
+            arithmetisch kodiertes JPEG; eines mit zwölf Bit; eines mit
+            einer anderen Anzahl von Komponenten; eines, dessen Breite oder
+            Höhe 0 ist; und eine Datei, die irgendwo vor ihrer Endmarke
+            endet oder ein Segment hat, das über ihr Ende
+            hinausreicht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PNG</dt>
+<dd class="listitem"><p class="para"><span id="ref-images-refused-indexterm-4" class="indexterm"></span><span id="ref-images-refused-indexterm-5" class="indexterm"></span><code class="function">add_png</code> liest die Datei Chunk für Chunk bis zu
+            dem, der sie beendet, <code class="literal">IEND</code>. Abgelehnt werden
+            ein PNG mit Interlacing; eines mit Alphakanal, das sechzehn Bit
+            hat; eines, dessen Breite oder Höhe 0 ist; eines ohne
+            Bildzeilen oder eines mit Farben aus einer Palette, aber ohne
+            Palette; eine Datei, die vor ihrem End-Chunk endet; und ein PNG
+            mit Alphakanal, dessen Kopf mehr Bildzeilen angibt, als seine
+            Daten enthalten können
+            (<a class="xref" href="ref-images.html#ref-images-alpha">Abschnitt 13.3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="ref-images-refused-indexterm-6" class="indexterm"></span>Ein Schaden innerhalb der komprimierten Daten wird nicht bemerkt,
+      wenn ein Bild angenommen wird, denn dabei wird nichts dekodiert: Ein
+      JPEG oder ein PNG ohne Alphakanal kommt mitsamt dem Schaden in die
+      Datei, und erst der Reader findet ihn. Was in einer Bilddatei hinter
+      dem Ende des Bildes steht, wird nicht beachtet.</p>
+<p class="para"><code class="function">probe</code> und <code class="function">resolution</code>
+      lesen nur den Kopf eines JPEG oder eines PNG, und
+      <code class="function">pdf_size</code> liest nur, was ein PDF über die Größe
+      seiner Seite angibt. Dass diese Prozeduren antworten, heißt nicht,
+      dass die Datei auch angenommen wird.</p>
+</section>
+<section id="ref-images-alpha" class="section">
+<h2 class="title"><span class="label">13.3. </span>Transparenz</h2>
+<p class="para"><span id="ref-images-alpha-indexterm-1" class="indexterm"></span><span id="ref-images-alpha-indexterm-2" class="indexterm"></span><span id="ref-images-alpha-indexterm-3" class="indexterm"></span>In einem PDF ist die Transparenz eines Bildes ein eigenes Bild, eine
+      weiche Maske; in einem PNG steht sie Pixel für Pixel neben den
+      Farben. Deshalb ist ein PNG mit Alphakanal die einzige Art von Bild,
+      die das Paket dekodiert: Es zerlegt die Bildzeilen in Farben und
+      Transparenz und schreibt beides lauflängenkodiert, mit einer
+      einfachen Kodierung, die für Zeichnungen mit einheitlichen
+      Farbflächen gut und für Fotos schlecht geeignet ist. Ein solches
+      Bild kann im PDF größer werden, als seine Datei war.</p>
+<p class="para">Dekodiert wird, wenn die Datei erzeugt wird, nicht, wenn das Bild
+      angenommen wird: <code class="function">add_png</code> bewahrt die Bildzeilen
+      nur auf. Ein Dokument, das umbrochen und vor dem Schreiben geleert
+      wird, dekodiert in diesem Durchgang nichts.</p>
+<p class="para"><span id="ref-images-alpha-indexterm-4" class="indexterm"></span>Was das Dekodieren kostet, ist durch die Größe der Datei begrenzt und
+      nicht durch das, was ihr Kopf angibt. Die Komprimierung eines PNG
+      macht aus einem Byte höchstens 1032; ein Bild, dessen Bildzeilen nach
+      der Angabe im Kopf mehr als das 1032-Fache seiner komprimierten Daten
+      ausmachen, lehnt <code class="function">add_png</code> daher ab: Eine kleine
+      Datei, die sich für riesig ausgibt, belegt keinen Speicher. Bei einem
+      angenommenen Bild brauchen die dekodierten Bildzeilen höchstens so
+      viele Bytes, und die voneinander getrennten Farben und
+      Transparenzwerte noch einmal etwa ebenso viele.</p>
+<p class="para">Ein Bild, das in jedem Pixel deckend ist, bekommt keine weiche
+      Maske. Ein Bild, dessen Bildzeilen sich beim Dekodieren als
+      beschädigt erweisen, hält die Datei nicht auf: Es wird als ein Bild
+      geschrieben, das ganz und gar durchsichtig ist, und zeigt
+      nichts.</p>
+<p class="para"><span id="ref-images-alpha-indexterm-5" class="indexterm"></span>Die Transparenz, die ein PNG mit einer Palette einzelnen Farben der
+      Palette geben kann, wird nicht gelesen: Ein solches Bild wird
+      angenommen, und alle seine Farben sind deckend.</p>
+</section>
+<section id="ref-images-pdf" class="section">
+<h2 class="title"><span class="label">13.4. </span>Ein PDF als Bild</h2>
+<p class="para"><span id="ref-images-pdf-indexterm-1" class="indexterm"></span>Zeichnungen liegen oft als PDF-Dateien vor: ein Diagramm, ein Logo,
+      eine Form aus einer Textverarbeitung. <code class="function">add_pdf</code>
+      nimmt die erste Seite einer solchen Datei an, und platziert wird sie
+      wie ein Bild; sie bleibt eine Zeichnung, scharf in jeder Größe. Was
+      ein Reader von der Seite zeigt, wird zum Rechteck des Bildes:
+      <code class="function">image</code> streckt es auf das übergebene
+      Rechteck.</p>
+<p class="para"><span id="ref-images-pdf-indexterm-2" class="indexterm"></span>Ein Reader zeigt die MediaBox der Seite oder, wenn die Seite eine
+      CropBox hat, den Teil der MediaBox, der in dieser liegt; eine CropBox,
+      die mit der MediaBox nichts gemeinsam hat, wird ignoriert. Beide
+      Boxen dürfen ihre zwei Ecken in beliebiger Reihenfolge nennen. Die
+      Zeichenanweisungen werden vollständig übernommen, und was sie
+      außerhalb dieser Box zeichnen, ist nicht zu sehen.</p>
+<p class="para"><span id="ref-images-pdf-indexterm-3" class="indexterm"></span>Eine Seite, die mit ihrem Eintrag Rotate verlangt, gedreht gezeigt zu
+      werden, wird gedreht platziert, wie ein Reader sie zeigt: um eine
+      oder mehrere Vierteldrehungen im Uhrzeigersinn. Eine Drehung, die
+      kein Vielfaches von 90 Grad ist, zählt als keine.
+      <code class="function">form_turn</code> liefert die Gradzahl
+      (<a class="xref" href="ref-document.html#ref-document-form-turn">Abschnitt 9.7.10</a>).</p>
+<p class="para"><span id="ref-images-pdf-indexterm-4" class="indexterm"></span>Manche Programme speichern eine Änderung, indem sie etwas an die
+      Datei anhängen: Ein Objekt wird an ihrem Ende noch einmal
+      geschrieben, unter derselben Nummer. Es zählt das letzte Objekt mit
+      einer Nummer; die Seite wird also so genommen, wie sie nach der
+      Änderung ist.</p>
+<p class="para">Das Paket liest PDF-Dateien nur so weit, wie es hierfür nötig ist,
+      und nicht jede Datei:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Datei muss von der einfachen Art sein, bei der die Objekte
+          eines nach dem anderen in der Datei stehen. Eine Datei, deren
+          Objekte in Objektstreams gepackt sind, wie viele neuere Programme
+          sie schreiben, wird abgelehnt. Abgelehnt wird auch eine Datei,
+          deren erste Seite keine MediaBox mit einer Breite und einer Höhe
+          hat, ferner eine, in der ein gelesenes Dictionary – das des
+          Trailers, das der Seite, das eines Streams mit
+          Zeichenanweisungen – Arrays oder Dictionarys enthält, die
+          mehr als 256 Ebenen tief verschachtelt sind, und eine, deren
+          Ressourcen, ausgeschrieben, mehr als 32 Ebenen tief verschachtelt
+          oder mehr als 256-mal so lang wären wie die Datei. So etwas kommt
+          nur in einer Datei vor, die Schaden anrichten soll.</p>
+</li>
+<li class="listitem"><p class="para"><span id="ref-images-pdf-indexterm-5" class="indexterm"></span>Die Datei muss so weit reichen, wie sie gelesen wird. Eine Datei,
+          die endet, bevor ihr Trailer die Wurzel des Dokuments genannt hat,
+          oder die im Dictionary der Seite oder in den Zeichenanweisungen
+          endet, wird abgelehnt und nie als leere Seite angenommen. Meist
+          steht der Trailer einer Datei an ihrem Ende; eine abgeschnittene
+          Datei wird deshalb in der Regel abgelehnt. Was hinter dem Trailer
+          steht – die Angabe, wo die Tabelle der Objekte steht, und die
+          Marke, die die Datei beendet –, wird nicht gelesen und darf
+          fehlen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="ref-images-pdf-indexterm-6" class="indexterm"></span>Die Zeichenanweisungen der Seite müssen unkomprimiert oder auf die
+          übliche Weise komprimiert sein, mit dem Filter namens
+          FlateDecode, für sich allein oder als Liste mit diesem einen
+          Filter. Ein anderer Filter, mehrere Filter hintereinander und ein
+          für den Filter angegebener Prädiktor werden abgelehnt, ebenso
+          beschädigte komprimierte Daten.</p>
+</li>
+<li class="listitem"><p class="para">Was die Seite außer ihren Anweisungen braucht – ihre
+          Ressourcen –, muss sich an Ort und Stelle ausschreiben lassen:
+          Grafikzustände, mit Namen angegebene Farbräume, eine Schrift, die
+          nur genannt wird. Eine Seite, die ein eigenes Bild oder eine in
+          ihrer Datei eingebettete Schrift braucht, wird abgelehnt, denn
+          diese sind Streams. Ein Objekt, das die Ressourcen nennen und das
+          die Datei nicht hat, gilt als leer und ist kein Grund, die
+          Seite abzulehnen. Angenommen wird also eine Zeichnung aus Linien,
+          Kurven und gefüllten Flächen; Text darin nur, wenn seine Schrift
+          eine ist, die ein Reader hat.</p>
+</li>
+</ul>
+</div>
+<p class="para">Von einer Datei mit mehreren Seiten wird die erste genommen; eine
+      andere lässt sich nicht verlangen.</p>
+</section>
+<section id="ref-images-size" class="section">
+<h2 class="title"><span class="label">13.5. </span>In welcher Größe ein Bild erscheint</h2>
+<p class="para"><span id="ref-images-size-indexterm-1" class="indexterm"></span>Ein Bild hat immer die Größe des Rechtecks, das an
+      <code class="function">image</code> übergeben wird: Es wird waagerecht und
+      senkrecht gestreckt, bis es das Rechteck füllt. Das Seitenverhältnis
+      zu erhalten ist eine Rechenaufgabe für das Programm. Ist die Breite
+      gewählt, ist die Höhe gleich der Breite mal
+      <code class="function">image_<wbr>height</code> geteilt durch
+      <code class="function">image_<wbr>width</code>. Bei der Seite eines PDF, die um 90
+      oder 270 Grad gedreht gezeigt wird, ist es umgekehrt, denn diese
+      beiden Funktionen berücksichtigen die Drehung nicht.</p>
+<p class="para"><span id="ref-images-size-indexterm-2" class="indexterm"></span>Die Größe, die eine Bilddatei für sich selbst angibt, ergibt sich aus
+      ihren Pixeln und ihrer Auflösung. <code class="function">resolution</code>
+      liefert Tausendstel eines Pixels pro Zoll, und ein Zoll sind
+      72000 Tausendstel eines Punkts; mit den Pixeln, die
+      <code class="function">probe</code> oder das angenommene Bild liefert, gilt
+      also:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Breite in Tausendsteln eines Punkts ist die Anzahl der
+          Pixel in der Breite mal 72000, geteilt durch die Pixel pro Zoll
+          – das heißt durch ein Tausendstel dessen, was
+          <code class="function">resolution</code> geliefert hat.</p>
+</li>
+<li class="listitem"><p class="para">Ein Bild von 600 Pixeln bei 300 Pixeln pro Zoll ist 600 mal
+          72000 geteilt durch 300, also 144000 breit: zwei Zoll.</p>
+</li>
+</ul>
+</div>
+<p class="para">Bei einer Datei, die keine Auflösung angibt, gelten 72 Pixel pro
+      Zoll, ein Pixel pro Punkt. Für die Seite eines PDF liefern
+      <code class="function">image_<wbr>width</code> und
+      <code class="function">image_<wbr>height</code> unmittelbar die Größe ihrer Box in
+      Tausendsteln eines Punkts. <code class="function">pdf_size</code> tut das ohne
+      ein Dokument und liefert die Größe der Seite, wie sie gezeigt wird:
+      Bei einer um 90 oder 270 Grad gedrehten Seite sind Breite und Höhe
+      vertauscht. Das Programm <code class="literal">images<span class="nb">-s</span>ize</code> aus
+      <a class="xref" href="images.html">Kapitel 5</a> führt all das vor.</p>
+</section>
+<section id="ref-images-once" class="section">
+<h2 class="title"><span class="label">13.6. </span>Ein Bild steht einmal in der Datei, und immer</h2>
+<p class="para"><span id="ref-images-once-indexterm-1" class="indexterm"></span>Ein angenommenes Bild steht einmal in der Datei – als ein Objekt, mit
+      einer weichen Maske als zwei –, gleichgültig, wie oft und auf wie
+      vielen Seiten es platziert wird: Ein Logo auf jeder Seite kostet
+      seine Bytes nur einmal. Die Kehrseite ist: Jedes angenommene Bild
+      wird geschrieben, ob eine Seite es platziert oder nicht. Ein
+      Programm, das ein Bild annehmen lässt, um seine Größe zu erfahren, und
+      es dann weglässt, hat es trotzdem in der Datei;
+      <code class="function">probe</code> sieht nach, ohne das Bild
+      anzunehmen.</p>
+<p class="para"><code class="function">clear</code> vergisst die Bilder, und ihre Nummern
+      beginnen wieder bei 0: Ein Programm, das seine Seiten zweimal setzt,
+      übergibt seine Bilder in jedem Durchgang neu.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 12. Schriften in der Datei</span></a><a rel="next" class="next" href="ref-beneath.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 14. Die Module darunter</span></a></nav>
+</footer>
+</body>
+</html>

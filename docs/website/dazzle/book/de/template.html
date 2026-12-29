@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 26. Von der Vorlage zum Generator – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung">
+<link rel="prev" href="prototype.html" title="Kapitel 25. Ein Prototyp, ein Modell und ein Metamodell">
+<link rel="next" href="extending.html" title="Kapitel 27. Das Modell erweitern">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../template.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="transformation.html">Teil III. Transformation und Codegenerierung</a></li><li><span aria-current="page">Kapitel 26. Von der Vorlage zum Generator</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="prototype.html" title="Kapitel 25. Ein Prototyp, ein Modell und ein Metamodell"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="extending.html" title="Kapitel 27. Das Modell erweitern"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../template.html">English</a></nav>
+</header>
+<main id="text">
+<section id="template" class="chapter">
+<h1 class="title"><span class="label">Kapitel 26. </span>Von der Vorlage zum Generator</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="template.html#template-nothing"><span class="label">26.1. </span>Ein Generator, der nichts tut</a></li>
+<li class="section"><a href="template.html#template-file"><span class="label">26.2. </span>Eine leere Datei</a></li>
+<li class="section"><a href="template.html#template-procedures"><span class="label">26.3. </span>Der umständliche Teil bekommt einen Namen</a></li>
+<li class="section"><a href="template.html#template-modules"><span class="label">26.4. </span>Module</a></li>
+<li class="section"><a href="template.html#template-paste"><span class="label">26.5. </span>Die Vorlage: eine Datei als eine Zeichenkette</a></li>
+<li class="section"><a href="template.html#template-cut"><span class="label">26.6. </span>Die Zeichenkette aufschneiden</a></li>
+<li class="section"><a href="template.html#template-repeated"><span class="label">26.7. </span>Ein Teil, der sich wiederholt</a></li>
+<li class="section"><a href="template.html#template-inline"><span class="label">26.8. </span>Zurück an seinen Platz</a></li>
+<li class="section"><a href="template.html#template-names"><span class="label">26.9. </span>Feste Namen aus dem Modell</a></li>
+<li class="section"><a href="template.html#template-quotes"><span class="label">26.10. </span>Anführungszeichen und umgekehrte Schrägstriche</a></li>
+<li class="section"><a href="template.html#template-markup"><span class="label">26.11. </span>Eine Vorlage, die Markup ist</a></li>
+<li class="section"><a href="template.html#template-exercise"><span class="label">26.12. </span>Eine Übung</a></li>
+<li class="section"><a href="template.html#template-switch"><span class="label">26.13. </span>Neben der Referenz und dann an ihrer Stelle</a></li>
+<li class="section"><a href="template.html#template-directory"><span class="label">26.14. </span>Was die Satzmaschine dafür hat</a></li>
+<li class="section"><a href="template.html#template-method"><span class="label">26.15. </span>Die Methode im Rückblick</a></li>
+</ol>
+</nav>
+<p class="para">Das vorige Kapitel hat drei Dinge hinterlassen: ein Verzeichnis
+    <code class="filename">shop</code> mit vier von Hand geschriebenen Dateien, die
+    Referenz; ein Modell <code class="filename">shop.xml</code>, das angibt, was in
+    diesen Dateien variiert; und im Modell dessen Metamodell. In diesem
+    Kapitel entsteht der Generator. Das geschieht in etwa zwanzig
+    Schritten, und nach jedem Schritt wird der Generator ausgeführt und
+    das, was er geschrieben hat, mit der Referenz verglichen. Ein Schritt,
+    der am Vergleich nichts ändert, hat nur aufgeräumt. Verschwindet nach
+    einem Schritt eine Datei aus der Liste der Unterschiede, so war er ein
+    Fortschritt. Kommt nach einem Schritt eine Datei zur Liste
+    <em class="emphasis">hinzu</em>, so war er ein Fehler, gefunden eine Minute,
+    nachdem er gemacht wurde. Erzeugen und vergleichen:
+    Das ist der Takt des ganzen Kapitels.</p>
+<p class="para">Die Zustände des Generators liegen in den Verzeichnissen
+    <code class="filename">s01</code> bis <code class="filename">s21</code> der Beispiele,
+    sodass Sie jeden von ihnen ausführen und ansehen können. An Ihrem
+    eigenen Schreibtisch gibt es nur einen Generator, und den ändern
+    Sie.</p>
+<section id="template-nothing" class="section">
+<h2 class="title"><span class="label">26.1. </span>Ein Generator, der nichts tut</h2>
+<p class="para">Der erste Generator ist ein Stylesheet mit einer einzigen Regel,
+      und diese Regel erzeugt nichts. Er steht in der Datei
+      <code class="filename">generate.dsl</code> im Verzeichnis
+      <code class="filename">s01</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">element</span> schema
+  (empty-sosofo))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d s01/generate.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para">Die erste Zeile ist in jedem Stylesheet dieselbe (was sie
+      bedeutet, steht in <a class="xref" href="specifications.html">Kapitel 34, „Stylesheets als Dokumente“</a>). Die Regel
+      besagt, dass das Ergebnis für das Element <code class="literal">schema</code>,
+      das oberste des Modells, <code class="literal">(empty-<wbr>sosofo)</code> ist, also
+      nichts (<a class="xref" href="rules.html#rules-sosofo">Abschnitt 8.5</a>). Eine Regel geht nur dann zu
+      den Kindern ihres Elements weiter, wenn das in ihr steht. Damit ist
+      das ganze Modell abgehandelt.</p>
+<p class="para">Ein Lauf ohne Ausgabe sieht nicht nach einem Schritt aus. Nach
+      ihm ist aber bekannt, dass die Umgebung in Ordnung ist: Die
+      Satzmaschine wird gefunden, die Deklaration für XML liegt neben den
+      Dateien, das Modell wird gelesen und ist gültig, das Stylesheet wird
+      gelesen und enthält keinen Fehler. Was von hier an schiefgeht, liegt
+      an der letzten Änderung.</p>
+</section>
+<section id="template-file" class="section">
+<h2 class="title"><span class="label">26.2. </span>Eine leere Datei</h2>
+<p class="para">Der zweite Generator schreibt eine Datei. Das ist das Kleinste,
+      was ein Generator tun kann. Damit sich das Erzeugte mit der Referenz
+      vergleichen lässt, kommt es in ein eigenes Verzeichnis neben ihr,
+      <code class="filename">shop.generated</code>. Die Datei
+      <code class="filename">s02<span class="nb">/g</span>enerate.dsl</code> sieht hinter ihrer ersten Zeile
+      so aus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
+
+(<span class="k">element</span> schema
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"shop.generated/check.py"</span>
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> <span class="s">""</span>)))</code></pre>
+<p class="para">Das Backend, das Text schreibt, hat eigene Flow-Objekt-Klassen.
+      Die Norm kennt sie nicht, und deshalb deklariert ein Stylesheet sie,
+      bevor es sie verwendet
+      (<a class="xref" href="transform-backend.html#transform-backend-classes">Abschnitt 28.2</a>). Eine
+      <code class="literal">entity</code> ist eine Datei der Ausgabe, und
+      <code class="literal">system<span class="nb">-i</span>d:</code> gibt ihren Namen an. Was die
+      Entität enthält, wird in die Datei geschrieben.
+      Eine <code class="literal">formatting-<wbr>instruction</code> ist Text, der genau so
+      geschrieben wird, wie er in <code class="literal">data:</code> steht; hier ist
+      es gar kein Text. Die Regel wird einmal angewandt, denn ein Modell
+      hat ein einziges <code class="literal">schema</code>, und so wird eine Datei
+      geschrieben:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d s02/generate.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+dazzle:E: cannot open output file "shop.generated/check.py" (No such file or directory)
+status 1</pre>
+<p class="para">Die Datei wird nicht geschrieben. Eine <code class="literal">entity</code>
+      schreibt eine Datei, legt aber das Verzeichnis nicht an, in dem die
+      Datei liegen soll. Die Satzmaschine meldet, was sie nicht tun konnte,
+      und der Exit-Status des Laufs ist 1
+      (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13</a>). Ist das Verzeichnis von Hand
+      angelegt, so bleibt der Lauf stumm:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir shop.generated &#38;&#38; dazzle -t sgml -d s02/generate.dsl xml.dcl shop.xml</kbd>
+$ <kbd class="userinput">diff -r -q shop shop.generated</kbd>
+Only in shop: Article.py
+Only in shop: Customer.py
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para"><span id="template-file-indexterm-1" class="indexterm"></span>Der zweite Befehl ist der Vergleich mit der Referenz, hier zum
+      ersten Mal. Mit der Option <code class="option"><span class="nb">-r</span></code> vergleicht
+      <b class="command">diff</b> zwei Verzeichnisse mit allem, was darin ist,
+      und mit <code class="option"><span class="nb">-q</span></code> nennt es die Dateien, die sich
+      unterscheiden, statt ihre Unterschiede zu zeigen. Die vier Zeilen
+      sind die Arbeit, die noch zu tun ist, und von jetzt an der Maßstab
+      für jeden Schritt: Drei Dateien werden noch gar nicht geschrieben,
+      und eine ist da und leer.</p>
+<p class="para">Der Name der Datei gilt von dem Verzeichnis aus, in dem der
+      Befehl gegeben wurde, nicht von dem aus, in dem das Stylesheet oder
+      das Modell liegt (<a class="xref" href="files.html#files-entity">Abschnitt 29.2</a>). Alle Befehle
+      dieses Kapitels werden in dem Verzeichnis gegeben, das
+      <code class="filename">shop</code> und das Modell enthält.</p>
+</section>
+<section id="template-procedures" class="section">
+<h2 class="title"><span class="label">26.3. </span>Der umständliche Teil bekommt einen Namen</h2>
+<p class="para">Zwei ineinander liegende Flow-Objekte und zwei Merkmale sind
+      viel Schreibarbeit für <span class="quote">„eine Datei mit diesem Namen und diesem
+      Inhalt“</span>, und der Generator braucht das für jede Datei, die er
+      schreibt. Das Paar kommt deshalb in eine Prozedur
+      (<a class="xref" href="definitions.html#definitions-procedures">Abschnitt 3.3</a>): Die Definition nennt die
+      Prozedur und ihre Parameter, und ihr letzter Ausdruck ist der Wert
+      eines Aufrufs.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (create-file filename content)
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> filename
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> content)))</code></pre>
+<p class="para">Eine Prozedur, die ein Sosofo liefert, kann überall verwendet
+      werden, wo ein Sosofo stehen darf. Die Regel könnte jetzt also
+      <code class="literal">create<span class="nb">-f</span>ile</code> mit einem Namen und einer leeren
+      Zeichenkette aufrufen. Der Generator geht einen Schritt weiter und
+      gibt jeder Datei der Ausgabe eine eigene Prozedur, die den Namen der
+      Datei kennt und später auch ihren Inhalt kennen wird:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (check-file)
+  (create-file
+    <span class="s">"shop.generated/check.py"</span>
+    <span class="s">""</span>))
+
+(<span class="k">element</span> schema
+  (check-file))</code></pre>
+<p class="para">Die Regel liest sich nun wie eine Liste der Dateien, in die ein
+      Schema geschrieben wird, und diese Gestalt behält sie. Den Generator
+      auszuführen und zu vergleichen sind zwei Befehle, und zwischen zwei
+      Läufen muss ein Verzeichnis geleert werden. Das Skript
+      <code class="filename">try.sh</code> erledigt das alles, und zwar für den
+      Generator in dem Verzeichnis, das man ihm angibt:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># try.sh GENERATOR [MODEL]: generate with the generator in that directory,</span>
+<span class="c"># and say which files are not what the reference has</span>
+rm -rf shop.generated
+mkdir shop.generated
+dazzle -t sgml -d <span class="e">$1</span>/generate.dsl xml.dcl <span class="e">${2:-shop.xml}</span>
+diff -r -q shop shop.generated &#38;&#38; <span class="k">echo</span> <span class="s">"No difference."</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s03</kbd>
+Only in shop: Article.py
+Only in shop: Customer.py
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Es sind dieselben vier Zeilen. Der Schritt hat geändert, wie der
+      Generator geschrieben ist, aber nichts an dem, was er schreibt, und
+      der Vergleich bestätigt das.</p>
+</section>
+<section id="template-modules" class="section">
+<h2 class="title"><span class="label">26.4. </span>Module</h2>
+<p class="para"><span id="template-modules-indexterm-1" class="indexterm"></span>Die Datei könnte nun mit jedem Schritt wachsen. Sie wird
+      aufgeteilt, bevor es dazu kommt und solange es fast nichts zu
+      verschieben gibt: in eine Hauptdatei, die der Satzmaschine übergeben
+      wird und die Regeln enthält, eine Datei mit Helfern und je eine Datei
+      für jede Art von Datei, die erzeugt wird. Die Teile sind Entitäten
+      des Stylesheets. Sie werden in seinen ersten Zeilen deklariert, und
+      dort, wo ihr Text stehen soll, steht eine Entitätsreferenz
+      (<a class="xref" href="organising.html#organising-parts">Abschnitt 23.2</a>).
+      <code class="filename">s04<span class="nb">/g</span>enerate.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY utilities SYSTEM <span class="s">"utilities.dsl"</span>&#62;
+&#60;!ENTITY check     SYSTEM <span class="s">"check.dsl"</span>&#62;
+&#60;!ENTITY record    SYSTEM <span class="s">"record.dsl"</span>&#62;
+]&#62;
+
+&#38;utilities<span class="c">;</span>
+&#38;check<span class="c">;</span>
+&#38;record<span class="c">;</span>
+
+(<span class="k">element</span> schema
+  (sosofo-append
+    (check-file)
+    (process-children)))
+
+(<span class="k">element</span> record
+  (record-file))</code></pre>
+<p class="para"><code class="filename">utilities.dsl</code> enthält, was in der einen
+      Datei oben stand, die beiden Deklarationen und
+      <code class="literal">create<span class="nb">-f</span>ile</code>; <code class="filename">check.dsl</code>
+      enthält <code class="literal">check<span class="nb">-f</span>ile</code>. Ein solcher Teil hat keine
+      eigene erste Zeile: Der Parser liest ihn an der Stelle der
+      Entitätsreferenz, als stünde sein Text dort.</p>
+<p class="para">Die Regel für das Schema ist gewachsen.
+      <code class="literal">(process-<wbr>children)</code> geht zu den Kindern des
+      aktuellen Elements weiter, hier zu den Datensätzen, und wendet auf
+      jedes Kind die Regel an, die dafür gilt
+      (<a class="xref" href="rules.html#rules-model">Abschnitt 8.1</a>). Eine Regel hat ein einziges
+      Ergebnis, und <code class="literal">sosofo-<wbr>append</code> bildet aus mehreren
+      Ergebnissen eines, indem es sie aneinanderreiht
+      (<a class="xref" href="rules.html#rules-sosofo">Abschnitt 8.5</a>). Das Schema schreibt also seine
+      eigene Datei und lässt dann jeden Datensatz eine schreiben. Dafür
+      sorgen die zweite Regel und die Prozedur in
+      <code class="filename">record.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      <span class="s">"shop.generated/"</span>
+      (attribute-string <span class="s">"name"</span> (current-node))
+      <span class="s">".py"</span>)
+    <span class="s">""</span>))</code></pre>
+<p class="para">Der Name der Datei ist keine feste Zeichenkette mehr. Drei
+      Prozeduren der Sprache bilden ihn, und alle drei werden von hier an
+      auf jeder Seite verwendet. <code class="literal">(current<span class="nb">-n</span>ode)</code> ist das
+      Element, auf das die Regel gerade angewandt wird, hier ein Datensatz
+      nach dem anderen (<a class="xref" href="tree.html#tree-current">Abschnitt 7.8</a>).
+      <code class="literal">attribute-<wbr>string</code> liefert den Wert eines Attributs
+      eines Knotens als Zeichenkette
+      (<a class="xref" href="tree.html#tree-attributes">Abschnitt 7.3</a>).
+      <code class="literal">string-<wbr>append</code> hängt Zeichenketten aneinander
+      (<a class="xref" href="expressions.html#expressions-strings">Abschnitt 2.4</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s04</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">In zwei Zeilen steht statt <span class="quote">„only in
+      <code class="filename">shop</code>“</span> (nur dort vorhanden) jetzt
+      <span class="quote">„differ“</span> (unterscheiden sich): Die Dateien der beiden
+      Datensätze werden geschrieben, mit ihren Namen aus dem Modell, und
+      sind leer. Der Aufbau des Generators ist damit vollständig. Es fehlt noch alles,
+      was er erzeugt.</p>
+</section>
+<section id="template-paste" class="section">
+<h2 class="title"><span class="label">26.5. </span>Die Vorlage: eine Datei als eine Zeichenkette</h2>
+<p class="para">Der Inhalt der Datei eines Datensatzes kommt auf dem kürzesten
+      Weg in den Generator. Öffnen Sie
+      <code class="filename">shop<span class="nb">/C</span>ustomer.py</code>, kopieren Sie den ganzen
+      Inhalt, und fügen Sie ihn in <code class="filename">record.dsl</code> zwischen
+      den beiden Anführungszeichen der leeren Zeichenkette ein:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      <span class="s">"shop.generated/"</span>
+      (attribute-string <span class="s">"name"</span> (current-node))
+      <span class="s">".py"</span>)
+    <span class="s">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class Customer:
+    full_name: str = None
+    email: str = None
+"</span>))</code></pre>
+<p class="para">Eine Zeichenkette der Ausdruckssprache darf sich über beliebig
+      viele Zeilen erstrecken, und ihre Zeilenenden sind Zeichen wie alle
+      anderen. Das macht dieses Vorgehen möglich: Der Text einer Datei
+      steht im Generator so, wie er in der Datei steht, Zeile für Zeile,
+      und lässt sich dort lesen. Ein solcher Text heißt
+      <dfn class="firstterm">Vorlage</dfn><span id="template-paste-indexterm-1" class="indexterm"></span>: ein Stück dessen, was erzeugt werden
+      soll, mit Lücken, die erst noch entstehen müssen.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s05; diff shop/Article.py shop.generated/Article.py</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+6,8c6,8
+&#60; class Article:
+&#60;     title: str = None
+&#60;     price_cents: int = None
+---
+&#62; class Customer:
+&#62;     full_name: str = None
+&#62;     email: str = None</pre>
+<p class="para"><code class="filename">Customer.py</code> ist aus der Liste verschwunden:
+      Die Datei wird erzeugt und stimmt Zeichen für Zeichen mit der von
+      Hand geschriebenen überein. <code class="filename">Article.py</code> steht
+      noch darin, und die Unterschiede, die der zweite Befehl zeigt, sind
+      genau die zwischen einem Kunden und einem Artikel. Beide Dateien
+      wurden aus derselben Zeichenkette geschrieben. Ein Exemplar ist
+      richtig, und das andere hat den Inhalt des ersten. Das ist der
+      Zustand, von dem aus eine Vorlage zum Generator wird, und was noch zu
+      tun ist, steht auf dem Bildschirm, in den Zeilen, die mit
+      <code class="literal">&#60;</code> und <code class="literal">&#62;</code>
+      beginnen.</p>
+</section>
+<section id="template-cut" class="section">
+<h2 class="title"><span class="label">26.6. </span>Die Zeichenkette aufschneiden</h2>
+<p class="para"><span id="template-cut-indexterm-1" class="indexterm"></span>Zwei Änderungen schaffen die erste Lücke. Die Zeichenkette kommt
+      als einziges Argument in einen Aufruf von
+      <code class="literal">string-<wbr>append</code>, was nichts ändert. Und das Wort
+      <code class="literal">Customer</code> hinter <code class="literal">class</code> wird
+      ersetzt durch</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="s">"(attribute-string "</span>name<span class="s">" (current-node))"</span></code></pre>
+<p class="para">mitsamt den beiden Anführungszeichen außen.
+      <code class="filename">s06<span class="nb">/r</span>ecord.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      <span class="s">"shop.generated/"</span>
+      (attribute-string <span class="s">"name"</span> (current-node))
+      <span class="s">".py"</span>)
+    (string-append
+<span class="s">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "</span>(attribute-string <span class="s">"name"</span> (current-node))<span class="s">":
+    full_name: str = None
+    email: str = None
+"</span>)))</code></pre>
+<p class="para">Sehen Sie sich an, was die beiden Anführungszeichen bewirkt
+      haben. Das erste beendet die Zeichenkette, die in der Zeile mit dem
+      Kommentar begonnen hat. Das zweite beginnt eine neue Zeichenkette,
+      die bis zum Ende der Vorlage reicht. Zwischen ihnen, außerhalb jeder
+      Zeichenkette, steht ein Ausdruck. Aus dem einen Argument von
+      <code class="literal">string-<wbr>append</code> sind drei geworden: der Text vor dem
+      Namen, der aus dem Modell berechnete Name und der Text dahinter. Was
+      eingefügt wurde, sieht wie eine umgestülpte Zeichenkette aus: Die
+      Anführungszeichen stehen um den Ausdruck statt um den Text. Dieser
+      Handgriff trägt das ganze Kapitel. Wo in der Vorlage etwas steht, das
+      variiert, schneidet ein Paar Anführungszeichen sie auf, und in den
+      Schnitt kommt als Ausdruck, was variiert.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s06; diff shop/Article.py shop.generated/Article.py</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+7,8c7,8
+&#60;     title: str = None
+&#60;     price_cents: int = None
+---
+&#62;     full_name: str = None
+&#62;     email: str = None</pre>
+<p class="para">Die Klasse des Artikels hat ihren Namen. Die Felder sind noch die
+      des Kunden.</p>
+</section>
+<section id="template-repeated" class="section">
+<h2 class="title"><span class="label">26.7. </span>Ein Teil, der sich wiederholt</h2>
+<p class="para"><span id="template-repeated-indexterm-1" class="indexterm"></span>Ein Datensatz hat so viele Felder, wie das Modell ihm gibt, und
+      die Vorlage hat zwei, weil der Kunde zwei hat. Ein Teil, der für jedes
+      von mehreren Dingen einmal erzeugt werden soll, wird in vier
+      Handgriffen behandelt, und nach jedem wird der Generator
+      ausgeführt.</p>
+<p class="para"><em class="emphasis">Lassen Sie einen übrig.</em> Von den beiden
+      Zeilen für die Felder wird die zweite gelöscht. <em class="emphasis">Schneiden
+      Sie ihn heraus.</em> Ein Paar Anführungszeichen kommt vor die
+      Zeile, die übrig ist, ein weiteres Paar dahinter, und in jedes Paar
+      kommt ein Zeilenende, sodass das Stück vom Text ringsum abgesetzt
+      ist. <code class="filename">s06b<span class="nb">/r</span>ecord.dsl</code> ab der achten
+      Zeile:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="s">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "</span>(attribute-string <span class="s">"name"</span> (current-node))<span class="s">":
+"</span>
+<span class="s">"    full_name: str = None
+"</span>
+<span class="s">""</span>)))</code></pre>
+<p class="para">Die Vorlage besteht jetzt aus vier Zeichenketten und einem
+      Ausdruck. Die dritte Zeichenkette ist die Zeile für ein Feld mitsamt
+      ihrem Zeilenende. Die vierte ist das, was in der Datei auf die Felder
+      folgt, und das ist nichts: eine leere Zeichenkette, an der sich
+      <code class="literal">string-<wbr>append</code> nicht stört.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s06b; diff shop/Customer.py shop.generated/Customer.py</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+8d7
+&#60;     email: str = None</pre>
+<p class="para">Der Kunde steht wieder auf der Liste, ihm fehlt ein Feld. Ein
+      Schritt, der den Vergleich verschlechtert, ist in Ordnung, wenn das
+      beabsichtigt war, und hier zeigt der Bildschirm die Zeile, die
+      herausgenommen wurde.</p>
+<p class="para"><em class="emphasis">Geben Sie ihm einen Namen.</em> Das abgesetzte
+      Stück zieht in eine eigene Prozedur am Ende der Datei um, und ein
+      Aufruf dieser Prozedur füllt die Lücke, die es hinterlässt.
+      <code class="filename">s07<span class="nb">/r</span>ecord.dsl</code> ab derselben Zeile:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="s">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "</span>(attribute-string <span class="s">"name"</span> (current-node))<span class="s">":
+"</span>
+      (field-line)
+<span class="s">""</span>)))
+
+(<span class="k">define</span> (field-line)
+  (string-append
+<span class="s">"    full_name: str = None
+"</span>))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s07</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Nichts hat sich geändert, und so soll es sein. <em class="emphasis">Rufen
+      Sie ihn für jedes Ding auf.</em> Die Prozedur soll für jedes Feld
+      des Datensatzes einmal aufgerufen werden, und jeder Aufruf muss
+      wissen, für welches Feld er gilt. Also bekommt die Prozedur einen
+      Parameter, den Knoten des Feldes, und fragt diesen Knoten nach dem,
+      was variiert. Dazu dienen zwei kleine Helfer in
+      <code class="filename">utilities.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
+
+(<span class="k">define</span> (type-of node)
+  (attribute-string <span class="s">"type"</span> node))</code></pre>
+<p class="para">Mit ihnen schneidet die Prozedur ihre Zeile zweimal auf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (field-line node)
+  (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>))</code></pre>
+<p class="para">In der Vorlage tritt an die Stelle des Aufrufs
+      <code class="literal">(field<span class="nb">-l</span>ine)</code> ein Ausdruck, der die Prozedur für
+      jedes Feld aufruft und zusammenfügt, was die Aufrufe liefern:</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (apply
+        string-append
+        (map
+          field-line
+          (node-list-&#62;list
+            (children (current-node)))))</code></pre>
+<p class="para">Einen Ausdruck mit so vielen Klammern liest man von innen nach
+      außen. Dann sagt er in fünf einfachen Schritten, was er tut.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="literal">(current<span class="nb">-n</span>ode)</code> ist der Datensatz, dessen
+          Datei gerade geschrieben wird.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">children</code> liefert seine Kinder: die Felder.
+          Sie kommen als Knotenliste. Das ist die Art von Wert, in der die
+          Satzmaschine Knoten eines Dokuments liefert
+          (<a class="xref" href="tree.html#tree-nodes">Abschnitt 7.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code> bildet aus der Knotenliste
+          eine gewöhnliche Liste, in der jedes Glied ein Knoten ist. Die
+          Prozeduren, die mit Listen arbeiten, nehmen keine Knotenlisten
+          an.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">map</code> ruft für jedes Glied einer Liste eine
+          Prozedur auf und liefert die Liste dessen, was die Aufrufe
+          geliefert haben (<a class="xref" href="lists.html#lists-map">Abschnitt 5.5</a>). Die Prozedur ist
+          <code class="literal">field<span class="nb">-l</span>ine</code>, angegeben mit ihrem Namen und ohne
+          Klammern: Mit Klammern würde sie schon hier aufgerufen, einmal
+          und ohne Feld. Das Ergebnis ist eine Liste von Zeichenketten, für
+          jedes Feld eine Zeile Python.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">apply</code> ruft eine Prozedur auf und übergibt
+          ihr die Glieder einer Liste als Argumente. Die Prozedur ist
+          <code class="literal">string-<wbr>append</code>, und so wird aus den Zeilen eine
+          einzige Zeichenkette.</p>
+</li>
+</ol>
+</div>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s08</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Beide Datensätze sind aus der Liste verschwunden. In
+      <code class="filename">record.dsl</code> ist nirgends mehr von einem Kunden
+      die Rede und auch nicht von zwei Feldern.</p>
+</section>
+<section id="template-inline" class="section">
+<h2 class="title"><span class="label">26.8. </span>Zurück an seinen Platz</h2>
+<p class="para"><span id="template-inline-indexterm-1" class="indexterm"></span>Der Generator ist richtig und hat unterwegs etwas verloren. Die
+      Vorlage eines Datensatzes war ein Abbild der Datei: Wer den erzeugten
+      Code ändern wollte, fand die Stelle, indem er nach dem suchte, wie
+      der Code aussieht. Jetzt steht die Zeile für ein Feld unter einem
+      Namen am Ende der Datei, und dort, wo sie früher stand, stehen sechs
+      Zeilen, in denen es um Listen geht. Ein Generator bleibt leicht zu
+      ändern, solange jedes Stück des erzeugten Texts in ihm dort steht, wo
+      man es sucht, wenn man vom erzeugten Text ausgeht. Also kehrt die Zeile
+      zurück, und zwar in zwei Schritten.</p>
+<p class="para">Der erste Schritt nimmt die sechs Zeilen weg. Sie besagen
+      <span class="quote">„tu das für jedes Feld und füge die Ergebnisse
+      zusammen“</span>, sie werden überall gebraucht, wo sich etwas
+      wiederholt, und sie haben mit Datensätzen nichts zu tun. Aus ihnen
+      wird ein Helfer in <code class="filename">utilities.dsl</code>, der die
+      Prozedur, die er aufrufen soll, als Argument bekommt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-fields proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list
+        (children (current-node))))))</code></pre>
+<p class="para">Die zweite Hälfte von <code class="filename">s09<span class="nb">/r</span>ecord.dsl</code> lautet
+      dann:</p>
+<pre class="programlisting">
+<code class="language-dsssl">class <span class="s">"(attribute-string "</span>name<span class="s">" (current-node))"</span>:
+<span class="s">"
+      (apply-to-fields field-line))))
+
+(define field-line
+  (lambda (node)
+    (string-append
+"</span>    <span class="s">"(name-of node)"</span>: <span class="s">"(type-of node)"</span> = None
+<span class="s">")))</span></code></pre>
+<p class="para">Beim Aufräumen ist auch die leere Zeichenkette am Ende
+      verschwunden. Die Definition von <code class="literal">field<span class="nb">-l</span>ine</code> ist in
+      einer anderen Form geschrieben als zuvor und besagt dasselbe. Eine
+      Definition mit dem Namen und den Parametern in Klammern ist die
+      Kurzschreibweise für das, was hier steht: ein
+      <code class="literal">lambda</code>-Ausdruck, dessen Wert eine Prozedur ohne
+      Namen ist, und eine Definition, die diesem Wert einen Namen gibt
+      (<a class="xref" href="definitions.html#definitions-lambda">Abschnitt 3.4</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s09</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Die lange Form zeigt, was der zweite Schritt tun kann. Ein
+      <code class="literal">lambda</code>-Ausdruck darf überall stehen, wo eine
+      Prozedur erwartet wird, und der Name <code class="literal">field<span class="nb">-l</span>ine</code>
+      wird nur an einer Stelle verwendet, als Argument von
+      <code class="literal">apply-<wbr>to-<wbr>fields</code>. Also wird der Ausdruck aus der
+      Definition ausgeschnitten und dort anstelle des Namens eingefügt,
+      wobei man die Klammern zählt. Die Definition ist nun leer und wird
+      gelöscht. <code class="filename">s10<span class="nb">/r</span>ecord.dsl</code> ist der ganze Generator
+      für die Datei eines Datensatzes:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      <span class="s">"shop.generated/"</span>
+      (name-of (current-node))
+      <span class="s">".py"</span>)
+    (string-append
+<span class="s">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "</span>(name-of (current-node))<span class="s">":
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>     )))
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s10</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Die Zeile für ein Feld steht wieder dort, wo in der Datei die
+      Felder stehen. Um sie herum steht so etwas wie eine Schleife: Die
+      Zeile davor besagt <span class="quote">„für jedes Feld, genannt
+      <code class="literal">node</code>“</span>, und die Zeile dahinter schließt, was
+      die Zeile davor geöffnet hat. Lesen Sie über diese beiden Zeilen
+      hinweg, so ist die Vorlage wieder die Datei, von der ersten Zeile bis
+      zur letzten. (An zwei Stellen steht seit diesem Schritt außerdem
+      <code class="literal">name<span class="nb">-o</span>f</code> anstelle des längeren Ausdrucks, den es
+      abkürzt.)</p>
+<p class="para">Bei dieser Form bleibt es für eine Vorlage: der Text der erzeugten
+      Datei in der Reihenfolge der Datei, mit einem Ausdruck, wo etwas
+      variiert, und einer Schleife um das, was sich wiederholt.</p>
+</section>
+<section id="template-names" class="section">
+<h2 class="title"><span class="label">26.9. </span>Feste Namen aus dem Modell</h2>
+<p class="para">Eines in der Vorlage gehört noch dem Laden: sein Name, im
+      Kommentar der ersten Zeile und im Namen des Verzeichnisses. Im Modell
+      ist er ein Attribut des obersten Elements, und von einem Datensatz aus
+      gesehen ist dieses Element das Elternelement. Also wird jedes
+      <code class="literal">shop</code> ersetzt durch</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="s">"(name-of (parent (current-node)))"</span></code></pre>
+<p class="para">und zwar mit den äußeren Anführungszeichen, wo es in einer
+      Zeichenkette steht, und ohne sie im Namen der Datei, der schon ein
+      Aufruf von <code class="literal">string-<wbr>append</code> ist.
+      <code class="literal">parent</code> liefert zu einem Knoten den Knoten, dessen
+      Kind er ist (<a class="xref" href="tree.html#tree-nodes">Abschnitt 7.2</a>).
+      <code class="filename">s11<span class="nb">/r</span>ecord.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      (name-of (parent (current-node)))
+      <span class="s">".generated/"</span>
+      (name-of (current-node))
+      <span class="s">".py"</span>)
+    (string-append
+<span class="s">"# A record of "</span>(name-of (parent (current-node)))<span class="s">". Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "</span>(name-of (current-node))<span class="s">":
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>     )))
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s11</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+</section>
+<section id="template-quotes" class="section">
+<h2 class="title"><span class="label">26.10. </span>Anführungszeichen und umgekehrte Schrägstriche</h2>
+<p class="para"><span id="template-quotes-indexterm-1" class="indexterm"></span>Die nächste Datei ist <code class="filename">check.py</code>, und ihre
+      Prozedur wartet in <code class="filename">check.dsl</code> mit einer leeren
+      Zeichenkette. Die Referenz wird eingefügt wie zuvor
+      (<code class="filename">s12<span class="nb">/c</span>heck.dsl</code>):</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+</pre><pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (check-file)
+  (create-file
+    <span class="s">"shop.generated/check.py"</span>
+    <span class="s">"# Makes one of every record of shop and shows it.
+from Customer import Customer
+from Article import Article
+
+print("</span>The records of shop:\n<span class="s">")
+print(Customer())
+print(Article())
+"</span>))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s12</kbd>
+dazzle:s12/check.dsl:8:22:E: "shop:\n" is not a valid identifier
+dazzle:s12/check.dsl:2:2:E: too many arguments for function
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Diese Datei hat in ihrer achten Zeile eigene Anführungszeichen,
+      und das erste davon hat die Zeichenkette beendet. Was folgte, wurde
+      als Ausdrücke gelesen: <code class="literal">The</code>,
+      <code class="literal">records</code> und <code class="literal">of</code> als Namen, dann
+      etwas, das nicht einmal ein Name ist. In einer Zeichenkette schreibt
+      man ein Anführungszeichen als <code class="literal">\"</code>
+      (<code class="filename">s13</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">print(\<span class="s">"The records of shop:\n\")</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s13; diff shop/check.py shop.generated/check.py</kbd>
+dazzle:s13/check.dsl:4:4:E: unknown character name "n"
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+5c5
+&#60; print("The records of shop:\n")
+---
+&#62; print("The records of shop:")</pre>
+<p class="para">Die Datei wird geschrieben und ist nicht richtig. Die Zeile hat
+      auch einen eigenen umgekehrten Schrägstrich, in dem
+      <code class="literal">\n</code>, das Python als Zeilenende liest. In einer
+      Zeichenkette der Ausdruckssprache leitet ein umgekehrter Schrägstrich
+      etwas ein: vor einem Anführungszeichen das Anführungszeichen selbst,
+      vor einem Buchstaben den Namen eines Zeichens, und ein Zeichen namens
+      <code class="literal">n</code> gibt es nicht. Die Satzmaschine meldet das, nennt
+      dabei die Zeile, in der die Zeichenkette beginnt, und lässt die beiden
+      Zeichen weg, wie <b class="command">diff</b> zeigt. Ist ein
+      umgekehrter Schrägstrich als solcher gemeint, schreibt man ihn doppelt
+      (<code class="filename">s14</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">print(\<span class="s">"The records of shop:\\n\")</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s14</kbd>
+Only in shop: index.html</pre>
+<p class="para"><span id="template-quotes-indexterm-2" class="indexterm"></span>Eine Vorlage kommt also mit drei Handgriffen in den Generator, in
+      dieser Reihenfolge: einfügen; jeden umgekehrten Schrägstrich doppelt
+      schreiben; vor jedes Anführungszeichen einen umgekehrten Schrägstrich
+      schreiben. Ein Editor erledigt beide Ersetzungen in den eingefügten
+      Zeilen im Nu. Wer die zweite vor der ersten ausführt, verdoppelt die
+      umgekehrten Schrägstriche, die er gerade geschrieben hat.</p>
+<p class="para">Die Datei ist aus der Liste verschwunden, und noch kommt nichts
+      in ihr aus dem Modell. Die Schnitte sind die der vorigen Abschnitte:
+      der Name des Schemas, an zwei Stellen der Vorlage und im Namen der
+      Datei, und eine Schleife um jeden der beiden Teile, die sich
+      wiederholen und von denen je ein Exemplar übrig bleibt
+      (<code class="filename">s15<span class="nb">/c</span>heck.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (check-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      <span class="s">".generated/check.py"</span>)
+    (string-append
+<span class="s">"# Makes one of every record of "</span>(name-of (current-node))<span class="s">" and shows it.
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"from "</span>(name-of node)<span class="s">" import "</span>(name-of node)<span class="s">"
+"</span>     )))
+<span class="s">"
+print(\"The records of "</span>(name-of (current-node))<span class="s">":\\n\")
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"print("</span>(name-of node)<span class="s">"())
+"</span>     )))
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s15</kbd>
+Only in shop: index.html</pre>
+<p class="para">Diese Prozedur wird von der Regel für das Schema aufgerufen. Hier
+      ist der aktuelle Knoten also das Schema selbst, und seine Kinder sind
+      die Datensätze. Der Helfer tut, was er soll, und hat den falschen
+      Namen dafür: <code class="literal">apply-<wbr>to-<wbr>fields</code> durchläuft die Kinder
+      des aktuellen Knotens, was immer sie sind. Lassen Sie den Namen
+      vorerst stehen, und merken Sie ihn sich; das nächste Kapitel kommt
+      auf ihn zurück.</p>
+<p class="para">Ein Editor, der den Sprachserver von dazzle befragt
+      (<a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“</a>), zeigt die erste dieser
+      Schwierigkeiten schon beim Einfügen der Vorlage, bevor irgendetwas
+      ausgeführt wird. Zu der Datei mit den Anführungszeichen meldet er
+      unter anderem:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems quotes/check.dsl | head -n 3</kbd>
+quotes/check.dsl:2:4: warning: "create-file" takes 2 arguments, here are 7
+quotes/check.dsl:8:8: warning: "The" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+quotes/check.dsl:8:12: warning: "records" is not defined: no file of this specification defines it, and the engine has no procedure of this name</pre>
+<p class="para">Eine Prozedur mit zwei Parametern, aufgerufen mit sieben
+      Argumenten: Das ist die Vorlage, in Stücke zerfallen.</p>
+</section>
+<section id="template-markup" class="section">
+<h2 class="title"><span class="label">26.11. </span>Eine Vorlage, die Markup ist</h2>
+<p class="para"><span id="template-markup-indexterm-1" class="indexterm"></span>Die Seite ist die letzte der vier Dateien. Für sie kommen ein
+      Modul <code class="filename">page.dsl</code>, eine Entität dafür in der
+      Hauptdatei und ein Aufruf <code class="literal">(page<span class="nb">-f</span>ile)</code> in der Regel
+      für das Schema hinzu. Eingefügt wird sie mit den drei Handgriffen,
+      auch mit dem umgekehrten Schrägstrich vor den Anführungszeichen ihrer
+      zweiten Zeile (<code class="filename">s16<span class="nb">/p</span>age.dsl</code>):</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+</pre><pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (page-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      <span class="s">".generated/index.html"</span>)
+    <span class="s">"&#60;!DOCTYPE html&#62;
+&#60;html lang=\"en\"&#62;
+&#60;head&#62;
+&#60;title&#62;shop&#60;/title&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;h1&#62;The records of shop&#60;/h1&#62;
+&#60;ul&#62;
+&#60;li&#62;Customer&#60;/li&#62;
+&#60;li&#62;Article&#60;/li&#62;
+&#60;/ul&#62;
+&#60;/body&#62;
+&#60;/html&#62;
+"</span>))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s16 2&#62;&#38;1 | head -n 4</kbd>
+dazzle:s16/page.dsl:6:7:E: "DOCTYPE" declaration not allowed in instance
+dazzle:s16/page.dsl:7:11:E: there is no attribute "LANG"
+dazzle:s16/page.dsl:7:11:E: an attribute value must be a literal unless it contains only name characters
+dazzle:s16/page.dsl:7:17:E: element "HTML" undefined</pre>
+<p class="para"><span id="template-markup-indexterm-2" class="indexterm"></span>und so weiter, für alle Tags der Seite. Ein Stylesheet ist ein
+      SGML-Dokument und wird vom Parser gelesen, bevor die Ausdruckssprache
+      auch nur ein Zeichen davon sieht. Für den Parser ist ein
+      <code class="literal">&#60;</code> vor einem Buchstaben der Anfang eines Tags, in
+      einer Zeichenkette wie überall sonst
+      (<a class="xref" href="expressions.html#expressions-markup">Abschnitt 2.7</a>). Der Sprachserver meldet das
+      Gleiche für jede solche Stelle, während sie getippt wird, und bietet
+      Abhilfe an:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems markup/page.dsl | head -n 2</kbd>
+markup/page.dsl:6:6: error: the file is read as SGML before it is read as expressions: this is the beginning of a declaration though it stands in a string -- write the character by its number, \U-003C;
+markup/page.dsl:7:1: error: the file is read as SGML before it is read as expressions: this is the beginning of a tag though it stands in a string -- write the character by its number, \U-003C;
+$ <kbd class="userinput">python3 ask.py fixes markup/page.dsl | head -n 2</kbd>
+markup/page.dsl:6:6: Write the character by its number: \U-003C;
+markup/page.dsl:7:1: Write the character by its number: \U-003C;</pre>
+<p class="para"><span id="template-markup-indexterm-3" class="indexterm"></span>Das Zeichen mit seiner Nummer zu schreiben hilft bei einem
+      einzelnen Zeichen in einer einzelnen Zeichenkette. Eine Vorlage, die
+      von der ersten bis zur letzten Zeile Markup ist, wäre dann kein Abbild
+      der Datei mehr. Für sie gibt es die andere Abhilfe: einen
+      CDATA-Abschnitt. Er beginnt mit <code class="literal">&#60;![CDATA[</code> und
+      endet mit <code class="literal">]]&#62;</code>, und in ihm hält der Parser nichts
+      für Markup. Der CDATA-Abschnitt wird um die ganze Vorlage gelegt, und
+      die Vorlage kommt wie alle bisherigen in einen Aufruf von
+      <code class="literal">string-<wbr>append</code>
+      (<code class="filename">s16b<span class="nb">/p</span>age.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (string-append
+&#60;![CDATA[
+<span class="s">"&#60;!DOCTYPE html&#62;
+&#60;html lang=\"en\"&#62;
+&#60;head&#62;
+...
+&#60;/body&#62;
+&#60;/html&#62;
+"</span>
+]]&#62;
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s16b</kbd>
+No difference.</pre>
+<p class="para">Der CDATA-Abschnitt ist Sache des Parsers, die Zeichenkette ist
+      Sache der Ausdruckssprache: Auch im CDATA-Abschnitt schreibt man ein
+      Anführungszeichen und einen umgekehrten Schrägstrich so, wie es im
+      vorigen Abschnitt dieses Kapitels steht. Nur eines kann eine Vorlage in einem
+      CDATA-Abschnitt nicht enthalten: die drei Zeichen, die ihn
+      beenden.</p>
+<p class="para"><span id="template-markup-indexterm-4" class="indexterm"></span><span class="quote">„No difference“</span> (kein Unterschied) steht zum ersten
+      Mal auf dem Bildschirm, und der Generator ist nicht fertig. Die Seite,
+      die er schreibt, stimmt mit der Referenz überein, weil sie die
+      Referenz <em class="emphasis">ist</em>: ein Text, in dem nichts aus dem
+      Modell kommt. Der Vergleich weist nach, dass ein Generator für die
+      Modelle richtig ist, zu denen er eine Referenz hat, und ein fester
+      Text besteht ihn ebenso gut wie die richtigen Ausdrücke. Was die
+      beiden unterscheidet, zeigen ein Blick in die Vorlage, in der kein
+      Wort des Beispiels übrig sein darf, und ein Lauf mit einem anderen
+      Modell, der in einem späteren Abschnitt folgt. Die Schnitte
+      (<code class="filename">s17<span class="nb">/p</span>age.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (page-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      <span class="s">".generated/index.html"</span>)
+    (string-append
+&#60;![CDATA[
+<span class="s">"&#60;!DOCTYPE html&#62;
+&#60;html lang=\"en\"&#62;
+&#60;head&#62;
+&#60;title&#62;"</span>(name-of (current-node))<span class="s">"&#60;/title&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;h1&#62;The records of "</span>(name-of (current-node))<span class="s">"&#60;/h1&#62;
+&#60;ul&#62;
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"&#60;li&#62;"</span>(name-of node)<span class="s">"&#60;/li&#62;
+"</span>     )))
+<span class="s">"&#60;/ul&#62;
+&#60;/body&#62;
+&#60;/html&#62;
+"</span>
+]]&#62;
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s17</kbd>
+No difference.</pre>
+<p class="para">Auch der Sprachserver hat an der Datei nichts
+      auszusetzen:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems cdata/page.dsl; echo "status $?"</kbd>
+status 0</pre>
+</section>
+<section id="template-exercise" class="section">
+<h2 class="title"><span class="label">26.12. </span>Eine Übung</h2>
+<p class="para">Damit ist jeder Schritt der Methode gezeigt, und eine Datei bleibt
+      für Sie übrig. Die Leute, die mit dem Programm des Ladens arbeiten,
+      wollen den erzeugten Code mit einem einzigen Befehl ausprobieren.
+      Deshalb bekommt die Referenz von Hand eine fünfte Datei,
+      <code class="filename">shop<span class="nb">/s</span>how.sh</code>:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># Shows one of every record of shop.</span>
+<span class="k">echo</span> <span class="s">"The generated code of shop runs."</span>
+python3 -B check.py</code></pre>
+<p class="para">Erzeugen Sie diese Datei. Dazu gehört ein Modul
+      <code class="filename">script.dsl</code>, das in der Hauptdatei deklariert und
+      mit einer Entitätsreferenz hereingeholt wird, mit einer Prozedur
+      <code class="literal">script<span class="nb">-f</span>ile</code>, die in der Regel für das Schema
+      aufgerufen wird. Fügen Sie die Vorlage mit den drei Handgriffen ein,
+      und schneiden Sie den Namen des Ladens heraus. Sie sind fertig, wenn
+      <code class="filename">try.sh</code> keinen Unterschied meldet und in Ihrer
+      Vorlage kein <code class="literal">shop</code> mehr steht. Der Rest dieses
+      Abschnitts ist die Lösung.</p>
+<p class="para"><code class="filename">s18<span class="nb">/s</span>cript.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (script-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      <span class="s">".generated/show.sh"</span>)
+    (string-append
+<span class="s">"#!/bin/sh
+# Shows one of every record of "</span>(name-of (current-node))<span class="s">".
+echo \"The generated code of "</span>(name-of (current-node))<span class="s">" runs.\"
+python3 -B check.py
+"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">cp exercise/show.sh shop/ &#38;&#38; sh try.sh s18</kbd>
+No difference.</pre>
+<p class="para">Der erste Teil des Befehls legt die neue Datei in die Referenz.
+      Der Text enthält weder Markup noch einen umgekehrten Schrägstrich. Er
+      braucht also keinen CDATA-Abschnitt und nur die zweite der beiden
+      Ersetzungen. Ein Skript, das mit seinem Namen gestartet werden soll,
+      bräuchte außerdem das Zugriffsrecht dafür, und das vergibt kein
+      Backend; dieses hier wird der Shell als Datei übergeben.</p>
+</section>
+<section id="template-switch" class="section">
+<h2 class="title"><span class="label">26.13. </span>Neben der Referenz und dann an ihrer Stelle</h2>
+<p class="para"><span id="template-switch-indexterm-1" class="indexterm"></span>Die ganze Zeit hat der Generator nach
+      <code class="filename">shop.generated</code> geschrieben, neben die Referenz.
+      Dort entwickelt man einen Generator: Was er schreibt, lässt sich
+      vergleichen, und ein Fehler in ihm kostet nichts. Am Ende soll er die
+      wirklichen Dateien schreiben, in <code class="filename">shop</code>. Der Teil
+      des Namens, auf den es dabei ankommt, steht in vier Modulen. In allen
+      wird er durch einen Namen ersetzt, damit er sich an einer einzigen
+      Stelle ändern lässt. In einer Zeichenkette ist das wieder ein Paar
+      Anführungszeichen mit etwas dazwischen, diesmal keinem Aufruf, sondern
+      einem Namen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (script-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      generated-extension
+      <span class="s">"/show.sh"</span>)
+    (string-append
+<span class="s">"#!/bin/sh
+# Shows one of every record of "</span>(name-of (current-node))<span class="s">".
+echo \"The generated code of "</span>(name-of (current-node))<span class="s">" runs.\"
+python3 -B check.py
+"</span>)))</code></pre>
+<p class="para">Definiert ist der Name in einem eigenen Modul,
+      <code class="filename">switches.dsl</code>, dem ersten, auf das die Hauptdatei
+      verweist:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> generated-extension
+  <span class="s">".generated"</span>
+)</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s19</kbd>
+No difference.</pre>
+<p class="para">Bevor der Generator auf das wirkliche Verzeichnis losgelassen
+      wird, folgt der Lauf, den der Abschnitt über die Seite versprochen
+      hat: mit einem Modell, zu dem es keine Referenz gibt.
+      <code class="filename">more.xml</code> ist das Modell mit einem dritten
+      Datensatz, einem Lieferanten mit drei Feldern.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s19 more.xml; cd shop.generated &#38;&#38; sh show.sh</kbd>
+Only in shop.generated: Supplier.py
+Files shop/check.py and shop.generated/check.py differ
+Files shop/index.html and shop.generated/index.html differ
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None)
+Article(title=None, price_cents=None)
+Supplier(company=None, city=None, days_to_deliver=None)</pre>
+<p class="para">Es sind die Unterschiede, die ein dritter Datensatz bewirken muss:
+      eine Datei mehr und die beiden Dateien, die die Datensätze aufzählen.
+      Und was erzeugt wurde, läuft, mitsamt dem Lieferanten. Das ist ein
+      Nachweis anderer Art als der Vergleich. Der Vergleich besagt, dass der
+      Generator schreibt, was von Hand geschrieben wurde. Der Lauf besagt,
+      dass auch das ein Programm ist, was er für ein Modell schreibt, zu dem
+      niemand etwas von Hand geschrieben hat.</p>
+<p class="para">Nun zum Schalter. In <code class="filename">s20<span class="nb">/s</span>witches.dsl</code> ist ein
+      Semikolon verschoben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> generated-extension
+<span class="c">;  ".generated"</span>
+  <span class="s">""</span>
+)</code></pre>
+<p class="para">Ein Semikolon macht den Rest seiner Zeile zum Kommentar. Die
+      Definition behält beide Werte, einen davon auskommentiert, und wer das
+      Semikolon verschiebt, wechselt zwischen <span class="quote">„neben der
+      Referenz“</span> und <span class="quote">„an ihrer Stelle“</span>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d s20/generate.dsl xml.dcl shop.xml &#38;&#38; sh try.sh s19</kbd>
+No difference.
+$ <kbd class="userinput">cd shop &#38;&#38; sh show.sh</kbd>
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None)
+Article(title=None, price_cents=None)</pre>
+<p class="para">Der erste Befehl hat mit umgelegtem Schalter die Dateien in
+      <code class="filename">shop</code> selbst erzeugt und das Verzeichnis dann mit
+      dem verglichen, was der Generator daneben schreibt. Kein Unterschied:
+      An die Stelle der von Hand geschriebenen Dateien sind erzeugte
+      getreten, und in ihnen hat sich nichts geändert. Von diesem Augenblick
+      an ist <code class="filename">shop</code> erzeugter Code. Wer ein weiteres Feld
+      braucht, ändert das Modell und erzeugt neu.</p>
+<p class="para">Und der Schalter wird sofort zurückgelegt. Ein Generator, der auf
+      die wirklichen Dateien gerichtet bleibt, überschreibt sie beim
+      nächsten Experiment.</p>
+</section>
+<section id="template-directory" class="section">
+<h2 class="title"><span class="label">26.14. </span>Was die Satzmaschine dafür hat</h2>
+<p class="para">Zwei Dinge wurden in den vorigen Abschnitten von Hand getan, und
+      mit dieser Satzmaschine ist das nicht nötig. Beide sind einen Schritt
+      wert, und beide Schritte geht man wie jeden anderen: ändern, erzeugen,
+      vergleichen.</p>
+<p class="para">Das Verzeichnis musste da sein, bevor der Generator lief, und sein
+      Name steht in jedem Modul. dazzle ergänzt das Backend um die
+      Flow-Objekt-Klasse <code class="literal">directory</code>. Sie legt ein
+      Verzeichnis an, wenn es noch nicht da ist, und jede Datei, die in
+      ihrem Inhalt geschrieben wird, kommt in dieses Verzeichnis
+      (<a class="xref" href="files.html#files-directory">Abschnitt 29.4</a>). Damit wird das Verzeichnis nur
+      einmal genannt, in der Regel für das Schema
+      (<code class="filename">s21<span class="nb">/g</span>enerate.dsl</code>; die Deklaration der Klasse ist
+      zuvor in <code class="filename">utilities.dsl</code> zu den beiden anderen
+      gekommen):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> (string-append (name-of (current-node)) generated-extension)
+    (check-file)
+    (page-file)
+    (script-file)
+    (process-children)))</code></pre>
+<p class="para">Die Module nennen nur noch ihre Dateien:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      <span class="s">".py"</span>)</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">rm -r shop.generated &#38;&#38; dazzle -t sgml -d s21/generate.dsl xml.dcl shop.xml</kbd>
+$ <kbd class="userinput">diff -r shop shop.generated &#38;&#38; echo "No difference."</kbd>
+No difference.</pre>
+<p class="para">Der erste Befehl hat das Verzeichnis entfernt, und der Generator
+      hat es wieder angelegt.</p>
+<p class="para">Der Schalter brauchte eine Hand, die ihn umlegt, und einen Kopf,
+      der daran denkt, ihn zurückzulegen. Die Option <code class="option"><span class="nb">-V</span></code>
+      gibt einem Lauf eine Definition von der Kommandozeile mit, und diese
+      setzt sich gegen die im Stylesheet durch
+      (<a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a>). Das Modul behält also für
+      immer den ungefährlichen Wert, und der Lauf, der anderswohin schreiben
+      soll, gibt das selbst an:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -V '(define generated-extension ".x")' -d s21/generate.dsl xml.dcl shop.xml</kbd>
+$ <kbd class="userinput">diff -r shop shop.x &#38;&#38; echo "No difference."</kbd>
+No difference.</pre>
+<p class="para">Steht anstelle von <code class="literal">".x"</code> eine leere
+      Zeichenkette, so schreibt der Lauf nach <code class="filename">shop</code>.
+      Nichts muss zurückgelegt werden, denn es wurde nichts
+      umgelegt.</p>
+</section>
+<section id="template-method" class="section">
+<h2 class="title"><span class="label">26.15. </span>Die Methode im Rückblick</h2>
+<p class="para"><span id="template-method-indexterm-1" class="indexterm"></span>Der Generator besteht aus vier Vorlagen, einer Regel, die sie
+      aufzählt, und etwa dreißig Zeilen mit Helfern. Niemand hat ihn
+      entworfen. Er wurde von Dateien abgeschrieben, die es gab und die
+      funktionierten, und jeder seiner Ausdrücke kam dorthin, wo der
+      Vergleich ein Wort des Beispiels zeigte. Was das Vorgehen sicher
+      gemacht hat, verdient es, noch einmal in Regeln gefasst zu
+      werden:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Zuerst kommt die Referenz, mit zwei Exemplaren, die sich
+          unterscheiden. Der Generator ist fertig, wenn er die Referenz
+          schreibt.</p>
+</li>
+<li class="listitem"><p class="para">Der Generator schreibt neben die Referenz, bis er fertig
+          ist.</p>
+</li>
+<li class="listitem"><p class="para">Eine Vorlage kommt als Ganzes in den Generator, als Text.
+          Dann wird sie aufgeschnitten: Wo etwas variiert, kommt ein
+          Ausdruck hin. Von dem, was sich wiederholt, bleibt ein Exemplar
+          übrig; es wird herausgeschnitten, benannt, für jedes Ding
+          aufgerufen und an seinen Platz zurückgebracht.</p>
+</li>
+<li class="listitem"><p class="para">Nach jedem Schnitt: erzeugen und vergleichen. Ein Schritt darf
+          nur so groß sein, dass man das Geänderte sicher wiederfindet, wenn
+          der Vergleich schlecht ausfällt.</p>
+</li>
+<li class="listitem"><p class="para">Dass es keinen Unterschied gibt, ist notwendig und reicht
+          nicht aus. Die Vorlage wird auf Wörter des Beispiels
+          durchgelesen, und der Generator wird mit einem Modell ausgeführt,
+          zu dem er keine Referenz hat.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein so geschriebener Generator hält jede Datei, die er schreibt,
+      als eine einzige Zeichenkette, zusammengesetzt aus den Zeichenketten
+      ihrer Schleifen. Bei Dateien von einer Größe, wie Menschen sie lesen,
+      ist das keine Last, und die Ähnlichkeit von Vorlage und Datei ist viel
+      wert. Ist eine Datei lang, entstehen ihre Teile durch Regeln und Modi,
+      oder muss Text für die Sprache maskiert werden, in der er geschrieben
+      wird, so bauen die Generatoren in
+      <a class="xref" href="generators.html">Kapitel 31, „Einen Generator schreiben“</a> ihre Dateien stattdessen Zeile
+      für Zeile auf. Wo die Grenze liegt, steht in
+      <a class="xref" href="generators.html#generators-lines">Abschnitt 31.1</a>. Die Methode dieses Kapitels ist
+      für beide dieselbe.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="prototype.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 25. Ein Prototyp, ein Modell und ein Metamodell</span></a><a rel="next" class="next" href="extending.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 27. Das Modell erweitern</span></a></nav>
+</footer>
+</body>
+</html>

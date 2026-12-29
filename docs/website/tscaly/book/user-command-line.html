@@ -13,6 +13,7 @@
 <link rel="prev" href="user-intro.html" title="Chapter 1. What tscaly Is">
 <link rel="next" href="user-compiling.html" title="Chapter 3. Checking and Emitting">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/user-command-line.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 2. The Command Line</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-intro.html" title="Chapter 1. What tscaly Is"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-compiling.html" title="Chapter 3. Checking and Emitting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/user-command-line.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="user-command-line" class="chapter">
@@ -425,8 +427,7 @@ run one.ts^_--listFiles^_--noEmit
 step 2
 unsupported rewrite c:/work/one.ts
 ==== TSCALY-END</pre>
-<p class="para">What the program makes of it is the first thing the next
-      section reads.</p>
+<p class="para">The next section shows what the program makes of it.</p>
 </section>
 <section id="user-command-line-answer" class="section">
 <h2 class="title"><span class="label">2.3. </span>What the Program Prints</h2>
@@ -1459,8 +1460,8 @@ UNPORTED: watch-cycle</pre>
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="envar">NO_COLOR</code>, <code class="envar">FORCE_<wbr>COLOR</code></dt>
-<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-2" class="indexterm"></span>With <code class="envar">NO_COLOR</code> set to anything the command
-            writes plain text unless <code class="option"><span class="nb">--p</span>retty</code> says
+<dd class="listitem"><p class="para"><span id="user-command-line-environment-indexterm-2" class="indexterm"></span>With <code class="envar">NO_COLOR</code> set to anything but
+            the empty text the command writes plain text unless <code class="option"><span class="nb">--p</span>retty</code> says
             otherwise. <code class="envar">FORCE_<wbr>COLOR</code> is asked for behind
             it and changes nothing here, because the harness's
             terminal counts as one that shows colours (<a class="xref" href="user-diagnostics.html#user-diagnostics-formats">Section 4.1</a>).</p>

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 16. Flow-Objekte – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="processing.html" title="Kapitel 15. Regeln und das Verarbeitungsmodell">
+<link rel="next" href="paragraphs.html" title="Kapitel 17. Absätze und Zeilen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../flow-objects.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 16. Flow-Objekte</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="processing.html" title="Kapitel 15. Regeln und das Verarbeitungsmodell"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="paragraphs.html" title="Kapitel 17. Absätze und Zeilen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../flow-objects.html">English</a></nav>
+</header>
+<main id="text">
+<section id="flow-objects" class="chapter">
+<h1 class="title"><span class="label">Kapitel 16. </span>Flow-Objekte</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="flow-objects.html#flow-objects-kinds"><span class="label">16.1. </span>Klassen, Merkmale, Inhalt</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen"><span class="label">16.2. </span>Eine Musterseite</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-pages"><span class="label">16.2.1. </span>Die Seitenfolge</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-displayed"><span class="label">16.2.2. </span>Abgesetzt: Absatz, abgesetzte Gruppe, Linie</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-inlined"><span class="label">16.2.3. </span>In der Zeile: Sequenz, Linie am Text, Link</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-lines"><span class="label">16.2.4. </span>Zeilen aus Teilen: Füllzeichen, Zeilenfeld, Absatzwechsel</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline"><span class="label">16.3. </span>Mehr in einer Zeile</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-rules"><span class="label">16.3.1. </span>Linien in einer Zeile und zwischen den Zeilen</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-fields"><span class="label">16.3.2. </span>Felder und Linien am Text</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-shift"><span class="label">16.3.3. </span>Hoch- und tiefgestellter Text, einzelne Zeichen, Füllzeichen</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-elsewhere"><span class="label">16.4. </span>Klassen, die an anderer Stelle behandelt werden</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-plain"><span class="label">16.5. </span>Angenommen und ohne Schmuck gesetzt</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit"><span class="label">16.6. </span>Ein Flow-Objekt am falschen Platz</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-nopage"><span class="label">16.6.1. </span>Nichts darum herum</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-nested"><span class="label">16.6.2. </span>Ein abgesetztes Objekt in einer Zeile, eine Seitenfolge in
+        einer Seitenfolge</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-errors"><span class="label">16.6.3. </span>Was gemeldet wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-summary"><span class="label">16.7. </span>Die Klassen auf einen Blick</a></li>
+</ol>
+</nav>
+<p class="para">Ein Stylesheet für den Druck erzeugt Flow-Objekte. Der Lehrgang kam
+    mit vier Klassen davon aus: der einfachen Seitenfolge, dem Absatz, der
+    Sequenz und der Linie. Dieses Kapitel gibt einen Überblick über alle
+    Klassen, die das PDF-Backend setzt, und sagt zu jeder, wozu sie da ist
+    und wo dieses Buch sie ausführlich behandelt. Es beschreibt außerdem,
+    was mit einem Flow-Objekt an einer Stelle geschieht, an die es nicht
+    gehört, und nennt die Klassen, die die Satzmaschine annimmt, das
+    PDF-Backend aber nicht zeichnet.</p>
+<section id="flow-objects-kinds" class="section">
+<h2 class="title"><span class="label">16.1. </span>Klassen, Merkmale, Inhalt</h2>
+<p class="para"><span id="flow-objects-kinds-indexterm-1" class="indexterm"></span><span id="flow-objects-kinds-indexterm-2" class="indexterm"></span>Ein Flow-Objekt gehört zu einer <dfn class="firstterm">Klasse</dfn>;
+      sie bestimmt, was für ein Ding es ist. Es hat
+      <dfn class="firstterm">Merkmale</dfn>; sie bestimmen, wie gerade dieses
+      Flow-Objekt aussehen soll (<a class="xref" href="characteristics.html">Kapitel 9, „Merkmale und Vererbung“</a>). Und die meisten Klassen haben
+      einen Inhalt, ein Sosofo: das, was darin gesetzt wird. Eine Klasse
+      ohne Inhalt ist <dfn class="firstterm">atomar</dfn><span id="flow-objects-kinds-indexterm-3" class="indexterm"></span>: eine Linie, ein
+      Zeichen, eine Grafik.</p>
+<p class="para"><span id="flow-objects-kinds-indexterm-4" class="indexterm"></span>Nach der Art, wie sie auf einer Seite angeordnet werden, zerfallen
+      die Klassen in zwei Gruppen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Abgesetzt</dt>
+<dd class="listitem"><p class="para">Ein abgesetztes Flow-Objekt nimmt die Breite der Fläche
+            ein, in der es steht, und kommt unter das, was vor ihm steht.
+            Absätze sind abgesetzt, ebenso abgesetzte Gruppen und Tabellen.
+            Abgesetzte Flow-Objekte haben die Merkmale aus
+            <a class="xref" href="characteristics.html#characteristics-own">Abschnitt 9.2</a>:
+            <code class="literal">space-<wbr>before:</code> und
+            <code class="literal">space-<wbr>after:</code>, die Merkmale für den
+            Zusammenhalt und die für Umbrüche.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">In der Zeile</dt>
+<dd class="listitem"><p class="para">Ein Flow-Objekt in der Zeile kommt in eine Zeile eines
+            Absatzes, neben das, was vor ihm steht, und wird mit dem Rest in
+            Zeilen umbrochen. Zeichen stehen in der Zeile, ebenso Linien am
+            Text, Zeilenfelder, Füllzeichen und Links.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Einige Klassen können beides sein. Bei einer Linie entscheidet
+      ihre Richtung, ob sie abgesetzt ist oder in der Zeile steht. Ein
+      Kasten, eine externe Grafik und eine Container-Fläche stehen in
+      der Zeile, wenn man ihnen nicht <code class="literal">display?: #t</code>
+      mitgibt. Und eine Sequenz ist keines von beiden: Sie hat keinen
+      eigenen Platz, und ihr Inhalt wird angeordnet, als wäre die Sequenz
+      nicht da, nur mit den Merkmalen, die sie ihm gegeben hat.</p>
+<p class="para"><span id="flow-objects-kinds-indexterm-5" class="indexterm"></span>Welche Flow-Objekte ein Stylesheet erzeugt hat, sehen Sie am
+      sichersten mit dem Backend, das sie aufschreibt:
+      <code class="option"><span class="nb">-t f</span>ot</code> (<a class="xref" href="first-run.html#first-run-fot">Abschnitt 1.5</a>). Wenn eine
+      Seite nicht so aussieht, wie Sie es erwartet haben, sehen Sie zuerst
+      dort nach: Die Ausgabe zeigt die Klassen, ihre Schachtelung und jedes
+      Merkmal, das angegeben wurde.</p>
+</section>
+<section id="flow-objects-specimen" class="section">
+<h2 class="title"><span class="label">16.2. </span>Eine Musterseite</h2>
+<p class="para">Das Dokument <code class="filename">specimen.xml</code> enthält von allem
+      ein wenig:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> specimen [
+  <span class="d">&#60;!ELEMENT</span> specimen (title, (para | warning | entry | address)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para     (<span class="k">#PCDATA</span> | b | u | s | a)*&#62;
+  <span class="d">&#60;!ELEMENT</span> warning  (para+)&#62;
+  <span class="d">&#60;!ATTLIST</span> warning
+            id       ID     <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> entry    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> entry
+            price    CDATA  <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> address  (line+)&#62;
+  <span class="d">&#60;!ELEMENT</span> line     (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> b        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> u        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> s        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> a        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> a
+            to       IDREF  <span class="k">#REQUIRED</span>&#62;
+]&#62;
+&#60;<span class="t">specimen</span>&#62;
+  &#60;<span class="t">title</span>&#62;A Specimen&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;Running text with a &#60;<span class="t">b</span>&#62;strong&#60;/<span class="t">b</span>&#62; word, an &#60;<span class="t">u</span>&#62;underlined&#60;/<span class="t">u</span>&#62;
+    one and a &#60;<span class="t">s</span>&#62;struck&#60;/<span class="t">s</span>&#62; one. Before you go on, read
+    &#60;<span class="t">a</span> <span class="a">to</span>=<span class="s">"hot"</span>&#62;the warning&#60;/<span class="t">a</span>&#62;.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">price</span>=<span class="s">"4.50"</span>&#62;Soup of the day&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">price</span>=<span class="s">"12.00"</span>&#62;Bread, cheese and pears&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">warning</span> <span class="a">id</span>=<span class="s">"hot"</span>&#62;
+    &#60;<span class="t">para</span>&#62;The pan is hot.&#60;/<span class="t">para</span>&#62;
+    &#60;<span class="t">para</span>&#62;The handle is hot too.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">warning</span>&#62;
+  &#60;<span class="t">address</span>&#62;
+    &#60;<span class="t">line</span>&#62;The Kitchen Press&#60;/<span class="t">line</span>&#62;
+    &#60;<span class="t">line</span>&#62;12 Orchard Lane&#60;/<span class="t">line</span>&#62;
+    &#60;<span class="t">line</span>&#62;Appleby&#60;/<span class="t">line</span>&#62;
+  &#60;/<span class="t">address</span>&#62;
+  &#60;<span class="t">para</span>&#62;A last paragraph after the address.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">specimen</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">specimen.dsl</code> setzt es auf eine
+      einzige kleine Seite. Seine Regeln werden im Folgenden Gruppe für
+      Gruppe gezeigt.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl specimen.xml</kbd></pre>
+<p class="para">Oben auf der Seite steht der Titel in großer, fetter Schrift, und
+      unter ihm verläuft eine Linie über die ganze Breite. Im ersten Absatz
+      ist ein Wort fett, eines unterstrichen und eines durchgestrichen, und
+      die Wörter <span class="quote">„the warning“</span> (die Warnung) sind blau. Es
+      folgen zwei Zeilen einer Preisliste, jede mit dem Text links, dem
+      Preis rechts und einer Reihe von Punkten dazwischen; die Preise
+      schließen bündig mit dem rechten Rand ab. Die Warnung steht eingezogen
+      auf grauem Hintergrund unter dem fetten Wort <span class="quote">„Warning“</span>.
+      Die Adresse hat drei Zeilen und ist eingezogen wie die Warnung, und
+      ein letzter Absatz beginnt wieder am Rand.</p>
+<section id="flow-objects-specimen-pages" class="section">
+<h3 class="title"><span class="label">16.2.1. </span>Die Seitenfolge</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> specimen
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">15mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">12mm</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (process-children)))</code></pre>
+<p class="para">Eine <code class="literal">simple-<wbr>page-<wbr>sequence</code> erzeugt Seiten
+        eines einzigen Formats, eine nach der anderen, so viele, wie ihr
+        Inhalt braucht, und mit Kopf- und Fußzeile, wenn man ihr welche
+        gibt (<a class="xref" href="stylesheet.html#stylesheet-pages">Abschnitt 12.3</a>). Ihr Inhalt
+        besteht aus abgesetzten Flow-Objekten. Für Seiten, die sich voneinander
+        unterscheiden, für mehrere Spalten und für Flächen, die aus
+        verschiedenen Teilen des Inhalts gefüllt werden, gibt es die Klassen
+        <code class="literal">page<span class="nb">-s</span>equence</code> und
+        <code class="literal">column-<wbr>set-<wbr>sequence</code>. Um sie und um alle Merkmale
+        von Seiten geht es in
+        <a class="xref" href="pages.html">Kapitel 18, „Seiten“</a>.</p>
+</section>
+<section id="flow-objects-specimen-displayed" class="section">
+<h3 class="title"><span class="label">16.2.2. </span>Abgesetzt: Absatz, abgesetzte Gruppe, Linie</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title
+  (sosofo-append
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> <span class="n">16pt</span>
+      <span class="a">line-spacing:</span> <span class="n">20pt</span>
+      <span class="a">font-weight:</span> 'bold
+      (process-children))
+    (<span class="k">make</span> rule
+      <span class="a">orientation:</span> 'horizontal
+      <span class="a">line-thickness:</span> <span class="n">1pt</span>
+      <span class="a">space-before:</span> <span class="n">2pt</span>
+      <span class="a">space-after:</span> <span class="n">8pt</span>)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> warning
+  (<span class="k">make</span> display-group
+    <span class="a">space-before:</span> <span class="n">8pt</span>
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
+    <span class="a">background-color:</span> (color rgb <span class="n">0.9</span> <span class="n">0.9</span> <span class="n">0.9</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      (literal <span class="s">"Warning"</span>))
+    (process-children)))</code></pre>
+<p class="para"><span id="flow-objects-specimen-displayed-indexterm-1" class="indexterm"></span>Die Klasse <code class="literal">paragraph</code> nimmt Flow-Objekte in
+        der Zeile auf und bricht sie in Zeilen um. Fast der ganze Text eines
+        Dokuments steht in Absätzen. Ihre Merkmale finden Sie in
+        <a class="xref" href="paragraphs.html">Kapitel 17, „Absätze und Zeilen“</a>: Einzüge, Ausrichtung, Zeilenabstand,
+        Silbentrennung und alles, was Zeilen und Absätze
+        zusammenhält.</p>
+<p class="para"><span id="flow-objects-specimen-displayed-indexterm-2" class="indexterm"></span>Eine <span id="flow-objects-specimen-displayed-indexterm-3" class="indexterm"></span><code class="literal">display-<wbr>group</code> fasst abgesetzte
+        Flow-Objekte zusammen. Sie selbst erzeugt nichts Sichtbares. Sie trägt, was
+        für mehrere Absätze gemeinsam gilt: den Abstand vor dem ersten und
+        nach dem letzten, einen Umbruch oder den Zusammenhalt für die Gruppe
+        als Ganzes und geerbte Merkmale für alles, was in ihr steht. In der
+        Warnung werden der Einzug und der Hintergrund nur einmal angegeben,
+        an der Gruppe, und die drei Absätze erben sie. Auf der Seite gehört
+        der graue Hintergrund zu jedem Absatz einzeln: Wo auf einen Absatz
+        ein Abstand folgt, ist der Hintergrund unterbrochen.</p>
+<p class="para">Eine <span id="flow-objects-specimen-displayed-indexterm-4" class="indexterm"></span><code class="literal">rule</code> mit der Richtung
+        <code class="literal">'horizontal</code> ist eine abgesetzte Linie quer über
+        die Fläche. Sie hat <span id="flow-objects-specimen-displayed-indexterm-5" class="indexterm"></span><code class="literal">line<span class="nb">-t</span>hickness:</code>, dazu
+        <span id="flow-objects-specimen-displayed-indexterm-6" class="indexterm"></span><code class="literal">length:</code>, wenn sie nicht über die ganze Breite
+        gehen soll, Einzüge und Abstände wie ein Absatz und
+        <code class="literal">color:</code>.</p>
+</section>
+<section id="flow-objects-specimen-inlined" class="section">
+<h3 class="title"><span class="label">16.2.3. </span>In der Zeile: Sequenz, Linie am Text, Link</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> b
+  (<span class="k">make</span> sequence
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> u
+  (<span class="k">make</span> score
+    <span class="a">type:</span> 'after
+    (process-children)))
+
+(<span class="k">element</span> s
+  (<span class="k">make</span> score
+    <span class="a">type:</span> 'through
+    (process-children)))
+
+(<span class="k">element</span> a
+  (<span class="k">make</span> link
+    <span class="a">destination:</span> (node-list-address
+                   (element-with-id (attribute-string <span class="s">"to"</span>)))
+    (<span class="k">make</span> sequence
+      <span class="a">color:</span> (color rgb <span class="n">0</span> <span class="n">0</span> <span class="n">0.7</span>)
+      (process-children))))</code></pre>
+<p class="para"><span id="flow-objects-specimen-inlined-indexterm-1" class="indexterm"></span>Eine <code class="literal">sequence</code> ändert geerbte Merkmale für
+        ihren Inhalt und sonst nichts. Sie ist das Flow-Objekt für alles in
+        einer Zeile, was sich nur in Schrift, Schriftgröße oder Farbe
+        unterscheidet.</p>
+<p class="para"><span id="flow-objects-specimen-inlined-indexterm-2" class="indexterm"></span>Ein <span id="flow-objects-specimen-inlined-indexterm-3" class="indexterm"></span><code class="literal">score</code> zieht eine Linie an seinem Inhalt
+        entlang: darunter mit <code class="literal">type: 'after</code>, hindurch mit
+        <code class="literal">'through</code>, darüber mit
+        <code class="literal">'before</code>. Die Linie läuft über die
+        Wortzwischenräume und über einen Zeilenumbruch hinweg weiter.</p>
+<p class="para">Ein <span id="flow-objects-specimen-inlined-indexterm-4" class="indexterm"></span><code class="literal">link</code> macht seinen Inhalt zu einer Stelle,
+        die man im PDF anklicken kann. Sein Merkmal
+        <code class="literal">destination:</code> ist eine Adresse, und
+        <code class="literal">node<span class="nb">-l</span>ist-<wbr>address</code> bildet die Adresse eines
+        Knotens: Der Link führt dorthin, wo die Flow-Objekte dieses Knotens
+        beginnen, hier also zur Warnung. Einem Link sieht man nicht an, dass
+        er einer ist. Das Stylesheet gibt dem Leser ein Zeichen dafür, hier
+        mit einer Sequenz, in der eine Farbe angegeben ist.</p>
+</section>
+<section id="flow-objects-specimen-lines" class="section">
+<h3 class="title"><span class="label">16.2.4. </span>Zeilen aus Teilen: Füllzeichen, Zeilenfeld, Absatzwechsel</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> entry
+  (<span class="k">make</span> paragraph
+    (process-children)
+    (<span class="k">make</span> leader (literal <span class="s">" ."</span>))
+    (<span class="k">make</span> line-field
+      <span class="a">field-width:</span> <span class="n">15mm</span>
+      <span class="a">field-align:</span> 'end
+      (literal (attribute-string <span class="s">"price"</span>)))))
+
+(<span class="k">element</span> address
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
+    (process-children)))
+
+(<span class="k">element</span> line
+  (sosofo-append
+    (process-children)
+    (<span class="k">if</span> (last-sibling?)
+        (empty-sosofo)
+        (<span class="k">make</span> paragraph-break))))</code></pre>
+<p class="para">Ein <span id="flow-objects-specimen-lines-indexterm-1" class="indexterm"></span><code class="literal">leader</code> füllt, was von seiner Zeile übrig
+        ist, mit Kopien seines Inhalts. Die Kopien aller Zeilen stehen auf
+        der Seite in denselben Spalten. Deshalb liegen die Punkte der beiden
+        Einträge genau untereinander, obwohl die Texte davor verschieden
+        lang sind.</p>
+<p class="para">Ein <span id="flow-objects-specimen-lines-indexterm-2" class="indexterm"></span><code class="literal">line<span class="nb">-f</span>ield</code> ist ein Stück einer Zeile mit
+        fester Breite, <span id="flow-objects-specimen-lines-indexterm-3" class="indexterm"></span><code class="literal">field-<wbr>width:</code>. Sein Inhalt steht
+        darin am Anfang, in der Mitte oder am Ende
+        (<span id="flow-objects-specimen-lines-indexterm-4" class="indexterm"></span><code class="literal">field-<wbr>align:</code>). Die Preise stehen in Feldern
+        gleicher Breite, jeweils am Ende; dadurch kommen ihre letzten
+        Ziffern untereinander. Dieselbe Klasse mit dem Inhalt am Anfang
+        ergibt die Nummer oder das Aufzählungszeichen eines Listenpunkts,
+        wie in <a class="xref" href="stylesheet.html#stylesheet-recipe">Abschnitt 12.5</a>.</p>
+<p class="para"><span id="flow-objects-specimen-lines-indexterm-5" class="indexterm"></span>Ein <span id="flow-objects-specimen-lines-indexterm-6" class="indexterm"></span><code class="literal">paragraph-<wbr>break</code> ist atomar. Er beendet
+        eine Zeile in einem Absatz, ohne den Absatz zu beenden. Die drei
+        Zeilen der Adresse sind deshalb ein einziger Absatz mit einem
+        einzigen Abstand danach und werden als solcher zusammengehalten oder
+        geteilt. Der Flow-Objekt-Baum zeigt, wie die Teile eines Eintrags
+        in ihrem Absatz liegen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o specimen.fot -d specimen.dsl xml.dcl specimen.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Soup of the day&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">leader</span>&#62;
+&#60;<span class="t">text</span>&#62; .&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">leader</span>&#62;
+&#60;<span class="t">line-field</span> <span class="a">field-width</span>=<span class="s">"42.52pt"</span> <span class="a">field-align</span>=<span class="s">"end"</span>&#62;
+&#60;<span class="t">text</span>&#62;4.50&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">line-field</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
+</section>
+</section>
+<section id="flow-objects-inline" class="section">
+<h2 class="title"><span class="label">16.3. </span>Mehr in einer Zeile</h2>
+<p class="para">Das Stylesheet <code class="filename">inline.dsl</code> braucht kein
+      Dokument. Es setzt sechs Musterabsätze mit einer Prozedur
+      <code class="literal">sample</code>, die aus ihren Argumenten einen Absatz
+      erzeugt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (sample <span class="n">#!rest</span> content)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    (apply sosofo-append content)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty.xml</kbd></pre>
+<section id="flow-objects-inline-rules" class="section">
+<h3 class="title"><span class="label">16.3.1. </span>Linien in einer Zeile und zwischen den Zeilen</h3>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal <span class="s">"A rule along the line ["</span>)
+      (<span class="k">make</span> rule
+        <span class="a">orientation:</span> 'escapement
+        <span class="a">length:</span> <span class="n">20mm</span>
+        <span class="a">line-thickness:</span> <span class="n">2pt</span>)
+      (literal <span class="s">"] and it goes on."</span>))
+
+    (sample
+      (literal <span class="s">"A rule across the page ["</span>)
+      (<span class="k">make</span> rule
+        <span class="a">orientation:</span> 'horizontal
+        <span class="a">length:</span> <span class="n">40mm</span>)
+      (literal <span class="s">"] and it goes on."</span>))</code></pre>
+<p class="para"><span id="flow-objects-inline-rules-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-rules-indexterm-2" class="indexterm"></span>Mit der Richtung <code class="literal">'escapement</code> steht eine Linie
+        in der Zeile: Das erste Muster hat zwischen seinen Klammern eine
+        dicke Linie von 20 Millimetern auf der Grundlinie, und dahinter geht
+        der Text weiter. Mit <code class="literal">'horizontal</code> ist sie
+        abgesetzt, sogar mitten in einem Absatz: Das zweite Muster wird nach
+        der öffnenden Klammer umbrochen, unter dieser ersten Zeile wird vom
+        linken Rand aus eine Linie von 40 Millimetern gezogen, und der Rest
+        des Absatzes folgt in einer eigenen Zeile.</p>
+</section>
+<section id="flow-objects-inline-fields" class="section">
+<h3 class="title"><span class="label">16.3.2. </span>Felder und Linien am Text</h3>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal <span class="s">"Fields: ["</span>)
+      (<span class="k">make</span> line-field
+        <span class="a">field-width:</span> <span class="n">20mm</span>
+        (literal <span class="s">"left"</span>))
+      (literal <span class="s">"] ["</span>)
+      (<span class="k">make</span> line-field
+        <span class="a">field-width:</span> <span class="n">20mm</span>
+        <span class="a">field-align:</span> 'center
+        (literal <span class="s">"mid"</span>))
+      (literal <span class="s">"] ["</span>)
+      (<span class="k">make</span> line-field
+        <span class="a">field-width:</span> <span class="n">20mm</span>
+        <span class="a">field-align:</span> 'end
+        (literal <span class="s">"right"</span>))
+      (literal <span class="s">"]"</span>))
+
+    (sample
+      (literal <span class="s">"Scores: "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> 'before (literal <span class="s">"over"</span>))
+      (literal <span class="s">" "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> 'through (literal <span class="s">"through"</span>))
+      (literal <span class="s">" "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> 'after (literal <span class="s">"under"</span>))
+      (literal <span class="s">" "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> <span class="n">4pt</span> (literal <span class="s">"at four points"</span>)))</code></pre>
+<p class="para">Die drei Felder des dritten Musters sind gleich breit, und ihre
+        Wörter stehen links, in der Mitte und rechts im Raum zwischen den
+        Klammern. Das vierte Muster hat eine Linie über dem ersten Wort,
+        eine durch das zweite und eine unter dem dritten. Ist
+        <span id="flow-objects-inline-fields-indexterm-1" class="indexterm"></span><code class="literal">type:</code> eine Länge, so liegt die Linie um diese
+        Länge unter der Grundlinie: Bei den letzten drei Wörtern liegt sie
+        deutlich tiefer als die Unterstreichung davor.</p>
+</section>
+<section id="flow-objects-inline-shift" class="section">
+<h3 class="title"><span class="label">16.3.3. </span>Hoch- und tiefgestellter Text, einzelne Zeichen, Füllzeichen</h3>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal <span class="s">"Raised"</span>)
+      (<span class="k">make</span> sequence
+        <span class="a">font-size:</span> <span class="n">7pt</span>
+        <span class="a">position-point-shift:</span> <span class="n">4pt</span>
+        (literal <span class="s">"up"</span>))
+      (literal <span class="s">" and lowered"</span>)
+      (<span class="k">make</span> sequence
+        <span class="a">font-size:</span> <span class="n">7pt</span>
+        <span class="a">position-point-shift:</span> <span class="n">-2pt</span>
+        (literal <span class="s">"down"</span>))
+      (literal <span class="s">", and one character: ["</span>)
+      (<span class="k">make</span> character <span class="a">char:</span> <span class="n">#\x</span>)
+      (literal <span class="s">"]."</span>))
+
+    (sample
+      (literal <span class="s">"Chapter One"</span>)
+      (<span class="k">make</span> leader (literal <span class="s">"-"</span>))
+      (literal <span class="s">"page 1"</span>))))</code></pre>
+<p class="para"><span id="flow-objects-inline-shift-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-shift-indexterm-2" class="indexterm"></span>Das Merkmal <span id="flow-objects-inline-shift-indexterm-3" class="indexterm"></span><code class="literal">position-<wbr>point-<wbr>shift:</code> verschiebt
+        Inhalt in der Zeile nach oben oder, wenn es negativ ist, nach unten.
+        Zusammen mit einer kleineren <code class="literal">font<span class="nb">-s</span>ize:</code> ergibt
+        das eine Hochstellung und eine Tiefstellung; das fünfte Muster zeigt
+        beide.</p>
+<p class="para">Ein Flow-Objekt <span id="flow-objects-inline-shift-indexterm-4" class="indexterm"></span><code class="literal">character</code> ist ein einzelnes
+        Zeichen. Die Satzmaschine erzeugt eines für jedes Zeichen des
+        Dokuments (<a class="xref" href="processing.html#processing-builtin">Abschnitt 15.7</a>), und
+        <code class="literal">literal</code> erzeugt eines für jedes Zeichen seiner
+        Zeichenkette. Von Hand braucht man selten eines zu erzeugen.</p>
+<p class="para">Das Füllzeichen des letzten Musters ist ein Trennstrich, der
+        wiederholt wird. Seine Zeile ist vom Titel bis zur Seitenzahl
+        gefüllt, die am rechten Rand steht: eine Zeile eines
+        Inhaltsverzeichnisses. Füllzeichen schieben das, was auf sie folgt,
+        ans Ende der Zeile.</p>
+</section>
+</section>
+<section id="flow-objects-elsewhere" class="section">
+<h2 class="title"><span class="label">16.4. </span>Klassen, die an anderer Stelle behandelt werden</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Tabellen</dt>
+<dd class="listitem"><p class="para"><code class="literal">table</code>,
+            <code class="literal">table<span class="nb">-p</span>art</code>,
+            <code class="literal">table-<wbr>column</code>,
+            <code class="literal">table<span class="nb">-r</span>ow</code>,
+            <code class="literal">table<span class="nb">-c</span>ell</code> und
+            <code class="literal">table-<wbr>border</code>: Eine Tabelle ist abgesetzt, und
+            alles über sie steht in <a class="xref" href="tables.html">Kapitel 20, „Tabellen“</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Bilder</dt>
+<dd class="listitem"><p class="para"><code class="literal">external-<wbr>graphic</code> ist ein atomares
+            Flow-Objekt, das ein Bild aus einer Datei setzt, in der Zeile
+            oder abgesetzt:
+            <a class="xref" href="graphics.html">Kapitel 22, „Grafik und Mathematik“</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Flächen fester Größe</dt>
+<dd class="listitem"><p class="para"><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> ist eine Fläche
+            mit eigener Breite und Höhe, in der ihr Inhalt wie auf einer
+            kleinen Seite gesetzt wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Seitenzahlen</dt>
+<dd class="listitem"><p class="para">Die Sosofos, die für die Nummer einer Seite stehen
+            (<a class="xref" href="modes.html#modes-pages">Abschnitt 11.4</a>), werden nicht mit
+            <code class="literal">make</code> erzeugt. Sie und alles andere, was
+            gezählt wird, behandelt
+            <a class="xref" href="numbering.html">Kapitel 21, „Nummerierung, Querverweise und Inhaltsverzeichnis“</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Schriften</dt>
+<dd class="listitem"><p class="para">Für sie gibt es keine eigene Klasse: Schriften sind geerbte
+            Merkmale jedes Flow-Objekts, das Text enthält. Sie stehen in
+            <a class="xref" href="fonts.html">Kapitel 19, „Schriften und Zeichen“</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Formeln</dt>
+<dd class="listitem"><p class="para"><code class="literal">math<span class="nb">-s</span>equence</code> und die Klassen, die in
+            einer solchen Formel stehen (<code class="literal">fraction</code>,
+            <code class="literal">script</code>, <code class="literal">radical</code>,
+            <code class="literal">fence</code>, <code class="literal">mark</code>,
+            <code class="literal">math<span class="nb">-o</span>perator</code>,
+            <code class="literal">grid</code>), setzen Mathematik. Was das Backend
+            daraus macht, zeigt <a class="xref" href="graphics.html#graphics-math">Abschnitt 22.4</a>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="flow-objects-plain" class="section">
+<h2 class="title"><span class="label">16.5. </span>Angenommen und ohne Schmuck gesetzt</h2>
+<p class="para"><span id="flow-objects-plain-indexterm-1" class="indexterm"></span><span id="flow-objects-plain-indexterm-2" class="indexterm"></span>Die Norm hat Klassen, die die Satzmaschine kennt, das
+      PDF-Backend aber nicht oder nur in einer ihrer beiden Formen
+      zeichnet. Ein Stylesheet, das sie erzeugt, ist nicht fehlerhaft, und
+      es verliert keinen Text; verloren geht nur, was die Klasse hinzugefügt
+      hätte. Das Stylesheet <code class="filename">plain.dsl</code> erzeugt vier
+      davon, die erste zweimal:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal <span class="s">"Press "</span>)
+      (<span class="k">make</span> box
+        <span class="a">box-type:</span> 'border
+        <span class="a">line-thickness:</span> <span class="n">1pt</span>
+        (literal <span class="s">"Enter"</span>))
+      (literal <span class="s">" to go on."</span>))
+
+    (<span class="k">make</span> box
+      <span class="a">display?:</span> <span class="n">#t</span>
+      <span class="a">box-type:</span> 'border
+      <span class="a">line-thickness:</span> <span class="n">1pt</span>
+      (sample (literal <span class="s">"A paragraph in a displayed box."</span>)))
+
+    (<span class="k">make</span> sideline
+      (sample (literal <span class="s">"A paragraph with a sideline."</span>)))
+
+    (<span class="k">make</span> side-by-side
+      (<span class="k">make</span> side-by-side-item
+        (sample (literal <span class="s">"The left of two."</span>)))
+      (<span class="k">make</span> side-by-side-item
+        (sample (literal <span class="s">"The right of two."</span>))))
+
+    (sample
+      (literal <span class="s">"A line with a note "</span>)
+      (<span class="k">make</span> marginalia (literal <span class="s">"for the margin"</span>))
+      (literal <span class="s">" in it."</span>))))
+</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.xml</kbd></pre>
+<p class="para">Die Seite hat fünf Absätze, und außer dem Text ist auf ihr nichts
+      gezeichnet als der Rahmen des zweiten.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein <span id="flow-objects-plain-indexterm-3" class="indexterm"></span><code class="literal">box</code> mit
+          <code class="literal">display?: #t</code> wird mit seinem Rahmen oder seinem
+          Hintergrund gesetzt und mit den Abständen, den Umbrüchen und dem
+          Zusammenhalt einer abgesetzten Gruppe
+          (<a class="xref" href="paragraphs.html#paragraphs-boxes">Abschnitt 17.11</a>). Von einem Kasten in einer
+          Zeile wird nur der Inhalt gesetzt, wie bei einer Sequenz, ohne
+          Rahmen.</p>
+</li>
+<li class="listitem"><p class="para">Von einem <span id="flow-objects-plain-indexterm-4" class="indexterm"></span><code class="literal">sideline</code> wird der Inhalt gesetzt,
+          ohne den Strich an der Seite.</p>
+</li>
+<li class="listitem"><p class="para">Die Teile eines <span id="flow-objects-plain-indexterm-5" class="indexterm"></span><code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code> werden
+          untereinander gesetzt.</p>
+</li>
+<li class="listitem"><p class="para">Der Inhalt einer <span id="flow-objects-plain-indexterm-6" class="indexterm"></span><code class="literal">marginalia</code> bleibt in
+          seiner Zeile.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was man mit diesen Klassen erreichen möchte, lässt sich meist auch
+      mit den Klassen erreichen, die gezeichnet werden. Für einen Hintergrund
+      hinter den Zeilen eines Absatzes gibt es
+      <code class="literal">background-<wbr>color:</code>, wie in der Warnung der
+      Musterseite; ein Strich darüber und einer darunter sind zwei Linien;
+      und zwei Dinge nebeneinander sind zwei Zellen einer Tabellenzeile
+      (<a class="xref" href="tables.html">Kapitel 20, „Tabellen“</a>).</p>
+<p class="para"><span id="flow-objects-plain-indexterm-7" class="indexterm"></span><code class="literal">scroll</code> ist die Seitenfolge für Backends, die
+      keine Seiten haben. Das PDF-Backend kennt nur Seiten: Es setzt den
+      Inhalt eines solchen Flow-Objekts als abgesetzte Gruppe, und zwar auf
+      die Seiten der Seitenfolge, in der es steht. Steht es in keiner, so
+      nimmt das Backend eine Seitenfolge, in der alle Vorgaben
+      gelten.</p>
+</section>
+<section id="flow-objects-misfit" class="section">
+<h2 class="title"><span class="label">16.6. </span>Ein Flow-Objekt am falschen Platz</h2>
+<p class="para"><span id="flow-objects-misfit-indexterm-1" class="indexterm"></span>Die Norm bestimmt für jede Klasse, wo sie stehen darf. Die
+      Satzmaschine ist darin nachsichtig. Es ist gut zu wissen, was sie in
+      solchen Fällen tut, denn auch ein Stylesheet mit einem solchen Fehler
+      ergibt Seiten.</p>
+<section id="flow-objects-misfit-nopage" class="section">
+<h3 class="title"><span class="label">16.6.1. </span>Nichts darum herum</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (sosofo-append
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"A paragraph with no page sequence around it."</span>))
+    (literal <span class="s">"And text with no paragraph around it."</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o nopage.pdf -d nopage.dsl xml.dcl empty.xml</kbd></pre>
+<p class="para">Ein Absatz ohne Seitenfolge darum herum und Text ohne Absatz
+        darum herum werden trotzdem gesetzt: auf eine Seite in der
+        vorgegebenen Größe, mit den vorgegebenen Rändern und ohne Kopf- und
+        Fußzeile, jeweils in einer eigenen Zeile. Das kommt bei den
+        allerersten Stylesheets eines Anfängers heraus, und deshalb kommt
+        bei ihnen überhaupt etwas heraus. Keine Meldung weist darauf hin,
+        dass etwas fehlt.</p>
+</section>
+<section id="flow-objects-misfit-nested" class="section">
+<h3 class="title"><span class="label">16.6.2. </span>Ein abgesetztes Objekt in einer Zeile, eine Seitenfolge in
+        einer Seitenfolge</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"The outer paragraph begins, "</span>)
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"an inner paragraph stands in it,"</span>))
+      (literal <span class="s">" and the outer paragraph goes on."</span>))
+    (<span class="k">make</span> simple-page-sequence
+      <span class="a">page-width:</span> <span class="n">105mm</span>
+      <span class="a">page-height:</span> <span class="n">148mm</span>
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"A page sequence in a page sequence."</span>)))
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"The outer page sequence goes on."</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o nested.pdf -d nested.dsl xml.dcl empty.xml</kbd></pre>
+<p class="para"><span id="flow-objects-misfit-nested-indexterm-1" class="indexterm"></span>Die Datei hat drei Seiten. Auf der ersten steht der äußere
+        Absatz in drei Zeilen: zuerst sein Anfang, dann der innere Absatz in
+        einer eigenen Zeile, dann das Ende des äußeren. Ein abgesetztes
+        Flow-Objekt in einem Absatz beendet die Zeile vor sich und beginnt
+        nach sich eine neue, wie es die waagerechte Linie in
+        <code class="filename">inline.dsl</code> getan hat. Das ist erlaubt, und so steht eine Liste oder ein Zitat
+        in einem Absatz.</p>
+<p class="para"><span id="flow-objects-misfit-nested-indexterm-2" class="indexterm"></span>Die innere Seitenfolge hat die zweite Seite für sich, in ihrem
+        eigenen Format: Hochformat, während die anderen Seiten Querformat
+        haben. Die äußere Seitenfolge geht mit einer dritten Seite weiter.
+        Eine Seitenfolge, die nicht auf der obersten Ebene steht, beginnt
+        eine neue Seite und beendet eine, und das ist selten beabsichtigt:
+        Eine Regel für ein Element innerhalb eines Kapitels, die eine
+        Seitenfolge erzeugt, reißt das Kapitel auseinander.</p>
+</section>
+<section id="flow-objects-misfit-errors" class="section">
+<h3 class="title"><span class="label">16.6.3. </span>Was gemeldet wird</h3>
+<p class="para">Ein Teil einer Tabelle ohne seine Tabelle ist ein Fehler:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> table-cell
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"A cell without a table."</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o cell.pdf -d cell.dsl xml.dcl empty.xml</kbd>
+dazzle:E: table-cell flow object not inside a table</pre>
+<p class="para">Fehler sind auch eine Klasse, die die Satzmaschine nicht kennt,
+        ein Merkmal, das die Klasse nicht hat, und Inhalt für eine atomare
+        Klasse. Das Stylesheet <code class="filename">wrong.dsl</code> enthält von
+        jeder Art einen:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+</pre><pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraf
+      (literal <span class="s">"A class that does not exist."</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">colour:</span> <span class="s">"red"</span>
+      (literal <span class="s">"A characteristic that does not exist."</span>))
+    (<span class="k">make</span> rule
+      (literal <span class="s">"An atomic flow object with content."</span>))))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o wrong.pdf -d wrong.dsl xml.dcl empty.xml</kbd>
+dazzle:wrong.dsl:10:5:E: content expression cannot be specified in make expression for atomic flow object class "rule"
+dazzle:wrong.dsl:7:5:E: "colour:" is not a valid keyword in a make expression for flow object class "paragraph"
+dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre>
+<p class="para">Jede Meldung nennt die Stelle des
+        <span id="flow-objects-misfit-errors-indexterm-1" class="indexterm"></span><code class="literal">make</code>-Ausdrucks. Eine Seite wird trotzdem
+        geschrieben. Auf ihr stehen der bloße Text der unbekannten
+        Klasse, der zweite Absatz ohne das Merkmal, das es nicht gibt,
+        und die Linie ohne den Inhalt, den sie nicht haben kann. Ein falsch
+        geschriebenes Merkmal ist der häufigste dieser Fehler, und nur die
+        Meldung weist darauf hin: Die Seite sieht lediglich so aus, als
+        hätte das Merkmal keine Wirkung.</p>
+</section>
+</section>
+<section id="flow-objects-summary" class="section">
+<h2 class="title"><span class="label">16.7. </span>Die Klassen auf einen Blick</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><span id="flow-objects-summary-indexterm-1" class="indexterm"></span>Klasse</th>
+<th class="entry" scope="col">Wo sie steht</th>
+<th class="entry" scope="col">Was sie erzeugt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">auf der obersten Ebene</td>
+<td class="entry">Seiten eines einzigen Formats, mit Kopf- und
+              Fußzeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-s</span>equence</code>,
+              <code class="literal">column-<wbr>set-<wbr>sequence</code></td>
+<td class="entry">auf der obersten Ebene; abgesetzt</td>
+<td class="entry">Seiten nach Seitenmodellen; Spalten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code></td>
+<td class="entry">abgesetzt</td>
+<td class="entry">Zeilen aus seinen Flow-Objekten in der Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>group</code></td>
+<td class="entry">abgesetzt</td>
+<td class="entry">nichts; fasst abgesetzte Objekte zusammen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code> und ihre Teile</td>
+<td class="entry">abgesetzt</td>
+<td class="entry">Zeilen und Spalten aus Zellen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rule</code></td>
+<td class="entry">abgesetzt oder in der Zeile, je nach
+              <code class="literal">orientation:</code></td>
+<td class="entry">eine Linie</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>graphic</code>,
+              <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">in der Zeile, oder abgesetzt mit
+              <code class="literal">display?: #t</code></td>
+<td class="entry">ein Bild; eine Fläche fester Größe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sequence</code></td>
+<td class="entry">wie ihr Inhalt</td>
+<td class="entry">nichts; gibt ihrem Inhalt Merkmale</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">character</code></td>
+<td class="entry">in der Zeile</td>
+<td class="entry">ein einzelnes Zeichen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">score</code></td>
+<td class="entry">in der Zeile</td>
+<td class="entry">eine Linie an seinem Inhalt: darunter, hindurch oder
+              darüber</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-f</span>ield</code></td>
+<td class="entry">in der Zeile</td>
+<td class="entry">ein Stück Zeile von fester Breite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">leader</code></td>
+<td class="entry">in der Zeile</td>
+<td class="entry">seinen Inhalt, wiederholt, bis die Zeile voll
+              ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code></td>
+<td class="entry">in der Zeile</td>
+<td class="entry">eine Stelle zum Anklicken, die zu einem Knoten
+              führt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph-<wbr>break</code></td>
+<td class="entry">in der Zeile</td>
+<td class="entry">das Ende einer Zeile in einem Absatz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-s</span>equence</code> und ihre Teile</td>
+<td class="entry">in der Zeile</td>
+<td class="entry">eine Formel</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box</code></td>
+<td class="entry">in der Zeile, oder abgesetzt mit
+              <code class="literal">display?: #t</code></td>
+<td class="entry">abgesetzt: einen Rahmen um seinen Inhalt oder einen
+              Hintergrund dahinter; in der Zeile: nur seinen Inhalt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sideline</code>,
+              <code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>,
+              <code class="literal">marginalia</code></td>
+<td class="entry">wie ihr Inhalt</td>
+<td class="entry">nur ihren Inhalt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="processing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 15. Regeln und das Verarbeitungsmodell</span></a><a rel="next" class="next" href="paragraphs.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 17. Absätze und Zeilen</span></a></nav>
+</footer>
+</body>
+</html>

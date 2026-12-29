@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Die Programme installieren – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Kapitel 1. Was es zu installieren gibt">
+<link rel="next" href="install-working.html" title="Kapitel 3. Ein Rechner, auf dem dazzle arbeitet">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-programs.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 2. Die Programme installieren</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html" title="Kapitel 1. Was es zu installieren gibt"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-working.html" title="Kapitel 3. Ein Rechner, auf dem dazzle arbeitet"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-programs.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-programs" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Die Programme installieren</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-programs.html#appendix-building-install"><span class="label">2.1. </span>Installieren ohne Arbeitskopie</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-script"><span class="label">2.2. </span>Die beiden Skripte</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-tried"><span class="label">2.3. </span>Das Skript, ohne Release ausprobiert</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-checksum"><span class="label">2.4. </span>Ein von Hand geholtes Archiv</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-unsigned"><span class="label">2.5. </span>Programme, die niemand signiert hat</a></li>
+<li class="section"><a href="install-programs.html#appendix-building-install-scaly"><span class="label">2.6. </span>Mit den Scaly-Werkzeugen</a></li>
+</ol>
+</nav>
+<p class="para">Eine Zeile installiert die drei Programme auf einem Rechner mit
+    einem der sechs Systeme. Dieses Kapitel sagt, was diese Zeile holt
+    und was sie tut, was sich von den beiden Skripten dahinter sonst noch
+    verlangen lässt und welche Wege es daneben gibt: das Archiv von Hand
+    zu holen oder die Programme mit den Scaly-Werkzeugen zu bauen.</p>
+<section id="appendix-building-install" class="section">
+<h2 class="title"><span class="label">2.1. </span>Installieren ohne Arbeitskopie</h2>
+<p class="para"><span id="appendix-building-install-indexterm-1" class="indexterm"></span><span id="appendix-building-install-indexterm-2" class="indexterm"></span>Unter macOS und Linux wird die Zeile in einem Terminal getippt,
+      unter Windows in der PowerShell:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</kbd>
+PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">Jede der beiden ist eine einzige Zeile, länger, als diese Seite
+      breit ist. Musste in diesen Büchern eine Zeile eines Befehls oder eines
+      Listings umbrochen werden, so steht am Ende jedes Teils außer dem
+      letzten das Zeichen ¬, und alle Teile nach dem ersten sind um
+      zwei Zeichen eingerückt. Das Zeichen wird nicht getippt, und an
+      seiner Stelle auch nichts anderes.</p>
+<p class="para">Die Zeile holt das Archiv des neuesten Release für den Rechner,
+      auf dem sie läuft, und legt seine Dateien unter ein einziges
+      Verzeichnis, <code class="filename">.dazzle</code> im
+      Benutzerverzeichnis:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 43%"><col style="width: 57%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wo</th>
+<th class="entry" scope="col">Was</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">.dazzle<span class="nb">/b</span>in/</code></td>
+<td class="entry">die drei Programme: <b class="command">dazzle</b>,
+              <b class="command">onsgmls</b>,
+              <b class="command">dssslls</b></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">.dazzle/<wbr>xml.dcl</code></td>
+<td class="entry">die SGML-Deklaration für XML</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">.dazzle/<wbr>dsssl/</code></td>
+<td class="entry">der Katalog und die Dokumenttypen, mit denen ein
+              Stylesheet gelesen wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">.dazzle/<wbr>VERSION</code>,
+              <code class="filename">README.txt</code>,
+              <code class="filename">LICENSE</code></td>
+<td class="entry">was installiert wurde, was die Dateien sind, und die
+              Lizenz</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Unter Windows ist das Benutzerverzeichnis dasjenige, das die
+      Variable <code class="literal">USERPROFILE</code> nennt. Sonst wird nirgendwo
+      etwas geschrieben, und nichts fragt nach einem Passwort. Unter macOS
+      und Linux bleibt nur noch eine einzige Zeile zu schreiben, die das
+      Skript am Ende nennt: Sie nimmt <code class="filename">.dazzle<span class="nb">/b</span>in</code> in
+      den Suchpfad der Shell auf. Ob die Satzmaschine läuft, zeigt danach
+      <a class="xref" href="install-working.html#install-working-first">Abschnitt 3.1</a>. Der Lehrgang im
+      <cite class="citetitle">Benutzerhandbuch</cite> beginnt mit derselben Zeile
+      und führt von dort zu einem ersten Stylesheet
+      (<a class="xref" href="first-run.html#first-run-setup">Abschnitt 1.2, „Was Sie brauchen“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="appendix-building-install-script" class="section">
+<h2 class="title"><span class="label">2.2. </span>Die beiden Skripte</h2>
+<p class="para"><span id="appendix-building-install-script-indexterm-1" class="indexterm"></span><span id="appendix-building-install-script-indexterm-2" class="indexterm"></span><span id="appendix-building-install-script-indexterm-3" class="indexterm"></span>Ein Skript holt das Archiv für einen Rechner, prüft es und legt
+      seine Dateien an ihren Platz: <code class="filename">install.sh</code> unter
+      macOS und Linux, <code class="filename">install.ps1</code> unter Windows,
+      beide im obersten Verzeichnis des Repositorys von dazzle. Die beiden
+      Zeilen oben führen die Skripte aus, ohne dass Sie eine Kopie von
+      irgendetwas brauchen. Beide Skripte tun dasselbe, in dieser
+      Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Das Skript stellt fest, welches der sechs Systeme es vor
+          sich hat; ist es keines davon, meldet es das und endet. Einer
+          Shell, die auf einem Apple-Chip übersetzt läuft, und einer
+          PowerShell für x64 auf einem Windows für arm64 glaubt es nicht:
+          Es befragt den Rechner selbst.</p>
+</li>
+<li class="listitem"><p class="para">Wurde kein bestimmtes Release genannt, ermittelt es das
+          neueste, indem es der Adresse folgt, die immer dorthin
+          führt.</p>
+</li>
+<li class="listitem"><p class="para">Es holt das Archiv und dessen Prüfsumme in ein Verzeichnis,
+          das es innerhalb von <code class="filename">.dazzle</code> anlegt. So
+          liegt nichts von einem Lauf irgendwo anders, auch nicht für
+          einen Augenblick. <code class="filename">install.sh</code> holt mit
+          <b class="command">curl</b> oder mit <b class="command">wget</b>, je
+          nachdem, was vorhanden ist.</p>
+</li>
+<li class="listitem"><p class="para"><span id="appendix-building-install-script-indexterm-4" class="indexterm"></span>Es berechnet den SHA-256 des Archivs und vergleicht ihn mit
+          der geholten Prüfsumme. Ein Archiv, bei dem beide nicht
+          übereinstimmen, wird nicht ausgepackt, und ebenso wenig eines,
+          neben dem keine Prüfsumme liegt.</p>
+</li>
+<li class="listitem"><p class="para">Es packt das Archiv aus und startet die Satzmaschine darin
+          einmal, um zu sehen, ob sie auf diesem Rechner läuft. Erst dann
+          wird etwas ersetzt, das vorher installiert war.</p>
+</li>
+<li class="listitem"><p class="para"><span id="appendix-building-install-script-indexterm-5" class="indexterm"></span>Es verschiebt die Dateien an ihren Platz: die drei Programme
+          nach <code class="filename">.dazzle<span class="nb">/b</span>in</code>, und
+          <code class="filename">xml.dcl</code>, <code class="filename">dsssl</code>,
+          <code class="filename">VERSION</code>,
+          <code class="filename">README.txt</code> und
+          <code class="filename">LICENSE</code> neben dieses Verzeichnis.</p>
+</li>
+<li class="listitem"><p class="para">Es meldet, was es installiert hat, mit der Version, wie die
+          Satzmaschine selbst sie angibt. Es meldet auch, wo
+          <code class="filename">xml.dcl</code> liegt, wie man sieht, ob die Shell
+          die Satzmaschine findet, und wie man alles wieder entfernt.
+          <code class="filename">install.sh</code> nennt außerdem die Zeile, die die
+          Programme in den Suchpfad aufnimmt, in der Schreibweise der
+          Shell, aus der es gestartet wurde, und die Datei dieser Shell,
+          in die die Zeile gehört; es schreibt in keine solche Datei.
+          <code class="filename">install.ps1</code> nimmt das Verzeichnis in den
+          Suchpfad des Benutzers auf, nicht in den des Rechners, und in
+          den Suchpfad des Terminals, in dem es läuft.</p>
+</li>
+</ol>
+</div>
+<p class="para">Misslingt einer dieser Schritte, so lässt der Lauf unangetastet,
+      was vorher installiert war, und hinterlässt kein Verzeichnis, das er
+      angelegt hat.</p>
+<p class="para"><span id="appendix-building-install-script-indexterm-6" class="indexterm"></span>Den Skripten lässt sich eine Handvoll Angaben mitgeben. Hinter
+      einer Pipe bekommt <code class="filename">install.sh</code> sie als
+      <code class="literal">sh <span class="nb">-s</span> <span class="nb">--</span> <var class="replaceable">Optionen</var></code>;
+      <code class="filename">install.ps1</code> hat hinter einer Pipe keine
+      Kommandozeile und liest die Angaben aus der Umgebung. Wird ein
+      Skript als Datei ausgeführt, nimmt es sie als Optionen
+      entgegen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 27%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Angabe</th>
+<th class="entry" scope="col"><code class="filename">install.sh</code></th>
+<th class="entry" scope="col"><code class="filename">install.ps1</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ein Release mit diesem Namen, nicht das neueste</td>
+<td class="entry"><code class="option"><span class="nb">--v</span>ersion</code>
+              <var class="replaceable">Name</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>VERSION</code>,
+              <code class="option"><span class="nb">-V</span>ersion</code></td>
+</tr>
+<tr class="row"><td class="entry">ein anderes Verzeichnis als
+              <code class="filename">.dazzle</code> im
+              Benutzerverzeichnis</td>
+<td class="entry"><code class="option"><span class="nb">--p</span>refix</code>
+              <var class="replaceable">Verzeichnis</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>PREFIX</code>,
+              <code class="option"><span class="nb">-P</span>refix</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Archiv, das mit seiner Prüfsumme in einem
+              Verzeichnis dieses Rechners oder unter einer anderen Adresse
+              liegt</td>
+<td class="entry"><code class="option"><span class="nb">--f</span>rom</code>
+              <var class="replaceable">Ort</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>INSTALL_BASE</code>,
+              <code class="option"><span class="nb">-F</span>rom</code></td>
+</tr>
+<tr class="row"><td class="entry">entfernen, was installiert wurde</td>
+<td class="entry"><code class="option"><span class="nb">--u</span>ninstall</code></td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>UNINSTALL = '1'</code>,
+              <code class="option"><span class="nb">-U</span>ninstall</code></td>
+</tr>
+<tr class="row"><td class="entry">den Suchpfad unangetastet lassen</td>
+<td class="entry">(das tut es immer)</td>
+<td class="entry"><code class="literal">$env:DAZZLE_<wbr>NO_<wbr>MODIFY_PATH = '1'</code>,
+              <code class="option"><span class="nb">-N</span>oPath</code></td>
+</tr>
+<tr class="row"><td class="entry">diese Optionen ausgeben und nichts tun</td>
+<td class="entry"><code class="option"><span class="nb">--h</span>elp</code></td>
+<td class="entry"><code class="literal">$env:DAZZLE_HELP = '1'</code>,
+              <code class="option"><span class="nb">-H</span>elp</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Auch <code class="filename">install.sh</code> liest diese Variablen, so
+      dass eine Angabe auch dort in der Umgebung stehen kann. Um eine
+      Installation zu erneuern, tippen Sie die Zeile noch einmal: Das
+      neueste Release tritt an die Stelle des vorhandenen. Um
+      zurückzugehen, nennen Sie das ältere Release. Und die Zeile</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall</kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para"><span id="appendix-building-install-script-indexterm-7" class="indexterm"></span><span id="appendix-building-install-script-indexterm-8" class="indexterm"></span>entfernt die Dateien, die das Skript angelegt hat, das
+      Verzeichnis <code class="filename">.dazzle</code> selbst, wenn sonst nichts
+      darin liegt, und das Verzeichnis
+      <code class="filename">.cache/<wbr>dazzle</code>, in dem die Satzmaschine den
+      Katalog aufbewahrt, den sie mitbringt
+      (<a class="xref" href="command-line.html#command-line-catalogs">Abschnitt 33.7, „Kataloge“ im Buch <cite>Benutzerhandbuch</cite></a>). Unter Windows
+      verschwindet damit auch der Eintrag im Suchpfad; unter macOS und
+      Linux haben Sie die Zeile in der Datei der Shell selbst geschrieben
+      und nehmen sie auch selbst wieder heraus. Eine Installation an einer
+      anderen Stelle, die mit <code class="option"><span class="nb">--p</span>refix</code> entstanden ist,
+      wird mit derselben Option und demselben Verzeichnis entfernt. Dann
+      bleibt <code class="filename">.cache/<wbr>dazzle</code> bestehen, und das Skript
+      meldet das: Dieses Verzeichnis gehört zu jedem dazzle des
+      Benutzers, nicht zu der einen Installation, und ein anderes braucht
+      es vielleicht noch.</p>
+</section>
+<section id="appendix-building-install-tried" class="section">
+<h2 class="title"><span class="label">2.3. </span>Das Skript, ohne Release ausprobiert</h2>
+<p class="para"><span id="ix.appendix-building-install-tried.1" class="indexterm"></span>Die Beispiele dieser Bücher holen nichts aus dem Netz, also
+      können sie kein Release installieren. Ausprobieren können sie aber
+      alles, was <code class="filename">install.sh</code> nach dem Holen tut, mit
+      der Option <code class="option"><span class="nb">--f</span>rom</code> und einem Archiv, das an Ort und
+      Stelle entsteht. Zwei kleine Skripte bereiten das vor.
+      <code class="filename">at<span class="nb">-h</span>ome.sh</code> führt das Installationsskript so aus,
+      wie es ein Benutzer täte, dessen Benutzerverzeichnis das Verzeichnis
+      <code class="filename">home</code> daneben ist. So wird nichts von dem
+      Rechner angetastet, auf dem die Beispiele laufen. Außerdem nimmt
+      das kleine Skript aus den Meldungen des Installationsskripts die
+      drei Dinge heraus, die von Rechner zu Rechner verschieden
+      sind:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># at-home.sh [options] -- install.sh as a user whose home directory is</span>
+<span class="c"># ./home runs it, so that nothing of this machine's is touched; and what</span>
+<span class="c"># differs from machine to machine is taken out of what the script says:</span>
+<span class="c"># the directory all this happens in, the system's name, the version.</span>
+HOME=<span class="s">"$PWD/home"</span> SHELL=/bin/sh sh install.sh <span class="s">"$@"</span> <span class="n">2</span>&#62;&#38;<span class="n">1</span> | sed -E \
+  -e <span class="s">"s|$PWD/||g"</span> \
+  -e <span class="s">'s/(darwin|linux)-(arm64|x86_64|aarch64)/SYSTEM/g'</span> \
+  -e <span class="s">'s/version "[^"]*"/version "..."/'</span></code></pre>
+<p class="para">Und <code class="filename">pack.sh</code> erzeugt einen Stellvertreter
+      für das Heruntergeladene: die Satzmaschine, die im Suchpfad liegt,
+      mit <code class="filename">xml.dcl</code> und einer Datei
+      <code class="filename">VERSION</code>, angeordnet und benannt wie das Archiv
+      eines Release, und daneben die Prüfsumme. Ein Release ist das nicht.
+      Der Parser und der Sprachserver fehlen darin, und ebenso die übrigen
+      Dateien.</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># pack.sh &#60;directory&#62; -- a stand-in for a download: the engine on the PATH</span>
+<span class="c"># and two files, laid out and named as an archive of a release is, with</span>
+<span class="c"># its checksum beside it. Which system the archive must be named for is</span>
+<span class="c"># asked of the installation script, which says what it found missing.</span>
+<span class="k">set</span> -e
+mkdir -p <span class="s">"$1"</span>
+system=<span class="s">"$(sh install.sh --from "</span><span class="e">$1</span><span class="s">" 2&#62;&#38;1 |</span>
+  sed -n <span class="s">'s/.*no archive for \([^ ]*\) lies in.*/\1/p'</span>)<span class="s">"</span>
+name=<span class="s">"dazzle-2026-01-31-0123abc-$system"</span>
+mkdir -p <span class="s">"packing/$name"</span>
+cp <span class="s">"$(command -v dazzle)"</span> <span class="s">"packing/$name/dazzle"</span>
+cp xml.dcl <span class="s">"packing/$name/xml.dcl"</span>
+<span class="k">echo</span> <span class="s">"dazzle 0.0.0 2026-01-31 0123abc for $system"</span> &#62; <span class="s">"packing/$name/VERSION"</span>
+tar -czf <span class="s">"$1/$name.tar.gz"</span> -C packing <span class="s">"$name"</span>
+rm -r packing
+<span class="k">cd</span> <span class="s">"$1"</span>
+<span class="k">if</span> command -v sha256sum &#62; /dev/null
+<span class="k">then</span> sha256sum <span class="s">"$name.tar.gz"</span>
+<span class="k">else</span> shasum -a <span class="n">256</span> <span class="s">"$name.tar.gz"</span>
+<span class="k">fi</span> &#62; <span class="s">"$name.tar.gz.sha256"</span></code></pre>
+<p class="para">Bittet man das Skript um Hilfe, so gibt es aus, was es ist und
+      was es entgegennimmt, und tut sonst nichts. Dies sind die Zeilen
+      über seine Optionen:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --help</kbd>
+...
+Puts dazzle, onsgmls and dssslls of a release under ~/.dazzle and says the
+line that puts ~/.dazzle/bin on your PATH. Nothing is built, no password is
+asked for, nothing is written outside your home directory.
+
+  --version &#60;tag&#62;   that release (2026-12-24-0123abc), not the newest
+  --prefix &#60;dir&#62;    another directory than ~/.dazzle
+  --from &#60;where&#62;    take the archive from a directory of this machine, or
+                    from another address than GitHub's
+  --uninstall       remove what this script installed; without --prefix
+                    also ~/.cache/dazzle, the engine's catalog
+  --help            say this, and do nothing
+
+In the environment: DAZZLE_VERSION, DAZZLE_PREFIX, DAZZLE_INSTALL_BASE,
+DAZZLE_UNINSTALL=1.
+...</pre>
+<p class="para">Der Name hinter <code class="option"><span class="nb">--v</span>ersion</code> zeigt dort nur, wie
+      ein solcher Name aussieht; ein Release dieses Namens gibt es nicht.
+      Das Skript antwortet ebenso, wenn es durch eine Pipe kommt, wie es
+      aus dem Netz der Fall ist. Hier steht die Datei anstelle des
+      Heruntergeladenen, und drei der Zeilen genügen, um es zu
+      sehen:</p>
+<pre class="screen">
+$ <kbd class="userinput">cat install.sh | sh -s -- --help | sed -n 15,17p</kbd>
+  --uninstall       remove what this script installed; without --prefix
+                    also ~/.cache/dazzle, the engine's catalog
+  --help            say this, and do nothing</pre>
+<p class="para">Eine Option, die das Skript nicht kennt, beendet den Lauf, bevor
+      irgendetwas geschieht:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --quiet</kbd>
+dazzle-install: error: no such option: --quiet (--version &#60;tag&#62;, --prefix &#60;dir&#62;, --from &#60;where&#62;, --uninstall)</pre>
+<p class="para">Bekommt das Skript ein Verzeichnis, in dem kein Archiv liegt, so
+      meldet es, für welches System es eines gesucht hat. Anstelle des
+      Namens dieses Systems steht hier <code class="literal">SYSTEM</code>; dafür
+      sorgt <code class="filename">at<span class="nb">-h</span>ome.sh</code>. Aus eben dieser Zeile liest
+      <code class="filename">pack.sh</code> den Namen:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir fetched; sh at-home.sh --from fetched</kbd>
+dazzle-install: error: no archive for SYSTEM lies in fetched</pre>
+<p class="para">Ist das Archiv erzeugt, installiert das Skript es:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched</kbd>
+dazzle-install: this release has no onsgmls
+dazzle-install: this release has no dssslls
+dazzle-install: installed dazzle into home/.dazzle/bin
+dazzle-install: "dazzle" version "..."
+dazzle-install: home/.dazzle/bin is not on your PATH. This line puts it there; add it to home/.profile:
+
+    export PATH="home/.dazzle/bin:$PATH"
+
+dazzle-install: the SGML declaration for XML lies at home/.dazzle/xml.dcl -- name it before an XML document:
+
+    dazzle -t pdf -o out.pdf -d style.dsl home/.dazzle/xml.dcl document.xml
+
+dazzle-install: to see that the engine is found: dazzle --help  (dazzle -v says its version)
+dazzle-install: to remove it all again: sh install.sh --uninstall  (or the line above with `| sh -s -- --uninstall`)</pre>
+<p class="para">Die ersten beiden Zeilen erscheinen bei jedem Archiv, dem ein
+      Programm fehlt, etwa bei dem eines Release aus der Zeit, als der
+      Sprachserver noch nicht dazugehörte. Danach folgen: was installiert
+      wurde, die Version, wie die Satzmaschine sie angibt, die Zeile für
+      den Suchpfad, hier für eine Shell, die <code class="filename">.profile</code>
+      liest, der Ort von <code class="filename">xml.dcl</code>, der Befehl, mit dem
+      man sieht, ob die Shell die Satzmaschine findet, und der Weg zurück.
+      Wo in einer Zeile <code class="filename">home<span class="nb">/.</span>dazzle</code> steht, nennt ein
+      wirklicher Lauf den ganzen Pfad von <code class="filename">.dazzle</code> im
+      Benutzerverzeichnis. Dort liegt jetzt:</p>
+<pre class="screen">
+$ <kbd class="userinput">find home -type f | sort</kbd>
+home/.dazzle/VERSION
+home/.dazzle/bin/dazzle
+home/.dazzle/xml.dcl</pre>
+<p class="para">Ein Archiv, das nicht mehr dasjenige ist, aus dem seine
+      Prüfsumme berechnet wurde, wird nicht installiert. Der Befehl hängt
+      ein Wort an das Ende des Archivs an und versucht es noch einmal. Was
+      installiert war, bleibt, wie es war, und daneben liegt nichts von
+      dem gescheiterten Lauf:</p>
+<pre class="screen">
+$ <kbd class="userinput">for a in fetched/*.tar.gz; do echo more &#62;&#62; $a; done; sh at-home.sh --from fetched; find home -type f | sort</kbd>
+dazzle-install: error: the checksum of dazzle-2026-01-31-0123abc-SYSTEM.tar.gz is not the one published beside it: the download is damaged, or not what was released
+home/.dazzle/VERSION
+home/.dazzle/bin/dazzle
+home/.dazzle/xml.dcl</pre>
+<p class="para">Ebenso wenig wird ein Archiv installiert, neben dem keine
+      Prüfsumme liegt:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm fetched/*.sha256; sh at-home.sh --from fetched</kbd>
+dazzle-install: error: no checksum beside dazzle-2026-01-31-0123abc-SYSTEM.tar.gz: it is not installed unchecked</pre>
+<p class="para">Das Heruntergeladene hat seinen Zweck erfüllt und wird entfernt,
+      und die Installation mit ihm. Vom Benutzerverzeichnis bleibt nichts
+      als das Verzeichnis selbst:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm -r fetched; sh at-home.sh --uninstall; find home | sort</kbd>
+dazzle-install: removed home/.dazzle
+dazzle-install: if a line of your shell's profile puts home/.dazzle/bin on the PATH, take it out
+home</pre>
+<p class="para">Die Satzmaschine hatte in diesem Benutzerverzeichnis noch kein
+      Stylesheet verarbeitet, deshalb gab es kein
+      <code class="filename">.cache/<wbr>dazzle</code> zu entfernen. Ist eines
+      vorhanden, so meldet das Skript in einer eigenen Zeile, dass es das
+      Verzeichnis entfernt hat, oder, bei einer Installation an einer
+      anderen Stelle, dass es das Verzeichnis dort gelassen hat. Ein
+      zweites Mal aufgerufen, findet das Skript nichts, was ihm gehört,
+      und tastet nichts an:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh at-home.sh --uninstall</kbd>
+dazzle-install: error: no dazzle is installed in home/.dazzle (there is no VERSION file of it there)</pre>
+<p class="para">Nicht ausprobiert werden mit diesen Befehlen das Holen, die
+      sechs wirklichen Archive und <code class="filename">install.ps1</code>. Diese
+      drei werden ausprobiert, wenn ein Release entsteht: Bevor es
+      herausgegeben wird, installiert das Skript des jeweiligen Systems
+      jedes Archiv auf einem Rechner, der nichts gebaut hat
+      (<a class="xref" href="dev-release.html">Kapitel 19, „Ein Release“ im Buch <cite>Entwicklerhandbuch</cite></a>).<span id="appendix-building-install-tried-indexterm-2" class="indexterm"></span></p>
+</section>
+<section id="appendix-building-install-checksum" class="section">
+<h2 class="title"><span class="label">2.4. </span>Ein von Hand geholtes Archiv</h2>
+<p class="para"><span id="appendix-building-install-checksum-indexterm-1" class="indexterm"></span><span id="appendix-building-install-checksum-indexterm-2" class="indexterm"></span>Die Seite eines Release bietet jede Datei zum Herunterladen an,
+      und niemand ist verpflichtet, ein Skript auszuführen. Sie holen ein
+      Archiv zusammen mit der Datei seiner Prüfsumme und vergleichen beide
+      mit dem Werkzeug, das Ihr System dafür hat:</p>
+<pre class="screen">
+$ <kbd class="userinput">shasum -a 256 -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-darwin-arm64.tar.gz.sha256</kbd>
+$ <kbd class="userinput">sha256sum -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-linux-x86_64.tar.gz.sha256</kbd>
+PS&#62; <kbd class="userinput">(Get-FileHash -Algorithm SHA256 dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-windows-x86_64.zip).Hash</kbd></pre>
+<p class="para">Die ersten beiden Zeilen, für macOS und für Linux, lesen die
+      Prüfsumme aus der Datei. Sie ist so geschrieben, wie diese Werkzeuge
+      selbst sie schreiben: vierundsechzig Ziffern, zwei Leerzeichen, der
+      Name des Archivs. Die Antwort ist der Name und
+      <code class="literal">OK</code>. Die dritte Zeile gibt die Ziffern aus, in
+      Großbuchstaben, und Sie vergleichen sie mit denen in der Datei. Die
+      Datei <code class="filename">SHA256SUMS</code> ist ebenso geschrieben und
+      gilt für alle Dateien des Release zusammen. Diese Zeilen brauchen
+      ein Release und gehören nicht zu den aufgezeichneten Befehlen dieses
+      Buchs.</p>
+<p class="para">Was eine Prüfsumme leistet, sollte man nicht überschätzen. Sie
+      liegt auf demselben Server wie das Archiv: Sie deckt auf, dass eine
+      Datei beim Herunterladen beschädigt oder abgeschnitten wurde; ein
+      Release, das als Ganzes gefälscht wäre, würde sie nicht
+      aufdecken.</p>
+<p class="para">Danach packen Sie das Archiv an beliebiger Stelle aus und legen
+      seine Programme in ein Verzeichnis des Suchpfads. Oder Sie übergeben
+      dem Skript das Verzeichnis, in das Sie das Archiv geholt haben, und
+      das Skript erledigt den Rest:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --from ~/Downloads</kbd>
+PS&#62; <kbd class="userinput">powershell -ExecutionPolicy Bypass -File install.ps1 -From $env:USERPROFILE\Downloads</kbd></pre>
+<p class="para">Das Skript ist dann ebenfalls eine Datei, wie das Archiv aus dem
+      Repository geholt. Mit der zweiten Zeile bringt man ein Windows, das
+      von sich aus kein Skript aus einer Datei ausführt, dazu, dieses eine
+      auszuführen. Liegen in dem Verzeichnis mehrere Archive für das
+      System, so nimmt das Skript das mit dem spätesten Namen.</p>
+</section>
+<section id="appendix-building-install-unsigned" class="section">
+<h2 class="title"><span class="label">2.5. </span>Programme, die niemand signiert hat</h2>
+<p class="para"><span id="appendix-building-install-unsigned-indexterm-1" class="indexterm"></span><span id="appendix-building-install-unsigned-indexterm-2" class="indexterm"></span>Die Programme eines Release sind nicht signiert. Apple hat sie
+      nicht beglaubigt, und kein Zertifikat, das Windows kennt, steht
+      hinter ihnen; niemand außer dem Repository bürgt dafür, was sie
+      sind. Was das in der Praxis bedeutet, hängt davon ab, wie sie auf
+      den Rechner gekommen sind.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Datei, die <b class="command">curl</b> oder die PowerShell
+          geholt hat, trägt keine Kennzeichnung, dass sie aus dem Netz
+          stammt. Die Programme, die die beiden Skripte installieren,
+          starten deshalb unter macOS wie unter Windows ohne
+          Rückfrage.</p>
+</li>
+<li class="listitem"><p class="para">Eine Datei, die mit einem Browser heruntergeladen wurde,
+          trägt diese Kennzeichnung, und ebenso alles, was daraus
+          ausgepackt wird. macOS weigert sich dann, die Programme zu
+          öffnen, weil ihr Entwickler nicht überprüft werden kann, und
+          Windows fragt mit seinem SmartScreen nach, bevor es eines
+          startet. Bekommen die Skripte ein solches Archiv mit
+          <code class="option"><span class="nb">--f</span>rom</code> oder <code class="option"><span class="nb">-F</span>rom</code>, so
+          entfernen sie die Kennzeichnung von den Dateien, die sie
+          auspacken. Von Hand ist es ein einziger Befehl,
+          <b class="command">xatt<span class="nb">r -d</span><span class="nb">r c</span>om.apple<wbr>.quarantine
+          <var class="replaceable">Verzeichnis</var></b> unter macOS und
+          <b class="command">Unblock<span class="nb">-F</span>ile</b> für jede Datei in der
+          PowerShell. In beiden Fällen liegt die Entscheidung, den
+          Programmen zu vertrauen, bei Ihnen.</p>
+</li>
+<li class="listitem"><p class="para">Läuft Windows mit eingeschalteter Smart App Control, so
+          startet es überhaupt kein unsigniertes Programm, und daran
+          ändert kein Skript etwas. Dort werden die Programme auf dem
+          Rechner selbst gebaut.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="appendix-building-install-scaly" class="section">
+<h2 class="title"><span class="label">2.6. </span>Mit den Scaly-Werkzeugen</h2>
+<p class="para"><span id="appendix-building-install-scaly-indexterm-1" class="indexterm"></span><span id="appendix-building-install-scaly-indexterm-2" class="indexterm"></span>Für ein System, für das es kein Archiv gibt, und für alle, die
+      die Scaly-Werkzeuge ohnehin haben
+      (<a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>), holt das Scaly-Werkzeug die
+      Quellen eines Pakets, baut dessen Programm und installiert es neben
+      <b class="command">scaly</b> im Suchpfad:</p>
+<pre class="screen">
+$ <kbd class="userinput">scaly install github.com/rschleitzer/dazzle dazzle <var class="replaceable">version</var></kbd>
+$ <kbd class="userinput">scaly install github.com/rschleitzer/dazzle opensp <var class="replaceable">version</var></kbd></pre>
+<p class="para">Die erste Zeile installiert das Programm
+      <b class="command">dazzle</b>, die zweite den Parser
+      <b class="command">onsgmls</b>. Die Versionen sind die der Pakete; die
+      aktuellen nennt die Beschreibung des Repositorys. Der Sprachserver
+      wird nicht als Paket veröffentlicht: Er kommt mit einem Release oder
+      aus einer Arbeitskopie. Ein Paket bringt auch
+      <code class="filename">xml.dcl</code> nicht mit; im Repository ist das die
+      Datei <code class="filename">upstream/<wbr>pubtext/<wbr>xml.dcl</code>. Die beiden
+      Zeilen stehen hier so, wie die Beschreibung des Repositorys sie
+      angibt, und wurden für dieses Buch nicht ausgeführt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Was es zu installieren gibt</span></a><a rel="next" class="next" href="install-working.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Ein Rechner, auf dem dazzle arbeitet</span></a></nav>
+</footer>
+</body>
+</html>

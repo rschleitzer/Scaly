@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Prüfen, was Sie bekommen haben – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-install.htm" title="Installation">
+<link rel="prev" href="install-source.htm" title="Kapitel 5. Aus einer Arbeitskopie der Quellen">
+<link rel="next" href="index-install.htm" title="Stichwortverzeichnis">
+<link rel="index" href="index-install.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-verifying.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-install.htm">Installation</a></li><li><span aria-current="page">Kapitel 6. Prüfen, was Sie bekommen haben</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.htm" data-book="0" data-label="Stichwort suchen"><a href="index-install.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-source.htm" title="Kapitel 5. Aus einer Arbeitskopie der Quellen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.htm" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-install.htm" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-verifying.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-install.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="install-verifying" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Prüfen, was Sie bekommen haben</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-verifying.htm#install-verifying-installer"><span class="label">6.1. </span>Was die Installationsskripte selbst prüfen</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-hand"><span class="label">6.2. </span>Einen Download von Hand prüfen</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-installed"><span class="label">6.3. </span>Ansehen, was installiert ist</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-seed"><span class="label">6.4. </span>Der Seed, und der Compiler als C++</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-rebuild"><span class="label">6.5. </span>Die Programme, aus ihrem Commit noch einmal erzeugt</a></li>
+<li class="section"><a href="install-verifying.htm#install-verifying-report"><span class="label">6.6. </span>Eine Sicherheitslücke melden</a></li>
+</ol>
+</nav>
+<p class="para">Ein Installationsskript, das über eine Pipe in eine Shell gelangt,
+    verlangt Vertrauen. Dieses Kapitel sagt, was Sie prüfen können, statt darauf
+    zu vertrauen, von der billigsten Prüfung bis zur gründlichsten: was
+    die Installationsskripte von sich aus prüfen, wie ein Download von Hand
+    geprüft wird, bevor etwas ausgeführt wird, wie man sich eine Installation
+    hinterher ansieht, wie der Seed – der Compiler als LLVM IR, aus dem alles
+    gebaut wird – mit einem C++-Compiler Ihrer Wahl an den Quellen geprüft
+    wird und wie ein Archiv mit Programmen aus seinem Commit noch einmal
+    erzeugt und Byte für Byte verglichen wird.</p>
+<section id="install-verifying-installer" class="section">
+<h2 class="title"><span class="label">6.1. </span>Was die Installationsskripte selbst prüfen</h2>
+<p class="para"><span id="install-verifying-installer-indexterm-1" class="indexterm"></span><span id="install-verifying-installer-indexterm-2" class="indexterm"></span>Neben den Archiven einer Version liegt eine Datei mit der SHA-256
+      eines jeden,
+      <code class="filename made">SHA256SUMS-<wbr><var class="replaceable">Version</var></code>.
+      Beide Installationsskripte holen sie und prüfen jedes Archiv an seiner
+      Zeile, bevor sie es auspacken:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Archiv, dessen Bytes nicht zu seiner Zeile passen, wird
+          nicht ausgepackt, und das Installationsskript endet: Der Download
+          ist beschädigt oder nicht der, der veröffentlicht wurde.</p>
+</li>
+<li class="listitem"><p class="para">Ein Archiv, das keine Zeile in der Datei hat, wird ebenfalls
+          nicht ausgepackt.</p>
+</li>
+<li class="listitem"><p class="para">Ist für die Version keine solche Datei veröffentlicht, meldet
+          das Installationsskript, dass die Archive nicht geprüft werden, und
+          installiert.</p>
+</li>
+<li class="listitem"><p class="para">Unter macOS und Linux braucht die Prüfung
+          <b class="command">sha256sum</b> oder <b class="command">shasum</b>; auf
+          einem Rechner, der keines von beiden hat, meldet das
+          Installationsskript, dass die Archive nicht geprüft werden, und
+          installiert. Unter Windows prüft die PowerShell selbst.</p>
+</li>
+</ul>
+</div>
+<p class="para">Lesen Sie also die ersten Zeilen eines Laufs: Wurde eine
+      Installation nicht geprüft, steht es dort.</p>
+<p class="para">Drei weitere Prüfungen folgen. Werden die Programme aus dem Seed
+      gebaut, werden dessen sieben Dateien an der Datei
+      <code class="filename made">SHA256SUMS</code> geprüft, die mit ihnen kam,
+      und eine Abweichung beendet das Installationsskript; auf einem Rechner,
+      der keines der beiden Prüfprogramme hat, entfällt diese Prüfung, und
+      nichts weist darauf hin. Unter macOS und Linux werden fertige Programme nur
+      genommen, wenn der Compiler unter ihnen auf diesem Rechner ein Programm
+      kompiliert. Und welcher Weg auch immer gegangen wurde: Die neue
+      Toolchain muss ein Programm ausführen und, wenn sie es kann, eines
+      bauen, bevor sie ersetzt, was installiert war
+      (<a class="xref" href="install-installer.htm#install-installer-steps">Abschnitt 2.3</a>).</p>
+<p class="para">Was diese Prüfungen wert sind, offen gesagt: Die Prüfsummen kommen
+      von derselben Stelle wie die Archive, über dasselbe HTTPS. Sie decken
+      einen Download auf, der abgebrochen oder beschädigt wurde, und ein
+      Archiv, das für sich allein ausgetauscht wurde. Sie sagen Ihnen nicht,
+      wer die Archive erzeugt hat. Keines der beiden Installationsskripte
+      prüft eine Signatur, und mit dem Release werden Prüfsummen
+      veröffentlicht, keine Signaturen. Was an die Stelle einer Signatur
+      tritt, steht in zwei späteren Abschnitten dieses Kapitels: Der Seed
+      lässt sich aus Quellen herleiten, die Sie lesen können, und die
+      Programme aus dem Seed.</p>
+</section>
+<section id="install-verifying-hand" class="section">
+<h2 class="title"><span class="label">6.2. </span>Einen Download von Hand prüfen</h2>
+<p class="para"><span id="install-verifying-hand-indexterm-1" class="indexterm"></span><span id="install-verifying-hand-indexterm-2" class="indexterm"></span>Um sich anzusehen, was ein Installationsskript holen würde, muss man
+      nichts ausführen. Die Archive und ihre Prüfsummen sind
+      gewöhnliche Dateien:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>
+curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>-darwin-arm64.tar.gz
+shasum -a <span class="n">256</span> --ignore-missing -c SHA256SUMS-<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span></code></pre>
+<p class="para">Der letzte Befehl prüft jedes der beiden Archive an seiner Zeile in
+      der Liste und gibt den Namen des Archivs mit
+      <samp class="computeroutput">OK</samp> aus, oder mit
+      <samp class="computeroutput">FAILED</samp> (fehlgeschlagen) und einem
+      Status, der nicht 0 ist. Die Liste nennt mehr Dateien als diese beiden,
+      darunter die Archive der anderen Systeme;
+      <code class="option"><span class="nb">--i</span>gnore-<wbr>missing</code> übergeht die, die nicht da sind. Unter
+      Linux heißt das Programm <b class="command">sha256sum</b> und hat dieselben
+      Optionen; in der PowerShell gibt
+      <kbd class="userinput">Get<span class="nb">-F</span>ileHash <span class="nb">-A</span>lgorithm SHA256</kbd> mit dem Namen
+      einer Datei deren SHA-256 in Großbuchstaben aus, zum Vergleich mit der
+      Zeile der Datei in der Liste.</p>
+<p class="para">Die Archive sind gewöhnliche Archive: <b class="command">tar</b> listet
+      auf, was darin ist (<kbd class="userinput">tar <span class="nb">-t</span>zf</kbd>), ohne sie
+      auszupacken, und die Pakete im ersten sind Quellen, die man lesen kann.
+      Das Installationsskript selbst ist die Datei
+      <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>install.sh</code>, und dasselbe Skript liegt im
+      Repository als <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code>.</p>
+<p class="para"><span id="install-verifying-hand-indexterm-3" class="indexterm"></span>Geprüfte Dateien lassen sich so installieren, wie sie daliegen, ohne
+      einen zweiten Download. Das Installationsskript holt alles von der
+      Adresse, die <code class="envar">SCALY_<wbr>INSTALL_BASE</code> nennt, dort unter
+      <code class="filename made">downloads/</code>, und diese Adresse darf ein
+      Verzeichnis des Rechners sein. Liegen die drei Dateien in einem
+      Verzeichnis <code class="filename made">downloads</code> und das
+      Installationsskript neben diesem Verzeichnis:</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_INSTALL_BASE=<span class="s">"file://$PWD"</span> SCALY_VERSION=<span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> sh install.sh</code></pre>
+<p class="para">So installiert auch der eigene Test des Installationsskripts, mit
+      <b class="command">curl</b>: aus Archiven in einem Verzeichnis, samt
+      Prüfsummen. Ohne <code class="envar">SCALY_<wbr>VERSION</code> sucht das
+      Installationsskript in diesem Verzeichnis eine Datei
+      <code class="filename made">latest</code>, in der die Version
+      steht.</p>
+</section>
+<section id="install-verifying-installed" class="section">
+<h2 class="title"><span class="label">6.3. </span>Ansehen, was installiert ist</h2>
+<p class="para"><span id="install-verifying-installed-indexterm-1" class="indexterm"></span>Eine Installation lässt sich ansehen, ohne etwas daraus zu starten:
+      Sie besteht aus Dateien in einem einzigen Verzeichnis
+      (<a class="xref" href="install-installer.htm#install-installer-layout">Abschnitt 2.4</a>). Der Seed, der mit ihr kam,
+      hat seine eigenen Prüfsummen dabei:</p>
+<pre class="screen">
+$ cd ~/.scaly/toolchain/seed &#38;&#38; shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</pre>
+<p class="para">Und dies ist die letzte Prüfung des Installationsskripts, von Hand
+      ausgeführt: ein Programm, das zuerst im Werkzeug selbst läuft, dann
+      gebaut wird und für sich allein läuft.</p>
+<pre class="screen">
+$ printf 'print("Hello, World!")\n' &#62; hello.scaly
+$ scaly run hello.scaly
+Hello, World!
+$ scaly build hello.scaly -o hello
+$ ./hello
+Hello, World!</pre>
+<p class="para">Findet <kbd class="userinput">scaly build</kbd> den Cache leer vor,
+      kompiliert es die Standardbibliothek und braucht um so viel länger: beim
+      ersten Mal nach <kbd class="userinput">scaly clean</kbd>, und unter Windows
+      beim ersten Mal nach einer Installation, deren eigene Prüfung einen
+      eigenen Cache benutzt. Ein Build, der gelingt, gibt nichts aus.
+      Funktioniert <kbd class="userinput">scaly run</kbd>, aber
+      <kbd class="userinput">scaly build</kbd> nicht, sehen Sie zuerst nach dem
+      C-Compiler: Zum Ausführen ist keiner nötig, zum Bauen schon
+      (<a class="xref" href="install-installer.htm#install-installer-tools">Abschnitt 2.6</a>).</p>
+</section>
+<section id="install-verifying-seed" class="section">
+<h2 class="title"><span class="label">6.4. </span>Der Seed, und der Compiler als C++</h2>
+<p class="para"><span id="install-verifying-seed-indexterm-1" class="indexterm"></span><span id="install-verifying-seed-indexterm-2" class="indexterm"></span><span id="install-verifying-seed-indexterm-3" class="indexterm"></span>Der Compiler von Scaly ist in Scaly geschrieben und baut sich
+      selbst. Jeder Build beginnt mit dem Seed, dem Compiler als LLVM IR, und
+      jeden neuen Seed erzeugt der Compiler, der aus dem vorigen gebaut wurde.
+      Ein Seed könnte also etwas enthalten, was nicht in seinen Quellen steht,
+      und es weitergeben. Ob er das tut, lässt sich beantworten, ohne dass man
+      Scaly vertrauen muss.</p>
+<p class="para">Das Repository enthält den Compiler ein zweites Mal, als C++, in
+      <code class="filename">trust/</code>. Bauen Sie diesen mit einem C++-Compiler
+      Ihrer Wahl, lassen Sie das Ergebnis die Quellen des Compilers
+      kompilieren, und vergleichen Sie, was herauskommt, mit dem Seed im
+      Repository. Sind beide Byte für Byte gleich, entspricht der Seed seinen
+      Quellen: Alles, was darin versteckt wäre, hätte auch aus dem C++ kommen
+      müssen, und dort kann man es lesen. In einer Arbeitskopie
+      (<a class="xref" href="install-source.htm#install-source-needs">Abschnitt 5.1</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">trust/check.sh
+CXX=g++ CC=gcc trust/check.sh</code></pre>
+<p class="para">Die erste Zeile baut aus dem C++, erzeugt den Seed und vergleicht;
+      die zweite tut dasselbe mit GCC und ganz ohne die eigenen Compiler von
+      LLVM. Die Prüfung braucht einen Compiler für C++20, einen C-Compiler
+      und LLVM 21 mit seinen Headern; einen Scaly-Compiler braucht sie nicht.
+      Sie gibt <samp class="computeroutput">OK</samp> aus, wenn alle sieben
+      Dateien des Seeds so herausgekommen sind, wie sie im Repository liegen.
+      <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code> führt die zweite Zeile in einem
+      Container mit AlmaLinux 9 aus, der kein <b class="command">clang</b> hat,
+      und diese Prüfung führt auch der Release-Workflow aus, bevor er etwas
+      baut: Eine Version, deren Seed nicht aus dem C++ herauskommt, wird nicht
+      veröffentlicht.</p>
+<p class="para">Worauf man nach dieser Prüfung noch vertraut, steht in
+      <code class="filename">trust/<wbr>README.md</code>: auf Ihren C++-Compiler, und genau
+      darum geht es; auf die Bibliothek von LLVM 21, die beide Builds
+      aufrufen, um die IR zu schreiben; auf die wenigen C- und
+      Assembler-Dateien des Laufzeitsystems und eine C++-Datei, die beide
+      Builds kompilieren, wie sie sind; und auf das C++ selbst, und das ist
+      es, was zu lesen ist.</p>
+<p class="para">Dass der Seed in einer Arbeitskopie der ist, den sein Manifest
+      nennt, ist in einem Augenblick geprüft:</p>
+<pre class="screen">
+$ cd seed &#38;&#38; shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</pre>
+<p class="para">Die Seite <code class="uri">https:<span class="nb">//</span><wbr>scaly<wbr>.io/<wbr>trust/</code> sagt dasselbe mit einem
+      Beispiel aus dem C++; wie der Seed und das C++ entstehen, sagt
+      <a class="xref" href="dev-seed.htm">Kapitel 3, „Der Seed und der Bootstrap“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+<section id="install-verifying-rebuild" class="section">
+<h2 class="title"><span class="label">6.5. </span>Die Programme, aus ihrem Commit noch einmal erzeugt</h2>
+<p class="para"><span id="install-verifying-rebuild-indexterm-1" class="indexterm"></span><span id="install-verifying-rebuild-indexterm-2" class="indexterm"></span><span id="install-verifying-rebuild-indexterm-3" class="indexterm"></span>Der Seed entspricht den Quellen; die Programme, die ein
+      Installationsskript ausliefert, entstehen aus dem Seed. Auch das lässt
+      sich prüfen: Ein Archiv mit Programmen wird so erzeugt, dass drei Dinge
+      genügen, um es Byte für Byte noch einmal zu erzeugen – der Commit, das
+      Profil, mit dem sein Compiler optimiert wurde, und die Werkzeuge, mit
+      denen es erzeugt wurde. Neben einem Archiv mit Programmen liegen unter
+      den Downloads seine Buildinfo und, sofern darin nicht
+      <samp class="computeroutput">profile none</samp> (kein Profil) steht, das
+      Profil:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made"><var class="replaceable">Archiv</var><wbr>.buildinfo</code></dt>
+<dd class="listitem"><p class="para">Zeilen aus Text: die Version und das System; der Commit und
+            seine Zeit; die Versionen von LLVM, des C-Compilers und des
+            Linkers; das SDK des Systems oder die Pakete und das Image des
+            Containers, in dem es gebaut wurde; die SHA-256 des Profils; und
+            die SHA-256 jeder Datei im Archiv.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">scaly-<wbr><var class="replaceable">Version</var>-<wbr><var class="replaceable">System</var><wbr>.profdata</code></dt>
+<dd class="listitem"><p class="para">Das Profil. Es ist eine Eingabe wie der Seed: Es steuert,
+            welche Funktionen der Optimierer inline einsetzt und wie der Code
+            angeordnet wird, nicht, was ein Programm tut. Erzeugt man ein
+            Profil ein zweites Mal, entsteht nicht dieselbe Datei; deshalb
+            wird es veröffentlicht und übernommen, nicht noch einmal
+            erzeugt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">In einer Arbeitskopie erledigt ein einziges Skript den ganzen
+      Vergleich:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span>
+tools/verify-archive.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">38</span> linux-x86_64</code></pre>
+<p class="para">Die erste Zeile nimmt das Archiv für das System dieses Rechners, die
+      zweite nennt eines. Das Skript holt das Archiv, dessen
+      <code class="filename made">.buildinfo</code> und das Profil von scaly.io
+      – oder nimmt sie aus einem Verzeichnis, das mit
+      <code class="option"><span class="nb">--f</span>rom</code> angegeben wird –, prüft das Profil an der
+      Prüfsumme in der Buildinfo, legt für den Commit eine eigene Arbeitskopie
+      an und baut das Archiv dort aus dem Seed dieses Commits; kein Scaly auf
+      dem Rechner ist daran beteiligt. Dann meldet es, welche Werkzeuge des
+      neuen Builds nicht die waren, mit denen das Archiv erzeugt wurde, und
+      vergleicht die Bytes: <samp class="computeroutput">SAME</samp> (gleich)
+      oder <samp class="computeroutput">DIFFERENT</samp> (verschieden) mit den
+      Dateien, die sich unterscheiden. Sein Status ist 0, wenn die Bytes
+      gleich sind, 1, wenn sie sich unterscheiden, und 2, wenn es nicht neu
+      bauen konnte.</p>
+<p class="para">Ein Archiv ist nur dann Byte für Byte gleich, wenn die Werkzeuge
+      gleich sind, und das Skript bringt die Werkzeuge nicht mit. Das Archiv
+      für einen Mac wird auf einem Mac neu gebaut, mit dem LLVM, das seine
+      Buildinfo nennt. Ein Archiv für Linux wird in dem Container neu gebaut,
+      in dem es erzeugt wurde; der Rechner braucht also
+      <b class="command">docker</b>. Ein Archiv für Windows wird unter Windows neu
+      gebaut. Ein Archiv, das vor Version 0.2.36 erzeugt wurde, hat keine
+      Buildinfo und lässt sich auf diese Weise nicht prüfen.</p>
+</section>
+<section id="install-verifying-report" class="section">
+<h2 class="title"><span class="label">6.6. </span>Eine Sicherheitslücke melden</h2>
+<p class="para"><span id="install-verifying-report-indexterm-1" class="indexterm"></span>Eine Sicherheitslücke wird vertraulich gemeldet, nicht als
+      öffentliches Issue: auf GitHub, unter dem Tab
+      <span class="guilabel">Security</span> (Sicherheit) des Repositorys, mit
+      <span class="guibutton">Report a vulnerability</span> (eine Sicherheitslücke
+      melden). Was dorthin gehört, steht in
+      <code class="filename">SECURITY.md</code>. Die Installationsskripte und die
+      Archive, die sie holen, fallen darunter, ebenso der Compiler, das
+      Werkzeug, der Sprachserver, das Laufzeitsystem und die Standardpakete.
+      Korrekturen kommen in das neueste Release; ältere Versionen werden
+      nicht nachgebessert – ein Grund mehr, von Zeit zu Zeit eine neuere
+      Version zu nehmen (<a class="xref" href="install-keeping.htm#install-keeping-newer">Abschnitt 3.2</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-source.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Aus einer Arbeitskopie der Quellen</span></a><a rel="next" class="next" href="index-install.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

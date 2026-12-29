@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Linien, Formen und Pfade – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="prev" href="fonts.html" title="Kapitel 3. Eigene Schriften">
+<link rel="next" href="images.html" title="Kapitel 5. Bilder">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../drawing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-tour.html">Teil I. Ein Rundgang</a></li><li><span aria-current="page">Kapitel 4. Linien, Formen und Pfade</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="fonts.html" title="Kapitel 3. Eigene Schriften"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="images.html" title="Kapitel 5. Bilder"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../drawing.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="drawing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Linien, Formen und Pfade</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="drawing.html#drawing-chart"><span class="label">4.1. </span>Ein Diagramm aus Linien, Rechtecken und Kreisen</a></li>
+<li class="section"><a href="drawing.html#drawing-turned"><span class="label">4.2. </span>Text, der von unten nach oben läuft</a></li>
+<li class="section"><a href="drawing.html#drawing-paths"><span class="label">4.3. </span>Ein eigener Pfad</a></li>
+<li class="section"><a href="drawing.html#drawing-clip"><span class="label">4.4. </span>Nur innerhalb eines Rechtecks zeichnen</a></li>
+</ol>
+</nav>
+<p class="para">Außer Text nimmt eine Seite gerade Linien, Rechtecke, Kreise und
+    Pfade jeder Form auf, und ein Programm kann das Gezeichnete an einem
+    Rechteck abschneiden oder es drehen. Dieses Kapitel zeichnet mit den
+    fertigen Formen ein kleines Diagramm und danach zwei eigene
+    Pfade.</p>
+<section id="drawing-chart" class="section">
+<h2 class="title"><span class="label">4.1. </span>Ein Diagramm aus Linien, Rechtecken und Kreisen</h2>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+
+<span class="c">; four bars, each a filled rectangle in a colour of its own</span>
+<span class="k">let</span> floor <span class="n">160000</span>
+<span class="k">var</span> heights Array[int]()
+heights.add(<span class="n">40000</span>)
+heights.add(<span class="n">90000</span>)
+heights.add(<span class="n">65000</span>)
+heights.add(<span class="n">110000</span>)
+<span class="k">var</span> i: size_t <span class="n">0</span>
+<span class="k">while</span> i &#60; heights.get_length()
+{
+    <span class="k">let</span> x <span class="n">60000</span> + (i <span class="k">as</span> int) * <span class="n">50000</span>
+    doc.fill_rectangle(x, floor - heights[i], <span class="n">30000</span>, heights[i], <span class="n">70</span>, <span class="n">130</span>, <span class="n">180</span>)
+    i := i + <span class="n">1</span>
+}
+
+<span class="c">; the axes in the current colour, a dark grey, one point thick</span>
+doc.set_color(<span class="n">60</span>, <span class="n">60</span>, <span class="n">60</span>)
+doc.line(<span class="n">50000</span>, <span class="n">40000</span>, <span class="n">50000</span>, floor, <span class="n">1000</span>)
+doc.line(<span class="n">50000</span>, floor, <span class="n">260000</span>, floor, <span class="n">1000</span>)
+
+<span class="c">; a dashed line across at the height of the second bar: three on, two off</span>
+<span class="k">var</span> dashes Array[int]()
+dashes.add(<span class="n">3000</span>)
+dashes.add(<span class="n">2000</span>)
+<span class="k">let</span> second floor - <span class="n">90000</span>
+doc.dashed_line(<span class="n">50000</span>, second, <span class="n">260000</span>, second, <span class="n">500</span>, dashes.as_slice(), <span class="n">0</span>)
+
+<span class="c">; a circle drawn around the top of the highest bar, and a filled dot in it</span>
+doc.circle(<span class="n">225000</span>, floor - <span class="n">110000</span>, <span class="n">8000</span>, <span class="n">750</span>)
+doc.fill_circle(<span class="n">225000</span>, floor - <span class="n">110000</span>, <span class="n">2500</span>, <span class="n">200</span>, <span class="n">0</span>, <span class="n">0</span>)
+
+<span class="c">; the label of the upright axis, turned to read up the page</span>
+doc.save()
+doc.turn(<span class="n">35000</span>, <span class="n">100000</span>, <span class="n">90</span>, <span class="n">1000</span>, <span class="n">1000</span>)
+<span class="k">let</span> unit <span class="s">"metres"</span>
+<span class="k">let</span> half doc.text_width(font, <span class="n">9000</span>, unit) / <span class="n">2</span>
+doc.text(font, <span class="n">9000</span>, <span class="n">35000</span> - half, <span class="n">100000</span>, unit)
+doc.restore()
+
+doc.text(font, <span class="n">9000</span>, <span class="n">50000</span>, <span class="n">180000</span>, <span class="s">"the four tides of two days"</span>)
+doc.end_page()
+doc.write(String(<span class="s">"drawing.pdf"</span>))</code></pre>
+<p class="para">Die Seite zeigt vier verschieden hohe blaue Balken, die auf
+      einer waagerechten Achse stehen; links von den Balken eine
+      senkrechte Achse; eine waagerechte gestrichelte Linie in der Höhe
+      des zweiten Balkens; am oberen Ende des vierten einen kleinen Kreis
+      mit einem roten Punkt darin; neben der senkrechten Achse das von
+      unten nach oben laufende Wort <span class="quote">„metres“</span> (Meter); und unter dem
+      Diagramm eine Bildunterschrift.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">fill_rectangle</code></dt>
+<dd class="listitem"><p class="para"><span id="drawing-chart-indexterm-1" class="indexterm"></span>füllt ein Rechteck, das durch seine linke obere Ecke,
+            seine Breite und seine Höhe gegeben ist, mit einer eigenen
+            Farbe: Rot, Grün und Blau folgen als die letzten drei
+            Zahlen, jede von 0 bis 255; eine kleinere Zahl zählt als 0,
+            eine größere als 255. Die mit
+            <code class="function">set_color</code> festgelegte Farbe bleibt
+            davon unberührt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">line</code></dt>
+<dd class="listitem"><p class="para"><span id="drawing-chart-indexterm-2" class="indexterm"></span>zeichnet eine Linie von einem Punkt zu einem anderen, in der aktuellen
+            Farbe – derjenigen, die <code class="function">set_color</code> für
+            den folgenden Text und die folgenden Linien festgelegt
+            hat – und in der Stärke, die die letzte Zahl angibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">dashed_line</code></dt>
+<dd class="listitem"><p class="para"><span id="drawing-chart-indexterm-3" class="indexterm"></span><span id="drawing-chart-indexterm-4" class="indexterm"></span>zeichnet eine Linie mit einem Muster. Übergeben werden
+            abwechselnd die Längen der Striche und der Lücken, hier drei
+            Punkt gezeichnet und zwei ausgelassen, und dazu eine Phase,
+            die angibt, wie weit im Muster die Linie beginnt. Das Muster
+            ist ein Slice aus Zahlen; das Programm sammelt sie in einem
+            Array.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">circle</code> und <code class="function">fill_circle</code></dt>
+<dd class="listitem"><p class="para"><span id="drawing-chart-indexterm-5" class="indexterm"></span><span id="drawing-chart-indexterm-6" class="indexterm"></span>erwarten einen Mittelpunkt und einen Radius. Die erste
+            Prozedur zeichnet die Kreislinie in der aktuellen Farbe und
+            einer angegebenen Stärke, die zweite füllt den Kreis mit
+            einer eigenen Farbe.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="drawing-chart-indexterm-7" class="indexterm"></span>Die Reihenfolge der Aufrufe ist die Reihenfolge auf der Seite.
+      Zuerst werden die Balken platziert und danach die Achsen; deshalb
+      liegt die Achse über den Füßen der Balken und der rote Punkt über
+      dem Balken, den er markiert. Weitere Schichten hat eine Seite
+      nicht.</p>
+</section>
+<section id="drawing-turned" class="section">
+<h2 class="title"><span class="label">4.2. </span>Text, der von unten nach oben läuft</h2>
+<p class="para"><span id="drawing-turned-indexterm-1" class="indexterm"></span><span id="drawing-turned-indexterm-2" class="indexterm"></span><span id="drawing-turned-indexterm-3" class="indexterm"></span><span id="drawing-turned-indexterm-4" class="indexterm"></span>Die Beschriftung der senkrechten Achse ist gewöhnlicher Text,
+      der gesetzt wird, während die Seite gedreht ist.
+      <code class="function">turn</code> erwartet einen Punkt, einen Winkel und
+      zwei Maßstäbe: Alles, was danach gezeichnet wird, wird von diesem
+      Punkt aus waagerecht und senkrecht skaliert, in Tausendsteln – 1000
+      lässt die Größe unverändert –, und dann gegen den Uhrzeigersinn um
+      den Punkt gedreht. Der Winkel ist eine Vierteldrehung oder ein
+      Mehrfaches davon: 90, 180 oder 270 Grad. Bei 90 läuft ein Text, der
+      sonst nach rechts liefe, auf der Seite nach oben.</p>
+<p class="para">Die Drehung gilt für alles, was folgt. Deshalb klammert das
+      Programm sie ein: <code class="function">save</code> sichert den Zustand, in
+      dem auf der Seite gezeichnet wird, und
+      <code class="function">restore</code> stellt ihn so wieder her, wie er beim
+      vorangegangenen <code class="function">save</code> war. Zwischen beiden wird
+      die Beschriftung gesetzt, als wäre die Seite nicht gedreht: mit
+      der Grundlinie durch den Punkt und mit der Hälfte ihrer Breite
+      links davon, sodass das gedrehte Wort auf den Punkt zentriert
+      ist.</p>
+</section>
+<section id="drawing-paths" class="section">
+<h2 class="title"><span class="label">4.3. </span>Ein eigener Pfad</h2>
+<p class="para"><span id="drawing-paths-indexterm-1" class="indexterm"></span><span id="drawing-paths-indexterm-2" class="indexterm"></span><span id="drawing-paths-indexterm-3" class="indexterm"></span>Jede andere Form ist ein Pfad: eine Folge von Punkten, die
+      durch Geraden und Kurven verbunden sind. Der Pfad wird danach
+      gefüllt, als Linie gezeichnet oder beides.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">300000</span>, <span class="n">150000</span>)
+
+<span class="c">; a triangle with a triangular hole: filled by the even-odd rule, its line</span>
+<span class="c">; two points thick with round corners</span>
+doc.begin_path(<span class="n">0xEFC3A3</span>, <span class="n">0x2A5DB0</span>, <span class="n">2000</span>, <span class="n">0</span>, <span class="n">1</span>)
+doc.move_to(<span class="n">20000</span>, <span class="n">120000</span>)
+doc.line_to(<span class="n">120000</span>, <span class="n">120000</span>)
+doc.line_to(<span class="n">70000</span>, <span class="n">30000</span>)
+doc.close_path()
+doc.move_to(<span class="n">55000</span>, <span class="n">105000</span>)
+doc.line_to(<span class="n">85000</span>, <span class="n">105000</span>)
+doc.line_to(<span class="n">70000</span>, <span class="n">75000</span>)
+doc.close_path()
+doc.end_path(<span class="n">true</span>, <span class="n">true</span>, <span class="n">true</span>)
+
+<span class="c">; a wave: one cubic curve, drawn only, its ends round</span>
+doc.begin_path(<span class="n">0</span> - <span class="n">1</span>, <span class="n">0x1D1D1F</span>, <span class="n">1500</span>, <span class="n">1</span>, <span class="n">0</span>)
+doc.move_to(<span class="n">150000</span>, <span class="n">75000</span>)
+doc.curve_to(<span class="n">180000</span>, <span class="n">20000</span>, <span class="n">220000</span>, <span class="n">130000</span>, <span class="n">270000</span>, <span class="n">75000</span>)
+doc.end_path(<span class="n">false</span>, <span class="n">true</span>, <span class="n">false</span>)
+
+<span class="c">; text cut off at the right edge of a rectangle</span>
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">true</span>, <span class="n">false</span>)
+doc.save()
+doc.clip(<span class="n">150000</span>, <span class="n">100000</span>, <span class="n">72000</span>, <span class="n">30000</span>)
+doc.text(font, <span class="n">14000</span>, <span class="n">150000</span>, <span class="n">120000</span>, <span class="s">"cut off at the edge"</span>)
+doc.restore()
+doc.end_page()
+doc.write(String(<span class="s">"drawing-paths.pdf"</span>))</code></pre>
+<p class="para">Die Seite zeigt ein hellorange gefülltes Dreieck mit einer
+      blauen Linie darum und einem kleineren dreieckigen Loch in der
+      Mitte, in dem das Weiß der Seite durchscheint und das eine eigene
+      blaue Linie hat; rechts davon eine schwarze Linie, die wie eine
+      Welle einmal nach oben und nach unten schwingt; und unter der Welle
+      den Anfang einer Textzeile, die mitten in einem Buchstaben abrupt
+      endet.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">begin_path</code></dt>
+<dd class="listitem"><p class="para">beginnt einen Pfad und legt fest, wie er ausgemalt wird:
+            die Farbe, mit der er gefüllt wird, und die Farbe seiner
+            Linie, jede als eine Zahl, 0xRRGGBB, oder -1 für keine; die
+            Stärke der Linie; die Gestalt ihrer Enden (0 gerade
+            abgeschnitten, 1 rund, 2 eckig und um die halbe Stärke
+            verlängert); und die Gestalt ihrer Ecken (0 spitz, 1 rund,
+            2 abgeschnitten).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">move_to</code>, <code class="function">line_to</code>, <code class="function">curve_to</code>, <code class="function">close_path</code></dt>
+<dd class="listitem"><p class="para"><span id="drawing-paths-indexterm-4" class="indexterm"></span><span id="drawing-paths-indexterm-5" class="indexterm"></span><span id="drawing-paths-indexterm-6" class="indexterm"></span><span id="drawing-paths-indexterm-7" class="indexterm"></span>geben seine Punkte an. <code class="function">move_to</code> geht
+            ohne Linie zu einem Punkt und beginnt damit ein Teilstück
+            des Pfads; <code class="function">line_to</code> zeichnet eine Gerade
+            zu einem Punkt; <code class="function">curve_to</code> zeichnet zum
+            letzten der übergebenen Punkte eine Kurve, die sich zu den
+            beiden davor genannten hin biegt;
+            <code class="function">close_path</code> zeichnet eine Gerade zurück
+            zum Anfang des Teilstücks.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">end_path</code></dt>
+<dd class="listitem"><p class="para">malt ihn aus. Die Argumente bestimmen, ob er gefüllt
+            wird, ob seine Linie gezeichnet wird und nach welcher Regel
+            innen und außen unterschieden werden. Ist das letzte
+            Argument wahr, gilt die Gerade-ungerade-Regel: Ein Teilstück
+            innerhalb eines anderen ist dann ein Loch, gleichgültig, in
+            welcher Richtung es gezeichnet wurde.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Pfad wird in eigenen Farben ausgemalt und lässt die
+      aktuelle Farbe, wie sie war; so halten es auch die gefüllten
+      Formen. Eine Farbe, die zwischen
+      <code class="function">begin_path</code> und dem ersten Punkt mit
+      <code class="function">set_color</code> festgelegt wird, tritt an die Stelle
+      beider Farben des Pfads und gilt auch nur bis zu seinem Ende: Für
+      alles Weitere legt das Programm sie noch einmal fest. Die Punkte und
+      <code class="function">end_path</code> gehören zu einem begonnenen Pfad;
+      ohne ihn tun sie nichts.</p>
+</section>
+<section id="drawing-clip" class="section">
+<h2 class="title"><span class="label">4.4. </span>Nur innerhalb eines Rechtecks zeichnen</h2>
+<p class="para"><span id="drawing-clip-indexterm-1" class="indexterm"></span><span id="drawing-clip-indexterm-2" class="indexterm"></span>Die letzten Zeilen des Programms schneiden Text ab.
+      <code class="function">clip</code> gibt ein Rechteck durch seine linke
+      obere Ecke, seine Breite und seine Höhe an; von da an wird
+      außerhalb davon nichts mehr gezeichnet. Wie die Drehung gilt die
+      Beschneidung bis zu dem <code class="function">restore</code>, das zu dem
+      vorangegangenen <code class="function">save</code> gehört. Anders lässt sie
+      sich nicht beenden; ein <code class="function">clip</code> ohne vorheriges
+      <code class="function">save</code> gilt also bis zum Ende der Seite.</p>
+<p class="para">Ein <code class="function">restore</code> stellt auch die Farbe wieder
+      her: Eine Farbe, die zwischen <code class="function">save</code> und
+      <code class="function">restore</code> festgelegt wurde, gilt danach nicht
+      mehr. Das Paket weiß das und schreibt die nächste Farbe, die ein
+      Programm festlegt, auf jeden Fall.</p>
+<pre class="screen">
+version 1.4
+bytes 972 sum 63628
+pages 1
+page 1: 300 x 150 points, 267 bytes of content, 0 links
+font Helvetica-Bold (standard)</pre>
+<p class="para">Formen kosten wenig: Die ganze Seite besteht aus einigen
+      hundert Bytes Inhalt, der nicht komprimiert ist und in der Datei
+      als Text gelesen werden kann.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Eigene Schriften</span></a><a rel="next" class="next" href="images.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Bilder</span></a></nav>
+</footer>
+</body>
+</html>

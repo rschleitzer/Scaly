@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Ein neueres Release, und dazzle wieder entfernen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-web.html" title="Kapitel 5. Das Archiv für eine Webseite">
+<link rel="next" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-keeping.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 6. Ein neueres Release, und dazzle wieder entfernen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-web.html" title="Kapitel 5. Das Archiv für eine Webseite"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-install.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-keeping.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-keeping" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Ein neueres Release, und dazzle wieder entfernen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-keeping.html#install-keeping-which"><span class="label">6.1. </span>Welches Release installiert ist</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-newer"><span class="label">6.2. </span>Ein neueres Release, und ein älteres</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-lacking"><span class="label">6.3. </span>Ein Release, dem ein System fehlt</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-second"><span class="label">6.4. </span>Eine zweite Installation</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-remove"><span class="label">6.5. </span>dazzle wieder entfernen</a></li>
+</ol>
+</nav>
+<p class="para">Nichts an dazzle erneuert sich von selbst, und nichts fragt, ob es
+    das darf. Ein neueres Release kommt, wenn Sie die Zeile, mit der das
+    alte installiert wurde, noch einmal eingeben. Dieses Kapitel sagt, wie
+    Sie sehen, welches Release ein Rechner hat, wie ein neueres oder ein
+    älteres an seine Stelle kommt, wie zwei nebeneinander bestehen und wie
+    alles wieder entfernt wird, und was danach noch übrig ist.</p>
+<section id="install-keeping-which" class="section">
+<h2 class="title"><span class="label">6.1. </span>Welches Release installiert ist</h2>
+<p class="para"><span id="install-keeping-which-indexterm-1" class="indexterm"></span>Die Satzmaschine meldet auf Anfrage ihre Version, und wenn dabei
+      keine Datei genannt ist, sonst nichts:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -v; echo "status $?"</kbd>
+dazzle:I: "dazzle" version "0.2.0"
+status 0</pre>
+<p class="para"><span id="install-keeping-which-indexterm-2" class="indexterm"></span>Das ist die Satzmaschine, mit der die Beispiele dieser Bücher
+      aufgezeichnet wurden. Sie ist aus einer Arbeitskopie gebaut und
+      meldet nur die Version ihres Pakets. Die Satzmaschine eines Release
+      meldet dahinter das Datum und den Commit, die zusammen den Namen des
+      Release ergeben:
+      <code class="literal">"dazzle" version "<var class="replaceable">Version</var> <var class="replaceable">Datum</var> <var class="replaceable">Commit</var>"</code>.
+      Dasselbe steht in der ersten Zeile der Datei
+      <code class="filename">VERSION</code> neben dem Verzeichnis der Programme,
+      zusammen mit dem System, für das das Archiv gebaut wurde. An dieser
+      Datei erkennen die Installationsskripte eine Installation, die von
+      ihnen stammt. Das neueste Release steht als erstes auf der Seite
+      <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazzle/<wbr>releases</code>.</p>
+<p class="para">Auf einem Rechner kann es mehr als eine Satzmaschine geben: die
+      von einem Skript installierte, eine aus einer Arbeitskopie gebaute
+      und die in der Erweiterung für einen Editor. Welche davon eine Shell
+      startet, sagt die Shell selbst: mit
+      <b class="command">comman<span class="nb">d -v d</span>azzle</b> oder, in der PowerShell, mit
+      <b class="command">Get<span class="nb">-C</span>omman<span class="nb">d d</span>azzle</b>.</p>
+</section>
+<section id="install-keeping-newer" class="section">
+<h2 class="title"><span class="label">6.2. </span>Ein neueres Release, und ein älteres</h2>
+<p class="para"><span id="install-keeping-newer-indexterm-1" class="indexterm"></span>Um eine Installation zu erneuern, geben Sie die Zeile, mit der
+      sie entstanden ist, noch einmal ein
+      (<a class="xref" href="install-programs.html#appendix-building-install">Abschnitt 2.1</a>). Das Skript holt das
+      neueste Release, prüft es, startet dessen Satzmaschine einmal und
+      legt erst dann die neuen Dateien an die Stelle der vorhandenen. Ein
+      Lauf, der an irgendeinem Punkt scheitert, lässt die alte
+      Installation, wie sie war. Sonst ändert sich nichts: Der Suchpfad
+      bleibt, und was die Satzmaschine für sich aufbewahrt hat, bleibt
+      ebenfalls. Es kommt nur etwas hinzu, wenn die neue Satzmaschine
+      andere Dateien in sich trägt
+      (<a class="xref" href="install-working.html#install-working-kept">Abschnitt 3.2</a>).</p>
+<p class="para"><span id="install-keeping-newer-indexterm-2" class="indexterm"></span>Um zurückzugehen, nennen Sie das ältere Release mit dem Namen,
+      den es auf der Seite der Releases hat:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --version <var class="replaceable">day</var>-<var class="replaceable">commit</var></kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_VERSION = '<var class="replaceable">day</var>-<var class="replaceable">commit</var>'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">Dieselbe Option hilft einem Build, der nächstes Jahr dieselben
+      Seiten liefern soll: Er nennt sein Release und bekommt genau dieses
+      auf jedem Rechner, auf dem er eingerichtet wird. Die beiden Zeilen
+      brauchen das Netz und ein Release und wurden für dieses Buch nicht
+      ausgeführt.</p>
+<p class="para">Die drei anderen Formen werden jede für sich erneuert. Die
+      Erweiterung für einen Editor wird aus ihrem Paket neu installiert
+      (<a class="xref" href="install-editor.html#install-editor-keeping">Abschnitt 4.4</a>), das Verzeichnis mit den
+      Modulen für eine Webseite wird ersetzt
+      (<a class="xref" href="install-web.html#install-web-newer">Abschnitt 5.4</a>), und die PDF-Dateien der
+      Bücher sind Dateien des Release wie die anderen.</p>
+</section>
+<section id="install-keeping-lacking" class="section">
+<h2 class="title"><span class="label">6.3. </span>Ein Release, dem ein System fehlt</h2>
+<p class="para"><span id="install-keeping-lacking-indexterm-1" class="indexterm"></span>Ein Release wird herausgegeben, wenn seine Archive gebaut sind
+      und jedes auf einem zweiten Rechner seines Systems installiert und
+      benutzt worden ist. Hin und wieder ist an dem Tag für eines der
+      Systeme kein Rechner zu haben, und das Release erscheint ohne dieses
+      System. In seinen Versionshinweisen steht dann
+      <span class="quote">„Not in this release yet“</span> (in diesem Release noch nicht
+      enthalten) mit dem Namen des Systems, und das Archiv wird später
+      nachgereicht, zu demselben Release. Bis dahin findet das Skript für
+      dieses System nichts, was es holen könnte. Es meldet das und nennt
+      auch den Ausweg: das Release davor, mit der Option
+      <code class="option"><span class="nb">--v</span>ersion</code>. Eine vorhandene Installation wird von
+      dem gescheiterten Lauf nicht angetastet.</p>
+</section>
+<section id="install-keeping-second" class="section">
+<h2 class="title"><span class="label">6.4. </span>Eine zweite Installation</h2>
+<p class="para"><span id="install-keeping-second-indexterm-1" class="indexterm"></span>Die Option <code class="option"><span class="nb">--p</span>refix</code> legt ein Release in ein
+      anderes Verzeichnis als <code class="filename">.dazzle</code>. So können
+      beliebig viele Releases nebeneinander bestehen: das, mit dem ein
+      Projekt gebaut wird, im Verzeichnis dieses Projekts, und ein neueres
+      zum Ausprobieren neben dem, das in Gebrauch ist. Jedes ist in seinem
+      Verzeichnis vollständig. Hier wird das Archiv, das in
+      <a class="xref" href="install-programs.html#appendix-building-install-tried">Abschnitt 2.3</a> als Stellvertreter
+      dient, noch einmal hergestellt, und das Skript installiert es in ein
+      Verzeichnis <code class="filename">second</code>. Von seiner Ausgabe sind die
+      Zeile über die Programme und die letzte zu sehen:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched --prefix second | sed -n '3p;$p'</kbd>
+dazzle-install: installed dazzle into second/bin
+dazzle-install: to remove it all again: sh install.sh --prefix "second" --uninstall</pre>
+<p class="para">Eine solche Installation steht in keinem Suchpfad, solange
+      niemand sie dort einträgt; ihre Satzmaschine wird mit ihrem Pfad
+      gestartet. Der Katalog liegt dort, wo jede Satzmaschine des
+      Benutzers ihn aufbewahrt, im Benutzerverzeichnis:</p>
+<pre class="screen">
+$ <kbd class="userinput">HOME="$PWD/home" second/bin/dazzle -t sgml -d hello.dsl xml.dcl hello.xml; echo; ls home/.cache</kbd>
+The engine was built, and six times seven is 42.
+dazzle</pre>
+<p class="para">Entfernt wird sie mit derselben Option und demselben
+      Verzeichnis, wie es die letzte Zeile bei ihrer Installation
+      angegeben hat. Das Skript lässt dann
+      <code class="filename">.cache/<wbr>dazzle</code> unangetastet und meldet das, denn
+      es kann nicht wissen, ob der Benutzer ein weiteres dazzle hat, das
+      dieses Verzeichnis liest. Am Ende zeigt der Befehl, dass das
+      Verzeichnis des Katalogs noch da ist und die Installation
+      nicht mehr:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm -r fetched; sh at-home.sh --prefix second --uninstall; ls home/.cache; [ -d second ] || echo "second is gone"; rm -r home</kbd>
+dazzle-install: removed second
+dazzle-install: left home/.cache/dazzle, the engine's catalog: another dazzle of yours may use it
+dazzle-install: if a line of your shell's profile puts second/bin on the PATH, take it out
+dazzle
+second is gone</pre>
+</section>
+<section id="install-keeping-remove" class="section">
+<h2 class="title"><span class="label">6.5. </span>dazzle wieder entfernen</h2>
+<p class="para"><span id="install-keeping-remove-indexterm-1" class="indexterm"></span><span id="install-keeping-remove-indexterm-2" class="indexterm"></span>Das Skript, das die Programme installiert hat, entfernt sie
+      auch:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall</kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">Es entfernt die Dateien, die es angelegt hat, nach ihren Namen,
+      und das Verzeichnis <code class="filename">.dazzle</code>, wenn sonst nichts
+      darin ist; eine Datei von Ihnen, die dort liegt, bleibt, und mit ihr
+      das Verzeichnis. Liegt die Installation an der üblichen Stelle,
+      entfernt das Skript auch <code class="filename">.cache/<wbr>dazzle</code>. Unter
+      Windows verschwindet außerdem der Eintrag im Suchpfad des
+      Benutzers. <a class="xref" href="install-programs.html#appendix-building-install-script">Abschnitt 2.2</a>
+      beschreibt die Angabe dafür, und
+      <a class="xref" href="install-programs.html#appendix-building-install-tried">Abschnitt 2.3</a> zeigt einen Lauf
+      davon und einen zweiten, der nichts mehr zu entfernen
+      findet.</p>
+<p class="para">Übrig ist danach, was dazzle nicht selbst dorthin gelegt
+      hat:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Unter macOS und Linux die Zeile in der Datei der Shell, die
+          <code class="filename">.dazzle<span class="nb">/b</span>in</code> in den Suchpfad aufnimmt. Sie
+          haben diese Zeile selbst geschrieben; das Skript erinnert daran
+          und lässt die Datei unangetastet. Dasselbe gilt für die Zeilen,
+          die <code class="literal">SP_ENCODING</code> und die anderen Variablen
+          setzen.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">.cache/<wbr>dazzle</code>, wenn eine Installation
+          an einer anderen Stelle entfernt oder eine Satzmaschine, die
+          kein Skript installiert hat, von Hand gelöscht wurde. Entfernen
+          Sie dieses Verzeichnis von Hand, wenn der Benutzer kein dazzle
+          mehr hat.</p>
+</li>
+<li class="listitem"><p class="para">Schriften, Trennmuster, Kataloge und Dokumenttypen, die für
+          dazzle auf den Rechner gelegt wurden
+          (<a class="xref" href="install-working.html">Kapitel 3</a>). Sie gehören nicht zu
+          dazzle, und andere Programme verwenden sie vielleicht.</p>
+</li>
+<li class="listitem"><p class="para">Die Erweiterung in einem Editor, die der Editor entfernt
+          (<a class="xref" href="install-editor.html#install-editor-keeping">Abschnitt 4.4</a>), und ein Verzeichnis
+          mit den Modulen für eine Webseite, das wie jedes Verzeichnis
+          gelöscht wird.</p>
+</li>
+<li class="listitem"><p class="para">Programme, die mit den Scaly-Werkzeugen installiert wurden
+          (<a class="xref" href="install-programs.html#appendix-building-install-scaly">Abschnitt 2.6</a>). Sie liegen
+          neben <b class="command">scaly</b>, wurden von diesem Werkzeug
+          dorthin gelegt und werden als Dateien gelöscht.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Programme bewahren nirgends Einstellungen oder einen Verlauf
+      auf. Sind die genannten Dateien entfernt, ist von dazzle nichts mehr
+      auf dem Rechner.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-web.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Das Archiv für eine Webseite</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

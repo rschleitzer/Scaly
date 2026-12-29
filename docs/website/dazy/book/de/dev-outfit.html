@@ -135,7 +135,7 @@
 <p class="para"><span id="dev-outfit-stamp-indexterm-1" class="indexterm"></span><span id="dev-outfit-stamp-indexterm-2" class="indexterm"></span>Der Stempel ist eine Textdatei:</p>
 <pre class="screen">
 dazy outfit: DocBook
-version: 14
+version: 17
 date: 2026-12-29
 from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
 
@@ -309,9 +309,10 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
 </div>
 </dl>
 </div>
-<p class="para">Die Seite nennt die Version einer Kopie in ihrer Leiste, und
+<p class="para">Die Seite nennt die Version einer Kopie in der Zeile unter ihrer
+      Leiste, und
       wenn sie eine neuere Ausstattung hat, meldet sie das in einer Zeile
-      mit zwei Schaltflächen: Die eine übernimmt die neuere Ausstattung
+      der Leiste mit zwei Schaltflächen: Die eine übernimmt die neuere Ausstattung
       und öffnet das Dokument neu, die andere räumt die Zeile bis zur
       nächsten Version weg. Die Seite schreibt nur, wenn eine
       Schaltfläche es verlangt. Was sie mit diesen Antworten tut, steht in
@@ -549,8 +550,8 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
 <h3 class="title"><span class="label">23.5.10. </span>Die Zeile der Ausstattung hat ein eigenes Element</h3>
 <p class="para">Die Zeile, die eine neuere Ausstattung anbietet, hat
         Schaltflächen, und sie steht in einem eigenen Element der Leiste,
-        mit der ID <code class="literal">outfit</code>. Die Zeile unter den Seiten,
-        in der die Seite sagt, was sie gelesen hat, mit der ID
+        mit der ID <code class="literal">outfit</code>. Die Zeile zwischen der Leiste
+        und den Seiten, in der die Seite sagt, was sie gelesen hat, mit der ID
         <code class="literal">said</code>, ist Text, den die Seite als Ganzes neu
         schreibt, jedes Mal, wenn ein Wörterbuch angekommen ist. Eine
         Schaltfläche, die in diese Zeile gestellt wird, ist mit dem
@@ -608,7 +609,7 @@ from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
 <p class="para">Als die Tests für dieses Kapitel liefen, begann der Teil des
       Skripts so:</p>
 <pre class="screen">
-ok    the outfit for DocBook, version 15 of 2026-12-29: 54 files, as its stamp says
+ok    the outfit for DocBook, version 17 of 2026-12-29: 54 files, as its stamp says
 ok    written into a directory: 55 files with the stamp, unchanged by its check</pre>
 </section>
 </section>

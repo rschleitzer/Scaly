@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Eine Portierung, und wie sie eine bleibt – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-testing.html" title="Kapitel 3. Die Tests">
+<link rel="next" href="part-dev-parser.html" title="Teil II. Der Parser">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-port.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 4. Eine Portierung, und wie sie eine bleibt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html" title="Kapitel 3. Die Tests"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-parser.html" title="Teil II. Der Parser"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-port.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-port" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Eine Portierung, und wie sie eine bleibt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-port.html#dev-port-upstream"><span class="label">4.1. </span>Das Original im Repository</a></li>
+<li class="section"><a href="dev-port.html#dev-port-kept"><span class="label">4.2. </span>Was beibehalten wurde</a></li>
+<li class="section"><a href="dev-port.html#dev-port-shapes"><span class="label">4.3. </span>Was die Sprache geändert hat</a></li>
+<li class="section"><a href="dev-port.html#dev-port-generated"><span class="label">4.4. </span>Die Tabellen, die niemand geschrieben hat</a></li>
+<li class="section"><a href="dev-port.html#dev-port-memory"><span class="label">4.5. </span>Speicher</a></li>
+<li class="section"><a href="dev-port.html#dev-port-scaly"><span class="label">4.6. </span>Was die Sprache von diesem Code verlangt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-must"><span class="label">4.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-port.html#dev-port-reference"><span class="label">4.7.1. </span>Weichen Portierung und Original voneinander ab, ist die Portierung im Unrecht</a></li>
+<li class="section"><a href="dev-port.html#dev-port-names"><span class="label">4.7.2. </span>Was portiert wurde, behält Namen und Reihenfolge des Originals</a></li>
+<li class="section"><a href="dev-port.html#dev-port-tables"><span class="label">4.7.3. </span>Eine erzeugte Tabelle wird in ihrer Quelle geändert</a></li>
+<li class="section"><a href="dev-port.html#dev-port-positional"><span class="label">4.7.4. </span>Ein Wert wird nach Position erzeugt: Ein neues Feld kommt ans Ende, und jede Konstruktion wird angesehen</a></li>
+<li class="section"><a href="dev-port.html#dev-port-event-numbers"><span class="label">4.7.5. </span>Die Nummern der Ereignisse stehen an drei Stellen</a></li>
+<li class="section"><a href="dev-port.html#dev-port-cells"><span class="label">4.7.6. </span>Was ein Lauf einmal festlegt, steht in einer Speicherzelle des Prozesses, und die Routinen, die hineinschreiben, geben das bis hinauf zu <code class="literal">main</code> an</a></li>
+<li class="section"><a href="dev-port.html#dev-port-regions"><span class="label">4.7.7. </span>Was eine Speicherseite überlebt, wird von ihr wegkopiert, und nichts auf einer bleibenden Speicherseite zeigt in eine, die verschwindet</a></li>
+<li class="section"><a href="dev-port.html#dev-port-externs"><span class="label">4.7.8. </span>Eine Routine von C wird mit den Breiten von C deklariert, und überall gleich</a></li>
+<li class="section"><a href="dev-port.html#dev-port-one-source"><span class="label">4.7.9. </span>Nichts entscheidet sich an dem System, auf dem das Programm kompiliert wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.8. </span>Wodurch die Portierung gesichert ist</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-port-indexterm-1" class="indexterm"></span>dazzle ist kein eigener Entwurf. Sein Parser und
+    seine Satzmaschine sind OpenSP und OpenJade, in C++ geschrieben von
+    James Clark und dem OpenJade Project und Name für Name, Algorithmus
+    für Algorithmus nach Scaly übertragen. Eigen sind nur das Backend,
+    das Seiten setzt, die Satzmaschine, die von einer Webseite aufbewahrt
+    wird, und der Sprachserver (die Abstammung steht in
+    <a class="xref" href="appendix-heritage.html">Anhang E, „Von Jade zu dazzle“ im Buch <cite>Benutzerhandbuch</cite></a>). Das bestimmt, wie sich der Code
+    liest und wie er geändert wird. Dieses Kapitel sagt, was vom Original
+    beibehalten wurde und warum, was die Sprache geändert hat,
+    woher die Tabellen kommen, die niemand von Hand geschrieben hat, wie
+    der Speicher verwaltet wird und was man von Scaly wissen muss, um
+    diesen Code zu lesen.</p>
+<section id="dev-port-upstream" class="section">
+<h2 class="title"><span class="label">4.1. </span>Das Original im Repository</h2>
+<p class="para"><span id="dev-port-upstream-indexterm-1" class="indexterm"></span>Das Verzeichnis <code class="filename">upstream/</code> enthält das
+      C++, aus dem die Portierung entstanden ist: OpenSP 1.5.2 unter
+      <code class="filename">upstream/<wbr>opensp/</code> und von OpenJade den Grove
+      (<code class="filename">upstream/<wbr>grove/</code>,
+      <code class="filename">upstream/<wbr>spgrove/</code>), die Satzmaschine
+      (<code class="filename">upstream/<wbr>style/</code>) und die Backends mit dem
+      Programm (<code class="filename">upstream<span class="nb">/j</span>ade/</code>). Es ist das Original
+      mit einigen wenigen Änderungen, die dazzle vor der Portierung daran
+      vorgenommen hat: Eine Flow-Objekt-Klasse kam hinzu, das Programm
+      heißt <b class="command">dazzle</b>, und der Build funktioniert mit
+      heutigen Compilern (<b class="command">c<span class="nb">d u</span>pstrea<span class="nb">m &#38;</span><span class="nb">&#38;
+      .</span><span class="nb">/b</span>uild.sh</b>, mit einem C++-Compiler; nichts an der
+      Portierung verlangt, dass es gebaut ist).</p>
+<p class="para">Es liegt aus vier Gründen im Repository:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Zum Nachlesen.</em> Die Kommentare der
+          Portierung nennen die Stelle im Original, von der eine Routine
+          stammt (<code class="literal">parseDecl<wbr>.cxx:2117</code>,
+          <code class="literal">SOEntityCatalog::<wbr>lookup</code>), und die Frage, was
+          eine Routine tun soll, wird dort beantwortet.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Als Quelle der Tabellen.</em> Die
+          Meldungen, die Namen der Zeichen und ihre Eigenschaften werden
+          aus seinen Dateien erzeugt
+          (<a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Wegen der Dateien, die ein Benutzer
+          braucht.</em>
+          <code class="filename">upstream/<wbr>pubtext/<wbr>xml.dcl</code> ist die
+          SGML-Deklaration für XML, die ein Release installiert und mit
+          der jedes Beispiel der Bücher ausgeführt wird.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Als Maßstab.</em> Seine Programme, gebaut
+          und installiert, haben die erwarteten Ergebnisse fast aller
+          Suiten geschrieben
+          (<a class="xref" href="dev-testing.html#dev-testing-reference">Abschnitt 3.2</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">In den Köpfen der beiden Paketwurzeln,
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp<wbr>.scaly</code> und
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle<wbr>.scaly</code>, steht, dass
+      die Portierung der Bequemlichkeit halber nach einem Spiegel des
+      Originals in C# geschrieben wurde und dass in jedem Zweifelsfall
+      das C++ entscheidet. Der Spiegel liegt nicht im Repository und wird
+      nicht gebraucht. Einige Kommentare zählen noch die Zeilen seiner
+      Dateien, als Maß für den Umfang dessen, was zu portieren
+      war.</p>
+</section>
+<section id="dev-port-kept" class="section">
+<h2 class="title"><span class="label">4.2. </span>Was beibehalten wurde</h2>
+<p class="para"><span id="dev-port-kept-indexterm-1" class="indexterm"></span>Eine Klasse des Originals ist ein Modul gleichen Namens: Aus
+      der Datei <code class="filename made">ContentToken.cxx</code> wurde
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>ContentToken<wbr>.scaly</code>,
+      aus <code class="filename made">ProcessContext.cxx</code> wurde
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessContext<wbr>.scaly</code>.
+      Eine Methode behält ihren Namen, so geschrieben, wie Scaly Namen
+      schreibt: <code class="literal">parseElementDecl</code> heißt
+      <code class="methodname">parse_<wbr>element_decl</code>,
+      <code class="literal">tryTransition</code> heißt
+      <code class="methodname">try_transition</code>. Eine Meldung behält ihren
+      Namen Buchstabe für Buchstabe
+      (<code class="methodname">ParserMessages<wbr>.multipleDtds</code>), weil die
+      Tabellen aus denen des Originals erzeugt werden. Auch die
+      Reihenfolge dessen, was eine Routine tut, ist die des Originals,
+      selbst wenn eine andere ebenso gut wäre: Zwei Programme, die
+      dieselben Bytes schreiben sollen, auch bei den Meldungen, müssen
+      den zweiten Fehler eines Dokuments nach dem ersten finden.</p>
+<p class="para">Der Grund dafür ist nicht Ehrfurcht. Ein Parser für SGML und
+      eine Satzmaschine für DSSSL bestehen jeweils aus einigen
+      zehntausend Zeilen voller Entscheidungen, an deren Gründe sich
+      niemand erinnert, und die einzige vollständige Beschreibung dessen,
+      was sie tun sollen, ist das Programm, das es tut. Sind Namen und
+      Reihenfolge beibehalten, lässt sich jede Routine der Portierung
+      neben ihr Original legen und vergleichen. Sind sie geändert, wird
+      jeder Unterschied zwischen den Ausgaben der beiden Programme zu
+      einer Suche.</p>
+<p class="para">Was dazzle Eigenes hat, erkennt man daran, dass es kein
+      Gegenstück hat:
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code>,
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FrameMark<wbr>.scaly</code>,
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Extensions<wbr>.scaly</code>,
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code> (die
+      Kommandozeile des Originals ist über vier Klassen verteilt, hier
+      ist sie ein einziges Modul), alles unter
+      <code class="filename">web/</code> und das Paket
+      <code class="filename">packages/<wbr>dssslls/</code>. Die Kommentare dort sagen
+      in schlichten Sätzen, was der Code tut, während die Kommentare der
+      portierten Module vom Original sprechen.</p>
+</section>
+<section id="dev-port-shapes" class="section">
+<h2 class="title"><span class="label">4.3. </span>Was die Sprache geändert hat</h2>
+<p class="para"><span id="dev-port-shapes-indexterm-1" class="indexterm"></span>Scaly kennt keine Klassen, die erben, keine virtuellen Aufrufe
+      und keine Speicherbereinigung. Dafür hat es Summentypen und
+      Speicher in Regionen. Fünf Formen des Originals wurden deshalb
+      umgebaut, immer auf dieselbe Weise, und wer sie kennt, hat das
+      meiste, was er zum Lesen der Portierung braucht.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Hierarchie von Klassen ist ein einziger Datensatz mit einer Nummer darin</dt>
+<dd class="listitem"><p class="para">Wenn die Objekte einer Hierarchie miteinander verknüpft
+            sind und an Ort und Stelle geändert werden – die Tokens eines
+            Inhaltsmodells, die Ereignisse, die Knoten eines Groves, die
+            Kodierungssysteme, die Instruktionen des Interpreters –, gibt
+            es einen einzigen Datensatz mit den Feldern aller Klassen und
+            einem Feld, das angibt, zu welcher Klasse ein Wert gehört
+            (<code class="classname">CmNode</code>,
+            <code class="classname">Event</code>,
+            <code class="classname">GroveNode</code>,
+            <code class="classname">CodingSystem</code>). An die Stelle eines
+            virtuellen Aufrufs tritt ein Vergleich dieses Feldes. Der
+            Preis ist die Breite: Jeder Wert bezahlt für die Felder der
+            breitesten Art. Wo
+            Messungen zeigten, dass es darauf ankommt, sind die seltenen
+            Felder hinter einen einzigen Zeiger gewandert
+            (<code class="classname">EventAux</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine kleine, abgeschlossene Hierarchie ist eine Union</dt>
+<dd class="listitem"><p class="para">Wenn es nur wenige Arten gibt und ein Wert einmal erzeugt
+            und danach nur gelesen wird – <code class="classname">Entity</code>,
+            <code class="classname">Storage</code>,
+            <code class="classname">MessageArg</code>, der Schweregrad einer
+            Meldung –, gibt es eine Union, und an die Stelle des
+            virtuellen Aufrufs tritt <code class="literal">choose</code> mit einem
+            <code class="literal">when</code> für jede Art.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Mehrere Basisklassen sind Felder</dt>
+<dd class="listitem"><p class="para">Der Parser des Originals ist von seinem Zustand
+            abgeleitet und der Zustand von zwei weiteren Klassen. Hier
+            hat ein <code class="classname">Parser</code> einen
+            <code class="classname">ParserState</code>, und dieser hat einen
+            <code class="classname">ContentState</code> und einen
+            <code class="classname">AttributeContext</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Handler, der aufgerufen wird, ist eine Warteschlange, die gelesen wird</dt>
+<dd class="listitem"><p class="para">Der Parser des Originals ruft für jedes Ereignis ein
+            Objekt der Anwendung auf. Der Parser der Portierung hängt
+            die Ereignisse an eine Warteschlange an und reicht diese
+            stückweise an eine einfache Prozedur weiter
+            (<a class="xref" href="dev-parser.html#dev-parser-events">Abschnitt 5.8</a>). Dadurch ist eine
+            Entscheidung der Anwendung in den Parser gewandert: Ob ein
+            Unterdokument dort geparst wird, wo auf es verwiesen wird,
+            ist ein Flag des Zustands
+            (<code class="property">app_parses_<wbr>subdocs</code>), während das
+            Original dies dem Handler überlässt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zeiger mit Referenzzählung sind einfache Referenzen</dt>
+<dd class="listitem"><p class="para">Im Original werden Objekte gemeinsam benutzt, indem ihre
+            Benutzer gezählt werden, und ein Objekt wird freigegeben,
+            wenn der letzte weg ist. In einer Region wird nichts einzeln
+            freigegeben. Ein gemeinsam benutztes Objekt ist also eine
+            Referenz wie jede andere, und die Frage ist nie, wem etwas
+            gehört, sondern in welcher Region es liegt
+            (<a class="xref" href="dev-port.html#dev-port-memory">Abschnitt 4.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-port-generated" class="section">
+<h2 class="title"><span class="label">4.4. </span>Die Tabellen, die niemand geschrieben hat</h2>
+<p class="para"><span id="dev-port-generated-indexterm-1" class="indexterm"></span>Vier Skripte unter <code class="filename">tools/</code> schreiben
+      Module der Pakete aus anderen Dateien. Ihre Ausgabe liegt im
+      Repository, ein Build braucht also kein python. Die Skripte werden
+      ausgeführt, wenn sich ihre Quelle ändert.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Skript</th>
+<th class="entry" scope="col">Liest</th>
+<th class="entry" scope="col">Schreibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>msggen.py</code><span id="dev-port-generated-indexterm-2" class="indexterm"></span></td>
+<td class="entry">eine Datei mit Meldungen des Originals, zum Beispiel <code class="filename">upstream/<wbr>opensp/<wbr>lib/<wbr>ParserMessages.msg</code> oder <code class="filename">upstream/<wbr>style/<wbr>InterpreterMessages.msg</code></td>
+<td class="entry">auf die Standardausgabe ein Modul mit einer Funktion für jede Meldung: die fünfzehn des Parsers, deren Namen auf <code class="literal">Messages</code> enden, und <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>InterpreterMessages<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>chartablegen.py</code><span id="dev-port-generated-indexterm-3" class="indexterm"></span></td>
+<td class="entry"><code class="filename">upstream/<wbr>style/<wbr>charNames.h</code>, <code class="filename">upstream/<wbr>style/<wbr>sdata.h</code></td>
+<td class="entry">die Namen der Zeichen und der SDATA-Entitäten: <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>CharNames<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Sdata<wbr>.scaly</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>charpropgen.py</code><span id="dev-port-generated-indexterm-4" class="indexterm"></span></td>
+<td class="entry"><code class="filename">upstream/<wbr>style/<wbr>charProps.h</code></td>
+<td class="entry">die Arrays am Anfang von <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>CharProps<wbr>.scaly</code>, die von Hand eingefügt werden; die Routinen darunter sind nicht erzeugt, sondern geschrieben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>dssslgen.py</code><span id="dev-port-generated-indexterm-5" class="indexterm"></span></td>
+<td class="entry">die fünf Dateien in <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code>: den Prolog mit den Definitionen, den Katalog und drei Dokumenttypen</td>
+<td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslData<wbr>.scaly</code>, dieselben Dateien als Zeichenketten, damit das Programm sie mitführt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Jedes Skript wird von Hand ausgeführt, wenn sich seine Quelle
+      ändert, und seine Ausgabe wird mit dem verglichen, was schon da
+      ist:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/msggen.py upstream/opensp/lib/CatalogMessages.msg | diff - packages/opensp/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/opensp/CatalogMessages.scaly
+tools/chartablegen.py CharNames upstream/style/charNames.h | diff - packages/dazzle/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/dazzle/CharNames.scaly
+tools/dssslgen.py --check</code></pre>
+<p class="para"><span id="dev-port-generated-indexterm-6" class="indexterm"></span>Eine Suite tut dasselbe für alle zusammen, sodass der Lauf
+      fehlschlägt, wenn eine Tabelle von Hand bearbeitet oder ein Skript
+      geändert wurde, ohne dass seine Tabellen neu erzeugt wurden:
+      <code class="filename">tests/<wbr>generated.sh</code> erzeugt die sechzehn
+      Tabellen der Meldungen, die beiden Tabellen der Namen und die Daten
+      der Satzmaschine neu und prüft jede Byte für Byte an der Datei, die
+      im Repository liegt. (Die Arrays von
+      <code class="filename">tools/<wbr>charpropgen.py</code> werden in eine Datei
+      eingefügt, die sonst von Hand geschrieben ist, und gehören nicht
+      dazu.)</p>
+<p class="para"><span id="dev-port-generated-indexterm-7" class="indexterm"></span>Zwei Dinge in den Tabellen der Meldungen stammen nicht aus dem
+      Original, und auch sie haben eine Quelle:
+      <code class="filename">tools/<wbr>msggen.own</code>, eine Datei, die das Skript
+      liest. Die eine Art von Zeile gibt einer Meldung aus einer Datei mit
+      Meldungen einen eigenen Text der Portierung. Davon gibt es eine, die
+      Hilfe zu <code class="option"><span class="nb">-f</span></code>, und die Tabelle führt den Text des
+      Originals dann in einem Kommentar mit. Die andere Art übernimmt eine
+      ganze Datei mit Meldungen in die Tabelle einer anderen: Die drei
+      Meldungen des Backends für RTF stehen am Ende der Tabelle des
+      Interpreters (<a class="xref" href="dev-parser.html#dev-parser-messages">Abschnitt 5.9</a>). Über jeder
+      dieser Zeilen steht ihr Grund. Steht dort ein Text für eine
+      Meldung, die ihre Datei nicht enthält, so bricht das Skript
+      ab.</p>
+</section>
+<section id="dev-port-memory" class="section">
+<h2 class="title"><span class="label">4.5. </span>Speicher</h2>
+<p class="para"><span id="dev-port-memory-indexterm-1" class="indexterm"></span>Scaly belegt Speicher in Regionen, die in der Sprache
+      Speicherseiten heißen (mit den Seiten eines Dokuments haben sie
+      nichts zu tun). Ein Wert wird auf einer
+      Speicherseite erzeugt. Eine Speicherseite wird als Ganzes
+      freigegeben, mit allem, was darauf liegt; nichts wird einzeln
+      freigegeben, und nichts wird eingesammelt. Das Original gibt
+      Speicher im Parser durch Referenzzählung frei und im Interpreter
+      durch eine Speicherbereinigung. Die Portierung musste also für jede
+      Art von Objekt entscheiden, auf welcher Speicherseite es liegt, und
+      es sind durchweg dieselben wenigen Speicherseiten.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Speicherseite des Laufs</dt>
+<dd class="listitem"><p class="para">Ein Durchlauf des Parsers hat eine einzige Region: Der
+            Dokumenttyp, die Entitäten, die Ursprünge der Fundorte, der
+            Katalog, alles lebt, bis der Lauf endet. Dasselbe gilt für
+            das, was die Satzmaschine den ganzen Lauf über aufbewahrt:
+            den Grove, die kompilierten Regeln des Stylesheets, die
+            Namen, die sie in ihre Namenstabelle aufgenommen hat. Die
+            meisten Routinen bekommen diese Speicherseite als erstes
+            Argument, <code class="literal">host</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Speicherseite der Ereignisse</dt>
+<dd class="listitem"><p class="para">Sie wird jedes Mal freigegeben, wenn die Ereignisse
+            weitergereicht sind
+            (<a class="xref" href="dev-parser.html#dev-parser-events">Abschnitt 5.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Speicherseite für die Analyse eines Inhaltsmodells</dt>
+<dd class="listitem"><p class="para">Sie wird freigegeben, wenn der Automat fertig ist
+            (<a class="xref" href="dev-parser.html#dev-parser-dtd">Abschnitt 5.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Speicherseite für das Parsen einer Spezifikation</dt>
+<dd class="listitem"><p class="para">Ein Stylesheet besteht aus vielen SGML-Dokumenten, und
+            was beim Parsen eines jeden entstanden ist, wird
+            freigegeben, sobald der Lader es durchlaufen und
+            herauskopiert hat, was er aufbewahrt
+            (<code class="envar">DZ_SPEC_<wbr>ARENA</code><code class="literal">=0</code> schaltet
+            das aus; <code class="filename">tests/<wbr>dazzle/<wbr>specarena/<wbr>run.sh</code>
+            prüft beide Wege).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Speicherseite einer Regel</dt>
+<dd class="listitem"><p class="para">Während eine Konstruktionsregel ausgeführt wird, belegt
+            der Interpreter Speicher in einer Region, die freigegeben
+            wird, wenn der Knoten fertig ist: Jeder Wert, der unterwegs
+            entstanden ist, verschwindet mit ihr. Innerhalb dieser Region
+            merkt sich jeder Rahmen eines Aufrufs, wie weit sie belegt
+            war, und setzt sie an seinem Ende auf diesen Stand zurück,
+            wenn sechs Bedingungen besagen, dass nichts mehr erreichbar
+            ist, was in dem Rahmen entstanden ist. Die Bedingungen stehen
+            im Kopf von
+            <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FrameMark<wbr>.scaly</code>,
+            und dort steht auch, wann die vierte entfallen darf.
+            <code class="envar">DAZZLE_<wbr>FRAME_MARK</code><code class="literal">=0</code> und
+            <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>rame<span class="nb">-m</span>ark</code> schalten dieses Zurücksetzen
+            aus, und <code class="filename">tests/<wbr>dazzle/<wbr>framemark/<wbr>run.sh</code>
+            prüft, dass es eingeschaltet ist und beide Schalter wirken.
+            <a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a> beschreibt
+            beides.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Für alle, die Messwerte lesen, folgt daraus: Die Portierung
+      braucht mehr Speicher als das Original, wenn ein Stylesheet viele
+      kurzlebige Werte erzeugt, denn was eine Regel belegt hat, bleibt
+      belegt, bis die Regel fertig ist, und ein Durchlauf des Parsers hält
+      fest, was das Original unterwegs freigegeben hätte. Messungen stehen
+      in der Datei <code class="filename">README.md</code>. Und eine Sitzung, die
+      die Satzmaschine von einem Setzen zum nächsten aufbewahrt, gibt
+      Speicher auf die einzige Weise zurück, die es gibt, nämlich als
+      Ganzes: Sie versetzt den Speicher der Instanz in den Zustand, in dem
+      er vorher war (<a class="xref" href="dev-session.html">Kapitel 15</a>).</p>
+</section>
+<section id="dev-port-scaly" class="section">
+<h2 class="title"><span class="label">4.6. </span>Was die Sprache von diesem Code verlangt</h2>
+<p class="para"><span id="dev-port-scaly-indexterm-1" class="indexterm"></span>Scaly ist mit seinem Werkzeug und seinem Compiler unter
+      <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code> beschrieben. Wer C oder Rust
+      lesen kann, liest Scaly auf Anhieb. Hier steht, was anders ist,
+      soweit sich dieser Code darauf stützt.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Kommentar beginnt mit einem Semikolon. Die Module
+          erklären sich in ihrem Kopf und bei jeder Routine
+          selbst.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">define</code> legt einen Typ an: seine Felder
+          in runden Klammern, seine Routinen in geschweiften. Ein Feld
+          ist unveränderlich, wenn nicht <code class="literal">var</code> davor
+          steht. Ein Typ ohne Felder ist ein Namensraum für Routinen
+          (<code class="classname">ContentToken</code>,
+          <code class="classname">GroveBuilder</code>). Ein Wert wird erzeugt,
+          indem man die Felder in ihrer Reihenfolge angibt, ohne Namen
+          (<a class="xref" href="dev-port.html#dev-port-positional">Abschnitt 4.7.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Eine <code class="literal">function</code> liest und liefert ein
+          Ergebnis. Eine <code class="literal">procedure</code> darf schreiben und gibt an, was:
+          <code class="literal">mutable</code> steht vor jedem Parameter, den sie
+          ändert, auch vor dem Empfänger <code class="literal">this</code>. Der
+          letzte Ausdruck eines Rumpfs ist sein Ergebnis.
+          <code class="literal">=</code> vergleicht, <code class="literal">&#60;&#62;</code>
+          heißt „ungleich“, <code class="literal">:=</code> weist zu:
+          <code class="literal">a[0] = 1</code> ist ein Vergleich. Eine Zahl unter
+          null wird als Differenz geschrieben
+          (<code class="literal">0 - 1</code>).</p>
+</li>
+<li class="listitem"><p class="para">Wo ein Wert lebt, wird bei seiner Erzeugung angegeben:
+          <code class="literal">T^host(...)</code> erzeugt ihn auf der
+          Speicherseite <code class="literal">host</code>,
+          <code class="literal">T#(...)</code> auf der Speicherseite des
+          Aufrufers und ein bloßes <code class="literal">T(...)</code> dort, wo
+          es nach dem Befund des Compilers zulässig ist – bei einem
+          lokalen Wert ist das der Stackrahmen. Der Compiler lehnt eine
+          Speicherung ab, durch die ein Wert des Stackrahmens diesen
+          überleben würde, mit einer Meldung über eine Referenz, die
+          entkommt. Die Abhilfe ist, den Wert auf der Speicherseite zu
+          erzeugen, auf der er abgelegt wird.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt zwei Arten von Text. Ein
+          <code class="classname">String</code> besteht aus Bytes: Dateinamen,
+          Bezeichner, alles, was an das System geht. Ein
+          <code class="classname">StringC</code> besteht aus Zeichen zu 32 Bit:
+          alles, was zu einem Dokument gehört. Bytes gibt es nur bis zu
+          den Kodierungssystemen
+          (<a class="xref" href="dev-parser.html#dev-parser-encodings">Abschnitt 5.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Routine, die mit <code class="literal">extern</code>
+          gekennzeichnet ist, ist eine Routine von C. Ein
+          <code class="literal">int</code> von C heißt hier
+          <code class="literal">i32</code>, denn Scalys eigenes
+          <code class="literal">int</code> hat 64 Bit. Ein
+          <code class="literal">size_t</code> von C heißt
+          <code class="literal">c_size</code> und ist so breit wie ein Zeiger des
+          Zielsystems: 32 Bit, wenn die Programme für eine Webseite
+          gebaut werden (<a class="xref" href="dev-port.html#dev-port-externs">Abschnitt 4.7.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Variable eines Moduls wird als
+          <code class="literal">shared</code> deklariert, dann gibt es sie einmal
+          für den Prozess, oder als <code class="literal">mutable</code>, dann gibt
+          es sie einmal für jeden Thread
+          (<a class="xref" href="dev-port.html#dev-port-cells">Abschnitt 4.7.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">Namen, die die Sprache selbst belegt, können nicht die des
+          Originals sein: Aus einer Methode <code class="literal">define</code>
+          wurde <code class="methodname">mark_defined</code>, aus Feldern
+          <code class="literal">type</code>, <code class="literal">set</code> und
+          <code class="literal">function</code> wurden <code class="property">kind</code>,
+          <code class="property">set_idx</code> und
+          <code class="property">func_idx</code>. Auch <code class="literal">use</code> ist
+          belegt.</p>
+</li>
+<li class="listitem"><p class="para">Ein Test ist eine Routine eines Moduls mit dem Namen
+          <code class="literal">test</code>, die 0 liefert. Die Wurzel eines
+          Pakets reiht die Tests aneinander, und
+          <b class="command">scal<span class="nb">y t</span>est</b> führt die Kette aus
+          (<a class="xref" href="dev-testing.html#dev-testing-unit">Abschnitt 3.4</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-port-must" class="section">
+<h2 class="title"><span class="label">4.7. </span>Was gelten muss</h2>
+<section id="dev-port-reference" class="section">
+<h3 class="title"><span class="label">4.7.1. </span>Weichen Portierung und Original voneinander ab, ist die Portierung im Unrecht</h3>
+<p class="para"><span id="dev-port-reference-indexterm-1" class="indexterm"></span>Was ein Dokument und ein Stylesheet bedeuten, bestimmt das
+        Original: durch seine Ausgabe, seine Meldungen und den Status, mit
+        dem es endet. Eine Abweichung ist ein Mangel der Portierung, auch
+        wenn deren Verhalten besser aussieht, und man behebt sie, indem
+        man das Original liest, nicht indem man Überlegungen über SGML
+        anstellt. Kein Teil eines der beiden Programme wird durch eine
+        andere Bibliothek ersetzt, die „dasselbe“ tut: Ein XML-Parser
+        anstelle des SGML-Parsers würde die meisten Dokumente lesen und
+        aus den übrigen etwas machen, was die Suiten nicht benennen
+        können.</p>
+<p class="para">Drei Arten von Abweichungen sind erlaubt, und jede ist dort
+        aufgeschrieben, wo man sie finden kann. Was dazzle über das
+        Original hinaus hat – das Backend für PDF, eigene
+        Flow-Objekt-Klassen und Merkmale, die Seitenbeschreibung –, steht
+        in der Datei <code class="filename">README.md</code> und in
+        <a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“ im Buch <cite>Benutzerhandbuch</cite></a>. Was die Kommandozeile mit Absicht
+        anders macht (der Status nach einem Fehler im Stylesheet, die
+        Ablehnung einer falschen Option), steht im README unter „The
+        command line“ und in <a class="xref" href="dev-cli.html">Kapitel 16</a>. Und zu jeder der
+        wenigen Stellen, an denen die Portierung eine Zufälligkeit des
+        Originals bewusst nicht wiederholt, gibt es einen eigenen Test,
+        der die Abweichung festhält und fehlschlägt, wenn sie verschwindet
+        (<a class="xref" href="dev-testing.html#dev-testing-deviations">Abschnitt 3.11.2</a>). Eine Abweichung, die
+        an keinem der drei Orte steht, ist keine Entscheidung.</p>
+</section>
+<section id="dev-port-names" class="section">
+<h3 class="title"><span class="label">4.7.2. </span>Was portiert wurde, behält Namen und Reihenfolge des Originals</h3>
+<p class="para">Eine Routine, die aus dem Original stammt, findet man unter
+        dem Namen des Originals, und sie tut, was das Original tut, in der
+        Reihenfolge des Originals. Wer ein portiertes Modul aufräumt –
+        Routinen nach dem umbenennt, was sie „eigentlich“ tun, zwei
+        zusammenlegt, eine Schleife umdreht –, gibt das Einzige auf, was
+        die Portierung einem neuen Programm voraushat: dass sich ein
+        Unterschied in der Ausgabe zurückverfolgen lässt, indem man zwei
+        Texte nebeneinanderlegt. Eine neue Routine bekommt einen Namen,
+        den das Original nicht hat, und einen Kommentar, der das in einem
+        Satz sagt.</p>
+</section>
+<section id="dev-port-tables" class="section">
+<h3 class="title"><span class="label">4.7.3. </span>Eine erzeugte Tabelle wird in ihrer Quelle geändert</h3>
+<p class="para"><span id="dev-port-tables-indexterm-1" class="indexterm"></span>Eine Meldung des Parsers wird in keiner Datei unter
+        <code class="filename">packages/</code> geändert: Ihr Text ist der des
+        Originals, und das Korpus vergleicht ihn. Der Name eines Zeichens
+        wird in der Quelle des Skripts hinzugefügt oder gar nicht. Der
+        Prolog und die Dokumenttypen der Satzmaschine werden unter
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> bearbeitet,
+        danach wird <b class="command">tools/<wbr>dssslgen.py</b> ausgeführt. Wird
+        nur
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslData<wbr>.scaly</code>
+        bearbeitet, schlägt <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>
+        fehl. Soll eine Tabelle der Meldungen eine eigene Zeile der
+        Portierung enthalten, wird die Zeile mit ihrem Grund in
+        <code class="filename">tools/<wbr>msggen.own</code> geschrieben, und das Skript
+        übernimmt sie in die Tabelle
+        (<a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a>). Auch eine Änderung daran,
+        wie der erzeugte Code geschrieben ist – ein anderer Typ eines
+        Parameters, eine entfernte Typumwandlung –, wird im Skript
+        vorgenommen: Steht sie nur in der Ausgabe, macht der nächste Lauf
+        sie zunichte. <code class="filename">tests/<wbr>generated.sh</code> schlägt in
+        beiden Fällen fehl, denn dann ist die Tabelle nicht das, was ihr
+        Skript schreibt.</p>
+</section>
+<section id="dev-port-positional" class="section">
+<h3 class="title"><span class="label">4.7.4. </span>Ein Wert wird nach Position erzeugt: Ein neues Feld kommt ans Ende, und jede Konstruktion wird angesehen</h3>
+<p class="para"><span id="dev-port-positional-indexterm-1" class="indexterm"></span>Der Compiler prüft eine Konstruktion an den Typen der Felder,
+        in ihrer Reihenfolge. Ihre Bedeutung kann er nicht prüfen. Ein
+        Feld, das zwischen zwei Felder desselben Typs gestellt wird,
+        verschiebt an jeder Stelle, die den Typ erzeugt, alle späteren
+        Argumente, und alle diese Stellen lassen sich weiterhin
+        kompilieren: In den Datensätzen dieses Codes folgen oft mehrere
+        Zahlen aufeinander oder mehrere Referenzen, die null sein dürfen
+        (ein <code class="classname">GroveBuildState</code> wird mit
+        dreiundzwanzig Argumenten erzeugt, das Ereignis eines Start-Tags
+        mit zehn). Ein neues Feld kommt also hinter das letzte und bekommt
+        seinen Wert in jeder Konstruktion. Man findet die Konstruktionen, indem man
+        nach dem Namen des Typs vor einer runden Klammer und vor einem
+        Zirkumflex sucht.</p>
+<p class="para">Zwei weitere Dinge gehören hierher. Ein Datensatz, dessen
+        Felder Vorgabewerte haben, lässt sich mit weniger Argumenten
+        erzeugen, als er Felder hat, und dann läuft kein
+        <code class="literal">init</code>: Eine so erzeugte Eingabe erscheint beim
+        Lesen als leer und mit ihr jede interne Entität eines Dokuments
+        (<a class="xref" href="dev-parser.html#dev-parser-inputsource-init">Abschnitt 5.13.13</a>). Und zwei Felder
+        mit Wahrheitswerten am Ende eines Datensatzes liegen in einem
+        gemeinsamen Wort. Hinter einem anderen Feld belegt jedes ein
+        eigenes, und bei einem Datensatz, von dem es Millionen gibt,
+        kostet das Speicher (bei <code class="classname">Event</code> steht das an
+        den letzten beiden Feldern).</p>
+</section>
+<section id="dev-port-event-numbers" class="section">
+<h3 class="title"><span class="label">4.7.5. </span>Die Nummern der Ereignisse stehen an drei Stellen</h3>
+<p class="para">Eine Konstante aus einem Modul eines Pakets lässt sich aus
+        einem anderen Paket nicht über ihren Namen lesen. Deshalb sind die
+        Arten von Ereignissen, <code class="constant">EV_START_<wbr>ELEMENT</code> und
+        die dreizehn übrigen in
+        <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Event<wbr>.scaly</code>,
+        an den Stellen noch einmal aufgeschrieben, an denen die
+        Satzmaschine Ereignisse liest:
+        <code class="constant">GEV_START_<wbr>ELEMENT</code> und zehn weitere in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Grove<wbr>.scaly</code>,
+        <code class="constant">EVK_START</code> und drei weitere in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslSpecEventHandler<wbr>.scaly</code>.
+        Eine neue Art bekommt die nächste freie Nummer und wird bei den
+        Lesern hinzugefügt, die sie brauchen. Eine Nummer wird nie an eine
+        andere Art vergeben. Ein Leser mit den alten Nummern ließe sich
+        kompilieren und hielte ein Ereignis für ein anderes.</p>
+</section>
+<section id="dev-port-cells" class="section">
+<h3 class="title"><span class="label">4.7.6. </span>Was ein Lauf einmal festlegt, steht in einer Speicherzelle des Prozesses, und die Routinen, die hineinschreiben, geben das bis hinauf zu <code class="literal">main</code> an</h3>
+<p class="para"><span id="dev-port-cells-indexterm-1" class="indexterm"></span>Was zu einem Lauf gehört – das Kodierungssystem, der Encoder
+        der Meldungen, der Name des Programms –, bewahrt das Original in
+        seinem Anwendungsobjekt auf. Die Portierung bewahrt es in neun
+        Variablen auf, die als <code class="literal">shared</code> deklariert sind:
+        <code class="varname">APP_INPUT_CS</code>,
+        <code class="varname">STDERR_ENC</code>,
+        <code class="varname">OUTPUT_ENC</code>, der Name des Programms für den
+        Interpreter und für vier Backends und die Angabe, ob die
+        Erweiterungen der Transformation eingeschaltet sind. In jede wird
+        geschrieben, solange das Programm nur einen Thread hat, vor dem
+        ersten Parsen eines Laufs; danach wird sie nur noch gelesen.
+        Außerdem schreibt ein Lauf jede Variable, die er liest, und zwar
+        beim Ausschalten ebenso wie beim Einschalten. Den Namen des
+        Programms für ein Backend schreibt der Lauf, der durch dieses
+        Backend geht; die übrigen Variablen schreibt jeder Lauf. Denn in einer Webseite führt eine einzige
+        Instanz einen Lauf nach dem anderen aus, und eine Speicherzelle,
+        die ein Lauf nur einschaltet, ist im nächsten Lauf noch
+        eingeschaltet. Das betrifft die Erweiterungen der Transformation,
+        die für deren Ausgabetypen eingeschaltet und für den
+        Flow-Objekt-Baum, RTF, TeX, HTML, MIF und die beiden Ausgabetypen
+        für Seiten ausgeschaltet sind. Die Kommandozeile schaltet sie in
+        jedem Lauf ausdrücklich ein oder aus
+        (<code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code>,
+        aufgerufen in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>).</p>
+<p class="para">Daraus folgt zweierlei. Die Variablen sind
+        <code class="literal">shared</code> und nicht <code class="literal">mutable</code>:
+        Eine Variable für jeden Thread wäre in einem zweiten Thread leer,
+        und in einem Paket, das der Testrunner des Werkzeugs lädt, beendet
+        sie den Prozess, bevor die erste Zeile ausgeführt ist. Und eine
+        Prozedur, die in eine solche Variable schreibt, nennt sie hinter
+        ihrer Signatur, und ebenso jede Prozedur, die diese Prozedur
+        aufruft: Das ist die Liste am Kopf von <code class="function">main</code>
+        in
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>programs/<wbr>dazzle<wbr>.scaly</code>
+        und von <code class="methodname">Cli.run</code>. Eine neue Speicherzelle
+        wird in jede dieser Listen die Kette hinauf eingetragen, auch in
+        die der fünf Routinen, die eine Webseite in der Bibliothek der
+        Satzmaschine aufruft (<code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>); der
+        Compiler nennt die Routine, bei der sie fehlt. Die Bibliotheken
+        für eine Webseite haben zwei Speicherzellen, die mit Absicht
+        <code class="literal">mutable</code> sind: Darin steht, was sie zwischen
+        zwei Aufrufen aufbewahren.</p>
+</section>
+<section id="dev-port-regions" class="section">
+<h3 class="title"><span class="label">4.7.7. </span>Was eine Speicherseite überlebt, wird von ihr wegkopiert, und nichts auf einer bleibenden Speicherseite zeigt in eine, die verschwindet</h3>
+<p class="para"><span id="dev-port-regions-indexterm-1" class="indexterm"></span>Jede Speicherseite, die vorzeitig freigegeben wird – die der
+        Ereignisse, einer Regel, eines Rahmens, des Parsens einer
+        Spezifikation –, ist durch eine einzige Regel sicher: Ein Wert,
+        der noch gebraucht wird, wurde auf eine bleibende Speicherseite
+        kopiert, bevor seine eigene verschwand, und kein Wert auf einer
+        bleibenden Speicherseite enthält eine Referenz in die
+        verschwundene. Eine innere Speicherseite darf nach außen zeigen,
+        auf die des Laufs, nie umgekehrt. Der Compiler erkennt die
+        Speicherung eines lokalen Werts, der entkommt. Eine Referenz in
+        eine Region, die eine Routine von Hand freigibt, erkennt er nicht.
+        Wird nach der Freigabe über eine solche Referenz gelesen, stehen
+        die alten Bytes fast immer noch da, und das Ergebnis ist durch
+        Glück richtig.</p>
+<p class="para"><span id="dev-port-regions-indexterm-2" class="indexterm"></span>Deshalb überlassen es die Suiten nicht dem Glück. Ist
+        <code class="envar">SCALY_<wbr>POISON</code> gesetzt, lassen beide Programme die
+        Laufzeitbibliothek jede Speicherseite bei der Freigabe
+        überschreiben, und ein Lesen daraus schlägt sofort und jedes Mal
+        fehl. <code class="filename">tests/<wbr>run.sh</code> führt die Suiten der
+        Satzmaschine und das Korpus auf diese Weise aus
+        (<a class="xref" href="dev-testing.html#dev-testing-poison">Abschnitt 3.11.3</a>). Eine neue Speicherseite,
+        die vorzeitig freigegeben wird, wird vor allem anderen damit
+        ausprobiert.</p>
+</section>
+<section id="dev-port-externs" class="section">
+<h3 class="title"><span class="label">4.7.8. </span>Eine Routine von C wird mit den Breiten von C deklariert, und überall gleich</h3>
+<p class="para">Ein und derselbe Quelltext wird für sechs Systeme und für
+        WebAssembly kompiliert, und die Deklaration einer Routine der
+        C-Bibliothek muss auf allen stimmen. Ein <code class="literal">int</code>
+        von C wird als <code class="literal">i32</code> deklariert, als Parameter
+        und vor allem als Ergebnis: Wird es mit 64 Bit gelesen, besteht
+        seine obere Hälfte aus dem, was gerade im Register stand, und eine
+        negative Zahl kann positiv herauskommen – und das nur auf
+        manchen Systemen. Ein <code class="literal">size_t</code> von C ist
+        <code class="literal">c_size</code>: Mit Scalys eigenem
+        <code class="literal">size_t</code> deklariert, lässt sich eine Routine auf
+        jedem System linken und löst in einer Webseite einen Trap aus.
+        Eine Routine mit einem Parameter vom Typ
+        <code class="literal">long</code>, der unter Windows eine andere Breite hat,
+        wird gar nicht aufgerufen. Die Laufzeitbibliothek hat dafür eine mit
+        festen Breiten (<code class="function">scaly_<wbr>eio_seek</code> anstelle von
+        <code class="literal">fseek</code>). Und wenn mehrere Module dieselbe
+        Routine deklarieren – <code class="literal">strerror</code> wird von acht
+        Modulen deklariert –, sind die Deklarationen Buchstabe für
+        Buchstabe gleich: Für den Compiler ist das ganze Programm eine einzige
+        Einheit.</p>
+</section>
+<section id="dev-port-one-source" class="section">
+<h3 class="title"><span class="label">4.7.9. </span>Nichts entscheidet sich an dem System, auf dem das Programm kompiliert wird</h3>
+<p class="para"><span id="dev-port-one-source-indexterm-1" class="indexterm"></span>Das Original wird für Windows anders kompiliert als für Unix:
+        Dateinamen, Zeilenenden, der Trenner in einer Liste von Pfaden.
+        Hier dient ein einziger Quelltext allen Zielsystemen. Was sich
+        zwischen den Systemen unterscheidet, wird also erfragt, wenn das
+        Programm läuft, und zwar aus der Umgebung
+        (<a class="xref" href="dev-parser.html#dev-parser-encodings">Abschnitt 5.10</a>), und lässt sich durch
+        eine Variable vorgeben. Dadurch können die Suiten das Verhalten
+        von Windows auf jedem Rechner prüfen
+        (<code class="envar">SP_FILENAMES</code><code class="literal">=msdos</code>,
+        <code class="envar">SP_LINE_TERM</code><code class="literal">=crlf</code>). Ein neuer
+        Unterschied zwischen den Systemen bekommt dieselbe Form: eine
+        Frage zur Laufzeit, eine Variable, die sie beantwortet, und einen
+        Test, der die Variable setzt.</p>
+</section>
+</section>
+<section id="dev-port-tests" class="section">
+<h2 class="title"><span class="label">4.8. </span>Wodurch die Portierung gesichert ist</h2>
+<p class="para">Alles in <a class="xref" href="dev-testing.html">Kapitel 3</a>, was mit dem Original
+      vergleicht: das Korpus für den Parser, die Suiten des Interpreters
+      und die der Backends, die das Original hat. Die Regeln dieses
+      Kapitels sind von der Art, die eine Suite nur in der Summe sichert;
+      gibt es einen Test, der als erster fehlschlägt, wenn eine Regel
+      verletzt wird, so ist er bei dieser Regel genannt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Die Tests</span></a><a rel="next" class="next" href="part-dev-parser.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. Der Parser</span></a></nav>
+</footer>
+</body>
+</html>

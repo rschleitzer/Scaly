@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-layout.html" title="Chapter 13. The Layout of Pages">
 <link rel="next" href="dev-session.html" title="Chapter 15. The Engine That Keeps">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-pages.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 14. Writing the Page Description</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-layout.html" title="Chapter 13. The Layout of Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-session.html" title="Chapter 15. The Engine That Keeps"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-pages.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-pages" class="chapter">
@@ -900,7 +902,7 @@ $ <kbd class="userinput">cut -c 1-64 a.json</kbd>
         and says 0 for them. A box is therefore not known by that
         count. <code class="function">json_space</code> takes for a box whatever
         passes over operations <em class="emphasis">or has no text in the
-        pool</em> (its seventh number, the bytes, is 0), and for
+        pool</em> (its eighth number, the bytes, is 0), and for
         white space only what has both a text and no operations: white
         space always has its bytes, that is what the operation is made
         for. (Told apart by the count alone, the area would be written
@@ -1057,7 +1059,8 @@ $ <kbd class="userinput">cut -c 1-64 a.json</kbd>
             <code class="property">shapes</code> a paragraph made for an element
             after whose flow no operation was added and the place has
             not moved: the element, the paragraph's characteristics,
-            and where its first line would begin. When the mark of that
+            where its first line would begin, and in which area. When
+            the mark of that
             element is put, <code class="function">put_mark</code> finds the
             shape and says the line that is not there: x by the
             paragraph's indents and quadding, y where the line would
@@ -1341,8 +1344,7 @@ $ <kbd class="userinput">grep -o '\["link"[^]]*\]' a.json</kbd>
               <code class="constant">POP_MARK</code></td>
 </tr>
 <tr class="row"><td class="entry">a run</td>
-<td class="entry">the flags of its source, above the bit
-              <code class="constant">PSF_USE</code>
+<td class="entry">the flags of its source, from the bit <code class="constant">PSF_USE</code> up
               (<code class="function">characters_of</code>)</td>
 <td class="entry">nothing: <code class="function">json_run</code> reads the
               source</td>
@@ -1502,8 +1504,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf --locations a.places.json -
             (<code class="function">shift_page</code>), and it does the moving
             on the text of a line without parsing its operations
             (<code class="function">shift_line</code>). It leans on the bytes of
-            a page, on those positions, and on two facts about the
-            order of the text
+            a page, on those positions, and on three facts about the
+            text
             (<a class="xref" href="dev-pages.html#dev-pages-order">Section 14.14.4</a>).</p>
 </dd>
 </div>

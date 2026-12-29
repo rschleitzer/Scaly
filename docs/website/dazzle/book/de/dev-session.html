@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 15. Die Satzmaschine, die aufbewahrt – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-backends.html" title="Teil IV. Die Backends">
+<link rel="prev" href="dev-pages.html" title="Kapitel 14. Die Seitenbeschreibung schreiben">
+<link rel="next" href="dev-cli.html" title="Kapitel 16. Die Kommandozeile, von den Argumenten bis zum Status">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-session.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-backends.html">Teil IV. Die Backends</a></li><li><span aria-current="page">Kapitel 15. Die Satzmaschine, die aufbewahrt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-pages.html" title="Kapitel 14. Die Seitenbeschreibung schreiben"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Teil IV. Die Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-cli.html" title="Kapitel 16. Die Kommandozeile, von den Argumenten bis zum Status"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-session.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-session" class="chapter">
+<h1 class="title"><span class="label">Kapitel 15. </span>Die Satzmaschine, die aufbewahrt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-session.html#dev-session-way"><span class="label">15.1. </span>Von einem Aufruf der Sitzung hinab zum Builder</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept"><span class="label">15.2. </span>Was aufbewahrt wird, und wo</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-kept-bytes"><span class="label">15.2.1. </span>Das Stylesheet: die Bytes des Modulspeichers</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-record"><span class="label">15.2.2. </span>Der <code class="classname">Kept</code>: was ein Lauf dem nächsten übergibt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-builder"><span class="label">15.2.3. </span>Der Builder: ein Baum, ein Pool und die Seiten</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-captures"><span class="label">15.2.4. </span>Die Erfassungen: der Verarbeitungskontext, wie er bei einem Element war</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-dtd"><span class="label">15.2.5. </span>Der Dokumenttyp: von einer Änderung übernommen, von einem Gesamtsatz gelesen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept-held"><span class="label">15.2.6. </span>In der Sitzung: die Seiten, wie sie zuletzt gemeldet wurden</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-set"><span class="label">15.3. </span>Ein Gesamtsatz</a></li>
+<li class="section"><a href="dev-session.html#dev-session-numbers"><span class="label">15.4. </span>Ein Element wird an einer Nummer erkannt, die bleibt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type"><span class="label">15.5. </span>Ein Tastendruck</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-type-retype"><span class="label">15.5.1. </span><code class="methodname">retype</code>: die Texte, am Ende des Pools neu erzeugt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type-fill"><span class="label">15.5.2. </span><code class="methodname">fill</code>: der erste Text eines Elements, das keinen hatte</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type-again"><span class="label">15.5.3. </span><code class="methodname">set_again</code>: umbrochen, verglichen, geschrieben</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-change"><span class="label">15.6. </span>Eine Änderung</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-change-records"><span class="label">15.6.1. </span>Die Aufzeichnungen: was jedes Element erzeugt hat</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change-take"><span class="label">15.6.2. </span><code class="methodname">take_node</code>: ein Element, übernommen, wie es war</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change-resume"><span class="label">15.6.3. </span>Das Element, für sich allein verarbeitet</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change-shown"><span class="label">15.6.4. </span>Ein Element, das ein anderes zeigt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-provisional"><span class="label">15.7. </span>Was vorläufig ist, von der Satzmaschine aus gesehen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence"><span class="label">15.8. </span>Eine Seitenfolge, für sich allein umbrochen</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-sequence-bounds"><span class="label">15.8.1. </span>Was der Umbruch vermerkt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence-part"><span class="label">15.8.2. </span><code class="methodname">lay_part</code>: eine Seitenfolge, noch einmal gesetzt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence-quick"><span class="label">15.8.3. </span><code class="methodname">quick_set</code> und seine drei Prüfungen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-answer"><span class="label">15.9. </span>Was geantwortet wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-shift"><span class="label">15.10. </span>Seiten, die nicht geschrieben werden, und die Indizes darin</a></li>
+<li class="section"><a href="dev-session.html#dev-session-memory"><span class="label">15.11. </span>Speicher</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-memory-reserved"><span class="label">15.11.1. </span>Was reserviert wird: für einen Gesamtsatz, und Platz für die Änderungen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-memory-anew"><span class="label">15.11.2. </span>Die Sitzung setzt von sich aus das ganze Dokument</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-limits"><span class="label">15.12. </span>Was nicht getan wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-hold"><span class="label">15.13. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-own-region"><span class="label">15.13.1. </span>Was ein Lauf für eine Sitzung erzeugt, liegt in der Region, die er bekommen hat, und was der Builder aufbewahrt, liegt in der Region des Builders</a></li>
+<li class="section"><a href="dev-session.html#dev-session-one-run"><span class="label">15.13.2. </span>Ein Interpreter dient einem einzigen Lauf eines Dokuments, und eine Änderung dieses Dokuments gibt nichts frei</a></li>
+<li class="section"><a href="dev-session.html#dev-session-through-ids"><span class="label">15.13.3. </span>Ein Index aus dem Grove wird durch <code class="methodname">id_of</code> zu einer Nummer, eine Nummer geht durch <code class="methodname">says</code> hinaus, und der Index im Grove wird nie geändert</a></li>
+<li class="section"><a href="dev-session.html#dev-session-pool-place"><span class="label">15.13.4. </span>Eine Stelle im Pool sagt nicht, was ein Text ist</a></li>
+<li class="section"><a href="dev-session.html#dev-session-refuse-first"><span class="label">15.13.5. </span>Ein Tastendruck wird abgelehnt, bevor etwas geändert ist, und er nennt ein ganzes Stück Text</a></li>
+<li class="section"><a href="dev-session.html#dev-session-recorded"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-captured"><span class="label">15.13.7. </span>Was der Kontext oder der Builder in ein Element hinein mitnimmt, steht in der Erfassung oder in der Aufzeichnung, und was eine Wiederaufnahme geändert hat, wird wiederhergestellt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-stamped"><span class="label">15.13.8. </span>Inhalt, der den Builder verspätet erreicht, wird gestempelt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-mark-only"><span class="label">15.13.9. </span>Nur ein Element, dessen Aufzeichnung nichts als seine Marke ist, wird von dem Element aus verarbeitet, das es zeigt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-in-parent"><span class="label">15.13.10. </span>Was sich geändert hat, steht in dem Element, das der Aufrufer nennt, und die Satzmaschine kann das nicht prüfen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-state"><span class="label">15.13.11. </span>Ein Feld, das der Umbruch von Block zu Block mitnimmt, steht in <code class="methodname">bound_<wbr>state</code> und <code class="methodname">bound_<wbr>restore</code> an derselben Stelle, lebendig oder tot, je nachdem, wer es liest</a></li>
+<li class="section"><a href="dev-session.html#dev-session-refs"><span class="label">15.13.12. </span>Was eine Seitenfolge vom Umbruch einer anderen liest, ist in <code class="property">page_refs</code> markiert oder ein Grund gegen den schnellen Weg</a></li>
+<li class="section"><a href="dev-session.html#dev-session-ops-order"><span class="label">15.13.13. </span>Die Operationen der Seiten bleiben hintereinander, in der Reihenfolge der Seiten</a></li>
+<li class="section"><a href="dev-session.html#dev-session-balance-anew"><span class="label">15.13.14. </span>Ein Gesamtsatz misst ohne die Höhen des vorigen Gesamtsatzes</a></li>
+<li class="section"><a href="dev-session.html#dev-session-both-shifts"><span class="label">15.13.15. </span>Was eine Seite mit dem Index eines Elements angibt, steht in <code class="function">shift_page</code> und in <code class="function">shift_line</code></a></li>
+<li class="section"><a href="dev-session.html#dev-session-declared"><span class="label">15.13.16. </span>Nur eine Änderung übernimmt den Dokumenttyp, und nur für das Dokument selbst</a></li>
+<li class="section"><a href="dev-session.html#dev-session-setting-took"><span class="label">15.13.17. </span>Gewachsener Speicher bedeutet eine neue Instanz, und für einen Gesamtsatz wird reserviert, was ein Gesamtsatz gebraucht hat</a></li>
+<li class="section"><a href="dev-session.html#dev-session-fixture"><span class="label">15.13.18. </span>Eine Testvorlage für die Sitzung wählt nach dem, was ein Element enthält, nie nach etwas, das weiterzählt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">15.14. </span>Die Tests</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-tests-session"><span class="label">15.14.1. </span><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>: jeder Aufruf, an einem Lauf über das ganze Dokument geprüft</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests-long"><span class="label">15.14.2. </span><code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code>: die Arbeit für einen Tastendruck, gezählt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests-resident"><span class="label">15.14.3. </span><code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>: der Boden, auf dem eine Sitzung steht</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests-probe"><span class="label">15.14.4. </span>Das Versuchsprogramm für eine Änderung an diesem Teil</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-session-indexterm-1" class="indexterm"></span><span id="dev-session-indexterm-2" class="indexterm"></span>Ein Programm wird gestartet, setzt ein Dokument und endet. Ein
+    Editor, der die Seiten eines Dokuments zeigt, während daran
+    geschrieben wird – dazy ist einer –, kann sich das nicht bei jedem
+    Tastendruck leisten: Ein Buch von einigen hundert Seiten mit einem
+    großen Stylesheet braucht fast eine Sekunde, und ein Tastendruck soll
+    auf der Seite zu sehen sein, bevor der nächste kommt. Deshalb gibt es
+    die Satzmaschine auch als Bibliothek, deren Instanz bestehen bleibt
+    (<a class="xref" href="dev-web.html">Kapitel 17</a>), und darüber eine Klasse,
+    <code class="classname">Session</code>, die zwischen zwei Aufrufen
+    aufbewahrt, was nicht noch einmal erzeugt werden muss: das geladene
+    Stylesheet, den Baum der Flow-Objekte, den das Stylesheet aus dem
+    Dokument erzeugt hat, und die Seiten. Damit beantwortet sie drei
+    Aufrufe von unterschiedlicher Größe. Sie setzt ein Dokument ganz. Einen
+    Tastendruck beantwortet sie, indem sie die Texte eines einzigen
+    Elements neu erzeugt und die Zeilen seines Absatzes noch einmal
+    umbricht. Und eine Änderung an den Elementen beantwortet sie, indem
+    sie ein einziges Element noch einmal verarbeitet und alles andere so
+    übernimmt, wie es vorher erzeugt wurde. Bei den beiden kleinen
+    Aufrufen bricht sie nur eine Seitenfolge um, wenn das zum exakten
+    Ergebnis führt, meldet nur die Seiten, die anders geworden sind, und
+    gibt den Speicher zurück, wenn die Änderungen verbraucht haben, was
+    ihnen zusteht.</p>
+<p class="para">Das Benutzerhandbuch zeigt die drei Aufrufe von außen
+    (<a class="xref" href="browser.html#browser-session">Abschnitt 39.5, „Eine Sitzung: ein Dokument, das bearbeitet wird“ im Buch <cite>Benutzerhandbuch</cite></a>); dieses Kapitel beschreibt, wie
+    sie ausgeführt werden und was sie zusammenhält. Es behandelt den Teil
+    der Satzmaschine mit den meisten Regeln, denn alles hier dient dem
+    Sparen: Was nicht noch einmal getan wird, ist nur so lange richtig,
+    wie sich etwas anderes nicht geändert hat, und der Code muss genau
+    wissen, was dieses andere ist. Die Bausteine liegen an vier
+    Stellen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/e</span>ngine.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">Session</code>, in JavaScript: die Bytes
+          des geladenen Stylesheets, die Seiten, wie sie zuletzt gemeldet
+          wurden, die Buchführung über den Speicher. Daneben
+          <code class="classname">Engine</code>, die nichts aufbewahrt
+          (<a class="xref" href="dev-web.html">Kapitel 17</a>), und
+          <code class="function">shift_page</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">Die Einsprungstellen der Bibliothek, von
+          <code class="function">dazzle_<wbr>prepare</code> bis
+          <code class="function">dazzle_<wbr>reserve</code>, und die einzige globale
+          Variable zwischen ihnen, <code class="property">kept</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">Der Datensatz <code class="classname">Kept</code> und
+          <code class="methodname">Cli.run_kept</code>: die Routine der
+          Kommandozeile, ausgeführt mit dem Aufbewahrten. Von
+          der Kommandozeile selbst handelt
+          <a class="xref" href="dev-cli.html">Kapitel 16</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">Der Builder, der Seiten setzt, und darin alles, was mit
+          einem Baum geschieht, der bestehen bleibt: die Nummern der
+          Elemente, die Aufzeichnungen dessen, was jedes erzeugt hat, ein
+          Tastendruck (<code class="methodname">retype</code>,
+          <code class="methodname">fill</code>), eine Änderung
+          (<code class="methodname">again_<wbr>begin</code> bis
+          <code class="methodname">finish_<wbr>again</code>), eine Seitenfolge, die
+          für sich allein umbrochen wird
+          (<code class="methodname">lay_part</code>,
+          <code class="methodname">quick_set</code>). Der Anteil des
+          Verarbeitungskontexts steht in
+          <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessContext<wbr>.scaly</code>
+          (<code class="classname">NodeCapture</code>), dazu kommt je ein
+          Einhängepunkt in
+          <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FotSink<wbr>.scaly</code>
+          und im Parser.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Drei Wörter werden durchgehend so gebraucht, wie der Code sie
+    gebraucht. Bei einem <em class="emphasis">Gesamtsatz</em> wird das ganze
+    Dokument verarbeitet und umbrochen
+    (<code class="methodname">Session.set</code>). Bei einem
+    <em class="emphasis">Tastendruck</em> ändert sich der Text eines einzigen
+    Elements und sonst nichts (<code class="methodname">Session.type</code>).
+    Eine <em class="emphasis">Änderung</em> ist alles, was darüber hinausgeht:
+    Elemente sind hinzugekommen oder weggefallen oder stehen in einem
+    anderen (<code class="methodname">Session<wbr>.change</code>). Und ein Wort hat
+    hier drei Bedeutungen, die auseinandergehalten werden: Eine
+    <em class="emphasis">Seite</em> ist eine Seite des Dokuments. Die
+    Webseite, die eine Sitzung hält, heißt der Aufrufer oder ein Editor.
+    Und eine <code class="classname">Page</code> von Scaly, der
+    Speicherbereich, in dem etwas angelegt wird, heißt Region.</p>
+<section id="dev-session-way" class="section">
+<h2 class="title"><span class="label">15.1. </span>Von einem Aufruf der Sitzung hinab zum Builder</h2>
+<p class="para"><span id="dev-session-way-indexterm-1" class="indexterm"></span>Jede Methode von <code class="classname">Session</code> besteht aus
+      einem oder zwei Aufrufen einer Einsprungstelle der Bibliothek, und
+      jede Einsprungstelle besteht aus wenigen Zeilen um den Builder oder
+      um einen Lauf der Kommandozeile herum. Wer einem Aufruf nachgeht,
+      beginnt hier:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Einsprungstelle</th>
+<th class="entry" scope="col">Was sie tut</th>
+<th class="entry" scope="col">Was sie antwortet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">dazzle_run</code></td>
+<td class="entry">ein Lauf, wie das Programm ihn ausführt; nichts wird aufbewahrt (<a class="xref" href="dev-web.html">Kapitel 17</a>)</td>
+<td class="entry">den Status, mit dem das Programm enden würde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>prepare</code></td>
+<td class="entry">ein Lauf, der endet, wenn das Stylesheet geladen ist; erzeugt den <code class="classname">Kept</code></td>
+<td class="entry">0, wenn es geladen ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_set</code></td>
+<td class="entry">ein Lauf mit dem Interpreter, den <code class="function">dazzle_<wbr>prepare</code> hinterlassen hat: Das Dokument wird geparst, verarbeitet und umbrochen, seine Seiten werden einzeln geschrieben; der Builder bleibt bestehen</td>
+<td class="entry">den Status, mit dem das Programm enden würde; -1, wenn kein Stylesheet geladen ist; -2, wenn der Interpreter schon einem Lauf gedient hat und der Speicher nicht zurückgesetzt wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_type</code></td>
+<td class="entry"><code class="methodname">PdfFOTBuilder<wbr>.retype</code>, danach <code class="methodname">PdfFOTBuilder<wbr>.set_<wbr>again</code></td>
+<td class="entry">0; 1, wenn es sich aus dem Aufbewahrten nicht gewinnen lässt, und dann ist nichts geändert; -1, wenn nichts aufbewahrt ist; 2, wenn die Beschreibung nicht geschrieben werden konnte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>change</code></td>
+<td class="entry">ein Lauf mit dem geänderten Dokument in den aufbewahrten Builder, ausgeführt vom Interpreter des vorigen Laufs</td>
+<td class="entry">den Status, mit dem das Programm enden würde; -1, wenn nichts aufbewahrt ist; 3, wenn das Aufbewahrte nicht taugte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>resumed</code>, <code class="function">dazzle_<wbr>declared</code></td>
+<td class="entry">wie die letzte Änderung ausgeführt wurde</td>
+<td class="entry">1, wenn sie von einem Element aus verarbeitet wurde, für das der Kontext aufbewahrt war; 1, wenn sie den Dokumenttyp des vorigen Laufs übernahm</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_laid</code></td>
+<td class="entry">liest <code class="property">laid</code> des Builders und stellt es auf 0 zurück</td>
+<td class="entry">die Zahl der Seiten, die der Umbruch seit der letzten Abfrage gesetzt hat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>reserve</code></td>
+<td class="entry">fordert von der Speicherzuteilung die angegebene Zahl von Bytes an und gibt sie zurück</td>
+<td class="entry">wo sie lagen: Was von jetzt an belegt wird, liegt hinter allem, was in Gebrauch ist; 0, wenn sie nicht zu haben sind</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Argumente eines Laufs werden wie bei
+      <code class="function">dazzle_run</code> in den Speicher des Moduls gelegt,
+      eines hinter das andere, jedes mit einem Nullbyte abgeschlossen.
+      <code class="function">run_with</code> bildet daraus den Vektor, mit dem ein
+      Programm gestartet wird, und ruft
+      <code class="methodname">Cli.run_kept</code> auf. Das ist
+      <code class="methodname">Cli.run</code> mit einem Argument mehr, dem
+      <code class="classname">Kept</code>. Beide münden in dieselbe Routine,
+      <code class="function">run_main</code>, und jeder Unterschied zwischen einem
+      Lauf des Programms und einem Lauf für eine Sitzung ist dort eine
+      Zeile, die nach <code class="literal">kept &#60;&#62; null</code> fragt. Es
+      sind nur wenige, und die unter ihnen, die Optionen betreffen, führt
+      <a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a> auf. Hier kommt es auf vier an. Die
+      Region, auf der ein Lauf seinen Speicher belegt, ist die vom
+      Aufrufer übergebene (<code class="property">page</code> des
+      <code class="classname">Kept</code>) und nicht der eigene Rahmen des Laufs.
+      Wird ein Interpreter übergeben, so wird er übernommen, und es wird
+      kein Stylesheet gelesen. Der Parser wird angewiesen, seinen Dokumenttyp
+      zu hinterlassen, und bei einer Änderung wird ihm der vorige
+      angeboten. Und der Builder wird angewiesen aufzuzeichnen, was die
+      Elemente erzeugen (<code class="methodname">set_recording</code>), und er
+      wird aufbewahrt, wenn das Dokument verarbeitet ist
+      (<code class="methodname">keep</code>), oder er ist schon der des vorigen
+      Laufs. (Ein fünfter Unterschied ist klein: Anders als
+      <code class="methodname">Cli.run</code> gibt
+      <code class="methodname">Cli.run_kept</code> den Zustand der Rahmenmarke
+      bei der Rückkehr nicht frei; der Interpreter, der bestehen bleibt,
+      hält ihn,
+      <a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>.)</p>
+<p class="para">Eine Sitzung verlangt die Seitenbeschreibung und nichts
+      anderes. <code class="methodname">Session.set</code> wirft einen Fehler,
+      wenn in ihren Argumenten <code class="option"><span class="nb">-o</span></code> oder
+      <code class="option"><span class="nb">--a</span>part</code> fehlt
+      (<a class="xref" href="page-description.html#page-description-apart">Abschnitt 24.5, „Die Seiten einzeln“ im Buch <cite>Benutzerhandbuch</cite></a>). Die Beschreibung
+      besteht dann aus einer Zeile für das, was die Seiten gemeinsam
+      haben, und je einer Zeile für jede Seite, und eine Zeile ist das,
+      was die Sitzung hält, vergleicht und weitergibt.
+      <code class="option"><span class="nb">--o</span>rigins</code> wird nicht verlangt, aber ohne diese
+      Option gibt es nichts, in das man tippen könnte:
+      <code class="methodname">retype</code> findet den Text eines Elements
+      anhand der Herkunftsangaben und antwortet mit 1, wenn der Builder
+      keine hat. Jede andere Ausgabe entsteht in einem Lauf, wie das
+      Programm ihn ausführt: <code class="methodname">Session.run</code> ist
+      <code class="methodname">Engine.run</code> in der Instanz der Sitzung
+      (etwa für ein PDF des Dokuments). Dieser Lauf geschieht neben dem
+      Aufbewahrten und tastet es nicht an, sodass danach ein Tastendruck
+      gesetzt werden kann.</p>
+</section>
+<section id="dev-session-kept" class="section">
+<h2 class="title"><span class="label">15.2. </span>Was aufbewahrt wird, und wo</h2>
+<p class="para"><span id="dev-session-kept-indexterm-1" class="indexterm"></span>Fünf Dinge werden aufbewahrt, auf drei verschiedene Weisen, und
+      welche es ist, ergibt sich bei jedem daraus, was damit schiefgehen
+      kann.</p>
+<section id="dev-session-kept-bytes" class="section">
+<h3 class="title"><span class="label">15.2.1. </span>Das Stylesheet: die Bytes des Modulspeichers</h3>
+<p class="para"><span id="dev-session-kept-bytes-indexterm-1" class="indexterm"></span><span id="dev-session-kept-bytes-indexterm-2" class="indexterm"></span><span id="dev-session-kept-bytes-indexterm-3" class="indexterm"></span>Ein geladenes Stylesheet ist ein
+        <code class="classname">Interpreter</code>, dessen Definitionen
+        kompiliert sind (<a class="xref" href="dev-rules.html">Kapitel 9</a>). Es läge nahe,
+        dieses Objekt aufzubewahren und dem nächsten Lauf zu übergeben.
+        Das wäre nicht zuverlässig. Ein Interpreter, der ein Dokument
+        formatiert hat, behält zurück, was er dafür ausgerechnet hat: die
+        Werte der Definitionen, die er dabei berechnen musste, die
+        Nummern, die er gezählt hat, und die Memos, die er für die Knoten
+        jenes Groves aufbewahrt hat
+        (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Nichts in der Satzmaschine
+        ist dafür gemacht, ein Dokument zu vergessen, und ein zweites
+        Dokument, das ein solcher Interpreter formatierte, träfe auf die
+        Reste des ersten.</p>
+<p class="para">Deshalb bewahrt die Sitzung den Interpreter so auf, wie er
+        <em class="emphasis">vor</em> jedem Dokument ist, und zwar mit dem
+        einzigen Mittel, für das die Satzmaschine nicht mitwirken muss:
+        als Bytes des Modulspeichers. Das erste
+        <code class="methodname">Session.set</code> erzeugt eine neue Instanz
+        und ruft <code class="function">dazzle_<wbr>prepare</code> auf, einen Lauf, der
+        in <code class="function">run_main</code> gleich hinter dem Laden des
+        Stylesheets endet (<code class="property">sheet_only</code>) und den
+        Interpreter im <code class="classname">Kept</code> hinterlässt. Dann ruft
+        es <code class="function">dazzle_<wbr>reserve</code> auf und erfährt, wo der
+        benutzte Speicher endet. Es kopiert den Speicher von seinem
+        Anfang bis kurz hinter diese Stelle
+        (<code class="property">bytes</code>). Vor jedem späteren
+        <code class="function">dazzle_set</code> mit denselben Argumenten schreibt
+        es diese Bytes zurück. Auch die Tabellen der Speicherzuteilung
+        selbst gehören dazu. Darum ist auf einen Schlag vergessen, was
+        ein früherer Lauf dahinter belegt hat, ohne dass irgendetwas
+        davon einzeln freigegeben würde: der Grove, der Builder, die
+        Seiten, die seither gelesenen geänderten Dokumente.</p>
+<p class="para">Alles andere wird abgelehnt.
+        <code class="function">dazzle_set</code> macht
+        <code class="property">used</code> des <code class="classname">Kept</code> wahr
+        und antwortet mit -2, wenn es dieses Feld schon wahr vorfindet.
+        In den zurückgeschriebenen Bytes ist es falsch, und so ist ein
+        zweiter Aufruf, vor dem sie nicht zurückgeschrieben wurden, zu
+        erkennen. Die Argumente gehören zu dem, was geladen wurde
+        (<code class="option"><span class="nb">-V</span></code> definiert eine Variable des Stylesheets).
+        Die Sitzung merkt sie sich als ihren
+        <code class="property">key</code>, alle bis auf das letzte, das das
+        Dokument nennt, und liest das Stylesheet in einer neuen Instanz
+        neu, wenn sie sich geändert haben.
+        <code class="methodname">Session<wbr>.renew</code> verwirft die Bytes für
+        einen Aufrufer, der eine Datei des Stylesheets geschrieben
+        hat.</p>
+</section>
+<section id="dev-session-kept-record" class="section">
+<h3 class="title"><span class="label">15.2.2. </span>Der <code class="classname">Kept</code>: was ein Lauf dem nächsten übergibt</h3>
+<p class="para"><span id="dev-session-kept-record-indexterm-1" class="indexterm"></span>Alles andere ist von einem einzigen Datensatz aus zu
+        erreichen. <code class="function">dazzle_<wbr>prepare</code> erzeugt ihn auf
+        einer eigenen Region, und die globale Variable
+        <code class="property">kept</code> von
+        <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code> zeigt auf ihn:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Kept
+(
+    <span class="k">var</span> page: pointer[Page]          <span class="c">; the region the run allocates on</span>
+    <span class="k">var</span> sheet_only: bool             <span class="c">; the run ends when the stylesheet is loaded</span>
+    <span class="k">var</span> interp: ref[Interpreter]?    <span class="c">; ... and leaves this</span>
+    <span class="k">var</span> used: bool                   <span class="c">; the interpreter has served a run</span>
+    <span class="k">var</span> pdf: ref[PdfFOTBuilder]?     <span class="c">; the builder that set the pages last</span>
+    <span class="k">var</span> again: bool                  <span class="c">; the document is the one before, CHANGED:</span>
+    <span class="k">var</span> parent: int                  <span class="c">;   in this element, from the element</span>
+    <span class="k">var</span> at: int                      <span class="c">;   `at` on, `now` elements stand</span>
+    <span class="k">var</span> was: int                     <span class="c">;   where `was` stood</span>
+    <span class="k">var</span> now: int
+    <span class="k">var</span> captures: ref[Array[ref[NodeCapture]?]]?   <span class="c">; the context at the elements</span>
+    <span class="k">var</span> capture_page: pointer[Page]  <span class="c">; ... on the region of the whole setting</span>
+    <span class="k">var</span> resumed: int                 <span class="c">; how the last change ran</span>
+    <span class="k">var</span> dtd: ref[DtdKept]?           <span class="c">; the document type the last parse left</span>
+    <span class="k">var</span> dtd_taken: bool              <span class="c">; the last parse took it</span>
+)</code></pre>
+<p class="para">Jede Einsprungstelle belegt die Felder, die angeben, welche Art
+        von Lauf sie verlangt, und gibt dem Lauf eine frische Region:
+        <code class="function">dazzle_set</code> setzt <code class="property">pdf</code>,
+        <code class="property">again</code> und <code class="property">dtd</code> zurück, legt
+        eine Region an und erzeugt darauf das Array der Erfassungen;
+        <code class="function">dazzle_<wbr>change</code> belegt
+        <code class="property">again</code> und die vier Zahlen und legt eine
+        weitere Region an. Keine dieser Regionen wird je freigegeben. Was
+        ein Gesamtsatz belegt hat, verschwindet, wenn die Bytes
+        zurückgeschrieben werden; was eine Änderung belegt hat, bleibt
+        bis dahin bestehen, und davon handelt
+        <a class="xref" href="dev-session.html#dev-session-memory">Abschnitt 15.11</a>.</p>
+</section>
+<section id="dev-session-kept-builder" class="section">
+<h3 class="title"><span class="label">15.2.3. </span>Der Builder: ein Baum, ein Pool und die Seiten</h3>
+<p class="para"><span id="dev-session-kept-builder-indexterm-1" class="indexterm"></span>Das PDF-Backend schreibt seine Ausgabe nicht fortlaufend. Die
+        Aufrufe des Flow-Objekt-Baums bauen einen Baum aus
+        <code class="classname">PdfNode</code> auf, und
+        <code class="methodname">finish</code> bricht diesen Baum um und
+        schreibt die Seiten (<a class="xref" href="dev-layout.html#dev-layout-tree">Abschnitt 13.1</a>,
+        <a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>). Wegen dieser Bauweise lohnt
+        sich das Aufbewahren: Der Baum ist die gesamte Arbeit des
+        Stylesheets am Dokument, und ihn noch einmal zu umbrechen,
+        verlangt vom Stylesheet nichts. Ein Builder, den eine Sitzung
+        aufbewahrt (<code class="property">kept</code>), wird nicht verworfen,
+        wenn seine Seiten geschrieben sind, und hält neben dem
+        Baum:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">den <code class="property">pool</code>, den Text aller Knoten, und
+            die <code class="property">sources</code>, die zu jeder Strecke des
+            Pools angeben, von welchem Element seine Zeichen stammen
+            (<a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a>); und für den Weg von
+            einer Stelle im Pool zurück zu ihrem Knoten
+            <code class="property">text_nodes</code> (die Textknoten in der
+            Reihenfolge, in der sie erzeugt wurden) mit
+            <code class="property">text_index</code> (Paare in der Reihenfolge des
+            Pools: wo ein Text beginnt, und die Stelle seines Knotens in
+            <code class="property">text_nodes</code>);</p>
+</li>
+<li class="listitem"><p class="para">die Seiten, wie sie zuletzt geschrieben wurden,
+            <code class="property">prev_pages</code> und
+            <code class="property">prev_ops</code>, neben den Listen, in die der
+            Umbruch schreibt (<code class="property">pages</code>,
+            <code class="property">page_ops</code>): zwei Paare von Listen, die
+            ihre Plätze tauschen (<code class="methodname">hold</code>), sodass
+            ein Umbruch nie eine Seite kopiert, um sie zu
+            vergleichen;</p>
+</li>
+<li class="listitem"><p class="para">die Nummern der Elemente
+            (<a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>) und die
+            Aufzeichnungen dessen, was jedes Element erzeugt hat
+            (<a class="xref" href="dev-session.html#dev-session-change">Abschnitt 15.6</a>);</p>
+</li>
+<li class="listitem"><p class="para">den Zustand des Umbruchs am Anfang und am Ende jeder
+            Seitenfolge (<a class="xref" href="dev-session.html#dev-session-sequence">Abschnitt 15.8</a>) und die
+            Seite, auf der jedes Element beginnt, wie der messende
+            Umbruch sie ermittelt (<code class="property">known</code>) und wie
+            der letzte Umbruch sie hinterlassen hat
+            (<code class="property">element_page</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Builder wird nur aufbewahrt, wenn das Dokument ein
+        einziges Mal verarbeitet wurde. Bei einem Stylesheet mit einem indirekten
+        Sosofo wird das Dokument zweimal verarbeitet, beim zweiten Mal in
+        einen zweiten Builder, der die Seiten des ersten kennt. Dieser
+        zweite wird nicht aufbewahrt, und bei einem solchen Dokument führt jeder
+        Tastendruck und jede Änderung zu einem Gesamtsatz.</p>
+</section>
+<section id="dev-session-kept-captures" class="section">
+<h3 class="title"><span class="label">15.2.4. </span>Die Erfassungen: der Verarbeitungskontext, wie er bei einem Element war</h3>
+<p class="para"><span id="dev-session-kept-captures-indexterm-1" class="indexterm"></span>Soll ein Element ohne die Regeln der Elemente um es herum noch
+        einmal verarbeitet werden, so muss seine Regel vorfinden, was sie
+        beim ersten Mal vorfand: den Stil-Stack, die offenen
+        Flow-Objekte, die Verbindungen. Der Verarbeitungskontext hält das
+        fest, unmittelbar bevor ein Element verarbeitet wird, und zwar als
+        <code class="classname">NodeCapture</code>
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Abschnitt 10.10.5</a>) in
+        <code class="property">captures</code> des <code class="classname">Kept</code>,
+        unter der Nummer, an der der Builder das Element erkennt. Die
+        Erfassungen liegen auf <code class="property">capture_page</code>, der
+        Region des Laufs, der das Dokument ganz gesetzt hat, und die
+        Regionen der Regelauswertungen, in die sie zeigen, bleiben mit
+        ihnen bestehen.</p>
+</section>
+<section id="dev-session-kept-dtd" class="section">
+<h3 class="title"><span class="label">15.2.5. </span>Der Dokumenttyp: von einer Änderung übernommen, von einem Gesamtsatz gelesen</h3>
+<p class="para"><span id="dev-session-kept-dtd-indexterm-1" class="indexterm"></span>Ein Lauf für eine Sitzung verlangt vom Parser, den Dokumenttyp
+        zu hinterlassen, wenn die Deklaration zu Ende ist
+        (<code class="property">dtd_keep</code>), und
+        <code class="function">run_main</code> legt ihn in
+        <code class="property">dtd</code> des <code class="classname">Kept</code>. Der
+        Lauf einer Änderung bietet ihn seinem Parser an
+        (<code class="property">dtd_offer</code>). Der übernimmt ihn, wenn der
+        Text der Deklaration Zeichen für Zeichen der ist, aus dem er
+        gelesen wurde, und liest dann keine Deklaration. Der Anteil des
+        Parsers daran, und was sonst noch in einem
+        <code class="classname">DtdKept</code> stehen muss, steht in
+        <a class="xref" href="dev-parser.html#dev-parser-dtd-kept">Abschnitt 5.13.12</a>.
+        <code class="property">dtd_taken</code> gibt an, ob der Dokumenttyp
+        übernommen wurde, und <code class="property">declared</code> einer Antwort
+        ist das Gegenteil: wahr, wenn die Deklaration gelesen wurde. Ein
+        Gesamtsatz übernimmt nie einen Dokumenttyp:
+        <code class="function">dazzle_set</code> leert das Feld, und der Speicher,
+        in dem der Dokumenttyp lag, ist mit dem Zurückschreiben der Bytes
+        verschwunden.</p>
+<p class="para">Der Grund dafür ist die Größe eines Dokumenttyps. Den von
+        DocBook zu lesen, macht bei einem Lauf mit einem kleinen Dokument
+        den größten Teil der Zeit und fast den gesamten Speicher aus, und
+        zwischen zwei Änderungen wird kein Speicher
+        zurückgegeben.</p>
+</section>
+<section id="dev-session-kept-held" class="section">
+<h3 class="title"><span class="label">15.2.6. </span>In der Sitzung: die Seiten, wie sie zuletzt gemeldet wurden</h3>
+<p class="para"><span id="dev-session-kept-held-indexterm-1" class="indexterm"></span>In JavaScript hält die Sitzung selbst die Zeile jeder Seite,
+        wie sie zuletzt gemeldet wurde
+        (<code class="property">held</code>), die Zeile, die die Seiten gemeinsam
+        haben (<code class="property">head</code>), und für eine Seite, die nicht mehr
+        gemeldet wurde, seit Elemente vor ihren eigenen hinzugekommen
+        oder weggefallen sind, die Änderungen, um die ihre
+        Indizes noch zu verschieben sind (<code class="property">moves</code>,
+        <a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a>).
+        <code class="methodname">Session.#read</code> liest, was die
+        Satzmaschine geschrieben hat, vergleicht jede Zeile Byte für Byte
+        mit der gehaltenen und antwortet in
+        <code class="property">changed</code> mit denen, die anders geworden sind,
+        jede mit ihrer Nummer und ihren Bytes. Dieser Vergleich ist Sache
+        der Sitzung: Nach einem Gesamtsatz schreibt die Satzmaschine jede
+        Seite, und welche davon ein Aufrufer neu lesen muss, wird hier
+        entschieden.</p>
+</section>
+</section>
+<section id="dev-session-set" class="section">
+<h2 class="title"><span class="label">15.3. </span>Ein Gesamtsatz</h2>
+<p class="para"><span id="dev-session-set-indexterm-1" class="indexterm"></span><span id="dev-session-set-indexterm-2" class="indexterm"></span><code class="methodname">Session.set</code> mit Argumenten, die es noch
+      nicht kennt, Schritt für Schritt:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Die Instanz wird verworfen und eine neue erzeugt.
+          <code class="function">dazzle_<wbr>prepare</code> führt die Kommandozeile bis
+          zum Stylesheet aus. Was zum Stylesheet zu melden ist, steht in
+          <code class="property">stderr</code> dieses Aufrufs und wird den
+          Meldungen des Gesamtsatzes vorangestellt.</p>
+</li>
+<li class="listitem"><p class="para">Von <code class="function">dazzle_<wbr>reserve</code> wird so viel
+          verlangt, wie ein Gesamtsatz braucht, und dazu der Platz, den
+          die Änderungen verbrauchen dürfen
+          (<a class="xref" href="dev-session.html#dev-session-memory">Abschnitt 15.11</a>). Die Antwort ist
+          <code class="property">end</code>; die Bytes bis dorthin werden
+          aufbewahrt, und <code class="property">size</code> gibt an, wie groß der
+          Speicher jetzt ist.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">dazzle_set</code> führt die Kommandozeile
+          noch einmal aus. <code class="function">run_main</code> findet einen
+          Interpreter vor und liest kein Stylesheet. Die Routine parst
+          das Dokument, baut den Grove auf, erzeugt in der Region dieses Laufs einen <code class="classname">PdfFOTBuilder</code>, ruft an ihm
+          <code class="methodname">set_origins</code>,
+          <code class="methodname">set_apart</code> und
+          <code class="methodname">set_recording</code> auf und übergibt dem
+          Verarbeitungskontext das Array der Erfassungen
+          (<code class="methodname">set_captures</code>). Das Dokument wird von
+          seiner Wurzel an verarbeitet. Dann wird am Builder
+          <code class="methodname">keep</code> aufgerufen, er kommt in
+          <code class="property">pdf</code> des <code class="classname">Kept</code>, und
+          <code class="methodname">finish</code> bricht den Baum um
+          (<code class="methodname">set_pages</code>) und schreibt alle
+          Seiten.</p>
+</li>
+<li class="listitem"><p class="para">Die Sitzung merkt sich, wie groß der Speicher ist
+          (<code class="property">set_size</code>) und wo der benutzte Speicher
+          endet (<code class="property">set_top</code>), liest die Beschreibung
+          und fragt <code class="function">dazzle_laid</code> ab.</p>
+</li>
+</ol>
+</div>
+<p class="para">Ist der Speicher seither nicht gewachsen und ist der vorige
+      Gesamtsatz mit der Reserve ausgekommen, so überspringt ein
+      späterer Gesamtsatz mit denselben Argumenten die ersten beiden
+      Schritte und schreibt stattdessen die Bytes
+      zurück. Er kostet das Parsen, Verarbeiten und Umbrechen des
+      Dokuments; das Stylesheet und die Instanz spart er sich.</p>
+<p class="para"><code class="methodname">set_pages</code> ist der Umbruch aus
+      <a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>: ein Umbruch, der misst, der
+      Ausgleich der Spaltensätze, ein Umbruch, der die Seiten setzt. Bei
+      einem aufbewahrten Builder kommt am Ende noch eines hinzu. Beide
+      Umbrüche haben sich die Seitenfolgen gemerkt, zu denen sie gekommen
+      sind (<code class="property">bounds_m</code> für den messenden,
+      <code class="property">bounds</code> für den, der die Seiten gesetzt hat),
+      und <code class="property">quick</code> ist wahr, wenn beide zu denselben
+      Seitenfolgen gekommen sind, und zu jeder im selben Zustand
+      (<code class="methodname">bounds_<wbr>alike</code>). Nur dann darf ein
+      Tastendruck eine einzelne Seitenfolge anstelle des Dokuments
+      setzen.</p>
+<p class="para">Die Antwort ist <code class="literal">{ status, stdout, stderr, head,
+      count, changed, laid }</code>, und
+      <code class="property">status</code> ist nur dann 0, wenn Seiten geschrieben
+      und gelesen wurden. Ein Dokument oder ein Stylesheet mit einem
+      Fehler ergibt wie beim Programm den Status 1 mit den Meldungen
+      (<a class="xref" href="dev-cli.html#dev-cli-status">Abschnitt 16.10.1</a>), und keine Seite wird gemeldet.
+      Ein Lauf, der die Instanz beendet hat, antwortet mit dem
+      Exit-Status oder mit einem Text, der mit
+      <code class="literal">trap:</code> beginnt, und der nächste Gesamtsatz
+      beginnt mit einer neuen Instanz.</p>
+</section>
+<section id="dev-session-numbers" class="section">
+<h2 class="title"><span class="label">15.4. </span>Ein Element wird an einer Nummer erkannt, die bleibt</h2>
+<p class="para"><span id="dev-session-numbers-indexterm-1" class="indexterm"></span><span id="dev-session-numbers-indexterm-2" class="indexterm"></span><span id="dev-session-numbers-indexterm-3" class="indexterm"></span>Der Grove kennt ein Element an seinem Index, der Anzahl der
+      Start-Tags davor (<a class="xref" href="dev-grove.html">Kapitel 6</a>), und mit diesem
+      Index nennt die Seitenbeschreibung die Elemente: in einer Marke, in
+      einer Zeile (das Element, für das ihr Absatz erzeugt wurde, und bei
+      einem Absatz, der in einem Modus entstand, das Element, für das er
+      dort entstand), in einem Textlauf, in einem Teil einer Fußnote und
+      dort, wo eine aufgerufen wird, in einem Link
+      (<a class="xref" href="dev-pages.html#dev-pages-marks">Abschnitt 14.7</a>, <a class="xref" href="dev-pages.html#dev-pages-lines">Abschnitt 14.6</a>;
+      alle Stellen führt <a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a> auf). Ein Builder, der sein
+      Dokument überlebt, kann diesen Index nicht verwenden. Wird ein
+      Absatz geteilt, so hat jedes Element dahinter im neuen Grove einen
+      um eins höheren Index, und der Baum, den der Builder aufbewahrt
+      hat, ist voller alter Indizes.</p>
+<p class="para">Darum hat der Builder für jedes Element eine eigene Nummer, die
+      bleibt, während sich das Dokument um das Element herum ändert. Beim
+      ersten Gesamtsatz ist sie der Index. Kommt eine Änderung, so
+      vergibt <code class="methodname">again_<wbr>begin</code> die Nummern neu. Ein
+      Element vor der Änderung behält seine Nummer. Ein Element dahinter
+      behält die Nummer, die es unter seinem alten Index hatte. Und die
+      Elemente, die die Änderung genannt hat (<code class="property">now</code>
+      Elemente von <code class="property">at</code> an), bekommen Nummern hinter
+      allen, die je vergeben wurden (<code class="property">id_count</code>),
+      gleich ob sie neu sind oder nur als geändert genannt wurden. Zwei
+      Arrays enthalten das Ergebnis: <code class="property">ids</code> die Nummer
+      zum Index im Dokument, wie es jetzt ist, und
+      <code class="property">said</code> den Index zur Nummer, -1 für ein Element,
+      das es nicht mehr gibt. Beide sind bis zur ersten Änderung leer.
+      Gelesen werden sie nur von drei Funktionen:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; the number of an element by its index in the document as it is now</span>
+<span class="k">function</span> id_of(<span class="n">this</span>: ref[PdfFOTBuilder], e: int) <span class="k">returns</span> int
+<span class="c">; ... and its index by its number: -1 for one that is gone</span>
+<span class="k">function</span> said_of(<span class="n">this</span>: ref[PdfFOTBuilder], id: int) <span class="k">returns</span> int
+<span class="c">; the index of an element as a page written now says it</span>
+<span class="k">function</span> says(<span class="n">this</span>: ref[PdfFOTBuilder], id: int) <span class="k">returns</span> int</code></pre>
+<p class="para">Die Trennlinie zwischen Index und Nummer verläuft an den
+      Grenzen des Builders. Wo ein Index aus dem Grove hereinkommt, wird
+      er sofort in eine Nummer umgewandelt: in den Herkunftseinträgen eines
+      Texts (<code class="methodname">characters_<wbr>from_node</code>), im Element
+      eines Absatzes (<code class="methodname">start_node</code>,
+      <code class="methodname">take_paragraph</code>,
+      <code class="methodname">adopt_<wbr>paragraph</code>), in einer Marke, in dem
+      Element, nach dessen Seitenzahl gefragt wird
+      (<code class="methodname">current_<wbr>node_<wbr>page_<wbr>number</code>), im Ziel eines
+      Links. Im Innern gilt überall die Nummer: im Baum, in den
+      Operationen der Seiten und in jedem Array, das je Element einen
+      Eintrag hat, etwa <code class="property">element_page</code>,
+      <code class="property">paragraph_made</code>,
+      <code class="property">page_refs</code>, <code class="property">rec_of</code>,
+      <code class="property">shown_by</code> und die Erfassungen. Wo eine Nummer
+      hinausgeht, in <code class="methodname">write_<wbr>canvas</code> und dem, was
+      es aufruft, wandelt <code class="methodname">says</code> sie wieder in
+      einen Index um.</p>
+<p class="para">Daraus folgt zweierlei, worauf sich der Rest des Kapitels
+      stützt. Zum einen ist eine Seite, deren Elemente jetzt andere
+      Indizes haben und an der sonst nichts anders ist, für den Builder
+      dieselbe Seite: Ihre Operationen nennen dieselben Nummern. Sie wird
+      nicht noch einmal geschrieben
+      (<a class="xref" href="dev-session.html#dev-session-shift">Abschnitt 15.10</a>). Zum anderen werden die
+      Nummern immer nur größer. Ein Element, das neu erzeugt wurde, hat eine neue
+      Nummer, auch wenn es an demselben Index steht wie zuvor, und was
+      sonst im Baum noch die alte Nummer nennt, nennt ein Element, das es
+      nicht mehr gibt: <code class="methodname">said_of</code> antwortet dafür
+      mit -1, und der Umbruch hat keine Seite dafür.</p>
+</section>
+<section id="dev-session-type" class="section">
+<h2 class="title"><span class="label">15.5. </span>Ein Tastendruck</h2>
+<p class="para"><span id="dev-session-type-indexterm-1" class="indexterm"></span><span id="dev-session-type-indexterm-2" class="indexterm"></span><span id="dev-session-type-indexterm-3" class="indexterm"></span><span id="dev-session-type-indexterm-4" class="indexterm"></span>Hat ein Tastendruck den Text eines Elements geändert und sonst
+      nichts, so ist der Baum, den das Stylesheet erzeugt hat, bis auf die
+      Zeichen einiger seiner Texte derselbe. Deshalb wird kein Dokument
+      geparst und keine Regel ausgewertet. <code class="literal">type(element, from,
+      count, text)</code> besagt, dass von den eigenen Zeichen von
+      <code class="property">element</code> diejenigen ab
+      <code class="property">from</code>, <code class="property">count</code> an der Zahl,
+      jetzt <code class="property">text</code> lauten. Eigene Zeichen sind die, die
+      nicht in einem Kindelement stehen, und genannt werden muss ein ganzes
+      zusammenhängendes Stück davon: der gesamte Text zwischen zwei
+      Kindelementen oder zwischen einem Kindelement und einem Ende des
+      Elements (<a class="xref" href="browser.html#browser-session-key">Abschnitt 39.5.2, „Ein Tastendruck“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      <code class="function">dazzle_type</code> dekodiert den Text und ruft zwei
+      Routinen des Builders auf.</p>
+<section id="dev-session-type-retype" class="section">
+<h3 class="title"><span class="label">15.5.1. </span><code class="methodname">retype</code>: die Texte, am Ende des Pools neu erzeugt</h3>
+<p class="para"><code class="methodname">retype</code> sucht zuerst, wo das Stück
+        gezeigt wird, und geht dazu einmal alle Herkunftseinträge durch.
+        Liegt ein Herkunftseintrag des Elements innerhalb des Stücks, so
+        wird sein Textknoten als einer vermerkt, der das Stück zeigt. Liegt
+        der Eintrag dahinter, so wird sein Knoten ebenfalls vermerkt, weil
+        dessen Offsets verschoben werden müssen. Überlappt er das Stück,
+        ohne darin zu liegen, so sind die angegebenen Zeichen kein ganzes Stück,
+        und die Antwort ist 1. Die Knoten kommen nach
+        <code class="property">retype_<wbr>nodes</code>, mit je vier Zahlen: der Knoten,
+        die eigenen Zeichen des Stücks, die er zeigt (von, bis), und ob in
+        demselben Text hinter dem Stück noch etwas anderes kam. Ein Text
+        kommt so oft vor, wie das Stylesheet ihn zeigt: Ein Titel, der in
+        seiner Überschrift steht und, in einem Modus verarbeitet, auch im
+        Kolumnentitel, ergibt zwei Knoten, und beide werden neu erzeugt.
+        Drei Fälle werden abgelehnt, jeder mit 1 und ohne dass sich
+        etwas geändert hat: wenn das Stück zweimal in einem Text steht,
+        wenn zwei Texte nur Teile des Stücks zeigen und nicht jeder das
+        ganze, und wenn das Stück nirgends gezeigt wird.</p>
+<p class="para">Dann wird jeder dieser Knoten <em class="emphasis">am Ende des
+        Pools</em> neu erzeugt. Die alten Bytes werden
+        Herkunftseintrag für Herkunftseintrag durchgegangen. Was zu keinem
+        Element gehört (ein Literal des Stylesheets, das mit dem Text
+        verbunden ist), wird kopiert. Die Herkunftseinträge des Stücks
+        werden, ein einziges Mal, durch die neuen Zeichen ersetzt. Das
+        geschieht mit <code class="methodname">put_characters</code>, derselben
+        Routine, die den Text beim ersten Mal aufgenommen hat; Leerraum
+        wird also zusammengezogen und Zeichen werden abgebildet wie zuvor.
+        Die neuen Zeichen bekommen auch die Flags des Herkunftseintrags,
+        den sie ersetzen: ob der Text in einem Modus gesetzt wurde
+        (<code class="constant">PSF_MODE</code>) und welche Regel ihn erzeugt hat
+        (die Bits ab <code class="constant">PSF_USE</code>,
+        <a class="xref" href="dev-pages.html#dev-pages-rules">Abschnitt 14.10</a>). So ändert ein Tastendruck auf
+        der Seite keines von beiden. Jeder andere Herkunftseintrag wird
+        kopiert, und gehört er zu demselben Element und liegt hinter dem
+        Stück, so wird sein Offset um den Unterschied der Längen verschoben.
+        Die Herkunftseinträge der alten Bytes werden so gekennzeichnet, dass
+        sie zu keinem Knoten mehr gehören (als Element steht dort -2),
+        <code class="property">text_at</code> und <code class="property">text_length</code>
+        des Knotens nennen die neuen Bytes, und an
+        <code class="property">text_index</code> wird ein zweites Paar für den
+        Knoten angehängt. Nie wird etwas an Ort und Stelle geändert. Eine
+        Ablehnung auf halbem Weg ließe also nichts zurück, was rückgängig
+        zu machen wäre; und ohnehin kommen alle Ablehnungen, bevor das
+        erste Byte geschrieben ist.</p>
+<p class="para">Eine Einzelheit ist leicht zu übersehen. Eine Regel kann den
+        Leerraum an den Enden dessen entfernen, was sie verarbeitet
+        (<code class="literal">process-<wbr>children<span class="nb">-t</span>rim</code>). Begann das Stück in
+        einem Text erst hinter <code class="property">from</code>, so war das, was
+        davor stand, solcher Leerraum. Er wurde damals nicht gesetzt und
+        wird auch jetzt nicht gesetzt: <code class="methodname">retype</code>
+        überspringt für diesen Knoten Leerraum am Anfang des neuen Texts,
+        und am Ende ebenso.</p>
+</section>
+<section id="dev-session-type-fill" class="section">
+<h3 class="title"><span class="label">15.5.2. </span><code class="methodname">fill</code>: der erste Text eines Elements, das keinen hatte</h3>
+<p class="para"><span id="dev-session-type-fill-indexterm-1" class="indexterm"></span>Ein Element ganz ohne Text hat keinen Herkunftseintrag, und
+        <code class="methodname">retype</code> findet keinen Knoten dafür. Dieser
+        Fall ist nicht selten; so entsteht vielmehr jeder Text. Die
+        Eingabetaste am Ende eines Absatzes erzeugt einen leeren Absatz
+        (eine Änderung), und der nächste Tastendruck ist dessen erstes
+        Zeichen: <code class="literal">type(element, 0, 0, text)</code>. Hat das
+        Element überhaupt keinen Herkunftseintrag, so gibt
+        <code class="methodname">retype</code> diesen Aufruf an
+        <code class="methodname">fill</code> weiter.</p>
+<p class="para"><code class="methodname">fill</code> sucht den einen Absatz des Baums,
+        der für das Element erzeugt wurde (<code class="property">element</code>
+        eines <code class="classname">PdfNode</code>;
+        <code class="property">paragraph_made</code> muss genau einen angeben), und
+        verlangt, dass kein Text darin aus dem Dokument stammt. Keine
+        Tabelle führt von einem Element zu seinem Absatz. Gefunden wird er
+        bei einem Durchgang durch den Baum ab <code class="property">root</code>,
+        Knoten für Knoten bis zum letzten, denn ein zweiter Absatz des
+        Elements irgendwo hinter dem ersten führt zur Ablehnung. Der erste
+        Tastendruck in einem leeren Absatz kostet also einen Durchgang
+        durch alle Knoten, die das Dokument ergeben hat, noch vor dem
+        Umbruch. Danach legt die Routine die Zeichen ans Ende des Pools,
+        erzeugt daraus einen Textknoten mit den eigenen Merkmalen des
+        Absatzes und hängt ihn als letztes Kind an den Absatz an, hinter
+        das, was das Stylesheet dort eingesetzt hat (das Zeichen eines
+        Listenpunkts). Schließlich trägt sie ihn als einzigen Eintrag in
+        <code class="property">retype_<wbr>nodes</code> ein, sodass der Umbruch
+        weitergeht wie bei jedem Tastendruck. Das Ergebnis sind die
+        richtigen Seiten, wenn das Stylesheet aus dem Element mit Text
+        dasselbe macht wie aus dem Element ohne Text, und davon geht jeder
+        Tastendruck aus.</p>
+<p class="para">Die Antwort ist 1, wenn es einen solchen Absatz nicht gibt. Das
+        ist so, wenn für das Element keiner durch seine eigene Regel
+        erzeugt wurde (eine Tabellenzelle, deren Absatz die Regel ihrer
+        Tabellenzeile erzeugt; der in einem Modus erzeugte erste Absatz
+        eines Listenpunkts: Bei einem solchen Absatz liegt
+        <code class="property">element</code> unter -1 oder nennt ein anderes
+        Element), wenn es mehrere waren, wenn der angegebene Text Leerraum
+        ist, der nichts setzt, oder wenn in dem Absatz schon Text des
+        Dokuments steht. Der letzte Fall ist die Stelle vor einer
+        Wortgruppe, mit der das Element beginnt: Das Element hat
+        Herkunftseinträge, das Stück hat keine, und an welche Stelle im
+        Inhalt des Absatzes der neue Text gehört, ist hier nicht
+        bekannt.</p>
+</section>
+<section id="dev-session-type-again" class="section">
+<h3 class="title"><span class="label">15.5.3. </span><code class="methodname">set_again</code>: umbrochen, verglichen, geschrieben</h3>
+<p class="para"><span id="dev-session-type-again-indexterm-1" class="indexterm"></span><code class="methodname">set_again</code> entscheidet, wie viel umbrochen
+        wird, und zwar in dieser Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Gilt <code class="property">quick</code> und liegt jeder Knoten von
+            <code class="property">retype_<wbr>nodes</code> in einer Seitenfolge, die der
+            Umbruch vermerkt hat (<code class="methodname">bound_of</code>), so
+            stehen diese Seitenfolgen in <code class="property">dirty</code>, und
+            <code class="methodname">quick_set</code> setzt sie für sich allein
+            (<a class="xref" href="dev-session.html#dev-session-sequence">Abschnitt 15.8</a>). Ausgenommen ist der
+            Fall, dass sie den größten Teil des Dokuments ausmachen
+            (<code class="property">heavy</code>: Ihre Seiten, doppelt gezählt, sind
+            mehr als die Seiten des Dokuments; danach gefragt wird nur bei
+            einem Dokument ohne Spaltensätze). Ein Brief besteht aus einer
+            einzigen Seitenfolge, und sie zweimal für sich allein zu setzen, ist
+            mehr Arbeit als der nächste Schritt.</p>
+</li>
+<li class="listitem"><p class="para">Sonst, wenn das Dokument keinen Spaltensatz hat und
+            <code class="property">quick</code> falsch ist oder
+            <code class="property">heavy</code> gilt: ein einziger Umbruch des
+            Dokuments, der von den Seiten ausgeht, auf denen die Elemente
+            bisher begannen. Beginnt danach jedes Element auf derselben
+            Seite wie zuvor, so ist dieser Umbruch das, was ein zweiter
+            Durchgang aus den Ergebnissen eines ersten macht, und er bleibt
+            stehen (<code class="property">once</code>). Wie jeder Umbruch des
+            Dokuments vermerkt er die Seitenfolgen neu in
+            <code class="property">bounds</code>, während in
+            <code class="property">bounds_m</code> noch steht, was der messende
+            Umbruch vermerkt hat. Bleibt der Umbruch stehen und galt
+            <code class="property">quick</code>, so wird
+            <code class="property">quick</code> deshalb mit
+            <code class="methodname">bounds_<wbr>alike</code> noch einmal bestimmt, wie
+            am Ende von <code class="methodname">set_pages</code>
+            (<a class="xref" href="dev-session.html#dev-session-set">Abschnitt 15.3</a>): Es bleibt nur wahr, wenn
+            dieser eine Umbruch zu denselben Seitenfolgen gekommen ist, und
+            zu jeder in demselben Zustand wie der messende Umbruch. Sonst
+            würde der nächste Tastendruck eine Seitenfolge für sich allein
+            aus einem Zustand heraus setzen, in dem keine zwei Umbrüche
+            übereinstimmten. War <code class="property">quick</code> falsch, so
+            bleibt es falsch, bis <code class="methodname">set_pages</code>
+            läuft.</p>
+</li>
+<li class="listitem"><p class="para">Sonst <code class="methodname">set_pages</code>, wie bei einem
+            Dokument, das zum ersten Mal gesetzt wird.</p>
+</li>
+</ol>
+</div>
+<p class="para">Im ersten Fall hinterlässt <code class="methodname">quick_set</code>
+        in <code class="property">changed</code> die Seiten seiner Seitenfolgen, die
+        anders geworden sind. In den beiden anderen Fällen werden die
+        zuletzt geschriebenen Seiten festgehalten
+        (<code class="methodname">hold</code>), der Umbruch schreibt in die freien
+        Listen, und <code class="methodname">same_page</code> vergleicht jede
+        Seite (<a class="xref" href="dev-session.html#dev-session-answer">Abschnitt 15.9</a>). Danach schreibt
+        <code class="methodname">write_<wbr>canvas</code> die gemeinsame erste Zeile
+        und, weil <code class="property">partial</code> eingeschaltet ist, nur die
+        Seiten aus <code class="property">changed</code>.</p>
+</section>
+</section>
+<section id="dev-session-change" class="section">
+<h2 class="title"><span class="label">15.6. </span>Eine Änderung</h2>
+<p class="para"><span id="dev-session-change-indexterm-1" class="indexterm"></span><span id="dev-session-change-indexterm-2" class="indexterm"></span><span id="dev-session-change-indexterm-3" class="indexterm"></span>Eine Änderung teilt der Aufrufer mit, indem er seine Datei neu
+      schreibt und vier Zahlen nennt: Im Element
+      <code class="property">parent</code> stehen vom Element
+      <code class="property">at</code> an jetzt <code class="property">now</code> Elemente,
+      wo vorher <code class="property">was</code> standen, die Elemente darin
+      mitgezählt. Jedes andere Element ist geblieben, was es war, und steht
+      in demselben Element wie zuvor
+      (<a class="xref" href="browser.html#browser-session-change">Abschnitt 39.5.4, „Mehr als Text“ im Buch <cite>Benutzerhandbuch</cite></a>). Das Dokument wird noch
+      einmal ganz geparst, und ein neuer Grove wird gebaut, denn die
+      Satzmaschine kann kein einzelnes Stück parsen. Gespart wird die
+      Arbeit des Stylesheets. Von den Elementen des Dokuments wird eines
+      verarbeitet, und die übrigen werden aus dem Baum des vorigen Laufs
+      übernommen. Drei Mechanismen machen das möglich, und jeden davon hat
+      der Gesamtsatz vorbereitet, lange bevor eine Änderung kam.</p>
+<section id="dev-session-change-records" class="section">
+<h3 class="title"><span class="label">15.6.1. </span>Die Aufzeichnungen: was jedes Element erzeugt hat</h3>
+<p class="para"><span id="dev-session-change-records-indexterm-1" class="indexterm"></span><span id="dev-session-change-records-indexterm-2" class="indexterm"></span>Der Verarbeitungskontext klammert jeden Knoten, den er
+        verarbeitet, mit <code class="methodname">start_node</code> und
+        <code class="methodname">end_node</code>
+        (<a class="xref" href="dev-fot.html#dev-fot-interface">Abschnitt 11.1</a>). In einem Builder, der
+        aufzeichnet, rufen diese beiden <code class="methodname">node_open</code>
+        und <code class="methodname">node_close</code> auf, und dort wird
+        vermerkt, was zwischen Anfang und Ende der Klammer in den Baum
+        gekommen ist. Beim Öffnen der Klammer werden der Behälter, in den
+        der nächste Knoten kommt, und dessen letzter Knoten vermerkt
+        (<code class="property">open_cur</code>, <code class="property">open_before</code>),
+        dazu eine Momentaufnahme der Merkmale, mit denen das nächste
+        Flow-Objekt erzeugt würde (<code class="property">open_chars</code>). Beim
+        Schließen ist alles, was in diesem Behälter hinter dem vermerkten
+        Knoten steht, das, was das Element erzeugt hat: ein erster und ein
+        letzter Knoten, in <code class="property">rec_first</code> und
+        <code class="property">rec_last</code>. Die Momentaufnahme steht in
+        <code class="property">rec_chars</code>, und in <code class="property">recs</code>
+        stehen vier Zahlen: die Nummer des Elements, die Nummer des Modus,
+        in dem es verarbeitet wurde (0 für den Anfangsmodus, sonst eine
+        aus dem Namen des Modus gebildete Zahl), der Lauf, der es zuletzt
+        erzeugt oder übernommen hat, und die vorige Aufzeichnung desselben
+        Elements. <code class="property">rec_of</code> führt von einem Element zu
+        seiner neuesten Aufzeichnung. Ein Element, das in drei Modi
+        verarbeitet wurde, hat drei Aufzeichnungen.</p>
+<p class="para">Nicht jede Klammer wird aufgezeichnet. Eine Aufzeichnung sagt
+        aus: „Diese Geschwisterknoten, und nichts sonst, hat dieses Element
+        erzeugt“, und dieser Satz muss wahr sein:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Klammer wurde zwischen abgesetzten Flow-Objekten des
+            Flusses selbst geöffnet: Der Behälter und alles über ihm ist
+            eine Gruppe, eine Sequenz oder eine Seitenfolge
+            (<code class="methodname">flows_<wbr>whole</code>). Was ein Element in
+            einem Absatz erzeugt, gehört zu den Zeilen dieses Absatzes und
+            wird mit ihm neu erzeugt. In einer Tabelle zählt der
+            Verarbeitungskontext die Spalten von Zelle zu Zelle. Und auch
+            in einer Fußnote (<code class="constant">PN_NOTE</code>) wird nichts
+            aufgezeichnet. Eine Fußnote ist hier also nichts
+            Selbstständiges: Bei einer Änderung darin wird der Absatz
+            verarbeitet, der sie aufruft.</p>
+</li>
+<li class="listitem"><p class="para">Wenn die Klammer geschlossen wird, ist derselbe Behälter
+            offen.</p>
+</li>
+<li class="listitem"><p class="para">An den Grenzen steht kein Text: Der Knoten vor dem ersten,
+            der erste und der letzte sind kein Text. Ein Text, der einen
+            Text davor fortsetzen oder von einem Text dahinter fortgesetzt
+            werden könnte, gehört nicht dem Element allein.</p>
+</li>
+<li class="listitem"><p class="para">Nichts wurde beiseitegelegt. Inhalt, den eine Regel an
+            einen Port schickt, und die Teile einer Tabelle werden als
+            Aufrufe aufgezeichnet und später in den Baum abgespielt
+            (<a class="xref" href="dev-fot.html#dev-fot-save">Abschnitt 11.3</a>). Der Builder hat eine Uhr
+            (<code class="property">detours</code>), die bei jeder Klammer und bei
+            jeder solchen Warteschlange weiterzählt.
+            <code class="classname">FotSink</code> stempelt eine Warteschlange,
+            wenn zum ersten Mal Inhalt hineinkommt
+            (<code class="methodname">aside_<wbr>begin</code>), und teilt dem Builder
+            mit, wenn sie abgespielt wird
+            (<code class="methodname">aside_back</code>). Dabei wird jede offene
+            Klammer gekennzeichnet: Eine, die vor dem Beginn der
+            Warteschlange geöffnet wurde, enthält deren ganzen Inhalt;
+            eine, die danach geöffnet wurde, enthält Inhalt, der ihr nicht
+            gehört. Aufgezeichnet wird eine Klammer nur, wenn jede
+            Warteschlange, die in ihr begonnen wurde, auch in ihr
+            zurückgekommen ist und keine in ihr zurückgekommen ist, die
+            schon vorher begonnen wurde.</p>
+</li>
+</ul>
+</div>
+<p class="para">Jedes im Anfangsmodus verarbeitete Element, das diese
+        Bedingungen erfüllt, hat eine Aufzeichnung, die nicht leer ist,
+        gleichgültig, wie seine Regel lautet. Denn
+        <code class="methodname">start_node</code> erzeugt selbst einen Knoten:
+        die Marke, an der das Element beginnt
+        (<code class="constant">PN_MARK</code>,
+        <a class="xref" href="dev-layout.html#dev-layout-marks">Abschnitt 13.13</a>). Das hat eine Folge, von der
+        weiter unten die Rede ist.</p>
+</section>
+<section id="dev-session-change-take" class="section">
+<h3 class="title"><span class="label">15.6.2. </span><code class="methodname">take_node</code>: ein Element, übernommen, wie es war</h3>
+<p class="para"><span id="dev-session-change-take-indexterm-1" class="indexterm"></span>Im Lauf einer Änderung fragt
+        <code class="methodname">ProcessContext<wbr>.process_node</code> den Builder,
+        bevor nach einer Regel gesucht wird, ob er das Element schon hat
+        (<code class="methodname">take_node</code>, über die Senke). Lautet die
+        Antwort ja, so sind die Knoten der Aufzeichnung bereits in den
+        jetzt offenen Behälter eingehängt, und der Verarbeitungskontext
+        kehrt zurück: Keine Regel wird gesucht, kein Merkmal ausgewertet,
+        kein Kind besucht. In folgenden Fällen antwortet
+        <code class="methodname">take_node</code> mit nein, und das Element wird
+        verarbeitet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es ist eines der Elemente, die die Änderung genannt hat
+            (<code class="property">take_from</code> bis
+            <code class="property">take_to</code>), oder eines, in dem die Änderung
+            liegt (<code class="property">take_path</code>, die Elemente vom
+            Dokumentelement hinab bis zu
+            <code class="property">parent</code>).</p>
+</li>
+<li class="listitem"><p class="para">Der jetzt offene Behälter steht nicht zwischen abgesetzten
+            Flow-Objekten, oder er endet mit einem Text.</p>
+</li>
+<li class="listitem"><p class="para">Das Element hat keine Aufzeichnung für diesen Modus, oder
+            die Aufzeichnung wurde in diesem Lauf schon übernommen oder
+            erzeugt (ein Element, das in einem Modus zum zweiten Mal
+            verarbeitet werden soll, wird verarbeitet).</p>
+</li>
+<li class="listitem"><p class="para">Der Verarbeitungskontext ist in einer Tabelle; dort fragt
+            er gar nicht erst (<code class="property">table_<wbr>stack</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Aufzeichnung wird in einem Lauf nur einmal übernommen,
+        und sie bleibt für die kommenden Läufe erhalten. Wird ein Element
+        noch einmal verarbeitet, so macht
+        <code class="methodname">node_open</code> seine älteren Aufzeichnungen für
+        diesen Modus ungültig, ob es neu aufgezeichnet wird oder nicht:
+        Was ein früherer Lauf aus dem Element gemacht hat, steht nicht mehr
+        im Baum, wenn der jetzige Lauf fertig ist.</p>
+</section>
+<section id="dev-session-change-resume" class="section">
+<h3 class="title"><span class="label">15.6.3. </span>Das Element, für sich allein verarbeitet</h3>
+<p class="para"><span id="dev-session-change-resume-indexterm-1" class="indexterm"></span><span id="dev-session-change-resume-indexterm-2" class="indexterm"></span>Gäbe es nur die Aufzeichnungen, so würde eine Änderung von der
+        Wurzel an verarbeitet: die Regel des Buchs, des Kapitels, des
+        Abschnitts, jede noch einmal ausgewertet, damit der Absatz darin an
+        die Reihe kommt. Die Erfassungen ersparen das.
+        <code class="function">run_main</code> geht bei einer Änderung so
+        vor:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">again_from</code> zählt die Elemente des
+            neuen Groves, ruft <code class="methodname">again_<wbr>begin</code> auf und
+            legt danach den Weg zur Änderung in
+            <code class="property">take_path</code> ab. Bei jenem Aufruf werden die
+            Nummern neu vergeben, die Nummer des Laufs wird um eins erhöht
+            (<code class="property">run</code>),
+            <code class="property">taking</code> wird eingeschaltet, die Stacks der
+            Klammern werden geleert, das Ende des Pools wird vermerkt
+            (<code class="property">pool_then</code>), und die zuletzt geschriebenen
+            Seiten werden festgehalten.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">resume_at</code> geht diesen Weg von
+            <code class="property">parent</code> aus nach oben und nimmt das
+            innerste Element, dessen Inhalt alles Geänderte enthält, für
+            das eine Erfassung aufbewahrt ist und dessen Aufzeichnung für
+            den Anfangsmodus lebendig ist
+            (<code class="methodname">record_of</code>: vor diesem Lauf erzeugt,
+            mit Knoten und einer Momentaufnahme, und am Ende des vorigen
+            Laufs im Baum gesehen).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">resume_<wbr>begin</code> schneidet die Knoten
+            dieser Aufzeichnung aus ihrem Behälter heraus, macht den
+            Behälter zu der Stelle, an die der nächste Knoten kommt, und
+            versetzt die Merkmale des Builders in den Zustand der
+            Momentaufnahme, die zu der Aufzeichnung gehört, als wäre das
+            Flow-Objekt um das Element herum offen.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">ProcessContext<wbr>.resume</code> versetzt den
+            Stil-Stack und den übrigen Kontext in den Zustand der Erfassung
+            und verarbeitet das Element im Anfangsmodus. Seine Regel läuft;
+            von seinen Kindern werden die unveränderten übernommen, und was
+            sich geändert hat, wird verarbeitet.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">resume_end</code> hängt das, was hinter
+            den alten Knoten stand, hinter die neuen, gibt dem Builder
+            seine Merkmale zurück und berichtigt die Aufzeichnungen der
+            Elemente darüber: Eine, die mit den alten Knoten endete (oder
+            begann), endet (oder beginnt) nun mit den neuen.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">again_end</code> geht den Baum durch und
+            stempelt jeden Knoten mit dem Lauf
+            (<code class="property">seen</code>). Ein Herkunftseintrag, dessen Text
+            in keinem Knoten des Baums steht, wird so gekennzeichnet, dass
+            er zu keinem Element mehr gehört, und
+            <code class="property">text_index</code> wird auf die Texte des Baums
+            gekürzt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">finish_<wbr>again</code> bricht um und schreibt
+            (<a class="xref" href="dev-session.html#dev-session-sequence">Abschnitt 15.8</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Findet <code class="methodname">resume_at</code> kein Element, so wird
+        das Dokument von seiner Wurzel an in einen neuen Wurzelknoten
+        verarbeitet (<code class="methodname">again_<wbr>whole</code>), mit jeder Regel
+        auf dem Weg hinab zur Änderung; auch dann erspart
+        <code class="methodname">take_node</code> alles, was neben diesem Weg
+        liegt. <code class="property">resumed</code> in der Antwort gibt an, welcher
+        der beiden Fälle es war. Hat das wieder aufgenommene Element nichts
+        erzeugt oder ist der Lauf auf ein indirektes Sosofo gestoßen, so
+        ist die Antwort des Laufs 3, der Builder wird aufgegeben, und die
+        Sitzung antwortet mit <code class="literal">'whole'</code>.</p>
+<p class="para">Welche Elemente eine Erfassung haben, entscheidet
+        <code class="methodname">process_node</code> beim Gesamtsatz
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Abschnitt 10.10.5</a>). Erfasst wird ein
+        Element, das im Anfangsmodus und im Hauptfluss steht, während
+        nichts beiseitegelegt wird, das außerhalb einer Tabelle steht und
+        dessen Klammer der Builder aufzeichnen würde
+        (<code class="methodname">capture_id</code> fragt noch einmal
+        <code class="methodname">flows_<wbr>whole</code>), und auch das nur, wenn jede
+        Klammer darum herum ebenfalls erfasst wurde. Wieder aufnehmen
+        lassen sich in einem Buch also die Kapitel, Abschnitte, Absätze,
+        Listen und Tabellen: alles, was zwischen abgesetzten Flow-Objekten
+        steht. Eine Wortgruppe in einem Absatz wird mit ihrem Absatz
+        verarbeitet, eine Zelle mit ihrer Tabelle.</p>
+</section>
+<section id="dev-session-change-shown" class="section">
+<h3 class="title"><span class="label">15.6.4. </span>Ein Element, das ein anderes zeigt</h3>
+<p class="para"><span id="dev-session-change-shown-indexterm-1" class="indexterm"></span>Ein Fall braucht mehr. Oft gibt ein Stylesheet einem Titel eine
+        Regel, die nichts erzeugt, und setzt die Überschrift in der Regel
+        des Abschnitts, indem es den Titel in einem Modus verarbeitet. Bei
+        einer Änderung im Titel fände sich der Titel auf dem Weg, mit einer
+        Erfassung und einer Aufzeichnung (seiner Marke). Er würde wieder
+        aufgenommen, seine Marke würde noch einmal erzeugt, und die
+        Überschrift bliebe, wie sie war.</p>
+<p class="para">Deshalb vermerkt der Builder, wer wen zeigt. Soll ein Element
+        in einem anderen als dem Anfangsmodus verarbeitet werden, so sucht
+        <code class="methodname">note_shown</code> die nächstgelegene Klammer, die
+        im Anfangsmodus offen ist. Gehört sie zu einem Element, <em class="emphasis">in</em>
+        dem der Knoten steht, und wird sie aufgezeichnet, so wird die
+        Nummer dieses Elements beim Element des Knotens in
+        <code class="property">shown_by</code> eingetragen; von mehreren bleibt das
+        innerste stehen. Und <code class="methodname">resume_at</code> befragt zu
+        seinem Kandidaten <code class="methodname">shown_<wbr>above</code>: Besteht die
+        Aufzeichnung des Kandidaten nur aus seiner Marke und nennt
+        <code class="property">shown_by</code> ein Element weiter oben auf dem Weg,
+        so wird die Suche dort fortgesetzt, und für den Titel wird der
+        Abschnitt verarbeitet.</p>
+<p class="para">Beide Bedingungen sind mit Absicht eng. Ein Element, das selbst
+        etwas erzeugt, wird für sich allein verarbeitet, ganz gleich, wer
+        es sonst noch zeigt: Die Regel eines Buchs verarbeitet einen
+        Abschnitt für das Inhaltsverzeichnis in einem Modus, aber deshalb
+        muss bei einer Änderung im Abschnitt nicht das Buch verarbeitet
+        werden. Und wird ein Element von anderswo gezeigt – durch einen
+        Verweis, durch ein Stichwortverzeichnis –, so liegt diese Stelle
+        nicht auf dem Weg zu ihm und wird seinetwegen nie
+        verarbeitet.</p>
+</section>
+</section>
+<section id="dev-session-provisional" class="section">
+<h2 class="title"><span class="label">15.7. </span>Was vorläufig ist, von der Satzmaschine aus gesehen</h2>
+<p class="para"><span id="dev-session-provisional-indexterm-1" class="indexterm"></span>Die Seiten eines Tastendrucks und einer Änderung sind die eines
+      Gesamtsatzes, wo immer das Stylesheet aus dem neuen Dokument dasselbe
+      macht wie aus dem alten. Das Benutzerhandbuch beschreibt das von
+      außen (<a class="xref" href="browser.html#browser-session-provisional">Abschnitt 39.5.3, „Was vorläufig ist“ im Buch <cite>Benutzerhandbuch</cite></a>). Von innen gesehen
+      ist es eine Liste dessen, was <em class="emphasis">nicht</em> getan wird, und
+      jeder Eintrag ist eine Stelle, an der ein späterer Gesamtsatz eine
+      andere Seite ergeben kann:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Bei einem Tastendruck wird keine Regel ausgewertet. Der neue
+          Text erscheint überall, wo er als Zeichen seines Elements gezeigt
+          wird, gleich in welchem Modus. Er erscheint nicht, wo eine Regel
+          etwas anderes daraus gemacht hat: eine Zeichenkette
+          (<code class="literal">(literal (data ...))</code> in einer Fußzeile), eine
+          Bedingung, die von seinem Inhalt abhängt.</p>
+</li>
+<li class="listitem"><p class="para">Bei einer Änderung ist ein übernommenes Element das, was seine
+          Regel erzeugt hat, als seine Nachbarn noch waren, wie sie waren.
+          Was eine Regel durch Zählen erzeugt
+          (<code class="literal">child-<wbr>number</code>,
+          <code class="literal">element-<wbr>number</code>), ist in jedem Element hinter
+          einem hinzugekommenen oder weggefallenen noch auf dem alten
+          Stand.</p>
+</li>
+<li class="listitem"><p class="para">Was andere Elemente aus dem geänderten machen, ist ebenfalls
+          noch auf dem alten Stand: der Text eines Verweises, eine Zeile des
+          Inhaltsverzeichnisses, eine Zeile eines Stichwortverzeichnisses.
+          Das Element, das sie nennen, kann sogar weggefallen sein. Die
+          Elemente, die die Änderung genannt hat, haben neue Nummern
+          (<a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>), und wird nach der
+          Seitenzahl der alten Nummer gefragt
+          (<code class="literal">current-<wbr>node-<wbr>page-<wbr>number</code>), so findet sich
+          keine Seite: Der Umbruch setzt an ihre Stelle zwei Nullen, so
+          breit wie eine Zahl.</p>
+</li>
+<li class="listitem"><p class="para">Auf dem alten Stand ist auch, was die Regeln um das wieder
+          aufgenommene Element herum aus ihm machen, mit Ausnahme der
+          nächstgelegenen, die es zeigt, und was sie vor und hinter ihren Kindern
+          erzeugen: Was die Regel eines Kapitels hinter dessen letzten
+          Block setzt, hing von dem Block ab, der damals der letzte
+          war.</p>
+</li>
+</ul>
+</div>
+<p class="para">Exakt <em class="emphasis">ist</em> dagegen alles, was der Umbruch
+      entscheidet: Zeilen, Seiten, Zusammenhalt, Fußnoten, die mit ihrer
+      Zeile auf die nächste Seite gehen, die gezeigten Seitenzahlen. (Was
+      getan wird, damit das auch für eine Seitenfolge gilt, die für sich
+      allein umbrochen wird, steht in
+      <a class="xref" href="dev-session.html#dev-session-sequence">Abschnitt 15.8</a>.) Ein Aufrufer setzt das ganze
+      Dokument, wenn die Hand ruht, und entnimmt
+      <code class="property">changed</code>, was dabei berichtigt wurde.</p>
+</section>
+<section id="dev-session-sequence" class="section">
+<h2 class="title"><span class="label">15.8. </span>Eine Seitenfolge, für sich allein umbrochen</h2>
+<p class="para"><span id="dev-session-sequence-indexterm-1" class="indexterm"></span><span id="dev-session-sequence-indexterm-2" class="indexterm"></span><span id="dev-session-sequence-indexterm-3" class="indexterm"></span>Auch mit dem aufbewahrten Baum kostet ein Tastendruck noch einen
+      Umbruch, und ein Umbruch des Dokuments besteht aus zwei Durchgängen
+      über alle seine Seiten und aus einem dritten, wenn ein Spaltensatz
+      ausgeglichen wird (<a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>,
+      <a class="xref" href="dev-layout.html#dev-layout-columns">Abschnitt 13.8</a>). In einem Buch ist das der
+      größte Teil dessen, was ein Tastendruck kostet. Ein Tastendruck
+      ändert aber den Text eines einzigen Kapitels, und ein Stylesheet, das
+      aus jedem Kapitel eine Seitenfolge macht, hat schon festgelegt, wo
+      der Umbruch zerschnitten werden darf.</p>
+<p class="para">Der Umbruch geht die Seitenfolgen eine nach der anderen durch.
+      Kommt er zu einer, die in keiner anderen steht, so ist gerade eine
+      Seite geschrieben worden, und nichts wartet: Keine Zeile ist offen,
+      kein Block wird mit dem nächsten zusammengehalten, keine Fußnote wird
+      übertragen. Was den Umbruch an einer solchen Stelle
+      <em class="emphasis">ausmacht</em>, ist eine Liste von Zahlen. Ein Umbruch
+      des ganzen Dokuments vermerkt sie am Anfang und am Ende jeder solchen
+      Seitenfolge. Mit ihnen lässt sich eine einzelne Seitenfolge noch
+      einmal setzen: Der Umbruch wird in den Zustand an ihrem Anfang
+      zurückversetzt, und die Seitenfolge wird gesetzt. Ist der Umbruch
+      danach in demselben Zustand wie zuvor an ihrem Ende, so würde alles
+      hinter der Seitenfolge genauso gesetzt, wie es war. Die Seiten dort
+      bleiben stehen; sie werden weder umbrochen noch verglichen.</p>
+<section id="dev-session-sequence-bounds" class="section">
+<h3 class="title"><span class="label">15.8.1. </span>Was der Umbruch vermerkt</h3>
+<p class="para"><span id="dev-session-sequence-bounds-indexterm-1" class="indexterm"></span><code class="methodname">layout</code> schaltet
+        <code class="property">bounding</code> ein, und
+        <code class="methodname">flow_sequence</code> vermerkt eine Seitenfolge,
+        wenn dieses Flag eingeschaltet ist und um sie herum keine andere
+        offen ist. Der Knoten kommt nach
+        <code class="property">bound_<wbr>nodes</code>, und
+        <code class="property">bounds</code> bekommt
+        <code class="constant">PBR_SIZE</code> Zahlen: ob am Anfang und am Ende
+        nichts offen ist (<code class="methodname">bound_<wbr>plain</code>); wo die
+        Marken aufbewahrt sind, die dort warteten
+        (<code class="property">bound_<wbr>marks</code>: Ein Element, das noch nichts
+        gesetzt hat, beginnt mit dem Nächsten, was gesetzt wird,
+        <a class="xref" href="dev-layout.html#dev-layout-marks">Abschnitt 13.13</a>); und zweimal
+        <code class="constant">PB_SIZE</code> Zahlen, den Zustand am Anfang und den
+        Zustand am Ende.</p>
+<p class="para">Geschrieben wird der Zustand von
+        <code class="methodname">bound_<wbr>state</code>, wiederhergestellt von
+        <code class="methodname">bound_<wbr>restore</code>, in beiden mit einer Zeile
+        je Zahl und in derselben Reihenfolge. Er besteht aus den Längen der
+        Listen, an die der Umbruch anhängt (<code class="property">pages</code>,
+        <code class="property">seq_facts</code>, <code class="property">set_ends</code>,
+        <code class="property">marks</code>, <code class="property">atoms</code> und weitere;
+        beim Wiederherstellen wird jede Liste auf ihre Länge gekürzt), und
+        aus den einzelnen Werten, die der Umbruch mitführt
+        (<code class="property">page_no</code>, <code class="property">seq_base</code>,
+        <code class="property">pending_cond</code>, <code class="property">y</code>, der
+        Rahmen, der Fuß für die Fußnoten, die Geometrie eines
+        Spaltensatzes). Es gibt zwei Arten von Zahlen, und nach ihnen
+        richtet sich die Reihenfolge:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Lebendig: die ersten <code class="constant">PB_LIVE</code></dt>
+<dd class="listitem"><p class="para">Worauf der Umbruch <em class="emphasis">hinter</em> einer
+              Seitenfolge aufbaut: wie viele Seiten es gibt, die
+              Seitenzahl, von wo an die Seiten der Seitenfolge gezählt
+              werden, wie viele Spaltensätze begonnen haben, die laufende
+              Nummer der Kästen, der ausstehende Abstand und die Flags, die besagen, dass
+              nichts offen ist. Diese Zahlen vergleicht
+              <code class="methodname">bound_same</code>, und nur diese.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tot: die übrigen</dt>
+<dd class="listitem"><p class="para">Womit eine Seitenfolge nur beginnt und was nicht gelesen
+              wird, solange keine Seite offen ist: wohin der nächste Block käme,
+              die Fläche, was ein Spaltensatz war. Sie werden
+              wiederhergestellt, damit die Seitenfolge so beginnt, wie sie
+              begonnen hat, und nie verglichen. Am Ende einer Seitenfolge
+              unterscheiden sie sich nämlich immer dann, wenn deren letzte
+              Seite bis zu einer anderen Höhe gefüllt ist, und das ist bei
+              jedem Tastendruck so, durch den eine Zeile
+              hinzukommt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="methodname">bound_<wbr>plain</code> wacht über das, was der
+        Zustand nicht enthält: eine offene Seite, einen Absatz, der gerade
+        gesammelt wird, einen offenen Kasten, eine übertragene Fußnote,
+        einen anderen Port als den Hauptport. Nichts davon darf vorhanden
+        sein, sonst wird die Seitenfolge als eine vermerkt, die sich nicht
+        für sich allein setzen lässt. Zu welchem der drei ein neues Feld
+        des Umbruchs gehört, ist in einer eigenen Regel festgelegt
+        (<a class="xref" href="dev-session.html#dev-session-state">Abschnitt 15.13.11</a>).</p>
+</section>
+<section id="dev-session-sequence-part" class="section">
+<h3 class="title"><span class="label">15.8.2. </span><code class="methodname">lay_part</code>: eine Seitenfolge, noch einmal gesetzt</h3>
+<p class="para"><code class="literal">lay_part(k, from, from_marks, keep)</code> setzt die
+        Seitenfolge <code class="property">k</code> von
+        <code class="property">bound_<wbr>nodes</code> aus dem Zustand heraus, der in
+        <code class="property">from</code> für ihren Anfang steht:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Was die Seitenfolgen dahinter vermerkt haben, wird
+            beiseitegelegt (<code class="property">part_tail</code>): die Datensätze
+            ihrer Seiten, ihre Einträge in
+            <code class="property">seq_facts</code> und wo ihre Spaltensätze
+            endeten.</p>
+</li>
+<li class="listitem"><p class="para">Auch was die Seitenfolge von ihren Seiten schreibt, wird
+            beiseitegelegt: Für die Dauer des Aufrufs
+            <em class="emphasis">ist</em> <code class="property">page_ops</code> die Liste
+            <code class="property">part_ops</code>.</p>
+</li>
+<li class="listitem"><p class="para">Es folgen <code class="methodname">bound_<wbr>restore</code>, die Marken
+            des Anfangs, ein neuer Durchgang und
+            <code class="methodname">flow_sequence</code>.</p>
+</li>
+<li class="listitem"><p class="para">Der jetzige Zustand wird mit dem Zustand am Ende verglichen.
+            Die Antwort ist wahr, wenn die lebendigen Zahlen dieselben
+            sind, <code class="methodname">bound_<wbr>plain</code> gilt und dieselben
+            Marken warten wie zuvor.</p>
+</li>
+<li class="listitem"><p class="para">Ist <code class="property">keep</code> angegeben und die Antwort wahr,
+            so sind die Datensätze der Seiten dieser Seitenfolge nun die
+            eben gesetzten. Jeder nennt seine Operationen mit einer Stelle
+            unter null (<code class="literal"><span class="nb">-1</span> - at</code>: Sie stehen noch in
+            <code class="property">part_ops</code>), und die Datensätze der Seiten
+            dahinter werden wieder angehängt. Andernfalls sind die Seiten,
+            wie sie waren.</p>
+</li>
+</ol>
+</div>
+<p class="para">Bevor eine Seitenfolge so gesetzt wird, müssen die Seiten der
+        Elemente so eingetragen sein, wie ein Umbruch des Dokuments sie
+        hätte, wenn er dorthin kommt.
+        <code class="methodname">part_pages</code> stellt das aus zwei Arrays
+        zusammen: für ein Element, dem der Umbruch vor der Seitenfolge
+        begegnet ist, die Seite, die er gefunden hat; für jedes andere die
+        Seite, von der ein Umbruch ausgeht. Und
+        <code class="methodname">note_element</code> vermerkt in einer
+        Seitenfolge, die für sich allein gesetzt wird, kein Element, das
+        schon vor ihr vorkam (<code class="property">part_from</code>,
+        <code class="property">based</code>).</p>
+</section>
+<section id="dev-session-sequence-quick" class="section">
+<h3 class="title"><span class="label">15.8.3. </span><code class="methodname">quick_set</code> und seine drei Prüfungen</h3>
+<p class="para"><span id="dev-session-sequence-quick-indexterm-1" class="indexterm"></span><code class="methodname">quick_set</code> tut für die Seitenfolgen in
+        <code class="property">dirty</code>, was
+        <code class="methodname">set_pages</code> für das Dokument tut: zuerst ein
+        Umbruch, der misst (von <code class="property">bounds_m</code> aus, ohne
+        <code class="property">keep</code>), dann einer, der die Seiten setzt (von
+        <code class="property">bounds</code> aus, mit dieser Angabe).
+        Exakt ist das Ergebnis dank dreier Prüfungen. Schlägt eine davon
+        fehl, so wird am Ende das Dokument umbrochen:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Die Seitenfolge endet, wie sie geendet
+            hat</em>, und zwar in dem messenden Umbruch und in dem,
+            der die Seiten setzt: <code class="methodname">lay_part</code>
+            antwortet beide Male mit wahr. Bei einem Kapitel, das eine Seite
+            länger geworden ist, trifft das nicht zu; die Seiten dahinter
+            haben andere Seitenzahlen.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Kein Element, dessen Seitenzahl irgendwo gezeigt
+            wird, steht auf einer anderen Seite</em>
+            (<code class="methodname">refs_moved</code>). Wird nach der Seitenzahl
+            eines Elements gefragt
+            (<code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code>), so wird dieses
+            Element schon beim Erzeugen des Knotens in
+            <code class="property">page_refs</code> vermerkt. Eine Seitenfolge kann
+            enden wie zuvor, und trotzdem kann eine Überschrift von einer
+            ihrer Seiten auf die nächste gerutscht sein; das
+            Inhaltsverzeichnis, das in einer anderen Seitenfolge steht,
+            zeigte dann die falsche Zahl. Der häufigste Fall ist ein
+            Stichwort, das mit seiner Zeile auf die nächste Seite
+            geht.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">In der Seitenfolge steht kein
+            Spaltensatz</em>: Die Anzahl der Spaltensätze ist an ihrem
+            Anfang und an ihrem Ende dieselbe. Die Höhe, auf die ein
+            Spaltensatz ausgeglichen wird, wird mit dem ganzen Dokument
+            ermittelt.</p>
+</li>
+</ol>
+</div>
+<p class="para">Daneben stehen zwei kleinere Bedingungen. In beiden Umbrüchen
+        wurde bei der Seitenfolge vermerkt, dass an ihren Enden nichts offen
+        ist. Und die gezeichneten Pfade sind nicht auf mehr als das Doppelte
+        derer angewachsen, die das Dokument selbst hat (eine Seitenfolge,
+        die für sich allein gesetzt wird, hängt ihre Pfade an, und nur ein
+        Umbruch des Dokuments beginnt damit von vorn).</p>
+<p class="para">Sind alle Bedingungen erfüllt, so werden die Seiten der
+        Seitenfolgen mit dem verglichen, was sie waren
+        (<code class="methodname">same_ops</code>, anhand einer Kopie der
+        Datensätze der Seiten in <code class="property">prev_pages</code>), und die
+        veränderten kommen nach <code class="property">changed</code>.
+        <code class="methodname">splice_part</code> bringt die Operationen aus
+        <code class="property">part_ops</code> dorthin, wo in
+        <code class="property">page_ops</code> die Operationen der Seitenfolge
+        standen, und verschiebt das, was dahinter liegt, um so viel, wie die
+        Seitenfolge jetzt mehr oder weniger hat. Ist eine Bedingung im
+        ersten Umbruch nicht erfüllt, so werden die Seiten der Elemente
+        wiederhergestellt. Ist im zweiten Umbruch eine nicht erfüllt, so werden die
+        Datensätze der Seiten wiederhergestellt, <code class="property">quick</code>
+        wird ausgeschaltet, und der Umbruch des Dokuments, der dann folgt,
+        vermerkt die Seitenfolgen neu.</p>
+<p class="para">Eine Änderung nimmt denselben Weg.
+        <code class="methodname">resume_<wbr>begin</code> vermerkt den Behälter, in den
+        das Element verarbeitet wurde (<code class="property">dirty_node</code>),
+        und <code class="methodname">finish_<wbr>again</code> setzt die Seitenfolge, in
+        der dieser Behälter steht, sofern <code class="property">quick</code> gilt.
+        Bei einer Änderung, die von der Wurzel an verarbeitet wurde, gibt es
+        einen solchen Knoten nicht, und das Dokument wird
+        umbrochen.</p>
+<p class="para">Auch der Spaltenausgleich verwendet
+        <code class="methodname">lay_part</code>, und zwar bei jedem
+        Setzen: Die erste Höhe wird in einem Umbruch des Dokuments
+        versucht, jede weitere in der Seitenfolge, in der der Spaltensatz
+        steht, solange diese Seitenfolge endet wie zuvor. Wird ein Buch mit
+        einem ausgeglichenen Stichwortverzeichnis gesetzt, so werden also
+        die Seiten des Buchs dreimal umbrochen, und für jede weitere Höhe
+        die Seiten des Stichwortverzeichnisses, nicht die des Buchs.</p>
+<p class="para"><span id="dev-session-sequence-quick-indexterm-2" class="indexterm"></span>Was all das spart, lässt sich zählen.
+        <code class="methodname">emit_page</code> erhöht
+        <code class="property">laid</code> für jede Seite, die irgendein Umbruch
+        schreibt, um eins, und <code class="function">dazzle_laid</code> liest diesen
+        Zähler und setzt ihn zurück. <code class="property">laid</code> in einer
+        Antwort ist also die Arbeit des Umbruchs für diesen Aufruf, in
+        Seiten gemessen, und auf jedem Rechner dieselbe Zahl.</p>
+</section>
+</section>
+<section id="dev-session-answer" class="section">
+<h2 class="title"><span class="label">15.9. </span>Was geantwortet wird</h2>
+<p class="para"><span id="dev-session-answer-indexterm-1" class="indexterm"></span><span id="dev-session-answer-indexterm-2" class="indexterm"></span>Die Satzmaschine schreibt die Seiten, die anders sind als
+      beim letzten Schreiben, und die Sitzung liest sie. Ob eine Seite
+      „anders“ ist, wird an ihren Operationen entschieden
+      (<code class="methodname">same_page</code>,
+      <code class="methodname">same_ops</code>), und die sind bloße Zahlen
+      (<a class="xref" href="dev-layout.html#dev-layout-tree">Abschnitt 13.1</a>): Zwei Seiten sind gleich, wenn
+      ihre Datensätze und alle Zahlen aller ihrer Operationen gleich sind.
+      Davon gibt es in jeder Richtung eine Ausnahme. Eine Textoperation
+      nennt ihren Text durch eine Stelle im Pool, und was der Umbruch
+      selbst hinzufügt (eine Seitenzahl, Füllzeichen), legt er bei jedem
+      Durchgang neu in den Pool: Zwei Textoperationen mit verschiedenen
+      Stellen sind deshalb gleich, wenn ihre Bytes gleich sind. Liegt die
+      Stelle einer Textoperation dagegen in der Strecke des Pools, die für
+      diesen Aufruf neu erzeugt wurde
+      (<code class="property">retyped_from</code> bis
+      <code class="property">retyped_to</code>), so ist die Operation anders, was
+      immer dort zu lesen ist: Sie steht für eine andere Stelle im
+      Dokument, und die Herkunftsangaben der Seite nennen dafür andere
+      Offsets. Bei einem Tastendruck ist die Strecke das, was
+      <code class="methodname">retype</code> geschrieben hat; bei einer Änderung
+      ist sie der Pool von <code class="property">pool_then</code> bis dorthin, wo
+      die Verarbeitung geendet hat.</p>
+<p class="para">Das sind die Felder einer Antwort, wie
+      <code class="classname">Session</code> sie bildet:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">status</code></dt>
+<dd class="listitem"><p class="para">0, wenn Seiten gesetzt und gelesen wurden.
+            <code class="literal">'whole'</code>, wenn sich ein Tastendruck oder
+            eine Änderung aus dem Aufbewahrten nicht setzen lässt: Die
+            aufbewahrten Seiten sind geblieben, was sie waren, und der
+            Aufrufer setzt das Dokument. Alles andere ist das, womit ein
+            Lauf geendet hat: eine Zahl des Programms, der Text eines
+            Traps, <code class="literal">'no page description'</code> (keine
+            Seitenbeschreibung) oder <code class="literal">no memory</code> (kein
+            Speicher) mit zwei Zahlen, wenn sich nicht einmal ein Megabyte
+            reservieren ließ.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">stdout</code>, <code class="property">stderr</code></dt>
+<dd class="listitem"><p class="para">Die Texte der Läufe dieses Aufrufs (bei einem Tastendruck
+            nur <code class="property">stderr</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">head</code>, <code class="property">count</code>, <code class="property">changed</code></dt>
+<dd class="listitem"><p class="para">Die Zeile, die den Seiten gemeinsam ist, die Anzahl der
+            Seiten und die Seiten, die anders sind, als die Sitzung sie
+            zuletzt gemeldet hat, jede als
+            <code class="literal">[number, bytes]</code>
+            (<a class="xref" href="browser.html#browser-session-pages">Abschnitt 39.5.1, „Die Seiten einzeln“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">laid</code></dt>
+<dd class="listitem"><p class="para">Die Anzahl der Seiten, die der Umbruch für den Aufruf
+            gesetzt hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">resumed</code>, <code class="property">declared</code>, <code class="property">shift</code></dt>
+<dd class="listitem"><p class="para">Bei einer Änderung: ob ein Element für sich allein
+            verarbeitet wurde; ob die Deklaration des Dokumenttyps gelesen
+            wurde; und <code class="literal">{ at, was, now }</code>, wenn
+            <code class="property">was</code> nicht gleich
+            <code class="property">now</code> ist, sonst
+            <code class="literal">null</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">whole</code></dt>
+<dd class="listitem"><p class="para">Bei einer Änderung: wahr, wenn die Sitzung statt der
+            Änderung das ganze Dokument gesetzt hat
+            (<a class="xref" href="dev-session.html#dev-session-memory">Abschnitt 15.11</a>). Dann ist
+            <code class="property">resumed</code> falsch und
+            <code class="property">declared</code> wahr.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">failed</code></dt>
+<dd class="listitem"><p class="para">Womit ein Lauf die Instanz beendet hat, wenn die Sitzung
+            trotzdem weitergemacht hat: bei einer Änderung, die sie
+            daraufhin mit einem Gesamtsatz in einer neuen Instanz
+            beantwortet hat, und bei einem Tastendruck, den sie mit
+            <code class="literal">'whole'</code> beantwortet hat.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Status eines Tastendrucks und der einer Änderung gehören also
+      zu einer Familie, und ein Aufrufer unterscheidet nur drei Fälle. Bei
+      0 gelten die gemeldeten Seiten. Bei
+      <code class="literal">'whole'</code> wurde nichts gesetzt, ohne dass ein Fehler
+      vorliegt, und das Dokument ist zu setzen. Bei allem anderen ist der
+      Lauf gescheitert; der Aufrufer setzt das Dokument ebenfalls und kann
+      zeigen, was in <code class="property">stderr</code> steht.
+      <code class="methodname">Session.type</code> antwortet mit
+      <code class="literal">'whole'</code> vor dem ersten Gesamtsatz, nach
+      <code class="methodname">Session<wbr>.renew</code>, nach einer Änderung, die
+      nicht mit 0 beantwortet wurde, wenn die Satzmaschine 1 liefert, wenn
+      der Lauf die Instanz beendet hat und wenn die Satzmaschine nach einem
+      gelungenen Gesamtsatz keinen Builder aufbewahrt hat. Das Letzte
+      geschieht bei einem Dokument, das wegen eines indirekten Sosofos
+      zweimal durchlaufen wird; <code class="function">dazzle_type</code> antwortet
+      dann mit -1. Eine Änderung in einem solchen Dokument wird aus
+      demselben Grund mit <code class="literal">'whole'</code> beantwortet. Die 1 und
+      die -1 von <code class="function">dazzle_type</code> sind also nie ein Status.
+      Ist der Status eines Tastendrucks weder 0 noch
+      <code class="literal">'whole'</code>, so ist etwas gescheitert, nachdem der
+      Builder den Tastendruck schon angenommen hatte: 2, die Beschreibung
+      konnte nicht geschrieben werden, oder
+      <code class="literal">'no page description'</code>. Von da an beantwortet die
+      Sitzung jeden Tastendruck mit <code class="literal">'whole'</code>, bis zum
+      nächsten Gesamtsatz. Kommt ein weiterer Grund hinzu, aus dem sich ein
+      Tastendruck nicht setzen lässt, so wird er mit diesem Wort
+      beantwortet und nie mit einer Zahl der Bibliothek. Die Funktion
+      <code class="function">unkept</code> in
+      <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> tippt und ändert in
+      einem Dokument, dessen Kopfzeile die Anzahl der Seiten angibt. Sie
+      prüft, dass beides mit <code class="literal">'whole'</code> beantwortet wird,
+      dass der Tastendruck die aufbewahrten Seiten lässt, wie sie waren,
+      und dass der Gesamtsatz danach jeweils nur meldet, was sich
+      durch das Dokument geändert hat.</p>
+</section>
+<section id="dev-session-shift" class="section">
+<h2 class="title"><span class="label">15.10. </span>Seiten, die nicht geschrieben werden, und die Indizes darin</h2>
+<p class="para"><span id="dev-session-shift-indexterm-1" class="indexterm"></span><span id="dev-session-shift-indexterm-2" class="indexterm"></span><span id="dev-session-shift-indexterm-3" class="indexterm"></span>Wird mitten in einem Buch ein Absatz geteilt, so hat danach jedes
+      Element hinter ihm einen um eins höheren Index, und jede Seite hinter
+      der Teilung nennt Elemente mit ihrem Index. Für den Builder sind
+      diese Seiten dieselben geblieben: Ihre Operationen nennen Nummern,
+      die bleiben (<a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>), und
+      <code class="methodname">finish_<wbr>again</code> schreibt die Seiten, die nach
+      <code class="methodname">same_page</code> anders sind, und keine weiteren.
+      Die übrigen zu schreiben, wäre der größte Teil des Aufwands für eine
+      solche Änderung, auch für den Aufrufer, der sie alle neu parsen
+      müsste.</p>
+<p class="para">Die Indizes in einer Seite, die nicht geschrieben wurde,
+      verschiebt deshalb, wer die Seite aufbewahrt, und die Antwort gibt
+      an, um wie viel: <code class="property">shift</code>. Die Regel hat drei
+      Fälle. Mit <code class="literal">from = at + was</code> und
+      <code class="literal">by = now - was</code> gilt: Ein Index, der mindestens
+      <code class="literal">from</code> ist, wird um <code class="literal">by</code> größer;
+      ein Index von <code class="property">at</code> an, der kleiner als
+      <code class="literal">from</code> ist, gehört zu einem weggefallenen Element
+      und wird -1; ein kleinerer bleibt. (Eine Seite, die ein weggefallenes
+      Element zeigt, wird von der Satzmaschine geschrieben. Nur ein Link
+      auf einer anderen Seite kann ein solches Element noch
+      nennen.)</p>
+<p class="para"><code class="function">shift_page</code> aus
+      <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> tut das für eine gelesene Seite,
+      und zwar an jeder Stelle der Beschreibung, die ein Element nennt: an
+      der Position 0 einer Marke, eines Teils einer Fußnote
+      (<code class="property">notes</code>) und einer Stelle, an der eine Fußnote
+      aufgerufen wird (<code class="property">calls</code>); an den Positionen 6 und
+      8 einer Zeile, also bei dem Element, für das ihr Absatz erzeugt
+      wurde, und bei dem, für das ein Absatz in einem Modus
+      erzeugt wurde; an der Position 5 eines Textlaufs; und in einem Link,
+      dessen Ziel aus <code class="literal">#e:</code> und einem Index besteht. Die
+      Seiten, die die Sitzung selbst aufbewahrt, verschiebt sie, wenn nach
+      ihnen gefragt wird (<code class="methodname">Session.page</code>,
+      <code class="property">pages</code>). Sie tut es mit
+      <code class="function">shift_line</code>, das dasselbe an der Zeile als Text
+      leistet: Die Operationen machen den größten Teil einer Zeile aus, und
+      von ihnen nennt nur ein Link ein Element; deshalb werden sie nicht
+      geparst. Die Zeile wird dort aufgeschnitten, wo ihre
+      <code class="property">lines</code> beginnen, ein Link wird mit einem Muster
+      gefunden, und gelesen wird nur, was hinter dem Schnitt
+      steht.</p>
+<p class="para">Buch geführt wird darüber an drei Stellen von
+      <code class="classname">Session</code>. Nach einer Änderung mit einem
+      <code class="property">shift</code> gilt jede Seite, die die Satzmaschine
+      geschrieben hat, als gemeldet, auch eine, deren Zeile genauso lautet
+      wie die aufbewahrte (<code class="methodname">Session.#read</code> mit
+      <code class="property">all</code>): Ihre Indizes sind schon die neuen, und sie
+      darf nicht verschoben werden. Bei jeder Seite, die
+      <em class="emphasis">nicht</em> gemeldet wird, kommt die Verschiebung auf
+      die Liste der Seite in <code class="property">moves</code>. Und
+      <code class="methodname">Session.page</code> wendet die Liste einer Seite
+      an, bevor die Seite herausgegeben oder verglichen wird.</p>
+</section>
+<section id="dev-session-memory" class="section">
+<h2 class="title"><span class="label">15.11. </span>Speicher</h2>
+<p class="para"><span id="dev-session-memory-indexterm-1" class="indexterm"></span><span id="dev-session-memory-indexterm-2" class="indexterm"></span>Ein Speicher von WebAssembly kann wachsen, aber nie schrumpfen, und
+      zwischen zwei Aufrufen einer Sitzung gibt die Satzmaschine nichts frei: Der
+      Interpreter und der Builder einer Änderung zeigen in die Regionen der
+      Läufe davor. Dass der Speicher einer Sitzung trotzdem begrenzt
+      bleibt, liegt an demselben Handgriff, der auch das Stylesheet
+      verlässlich hält: Die Bytes werden zurückgeschrieben. Alles, was
+      angelegt wurde, seit sie kopiert wurden, liegt hinter ihnen und ist
+      weg, wenn sie wieder geschrieben werden.</p>
+<p class="para">Bis dahin bleibt von den Aufrufen Folgendes zurück: von einem
+      Gesamtsatz sein Grove, sein Builder und die Regionen, in die seine
+      Erfassungen zeigen; von einem Tastendruck die Texte, die am Ende des
+      Pools neu erzeugt wurden, ihre Herkunftseinträge und das, was der
+      Umbruch hinzugefügt hat; von einer Änderung das ganze geänderte
+      Dokument, wie es gelesen wurde – sein Grove und was der Parser daraus
+      gemacht hat, allerdings nicht der Dokumenttyp, wenn er übernommen
+      wurde –, und das, was verarbeitet wurde. Von den beiden kleinen
+      Aufrufen hinterlässt die Änderung bei weitem mehr, und wie viel es
+      ist, hängt vom Dokument ab und nicht von dem, was sich geändert
+      hat.</p>
+<p class="para">Den Stand des Speichers kennt die Sitzung aus vier Zahlen.
+      <code class="property">end</code> ist die Stelle, an der die aufbewahrten
+      Bytes enden, die Antwort von <code class="function">dazzle_<wbr>reserve</code>
+      unmittelbar nach dem Laden des Stylesheets.
+      <code class="property">size</code> gibt an, wie groß der Speicher zu diesem
+      Zeitpunkt war, das Reservierte eingeschlossen.
+      <code class="property">set_top</code> ist die Stelle, an der der belegte
+      Speicher endete, als der letzte Gesamtsatz fertig war, und
+      <code class="property">top</code> die, an der er jetzt endet. Beide werden von
+      der Speicherzuteilung erfragt, indem ein Megabyte reserviert wird
+      (<code class="methodname">Session.#top</code>: wohin sie ein weiteres
+      Megabyte legen würde). Sie können deshalb weniger angeben, als belegt
+      ist, aber nie mehr.
+      <code class="methodname">Session<wbr>.left_<wbr>behind</code> ist die Differenz der
+      beiden: was die Änderungen seit dem letzten Gesamtsatz hinterlassen
+      haben.</p>
+<section id="dev-session-memory-reserved" class="section">
+<h3 class="title"><span class="label">15.11.1. </span>Was reserviert wird: für einen Gesamtsatz, und Platz für die Änderungen</h3>
+<p class="para"><span id="dev-session-memory-reserved-indexterm-1" class="indexterm"></span><span id="dev-session-memory-reserved-indexterm-2" class="indexterm"></span>Bytes lassen sich nur in einen Speicher zurückschreiben, der noch
+        zur Instanz gehört, und zurückgewonnen wird damit nur, was in ihm
+        liegt. Bevor die Sitzung die Bytes kopiert, macht sie den Speicher
+        deshalb so groß, wie er werden soll:
+        <code class="function">dazzle_<wbr>reserve</code> belegt so viele Bytes, wie
+        <code class="property">reserve</code> und <code class="property">room</code> zusammen
+        angeben, in einem Block und gibt ihn wieder frei. Das Erste ist, was ein
+        Gesamtsatz braucht (64 MB, wenn dem Konstruktor nichts anderes
+        angegeben wird), das Zweite, was die Änderungen zwischen zwei
+        Gesamtsätzen hinterlassen dürfen (ohne andere Angabe 512 MB).
+        Reserviert heißt nicht belegt: Ein Speicher, in den nichts
+        geschrieben wurde, nimmt dem Rechner keine Speicherseiten
+        weg.</p>
+<p class="para">Ist der Block nicht zu bekommen, etwa in einem Browser, der
+        einer Webseite weniger gibt, so verlangt die Schleife weniger:
+        Zuerst halbiert sie den Platz für die Änderungen, solange er
+        größer als 32 MB ist, dann verzichtet sie auf ihn; danach halbiert
+        sie, was für den Gesamtsatz reserviert wird, bis hinab zu einem
+        Megabyte. Wie viel Platz zu bekommen war, steht in
+        <code class="property">roomy</code>. Eine Sitzung, die nicht reservieren
+        kann, was ein Gesamtsatz braucht, setzt trotzdem: Der Gesamtsatz
+        lässt den Speicher wachsen, so weit er ihn braucht, und der nächste
+        beginnt in einer neuen Instanz. Nur wenn nicht einmal ein Megabyte
+        zu bekommen ist, antwortet
+        <code class="methodname">Session.set</code> mit
+        <code class="literal">no memory</code>.</p>
+<p class="para">Wie viel ein Gesamtsatz braucht, ist vor dem ersten nicht
+        bekannt. Zwei Prüfungen am Anfang von
+        <code class="methodname">Session.set</code> stellen es fest. Ist der
+        Speicher über <code class="property">size</code> hinausgewachsen und war es
+        der letzte <em class="emphasis">Gesamtsatz</em>, der ihn so groß gemacht
+        hat (<code class="property">set_size</code>), so wird künftig das
+        Eineinviertelfache dessen reserviert, was dieser Gesamtsatz
+        gebraucht hat. Ist der Speicher nicht gewachsen, hat der Gesamtsatz
+        aber mehr behalten, als für ihn reserviert war
+        (<code class="property">set_top</code> minus
+        <code class="property">end</code>), so hat er sich das vom Platz der
+        Änderungen genommen, und reserviert wird künftig das
+        Eineinviertelfache davon. In beiden Fällen wird das Stylesheet noch
+        einmal gelesen, in einer neuen Instanz, und zwar beim nächsten
+        Gesamtsatz eines Dokuments, das mehr als das Reservierte gebraucht
+        hat, oder schon bei seiner ersten Änderung, die auf einen
+        gewachsenen Speicher trifft und mit einem Gesamtsatz beantwortet
+        wird. Von da an wird das Stylesheet nicht mehr gelesen. Aus
+        diesem Grund setzen die Tests ein Dokument dreimal, bevor sie etwas
+        messen, und ein Aufrufer, der sein Dokument kennt, übergibt dem
+        Konstruktor den Wert <code class="property">reserve</code>, den die Sitzung beim letzten Mal
+        hatte.</p>
+</section>
+<section id="dev-session-memory-anew" class="section">
+<h3 class="title"><span class="label">15.11.2. </span>Die Sitzung setzt von sich aus das ganze Dokument</h3>
+<p class="para"><span id="dev-session-memory-anew-indexterm-1" class="indexterm"></span>Eine Änderung wird immer als Änderung beantwortet.
+        <code class="methodname">Session<wbr>.change</code> nimmt
+        <code class="property">most</code> entgegen, die Anzahl der Bytes, die die
+        Änderungen hinterlassen dürfen (ohne andere Angabe
+        <code class="property">room</code> der Sitzung und nie mehr als der Platz,
+        der sich reservieren ließ). Bevor sie die Satzmaschine laufen
+        lässt, stellt sie zwei Fragen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Haben die Änderungen mehr als <code class="property">most</code>
+            hinterlassen?</p>
+</li>
+<li class="listitem"><p class="para">Wenn der Platz reserviert ist: Ist der Speicher über
+            <code class="property">size</code> hinausgewachsen, oder würde eine
+            Änderung, die anderthalbmal so groß ist wie die bisher größte
+            (<code class="property">step</code>), nicht mehr darunter
+            passen?</p>
+</li>
+</ul>
+</div>
+<p class="para">Trifft eines davon zu, so führt sie die Änderung nicht aus. Sie
+        ruft <code class="methodname">Session.#anew</code> auf: Die Verschiebung
+        kommt auf die Liste jeder aufbewahrten Seite, das ganze Dokument
+        wird aus der Datei gesetzt, die der Aufrufer geschrieben hat, und
+        <code class="methodname">Session.#read</code> meldet die Seiten, die
+        anders sind als die aufbewahrten, nachdem diese verschoben wurden.
+        Die Antwort ist die einer Änderung, nur dass
+        <code class="property">whole</code> wahr ist. In einem dritten Fall kommt
+        dieselbe Antwort erst hinterher zustande: Der Lauf der Änderung hat
+        die Instanz beendet, weil der Speicher nicht wachsen konnte oder
+        weil ein Trap eintrat. Dann werden die Bytes verworfen, das Dokument
+        wird in einer neuen Instanz gesetzt, und
+        <code class="property">failed</code> gibt an, womit der Lauf geendet
+        hat.</p>
+<p class="para">So bekommt eine Hand, die nicht ruht, jedes Mal eine Antwort;
+        nur dauert ab und zu eine Änderung länger als die übrigen, und der
+        Speicher bleibt bei dem, was ein Gesamtsatz und der Platz für die
+        Änderungen brauchen. Ist Platz reserviert, so braucht ein solcher
+        Gesamtsatz keine neue Instanz und liest kein Stylesheet: Es werden
+        nur die Bytes zurückgeschrieben. Ohne reservierten Platz wächst der
+        Speicher um das, was die Änderungen hinterlassen, und jeder solche
+        Gesamtsatz verlangt eine neue Instanz.
+        <code class="methodname">Session<wbr>.left_<wbr>behind</code> ist für einen Aufrufer
+        da, der das Dokument lieber setzt, wenn die Hand ruht, als bei der
+        Änderung, für die der Platz nicht mehr reicht.</p>
+<p class="para">Bei einem Tastendruck werden diese Fragen nicht gestellt, denn
+        er hinterlässt wenig. Beendet sein Lauf die Instanz, so wird er mit
+        <code class="literal">'whole'</code> beantwortet, und der Gesamtsatz, der
+        darauf folgt, erzeugt die neue.</p>
+</section>
+</section>
+<section id="dev-session-limits" class="section">
+<h2 class="title"><span class="label">15.12. </span>Was nicht getan wird</h2>
+<p class="para"><span id="dev-session-limits-indexterm-1" class="indexterm"></span>Vier Dinge, die man hier erwarten könnte, gibt es nicht, und an
+      jedem von ihnen ließe sich weiterarbeiten:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das geänderte Dokument wird ganz gelesen. Es zu parsen und
+          seinen Grove zu bauen, macht den größten Teil dessen aus, was
+          eine Änderung noch kostet.</p>
+</li>
+<li class="listitem"><p class="para">Ein geändertes Dokument, das gelesen wurde, wird ohne einen
+          Gesamtsatz nicht freigegeben. Die Erfassungen aus dem Lauf einer
+          Änderung und die Memos des Interpreters zeigen in seinen Grove,
+          und deshalb lässt sich die Region eines solchen Laufs nicht
+          freigeben. Dafür bräuchte es einen Interpreter, der ein Dokument
+          vergisst.</p>
+</li>
+<li class="listitem"><p class="para">Endet eine Seitenfolge anders als zuvor, so wird nicht etwa
+          nur das gesetzt, was hinter ihr kommt, sondern das ganze Dokument
+          wird umbrochen. Dasselbe gilt für ein Dokument ohne Seitenfolgen
+          und für eines, das ganz in einer einzigen steht.</p>
+</li>
+<li class="listitem"><p class="para">Hat sich ein Element verschoben, dessen Seite irgendwo
+          angezeigt wird, so werden die Seitenfolgen, die sie anzeigen (das
+          Inhaltsverzeichnis, das Stichwortverzeichnis), nicht für sich
+          allein noch einmal gesetzt: Das ganze Dokument wird
+          umbrochen.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-session-hold" class="section">
+<h2 class="title"><span class="label">15.13. </span>Was gelten muss</h2>
+<section id="dev-session-own-region" class="section">
+<h3 class="title"><span class="label">15.13.1. </span>Was ein Lauf für eine Sitzung erzeugt, liegt in der Region, die er bekommen hat, und was der Builder aufbewahrt, liegt in der Region des Builders</h3>
+<p class="para"><span id="dev-session-own-region-indexterm-1" class="indexterm"></span>Ein Lauf des Programms legt alles in seinem eigenen Rahmen an, und
+        alles davon ist weg, wenn der Lauf zurückkehrt; nach dieser Regel
+        ist die Satzmaschine geschrieben. Ein Lauf für eine Sitzung legt
+        an, was er braucht, in <code class="property">page</code> des
+        <code class="classname">Kept</code> (<code class="function">run_main</code> nimmt
+        diese Region statt der eigenen), und was er dort hinterlässt, ist
+        beim nächsten Aufruf noch da. Eine Routine weiter unten weiß aber
+        nicht, welcher Art von Lauf sie dient, und ein Wert, den sie in
+        ihrem Rahmen erzeugt oder aus dem Rahmen ihres Aufrufers nimmt, ist
+        so kurzlebig wie eh und je. Was ein bleibender Builder festhält,
+        muss in der eigenen Region des Builders
+        (<code class="property">host</code>) erzeugt sein. Deshalb kopiert der
+        Konstruktor den Namen seiner Ausgabe dorthin.</p>
+<p class="para">Sonst geht es unbemerkt schief, und erst spät. Ein Beispiel ist
+        der Name der Ausgabe, wenn er als Zeichenkette im Rahmen des Laufs
+        bliebe: Der Lauf kehrt zurück, der Rahmen wird freigegeben, der
+        nächste Aufruf legt seine Argumente dorthin, wo die Zeichenkette
+        war, und die Seiten eines Tastendrucks werden in eine Datei
+        geschrieben, deren Name diese Argumente sind. In dem Aufruf, der
+        den Fehler begeht, schlägt nichts fehl.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> führt seine
+        Tastendrücke, seine Änderungen und seine Fußnoten deshalb ein
+        zweites Mal aus und setzt dabei <code class="envar">SCALY_<wbr>POISON</code>. Damit
+        wird jede freigegebene Region zuerst überschrieben, und was in
+        einer solchen Region lag, liest sich sofort als Unsinn.</p>
+</section>
+<section id="dev-session-one-run" class="section">
+<h3 class="title"><span class="label">15.13.2. </span>Ein Interpreter dient einem einzigen Lauf eines Dokuments, und eine Änderung dieses Dokuments gibt nichts frei</h3>
+<p class="para"><span id="dev-session-one-run-indexterm-1" class="indexterm"></span>Einem zweiten Lauf eines Dokuments wird ein Interpreter nur
+        übergeben, wenn der Speicher wieder so hergestellt ist, wie er nach
+        dem Laden des Stylesheets war. Dafür sorgt
+        <code class="property">used</code>: <code class="function">dazzle_set</code>
+        antwortet mit -2, wenn das Flag gesetzt ist, und gelöscht wird es
+        nur dadurch, dass die Bytes zurückgeschrieben werden. Wer
+        <code class="classname">Session</code> so umbaut, dass das Zurückschreiben
+        aus einem guten Grund entfällt (weil ein Gesamtsatz „nur“ auf einen
+        gescheiterten folgt), bekommt -2 zur Antwort und darf das nicht
+        umgehen.</p>
+<p class="para">Die einzige Ausnahme ist dasselbe Dokument, geändert
+        (<code class="property">again</code>). Sie ist aus dem umgekehrten Grund
+        sicher: Vom Lauf davor wird nichts freigegeben. Der Grove von
+        vorher, die Regionen seiner Regelauswertungen, der Builder, alle
+        bleiben, wo sie sind, und nichts, was der Interpreter für das
+        Dokument berechnet hat, zeigt auf freigegebenen Speicher. Die
+        naheliegende Ersparnis, den Grove des vorigen Dokuments
+        freizugeben, wenn das geänderte gelesen ist, würde genau dazu
+        führen, dass die Memos des Interpreters ins Leere zeigen. Wer den
+        Speicher einer Änderung zurückhaben will
+        (<a class="xref" href="dev-session.html#dev-session-limits">Abschnitt 15.12</a>), muss zuerst den Interpreter
+        dazu bringen, zu vergessen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> prüft jeden
+        Tastendruck und jede Änderung an einem Lauf über das ganze Dokument
+        in einer einfachen <code class="classname">Engine</code>.</p>
+<p class="para">Sicher heißt noch nicht richtig. Was der Interpreter für das
+        Dokument von vorher berechnet hat, hält er auch beim geänderten
+        noch für wahr. Bei allem, was er unter einer Stelle im Dokument
+        aufbewahrt, muss deshalb gefragt werden, ob die Stelle noch
+        dieselbe ist. Der Cache für die Nummern der Elemente fragt danach:
+        Eine Position wird nur verwendet, wenn ihr Knoten zum Grove des
+        Knotens gehört, nach dem gefragt wird
+        (<a class="xref" href="dev-values.html#dev-values-numbers-cache">Abschnitt 8.11</a>). Soll der Interpreter
+        etwas Neues zu einem Knoten aufbewahren, so ist dieselbe Frage
+        fällig.</p>
+</section>
+<section id="dev-session-through-ids" class="section">
+<h3 class="title"><span class="label">15.13.3. </span>Ein Index aus dem Grove wird durch <code class="methodname">id_of</code> zu einer Nummer, eine Nummer geht durch <code class="methodname">says</code> hinaus, und der Index im Grove wird nie geändert</h3>
+<p class="para">Liest eine neue Stelle im PDF-Backend
+        <code class="property">element_<wbr>index</code> eines Knotens und bewahrt sie den
+        Wert im Baum, in einer Operation oder als Index in ein Array auf,
+        so schickt sie ihn gleich dort durch
+        <code class="methodname">id_of</code>. Schreibt eine neue Stelle ein
+        Element in die Seitenbeschreibung, so schreibt sie
+        <code class="methodname">says</code> der Nummer. Eine Stelle, die eines
+        von beiden vergisst, arbeitet richtig bei jedem Gesamtsatz, denn
+        dort sind Nummer und Index gleich, und bei jedem Tastendruck.
+        Falsch wird sie nach der ersten Änderung, bei der Elemente
+        hinzugekommen oder weggefallen sind: Eine Marke nennt dann ein
+        Element von vorher, oder ein Text wird in den Absatz neben dem
+        gemeinten getippt.</p>
+<p class="para">Der andere Weg, Nummer und Index in Übereinstimmung zu bringen,
+        wäre, den Knoten des neuen Groves die Indizes des alten zu geben.
+        Dieser Weg ist versperrt: Der Index eines Elements ist sein Platz in
+        der Folge der Start-Tags, und darauf beruhen die Nummerierung der Elemente und
+        die Ordnung der Knoten
+        (<a class="xref" href="dev-grove.html">Kapitel 6</a>).
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> prüft die Seiten nach
+        jeder seiner Änderungen und nach einem Tastendruck hinter jeder von
+        ihnen an einem Lauf über das ganze Dokument, samt ihren
+        Herkunftsangaben: Jeder Index, den eine Seite nennt, wird
+        verglichen.</p>
+</section>
+<section id="dev-session-pool-place" class="section">
+<h3 class="title"><span class="label">15.13.4. </span>Eine Stelle im Pool sagt nicht, was ein Text ist</h3>
+<p class="para"><span id="dev-session-pool-place-indexterm-1" class="indexterm"></span>Der Pool wächst nur. <code class="methodname">retype</code> erzeugt einen
+        Text an seinem Ende neu; der Umbruch hängt bei jedem Durchgang an,
+        was er selbst hinzufügt, eine Seitenzahl oder Füllzeichen. Derselbe
+        Text steht deshalb nach jedem Umbruch an einer anderen Stelle, und
+        daraus folgen zwei Regeln für alles, was Texte vergleicht oder
+        findet.</p>
+<p class="para">Seiten werden nach ihren Operationen verglichen, und eine
+        Textoperation, die an einer anderen Stelle des Pools steht, nach
+        ihren Bytes. Würde sie nach ihrer Stelle verglichen, so wäre jede
+        Seite mit einer Seitenzahl nach jedem Tastendruck eine andere, und
+        eine Sitzung würde wegen eines einzigen Zeichens alle Seiten des
+        Dokuments melden.</p>
+<p class="para">Ein Text in der Strecke, die für diesen Aufruf neu erzeugt
+        wurde, gilt dagegen als anders, ohne dass er gelesen wird. Er kann
+        genauso lauten wie vorher, und bei einem Absatz, den eine Änderung
+        neu erzeugt hat, ist das meistens so. Aber er steht für eine andere
+        Stelle im Dokument: Sein Element hat eine neue Nummer, oder die
+        Offsets der späteren Stücke des Elements haben sich verschoben.
+        Würde eine Seite mit einem solchen Text nicht geschrieben, so
+        hielte der Aufrufer sie für unverändert und wendete die
+        Verschiebung auf sie an, und die macht aus einem weggefallenen
+        Element gar keines mehr.</p>
+<p class="para">Aus demselben Grund wird ein Text nie anhand einer Stelle
+        gesucht, die man sich gemerkt hat. Von einer Stelle im Pool führt
+        <code class="property">text_index</code> zu einem Knoten. Dort hat ein neu
+        erzeugter Knoten hinter seinem ersten Paar ein zweites, und
+        <code class="methodname">text_node_at</code> fragt den Knoten, den es
+        findet, ob sein Text noch dort steht.</p>
+</section>
+<section id="dev-session-refuse-first" class="section">
+<h3 class="title"><span class="label">15.13.5. </span>Ein Tastendruck wird abgelehnt, bevor etwas geändert ist, und er nennt ein ganzes Stück Text</h3>
+<p class="para"><code class="literal">'whole'</code> bedeutet bei einem Tastendruck: Der
+        Builder und die Seiten sind, was sie waren. Darauf verlässt sich
+        die Sitzung. Sie verwirft den Builder nicht, und der nächste Aufruf
+        kann wieder ein Tastendruck sein; ein Aufrufer, der nicht sofort
+        setzen kann, zeigt die Seiten, die er hat. Jeder Grund, aus dem
+        <code class="methodname">retype</code> und <code class="methodname">fill</code>
+        mit 1 antworten, wird deshalb festgestellt, bevor das erste Byte in
+        den Pool kommt, und dorthin gehört auch ein neuer Grund. (Bei einer
+        Änderung ist es umgekehrt: Antwortet
+        <code class="function">dazzle_<wbr>change</code> mit etwas anderem als 0, so wird
+        der Builder aufgegeben, denn ein Lauf, der auf halbem Weg
+        gescheitert ist, hat den Baum geändert.)</p>
+<p class="para">Das Stück, das ein Tastendruck nennt, ist der gesamte eigene
+        Text eines Elements zwischen zweien seiner Kindelemente. Einen Teil
+        davon kann die Satzmaschine nicht setzen: Die Herkunftseinträge
+        eines Stücks werden als Ganzes ersetzt, und überschneidet sich ein
+        Eintrag mit der angegebenen Strecke, ohne in ihr zu liegen, so ist
+        das eine Ablehnung. Ein Editor, der die Seitenbeschreibung liest,
+        findet die Stücke in den Zeilen einer Seite
+        (<a class="xref" href="page-description.html#page-description-lines">Abschnitt 24.3.1, „Zeilen und Textläufe“ im Buch <cite>Benutzerhandbuch</cite></a>).
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> prüft bei jedem
+        Tastendruck, der mit <code class="literal">'whole'</code> beantwortet wird,
+        dass keine aufbewahrte Seite ein anderes Objekt ist als vorher und
+        dass nur ein Stück abgelehnt wird, das leer war oder jetzt leer
+        ist.</p>
+</section>
+<section id="dev-session-recorded" class="section">
+<h3 class="title"><span class="label">15.13.6. </span>Übernommen wird, was aufgezeichnet wurde, und ein Zustand, der von Geschwister zu Geschwister läuft, ist ein Grund, abzulehnen</h3>
+<p class="para">Ein Element, das übernommen wird, wird zweimal übersprungen: Der
+        Verarbeitungskontext wertet nichts dafür aus, und der Builder
+        bekommt keinen der Aufrufe, die es sonst auslöst. Was einer von
+        beiden von einem Geschwisterelement zum nächsten mitnimmt, kommt
+        deshalb an einem übernommenen Element nicht vorbei. Das Beispiel,
+        das es dafür gibt, sind die Spalten einer Tabelle: Der
+        Verarbeitungskontext zählt sie von Zelle zu Zelle. Deshalb wird
+        nichts übernommen, solange eine Tabelle offen ist, und eine Tabelle
+        mit ihren Teilen wird als Ganzes verarbeitet.</p>
+<p class="para">Für eine Änderung am Verarbeitungskontext oder am Builder lautet
+        die Regel: Ein neuer Zustand, den ein Element dem nächsten
+        hinterlässt – ein Zähler im Verarbeitungskontext, etwas, das sich der Builder vom
+        letzten Block merkt, während der Baum entsteht –, wird aus der
+        Aufzeichnung wiederhergestellt. Oder er ist ein Grund, aus dem
+        <code class="methodname">take_node</code> ablehnt oder
+        <code class="methodname">node_close</code> nichts aufzeichnet. Fehlt
+        beides, so ist jeder Gesamtsatz trotzdem richtig, aber das Element
+        hinter dem ersten übernommenen wird falsch. Dasselbe gilt für die
+        Bedingungen einer Aufzeichnung selbst
+        (<a class="xref" href="dev-session.html#dev-session-change-records">Abschnitt 15.6.1</a>): Jede von ihnen gibt
+        es, weil eine Aufzeichnung ohne sie Knoten beansprucht hat, die
+        nicht allein dem Element gehörten. Der Teil von
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>, der Änderungen
+        zufällig zieht, zeichnet Wortgruppen in Zellen und Absätzen aus,
+        teilt und verbindet Elemente in Teilen von Teilen und prüft jede Seite an
+        einem Lauf über das ganze Dokument.</p>
+</section>
+<section id="dev-session-captured" class="section">
+<h3 class="title"><span class="label">15.13.7. </span>Was der Kontext oder der Builder in ein Element hinein mitnimmt, steht in der Erfassung oder in der Aufzeichnung, und was eine Wiederaufnahme geändert hat, wird wiederhergestellt</h3>
+<p class="para">Ein Element, das für sich allein verarbeitet wird, muss
+        vorfinden, was es vorfand, als die Regeln um es herum gerade
+        gelaufen waren. Beim Verarbeitungskontext ist das die
+        <code class="classname">NodeCapture</code>: der Stil-Stack, die Ebene der
+        Flow-Objekte, die Connectables, der Seitentyp, die begonnenen
+        Seitenfolgen, die Regel, die gerade ausgewertet wird
+        (<a class="xref" href="dev-processing.html#dev-processing-capture">Abschnitt 10.10.5</a>). Beim Builder ist es die
+        Momentaufnahme der Aufzeichnung
+        (<code class="property">rec_chars</code>), also die Merkmale, mit denen das
+        nächste Flow-Objekt erzeugt worden wäre. Ein neues Feld des
+        Kontexts oder des Builders, das ein Element von seiner Umgebung
+        erbt, kommt in eine der beiden oder ist ein Grund, nicht zu
+        erfassen. In einem vergessenen Feld steht, was das zuletzt
+        Verarbeitete darin hinterlassen hat.</p>
+<p class="para">Und eine Wiederaufnahme ist ein Abstecher: Was sie ändert,
+        stellt sie wieder her. <code class="methodname">resume_<wbr>begin</code> bewahrt die
+        eigenen Merkmale des Builders auf
+        (<code class="property">resume_<wbr>chars</code>), und
+        <code class="methodname">resume_end</code> schreibt sie nach
+        <code class="property">next</code> und <code class="property">snap</code> zurück.
+        Sonst würde alles, was nach dem wieder aufgenommenen Element
+        erzeugt wird, mit den Merkmalen der Stelle erzeugt, an der dieses
+        Element steht: Jeder Block, der danach gesetzt wird, wäre
+        eingezogen wie die Umgebung dieses Elements.</p>
+<p class="para">Die Erfassungen kosten Speicher, und die Regel, nach der sie das
+        tun, ist leicht verletzt. Der Stil-Stack eines erfassten Elements
+        zeigt in die Regionen aller Regelauswertungen um das Element herum
+        (<a class="xref" href="dev-processing.html#dev-processing-bracket">Abschnitt 10.10.1</a>). Deshalb wird die Region
+        einer Speicherklammer nicht freigegeben, wenn ein Element darin erfasst
+        wurde (<code class="property">captured_<wbr>count</code>), und in einer Klammer,
+        die nicht erfasst wurde, wird kein Element erfasst
+        (<code class="property">uncaptured</code>): Ein Element, dessen Umgebung
+        vergeht, lässt sich nicht wieder aufnehmen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> zählt die Änderungen
+        in einem Teil des Dokuments und verlangt, dass bei jeder von ihnen
+        ein Element wieder aufgenommen wurde und keine Regel der Elemente
+        lief, in denen der Teil steht. Und die Runden, in denen freigegebene
+        Regionen überschrieben werden, finden eine Erfassung, die in eine
+        solche Region zeigt.</p>
+</section>
+<section id="dev-session-stamped" class="section">
+<h3 class="title"><span class="label">15.13.8. </span>Inhalt, der den Builder verspätet erreicht, wird gestempelt</h3>
+<p class="para"><span id="dev-session-stamped-indexterm-1" class="indexterm"></span>Eine Aufzeichnung umfasst die Knoten, die zwischen zwei
+        Zeitpunkten in einen Behälter gekommen sind. Inhalt, der in Form
+        von Aufrufen aufgezeichnet und später in den Baum abgespielt wird,
+        stört dieses Bild auf zweierlei Weise: Ein Element kann Inhalt
+        weggeschickt haben, der erst hinter seiner Klammer zurückkommt, und
+        Inhalt eines früheren Elements kann innerhalb der Klammer
+        zurückkommen. An den Stempeln ist beides zu erkennen
+        (<a class="xref" href="dev-session.html#dev-session-change-records">Abschnitt 15.6.1</a>), aber nur bei
+        Warteschlangen, von denen der Builder erfahren hat:
+        <code class="methodname">FotSink<wbr>.set_save</code> stempelt eine
+        Warteschlange, in die von jetzt an Inhalt geht,
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved_into</code> stempelt die
+        Warteschlange, in die eine andere abgespielt wird, und
+        <code class="methodname">FotSink<wbr>.emit_<wbr>saved</code> teilt dem Builder mit,
+        wenn eine Warteschlange in den Baum abgespielt wird.</p>
+<p class="para">Jeder neue Weg, auf dem Inhalt den Builder zu einer anderen Zeit
+        erreicht als der, zu der sein Element verarbeitet wird – eine
+        weitere Art von Port, ein Gleitobjekt –, muss über diese drei
+        Methoden führen. Ein Weg, der das nicht tut, erzeugt Aufzeichnungen,
+        die falsch sind, ohne dass es ein Anzeichen dafür gibt: Ein Element
+        wird ohne das übernommen, was es weggeschickt hatte, oder mit Inhalt eines
+        Nachbarn zwischen seinen Knoten.</p>
+</section>
+<section id="dev-session-mark-only" class="section">
+<h3 class="title"><span class="label">15.13.9. </span>Nur ein Element, dessen Aufzeichnung nichts als seine Marke ist, wird von dem Element aus verarbeitet, das es zeigt</h3>
+<p class="para">„Es hat etwas erzeugt“ stimmt für jedes Element, das im
+        Anfangsmodus verarbeitet wurde, denn seine Marke ist ein Knoten. Ob
+        ein Element für sich allein verarbeitet wird, lässt sich deshalb
+        nicht daran entscheiden, ob es eine Aufzeichnung hat. Auch ein
+        Titel, dessen Regel <code class="literal">(empty-<wbr>sosofo)</code> ist, hat eine.
+        Wird er für sich allein wieder aufgenommen, so bleibt die
+        Überschrift, die sein Abschnitt aus ihm erzeugt hat, stehen, wie sie
+        war.
+        <code class="methodname">shown_<wbr>above</code> geht deshalb genau dann weiter
+        nach außen, wenn die Aufzeichnung nur aus der Marke besteht und ein
+        Element darum herum den Inhalt in einem Modus gezeigt hat
+        (<a class="xref" href="dev-session.html#dev-session-change-shown">Abschnitt 15.6.4</a>).</p>
+<p class="para">So eng muss die Bedingung bleiben. Bei
+        <em class="emphasis">jedem</em> Element nach außen zu gehen, das irgendwo
+        in einem Modus gezeigt wird, sieht nach der sichereren Regel aus,
+        ergäbe aber eine andere Satzmaschine: Ein Abschnitt wird von der
+        Regel seines Buchs für das Inhaltsverzeichnis in einem Modus
+        verarbeitet. Jede Änderung in einem beliebigen Abschnitt würde also
+        das ganze Buch noch einmal verarbeiten, mit richtigen Seiten, aber
+        mit einem Vielfachen des Aufwands. Dazu käme ein Umbruch des ganzen
+        Dokuments, denn was in den Knoten hinein verarbeitet wurde, der die
+        Seitenfolgen enthält, lässt sich nicht in einer von ihnen umbrechen.
+        Gelangt der Inhalt eines Elements auf einem neuen Weg durch eine
+        andere als seine eigene Regel auf die Seite, so sind dieselben zwei
+        Fragen zu stellen: Erzeugt das Element selbst etwas, und liegt
+        das Element, von dem es gezeigt wird, auf dem Weg zu ihm?
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> sichert die Regel, indem
+        es zählt: Wird in einem Kapitel eines Buchs mit dreißig Kapiteln ein
+        Absatz geteilt, so wird dieses Kapitel umbrochen, und zwar zweimal.
+        Und <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> verlangt, dass bei
+        keiner Änderung in einem Teil eine Regel der Elemente lief, in denen
+        der Teil steht.</p>
+</section>
+<section id="dev-session-in-parent" class="section">
+<h3 class="title"><span class="label">15.13.10. </span>Was sich geändert hat, steht in dem Element, das der Aufrufer nennt, und die Satzmaschine kann das nicht prüfen</h3>
+<p class="para">Die vier Zahlen einer Änderung sind ein Versprechen: Außerhalb
+        der Elemente ab <code class="property">at</code> in
+        <code class="property">parent</code> ist jedes Element geblieben, was es
+        war. Die Satzmaschine übernimmt jedes Element, von dem ihr nichts
+        mitgeteilt wird, so, wie sie es zuvor erzeugt hat, mit allem, was
+        darin steht, und sie kann nicht bemerken, dass das Versprechen
+        gebrochen wurde. Sie kann nicht einmal ein Element, das am Ende von
+        <code class="property">parent</code> weggefallen ist, von einem
+        unterscheiden, das dahinter weggefallen ist. Wird ein Absatz mit
+        dem vorigen verbunden, so wird die Änderung deshalb für das Element
+        angegeben, in dem beide stehen, und der Bereich umfasst beide. Eine
+        Änderung, die sich nicht als ein Bereich in einem Element angeben
+        lässt, verlangt einen Gesamtsatz. Was diese Regel für einen Editor
+        bedeutet, steht in dessen eigenem Buch (das Entwicklerhandbuch von
+        dazy hat einen Abschnitt darüber). Hier genügt es zu wissen, dass
+        man bei einer falschen Seite nach einer Änderung zuerst in dem
+        sucht, was mitgeteilt wurde, und erst dann in der
+        Satzmaschine.</p>
+</section>
+<section id="dev-session-state" class="section">
+<h3 class="title"><span class="label">15.13.11. </span>Ein Feld, das der Umbruch von Block zu Block mitnimmt, steht in <code class="methodname">bound_<wbr>state</code> und <code class="methodname">bound_<wbr>restore</code> an derselben Stelle, lebendig oder tot, je nachdem, wer es liest</h3>
+<p class="para"><span id="dev-session-state-indexterm-1" class="indexterm"></span>Eine Seitenfolge für sich allein zu setzen ist nur dann exakt,
+        wenn der Zustand alles enthält, was der Umbruch über den Anfang
+        einer Seitenfolge hinweg mitnimmt. Für ein neues Feld des
+        Builders, das ein Block für den nächsten hinterlässt
+        (<a class="xref" href="dev-layout.html#dev-layout-carried">Abschnitt 13.16.2</a>), gibt es deshalb drei
+        Möglichkeiten, und wer es hinzufügt, entscheidet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es kann dort, wo eine Seitenfolge beginnt, nie belegt
+            sein: Dann prüft <code class="methodname">bound_<wbr>plain</code> das,
+            und eine Seitenfolge, an deren Anfang es belegt ist, wird
+            nicht für sich allein gesetzt.</p>
+</li>
+<li class="listitem"><p class="para">Der Umbruch <em class="emphasis">hinter</em> einer Seitenfolge
+            liest es: Dann ist es lebendig, steht in beiden Routinen an
+            derselben Stelle unter den ersten
+            <code class="constant">PB_LIVE</code> Zahlen, und
+            <code class="constant">PB_LIVE</code> und
+            <code class="constant">PB_SIZE</code> werden um eins größer.</p>
+</li>
+<li class="listitem"><p class="para">Nur die Seitenfolge selbst liest es, als Zustand, mit dem
+            sie beginnt: Dann ist es tot und steht hinter den
+            lebendigen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die beiden möglichen Fehler wirken in entgegengesetzter
+        Richtung. Fehlt ein lebendiges Feld oder steht es unter den
+        toten, so entstehen falsche Seiten: Von einer Seitenfolge wird
+        angenommen, dass sie endet wie zuvor, obwohl der Umbruch hinter
+        ihr anders weiterginge, und die Seiten dahinter bleiben, wie sie
+        waren. Wird ein totes Feld lebendig gemacht, so sind die Seiten
+        richtig, aber die Ersparnis ist dahin: Nach jedem Tastendruck,
+        der eine Zeile hinzufügt, ist die letzte Seite eines Kapitels
+        bis zu einer anderen Höhe gefüllt, die Prüfung misslingt, und ein
+        solcher Tastendruck kostet einen Umbruch des Dokuments. Keine Seite
+        weicht ab, also findet auch kein Vergleich von Seiten den Fehler.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> findet beide Fehler:
+        Der Test prüft die Seiten nach Tastendrücken in einem Kapitel an
+        einem Lauf über das ganze Dokument, und er prüft, dass für jeden
+        dieser Tastendrücke weniger Seiten umbrochen werden, als zwei
+        Kapitel haben.</p>
+</section>
+<section id="dev-session-refs" class="section">
+<h3 class="title"><span class="label">15.13.12. </span>Was eine Seitenfolge vom Umbruch einer anderen liest, ist in <code class="property">page_refs</code> markiert oder ein Grund gegen den schnellen Weg</h3>
+<p class="para"><span id="dev-session-refs-indexterm-1" class="indexterm"></span>Die Prüfung am Ende einer Seitenfolge besagt, dass der Umbruch
+        dahinter so beginnt wie zuvor. Sie besagt nicht, dass er dort
+        auch dieselben Seiten <em class="emphasis">erzeugen</em> würde: Das
+        hängt außerdem von allem ab, was diese Seiten von der neu
+        gesetzten Seitenfolge zeigen. Zurzeit ist das nur eines, die
+        Nummer der Seite, auf der ein Element beginnt, und markiert wird
+        das Element dort, wo der Knoten für diese Nummer erzeugt wird
+        (<code class="methodname">current_<wbr>node_<wbr>page_<wbr>number</code>).
+        <code class="methodname">refs_moved</code> fragt dann nur nach den
+        markierten Elementen.</p>
+<p class="para">Soll ein Teil des Dokuments auf eine neue Weise etwas vom
+        Umbruch eines anderen zeigen – die letzte Seite eines Kapitels,
+        die Stelle eines Elements auf seiner Seite –, so werden die
+        Elemente ebenso markiert und in
+        <code class="methodname">refs_moved</code> abgefragt, oder
+        <code class="methodname">quick_set</code> antwortet mit falsch. Wird das
+        vergessen, so zeigt das Inhaltsverzeichnis die Seitenzahl, die
+        eine Überschrift vorher hatte.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> tippt Zeilen in ein
+        Kapitel, bis ein Stichwort auf die nächste Seite rückt, und
+        verlangt, dass das Dokument für diesen Tastendruck umbrochen
+        wurde und dass seine Seiten die eines Laufs über das ganze
+        Dokument sind.</p>
+</section>
+<section id="dev-session-ops-order" class="section">
+<h3 class="title"><span class="label">15.13.13. </span>Die Operationen der Seiten bleiben hintereinander, in der Reihenfolge der Seiten</h3>
+<p class="para"><span id="dev-session-ops-order-indexterm-1" class="indexterm"></span><code class="property">page_ops</code> ist eine einzige Liste, und im
+        Datensatz einer Seite steht, wo darin ihre Operationen beginnen
+        und wie viele Zahlen es sind. Nachdem eine Seitenfolge für sich
+        allein gesetzt wurde, stehen ihre Operationen in
+        <code class="property">part_ops</code>.
+        <code class="methodname">splice_part</code> legt sie dorthin, wo die
+        Operationen der Seitenfolge vorher standen, und verschiebt alles
+        dahinter. Billiger wäre es, die neuen Operationen am Ende der
+        Liste zu lassen und die Liste nur hin und wieder zu verdichten, aber
+        das ist nicht erlaubt: Die Listen wachsen, indem sie sich verdoppeln, in
+        einem Speicher, der nichts zurückgibt, und eine lange Folge von
+        Tastendrücken füllt ihn. Aus demselben Grund führen die Pfade,
+        die eine Seitenfolge zeichnet und die weiterhin angehängt werden,
+        zu einem Umbruch des Dokuments, sobald es doppelt so viele sind,
+        wie das Dokument selbst hat.</p>
+<p class="para">Von zwei Einzelheiten hängt es ab, ob der Vergleich stimmt.
+        <code class="methodname">quick_set</code> vergleicht die neuen Seiten
+        mit einer Kopie der Datensätze der Seiten, die es in
+        <code class="property">prev_pages</code> anlegt, während die alten
+        Operationen noch in <code class="property">page_ops</code> stehen. Die
+        Seiten dürfen also noch nicht festgehalten sein, wenn es
+        aufgerufen wird. <code class="methodname">set_again</code> ruft
+        <code class="methodname">hold</code> deshalb erst danach auf.
+        <code class="methodname">finish_<wbr>again</code> findet Seiten vor, die
+        <code class="methodname">again_<wbr>begin</code> schon festgehalten hat,
+        macht das zuerst mit <code class="methodname">unhold</code> rückgängig
+        (derselbe Tausch der beiden Listenpaare) und hält die Seiten
+        wieder fest, wenn es bei der für sich allein gesetzten
+        Seitenfolge nicht bleiben konnte. Die zweite Einzelheit: Solange
+        die Operationen einer Seitenfolge beiseitegelegt sind, nennen die
+        Datensätze ihrer Seiten sie mit einer Stelle unter null. Wer
+        zwischen <code class="methodname">lay_part</code> und
+        <code class="methodname">splice_part</code> den Datensatz einer Seite
+        liest, muss das wissen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> gibt hundertfünfzig
+        Tastendrücke in ein einziges Kapitel ein und prüft die Seiten des
+        Buchs an einem Lauf über das ganze Dokument.</p>
+</section>
+<section id="dev-session-balance-anew" class="section">
+<h3 class="title"><span class="label">15.13.14. </span>Ein Gesamtsatz misst ohne die Höhen des vorigen Gesamtsatzes</h3>
+<p class="para"><code class="methodname">set_pages</code> leert vor seinem ersten
+        Umbruch <code class="property">balance</code>, die Liste der Höhen, auf
+        die die Spalten jedes Spaltensatzes ausgeglichen wurden. In einem
+        Programm ist diese Liste dann ohnehin leer. In einem
+        aufbewahrten Builder enthält sie die Höhen des vorigen Umbruchs,
+        und ein Umbruch, der mit ihnen misst, ist nicht der eines
+        Dokuments, das zum ersten Mal gesetzt wird: Das
+        Stichwortverzeichnis eines Buchs wurde nach einem Tastendruck,
+        der eine Seite hinzufügte, anders ausgeglichen als in einem Lauf
+        über das ganze Dokument. Allgemein lautet die Regel: Was ein
+        Umbruch <em class="emphasis">innerhalb</em> eines Gesamtsatzes für den
+        nächsten hinterlässt – die Seiten, auf denen die Elemente
+        beginnen, die Höhen des Spaltenausgleichs –, wird am Anfang von
+        <code class="methodname">set_pages</code> geleert oder neu belegt, denn
+        für einen Builder, der bleibt, gibt es einen vorigen
+        Gesamtsatz.</p>
+</section>
+<section id="dev-session-both-shifts" class="section">
+<h3 class="title"><span class="label">15.13.15. </span>Was eine Seite mit dem Index eines Elements angibt, steht in <code class="function">shift_page</code> und in <code class="function">shift_line</code></h3>
+<p class="para">Die Satzmaschine schreibt eine Seite nicht allein ihrer
+        Indizes wegen. Deshalb verschiebt jeder Leser die Indizes selbst,
+        und jeder Leser hat eine eigene Liste der Stellen, an denen sie
+        stehen. In diesem Repository gibt es zwei solche Leser, beide in
+        <code class="filename">web<span class="nb">/e</span>ngine.mjs</code>:
+        <code class="function">shift_page</code> für eine gelesene Seite und
+        <code class="function">shift_line</code> für die Zeile als Text. Die zweite
+        Funktion muss außerdem wissen, welche der Stellen in dem Stück
+        liegen, das sie nicht parst (ein Link, zu finden an seinem
+        Muster). Ein Editor hat einen dritten Leser (der von dazy steht in
+        dessen <code class="filename made">web<span class="nb">/g</span>eometry.mjs</code> und
+        verschiebt auch, was der Editor aus einer Seite errechnet
+        hat).</p>
+<p class="para">Schreibt <code class="methodname">write_<wbr>canvas</code> oder eine
+        Routine, die es aufruft, an einer neuen Stelle das Ergebnis von
+        <code class="methodname">says</code> für eine Nummer, so wird diese
+        Stelle hier im selben Commit in beide Funktionen aufgenommen und
+        den Lesern mitgeteilt (<a class="xref" href="dev-change.html">Kapitel 21</a>). Fehlt sie
+        in einer davon, so zeigt sich das nach dem ersten Druck auf die
+        Eingabetaste: Die Seiten, die ein Aufrufer verschoben hat,
+        weichen von denen ab, die ein zweiter Leser von der Sitzung
+        bekommt, oder eine Zeile wird in das Element vor dem getippt, in
+        dem die Schreibmarke steht. <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>
+        verlangt, dass Änderungen Seiten ungemeldet ließen, an denen nur
+        die Indizes anders waren, und dass die Seiten, die die Sitzung
+        danach ausliefert, Zeile für Zeile die eines Laufs über das ganze
+        Dokument sind.</p>
+</section>
+<section id="dev-session-declared" class="section">
+<h3 class="title"><span class="label">15.13.16. </span>Nur eine Änderung übernimmt den Dokumenttyp, und nur für das Dokument selbst</h3>
+<p class="para">Bei einem übernommenen Dokumenttyp muss man sich auf etwas
+        verlassen, was der Parser nicht sehen kann: dass die Dateien, die
+        die Deklaration nennt, noch dieselben sind. Dafür steht der
+        Aufrufer ein, und zwar nur dadurch, dass er
+        <code class="methodname">Session<wbr>.change</code> aufruft. Denn dieser
+        Aufruf besagt, dass das Dokument bis auf den Inhalt eines
+        Elements das vorige ist. Ein Gesamtsatz liest die Deklaration
+        immer. <code class="function">run_main</code> nimmt das Angebot außerdem
+        zurück, sobald das Dokument geparst ist: Ein Grove, den
+        <code class="literal">sgml<span class="nb">-p</span>arse</code> während des Laufs lädt, liest seine
+        eigene Deklaration. Und der Datensatz liegt in der Region des
+        Laufs, der ihn gelesen hat. Er wird nicht kopiert, und
+        <code class="function">dazzle_set</code> leert das Feld, weil mit den
+        zurückgeschriebenen Bytes auch der Datensatz verschwunden
+        ist.</p>
+<p class="para">Was eine Deklaration in einem
+        <code class="classname">DtdKept</code> hinterlassen muss, damit der
+        Dokumentinstanz und dem Grove danach nichts fehlt, regelt der
+        Parser (<a class="xref" href="dev-parser.html#dev-parser-dtd-kept">Abschnitt 5.13.12</a>). Der letzte Teil
+        von <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> ändert ein
+        Dokument, neben dem ein Dokumenttyp mit zweitausend Deklarationen
+        liegt, und verlangt, dass jede Änderung ihn übernommen hat.</p>
+</section>
+<section id="dev-session-setting-took" class="section">
+<h3 class="title"><span class="label">15.13.17. </span>Gewachsener Speicher bedeutet eine neue Instanz, und für einen Gesamtsatz wird reserviert, was ein Gesamtsatz gebraucht hat</h3>
+<p class="para">Die aufbewahrten Bytes wissen nichts von Speicher, der
+        hinzukam, nachdem sie kopiert worden waren. Werden sie in einen
+        gewachsenen Speicher zurückgeschrieben, so beschreiben sie einen
+        kleineren, und was darüber hinausgeht, ist für die
+        Speicherzuteilung endgültig verloren. Ein Speicher, der größer
+        ist als <code class="property">size</code>, wird deshalb beim nächsten
+        Gesamtsatz aufgegeben, und das Stylesheet wird in einer neuen
+        Instanz gelesen.</p>
+<p class="para">Heikel ist die Zahl, die diese Instanz reserviert. Sie wird
+        aus <code class="property">set_size</code> berechnet, der Größe des
+        Speichers, als der letzte <em class="emphasis">Gesamtsatz</em>
+        zurückkehrte, und nicht aus der jetzigen Größe: Jede Änderung
+        seitdem hat dahinter liegen lassen, was sie gelesen hat. Als auch
+        dafür reserviert wurde, war jede neue Instanz größer als die
+        vorige, bis kein Speicher mehr für sie da war und die Sitzung mit
+        <code class="literal">no memory</code> antwortete. Wer diese Zeilen von
+        <code class="methodname">Session.set</code> ändert,
+        hält beides auseinander: Die Reserve ist für einen Gesamtsatz da,
+        der Platz für die Änderungen, und keine der beiden Zahlen richtet
+        sich nach der anderen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> prüft das ohne
+        diesen Platz, denn dann lassen die Änderungen den Speicher
+        tatsächlich wachsen: Die Reserve ist nach hundertfünfzig
+        Änderungen dieselbe wie davor. Der Speicher ist nie größer als
+        das, was ein Gesamtsatz braucht, was die Änderungen hinterlassen
+        dürfen und was eine einzelne Änderung braucht, zusammengenommen.
+        Und eine neue Instanz gibt es für jeden
+        Gesamtsatz, den die Sitzung von sich aus ausgeführt hat, und
+        sonst nie.</p>
+</section>
+<section id="dev-session-fixture" class="section">
+<h3 class="title"><span class="label">15.13.18. </span>Eine Testvorlage für die Sitzung wählt nach dem, was ein Element enthält, nie nach etwas, das weiterzählt</h3>
+<p class="para">Die Tests prüfen die Seiten eines Tastendrucks oder einer
+        Änderung an einem Lauf über das ganze Dokument, und dieser
+        Vergleich ist nur dann etwas wert, wenn beide übereinstimmen
+        sollen. Formatiert ein Stylesheet ein Element nach seiner Nummer
+        unter seinen Geschwistern – mit <code class="literal">(child-<wbr>number)</code>,
+        um jeden zweiten Absatz herauszugreifen, oder mit einer Fußnote,
+        die mit ihrer Nummer aufgerufen wird –, so entstehen nach jedem
+        Element, das hinzukommt oder wegfällt, Seiten, die mit Absicht
+        vorläufig sind. Ein Test damit schlägt fehl, ohne dass es einen
+        Mangel gibt, oder er wird abgeschwächt, bis er nichts mehr
+        sichert. Die Testvorlagen in
+        <code class="filename">tests/<wbr>dazzle/<wbr>session/</code> wählen nach dem, was
+        ein Element enthält (ein Absatz mit einer Hervorhebung darin
+        steht in einem Kasten), und rufen eine Fußnote mit einem Stern
+        auf. Geht es gerade um eine Nummer, die weiterzählt, wie bei den
+        Nummern der Anmerkungen in
+        <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>keys.dsl</code>, so gibt der
+        Test das an: Er zählt diese Änderungen gesondert und verlangt,
+        dass der nächste Gesamtsatz genau die Seiten meldet, die
+        abwichen.</p>
+</section>
+</section>
+<section id="dev-session-tests" class="section">
+<h2 class="title"><span class="label">15.14. </span>Die Tests</h2>
+<p class="para"><span id="dev-session-tests-indexterm-1" class="indexterm"></span><span id="dev-session-tests-indexterm-2" class="indexterm"></span><span id="dev-session-tests-indexterm-3" class="indexterm"></span>Drei Skripte sichern, was in diesem Kapitel steht, und alle drei
+      gehören zu <code class="filename">tests/<wbr>run.sh</code>
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Jedes baut die Satzmaschine für
+      WebAssembly in ein temporäres Verzeichnis
+      (<code class="filename">web<span class="nb">/b</span>uild.sh</code>) und führt ein gleichnamiges
+      Modul unter node aus. Jedes wird namentlich übersprungen, wenn ein
+      wasi-sdk oder ein node, das startet, fehlt. Mit einem Verzeichnis,
+      in das schon gebaut wurde, führt man die Module direkt aus, und so
+      arbeitet man an diesem Teil:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh dazzle ~/built
+<span class="k">export</span> SCALY_HOME=<span class="s">"$PWD"</span>
+node --no-warnings tests/dazzle/session.mjs ~/built \
+     tests/dazzle/pdf tests/dazzle/session <span class="n">150</span>
+node --no-warnings tests/dazzle/long.mjs ~/built book <span class="n">300</span>
+node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span class="n">100</span></code></pre>
+<p class="para">Das letzte Argument ist die Anzahl der Tastendrücke, der
+      Änderungen und der Runden (<code class="envar">KEYS</code>,
+      <code class="envar">CHANGES</code> und <code class="envar">ROUNDS</code> bei den Skripten).
+      Die Dateien eines Tests stellt ein
+      <code class="classname">MemoryFiles</code> bereit, das auf der Platte
+      aufsetzt: Eine Datei wird gelesen, wenn die Satzmaschine sie
+      zum ersten Mal nennt, und nichts wird zurückgeschrieben. Was
+      zufällig gezogen wird, wird mit einem Startwert gezogen, der im
+      Test steht. Ein Fehlschlag bei Tastendruck 97 ist also auch beim
+      nächsten Mal Tastendruck 97.</p>
+<section id="dev-session-tests-session" class="section">
+<h3 class="title"><span class="label">15.14.1. </span><code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>: jeder Aufruf, an einem Lauf über das ganze Dokument geprüft</h3>
+<p class="para"><span id="dev-session-tests-session-indexterm-1" class="indexterm"></span>Der erste Teil prüft die einzeln geschriebenen Seiten an den
+        aufgezeichneten Seitenbeschreibungen. Alle anderen Teile gehen
+        nach derselben Methode vor: Eine <code class="classname">Session</code>
+        und eine einfache <code class="classname">Engine</code> bekommen dasselbe
+        Dokument. Von der Sitzung wird ein Tastendruck oder eine Änderung
+        verlangt, von der Satzmaschine ein Lauf über das Dokument, wie es
+        danach ist. Dann werden die Zeilen, die die Sitzung hält, mit den
+        Seiten dieses Laufs verglichen, jede als JSON, und zwar alle
+        Seiten, mit den Herkunftsangaben und mit den Regeln, die ihre
+        Zeilen, Marken und Textläufe erzeugt haben. Die Teile:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die einzeln geschriebenen Seiten sind die Seiten</dt>
+<dd class="listitem"><p class="para">Die Dokumente der PDF-Suite, gruppiert nach dem
+              Verzeichnis ihrer Schriften (die Umgebung gehört zur
+              Instanz), jedes sechsmal gesetzt. Kopf und Zeilen
+              zusammengefügt sind Byte für Byte die aufgezeichnete
+              Seitenbeschreibung. Der erste Gesamtsatz meldet alle
+              Seiten, die späteren keine. Nach dem vierten wird das
+              Stylesheet nicht noch einmal gelesen, und der Speicher
+              wächst nicht. Und ein Tastendruck ohne
+              <code class="option"><span class="nb">--o</span>rigins</code> wird mit
+              <code class="literal">'whole'</code> beantwortet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tastendrücke</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>keys.sgml</code> mit
+              <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>keys.dsl</code>: Ein
+              Zeichen wird getippt, eines entfernt, Wörter werden
+              eingesetzt, ein Stück wird entfernt, ein Stück Text geleert
+              und ein leeres gefüllt. Das geschieht in einem Absatz, in
+              einer Wortgruppe darin, in Text, der mit dem Text ringsum
+              verbunden ist, an einer Stelle, an der eine Regel den
+              Leerraum abschneidet, in Zeilen, die bleiben, wie sie sind,
+              und mit einem Zeichen am Ende umbrochen werden, und in
+              einer Zelle. Jeder achte Tastendruck gilt dem Titel, den
+              das Stylesheet auch am Kopf jeder Seite zeigt (in einem
+              Modus: ein Tastendruck wirkt dort) und am Fuß (als
+              Zeichenkette: er wirkt dort nicht). Bei diesen
+              Tastendrücken verlangt der Test, dass die Seiten von einem
+              Lauf über das ganze Dokument
+              <em class="emphasis">abweichen</em> und dass der nächste
+              Gesamtsatz genau die abweichenden Seiten meldet. Ein
+              Tastendruck, der mit <code class="literal">'whole'</code> beantwortet
+              wird, darf nichts geändert haben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Änderungen</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>sections.sgml</code>,
+              dasselbe Dokument, in Teile und Teile von Teilen
+              gegliedert: Ein Absatz wird geteilt, zwei werden zu einem
+              verbunden, ein Absatz oder eine Anmerkung fällt weg, eine
+              Anmerkung oder ein Absatz kommt hinzu, eine Wortgruppe wird
+              in einem Absatz und in einer Zelle ausgezeichnet, eine
+              Auszeichnung aufgehoben, der Titel geändert. Mehrere dieser
+              Änderungen werden auf zwei Arten angegeben (für den Absatz
+              oder für das Element, in dem der Absatz steht). Nach jeder
+              darf der Dokumenttyp nicht gelesen worden sein
+              (<code class="property">declared</code>), und die Seiten sind die
+              eines Laufs über das ganze Dokument. Ist eine Anmerkung
+              hinzugekommen oder weggefallen, so weichen genau die Seiten
+              ab, die der nächste Gesamtsatz meldet. Nach jeder Änderung
+              folgt ein Tastendruck. Am Ende gilt: Bei jeder Änderung in
+              einem Teil wurde ein Element wieder aufgenommen, und es
+              gab Seiten, an denen nur die Indizes anders waren und die
+              deshalb ungemeldet blieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Fußnoten</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>footnotes.sgml</code>
+              mit
+              <code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>footnotes.dsl</code>:
+              Absätze und Zellen rufen dort Fußnoten am Fuß der Seiten
+              auf, und eine davon ist auf zwei Seiten verteilt
+              (<a class="xref" href="dev-layout.html#dev-layout-notes">Abschnitt 13.9</a>). Getippt wird in einer
+              Fußnote und in dem, was eine aufruft. Vor Fußnoten werden
+              Wörter eingesetzt und entfernt, sodass eine mit ihrer Zeile
+              auf die nächste Seite rückt und zurückkommt. Eine Fußnote
+              kommt hinzu und fällt weg, der Absatz, der eine aufruft,
+              wird geteilt, und in einer wird eine Wortgruppe
+              ausgezeichnet. Die Seiten sind jedes Mal die eines Laufs
+              über das ganze Dokument, samt den Teilen der Fußnoten, die
+              darin angegeben sind.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Sequenz, in der keine Zeile endet</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code>: Vor
+              einer Sequenz mit
+              <code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code> werden Zeichen
+              getippt, bis sie als Ganzes in die nächste Zeile rückt, und
+              in die Sequenz werden Wörter getippt, bis sie breiter ist
+              als ihre Zeile
+              (<a class="xref" href="dev-lines.html#dev-lines-places">Abschnitt 12.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Nummern</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>numbers.sgml</code>,
+              dessen Absätze ihre <code class="literal">(element-<wbr>number)</code> und
+              ihre <code class="literal">(child-<wbr>number)</code> angeben: Ein
+              Element, das eine Änderung verarbeitet, hat die Nummer, die
+              ihm ein Lauf über das ganze Dokument gibt, obwohl der
+              Interpreter schon das vorige Dokument nummeriert hat
+              (<a class="xref" href="dev-values.html#dev-values-numbers-cache">Abschnitt 8.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Mehrere Ausgabetypen</dt>
+<dd class="listitem"><p class="para">Von einer Instanz werden nacheinander sieben Läufe
+              verlangt, abwechselnd für <code class="literal">sgml</code>,
+              <code class="literal">canvas</code>, <code class="literal">fot</code> und
+              <code class="literal">xml</code>. Jeder Lauf schreibt, was eine
+              eigene Instanz dafür schreibt
+              (<a class="xref" href="dev-cli.html#dev-cli-cells">Abschnitt 16.10.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein indirektes Sosofo</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session/<wbr>indirect.dsl</code>,
+              dessen Seitenmodell am Kopf jeder Seite angibt, wie viele
+              Seiten es gibt: Das Dokument wird zweimal durchlaufen, kein
+              Builder wird aufbewahrt, und ein Tastendruck und eine
+              Änderung werden mit <code class="literal">'whole'</code> beantwortet
+              (<a class="xref" href="dev-session.html#dev-session-type">Abschnitt 15.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Fehler, den ein Lauf in Stücken meldet</dt>
+<dd class="listitem"><p class="para">Ein Gesamtsatz ohne <code class="option"><span class="nb">-d</span></code> und einer, bei
+              dem <code class="option"><span class="nb">--l</span>ocations</code> eine Datei nennt, die sich
+              nicht anlegen lässt: Beide enden mit Status 1, im Strom der
+              Meldungen steht die Zeile, die ein Lauf im Ganzen
+              meldet, und nach beiden gelingt der Sitzung ein weiterer
+              Gesamtsatz (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Speicher über viele Änderungen</dt>
+<dd class="listitem"><p class="para">Ein Absatz wird immer wieder geteilt und wieder
+              verbunden, in einem Dokument, neben dem ein Dokumenttyp mit
+              zweitausend Deklarationen in einer eigenen Datei liegt. Das
+              geschieht zweimal: mit Platz für das, was die Änderungen
+              hinterlassen, und ohne. Jede Änderung wird als Änderung
+              beantwortet. Jede, die die Satzmaschine ausgeführt hat, hat
+              den Dokumenttyp des vorigen Laufs übernommen. Eine
+              hinterlässt höchstens ein Viertel dessen, was ein
+              Gesamtsatz braucht. Mit Platz ist der Speicher auf das Byte
+              so groß wie nach den ersten Gesamtsätzen, und kein
+              Stylesheet wird gelesen. Ohne Platz wird die Regel aus
+              <a class="xref" href="dev-session.html#dev-session-setting-took">Abschnitt 15.13.17</a>
+              geprüft.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Tastendrücke, Änderungen und Fußnoten laufen jeweils noch ein
+        zweites Mal, kürzer, mit <code class="envar">SCALY_<wbr>POISON</code> in der
+        Umgebung der Instanz
+        (<a class="xref" href="dev-session.html#dev-session-own-region">Abschnitt 15.13.1</a>). Mit der Satzmaschine,
+        die dieses Kapitel beschreibt, und wie oben gestartet, gab der
+        Test eine einzige Zeile aus, deren Mitte hier fehlt:</p>
+<pre class="screen">
+dazzle (session): PASS (15 documents set 90 times, their pages apart the page descriptions, the stylesheet read 73 times; 150 keys in a document of 9 pages: 150 set from what was kept -- ... --, 2.1 pages other a key, each time the pages a whole run sets but for the string made of the title (19 keys), 0 not to be had and set whole; 40 more with released pages overwritten; 114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated, 5.2 pages said a change and 5.3 not said where elements came or went -- moved by the session, and 114 keys behind them from what was kept then; ... 6 changes in a document whose paragraphs say their numbers, each set with what was kept and the numbers those of a whole run; 7 runs of four output types in one instance, each writing what an instance of its own writes; a key and a change in a document set with an indirect sosofo answered 'whole'; 2 mistakes said by a run in pieces as a whole run says them; 150 changes beside a document type of 2000 declarations, each taking the one the run before read: 1.3 MB left behind a change where a setting takes 51, the document set whole by the session 5 times, the memory the 118 MB it was and no stylesheet read; 150 more without room for what they leave: set whole 5 times and each a new instance, never more than 107 MB)</pre>
+</section>
+<section id="dev-session-tests-long" class="section">
+<h3 class="title"><span class="label">15.14.2. </span><code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code>: die Arbeit für einen Tastendruck, gezählt</h3>
+<p class="para"><span id="dev-session-tests-long-indexterm-1" class="indexterm"></span><span id="dev-session-tests-long-indexterm-2" class="indexterm"></span>Ob die Ersparnis wirklich eintritt, kann der erste Test nicht
+        sehen: Eine Sitzung, die für jeden Tastendruck das Dokument
+        umbricht, würde ihn bestehen.
+        <code class="filename">tests/<wbr>dazzle/<wbr>long.mjs</code> zählt. Der Test
+        erzeugt im Speicher Bücher in DocBook und setzt sie mit den
+        Stylesheets, mit denen das eigene Buch dieses Repositorys gesetzt
+        wird (<code class="filename">book<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>dazy.dsl</code>). Dort ist
+        jedes Kapitel eine Seitenfolge, und das Stichwortverzeichnis
+        steht in ausgeglichenen Spalten. Gemessen wird mit
+        <code class="property">laid</code>, das auf jedem Rechner gleich ist.
+        Geprüft werden die Seiten an einer zweiten Sitzung, die nur
+        Gesamtsätze ausführt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Arbeit für einen Tastendruck</dt>
+<dd class="listitem"><p class="para">Ein Buch mit dreißig Kapiteln. Ein Gesamtsatz umbricht
+              mindestens doppelt so viele Seiten, wie das Buch hat, und
+              weniger als viermal so viele (mehr hieße, dass jede Höhe
+              für den Spaltenausgleich in einem Umbruch des Dokuments
+              versucht wird). Ein Zeichen wird getippt und wieder
+              entfernt, ein Absatz geteilt, im neu entstandenen Absatz
+              etwas getippt, zwei Absätze werden zu einem verbunden, am
+              Ende eines Absatzes wird die Eingabetaste gedrückt und in
+              dem Absatz, der dabei entsteht, das erste Zeichen getippt:
+              Jedes Mal werden nicht mehr Seiten umbrochen, als zwei
+              Kapitel haben, und nur wenige gemeldet. Nach
+              hundertfünfzig Tastendrücken in einem einzigen Kapitel sind
+              die Seiten die eines Laufs über das ganze Dokument. Und in
+              ein Kapitel werden Zeilen getippt, bis ein Stichwort auf
+              die nächste Seite rückt: Für diesen Tastendruck muss das
+              Dokument umbrochen worden sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Speicher über Hunderte von Änderungen</dt>
+<dd class="listitem"><p class="para">Ein kleineres Buch, Platz für wenige Änderungen: Jede
+              Änderung wird mit Status 0 beantwortet, einige durch einen
+              Gesamtsatz (<code class="property">anew</code>), für keine wird das
+              Stylesheet gelesen, und der Speicher ist nie größer als
+              nach den ersten Gesamtsätzen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Schreiben</dt>
+<dd class="listitem"><p class="para">Vierzigmal die Eingabetaste und jeweils drei
+              Tastendrücke in dem Absatz, der dabei entstand. Kein
+              Tastendruck nach einer Eingabetaste wird mit
+              <code class="literal">'whole'</code> beantwortet (<code class="methodname">fill</code>), auch dann
+              nicht, wenn die Sitzung die Eingabetaste mit einem
+              Gesamtsatz beantwortet hat. Im letzten Absatz eines
+              Abschnitts wird die Eingabetaste nie gedrückt: Was
+              die Regel eines Kapitels hinter dessen letztem Block
+              erzeugt, wird bei einer Änderung im Abschnitt nicht noch
+              einmal bestimmt
+              (<a class="xref" href="dev-session.html#dev-session-provisional">Abschnitt 15.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Webseite, die nicht mehr Speicher bekommen kann</dt>
+<dd class="listitem"><p class="para">Kopien des Moduls, deren Speicher 24 MB und 8 MB über
+              dem endet, was ein Gesamtsatz braucht (der Test schreibt
+              dafür den Speicherabschnitt des Moduls um). In der ersten
+              lässt sich weniger Platz reservieren als verlangt. In der
+              zweiten lässt sich gar keiner reservieren, auch nicht im
+              Voraus das, was ein Gesamtsatz braucht, und eine Änderung,
+              die keinen Speicher findet, beendet die Instanz. Trotzdem
+              wird jede Änderung beantwortet, keine mit einem
+              Fehler.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="screen">
+dazzle (long): PASS (a book of 125 pages in 30 page sequences with an index in balanced columns: a setting lays out 380 pages, a key or a change in a chapter 8 to 8 (a chapter is 5 or 6), and 388 where a term of the index went to the next page; 300 changes with room for a few, each answered as a change -- 24 of them by the document set whole to give the memory back, the stylesheet read for none --, 144 MB of memory throughout; 40 times the Enter key at the end of a paragraph and three keys into the paragraph it made, none of the 120 answered 'whole' -- 3 of them the first character behind an Enter key the session answered by the document set whole; 60 changes in a module that cannot have more than 148 MB (a setting takes 124): each answered, 6 by the document set whole, in 1 instances; 16 changes in a module that cannot have more than 132 MB (a setting takes 124): each answered, 1 by the document set whole, in 2 instances)</pre>
+<p class="para">Die Zahlen des ersten Teils lesen sich so, wie dieses Kapitel
+        es beschreibt: 380 ist mehr als dreimal die 125 Seiten, und zwar
+        um die Seiten, die für die weiteren Höhen des Spaltenausgleichs
+        in der Seitenfolge des Stichwortverzeichnisses noch einmal
+        umbrochen wurden. 8 ist ein Kapitel, zweimal umbrochen. 388 ist
+        ein solcher Versuch und danach das Dokument.</p>
+</section>
+<section id="dev-session-tests-resident" class="section">
+<h3 class="title"><span class="label">15.14.3. </span><code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>: der Boden, auf dem eine Sitzung steht</h3>
+<p class="para"><span id="dev-session-tests-resident-indexterm-1" class="indexterm"></span>Eine Sitzung beruht auf einer Instanz, die immer wieder laufen
+        kann, und <code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code> prüft
+        das für sich allein: Vierzehn Dokumente der PDF-Suite werden je
+        hundertmal mit <code class="classname">Engine</code> gesetzt, wobei
+        diejenigen, die dieselben Schriftdateien verwenden, in einem
+        gemeinsamen Speicher aufeinander folgen. Jede Seitenbeschreibung ist die
+        aufgezeichnete, nach einem gescheiterten Lauf gelingt der
+        nächste, eine neue Instanz setzt dieselben Seiten, und der
+        Speicher ist nach der letzten Runde auf das Byte so groß wie nach
+        der zehnten. Die Regel, die der Test sichert, steht in
+        <a class="xref" href="dev-web.html#dev-web-memory">Abschnitt 17.7.7</a>.</p>
+<p class="para">„Auf das Byte“ gilt für eine Instanz, in der die
+        Laufzeitbibliothek nichts behält. Von den Blöcken, die größer als
+        eine Speicherseite sind und die ein Lauf freigegeben hat, behält
+        die Laufzeitbibliothek von Scaly bis zu vier, zusammen zwei
+        Megabyte, für die nächste Anforderung. Welche vier das sind,
+        hängt davon ab, in welcher Reihenfolge sie freigegeben wurden.
+        Behält sie Blöcke, so kommt der Speicher einer Instanz erst spät
+        und in Stufen zur Ruhe, jeweils um einige Speicherseiten des
+        Moduls. In welcher Runde das geschieht, verschiebt sich
+        mit allem, was vorher angefordert wurde: mit dem Build, der Länge
+        des Verzeichnisnamens, der Umgebung, die die Instanz kopiert. Mit
+        <code class="envar">SCALY_<wbr>POISON</code> in der Umgebung der Instanz gibt die
+        Laufzeitbibliothek jeden Block sofort zurück. Der Test nimmt diese
+        Variable deshalb aus der Umgebung heraus, die er erbt, und gibt
+        sie den Instanzen, die er misst, selbst. Sein Urteil ist so in
+        jeder Shell dasselbe, ob er für sich allein oder unter
+        <code class="filename">tests/<wbr>run.sh</code> läuft. Eine Gruppe, die drei
+        Dokumente, die mit dem Verzeichnis
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> gesetzt werden, wird
+        noch einmal unter den Bedingungen einer Webseite gesetzt, ohne die
+        Variable und mit einer zusätzlichen von fünftausend Zeichen. Dort
+        verlangt der Test die Schranke der Laufzeitbibliothek, also nicht
+        mehr als die zwei Megabyte (<code class="constant">MAY_KEEP</code>) über
+        dem Speicher nach der zehnten Runde, und dieselben Seiten. Mit
+        der Satzmaschine, die dieses Kapitel beschreibt, und wie oben
+        gestartet, gab er aus:</p>
+<pre class="screen">
+dazzle (resident): PASS (14 documents, 1709 runs in 7 instances, no memory grown after round 10, at most 28.1 MB; as a page has it, 524288 bytes more at the end, of 2097152 the runtime may keep)</pre>
+<p class="para">Schlägt die exakte Messung fehl, so wurde also etwas nicht
+        zurückgegeben, und die ausgegebene Zeile sagt das. Untersucht
+        wird der Fehlschlag mit mehr Runden, denn ein Speicherverlust
+        wächst im selben Verhältnis mit. Eine neue Speichermessung in
+        einem Test dieses Kapitels hält es wie eine der beiden hier: Sie
+        schaltet das Behalten für die gemessene Instanz aus, oder sie
+        gibt eine Schranke an, die Platz für das lässt, was die
+        Laufzeitbibliothek behalten darf. Eine Messung, die von einer
+        Instanz mit der Umgebung der Shell „kein Wachstum“ verlangt,
+        schlägt in der einen oder anderen Runde fehl, ohne dass Speicher
+        verloren geht.</p>
+</section>
+<section id="dev-session-tests-probe" class="section">
+<h3 class="title"><span class="label">15.14.4. </span>Das Versuchsprogramm für eine Änderung an diesem Teil</h3>
+<p class="para"><span id="dev-session-tests-probe-indexterm-1" class="indexterm"></span>Bei jeder Änderung am Code dieses Kapitels, am Umbruch oder an der
+        Verarbeitung darunter sind zwei Fragen zu stellen, und keine kann
+        die andere ersetzen.</p>
+<p class="para"><em class="emphasis">Sind die Seiten richtig?</em> Dieselben
+        Befehle gehen an eine Sitzung, die aufbewahrt, und an Gesamtsätze
+        des Dokuments, und nach jedem Befehl werden die Zeilen der Seiten
+        verglichen. Für einen Fall, der in den Tests nicht vorkommt – ein
+        neues Flow-Objekt, ein eigenes Stylesheet, ein Buch, in dem sich
+        der Mangel zeigte –, genügt ein Skript von dreißig Zeilen nach
+        dem Muster von <code class="function">changes</code> in
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code>: eine
+        <code class="classname">Session</code> und eine
+        <code class="classname">Engine</code> mit denselben Dateien, das
+        Dokument für beide geschrieben, und
+        <code class="property">pages</code> der Sitzung, verglichen mit den Seiten
+        eines Laufs mit <code class="option"><span class="nb">--o</span>rigins</code>. Was abweicht und mit
+        Absicht vorläufig ist, weiß man vorher
+        (<a class="xref" href="dev-session.html#dev-session-provisional">Abschnitt 15.7</a>). Dass es nur das ist,
+        zeigt der nächste Gesamtsatz, wenn er genau diese Seiten
+        meldet.</p>
+<p class="para"><em class="emphasis">Ist die Arbeit noch klein?</em>
+        Nach einem Tastendruck mitten in einem langen Dokument muss
+        <code class="property">laid</code> in der Antwort die Seiten seiner
+        Seitenfolge angeben, zweimal gezählt. Bei einer Änderung in einem
+        Absatz eines Abschnitts muss <code class="property">resumed</code> wahr
+        sein, und in <code class="property">changed</code> darf nur eine Handvoll
+        Seiten stehen. Eine Änderung
+        an <code class="methodname">resume_at</code>,
+        <code class="methodname">bound_<wbr>state</code> oder
+        <code class="methodname">quick_set</code>, nach der jede Seite richtig
+        und eine dieser Zahlen groß ist, hat dem Code seinen Zweck
+        genommen, und nur diese Frage deckt das auf.</p>
+<p class="para">Betrifft eine Änderung etwas, was über einen Aufruf hinweg
+        aufbewahrt wird, so kommt ein Drittes hinzu: das Ganze noch einmal
+        mit <code class="envar">SCALY_<wbr>POISON</code>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 14. Die Seitenbeschreibung schreiben</span></a><a rel="next" class="next" href="dev-cli.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 16. Die Kommandozeile, von den Argumenten bis zum Status</span></a></nav>
+</footer>
+</body>
+</html>

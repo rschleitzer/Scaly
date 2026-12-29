@@ -513,7 +513,9 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">The caret's paragraph becomes the heading of a new section; the section one deeper or less deep; whether the caret is in one; the names a section made here could have.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">entry()</code><span id="editor-api-blocks-indexterm-9" class="indexterm"></span>, <code class="code">leave_<wbr>entry()</code><span id="editor-api-blocks-indexterm-10" class="indexterm"></span>, <code class="code">in_entry()</code><span id="editor-api-blocks-indexterm-11" class="indexterm"></span></td>
-<td class="entry">The caret's paragraph becomes a term with an empty paragraph under it, or in an entry a new entry follows; the entry dissolved into paragraphs.</td>
+<td class="entry">The caret's paragraph becomes a term with an empty paragraph under it, or
+              in an entry a new entry follows; the entry dissolved into
+              paragraphs; whether the caret is in an entry.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">insert_<wbr>table(rows, columns)</code><span id="editor-api-blocks-indexterm-12" class="indexterm"></span></td>
 <td class="entry">A table of empty cells behind the caret's paragraph, the caret in its first cell.</td>
@@ -522,7 +524,9 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">A row under (1) or over (−1), a column right or left; the caret's row or column gone, the last one with the table.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">tab(direction)</code><span id="editor-api-blocks-indexterm-17" class="indexterm"></span>, <code class="code">in_table()</code><span id="editor-api-blocks-indexterm-18" class="indexterm"></span></td>
-<td class="entry">To the next cell or the one before, its content selected; behind the last cell a row comes in.</td>
+<td class="entry">To the next cell or the one before, its content selected; behind
+              the last cell a row comes in; whether the caret is in a cell
+              of a table.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">toggle_<wbr>border()</code><span id="editor-api-blocks-indexterm-19" class="indexterm"></span>, <code class="code">border_now()</code><span id="editor-api-blocks-indexterm-20" class="indexterm"></span></td>
 <td class="entry">The borders of the caret's table switched; whether it has them.</td>

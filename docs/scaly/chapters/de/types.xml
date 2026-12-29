@@ -1,0 +1,950 @@
+<chapter xml:id="types">
+  <title>Das Typsystem</title>
+
+  <section xml:id="types-overview">
+    <title>Überblick</title>
+    <para><indexterm><primary>Typen, primitive</primary></indexterm><indexterm><primary>LLVM</primary></indexterm>Scaly kennt derzeit eine feste Menge primitiver Typen – ganze Zahlen,
+      Gleitkommazahlen, boolesche Werte und Zeigertypen –, die der auf LLVM
+      aufbauende Emitter auf die entsprechenden Typen von LLVM abbildet. Die
+      folgenden Abschnitte beschreiben eine mögliche künftige Richtung: Das
+      Typsystem würde vom Backend ganz unabhängig, und selbst die primitiven
+      Typen kämen aus einem Prelude des jeweiligen Backends, statt in den
+      Compiler eingebaut zu sein.</para>
+  </section>
+
+  <section xml:id="types-intrinsic">
+    <title>Intrinsische Typen (künftige Richtung)</title>
+    <note>
+      <para>Was dieser Abschnitt und die beiden folgenden
+        (<emphasis>Typaliase</emphasis> und
+        <emphasis>Preludes der Backends</emphasis>) beschreiben, ist ein
+        geplanter Entwurf und nicht das heutige Verhalten. Heute kennt der
+        Compiler seine primitiven Typen selbst, und sein einziges Ziel ist
+        LLVM.</para>
+    </note>
+    <para><indexterm><primary><code>intrinsic</code> (Schlüsselwort)</primary></indexterm>Ein <emphasis>intrinsischer Typ</emphasis> ist ein Typ, dessen
+      Umsetzung vom Backend kommt und nicht aus Scaly-Code. Nach diesem Entwurf
+      würden intrinsische Typen mit dem Schlüsselwort
+      <literal>intrinsic</literal> deklariert:</para>
+    <programlisting>
+define i32 intrinsic
+define i64 intrinsic
+define f64 intrinsic
+    </programlisting>
+    <para>Der Compiler würde diese Definitionen nicht deuten – er würde nur
+      festhalten, dass es diese Typen gibt und dass sie intrinsisch sind. Das
+      Backend (der Emitter) hätte die Aufgabe, intrinsische Typen auf die
+      Darstellung der Zielplattform abzubilden.</para>
+    <para>Mit diesem Entwurf könnte Scaly jedes Backend als Ziel haben:</para>
+    <itemizedlist>
+      <listitem><para><emphasis>LLVM</emphasis>: <literal>i32</literal>, <literal>i64</literal>, <literal>f32</literal>, <literal>f64</literal></para></listitem>
+      <listitem><para><emphasis>JavaScript</emphasis>: <literal>number</literal>, <literal>string</literal>, <literal>boolean</literal></para></listitem>
+      <listitem><para><emphasis>WebAssembly</emphasis>: <literal>i32</literal>, <literal>i64</literal>, <literal>f32</literal>, <literal>f64</literal></para></listitem>
+      <listitem><para><emphasis>JVM</emphasis>: <literal>int</literal>, <literal>long</literal>, <literal>float</literal>, <literal>double</literal></para></listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="types-aliases">
+    <title>Typaliase (künftige Richtung)</title>
+    <para>Typaliase geben intrinsischen oder zusammengesetzten Typen Namen, die
+      für Menschen angenehmer sind:</para>
+    <programlisting>
+define bool i1
+define char i32       ; Unicode scalar value
+define int i64        ; Platform word size
+define size_t u64
+    </programlisting>
+    <para>Der Alias und sein Ziel sind austauschbar – <literal>bool</literal>
+      und <literal>i1</literal> bezeichnen denselben Typ.</para>
+  </section>
+
+  <section xml:id="types-prelude">
+    <title>Preludes der Backends (künftige Richtung)</title>
+    <para>Jedes Backend bringt eine <emphasis>Prelude</emphasis>-Datei mit, die
+      die intrinsischen Typen und ihre Aliase für dieses Ziel definiert. Das
+      Prelude wird von selbst geladen, und zwar bevor irgendein Code des
+      Benutzers geladen wird.</para>
+    <example>
+      <title>Prelude für LLVM (Auszug)</title>
+      <programlisting>
+; Intrinsic types (LLVM native)
+define i1 intrinsic
+define i8 intrinsic
+define i16 intrinsic
+define i32 intrinsic
+define i64 intrinsic
+define f32 intrinsic
+define f64 intrinsic
+define ptr intrinsic
+
+; Human-friendly aliases
+define bool i1
+define char i32
+define int i64
+define size_t u64
+      </programlisting>
+    </example>
+    <example>
+      <title>Prelude für JavaScript (Auszug)</title>
+      <programlisting>
+; Intrinsic types (JavaScript native)
+define number intrinsic
+define string intrinsic
+define boolean intrinsic
+
+; Aliases for compatibility
+define int number
+define float number
+define bool boolean
+      </programlisting>
+    </example>
+  </section>
+
+  <section xml:id="types-literals">
+    <title>Typinferenz bei Literalen</title>
+    <para><indexterm><primary>Literale</primary></indexterm>Literale für Zahlen und andere Literale haben von sich aus keinen Typ.
+      Ihr Typ wird aus dem Kontext abgeleitet – aus dem Parameter, dem ein Literal
+      übergeben wird, aus der Typangabe an seiner Bindung oder aus dem anderen
+      Operanden einer Operation:</para>
+    <programlisting>
+function double(x: i32) returns i32 { x * 2 }
+
+double(42)           ; 42 inferred as i32 from parameter type
+
+let y: i64 100       ; 100 inferred as i64 from annotation
+let z y + 50         ; 50 inferred as i64 to match y
+    </programlisting>
+    <para><indexterm><primary><code>int</code> (Typ)</primary></indexterm>Schränkt nichts den Typ eines ganzzahligen Literals ein, ist er
+      <literal>int</literal> (die Wortgröße der Plattform). Der häufigste Fall
+      kommt also ohne Typangabe aus:</para>
+    <programlisting>
+let x 42             ; x is int
+    </programlisting>
+    <para><indexterm><primary>Konstanten</primary></indexterm>Eine ganzzahlige Konstante – ein Literal, ein als
+      <literal>int</literal> deklariertes <literal>define</literal> und eine
+      Operation mit solchen Werten – behält ihren genauen Wert, bis sie auf
+      den Typ trifft, als der sie verwendet wird, und in diesen Typ muss sie
+      dann passen. Eine Konstante, die nicht passt, ist ein Fehler beim
+      Kompilieren; nie wird ihr Wert auf die Breite des Typs
+      gekürzt:</para>
+    <programlisting>
+let a: u8 200 + 55   ; 255
+let b: u8 300        ; error: the constant 300 does not fit u8
+let c: u32 0 - 1     ; error: the constant -1 does not fit u32
+let d: u8 ~0         ; 255: the complement in the target's width
+    </programlisting>
+    <para>Typsuffixe an Literalen (etwa <literal>42i32</literal>) gibt es in
+      Scaly <emphasis>nicht</emphasis>. <indexterm><primary>Typumwandlungen</primary></indexterm>Kommt es auf eine andere Breite an,
+      geben Sie den Typ an der Bindung an (<literal>let x: i32 42</literal>)
+      oder wandeln den Wert um (<literal>42 as i32</literal>).</para>
+  </section>
+
+  <section xml:id="types-tuples">
+    <title>Tupel und das leere Tupel</title>
+    <para><indexterm significance="preferred"><primary>Tupel</primary></indexterm>Ein Tupel ist ein anonymer Record und wird in runden Klammern
+      geschrieben: <literal>(1, "one")</literal> oder, mit Namen für die
+      Komponenten, <literal>(x: 1, y: 2)</literal>. Sein Typ wird ebenso
+      geschrieben, <literal>(int, String)</literal>, und darf überall stehen,
+      wo ein Typ stehen darf: bei einem Parameter, einem Ergebnis, einem Feld
+      oder als Typargument. Eine benannte Komponente wird über ihren Namen
+      gelesen, <literal>t.x</literal>; an eine unbenannte kommt man, indem man
+      das Tupel zerlegt, <literal>let (a, b) t</literal>. <indexterm><primary>Ergebnisse</primary><secondary>mehrere, als Tupel</secondary></indexterm>Mehrere Werte gibt
+      eine Routine als Tupel zurück:</para>
+    <programlisting>
+function divide(n: int, d: int) returns (int, int)
+    (n / d, n % d)
+
+let (q, r) divide(17, 5)     ; q is 3, r is 2
+    </programlisting>
+    <para>Ein einzelner Wert in runden Klammern ist dieser Wert selbst, also
+      ist <literal>(a)</literal> dasselbe wie <literal>a</literal>. Das leere
+      Tupel <literal>()</literal> <indexterm><primary sortas="()"><code>()</code> (leeres Tupel)</primary></indexterm><indexterm><primary><code>void</code></primary></indexterm>ist der Typ ohne Wert: Eine Routine, die
+      nichts liefert, gibt <literal>()</literal> zurück, und auch das Wort
+      <literal>void</literal> bezeichnet diesen Typ. Er belegt keine Bytes,
+      und so kosten <literal>Result[(), Error]</literal> oder
+      <literal>Vector[()]</literal> nichts über ihre anderen Teile hinaus. Ein
+      Aufruf, der <literal>()</literal> liefert, wo ein Typ deklariert ist,
+      ist ein Fehler beim Kompilieren.</para>
+  </section>
+
+  <section xml:id="types-references">
+    <title>Referenzen</title>
+    <para>Ohne weitere Angabe werden Werte einer Funktion als Wert übergeben
+      und als Wert zurückgegeben: Ein Parameter einer Funktion darf sein
+      Argument nur lesen, und eine Funktion gibt einen Wert zurück.</para>
+    <para><indexterm><primary>Referenzen</primary></indexterm><indexterm><primary><code>ref[T]</code></primary></indexterm><indexterm><primary>Ausleihen</primary></indexterm>Um auf einen vorhandenen Wert zu verweisen, ohne ihn zu kopieren, hat
+      Scaly den Referenztyp <literal>ref[T]</literal> – eine ausgeliehene
+      Referenz auf ein <literal>T</literal>, die dieses nicht besitzt.
+      Referenzen werden für Parameter verwendet und für Felder, die
+      null sein dürfen, geschrieben
+      <literal>ref[T]?</literal>. Wie <literal>pointer[T]</literal> wird eine
+      Referenz als Maschinenzeiger dargestellt, aber für sie gelten die
+      Regeln des Ausleihens und nicht die ungeprüfte, maschinennahe Bedeutung
+      eines rohen Zeigers.</para>
+
+    <section xml:id="types-pointers">
+      <title>Maschinennahe Zeiger</title>
+      <para><indexterm><primary>Zeiger</primary></indexterm><indexterm><primary><code>pointer[T]</code></primary></indexterm>Für die maschinennahe Umsetzung von Datenstrukturen wie
+        <literal>Page</literal>, <literal>HashMap</literal> oder
+        <literal>List</literal> gibt es den Typ
+        <literal>pointer[T]</literal>. Er ist ein Notausgang für alle, die
+        solche Strukturen schreiben, und nicht für alltäglichen Code
+        gedacht.</para>
+      <programlisting>
+; Low-level list node (internal implementation)
+define Node[T]
+(
+    data: T
+    next: pointer[Node[T]]    ; raw pointer for linked structure
+)
+      </programlisting>
+    </section>
+
+    <section xml:id="types-option">
+      <title>Werte, die null sein dürfen</title>
+      <para><indexterm significance="preferred"><primary>optionale Werte</primary></indexterm><indexterm><primary>Werte, die null sein dürfen</primary><see>optionale Werte</see></indexterm><indexterm><primary><code>Option[T]</code></primary></indexterm>Für Werte, die null sein dürfen, nehmen Sie
+        <literal>Option[T]</literal> aus der Standardbibliothek – einen echten
+        Summentyp mit den Varianten <literal>Some(value)</literal> und
+        <literal>None</literal>, die mit <literal>choose</literal>
+        unterschieden werden:</para>
+      <programlisting>
+let o Option[int].Some(7)
+choose o
+    when v: Some
+        print "got a value"
+    else
+        print "empty"
+      </programlisting>
+      <para>Bei vielen Elementtypen optimiert der Compiler
+        <literal>Option[T]</literal> zu einem einfachen Zeiger, der null sein
+        darf – die Kennung kostet dann keinen Speicher (siehe
+        <xref linkend="types-unions-optimization"/>).</para>
+    </section>
+  </section>
+
+  <section xml:id="types-parameters">
+    <title>Übergabe von Parametern</title>
+    <para><indexterm significance="preferred"><primary>Parameter</primary></indexterm><indexterm><primary>Ausleihen</primary></indexterm>Alle Parameter einer <emphasis>Funktion</emphasis> sind
+      <emphasis>ausgeliehen</emphasis> – Funktionen dürfen ihre Argumente nur
+      lesen. Besitzer bleibt der Aufrufer.</para>
+    <programlisting>
+define Point ( x: int, y: int )
+
+function distance_squared(a: Point, b: Point) returns int
+{
+    let dx a.x - b.x
+    let dy a.y - b.y
+    dx * dx + dy * dy
+}
+
+let origin Point(0, 0)
+let target Point(3, 4)
+distance_squared(origin, target)    ; origin and target unchanged
+    </programlisting>
+
+    <section xml:id="types-params-implementation">
+      <title>Umsetzung</title>
+      <para><indexterm><primary>Parameter</primary></indexterm>Wie Parameter übergeben werden, hängt davon ab, wo die Funktion
+        ausgeführt wird; die Bedeutung bleibt dieselbe:</para>
+      <itemizedlist>
+        <listitem><para><emphasis>Derselbe Thread und Stack</emphasis>: Ein
+          Zeiger wird übergeben, nichts wird kopiert. Die Funktion liest über
+          den Zeiger.</para></listitem>
+        <listitem><para><emphasis>Anderer Thread, Grafikkarte, entfernter
+          Rechner</emphasis>: Der ganze Baum der Daten wird dorthin kopiert,
+          wo die Funktion ausgeführt wird. Sie darf weiterhin nur lesen –
+          dieselbe Bedeutung, ein anderer Mechanismus.</para></listitem>
+      </itemizedlist>
+      <para>Damit ändert sich Code nicht danach, wo er ausgeführt wird. Eine
+        Funktion, die lokal funktioniert, funktioniert verteilt
+        genauso.</para>
+    </section>
+
+    <section xml:id="types-params-mutation">
+      <title>Verändern mit Prozeduren</title>
+      <para><indexterm><primary>Prozeduren</primary></indexterm><indexterm significance="preferred"><primary><code>mutable</code> (Schlüsselwort)</primary></indexterm><indexterm><primary>Parameter</primary></indexterm>Um Daten zu verändern, schreiben Sie statt einer Funktion eine
+        Prozedur (<literal>procedure</literal>) und kennzeichnen jeden
+        Parameter, in den sie schreibt, mit <literal>mutable</literal> – auch
+        den Empfänger <literal>this</literal>. <indexterm><primary>Felder</primary></indexterm><indexterm><primary><code>var</code> (Schlüsselwort)</primary></indexterm>Ein Feld, das sich noch
+        ändern darf, nachdem sein Objekt gebaut ist, wird mit
+        <literal>var</literal> deklariert; jedes andere Feld steht fest,
+        sobald es das Objekt gibt. Der Aufrufer sieht die Änderung:</para>
+      <programlisting>
+define Point(var x: int, var y: int)
+
+procedure move(mutable p: Point, dx: int)
+    p.x := p.x + dx
+
+var pos Point(0, 0)
+move(pos, 5)
+print "pos.x is now `pos.x`"
+      </programlisting>
+      <para>Der Compiler prüft diese Kennzeichen an den Rümpfen: Eine Prozedur,
+        die in einen nicht gekennzeichneten Parameter schreibt, eine Funktion,
+        die in irgendetwas schreibt, was über ihre Parameter zu erreichen ist,
+        und ein Schreibzugriff auf ein Feld ohne <literal>var</literal> sind
+        Fehler. So steht der Unterschied zwischen Funktionen (rein, nur
+        lesend) und Prozeduren (dürfen verändern) ausdrücklich im Code, und
+        wer eine Signatur liest, weiß, welche Argumente ein Aufruf verändern
+        darf.</para>
+    </section>
+  </section>
+
+  <section xml:id="types-constructors">
+    <title>Konstruktoren</title>
+    <para><indexterm class="startofrange" xml:id="ix.constructors"><primary>Konstruktoren</primary></indexterm>Konstruktoren erzeugen Instanzen von Typen. Scaly kennt implizite und
+      explizite Konstruktoren.</para>
+
+    <section xml:id="types-constructors-implicit">
+      <title>Implizite Konstruktoren</title>
+      <para>Sind alle Member eines Typs öffentlich, wird ein impliziter
+        Konstruktor erzeugt, der alle Felder in der Reihenfolge ihrer
+        Deklaration als Parameter nimmt:</para>
+      <programlisting>
+define Point ( x: int, y: int )
+
+let p Point(10, 20)    ; implicit constructor
+      </programlisting>
+    </section>
+
+    <section xml:id="types-constructors-explicit">
+      <title>Explizite Konstruktoren</title>
+      <para>Einen expliziten Konstruktor schreiben Sie mit
+        <literal>init</literal>, <indexterm significance="preferred"><primary><code>init</code> (Schlüsselwort)</primary></indexterm>wenn Sie Vorgabewerte für einige Felder oder
+        andere Signaturen brauchen. Ein explizites <literal>init</literal>
+        besteht neben dem impliziten Konstruktor für alle Felder:</para>
+      <programlisting>
+define Point
+(
+    x: int
+    y: int
+)
+{
+    init(value: int)        ; convenience constructor
+    {
+        this.x := value
+        this.y := value
+    }
+}
+
+let p1 Point(10, 20)    ; implicit constructor
+let p2 Point(5)         ; convenience init - Point(5, 5)
+      </programlisting>
+    </section>
+
+    <section xml:id="types-constructors-this">
+      <title>Das Präfix <literal>this</literal></title>
+      <para>Das Präfix <literal>this.</literal> <indexterm><primary><code>this</code> (Empfänger)</primary></indexterm>darf fehlen, wenn der Name eindeutig ist,
+        empfiehlt sich aber der Klarheit wegen:</para>
+      <programlisting>
+init(x: int, y: int) {
+    this.x := x    ; clear: field x gets parameter x
+    this.y := y
+}
+      </programlisting>
+      <para>Heißt ein Parameter wie ein Feld und verdeckt es, ist
+        <literal>this.</literal> nötig, um beide zu unterscheiden. Vermeiden
+        Sie <literal>x := x</literal> – das verwirrt, selbst wenn es sich
+        technisch auflösen lässt.</para>
+    </section>
+
+    <section xml:id="types-constructors-complete">
+      <title>Vollständige Initialisierung</title>
+      <para>Jeder Konstruktor sollte alle Felder initialisieren. Besteht
+        ein <literal>init</literal> nur aus Zuweisungen an Felder, Bindungen
+        und Verzweigungen, so erzwingt der Compiler das: Ein vergessenes Feld
+        ohne Vorgabe ist ein Fehler, <computeroutput>field 'y' is never
+        assigned</computeroutput> (dem Feld y wird nie etwas zugewiesen). Ein
+        <literal>init</literal>, das eine Schleife oder einen Aufruf enthält,
+        wird nicht geprüft: Ein Feld, das darin vergessen wird, enthält einen
+        undefinierten Wert und keine stillschweigende Vorgabe (nicht von selbst
+        0, falsch oder null).</para>
+    </section>
+
+    <section xml:id="types-constructors-return">
+      <title>Was ein Konstruktor zurückgibt</title>
+      <para><literal>init</literal> gibt stillschweigend
+        <literal>this</literal> zurück, sodass sich das Ergebnis direkt binden
+        lässt:</para>
+      <programlisting>
+let p Point(10, 20)    ; init returns the new Point
+      </programlisting>
+    </section>
+
+    <section xml:id="types-constructors-allocating">
+      <title>Typen, die Speicher anlegen</title>
+      <para><indexterm class="endofrange" startref="ix.constructors"/>Manche Typen sind Werttypen (die Struktur selbst kann auf dem Stack
+        liegen), legen aber im Inneren Daten an – <literal>String</literal>,
+        <literal>Array</literal> und die anderen Container. Ihre Konstruktoren
+        sind gewöhnliche Definitionen mit <literal>init</literal>; die Region,
+        in der ihre inneren Daten angelegt werden, wählt der Compiler danach,
+        wie der konstruierte Wert verwendet wird (siehe
+        <xref linkend="types-lifetimes"/>). Eine besondere Syntax für
+        Konstruktoren braucht es dafür nicht.</para>
+    </section>
+  </section>
+
+  <section xml:id="types-closures">
+    <title>Lambdas und Closures</title>
+    <para><indexterm significance="preferred"><primary>Lambdas</primary></indexterm><indexterm><primary sortas="\"><code>\</code> (Lambda)</primary></indexterm>Ein Lambda ist eine anonyme Funktion, die mit einem umgekehrten
+      Schrägstrich geschrieben wird – Parameter, ein Doppelpunkt und ein
+      Rumpf:</para>
+    <programlisting>
+\x: x * 2                    ; single parameter
+\x y: x + y                  ; multiple parameters
+    </programlisting>
+    <para>Ein mit <literal>let</literal> gebundenes Lambda wird aufgerufen wie
+      eine benannte Funktion. Die Typen seiner Parameter werden an jeder
+      Aufrufstelle abgeleitet (das Lambda wird für jeden Aufruf spezialisiert,
+      wie eine lokale generische Funktion):</para>
+    <programlisting>
+let inc \x: x + 1
+inc(41)                      ; 42
+    </programlisting>
+
+    <section xml:id="types-closures-capture">
+      <title>Variablen einfangen</title>
+      <para><indexterm><primary>Closures</primary></indexterm>Lambdas können Variablen aus dem umgebenden Gültigkeitsbereich
+        einfangen, und zwar <emphasis>als Wert</emphasis>: Ein Lambda, das
+        an einen Namen gebunden ist, bekommt bei jedem Aufruf eine Kopie der
+        Variablen; eine Closure mit einem Delegaten als Typ
+        (<xref linkend="types-closures-delegates"/>) kopiert die Variable, wenn
+        die Closure entsteht, und sieht spätere Änderungen am Original deshalb
+        nicht. Eine Zuweisung an einen eingefangenen Namen im Lambda ändert nur die Kopie der Closure – das Original bleibt
+        unangetastet:</para>
+      <programlisting>
+let multiplier 10
+let scale \x: x * multiplier    ; captures multiplier by value
+
+scale(5)    ; returns 50
+      </programlisting>
+    </section>
+
+    <section xml:id="types-closures-delegates">
+      <title>Funktionstypen: Delegaten</title>
+      <para><indexterm significance="preferred"><primary><code>delegate</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred"><primary>Closures</primary></indexterm>Soll ein Lambda als Wert weitergegeben werden – an einen Parameter,
+        in ein Feld oder als Ergebnis –, braucht der Funktionstyp einen
+        Namen. Diesen Namen liefert eine Definition mit
+        <literal>delegate</literal>:</para>
+      <programlisting>
+define IntFn delegate(int) returns int
+
+function apply(f: IntFn, x: int) returns int
+    f(x)
+
+let g: IntFn \x: x + 1
+apply(g, 5)                  ; 6
+      </programlisting>
+      <para>Ein Wert vom Typ eines Delegaten ist eine Closure: ein Record, der
+        die eingefangenen Werte und den auszuführenden Code enthält. Ein
+        Aufruf über ihn ist ein indirekter Aufruf.</para>
+      <para><indexterm><primary>Funktionen</primary><secondary>als Werte</secondary></indexterm>Eine benannte Funktion wird dort zu einem solchen Wert, wo der Typ
+        eines Delegaten deklariert ist; unter ihren Überladungen entscheidet
+        die Signatur des Delegaten. Dasselbe gilt für eine an ihren Empfänger
+        gebundene Methode, die ohne ihr Tupel geschrieben wird:</para>
+      <programlisting>
+function twice(n: int) returns int
+    n * 2
+
+apply(twice, 21)             ; 42
+let c Counter(40)
+apply(c.plus, 2)             ; c.plus is the method bound to c
+      </programlisting>
+      <para>Wird eine Funktion an einen Namen ohne den Typ eines Delegaten
+        gebunden, bleibt sie ein Wert, den es nur beim Kompilieren gibt:
+        <literal>let g twice</literal> kostet nichts, und
+        <literal>g(21)</literal> ist ein direkter Aufruf.</para>
+    </section>
+
+    <section xml:id="types-closures-lifetime">
+      <title>Lebensdauer einer Closure</title>
+      <para><indexterm><primary>Closures</primary></indexterm><indexterm><primary>Escape-Prüfung</primary></indexterm>Eine an eine lokale Variable gebundene Closure lebt im Stackframe
+        und vergeht mit ihm. Eine Closure, die von einer Funktion
+        <emphasis>zurückgegeben</emphasis> wird, muss den Stackframe überleben; der
+        Compiler legt sie deshalb von selbst in der Region des Aufrufers an –
+        eine Funktion kann also Funktionen herstellen:</para>
+      <programlisting>
+define IntFn delegate(int) returns int
+
+function make_adder(n: int) returns IntFn
+{
+    return \x: x + n         ; allocated on the caller's region
+}
+
+let add5 make_adder(5)
+let r add5(2)                ; 7
+      </programlisting>
+      <para><emphasis>Nicht</emphasis> erlaubt ist es, eine auf dem Stack
+        angelegte Closure aus ihrem Stackframe hinauszuschmuggeln – eine
+        lokale Bindung zurückzugeben, sie in einem Objekt abzulegen, das den
+        Stackframe überlebt, oder sie einer Routine zu übergeben, die sie
+        ablegt. All das lehnt der Compiler mit einem Fehler ab:</para>
+      <programlisting>
+function bad(n: int) returns IntFn
+{
+    let g: IntFn \x: x + n
+    return g
+    ; error: a closure bound to a local lives on the stack frame and
+    ; cannot be returned - return the lambda directly (return \x: ...)
+    ; so it is allocated on the caller's region
+}
+      </programlisting>
+    </section>
+
+    <section xml:id="types-closures-impl">
+      <title>Umsetzung</title>
+      <para>Ein über seinen Namen aufgerufenes Lambda kostet zur Laufzeit
+        nichts: Durch Monomorphisierung wird jede Aufrufstelle zu einem
+        direkten Aufruf, dem die eingefangenen Werte als erste Argumente
+        übergeben werden. Eine Closure vom Typ eines Delegaten ist ein kleiner
+        Record – ein Zeiger auf den Code und die eingefangenen Werte –, und
+        sie aufzurufen ist ein einziger indirekter Aufruf. Ein Garbage
+        Collector ist in keinem der beiden Fälle beteiligt.</para>
+    </section>
+  </section>
+
+  <section xml:id="types-errors">
+    <title>Fehlerbehandlung</title>
+    <para><indexterm class="startofrange" xml:id="ix.errors"><primary>Fehler</primary></indexterm><indexterm><primary>Ausnahmen, keine</primary><see>Fehler</see></indexterm>Scaly behandelt Fehler ausdrücklich. Es gibt keine Ausnahmen und kein
+    Abwickeln des Stacks – Fehler sind Werte, die Funktionen oder Prozeduren
+    zurückgeben.</para>
+
+    <section xml:id="types-errors-throws">
+      <title>Die <literal>throws</literal>-Klausel</title>
+      <para><indexterm significance="preferred"><primary><code>throws</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>Result[T, E]</code></primary></indexterm>Funktionen und Prozeduren, die scheitern können, deklarieren den Typ
+        ihres Fehlers mit <literal>throws</literal>:</para>
+      <programlisting>
+function parse(input: String) returns AST throws ParseError
+{
+    if invalid(input)
+        throw ParseError.InvalidSyntax(String("expected expression"))
+    ...
+}
+      </programlisting>
+      <para>Unter der Oberfläche ist das gleichbedeutend damit,
+        <literal>Result[AST, ParseError]</literal> zurückzugeben, hat aber der
+        Klarheit wegen eine eigene Syntax.</para>
+    </section>
+
+    <section xml:id="types-errors-single">
+      <title>Ein einziger Fehlertyp</title>
+      <para>Eine Funktion kann nur einen Fehlertyp werfen. Für mehrere Arten
+        von Fehlern verwenden Sie eine Union:</para>
+      <programlisting>
+define FileError union
+(
+    NotFound: String
+    PermissionDenied: String
+    IoError: String
+)
+
+function read_file(path: String) returns String throws FileError
+{
+    ...
+}
+      </programlisting>
+      <para>So bleibt die Signatur bei Fehlern eindeutig, und einzelne
+        Varianten lassen sich nach dem Muster
+        <literal>try</literal>/<literal>when</literal> behandeln.</para>
+    </section>
+
+    <section xml:id="types-errors-try">
+      <title>Das Muster <literal>try</literal>/<literal>when</literal></title>
+      <para><indexterm significance="preferred"><primary><code>try</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>when</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>else</code> (Schlüsselwort)</primary></indexterm>Fehler behandeln Sie mit <literal>try</literal> und mit
+        <literal>when</literal>-Klauseln. Gelingt der Aufruf, enthält die
+        Bindung das Ergebnis, und die <literal>when</literal>-Zweige werden
+        übersprungen; scheitert er, wird der passende Zweig ausgeführt, und
+        der Fehlerwert ist darin gebunden:</para>
+      <programlisting>
+try let v read_thing(false)
+    when e: NotFound
+        print "not found"
+    else
+        print "other error"
+      </programlisting>
+      <para>Decken die <literal>when</literal>-Zweige nicht alle Varianten des
+        Fehlers ab, ist eine <literal>else</literal>-Klausel
+        erforderlich.</para>
+    </section>
+
+    <section xml:id="types-errors-propagate">
+      <title>Fehler weiterwerfen</title>
+      <para>Mit <literal>else throw</literal> <indexterm significance="preferred"><primary><code>throw</code> (Schlüsselwort)</primary></indexterm>werfen Sie einen Fehler an den Aufrufer
+        weiter:</para>
+      <programlisting>
+function process(x: int) returns int throws E
+{
+    try let v inner(x)
+        else throw    ; re-throws E to the caller
+
+    v * 2
+}
+      </programlisting>
+      <para>Stimmt der Fehlertyp genau überein, wird der Fehler von selbst
+        weitergereicht. Das vereinfacht tief verschachtelten Code wie Parser
+        und Visitors.</para>
+    </section>
+
+    <section xml:id="types-errors-lifetime">
+      <title>Lebensdauer eines Fehlers</title>
+      <para><indexterm class="endofrange" startref="ix.errors"/><indexterm><primary sortas="!"><code>!</code> (geworfener Wert)</primary></indexterm>Geworfene Werte werden dem Aufrufer anstelle des Ergebnisses
+        übergeben. Der Compiler leitet das aus der Stelle ab, an der der Wert
+        geworfen wird; das ausdrückliche Lebensdauer-Suffix
+        <literal>!</literal> für geworfene Werte darf aber auch an der
+        geworfenen Konstruktion stehen, zwischen ihrem Typ und ihren
+        Argumenten:</para>
+      <programlisting>
+throw ParseError.InvalidSyntax!(msg)   ; explicit thrown lifetime</programlisting>
+      <para>Auch was ein geworfener Wert enthält, muss die Routine überleben,
+        und dafür sorgt der Compiler noch nicht überall. In zwei Fällen bleibt
+        eine Zeichenkette, die die Routine für den Fehler zusammensetzt, in
+        der Region der Routine: wenn deren eigenes Ergebnis ein einfacher Wert
+        wie eine Zahl ist, und ebenso, wenn die Zeichenkette an einen Namen
+        gebunden wird, bevor sie geworfen wird. Das gilt mit dem Suffix wie
+        ohne das Suffix, und wenn der Aufrufer die Zeichenkette liest, ist sie
+        verschwunden. Bauen Sie eine solche Zeichenkette mit
+        <literal>#</literal> in der Region des Aufrufers
+        (<xref linkend="types-lifetime-explicit"/>):</para>
+      <programlisting>
+throw ParseError.InvalidSyntax(String#("expected `n`"))</programlisting>
+      <para>Das ist lange genug für einen Aufrufer, der den Fehler selbst
+        behandelt. Es ist nicht lange genug für einen, der den Fehler
+        weiterwirft (<xref linkend="types-errors-propagate"/>): Die
+        Zeichenkette liegt in der Region dieses Aufrufers und ist
+        verschwunden, wenn der nächste Aufrufer sie liest. Ein Text, der ein
+        einfaches Literal ist wie in
+        <literal>ParseError.InvalidSyntax("expected a number")</literal>,
+        braucht kein <literal>#</literal> und darf weitergeworfen
+        werden.</para>
+    </section>
+  </section>
+
+  <section xml:id="types-unions">
+    <title>Union-Typen</title>
+    <para><indexterm significance="preferred"><primary>Unions</primary></indexterm>Ein Union-Typ (auch Summentyp oder Union mit Kennung genannt) kann eine
+      von mehreren Varianten enthalten. Jede Variante kann eine
+      Nutzlast eines einzigen Typs tragen (für mehrere Felder nehmen Sie eine
+      Struktur):</para>
+    <programlisting>
+define Rectangle ( width: f64, height: f64 )
+
+define Shape union
+(
+    Circle: f64
+    Box: Rectangle
+    Empty
+)
+
+let s Shape.Circle(5.0)
+    </programlisting>
+
+    <section xml:id="types-unions-layout">
+      <title>Anordnung im Speicher</title>
+      <para>Eine Union wird als Kennung und größte Variante
+        gespeichert:</para>
+      <programlisting>
+Shape = { tag: u8, data: [size of largest variant] }
+      </programlisting>
+      <para>Unions können andere Unions enthalten. Eine verschachtelte Union
+        geht mit ihrer vollen Größe (Kennung und Daten) in die Größe der
+        äußeren Union ein.</para>
+    </section>
+
+    <section xml:id="types-unions-choose">
+      <title>Mustervergleich mit <literal>choose</literal></title>
+      <para>Varianten unterscheiden Sie mit
+        <literal>choose</literal>-<literal>when</literal>. <indexterm significance="preferred"><primary><code>choose</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred"><primary><code>when</code> (Schlüsselwort)</primary></indexterm><indexterm><primary>Mustervergleich</primary></indexterm>Jede
+        <literal>when</literal>-Klausel nennt eine Bindung, dann die Variante,
+        dann das Ergebnis; an den Namen der Bindung wird die Nutzlast der
+        Variante gebunden:</para>
+      <programlisting>
+choose s
+    when r: Circle: r * r * 3.14
+    when b: Box: b.width * b.height
+    else 0.0</programlisting>
+      <para>Sind nicht alle Varianten abgedeckt, ist eine
+        <literal>else</literal>-Klausel erforderlich.</para>
+    </section>
+
+    <section xml:id="types-unions-option">
+      <title>Der Typ Option</title>
+      <para><literal>Option[T]</literal> <indexterm significance="preferred"><primary><code>Option[T]</code></primary></indexterm>ist die Union der Standardbibliothek für
+        Werte, die null sein dürfen:</para>
+      <programlisting>
+define Option[T] union
+(
+    Some: T
+    None
+)
+
+let o Option[int].Some(7)
+choose o
+    when v: Some: process(v)
+    else handle_not_found()
+      </programlisting>
+    </section>
+
+    <section xml:id="types-unions-optimization">
+      <title>Optimierung von Option</title>
+      <para><indexterm><primary>optionale Werte</primary><secondary>als Nullzeiger</secondary></indexterm>Bei Typen, die keine Zeiger sind, wird <literal>Option[T]</literal>
+        zu einem Zeiger optimiert:</para>
+      <itemizedlist>
+        <listitem><para><literal>None</literal> = Nullzeiger</para></listitem>
+        <listitem><para><literal>Some(value)</literal> = Zeiger auf den Wert</para></listitem>
+      </itemizedlist>
+      <para>Ist T selbst ein Zeiger, führt diese Optimierung zu einem Zeiger
+        auf einen weiteren Zeiger, der seinerseits null sein kann.</para>
+    </section>
+  </section>
+
+  <section xml:id="types-generics">
+    <title>Generics</title>
+    <para><indexterm class="startofrange" xml:id="ix.generics"><primary>Generics</primary></indexterm>Scaly kennt generische Typen, deren Typparameter in eckigen Klammern
+      stehen:</para>
+    <programlisting>
+define Pair[T] ( first: T, second: T )
+{
+    function sum(this) returns T
+        first + second
+}
+
+let p Pair[int](20, 22)
+p.sum()                      ; 42
+    </programlisting>
+    <para>Die Typargumente werden dort geschrieben, wo ein generischer Typ
+      konstruiert wird: Sie werden nicht aus den Werten abgeleitet, und
+      <literal>Pair(20, 22)</literal> ist ein Fehler, dessen Meldung das sagt.
+      Ein Tupeltyp ist ein Argument wie jedes andere:
+      <literal>Array[(n: int, s: String)]()</literal>.</para>
+    <para>Ein Record, der in einem generischen Record deklariert ist, ist
+      generisch in den Parametern des äußeren: <literal>Tally</literal> in
+      <literal>Shell[T]</literal> enthält ein <literal>T</literal>, und jede
+      Instanz von <literal>Shell</literal> hat ihren eigenen inneren Record.
+      Benannt wird er über eine Instanz des äußeren Records oder mit den Argumenten am Ende,
+      die des äußeren zuerst; beide Schreibweisen bezeichnen denselben Typ,
+      bei einem Wert ebenso wie bei einem bloßen Typ:</para>
+    <programlisting>
+define Shell[T] ( item: T )
+{
+    define Tally ( n: T )
+    {
+        function get(this) returns T
+            n
+    }
+}
+
+let t: Shell[int].Tally Shell[int].Tally(5)
+let u: Shell.Tally[int] t
+print "`t.get() + u.get()`"    ; 10
+    </programlisting>
+    <para>Die Container der Standardbibliothek sind auf dieselbe Weise
+      generisch: <literal>Vector[T]</literal>, <literal>List[T]</literal>,
+      <literal>HashMap[K, V]</literal>, <literal>Option[T]</literal>,
+      <literal>Result[T, E]</literal>.</para>
+
+    <section xml:id="types-generics-mono">
+      <title>Monomorphisierung</title>
+      <para><indexterm><primary>Monomorphisierung</primary></indexterm>Generics werden durch <emphasis>Monomorphisierung</emphasis>
+        umgesetzt: Aus jeder konkreten Instanz wird beim Kompilieren ein ganz
+        eigener Typ. <literal>Pair[int]</literal> und
+        <literal>Pair[String]</literal> haben zur Laufzeit keinen Code
+        gemeinsam – jeder Typ hat seine eigene, spezialisierte
+        Umsetzung.</para>
+      <para>Vorteile:</para>
+      <itemizedlist>
+        <listitem><para>Kein Aufwand zur Laufzeit – keine Typbeschreibungen, keine VTables</para></listitem>
+        <listitem><para>Volle Optimierung – der Compiler sieht konkrete Typen</para></listitem>
+        <listitem><para>Kein Boxing – primitive Werte bleiben primitive Werte</para></listitem>
+      </itemizedlist>
+      <para>Nachteile:</para>
+      <itemizedlist>
+        <listitem><para>Größere Programmdateien – jede Instanz bringt den Code noch einmal mit</para></listitem>
+        <listitem><para>Längeres Kompilieren – mehr Code ist zu erzeugen</para></listitem>
+      </itemizedlist>
+    </section>
+
+    <section xml:id="types-generics-mangling">
+      <title>Namenskodierung</title>
+      <para><indexterm class="endofrange" startref="ix.generics"/>Der Planner erzeugt für jede Instanz eindeutige kodierte Namen (Name
+        Mangling) nach den Konventionen der Itanium-ABI:</para>
+      <programlisting>
+List[int]            → _ZN4ListIiE...
+List[String]         → _ZN4ListI6StringE...
+HashMap[String, int] → _ZN7HashMapI6StringiE...
+      </programlisting>
+      <para>Beim Debuggen lassen sich diese Namen mit
+        <literal>c++filt</literal> lesbar machen.</para>
+    </section>
+  </section>
+
+  <section xml:id="types-lifetimes">
+    <title>Lebensdauern und Regionen im Speicher</title>
+    <para><indexterm significance="preferred"><primary>Regionen</primary></indexterm><indexterm><primary>Speicherverwaltung</primary><see>Regionen</see></indexterm><indexterm><primary>Lebensdauern</primary><see>Regionen</see></indexterm>Scaly verwaltet den Speicher in Regionen (Region-Based Memory
+      Management, RBMM). Garbage Collection gibt es ebenso wenig wie malloc
+      und free von Hand; Werte, die den Heap brauchen, werden in Regionen des
+      Speichers (Speicherseiten) angelegt, und diese werden im Ganzen
+      freigegeben, wenn der Gültigkeitsbereich endet, dem sie gehören.</para>
+
+    <section xml:id="types-lifetime-inference">
+      <title>Wo ein Wert angelegt wird, leitet der Compiler ab</title>
+      <para><indexterm><primary>Regionen</primary><secondary>abgeleitet</secondary></indexterm>Gewöhnlicher Code enthält überhaupt keine Angaben zur
+        Speicherverwaltung. Ein konstruierter Wert lebt auf dem Stack, wenn
+        das genügt; legt er im Inneren Speicher an oder muss er die Anweisung
+        überleben, die ihn erzeugt hat, wählt der Compiler für die Allokation
+        eine passende Region:</para>
+      <itemizedlist>
+        <listitem><para>Ein Wert, der nur innerhalb der Funktion verwendet
+          wird, bekommt eine <emphasis>lokale</emphasis> Region, die am Ende
+          des Gültigkeitsbereichs freigegeben wird.</para></listitem>
+        <listitem><para><indexterm><primary>Ergebnisse</primary><secondary>in der Region des Aufrufers</secondary></indexterm>Ein Wert, den eine Funktion zurückgibt, wird in
+          der Region des <emphasis>Aufrufers</emphasis> angelegt und überlebt
+          so die Rückkehr.</para></listitem>
+        <listitem><para>Ein geworfener Fehlerwert wird dem Aufrufer anstelle
+          des Ergebnisses übergeben.</para></listitem>
+      </itemizedlist>
+      <para>Die Standardbibliothek und der Scaly-Compiler selbst sind so
+        geschrieben: Der größte Teil ihres Codes enthält keine Angaben, und
+        ein Suffix (<xref linkend="types-lifetime-explicit"/>) steht dort, wo
+        ein Wert gebaut wird, der in einem länger lebenden Objekt bleiben
+        soll.</para>
+    </section>
+
+    <section xml:id="types-escape">
+      <title>Escape-Prüfung</title>
+      <para><indexterm significance="preferred"><primary>Escape-Prüfung</primary></indexterm>Der Compiler prüft, dass keine Referenz den Speicher überlebt, auf
+        den sie zeigt. Würde eine Referenz auf einen lokalen Wert dem
+        Stackframe entkommen – weil sie zurückgegeben wird, weil sie in einem
+        Objekt abgelegt wird, das den Stackframe überlebt, oder weil sie einer
+        Routine übergeben wird, die sie ablegt –, ist das ein Fehler beim
+        Kompilieren:</para>
+      <programlisting>
+function dangling() returns pointer[int]
+{
+    var local 5
+    return &amp;local
+}
+; error: reference into a local page escapes via return - allocate the
+; target with '#' (caller page) or '^name' (region) so it outlives the use
+      </programlisting>
+      <para>Die Prüfung geht über die Grenzen einer Routine hinaus: Sie
+        verfolgt den Wert durch Aufrufe in Routinen, die ihre Parameter
+        ablegen, und durch Closures. Eine Referenz, die eine aufgerufene
+        Routine zurückgibt, verfolgt sie noch nicht. Gibt eine Funktion eine
+        Referenz zurück, die ihr übergeben wurde, und wird sie mit der Adresse
+        eines lokalen Werts aufgerufen, so lässt es der Compiler zu, dass ihr
+        Ergebnis zurückgegeben wird, und dem Aufrufer bleibt eine Referenz auf
+        Speicher, den es nicht mehr gibt: Geben Sie nicht zurück, was ein
+        solcher Aufruf für einen lokalen Wert liefert.</para>
+    </section>
+
+    <section xml:id="types-lifetime-explicit">
+      <title>Ausdrückliche Lebensdauer-Suffixe</title>
+      <para><indexterm significance="preferred"><primary>Lebensdauer-Suffixe</primary></indexterm>Muss ein Wert in einer Region liegen, die der Compiler nicht von
+        selbst wählen würde – am häufigsten ein Objekt auf dem Heap, das als
+        Zeiger zurückgegeben wird –, dann legt ein ausdrückliches
+        Lebensdauer-Suffix am Aufruf des Konstruktors fest, wo er lebt. Das
+        Suffix steht zwischen dem Typ und der Argumentliste:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Aufrufer (<literal>#</literal>)</term>
+          <listitem><para><indexterm><primary sortas="#"><code>#</code> (Region des Aufrufers)</primary></indexterm>Der Wert wird in der Region des Aufrufers
+            angelegt. Er überlebt die Rückkehr der Funktion und wird mit dem
+            Gültigkeitsbereich des Aufrufers freigegeben. Verwendet wird das,
+            um auf dem Heap angelegte Werte als Zeiger
+            zurückzugeben.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Referenz (<literal>^name</literal>)</term>
+          <listitem><para><indexterm><primary sortas="^"><code>^</code> (Region eines benannten Werts)</primary></indexterm>Der Wert wird in der Region angelegt, für die
+            der Name steht – so wird die Lebensdauer einer Allokation an ein
+            bestimmtes, länger lebendes Objekt gebunden, etwa an eine
+            Sammlung, in der der Wert abgelegt wird. In einer Methode ist
+            <literal>^this</literal> die Region, in der der Empfänger lebt.
+            Jeder andere Name muss eine Speicherseite enthalten: ein mit
+            <literal>let</literal> gebundener Name, ein Parameter oder ein
+            Feld des Empfängers, vom Typ <literal>ref[Page]</literal> oder
+            <literal>pointer[Page]</literal>.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Geworfen (<literal>!</literal>)</term>
+          <listitem><para><indexterm><primary sortas="!"><code>!</code> (geworfener Wert)</primary></indexterm>Die Marke eines geworfenen Werts, der dem Aufrufer
+            anstelle des Ergebnisses übergeben wird. Der Compiler leitet sie
+            für Werte, die geworfen werden, selbst ab, und so braucht man
+            sie nicht zu schreiben
+            (<xref linkend="types-errors-lifetime"/>).</para></listitem>
+        </varlistentry>
+      </variablelist>
+      <programlisting>
+define Node ( data: int )
+
+function create_node(data: int) returns pointer[Node]
+    Node#(data)              ; allocated in the caller's region
+
+let n create_node(7)
+(*n).data                    ; 7 — valid in the caller's scope
+      </programlisting>
+      <para>Ein Wert, der so lange leben soll wie die Sammlung, in der er
+        abgelegt wird, wird mit <literal>^this</literal> in einer Methode des
+        Objekts gebaut, das die Sammlung enthält, oder auf der Speicherseite,
+        auf der die Sammlung lebt; diese Seite liefert
+        <literal>Page.get</literal> für eine Referenz auf die
+        Sammlung:</para>
+      <programlisting>
+define Box (var v: int)
+
+define Shelf (var boxes: Array[ref[Box]?])
+{
+    procedure put(mutable this: Shelf, v: int)
+        boxes.add(&amp;Box^this(v))        ; lives as long as the shelf
+}
+
+procedure fill(mutable list: ref[Array[ref[Box]?]])
+{
+    let page Page.get(list)            ; the page the array lives on
+    list.add(&amp;Box^page(3))
+}
+
+var shelf Shelf(Array[ref[Box]?]())
+shelf.put(1)
+shelf.put(2)
+fill(&amp;shelf.boxes)
+var sum 0
+for b in shelf.boxes
+    sum := sum + b.v
+print "`sum`"                          ; 6
+      </programlisting>
+      <para>Die Sammlung selbst ist keine Speicherseite. Der Compiler lehnt
+        <literal>Box^boxes(v)</literal> heute nicht ab, aber das Programm ist
+        falsch: Wenn es läuft, wird es vom System beendet oder rechnet mit
+        Zahlen ohne Bedeutung weiter. Dasselbe geschieht heute bei
+        <literal>Box^page(3)</literal>, wenn <literal>page</literal> mit
+        <literal>var</literal> gebunden wurde: Binden Sie eine Speicherseite
+        mit <literal>let</literal>. Auch lebt nicht jeder Wert auf einer
+        Speicherseite: Ein <literal>Array</literal> tut es und ebenso ein
+        Record, der eines enthält; ein lokaler Record aus einfachen Werten
+        dagegen lebt auf dem Stack und hat keine Seite, nach der man fragen
+        könnte.</para>
+    </section>
+
+    <section xml:id="types-lifetime-byvalue">
+      <title>Rückgabe als Wert</title>
+      <para><indexterm><primary>Ergebnisse</primary><secondary>als Wert</secondary></indexterm>Funktionen können Werte als Wert zurückgeben – der einfachste und
+        häufigste Fall und der Grund, warum der meiste Code gar kein
+        Lebensdauer-Suffix braucht:</para>
+      <programlisting>
+function create_point(x: int, y: int) returns Point
+{
+    Point(x, y)    ; constructed and returned by value
+}
+      </programlisting>
+      <para>Ein Wert aus einfachen Zahlen, wie dieser <literal>Point</literal>
+        einer ist, kommt ganz ohne Allokation in einer Region aus: Er wird
+        zurückgegeben, wie er ist. Was ein zurückgegebener Wert auf dem Heap
+        hält – den Text eines <literal>String</literal>, die Elemente eines
+        <literal>Array</literal> –, wird in der Region des Aufrufers angelegt
+        (<xref linkend="types-lifetime-inference"/>) und braucht ebenfalls
+        kein Suffix.</para>
+    </section>
+  </section>
+
+</chapter>

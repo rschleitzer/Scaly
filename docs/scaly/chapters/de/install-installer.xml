@@ -1,0 +1,785 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-installer">
+  <title>Die Installationsskripte, Schritt für Schritt</title>
+  <para>Es gibt zwei Installationsskripte:
+    <filename role="made">install.sh</filename> für macOS und Linux, ein
+    Skript für die POSIX-Shell, und
+    <filename role="made">install.ps1</filename> für Windows, ein Skript für
+    die PowerShell. Dieses Kapitel sagt, was jedes auf einem Rechner tut, in
+    der Reihenfolge, in der es das tut: was es fragt, was es holt, was es
+    wohin schreibt und was es unangetastet lässt. Alles, was hier steht, ist
+    den beiden Skripten entnommen. Was ein Installationsskript über seine
+    eigene Arbeit meldet, beginnt mit
+    <computeroutput>scaly-install:</computeroutput>.</para>
+
+  <section xml:id="install-installer-command">
+    <title>Der Befehl</title>
+    <para><indexterm><primary>Installieren</primary><secondary>mit einem Befehl</secondary></indexterm><indexterm><primary><filename role="made">install.sh</filename></primary></indexterm>Unter macOS und Linux, in einem Terminal:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | sh</programlisting>
+    <para><indexterm><primary><filename role="made">install.ps1</filename></primary></indexterm>Unter Windows, in der PowerShell:</para>
+    <programlisting language="sh">irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>Jede der beiden Zeilen holt das Skript und übergibt es der Shell,
+      die es ausführt. Wer es lieber vorher liest, holt das Skript in eine
+      Datei, liest sie und führt sie aus; das bewirkt dasselbe:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh -o install.sh
+sh install.sh</programlisting>
+    <para>Auf der Download-Seite steht zu macOS 26.4 und neuer: Wird im
+      Terminal ein Befehl eingefügt, der etwas herunterlädt, hält das
+      Terminal ihn mit der Warnung
+      <quote>Possible Malware, Paste Blocked</quote> (mögliche
+      Schadsoftware, Einfügen blockiert) an, auch diesen hier; mit
+      <guibutton>Paste Anyway</guibutton> (trotzdem einfügen) geht es
+      weiter.</para>
+    <para>Eine Variable, die ändert, was das Installationsskript tut
+      (<xref linkend="install-installer-variables"/>), wird für die Shell
+      gesetzt, die das Skript ausführt: Sie steht hinter dem senkrechten
+      Strich, vor <command>sh</command>, nicht vor
+      <command>curl</command>:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.38 sh</programlisting>
+    <para>In der PowerShell wird eine Variable vor der Zeile gesetzt, und
+      sie bleibt in diesem Fenster gesetzt:</para>
+    <programlisting language="sh">$env:SCALY_BUILD_TOOLS = 'skip'; irm https://scaly.io/install.ps1 | iex</programlisting>
+  </section>
+
+  <section xml:id="install-installer-license">
+    <title>Zuerst kommt die Frage zur Lizenz</title>
+    <para><indexterm><primary>Lizenz</primary></indexterm><indexterm><primary><envar>SCALY_ACCEPT_LICENSE</envar></primary></indexterm>Bevor etwas geholt oder geschrieben wird, gibt das
+      Installationsskript die Lizenz von Scaly aus – die MIT-Lizenz, Wort
+      für Wort wie in der Datei <filename>LICENSE</filename> des
+      Repositorys –, nennt die Adresse der Lizenzen der fremden Software,
+      die in die Programme gelinkt ist, und fragt, ob Sie zustimmen. Nur
+      mit <userinput>y</userinput> oder <userinput>yes</userinput> geht es
+      weiter. Jede andere Antwort, auch die Eingabetaste allein, beendet
+      das Installationsskript mit der Zeile, dass nichts installiert wurde,
+      und so ist es dann auch.</para>
+    <para>Das Skript kommt durch eine Pipe an und liest Ihre Antwort deshalb
+      nicht von seiner Standardeingabe: Unter macOS und Linux schreibt es
+      die Frage auf das Terminal und liest die Antwort von dort. Gibt es
+      kein Terminal, auf dem es fragen könnte – in einem
+      <filename role="made">Dockerfile</filename>, in einem Job eines
+      Build-Servers –, gibt es die Lizenz aus, meldet, dass ihr zugestimmt
+      werden muss, und endet mit einem Fehler. Dort, und überall, wo Sie die
+      Lizenz schon gelesen haben, gilt die Variable als Zustimmung:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_ACCEPT_LICENSE=1 sh</programlisting>
+    <programlisting language="sh">$env:SCALY_ACCEPT_LICENSE = '1'; irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>Auch mit der Variable wird die Lizenz ausgegeben, und das
+      Installationsskript meldet, dass ihr durch die Variable zugestimmt
+      wurde. Beide Lizenzdateien werden mit Scaly installiert
+      (<xref linkend="install-installer-layout"/>).</para>
+  </section>
+
+  <section xml:id="install-installer-steps">
+    <title>Was <filename role="made">install.sh</filename> tut, der Reihe nach</title>
+    <para><indexterm><primary><filename role="made">install.sh</filename></primary></indexterm>Im Folgenden ist <replaceable>Präfix</replaceable> das Verzeichnis,
+      in das Scaly installiert wird: <filename role="made">~/.scaly</filename>,
+      wenn <envar>SCALY_PREFIX</envar> kein anderes nennt.</para>
+    <orderedlist>
+      <listitem>
+        <para>Es sieht sich das System an. Bei jedem anderen System als
+          macOS und Linux endet es, ebenso auf einem Rechner, der weder
+          <command>curl</command> noch <command>wget</command> hat oder dem
+          <command>tar</command> fehlt.</para>
+      </listitem>
+      <listitem>
+        <para>Es zeigt die Lizenz und fragt
+          (<xref linkend="install-installer-license"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Es legt die Version fest: die in
+          <envar>SCALY_VERSION</envar> genannte, sonst die aus der einen
+          Zeile von <uri>https://scaly.io/downloads/latest</uri>.</para>
+      </listitem>
+      <listitem>
+        <para><indexterm><primary>C-Compiler</primary><secondary>welchen das Installationsskript nimmt</secondary></indexterm>Es sucht einen C-Compiler: den in <envar>CC</envar> genannten (der
+          dann vorhanden sein muss), sonst den ersten von
+          <command>clang</command>, <command>clang-21</command>,
+          <command>cc</command> und <command>gcc</command>, der im
+          <envar>PATH</envar> liegt. Auf einem macOS ohne die Command Line
+          Tools von Apple sind die Programme dieser Namen in
+          <filename role="made">/usr/bin</filename> Platzhalter, die nichts
+          kompilieren; das Installationsskript erkennt sie durch einen
+          Aufruf von <userinput>xcode-select -p</userinput> und wertet sie
+          nicht als Compiler. Findet es keinen, ist das hier kein
+          Fehler.</para>
+      </listitem>
+      <listitem>
+        <para>Es holt die Prüfsummen der Version,
+          <filename role="made">SHA256SUMS-<replaceable>Version</replaceable></filename>,
+          in ein temporäres Verzeichnis
+          (<xref linkend="install-verifying-installer"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Es holt
+          <filename role="made">scaly-<replaceable>Version</replaceable>.tar.gz</filename>,
+          die Pakete und den Seed, prüft das Archiv an seiner Prüfsumme und
+          packt es in ein <emphasis>neues</emphasis> Verzeichnis aus,
+          <filename role="made"><replaceable>Präfix</replaceable>/toolchain.new</filename>.
+          Eine installierte Toolchain daneben wird nicht angetastet.</para>
+      </listitem>
+      <listitem>
+        <para>Es holt die Programme für diesen Rechner,
+          <filename role="made">scaly-<replaceable>Version</replaceable>-<replaceable>System</replaceable>.tar.gz</filename>.
+          Dabei besteht <replaceable>System</replaceable> aus dem, was
+          <userinput>uname -s</userinput>, in Kleinbuchstaben, und
+          <userinput>uname -m</userinput> melden:
+          <literal>darwin-arm64</literal>, <literal>linux-x86_64</literal>.
+          Es prüft das Archiv, packt es in das neue Verzeichnis aus und
+          lässt den Compiler darin ein Programm von einer Zeile
+          kompilieren. Gelingt das, werden diese fertigen Programme
+          installiert. Gibt es kein solches Archiv oder startet der
+          Compiler nicht, meldet das Installationsskript das und baut die
+          Programme aus dem Seed (<xref linkend="install-installer-seed"/>);
+          mit <envar>SCALY_FROM_SEED</envar><literal>=1</literal> tut es
+          das gleich, ohne diesen Versuch.</para>
+      </listitem>
+      <listitem>
+        <para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm>Ist der C-Compiler, den es gefunden hat, nicht einfach
+          <command>clang</command>, schreibt es den Namen dieses Compilers
+          in eine Datei <filename role="made">CC</filename> der neuen
+          Toolchain. Von sich aus rufen die installierten Programme
+          <command>clang</command> auf; mit dieser Datei rufen sie
+          stattdessen auf, was darin steht, sofern
+          <envar>SCALY_CC</envar> nichts anderes sagt.</para>
+      </listitem>
+      <listitem>
+        <para>Es erprobt die neue Toolchain an Ort und Stelle: Das neue
+          <command>scaly</command> muss ein Programm von einer Zeile mit
+          <userinput>scaly run</userinput> ausführen und dessen Gruß
+          ausgeben. Gibt es einen C-Compiler, muss es dasselbe Programm auch
+          mit <userinput>scaly build</userinput> bauen, und das gebaute
+          Programm muss laufen. Dieser Build kompiliert die
+          Standardbibliothek in den Cache, wo Ihr erster eigener Build sie
+          dann vorfindet.</para>
+      </listitem>
+      <listitem>
+        <para>Erst jetzt wird angetastet, was vorher installiert war. Das
+          Verzeichnis
+          <filename role="made"><replaceable>Präfix</replaceable>/toolchain</filename>
+          wird entfernt, und das neue bekommt seinen Namen. Eine
+          Installation mit dem ersten Aufbau, bei dem alles unmittelbar im
+          Präfix lag, verliert diese Teile.</para>
+      </listitem>
+      <listitem>
+        <para>Es legt
+          <filename role="made"><replaceable>Präfix</replaceable>/bin</filename>
+          an und darin drei symbolische Links, <command>scaly</command>,
+          <command>scalyc</command> und <command>scalyls</command>, auf die
+          Programme der Toolchain.</para>
+      </listitem>
+      <listitem>
+        <para>Wurde kein C-Compiler gefunden, holt es einen, wofür Ihr
+          Passwort verlangt wird (<xref linkend="install-installer-tools"/>);
+          es holt keinen, wenn man es ihm untersagt hat oder wenn es das
+          nicht kann.</para>
+      </listitem>
+      <listitem>
+        <para>Es nimmt das Verzeichnis mit den drei Links in den
+          <envar>PATH</envar> Ihrer Shell auf
+          (<xref linkend="install-installer-path"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Es meldet, dass es fertig ist, und nennt die Version, das
+          Präfix, erste Befehle zum Ausprobieren und wie Scaly wieder
+          entfernt wird.</para>
+      </listitem>
+    </orderedlist>
+    <para>Das temporäre Verzeichnis und, nach einem Lauf, der nicht bis zum
+      Ende kam, das Verzeichnis der neuen Toolchain werden entfernt, wenn
+      das Skript endet, mit einem Fehler ebenso wie ohne. Ein Lauf, der bei
+      einem Schritt vor dem zehnten scheitert, lässt eine installierte
+      Toolchain und ihre Links also genau so zurück, wie sie waren. Auf
+      einem Rechner ohne Toolchain hinterlässt er höchstens das Präfix, ohne
+      eine Toolchain darin, und was die Prüfung des neunten Schritts bis
+      dahin in den Cache gelegt hatte.</para>
+  </section>
+
+  <section xml:id="install-installer-layout">
+    <title>Was wo landet</title>
+    <para><indexterm><primary>Präfix</primary></indexterm><indexterm><primary>Toolchain</primary></indexterm><indexterm><primary><filename role="made">~/.scaly</filename></primary></indexterm>Alles, was das Installationsskript für macOS und Linux
+      installiert, liegt im Präfix:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="4*"/>
+        <colspec colwidth="6*"/>
+        <thead>
+          <row>
+            <entry>In <filename role="made">~/.scaly</filename></entry>
+            <entry>Was es ist</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename role="made">bin/</filename></entry>
+            <entry>die drei Befehle: Links auf die Programme. Dieses
+              Verzeichnis kommt in den <envar>PATH</envar>.</entry>
+          </row>
+          <row>
+            <entry><filename role="made">toolchain/libexec/</filename></entry>
+            <entry>die drei Programme selbst</entry>
+          </row>
+          <row>
+            <entry><filename role="made">toolchain/lib/libscaly.a</filename></entry>
+            <entry>das Laufzeitarchiv</entry>
+          </row>
+          <row>
+            <entry><filename role="made">toolchain/packages/</filename></entry>
+            <entry>die Standardbibliothek und die Standardpakete als
+              Quellen, jedes als
+              <filename role="made"><replaceable>Name</replaceable>/<replaceable>Version</replaceable>/</filename></entry>
+          </row>
+          <row>
+            <entry><filename role="made">toolchain/seed/</filename>, <filename role="made">toolchain/native/</filename></entry>
+            <entry>der Seed mit seinen Prüfsummen und die eine C++-Datei,
+              die ein Build aus dem Seed außerdem kompiliert</entry>
+          </row>
+          <row>
+            <entry><filename role="made">toolchain/LICENSE</filename>, <filename role="made">toolchain/THIRD-PARTY-LICENSES.txt</filename>, <filename role="made">toolchain/VERSION</filename></entry>
+            <entry>die beiden Lizenzdateien und die Version, die
+              installiert ist</entry>
+          </row>
+          <row>
+            <entry><filename role="made">toolchain/CC</filename></entry>
+            <entry>nur wenn der gefundene C-Compiler nicht einfach
+              <command>clang</command> war: sein Name, eine Zeile</entry>
+          </row>
+          <row>
+            <entry><filename role="made">nix-loader</filename></entry>
+            <entry>nur unter NixOS, wenn die Programme an das System
+              angepasst wurden
+              (<xref linkend="install-installer-nix"/>)</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>So sieht eine Installation mit fertigen Programmen auf einem Mac
+      aus:</para>
+    <screen>$ ls ~/.scaly/bin
+scaly
+scalyc
+scalyls
+$ readlink ~/.scaly/bin/scaly
+../toolchain/libexec/scaly
+$ ls ~/.scaly/toolchain
+LICENSE
+THIRD-PARTY-LICENSES.txt
+VERSION
+lib
+libexec
+native
+packages
+seed
+$ ls ~/.scaly/toolchain/packages
+compress
+h3
+http
+https
+json
+pg
+redis
+scaly
+sqlite
+tds
+tls</screen>
+    <para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>Die Links sind relativ, und ein Programm findet seine Pakete
+      anhand der Stelle, an der es selbst liegt: Wird es als
+      <filename role="made"><replaceable>Toolchain</replaceable>/libexec/<replaceable>Name</replaceable></filename>
+      gestartet, wobei zuerst dem Link gefolgt wird, nimmt es
+      <replaceable>Toolchain</replaceable> als sein Home, wenn darin ein
+      <filename role="made">packages/scaly</filename> liegt. Kein Skript
+      steht dazwischen, und keine Variable muss gesetzt sein; das Präfix
+      lässt sich deshalb als Ganzes verschieben. Ein gesetztes
+      <envar>SCALY_HOME</envar> geht dem vor: Das Programm liest seine
+      Pakete und das Laufzeitarchiv dann aus dem Verzeichnis, das die
+      Variable nennt.</para>
+    <para><indexterm><primary>Cache</primary></indexterm><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm><indexterm><primary><envar>SCALY_PACKAGES</envar></primary></indexterm><indexterm><primary><envar>SCALY_BIN</envar></primary></indexterm>Was das Werkzeug sonst noch in
+      <filename role="made">~/.scaly</filename> aufbewahrt, legt es bei der
+      Benutzung an; das Installationsskript legt nichts davon an:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="4*"/>
+        <colspec colwidth="6*"/>
+        <thead>
+          <row>
+            <entry>In <filename role="made">~/.scaly</filename></entry>
+            <entry>Was es ist</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename role="made">cache/</filename></entry>
+            <entry>kompilierte Pakete und ihre Schnittstellen, erzeugt, wenn
+              ein Programm ein Paket zum ersten Mal benutzt; den Anfang
+              macht die Prüfung des Installationsskripts.
+              <envar>SCALY_CACHE</envar> nennt eine andere Stelle.</entry>
+          </row>
+          <row>
+            <entry><filename role="made">packages/</filename></entry>
+            <entry>aus git-Repositorys geholte Pakete, jedes unter dem Namen
+              seines Hosts. <envar>SCALY_PACKAGES</envar> nennt eine andere
+              Stelle.</entry>
+          </row>
+          <row>
+            <entry>außerdem in <filename role="made">bin/</filename></entry>
+            <entry>die Programme, die <userinput>scaly install</userinput>
+              gebaut hat, und seine Liste davon,
+              <filename role="made">.scaly-installed</filename>.
+              <envar>SCALY_BIN</envar> nennt eine andere Stelle.</entry>
+          </row>
+          <row>
+            <entry><filename role="made">history</filename></entry>
+            <entry>die in der REPL getippten Zeilen</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Der Cache, die geholten Pakete und der Verlauf liegen im
+      Verzeichnis <filename role="made">.scaly</filename> Ihres
+      Benutzerverzeichnisses, gleich, welches Präfix gilt. Nur die Programme
+      von <userinput>scaly install</userinput> folgen dem Präfix: Sie kommen
+      in das <filename role="made">bin</filename> neben der Toolchain, die
+      sie gebaut hat.</para>
+  </section>
+
+  <section xml:id="install-installer-path">
+    <title>Der <envar>PATH</envar>, und welche Datei geschrieben wird</title>
+    <para><indexterm><primary><envar>PATH</envar></primary><secondary>was das Installationsskript hinzufügt</secondary></indexterm><indexterm><primary><envar>SCALY_NO_MODIFY_PATH</envar></primary></indexterm><indexterm><primary>Profil der Shell</primary></indexterm><filename role="made">install.sh</filename> ändert eine einzige
+      Ihrer Dateien: ein Profil Ihrer Shell, an das es eine Zeile
+      anfügt.</para>
+    <itemizedlist>
+      <listitem>
+        <para>Steht
+          <filename role="made"><replaceable>Präfix</replaceable>/bin</filename>
+          schon im <envar>PATH</envar>, wird nichts geschrieben.</para>
+      </listitem>
+      <listitem>
+        <para>Sonst entscheidet die Variable <envar>SHELL</envar> über die
+          Datei: <filename role="made">~/.zshrc</filename> für zsh,
+          <filename role="made">~/.bashrc</filename> für bash,
+          <filename role="made">~/.profile</filename> für jede
+          andere.</para>
+      </listitem>
+      <listitem>
+        <para>Nennt diese Datei das Verzeichnis schon, wird nichts
+          geschrieben. Sonst werden eine Leerzeile und diese Zeile
+          angefügt, mit dem voll ausgeschriebenen Verzeichnis:</para>
+        <programlisting language="sh">export PATH="<replaceable>prefix</replaceable>/bin:$PATH"  # added by scaly-install</programlisting>
+      </listitem>
+    </itemizedlist>
+    <para>Die Zeile wirkt in jedem Terminal, das danach geöffnet wird; für
+      das schon offene gibt das Installationsskript den Befehl
+      <userinput>export</userinput> aus. Wird <command>scaly</command> in
+      einem neuen Terminal nicht gefunden, liest Ihre Shell die Datei nicht,
+      in der die Zeile steht: Nehmen Sie das Verzeichnis dort in den
+      <envar>PATH</envar> auf, wo Ihre Shell es liest.</para>
+    <para>Mit <envar>SCALY_NO_MODIFY_PATH</envar><literal>=1</literal> wird
+      keine Datei geschrieben: Das Installationsskript gibt die Zeile aus
+      und überlässt sie Ihnen.</para>
+  </section>
+
+  <section xml:id="install-installer-tools">
+    <title>Was ein Passwort verlangt: die Build-Werkzeuge</title>
+    <para><indexterm><primary>Passwort</primary></indexterm><indexterm><primary>Build-Werkzeuge</primary></indexterm><indexterm><primary><envar>SCALY_BUILD_TOOLS</envar></primary></indexterm>Nichts von Scaly braucht die Rechte eines Administrators. Das
+      Einzige, wofür sie nötig sind, gehört nicht zu Scaly: ein C-Compiler,
+      wenn der Rechner keinen hat. Ohne ihn funktionieren
+      <userinput>scaly run</userinput>, <userinput>scaly test</userinput>
+      und die REPL, aber <userinput>scaly build</userinput> kann nicht
+      linken. Deshalb holt das Installationsskript am Ende einen – nachdem
+      Scaly installiert ist und seine Links angelegt sind –, wenn all dies
+      zutrifft: Es wurde kein C-Compiler gefunden,
+      <envar>SCALY_BUILD_TOOLS</envar> ist nicht <literal>skip</literal>,
+      und das Installationsskript läuft als root oder es gibt ein
+      <command>sudo</command>.</para>
+    <variablelist>
+      <varlistentry>
+        <term>macOS</term>
+        <listitem>
+          <para><indexterm><primary>Command Line Tools</primary></indexterm>Die Command Line Tools von Apple, über Apples eigenes Programm
+            <command>softwareupdate</command>: Das Installationsskript nimmt
+            den letzten Eintrag, den dieses Programm unter dem Namen
+            <quote>Command Line Tools</quote> auflistet, und installiert ihn
+            mit <command>sudo</command>, das im Terminal nach Ihrem Passwort
+            fragt. Es übergibt dabei <option>--agree-to-license</option>:
+            Damit ist der Lizenz von Apple für diese Werkzeuge zugestimmt.
+            Vor der Abfrage legt das Installationsskript eine leere
+            Markierungsdatei in <filename role="made">/tmp</filename>, damit
+            <command>softwareupdate</command> die Werkzeuge auflistet, und
+            entfernt sie danach wieder. Es meldet, dass dies einige Minuten
+            dauert.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Linux mit <command>apt-get</command></term>
+        <listitem>
+          <para><userinput>sudo apt-get install -y clang</userinput>, und
+            wenn das misslingt, noch einmal nach
+            <userinput>apt-get update</userinput>.
+            <command>sudo</command> fragt nach Ihrem Passwort; als root
+            werden Sie nichts gefragt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Jedes andere Linux</term>
+        <listitem>
+          <para>Es wird nichts geholt.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Gibt es danach noch immer keinen C-Compiler, endet das
+      Installationsskript trotzdem ohne Fehler und sagt in einem Hinweis,
+      was <userinput>scaly build</userinput> brauchen wird. Von Hand holen Sie
+      einen unter macOS mit <userinput>xcode-select --install</userinput> und
+      unter Ubuntu und Debian mit
+      <userinput>sudo apt install clang</userinput>. Wenn das
+      Installationsskript nichts außer Scaly holen soll:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_BUILD_TOOLS=skip sh</programlisting>
+    <para>Ein Build aus dem Seed kommt nie ohne C-Compiler bis zu diesem
+      Schritt: Er braucht schon am Anfang einen.</para>
+  </section>
+
+  <section xml:id="install-installer-seed">
+    <title>Auf dem Rechner gebaut, aus dem Seed</title>
+    <para><indexterm><primary>Seed</primary></indexterm><indexterm><primary>LLVM</primary></indexterm><indexterm><primary><envar>SCALY_FROM_SEED</envar></primary></indexterm>Passen unter macOS und Linux keine fertigen Programme, baut das
+      Installationsskript die drei Programme aus ihrer LLVM IR. Dafür müssen
+      LLVM 21 und ein C-Compiler auf dem Rechner sein, bevor es gestartet
+      wird; es holt keines von beiden. Fehlt etwas davon, endet es mit einer
+      Meldung, die das Fehlende nennt und dazu diese beiden Zeilen:</para>
+    <programlisting language="sh">brew install llvm@21
+sudo apt install llvm-21 llvm-21-dev lld-21 clang</programlisting>
+    <para>Die erste ist für macOS mit Homebrew, die zweite für Ubuntu. Das
+      Installationsskript sucht LLVM 21 in dieser Reihenfolge: dort, wohin
+      die Variable <envar>LLVM21</envar> zeigt; im
+      <literal>llvm@21</literal> von Homebrew; in
+      <filename role="made">/usr/lib/llvm-21</filename>; dort, wo
+      <command>llvm-config-21</command> es angibt. Davon braucht es:</para>
+    <itemizedlist>
+      <listitem>
+        <para>die Werkzeuge <command>llc</command>, <command>opt</command>
+          und <command>llvm-link</command> (unter Ubuntu das Paket
+          <literal>llvm-21</literal>);</para>
+      </listitem>
+      <listitem>
+        <para>die Bibliothek <literal>libLLVM-21</literal> und die
+          C++-Header (unter Ubuntu <literal>llvm-21-dev</literal>);</para>
+      </listitem>
+      <listitem>
+        <para>unter Linux den Linker <command>lld</command>
+          (<literal>lld-21</literal>), weil der GNU-Linker diese Bibliothek
+          nicht linkt;</para>
+      </listitem>
+      <listitem>
+        <para>einen C-Compiler mit seinem Gegenstück für C++ – bei
+          <command>clang</command> ist das <command>clang++</command>, und
+          <envar>CXX</envar> nennt ein anderes –, und
+          <command>ar</command>.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Dann prüft es die Dateien des Seeds an den Prüfsummen, die mit
+      ihnen kamen, sofern der Rechner <command>sha256sum</command> oder
+      <command>shasum</command> hat. Es kompiliert die wenigen C- und
+      Assembler-Dateien des Laufzeitsystems und die eine C++-Datei und baut
+      die drei Programme gleichzeitig – jedes zu einem einzigen Modul
+      gelinkt, als Ganzes optimiert, kompiliert und gelinkt. Mit dem neuen
+      Compiler baut es schließlich das Laufzeitarchiv. Das Skript selbst
+      gibt dafür etwa eine Minute an. Von da an verläuft alles wie mit
+      fertigen Programmen: die Prüfung, der Austausch, die Links.</para>
+    <para>So gebaute Programme unterscheiden sich von den fertigen in einem
+      Punkt, den man als Benutzer merkt: Sie sind gegen die LLVM-Bibliothek
+      gelinkt, die auf dem Rechner gefunden wurde, und tragen LLVM nicht in
+      sich. LLVM 21 muss installiert bleiben, solange sie benutzt
+      werden.</para>
+    <para>Dieser Weg kennt die Prozessoren arm64 und x86-64; auf jedem
+      anderen endet er mit einem Fehler.</para>
+  </section>
+
+  <section xml:id="install-installer-nix">
+    <title>NixOS</title>
+    <para><indexterm><primary>NixOS</primary></indexterm>NixOS bewahrt die C-Bibliothek in seinem Store auf, und unter dem
+      Pfad, den ein Linux-Programm für seinen Lader nennt, liegt nichts oder
+      nur ein Platzhalter, der meldet, dass ein solches Programm nicht
+      laufen kann. Die fertigen Programme starten im Lieferzustand also
+      nicht. Das Installationsskript kümmert sich darum, nachdem die
+      Programme seine Prüfung nicht bestanden haben, und nur dann, wenn der
+      übliche Pfad des Laders fehlt oder in den Store führt: Es nimmt
+      <command>patchelf</command> aus dem <envar>PATH</envar> oder lässt es
+      von Nix holen und gibt den drei Programmen den Lader, den die eigenen
+      Programme des Systems benutzen. Damit der Garbage Collector von Nix
+      diese C-Bibliothek behält, meldet es eine Wurzel an,
+      <filename role="made"><replaceable>Präfix</replaceable>/nix-loader</filename>,
+      die mit dem Präfix verschwindet. Lässt sich die Wurzel nicht anlegen,
+      meldet das Installationsskript das: Führen Sie es dann nach einer
+      Garbage Collection noch einmal aus.</para>
+    <para>Ist etwas davon nicht zu haben, wird nichts geändert, und das
+      Installationsskript baut aus dem Seed, wie auf jedem anderen System,
+      auf dem die Programme nicht starten. Ein System, auf dem
+      <literal>nix-ld</literal> einen funktionierenden Lader bereitstellt,
+      braucht nichts davon. Der Hinweis auf einen fehlenden C-Compiler
+      nennt, was NixOS dafür verlangt: <literal>pkgs.clang</literal> unter
+      den Paketen des Systems oder
+      <userinput>nix-shell -p clang</userinput> für eine einzelne
+      Shell.</para>
+  </section>
+
+  <section xml:id="install-installer-windows">
+    <title>Windows: was <filename role="made">install.ps1</filename> tut</title>
+    <para><indexterm><primary><filename role="made">install.ps1</filename></primary></indexterm><indexterm><primary>Windows</primary></indexterm><indexterm><primary>Installieren</primary><secondary>unter Windows</secondary></indexterm>Das Installationsskript für Windows geht denselben Weg, mit den
+      folgenden Unterschieden. Das Präfix ist
+      <filename role="made">%USERPROFILE%\.scaly</filename>.</para>
+    <orderedlist>
+      <listitem>
+        <para>Es zeigt die Lizenz und fragt, an der Eingabeaufforderung der
+          PowerShell. Kann dort niemand antworten, endet es;
+          <envar>SCALY_ACCEPT_LICENSE</envar><literal>=1</literal> stimmt
+          der Lizenz zu.</para>
+      </listitem>
+      <listitem>
+        <para>Es legt die Version fest wie das andere Skript und bestimmt den
+          Prozessor des Rechners – x64 oder arm64, aus der Registrierung
+          gelesen, weil eine PowerShell für x64 auf einem arm64-Rechner
+          ihren eigenen Prozessor meldet. Bei jedem anderen Prozessor endet
+          es.</para>
+      </listitem>
+      <listitem>
+        <para>Es holt zwei Archive in ein temporäres Verzeichnis:
+          <filename role="made">scaly-<replaceable>Version</replaceable>.tar.gz</filename>
+          und
+          <filename role="made">scaly-<replaceable>Version</replaceable>-windows-<replaceable>Prozessor</replaceable>.zip</filename>.
+          Einen zweiten Weg gibt es nicht: Ohne das Archiv mit den
+          Programmen wird nichts installiert.</para>
+      </listitem>
+      <listitem>
+        <para>Es holt die Prüfsummen, prüft beide Archive und packt dann
+          beide in <filename role="made">toolchain.new</filename> im Präfix
+          aus, zuerst die Pakete und darüber die Programme.</para>
+      </listitem>
+      <listitem>
+        <para>Das neue <command>scaly</command> muss ein Programm von einer
+          Zeile ausführen. Für diese Prüfung und für die im übernächsten
+          Schritt liegt der Cache im temporären Verzeichnis; die Prüfungen
+          hinterlassen also nichts in Ihrem eigenen Cache.</para>
+      </listitem>
+      <listitem>
+        <para><indexterm><primary>Visual Studio Build Tools</primary></indexterm>Es sucht, womit <userinput>scaly build</userinput> linkt: ein
+          Visual Studio oder dessen Build Tools mit den C++-Werkzeugen für
+          diesen Prozessor, und ein Windows SDK. Fehlen sie, holt es sie:
+          mit <command>winget</command> das Paket
+          <literal>Microsoft.VisualStudio.BuildTools</literal> mit dem
+          Workload für C++ oder, wenn es kein <command>winget</command> gibt
+          oder dieses scheitert, mit Microsofts eigenem
+          Installationsprogramm von
+          <uri>https://aka.ms/vs/stable/vs_BuildTools.exe</uri>. Es übergibt
+          <command>winget</command> die Optionen
+          <option>--accept-source-agreements</option> und
+          <option>--accept-package-agreements</option>: Damit ist allem
+          zugestimmt, wofür <command>winget</command> Ihre Zustimmung
+          verlangen würde. Zu den Werkzeugen meldet das Installationsskript:
+          mehrere Gigabyte, unter den Lizenzbedingungen von Microsoft, und
+          Windows fragt einmal nach den Rechten eines Administrators.
+          <envar>SCALY_BUILD_TOOLS</envar><literal>=skip</literal> lässt
+          diesen Schritt aus; <literal>=ask</literal> fragt vorher und holt
+          nichts, wenn niemand gefragt werden kann.</para>
+      </listitem>
+      <listitem>
+        <para>Sind die Werkzeuge da, muss das neue <command>scaly</command>
+          das Programm bauen, und das gebaute Programm muss laufen.</para>
+      </listitem>
+      <listitem>
+        <para>Erst jetzt wird die installierte
+          <filename role="made">toolchain</filename> beiseitegeschoben, die
+          neue bekommt ihren Namen, und die alte wird entfernt.</para>
+      </listitem>
+      <listitem>
+        <para><indexterm><primary><envar>PATH</envar></primary><secondary>unter Windows</secondary></indexterm>Es legt im Präfix ein <filename role="made">bin</filename> an,
+          wenn es dort keines gibt; dorthin legt
+          <userinput>scaly install</userinput> später die Programme, die es
+          baut. Und es hängt zwei Verzeichnisse an den
+          <envar>Path</envar> Ihres Benutzerkontos an, nicht an den des
+          Rechners: <filename role="made">toolchain\libexec</filename>, in
+          dem <filename role="made">scaly.exe</filename>,
+          <filename role="made">scalyc.exe</filename> und
+          <filename role="made">scalyls.exe</filename> liegen, und
+          <filename role="made">bin</filename>. Links gibt es unter Windows
+          nicht. Das Fenster, in dem das Installationsskript lief, hat beide
+          sofort, andere Programme, sobald sie neu gestartet werden.
+          <envar>SCALY_NO_MODIFY_PATH</envar><literal>=1</literal> lässt den
+          <envar>Path</envar> unangetastet und meldet, welche beiden
+          Verzeichnisse hineingehören.</para>
+      </listitem>
+    </orderedlist>
+    <para>In der Toolchain liegt dasselbe wie auf den anderen Systemen; das
+      Laufzeitarchiv ist hier <filename role="made">lib\libscaly.lib</filename>,
+      und die Standardbibliothek enthält ihre C- und Assembler-Dateien schon
+      kompiliert: Für ein Programm, dessen Pakete keine eigenen C-Dateien
+      mitbringen, braucht <userinput>scaly build</userinput> unter Windows
+      die Build Tools und sonst nichts, kein <command>clang</command> und
+      kein LLVM. Außer dem <envar>Path</envar> verändert das
+      Installationsskript keine Variable auf Dauer.</para>
+    <para>Wird das Skript als Datei ausgeführt
+      (<userinput>powershell -File install.ps1</userinput>), endet es mit
+      Status 0, wenn Scaly installiert wurde, und sonst mit 1; wird es über
+      eine Pipe an <command>iex</command> übergeben, kann es keinen Status
+      liefern.</para>
+  </section>
+
+  <section xml:id="install-installer-variables">
+    <title>Die Variablen</title>
+    <para><indexterm><primary>Variablen der Installationsskripte</primary></indexterm>Dies sind alle Variablen, über die sich den beiden
+      Installationsskripten etwas mitteilen lässt. Ist die Spalte für
+      Windows leer, kennt das Installationsskript dort die Variable
+      nicht.</para>
+    <informaltable>
+      <tgroup cols="3">
+        <colspec colwidth="4*"/>
+        <colspec colwidth="6*"/>
+        <colspec colwidth="4*"/>
+        <thead>
+          <row>
+            <entry>Variable</entry>
+            <entry><filename role="made">install.sh</filename></entry>
+            <entry><filename role="made">install.ps1</filename></entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><envar>SCALY_ACCEPT_LICENSE</envar></entry>
+            <entry><literal>1</literal>: Der Lizenz ist ohne die Frage
+              zugestimmt</entry>
+            <entry>dasselbe</entry>
+          </row>
+          <row>
+            <entry><indexterm><primary><envar>SCALY_PREFIX</envar></primary></indexterm><envar>SCALY_PREFIX</envar></entry>
+            <entry>wohin Scaly installiert wird; ohne Angabe
+              <filename role="made">~/.scaly</filename></entry>
+            <entry>dasselbe; ohne Angabe
+              <filename role="made">%USERPROFILE%\.scaly</filename></entry>
+          </row>
+          <row>
+            <entry><indexterm><primary><envar>SCALY_VERSION</envar></primary></indexterm><envar>SCALY_VERSION</envar></entry>
+            <entry>die Version, die installiert wird; ohne Angabe die
+              neueste</entry>
+            <entry>dasselbe</entry>
+          </row>
+          <row>
+            <entry><indexterm><primary><envar>SCALY_INSTALL_BASE</envar></primary></indexterm><envar>SCALY_INSTALL_BASE</envar></entry>
+            <entry>die Adresse, von der die Dateien von Scaly geholt werden,
+              anstelle von <uri>https://scaly.io</uri>; geholt werden sie
+              dort unter <filename role="made">downloads/</filename></entry>
+            <entry>dasselbe, oder ein Verzeichnis des Rechners, in dem die
+              Archive selbst liegen</entry>
+          </row>
+          <row>
+            <entry><envar>SCALY_NO_MODIFY_PATH</envar></entry>
+            <entry><literal>1</literal>: Es wird kein Profil
+              geschrieben</entry>
+            <entry><literal>1</literal>: Der <envar>Path</envar> bleibt
+              unangetastet</entry>
+          </row>
+          <row>
+            <entry><envar>SCALY_BUILD_TOOLS</envar></entry>
+            <entry><literal>skip</literal>: Es wird kein C-Compiler geholt;
+              jeder andere Wert oder keiner: Es wird einer geholt, wenn
+              keiner gefunden wurde</entry>
+            <entry><literal>skip</literal>: Die Build Tools werden nicht
+              geholt; <literal>ask</literal>: Es wird vorher gefragt; jeder
+              andere Wert oder keiner: Sie werden geholt, wenn sie
+              fehlen</entry>
+          </row>
+          <row>
+            <entry><envar>SCALY_FROM_SEED</envar></entry>
+            <entry><literal>1</literal>: Es wird aus dem Seed gebaut; die
+              fertigen Programme werden gar nicht erst geholt</entry>
+            <entry></entry>
+          </row>
+          <row>
+            <entry><indexterm><primary><envar>LLVM21</envar></primary></indexterm><envar>LLVM21</envar></entry>
+            <entry>das Verzeichnis eines LLVM 21, für einen Build aus dem
+              Seed; <envar>LLVM_LIBDIR</envar> und
+              <envar>LLVM_LIBNAME</envar> nennen dessen Bibliothek, wenn sie
+              nicht <filename role="made">lib/libLLVM-21</filename> darin
+              ist</entry>
+            <entry></entry>
+          </row>
+          <row>
+            <entry><indexterm><primary><envar>CC</envar></primary></indexterm><envar>CC</envar>, <envar>CXX</envar></entry>
+            <entry>der C-Compiler, der genommen wird, und für einen Build
+              aus dem Seed sein Gegenstück für C++</entry>
+            <entry></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Daneben liest <filename role="made">install.sh</filename>
+      <envar>HOME</envar>, <envar>PATH</envar> und, um das Profil zu
+      bestimmen, <envar>SHELL</envar>.
+      <filename role="made">install.ps1</filename> liest, was Windows setzt
+      – <envar>USERPROFILE</envar>, <envar>SystemRoot</envar>,
+      <envar>ProgramFiles(x86)</envar>, <envar>Path</envar>, die beiden
+      Variablen des Prozessors –, außerdem <envar>WindowsSdkDir</envar>, um
+      zu erfahren, wo ein Windows SDK liegt, und
+      <envar>SSH_CONNECTION</envar>: In einer entfernten Shell wird das
+      Installationsprogramm von Microsoft ohne sein Fenster ausgeführt. Für
+      seine beiden Prüfungen löscht das Installationsskript für Windows
+      <envar>SCALY_HOME</envar> und setzt <envar>SCALY_CACHE</envar> und
+      stellt danach beide wieder her, wie sie waren.
+      <filename role="made">install.sh</filename> tut das nicht: Die
+      Programme, die es für seine Prüfung startet, lesen diese beiden
+      Variablen wie immer. Ein gesetztes <envar>SCALY_HOME</envar> schickt
+      die neuen Programme also zu den Paketen jenes Verzeichnisses, und ein
+      gesetztes <envar>SCALY_CACHE</envar> nennt den Cache, den die Prüfung
+      füllt.</para>
+  </section>
+
+  <section xml:id="install-installer-stops">
+    <title>Wenn das Installationsskript abbricht</title>
+    <para><indexterm><primary>Installieren</primary><secondary>wenn das Installationsskript abbricht</secondary></indexterm>Ein Installationsskript, das nicht weitermachen kann, meldet,
+      warum, in der Regel in einer Zeile, die mit
+      <computeroutput>scaly-install: error:</computeroutput> beginnt, und
+      unter macOS und Linux endet es mit einem Status, der nicht 0 ist. Wie
+      ein installiertes Scaly danach aussieht, steht oben: wie vorher. Die
+      Gründe, ungefähr in der Reihenfolge, in der sie unter macOS und Linux
+      auftreten können:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Das System ist weder macOS noch Linux; es gibt weder
+          <command>curl</command> noch <command>wget</command>, oder es gibt
+          kein <command>tar</command>.</para>
+      </listitem>
+      <listitem>
+        <para>Der Lizenz wurde nicht zugestimmt, oder es gab kein Terminal,
+          auf dem hätte gefragt werden können.</para>
+      </listitem>
+      <listitem>
+        <para>Die neueste Version ließ sich nicht lesen, oder die verlangte
+          Version wird nicht angeboten – Versionen vor 0.2.29 werden es
+          nicht mehr.</para>
+      </listitem>
+      <listitem>
+        <para>Der C-Compiler, den <envar>CC</envar> nennt, ist nicht
+          da.</para>
+      </listitem>
+      <listitem>
+        <para>Ein Archiv steht nicht in den Prüfsummen seiner Version, oder
+          seine Bytes passen nicht zu der Prüfsumme dort: Der Download
+          ist beschädigt oder nicht der, der veröffentlicht wurde.</para>
+      </listitem>
+      <listitem>
+        <para>Das Archiv lässt sich nicht auspacken, oder ihm fehlt der Seed
+          oder die Standardbibliothek.</para>
+      </listitem>
+      <listitem>
+        <para>Auf dem Weg über den Seed: LLVM 21 oder einer seiner Teile
+          fehlt, die eigenen Prüfsummen des Seeds stimmen nicht, oder einer
+          der Builds ist gescheitert – dann werden die letzten Zeilen aus
+          dem Protokoll dieses Builds gezeigt.</para>
+      </listitem>
+      <listitem>
+        <para>Das neue <command>scaly</command> hat das Programm nicht
+          ausgeführt oder nicht gebaut, oder das gebaute Programm lief
+          nicht.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Findet das Installationsskript die Prüfsummen einer Version nicht,
+      gibt es weder <command>sha256sum</command> noch
+      <command>shasum</command> oder ist kein C-Compiler zu bekommen, so
+      ist das kein Fehler: Das Installationsskript meldet es jeweils und
+      macht weiter.</para>
+  </section>
+</chapter>

@@ -57,9 +57,11 @@
 <li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.11. </span>The Tests That Hold It</a></li>
 </ol>
 </nav>
-<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>dazy is built by four shell scripts, each of which calls the
-    one below it: the core for a page, the sample page, the
-    application, a release. None of them has a configuration; what they
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>dazy
+    is built by four shell scripts. The first builds the core for a page;
+    the second, for the sample page, and the third, for the application,
+    call the first and add what is theirs; the fourth, for a release, calls
+    the third. None of them has a configuration; what they
     need they find at fixed places or are told in the environment. This
     chapter says what must be on the machine, what each script does and
     writes, and what a build that seems to have worked may have left
@@ -185,7 +187,7 @@ ln -s ../../dazzle/packages/opensp dazy/packages/opensp</code></pre>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>release.sh</code></td>
 <td class="entry">what a release holds, built at the pinned commits, packed and tested as unpacked</td>
-<td class="entry">all of the above, and the suites (<a class="xref" href="dev-release.html">Chapter 24</a>)</td>
+<td class="entry"><code class="filename">app<span class="nb">/b</span>uild.sh</code>, <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> and the suites (<a class="xref" href="dev-release.html">Chapter 24</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -433,8 +435,8 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
 </div>
 <p class="para">The pages are the same either way, byte for byte: both are
       the same sources of dazzle, and the pages of HTML hold nothing
-      of the machine. On the machine this chapter was run on the
-      program set the 77 pages of the three books in three and a half
+      of the machine. On the machine this chapter was run on the program set
+      the 77 pages of the three English books in three and a half
       seconds and the module under node in five; the rest of a build
       whose parts the tool has in its cache takes one. With the books
       in two languages the engine runs four times in place of once:

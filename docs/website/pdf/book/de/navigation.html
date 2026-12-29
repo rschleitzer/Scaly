@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="prev" href="images.html" title="Kapitel 5. Bilder">
+<link rel="next" href="twice.html" title="Kapitel 7. Die Datei schreiben, und Seiten zweimal setzen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../navigation.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-tour.html">Teil I. Ein Rundgang</a></li><li><span aria-current="page">Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="images.html" title="Kapitel 5. Bilder"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="twice.html" title="Kapitel 7. Die Datei schreiben, und Seiten zweimal setzen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../navigation.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="navigation" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Sprungziele, Links, Gliederung und Seitenbezeichnungen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="navigation.html#navigation-destinations"><span class="label">6.1. </span>Benannte Sprungziele</a></li>
+<li class="section"><a href="navigation.html#navigation-links"><span class="label">6.2. </span>Links</a></li>
+<li class="section"><a href="navigation.html#navigation-outline"><span class="label">6.3. </span>Die Gliederung</a></li>
+<li class="section"><a href="navigation.html#navigation-labels"><span class="label">6.4. </span>Seitenbezeichnungen</a></li>
+<li class="section"><a href="navigation.html#navigation-file"><span class="label">6.5. </span>Was in der Datei steht</a></li>
+</ol>
+</nav>
+<p class="para">Ein PDF ist mehr als seine Seiten: Ein PDF-Reader kann zu einer
+    benannten Stelle springen, einem Link folgen, die Struktur des
+    Dokuments neben den Seiten zeigen und die Seiten so nummerieren, wie
+    das Dokument sie nummeriert. Nichts davon zeichnet etwas. Dieses
+    Kapitel erzeugt ein Dokument mit drei Seiten, das all das
+    enthält.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> heavy PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">true</span>, <span class="n">false</span>)
+<span class="k">var</span> doc PdfDocument()
+
+<span class="c">; page 0: the contents, each line a link to a destination set further on</span>
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+doc.text(heavy, <span class="n">14000</span>, <span class="n">30000</span>, <span class="n">40000</span>, <span class="s">"Contents"</span>)
+doc.add_destination(<span class="s">"contents"</span>, <span class="n">0</span>)
+doc.text(font, <span class="n">11000</span>, <span class="n">30000</span>, <span class="n">70000</span>, <span class="s">"1  Tides"</span>)
+<span class="k">let</span> first doc.text_width(font, <span class="n">11000</span>, <span class="s">"1  Tides"</span>)
+doc.add_goto(<span class="n">30000</span>, <span class="n">70000</span> - <span class="n">11000</span>, first, <span class="n">14000</span>, <span class="s">"tides"</span>)
+doc.text(font, <span class="n">11000</span>, <span class="n">30000</span>, <span class="n">90000</span>, <span class="s">"2  Currents"</span>)
+<span class="k">let</span> second doc.text_width(font, <span class="n">11000</span>, <span class="s">"2  Currents"</span>)
+doc.add_goto(<span class="n">30000</span>, <span class="n">90000</span> - <span class="n">11000</span>, second, <span class="n">14000</span>, <span class="s">"currents"</span>)
+
+<span class="c">; a link out of the document: the text is drawn blue and underlined by</span>
+<span class="c">; the program, the link itself is a rectangle that shows nothing</span>
+<span class="k">let</span> address <span class="s">"https://scaly.io/"</span>
+<span class="k">let</span> wide doc.text_width(font, <span class="n">11000</span>, address)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">200</span>)
+doc.text(font, <span class="n">11000</span>, <span class="n">30000</span>, <span class="n">130000</span>, address)
+doc.line(<span class="n">30000</span>, <span class="n">131500</span>, <span class="n">30000</span> + wide, <span class="n">131500</span>, <span class="n">500</span>)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>)
+doc.add_link(<span class="n">30000</span>, <span class="n">130000</span> - <span class="n">11000</span>, wide, <span class="n">14000</span>, address)
+doc.end_page()
+
+<span class="c">; pages 1 and 2: the chapters, each with a destination at its heading</span>
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+doc.text(heavy, <span class="n">14000</span>, <span class="n">30000</span>, <span class="n">40000</span>, <span class="s">"1  Tides"</span>)
+doc.add_destination(<span class="s">"tides"</span>, <span class="n">20000</span>)
+doc.end_page()
+doc.begin_page(<span class="n">300000</span>, <span class="n">200000</span>)
+doc.text(heavy, <span class="n">14000</span>, <span class="n">30000</span>, <span class="n">40000</span>, <span class="s">"2  Currents"</span>)
+doc.add_destination(<span class="s">"currents"</span>, <span class="n">20000</span>)
+doc.add_destination(<span class="s">"tides"</span>, <span class="n">90000</span>)        <span class="c">; the name is taken: nothing changes</span>
+doc.end_page()
+<span class="k">let</span> where doc.destination_page(<span class="s">"tides"</span>)
+print <span class="s">"tides is on page `where`, counted from 0"</span>
+
+<span class="c">; the outline beside the pages: two chapters under one entry</span>
+<span class="k">let</span> book doc.add_outline(<span class="n">0</span> - <span class="n">1</span>, <span class="s">"The Harbour"</span>, <span class="s">"contents"</span>)
+doc.add_outline(book, <span class="s">"Tides"</span>, <span class="s">"tides"</span>)
+doc.add_outline(book, <span class="s">"Currents"</span>, <span class="s">"currents"</span>)
+
+<span class="c">; the contents are page i, the chapters pages 1 and 2</span>
+doc.add_page_label(<span class="n">0</span>, <span class="n">0x72</span>, <span class="n">1</span>)
+doc.add_page_label(<span class="n">1</span>, <span class="n">0x44</span>, <span class="n">1</span>)
+doc.write(String(<span class="s">"navigation.pdf"</span>))</code></pre>
+<pre class="screen">
+tides is on page 1, counted from 0</pre>
+<p class="para">Auf der ersten Seite stehen <span class="quote">„Contents“</span> (Inhalt), zwei
+    Zeilen, die die Kapitel nennen, und eine Adresse in Blau mit einer
+    Linie darunter. Auf der zweiten und der dritten Seite steht jeweils
+    die Überschrift eines Kapitels.</p>
+<section id="navigation-destinations" class="section">
+<h2 class="title"><span class="label">6.1. </span>Benannte Sprungziele</h2>
+<p class="para"><span id="navigation-destinations-indexterm-1" class="indexterm"></span><span id="navigation-destinations-indexterm-2" class="indexterm"></span><code class="function">add_destination</code> gibt einer Stelle der
+      offenen Seite einen Namen: einer Höhe auf der Seite, von oben
+      gemessen wie alles andere. Ein Reader, der dorthin springt, zeigt die
+      Seite mit dieser Höhe am oberen Rand seines Fensters; 0 ist die
+      Oberkante der Seite, und eine Stelle etwas oberhalb einer
+      Überschrift zeigt die Überschrift mit etwas Raum darüber.</p>
+<p class="para">Ein Name gilt im ganzen Dokument, auf welcher Seite er auch
+      vergeben wird. Wird ein Name ein zweites Mal vergeben, behält er
+      seine erste Stelle: Der zweite Aufruf tut nichts. Auch ein Aufruf
+      vor der ersten Seite, wenn es noch keine Stelle zu benennen gibt,
+      tut nichts. <code class="function">destination_page</code> liefert die Seite,
+      auf der ein Name liegt, von 0 an gezählt, oder -1 für einen Namen,
+      den niemand vergeben hat.</p>
+</section>
+<section id="navigation-links" class="section">
+<h2 class="title"><span class="label">6.2. </span>Links</h2>
+<p class="para"><span id="navigation-links-indexterm-1" class="indexterm"></span><span id="navigation-links-indexterm-2" class="indexterm"></span><span id="navigation-links-indexterm-3" class="indexterm"></span>Ein Link ist ein Rechteck der offenen Seite, das etwas
+      bewirkt, wenn man es anklickt. <code class="function">add_goto</code> führt zu
+      einem benannten Sprungziel, <code class="function">add_link</code> öffnet eine
+      Adresse, einen URI. Beide erwarten das Rechteck als linke obere Ecke,
+      Breite und Höhe. Bevor die erste Seite begonnen ist, tun beide
+      nichts.</p>
+<p class="para">Das Rechteck ist nicht der Text. Ein Link zeichnet nichts, und
+      der Text darunter weiß nicht, dass er zu einem Link gehört: Das
+      Programm setzt den Text, misst ihn und legt das Rechteck darüber.
+      Hier beginnt das Rechteck eine Schriftgröße über der Grundlinie und
+      ist etwas höher als die Schriftgröße, damit es auch das abdeckt, was
+      unter die Grundlinie reicht. Dass eine Adresse wie ein Link aussieht
+      – blau und unterstrichen –, ist ebenfalls Sache des
+      Programms.</p>
+<p class="para">Ein Link darf zu einem Sprungziel führen, das erst später
+      angelegt wird, wie es die beiden Zeilen des Inhaltsverzeichnisses
+      tun: Der Link enthält den Namen, und ein Reader schlägt ihn in der
+      Tabelle der Sprungziele der Datei nach, wenn der Link angeklickt
+      wird. Ein Link auf einen Namen, der nie vergeben wird, führt
+      nirgendwohin.</p>
+</section>
+<section id="navigation-outline" class="section">
+<h2 class="title"><span class="label">6.3. </span>Die Gliederung</h2>
+<p class="para"><span id="navigation-outline-indexterm-1" class="indexterm"></span><span id="navigation-outline-indexterm-2" class="indexterm"></span><span id="navigation-outline-indexterm-3" class="indexterm"></span>Die Gliederung ist die Liste der Überschriften, die ein
+      Reader neben den Seiten zeigt; oft heißt sie Lesezeichen. Ein Eintrag
+      hat einen Titel und den Namen des Sprungziels, zu dem er führt.
+      <code class="function">add_outline</code> liefert die Nummer des Eintrags,
+      den es angelegt hat, und erwartet als erstes Argument die Nummer des
+      Eintrags, unter dem der neue steht, oder -1 für die oberste Ebene.
+      Deshalb merkt sich das Programm die Nummer von <span class="quote">„The
+      Harbour“</span> (Der Hafen) und stellt die beiden Kapitel
+      darunter.</p>
+<p class="para">Die Einträge stehen in der Reihenfolge, in der sie hinzugefügt
+      werden. Das kann jederzeit geschehen, auch vor ihren Sprungzielen,
+      und braucht keine offene Seite. Ein Titel darf ein beliebiger Text
+      sein; geht er über ASCII hinaus, wird er so geschrieben, wie ein PDF
+      es verlangt.</p>
+<p class="para"><span id="navigation-outline-indexterm-4" class="indexterm"></span>Eine Datei mit einer Gliederung bittet den Reader, diese beim
+      Öffnen der Datei zu zeigen. Wie viel davon dann aufgeklappt ist,
+      bestimmt <code class="function">set_outline_open</code>: Bei 1, dem Wert, der
+      ohne Angabe gilt, sind die obersten Einträge und die unmittelbar
+      darunter zu sehen, bei 0 nur die obersten Einträge, bei 2 eine Ebene
+      mehr als bei 1.</p>
+</section>
+<section id="navigation-labels" class="section">
+<h2 class="title"><span class="label">6.4. </span>Seitenbezeichnungen</h2>
+<p class="para"><span id="navigation-labels-indexterm-1" class="indexterm"></span><span id="navigation-labels-indexterm-2" class="indexterm"></span>Ein Reader nummeriert die Seiten einer Datei mit 1, 2, 3, wenn
+      die Datei nichts anderes sagt. Ein Buch, dessen Inhaltsverzeichnis
+      römische Seitenzahlen hat und dessen Text bei 1 beginnt, sagt das
+      mit Seitenbezeichnungen. <code class="function">add_page_<wbr>label</code>
+      erwartet die Seite, von der an eine Zählung gilt, von 0 an gezählt;
+      die Zählart; und die Zahl, mit der die Zählung beginnt. Die Zählart
+      ist ein einzelnes Zeichen, angegeben als sein Code:
+      <code class="literal">0x44</code>, ein D, für Dezimalzahlen,
+      <code class="literal">0x72</code> und <code class="literal">0x52</code>, r und R, für
+      kleine und große römische Zahlen, <code class="literal">0x61</code> und
+      <code class="literal">0x41</code>, a und A, für Buchstaben.</p>
+<p class="para">Die Zählungen können in beliebiger Reihenfolge angegeben werden.
+      Seiten vor der ersten genannten werden wie ohne Bezeichnungen mit 1,
+      2, 3 nummeriert; ein Programm nennt also nur die Seiten, bei denen sich
+      etwas ändert.</p>
+<p class="para">Im Programm ist die erste Seite i, und die beiden Kapitel sind 1
+      und 2. Die Bezeichnungen sind für das Seitenfeld eines Readers
+      bestimmt: Ein Reader, der sie kennt, zeigt sie dort anstelle der
+      einfachen Zählung. Auf der Seite stehen sie nicht; sie dort mit
+      <code class="function">text</code> zu setzen, ist Sache des Programms.</p>
+</section>
+<section id="navigation-file" class="section">
+<h2 class="title"><span class="label">6.5. </span>Was in der Datei steht</h2>
+<pre class="screen">
+version 1.4
+bytes 2852 sum 62419
+pages 3
+page 1: 300 x 200 points, 248 bytes of content, 3 links
+page 2: 300 x 200 points, 40 bytes of content, 0 links
+page 3: 300 x 200 points, 43 bytes of content, 0 links
+font Helvetica (standard)
+font Helvetica-Bold (standard)
+link at 30 127 69.127 141 goes to tides
+link at 30 107 84.406 121 goes to currents
+link at 30 67 102.754 81 opens https://scaly.io/
+outline entry "The Harbour" -&#62; contents (entries under it)
+outline entry "Tides" -&#62; tides
+outline entry "Currents" -&#62; currents
+destination contents: page 1, 200 points from the bottom
+destination tides: page 2, 180 points from the bottom
+destination currents: page 3, 180 points from the bottom
+page labels from page 1: style r, beginning at 1
+page labels from page 2: style D, beginning at 1</pre>
+<p class="para">Die erste Seite hat drei Links, und deren Rechtecke sind so
+      angegeben, wie die Datei zählt, nämlich von der Unterkante der Seite
+      aus. Jedes Sprungziel ist eine Seite und eine Höhe, wieder von unten: Die 200 von
+      <code class="literal">contents</code> ist die Oberkante einer Seite, die 200
+      Punkt hoch ist. Das zweite <code class="literal">tides</code>, das das Programm
+      auf der dritten Seite vergeben wollte, ist nicht dabei.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="images.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Bilder</span></a><a rel="next" class="next" href="twice.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Die Datei schreiben, und Seiten zweimal setzen</span></a></nav>
+</footer>
+</body>
+</html>

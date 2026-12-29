@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 14. Groves und Knotenlisten – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="typesetting.html" title="Teil II. Satz">
+<link rel="next" href="processing.html" title="Kapitel 15. Regeln und das Verarbeitungsmodell">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../groves.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 14. Groves und Knotenlisten</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="processing.html" title="Kapitel 15. Regeln und das Verarbeitungsmodell"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../groves.html">English</a></nav>
+</header>
+<main id="text">
+<section id="groves" class="chapter">
+<h1 class="title"><span class="label">Kapitel 14. </span>Groves und Knotenlisten</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="groves.html#groves-classes"><span class="label">14.1. </span>Klassen von Knoten</a></li>
+<li class="section"><a href="groves.html#groves-properties"><span class="label">14.2. </span>Eigenschaften</a></li>
+<li class="section"><a href="groves.html#groves-axes"><span class="label">14.3. </span>Am Baum entlang</a></li>
+<li class="section"><a href="groves.html#groves-sets"><span class="label">14.4. </span>Knotenlisten als Folgen und als Mengen</a></li>
+<li class="section"><a href="groves.html#groves-reduce"><span class="label">14.5. </span>Falten, Abbilden, Fragen</a></li>
+<li class="section"><a href="groves.html#groves-named"><span class="label">14.6. </span>Benannte Knotenlisten</a></li>
+<li class="section"><a href="groves.html#groves-entities"><span class="label">14.7. </span>Entitäten und Notationen</a></li>
+<li class="section"><a href="groves.html#groves-second"><span class="label">14.8. </span>Ein zweites Dokument</a></li>
+<li class="section"><a href="groves.html#groves-cost"><span class="label">14.9. </span>Primitive und der Prolog</a></li>
+<li class="section"><a href="groves.html#groves-exercises"><span class="label">14.10. </span>Übungen</a></li>
+<li class="section"><a href="groves.html#groves-solutions"><span class="label">14.11. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Der Lehrgang hat das Dokument als einen Baum aus Elementen,
+    Attributen und Zeichen behandelt, und mit diesem Bild kommt man weit.
+    Dieses Kapitel liefert den Rest: den Grove, wie er in der Satzmaschine
+    vorliegt, mit seinen Klassen von Knoten und deren Eigenschaften, die
+    Deklarationen eines Dokuments als Knoten und die Prozeduren, die
+    Knotenlisten zerlegen, verknüpfen und zu einem Wert falten. Es nennt
+    auch, welche dieser Prozeduren in die Satzmaschine eingebaut und welche
+    in DSSSL geschrieben sind, denn davon hängt ab, was sie kosten. Und es
+    zeigt, wie ein Stylesheet ein zweites Dokument liest.</p>
+<section id="groves-classes" class="section">
+<h2 class="title"><span class="label">14.1. </span>Klassen von Knoten</h2>
+<p class="para">Wird ein Dokument geparst, so entsteht ein
+      <dfn class="firstterm">Grove</dfn><span id="groves-classes-indexterm-1" class="indexterm"></span>: Knoten, von denen jeder zu einer
+      <dfn class="firstterm">Klasse</dfn><span id="groves-classes-indexterm-2" class="indexterm"></span> gehört und
+      <dfn class="firstterm">Eigenschaften</dfn><span id="groves-classes-indexterm-3" class="indexterm"></span> hat, deren Werte Zeichenketten,
+      Zahlen, Symbole oder andere Knoten sind. Dass die Knoten einen Baum
+      bilden, ergibt sich daraus, dass einige Eigenschaften Knoten als Wert
+      haben. Die Norm zieht das Wort Grove (Hain) vor, weil andere
+      Eigenschaften quer durch den Baum zeigen: von einem Attribut auf eine
+      Entität, von einer Entität auf ihre Notation.</p>
+<p class="para">Jeder Knoten gibt an, zu welcher Klasse er gehört. Die Beispiele
+      dieses Kapitels verwenden die Werkbank aus
+      <a class="xref" href="expressions.html#expressions-workbench">Abschnitt 2.1</a> mit dem Kochbuch aus
+      <a class="xref" href="tree.html#tree-cookbook">Abschnitt 7.1</a> und einer Regel für das Element
+      <code class="literal">cookbook</code>. Die Datei
+      <code class="filename">classes.dsl</code> definiert</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (class node)
+  (node-property 'class-name node))
+
+(<span class="k">define</span> (soup) (element-with-id <span class="s">"soup"</span>))
+
+(<span class="k">define</span> (soup-title)
+  (node-list-first (children (soup))))</code></pre>
+<p class="para">und fragt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(class (current-node))         ==&#62; <span class="k">element</span>
+(class (soup))                 ==&#62; <span class="k">element</span>
+(class (node-list-first (children (soup-title)))) ==&#62; data-char
+(class (node-list-first (attributes (soup)))) ==&#62; attribute-assignment
+(class (current-root))         ==&#62; sgml-document
+(node-list-empty? (parent (current-node))) ==&#62; <span class="n">#t</span>
+(class (node-property 'origin (current-node))) ==&#62; sgml-document
+(gi (node-property 'document-element (current-root))) ==&#62; <span class="s">"cookbook"</span>
+(node-list-length (children (current-root))) ==&#62; <span class="n">0</span>
+(gi (current-root))            ==&#62; <span class="n">#f</span></code></pre>
+<p class="para">Mehr als vier Klassen begegnen einem Stylesheet für ein Dokument
+      wie das Kochbuch nie. Ein <code class="literal">element</code> ist ein Element.
+      Ein <code class="literal">data<span class="nb">-c</span>har</code> ist ein einzelnes Zeichen Text. Ein
+      <code class="literal">attribute-<wbr>assignment</code> ist ein einzelnes Attribut
+      eines Elements mit seinem Wert. Und von der Klasse
+      <code class="literal">sgml<span class="nb">-d</span>ocument</code> gibt es genau einen Knoten: die
+      Wurzel des Groves. Sie steht für das Dokument als Ganzes, und
+      <span id="groves-classes-indexterm-4" class="indexterm"></span><code class="literal">current<span class="nb">-r</span>oot</code> liefert sie von jeder Stelle
+      aus.</p>
+<p class="para">Die Wurzel ist nicht das äußerste Element. Das äußerste Element,
+      das <dfn class="firstterm">Dokumentelement</dfn><span id="groves-classes-indexterm-5" class="indexterm"></span>, hängt unter der Wurzel,
+      und zwar als Wert ihrer Eigenschaft
+      <code class="literal">document-<wbr>element</code>. Die letzten fünf Zeilen der
+      Liste zeigen, wie die beiden in dieser Satzmaschine zueinander
+      stehen, und halten die eine oder andere Überraschung bereit:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="groves-classes-indexterm-6" class="indexterm"></span><code class="literal">parent</code> liefert für das Dokumentelement die
+          leere Knotenliste. Ein Elternknoten ist immer ein Element; das,
+          woran das Dokumentelement hängt, ist sein
+          <dfn class="firstterm">Ursprung</dfn><span id="groves-classes-indexterm-7" class="indexterm"></span>, und die Eigenschaft
+          <code class="literal">origin</code> liefert die Wurzel.</p>
+</li>
+<li class="listitem"><p class="para">Auch <span id="groves-classes-indexterm-8" class="indexterm"></span><code class="literal">children</code> liefert für die Wurzel die
+          leere Knotenliste. Wer von der Wurzel aus nach unten will, fragt nach
+          ihrem <code class="literal">document-<wbr>element</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Wurzel hat keinen Namen: <code class="literal">gi</code> liefert
+          <code class="literal">#f</code>, wie für jeden Knoten, der kein Element
+          ist.</p>
+</li>
+</ul>
+</div>
+<p class="para">Deshalb ist eine <code class="literal">root</code>-Regel kein guter Ort, um
+      Fragen nach Elementen zu stellen, und deshalb ist der Lehrgang mit
+      seiner Werkbank in eine Regel für das Dokumentelement umgezogen,
+      sobald er ein Dokument hatte, bei dem sich das Fragen lohnt.</p>
+</section>
+<section id="groves-properties" class="section">
+<h2 class="title"><span class="label">14.2. </span>Eigenschaften</h2>
+<p class="para"><span id="groves-properties-indexterm-1" class="indexterm"></span><span id="groves-properties-indexterm-2" class="indexterm"></span>Die Prozeduren aus <a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a> sind Kurzformen. Ihnen
+      liegt eine einzige Prozedur zugrunde, die jede Eigenschaft jedes
+      Knotens liest:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(node-property <var class="replaceable">name</var> <var class="replaceable">node</var>)
+(node-property <var class="replaceable">name</var> <var class="replaceable">node</var> <span class="a">default:</span> <var class="replaceable">value</var>)</code></pre>
+<p class="para">Der Name der Eigenschaft ist ein Symbol. Die Datei
+      <code class="filename">properties.dsl</code> definiert einige Knoten und zwei
+      Prozeduren, die mit den Attributen eines Elements arbeiten,</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (soup) (element-with-id <span class="s">"soup"</span>))
+(<span class="k">define</span> (bread) (element-with-id <span class="s">"bread"</span>))
+
+(<span class="k">define</span> (first-letter)
+  (node-list-first (children (node-list-first (children (soup))))))
+
+(<span class="k">define</span> (attribute-names <span class="k">element</span>)
+  (map (<span class="k">lambda</span> (a) (node-property 'name a))
+       (node-list-&#62;list (attributes <span class="k">element</span>))))
+
+(<span class="k">define</span> (attribute-values <span class="k">element</span>)
+  (map data (node-list-&#62;list (attributes <span class="k">element</span>))))</code></pre>
+<p class="para">und liest Eigenschaften:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(node-property 'gi (soup))     ==&#62; <span class="s">"recipe"</span>
+(node-property '<span class="k">id</span> (soup))     ==&#62; <span class="s">"soup"</span>
+(gi (node-property 'parent (soup))) ==&#62; <span class="s">"cookbook"</span>
+(node-list-length (node-property 'content (soup))) ==&#62; <span class="n">5</span>
+(node-list-length (node-property 'attributes (soup))) ==&#62; <span class="n">3</span>
+(node-property 'char (first-letter)) ==&#62; <span class="n">#\T</span>
+(node-property 'gi (first-letter) <span class="a">default:</span> <span class="n">#f</span>) ==&#62; <span class="n">#f</span>
+(node-property 'colour (soup) <span class="a">default:</span> <span class="s">"no such property"</span>)
+  ==&#62; <span class="s">"no such property"</span>
+(attribute-names (bread))      ==&#62; (<span class="s">"id"</span> <span class="s">"serves"</span> <span class="s">"course"</span>)
+(attribute-values (bread))     ==&#62; (<span class="s">"bread"</span> <span class="s">"8"</span> <span class="s">"main"</span>)
+(node-property 'implied? (node-list-first (attributes (bread)))) ==&#62; <span class="n">#f</span>
+(data (attribute <span class="s">"serves"</span> (bread))) ==&#62; <span class="s">"8"</span></code></pre>
+<p class="para">Was die ersten fünf Zeilen tun, hat der Lehrgang mit
+      <code class="literal">gi</code>, <code class="literal">id</code>,
+      <code class="literal">parent</code>, <code class="literal">children</code> und
+      <span id="groves-properties-indexterm-3" class="indexterm"></span><code class="literal">attributes</code> getan: Die Eigenschaft
+      <code class="literal">content</code> eines Elements enthält seine Kinder, die
+      Eigenschaft <code class="literal">attributes</code> seine Attribute. Ein Zeichen
+      hat die Eigenschaft <code class="literal">char</code>, deren Wert das Zeichen
+      selbst ist (<a class="xref" href="quantities.html#quantities-characters">Abschnitt 6.5</a>).</p>
+<p class="para">Ein Knoten hat nur die Eigenschaften seiner Klasse. Ein Zeichen
+      hat kein <code class="literal">gi</code>, und danach zu fragen ist ein Fehler.
+      Das Stylesheet <code class="filename">missing.dsl</code> fragt die Wurzel nach
+      ihrem Namen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (node-property 'gi (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d missing.dsl xml.dcl empty.xml</kbd>
+dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
+<p class="para">Mit <code class="literal">default:</code> bekommt die Frage in jedem Fall
+      eine Antwort, und so fragt man einen Knoten, dessen Klasse man nicht
+      kennt. Die Satzmaschine unterscheidet nicht zwischen einer
+      Eigenschaft, die es in der Klasse nicht gibt, und einer, von der sie
+      noch nie gehört hat: Auch <code class="literal">'colour</code> ergibt den
+      Vorgabewert.</p>
+<p class="para"><span id="groves-properties-indexterm-4" class="indexterm"></span>Attribute sind Knoten der Klasse
+      <code class="literal">attribute-<wbr>assignment</code>, und
+      <code class="literal">attributes</code> liefert die Attribute eines Elements in
+      der Reihenfolge ihrer Deklaration. Ein Attributknoten hat einen
+      <code class="literal">name</code>; <code class="literal">data</code> liefert seinen Wert
+      als Zeichenkette. Die Liste für das Brot hat drei Attribute, obwohl im
+      Dokument nur zwei stehen: <code class="literal">course</code> ist mit dem Wert
+      vorhanden, den der Dokumenttyp als Vorgabe deklariert. Das hat
+      sich in <a class="xref" href="tree.html#tree-attributes">Abschnitt 7.3</a> schon mit
+      <code class="literal">attribute-<wbr>string</code> gezeigt. Die Prozedur
+      <span id="groves-properties-indexterm-5" class="indexterm"></span><code class="literal">attribute</code> liefert einen einzelnen Attributknoten
+      nach seinem Namen. Meistens genügt
+      <code class="literal">attribute-<wbr>string</code>. Die Knoten sind für Stylesheets
+      da, die alle Attribute eines Elements durchgehen, ohne deren Namen zu
+      kennen, zum Beispiel für eines, das ein Dokument kopiert.</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para">Für eine Knotenliste gibt es keine geschriebene Form. Die
+        Werkbank zeigt sie als
+        <samp class="computeroutput">#&#60;unknown object ...&#62;</samp>
+        (unbekanntes Objekt) mit einer Nummer, die sich von Lauf zu Lauf
+        ändert. Dasselbe gilt für den Wert einer Eigenschaft, wenn er ein
+        Knoten ist. Fragen Sie einen solchen Wert nach einer Zeichenkette,
+        einer Zahl oder einem Symbol, wie es die Beispiele hier tun: mit
+        <code class="literal">gi</code>, <code class="literal">data</code>,
+        <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> oder der Eigenschaft
+        <code class="literal">class<span class="nb">-n</span>ame</code>.</p>
+</aside>
+</section>
+<section id="groves-axes" class="section">
+<h2 class="title"><span class="label">14.3. </span>Am Baum entlang</h2>
+<p class="para"><span id="groves-axes-indexterm-1" class="indexterm"></span>In <a class="xref" href="tree.html#tree-search">Abschnitt 7.4</a> ging es mit
+      <code class="literal">children</code> und <code class="literal">descendants</code> nach
+      unten und mit <code class="literal">parent</code> und
+      <code class="literal">ancestor</code> nach oben. Die Datei
+      <code class="filename">axes.dsl</code> enthält die anderen Richtungen. Ihre
+      Definitionen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (names nodes)
+  (map gi (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (bread) (element-with-id <span class="s">"bread"</span>))
+
+(<span class="k">define</span> (first-em)
+  (node-list-first (select-elements (descendants (current-node)) <span class="s">"em"</span>)))
+
+(<span class="k">define</span> (first-intro)
+  (node-list-first (select-elements (descendants (current-node)) <span class="s">"intro"</span>)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(names (ancestors (first-em))) ==&#62; (<span class="s">"cookbook"</span> <span class="s">"recipe"</span> <span class="s">"intro"</span>)
+(gi (ancestor <span class="s">"recipe"</span> (first-em))) ==&#62; <span class="s">"recipe"</span>
+(names (preced (bread)))       ==&#62; (<span class="s">"title"</span> <span class="s">"recipe"</span>)
+(names (follow (bread)))       ==&#62; (<span class="s">"recipe"</span>)
+(ids (ipreced (bread)))        ==&#62; (<span class="s">"soup"</span>)
+(ids (ifollow (bread)))        ==&#62; (<span class="s">"pears"</span>)
+(names (rsiblings (bread)))    ==&#62; (<span class="s">"title"</span> <span class="s">"recipe"</span> <span class="s">"recipe"</span> <span class="s">"recipe"</span>)
+(node-list-length (children (first-intro))) ==&#62; <span class="n">67</span>
+(names (select-by-class (children (first-intro)) '<span class="k">element</span>)) ==&#62; (<span class="s">"em"</span>)
+(node-list-length (select-by-class (children (first-intro)) 'data-char))
+  ==&#62; <span class="n">66</span>
+(node-list-length (descendants (bread))) ==&#62; <span class="n">152</span>
+(node-list-length (subtree (bread))) ==&#62; <span class="n">153</span></code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="groves-axes-indexterm-2" class="indexterm"></span><code class="literal">ancestors</code></dt>
+<dd class="listitem"><p class="para">liefert alle Elemente, die einen Knoten umgeben, das äußerste
+            zuerst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="groves-axes-indexterm-3" class="indexterm"></span><code class="literal">preced</code>, <span id="groves-axes-indexterm-4" class="indexterm"></span><code class="literal">follow</code></dt>
+<dd class="listitem"><p class="para">liefern die Geschwister vor und hinter einem Knoten, in der
+            Reihenfolge des Dokuments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="groves-axes-indexterm-5" class="indexterm"></span><code class="literal">ipreced</code>, <span id="groves-axes-indexterm-6" class="indexterm"></span><code class="literal">ifollow</code></dt>
+<dd class="listitem"><p class="para">liefern nur den Geschwisterknoten unmittelbar davor
+            beziehungsweise unmittelbar dahinter; gibt es keinen, liefern
+            sie die leere Knotenliste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="groves-axes-indexterm-7" class="indexterm"></span><code class="literal">rsiblings</code></dt>
+<dd class="listitem"><p class="para">liefert alle Geschwister, den Knoten selbst
+            eingeschlossen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="groves-axes-indexterm-8" class="indexterm"></span><code class="literal">subtree</code></dt>
+<dd class="listitem"><p class="para">liefert einen Knoten und alle seine Nachkommen: einen mehr
+            als <code class="literal">descendants</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Kinder eines Elements mit Text sind überwiegend Zeichen: Die
+      Einleitung der Suppe hat 67 Kinder, und nur eines davon ist ein
+      Element. <span id="groves-axes-indexterm-9" class="indexterm"></span><code class="literal">select-<wbr>by-<wbr>class</code> behält die Knoten einer
+      einzigen Klasse und führt so auf kurzem Weg zu den Elementen unter den
+      Kindern eines Knotens oder zu seinen Zeichen.</p>
+</section>
+<section id="groves-sets" class="section">
+<h2 class="title"><span class="label">14.4. </span>Knotenlisten als Folgen und als Mengen</h2>
+<p class="para"><span id="groves-sets-indexterm-1" class="indexterm"></span>Eine Knotenliste hat eine Reihenfolge, und ein Knoten kann mehr
+      als einmal darin vorkommen. Die meisten Knotenlisten, denen ein
+      Stylesheet begegnet, stammen aus dem Baum. Sie stehen in der
+      Reihenfolge des Dokuments und enthalten jeden Knoten einmal. Sobald
+      Listen von Hand zusammengesetzt werden, ist beides nicht mehr sicher.
+      Die Datei <code class="filename">sets.dsl</code> definiert</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (recipes)
+  (select-elements (children (current-node)) <span class="s">"recipe"</span>))
+
+(<span class="k">define</span> (soup)  (element-with-id <span class="s">"soup"</span>))
+(<span class="k">define</span> (bread) (element-with-id <span class="s">"bread"</span>))
+(<span class="k">define</span> (pears) (element-with-id <span class="s">"pears"</span>))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(ids (recipes))                ==&#62; (<span class="s">"soup"</span> <span class="s">"bread"</span> <span class="s">"pears"</span>)
+(ids (node-list (pears) (soup))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(ids (node-list (pears) (soup) (pears))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span> <span class="s">"pears"</span>)
+(ids (node-list-reverse (recipes))) ==&#62; (<span class="s">"pears"</span> <span class="s">"bread"</span> <span class="s">"soup"</span>)
+(ids (node-list-head (recipes) <span class="n">2</span>)) ==&#62; (<span class="s">"soup"</span> <span class="s">"bread"</span>)
+(ids (node-list-tail (recipes) <span class="n">2</span>)) ==&#62; (<span class="s">"pears"</span>)
+(ids (node-list-sublist (recipes) <span class="n">1</span> <span class="n">2</span>)) ==&#62; (<span class="s">"bread"</span>)
+(<span class="k">id</span> (node-list-last (recipes))) ==&#62; <span class="s">"pears"</span>
+(ids (node-list-remove-duplicates (node-list (pears) (soup) (pears))))
+  ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(ids (node-list-union (pears) (soup) (pears))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(ids (node-list-intersection (recipes) (node-list (pears) (soup))))
+  ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span>)
+(ids (node-list-difference (recipes) (bread))) ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span>)
+(ids (sort-in-tree-order (node-list (pears) (soup))))
+  ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span>)
+(node-list-contains? (recipes) (soup)) ==&#62; <span class="n">#t</span>
+(node-list=? (soup) (node-list-first (recipes))) ==&#62; <span class="n">#t</span>
+(tree-before? (soup) (pears))  ==&#62; <span class="n">#t</span></code></pre>
+<p class="para"><span id="groves-sets-indexterm-2" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist</code> reiht Knotenlisten so aneinander, wie
+      sie kommen: die Birnen vor der Suppe, und die Birnen zweimal, wenn sie
+      zweimal angegeben sind. <span id="groves-sets-indexterm-3" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>reverse</code>,
+      <span id="groves-sets-indexterm-4" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-h</span>ead</code>, <span id="groves-sets-indexterm-5" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-t</span>ail</code>,
+      <span id="groves-sets-indexterm-6" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code> und
+      <span id="groves-sets-indexterm-7" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-l</span>ast</code> behandeln eine Knotenliste als
+      Folge. Die Positionen zählen ab 0, und die zweite Zahl von
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code> ist die Position, vor der die
+      Teilliste endet, wie bei <code class="literal">substring</code>.</p>
+<p class="para">Die nächste Gruppe behandelt Knotenlisten als Mengen.
+      <span id="groves-sets-indexterm-8" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code> behält von jedem Knoten
+      das erste Vorkommen. <span id="groves-sets-indexterm-9" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code> ist
+      <code class="literal">node<span class="nb">-l</span>ist</code> ohne die Duplikate;
+      <span id="groves-sets-indexterm-10" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>intersection</code> behält, was in beiden Listen
+      steht, und <span id="groves-sets-indexterm-11" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>difference</code>, was in der ersten
+      steht und nicht in der zweiten. Keine dieser Prozeduren sortiert: Das
+      Ergebnis steht in der Reihenfolge, in der die Knoten angetroffen
+      wurden. Wird nach einer solchen Operation die Reihenfolge des
+      Dokuments gebraucht, stellt <span id="groves-sets-indexterm-12" class="indexterm"></span><code class="literal">sort<span class="nb">-i</span>n-<wbr>tree-<wbr>order</code> sie
+      wieder her.</p>
+<p class="para">Knoten haben eine Identität. <span id="groves-sets-indexterm-13" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist=?</code> ist
+      wahr, wenn zwei Knotenlisten dieselben Knoten in derselben Reihenfolge
+      enthalten. Damit lässt sich also fragen, ob zwei Ausdrücke beim selben
+      Knoten angekommen sind. <span id="groves-sets-indexterm-14" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>contains?</code> fragt,
+      ob ein Knoten in einer Liste vorkommt, und
+      <span id="groves-sets-indexterm-15" class="indexterm"></span><code class="literal">tree<span class="nb">-b</span>efore?</code>, ob ein Knoten im Dokument vor einem
+      anderen steht.</p>
+</section>
+<section id="groves-reduce" class="section">
+<h2 class="title"><span class="label">14.5. </span>Falten, Abbilden, Fragen</h2>
+<p class="para"><span id="groves-reduce-indexterm-1" class="indexterm"></span>In <a class="xref" href="tree.html#tree-through">Abschnitt 7.7</a> wurde eine Knotenliste erst mit
+      einer ausgeschriebenen Rekursion durchlaufen, dann mit
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>. Es gibt eine ganze Familie solcher
+      Prozeduren. Jede von ihnen nimmt eine Prozedur und wendet sie auf die
+      Knoten einer Liste an. Die Datei <code class="filename">reduce.dsl</code>
+      definiert</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (names nodes)
+  (map gi (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (all name)
+  (select-elements (descendants (current-node)) name))
+
+(<span class="k">define</span> (amount item)
+  (<span class="k">or</span> (string-&#62;number (<span class="k">or</span> (attribute-string <span class="s">"amount"</span> item) <span class="s">""</span>)) <span class="n">0</span>))
+
+(<span class="k">define</span> (dessert? recipe)
+  (equal? (attribute-string <span class="s">"course"</span> recipe) <span class="s">"dessert"</span>))
+
+(<span class="k">define</span> (recipe-of node)
+  (ancestor <span class="s">"recipe"</span> node))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(node-list-reduce (all <span class="s">"item"</span>)
+                  (<span class="k">lambda</span> (sum item) (+ sum (amount item)))
+                  <span class="n">0</span>)
+  ==&#62; <span class="n">1915</span>
+(node-list-reduce (all <span class="s">"recipe"</span>)
+                  (<span class="k">lambda</span> (longest recipe)
+                    (max longest (node-list-length (children recipe))))
+                  <span class="n">0</span>)
+  ==&#62; <span class="n">6</span>
+(node-list-some? dessert? (all <span class="s">"recipe"</span>)) ==&#62; <span class="n">#t</span>
+(node-list-every? dessert? (all <span class="s">"recipe"</span>)) ==&#62; <span class="n">#f</span>
+(ids (node-list-filter dessert? (all <span class="s">"recipe"</span>))) ==&#62; (<span class="s">"pears"</span>)
+(node-list-count (all <span class="s">"see"</span>))  ==&#62; <span class="n">3</span>
+(ids (node-list-map recipe-of (all <span class="s">"see"</span>))) ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span> <span class="s">"pears"</span>)
+(ids (node-list-union-map recipe-of (all <span class="s">"see"</span>))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(names (node-list-map (<span class="k">lambda</span> (recipe) (node-list-first (children recipe)))
+                      (all <span class="s">"recipe"</span>)))
+  ==&#62; (<span class="s">"title"</span> <span class="s">"title"</span> <span class="s">"title"</span>)
+(match-element? <span class="s">"recipe"</span> (element-with-id <span class="s">"soup"</span>)) ==&#62; <span class="n">#t</span>
+(match-element? '(<span class="s">"cookbook"</span> <span class="s">"recipe"</span>) (element-with-id <span class="s">"soup"</span>)) ==&#62; <span class="n">#t</span>
+(match-element? '(<span class="s">"recipe"</span> <span class="s">"title"</span>) (element-with-id <span class="s">"soup"</span>)) ==&#62; <span class="n">#f</span></code></pre>
+<p class="para"><span id="groves-reduce-indexterm-2" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code> ist die allgemeine unter ihnen:
+      die Rekursion aus <a class="xref" href="lists.html#lists-recursion">Abschnitt 5.4</a> als Prozedur. Sie
+      nimmt eine Knotenliste, eine Prozedur mit zwei Argumenten und einen
+      Startwert. Die übergebene Prozedur wird für jeden Knoten der Reihe nach
+      aufgerufen, mit dem bisherigen Ergebnis und dem Knoten; was sie
+      liefert, ist das bisherige Ergebnis für den nächsten Knoten. Der erste
+      Ausdruck addiert die Mengenangaben aller Zutaten des Buchs (eine Zahl
+      ohne Bedeutung, Kilogramm und Milliliter durcheinander, aber eine
+      Summe). Der zweite sucht die größte Zahl von Kindern, die ein Rezept
+      hat. Wann immer Sie gerade eine Rekursion schreiben wollen, die eine
+      Knotenliste auf einen einzigen Wert eindampft: Hier ist sie
+      schon.</p>
+<p class="para"><span id="groves-reduce-indexterm-3" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code> und
+      <span id="groves-reduce-indexterm-4" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>every?</code> fragen, ob ein Prädikat für
+      mindestens einen Knoten beziehungsweise für alle gilt.
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> behält die Knoten, für die es gilt,
+      und <span id="groves-reduce-indexterm-5" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code> zählt die Knoten einer Liste,
+      jeden nur einmal.</p>
+<p class="para"><span id="groves-reduce-indexterm-6" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> ist nicht
+      <code class="literal">map</code>. Die übergebene Prozedur muss für jeden Knoten
+      eine Knotenliste liefern, und das Ergebnis ist eine einzige
+      Knotenliste, in der alle diese Listen aneinandergereiht sind. So
+      lassen sich Fragen wie die nach den
+      <span class="quote">„Rezepten aller Verweise“</span> beantworten: drei Verweise, drei Rezepte,
+      die Birnen zweimal. <span id="groves-reduce-indexterm-7" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code> tut
+      dasselbe, entfernt aber die Duplikate und stellt an den Anfang, was
+      der letzte Knoten liefert. Soll aus einer Knotenliste eine Liste von
+      Zeichenketten oder Zahlen werden, bleibt es bei
+      <code class="literal">map</code>, angewendet auf das Ergebnis von
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>.</p>
+<p class="para"><span id="groves-reduce-indexterm-8" class="indexterm"></span><code class="literal">match-<wbr>element?</code> fragt, ob auf einen Knoten ein
+      Muster passt, wie es auch <code class="literal">select-<wbr>elements</code> nimmt: ein
+      Name oder eine Liste von Namen, in der das Element selbst zuletzt steht
+      (<a class="xref" href="tree.html#tree-search">Abschnitt 7.4</a>).</p>
+</section>
+<section id="groves-named" class="section">
+<h2 class="title"><span class="label">14.6. </span>Benannte Knotenlisten</h2>
+<p class="para"><span id="groves-named-indexterm-1" class="indexterm"></span>Manche Eigenschaften haben als Wert eine Knotenliste, deren Knoten
+      sich über einen Namen holen lassen. Die Elemente, die eine ID haben,
+      bilden eine solche Liste, und zwar in der Eigenschaft
+      <code class="literal">elements</code> der Wurzel; die Deklarationen des
+      Dokumenttyps bilden weitere. Die Datei
+      <code class="filename">named.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (with-ids)
+  (node-property 'elements (current-root)))
+
+(<span class="k">define</span> (doctype)
+  (node-property 'governing-doctype (current-root)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(named-node-list? (with-ids))  ==&#62; <span class="n">#t</span>
+(named-node-list? (children (current-node))) ==&#62; <span class="n">#f</span>
+(node-list-length (with-ids))  ==&#62; <span class="n">3</span>
+(named-node-list-names (with-ids)) ==&#62; (<span class="s">"soup"</span> <span class="s">"bread"</span> <span class="s">"pears"</span>)
+(gi (named-node <span class="s">"bread"</span> (with-ids))) ==&#62; <span class="s">"recipe"</span>
+(node-list-empty? (named-node <span class="s">"cake"</span> (with-ids))) ==&#62; <span class="n">#t</span>
+(node-property 'name (doctype)) ==&#62; <span class="s">"cookbook"</span>
+(named-node-list-names (node-property 'element-types (doctype)))
+  ==&#62; (<span class="s">"title"</span> <span class="s">"intro"</span> <span class="s">"item"</span> <span class="s">"steps"</span> <span class="s">"em"</span> <span class="s">"note"</span> <span class="s">"cookbook"</span> <span class="s">"recipe"</span> <span class="s">"step"</span> <span class="s">"ingredients"</span> <span class="s">"see"</span>)</code></pre>
+<p class="para"><span id="groves-named-indexterm-2" class="indexterm"></span><span id="groves-named-indexterm-3" class="indexterm"></span><code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code> liefert die Namen,
+      <span id="groves-named-indexterm-4" class="indexterm"></span><code class="literal">named<span class="nb">-n</span>ode</code> liefert den Knoten zu einem Namen oder
+      die leere Knotenliste. Mit der ersten Prozedur kommt ein Stylesheet
+      ohne Suche an alle IDs eines Dokuments; die zweite leistet das, was
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> tut.</p>
+<p class="para">Auch der Dokumenttyp ist ein Knoten. Die Eigenschaft
+      <code class="literal">governing-<wbr>doctype</code> der Wurzel liefert ihn, und seine
+      Eigenschaft <code class="literal">element-<wbr>types</code> ist die benannte
+      Knotenliste der deklarierten Elemente. Ihre Reihenfolge wird von der
+      Satzmaschine bestimmt und ist nicht die der Deklarationen.</p>
+</section>
+<section id="groves-entities" class="section">
+<h2 class="title"><span class="label">14.7. </span>Entitäten und Notationen</h2>
+<p class="para"><span id="groves-entities-indexterm-1" class="indexterm"></span>Ein Dokument mit Bildern enthält diese Bilder nicht selbst. Es
+      nennt sie, und zwar über Entitäten, die der Dokumenttyp deklariert,
+      jede mit einer Datei und einer Notation, die angibt, von welcher Art
+      die Datei ist. Das Dokument <code class="filename">album.xml</code> tut das und
+      hat außerdem eine Entität für ein Stück Text:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> album [
+  <span class="d">&#60;!ELEMENT</span> album   (title, picture+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> picture (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> picture
+            file    ENTITY  <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!NOTATION</span> png PUBLIC <span class="s">"-//Example//NOTATION Portable Network Graphics//EN"</span>
+                 <span class="s">"image/png"</span>&#62;
+  <span class="d">&#60;!NOTATION</span> jpeg SYSTEM <span class="s">"image/jpeg"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> soup  SYSTEM <span class="s">"pictures/soup.png"</span> NDATA png&#62;
+  <span class="d">&#60;!ENTITY</span> bread SYSTEM <span class="s">"pictures/bread.jpg"</span> NDATA jpeg&#62;
+  <span class="d">&#60;!ENTITY</span> maker <span class="s">"The Kitchen Press"</span>&#62;
+]&#62;
+&#60;<span class="t">album</span>&#62;
+  &#60;<span class="t">title</span>&#62;Pictures by <span class="e">&#38;maker;</span>&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"soup"</span>&#62;The soup, served.&#60;/<span class="t">picture</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"bread"</span>&#62;The bread in the pan.&#60;/<span class="t">picture</span>&#62;
+&#60;/<span class="t">album</span>&#62;</code></pre>
+<p class="para">Das Attribut <code class="literal">file</code> ist vom Typ
+      <code class="literal">ENTITY</code>: Sein Wert ist der Name einer Entität. Von
+      diesem Namen zu der Datei gelangt ein Stylesheet über eine Gruppe von
+      Prozeduren, die den Namen einer Entität oder einer Notation nehmen. Die
+      Werkbank <code class="filename">entities.dsl</code> hat eine Regel für
+      <code class="literal">album</code> und diese Definitionen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (picture n)
+  (node-list-ref (children (current-node)) n))
+
+(<span class="k">define</span> (doctype)
+  (node-property 'governing-doctype (current-root)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(data (node-list-first (children (current-node))))
+  ==&#62; <span class="s">"Pictures by The Kitchen Press"</span>
+(attribute-string <span class="s">"file"</span> (picture <span class="n">1</span>)) ==&#62; <span class="s">"soup"</span>
+(entity-system-id (attribute-string <span class="s">"file"</span> (picture <span class="n">1</span>)))
+  ==&#62; <span class="s">"pictures/soup.png"</span>
+(entity-notation (attribute-string <span class="s">"file"</span> (picture <span class="n">1</span>))) ==&#62; <span class="s">"png"</span>
+(entity-type <span class="s">"soup"</span>)           ==&#62; ndata
+(entity-public-id <span class="s">"soup"</span>)      ==&#62; <span class="n">#f</span>
+(entity-type <span class="s">"maker"</span>)          ==&#62; text
+(entity-text <span class="s">"maker"</span>)          ==&#62; <span class="s">"The Kitchen Press"</span>
+(entity-system-id <span class="s">"cake"</span>)      ==&#62; <span class="n">#f</span>
+(notation-system-id <span class="s">"png"</span>)     ==&#62; <span class="s">"image/png"</span>
+(notation-public-id <span class="s">"png"</span>)
+  ==&#62; <span class="s">"-//Example//NOTATION Portable Network Graphics//EN"</span>
+(notation-public-id <span class="s">"jpeg"</span>)    ==&#62; <span class="n">#f</span>
+(named-node-list-names (node-property 'notations (doctype)))
+  ==&#62; (<span class="s">"png"</span> <span class="s">"jpeg"</span>)
+(named-node-list-names (node-property 'general-entities (doctype)))
+  ==&#62; (<span class="s">"lt"</span> <span class="s">"apos"</span> <span class="s">"soup"</span> <span class="s">"quot"</span> <span class="s">"gt"</span> <span class="s">"bread"</span> <span class="s">"amp"</span> <span class="s">"maker"</span>)</code></pre>
+<p class="para">Die erste Zeile zeigt, was aus der Textentität geworden ist: Im
+      Baum ist nichts von ihr übrig. Der Parser hat die Referenz
+      <code class="literal">&#38;maker;</code> durch ihren Text ersetzt, und der Titel
+      enthält dessen Zeichen. Unter ihrem Namen ist die Entität weiterhin
+      bekannt: <span id="groves-entities-indexterm-2" class="indexterm"></span><code class="literal">entity<span class="nb">-t</span>ype</code> liefert
+      <code class="literal">text</code>, und <span id="groves-entities-indexterm-3" class="indexterm"></span><code class="literal">entity<span class="nb">-t</span>ext</code> liefert den
+      Ersetzungstext.</p>
+<p class="para"><span id="groves-entities-indexterm-4" class="indexterm"></span>Für die Bilder liefert <span id="groves-entities-indexterm-5" class="indexterm"></span><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code> die
+      Datei, wie sie in der Deklaration steht, und
+      <span id="groves-entities-indexterm-6" class="indexterm"></span><code class="literal">entity-<wbr>notation</code> den Namen der Notation; der Typ ist
+      <code class="literal">ndata</code>, also Daten, die kein SGML sind.
+      <span id="groves-entities-indexterm-7" class="indexterm"></span><code class="literal">notation-<wbr>system<span class="nb">-i</span>d</code> und
+      <span id="groves-entities-indexterm-8" class="indexterm"></span><code class="literal">notation-<wbr>public<span class="nb">-i</span>d</code> liefern, was in der Deklaration
+      der Notation steht. Alle diese Prozeduren liefern
+      <code class="literal">#f</code>, wenn es nichts zu liefern gibt: bei einer
+      Entität, die nicht deklariert ist, oder einem Bezeichner, der nicht
+      angegeben wurde. Mit dem Systembezeichner der Entität kann eine Regel
+      für <code class="literal">picture</code> ein Flow-Objekt
+      <code class="literal">external-<wbr>graphic</code> erzeugen
+      (<a class="xref" href="graphics.html">Kapitel 22, „Grafik und Mathematik“</a>), und anhand der Notation kann sie
+      entscheiden, ob die Satzmaschine eine Datei dieser Art überhaupt setzen
+      kann.</p>
+<p class="para">Die letzten beiden Zeilen lesen dieselben Deklarationen als
+      benannte Knotenlisten des Dokumenttyps. Unter den allgemeinen Entitäten
+      sind fünf, die hier niemand deklariert hat: die vordefinierten von XML.
+      Sie kommen mit der SGML-Deklaration für XML.</p>
+</section>
+<section id="groves-second" class="section">
+<h2 class="title"><span class="label">14.8. </span>Ein zweites Dokument</h2>
+<p class="para"><span id="groves-second-indexterm-1" class="indexterm"></span>Ein Stylesheet ist nicht auf das Dokument beschränkt, mit dem es
+      gestartet wurde. <span id="groves-second-indexterm-2" class="indexterm"></span><code class="literal">sgml<span class="nb">-p</span>arse</code> nimmt den Namen einer
+      Datei, parst sie und liefert die Wurzel ihres Groves:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(sgml-parse <var class="replaceable">file</var>)</code></pre>
+<p class="para">Alles aus diesem Kapitel und aus <a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a>
+      funktioniert dann mit diesem Grove wie mit dem ersten. Zu den Beispielen
+      gehört ein zweites Dokument, <code class="filename">stock/<wbr>pantry.xml</code>, in
+      dem steht, was im Haus ist:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> pantry [
+  <span class="d">&#60;!ELEMENT</span> pantry (have+)&#62;
+  <span class="d">&#60;!ELEMENT</span> have   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> have
+            amount  CDATA  <span class="k">#IMPLIED</span>
+            unit    CDATA  <span class="k">#IMPLIED</span>&#62;
+]&#62;
+&#60;<span class="t">pantry</span>&#62;
+  &#60;<span class="t">have</span> <span class="a">amount</span>=<span class="s">"2"</span> <span class="a">unit</span>=<span class="s">"kg"</span>&#62;flour&#60;/<span class="t">have</span>&#62;
+  &#60;<span class="t">have</span>&#62;salt&#60;/<span class="t">have</span>&#62;
+  &#60;<span class="t">have</span> <span class="a">amount</span>=<span class="s">"1"</span> <span class="a">unit</span>=<span class="s">"kg"</span>&#62;sugar&#60;/<span class="t">have</span>&#62;
+  &#60;<span class="t">have</span> <span class="a">amount</span>=<span class="s">"3"</span>&#62;onions&#60;/<span class="t">have</span>&#62;
+&#60;/<span class="t">pantry</span>&#62;</code></pre>
+<p class="para"><span id="groves-second-indexterm-3" class="indexterm"></span>Eine Schwierigkeit gibt es, und es ist die aus
+      <a class="xref" href="first-run.html#first-run-setup">Abschnitt 1.2</a>: Dem Parser muss gesagt werden, dass
+      die Datei XML ist. Auf der Kommandozeile geschieht das, indem man
+      <code class="filename">xml.dcl</code> vor dem Dokument angibt.
+      <code class="literal">sgml<span class="nb">-p</span>arse</code> nimmt den Namen einer einzigen Datei und
+      hat keinen Platz für eine Deklaration. Der Parser sucht jedoch im
+      Verzeichnis jedes Dokuments, das er öffnet, nach einer Datei mit dem
+      Namen <code class="filename">catalog</code>, und ein Katalog kann die
+      SGML-Deklaration für die Dokumente nennen, die neben ihm liegen. Deshalb
+      liegt das zweite Dokument in einem eigenen Verzeichnis, zusammen mit
+      einer Datei <code class="filename">catalog</code> aus einer Zeile:</p>
+<pre class="programlisting">
+<code>SGMLDECL "../xml.dcl"</code></pre>
+<p class="para">(Ein Katalog im Verzeichnis des Stylesheets wäre keine Lösung. Er
+      würde auch für das Stylesheet gelten, und das ist ein SGML-Dokument, das
+      nicht als XML gelesen werden darf.) Die Datei
+      <code class="filename">second.dsl</code>, wieder mit einer Regel für
+      <code class="literal">cookbook</code>, definiert</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (names nodes)
+  (map gi (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (pantry)
+  (node-property 'document-element (sgml-parse <span class="s">"stock/pantry.xml"</span>)))
+
+(<span class="k">define</span> (stocked)
+  (map data (node-list-&#62;list (children (pantry)))))
+
+(<span class="k">define</span> (items)
+  (select-elements (descendants (current-node)) <span class="s">"item"</span>))
+
+(<span class="k">define</span> (to-buy)
+  (node-list-filter
+    (<span class="k">lambda</span> (item) (not (member (data item) (stocked))))
+    (items)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(gi (pantry))                  ==&#62; <span class="s">"pantry"</span>
+(names (children (pantry)))    ==&#62; (<span class="s">"have"</span> <span class="s">"have"</span> <span class="s">"have"</span> <span class="s">"have"</span>)
+(stocked)                      ==&#62; (<span class="s">"flour"</span> <span class="s">"salt"</span> <span class="s">"sugar"</span> <span class="s">"onions"</span>)
+(attribute-string <span class="s">"amount"</span> (node-list-first (children (pantry))))
+  ==&#62; <span class="s">"2"</span>
+(node-list=? (pantry) (pantry)) ==&#62; <span class="n">#t</span>
+(node-list=? (node-property 'grove-root (pantry)) (current-root)) ==&#62; <span class="n">#f</span>
+(node-list-length (items))     ==&#62; <span class="n">10</span>
+(map data (node-list-&#62;list (to-buy)))
+  ==&#62; (<span class="s">"tomatoes"</span> <span class="s">"vegetable stock"</span> <span class="s">"water"</span> <span class="s">"pears"</span> <span class="s">"water"</span>)</code></pre>
+<p class="para"><code class="literal">pantry</code> geht von der Wurzel des zweiten Groves zu
+      dessen Dokumentelement. Das zweite Dokument wird nur einmal geparst,
+      gleichgültig, wie oft <code class="literal">sgml<span class="nb">-p</span>arse</code> mit seinem Namen
+      aufgerufen wird: Die beiden Aufrufe in der fünften Zeile liefern
+      denselben Knoten. Die sechste Zeile zeigt, dass es wirklich zwei Groves
+      gibt, jeden mit einer eigenen Wurzel. <code class="literal">current<span class="nb">-r</span>oot</code>,
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> ohne Angabe eines Knotens und die
+      anderen Prozeduren, bei denen von <span class="quote">„dem Dokument“</span> die Rede
+      ist, meinen den Grove des aktuellen Knotens.</p>
+<p class="para">Die letzte Zeile nutzt beide Groves: Sie liefert von den zehn
+      Zutaten des Kochbuchs diejenigen, deren Text nicht unter den Vorräten in
+      der Speisekammer vorkommt. Das Stylesheet
+      <code class="filename">shopping.dsl</code> macht daraus mit dem
+      Transformations-Backend eine Liste
+      (<a class="xref" href="first-transformation.html#first-transformation-text">Abschnitt 13.3</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (pantry)
+  (node-property 'document-element (sgml-parse <span class="s">"stock/pantry.xml"</span>)))
+
+(<span class="k">define</span> (stocked? name)
+  (node-list-some? (<span class="k">lambda</span> (have) (equal? (data have) name))
+                   (children (pantry))))
+
+(<span class="k">element</span> cookbook
+  (process-node-list
+    (select-elements (descendants (current-node)) <span class="s">"item"</span>)))
+
+(<span class="k">element</span> item
+  (<span class="k">if</span> (stocked? (data (current-node)))
+      (empty-sosofo)
+      (line (data (current-node))
+            <span class="s">" (for "</span> (<span class="k">id</span> (ancestor <span class="s">"recipe"</span>)) <span class="s">")"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d shopping.dsl xml.dcl cookbook.xml</kbd>
+tomatoes (for soup)
+vegetable stock (for soup)
+water (for bread)
+pears (for pears)
+water (for pears)</pre>
+<p class="para">Lässt sich eine Datei nicht öffnen, so wird das gemeldet, und
+      <code class="literal">sgml<span class="nb">-p</span>arse</code> liefert dann eine Wurzel ohne
+      Dokumentelement. Meldungen zum zweiten Dokument nennen dessen
+      Dateinamen, ebenso wie Meldungen zum ersten Dokument dessen Dateinamen
+      nennen.</p>
+</section>
+<section id="groves-cost" class="section">
+<h2 class="title"><span class="label">14.9. </span>Primitive und der Prolog</h2>
+<p class="para">Nicht alle Prozeduren dieses Kapitels sind auf dieselbe Weise
+      gebaut. Einige sind <dfn class="firstterm">Primitive</dfn><span id="groves-cost-indexterm-1" class="indexterm"></span>, also Teil der
+      Satzmaschine. Die anderen sind in DSSSL definiert, in einer Datei mit
+      Definitionen, die die Satzmaschine vor jedem Stylesheet liest: ihrem
+      <dfn class="firstterm">Prolog</dfn><span id="groves-cost-indexterm-2" class="indexterm"></span>. Die Norm selbst beschreibt die meisten
+      von ihnen durch solche Definitionen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Primitive</th>
+<th class="entry" scope="col">Im Prolog definiert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-p</span>roperty</code>,
+              <code class="literal">children</code>, <code class="literal">parent</code>,
+              <code class="literal">ancestor</code>, <code class="literal">descendants</code>,
+              <code class="literal">attributes</code>, <code class="literal">preced</code>,
+              <code class="literal">follow</code></td>
+<td class="entry"><code class="literal">current<span class="nb">-r</span>oot</code>,
+              <code class="literal">ancestors</code>, <code class="literal">subtree</code>,
+              <code class="literal">ipreced</code>, <code class="literal">ifollow</code>,
+              <code class="literal">rsiblings</code>,
+              <code class="literal">attribute</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>first</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>ef</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>empty?</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>reverse</code>,
+              <code class="literal">node<span class="nb">-l</span>ist=?</code></td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-l</span>ast</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-h</span>ead</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-t</span>ail</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code>,
+              <span id="groves-cost-indexterm-3" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>contains?</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code>,
+              <code class="literal">select-<wbr>elements</code>,
+              <code class="literal">select-<wbr>by-<wbr>class</code>,
+              <code class="literal">match-<wbr>element?</code></td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>every?</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>,
+              <code class="literal">named<span class="nb">-n</span>ode</code>,
+              <code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code>,
+              <code class="literal">sgml<span class="nb">-p</span>arse</code>, die Prozeduren für Entitäten
+              und Notationen</td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>intersection</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>difference</code>,
+              <code class="literal">sort<span class="nb">-i</span>n-<wbr>tree-<wbr>order</code>,
+              <code class="literal">tree<span class="nb">-b</span>efore?</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="groves-cost-indexterm-4" class="indexterm"></span>Bei einem Dokument von der Größe des Kochbuchs spielt der
+      Unterschied keine Rolle. Bei einem Dokument mit Tausenden von Elementen
+      kann er ins Gewicht fallen. Prozeduren, die eine Liste einmal durchgehen
+      (<code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>,
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>,
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>), kosten ungefähr so viel wie ein
+      Primitiv. Für Prozeduren, die jeden Knoten mit jedem anderen
+      vergleichen, gilt das nicht. Bei einer Liste von 3000 Elementen
+      brauchten <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> und
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> auf dem Rechner, auf dem dieses
+      Kapitel entstand, keine messbare Zeit;
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code> und
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code> brauchten eine halbe
+      Sekunde, und <code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code> der Liste mit sich
+      selbst brauchte mehr als eine Sekunde. Bei doppelt so vielen Knoten
+      dauert es viermal so lange.</p>
+<p class="para">Praktische Regeln gibt es nur wenige. Zählen Sie mit
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code>, wenn die Liste keine Duplikate
+      enthalten kann; das trifft auf alles zu, was unmittelbar aus dem Baum
+      kommt. Wenden Sie die Mengenoperationen auf kurze Listen an oder nur
+      einmal, nicht in einer Prozedur, die für jedes Element aufgerufen wird.
+      Und wenn ein Stylesheet dieselbe teure Frage immer wieder stellt, dann
+      stellen Sie sie für eine kleinere Liste: für die Kinder des aktuellen
+      Knotens und nicht für alle Nachkommen der Wurzel.</p>
+<p class="para">Der Prolog definiert mehr von den Abfrageprozeduren der Norm, als
+      dieses Kapitel zeigt. Weggelassen sind diejenigen, bei denen sich nicht
+      bestätigen ließ, dass sie in dieser Satzmaschine so arbeiten, wie die
+      Norm sie beschreibt. Ein Stylesheet baut besser auf die
+      Prozeduren, die hier gezeigt sind.</p>
+</section>
+<section id="groves-exercises" class="section">
+<h2 class="title"><span class="label">14.10. </span>Übungen</h2>
+<p class="para">Verwenden Sie eine Werkbank mit einer Regel für
+      <code class="literal">cookbook</code> und dazu das ganze Kochbuch.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Zählen Sie die Arbeitsschritte des ganzen Buchs mit
+          <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>, indem Sie die Zahl der
+          Arbeitsschritte aller Rezepte addieren.</p>
+</li>
+<li class="listitem"><p class="para">Auf welche Rezepte verweist ein <code class="literal">see</code>? Bilden
+          Sie die Liste ihrer IDs, jede nur einmal.</p>
+</li>
+<li class="listitem"><p class="para">Auf welche Rezepte wird nirgends verwiesen?</p>
+</li>
+<li class="listitem"><p class="para">Bilden Sie eine Liste der Attribute der Birnen, jedes als Liste
+          aus seinem Namen und seinem Wert.</p>
+</li>
+<li class="listitem"><p class="para">Prüfen Sie, ob jedes <code class="literal">see</code> des Buchs auf ein
+          Element verweist, das es gibt.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="groves-solutions" class="section">
+<h2 class="title"><span class="label">14.11. </span>Lösungen</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
+
+(<span class="k">define</span> (all name)
+  (select-elements (descendants (current-node)) name))
+
+(<span class="k">define</span> (recipes) (all <span class="s">"recipe"</span>))
+
+(<span class="k">define</span> (steps-in recipe)
+  (node-list-length (select-elements (descendants recipe) <span class="s">"step"</span>)))
+
+(<span class="k">define</span> (refers-to see)
+  (element-with-id (attribute-string <span class="s">"ref"</span> see)))
+
+(<span class="k">define</span> (referred)
+  (node-list-union-map refers-to (all <span class="s">"see"</span>)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(node-list-reduce (recipes)
+                  (<span class="k">lambda</span> (sum recipe) (+ sum (steps-in recipe)))
+                  <span class="n">0</span>)
+  ==&#62; <span class="n">7</span>
+(ids (referred))               ==&#62; (<span class="s">"bread"</span> <span class="s">"soup"</span>)
+(ids (node-list-difference (recipes) (referred))) ==&#62; (<span class="s">"pears"</span>)
+(map (<span class="k">lambda</span> (a) (list (node-property 'name a) (data a)))
+     (node-list-&#62;list (attributes (element-with-id <span class="s">"pears"</span>))))
+  ==&#62; ((<span class="s">"id"</span> <span class="s">"pears"</span>) (<span class="s">"serves"</span> <span class="s">"2"</span>) (<span class="s">"course"</span> <span class="s">"dessert"</span>))
+(node-list-every? (<span class="k">lambda</span> (see)
+                    (not (node-list-empty? (refers-to see))))
+                  (all <span class="s">"see"</span>))
+  ==&#62; <span class="n">#t</span></code></pre>
+<p class="para">Die zweite und die dritte Lösung zeigen die Mengenoperationen in der
+      Größenordnung, für die sie taugen: bei einer Handvoll Knoten. Die fünfte
+      ist eine Prüfung, die der Parser schon vorgenommen hat, denn
+      <code class="literal">ref</code> ist als <code class="literal">IDREF</code> deklariert. Bei
+      Verweisen, die der Dokumenttyp nicht so deklarieren kann, nimmt ein
+      Stylesheet die Prüfung auf diese Weise vor.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="typesetting.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil II. Satz</span></a><a rel="next" class="next" href="processing.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 15. Regeln und das Verarbeitungsmodell</span></a></nav>
+</footer>
+</body>
+</html>

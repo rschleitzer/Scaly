@@ -13,6 +13,7 @@
 <link rel="prev" href="fonts.html" title="Chapter 19. Fonts and Characters">
 <link rel="next" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/tables.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 20. Tables</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/tables.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="tables" class="chapter">
@@ -185,8 +187,8 @@
   (<span class="k">make</span> table-cell
     (<span class="k">make</span> paragraph
       (process-children))))</code></pre>
-<p class="para">Each element of the model becomes the flow object of the same
-      name; every column is 30 mm wide, whatever the document says; and the
+<p class="para">Each element of the model becomes the flow object that corresponds
+      to it; every column is 30 mm wide, whatever the document says; and the
       content of a cell is one paragraph. The elements
       <code class="literal">head</code> and <code class="literal">foot</code> have no rule, so
       their rows are processed like the others
@@ -230,11 +232,12 @@ $ <kbd class="userinput">dazzle -t fot -o plain.fot -d plain.dsl xml.dcl garden.
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.xml</kbd></pre>
 <p class="para">The page shows two tables without a single line: three and four
-      columns of text, each column beginning 30 mm after the one before.
-      Where a text is longer than its column is wide, as most of the remarks
-      of the second table are, it is broken into lines within the column,
-      and the row is as high as its tallest cell. A cell is a small page of
-      its own: what stands in it is set in the width of the cell.</p>
+      columns of text, each column beginning 30 mm after the one before;
+      four of them together are 2 mm wider than the text. Where a text is
+      longer than its column is wide, as most of the remarks of the second
+      table are, it is broken into lines within the column, and the row is
+      as high as its tallest cell. A cell is a small page of its own: what
+      stands in it is set in the width of the cell.</p>
 <p class="para">The first table is wrong in one place. <span class="quote">“Broad beans, all
       season”</span> stands in the first column, under <span class="quote">“By the
       wall”</span>, where the document meant it for the second and third.
@@ -595,8 +598,7 @@ $ <kbd class="userinput">dazzle -t pdf -o leaflet.pdf -d leaflet.dsl xml.dcl gar
 <section id="tables-pages" class="section">
 <h2 class="title"><span class="label">20.7. </span>Where a table meets the end of a page</h2>
 <p class="para"><span id="tables-pages-indexterm-1" class="indexterm"></span><span id="ix.tables-pages.1" class="indexterm"></span>Three things happen where a table and the end of a page
-      meet, and a stylesheet has a say in none of them but the
-      first.</p>
+      meet, and the engine sees to all three without being asked.</p>
 <p class="para"><em class="emphasis">The lines of the table itself.</em> The
       borders a table has of its own, around all its rows
       (<a class="xref" href="tables.html#tables-cells">Section 20.4</a>), are drawn for every piece of

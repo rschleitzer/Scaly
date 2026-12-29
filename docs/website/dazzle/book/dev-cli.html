@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-session.html" title="Chapter 15. The Engine That Keeps">
 <link rel="next" href="part-dev-around.html" title="Part V. Around the Engine">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-cli.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 16. The Command Line, From the Arguments to the Status</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-session.html" title="Chapter 15. The Engine That Keeps"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-cli.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-cli" class="chapter">
@@ -227,7 +229,8 @@
           installed (<code class="option"><span class="nb">-b</span></code>, else the one of the
           environment). The file <code class="option"><span class="nb">-f</span></code> names is created
           and becomes <code class="property">msg_fd</code>
-          (<a class="xref" href="dev-cli.html#dev-cli-messages">Section 16.7</a>).</p>
+          (<a class="xref" href="dev-cli.html#dev-cli-messages">Section 16.7</a>); one that cannot be
+          created ends the run with 1.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">What needs no run.</em>
           <code class="option"><span class="nb">--h</span>elp</code> prints the usage table and answers 0;
@@ -237,7 +240,8 @@
 <li class="listitem"><p class="para"><em class="emphasis">What a run cannot do without.</em> No
           <code class="option"><span class="nb">-d</span></code>; a specification that is not there or is
           a directory; a catalog named with <code class="option"><span class="nb">-c</span></code> that is
-          not there. Each is said and answers 1.</p>
+          not there (under <code class="option"><span class="nb">-R</span></code> the parser looks for it,
+          not the command line). Each is said and answers 1.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">What the parser is told about files.</em>
           An <code class="classname">EmConfig</code> on the run's page: the
@@ -465,7 +469,9 @@
 <p class="para">A file name out of an option or an argument passes
       <code class="function">sp_slashes</code> on its way in: where file names
       are those of MS-DOS, its backslashes become slashes, in the cell
-      of the argument vector itself. Everything behind splits names at
+      of the argument vector itself. (The names of <code class="option"><span class="nb">-f</span></code>
+      and <code class="option"><span class="nb">--l</span>ocations</code> are taken as they are.)
+      Everything behind splits names at
       the slash alone (<a class="xref" href="dev-cli.html#dev-cli-document">Section 16.6</a>).</p>
 </section>
 <section id="dev-cli-backend" class="section">
@@ -897,13 +903,15 @@ dazzle:I: "dazzle" version "0.2.0"</pre>
       stands behind the hyphen of a type's name. The set is closed: the
       loop behind the option loop walks <code class="property">out_opts</code> and
       knows <code class="literal">raw</code> and <code class="literal">html</code> for
-      <code class="literal">sgml</code> and <code class="literal">xml</code>, nothing for
-      the others; any other word is message 1003 and
+      <code class="literal">sgml</code> and <code class="literal">xml</code>,
+      <code class="literal">95</code> for <code class="literal">rtf</code>, which it refuses
+      as not ported, and nothing for the others; any other word is
+      message 1003 and
       <code class="property">bad_option</code>. (The original hands every word to
       its builder, which passes over what it does not know. A name
       mistyped by one letter then chooses the backend without the
       option and says nothing.) <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> is the
-      example to follow. On the command line's side it is five
+      example to follow. On the command line's side it is six
       lines:</p>
 <pre class="programlisting">
 <code class="language-scaly"><span class="k">var</span> transform_html <span class="n">false</span>
@@ -989,7 +997,9 @@ dazzle:I: "dazzle" version "0.2.0"</pre>
 <div class="varlistentry">
 <dt class="term">What the command says wrong</dt>
 <dd class="listitem"><p class="para">It is said, the status is 1, and nothing is read or
-              written. The members: an option that is not registered,
+              written (but for the file of <code class="option"><span class="nb">-f</span></code>, which is
+              created before some of these checks). The members: an
+              option that is not registered,
               is ambiguous or lacks its argument; a name behind
               <code class="option"><span class="nb">-t</span></code> that begins no output type, the empty
               one among them; an output option the backend does not

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Einleitung – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="first-steps.htm" title="Teil I. Erste Schritte">
+<link rel="prev" href="first-steps.htm" title="Teil I. Erste Schritte">
+<link rel="next" href="tutorial.htm" title="Kapitel 2. Tutorial">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../introduction.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="first-steps.htm">Teil I. Erste Schritte</a></li><li><span aria-current="page">Kapitel 1. Einleitung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="first-steps.htm" title="Teil I. Erste Schritte"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="first-steps.htm" title="Teil I. Erste Schritte"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="tutorial.htm" title="Kapitel 2. Tutorial"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../introduction.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="introduction" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Einleitung</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="introduction.htm#intro-overview"><span class="label">1.1. </span>Überblick</a></li>
+<li class="section"><a href="introduction.htm#intro-change"><span class="label">1.2. </span>Eine Sprache, die sich noch ändert</a></li>
+</ol>
+</nav>
+<section id="intro-overview" class="section">
+<h2 class="title"><span class="label">1.1. </span>Überblick</h2>
+<p class="para">Scaly ist eine kompilierte Programmiersprache. Drei Ideen prägen
+      sie:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Skalieren von selbst</em> – <span id="intro-overview-indexterm-1" class="indexterm"></span>Eine einfache
+        <code class="code">for</code>-Schleife wird auf die Kerne verteilt, wenn der
+        Compiler beweisen kann, dass ihre Runden voneinander unabhängig sind,
+        und wenn die Arbeit den Aufwand lohnt; eine Syntax, um das zu
+        verlangen, gibt es nicht. Der Beweis beruht auf dem Unterschied
+        zwischen einer <code class="code">function</code>, die ihre Argumente nur liest und
+        einen Wert zurückgibt, und einer <code class="code">procedure</code>, die etwas
+        verändern darf.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Speicher ohne Umstände</em> – Der Speicher wird
+        in Regionen verwaltet, die der Compiler ableitet: kein Garbage
+        Collector, keine Referenzzählung, kein Freigeben von Hand und in
+        gewöhnlichem Code keine Annotationen. Eine Escape-Prüfung beweist beim
+        Kompilieren, dass keine Referenz ihren Speicher überlebt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Eine einheitliche Grammatik</em> – Operatoren
+        sind gewöhnliche Bezeichner und keine fest in die Grammatik eingebauten
+        Schlüsselwörter. So haben die Sprache und ihre Standardbibliothek eine
+        gemeinsame kleine, regelmäßige Syntax. Eine Operation wird von links
+        nach rechts gelesen, und der Typ des Werts, der gerade vorliegt,
+        bestimmt, was als Nächstes kommt; wie stark Operatoren binden, legt die
+        Standardbibliothek fest, nicht der Compiler.</p>
+</li>
+</ul>
+</div>
+<p class="para">Einfache Programme bleiben einfach – ein Programm ist eine Datei mit
+      Anweisungen, in der nichts deklariert und nichts importiert werden
+      muss –, und der Rest der Sprache ist da, wenn ein Programm ihn
+      braucht.</p>
+</section>
+<section id="intro-change" class="section">
+<h2 class="title"><span class="label">1.2. </span>Eine Sprache, die sich noch ändert</h2>
+<p class="para"><span id="intro-change-indexterm-1" class="indexterm"></span>Scaly hat die Version 1.0 noch nicht erreicht und ändert sich noch.
+      Die Syntax, die Regeln und die Standardbibliothek werden angepasst, wenn
+      sich etwas Besseres findet: Vor Kurzem wurde die Zuweisung zu
+      <code class="code">:=</code>, und die Vorrangtabelle des Compilers wich den
+      Bindungsstärken, die die Standardbibliothek deklariert. Eine Version vor
+      1.0 verspricht nichts über die nächste.</p>
+<p class="para"><span id="intro-change-indexterm-2" class="indexterm"></span>Was bleibt, ist eine Version, die erschienen ist. Eine
+      veröffentlichte Toolchain und ein veröffentlichtes Paket ändern sich
+      danach nicht mehr. Ein Programm kann also weiter die Versionen benutzen,
+      mit denen es geschrieben wurde: die Toolchain anhand ihrer Nummer
+      (<a class="xref" href="tools.htm#tools-install-versions">Abschnitt A.1.2</a>), ein Paket anhand der Version,
+      die das Programm deklariert (<a class="xref" href="modules.htm#mod-package-versions">Abschnitt 21.3.3</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="first-steps.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. Erste Schritte</span></a><a rel="next" class="next" href="tutorial.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Tutorial</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Namen und Prozeduren – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="expressions.html" title="Kapitel 2. Ausdrücke">
+<link rel="next" href="decisions.html" title="Kapitel 4. Entscheidungen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../definitions.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 3. Namen und Prozeduren</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="expressions.html" title="Kapitel 2. Ausdrücke"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="decisions.html" title="Kapitel 4. Entscheidungen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../definitions.html">English</a></nav>
+</header>
+<main id="text">
+<section id="definitions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Namen und Prozeduren</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="definitions.html#definitions-names"><span class="label">3.1. </span>Einem Wert einen Namen geben</a></li>
+<li class="section"><a href="definitions.html#definitions-once"><span class="label">3.2. </span>Ein Name steht für einen einzigen Wert</a></li>
+<li class="section"><a href="definitions.html#definitions-procedures"><span class="label">3.3. </span>Eigene Prozeduren</a></li>
+<li class="section"><a href="definitions.html#definitions-lambda"><span class="label">3.4. </span>Prozeduren sind Werte</a></li>
+<li class="section"><a href="definitions.html#definitions-let"><span class="label">3.5. </span>Lokale Namen</a></li>
+<li class="section"><a href="definitions.html#definitions-arguments"><span class="label">3.6. </span>Argumente, die fehlen dürfen</a></li>
+<li class="section"><a href="definitions.html#definitions-exercises"><span class="label">3.7. </span>Übungen</a></li>
+<li class="section"><a href="definitions.html#definitions-solutions"><span class="label">3.8. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Jedes größere Stylesheet gibt Dingen Namen: der Breite der Seite,
+    der Schrift der Überschriften, einer Berechnung, die es an zehn Stellen
+    braucht. Dieses Kapitel zeigt, wie ein Wert einen Namen bekommt, wie Sie
+    eine eigene Prozedur schreiben, was ein lokaler Name ist und warum ein
+    Name in DSSSL, einmal vergeben, immer für dasselbe steht.</p>
+<section id="definitions-names" class="section">
+<h2 class="title"><span class="label">3.1. </span>Einem Wert einen Namen geben</h2>
+<p class="para"><span id="definitions-names-indexterm-1" class="indexterm"></span>Eine <dfn class="firstterm">Definition</dfn><span id="definitions-names-indexterm-2" class="indexterm"></span> gibt dem Wert eines
+      Ausdrucks einen Namen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<p class="para">In der Datei <code class="filename">names.dsl</code> stehen zwischen der
+      Werkbank und ihrer Regel vier Definitionen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> text-width (- page-width (* <span class="n">2</span> margin)))
+(<span class="k">define</span> page-width <span class="n">210</span>)
+(<span class="k">define</span> margin <span class="n">25</span>)
+(<span class="k">define</span> title <span class="s">"The dazzle Book"</span>)</code></pre>
+<p class="para">Wo immer ein Name als Ausdruck steht, hat er den Wert, mit dem er
+      definiert wurde:</p>
+<pre class="programlisting">
+<code class="language-dsssl">page-width                     ==&#62; <span class="n">210</span>
+margin                         ==&#62; <span class="n">25</span>
+text-width                     ==&#62; <span class="n">160</span>
+title                          ==&#62; <span class="s">"The dazzle Book"</span>
+(string-length title)          ==&#62; <span class="n">15</span>
+(string-append title <span class="s">", second edition"</span>)
+  ==&#62; <span class="s">"The dazzle Book, second edition"</span></code></pre>
+<p class="para"><span id="definitions-names-indexterm-3" class="indexterm"></span>Achten Sie auf die Reihenfolge der Definitionen.
+      <code class="literal">text<span class="nb">-w</span>idth</code> (die Textbreite) wird als Erstes
+      definiert, und zwar mit zwei Namen, die erst danach definiert werden.
+      Das ist kein Versehen. Die Definitionen eines Stylesheets sind keine
+      Anweisungen, die nacheinander ausgeführt werden. Sie halten fest,
+      wofür jeder Name steht, und die Satzmaschine berechnet einen Wert,
+      wenn er gebraucht wird. Die Reihenfolge wählen Sie selbst, so wie es
+      sich am besten liest.</p>
+<p class="para">Eine Definition ist kein Ausdruck. Sie hat keinen Wert, und sie
+      steht nur auf der obersten Ebene eines Stylesheets, außerhalb jeder
+      Regel und jeder anderen Definition.</p>
+</section>
+<section id="definitions-once" class="section">
+<h2 class="title"><span class="label">3.2. </span>Ein Name steht für einen einzigen Wert</h2>
+<p class="para"><span id="definitions-once-indexterm-1" class="indexterm"></span>Wenn Sie andere Sprachen kennen, werden Sie
+      <code class="literal">page<span class="nb">-w</span>idth</code> eine Variable nennen. Auch die Norm verwendet
+      dieses Wort. Aber eine Variable in DSSSL ist nicht veränderlich: Es
+      gibt keine Möglichkeit, ihr später einen anderen Wert zu geben. Eine
+      zweite Definition desselben Namens ist ein Fehler. Das Stylesheet
+      <code class="filename">twice.dsl</code> versucht es:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> margin <span class="n">25</span>)
+(<span class="k">define</span> margin <span class="n">30</span>)
+
+(<span class="k">root</span>
+  (literal (number-&#62;string margin)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d twice.dsl xml.dcl empty.xml</kbd>
+dazzle:twice.dsl:4:17:E: identifier "margin" already defined in same part
+dazzle:twice.dsl:3:1: first definition was here
+25</pre>
+<p class="para"><span id="definitions-once-indexterm-2" class="indexterm"></span>Die Satzmaschine meldet die zweite Definition und arbeitet mit der
+      ersten weiter. Auch eine Zuweisung gibt es nicht. Scheme, die Sprache,
+      aus der die Ausdrücke von DSSSL stammen, hat eine; sie wird
+      <span id="definitions-once-indexterm-3" class="indexterm"></span><code class="literal">set!</code> geschrieben. DSSSL hat sie weggelassen, und
+      das Stylesheet <code class="filename">assign.dsl</code>, das damit zu zählen
+      versucht, bekommt diese Antwort (eine Variable dieses Namens ist nicht
+      definiert):</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d assign.dsl xml.dcl empty.xml</kbd>
+dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
+<p class="para">Das ist die Einschränkung, von der in
+      <a class="xref" href="expressions.html#expressions-values">Abschnitt 2.6</a> die Rede war, diesmal von den
+      Namen her gesehen. Wenn nichts den Wert eines Namens ändern kann, dann
+      hat ein Ausdruck, der den Namen verwendet, denselben Wert, wo und wann
+      auch immer er ausgewertet wird. Sie können eine Definition lesen und
+      wissen, was der Name im ganzen Stylesheet bedeutet. Sie müssen nicht
+      dem Ablauf eines Programms folgen, um herauszufinden, was zuletzt
+      zugewiesen wurde.</p>
+</section>
+<section id="definitions-procedures" class="section">
+<h2 class="title"><span class="label">3.3. </span>Eigene Prozeduren</h2>
+<p class="para"><span id="definitions-procedures-indexterm-1" class="indexterm"></span><code class="literal">+</code> und <code class="literal">string-<wbr>append</code> sind
+      Prozeduren, die die Sprache mitbringt. Eine eigene definieren Sie mit
+      einer zweiten Form von <span id="definitions-procedures-indexterm-2" class="indexterm"></span><code class="literal">define</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (<var class="replaceable">name</var> <var class="replaceable">parameter</var> ...)
+  <var class="replaceable">expression</var>)</code></pre>
+<p class="para">Die Datei <code class="filename">procedures.dsl</code> definiert
+      fünf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (square x)
+  (* x x))
+
+(<span class="k">define</span> (average a b)
+  (/ (+ a b) <span class="n">2</span>))
+
+(<span class="k">define</span> (page-label n)
+  (string-append <span class="s">"Page "</span> (number-&#62;string n)))
+
+(<span class="k">define</span> (between? x low high)
+  (<span class="k">and</span> (&#62;= x low) (&#60;= x high)))
+
+(<span class="k">define</span> (sum-of-squares a b)
+  (+ (square a) (square b)))</code></pre>
+<p class="para">Lesen Sie die erste so: <span class="quote">„Das Quadrat (square) von
+      <code class="literal">x</code> ist <code class="literal">x</code> mal
+      <code class="literal">x</code>.“</span> Nach dem Wort <code class="literal">define</code>
+      steht das Bild eines Aufrufs, <code class="literal">(square x)</code>, und
+      danach der Ausdruck, der angibt, welchen Wert ein solcher Aufruf hat.
+      Die Namen, die in diesem Bild auf den Namen der Prozedur folgen, sind
+      ihre <dfn class="firstterm">Parameter</dfn>. Wird die Prozedur aufgerufen,
+      so steht jeder Parameter für den Wert des Arguments an seiner Stelle,
+      und der Wert des Ausdrucks ist der Wert des Aufrufs.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(square <span class="n">7</span>)                     ==&#62; <span class="n">49</span>
+(square (square <span class="n">2</span>))            ==&#62; <span class="n">16</span>
+(average <span class="n">3</span> <span class="n">8</span>)                  ==&#62; <span class="n">5.5</span>
+(page-label <span class="n">12</span>)                ==&#62; <span class="s">"Page 12"</span>
+(between? <span class="n">15</span> <span class="n">10</span> <span class="n">20</span>)            ==&#62; <span class="n">#t</span>
+(sum-of-squares <span class="n">3</span> <span class="n">4</span>)           ==&#62; <span class="n">25</span></code></pre>
+<p class="para">Ein <code class="literal">return</code> gibt es nicht. Der Rumpf einer
+      Prozedur ist ein einziger Ausdruck, und die Prozedur liefert dessen
+      Wert. Eine eigene Prozedur wird genauso aufgerufen wie eine
+      eingebaute, und sie darf in der Definition einer anderen verwendet
+      werden, wie <code class="literal">square</code> in
+      <code class="literal">sum<span class="nb">-o</span>f-<wbr>squares</code>. Ein Parameter ist nur innerhalb
+      seiner Prozedur bekannt: Das <code class="literal">x</code> von
+      <code class="literal">square</code> und das <code class="literal">x</code> von
+      <code class="literal">between?</code> haben nichts miteinander zu tun.</p>
+</section>
+<section id="definitions-lambda" class="section">
+<h2 class="title"><span class="label">3.4. </span>Prozeduren sind Werte</h2>
+<p class="para"><span id="definitions-lambda-indexterm-1" class="indexterm"></span>Eine Zahl ist ein Wert, eine Zeichenkette ebenso. Auch eine
+      Prozedur ist ein Wert, von einer eigenen Art. Und wie
+      <code class="literal">"hello"</code> ein Ausdruck ist, dessen Wert eine
+      Zeichenkette ist, so gibt es auch einen Ausdruck, dessen Wert eine
+      Prozedur ist:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">lambda</span> (<var class="replaceable">parameter</var> ...) <var class="replaceable">expression</var>)</code></pre>
+<p class="para">Das Wort <span id="definitions-lambda-indexterm-2" class="indexterm"></span><code class="literal">lambda</code> kommt aus der Mathematik, wo
+      man mit dem griechischen Buchstaben Funktionen aufschrieb. Lesen Sie
+      es als <span class="quote">„die Prozedur, die bei diesen Parametern diesen Wert
+      hat“</span>. Die Definition einer Prozedur im vorigen Abschnitt ist
+      eine Kurzform: Sie definiert einen Namen, dessen Wert eine
+      solche Prozedur ist. Die ersten beiden Definitionen der Datei
+      <code class="filename">lambda.dsl</code> sind von derselben Art, jede auf eine
+      der beiden Weisen geschrieben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (square x) (* x x))
+
+(<span class="k">define</span> cube
+  (<span class="k">lambda</span> (x) (* x x x)))
+
+(<span class="k">define</span> (twice f x)
+  (f (f x)))</code></pre>
+<p class="para">Die dritte Definition zeigt, was daraus folgt, dass Prozeduren
+      Werte sind: Eine Prozedur kann ein Argument sein.
+      <code class="literal">twice</code> (zweimal) nimmt eine Prozedur
+      <code class="literal">f</code> und einen Wert und wendet <code class="literal">f</code>
+      zweimal auf den Wert an.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(cube <span class="n">3</span>)                       ==&#62; <span class="n">27</span>
+((<span class="k">lambda</span> (x) (* x x x)) <span class="n">3</span>)     ==&#62; <span class="n">27</span>
+(twice square <span class="n">3</span>)               ==&#62; <span class="n">81</span>
+(twice cube <span class="n">2</span>)                 ==&#62; <span class="n">512</span>
+(twice (<span class="k">lambda</span> (s) (string-append s <span class="s">"!"</span>)) <span class="s">"go"</span>) ==&#62; <span class="s">"go!!"</span>
+(procedure? square)            ==&#62; <span class="n">#t</span>
+(procedure? +)                 ==&#62; <span class="n">#t</span>
+(procedure? <span class="n">3</span>)                 ==&#62; <span class="n">#f</span></code></pre>
+<p class="para">In der zweiten Zeile wird die Prozedur hingeschrieben und an Ort
+      und Stelle aufgerufen. In der fünften wird eine Prozedur, die nur für
+      diesen Zweck da ist, an <code class="literal">twice</code> übergeben, ohne je
+      einen Namen zu bekommen. Beides ist in dieser Form selten. Häufig ist
+      es dagegen, einer Prozedur eine andere zu übergeben: So sagt man
+      <span class="quote">„Tu dies mit jedem Glied der Liste“</span>
+      (<a class="xref" href="lists.html">Kapitel 5, „Listen und Rekursion“</a>) oder
+      <span class="quote">„Behalte die Knoten, für die dies wahr ist“</span>
+      (<a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a>).</p>
+</section>
+<section id="definitions-let" class="section">
+<h2 class="title"><span class="label">3.5. </span>Lokale Namen</h2>
+<p class="para"><span id="definitions-let-indexterm-1" class="indexterm"></span><span id="definitions-let-indexterm-2" class="indexterm"></span>Oft wird ein Wert innerhalb eines Ausdrucks mehr als einmal
+      gebraucht, oder ein Ausdruck wird erst lesbar, wenn seine Teile Namen
+      haben. <span id="definitions-let-indexterm-3" class="indexterm"></span><code class="literal">let</code> vergibt Namen, die nur innerhalb eines
+      einzigen Ausdrucks gelten:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">let</span> ((<var class="replaceable">name</var> <var class="replaceable">expression</var>)
+      (<var class="replaceable">name</var> <var class="replaceable">expression</var>) ...)
+  <var class="replaceable">body</var>)</code></pre>
+<p class="para">Achten Sie auf die Klammern: Ein Paar steht um jeden Namen mit
+      seinem Ausdruck und ein weiteres Paar um alle zusammen. Der Wert des
+      Ganzen ist der Wert des Rumpfs, eines Ausdrucks, in dem die Namen
+      verwendet werden dürfen. Die Datei <code class="filename">let.dsl</code>
+      definiert zwei Prozeduren mit lokalen Namen</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (hypotenuse a b)
+  (<span class="k">let</span> ((a2 (* a a))
+        (b2 (* b b)))
+    (sqrt (+ a2 b2))))
+
+(<span class="k">define</span> (label number title)
+  (<span class="k">let*</span> ((n (number-&#62;string number))
+         (prefix (string-append n <span class="s">". "</span>)))
+    (string-append prefix title)))</code></pre>
+<p class="para">und probiert diese Ausdrücke aus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">let</span> ((x <span class="n">2</span>) (y <span class="n">3</span>)) (* x y))    ==&#62; <span class="n">6</span>
+(<span class="k">let</span> ((width <span class="n">100</span>) (margin <span class="n">15</span>))
+  (- width (* <span class="n">2</span> margin)))
+  ==&#62; <span class="n">70</span>
+(hypotenuse <span class="n">3</span> <span class="n">4</span>)               ==&#62; <span class="n">5</span>
+(<span class="k">let*</span> ((x <span class="n">2</span>) (y (* x <span class="n">10</span>))) (+ x y)) ==&#62; <span class="n">22</span>
+(label <span class="n">3</span> <span class="s">"Names and Procedures"</span>) ==&#62; <span class="s">"3. Names and Procedures"</span>
+(<span class="k">let</span> ((x <span class="n">1</span>))
+  (<span class="k">let</span> ((x <span class="n">2</span>) (y x))
+    (+ (* <span class="n">10</span> x) y)))
+  ==&#62; <span class="n">21</span></code></pre>
+<p class="para">In einem <code class="literal">let</code> werden die Ausdrücke für die Namen
+      alle ausgewertet, bevor es irgendeinen der Namen gibt. Keiner dieser
+      Ausdrücke kann einen Namen desselben <code class="literal">let</code> verwenden.
+      Das zeigt der letzte Ausdruck der Liste: Das innere
+      <code class="literal">let</code> definiert <code class="literal">y</code> als
+      <code class="literal">x</code>, und dieses <code class="literal">x</code> ist das äußere
+      mit dem Wert 1, nicht die 2, die dasselbe <code class="literal">let</code> dem
+      Namen gerade erst geben will.</p>
+<p class="para">Wenn jeder Name auf den vorhergehenden aufbauen soll, verwenden
+      Sie <span id="definitions-let-indexterm-4" class="indexterm"></span><code class="literal">let*</code>. Es wird genauso geschrieben und vergibt
+      die Namen nacheinander. So geschieht es in <code class="literal">label</code>:
+      <code class="literal">prefix</code> wird aus <code class="literal">n</code>
+      gebildet.</p>
+<p class="para">Ein lokaler Name verhält sich wie ein Parameter: Er ist innerhalb
+      seines <code class="literal">let</code> bekannt und nirgends sonst, und er steht
+      für einen einzigen Wert, solange es ihn gibt.</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para">Die Norm kennt noch eine dritte Möglichkeit, lokale Namen zu
+        vergeben: Definitionen am Anfang des Rumpfs einer Prozedur. dazzle
+        nimmt sie nicht an, und auch die Satzmaschine, aus der dazzle
+        hervorgegangen ist, nahm sie nicht an. Schreiben Sie ein
+        <code class="literal">let</code>.</p>
+</aside>
+</section>
+<section id="definitions-arguments" class="section">
+<h2 class="title"><span class="label">3.6. </span>Argumente, die fehlen dürfen</h2>
+<p class="para"><span id="definitions-arguments-indexterm-1" class="indexterm"></span><span id="definitions-arguments-indexterm-2" class="indexterm"></span>Die bisherigen Prozeduren nehmen eine feste Anzahl von Argumenten
+      an. Für Prozeduren, die mehr oder weniger annehmen, ergänzt DSSSL die
+      Parameterlisten von Scheme um drei Markierungen. Die Datei
+      <code class="filename">arguments.dsl</code> hat für jede ein Beispiel:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (greet name <span class="n">#!optional</span> (greeting <span class="s">"Hello"</span>))
+  (string-append greeting <span class="s">", "</span> name <span class="s">"!"</span>))
+
+(<span class="k">define</span> (area <span class="n">#!key</span> (width <span class="n">10</span>) (height <span class="n">20</span>))
+  (* width height))
+
+(<span class="k">define</span> (count-them <span class="n">#!rest</span> things)
+  (length things))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(greet <span class="s">"Ada"</span>)                  ==&#62; <span class="s">"Hello, Ada!"</span>
+(greet <span class="s">"Ada"</span> <span class="s">"Good morning"</span>)   ==&#62; <span class="s">"Good morning, Ada!"</span>
+(area)                         ==&#62; <span class="n">200</span>
+(area <span class="a">height:</span> <span class="n">2</span>)               ==&#62; <span class="n">20</span>
+(area <span class="a">height:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">3</span>)      ==&#62; <span class="n">6</span>
+(count-them <span class="n">1</span> <span class="s">"two"</span> <span class="n">3</span>)         ==&#62; <span class="n">3</span>
+(count-them)                   ==&#62; <span class="n">0</span></code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="definitions-arguments-indexterm-3" class="indexterm"></span><code class="literal">#!optional</code></dt>
+<dd class="listitem"><p class="para">Die Parameter dahinter dürfen in einem Aufruf fehlen, und
+            zwar von rechts her. Ein Parameter, der als Paar geschrieben
+            ist, <code class="literal">(greeting "Hello")</code>, hat den dort
+            angegebenen Wert, wenn er fehlt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="definitions-arguments-indexterm-4" class="indexterm"></span><code class="literal">#!key</code></dt>
+<dd class="listitem"><p class="para">Die Parameter dahinter werden mit ihrem Namen angegeben, in
+            beliebiger Reihenfolge: der Name mit einem Doppelpunkt am Ende,
+            dann der Wert. Diese Form kennen Sie schon aus
+            <a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“</a>:
+            <code class="literal">font<span class="nb">-s</span>ize: 18pt</code> in einem
+            <code class="literal">make</code> ist genauso geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="definitions-arguments-indexterm-5" class="indexterm"></span><code class="literal">#!rest</code></dt>
+<dd class="listitem"><p class="para">Der eine Parameter dahinter bekommt alle übrigen Argumente
+            zusammen, als Liste. So ist das <code class="literal">try</code> der
+            Werkbank definiert, und deshalb nimmt es beliebig viele
+            Ausdrücke an. Von Listen handelt
+            <a class="xref" href="lists.html">Kapitel 5, „Listen und Rekursion“</a>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="definitions-exercises" class="section">
+<h2 class="title"><span class="label">3.7. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Definieren Sie eine Prozedur <code class="literal">double</code>, die
+          das Doppelte ihres Arguments liefert.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">fahrenheit</code>. Die Prozedur
+          rechnet eine Temperatur um, die in Grad Celsius angegeben ist: mit
+          1,8 multiplizieren und 32 addieren. Probieren Sie sie mit 100 und
+          mit 37 aus.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">initial</code>. Die Prozedur
+          liefert den ersten Buchstaben einer Zeichenkette, wieder als
+          Zeichenkette.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">framed</code> (gerahmt). Die
+          Prozedur stellt vor und hinter eine Zeichenkette ein Zeichen,
+          jeweils durch ein Leerzeichen von ihr getrennt:
+          <code class="literal">(framed "Note")</code> soll
+          <code class="literal">"* Note *"</code> ergeben. Machen Sie das Zeichen zu
+          einem zweiten Argument, das fehlen darf.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie eine Prozedur <code class="literal">text<span class="nb">-w</span>idth</code>,
+          die die Breite des Texts aus der Breite der Seite und einem Rand
+          berechnet, der links und rechts gleich ist. Geben Sie den beiden
+          Rändern zusammen mit einem <code class="literal">let</code> einen
+          Namen.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="definitions-solutions" class="section">
+<h2 class="title"><span class="label">3.8. </span>Lösungen</h2>
+<p class="para">Die Definitionen von <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (double x) (* <span class="n">2</span> x))
+
+(<span class="k">define</span> (fahrenheit celsius)
+  (+ <span class="n">32</span> (* <span class="n">1.8</span> celsius)))
+
+(<span class="k">define</span> (initial s)
+  (substring s <span class="n">0</span> <span class="n">1</span>))
+
+(<span class="k">define</span> (framed s <span class="n">#!optional</span> (mark <span class="s">"*"</span>))
+  (string-append mark <span class="s">" "</span> s <span class="s">" "</span> mark))
+
+(<span class="k">define</span> (text-width page-width margin)
+  (<span class="k">let</span> ((both (* <span class="n">2</span> margin)))
+    (- page-width both)))</code></pre>
+<p class="para">und was sie ergeben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(double <span class="n">21</span>)                    ==&#62; <span class="n">42</span>
+(fahrenheit <span class="n">100</span>)               ==&#62; <span class="n">212</span>
+(fahrenheit <span class="n">37</span>)                ==&#62; <span class="n">98.6</span>
+(initial <span class="s">"dazzle"</span>)             ==&#62; <span class="s">"d"</span>
+(framed <span class="s">"Note"</span>)                ==&#62; <span class="s">"* Note *"</span>
+(framed <span class="s">"Note"</span> <span class="s">"#"</span>)            ==&#62; <span class="s">"# Note #"</span>
+(text-width <span class="n">210</span> <span class="n">25</span>)            ==&#62; <span class="n">160</span></code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="expressions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Ausdrücke</span></a><a rel="next" class="next" href="decisions.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Entscheidungen</span></a></nav>
+</footer>
+</body>
+</html>

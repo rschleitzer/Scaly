@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-parser.html" title="Chapter 5. The Parser">
 <link rel="next" href="part-dev-language.html" title="Part III. The Language">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-grove.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-parser.html">Part II. The Parser</a></li><li><span aria-current="page">Chapter 6. The Grove</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-parser.html" title="Chapter 5. The Parser"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-parser.html" title="Part II. The Parser"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-language.html" title="Part III. The Language"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-grove.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-grove" class="chapter">
@@ -185,7 +187,8 @@
           (<code class="methodname">must_omit_<wbr>end_tag</code>).</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Character data</em> is collected. The
-          parser says the characters of content one event each; the
+          parser says the characters of content in several events, a run
+          of them in each; the
           builder puts those of one origin that follow each other
           together again (<code class="methodname">close_<wbr>token</code>,
           <code class="methodname">data_add</code>) and makes one node of a
@@ -437,7 +440,7 @@
         the same characters the builder plays the original's
         allocator through in numbers: the size of each kind of chunk
         as the original's build has it, blocks that begin at 8192
-        bytes and double after twenty, the note of an origin that
+        bytes and double after every twenty, the note of an origin that
         comes every hundred chunks
         (<code class="methodname">sim_alloc_<wbr>chunk</code>,
         <code class="methodname">sim_try_<wbr>extend</code> and the constants

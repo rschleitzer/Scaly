@@ -13,6 +13,7 @@
 <link rel="prev" href="rules.html" title="Chapter 8. Construction Rules">
 <link rel="next" href="sosofos.html" title="Chapter 10. Sosofos Are Values">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/characteristics.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 9. Characteristics and Inheritance</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="rules.html" title="Chapter 8. Construction Rules"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="sosofos.html" title="Chapter 10. Sosofos Are Values"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/characteristics.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="characteristics" class="chapter">
@@ -318,7 +320,7 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
       <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>,
       <code class="literal">(actual-<wbr>line-<wbr>spacing)</code>. The stylesheet
       <code class="filename">relative.dsl</code> says nothing in absolute terms but
-      the size of the body text:</p>
+      the size and the line spacing of the body text and one indent:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">element</span> cookbook
   (<span class="k">make</span> simple-page-sequence
@@ -390,7 +392,7 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
       <code class="literal">em</code> is the first in this book that decides by what
       it inherits: in the introduction, which is italic, the emphasized
       word comes out upright. Change the 11 points on the page sequence,
-      and everything follows.</p>
+      and every other font size follows.</p>
 <p class="para">These procedures have a meaning only where a flow object is
       being given its characteristics, and that is the only place they may
       be called: in the value of a characteristic. The stylesheet

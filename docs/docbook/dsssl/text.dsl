@@ -4,7 +4,9 @@
 ;; and a new one is a file like those with its name added to
 ;; (words-of ...) below. A key a language has not is taken from English,
 ;; and a language the stylesheet has not is set with %default-language%:
-;; no document is refused for its language.
+;; no document is refused for its language. A language says its own
+;; name under the key "language-name" ("Deutsch"): what leads to a text
+;; in it is written with that.
 
 ;; The language of a node: the nearest xml:lang (or lang) above it, its
 ;; first two letters.
@@ -82,10 +84,24 @@
   (country-symbol (let ((own (inherited-attribute-string "xml:lang" nd)))
                     (if own own (inherited-attribute-string "lang" nd)))))
 
-(define (known-language two)
+;; A language the stylesheet has the words of, as it names it; #f for
+;; any other.
+(define (language-known two)
   (cond ((member two '("en" "EN" "En")) "en")
         ((member two '("de" "DE" "De")) "de")
-        (else %default-language%)))
+        (else #f)))
+
+(define (known-language two)
+  (let ((known (language-known two)))
+    (if known known %default-language%)))
+
+;; The name a language has in itself -- "Deutsch" for "de", "de-AT" --,
+;; for what leads to a text in it; the language as it is said where the
+;; stylesheet has not its words.
+(define (language-own-name said)
+  (let* ((known (if (>= (string-length said) 2) (language-known (substring said 0 2)) #f))
+         (own (if known (assoc "language-name" (words-of known)) #f)))
+    (if own (cadr own) said)))
 
 (define (words-of language)
   (cond ((equal? language "de") %words-de%)

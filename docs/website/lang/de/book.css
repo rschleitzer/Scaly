@@ -1,0 +1,233 @@
+/* The books of Scaly under lang/ and ml/ in the colours and the faces of
+   scaly.io -- stone and emerald, light and dark, DM Sans and JetBrains
+   Mono --, said over the colours and the two families of dazy.css, which
+   the dazy stylesheets for DocBook write beside the pages
+   (docs/dsssl/scaly-html.dsl names this file to them, and before it
+   fonts/fonts.css at the top of the site, where the faces are;
+   docs/books.sh lays it beside the pages). Then what these books have
+   of their own: the way out of a book in its bar, the first page's
+   buttons, a listing with its tools and the colours of Scaly in it, the
+   box that sends a reader to a page, a picture beside a formula, the
+   formulas' font, the grammar. */
+:root {
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+  --bg: #fafaf9;
+  --fg: #1c1917;
+  --muted: #6b645f;
+  --line: #e7e5e4;
+  --soft: #f1f1ef;
+  --raised: #ffffff;
+  --link: #047857;
+  --visited: #0f766e;
+  --mark: #d1fae5;
+  --accent: #059669;
+  --accent-faint: #ecfdf5;
+  --on-accent: #ffffff;
+  --screen-bg: #1c1917;
+  --screen-fg: #e7e5e4;
+  --bad: #b91c1c;
+  --hl-keyword: #047857;
+  --hl-string: #b45309;
+  --hl-comment: #78716c;
+  --hl-number: #7c3aed;
+  --hl-type: #0369a1;
+  --hl-value: #c2410c;
+  --hl-sigil: #be185d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131715;
+    --fg: #e7e5e4;
+    --muted: #a8a29e;
+    --line: #2a302d;
+    --soft: #1a1f1c;
+    --raised: #1f2723;
+    --link: #6ee7b7;
+    --visited: #5eead4;
+    --mark: #064e3b;
+    --accent: #34d399;
+    --accent-faint: #0f241c;
+    --on-accent: #052e1f;
+    --screen-bg: #0a0c0b;
+    --screen-fg: #e7e5e4;
+    --bad: #f87171;
+    --hl-keyword: #34d399;
+    --hl-string: #fbbf24;
+    --hl-comment: #8b9490;
+    --hl-number: #c4b5fd;
+    --hl-type: #7dd3fc;
+    --hl-value: #fdba74;
+    --hl-sigil: #f9a8d4;
+  }
+}
+
+/* ------------------------------------------------- the bar over the text */
+
+/* the way back to the site, before the line that says where a page is
+   (the page has it at the end of its head, where the stylesheets have a
+   place for what is a book's own: it is put first in the row here) */
+.page-top a.portal { order: -1; flex: 0 0 auto; margin-right: -0.4rem; text-decoration: none; }
+.page-top a.portal:hover { text-decoration: underline; }
+.page-top a.portal::after { content: '/'; display: inline-block; margin-left: 0.35rem; color: var(--muted); }
+
+/* the ways out of the book: the other language always, the others where
+   the bar has the room (the first page has them as buttons) */
+.elsewhere { display: flex; flex: 0 0 auto; gap: 0.9rem; white-space: nowrap; }
+.elsewhere a { color: var(--muted); text-decoration: none; }
+.elsewhere a:hover { color: var(--link); }
+.elsewhere a.language { color: var(--link); font-weight: 600; }
+@media (max-width: 90rem) {
+  .elsewhere a:not(.language) { display: none; }
+}
+/* (on a narrow screen the search stands behind it, not the line of pages) */
+@media (max-width: 46rem) {
+  .page-top a.portal { margin-right: 0; }
+  .page-top a.portal::after { content: none; }
+}
+
+/* ------------------------------------------------------- the first page */
+
+p.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.6rem 0 2rem; }
+a.button {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.button:visited { color: var(--fg); }
+a.button:hover { border-color: var(--accent); color: var(--link); }
+a.button.primary, a.button.primary:visited { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+a.button.primary:hover { filter: brightness(0.94); color: var(--on-accent); }
+div.titlepage-more .abstract { font-size: 1.15rem; color: var(--muted); max-width: 36em; }
+
+/* ------------------------------------------------------------- listings */
+
+pre.programlisting, pre.screen { position: relative; }
+pre.screen { background: var(--screen-bg); color: var(--screen-fg); border-color: transparent; }
+
+/* the tools of a listing (book.js): Copy when the pointer is over it, Run
+   -- where the program runs -- always */
+.tools { position: absolute; top: 0.4rem; right: 0.4rem; display: flex; gap: 0.35rem; }
+.tools button {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 500 0.75rem var(--sans);
+  cursor: pointer;
+}
+.tools button:hover { color: var(--link); border-color: var(--accent); }
+.tools .copy { opacity: 0; transition: opacity 0.15s ease; }
+pre:hover .copy, .tools .copy:focus { opacity: 1; }
+@media (hover: none) { .tools .copy { opacity: 1; } }
+.tools .run, .tools .run:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tools .run:hover { filter: brightness(0.94); }
+pre.screen .tools button { background: #292524; border-color: #44403c; color: #d6d3d1; }
+
+/* what a run printed, under its listing */
+pre.runnable:has(+ .run-output) { margin-bottom: 0; border-radius: 6px 6px 0 0; }
+.run-output {
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem 0.7rem;
+  border: 1px solid var(--line);
+  border-top: 1px dashed var(--line);
+  border-radius: 0 0 6px 6px;
+  background: var(--bg);
+}
+.run-status { color: var(--muted); font-size: 0.8rem; }
+.run-status.ok { color: var(--link); }
+.run-status.bad, .run-output .stderr { color: var(--bad); }
+.run-output pre { display: none; margin: 0.5rem 0 0; padding: 0; border: 0; background: none; }
+.run-output.has-output pre { display: block; }
+.run-output img.run-drawing { display: block; max-width: 100%; height: auto; margin: 0.5rem 0; }
+
+.hl-keyword { color: var(--hl-keyword); font-weight: 500; }
+.hl-string { color: var(--hl-string); }
+.hl-comment { color: var(--hl-comment); font-style: italic; }
+.hl-number { color: var(--hl-number); }
+.hl-type { color: var(--hl-type); }
+.hl-value { color: var(--hl-value); }
+.hl-sigil { color: var(--hl-sigil); }
+.hl-operator { color: var(--hl-keyword); }
+
+/* ---------------------------------------------------------------- boxes */
+
+/* the box that sends a reader to a page to try what the text says */
+aside.sidebar.tryit {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent-faint);
+  font-size: inherit;
+}
+aside.sidebar.tryit::before {
+  content: '\25B6\FE0E  Try it';
+  /* the triangle is a sign the text face has not: the code face draws it */
+  font-family: 'DM Sans', 'JetBrains Mono', sans-serif;
+  display: block;
+  margin: 0 0 0.3rem;
+  color: var(--link);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+aside.sidebar.tryit:lang(de)::before { content: '\25B6\FE0E  Ausprobieren'; }
+aside.sidebar.tryit > p.title { font-weight: 600; }
+
+/* ------------------------------------------------- formulas and pictures */
+
+/* Latin Modern Math (GUST, fonts/README-Latin-Modern-Math.txt): the
+   formulas of a book that has them (docs/books.sh lays fonts/ beside its
+   pages), loaded only where a page holds a formula */
+@font-face {
+  font-family: 'Latin Modern Math';
+  src: url('fonts/latinmodern-math.otf') format('opentype');
+  font-display: swap;
+}
+math { font-family: 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', math; font-size: 1.1em; }
+figure.informalequation { margin: 0 0 1.2rem; padding: 0.3em 0; text-align: center; overflow-x: auto; }
+figure.informalequation math { font-size: 1.25em; }
+
+/* a formula with a picture beside it; one under the other on a phone */
+figure.informalfigure.beside {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  align-items: center;
+  gap: 2rem;
+  margin: 0 0 1.4rem;
+}
+figure.informalfigure.beside > figure.informalequation { margin: 0; }
+figure.informalfigure.beside > div.mediaobject { margin: 0; }
+figure.informalfigure.beside img, figure.informalfigure.beside object { display: block; width: 15rem; height: auto; border-radius: 6px; }
+@media (max-width: 35rem) {
+  figure.informalfigure.beside { grid-template-columns: 1fr; justify-items: center; gap: 0.8rem; }
+}
+/* a picture of its own: as wide as the text */
+figure.informalfigure:not(.beside) img, figure.informalfigure:not(.beside) object {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* ---------------------------------------------------------- the grammar */
+
+div.productionset { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+p.production { margin: 0; padding: 0.3rem 0.9rem 0.3rem 4.2rem; text-indent: -3.3rem; font-size: 0.9rem; }
+p.production:nth-child(odd) { background: var(--soft); }
+p.production .label { display: inline-block; min-width: 3.3rem; text-indent: 0; color: var(--muted); font-weight: 400; }
+p.production code.lhs { font-weight: 600; }
+p.production code.rhs { color: var(--hl-string); overflow-wrap: anywhere; }
+p.production a { text-decoration: none; }
+p.production a:hover { text-decoration: underline; }
+p.production var.nonterminal { color: var(--link); font-style: normal; }
+
+@media print {
+  .tools, .run-output, p.actions { display: none; }
+}

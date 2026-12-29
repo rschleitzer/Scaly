@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang E. Von Jade zu dazzle – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="appendix-building.html" title="Anhang D. dazzle installieren, bauen und testen">
+<link rel="next" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../appendix-heritage.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang E. Von Jade zu dazzle</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="appendix-building.html" title="Anhang D. dazzle installieren, bauen und testen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-index.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../appendix-heritage.html">English</a></nav>
+</header>
+<main id="text">
+<section id="appendix-heritage" class="appendix">
+<h1 class="title"><span class="label">Anhang E. </span>Von Jade zu dazzle</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-line"><span class="label">E.1. </span>Die Abstammung</a></li>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-same"><span class="label">E.2. </span>Was Anwender von OpenJade unverändert vorfinden</a></li>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-different"><span class="label">E.3. </span>Was anders ist</a></li>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-licence"><span class="label">E.4. </span>Die Lizenz</a></li>
+</ol>
+</nav>
+<p class="para">dazzle ist keine neue DSSSL-Satzmaschine. Es ist die älteste, die
+    weit verbreitet war, in einer anderen Programmiersprache und mit einem
+    Backend mehr. Dieser Anhang beschreibt, woher das Programm kommt, und
+    dann, für alle, die mit seinen Vorläufern gearbeitet haben, was sie
+    unverändert vorfinden und was nicht.</p>
+<section id="appendix-heritage-line" class="section">
+<h2 class="title"><span class="label">E.1. </span>Die Abstammung</h2>
+<p class="para"><span id="appendix-heritage-line-indexterm-1" class="indexterm"></span><span id="appendix-heritage-line-indexterm-2" class="indexterm"></span>DSSSL wurde 1996 als ISO/IEC 10179 zur internationalen Norm.
+      Während sie entstand, schrieb James Clark, der an ihr mitgearbeitet
+      hatte, das Programm, das für die meisten DSSSL war: Jade, <span class="quote">„James'
+      DSSSL Engine“</span>. Jade baute auf seinem SGML-Parser SP auf, den er
+      seit 1994 veröffentlichte und der damals schon weit verbreitet war.
+      Jade setzte die Formatierungssprache der Norm um, nicht die
+      Transformationssprache, und glich die fehlende Hälfte mit einer
+      Handvoll eigener Flow-Objekt-Klassen aus, die Markup schreiben
+      (<a class="xref" href="transformation.html">Teil III, „Transformation und Codegenerierung“</a>). Von seinem Autor hatte es ein Backend
+      für den Flow-Objekt-Baum und eines für RTF, und es zog weitere an: ein
+      Backend für TeX, das David Megginson begann und Sebastian Rahtz
+      fortführte, mit Tabellen von Kathleen Marszalek, und ein Backend für
+      MIF von Kathleen Marszalek und Paul Prescod. Das letzte Release aus der
+      Hand von James Clark war Jade 1.2.1 im Oktober 1998.</p>
+<p class="para"><span id="appendix-heritage-line-indexterm-3" class="indexterm"></span>1999 übernahm eine Gruppe von Anwendern das Programm als OpenJade
+      Project unter derselben Lizenz und benannte die beiden Teile in OpenSP
+      und OpenJade um. Das erste Release unter dem neuen Namen war 1.2.2 im
+      Juni 1999. Version 1.3 ergänzte vieles, was Jade in der
+      Ausdruckssprache und der Abfragesprache offengelassen hatte: die
+      Prozeduren, die von einer Sprache abhängen, Zeicheneigenschaften,
+      die meisten abgeleiteten Prozeduren für Knotenlisten, alle Farbräume
+      der Norm. 2002 folgten die Versionen 1.3.1 und 1.3.2. Der letzte Stand
+      der Quellen, 1.3.3-pre1 genannt und auf April 2003 datiert, fügte
+      weitere Flow-Objekt-Klassen der Norm hinzu, darunter die Seitenfolge
+      mit Seitenmodellen und die Spaltensatzfolge. Dann kam die Arbeit zur
+      Ruhe, und die Programme blieben noch viele Jahre weitgehend unverändert
+      in Gebrauch.</p>
+<p class="para"><span id="appendix-heritage-line-indexterm-4" class="indexterm"></span>dazzle ist dieser Code, OpenSP 1.5.2 und OpenJade 1.3 im letzten
+      Stand seiner Quellen, 2026 von C++ nach Scaly portiert. Die Portierung
+      folgt dem Original Name für Name und Algorithmus für Algorithmus. Sie
+      ändert nur, was die Sprache mit sich bringt: Speicher, der in Regionen
+      verwaltet wird, während das Original Referenzen zählte und eine
+      Speicherbereinigung hatte, und Summentypen anstelle der
+      Klassenhierarchien des Originals. Das Original lässt sich noch immer bauen, liegt neben der
+      Portierung im selben Repository und ist die Referenz: Wenn die beiden
+      voneinander abweichen, gilt die Portierung als falsch. Was
+      das in der Praxis heißt, zeigen die Testsuiten. Jedes Backend, das von
+      Jade stammt, wird Byte für Byte an Dateien geprüft, die das Original
+      geschrieben hat, und der Parser an dem, was der Parser des Originals
+      für ein Korpus von fast vierhundert SGML-Dokumenten meldet.</p>
+<p class="para">Was dazzle hinzufügt, ist ein Backend, das das Original nie hatte:
+      eines, das selbst Seiten setzt und PDF schreibt
+      (<a class="xref" href="typesetting.html">Teil II, „Satz“</a>). Damit haben die Seitenfolge und die
+      Spaltensatzfolge von 2003 ein Satzprogramm, das sie setzt.</p>
+</section>
+<section id="appendix-heritage-same" class="section">
+<h2 class="title"><span class="label">E.2. </span>Was Anwender von OpenJade unverändert vorfinden</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="appendix-heritage-same-indexterm-1" class="indexterm"></span><em class="emphasis">Die Kommandozeile.</em> Die Optionen sind
+          Buchstabe für Buchstabe die von OpenJade, mit den langen Namen, die
+          OpenSP ihnen gab (<a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“</a>). Ein Skript, das für
+          <b class="command">openjade</b> geschrieben ist, läuft, sobald der Name
+          des Programms geändert ist, sofern es sein Stylesheet mit
+          <code class="option"><span class="nb">-d</span></code> nennt. Unter Windows werden Dateinamen so
+          angenommen, wie dieses System sie schreibt; auch das für Windows
+          gebaute Original nahm sie so an.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Kataloge und die Suche nach Dateien.</em>
+          <code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">-D</span></code>, die Umgebungsvariablen
+          <code class="literal">SGML_CATALOG_<wbr>FILES</code> und
+          <code class="literal">SGML_SEARCH_PATH</code> und die Katalogdateien selbst
+          funktionieren wie bisher.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Stylesheets.</em> Ein Stylesheet, das mit
+          OpenJade lief, läuft auch hier, und seine Fehler werden mit den
+          Worten des Originals gemeldet. Das gilt auch für die großen: Die
+          DSSSL-Stylesheets für DocBook gehören zu dem, womit die
+          Satzmaschine erprobt wird.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Backends und ihre Ausgabe.</em> Der
+          Flow-Objekt-Baum, RTF, TeX, MIF, HTML und das
+          Transformations-Backend schreiben, was sie immer geschrieben haben
+          (<a class="xref" href="backends.html">Kapitel 35, „Die Backends“</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Erweiterungen.</em> Die externen
+          Prozeduren, die Flow-Objekt-Klassen und die Merkmale, die Jade,
+          OpenJade und ihre Backends hinzugefügt haben, sind unter ihren
+          öffentlichen Bezeichnern vorhanden
+          (<a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Grenzen des Frontends.</em> Was
+          die Dokumentation von Jade als nicht umgesetzt aufführt, fehlt
+          größtenteils noch immer: Definitionen innerhalb eines Rumpfs, die
+          Form <code class="literal">=&#62;</code> eines Zweigs von
+          <code class="literal">cond</code>, Abfrageregeln, die Transformationssprache
+          (<a class="xref" href="conformance.html">Kapitel 36, „dazzle und die Norm“</a>). Geblieben ist auch die Nachsicht des
+          Originals: Ein Flow-Objekt an einer Stelle, an der die Norm keines
+          erlaubt, wird nicht abgelehnt, und die meisten Typfehler werden
+          erst gefunden, wenn ein Ausdruck ausgeführt wird, nicht schon beim
+          Lesen.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Fehler.</em> Wenn das Original etwas falsch
+          berechnet und Stylesheets sich darauf verlassen könnten, berechnet
+          die Portierung es ebenso. Das Beispiel, das in diesem Buch vorkam,
+          ist die externe Prozedur <code class="literal">expt</code>
+          (<a class="xref" href="extensions.html#extensions-procedures">Abschnitt 37.2</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="appendix-heritage-different" class="section">
+<h2 class="title"><span class="label">E.3. </span>Was anders ist</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Programm, das nichts neben sich braucht</dt>
+<dd class="listitem"><p class="para"><span id="appendix-heritage-different-indexterm-1" class="indexterm"></span>OpenJade musste man über einen Katalog mitteilen, wo sein
+            Prolog mit Definitionen, <code class="filename">builtins.dsl</code>, und
+            die Dokumenttypen für Stylesheets lagen; eine Installation
+            bestand aus einem Verzeichnis voller Dateien und einer
+            Einstellung, die darauf zeigte. dazzle enthält den Prolog, den
+            Katalog und diese Dokumenttypen im Programm selbst und lässt sich
+            aus jedem Verzeichnis starten.<sup class="footnote-call"><a id="appendix-heritage-different-footnote-1-call" href="appendix-heritage.html#appendix-heritage-different-footnote-1" role="doc-noteref">1</a></sup></p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PDF</dt>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">-t p</span>df</code> und <code class="option"><span class="nb">-t c</span>anvas</code> sind
+            neu und mit ihnen die Flow-Objekte, die nur diese beiden setzen:
+            Seitenfolgen nach Seitenmodellen, Spaltensatzfolgen,
+            Container-Flächen, Mathematik. Das Backend gibt außerdem manchem
+            eine Bedeutung, was die Dokumentation von Jade als nicht
+            unterstützt aufführt, und zwar innerhalb dessen, was ein
+            Seitenmodell erzeugt: indirekten Sosofos und Dekorationsflächen
+            (<a class="xref" href="pages.html#pages-generated">Abschnitt 18.3.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Exit-Status</dt>
+<dd class="listitem"><p class="para">Nach jedem Fehler endet ein Lauf mit dem Status 1, mit jedem
+            Backend: Ein Fehler im Stylesheet zählt ebenso wie einer im
+            Dokument. Der Status von Jade gibt nur über das Dokument Auskunft,
+            und ein Generator, dessen Regel gescheitert ist, meldet dort
+            Erfolg (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein falscher Befehl wird abgelehnt</dt>
+<dd class="listitem"><p class="para">OpenJade meldet eine Stylesheet-Datei, die nicht da ist, oder
+            ein Backend, eine Kodierung oder eine Art von Warnung, die es nicht
+            kennt, und macht dann weiter: ohne Regeln, mit dem Backend
+            <code class="literal">fot</code>, ohne die Kodierung. Hier beendet jeder
+            dieser Fehler den Lauf, bevor etwas gelesen oder geschrieben wird.
+            Dreierlei, was die Kommandozeile des Originals verspricht, aber
+            nicht tut, tut dazzle: <code class="option"><span class="nb">-o</span></code> benennt die Datei
+            auch bei <code class="option"><span class="nb">-t s</span>gml</code> und <code class="option"><span class="nb">-t x</span>ml</code>,
+            <code class="option"><span class="nb">-f</span></code> nimmt außer den Meldungen zum Dokument auch die
+            zum Stylesheet auf, und <code class="option"><span class="nb">-v</span></code> ohne eine genannte
+            Datei gibt die Version aus und endet
+            (<a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Stylesheet muss genannt werden</dt>
+<dd class="listitem"><p class="para">Die Dokumentation von OpenJade beschreibt zwei Wege, ohne
+            <code class="option"><span class="nb">-d</span></code> auszukommen: eine Verarbeitungsanweisung im
+            Dokument, die das Stylesheet nennt, und, wenn sie fehlt, eine Datei
+            mit dem Namen des Dokuments und der Endung
+            <code class="filename">.dsl</code>. Die Satzmaschine, mit der dieses Buch
+            geschrieben wurde, kennt keinen von beiden. Ohne
+            <code class="option"><span class="nb">-d</span></code> meldet sie <span class="quote">„no DSSSL specification: use
+            -d to specify“</span> (keine DSSSL-Spezifikation: mit -d angeben)
+            und liest und schreibt nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Kleinigkeit, die fehlt</dt>
+<dd class="listitem"><p class="para">Die Option des RTF-Backends für eine alte Textverarbeitung,
+            <code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code>, wird abgelehnt
+            (<a class="xref" href="backends.html#backends-choosing">Abschnitt 35.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Flow-Objekt-Klasse mehr für Generatoren</dt>
+<dd class="listitem"><p class="para"><code class="literal">directory</code>, das Verzeichnisse für die Dateien
+            anlegt, die eine Transformation schreibt
+            (<a class="xref" href="files.html#files-directory">Abschnitt 29.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Name mehr für das Transformations-Backend</dt>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>, für ein Ergebnis, das als HTML
+            gelesen wird (<a class="xref" href="transform-backend.html#transform-backend-html">Abschnitt 28.5.1</a>). Was
+            <code class="option"><span class="nb">-t s</span>gml</code>, <code class="option"><span class="nb">-t x</span>ml</code> und ihre Formen
+            mit <code class="literal">raw</code> schreiben, ist geblieben, wie es
+            war.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Geschwindigkeit und Speicher</dt>
+<dd class="listitem"><p class="para"><span id="appendix-heritage-different-indexterm-2" class="indexterm"></span>Die Portierung ist schneller als das Original; um wie viel,
+            hängt vom Stylesheet ab. Das README der Satzmaschine führt eine
+            Messung an einem großen Codegenerator auf, dessen zwei Stylesheets
+            dasselbe Modell von einigen Megabyte lesen: Das eine lief in drei
+            Vierteln der Zeit des Originals, das andere in einem Achtel. Das
+            zweite filtert Knotenlisten innerhalb von Schleifen. Dabei rächt
+            sich, wie das Original gefilterte Listen aufbaut: Der Aufwand, eine
+            solche Liste zu durchlaufen, wächst mit dem Quadrat ihrer Länge.
+            Die Portierung wandelt sie einmal in eine flache Liste um.</p>
+<p class="para"><span id="appendix-heritage-different-indexterm-3" class="indexterm"></span>Beim Speicher ist es umgekehrt. Das Original gibt schon während
+            des Laufs frei, was ein Stylesheet nicht mehr braucht. Die
+            Portierung behält alles, was ein Lauf anfordert, bis der Lauf
+            endet. Für die meisten Stylesheets ist das ein mäßiger Preis: in
+            der eben genannten Messung das Anderthalbfache bis fast das
+            Doppelte an Speicher. Für ein Stylesheet, das viele kurzlebige
+            Werte erzeugt, ist er hoch, und eine Wendung, die eine lange
+            Zeichenkette immer wieder kopiert, kann um Größenordnungen mehr
+            kosten als beim Original (worauf zu achten ist, steht in
+            <a class="xref" href="patterns.html#patterns-size">Abschnitt 32.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wo es läuft</dt>
+<dd class="listitem"><p class="para">Die Satzmaschine und der Parser werden auch für WebAssembly
+            gebaut und laufen in einer Webseite, mit Dateien, die die Seite im
+            Speicher hält (<a class="xref" href="browser.html">Kapitel 39, „Die Satzmaschine in einer Webseite“</a>). Außerdem ist die
+            Satzmaschine in einen Sprachserver eingebunden, der Stylesheets
+            liest, während sie in einem Editor geschrieben werden
+            (<a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wie es gebaut wird</dt>
+<dd class="listitem"><p class="para">Mit den Scaly-Werkzeugen, in einem Schritt und ohne
+            Konfigurationsskript (<a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="appendix-heritage-licence" class="section">
+<h2 class="title"><span class="label">E.4. </span>Die Lizenz</h2>
+<p class="para"><span id="appendix-heritage-licence-indexterm-1" class="indexterm"></span>dazzle wird unter der Lizenz seiner Vorläufer weitergegeben, einer
+      kurzen und freizügigen, die verlangt, dass der Urheberrechtsvermerk
+      erhalten bleibt: Copyright 1994 bis 1998 James Clark, 1999 und 2002 das
+      OpenJade Project und 2026 der Autor der Portierung, für die Portierung
+      und für das, was hinzugekommen ist; der Text steht in der Datei
+      <code class="filename">LICENSE</code>. Die Dokumentation von OpenJade fügt die
+      Bitte hinzu, ein Produkt, das es verwendet, möge das aus Höflichkeit
+      erwähnen. Dieses Buch tut das gern: Fast alles, was es beschreibt, wurde
+      von James Clark und von denen entworfen, die seine Arbeit fortgeführt
+      haben.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="appendix-heritage-different-footnote-1" class="footnote" value="1"><p class="para">Beim ersten Lauf legt das Programm sie als Dateien in einem Cache-Verzeichnis des Benutzers ab, da der Parser Dateien liest.</p>
+<a class="footnote-back" href="#appendix-heritage-different-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="appendix-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang D. dazzle installieren, bauen und testen</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

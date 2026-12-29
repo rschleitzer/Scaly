@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Woraus dazzle besteht – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="next" href="dev-building.html" title="Kapitel 2. dazzle bauen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-overview.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 1. Woraus dazzle besteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-building.html" title="Kapitel 2. dazzle bauen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-overview.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Woraus dazzle besteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-programs"><span class="label">1.1. </span>Drei Programme aus drei Paketen</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-around"><span class="label">1.2. </span>Was um sie herum gebaut ist</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-way"><span class="label">1.3. </span>Der Weg eines Dokuments</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.4. </span>Wo was liegt</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tasks"><span class="label">1.5. </span>Wohin mit einer Aufgabe</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.6. </span>Was überall gelten muss</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-original"><span class="label">1.6.1. </span>Was das Original tut, ist richtig</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-readers"><span class="label">1.6.2. </span>Andere lesen, was die Programme schreiben, und werden nicht gefragt, wenn es sich ändert</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-one-source"><span class="label">1.6.3. </span>Ein Quelltext für jedes System und für eine Webseite</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-record"><span class="label">1.6.4. </span>Was dazzle tut, steht im README, im selben Commit</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-overview-indexterm-1" class="indexterm"></span>Dieses Buch ist für alle, die dazzle ändern: die einen Mangel
+    beheben, eine Flow-Objekt-Klasse oder ein Merkmal hinzufügen, die
+    Satzmaschine in eine eigene Webseite einbinden oder wissen wollen,
+    warum eine Zeile dort umbrochen wird, wo sie umbrochen wird. Es
+    setzt voraus, dass Sie programmieren können und wissen, wozu
+    DSSSL da ist – das lehrt das <cite class="citetitle">Benutzerhandbuch</cite>
+    (<a class="xref" href="book-user.html">„Benutzerhandbuch“</a>) –, nicht aber, dass Sie diesen Code
+    schon einmal gesehen haben. Dieses erste Kapitel sagt, welche
+    Bausteine es gibt und wo jeder liegt, was zwischen einer
+    Kommandozeile und einer geschriebenen Datei geschieht und welches
+    Kapitel ein Leser mit einer bestimmten Aufgabe aufschlägt.</p>
+<p class="para">Die Quellen liegen unter
+    <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazzle</code>. Für sie
+    gelten die Lizenzen der Programme, deren Portierung sie sind
+    (<a class="xref" href="appendix-heritage.html#appendix-heritage-licence">Abschnitt E.4, „Die Lizenz“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<section id="dev-overview-programs" class="section">
+<h2 class="title"><span class="label">1.1. </span>Drei Programme aus drei Paketen</h2>
+<p class="para"><span id="dev-overview-programs-indexterm-1" class="indexterm"></span>dazzle ist in Scaly geschrieben, und sein Quelltext besteht aus
+      drei Paketen dieser Sprache. Zu jedem gehört ein Programm.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Parser: das Paket <code class="literal">opensp</code>, das Programm <b class="command">onsgmls</b></dt>
+<dd class="listitem"><p class="para">Eine Portierung von OpenSP: Der Parser liest SGML und
+            XML mit ihren Dokumenttypen, Entitäten und Katalogen und
+            gibt das Gelesene als eine Folge von Ereignissen weiter.
+            Das Programm gibt diese Ereignisse aus; es ist das eigene
+            Werkzeug des Parsers und das Instrument, mit dem er
+            getestet wird. Etwa 61 000 Zeilen, in
+            <code class="filename">packages/<wbr>opensp/</code>
+            (<a class="xref" href="dev-parser.html">Kapitel 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Satzmaschine: das Paket <code class="literal">dazzle</code>, das Programm <b class="command">dazzle</b></dt>
+<dd class="listitem"><p class="para">Eine Portierung von OpenJade, und mehr als die Hälfte
+            davon ist neu: der Grove, zu dem ein Dokument wird, der
+            Interpreter der Formatierungssprache, die Verarbeitung
+            eines Dokuments nach den Regeln eines Stylesheets und die
+            Backends, die schreiben, was die Regeln erzeugt haben.
+            Zwei der Backends hat nur dazzle: das für PDF, zu dem der
+            Umbruch der Seiten gehört, und das Backend, das Seiten für
+            einen Bildschirm beschreibt. Etwa 100 000 Zeilen, in
+            <code class="filename">packages/<wbr>dazzle/</code>; die Satzmaschine
+            verwendet den Parser.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Sprachserver: das Paket <code class="literal">dssslls</code>, das Programm <b class="command">dssslls</b></dt>
+<dd class="listitem"><p class="para">Er beantwortet, was ein Editor fragt, während ein
+            Stylesheet geschrieben wird: was falsch ist, was ein Name
+            bedeutet, wo er definiert ist, was an dieser Stelle stehen
+            könnte. Die Satzmaschine ist mit hineingelinkt, und er
+            fragt sie; deshalb können die beiden über die Sprache
+            nicht verschiedener Meinung sein. Etwa 10 000 Zeilen, in
+            <code class="filename">packages/<wbr>dssslls/</code>
+            (<a class="xref" href="dev-lsp.html">Kapitel 18</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Neben den dreien gibt es ein viertes Paket, das nicht in
+      diesem Repository liegt: <code class="literal">pdf</code>. Es kennt das
+      Dateiformat, Schriften und ihre Tabellen und die Unicode-Daten
+      für den Zeilenumbruch. Die Satzmaschine deklariert es, und ein
+      Build holt es oder nimmt eine verlinkte Arbeitskopie
+      (<a class="xref" href="dev-building.html#dev-building-pdf">Abschnitt 2.4</a>). Von DSSSL weiß dieses
+      Paket nichts; wie eine Seite aussieht, wird in der Satzmaschine
+      entschieden.</p>
+</section>
+<section id="dev-overview-around" class="section">
+<h2 class="title"><span class="label">1.2. </span>Was um sie herum gebaut ist</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Stücke für eine Webseite</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-around-indexterm-1" class="indexterm"></span>Dieselben Quellen, für WebAssembly kompiliert: die beiden
+            Programme, wie sie sind, und zwei Bibliotheken. Die
+            Satzmaschine bleibt als Bibliothek im Speicher und wird
+            für jedes Setzen wieder aufgerufen; den Sprachserver hält
+            eine Seite als Bibliothek in einem Worker. Dazu kommen,
+            unter <code class="filename">web/</code>, das JavaScript, das ein
+            System vertritt, und die Module, die eine Seite lädt
+            (<a class="xref" href="dev-web.html">Kapitel 17</a>). Auf der Bibliothek der
+            Satzmaschine baut ein Editor auf: Er setzt das Dokument
+            nach jedem Tastendruck neu, und die Satzmaschine bewahrt
+            vom vorigen Setzen auf, was sie kann
+            (<a class="xref" href="dev-session.html">Kapitel 15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Erweiterung für einen Editor</dt>
+<dd class="listitem"><p class="para"><code class="filename">editors/<wbr>vscode/</code>: eine kleine
+            Erweiterung für Visual Studio Code, die den Sprachserver
+            startet und eine Grammatik für die Farben mitbringt
+            (<a class="xref" href="dev-lsp.html">Kapitel 18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Original</dt>
+<dd class="listitem"><p class="para"><code class="filename">upstream/</code>: das C++ von OpenSP
+            und OpenJade, aus dem die Portierung entstanden ist. Es
+            wird aufbewahrt, damit man darin lesen und Tabellen daraus
+            erzeugen kann, und als Maßstab der Tests
+            (<a class="xref" href="dev-port.html">Kapitel 4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Tests</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/</code>: dreiunddreißig Suiten
+            hinter einem einzigen Befehl. Die meisten vergleichen, was
+            die Programme schreiben, mit dem, was das Original
+            geschrieben hat
+            (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Werkzeuge</dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/</code>: die Skripte, die Tabellen
+            der Quellen erzeugen, die Skripte, die ein Release bauen,
+            und ein zweiter Maßstab für das PDF-Backend
+            (<a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a>,
+            <a class="xref" href="dev-release.html">Kapitel 19</a>,
+            <a class="xref" href="dev-testing.html#dev-testing-oracle">Abschnitt 3.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Diese Bücher</dt>
+<dd class="listitem"><p class="para"><code class="filename">book/</code>: drei Bücher in einer Reihe,
+            in DocBook geschrieben und von der Satzmaschine gesetzt,
+            die sie beschreiben. Jedes Beispiel darin wird wieder
+            ausgeführt, wenn die Bücher gebaut werden
+            (<a class="xref" href="dev-books.html">Kapitel 20</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-overview-way" class="section">
+<h2 class="title"><span class="label">1.3. </span>Der Weg eines Dokuments</h2>
+<p class="para"><span id="dev-overview-way-indexterm-1" class="indexterm"></span>Dieser Abschnitt folgt einem Lauf von <b class="command">dazzle</b> von seiner Kommandozeile
+      bis zu der Datei, die er schreibt. Alles geschieht in einem
+      Prozess und in einem Thread, und fast alles wird aus einer
+      einzigen Prozedur aufgerufen, <code class="methodname">Cli.run_main</code>
+      in <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>.</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o book.pdf -d book.dsl xml.dcl book.xml</code></pre>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Die Kommandozeile.</em> Die Optionen
+          werden gelesen, die Umgebung wird nach der Kodierung, dem
+          Suchpfad und den Katalogen gefragt, und was der Parser über
+          Dateien erfahren soll, wird in einem einzigen Datensatz
+          abgelegt (<code class="classname">EmConfig</code>). Eine falsche
+          Option beendet den Lauf hier, mit einer Meldung und dem
+          Status 1, bevor eine Datei geöffnet wird
+          (<a class="xref" href="dev-cli.html">Kapitel 16</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Stylesheet wird gelesen.</em> Ein
+          Stylesheet ist ein SGML-Dokument. Deshalb liest es zuerst
+          der Parser (<code class="methodname">Parser<wbr>.parse_spec</code>, mit
+          dem Katalog und den Dokumenttypen, die die Satzmaschine
+          mitführt), und der Lader durchläuft dessen Ereignisse, um
+          die Teile der Spezifikation zu finden und festzustellen, was
+          jeder davon verwendet
+          (<code class="classname">DssslSpecEventHandler</code>).
+          Dann wird der Text jedes Teils als Folge von Ausdrücken der
+          Formatierungssprache gelesen
+          (<code class="classname">SchemeParser</code>), nach den
+          Definitionen, mit denen jedes Stylesheet beginnt, und den
+          Variablen der Kommandozeile: Definitionen werden an Namen
+          gebunden, Konstruktionsregeln in ihre Modi eingetragen.
+          Ausgewertet wird dabei nur das, was eine Definition schon
+          braucht (<a class="xref" href="dev-rules.html">Kapitel 9</a>,
+          <a class="xref" href="dev-interpreter.html">Kapitel 7</a>,
+          <a class="xref" href="dev-values.html">Kapitel 8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Dokument wird in einen Grove
+          gelesen.</em> Der Parser liest die genannten Dateien –
+          hier die SGML-Deklaration für XML und danach das Dokument,
+          beide wie eine einzige – und gibt seine Ereignisse schon
+          während des Lesens stückweise weiter;
+          <code class="classname">GroveBuilder</code> erzeugt daraus die
+          Knoten. Am Ende ist der Grove vollständig, und die
+          Ereignisse sind nicht mehr da
+          (<a class="xref" href="dev-parser.html">Kapitel 5</a>,
+          <a class="xref" href="dev-grove.html">Kapitel 6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Backend wird erzeugt.</em> Welches,
+          bestimmt das Argument von <code class="option"><span class="nb">-t</span></code>: der
+          ausgeschriebene Flow-Objekt-Baum, das ist die Vorgabe; die
+          Transformation nach SGML, XML oder HTML; RTF, TeX, MIF und
+          HTML mit einer Stilvorlage in CSS – all diese hat auch das
+          Original –; und PDF und die Seitenbeschreibung. Jedes
+          Backend ist ein Typ mit denselben Prozeduren: je einer für
+          jede Flow-Objekt-Klasse, die beginnt und endet, und einer
+          für Zeichen (<a class="xref" href="dev-fot.html">Kapitel 11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Dokument wird verarbeitet.</em>
+          <code class="methodname">ProcessContext<wbr>.process</code> beginnt an
+          der Wurzel: Für einen Knoten sucht die Prozedur die
+          Konstruktionsregel, die im aktuellen Modus am besten passt,
+          und wertet deren Ausdruck aus. Sie erhält eine Beschreibung
+          von Flow-Objekten, ein Sosofo, und führt es aus, indem sie
+          das Backend aufruft. Ein
+          <code class="literal">process-<wbr>children</code> darin macht mit den
+          Kindknoten weiter, und so geht es den Baum hinab. Die
+          Merkmale, die gerade gelten, liegen daneben auf einem Stack
+          (<a class="xref" href="dev-processing.html">Kapitel 10</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Backend schreibt.</em> Die
+          einfachen Backends schreiben, während sie aufgerufen werden.
+          Das Backend für Seiten kann das nicht: Es baut aus dem, was
+          ihm mitgeteilt wurde, einen Baum. Endet eine Seitenfolge,
+          umbricht es deren Absätze in Zeilen und die Zeilen in
+          Seiten, und erst dann kennt es eine Seitenzahl
+          (<a class="xref" href="dev-lines.html">Kapitel 12</a>,
+          <a class="xref" href="dev-layout.html">Kapitel 13</a>). Hat ein Stylesheet nach etwas
+          gefragt, was nur die fertigen Seiten beantworten können –
+          in einer Kopfzeile etwa nach der Nummer der letzten
+          Seite –, wird das Dokument ein zweites Mal verarbeitet, mit
+          dem, was der erste Durchgang ergeben hat. Dann wird die
+          Datei geschrieben: das PDF mit dem Paket
+          <code class="literal">pdf</code> oder die Seiten als Beschreibung in
+          JSON (<a class="xref" href="dev-pages.html">Kapitel 14</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Status.</em> 1, wenn das Dokument
+          oder das Stylesheet einen Fehler hatte oder eine Datei nicht
+          geschrieben werden konnte, sonst 0.</p>
+</li>
+</ol>
+</div>
+<p class="para">Zwei Dinge an diesem Weg sollten Sie vor jedem weiteren
+      Kapitel wissen. Das Stylesheet wird vor dem Dokument gelesen;
+      ein Fehler darin wird deshalb zuerst gemeldet. Und das Dokument
+      liegt vollständig im Speicher, als Grove, bevor die erste Regel
+      ausgeführt wird: Eine Regel darf nach jedem Knoten des
+      Dokuments fragen. Das sichert die Sprache zu, und deshalb wächst
+      der Speicher eines Laufs mit der Größe des Dokuments.</p>
+<p class="para">In einer Webseite geht die Satzmaschine denselben Weg durch
+      dieselbe Prozedur. Verschieden ist, wo sie beim zweiten Mal
+      beginnt: Eine Sitzung bewahrt das Stylesheet auf, wie es gelesen
+      wurde, und wenn sich nur Text geändert hat, auch die Seiten
+      (<a class="xref" href="dev-session.html">Kapitel 15</a>).</p>
+</section>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.4. </span>Wo was liegt</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 46%"><col style="width: 22%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Pfad</th>
+<th class="entry" scope="col">Was dort liegt</th>
+<th class="entry" scope="col">Kapitel</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/</code></td>
+<td class="entry">der Parser, achtundfünfzig Module, benannt nach den Klassen des Originals</td>
+<td class="entry"><a class="xref" href="dev-parser.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>programs/<wbr>onsgmls<wbr>.scaly</code></td>
+<td class="entry">das Programm <b class="command">onsgmls</b></td>
+<td class="entry"><a class="xref" href="dev-parser.html#dev-parser-onsgmls">Abschnitt 5.11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Grove<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>GroveManager<wbr>.scaly</code></td>
+<td class="entry">das Dokument als Knoten</td>
+<td class="entry"><a class="xref" href="dev-grove.html">Kapitel 6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>SchemeParser<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Expression<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Insn<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>VM<wbr>.scaly</code></td>
+<td class="entry">die Ausdruckssprache: gelesen, kompiliert, ausgeführt</td>
+<td class="entry"><a class="xref" href="dev-interpreter.html">Kapitel 7</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ELObj<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Primitive<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FrameMark<wbr>.scaly</code></td>
+<td class="entry">die Werte der Sprache und ihr Speicher; die Prozeduren, die die Satzmaschine mitbringt</td>
+<td class="entry"><a class="xref" href="dev-values.html">Kapitel 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Interpreter<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessingMode<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Pattern<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>ProcessContext<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Style<wbr>.scaly</code></td>
+<td class="entry">eine geladene Spezifikation, ihre Regeln und Modi; die Verarbeitung eines Dokuments, Merkmale</td>
+<td class="entry"><a class="xref" href="dev-rules.html">Kapitel 9</a>, <a class="xref" href="dev-processing.html">Kapitel 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>FotSink<wbr>.scaly</code> und die Module, deren Namen auf <code class="literal">FOTBuilder</code> enden</td>
+<td class="entry">die Backends</td>
+<td class="entry"><a class="xref" href="dev-fot.html">Kapitel 11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code></td>
+<td class="entry">der Umbruch der Seiten, PDF und die Seitenbeschreibung: das größte Modul, ein Sechstel der Satzmaschine</td>
+<td class="entry"><a class="xref" href="dev-lines.html">Kapitel 12</a>, <a class="xref" href="dev-layout.html">Kapitel 13</a>, <a class="xref" href="dev-pages.html">Kapitel 14</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>, <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>programs/<wbr>dazzle<wbr>.scaly</code></td>
+<td class="entry">die Kommandozeile; das Programm besteht aus einem einzigen Aufruf davon</td>
+<td class="entry"><a class="xref" href="dev-cli.html">Kapitel 16</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code></td>
+<td class="entry">die Definitionen, mit denen jedes Stylesheet beginnt, und die Dokumenttypen, mit denen eines gelesen wird</td>
+<td class="entry"><a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/</code></td>
+<td class="entry">der Sprachserver</td>
+<td class="entry"><a class="xref" href="dev-lsp.html">Kapitel 18</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web/</code></td>
+<td class="entry">der Build für WebAssembly, die beiden Bibliotheken, ihre Module, zwei Beispielseiten</td>
+<td class="entry"><a class="xref" href="dev-web.html">Kapitel 17</a>, <a class="xref" href="dev-session.html">Kapitel 15</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">editors/<wbr>vscode/</code></td>
+<td class="entry">die Erweiterung für Visual Studio Code</td>
+<td class="entry"><a class="xref" href="dev-lsp.html">Kapitel 18</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/</code></td>
+<td class="entry">die Suiten, nach Programmen: <code class="filename">tests<span class="nb">/s</span>gml/</code> und <code class="filename">tests/<wbr>opensp/</code> für den Parser, <code class="filename">tests/<wbr>dazzle/</code> für die Satzmaschine, <code class="filename">tests<span class="nb">/l</span>sp/</code> für den Sprachserver, <code class="filename">tests/<wbr>release/</code> für ein Release</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Kapitel 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/</code></td>
+<td class="entry">Generatoren von Tabellen, die Skripte eines Release, die Versionen der Pakete</td>
+<td class="entry"><a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a>, <a class="xref" href="dev-release.html">Kapitel 19</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">install.sh</code>, <code class="filename">install.ps1</code>, <code class="filename">.github/<wbr>workflows/</code></td>
+<td class="entry">die beiden Installationsskripte und die Workflows, die ein Release bauen und herausgeben</td>
+<td class="entry"><a class="xref" href="dev-release.html">Kapitel 19</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/</code></td>
+<td class="entry">das Original in C++</td>
+<td class="entry"><a class="xref" href="dev-port.html#dev-port-upstream">Abschnitt 4.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book/</code></td>
+<td class="entry">diese Bücher, ihre Beispiele und die Werkzeuge, mit denen sie entstehen</td>
+<td class="entry"><a class="xref" href="dev-books.html">Kapitel 20</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">README.md</code></td>
+<td class="entry">die öffentliche Aufstellung dessen, was dazzle tut, mit den Abweichungen vom Original und jeder Messung</td>
+<td class="entry"><a class="xref" href="dev-change.html">Kapitel 21</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zwei Dateien namens <code class="filename made">DESIGN.md</code>,
+      eine im Versionsverzeichnis des Parsers und eine in dem der
+      Satzmaschine, sind das Protokoll der Portierung: die
+      Entscheidungen in der Reihenfolge, in der sie getroffen wurden.
+      Sie erklären, warum ein Typ seine Gestalt hat. Nicht jede spätere
+      Änderung ist in ihnen nachgetragen, und wo sie vom Code
+      abweichen, hat der Code recht.</p>
+</section>
+<section id="dev-overview-tasks" class="section">
+<h2 class="title"><span class="label">1.5. </span>Wohin mit einer Aufgabe</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Aufgabe</th>
+<th class="entry" scope="col">Wo Sie beginnen</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Zum ersten Mal die Programme bauen und die Tests ausführen</td>
+<td class="entry"><a class="xref" href="dev-building.html">Kapitel 2</a>, <a class="xref" href="dev-testing.html#dev-testing-run">Abschnitt 3.1</a></td>
+</tr>
+<tr class="row"><td class="entry">Der Parser meldet zu einem Dokument etwas anderes als das <b class="command">onsgmls</b> von OpenSP</td>
+<td class="entry"><a class="xref" href="dev-port.html#dev-port-reference">Abschnitt 4.7.1</a>, <a class="xref" href="dev-testing.html#dev-testing-corpus">Abschnitt 3.3</a>, dann <a class="xref" href="dev-parser.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Datei wird nicht gefunden, oder es wird die falsche gefunden: Kataloge, der Suchpfad, eine Deklaration</td>
+<td class="entry"><a class="xref" href="dev-parser.html#dev-parser-catalogs">Abschnitt 5.4</a>, <a class="xref" href="dev-parser.html#dev-parser-catalog-beside">Abschnitt 5.13.1</a></td>
+</tr>
+<tr class="row"><td class="entry">Zeichen kommen falsch heraus: eine Kodierung, ein Zeilenende, ein Dateiname von Windows</td>
+<td class="entry"><a class="xref" href="dev-parser.html#dev-parser-encodings">Abschnitt 5.10</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Knoteneigenschaft, eine Achse, ein zweites Dokument, das von einem Stylesheet gelesen wird</td>
+<td class="entry"><a class="xref" href="dev-grove.html">Kapitel 6</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Ausdruck wird falsch gelesen oder falsch ausgewertet; eine Spezialform</td>
+<td class="entry"><a class="xref" href="dev-interpreter.html">Kapitel 7</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Prozedur der Formatierungssprache fehlt oder liefert das Falsche; eine neue externe Prozedur; Speicher, während eine Regel ausgeführt wird</td>
+<td class="entry"><a class="xref" href="dev-values.html">Kapitel 8</a></td>
+</tr>
+<tr class="row"><td class="entry">Die falsche Regel wird gewählt; ein Modus; ein Teil einer Spezifikation, der nicht verwendet wird</td>
+<td class="entry"><a class="xref" href="dev-rules.html">Kapitel 9</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Merkmal wird nicht so vererbt, wie es sollte; was eine Regel erzeugt, kommt an der falschen Stelle heraus</td>
+<td class="entry"><a class="xref" href="dev-processing.html">Kapitel 10</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine neue Flow-Objekt-Klasse oder ein neues Merkmal</td>
+<td class="entry"><a class="xref" href="dev-fot.html">Kapitel 11</a>, und dazu, wie eine Erweiterung benannt wird, <a class="xref" href="dev-change.html">Kapitel 21</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Zeile wird an der falschen Stelle umbrochen oder ein Wort an der falschen Stelle getrennt</td>
+<td class="entry"><a class="xref" href="dev-lines.html">Kapitel 12</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Seite, eine Tabelle, eine Fußnote, eine Spalte ist im PDF falsch gesetzt</td>
+<td class="entry"><a class="xref" href="dev-layout.html">Kapitel 13</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Editor liest die Seitenbeschreibung: was ein Feld bedeutet und was sich ändern darf</td>
+<td class="entry"><a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“ im Buch <cite>Benutzerhandbuch</cite></a> als Referenz, <a class="xref" href="dev-pages.html">Kapitel 14</a> für das, was zugesichert ist</td>
+</tr>
+<tr class="row"><td class="entry">Woher der Text einer Seite stammt: Herkunftsangaben</td>
+<td class="entry"><a class="xref" href="dev-grove.html#dev-grove-origins">Abschnitt 6.6</a>, <a class="xref" href="dev-pages.html">Kapitel 14</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Satzmaschine in einer Webseite: Speicher, ein Tastendruck, eine Änderung, was sie aufbewahrt</td>
+<td class="entry"><a class="xref" href="dev-web.html">Kapitel 17</a>, <a class="xref" href="dev-session.html">Kapitel 15</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Option der Kommandozeile, eine Meldung, der Status eines Laufs</td>
+<td class="entry"><a class="xref" href="dev-cli.html">Kapitel 16</a>, <a class="xref" href="dev-parser.html#dev-parser-messages">Abschnitt 5.9</a></td>
+</tr>
+<tr class="row"><td class="entry">Der Sprachserver meldet etwas, was die Satzmaschine nicht meldet, oder umgekehrt</td>
+<td class="entry"><a class="xref" href="dev-lsp.html">Kapitel 18</a></td>
+</tr>
+<tr class="row"><td class="entry">Der Compiler lehnt etwas ab, oder das Programm stürzt ab: was Scaly verlangt</td>
+<td class="entry"><a class="xref" href="dev-port.html#dev-port-scaly">Abschnitt 4.6</a>, <a class="xref" href="dev-port.html#dev-port-must">Abschnitt 4.7</a></td>
+</tr>
+<tr class="row"><td class="entry">dazy braucht etwas vom Parser oder von der Satzmaschine</td>
+<td class="entry"><a class="xref" href="dev-parser.html#dev-parser-dazy">Abschnitt 5.12</a>, <a class="xref" href="dev-change.html">Kapitel 21</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Release: bauen, nachweisen, herausgeben</td>
+<td class="entry"><a class="xref" href="dev-release.html">Kapitel 19</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Kapitel dieser Bücher, ein Beispiel in einem davon</td>
+<td class="entry"><a class="xref" href="dev-books.html">Kapitel 20</a></td>
+</tr>
+<tr class="row"><td class="entry">Jede Änderung, bevor sie in einen Commit kommt</td>
+<td class="entry"><a class="xref" href="dev-change.html">Kapitel 21</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.6. </span>Was überall gelten muss</h2>
+<p class="para">Jedes Kapitel endet mit den Regeln seines Bausteins. Die
+      folgenden vier gehören zu keinem einzelnen; hier stehen sie
+      einmal kurz und in ihren eigenen Kapiteln ausführlich.</p>
+<section id="dev-overview-original" class="section">
+<h3 class="title"><span class="label">1.6.1. </span>Was das Original tut, ist richtig</h3>
+<p class="para">Für alles, was das Original hat – den Parser, die Sprache,
+        alle Backends außer den beiden für Seiten –, ist sein
+        Verhalten die Spezifikation, bis hin zum Wortlaut einer
+        Meldung, und die Tests vergleichen mit dem, was das Original
+        geschrieben hat. Weicht dazzle nach einer Änderung davon ab,
+        ist das entweder ein Mangel oder eine Entscheidung, die
+        niedergeschrieben und durch einen Test festgehalten ist
+        (<a class="xref" href="dev-port.html#dev-port-reference">Abschnitt 4.7.1</a>,
+        <a class="xref" href="dev-testing.html#dev-testing-deviations">Abschnitt 3.11.2</a>).</p>
+</section>
+<section id="dev-overview-readers" class="section">
+<h3 class="title"><span class="label">1.6.2. </span>Andere lesen, was die Programme schreiben, und werden nicht gefragt, wenn es sich ändert</h3>
+<p class="para">Die Kommandozeile, der Status, die Meldungen, die
+        Seitenbeschreibung und die Antworten der Bibliothek der
+        Satzmaschine werden von Programmen gelesen, die nicht in
+        diesem Repository liegen: von einem Editor, von den
+        Build-Skripten derer, die mit dazzle Bücher setzen, von den
+        Codegeneratoren eines anderen Projekts. Und eines dieser
+        Programme, dazy, kompiliert das Paket des Parsers in sich
+        hinein und ruft dessen Routinen auf
+        (<a class="xref" href="dev-parser.html#dev-parser-dazy">Abschnitt 5.12</a>). Keiner der Tests dieser
+        Programme läuft hier. Ein Feld wird umbenannt, eine Zahl
+        beginnt anders zu zählen, eine Routine hat ein Argument mehr:
+        In diesem Repository gelingt danach jede Suite, und die Suiten
+        jener Programme schlagen fehl
+        (<a class="xref" href="dev-change.html">Kapitel 21</a>).</p>
+</section>
+<section id="dev-overview-one-source" class="section">
+<h3 class="title"><span class="label">1.6.3. </span>Ein Quelltext für jedes System und für eine Webseite</h3>
+<p class="para">Dieselben Dateien werden für macOS, Linux und Windows
+        kompiliert, für je zwei Prozessoren, und für WebAssembly. Es
+        gibt keine Datei für ein einzelnes System und keine Zeile, die
+        nur für eines kompiliert wird: Was sich unterscheidet, wird
+        erfragt, wenn das Programm läuft
+        (<a class="xref" href="dev-port.html#dev-port-one-source">Abschnitt 4.7.9</a>). Eine Änderung ist
+        deshalb nur dann richtig, wenn sie auch in einer Webseite
+        richtig ist, wo ein Zeiger 32 Bit hat und Speicher an niemanden
+        zurückgegeben wird
+        (<a class="xref" href="dev-building.html#dev-building-both">Abschnitt 2.7.4</a>).</p>
+</section>
+<section id="dev-overview-record" class="section">
+<h3 class="title"><span class="label">1.6.4. </span>Was dazzle tut, steht im README, im selben Commit</h3>
+<p class="para"><span id="dev-overview-record-indexterm-1" class="indexterm"></span>Die Datei <code class="filename">README.md</code> ist die
+        maßgebliche Aufstellung: Eine Fähigkeit, die hinzukommt oder
+        wegfällt, eine Abweichung vom Original, eine gemessene Zahl
+        wird dort mit demselben Commit eingetragen, mit dem sie wahr
+        wird, und diese Bücher folgen dem README. Was ein Commit sagt
+        und was nicht in ein öffentliches Repository gehört, steht in
+        <a class="xref" href="dev-change.html">Kapitel 21</a>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-work.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. An die Arbeit</span></a><a rel="next" class="next" href="dev-building.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. dazzle bauen</span></a></nav>
+</footer>
+</body>
+</html>

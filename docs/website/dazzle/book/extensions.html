@@ -13,6 +13,7 @@
 <link rel="prev" href="conformance.html" title="Chapter 36. dazzle and the Standard">
 <link rel="next" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/extensions.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 37. Extensions</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="conformance.html" title="Chapter 36. dazzle and the Standard"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/extensions.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="extensions" class="chapter">
@@ -382,31 +384,30 @@ dazzle:expt.dsl:18:8:I: debug "4"</pre>
       <a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a> describes all nine,
       <a class="xref" href="files.html#files-directory">Section 29.4</a> the eighth and
       <a class="xref" href="files.html#files-beside">Section 29.5</a> the ninth.</p>
-<p class="para">Under the other backends the first eight are classes the
-      backend lacks, with what the first section said of those;
-      <code class="literal">file<span class="nb">-c</span>opy</code> alone is known to every backend, and
-      is nothing where no files are laid out. One of them
-      deserves a word, <code class="literal">formatting-<wbr>instruction</code>, whose
-      data is written into the output as it is. In Jade the TeX and the
-      HTML backend wrote it too, raw TeX and raw HTML in the middle of
-      what they made, and stylesheets for those backends use it. Here
-      it is the same: the transformation, the TeX and the HTML backend
-      write it, and under the other backends it is accepted and
-      nothing appears.</p>
+<p class="para">Under the other backends seven of them are classes the backend
+      lacks, with what the first section said of those;
+      <code class="literal">formatting-<wbr>instruction</code> and
+      <code class="literal">file<span class="nb">-c</span>opy</code> are known to every backend, and the
+      second is nothing where no files are laid out. One of them deserves a
+      word, <code class="literal">formatting-<wbr>instruction</code>, whose data is written
+      into the output as it is. In Jade the TeX and the HTML backend wrote
+      it too, raw TeX and raw HTML in the middle of what they made, and
+      stylesheets for those backends use it. Here it is the same: the
+      transformation, the TeX and the HTML backend write it, and under the
+      other backends it is accepted and nothing appears.</p>
 </section>
 <section id="extensions-backends" class="section">
 <h2 class="title"><span class="label">37.4. </span>What individual backends add</h2>
-<p class="para"><span id="extensions-backends-indexterm-1" class="indexterm"></span><span id="extensions-backends-indexterm-2" class="indexterm"></span><span id="extensions-backends-indexterm-3" class="indexterm"></span>The backends for print grew characteristics for what their
-      target could do and the standard's simple page sequence could not
-      say: sixteen of them, from <span id="extensions-backends-indexterm-4" class="indexterm"></span><code class="literal">heading-<wbr>level:</code> and
-      the format of page numbers to columns, two-sided pages and the
-      lengths of formulas. They are inherited characteristics like any
-      other once they are declared.
-      <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Section B.4</a> lists them with
-      the backends that know them; under any other backend they are
-      accepted and do nothing. All have identifiers beginning
-      <code class="literal">UNREGISTERED::<wbr>James Clark<span class="nb">//</span><wbr>Characteristic::</code>,
-      but for the two for two-sided pages, which begin
+<p class="para"><span id="extensions-backends-indexterm-1" class="indexterm"></span><span id="extensions-backends-indexterm-2" class="indexterm"></span><span id="extensions-backends-indexterm-3" class="indexterm"></span>The backends of Jade and OpenJade grew characteristics for what
+      their target could do and the standard's simple page sequence could
+      not say: sixteen of them, from <span id="extensions-backends-indexterm-4" class="indexterm"></span><code class="literal">heading-<wbr>level:</code> and
+      the format of page numbers to columns, two-sided pages and the lengths
+      of formulas. They are inherited characteristics like any other once
+      they are declared. <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Section B.4</a>
+      lists them with the backends that know them; under any other backend
+      they are accepted and do nothing. All have identifiers beginning
+      <code class="literal">UNREGISTERED::<wbr>James Clark<span class="nb">//</span><wbr>Characteristic::</code>, but
+      for the two for two-sided pages, which begin
       <code class="literal">UNREGISTERED::<wbr>OpenJade<span class="nb">//</span><wbr>Characteristic::</code>.</p>
 <p class="para">Three flow object classes belong to single backends:</p>
 <div class="variablelist">
@@ -570,21 +571,20 @@ page
       (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1</a>) and
       <code class="literal">DAZZLE_<wbr>HYPHENATION</code>
       (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>). Besides the flow object
-      class <code class="literal">directory</code> it adds
-      26 characteristics, all
-      of the PDF backend, all with identifiers beginning
-      <code class="literal">UNREGISTERED::<wbr>Dazzle<span class="nb">//</span><wbr>Characteristic::</code>: for
-      columns and the margins of a first page, for the spacing of
-      letters and the height of lines, for justified lines and soft
-      hyphens, for the height of a table row, for the rule above
-      footnotes, for a page number that is said once, and for the
-      places at which a long name is broken
-      (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>). Several of them make the backend break and space lines
-      the way word processors do, for documents that have to come out
-      as they did there.
-      <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Section B.4</a> lists them
-      all; the rest of this section shows the commoner ones at work,
-      each by the places of the lines on the page.</p>
+      classes <code class="literal">directory</code> and <code class="literal">file<span class="nb">-c</span>opy</code>
+      it adds 26 characteristics,
+      all of the PDF backend, all with identifiers beginning
+      <code class="literal">UNREGISTERED::<wbr>Dazzle<span class="nb">//</span><wbr>Characteristic::</code>: for columns
+      and the margins of a first page, for the spacing of letters and the
+      height of lines, for justified lines and soft hyphens, for the height
+      of a table row, for the rule above footnotes, for a page number that
+      is said once, and for the places at which a long name is broken
+      (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>). Several of them make the backend
+      break and space lines the way word processors do, for documents that
+      have to come out as they did there.
+      <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Section B.4</a> lists them all; the
+      rest of this section shows the commoner ones at work, each by the
+      places of the lines on the page.</p>
 <section id="extensions-own-columns" class="section">
 <h3 class="title"><span class="label">37.5.1. </span>Columns, and the first page</h3>
 <p class="para"><span id="extensions-own-columns-indexterm-1" class="indexterm"></span>The standard's way to columns is a
@@ -1554,8 +1554,7 @@ line 28 79
       <code class="literal">declare-<wbr>default-<wbr>language</code> make a language and
       make it the one that is used;
       <a class="xref" href="generators.html#generators-language">Section 31.3</a> and
-      <a class="xref" href="generators.html#generators-sorted">Section 31.12</a> show both clauses of a
-      language at work.</p>
+      <a class="xref" href="generators.html#generators-sorted">Section 31.12</a> show the clauses of a language at work.</p>
 <p class="para"><span id="extensions-declarations-indexterm-2" class="indexterm"></span><span id="extensions-declarations-indexterm-3" class="indexterm"></span><code class="literal">declare-<wbr>char-<wbr>property</code> gives every character
       a property of the stylesheet's own with a value for all, and
       <span id="extensions-declarations-indexterm-4" class="indexterm"></span><code class="literal">add<span class="nb">-c</span>har-<wbr>properties</code> gives some characters

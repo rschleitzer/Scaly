@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang A. Was nicht enthalten ist – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="ref-beneath.html" title="Kapitel 14. Die Module darunter">
+<link rel="next" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../not-here.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang A. Was nicht enthalten ist</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-beneath.html" title="Kapitel 14. Die Module darunter"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-index.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../not-here.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="not-here" class="appendix">
+<h1 class="title"><span class="label">Anhang A. </span>Was nicht enthalten ist</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="not-here.html#not-here-layout"><span class="label">A.1. </span>Satz und Umbruch</a></li>
+<li class="section"><a href="not-here.html#not-here-fonts"><span class="label">A.2. </span>Schriften</a></li>
+<li class="section"><a href="not-here.html#not-here-drawing"><span class="label">A.3. </span>Zeichnen</a></li>
+<li class="section"><a href="not-here.html#not-here-images"><span class="label">A.4. </span>Bilder</a></li>
+<li class="section"><a href="not-here.html#not-here-file"><span class="label">A.5. </span>Die Datei</a></li>
+<li class="section"><a href="not-here.html#not-here-checks"><span class="label">A.6. </span>Prüfungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="not-here-indexterm-1" class="indexterm"></span>Das Paket ist mit Absicht klein. Dieser Anhang führt auf, was
+    man darin suchen könnte und nicht findet, damit niemand zweimal
+    sucht. Vieles davon erledigt ein Programm, das auf dem Paket aufbaut,
+    selbst; manches wäre in einem PDF möglich, kommt in diesen Dateien
+    aber nicht vor.</p>
+<section id="not-here-layout" class="section">
+<h2 class="title"><span class="label">A.1. </span>Satz und Umbruch</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-layout-indexterm-1" class="indexterm"></span><span id="not-here-layout-indexterm-2" class="indexterm"></span>Kein Zeilenumbruch und kein Seitenumbruch. Ein Textlauf ist
+          eine Zeile, wo immer er endet; eine Seite endet, wenn das
+          Programm die nächste beginnt. Es gibt keine Absätze, keine
+          Ausrichtung, keine Silbentrennung, keine Tabellen, keine
+          Listen, keine Kopf- und Fußzeilen: Das Paket misst, und das
+          Programm entscheidet. Das PDF-Backend der Satzmaschine dazzle
+          ist ein solches Programm.</p>
+</li>
+<li class="listitem"><p class="para">Kein Shaping von Text: keine Ligaturen, keine
+          kontextabhängigen Formen, keine Kombination diakritischer
+          Zeichen, kein Text von rechts nach links und kein senkrecht
+          gesetzter (<a class="xref" href="ref-fonts.html#ref-fonts-text">Abschnitt 12.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Kein eigener Wortabstand, sondern nur ein Abstand nach
+          jedem Zeichen; kein Hoch- oder Tiefstellen von Text außer durch
+          seine Position; kein Text, der als Umriss gezeichnet
+          wird.</p>
+</li>
+<li class="listitem"><p class="para">Kein Unterstreichen und kein Durchstreichen: Die Schriften
+          geben an, wohin eine solche Linie gehört, und das Programm
+          zeichnet sie.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-fonts" class="section">
+<h2 class="title"><span class="label">A.2. </span>Schriften</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Keine Zeichen außerhalb der Windows-Codepage 1252 in einer
+          Standardschrift und keine andere Kodierung für diese Schriften.
+          Die beiden Standardschriften Symbol und ZapfDingbats werden
+          nicht angeboten.</p>
+</li>
+<li class="listitem"><p class="para">Keine Type-1-Schriftdateien, kein WOFF, keine
+          Bitmap-Schriften; von einer Schriftsammlung nur die erste
+          Schrift; von einer variablen Schrift nur die Instanz, die in
+          ihren gewöhnlichen Tabellen steht, und gar keine, wenn ihre
+          Umrisse PostScript-Umrisse sind.</p>
+</li>
+<li class="listitem"><p class="para">Keine Teilschrift einer Schrift mit PostScript-Umrissen:
+          Sie wird vollständig eingebettet.</p>
+</li>
+<li class="listitem"><p class="para">Kein Lesen der CIDs aus einer Schrift mit
+          PostScript-Umrissen, die über CIDs adressiert wird: Geschrieben
+          werden die Nummern ihrer Glyphen, und das ergibt nur dann die
+          richtigen Glyphen, wenn die CIDs der Schrift mit diesen Nummern
+          übereinstimmen (<a class="xref" href="ref-fonts.html#ref-fonts-text">Abschnitt 12.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Kein Ausweichen von einer Schrift auf eine andere für ein
+          Zeichen, das einer Schrift fehlt:
+          <code class="function">has_character</code> gibt Auskunft, und das
+          Programm wählt.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-drawing" class="section">
+<h2 class="title"><span class="label">A.3. </span>Zeichnen</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Keine Drehung um einen anderen Winkel als eine
+          Vierteldrehung oder ein Mehrfaches davon und keine
+          Scherung.</p>
+</li>
+<li class="listitem"><p class="para">Keine anderen Farben als Rot, Grün und Blau für das
+          Gezeichnete: kein eigenes Grau, keine Druckfarben, keine
+          Sonderfarben, keine Farbprofile.</p>
+</li>
+<li class="listitem"><p class="para">Keine Transparenz des Gezeichneten: Ein Seitenelement
+          verdeckt, was darunter liegt. Nur ein Bild kann Transparenz
+          mitbringen.</p>
+</li>
+<li class="listitem"><p class="para">Keine Farbverläufe, keine Füllmuster, keine Beschneidung
+          auf eine andere Form als ein Rechteck, keine Strichelung für
+          einen Kreis oder einen Pfad.</p>
+</li>
+<li class="listitem"><p class="para">Keine fertigen Ellipsen, Bögen oder abgerundeten Rechtecke:
+          Sie sind Pfade aus Kurven.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-images" class="section">
+<h2 class="title"><span class="label">A.4. </span>Bilder</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Kein GIF, TIFF, WebP, BMP oder SVG. Kein im
+          Interlace-Verfahren gespeichertes PNG, kein PNG mit sechzehn Bit
+          und Alphakanal, keine Transparenz der Farben einer Palette. Kein
+          verlustfreies, hierarchisches oder arithmetisch kodiertes JPEG
+          und keines mit zwölf Bit
+          (<a class="xref" href="ref-images.html#ref-images-refused">Abschnitt 13.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Keine Änderung an einem Bild: Es wird nicht verkleinert,
+          nicht neu komprimiert und nicht zugeschnitten, außer mit
+          <code class="function">clip</code>.</p>
+</li>
+<li class="listitem"><p class="para">Von einem PDF nur die erste Seite, und nur aus einer Datei,
+          die das Paket lesen kann
+          (<a class="xref" href="ref-images.html#ref-images-pdf">Abschnitt 13.4</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-file" class="section">
+<h2 class="title"><span class="label">A.5. </span>Die Datei</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-file-indexterm-1" class="indexterm"></span>Keine Komprimierung: Die Seiten und die Schriften stehen in
+          der Datei, wie sie sind, die als Bild angenommene Seite eines
+          PDF wird dekodiert, und jedes andere Bild bleibt so
+          komprimiert, wie es in seiner eigenen Datei ist. Nur was aus
+          einem PNG mit Alphakanal entsteht, packt das Paket selbst, mit
+          Lauflängenkodierung. Eine Datei mit viel Text ist um ein
+          Mehrfaches größer, als ein komprimierendes Programm sie schreiben
+          würde; ein Werkzeug, das PDF-Dateien neu schreibt, kann sie
+          nachträglich packen.</p>
+</li>
+<li class="listitem"><p class="para">Keine Verschlüsselung, kein Kennwort, keine
+          Signatur.</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-file-indexterm-2" class="indexterm"></span>Kein Datum, kein Autor, kein Thema, keine Schlagwörter, keine
+          Kennung: Die Datei nennt ihren Titel, falls sie einen bekommen
+          hat, und das Paket als ihren Erzeuger. Das ist Absicht:
+          Dieselben Aufrufe schreiben dieselben Bytes.</p>
+</li>
+<li class="listitem"><p class="para">Keine Annotationen außer den beiden Arten von Links, keine
+          Formularfelder zum Ausfüllen, keine Anhänge, kein Ton, kein
+          Skript.</p>
+</li>
+<li class="listitem"><p class="para">Keine Tags, die angeben, was der Text ist – eine
+          Überschrift, ein Absatz, eine Tabelle –, und deshalb keiner der
+          Standards, die darauf aufbauen: kein PDF/UA, kein PDF/A.</p>
+</li>
+<li class="listitem"><p class="para">Keine Box einer Seite außer ihrer Größe, keine Drehung einer
+          Seite als Ganzes, keine Angabe für den PDF-Reader, wie er die
+          Datei zeigen soll, außer dass er die Gliederung öffnet, wenn es
+          eine gibt.</p>
+</li>
+<li class="listitem"><p class="para">Kein Lesen eines PDF über die erste, als Bild angenommene
+          Seite hinaus: Eine vorhandene Datei wird nicht geändert, nicht
+          mit anderen zusammengeführt und nicht ergänzt.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-checks" class="section">
+<h2 class="title"><span class="label">A.6. </span>Prüfungen</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-checks-indexterm-1" class="indexterm"></span>Keine Fehlerberichte. Eine Prozedur, die eine Datei erwartet,
+          liefert -1 für eine unbrauchbare und nennt keinen Grund. Ein
+          Aufruf, der eine Schrift oder ein Bild nennt, die es nicht gibt,
+          tut nichts, und eine Frage danach liefert 0, den Wert falsch
+          oder nichts; auch ein Sprungziel oder ein Link vor der ersten
+          Seite und ein Schritt eines nicht begonnenen Pfads bleiben ohne
+          Wirkung. Nichts davon hält das Programm an, und nichts davon
+          wird gemeldet (<a class="xref" href="ref-document.html">Kapitel 9</a> nennt jeden dieser
+          Fälle).</p>
+</li>
+<li class="listitem"><p class="para">Keine Aufsicht darüber, in welchem Zustand eine Seite
+          zurückbleibt: Ein <code class="function">save</code> ohne sein
+          <code class="function">restore</code>, ein Pfad, der nicht beendet
+          wird, bevor seine Seite endet, eine Seitenbezeichnung für eine
+          Seite, die das Dokument nicht hat – all das wird geschrieben, wie es kommt,
+          und erst ein PDF-Reader beschwert sich.</p>
+</li>
+<li class="listitem"><p class="para">Kein Blick in das Eingebettete: Die Pixel eines JPEG, die
+          Bildzeilen eines PNG ohne Alphakanal und die Umrisse einer
+          Schrift gelangen undekodiert in die Datei, beschädigt oder
+          nicht.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-beneath.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 14. Die Module darunter</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

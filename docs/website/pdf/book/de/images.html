@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Bilder – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="prev" href="drawing.html" title="Kapitel 4. Linien, Formen und Pfade">
+<link rel="next" href="navigation.html" title="Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../images.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-tour.html">Teil I. Ein Rundgang</a></li><li><span aria-current="page">Kapitel 5. Bilder</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="drawing.html" title="Kapitel 4. Linien, Formen und Pfade"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="navigation.html" title="Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../images.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="images" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Bilder</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="images.html#images-placing"><span class="label">5.1. </span>Ein Bild annehmen und platzieren</a></li>
+<li class="section"><a href="images.html#images-size"><span class="label">5.2. </span>Die Größe eines Bildes, und ein PDF als Bild</a></li>
+</ol>
+</nav>
+<p class="para">Ein Dokument nimmt Fotos als JPEG-Dateien an, Zeichnungen und
+    Bildschirmfotos als PNG-Dateien und die erste Seite eines PDF als
+    Zeichnung. Ein Bild wird einmal angenommen und darf dann beliebig oft
+    und in jeder Größe platziert werden.</p>
+<p class="para">Die Bilder dieses Kapitels sind die der Tests des Pakets, 40
+    Pixel breit und 20 hoch: <code class="filename">tests/<wbr>data/<wbr>photo.jpg</code>,
+    eine Farbfläche, die von Blau und Magenta oben zu Grün und Gelb unten
+    verläuft; <code class="filename">tests/<wbr>data/<wbr>alpha.png</code>, ein Orangerot,
+    das an der linken Kante durchsichtig und an der rechten deckend ist;
+    und <code class="filename">tests/<wbr>data/<wbr>box.pdf</code>, eine Seite von 20 mal
+    14 Punkt mit einem Rechteck und seinen beiden Diagonalen.</p>
+<section id="images-placing" class="section">
+<h2 class="title"><span class="label">5.1. </span>Ein Bild annehmen und platzieren</h2>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+<span class="c">; an image is taken as the bytes of its file and answers its number</span>
+<span class="k">let</span> photo doc.add_jpeg(File.read_to_string(<span class="s">"data/photo.jpg"</span>).as_slice())
+<span class="k">let</span> drawing doc.add_png(File.read_to_string(<span class="s">"data/alpha.png"</span>).as_slice())
+print <span class="s">"the photograph is image `photo`, the drawing image `drawing`"</span>
+<span class="k">let</span> across doc.image_width(photo)
+<span class="k">let</span> down doc.image_height(photo)
+print <span class="s">"the photograph: `across` by `down` pixels"</span>
+
+doc.begin_page(<span class="n">300000</span>, <span class="n">160000</span>)
+<span class="c">; two inches wide, as high as its proportions make it</span>
+<span class="k">let</span> wide <span class="n">144000</span>
+<span class="k">let</span> high wide * doc.image_height(photo) / doc.image_width(photo)
+doc.image(photo, <span class="n">20000</span>, <span class="n">20000</span>, wide, high)
+
+<span class="c">; the drawing has an alpha channel: what lies under it shows through</span>
+doc.fill_rectangle(<span class="n">180000</span>, <span class="n">20000</span>, <span class="n">100000</span>, <span class="n">60000</span>, <span class="n">250</span>, <span class="n">220</span>, <span class="n">120</span>)
+doc.image(drawing, <span class="n">190000</span>, <span class="n">30000</span>, <span class="n">80000</span>, <span class="n">40000</span>)
+<span class="c">; the same image once more, small: it is in the file once</span>
+doc.image(drawing, <span class="n">20000</span>, <span class="n">110000</span>, <span class="n">40000</span>, <span class="n">20000</span>)
+doc.end_page()
+doc.write(String(<span class="s">"images.pdf"</span>))</code></pre>
+<pre class="screen">
+the photograph is image 0, the drawing image 1
+the photograph: 40 by 20 pixels</pre>
+<p class="para">Die Seite zeigt links oben die Farbfläche, zwei Zoll breit und
+      einen hoch; rechts oben ein gelbes Rechteck und darauf die rote
+      Zeichnung, durch deren linke Hälfte das Gelb scheint; und unter dem
+      Foto noch einmal die Zeichnung, klein, wo das Weiß der Seite durch
+      sie hindurchscheint.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">add_jpeg</code>, <code class="function">add_png</code></dt>
+<dd class="listitem"><p class="para"><span id="images-placing-indexterm-1" class="indexterm"></span><span id="images-placing-indexterm-2" class="indexterm"></span>erwarten die Bytes einer Datei und liefern die Nummer des
+            Bildes: 0 für das erste Bild, das ein Dokument annimmt, 1 für
+            das nächste. Das Programm liest die Datei selbst;
+            <code class="literal">File.read_<wbr>to_<wbr>string</code> aus der
+            Standardbibliothek liest jede Datei, ob Text oder nicht.
+            Jede der beiden Prozeduren nimmt nur ihre eigene Art von
+            Datei an und liefert -1 für alles andere und für eine
+            abgeschnittene Datei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">image</code></dt>
+<dd class="listitem"><p class="para"><span id="images-placing-indexterm-3" class="indexterm"></span>platziert ein Bild auf der offenen Seite und erwartet
+            dessen Nummer, die linke obere Ecke eines Rechtecks sowie
+            Breite und Höhe des Rechtecks. Das Bild wird so gestreckt,
+            dass es das Rechteck füllt, gleichgültig, welches
+            Seitenverhältnis es selbst hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">image_<wbr>width</code>, <code class="function">image_<wbr>height</code></dt>
+<dd class="listitem"><p class="para"><span id="images-placing-indexterm-4" class="indexterm"></span><span id="images-placing-indexterm-5" class="indexterm"></span><span id="images-placing-indexterm-6" class="indexterm"></span>liefern die Pixelmaße eines angenommenen Bildes. Aus ihnen
+            berechnet das Programm die Höhe, die zu einer Breite
+            gehört.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="images-placing-indexterm-7" class="indexterm"></span><span id="images-placing-indexterm-8" class="indexterm"></span>Ein PNG kann für jedes Pixel angeben, wie viel von dem
+      durchscheint, was darunter liegt; das ist sein Alphakanal. Das
+      Paket übernimmt ihn in die Datei. Das Programm muss dafür nur eines
+      tun: das Bild nach dem platzieren, was darunter liegen soll.</p>
+<pre class="screen">
+version 1.4
+bytes 5321 sum 49952
+pages 1
+page 1: 300 x 160 points, 137 bytes of content, 0 links
+image in object 3: 40 x 20, 8 bits, DeviceRGB, DCTDecode, 782 bytes
+image in object 4: 40 x 20, 8 bits, DeviceRGB, RunLengthDecode, 2420 bytes, soft mask in object 5
+image in object 5: 40 x 20, 8 bits, DeviceGray, RunLengthDecode, 801 bytes</pre>
+<p class="para">Die Datei enthält für die zwei Bilder drei Bildobjekte: das
+      Foto, wie die JPEG-Datei es enthält; die Farben der Zeichnung; und
+      deren Transparenz als eigenes Bild, das in der Datei weiche Maske
+      heißt. Die Zeichnung ist zweimal platziert und steht einmal in der
+      Datei. Welche Dateien unverändert übernommen und welche dekodiert
+      werden, steht in <a class="xref" href="ref-images.html">Kapitel 13</a>.</p>
+</section>
+<section id="images-size" class="section">
+<h2 class="title"><span class="label">5.2. </span>Die Größe eines Bildes, und ein PDF als Bild</h2>
+<p class="para"><span id="images-size-indexterm-1" class="indexterm"></span><span id="images-size-indexterm-2" class="indexterm"></span>Auf dem Papier hat ein Bild keine Größe, bis ein Programm ihm
+      eine gibt. Viele Dateien nennen allerdings eine Auflösung – so und
+      so viele Pixel pro Zoll – und damit eine eigene Größe. Drei
+      Prozeduren lesen eine Datei ohne ein Dokument; sie werden für den
+      Typ aufgerufen, nicht für ein Dokument:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="c">; the size an image file states for itself, without a document</span>
+<span class="k">let</span> file File.read_to_string(<span class="s">"data/photo.jpg"</span>)
+<span class="k">var</span> width <span class="n">0</span>
+<span class="k">var</span> height <span class="n">0</span>
+<span class="k">var</span> across <span class="n">0</span>
+<span class="k">var</span> down <span class="n">0</span>
+<span class="k">if</span> PdfDocument.probe(file.as_slice(), &#38;width, &#38;height)
+{
+    PdfDocument.resolution(file.as_slice(), &#38;across, &#38;down)
+    print <span class="s">"`width` by `height` pixels"</span>
+    print <span class="s">"`across / 1000` by `down / 1000` pixels to the inch"</span>
+    <span class="c">; pixels, divided by pixels to the inch, times 72000 units to the inch</span>
+    <span class="k">let</span> wide width * <span class="n">72000</span> / (across / <span class="n">1000</span>)
+    <span class="k">let</span> high height * <span class="n">72000</span> / (down / <span class="n">1000</span>)
+    print <span class="s">"its own size: `wide` by `high`"</span>
+}
+
+<span class="c">; a PDF is taken as a drawing of its first page</span>
+<span class="k">let</span> page File.read_to_string(<span class="s">"data/box.pdf"</span>)
+PdfDocument.pdf_size(page.as_slice(), &#38;width, &#38;height)
+print <span class="s">"the page of box.pdf: `width` by `height`"</span>
+<span class="k">var</span> doc PdfDocument()
+<span class="k">let</span> box doc.add_pdf(page.as_slice())
+doc.begin_page(<span class="n">200000</span>, <span class="n">100000</span>)
+doc.image(box, <span class="n">20000</span>, <span class="n">20000</span>, width * <span class="n">4</span>, height * <span class="n">4</span>)
+doc.end_page()
+doc.write(String(<span class="s">"images-size.pdf"</span>))
+
+<span class="c">; what is refused answers -1</span>
+<span class="k">let</span> png File.read_to_string(<span class="s">"data/interlaced.png"</span>)
+<span class="k">let</span> interlaced doc.add_png(png.as_slice())
+<span class="k">let</span> pdf File.read_to_string(<span class="s">"data/stream-resource.pdf"</span>)
+<span class="k">let</span> other doc.add_pdf(pdf.as_slice())
+<span class="k">let</span> wrong doc.add_jpeg(File.read_to_string(<span class="s">"data/rgb.png"</span>).as_slice())
+print <span class="s">"refused: `interlaced` `other` `wrong`"</span></code></pre>
+<pre class="screen">
+40 by 20 pixels
+72 by 72 pixels to the inch
+its own size: 40000 by 20000
+the page of box.pdf: 20000 by 14000
+refused: -1 -1 -1</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">PdfDocument<wbr>.probe</code></dt>
+<dd class="listitem"><p class="para"><span id="images-size-indexterm-3" class="indexterm"></span>liest die Pixelmaße eines JPEG oder eines PNG aus dem Kopf
+            der Datei in die beiden übergebenen Variablen und liefert,
+            ob das gelungen ist. So kann ein Programm eine Seite planen,
+            bevor es ein Bild annehmen lässt; ob das Bild angenommen
+            wird, zeigt erst <code class="function">add_jpeg</code> oder
+            <code class="function">add_png</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">PdfDocument<wbr>.resolution</code></dt>
+<dd class="listitem"><p class="para"><span id="images-size-indexterm-4" class="indexterm"></span>liest die Auflösung, die eine Datei nennt, waagerecht und
+            senkrecht, in Tausendsteln eines Pixels pro Zoll. Nennt eine
+            Datei keine, wie hier das Foto, gelten 72 Pixel pro Zoll;
+            ein Pixel ist dann ein Punkt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">PdfDocument<wbr>.pdf_size</code></dt>
+<dd class="listitem"><p class="para"><span id="images-size-indexterm-5" class="indexterm"></span>liest die Größe der ersten Seite eines PDF in Tausendsteln
+            eines Punkts, so wie ein PDF-Reader die Seite zeigt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="images-size-indexterm-6" class="indexterm"></span><span id="images-size-indexterm-7" class="indexterm"></span><code class="function">add_pdf</code> nimmt die erste Seite einer
+      PDF-Datei als Bild an. Sie wird wie jedes andere Bild mit
+      <code class="function">image</code> platziert, hier in vierfacher Größe, und
+      bleibt, was sie war: Linien und Text, die in jeder Größe scharf
+      sind. Die Seite des Programms zeigt das Rechteck mit seinen
+      Diagonalen, 80 mal 56 Punkt groß.</p>
+<pre class="screen">
+version 1.4
+bytes 903 sum 60421
+pages 1
+page 1: 200 x 100 points, 31 bytes of content, 0 links
+form in object 3: box 0 0 20 14, 71 bytes of content</pre>
+<p class="para"><span id="images-size-indexterm-8" class="indexterm"></span>Die letzten Zeilen des Programms zeigen, was abgelehnt
+      wird. Ein im Interlace-Verfahren gespeichertes PNG wird nicht
+      angenommen. Von
+      den PDF-Dateien werden diejenigen angenommen, deren Seite nichts
+      als ihre eigenen Zeichenanweisungen braucht;
+      <code class="filename">tests/<wbr>data/<wbr>stream-<wbr>resource.pdf</code>, deren Seite
+      ein eigenes Bild enthält, gehört nicht dazu. Und ein PNG, das
+      <code class="function">add_jpeg</code> übergeben wird, ist kein JPEG. In
+      jedem dieser Fälle ist die Antwort -1. Ein Programm prüft die
+      Nummer, bevor es weitermacht: Für eine Nummer, zu der es kein Bild
+      gibt, platziert <code class="function">image</code> nichts, und
+      <code class="function">image_<wbr>width</code> und
+      <code class="function">image_<wbr>height</code> liefern 0.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="drawing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Linien, Formen und Pfade</span></a><a rel="next" class="next" href="navigation.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen</span></a></nav>
+</footer>
+</body>
+</html>

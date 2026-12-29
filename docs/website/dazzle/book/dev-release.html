@@ -13,6 +13,7 @@
 <link rel="prev" href="part-dev-release.html" title="Part VI. Releases and the Books">
 <link rel="next" href="dev-books.html" title="Chapter 20. How These Books Are Made">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-release.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-release.html">Part VI. Releases and the Books</a></li><li><span aria-current="page">Chapter 19. A Release</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.html" title="Chapter 20. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-release.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-release" class="chapter">
@@ -57,7 +59,8 @@
 <li class="section"><a href="dev-release.html#dev-release-shell"><span class="label">19.12.14. </span>Two Traps of the Shell in a Step of a Workflow</a></li>
 <li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">19.12.15. </span>What Is the Same Bytes, and What Is Not</a></li>
 <li class="section"><a href="dev-release.html#dev-release-fonts"><span class="label">19.12.16. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</a></li>
-<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">19.12.17. </span>The Programs Are Not Signed</a></li>
+<li class="section"><a href="dev-release.html#dev-release-languages"><span class="label">19.12.17. </span>The Books Are Named One by One, the Languages Are Found</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">19.12.18. </span>The Programs Are Not Signed</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">19.13. </span>The Tests That Hold It</a></li>
@@ -67,7 +70,7 @@
     repository: the three programs for six systems, the same programs
     for a web page, the extension for Visual Studio Code as a package
     for each system, and The dazzle Book as a PDF for each of its three
-    books, each file with its checksum beside it. Whoever installs dazzle gets some of them
+    books, in English and in German, each file with its checksum beside it. Whoever installs dazzle gets some of them
     (<a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>). This chapter says how they are
     made: the script that builds an archive of the programs, with a
     profile it trains first on the work of another repository; the
@@ -133,6 +136,15 @@
 <dd class="listitem"><p class="para">The dazzle Book, a file for each of its three books,
             set by the engine of the release
             (<a class="xref" href="dev-release.html#dev-release-book">Section 19.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazzle-<wbr><var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>install<wbr>.de.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.de.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper<wbr>.de.pdf</code></dt>
+<dd class="listitem"><p class="para">The same three books in German. The file of a book in
+            another language says the language before its ending
+            (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.17</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -283,10 +295,13 @@
 <li class="listitem"><p class="para">The documents those runs read, for the parser:
           <code class="filename made">scaly.sgm</code> and four files
           under <code class="filename made">tests</code>, and
-          <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>spec.xml</code>, a
-          DocBook book with its document type and every chapter an
-          entity. Each is parsed to its ESIS, which is kept, and once
-          more with <code class="option"><span class="nb">-s</span></code>, the parse alone.</p>
+          <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, a
+          DocBook set of three books with its document type and every
+          chapter an entity (in a state of the material before it had
+          the set, <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>spec.xml</code>,
+          the language book alone). Each is parsed to its ESIS, which is
+          kept, and once more with <code class="option"><span class="nb">-s</span></code>, the parse
+          alone.</p>
 </li>
 <li class="listitem"><p class="para">The generated files that are checked in there. After the
           profiled engine has done the runs again, git must find no
@@ -363,7 +378,8 @@
 </section>
 <section id="dev-release-book" class="section">
 <h2 class="title"><span class="label">19.6. </span>The Books</h2>
-<p class="para"><span id="dev-release-book-indexterm-1" class="indexterm"></span><span id="dev-release-book-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>release-<wbr>book.sh</code> makes the three PDFs
+<p class="para"><span id="dev-release-book-indexterm-1" class="indexterm"></span><span id="dev-release-book-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>release-<wbr>book.sh</code> makes the three PDFs,
+      and three more for every other language the tree has the books in,
       with the engine <code class="envar">DAZZLE</code> names, in a release the
       engine that was just built and installed as a user installs it:
       setting the books is one more check of that engine. It does
@@ -479,7 +495,7 @@
 <dt class="term"><code class="literal">book</code></dt>
 <dd class="listitem"><p class="para">installs the archive for Linux with
             <code class="filename">install.sh</code>, as a user would, and sets
-            the three books with that engine.</p>
+            the three books, in each language, with that engine.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -591,7 +607,10 @@ proofs={"include":[...]}</pre>
 </li>
 <li class="listitem"><p class="para">A whole run lays out the web archive, the three books and
           the extension's package without a program as well, and
-          without all of them it lays out nothing.</p>
+          without all of them it lays out nothing. The books in
+          another language it lays out where the run made them, and
+          then all three of that language or nothing
+          (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.17</a>).</p>
 </li>
 <li class="listitem"><p class="para">A release is made as a prerelease and stays one while
           files are hung on it. A release that is out is only added
@@ -753,7 +772,7 @@ proofs={"include":[...]}</pre>
 <section id="dev-release-trains" class="section">
 <h3 class="title"><span class="label">19.12.3. </span>A Change to the Training Material Can Break a Release Here</h3>
 <p class="para"><span id="dev-release-trains-indexterm-1" class="indexterm"></span>The training material is another repository, and the script
-        calls three of its scripts by name and expects the files they
+        calls two of its scripts by name and expects the files they
         regenerate to be checked in there. Nothing in that repository
         runs this script. So a change there, a script renamed, a book
         set another way, a generated file no longer checked in, passes
@@ -955,7 +974,7 @@ SCALY_TRAIN=<span class="e">$PWD</span>/../train tools/release.sh ../dist</code>
         builds nothing, needs a shell and a tool that computes a
         checksum, and is in <code class="filename">tests/<wbr>run.sh</code>:</p>
 <pre class="screen">
-release-layout: PASS (88 checks)</pre>
+release-layout: PASS (99 checks)</pre>
 <p class="para">The stand-in knows exactly the calls the two scripts make
         and ends with the status 2 at any other. So a new call, or a
         new option of one, in either script is added to the stand-in
@@ -1097,7 +1116,7 @@ release-layout: PASS (88 checks)</pre>
         <code class="filename made">SHA256SUMS</code>. A checksum on the
         same server as its file catches a damaged download, not a
         forged release; the README says so to users, and
-        <a class="xref" href="dev-release.html#dev-release-unsigned">Section 19.12.17</a> says what would
+        <a class="xref" href="dev-release.html#dev-release-unsigned">Section 19.12.18</a> says what would
         change it.</p>
 </section>
 <section id="dev-release-fonts" class="section">
@@ -1123,8 +1142,45 @@ release-layout: PASS (88 checks)</pre>
         another, is shown in the output and is for whoever lays the
         release out to read.</p>
 </section>
+<section id="dev-release-languages" class="section">
+<h3 class="title"><span class="label">19.12.17. </span>The Books Are Named One by One, the Languages Are Found</h3>
+<p class="para"><span id="dev-release-languages-indexterm-1" class="indexterm"></span>A release has the books of every language the tree has a set
+        in: the English one, and one more for each
+        <code class="filename made">book<span class="nb">/d</span>azzle-<wbr>book<wbr>.<var class="replaceable">language</var>.xml</code>
+        (<a class="xref" href="dev-books.html#dev-books-languages">Section 20.11</a>). No script has a list
+        of languages. <code class="filename">tools/<wbr>release-<wbr>book.sh</code> finds
+        them by the names of those documents, and
+        <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>, which has no
+        sources beside it when it runs, by the names of the files:
+        <code class="filename made">dazzle-<wbr><var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>user<wbr>.de.pdf</code>
+        is a book in <code class="literal">de</code>. The English files keep the
+        names without a language, which addresses outside the
+        repository name.</p>
+<p class="para">A set in a language is a document of the tree or it is not
+        there. So a tree without a second set is no fault: it gives the
+        three English files, and the first line
+        <code class="filename">tools/<wbr>release-<wbr>book.sh</code> prints says the
+        languages it sets. But a language is there whole. Each set is held to
+        the list of the books, the fonts and the number of pages the
+        English one is held to, and an error of the engine in any of
+        them stops the script; and of a language that has one book
+        among the files, <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>
+        asks for all three before it writes anything. Otherwise a file
+        lost between two jobs would be missing from the release
+        without a word, since nothing else there knows that it was
+        made.</p>
+<p class="para">One place has words for a language and is written by hand
+        when a third one comes: the line about its books in the text
+        of a release, in <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>.
+        Without them that line names the language by its
+        letters.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>release/<wbr>layout.sh</code>: a
+        release with the German books, one that lacks a German book or
+        has a damaged one, one without any, and one in a third
+        language.</p>
+</section>
 <section id="dev-release-unsigned" class="section">
-<h3 class="title"><span class="label">19.12.17. </span>The Programs Are Not Signed</h3>
+<h3 class="title"><span class="label">19.12.18. </span>The Programs Are Not Signed</h3>
 <p class="para"><span id="dev-release-unsigned-indexterm-1" class="indexterm"></span>No certificate says who built the programs: no notarisation
         of the platform for macOS, no certificate Windows knows.
         (On Apple silicon the linker signs a program with no identity,

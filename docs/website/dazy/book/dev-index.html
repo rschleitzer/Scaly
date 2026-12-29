@@ -925,11 +925,12 @@
 <section id="dev-index-field" class="section">
 <h3 class="title"><span class="label">16.6.16. </span>A Field of the Card Lays Only the Element That Was Chosen</h3>
 <p class="para"><span id="dev-index-field-indexterm-1" class="indexterm"></span>Beside a part the card shows the element its name is marked
-        up with. That choice shows three different things: what the
-        part has, what an entry of the same wording has, or what
-        the author set by hand. <code class="function">touched</code> says
-        whether it was set by hand, or taken along from the text,
-        which counts as chosen; <code class="function">form</code> is the
+        up with. What the choice shows comes from one of three places: from
+        the part itself, as it is written; from the entry of the index that
+        has the same wording; or from the author, who set it by hand.
+        <code class="function">touched</code> says whether the element counts as
+        chosen: it does where the author set it, and where it was taken
+        along from the text; <code class="function">form</code> is the
         part whose way of writing the choice shows. When the card
         is committed, a part gets its runs in this order: the
         element chosen by hand; else, where the text is as it was,

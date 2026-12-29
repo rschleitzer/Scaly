@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Wie eine Änderung entsteht und eine Version veröffentlicht wird – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-testing.html" title="Kapitel 5. Tests und Werkzeuge">
+<link rel="next" href="dev-books.html" title="Kapitel 7. Wie diese Bücher entstehen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-change.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 6. Wie eine Änderung entsteht und eine Version veröffentlicht wird</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html" title="Kapitel 5. Tests und Werkzeuge"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-books.html" title="Kapitel 7. Wie diese Bücher entstehen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-change.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Wie eine Änderung entsteht und eine Version veröffentlicht wird</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-users"><span class="label">6.1. </span>Worauf sich die Benutzer des Pakets verlassen</a></li>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">6.2. </span>Der Weg einer Änderung</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">6.3. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-versions"><span class="label">6.3.1. </span>Eine Version ist ein Verzeichnis, und eine veröffentlichte ändert sich nicht</a></li>
+<li class="section"><a href="dev-change.html#dev-change-number"><span class="label">6.3.2. </span>Die Nummer einer Version sagt, was sie geändert hat</a></li>
+<li class="section"><a href="dev-change.html#dev-change-said"><span class="label">6.3.3. </span>Eine Änderung steht dort, wo die Benutzer lesen</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">6.3.4. </span>Ein Commit sagt, was das Paket jetzt tut</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">6.3.5. </span>Der Quellbaum ist öffentlich und enthält keine fremden Dateien</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-publishing"><span class="label">6.4. </span>Eine Version veröffentlichen</a></li>
+</ol>
+</nav>
+<p class="para">Das Paket ist klein, und andere bauen darauf auf: Eine Änderung
+    ist leicht gemacht und erreicht jedes Programm, das das Paket benutzt.
+    Dieses Kapitel sagt, worauf sich diese Programme verlassen, welchen
+    Weg eine Änderung von der ersten Zeile bis zum Commit nimmt und wie
+    eine Version ihre Nummer bekommt und veröffentlicht wird.</p>
+<section id="dev-change-users" class="section">
+<h2 class="title"><span class="label">6.1. </span>Worauf sich die Benutzer des Pakets verlassen</h2>
+<p class="para"><span id="dev-change-users-indexterm-1" class="indexterm"></span>Ein Programm, das das Paket benutzt, und erst recht eines, das
+      darauf aufbaut wie die Satzmaschine dazzle, verlässt sich auf
+      vier Dinge. Jedes davon kann durch eine Änderung verloren gehen, die
+      als Verbesserung durchgeht.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Deklarationen</dt>
+<dd class="listitem"><p class="para">Die Prozeduren, die es aufruft, mit ihren Namen, ihren
+            Argumenten in deren Reihenfolge und dem, was sie
+            liefern.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Bedeutung der Zahlen</dt>
+<dd class="listitem"><p class="para">Längen in Tausendsteln eines Punkts, von der linken oberen
+            Ecke aus; die übergebenen Schriften ab 12 und die Bilder ab 0
+            nummeriert, in der Reihenfolge, in der sie kamen; -1 für
+            alles, was abgelehnt wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was gemessen wird</dt>
+<dd class="listitem"><p class="para">Ein Programm, das Zeilen umbricht, richtet sich nach dem,
+            was <code class="function">text_width</code> und
+            <code class="function">line_height</code> liefern. Fällt eine Breite um
+            eine Einheit größer aus, rückt irgendwo ein Wort in die
+            nächste Zeile, und damit verschiebt sich jede folgende
+            Seite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Bytes</dt>
+<dd class="listitem"><p class="para">Die Datei, die eine bestimmte Folge von Aufrufen schreibt
+            (<a class="xref" href="dev-file.html#dev-file-same-bytes">Abschnitt 2.7.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nichts davon verbietet eine Änderung. Es sagt, welche Änderungen
+      andere zu sehen bekommen, und die macht man bewusst: Die Tests
+      werden mit Absicht geändert, die Version wird weitergezählt, und der
+      Commit sagt es.</p>
+</section>
+<section id="dev-change-way" class="section">
+<h2 class="title"><span class="label">6.2. </span>Der Weg einer Änderung</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Lesen Sie den Abschnitt <span class="quote">„Was gelten muss“</span> des
+          Kapitels, zu dem die Änderung gehört:
+          <a class="xref" href="dev-file.html#dev-file-must">Abschnitt 2.7</a> für die Datei,
+          <a class="xref" href="dev-fonts.html">Kapitel 3</a> und <a class="xref" href="dev-images.html">Kapitel 4</a> für
+          Schriften und Bilder und <a class="xref" href="dev-overview.html#dev-overview-must">Abschnitt 1.5</a> für
+          den Aufbau.</p>
+</li>
+<li class="listitem"><p class="para">Nehmen Sie die Änderung in dem Versionsverzeichnis vor, das
+          der Quellbaum enthält
+          (<a class="xref" href="dev-change.html#dev-change-versions">Abschnitt 6.3.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Geben Sie ihr einen Test oder einen Teil eines Tests
+          (<a class="xref" href="dev-testing.html#dev-testing-new">Abschnitt 5.5.6</a>), und führen Sie
+          <code class="filename">tests/<wbr>run.sh</code> aus. Ändert sich eine
+          erwartete Zeile, müssen Sie wissen, warum
+          (<a class="xref" href="dev-testing.html#dev-testing-bytes">Abschnitt 5.5.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Führen Sie <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> aus.
+          Gibt ein Programm der Bücher jetzt etwas anderes aus oder
+          schreibt es eine andere Datei, dann sagen die Bücher den
+          Benutzern etwas, das nicht mehr stimmt.</p>
+</li>
+<li class="listitem"><p class="para">Halten Sie die Änderung dort fest, wo die Benutzer lesen: in
+          <code class="filename">README.md</code> und in den Büchern
+          (<a class="xref" href="dev-change.html#dev-change-said">Abschnitt 6.3.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Legen Sie einen Commit an, dessen Betreffzeile sagt, was das
+          Paket jetzt tut
+          (<a class="xref" href="dev-change.html#dev-change-commit">Abschnitt 6.3.4</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-change-way-indexterm-1" class="indexterm"></span>Eine Änderung, die Bytes oder Breiten verändert, wird mit der
+      Satzmaschine erprobt, bevor sie hochgeladen wird. Die Satzmaschine
+      deklariert das Paket mit seiner Adresse, und das Scaly-Werkzeug
+      zieht ein Verzeichnis
+      <code class="filename made">packages<span class="nb">/p</span>df</code> im Quellbaum der
+      Satzmaschine allem vor, was es geholt hat. Liegt dort ein Link auf
+      das Verzeichnis <code class="filename">packages<span class="nb">/p</span>df/</code> dieses
+      Quellbaums, laufen die Tests der Satzmaschine mit dem geänderten
+      Paket.</p>
+</section>
+<section id="dev-change-must" class="section">
+<h2 class="title"><span class="label">6.3. </span>Was gelten muss</h2>
+<section id="dev-change-versions" class="section">
+<h3 class="title"><span class="label">6.3.1. </span>Eine Version ist ein Verzeichnis, und eine veröffentlichte ändert sich nicht</h3>
+<p class="para"><span id="dev-change-versions-indexterm-1" class="indexterm"></span><span id="dev-change-versions-indexterm-2" class="indexterm"></span><span id="dev-change-versions-indexterm-3" class="indexterm"></span>Das Paket liegt in
+        <code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code>, dem Verzeichnis seiner
+        Version, und ein Programm nennt die Version, die es haben will.
+        Welche Versionen veröffentlicht sind, sagt
+        <code class="filename">packages/<wbr>pdf/<wbr>published</code>: für jede eine Zeile
+        mit dem Commit, mit dem sie veröffentlicht wurde, und dem Git-Tree,
+        den ihr Verzeichnis dort hatte. Ein Build, der eine
+        veröffentlichte Version verlangt, bekommt genau diese Dateien aus
+        diesem Commit, heute und in zehn Jahren; das Scaly-Werkzeug lehnt
+        eine geholte Kopie ab, die einen anderen Git-Tree hat. Deshalb
+        wird in den Dateien einer veröffentlichten Version nie etwas
+        geändert, nicht einmal ein Kommentar.</p>
+<p class="para">Der Quellbaum enthält ein einziges Verzeichnis. Solange dessen
+        Version keine Zeile im Register hat, ist sie die Version, an der
+        gearbeitet wird, und Änderungen kommen hinein. Ist sie
+        veröffentlicht, beginnt mit der ersten Änderung danach die nächste
+        Version:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly next pdf <var class="replaceable">new-version</var></code></pre>
+<p class="para"><span id="dev-change-versions-indexterm-4" class="indexterm"></span>Dieser Befehl benennt das Verzeichnis um und
+        schreibt jede Datei unter Versionsverwaltung um, in der es genannt
+        ist:
+        <code class="filename">README.md</code>,
+        <code class="filename">tools/<wbr>metrics.py</code> und die Kapitel dieser
+        Bücher samt ihren Vorlagen, in denen die Module mit ihren Pfaden
+        stehen. Ob dabei ein Pfad übersehen wurde, sagt danach
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code>. Die Deklarationen
+        <code class="literal">package pdf 0.2.0</code> in den Tests, den Beispielen
+        und <code class="filename">README.md</code> ändern sich nicht mit und
+        müssen das innerhalb einer Versionslinie auch nicht; ebenso wenig
+        ändert sich die Version auf den Titelseiten der Bücher.</p>
+<p class="para">Auch eine Version, die noch nicht veröffentlicht ist, lässt
+        sich verlangen: Ein Build nimmt sie von der Spitze des
+        Hauptbranches und behält, was er geholt hat, bis sein Benutzer
+        eine Aktualisierung verlangt. Jeder hochgeladene Commit ist also
+        einer, mit dem jemand bauen kann, und bei jedem von ihnen bestehen
+        die Tests.</p>
+</section>
+<section id="dev-change-number" class="section">
+<h3 class="title"><span class="label">6.3.2. </span>Die Nummer einer Version sagt, was sie geändert hat</h3>
+<p class="para"><span id="dev-change-number-indexterm-1" class="indexterm"></span>Eine Version wird an ihren Deklarationen mit der vorigen
+        verglichen. Unterhalb von 1.0 bekommt eine Version, in der eine
+        Deklaration der vorigen fehlt oder anders lautet, eine neue zweite
+        Zahl. Ändert sie irgendetwas anderes – einen Rumpf – oder kommt
+        eine Deklaration hinzu, bekommt sie eine neue dritte Zahl. Die
+        ersten beiden Zahlen zusammen bezeichnen eine Versionslinie.
+        Innerhalb einer Linie lässt sich ein Programm, das für eine ältere
+        Version geschrieben wurde, auch mit einer neueren bauen, und
+        darauf verlässt sich das Scaly-Werkzeug: Liegt das Paket in einem
+        Verzeichnis <code class="filename made">packages</code> eines
+        Projekts, nimmt eine Deklaration von 0.2.0 ein dort vorhandenes
+        Verzeichnis 0.2.1 an, nie aber eines einer anderen Linie. Eine
+        geholte Version ist die, die in der Deklaration steht. So sagt die
+        Nummer einem Benutzer, was es ihn kostet, die neuere Version zu
+        verlangen: innerhalb einer Linie nichts, von einer Linie zur
+        anderen einen Blick auf seine Aufrufe.</p>
+<p class="para">Das Scaly-Werkzeug prüft die erste Hälfte davon, die
+        Deklarationen; die zweite kann es nicht prüfen. Eine Prozedur, die
+        ihre Deklaration behält und etwas anderes liefert oder andere
+        Bytes schreibt, sieht für das Werkzeug aus, als hätte sich nur ein
+        Rumpf geändert. Wer die Änderung macht, muss das selbst
+        berücksichtigen. Ändert sich, was gemessen wird, oder ändern sich
+        die Bytes von
+        Dateien, die auch vorher schon geschrieben wurden, dann sehen die
+        Aufrufer das (<a class="xref" href="dev-change.html#dev-change-users">Abschnitt 6.1</a>), und die Version
+        bekommt eine neue zweite Zahl, obwohl sich keine Deklaration
+        geändert hat.</p>
+</section>
+<section id="dev-change-said" class="section">
+<h3 class="title"><span class="label">6.3.3. </span>Eine Änderung steht dort, wo die Benutzer lesen</h3>
+<p class="para"><span id="dev-change-said-indexterm-1" class="indexterm"></span>In <code class="filename">README.md</code> steht auf einer Seite, was
+        das Paket kann und was nicht: welche Schriften und Bilder es
+        annimmt, was eingebettet und was abgelehnt wird. Eine Änderung, die
+        eine Fähigkeit hinzufügt, eine wegnimmt oder eine dieser Grenzen
+        verschiebt, ändert diese Sätze im selben Commit. Dieselbe Änderung
+        hat ihren Platz in den Büchern: eine Prozedur in
+        <a class="xref" href="ref-document.html">Kapitel 9, „PdfDocument“ im Buch <cite>Benutzerhandbuch</cite></a> unter ihrer Deklaration, eine
+        Grenze in <a class="xref" href="not-here.html">Anhang A, „Was nicht enthalten ist“ im Buch <cite>Benutzerhandbuch</cite></a>, eine neue Invariante in dem
+        Kapitel dieses Buchs, zu dem sie gehört, als Abschnitt mit einer ID
+        und einem Titel, der die Regel sagt, und das alles in beiden
+        Sprachen (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 7.7</a>). Die
+        Deklarationen, die die Referenz zitiert, werden von
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> am Quelltext geprüft;
+        deshalb schlägt die Prüfung der Bücher nach einer geänderten
+        Deklaration so lange fehl, bis in der Referenz die neue
+        steht.</p>
+<p class="para">Auch die Kommentare im Code werden gelesen: Der Kopf jedes
+        Moduls sagt, was das Modul ist, und der Kommentar über einer Liste
+        sagt, was ihre Datensätze enthalten
+        (<a class="xref" href="dev-overview.html#dev-overview-stride">Abschnitt 1.5.3</a>).</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h3 class="title"><span class="label">6.3.4. </span>Ein Commit sagt, was das Paket jetzt tut</h3>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Die Betreffzeile eines Commits ist ein Satz über das Paket,
+        nicht über die Arbeit: worum es geht, ein Doppelpunkt und was von
+        diesem Commit an gilt, in den Worten, die ein Benutzer aus
+        <code class="filename">README.md</code> kennt. Sie darf lang sein; sagt sie
+        alles, gibt es keinen Rumpf. Wer die Geschichte des Repositorys
+        liest, erfährt, was sich für einen Aufrufer geändert hat, und ein
+        Commit, der Bytes oder Breiten verändert, sagt es an dieser
+        Stelle.</p>
+</section>
+<section id="dev-change-public" class="section">
+<h3 class="title"><span class="label">6.3.5. </span>Der Quellbaum ist öffentlich und enthält keine fremden Dateien</h3>
+<p class="para">Alles im Repository steht unter dessen Lizenz und darf
+        weitergegeben werden. Testdaten schreibt ein Skript des
+        Quellbaums, oder sie sind für ihn gemacht: keine Schrift eines
+        Schriftherstellers, kein Foto von irgendjemandem, kein Dokument
+        eines Kunden. Nicht vom Autor stammen allein die Metrikdateien von
+        Adobe. Zu ihnen gehört ein Vermerk, der erlaubt, sie zusammen mit
+        ihm weiterzugeben, und der neben ihnen liegen bleibt. Eine Datei,
+        die ein Test braucht, wird erzeugt, nicht irgendwo
+        gefunden.</p>
+</section>
+</section>
+<section id="dev-change-publishing" class="section">
+<h2 class="title"><span class="label">6.4. </span>Eine Version veröffentlichen</h2>
+<p class="para"><span id="dev-change-publishing-indexterm-1" class="indexterm"></span><span id="dev-change-publishing-indexterm-2" class="indexterm"></span>Eine Version zu veröffentlichen heißt, eine Zeile in eine
+      Datei zu schreiben und etwas zu versprechen: Von da an besteht diese
+      Version aus genau diesen Dateien. Die Schritte:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Alles ist in Commits festgehalten, und
+          <code class="filename">tests/<wbr>run.sh</code> und
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> laufen fehlerfrei. Zu
+          den Tests gehört die Prüfung selbst,</p>
+<pre class="programlisting">
+<code class="language-sh">scaly publish --check</code></pre>
+<p class="para">die das Remote-Repository, <code class="literal">origin</code>, wenn
+          kein anderes genannt ist, danach fragt, was dort veröffentlicht
+          ist. Sie meldet, ob ein veröffentlichtes Verzeichnis oder eine
+          Zeile des Registers nicht mehr so ist, wie sie war, und ob die
+          Nummer der neuen Version die Änderungen an ihren Deklarationen
+          zu gering angibt. Jeder dieser Befunde lässt die Tests
+          fehlschlagen (<a class="xref" href="dev-testing.html#dev-testing-skip">Abschnitt 5.5.5</a>). Geben die
+          Tests eine Zeile aus, die mit <code class="literal">SKIP publish
+          <span class="nb">--c</span>heck</code> beginnt, ist die Prüfung nicht gelaufen und
+          wird vor dem Veröffentlichen dort nachgeholt, wo sie fragen
+          kann.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">README.md</code> und die Bücher sagen, was die
+          Version enthält. Auf den Titelseiten nennen die Bücher die
+          Version, für die sie geschrieben sind; das sind die vier Zeilen
+          <code class="tag">releaseinfo</code> in
+          <code class="filename">book<span class="nb">/p</span>df-<wbr>book.xml</code>, eine für die Reihe und
+          eine für jedes Buch, und dieselben vier in der deutschen Reihe,
+          <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>.</p>
+</li>
+<li class="listitem"><p class="para">In der Wurzel des Repositorys:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly publish</code></pre>
+<p class="para">Das Scaly-Werkzeug schreibt die Zeile der neuen Version in
+          <code class="filename">packages/<wbr>pdf/<wbr>published</code> – die Version, den
+          Commit an der Spitze, den Git-Tree des Verzeichnisses –, legt
+          für das Register einen Commit an und lädt beide Commits
+          hoch.</p>
+</li>
+</ol>
+</div>
+<p class="para">Es ist kein Archiv zu bauen und keine Datei hochzuladen: Ein
+      Paket wird mit git aus seinem Repository geholt, und erst durch das
+      Register wird aus einer Version eine, die bleibt. Das Verzeichnis
+      einer veröffentlichten Version darf aus dem Quellbaum verschwinden,
+      wenn die nächste beginnt; der Commit, den das Register nennt,
+      enthält es weiterhin.</p>
+<p class="para">Die Handbücher auf der Website von Scaly setzt ein Skript des
+      Scaly-Repositorys aus dem, was in diesem Repository in Commits
+      festgehalten ist. Ist eine Version veröffentlicht, werden sie neu
+      gesetzt, damit sie beschreiben, was ein neuer Benutzer
+      bekommt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Tests und Werkzeuge</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Wie diese Bücher entstehen</span></a></nav>
+</footer>
+</body>
+</html>

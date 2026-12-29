@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil II. Skalieren – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-user.htm" title="Benutzerhandbuch">
+<link rel="prev" href="tutorial.htm" title="Kapitel 2. Tutorial">
+<link rel="next" href="scaling-why.htm" title="Kapitel 3. Warum Scaly skalieren kann">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><span aria-current="page">Teil II. Skalieren</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="tutorial.htm" title="Kapitel 2. Tutorial"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.htm" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-why.htm" title="Kapitel 3. Warum Scaly skalieren kann"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil II. </span>Skalieren</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="scaling-why.htm"><span class="label">Kapitel 3. </span>Warum Scaly skalieren kann</a><ol>
+<li class="section"><a href="scaling-why.htm#scaling-why-overview"><span class="label">3.1. </span>Zwei Runden gleichzeitig</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-functions"><span class="label">3.2. </span>Funktionen lesen, Prozeduren schreiben</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-mutable"><span class="label">3.3. </span>Eine Prozedur sagt, was sie schreibt</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-regions"><span class="label">3.4. </span>Speicher, den sich die Kerne nicht teilen</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-same"><span class="label">3.5. </span>Dasselbe Programm auf einem Kern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-loops.htm"><span class="label">Kapitel 4. </span>Schleifen auf allen Kernen</a><ol>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-overview"><span class="label">4.1. </span>Ein einfaches for</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-round"><span class="label">4.2. </span>Was eine Runde tun darf</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-order"><span class="label">4.3. </span>Was eine Schleife in ihrer Reihenfolge hält</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-reductions"><span class="label">4.4. </span>Summen, Produkte und das Maximum</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-kept"><span class="label">4.5. </span>Werte, die eine Runde behält</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-when"><span class="label">4.6. </span>Wann sich die Kerne lohnen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-forks.htm"><span class="label">Kapitel 5. </span>Rekursion, die sich gabelt</a><ol>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-overview"><span class="label">5.1. </span>Zwei Aufrufe gleichzeitig</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-shape"><span class="label">5.2. </span>Was sich gabelt</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-when"><span class="label">5.3. </span>Gabelungen, auf die niemand wartet</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-uneven"><span class="label">5.4. </span>Ein ungleichmäßiger Baum</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-lanes.htm"><span class="label">Kapitel 6. </span>Spuren</a><ol>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-overview"><span class="label">6.1. </span>Vier Zahlen in einer</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-masks"><span class="label">6.2. </span>Masken</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-memory"><span class="label">6.3. </span>Spuren aus dem Speicher</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-mandelbrot"><span class="label">6.4. </span>Mandelbrot, acht Punkte auf einmal</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-cores"><span class="label">6.5. </span>Spuren und Kerne</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-connections.htm"><span class="label">Kapitel 7. </span>Viele Verbindungen</a><ol>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-overview"><span class="label">7.1. </span>Warten ist keine Arbeit</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-server"><span class="label">7.2. </span>Ein Server</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-colorless"><span class="label">7.3. </span>Überall dieselben Aufrufe</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-cores"><span class="label">7.4. </span>Ein Scheduler je Kern</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-memory"><span class="label">7.5. </span>Eine Region je Verbindung</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-gpu.htm"><span class="label">Kapitel 8. </span>Die Grafikkarte</a><ol>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-overview"><span class="label">8.1. </span>Tausende kleiner Kerne</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-kernel"><span class="label">8.2. </span>Was eine Karte ausführen kann</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-exact"><span class="label">8.3. </span>Dieselben Zahlen</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-where"><span class="label">8.4. </span>Wo eine Schleife läuft</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-numbers"><span class="label">8.5. </span>Die Zahlen, mit denen eine Karte rechnet</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-machines.htm"><span class="label">Kapitel 9. </span>Mehr als ein Rechner</a><ol>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-overview"><span class="label">9.1. </span>Wo der Speicher endet</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-for"><span class="label">9.2. </span>Ein for über mehrere Rechner</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-nodes"><span class="label">9.3. </span>Knoten und Kanäle</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-messages"><span class="label">9.4. </span>Eine Nachricht ist eine Region</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-build"><span class="label">9.5. </span>Ein Programm, ein Build</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-bits"><span class="label">9.6. </span>Dieselben Bits auf jedem Prozessor</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-failure"><span class="label">9.7. </span>Wenn ein Knoten ausfällt</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="tutorial.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Tutorial</span></a><a rel="next" class="next" href="scaling-why.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Warum Scaly skalieren kann</span></a></nav>
+</footer>
+</body>
+</html>

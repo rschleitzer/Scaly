@@ -59,3 +59,5 @@ docs/scaly-spec.rtf
 # by docs/books.sh. (The PDFs of this repository's own books, in
 # website/lang and website/ml, are committed.)
 docs/website/*/book/**/*.pdf
+# (and those of the German set of Scaly itself: docs/books.sh scaly)
+docs/website/lang/de/*.pdf

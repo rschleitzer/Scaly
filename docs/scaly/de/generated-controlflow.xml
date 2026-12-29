@@ -1,0 +1,484 @@
+<!-- Written by docs/tools/build.py from docs/scaly/generated-controlflow.xml and docs/scaly/de/units.txt: do not edit -->
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-IF-EXPRESSIONS'>
+    <title>Ausdrücke mit if</title>
+    <para>Ausdrücke mit if werten eine Bedingung aus und geben einen von zwei Werten zurück.</para>
+
+    <section xml:id='tests-IF-BASIC'>
+      <title>Ein einfaches if</title>
+      <para>Der Ausdruck mit if nimmt eine boolesche Bedingung und zwei Zweige.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>if true : 1 else 2</literal></entry>
+              <entry><literal>1
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>if false : 1 else 2</literal></entry>
+              <entry><literal>2
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>if 5 &gt; 3 : 10 else 20</literal></entry>
+              <entry><literal>10
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-IF-WITH-BINDINGS'>
+      <title>if mit Bindungen</title>
+      <para>Ausdrücke mit if können Werte aus let-Bindungen benutzen.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let x 5
+if x &gt; 3 : x * 2 else x</programlisting></entry>
+              <entry><literal>10
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let a 7
+let b 3
+if a &gt; b : a else b</programlisting></entry>
+              <entry><literal>7
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-IF-ELSE-IF-STATEMENT'>
+      <title>Ketten aus else if ohne abschließendes else</title>
+      <para>Eine if-Anweisung darf ein else if anhängen, ohne mit einem else zu enden. Eine solche Kette ergibt keinen Wert; trifft keine Bedingung zu, geht es hinter der Anweisung weiter, und alle Bindungen behalten ihre bisherigen Werte. (Regression: Der Emitter führte die Werte der Zweige früher in einem toten Phi-Knoten zusammen, an dem die Prüfung von LLVM scheiterte, wenn der Wert des inneren Zweigs erst innerhalb dieses Zweigs berechnet wurde.)</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function clamp(dmin: int) returns int
+{
+    var adj 7
+    if dmin &gt; 100
+        adj := 0
+    else if dmin &gt; 50
+        adj := dmin + 1
+    adj
+}
+clamp(200) * 10000 + clamp(60) * 100 + clamp(10)</programlisting></entry>
+              <entry><literal>6107
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-WHILE-LOOPS'>
+    <title>while-Schleifen</title>
+    <para>while-Schleifen wiederholen sich, solange eine Bedingung wahr ist.</para>
+
+    <section xml:id='tests-WHILE-BASIC'>
+      <title>Eine einfache while-Schleife</title>
+      <para>Eine while-Schleife wertet ihren Rumpf immer wieder aus, solange die Bedingung wahr ist.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var x 0
+while x &lt; 3 : x := x + 1
+x</programlisting></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var x 10
+while x &lt; 5 : x := x + 1
+x</programlisting></entry>
+              <entry><literal>10
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-WHILE-ACCUMULATION'>
+      <title>Mit while aufsummieren</title>
+      <para>while-Schleifen können Werte über ihre Iterationen hinweg ansammeln.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var sum 0
+var i 1
+while i &lt;= 3 : { sum := sum + i: i := i + 1 }
+sum</programlisting></entry>
+              <entry><literal>6
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var result 1
+var n 5
+while n &gt; 0 : { result := result * n: n := n - 1 }
+result</programlisting></entry>
+              <entry><literal>120
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-FOR-LOOPS'>
+    <title>for-Schleifen</title>
+    <para>for-Schleifen durchlaufen einen Bereich ganzer Zahlen.</para>
+
+    <section xml:id='tests-FOR-BASIC'>
+      <title>Eine einfache for-Schleife</title>
+      <para>Eine for-Schleife läuft von 0 bis n-1, wobei n der Ausdruck für den Bereich ist.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var count 0
+for i in 3 : count := count + 1
+count</programlisting></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var x 42
+for i in 0 : x := 0
+x</programlisting></entry>
+              <entry><literal>42
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-FOR-ACCUMULATION'>
+      <title>Mit for aufsummieren</title>
+      <para>for-Schleifen können mit der Schleifenvariablen Werte ansammeln.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var sum 0
+for i in 5 : sum := sum + i
+sum</programlisting></entry>
+              <entry><literal>10
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var prod 1
+for i in 4 : prod := prod * (i + 1)
+prod</programlisting></entry>
+              <entry><literal>24
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-BREAK-CONTINUE'>
+    <title>break und continue</title>
+    <para>break verlässt eine Schleife vorzeitig, continue springt zur nächsten Runde.</para>
+
+    <section xml:id='tests-BREAK-STATEMENTS'>
+      <title>Anweisungen mit break</title>
+      <para>break verlässt die innerste umgebende Schleife.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var sum 0
+for i in 10 : { if i = 3 : break else sum := sum + i }
+sum</programlisting></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var x 0
+while x &lt; 100 : { x := x + 1: if x = 5 : break }
+x</programlisting></entry>
+              <entry><literal>5
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-CONTINUE-STATEMENTS'>
+      <title>Anweisungen mit continue</title>
+      <para>continue überspringt den Rest der laufenden Runde und macht mit der nächsten weiter.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var sum 0
+for i in 6 : { if i % 2 = 1 : continue else sum := sum + i }
+sum</programlisting></entry>
+              <entry><literal>6
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var sum 0
+var i 0
+while i &lt; 10 : { let current i: i := i + 1: if current % 2 = 1 : continue else sum := sum + current }
+sum</programlisting></entry>
+              <entry><literal>20
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-NESTED-LOOPS'>
+      <title>Verschachtelte Schleifen</title>
+      <para>Ohne weitere Angabe wirken break und continue nur auf die innerste Schleife.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var count 0
+for i in 3 : { for j in 10 : { if j = 2 : break else count := count + 1 } }
+count</programlisting></entry>
+              <entry><literal>6
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var count 0
+for i in 3 : { for j in 5 : { if j % 2 = 1 : continue else count := count + 1 } }
+count</programlisting></entry>
+              <entry><literal>9
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LABELED-LOOPS'>
+      <title>break und continue mit Marke</title>
+      <para>Eine Schleife kann nach ihrem Doppelpunkt eine Marke tragen, geschrieben <literal>label NAME</literal>. Aus einer verschachtelten Schleife heraus verlässt <literal>break loop NAME</literal> die so benannte Schleife, und <literal>continue loop NAME</literal> springt zu deren nächster Runde, statt auf die innerste Schleife zu wirken.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var count 0
+for i in 3 : label outer { for j in 5 : { if j = 2 : break loop outer else count := count + 1 } }
+count</programlisting></entry>
+              <entry><literal>2
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var count 0
+for i in 3 : label outer { for j in 5 : { if j = 0 : continue loop outer else count := count + 100 } }
+count</programlisting></entry>
+              <entry><literal>0
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-REPEAT-LOOPS'>
+    <title>repeat-Schleifen</title>
+    <para>Eine repeat-Schleife führt ihren Rumpf endlos aus und wird nur durch break (oder return) verlassen. Weil break der einzige Ausgang ist, macht ein break mit einem Wert (<literal>break v</literal>) das repeat zu einem Ausdruck, der diesen Wert ergibt.</para>
+
+    <section xml:id='tests-REPEAT-BASIC'>
+      <title>repeat und der Wert von break</title>
+      <para>Der Wert eines repeat-Ausdrucks ist der Operand des break, das ihn verlässt.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var i 0
+let answer repeat { if i = 5 : break i + 100 else i := i + 1 }
+answer</programlisting></entry>
+              <entry><literal>105
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var i 0
+repeat { if i = 3 : break else i := i + 1 }
+i</programlisting></entry>
+              <entry><literal>3
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-VAR-SET'>
+    <title>Veränderliche Variablen</title>
+    <para>Einer mit var eingeführten Bindung kann ein neuer Wert zugewiesen werden, einer mit let eingeführten nicht. Die Zuweisung wird nach der Tradition von Algol <literal>target := source</literal> geschrieben und ist eine eigene Anweisung: Sie führt keinen Namen ein und ist nie Teil einer Bedingung. Das Gleichheitszeichen vergleicht immer.</para>
+
+    <section xml:id='tests-VAR-BASIC'>
+      <title>var und die Zuweisung</title>
+      <para>var erzeugt eine veränderliche Variable, und <literal>:=</literal> weist ihr einen Wert zu.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>var x 5
+x</programlisting></entry>
+              <entry><literal>5
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var x 5
+x := 10
+x</programlisting></entry>
+              <entry><literal>10
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var x 3
+x := x + 1
+x</programlisting></entry>
+              <entry><literal>4
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>var a 2
+var b 3
+a := a * b
+a</programlisting></entry>
+              <entry><literal>6
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>

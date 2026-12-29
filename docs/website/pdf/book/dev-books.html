@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-change.html" title="Chapter 6. How a Change Is Made, and a Version Published">
 <link rel="next" href="index-developer.html" title="Index">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-books.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 7. How These Books Are Made</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-change.html" title="Chapter 6. How a Change Is Made, and a Version Published"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-developer.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-books.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="dev-books" class="chapter">
@@ -70,13 +72,19 @@
       that: every chapter is a file of its own in
       <code class="filename">book<span class="nb">/c</span>hapters/</code>, declared as an entity at the
       head of the set and named where it stands. A chapter file is the
-      chapter element alone, without a declaration of its own.</p>
+      chapter element alone, without a declaration of its own. Beside
+      the set lies the same set in German,
+      <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code>
+      (<a class="xref" href="dev-books.html#dev-books-languages">Section 7.7</a>).</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
 <dt class="term"><code class="filename">book<span class="nb">/c</span>hapters/</code></dt>
 <dd class="listitem"><p class="para">the chapters as they are set. A file is named after
-            the ID of its chapter.</p>
+            the ID of its chapter. Those of the German set are in a
+            directory <code class="filename made">de/</code> there, as
+            its templates are in
+            <code class="filename">book<span class="nb">/s</span>rc/</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -164,6 +172,7 @@
 <pre class="programlisting">
 <code class="language-sh">python3 book/tools/build.py              <span class="c"># every chapter that has a template</span>
 python3 book/tools/build.py first        <span class="c"># one</span>
+python3 book/tools/build.py de/first     <span class="c"># the German one, from the same examples</span>
 python3 book/tools/build.py --check      <span class="c"># write nothing; say what differs</span></code></pre>
 <section id="dev-books-templates-src" class="section">
 <h3 class="title"><span class="label">7.2.1. </span>A Chapter With a Template Is Changed in Its Template</h3>
@@ -273,8 +282,8 @@ book/examples/run.sh --record <span class="n">04</span>-fonts     <span class="c
 <p class="para">The programs run in one directory that holds the files of
         every example directory, so that a later chapter can use what
         an earlier one wrote. A file therefore has a name no other
-        directory has: it begins with the ID of its chapter, and a
-        program writes its PDF under its own name,
+        directory has: it begins with the name of its directory behind
+        the number, and a program writes its PDF under its own name,
         <code class="filename made">fonts-<wbr>measure.pdf</code> for
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>04-<wbr>fonts/<wbr>fonts-<wbr>measure<wbr>.scaly</code>.
         The script fails at once when two directories have a file of
@@ -304,8 +313,9 @@ book/examples/run.sh --record <span class="n">04</span>-fonts     <span class="c
 <code class="language-sh">python3 book/tools/build.py --check</code></pre>
 <p class="para">It compares every chapter with its template and then runs
       the two scripts beside it.
-      <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> reads every chapter and
-      holds what its markup claims:</p>
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> reads every chapter, of
+      the English set and of the German one, and holds what its markup
+      claims:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -351,14 +361,16 @@ book/examples/run.sh --record <span class="n">04</span>-fonts     <span class="c
       A word that is right and is refused -- an operator of PDF, a
       table of a font, a word of Scaly -- is no name of these sources
       and is marked up as what it is, a <code class="tag">literal</code>.</p>
-<p class="para"><span id="dev-books-checks-indexterm-3" class="indexterm"></span><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> is for a set in
-      another language (<a class="xref" href="dev-books.html#dev-books-languages">Section 7.7</a>) and
-      says in one line that there is none.</p>
+<p class="para"><span id="dev-books-checks-indexterm-3" class="indexterm"></span><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> holds the German
+      set against the English one, chapter by chapter
+      (<a class="xref" href="dev-books.html#dev-books-languages">Section 7.7</a>).</p>
 <p class="para">The checks that need more are run by hand before a commit
-      that touches the books: the document is valid, the examples
-      pass, and the books are set without a message.</p>
+      that touches the books: the two documents are valid, the
+      examples pass, and the books are set without a message, the
+      German ones with <code class="literal">de</code> behind the
+      directory.</p>
 <pre class="programlisting">
-<code class="language-sh">xmllint --noout --valid book/pdf-book.xml
+<code class="language-sh">xmllint --noout --valid book/pdf-book.xml book/pdf-book.de.xml
 book/examples/run.sh
 DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh pdf <var class="replaceable">out</var>
 DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh html <var class="replaceable">out</var>/html</code></pre>
@@ -405,7 +417,8 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
       <code class="envar system">PATH</code>. The head of the script says
       the rest: a third argument for a set in another language,
       <code class="option"><span class="nb">-V</span></code> for a parameter of the stylesheets,
-      <code class="envar">SET_PDF_<wbr>PREFIX</code> for other names of the PDFs,
+      <code class="envar">SET_PDF_<wbr>PREFIX</code> and
+      <code class="envar">SET_PDF_<wbr>SUFFIX</code> for other names of the PDFs,
       <code class="envar">SET_FONTS</code> to fail on a machine without the fonts
       the books want. An error of the engine fails the script; what the
       engine says otherwise is shown.</p>
@@ -432,7 +445,8 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
         scripts of the checks do not. The books are written for the
         version of the outfit they were last set with; a newer one may
         set a page differently, and the books are looked at after it
-        is taken.</p>
+        is taken. It is version 16 or newer: an older one has not the
+        link from a page to the other language.</p>
 </section>
 <section id="dev-books-tree" class="section">
 <h3 class="title"><span class="label">7.5.2. </span>Setting Writes Nothing Into the Tree</h3>
@@ -458,6 +472,11 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
           <code class="filename">book<span class="nb">/p</span>df-<wbr>book.xml</code> and name it where it
           stands in its book.</p>
 </li>
+<li class="listitem"><p class="para">Do the same for the German set: its document, and the
+          chapter or its template in the directory
+          <code class="filename made">de/</code>, under the same name
+          and with the same IDs.</p>
+</li>
 <li class="listitem"><p class="para">Put its programs into a new directory under
           <code class="filename">book<span class="nb">/e</span>xamples/</code>, record them, and read
           what was recorded.</p>
@@ -476,8 +495,8 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
 </section>
 <section id="dev-books-languages" class="section">
 <h2 class="title"><span class="label">7.7. </span>A Set in Another Language</h2>
-<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span>The books are in English. A set in another language is a
-      second document beside the first,
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span>The books are in English and in German. A set in another
+      language is a second document beside the first,
       <code class="filename made">book<span class="nb">/p</span>df-<wbr>book<wbr>.de.xml</code> for
       German, with its chapters in
       <code class="filename made">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code> and their
@@ -490,8 +509,21 @@ DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</spa
       holds that the second set has the chapters of the first, each
       with the same elements under the same IDs, the same number of
       listings, and templates that take the same files -- a listing is
-      not translated, it is run again. There is no such set
-      yet.</p>
+      not translated, it is run again. The words the stylesheets write
+      they take from the language the set says.</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh html <var class="replaceable">out</var>/html de  <span class="c"># into </span><var class="replaceable">out</var>/html/de/
+DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh pdf <var class="replaceable">out</var> de        <span class="c"># into </span><var class="replaceable">out</var>/de/</code></pre>
+<p class="para"><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The pages of the two sets have the same names, because the
+      IDs are the same, and every page leads at its head to the same
+      page in the other language. The script finds the languages by
+      the documents that lie in <code class="filename">book/</code>; with
+      <kbd class="userinput">SET_ALTERNATES=no</kbd> the pages have no such
+      link.</p>
+<p class="para">What no check holds is the prose: that a sentence changed in
+      English was changed in German. So a change to an English chapter
+      is made in the German chapter of the same name in the same
+      commit.</p>
 </section>
 </section>
 </main>

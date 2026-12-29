@@ -134,6 +134,9 @@
 <tr class="row"><td class="entry"><code class="property">text</code>, <code class="property">length</code></td>
 <td class="entry">of a text: a buffer of code points, and how many of them are the text's own</td>
 </tr>
+<tr class="row"><td class="entry"><code class="property">origin</code></td>
+<td class="entry">of a text: which of its characters were read, and as which characters of which text; told when the files are read, carried along by the steps, asked by <code class="classname">Source</code> alone (<a class="xref" href="dev-source.html#dev-source-pieces">Section 6.10.3</a>)</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -286,8 +289,11 @@
       for protection (<a class="xref" href="dev-document.html">Chapter 5</a>).</p>
 <section id="dev-tree-steps-inside" class="section">
 <h3 class="title"><span class="label">4.5.1. </span>How a Step Is Taken</h3>
-<p class="para"><span id="dev-tree-steps-inside-indexterm-1" class="indexterm"></span><span id="dev-tree-steps-inside-indexterm-2" class="indexterm"></span>All six are made of four small procedures that only steps
-        call. <code class="methodname">Tree.cut</code> answers the child of a
+<p class="para"><span id="dev-tree-steps-inside-indexterm-1" class="indexterm"></span><span id="dev-tree-steps-inside-indexterm-2" class="indexterm"></span>The
+        five steps that move content -- all but the one that sets an
+        attribute -- are made of a few small procedures, which nothing but a
+        step calls on a node of the document.
+        <code class="methodname">Tree.cut</code> answers the child of a
         holder that begins at an offset, and where the offset lies inside
         a text it cuts that text in two there: the tail becomes a new
         text node. <code class="methodname">Tree.move</code> takes a run of
@@ -295,8 +301,9 @@
         (<code class="methodname">Tree.unlink</code>,
         <code class="methodname">Tree.link</code>).
         <code class="methodname">Tree.seam</code> makes one text of two that
-        have come to stand side by side: the second goes into the one
-        before it and is unlinked. A replace, for one, checks its
+        have come to stand side by side: the second goes into the one before
+        it and is unlinked. Both carry along which characters were read, and
+        where (<code class="property">origin</code>). A replace, for one, checks its
         arguments, cuts the holder at <code class="literal">to</code> and at
         <code class="literal">from</code>, moves the range to the end of the
         fragment and what the fragment held into the gap, and seams the

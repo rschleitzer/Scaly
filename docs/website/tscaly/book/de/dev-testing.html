@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Die Golden-Master-Suite – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-building.html" title="Kapitel 2. tscaly bauen">
+<link rel="next" href="part-dev-port.html" title="Teil II. Die Portierung">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-testing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 3. Die Golden-Master-Suite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html" title="Kapitel 2. tscaly bauen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-port.html" title="Teil II. Die Portierung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-testing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Die Golden-Master-Suite</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-runner"><span class="label">3.1. </span>Das Laufskript</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-yardsticks"><span class="label">3.2. </span>Die sieben Maßstäbe</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-oracle"><span class="label">3.3. </span>Das Orakel</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unit"><span class="label">3.4. </span>Was verglichen wird: eine Einheit, kein Fall</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-outcomes"><span class="label">3.5. </span>Die Ausgänge</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-report"><span class="label">3.6. </span>Den Bericht lesen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-stages"><span class="label">3.7. </span>Die Stufen des Korpus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-store"><span class="label">3.8. </span>Die Ablage und der Cache der Referenzantworten</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-lists"><span class="label">3.9. </span>Die Listen, die ein Mensch führt</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixtures"><span class="label">3.10. </span>Die Testvorlagen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-cases"><span class="label">3.11. </span>Ganze Fälle, an den Baselines der Referenz geprüft</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-cross-checks"><span class="label">3.12. </span>Gegenvergleiche mit einem generierten Korpus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-instruments"><span class="label">3.13. </span>Instrumente, die einen Lauf lesen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-controls"><span class="label">3.14. </span>Gegenproben</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-work-list"><span class="label">3.15. </span>Was noch fehlt: Stopps, Front, Abdeckung</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.16. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-reference-only"><span class="label">3.16.1. </span>Die erwartete Seite kommt von der Referenz, nie von der Portierung</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-submodule-clean"><span class="label">3.16.2. </span>Das Submodul ist sauber, bevor und nachdem ein Orakel gebaut wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unported"><span class="label">3.16.3. </span>UNPORTED gilt nicht als bestanden, und was nicht getan ist, wird gemeldet</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-accepted"><span class="label">3.16.4. </span>Eine akzeptierte Abweichung ist eine Zeile, die ein Mensch mit ihrem Grund eintippt, und der Lauf schlägt fehl, wenn sie nicht mehr gebraucht wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-columns"><span class="label">3.16.5. </span>Eine Spalte, die den Lauf nicht fehlschlagen lassen kann, wird nicht gemessen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-nothing-measured"><span class="label">3.16.6. </span>Ein Lauf, der nichts gemessen hat, sagt das und endet mit Status 2</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-keys"><span class="label">3.16.7. </span>Keine zwei Fälle haben denselben Schlüssel, und eine Einheit erkennt man an ihrem Platz, nicht an ihrem Schlüssel</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixture-own"><span class="label">3.16.8. </span>Zu allem, was der Portierung beigebracht wurde, gehört eine eigene Testvorlage im Repository</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-refuter"><span class="label">3.16.9. </span>Ein Instrument muss zeigen, dass es fehlschlagen kann, bevor man ihm glaubt</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-control-one"><span class="label">3.16.10. </span>Eine Gegenprobe ändert eine einzige Stelle und macht eine einzige Behauptung falsch</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tree-belongs"><span class="label">3.16.11. </span>Solange eine Gegenprobe läuft, gehört der Quellbaum ihr</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-define-once"><span class="label">3.16.12. </span>Keine zwei Definitionen auf oberster Ebene haben in den Paketen der Portierung denselben Namen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-no-probe"><span class="label">3.16.13. </span>Nichts in den portierten Quellen schreibt auf die Standardfehlerausgabe</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-tests"><span class="label">3.17. </span>Was die Suite sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span><span id="dev-testing-indexterm-2" class="indexterm"></span>tscaly hat keine selbst erdachten Modultests. Es stellt eine
+    einzige Frage, und die viele tausend Mal: Antwortet die Portierung
+    auf diesen Text dasselbe wie die Referenz? Die Referenz ist der
+    Compiler, aus dem die Portierung entsteht, microsoft/typescript-go
+    beim festgelegten Commit (<a class="xref" href="dev-upstream.html">Kapitel 11</a>), und ihre
+    Antwort kommt von der Referenz selbst, im Augenblick des Laufs.
+    Niemand schreibt auf, was die richtige Antwort ist. Das bedeutet
+    „Golden Master“ hier, und daran wird die Portierung gemessen: Ein
+    Teil des Compilers gilt als portiert, wenn seine Antworten über das
+    ganze Korpus hinweg die der Referenz sind, und nicht früher.</p>
+<p class="para">Alles, was zur Suite gehört, liegt in
+    <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code>. Dieses Kapitel sagt,
+    was es dort gibt: das Laufskript und seine Maßstäbe, das Orakel, das
+    die Seite der Referenz liefert, was womit verglichen wird, wie ein
+    Ergebnis zu lesen ist, die Listen der Abweichungen, die ein Mensch
+    begründet hat, die übrigen Instrumente rund um das Laufskript und
+    die Gegenproben, die zeigen, dass ein Instrument fehlschlagen kann.
+    Danach folgen die Regeln, durch die das Maß ein Maß bleibt. Wie
+    lange ein Lauf dauert und welche Summen er heute ergibt, steht in
+    <a class="xref" href="install-suite.html">Kapitel 4, „Die Suite ausführen“ im Buch <cite>Installation</cite></a> und
+    <a class="xref" href="user-conformance.html">Kapitel 6, „Wie seine Antworten mit denen des Originals übereinstimmen“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<section id="dev-testing-runner" class="section">
+<h2 class="title"><span class="label">3.1. </span>Das Laufskript</h2>
+<p class="para"><span id="dev-testing-runner-indexterm-1" class="indexterm"></span><span id="dev-testing-runner-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> ist die
+      Suite. Das Skript nimmt ein Argument, das fehlen darf, einen
+      Filter, und lässt sich von überall starten; in die Wurzel des
+      Repositorys wechselt es selbst:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/run.sh              <span class="c"># every case of stage 1</span>
+packages/tscaly/tests/run.sh binder_class <span class="c"># the cases whose key has this text in it</span>
+TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh</code></pre>
+<p class="para">Es tut der Reihe nach Folgendes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es fragt nach dem, was es braucht. Fehlt etwas, so sagt
+          es, was fehlt und wie man es bekommt, und endet mit Status 2.
+          Es braucht die Referenz (die Datei
+          <code class="filename made">go.mod</code> des Submoduls), für
+          Stufe 2 das darin verschachtelte Korpus von TypeScript, eine
+          Go-Toolchain im <code class="envar">PATH</code>, den Scaly-Compiler und
+          das Laufzeitarchiv
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code>
+          findet beide ausgehend von dem <b class="command">scalyc</b> im
+          <code class="envar">PATH</code>; <code class="envar">SCALYC</code> und
+          <code class="envar">LIBSCALY</code> nennen andere).</p>
+</li>
+<li class="listitem"><p class="para">Es fragt git, ob das Submodul lokale Änderungen hat, und
+          weigert sich zu laufen, wenn es welche hat
+          (<a class="xref" href="dev-testing.html#dev-testing-submodule-clean">Abschnitt 3.16.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Es baut das Orakel, die Seite der Referenz, es sei denn, die
+          vorhandenen Programme passen noch zu ihrem Stempel
+          (<a class="xref" href="dev-testing.html#dev-testing-oracle">Abschnitt 3.3</a>). Danach fragt es git
+          noch einmal nach dem Submodul.</p>
+</li>
+<li class="listitem"><p class="para">Es liest die Quellen der Portierung zweimal als Text und
+          sucht nach zwei Fehlern, die kein Vergleich sehen kann
+          (<a class="xref" href="dev-testing.html#dev-testing-define-once">Abschnitt 3.16.12</a>,
+          <a class="xref" href="dev-testing.html#dev-testing-no-probe">Abschnitt 3.16.13</a>).</p>
+</li>
+<li class="listitem"><p class="para">Es kompiliert die Portierung: die drei Pakete, jedes zu
+          einer Objektdatei
+          (<code class="function">build_<wbr>packages</code> aus
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code>), und
+          die sieben Programme aus
+          <a class="xref" href="dev-testing.html#dev-testing-yardsticks">Abschnitt 3.2</a>, jedes mit diesen
+          Objektdateien gelinkt, alle nebeneinander. Das geschieht bei
+          jedem Lauf, was auch immer vorher gebaut wurde.</p>
+</li>
+<li class="listitem"><p class="para">Es sammelt die Fälle: die Testvorlagen des Repositorys,
+          dann die Fälle der Referenz, die an Ort und Stelle aus dem
+          Submodul gelesen werden
+          (<a class="xref" href="dev-testing.html#dev-testing-stages">Abschnitt 3.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">Es übergibt die Liste an
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code>. Dieses
+          Programm fragt beide Seiten, vergleicht und schreibt die
+          Ablage des Laufs und dessen Zählwerte
+          (<a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Es gibt den Bericht aus
+          (<a class="xref" href="dev-testing.html#dev-testing-report">Abschnitt 3.6</a>) und endet mit Status 0
+          oder aber mit 1, wenn sich etwas unterscheidet, das kein
+          Eintrag erklärt, oder wenn eine Liste einen Eintrag enthält,
+          den der Lauf nicht gebraucht hat.</p>
+</li>
+</ol>
+</div>
+<p class="para">Der Status sagt, was von drei Dingen geschehen ist, und ein
+      Skript, das das Laufskript aufruft, muss sie unterscheiden: 0 steht
+      für einen Lauf, der gemessen und Übereinstimmung gefunden hat, 1
+      für einen, der gemessen und etwas gefunden hat, 2 für einen, der
+      nichts gemessen hat
+      (<a class="xref" href="dev-testing.html#dev-testing-nothing-measured">Abschnitt 3.16.6</a>).</p>
+<p class="para">Bevor das Laufskript irgendetwas startet, verlangt es einen
+      Stack von 64 Megabyte (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>): Die
+      Portierung arbeitet rekursiv, wo in der Referenz der Stack von Go
+      mitwächst, und eine lange Kette von Operatoren in einem der Fälle
+      des Korpus beendet den Prozess, wenn der Stack die vorgegebene
+      Größe hat. Ein solcher Absturz ist keine Abweichung; er lässt
+      mit einem Mal jeden Maßstab der Einheit fehlschlagen.</p>
+<p class="para"><span id="dev-testing-runner-indexterm-3" class="indexterm"></span>Ein Lauf liest aus der Umgebung:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>STAGE</code><span id="dev-testing-runner-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">1 (die Vorgabe) oder 2: das Korpus. Jeder andere Wert
+            wird abgelehnt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code><span id="dev-testing-runner-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Mit einem beliebigen Wert gesetzt: Das Orakel wird neu
+            gebaut, was auch immer sein Stempel sagt, und keine Antwort
+            wird aus dem Cache der Referenzantworten genommen (in den
+            Cache geschrieben wird trotzdem).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_JOBS</code><span id="dev-testing-runner-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie viele Prozesse jeder Seite gleichzeitig arbeiten.
+            Die Vorgabe ist die Zahl der Prozessorkerne, höchstens
+            sechzehn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>TIMEOUT</code><span id="dev-testing-runner-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie viele Sekunden ein Prozess schweigen darf, bevor er
+            beendet und die Einheit verantwortlich gemacht wird, an der
+            er gerade war. Nicht gesetzt oder 0: keine Grenze; eine
+            Einheit, die nicht endet, zeigt sich dann als Lauf, der
+            nicht endet. Die Grenze gilt dem Schweigen, nicht der ganzen
+            Zeit: Ein Prozess, der tausende Einheiten beantwortet, läuft
+            minutenlang.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_SHOW</code><span id="dev-testing-runner-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie viele Fehlschläge der Bericht aufzählt (40); die
+            übrigen stehen in einer Datei, die der Bericht nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>PROFILE</code><span id="dev-testing-runner-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Gesetzt: Das Vergleichsprogramm meldet auf der
+            Standardfehlerausgabe, wie lange jede seiner Phasen
+            gedauert hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">TSCALY_<wbr>WIN_ENV</code><span id="dev-testing-runner-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Unter Windows ein Skript, das das Laufskript als Erstes
+            einliest, für eine Shell, in der die Variablen des Compilers
+            und des Linkers nicht gesetzt sind.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was ein Lauf zurücklässt, liegt unter
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>.gitignore</code> hält dieses
+      Verzeichnis aus dem Repository heraus. Dort liegen die Programme
+      des Orakels und die der Portierung, die Protokolle des Bauens, die
+      Ablage, der Cache und die Listen des Berichts. Nur an einer
+      anderen Stelle schreibt ein Lauf noch etwas, nämlich im Submodul,
+      um das Orakel zu bauen
+      (<a class="xref" href="dev-testing.html#dev-testing-oracle">Abschnitt 3.3</a>). Zwei Läufe, die
+      gleichzeitig im selben Quellbaum arbeiten, schreiben dieselben
+      Dateien; führen Sie sie nacheinander aus oder in zwei
+      Kopien.</p>
+</section>
+<section id="dev-testing-yardsticks" class="section">
+<h2 class="title"><span class="label">3.2. </span>Die sieben Maßstäbe</h2>
+<p class="para"><span id="dev-testing-yardsticks-indexterm-1" class="indexterm"></span>Ein Maßstab ist eine Sache, die ein Compiler aus einem Text
+      macht, von beiden Seiten in derselben Form Zeile für Zeile
+      ausgeschrieben und Byte für Byte verglichen. Es gibt sieben, in
+      der Reihenfolge der Durchgänge des Compilers, und jeden gibt es,
+      weil der vorige nicht sehen kann, was dieser vergleicht. Was ein
+      Maßstab vergleicht, heißt im Laufskript ein
+      <dfn class="firstterm">Artefakt</dfn><span id="dev-testing-yardsticks-indexterm-2" class="indexterm"></span>; die
+      Namen stehen in der zweiten Spalte, und mit denselben Namen
+      arbeiten die Einträge der Listen und die Meldungen von
+      Fehlschlägen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 12%"><col style="width: 44%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Maßstab</th>
+<th class="entry" scope="col">Artefakt</th>
+<th class="entry" scope="col">Was verglichen wird</th>
+<th class="entry" scope="col">Geschrieben von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Scanner</td>
+<td class="entry"><code class="literal">tokens</code></td>
+<td class="entry">die Folge der Token: Art, Anfang, Ende und Flags jedes Tokens</td>
+<td class="entry"><code class="classname">TokenDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tokens.go</code></td>
+</tr>
+<tr class="row"><td class="entry">Parser</td>
+<td class="entry"><code class="literal">ast</code></td>
+<td class="entry">der Baum, durchlaufen in der Reihenfolge, die die Referenz selbst für die Kinder hat: Tiefe, Art, Position, Ende und Flags jedes Knotens; dann die Diagnosen des Parsens und die, die die Referenz für TypeScript-Syntax in einer JavaScript-Datei gesondert führt, jede als Position, Ende und Code</td>
+<td class="entry"><code class="classname">AstDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>ast.go</code></td>
+</tr>
+<tr class="row"><td class="entry">JSDoc</td>
+<td class="entry"><code class="literal">jsdoc</code></td>
+<td class="entry">für jeden Knoten, der JSDoc-Kommentare trägt: der wievielte Knoten des Durchlaufs er ist, wie viele Kommentare er hat, und deren Bäume</td>
+<td class="entry"><code class="classname">JsDocDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>jsdoc.go</code></td>
+</tr>
+<tr class="row"><td class="entry">Binder</td>
+<td class="entry"><code class="literal">symbols</code></td>
+<td class="entry">zu jeder Deklaration das Symbol, das ihr gehört, so nummeriert, dass sich eine zusammengeführte Deklaration als eine einzige Nummer zeigt; die Tabellen der lokalen Symbole, der Member und der Exporte mit ihren Einträgen, nach Namen sortiert; die Zählwerte der Datei; die Diagnosen des Bindens</td>
+<td class="entry"><code class="classname">SymbolDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>symbols.go</code></td>
+</tr>
+<tr class="row"><td class="entry">Flussgraph</td>
+<td class="entry"><code class="literal">flow</code></td>
+<td class="entry">der Kontrollflussgraph, den das Binden aufgebaut hat: die Flussknoten, die jeder Knoten des Baums hält, von jedem Flussknoten die Flags, der Knoten im Baum und die Vorgänger, und die drei Bits, die das Binden an einem Knoten des Baums für Erreichbarkeit und Rücksprünge setzt</td>
+<td class="entry"><code class="classname">FlowDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>flow.go</code></td>
+</tr>
+<tr class="row"><td class="entry">Checker</td>
+<td class="entry"><code class="literal">types</code></td>
+<td class="entry">die Diagnosen des Checkers als Position, Ende und Code, in der Reihenfolge, in die die Sammlung der Referenz sie sortiert; dann für jeden Knoten, nach dem der eigene Typdurchlauf der Referenz fragt, seine Art, seine Position, sein Ende und der Name seines Typs</td>
+<td class="entry"><code class="classname">TypeDump</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>types.go</code></td>
+</tr>
+<tr class="row"><td class="entry">Emit</td>
+<td class="entry"><code class="literal">emit</code></td>
+<td class="entry">das JavaScript, das unter den Vorgabeoptionen für die Einheit geschrieben wird, Zeichen für Zeichen</td>
+<td class="entry"><code class="function">emit_unit</code> aus <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>; <code class="code">dumpEmit</code> aus <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>batch.go</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Jeder weitere Maßstab hat dieselbe Begründung, und es lohnt
+      sich, sie zu kennen, denn sie gilt auch für den nächsten. JSDoc
+      steht nicht in dem Baum, den der Parser-Maßstab durchläuft: Die
+      Referenz hängt es neben den Knoten, den es dokumentiert, und bei
+      einer TypeScript-Datei parst sie es überhaupt erst, wenn jemand
+      danach fragt. Eine Portierung, die gar kein JSDoc liefert, und
+      eine, die falsches liefert, sind für den Parser-Maßstab also
+      gleich. Dasselbe gilt einen Durchgang weiter: Symbole hängen an
+      Knoten und Tabellen an Symbolen; der Flussgraph steht in Fächern,
+      die der Dump der Symbole nicht ausgibt; ein Typ wird berechnet,
+      wenn nach ihm gefragt wird, und nirgends hingeschrieben; und den
+      erzeugten Text liefern die Transformer und der Printer erst nach
+      alledem. <em class="emphasis">Ein Dump, der einen Unterschied nicht zeigt,
+      verbirgt jeden Fehler darin.</em> Die Köpfe der
+      Orakelprogramme für den Baum, das JSDoc, die Symbole und den Fluss
+      sagen deshalb unter „what this format does not show“ (was dieses
+      Format nicht zeigt), wofür ihre Maßstäbe blind sind: überall für
+      den Text der Meldung einer Diagnose (verglichen werden Position
+      und Code; die Dumps der Portierung enthalten keine Meldung), für
+      die Ausdehnung der meisten Knotenlisten und für die Flags eines
+      Symbols, die erst der Checker setzt.</p>
+<p class="para">Der Checker-Maßstab ist in dreierlei Hinsicht enger als ein
+      Lauf des Compilers; sein Orakel sagt das, und es gilt für beide
+      Seiten. Die Einheit wird allein geprüft: Ein Import wird zu nichts
+      aufgelöst. Die Optionen, die ein Fall in seinen Kommentaren
+      verlangt, werden nicht beachtet. Und die Bibliothek ist eine
+      einzige Datei, <code class="filename made">lib.es5.d.ts</code>,
+      nicht der Satz von Dateien, den ein Compiler ohne Angabe nimmt.
+      Der Emit-Maßstab ist einen Durchgang weiter ebenso angelegt: eine
+      Datei, die Vorgabeoptionen. Was nur mit einer anderen
+      Zielversion, einem anderen Modulformat oder mehreren Dateien
+      zusammen zu erreichen ist, messen die Maßstäbe für ganze Fälle
+      (<a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>).</p>
+<p class="para"><span id="dev-testing-yardsticks-indexterm-3" class="indexterm"></span>Die Seite der Portierung wird in einem Lauf von einem einzigen
+      Programm geschrieben, <code class="filename made">tscaly_dump</code>
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>).
+      Mit <code class="option"><span class="nb">--b</span>atch</code> gestartet, liest es Einheiten aus
+      einer Datei oder, wenn als Datei <code class="literal">-</code> angegeben
+      ist, aus seiner Standardeingabe – so startet das Laufskript es –,
+      und beantwortet jede mit allen sieben Artefakten. Für die Token
+      wird eigens gescannt; für die übrigen Artefakte wird einmal
+      geparst und einmal gebunden, in einer Reihenfolge, bei der alles,
+      was vor dem Binden zu lesen ist, auch davor gelesen wird: Der
+      Binder schreibt Flags in den Baum, und der Dump des Baums gibt
+      Flags aus. Jede Einheit wird in einem eigenen Aufruf beantwortet
+      (<code class="function">run_unit_at</code>); dessen Kopf sagt, dass alles,
+      was die Portierung für die Einheit anlegt, in der Region dieses
+      Aufrufs lebt und mit ihr verschwindet. Der Aufruf setzt zuerst den
+      Zähler zurück, nach dem die Portierung Symbole nummeriert
+      (<code class="function">reset_<wbr>symbol_ids</code>), wie das Orakel den der
+      Referenz zurücksetzt, denn die Nummer eines Symbols ist Teil eines
+      Namens, der ausgegeben wird. Die sechs Programme
+      <code class="filename made">tscaly_<wbr>tokens</code>,
+      <code class="filename made">tscaly_ast</code>,
+      <code class="filename made">tscaly_<wbr>jsdoc</code>,
+      <code class="filename made">tscaly_<wbr>symbols</code>,
+      <code class="filename made">tscaly_flow</code> und
+      <code class="filename made">tscaly_<wbr>types</code> geben jeweils ein
+      Artefakt einer Datei aus. Das Laufskript baut auch sie; sie sind
+      für jemanden gedacht, der sich eine einzelne Einheit ansieht, und
+      für die Instrumente aus
+      <a class="xref" href="dev-testing.html#dev-testing-instruments">Abschnitt 3.13</a>.</p>
+</section>
+<section id="dev-testing-oracle" class="section">
+<h2 class="title"><span class="label">3.3. </span>Das Orakel</h2>
+<p class="para"><span id="dev-testing-oracle-indexterm-1" class="indexterm"></span><span id="dev-testing-oracle-indexterm-2" class="indexterm"></span>Die Seite der Referenz schreiben Programme in Go, die diesem
+      Repository gehören:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>. Jedes ist ein
+      kleines <code class="code">main</code>, das die eigenen Pakete der Referenz
+      aufruft – ihren Scanner, ihren Parser, ihren Binder, ihren
+      Checker, ihren Emitter – und ausgibt, was sie geliefert haben. Was
+      ausgegeben wird, ist die eigene Arbeit der Referenz: Ein Orakel,
+      das etwas noch einmal selbst ermittelt, wäre eine zweite
+      Portierung, und die Suite vergliche zwei Vermutungen. Wo ein
+      Orakel etwas Eigenes mitbringen muss, sagt sein Kopf das und auch,
+      was es kostet. Am größten ist dieser Anteil beim Orakel des
+      Checkers: Der Checker der Referenz verlangt ein ganzes Programm um
+      eine Datei herum, deshalb stellt das Orakel ein kleines um die
+      Einheit herum auf. Und es fragt genau bei den Knoten nach dem Typ,
+      bei denen auch die Routine der Referenz fragt, die ihre Baselines
+      schreibt, nach einer von dort übernommenen Regel; denn wenn bei
+      jedem Knoten gefragt wird, gerät die Referenz in Panik.</p>
+<p class="para">Wo sie liegen, können diese Programme nicht gebaut werden.
+      Jedes Paket der Referenz liegt unter einem Verzeichnis namens
+      <code class="filename made">internal/</code>, und Go lässt ein
+      solches Paket nur von Code importieren, der im selben Modul liegt;
+      ein eigenes Modul des Repositorys wird abgewiesen, welche
+      Direktive es auch enthält. Das Laufskript baut sie deshalb im
+      Submodul, und zwar in diesen Schritten:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Das Submodul wird gefragt, ob es sauber ist
+          (<code class="function">submodule_<wbr>dirty</code>:
+          <b class="command">gi<span class="nb">t s</span>tatu<span class="nb">s --p</span>orcelain</b> gibt dort nichts
+          aus). Ist es das nicht, endet der Lauf.</p>
+</li>
+<li class="listitem"><p class="para">Die Zeile <code class="literal"><span class="nb">/o</span>racle/</code> wird, einmal, in die
+          Ausschlüsse des eigenen git-Verzeichnisses des Submoduls
+          eingetragen, damit eine Kopie, die ein abgebrochener Lauf
+          zurückgelassen hat, das Submodul nicht für immer verändert
+          aussehen lässt.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stempel wird berechnet
+          (<code class="function">oracle_<wbr>stamp</code>): die Prüfsummen der acht
+          Orakelquellen eines Laufs, der Commit, auf dem das Submodul
+          steht, und die Version, die die Go-Toolchain meldet. Ist der
+          vom letzten Bauen aufbewahrte Stempel
+          (<code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle<wbr>.stamp</code>)
+          derselbe und sind alle acht Programme da, wird nichts
+          gebaut.</p>
+</li>
+<li class="listitem"><p class="para">Andernfalls wird jede Quelle als
+          <code class="filename made">oracle/<wbr><var class="replaceable">Name</var>/<wbr>main.go</code>
+          in das Submodul kopiert – jede in ein eigenes Verzeichnis,
+          weil zwei Dateien, die beide ein <code class="code">main</code> sind, nicht
+          ein einziges Go-Paket sein können –, und dort wird für jede
+          <b class="command">g<span class="nb">o b</span>uild</b> ausgeführt, das das Programm nach
+          <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle_<var class="replaceable">Name</var></code>
+          schreibt.</p>
+</li>
+<li class="listitem"><p class="para">Das Verzeichnis <code class="filename made">oracle/</code>
+          wird wieder aus dem Submodul entfernt, ob das Bauen gelungen
+          ist oder nicht. Ist es misslungen, wird das Protokoll des
+          Bauens gezeigt, und der Lauf endet; ist es gelungen, wird der
+          Stempel geschrieben.</p>
+</li>
+<li class="listitem"><p class="para">Das Submodul wird noch einmal gefragt, ob es sauber ist.
+          Ist es das jetzt nicht, meldet das Laufskript, dass dies sein
+          eigener Fehler ist und dass keinem Ergebnis zu trauen wäre,
+          das es ausgäbe, und endet.</p>
+</li>
+</ol>
+</div>
+<p class="para">Der Stempel erspart das Kopieren und das Bauen, nie aber die
+      beiden Fragen. Sie gelten dem Korpus, an dem jeder Vergleich
+      gemessen wird, und werden bei jedem Lauf gestellt.</p>
+<p class="para">Acht Programme entstehen, wenn ein Lauf das Orakel baut.
+      Sieben heißen nach ihrem Artefakt oder ihrer Aufgabe:
+      <code class="filename made">oracle_<wbr>tokens</code>,
+      <code class="filename made">oracle_ast</code>,
+      <code class="filename made">oracle_<wbr>jsdoc</code>,
+      <code class="filename made">oracle_<wbr>symbols</code>,
+      <code class="filename made">oracle_flow</code>,
+      <code class="filename made">oracle_<wbr>types</code> und
+      <code class="filename made">oracle_<wbr>split</code>, das einen Fall in
+      seine Dateien zerlegt (<a class="xref" href="dev-testing.html#dev-testing-unit">Abschnitt 3.4</a>). Das
+      achte, <code class="filename made">oracle_<wbr>batch</code><span id="dev-testing-oracle-indexterm-3" class="indexterm"></span>, ist
+      das Programm, das ein Lauf fragt: Es enthält die Dumps der
+      anderen, Funktion für Funktion, und dazu den Dump des Emit; es
+      liest eine Liste von Fällen, zerlegt jeden und schreibt jedes
+      Artefakt jeder Einheit in einen einzigen Strom. Die einzelnen
+      Programme gibt es weiterhin, als die Fassungen, die ein Mensch
+      liest und von Hand ausführt, und drei von ihnen werden von den
+      eigenen Prüfungen des Orakels gestartet
+      (<a class="xref" href="dev-testing.html#dev-testing-instruments">Abschnitt 3.13</a>).</p>
+<p class="para">Zweierlei tut dieses Stapelprogramm, was jemand, der
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>batch.go</code> liest,
+      sonst für Merkwürdigkeiten hielte. Es setzt vor jedem Artefakt
+      zwei Zähler der Referenz zurück: Die Referenz nummeriert Knoten
+      und Symbole nach Zählern des ganzen Prozesses, und die Nummer
+      eines Symbols ist Teil des Namens eines privaten Members; ohne
+      das Zurücksetzen erhielten die Namen in der zweiten Einheit eines
+      Prozesses also andere Nummern als in der ersten. Und es führt
+      jeden Dump unter einem <code class="code">recover</code> aus: Gerät die
+      Referenz bei einer Einheit in Panik, so ist die Antwort für dieses
+      Artefakt der Status 3 mit dem Text der Panik, und es geht mit dem
+      nächsten Artefakt weiter. Status 3 ist ein eigener Ausgang
+      (<a class="xref" href="dev-testing.html#dev-testing-outcomes">Abschnitt 3.5</a>).</p>
+<p class="para">Sechs weitere Orakelquellen liegen im Verzeichnis. Fünf davon
+      sind jeweils die Hälfte der Referenz in einem Gegenvergleich, der
+      sie in denselben Schritten baut
+      (<a class="xref" href="dev-testing.html#dev-testing-cross-checks">Abschnitt 3.12</a>):
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>paths.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>nums.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>arith.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>lits.go</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>hash.go</code>. Die
+      sechste,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tsconfig.go</code>, ist
+      das Orakel von
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>
+      (<a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>).</p>
+</section>
+<section id="dev-testing-unit" class="section">
+<h2 class="title"><span class="label">3.4. </span>Was verglichen wird: eine Einheit, kein Fall</h2>
+<p class="para"><span id="dev-testing-unit-indexterm-1" class="indexterm"></span><span id="dev-testing-unit-indexterm-2" class="indexterm"></span>Ein <dfn class="firstterm">Fall</dfn> ist eine Datei des Korpus.
+      Eine Datei aus dem Korpus der Referenz ist aber kein einzelner
+      Quelltext, sondern ein Skript für das Testgerüst der Referenz.
+      Zeilen der Form <code class="literal"><span class="nb">//</span> @option: value</code> konfigurieren
+      die Kompilierung, und mit einer Zeile
+      <code class="literal"><span class="nb">//</span> @Filename: path</code> beginnt eine weitere Datei;
+      sie kann TypeScript, JavaScript, eine Deklarationsdatei oder eine
+      <code class="filename made">tsconfig.json</code> sein. Wer einen
+      solchen Fall als Ganzes einem Parser für TypeScript übergibt,
+      misst ein Dokument, das nie ein Compiler liest.</p>
+<p class="para">Deshalb zerlegt der eigene Zerleger der Referenz jeden Fall
+      (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>split.go</code> ruft
+      dieselbe Funktion auf wie das Testprogramm der Referenz), und
+      verglichen wird eine <dfn class="firstterm">Einheit</dfn>: eine Datei
+      eines Falls, mit dem Text, den der Zerleger ihr gibt. Dieser Text
+      ist kein Ausschnitt aus den Bytes des Falls – die Zeilen mit den
+      Optionen sind weg, leere Zeilen am Anfang ebenso, und die
+      Zeilenenden sind vereinheitlicht –, und so ist jede Position darin
+      die, die auch das Testgerüst der Referenz sähe. Ein Fall aus einer
+      Datei ist eine Einheit. Beide Seiten entscheiden allein nach dem
+      Namen der Einheit, was sie ist: welche Grammatik gilt (TypeScript,
+      JSX, JavaScript, JSON) und ob es eine Deklarationsdatei
+      ist.</p>
+<p class="para"><span id="dev-testing-unit-indexterm-3" class="indexterm"></span>Ein Fall hat einen <dfn class="firstterm">Schlüssel</dfn>, und
+      Filter, Listeneinträge und die Meldungen von Fehlschlägen arbeiten
+      alle mit diesen Schlüsseln. Der Schlüssel ist der Pfad des Falls
+      unter dem Verzeichnis seines Korpus, wobei jeder Schrägstrich zu
+      einem Unterstrich wird und ein <code class="literal">.ts</code> am Ende
+      wegfällt: Die Testvorlage
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>binder_<wbr>class_<wbr>optional.ts</code>
+      heißt <code class="literal">fixtures_<wbr>binder_<wbr>class_<wbr>optional</code>, der
+      Schlüssel eines Falls aus den eigenen Verzeichnissen der Referenz
+      beginnt mit
+      <code class="literal">compiler_</code> oder
+      <code class="literal">conformance_</code>, und bei einem Fall der zweiten
+      Stufe steht davor noch <code class="literal">submodule_</code>. Eine Einheit
+      eines Falls mit mehreren Dateien heißt
+      <code class="literal"><var class="replaceable">Fall</var>@<var class="replaceable">Pfad der Einheit</var></code>;
+      auch in diesem Pfad werden Schrägstriche zu Unterstrichen. Das
+      Präfix der zweiten Stufe ist kein Schmuck: Derselbe relative
+      Pfad kommt in beiden Korpora vor, und hätten zwei Fälle denselben
+      Schlüssel, könnte das eine Ergebnis das andere stillschweigend
+      überschreiben. Das Vergleichsprogramm lehnt ein
+      Korpus ab, in dem zwei Fälle denselben Schlüssel ergeben
+      (<a class="xref" href="dev-testing.html#dev-testing-keys">Abschnitt 3.16.7</a>).</p>
+<p class="para">Eine Einheit wird verglichen, wenn ihr Name auf eine der
+      Endungen aus <code class="constant">SUFFIXES</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code> endet
+      (<code class="literal">.ts</code>, <code class="literal">.mts</code>,
+      <code class="literal">.cts</code>, <code class="literal">.tsx</code>,
+      <code class="literal">.jsx</code>, <code class="literal">.js</code>,
+      <code class="literal">.cjs</code>, <code class="literal">.mjs</code>,
+      <code class="literal">.json</code>). Jede andere – etwa eine Textdatei, die
+      ein Fall mitführt – zählt der Bericht als nicht verglichen und
+      bezeichnet sie auch so; sie geht in die Summe keines Maßstabs
+      ein.</p>
+</section>
+<section id="dev-testing-outcomes" class="section">
+<h2 class="title"><span class="label">3.5. </span>Die Ausgänge</h2>
+<p class="para"><span id="dev-testing-outcomes-indexterm-1" class="indexterm"></span>Für jede Einheit und jedes Artefakt kommt das
+      Vergleichsprogramm zu genau einem Urteil
+      (<code class="function">verdict_of</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code>). Drei sind
+      die gewöhnlichen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">MATCH</code> (Übereinstimmung)<span id="dev-testing-outcomes-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Ausgabe der Portierung ist die der
+            Referenz, Byte für Byte. Eines wird vorher von der Seite der
+            Referenz weggenommen, und nur bei den ersten drei
+            Artefakten: die letzte Spalte jeder Zeile, der Name einer
+            Art. Das Orakel gibt ihn aus, damit ein Mensch eine
+            Abweichung lesen kann, die Portierung gibt ihn gar nicht aus
+            (<code class="function">cut_fields</code>). Sonst wird nichts
+            angeglichen, auf keiner der beiden Seiten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNPORTED</code> (nicht portiert)<span id="dev-testing-outcomes-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Portierung ist auf etwas gestoßen,
+            das sie noch nicht kann, und hat <em class="emphasis">das
+            gesagt</em>: Ihre Ausgabe enthält eine Zeile, die mit
+            <code class="literal">UNPORTED</code> beginnt; darauf folgen eine
+            Nummer, eine Kennung, die die Stelle nennt, und ein
+            Detail. Über die Einheit wird nichts behauptet. Bestanden
+            ist sie damit nicht (<a class="xref" href="dev-testing.html#dev-testing-unported">Abschnitt 3.16.3</a>);
+            dieser Ausgang hat eine eigene Spalte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">FAIL</code> (Fehlschlag)<span id="dev-testing-outcomes-indexterm-4" class="indexterm"></span><span id="dev-testing-outcomes-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Ausgaben unterscheiden sich, und kein
+            Eintrag in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            nennt diese Einheit und dieses Artefakt; oder das Programm
+            der Portierung hat mit einem anderen Status als 0 geendet;
+            oder es hat geantwortet, dass es keinen Baum hat, ohne einen
+            Grund mit <code class="literal">UNPORTED</code> anzugeben
+            (<code class="literal">no<span class="nb">-t</span>ree</code> – ein Fehler der Portierung,
+            nicht etwas, das noch nicht getan ist); oder das Orakel ist
+            auf eine Weise gescheitert, an der die Suite selbst schuld
+            ist. Im Bericht heißt diese Spalte
+            <code class="literal">UNEXPLAINED</code> (ungeklärt). Ein Fall, den
+            der Zerleger der Referenz ablehnt, hat überhaupt keine
+            Einheit: Er wird je einmal als Fehlschlag des Scanner- und
+            des Parser-Maßstabs gezählt und als
+            <code class="literal">split/<wbr><var class="replaceable">Schlüssel</var></code>
+            aufgeführt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Vier weitere ergeben sich aus den Listen und aus der Referenz
+      selbst:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">akzeptierte Abweichung</dt>
+<dd class="listitem"><p class="para">Die Ausgaben unterscheiden sich, und ein Eintrag in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            nennt die Einheit und das Artefakt
+            (<a class="xref" href="dev-testing.html#dev-testing-lists">Abschnitt 3.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">veraltet</dt>
+<dd class="listitem"><p class="para">Ein Eintrag nennt die Einheit und das Artefakt, und die
+            Ausgaben sind gleich. Die Einheit zählt als übereinstimmend,
+            der Eintrag wird aufgeführt, und der Lauf schlägt fehl, bis
+            der Eintrag herausgenommen ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">keine Antwort der Referenz<span id="dev-testing-outcomes-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Referenz ist bei der Einheit in Panik geraten
+            (Status 3 des Orakels), <em class="emphasis">und</em> ein Eintrag
+            in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            begründet das. Eine solche Einheit wird nicht gemessen;
+            jeder Bericht nennt sie. Ohne den Eintrag ist eine Panik der
+            Referenz ein Fehlschlag, damit ein Orakel, das bei
+            jeder Einheit stirbt, im Bericht nicht als unauffällige
+            Spalte untergeht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">langsam<span id="dev-testing-outcomes-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Nur wenn <code class="envar">TSCALY_<wbr>TIMEOUT</code> gesetzt ist: Der
+            Prozess der Portierung hat so lange geschwiegen, und zwar
+            bei einer Einheit, die in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> steht,
+            mit den Sekunden, die jemand gemessen hat, und mit der
+            Ursache. Steht die Einheit nicht in der Liste, ist dasselbe
+            Schweigen ein Fehlschlag, der zusätzlich unter „did not
+            finish“ (nicht fertig geworden) gezählt wird.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Stirbt oder verstummt ein Prozess, ist der Lauf nicht verloren.
+      Beide Seiten antworten in einem Strom, in dem die Aufsicht eine
+      fertige Antwort von einer abgebrochenen unterscheiden kann: Das
+      Programm der Portierung schließt jede Einheit mit einer Marke ab,
+      das Orakel nennt die Länge jedes Teils, bevor es ihn schreibt. Die
+      Aufsicht (<code class="function">run_batch</code>,
+      <code class="function">run_oracle</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>) behält, was
+      fertig war, macht die Einheit verantwortlich, die gerade
+      beantwortet wurde – auf der Seite der Referenz den Fall, dessen
+      fertige Einheiten bleiben –, und startet das Programm für den Rest
+      neu.</p>
+</section>
+<section id="dev-testing-report" class="section">
+<h2 class="title"><span class="label">3.6. </span>Den Bericht lesen</h2>
+<p class="para"><span id="dev-testing-report-indexterm-1" class="indexterm"></span>Dies ist ein Lauf mit einem Filter, bei dem Commit, den diese
+      Bücher beschreiben, und der Anfang dessen, was er ausgegeben
+      hat:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/run.sh binder_class</code></pre>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 7 cases.
+  TSCALY_STAGE=2 adds the submodule corpus.
+
+scanner yardstick — 7 units (from 7 cases)
+  matched            7
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">Die erste Zeile nennt die Stufe und wie viele Fälle der Filter
+      übrig gelassen hat. Dann folgt für jeden der sieben Maßstäbe ein
+      Block wie der gezeigte, in der Reihenfolge Scanner, Parser, JSDoc,
+      Binder, Flussgraph, Checker, Emit. Die Zahl im Kopf eines Blocks
+      ist die Summe seiner Zeilen, und jede verglichene Einheit steht in
+      jedem Maßstab, unter genau einem Ausgang. Zwei weitere Zeilen
+      erscheinen in einem Block nur, wenn sie nicht null sind:
+      <code class="literal">no reference answer</code> (keine Antwort der
+      Referenz) und <code class="literal">slow</code> (langsam).</p>
+<p class="para">Zwischen den Blöcken und dem Schluss sagt der Bericht, was das
+      gemessene Korpus enthält. Aus den Dumps der Referenz zählt er, wie
+      viele Einheiten überhaupt ein Symbol tragen und wie viele eine
+      Diagnose des Bindens, wie viele JSDoc tragen und wie viele
+      Diagnosen der JavaScript-Art verglichen wurden; aus den Namen der
+      Einheiten, wie viele davon JSON, JSX oder JavaScript sind. Diese
+      Zahlen stehen da, weil die meisten Einheiten für irgendeinen
+      Maßstab leer sind – eine Datei ohne Kommentar stimmt beim
+      JSDoc-Maßstab überein, weil beide Seiten nichts ausgeben –, und
+      ohne die Zahl daneben sieht eine Summe von Übereinstimmungen nach
+      mehr aus, als sie ist. Eine Zeile „units not compared“ (nicht
+      verglichene Einheiten) zählt die Einheiten, deren Name keine der
+      Endungen hat.</p>
+<p class="para">Dann kommen die Listen, jede nur, wenn sie etwas enthält: die
+      Einheiten ohne Antwort der Referenz, nach Artefakt und Schlüssel;
+      die Einträge in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>, die jetzt
+      übereinstimmen, mit der Bitte, sie zu entfernen; und die
+      Fehlschläge. Ein Fehlschlag ist eine Zeile:</p>
+<pre class="programlisting">
+<code class="language-sh"><var class="replaceable">artifact</var>/<var class="replaceable">key</var>: <var class="replaceable">the first line of the difference</var></code></pre>
+<p class="para">Die Abweichung steht darin in der Form, die
+      <b class="command">diff</b> ausgibt (<code class="literal">3c3</code>: Zeile 3
+      der Ausgabe der Referenz gegen Zeile 3 der Ausgabe der
+      Portierung), oder als Satz, wenn es keine Abweichung zu zeigen
+      gibt: Das Programm der Portierung hat mit einem Status geendet,
+      oder das Orakel ist in Panik geraten und kein Eintrag begründet
+      das. Bei den drei Artefakten, deren Zeilen auf der Seite der
+      Referenz am Ende einen Namen tragen (<code class="literal">tokens</code>,
+      <code class="literal">ast</code>, <code class="literal">jsdoc</code>), wird diese
+      Abweichung gegen die Ausgabe der Referenz gebildet, wie das Orakel
+      sie geschrieben hat, samt dem Namen; deshalb erscheint darin jede
+      Zeile als geändert (<code class="literal">1,14c1,14</code> bei einem Dump
+      von vierzehn Zeilen, von denen sich nur einige unterscheiden). Die
+      Zeilen, die sich wirklich unterscheiden, findet man, wenn man die
+      Spalten <code class="literal">cut</code> und <code class="literal">ours</code> der
+      Ablage vergleicht. Die ersten vierzig Fehlschläge werden
+      ausgegeben, und alle stehen in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>failures.txt</code>.
+      Beide Ausgaben eines fehlgeschlagenen Artefakts stehen vollständig
+      in der Ablage, und am Ende sagt der Bericht, wie man sie
+      ausgibt:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py show <var class="replaceable">key</var> <var class="replaceable">artifact</var> diff</code></pre>
+<p class="para">Die letzte Zeile eines Laufs, der nichts gefunden hat, ist
+      <code class="literal">OK</code>, und der Status ist 0. Ein Lauf, dessen
+      einziger Fund ein Eintrag ist, den er nicht gebraucht hat, gibt
+      diese Liste rot aus und endet mit Status 1, ohne das Wort.</p>
+<p class="para">Was die beiden Seiten ausgeben, lässt sich für jede Einheit
+      des letzten Laufs lesen. Die Testvorlage
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>binder_<wbr>class_<wbr>optional.ts</code>
+      beginnt mit <code class="literal">class A {</code>, und dies sind die ersten
+      Zeilen ihres Token-Dumps, von der Portierung und von der Referenz;
+      den Namen in der fünften Spalte nimmt der
+      Vergleich vorher weg:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py show fixtures_binder_class_optional tokens ours
+python3 packages/tscaly/tests/harness.py show fixtures_binder_class_optional tokens ref</code></pre>
+<pre class="screen">
+85 0 5 0
+79 6 7 0
+18 8 9 0</pre>
+<pre class="screen">
+85 0 5 0 KindClassKeyword
+79 6 7 0 KindIdentifier
+18 8 9 0 KindOpenBraceToken</pre>
+</section>
+<section id="dev-testing-stages" class="section">
+<h2 class="title"><span class="label">3.7. </span>Die Stufen des Korpus</h2>
+<p class="para"><span id="dev-testing-stages-indexterm-1" class="indexterm"></span><span id="dev-testing-stages-indexterm-2" class="indexterm"></span>Eine Zahl ohne ihr Korpus ist kein Ergebnis, und deshalb sagt
+      der Bericht zuerst, welches Korpus er gemessen hat.
+      <code class="envar">TSCALY_<wbr>STAGE</code> wählt zwischen zweien:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Stufe 1</dt>
+<dd class="listitem"><p class="para">Die eigenen Testvorlagen des Repositorys
+            (<a class="xref" href="dev-testing.html#dev-testing-fixtures">Abschnitt 3.10</a>) und die Fälle, die
+            die Referenz in ihrem eigenen Repository führt, unter
+            <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>compiler/</code>
+            und
+            <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>conformance/</code>
+            des Submoduls. Beide Verzeichnisse werden mit allen
+            Unterverzeichnissen durchlaufen: Das zweite ist
+            verschachtelt, und eine Suche allein auf seiner obersten
+            Ebene findet wenige seiner Fälle und sieht doch vollständig
+            aus.
+            Dies ist die Stufe für die Arbeit; an ihr wird eine Änderung
+            geprüft, während sie entsteht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Stufe 2</dt>
+<dd class="listitem"><p class="para">Die ganze Stufe 1 und dazu das Korpus des
+            TypeScript-Projekts selbst: die Verzeichnisse
+            <code class="filename made">tests/<wbr>cases/<wbr>compiler/</code> und
+            <code class="filename made">tests/<wbr>cases/<wbr>conformance/</code>
+            des Submoduls, das die Referenz ihrerseits hat
+            (<a class="xref" href="dev-upstream.html">Kapitel 11</a>); aus ihnen liest auch das
+            Testprogramm der Referenz diese Fälle. Diese Stufe ist etwa zehnmal
+            so groß wie die erste, und sie findet das, wofür ein kleines
+            Korpus keinen Fall hat.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Aus den Verzeichnissen der Referenz nimmt das Laufskript die
+      Dateien, die auf <code class="literal">.ts</code> und
+      <code class="literal">.tsx</code> enden, wie es auch das Testprogramm der
+      Referenz tut, von den Testvorlagen zusätzlich
+      <code class="literal">.js</code> und <code class="literal">.mts</code>. Das
+      Testprogramm der Referenz überspringt eine Liste von Fällen
+      namentlich, allen voran jene, die eine gebaute Deklarationsdatei
+      des Compilers selbst brauchen. Die sieben Maßstäbe überspringen
+      keinen Fall dieser Liste: Beide Seiten lesen dort dieselben Bytes,
+      und Fälle wegzulassen würde die Maßstäbe nur kürzer machen. (Die
+      Maßstäbe für ganze Fälle, die mit den aufgezeichneten Baselines
+      der Referenz vergleichen, überspringen die Fälle, die die
+      Deklarationsdatei brauchen, namentlich, wie das Testprogramm der
+      Referenz.)</p>
+<p class="para">Eine dritte Stufe ist genannt und nicht gebaut: Bei jedem
+      anderen Wert meldet das Laufskript, dass 3 die Tests in
+      <code class="filename made">internal/<wbr>fourslash/</code> der Referenz
+      wären. Sie steuern den Sprachdienst, der nicht portiert ist
+      (<a class="xref" href="user-ported.html">Kapitel 5, „Was portiert ist und was nicht“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para">Die beiden Stufen beantworten verschiedene Fragen. Stufe 1 ist
+      klein genug, um nach jeder Änderung am Quelltext zu laufen, und
+      enthält eine Testvorlage für alles, was der Portierung mit
+      Absicht beigebracht wurde. Stufe 2 ist eine Stichprobe dessen, was
+      Menschen schreiben. Keine von beiden ist die Spezifikation: Das
+      ist die Referenz. Eine Einheit, die übereinstimmt, sagt, dass die
+      Portierung dort dasselbe antwortet; sie sagt nicht, dass die
+      Funktion, die geantwortet hat, fertig ist.</p>
+</section>
+<section id="dev-testing-store" class="section">
+<h2 class="title"><span class="label">3.8. </span>Die Ablage und der Cache der Referenzantworten</h2>
+<p class="para"><span id="dev-testing-store-indexterm-1" class="indexterm"></span><span id="dev-testing-store-indexterm-2" class="indexterm"></span>Ein Lauf schreibt eine Datei, die alles enthält, was er
+      gesehen hat:
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>run.db</code>,
+      eine SQLite-Datenbank (<code class="classname">Store</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>). Zu jedem
+      Fall enthält sie den Namen und die Datei; zu jeder Einheit den
+      Namen, den Schlüssel und den Text, den der Zerleger ihr gegeben
+      hat; zu jedem Artefakt jeder Einheit beide Ausgaben mit ihrem
+      Status und dem, was sie auf die Standardfehlerausgabe geschrieben
+      haben, dazu die Ausgabe der Referenz, wie sie verglichen wurde,
+      das Urteil, die Meldung und die Abweichung. Keine Ausgabe einer
+      der beiden Seiten liegt als eigene Datei daneben, und jedes
+      Instrument, das einen Lauf braucht, liest diese Datei. (Daneben
+      liegt allerdings das, woraus der Bericht des Laufskripts
+      ausgegeben wird: die Zählwerte und die Listen der Fehlschläge, der
+      nicht gebrauchten Einträge und der Einheiten ohne Antwort der
+      Referenz.)</p>
+<p class="para">Jeder Lauf legt die Ablage neu an und löscht vorher die
+      vorige. Ein Mensch liest sie mit
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 packages/tscaly/tests/harness.py units
+python3 packages/tscaly/tests/harness.py show <var class="replaceable">key</var> <var class="replaceable">artifact</var> diff
+python3 packages/tscaly/tests/harness.py verdicts <var class="replaceable">file</var>
+python3 packages/tscaly/tests/harness.py transitions <var class="replaceable">file</var></code></pre>
+<p class="para"><code class="literal">units</code> führt für jede verglichene Einheit
+      den Pfad auf, den sie als Datei hätte. <code class="literal">show</code>
+      gibt eine Spalte eines Artefakts aus: <code class="literal">ours</code>,
+      <code class="literal">ref</code>, <code class="literal">cut</code> (die Ausgabe der
+      Referenz, wie sie verglichen wurde), <code class="literal">diff</code>,
+      <code class="literal">message</code> und beim Artefakt
+      <code class="literal">types</code> auch <code class="literal">walk</code> und
+      <code class="literal">diags</code>. <code class="literal">verdicts</code> schreibt für
+      jedes beurteilte Artefakt eine Zeile, das Urteil zuerst, und
+      <code class="literal">transitions</code> vergleicht die Ablage mit einer
+      solchen Datei und führt jedes Artefakt auf, dessen Urteil sich
+      geändert hat, dazu die Einheiten, die es in einem der beiden Läufe
+      nicht gab.</p>
+<p class="para"><span id="dev-testing-store-indexterm-3" class="indexterm"></span>Diese beiden Befehle gibt es, weil drei Summen nicht zeigen
+      können, dass eine Einheit bisher übereinstimmte und jetzt
+      fehlschlägt, während es einer anderen umgekehrt erging. Was der
+      Quellbaum vor einer Änderung geantwortet hat, ist nur in der
+      Ablage des vorigen Laufs aufgezeichnet; deshalb schreibt das
+      Laufskript deren Urteile heraus, bevor es sie löscht: bei jedem
+      Lauf nach
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>verdicts-<wbr>prev.txt</code>
+      und nur dann nach
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>verdicts-<wbr>stage2.txt</code>,
+      wenn die alte Ablage von einem ganzen Lauf der Stufe 2 stammt,
+      damit diese Urteile durch dazwischenliegende Läufe der Stufe 1
+      nicht verloren gehen. Keine der beiden Dateien ist eine
+      Erwartung: Nichts vergleicht einen Lauf von sich aus mit
+      ihnen.</p>
+<p class="para"><span id="dev-testing-store-indexterm-4" class="indexterm"></span><span id="dev-testing-store-indexterm-5" class="indexterm"></span>Die Seite der Referenz ist bei jedem Lauf dieselbe, solange
+      sich weder die Referenz noch das Orakel noch der Fall ändert, und
+      bei Stufe 2 macht sie einen großen Teil eines Laufs aus. Ihre
+      Antworten werden deshalb aufbewahrt, und zwar in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle-<wbr>cache.db</code>
+      (<code class="classname">OracleCache</code>). Eine Antwort wird unter
+      einer Prüfsumme abgelegt, in die der Stempel des Orakels, das
+      Ausgabeverzeichnis, der Pfad des Falls, sein Name und <em class="emphasis">die
+      Bytes der Falldatei</em> eingehen; verwendet wird sie nur,
+      wenn alles davon noch so ist, wie es war. Eine Antwort, die nur
+      besagt, dass der Prozess des Orakels gestorben oder hängen
+      geblieben ist, wird nicht aufbewahrt, eine Panik der Referenz
+      dagegen schon, weil sie wiederkommt. Ein Lauf ohne Filter verwirft
+      die Einträge, die er nicht verwendet hat. Mit <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code> wird
+      das Orakel nach allem gefragt.</p>
+<p class="para"><span id="dev-testing-store-indexterm-6" class="indexterm"></span>Eines, wovon eine Antwort abhängt, geht in diese Prüfsumme
+      nicht ein: wo der Quellbaum liegt. Die Pfade darin sind die, die
+      das Laufskript verwendet, von der Wurzel des Repositorys aus; aber
+      das Orakel übergibt dem Parser der Referenz den ganzen Pfad einer
+      Einheit, von der Wurzel des Dateisystems aus, und dieser Pfad ist
+      Teil des Namens, den das Symbol eines externen Moduls trägt, und
+      des Namens eines Typs, der ein solches Modul ist. Ein Quellbaum,
+      der <em class="emphasis">samt seinem</em> Verzeichnis
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>
+      kopiert oder verschoben wurde, übernimmt daher die Antworten des
+      Ortes, von dem er kommt, und ein Lauf dort führt hunderte
+      Fehlschläge des Binder- und des Checker-Maßstabs auf, die keine
+      sind: In jedem steht der Pfad des anderen Ortes gegen den Pfad des
+      jetzigen. Führen Sie die Suite einmal mit gesetztem
+      <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code> aus oder entfernen Sie die
+      Datei des Cache, wenn ein Quellbaum seinen Ort gewechselt
+      hat.</p>
+<p class="para">Der Cache enthält die Antworten der Referenz und nichts von
+      der Portierung. Dass eine Suche in ihm auch ins Leere gehen kann,
+      sichert
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle_<wbr>cache_<wbr>check.py</code>:
+      Das Programm ändert einen Fall, dann den Stempel und sieht nach,
+      ob das Orakel wieder gefragt wird.</p>
+<p class="para">Der Eintrag <code class="literal">.tscaly-<wbr>refcache/</code> in der Datei
+      <code class="filename">.gitignore</code> des Repositorys nennt ein
+      Verzeichnis, das kein Skript mehr anlegt: Ein früheres Laufskript
+      bewahrte dort die Dumps der Referenz auf, jeden in einer eigenen
+      Datei.</p>
+</section>
+<section id="dev-testing-lists" class="section">
+<h2 class="title"><span class="label">3.9. </span>Die Listen, die ein Mensch führt</h2>
+<p class="para"><span id="dev-testing-lists-indexterm-1" class="indexterm"></span><span id="dev-testing-lists-indexterm-2" class="indexterm"></span>Drei Dateien im Verzeichnis sind Listen, für die ein Mensch
+      einsteht, und jede sagt in ihrem Kopf, was in ihr stehen darf. Die
+      beiden, die ein Maßstab liest, werden von Hand geschrieben und nur
+      von Hand.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> ist
+      die Liste der Abweichungen von der Referenz, die bekannt und
+      begründet sind. Eine Zeile besteht aus drei Feldern mit
+      Tabulatoren dazwischen: dem Schlüssel der Einheit, dem Artefakt
+      und dem Grund. Das Artefakt ist ein eigenes Feld, damit ein
+      Eintrag, der für einen Maßstab geschrieben wurde, keinen anderen
+      entschuldigen kann. Der Grund beginnt mit einem von drei
+      Wörtern:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">DIVERGENCE:</code> (Abweichung)</dt>
+<dd class="listitem"><p class="para">Die Portierung weicht mit Absicht ab und
+            wird das weiterhin tun. Die Begründung steht
+            ausgeschrieben im Eintrag, nicht nur ein Verweis auf sie.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNPORTED:</code></dt>
+<dd class="listitem"><p class="para">Etwas, das noch nicht getan ist, zeigt sich als
+            abweichende Ausgabe. Gedacht ist das für Stellen, an
+            denen die Portierung das zur Laufzeit nicht melden kann; was sie
+            erkennen kann, meldet sie selbst, und dann braucht die
+            Einheit keinen Eintrag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UPSTREAM:</code> (Original)</dt>
+<dd class="listitem"><p class="para">Die Antwort der Referenz selbst ist falsch,
+            hängt vom Rechner ab oder ist eine Panik. Das ist selten,
+            und der Eintrag enthält den Beleg.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Regeln der Liste stehen in
+      <a class="xref" href="dev-testing.html#dev-testing-accepted">Abschnitt 3.16.4</a>. Die Kommentare zwischen
+      ihren Einträgen gehören dazu: Wurden Einträge wieder
+      herausgenommen, bleibt der Kommentar stehen, der den Grund nennt,
+      damit dieselbe Entschuldigung nicht ein zweites Mal geschrieben
+      wird.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> nennt
+      Einheiten, die zwar enden, aber nicht innerhalb der Grenze, die
+      einem Lauf gesetzt war. Eine Zeile enthält den Schlüssel, die
+      Sekunden, die ein Artefakt brauchte, als jemand es zu Ende laufen
+      ließ, und die Ursache. Es ist eine gesonderte Liste, weil eine
+      Abweichung eine Aussage über eine Antwort ist und eine Einheit,
+      die nicht rechtzeitig geantwortet hat, keine gegeben hat. Ein
+      Eintrag entschuldigt eine Einheit nur in einem Lauf, der
+      <code class="envar">TSCALY_<wbr>TIMEOUT</code> setzt; in einem Lauf ohne Grenze
+      wird die Einheit fertig, und der Eintrag wird als einer gemeldet,
+      den der Lauf nicht gebraucht hat. Die Liste enthält keinen
+      Eintrag.</p>
+<p class="para"><span id="dev-testing-lists-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>errorsites-<wbr>accepted.txt</code>
+      gehört zu einem anderen Instrument,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>errorsites.py</code>
+      (<a class="xref" href="dev-upstream.html">Kapitel 11</a>). Es zählt die Stellen der
+      Portierung, die eine Diagnose melden können, es aber über das
+      ganze Korpus hinweg nie getan haben. Eine Zeile der Datei nimmt
+      eine solche Stelle aus der Liste der Anhaltspunkte heraus und nennt
+      den Grund, warum ihr Schweigen in Ordnung ist: eine Option, die das
+      Testgerüst festlegt, eine Meldung, zu der es nur mit einer zweiten
+      Datei kommen könnte, ein Code, den die Referenz selbst bei keiner
+      Einheit des Korpus ausgibt. Zeilen der letzten Art hängt das Instrument selbst
+      an (<b class="command">errorsites.p<span class="nb">y r</span>etire</b>, das die Ablage eines
+      ganzen Laufs der Stufe 2 verlangt); diese Liste wird also nicht
+      allein von Hand geschrieben. Sie entschuldigt keine Abweichung,
+      und kein Maßstab liest sie.</p>
+</section>
+<section id="dev-testing-fixtures" class="section">
+<h2 class="title"><span class="label">3.10. </span>Die Testvorlagen</h2>
+<p class="para"><span id="dev-testing-fixtures-indexterm-1" class="indexterm"></span><span id="dev-testing-fixtures-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> enthält
+      die Fälle, die das Repository selbst beisteuert: mehr als
+      tausend kleine Dateien in einem Verzeichnis, jede auf ein
+      bestimmtes Konstrukt gerichtet. Eine Testvorlage ist eine Eingabe
+      und sonst nichts. Keine Datei daneben sagt, was herauskommen
+      soll; herauskommen soll das, was die Referenz beim Lauf daraus
+      macht (<a class="xref" href="dev-testing.html#dev-testing-reference-only">Abschnitt 3.16.1</a>).</p>
+<p class="para">Der Name, mit Unterstrichen gegliedert, sagt, für welchen Teil
+      der Portierung die Testvorlage geschrieben wurde und was sie
+      enthält:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>binder_<wbr>class_<wbr>optional.ts</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/<wbr>jsx_<wbr>spread_<wbr>child.tsx</code>.
+      Die Endung gehört zur Eingabe, denn beide Seiten wählen danach
+      die Grammatik: <code class="literal">.ts</code> für die meisten,
+      <code class="literal">.tsx</code> für JSX, <code class="literal">.js</code> für das,
+      was nur eine JavaScript-Datei erreicht (dort ist JSDoc kein
+      Kommentar, sondern die Syntax der Typen), <code class="literal">.mts</code>
+      für eine Prüfung, die nur in einer Datei mit dieser Endung oder
+      mit <code class="literal">.cts</code> anschlägt. Eine Testvorlage darf die
+      Form des Korpus verwenden und mehrere Dateien hinter Zeilen mit
+      <code class="literal"><span class="nb">//</span> @Filename:</code> enthalten; sie wird zerlegt wie
+      jeder andere Fall.</p>
+<p class="para">Warum es sie neben einem Korpus von vielen tausend Fällen
+      gibt, sagt eine Regel:
+      <a class="xref" href="dev-testing.html#dev-testing-fixture-own">Abschnitt 3.16.8</a>.</p>
+</section>
+<section id="dev-testing-cases" class="section">
+<h2 class="title"><span class="label">3.11. </span>Ganze Fälle, an den Baselines der Referenz geprüft</h2>
+<p class="para"><span id="dev-testing-cases-indexterm-1" class="indexterm"></span><span id="dev-testing-cases-indexterm-2" class="indexterm"></span>Die sieben Maßstäbe vergleichen eine einzelne Einheit unter
+      festen Optionen. Was ein Compiler mit einem ganzen Fall macht –
+      mit mehreren Dateien, mit den Optionen, die der Fall verlangt,
+      und mit jeder Kombination davon, wenn er mehrere verlangt –, hat die
+      Referenz schon aufgeschrieben: Ihr Repository enthält unter
+      <code class="filename made">testdata/<wbr>baselines/<wbr>reference/</code> zu
+      jedem Fall die Ausgabe, die ihr eigenes Testprogramm akzeptiert
+      hat. Drei Programme vergleichen die Portierung mit diesen Dateien
+      und lesen sie an Ort und Stelle im Submodul. Ein Orakel läuft
+      dafür nicht; die Referenz hat geantwortet, als sie ihre Baseline
+      aufzeichnete.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code><span id="dev-testing-cases-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das JavaScript – und, wenn eine Konfiguration
+            Deklarationen verlangt, auch die Deklarationsdateien – für
+            jeden Fall aus dem Korpus der zweiten Stufe und jede
+            Konfiguration, die seine Optionszeilen angeben. Verglichen
+            wird mit den <code class="literal">.js</code>-Baselines der Referenz in
+            <code class="filename made">testdata/<wbr>baselines/<wbr>reference/<wbr>submodule/<wbr>compiler/</code>
+            und in
+            <code class="filename made">conformance/</code> daneben.
+            Die Antwort der Portierung kommt von
+            <code class="filename made">tscaly_dump</code> mit
+            <code class="option"><span class="nb">--e</span>mit=</code> und den Optionen. Das Programm
+            ermittelt die Konfigurationen nach den Regeln des
+            Testgerüsts der Referenz, die im Skript noch einmal
+            ausgeschrieben sind, und benennt die Baseline wie dieses
+            Testgerüst. Es überspringt Folgendes, jeweils unter einem
+            Grund, den es zählt und ausgibt: was die Referenz
+            überspringt; was keine Baseline hat; einen Fall, bei dessen
+            <code class="filename made">tsconfig.json</code> der Leser der
+            Portierung anhält; eine Konfiguration, die nichts erzeugt;
+            eine Baseline, die einen Unterschied zwischen zwei
+            Emit-Läufen der Referenz selbst festhält; und eine
+            Konfiguration, die eine von drei Optionen der Modulauflösung
+            angibt, die die Portierung nicht liest
+            (<code class="literal">paths</code>, <code class="literal">rootDirs</code>,
+            <code class="literal">moduleSuffixes</code>). Verglichen wird der Text
+            jeder Ausgabedatei; die Zeilenenden sind dabei
+            vereinheitlicht und die am Schluss weggelassen. Hat eine
+            Baseline mehrere Abschnitte gleichen Namens, darf die Datei
+            der Portierung jedem von ihnen entsprechen; die Reihenfolge
+            dieser Abschnitte wird also nicht verglichen. Der Abschnitt,
+            in dem das Testprogramm der Referenz die Deklarationsdateien
+            prüft, die es geschrieben hat, bleibt außer Betracht;
+            ausgegeben wird, wie viele Fälle einen solchen haben. Die
+            Option <code class="option"><span class="nb">--r</span>efute</code> hängt an jeden Abschnitt der
+            Referenz ein Byte an: Dann darf nichts übereinstimmen, und
+            jede andere Anzahl als 0 verrät einen Vergleich, der nicht
+            fehlschlagen kann.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code><span id="dev-testing-cases-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Diagnosen derselben Fälle und Konfigurationen,
+            geprüft an den Kopfzeilen der
+            <code class="literal">.errors.txt</code>-Baselines der Referenz: Datei, Zeile,
+            Spalte und Code. Die Antwort der Portierung kommt von
+            <code class="filename made">tscaly_dump</code> mit
+            <code class="option"><span class="nb">--e</span>rrors=</code>. Ausgegeben werden zu jeder Datei
+            des Programms die Diagnosen, wie sie gefunden wurden,
+            getrennt nach ihrer Herkunft: aus dem Parsen, dem Binden,
+            dem Prüfen. Welche davon eine Kompilierung für eine Datei
+            meldet, wird <em class="emphasis">im Skript</em> ermittelt
+            (<code class="function">compose</code>), nach den Regeln des Programms
+            der Referenz, die dort noch einmal ausgeschrieben sind: Aus
+            dem Binden und dem Prüfen meldet sie keine, wenn die Prüfung
+            für die Datei ausgeschaltet ist; in einer JavaScript-Datei,
+            die nicht geprüft wird, nur die einer festen Liste von
+            Codes; hinter einem Kommentar, der die nächste Zeile
+            unterdrückt, keine; und für einen solchen Kommentar, der
+            nichts unterdrückt hat, eine eigene. Dieser Teil
+            einer Kompilierung stammt in diesem Vergleich also nicht von
+            der Portierung. Eine Konfiguration, deren Test gelaufen ist
+            und die keine solche Baseline hat, erwartet keine Diagnose.
+            Das Urteil richtet sich nach diesen vier Angaben und danach,
+            ob eine Diagnose da ist, nicht danach, wie oft: Die beiden
+            Seiten werden als Mengen verglichen. Bei den Paaren, die
+            übereinstimmen, zählt das Programm außerdem, ob der Text
+            jeder Meldung, die erklärenden Zeilen darunter und die
+            Zusatzinformationen denen der Baseline gleichen; diese
+            Zählwerte stehen neben den Urteilen und ändern keines. Die
+            Texte, die dort verglichen werden, bildet das Skript aus der
+            Meldungstabelle der Referenz und den Argumenten, die die
+            Portierung ausgegeben hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code><span id="dev-testing-cases-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Kommandozeile: die Baselines der Referenz für
+            <code class="literal">tsc</code>, für den Build mehrerer Projekte und
+            für beides im Überwachungsmodus
+            (<code class="filename made">testdata/<wbr>baselines/<wbr>reference<span class="nb">/t</span>sc/</code>,
+            <code class="filename made">tsbuild/</code>,
+            <code class="filename made">tscWatch/</code>,
+            <code class="filename made">tsbuildWatch/</code>). Eine solche
+            Baseline ist zugleich ihr eigenes Szenario: Sie enthält die
+            Dateien vor dem ersten Befehl, die Kommandozeile und zu
+            jeder späteren Änderung, was sich geändert hat. Das Programm
+            macht daraus eine Szenariendatei für
+            <code class="filename made">tscaly_exec</code>
+            (<a class="xref" href="user-command-line.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>); was eine Baseline von
+            ihrem Szenario nicht ausgibt – Umgebungsvariablen, ein
+            Wurzelverzeichnis nach Art von Windows –, liest es aus den
+            Testquellen der Referenz. Die Portierung antwortet mit den
+            Fakten jedes Schritts: dem Status, dem geschriebenen Text,
+            dem Dateibaum vorher und nachher. Das Programm stellt sie so
+            dar, wie das Testgerüst der Referenz einen Schritt ausgibt,
+            nach dessen Regeln, die im Skript noch einmal ausgeschrieben
+            sind, und vergleicht den ganzen Text jedes Schritts mit dem
+            der Baseline. Die Darstellung der Seite der Portierung
+            stammt somit vom Skript. <code class="option"><span class="nb">--s</span>elftest</code> prüft
+            allein das Lesen: Jeder Schritt, der aus einer Baseline
+            gelesen wurde, muss in der Darstellung wieder genau den Text
+            ergeben, aus dem er gelesen wurde.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die ersten beiden lesen die Fälle und Einheiten aus einer
+      Ablage. Sie werden also nach einem Lauf der Stufe 2 ausgeführt (mit
+      demselben Filter, falls er einen hatte) und nehmen das Programm der
+      Portierung aus demselben Verzeichnis:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+TSCALY_STAGE=<span class="n">2</span> packages/tscaly/tests/run.sh arrowFunction
+python3 packages/tscaly/tests/casejs.py
+python3 packages/tscaly/tests/caseerrors.py</code></pre>
+<p class="para">Der Stack wird zuerst in der Shell vergrößert, so wie das
+      Laufskript seinen eigenen vergrößert: Das Programm der Portierung
+      braucht ihn auch hier. Die beiden Programme versuchen selbst, ihn
+      zu vergrößern (<code class="function">stack_<wbr>wrapper</code>); auf dem Mac,
+      auf dem diese Bücher geprüft wurden, beendet dieser Versuch sie
+      aber mit einem Python-Fehler
+      (<code class="literal">current limit exceeds maximum limit</code>), wenn die
+      Shell es nicht vorher getan hat. Beide enden mit ihren
+      Zählwerten: <code class="literal">MATCH</code>, <code class="literal">UNPORTED</code>,
+      <code class="literal">FAIL</code>, <code class="literal">CRASH</code> (Absturz) und
+      den übersprungenen Konfigurationen, nach Gründen geordnet. Der
+      Exit-Status ist bei beiden 0, wie auch immer die Zählwerte
+      ausfallen: Ein Skript, das sie aufruft, liest die
+      Zählwerte.</p>
+<p class="para">Das dritte liest die Baselines unmittelbar und verlangt
+      <code class="filename made">tscaly_exec</code>, das das Laufskript
+      nicht baut: Es wird gebaut, wie es unter
+      <a class="xref" href="install-building.html">Kapitel 2, „Den Compiler bauen“ im Buch <cite>Installation</cite></a> steht, und mit
+      <code class="option"><span class="nb">--b</span>inary</code> angegeben oder als
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>tscaly_exec</code>
+      abgelegt. Ohne dieses Programm listet das Skript nur auf, was sich
+      nachspielen ließe, und zählt alles als
+      <code class="literal">UNPORTED</code>. Alle drei nehmen
+      <code class="option"><span class="nb">--f</span>ilter</code> mit dem Teil eines Namens und
+      <code class="option"><span class="nb">--s</span>how</code> mit einem Fall, um dessen beide Seiten
+      oder ihren Unterschied auszugeben.</p>
+<p class="para">Zu ihnen gehört
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>. Es
+      prüft, wie die
+      <code class="filename made">tsconfig.json</code> eines Falls gelesen
+      wird, also welche Optionen sie angibt und welche Dateien sie
+      nennt. Die eine Seite liefert
+      <code class="filename made">tscaly_dump</code> mit
+      <code class="option"><span class="nb">--t</span>sconfig=</code>, die andere ein eigenes Orakel,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>tsconfig.go</code>, das
+      den Leser der Referenz aufruft. Gelesen werden jeder Fall der
+      Ablage, der eine solche Datei hat, und neunzehn kleine
+      Konfigurationen, die im Skript stehen; die Optionen werden als
+      Menge verglichen, die Namen der Dateien in ihrer Reihenfolge. Das
+      Skript endet mit Status 1, wenn eine Konfiguration
+      abweicht.</p>
+</section>
+<section id="dev-testing-cross-checks" class="section">
+<h2 class="title"><span class="label">3.12. </span>Gegenvergleiche mit einem generierten Korpus</h2>
+<p class="para"><span id="dev-testing-cross-checks-indexterm-1" class="indexterm"></span>Manche Funktionen entscheiden viel, und fast nichts von
+      dem, was ein Korpus aus TypeScript-Quellen enthält, erreicht sie.
+      Der Text einer Zahl ist ein solcher Fall: Der Scanner macht aus
+      jedem numerischen Literal den Text, den JavaScript für dessen Wert
+      ausgäbe, und dieser Text wird zu einem Namen; die Literale des
+      Korpus sind aber kleine ganze Zahlen, und die Rundung eines langen
+      Bruchs, eine denormalisierte Zahl, eine negative Null kommen in
+      keinem einzigen Fall vor. Ein Zweig, den nichts erreicht, lässt
+      sich von einem richtigen nicht unterscheiden. Dafür gibt es fünf
+      gleich gebaute Skripte: Das Skript stellt selbst ein Korpus her –
+      zuerst von Hand geschriebene Fälle, dann zufällige aus einem
+      Startwert, der im Skript steht –, je ein kleines Programm lässt
+      die Funktion der Portierung und die der Referenz darüber laufen,
+      und die beiden Ausgaben werden als Bytes verglichen. Eine Spalte
+      in einem davon ist die Ausnahme, und das Skript sagt es auch: der
+      Potenzoperator in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>. Dort
+      ruft die Portierung die C-Bibliothek auf, während die Referenz
+      eine eigene Implementierung hat. Geprüft wird, dass die beiden
+      Ergebnisse von derselben Art sind – keine Zahl, unendlich samt
+      Vorzeichen, eine Null, das Vorzeichen eines endlichen
+      Ergebnisses – und dass sie höchstens 512 benachbarte
+      Gleitkommazahlen auseinanderliegen. Das Skript gibt aus, wie viele
+      Zeilen innerhalb dieser Toleranz voneinander abwichen und wie groß
+      der größte Abstand war.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 46%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Skript</th>
+<th class="entry" scope="col">Was verglichen wird</th>
+<th class="entry" scope="col">Die beiden Programme</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>pathcheck.sh</code><span id="dev-testing-cross-checks-indexterm-2" class="indexterm"></span></td>
+<td class="entry">ein Pfad, der gegenüber einem Arbeitsverzeichnis absolut gemacht und normalisiert wird: Laufwerksbuchstaben, Netzwerkwurzeln, URLs, Punkte und doppelte Trennzeichen</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>paths<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>paths.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>numcheck.sh</code><span id="dev-testing-cross-checks-indexterm-3" class="indexterm"></span></td>
+<td class="entry">ein Text, aus dem eine Zahl wird, und die Zahl, aus der wieder ihr Text wird, einschließlich der Bits der Zahl</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>nums<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>nums.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code><span id="dev-testing-cross-checks-indexterm-4" class="indexterm"></span></td>
+<td class="entry">die Operatoren von JavaScript, angewandt auf zwei Zahlen, die als Bitmuster gegeben sind, wie die Auswertung der Member eines Enums sie braucht: zwölf Ergebnisse als Bytes, die Potenz innerhalb der oben genannten Toleranz</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>arith<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>arith.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code><span id="dev-testing-cross-checks-indexterm-5" class="indexterm"></span></td>
+<td class="entry">der Name eines Literaltyps: eine Zeichenkette, in Anführungszeichen gesetzt und maskiert; eine große Ganzzahl (BigInt), geparst und ausgegeben</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>lits<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>lits.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>hashcheck.sh</code><span id="dev-testing-cross-checks-indexterm-6" class="indexterm"></span></td>
+<td class="entry">der 64-Bit-Hash, nach dem der Trace einer Kompilierung seine Dateien nummeriert, für Eingaben aus jeder Längenklasse des Algorithmus</td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>hash<wbr>.scaly</code>; <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>hash.go</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Jedes nimmt die Anzahl der Eingaben als Argument (20 000,
+      wenn keine angegeben ist). Jedes baut sein Orakel im Submodul,
+      nach den Schritten aus <a class="xref" href="dev-testing.html#dev-testing-oracle">Abschnitt 3.3</a> und
+      mit den beiden Fragen zum Submodul vor und nach dem Build, und
+      jedes braucht, was das Laufskript braucht. Das Korpus wird
+      generiert und nicht im Repository aufbewahrt; so lesen beide
+      Seiten dieselbe Datei, und für ein größeres Korpus genügt eine
+      größere Zahl.</p>
+</section>
+<section id="dev-testing-instruments" class="section">
+<h2 class="title"><span class="label">3.13. </span>Instrumente, die einen Lauf lesen</h2>
+<p class="para">Diese Instrumente brauchen weder Orakel noch Submodul: Ihre
+      beiden Eingaben stehen in der Ablage, die ein Lauf hinterlassen
+      hat; fehlt sie, melden sie das und enden. Für welche Stufe ihre
+      Aussage gilt, bestimmt die Stufe dieses Laufs.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code><span id="dev-testing-instruments-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Für den Maßstab des Checkers stimmt eine Einheit erst
+            dann überein, wenn die ganze Prüfung portiert ist; bis dahin
+            ist die Einheit <code class="literal">UNPORTED</code>, und nichts von
+            dem, was der Checker schon gemeldet hat, wird verglichen.
+            Dieses Instrument vergleicht es. Die Portierung gibt die
+            Diagnosen aus, die sie gefunden hat, bevor sie anhielt
+            (<code class="filename made">tscaly_<wbr>types</code> mit
+            <code class="option"><span class="nb">--d</span>iags</code>; für das Programm, das der Lauf
+            gebaut hat, werden dieselben Zeilen aus der Ablage des Laufs
+            genommen), und sie müssen eine
+            <em class="emphasis">Teilfolge</em> der Diagnosen der Referenz
+            sein: Jede kommt dort vor, und zwar in derselben
+            Reihenfolge. Das Instrument findet eine Diagnose, die die
+            Portierung erfindet, eine an einer falschen Stelle oder mit
+            einem falschen Code, und zwei in der falschen Reihenfolge.
+            Eine fehlende kann es nicht finden – die leere Folge ist
+            eine Teilfolge jeder anderen –; deshalb gibt es aus, zu wie
+            vielen Einheiten die Portierung überhaupt etwas gemeldet
+            hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code><span id="dev-testing-instruments-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Dasselbe für die andere Hälfte des Artefakts, das der
+            Checker liefert: Die Knoten, nach denen der Typdurchlauf
+            fragt (<code class="option"><span class="nb">--w</span>alk</code>), müssen genau die
+            Knoten der Typzeilen der Referenz sein, ob die Portierung
+            ihre Typen schon benennen kann oder nicht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkdump.py</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checktypes.py</code><span id="dev-testing-instruments-indexterm-3" class="indexterm"></span><span id="dev-testing-instruments-indexterm-4" class="indexterm"></span><span id="dev-testing-instruments-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Prüfungen des <em class="emphasis">Orakels</em>, je eine für
+            den Dump der Symbole, des Flussgraphen und der Typen. Jede
+            lässt das einzelne Orakelprogramm über die Testvorlagen
+            laufen und prüft den Dump an seinem eigenen Vertrag: Jede
+            Nummer, auf die verwiesen wird, ist definiert; die
+            Nummerierung hat keine Lücken; eine Anzahl, die neben einer
+            Liste steht, ist die Länge der Liste; Positionen liegen
+            innerhalb der Datei. Außerdem lässt sie es mehrmals laufen,
+            um zu sehen, dass jedes Mal dieselben Bytes herauskommen.
+            Zwei Dumps, die aus demselben Missverständnis entstanden
+            sind, sind beim Vergleich gleich; ein Dump, der seinen
+            eigenen Vertrag bricht, besteht diese Prüfungen nicht. Sie
+            brauchen die Programme, die ein Lauf gebaut hat, nicht seine
+            Ablage; und
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code> lässt
+            sich mit <code class="option"><span class="nb">--o</span>racle</code> auf das Programm der
+            Portierung richten, um von deren Dump dasselbe zu
+            verlangen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkloop.py</code> ist
+      die Schleife über die Einheiten, die
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> gemeinsam
+      haben; von Hand wird sie nicht gestartet.</p>
+</section>
+<section id="dev-testing-controls" class="section">
+<h2 class="title"><span class="label">3.14. </span>Gegenproben</h2>
+<p class="para"><span id="dev-testing-controls-indexterm-1" class="indexterm"></span><span id="dev-testing-controls-indexterm-2" class="indexterm"></span>Ein grüner Maßstab besagt, dass die Portierung mit der
+      Referenz übereinstimmt, wo immer der Maßstab hinsieht. Er sagt
+      nicht, wo er hinsieht. Diese Frage beantwortet eine
+      <dfn class="firstterm">Gegenprobe</dfn>: Sie macht in der Portierung
+      absichtlich eine Sache kaputt – sie nimmt einen Zweig weg oder
+      macht aus einer portierten Funktion wieder einen Stopp –, lässt
+      die Instrumente laufen und berichtet, was rot geworden ist. Eine
+      Gegenprobe, deren Fehler kein Instrument bemerkt, hat Code
+      gefunden, den kein Fall erreicht oder den kein Dump zeigt.</p>
+<p class="para"><span id="dev-testing-controls-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> führt eine
+      aus. Das Skript nimmt die Behauptung als Argument und auf seiner
+      Standardeingabe die Datei, die geändert werden soll, den Text, der
+      zu finden ist, und den Text, der an seine Stelle tritt:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/ctl.sh \
+  <span class="s">"the scanner marks a token that follows a line break"</span> &#60;&#60;<span class="s">'SPEC'</span>
+FILE packages/tsbase/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsbase/scanner.scaly
+&#60;&#60;&#60;OLD
+            ; describes the token that follows and must survive skipping.
+            <span class="k">if</span> is_line_break(ch)
+            {
+                state.token_flags := state.token_flags | TokenFlagsPrecedingLineBreak
+&#62;&#62;&#62;NEW
+            ; describes the token that follows and must survive skipping.
+            <span class="k">if</span> is_line_break(ch)
+            {
+                state.token_flags := state.token_flags | <span class="n">0</span>
+SPEC</code></pre>
+<p class="para">Der Text hinter <code class="literal">OLD</code> ist der Text, wie er
+      dasteht, mit so vielen Zeilen um die entscheidende herum, dass er
+      in der Datei genau einmal vorkommt; der Text hinter
+      <code class="literal">NEW</code> ersetzt ihn. Diese Gegenprobe nimmt den
+      Token ein Flag weg. Bei dem Commit, den diese Bücher beschreiben,
+      beginnt und endet sie so:</p>
+<pre class="screen">
+CONTROL: the scanner marks a token that follows a line break
+  patching packages/tsbase/0.1.0/tsbase/scanner.scaly:3467</pre>
+<pre class="screen">
+RED 5 (jsdoc) + 133 (parser) + 1627 (scanner) + 29 (binder) + 42 (checker)</pre>
+<p class="para">Dazwischen gibt sie für den Quellbaum, wie er dasteht, und für
+      den geänderten je drei Zahlen zu jedem Maßstab aus, den sie liest –
+      übereinstimmend, nicht portiert, ungeklärt –, und dass die Datei
+      wiederhergestellt ist; hinter dem Urteil folgen die ersten der
+      Einheiten, die abweichen.</p>
+<p class="para">Das Skript lehnt einen Text ab, der mehrmals oder gar nicht
+      vorkommt, nennt die Datei und die Zeile, die es geändert hat,
+      startet <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> mit dem
+      Quellbaum, wie er dasteht, und mit dem geänderten, stellt die Datei
+      wieder her und weist nach, dass es das getan hat: Die Datei wird
+      Byte für Byte mit der Kopie verglichen, die vorher angelegt wurde,
+      und eine Prüfsumme über alle Eingaben eines Laufs
+      (<code class="function">fingerprint</code>: die Quellen der Portierung, die
+      Testvorlagen, die Quellen des Orakels,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>, der
+      Compiler, das Laufzeitarchiv, der Commit des Submoduls) muss
+      dieselbe sein wie vor der Änderung. Dann meldet es eines von drei
+      Dingen: <code class="literal">RED</code> (rot) mit der Anzahl der Einheiten,
+      die jetzt abweichen; oder dass sich nur die Anzahl der
+      übereinstimmenden Einheiten geändert hat, weil Einheiten auf
+      <code class="literal">UNPORTED</code> zurückgefallen sind – auch das ist ein
+      echter Befund, aber ein schwächerer; oder
+      <code class="literal">UNGATED</code> (ungesichert): Nichts hat sich
+      geändert. Dafür liest es fünf Spalten der beiden Berichte
+      (<code class="function">parse_<wbr>counts</code>): Scanner, Parser, JSDoc,
+      Binder und Checker. Einen Fehler, der sich nur in der Spalte
+      des Flussgraphen oder des Emit zeigt, meldet es als ungesichert,
+      obwohl der Status des geänderten Laufs, den es ausgibt, 1
+      ist.</p>
+<p class="para"><span id="dev-testing-controls-indexterm-4" class="indexterm"></span><span id="dev-testing-controls-indexterm-5" class="indexterm"></span>Die Dateien
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>controls-<wbr>slice22.sh</code> bis
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>controls-<wbr>slice119.sh</code>
+      sind <dfn class="firstterm">Sätze von Gegenproben</dfn>: die Gegenproben,
+      die ausgeführt wurden, als ein bestimmter Schritt der Portierung
+      entstand. Das Repository nennt einen solchen Schritt einen
+      <dfn class="firstterm">Abschnitt der Arbeit</dfn><span id="dev-testing-controls-indexterm-6" class="indexterm"></span> (slice), und die
+      Zahl ist die Nummer des Schritts. Jede Gegenprobe steht mit ihrer
+      Bezeichnung und ihrer Änderung da, damit sich eine Tabelle von
+      Ergebnissen noch einmal herstellen lässt. Die frühen Sätze rufen
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> für jede
+      Gegenprobe einmal auf, und in den meisten von ihnen teilen sich
+      alle Gegenproben einen einzigen Lauf der Maßstäbe mit dem
+      ungeänderten Quellbaum (<code class="envar">TSCALY_<wbr>BASELINE</code>); jede
+      Gegenprobe vertraut ihm nur, solange die Prüfsumme der Eingaben
+      dieselbe ist wie bei diesem Lauf. Die späteren Sätze gelten dem Checker, bei dem
+      das meiste, was ein Schritt hervorbringt, in einem Dump keinen
+      Unterschied macht: Sie bauen
+      <code class="filename made">tscaly_<wbr>types</code> aus dem geänderten
+      Quellbaum und fragen es unmittelbar. Die letzten elf nehmen diesen
+      Apparat aus einer einzigen Datei,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>lib.sh</code>; ein Satz
+      besteht dort aus der Liste der Testvorlagen, die er beobachtet,
+      seinen Änderungen und einer Zeile für jede Gegenprobe.</p>
+<p class="para">Ein solcher Satz fragt bei jeder Gegenprobe Folgendes ab: die
+      Prüfung der Diagnosen aus
+      <a class="xref" href="dev-testing.html#dev-testing-instruments">Abschnitt 3.13</a>; eine Reihe von
+      <dfn class="firstterm">Fixpunkten</dfn><span id="dev-testing-controls-indexterm-7" class="indexterm"></span> (pins) – für jede
+      Testvorlage des Satzes das, was eine Betriebsart von
+      <code class="filename made">tscaly_<wbr>types</code> ausgibt (die
+      Diagnosen, die Kennung des ersten Stopps, jeden Stopp, den Dump der
+      Typen und je ein Protokoll der Typvergleiche, der aufgelösten
+      Aufrufe, der Member, der Funktionen und der Objektliterale); und
+      eine Reihe von <dfn class="firstterm">Schranken</dfn> (gates) – dieselben
+      Protokolle über alle Einheiten der Ablage, auf wenige Zählwerte und
+      eine Prüfsumme verkürzt. Bei Fixpunkten und Schranken wird die
+      Portierung mit sich selbst verglichen, vor und nach der Änderung;
+      eine Referenz wird dazu nicht gefragt, denn die Frage ist nicht, ob
+      die Portierung recht hat, sondern ob das Instrument den Fehler
+      sieht. Jeder Aufruf des Programms läuft unter einem Zeitlimit in
+      Sekunden (<code class="envar">LIMIT</code>), denn der kaputte Zweig könnte
+      derjenige sein, der eine Rekursion beendet hat.</p>
+<p class="para">Die Sätze werden so aufbewahrt, wie sie waren, als sie
+      ausgeführt wurden. Eine Gegenprobe findet ihre Stelle am damaligen
+      Text der Portierung und nennt ihre Dateien nach den damaligen
+      Verzeichnissen; wo die Portierung weitergegangen ist – die meisten
+      Sätze nennen eine Datei, die inzwischen in ein anderes Paket oder
+      ein anderes Versionsverzeichnis umgezogen ist –, lässt sich die
+      Gegenprobe nicht mehr so anwenden, wie sie geschrieben ist. Sie
+      misst dann aber nicht stattdessen etwas anderes:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> endet mit Status
+      2, wenn die Datei nicht da ist oder der Text nicht genau einmal
+      vorkommt, und eine Gegenprobe der Bibliothek meldet, dass ihre
+      Änderung nicht anwendbar war und dass die Zeile nichts misst. Die
+      Sätze sind Material, aus dem man eine Gegenprobe entnimmt, keine
+      Suite, die man von vorn bis hinten ausführt. Wird ein Instrument
+      selbst geändert, wird
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code><span id="dev-testing-controls-indexterm-8" class="indexterm"></span>
+      ausgeführt: eine einzige Gegenprobe über die Bibliothek, nach einem
+      Lauf der Stufe 1. Der Kopf der Datei führt die Ausschläge auf, die
+      diese Gegenprobe hervorrief, als er geschrieben wurde, und sagt,
+      dass zwei davon sich mit der Portierung ändern; bei dem Commit, den
+      diese Bücher beschreiben, findet die Gegenprobe ihre Stelle noch
+      und lässt dieselben Instrumente ausschlagen, nur um andere
+      Beträge.</p>
+<p class="para">Die Regeln für das Schreiben einer Gegenprobe stehen in
+      <a class="xref" href="dev-testing.html#dev-testing-control-one">Abschnitt 3.16.10</a> und
+      <a class="xref" href="dev-testing.html#dev-testing-tree-belongs">Abschnitt 3.16.11</a>.</p>
+</section>
+<section id="dev-testing-work-list" class="section">
+<h2 class="title"><span class="label">3.15. </span>Was noch fehlt: Stopps, Front, Abdeckung</h2>
+<p class="para"><span id="dev-testing-work-list-indexterm-1" class="indexterm"></span>Wo die Portierung auf etwas trifft, das sie noch nicht kann,
+      meldet sie einen <dfn class="firstterm">Stopp</dfn>: Sie ruft
+      <code class="function">record_<wbr>unported</code> mit einer Kennung auf, die die
+      Stelle benennt (<a class="xref" href="dev-change.html#dev-change-stop">Abschnitt 12.2</a>). Den ersten
+      Stopp einer Einheit zeigt deren
+      <code class="literal">UNPORTED</code>-Zeile; der Durchlauf geht dahinter
+      weiter, und jeder Stopp wird vermerkt. Vier Programme
+      handeln von dem, was noch fehlt, und sie beantworten vier verschiedene Fragen. Die
+      ersten drei lesen die Ablage des letzten Laufs, das vierte die
+      Quellen. Keines von ihnen sagt, ob die Portierung richtig
+      ist.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>triage.py</code><span id="dev-testing-work-list-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Zwei Histogramme eines Laufs: die Einheiten, die
+            <code class="literal">UNPORTED</code> sind, nach der Kennung ihres
+            ersten Stopps; und die Fehlschläge nach der ersten Zeile, an
+            der die beiden Ausgaben auseinandergehen, benannt mit dem
+            Namen, den die Referenz der Art dort gibt. Hundert
+            Fehlschläge mit einer solchen Zeile sind ein einziger
+            Fehler. Das Programm liest fünf Artefakte; die Spalten des
+            Flussgraphen und des Emit kommen in seinen Histogrammen
+            nicht vor.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code><span id="dev-testing-work-list-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Jeder Stopp jeder Einheit
+            (<code class="filename made">tscaly_<wbr>types</code> mit
+            <code class="option"><span class="nb">--s</span>tops</code>), zweifach gezählt: nach
+            Ereignissen, also wie oft der Durchlauf bei einer Kennung
+            ankommt, und nach Einheiten, also in wie vielen Einheiten.
+            Ein Histogramm der ersten Stopps zeigt für eine Kennung
+            null, wenn jede Einheit, die sie erreicht, vorher schon
+            anderswo angehalten hat; dieses hier nicht. Das Skript prüft
+            sich selbst am Lauf: Der erste vermerkte Stopp einer
+            Einheit muss die Kennung ihrer
+            <code class="literal">UNPORTED</code>-Zeile haben, und eine Einheit ohne
+            Stopp darf keine solche Zeile haben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>frontier.sh</code><span id="dev-testing-work-list-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Welche Stopps man beseitigen müsste, damit möglichst viele
+            Einheiten <em class="emphasis">ganz durchlaufen</em>. Das ergibt
+            eine andere Reihenfolge als die nach der Häufigkeit: Eine
+            Einheit stimmt erst überein, wenn jeder Stopp, auf den sie
+            trifft, weg ist, und der häufigste Stopp gehört oft nicht zu
+            denen, an denen die festsitzenden Einheiten gemeinsam
+            hängen. Die Liste zeigt, wo die Front gerade verläuft; sie
+            ist kein Countdown, denn wer einen Stopp beseitigt, sieht
+            die dahinter. <code class="envar">FRONTIER_GRAN</code> bestimmt, ob die
+            Stopps nach der Kennung oder nach Kennung und Detail
+            gruppiert werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>coverage.sh</code><span id="dev-testing-work-list-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wie viel von der Referenz portiert ist, für den Checker
+            und für den Emitter samt Printer und Transformern: zu welchen
+            Funktionen der Referenz es eine Funktion der Portierung
+            gibt, gewichtet nach den Zeilen der Referenz. Das Skript
+            liest die Quellen des Submoduls und die der Portierung,
+            keinen Lauf. Die Zeilen der Portierung werden nicht gezählt,
+            denn ein großer Teil ihres Textes ist Kommentar; und was das
+            Projekt gar nicht portiert, ist namentlich aus der
+            Grundmenge ausgenommen, wobei der Wert für das ganze Paket
+            daneben ausgegeben wird. Eine Übereinstimmung von Namen ist
+            eine Schätzung, und der Kopf des Skripts sagt, in welchen
+            zwei Richtungen sie falsch liegt. Für den Teil des Emitters
+            ist sie eine untere Schranke: Die Portierung stellt den
+            Namen der Funktionen eines Transformers ein Präfix für den
+            Transformer voran, und eine so benannte Funktion wird nicht
+            gefunden.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.16. </span>Was gelten muss</h2>
+<section id="dev-testing-reference-only" class="section">
+<h3 class="title"><span class="label">3.16.1. </span>Die erwartete Seite kommt von der Referenz, nie von der Portierung</h3>
+<p class="para"><span id="dev-testing-reference-only-indexterm-1" class="indexterm"></span><span id="dev-testing-reference-only-indexterm-2" class="indexterm"></span>Nichts in diesem Repository sagt, was die richtige Ausgabe des
+        Compilers ist. Die erwartete Seite jedes Vergleichs stammt von
+        der Referenz: von einem Orakel, das beim Lauf aus dem
+        festgelegten Submodul gebaut wird, oder aus einer Baseline, die
+        das Testprogramm der Referenz aufgezeichnet hat und die dort
+        gelesen wird, wo sie im Submodul liegt. Die Ausgabe der
+        Portierung wird nie als das Erwartete aufgeschrieben – nicht für
+        eine Testvorlage, nicht für einen Fall und nicht, um einen roten
+        Lauf grün zu bekommen.</p>
+<p class="para">Der Kopf des Laufskripts sagt es in seinem ersten Satz: Die
+        Maßstäbe werden alle aus dem festgelegten Submodul gebaut, „so
+        'green' means our port agrees with the TypeScript compiler's
+        own output and not with an expectation someone typed“ („grün“
+        heißt also, dass die Portierung mit der Ausgabe des
+        TypeScript-Compilers selbst übereinstimmt und nicht mit einer
+        Erwartung, die jemand eingetippt hat). Der Kopf des Zerlegers
+        sagt dasselbe von jedem Schritt dazwischen: Verglichen wird mit
+        der Ausgabe der Referenz selbst, „never against a reading of
+        it“ (nie mit einer Lesart davon).</p>
+<p class="para">Der Grund liegt darin, was eine aufgezeichnete Ausgabe
+        misst. Wird eine Portierung an ihren eigenen früheren Antworten
+        geprüft, zeigt das nur, dass sie sich nicht geändert hat; eine
+        falsche Antwort, einmal aufgezeichnet, gilt von da an als
+        richtig, und jeder weitere Lauf bestätigt sie. Und wenn
+        sich Ausgaben aufzeichnen lassen, ist das der billigste Ausweg
+        aus jedem Fehlschlag. Die Portierung eines Compilers ist richtig, wenn sie
+        tut, was das Original tut, und der einzige Zeuge dafür ist das
+        Original.</p>
+<p class="para">Was die Regel sichert, ist vor allem das, was es nicht
+        gibt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Testvorlage ist eine Eingabe.
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code> enthält
+            Quelldateien und sonst nichts, und kein anderes Verzeichnis
+            der Suite enthält eine Ausgabe.</p>
+</li>
+<li class="listitem"><p class="para">Kein Programm in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code> oder
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> hat eine
+            Betriebsart, die eine Erwartung schreibt. Die beiden Listen,
+            die ein Maßstab liest,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> und
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code>, werden
+            von Hand geführt, und in ihren Köpfen steht, dass es mit
+            Absicht keinen Schalter gibt, der sie neu schreibt
+            (<a class="xref" href="dev-testing.html#dev-testing-accepted">Abschnitt 3.16.4</a>). Die einzige Liste,
+            an die ein Programm etwas anhängt,
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>errorsites-<wbr>accepted.txt</code>,
+            wird von keinem Maßstab gelesen
+            (<a class="xref" href="dev-testing.html#dev-testing-lists">Abschnitt 3.9</a>).</p>
+</li>
+<li class="listitem"><p class="para">Was ein Lauf von den Antworten der Referenz aufbewahrt
+            (<a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8</a>), ist unter den Quellen
+            des Orakels, dem Commit des Submoduls und den Bytes des Falls
+            abgelegt und wird neu erfragt, sobald sich eines davon
+            ändert. Eine Antwort der Portierung steht nie darin. (Der Ort
+            des Quellbaums, in dem das Aufbewahrte entstanden ist, steckt
+            allerdings darin, und das ist das eine, was man darüber
+            wissen muss:
+            <a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8</a>.)</p>
+</li>
+<li class="listitem"><p class="para">Das Submodul, aus dem die Antworten kommen, ist der
+            festgelegte Commit, unverändert
+            (<a class="xref" href="dev-testing.html#dev-testing-submodule-clean">Abschnitt 3.16.2</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Drei Dinge in der Suite sehen aus wie aufgezeichnete Ausgaben
+        der Portierung und sind doch keine Erwartungen. Die Dateien mit
+        Urteilen, die ein Lauf hinterlässt
+        (<a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8</a>), sind dazu da, zwei Läufe
+        nebeneinanderzustellen; nichts gilt nach ihnen als bestanden oder
+        fehlgeschlagen, und so ist es auch mit der Liste der Urteile, die
+        jedes der drei Programme für ganze Fälle schreibt, wenn
+        <code class="option"><span class="nb">--v</span>erdicts</code> eine Datei nennt. Die Fixpunkte und
+        Schranken eines Satzes von Gegenproben
+        (<a class="xref" href="dev-testing.html#dev-testing-controls">Abschnitt 3.14</a>) vergleichen die
+        Portierung vor einer Änderung mit der Portierung danach; beides
+        entsteht in denselben Minuten und zeigt, ob ein Instrument
+        ausschlägt. Und
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code>
+        nennt in einem Kommentar den Ausschlag, den eine Gegenprobe
+        hervorrief; ein Mensch liest das, und kein Programm prüft einen
+        Lauf daran.</p>
+<p class="para">Für eine Änderung folgt daraus: Eine neue Testvorlage ist eine
+        einzige Datei. Ein neuer Vergleich ist ein Programm, das ausgibt,
+        was die Referenz macht, und wie die anderen im Submodul gebaut
+        wird, oder ein Programm, das eine Baseline der Referenz liest;
+        nie ein Verzeichnis mit erwarteten Dateien. (Mit den Beispielen
+        dieser Bücher – <a class="xref" href="dev-books.html">Kapitel 14</a> – ist es etwas
+        anderes: Sie sichern, dass die Bücher zeigen,
+        was das Programm ausgibt, nicht, dass richtig ist, was es
+        ausgibt.)</p>
+</section>
+<section id="dev-testing-submodule-clean" class="section">
+<h3 class="title"><span class="label">3.16.2. </span>Das Submodul ist sauber, bevor und nachdem ein Orakel gebaut wird</h3>
+<p class="para"><span id="dev-testing-submodule-clean-indexterm-1" class="indexterm"></span>Das Submodul ist zweierlei zugleich: die Quellen, aus denen das
+        Orakel gebaut wird, und das Korpus. Wer ein Orakel baut, schreibt
+        für die Dauer des Builds hinein
+        (<a class="xref" href="dev-testing.html#dev-testing-oracle">Abschnitt 3.3</a>). Deshalb fragt alles, was
+        eines baut, vor und nach dem Build bei git nach, ob das Submodul
+        lokale Änderungen hat, und endet mit Status 2, wenn es welche
+        hat: vorher, weil ein Submodul mit Änderungen nicht mehr das ist,
+        was der festgelegte Commit besagt, und jeder Vergleich mit ihm
+        wertlos ist; nachher, weil dann das Skript selbst etwas
+        zurückgelassen hat. Der Stempel, der den Build erspart, erspart
+        die Fragen nicht. Sehen kann die zweite Frage alles, was der
+        Build im Submodul außer den kopierten Quellen geändert hat: Das
+        Verzeichnis <code class="filename made">oracle/</code> selbst steht
+        auf der Ausschlussliste des Submoduls
+        (<a class="xref" href="dev-testing.html#dev-testing-oracle">Abschnitt 3.3</a>), und von dem, was
+        ausgeschlossen ist, sagt git nichts. Dass das Verzeichnis wieder
+        weg ist, dafür sorgt das Skript selbst mit einer Zeile, die es
+        auf jedem Weg entfernt.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> und die fünf
+        Gegenvergleiche haben dafür dieselben Zeilen. Ein neues Skript,
+        das ein Orakel baut, übernimmt sie und entfernt wieder, was es
+        hineinkopiert hat, auf welchem Weg es auch endet, also auch nach
+        einem gescheiterten Build.
+        (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>tsconfigcheck.py</code>
+        kopiert sein Orakel hinein und entfernt es wieder, stellt die
+        beiden Fragen aber nicht.)</p>
+<p class="para">Die Frage beantwortet git. In einem Quellbaum, der keine
+        Arbeitskopie ist – die Dateien wurden irgendwohin kopiert, ohne
+        die Daten des Repositorys –, antwortet git nichts, die Prüfung
+        ist bestanden, und im Stempel steht kein Commit. Die Suite läuft
+        dort; die Garantie gibt es dort nicht.</p>
+</section>
+<section id="dev-testing-unported" class="section">
+<h3 class="title"><span class="label">3.16.3. </span>UNPORTED gilt nicht als bestanden, und was nicht getan ist, wird gemeldet</h3>
+<p class="para"><span id="dev-testing-unported-indexterm-1" class="indexterm"></span>Wo die Portierung etwas noch nicht kann, meldet sie einen Stopp
+        (<a class="xref" href="dev-change.html#dev-change-stop">Abschnitt 12.2</a>), die Ausgabe der Einheit
+        enthält die <code class="literal">UNPORTED</code>-Zeile, und die Einheit
+        wird in einer eigenen Spalte gezählt: nicht unter den
+        übereinstimmenden, in jedem Bericht ausgegeben und in jeder Summe
+        enthalten. Eine unvollständige Portierung, die nichts als Grün
+        meldete, wäre weniger wert als gar kein Laufskript.</p>
+<p class="para">Die andere Hälfte der Regel gilt für alle, die an der
+        Portierung schreiben: Was ausgelassen ist, wird
+        <em class="emphasis">gemeldet</em>. Ein Zweig, der stillschweigend
+        fehlt, bewirkt eines von zwei Dingen. Entweder kommt eine andere
+        Ausgabe heraus; das ist ein Fehlschlag, den niemand von einem
+        Fehler unterscheiden kann. Oder es kommt bei jeder Einheit des
+        heutigen Korpus dieselbe Ausgabe heraus, weil keine Einheit den
+        Zweig erreicht;
+        dann stimmt die Einheit überein, und die Lücke ist unsichtbar.
+        Ein Stopp macht das Erste ehrlich und das Zweite zählbar: Die
+        Stopps sind die Arbeitsliste
+        (<a class="xref" href="dev-testing.html#dev-testing-work-list">Abschnitt 3.15</a>).</p>
+<p class="para">Auch die Spalte selbst wird beobachtet, denn ein ehrliches
+        „nicht verglichen“ ist zugleich das billigste Versteck für einen
+        Fehler: Niemand sieht in eine Einheit hinein, die sich selbst für
+        nicht verglichen erklärt. Darum gibt der Bericht die Spalte auch
+        dann aus, wenn sie null ist; darum ist eine Antwort ohne Baum und
+        ohne Stopp (<code class="literal">no<span class="nb">-t</span>ree</code>) ein Fehlschlag und keine
+        nicht portierte Einheit; und darum vergleicht
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>, was der
+        Checker zu einer Einheit gemeldet hat, bevor er anhielt.</p>
+</section>
+<section id="dev-testing-accepted" class="section">
+<h3 class="title"><span class="label">3.16.4. </span>Eine akzeptierte Abweichung ist eine Zeile, die ein Mensch mit ihrem Grund eintippt, und der Lauf schlägt fehl, wenn sie nicht mehr gebraucht wird</h3>
+<p class="para"><span id="dev-testing-accepted-indexterm-1" class="indexterm"></span>Der Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> und die
+        Kommentare zwischen den Einträgen sind die Regel, und wer eine
+        Zeile hinzufügt, ist daran gebunden:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Einträge kommen einzeln hinzu, von Hand. Kein Programm
+            hat eine Betriebsart, die einen Eintrag hinzufügt; der Kopf
+            sagt, warum: Ein Schalter, der die Datei neu schreibt, macht
+            aus der Disziplin ein bloßes Abstempeln.</p>
+</li>
+<li class="listitem"><p class="para">Ein Eintrag nennt eine Einheit und ein Artefakt, und sein
+            Grund beginnt mit <code class="literal">DIVERGENCE:</code>,
+            <code class="literal">UNPORTED:</code> oder
+            <code class="literal">UPSTREAM:</code>
+            (<a class="xref" href="dev-testing.html#dev-testing-lists">Abschnitt 3.9</a>). Der Grund ist die
+            ausgeschriebene Begründung: was abweicht, warum, und bei
+            <code class="literal">UPSTREAM:</code> der Beleg dafür, dass es die
+            Referenz ist, die falsch antwortet oder nicht antworten
+            kann.</p>
+</li>
+<li class="listitem"><p class="para">Ein Grund lässt sich widerlegen. Er nennt das, was die
+            Abweichung beseitigen würde – die fehlende Deklaration der
+            Bibliothek, die noch nicht portierte Funktion –, damit
+            der Eintrag als veraltet fehlschlägt und entfernt wird,
+            sobald das getan ist.</p>
+</li>
+<li class="listitem"><p class="para">Ein Eintrag ist kein Mittel, um etwas auszulassen. Was
+            die Portierung zur Laufzeit erkennen kann, meldet sie als
+            Stopp, und die Einheit ist dann ehrlich
+            <code class="literal">UNPORTED</code>. Die Datei hält sieben Einträge
+            fest, die alle von derselben Funktion „diese Funktion ist
+            noch nicht portiert“ sagten, zu denen acht weitere
+            kommen sollten und die durch einen einzigen Stopp in der
+            Portierung ersetzt wurden: Eine Abweichung, die Zeile um
+            Zeile wächst, ist eine Lücke, die zugedeckt wird.</p>
+</li>
+</ul>
+</div>
+<p class="para">Den letzten Teil der Regel sichert das Laufskript. Ein Eintrag,
+        dessen Einheit jetzt übereinstimmt, wird als veraltet aufgeführt,
+        und der Lauf endet mit Status 1; so kann die Liste nicht zu einer
+        Aufstellung von Dingen werden, die einmal gestimmt haben. Dasselbe
+        gilt für <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code>: Ein
+        Eintrag dort braucht zuerst eine gemessene Anzahl von Sekunden und
+        dann erst eine Zeile. Und die Liste ist wegen dieser Regel kurz:
+        Fast jede Abweichung, die es je gab, wurde entweder behoben oder
+        als Stopp gemeldet.</p>
+</section>
+<section id="dev-testing-columns" class="section">
+<h3 class="title"><span class="label">3.16.5. </span>Eine Spalte, die den Lauf nicht fehlschlagen lassen kann, wird nicht gemessen</h3>
+<p class="para"><span id="dev-testing-columns-indexterm-1" class="indexterm"></span>Das Laufskript endet mit Status 1, wenn die Summe der Fehlschläge
+        über alle Maßstäbe nicht null ist, und ebenso bei den veralteten
+        Einträgen. Diese Summen nennen jeden Maßstab. Ein Maßstab, der im
+        Bericht ausgegeben wird und in einer Summe fehlt, kann in seinem
+        Block Hunderte von Fehlschlägen zeigen, während der Lauf
+        <code class="literal">OK</code> meldet. Eine Gesamtzahl, die einen Ausgang
+        auslässt, ist derselbe Fehler, nur eine Stelle weiter: Die
+        Einheiten mit diesem Ausgang verschwinden aus der Zählung, und
+        eine Gesamtzahl, die stillschweigend schrumpft, liest sich wie ein
+        kleineres Korpus.</p>
+<p class="para">Darum wird ein Maßstab überall dort hinzugefügt, wo die
+        Maßstäbe aufgezählt sind, in einer einzigen Änderung:
+        <code class="constant">ARTIFACTS</code> und
+        <code class="constant">DUMP_SEPS</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>; die Liste
+        <code class="code">artifacts</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>batch.go</code>; die
+        Abschnitte, die
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>
+        schreibt, und <code class="function">fill</code> dort; in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> die
+        <code class="function">report</code>-Zeile des Maßstabs und die fünf Summen
+        <code class="literal">total_<wbr>failed</code>,
+        <code class="literal">total_<wbr>stale</code>,
+        <code class="literal">total_<wbr>timeout</code>,
+        <code class="literal">total_slow</code> und
+        <code class="literal">total_<wbr>refcrash</code>; die Liste
+        <code class="constant">ARTS</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>triage.py</code>; die Spalten,
+        die <code class="function">parse_<wbr>counts</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code> liest; die
+        Namen, die ein Eintrag tragen darf, im Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>; und der
+        Satz in <code class="filename">README.md</code>, der die Maßstäbe nennt.
+        Ebenso wird ein Ausgang in die Gesamtzahl von
+        <code class="function">report</code> aufgenommen.</p>
+<p class="para">Der Test ist die Gegenprobe, die den Fehler gefunden hat: Man
+        lässt das Orakel des neuen Maßstabs bei jeder Einheit fehlschlagen
+        und sieht nach, ob der Lauf mit Status 1 endet.</p>
+</section>
+<section id="dev-testing-nothing-measured" class="section">
+<h3 class="title"><span class="label">3.16.6. </span>Ein Lauf, der nichts gemessen hat, sagt das und endet mit Status 2</h3>
+<p class="para">„0 Fehlschläge bei 0 Fällen“ liest sich genau wie ein Erfolg.
+        Was auch immer ein Skript der Suite am Messen hindert – kein
+        Submodul, kein Korpus der zweiten Stufe, kein Go, kein Compiler,
+        ein Submodul mit Änderungen, ein Orakel oder eine Portierung, die
+        sich nicht bauen lassen, ein Fehlschlag des Vergleichsprogramms
+        selbst –, wird in einem Satz gemeldet, der nennt, was fehlt und
+        woher man es bekommt, und beendet das Skript mit Status 2. Das ist
+        weder der Status der Übereinstimmung noch der eines Funds. Ein
+        Instrument, das die Ablage eines Laufs liest, meldet, dass es keine
+        gibt, und endet; es antwortet nicht über eine ältere.
+        (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>walkcheck.sh</code> und
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> enden dann mit
+        Status 1, der bei ihnen auch für eine Abweichung steht; wer sie
+        aufruft, liest die Meldung. Die beiden Programme aus
+        <a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>, die eine Ablage lesen, fragen
+        nicht, ob es eine gibt, und enden ohne sie mit einem
+        Python-Fehler.) Ein Skript, das ein anderes aufruft, liest den
+        Status, bevor es irgendeine Zahl liest.</p>
+</section>
+<section id="dev-testing-keys" class="section">
+<h3 class="title"><span class="label">3.16.7. </span>Keine zwei Fälle haben denselben Schlüssel, und eine Einheit erkennt man an ihrem Platz, nicht an ihrem Schlüssel</h3>
+<p class="para"><span id="dev-testing-keys-indexterm-1" class="indexterm"></span>Ein Ergebnis wird unter dem Schlüssel seines Falls abgelegt. Bei
+        zwei Fällen mit demselben Schlüssel würde der zweite den ersten
+        überschreiben: ein Ergebnis weniger, in der Richtung, die eine
+        Anzahl kleiner macht, und keine Meldung. Das Vergleichsprogramm
+        lehnt deshalb ein Korpus, in dem das vorkommt, ab, bevor es eine
+        der beiden Seiten fragt; und ein Korpus, das zum Laufskript
+        hinzukommt, erhält ein eigenes Präfix, wie die zweite Stufe eines
+        hat.</p>
+<p class="para">Der Schlüssel einer <em class="emphasis">Einheit</em> ist nicht
+        eindeutig: Er entsteht aus dem Pfad der Einheit, in dem die
+        Schrägstriche ersetzt sind, und zwei Dateien eines Falls, deren
+        Pfade sich nur darin unterscheiden, ergeben denselben Schlüssel.
+        Was die Urteile eines Laufs durchgeht, richtet sich nach dem Fall,
+        der Nummer der Einheit in ihrem Fall und dem Artefakt – also nach
+        den Zeilen der Ablage – und füllt nie eine Tabelle nach dem
+        Schlüssel der Einheit; sonst gehen die Summen nicht auf.</p>
+</section>
+<section id="dev-testing-fixture-own" class="section">
+<h3 class="title"><span class="label">3.16.8. </span>Zu allem, was der Portierung beigebracht wurde, gehört eine eigene Testvorlage im Repository</h3>
+<p class="para"><span id="dev-testing-fixture-own-indexterm-1" class="indexterm"></span>Wird durch einen Fall aus dem Korpus der Referenz ein Fehler
+        gefunden, gehört zur Korrektur eine Testvorlage, die ihn zeigt. Das
+        Korpus gehört der Referenz: Es ändert sich, wenn der festgelegte
+        Commit weitergesetzt wird (<a class="xref" href="dev-upstream.html#dev-upstream-newer">Abschnitt 11.6</a>);
+        ein Fall kann dort umgeschrieben oder gestrichen werden, und ein
+        Fehler, dessen einziger Zeuge ein solcher Fall ist, hat einen
+        Zeugen, der verschwinden kann. Eine Testvorlage bleibt, ist klein
+        genug, um gelesen zu werden, und ist auf eine einzige Sache
+        gerichtet.</p>
+<p class="para">Braucht eine Testvorlage es, wird erweitert, was das Laufskript
+        einsammelt: Ein Konstrukt, das nur eine bestimmte Art von Datei
+        erreicht, braucht eine Testvorlage dieser Art, und die Endungen,
+        die aus dem Verzeichnis der Testvorlagen eingesammelt werden, sind
+        aus diesem Grund eine nach der anderen hinzugekommen. Eine
+        Testvorlage mit einer Endung, die nicht eingesammelt wird, bekommt
+        kein Maßstab zu sehen, und nichts meldet das.</p>
+</section>
+<section id="dev-testing-refuter" class="section">
+<h3 class="title"><span class="label">3.16.9. </span>Ein Instrument muss zeigen, dass es fehlschlagen kann, bevor man ihm glaubt</h3>
+<p class="para"><span id="dev-testing-refuter-indexterm-1" class="indexterm"></span>Ein Vergleich, der nicht rot ausgehen kann, ist schlimmer als gar
+        keiner, denn er wird als Beleg gelesen. Für die folgenden
+        Instrumente der Suite gibt es deshalb etwas, das sie absichtlich
+        fehlschlagen lässt, und ein neues bringt sein eigenes mit:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">für einen Maßstab eine Gegenprobe, die die Portierung dort
+            kaputt macht, wo der Maßstab hinsehen soll
+            (<a class="xref" href="dev-testing.html#dev-testing-controls">Abschnitt 3.14</a>);</p>
+</li>
+<li class="listitem"><p class="para">für ein Programm, das mit Baselines vergleicht, einen
+            Schalter, der die erwartete Seite verdirbt:
+            <code class="option"><span class="nb">--r</span>efute</code> bei
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>;</p>
+</li>
+<li class="listitem"><p class="para">für den Cache die beiden Fälle, in denen er keine Antwort
+            haben darf
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle_<wbr>cache_<wbr>check.py</code>);</p>
+</li>
+<li class="listitem"><p class="para">für eine Prüfung des Vertrags, den ein Dump einhält,
+            Fehler, die in einen echten Dump eingebaut werden und von
+            denen jeder genau seine eigene Meldung hervorrufen muss (der
+            Kopf von
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code> zählt
+            vier auf);</p>
+</li>
+<li class="listitem"><p class="para">für die Bibliothek der Sätze von Gegenproben das Skript
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Instrument sagt auch, was es nicht sehen kann. Das Vorbild
+        ist der Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code>: Er nennt den
+        Fehler, für den die eigene Prüfung des Skripts blind ist – ein
+        Protokoll, das nach dem ersten Eintrag abgeschnitten ist –, und
+        die Zahl in der Ausgabe, die diesen Fehler stattdessen
+        zeigt.</p>
+</section>
+<section id="dev-testing-control-one" class="section">
+<h3 class="title"><span class="label">3.16.10. </span>Eine Gegenprobe ändert eine einzige Stelle und macht eine einzige Behauptung falsch</h3>
+<p class="para">Der Zahl, die eine Gegenprobe meldet, glaubt man nur, wenn die
+        Gegenprobe getan hat, was ihre Bezeichnung sagt. Die mechanische
+        Hälfte davon sichert
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code>: Der Text, der
+        ersetzt werden soll, muss genau einmal in der Datei vorkommen, und
+        die geänderte Zeile wird ausgegeben. Die andere Hälfte liegt darin,
+        wie die Änderung geschrieben ist, und der Kopf dieses Skripts nennt
+        zu jeder Regel, was sie gekostet hat:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Schalten Sie einen Zweig aus; kehren Sie nicht seine
+            Bedingung um. Eine umgekehrte Bedingung schaltet das Verhalten
+            dort ab, wo es hingehört, <em class="emphasis">und fügt es überall sonst
+            hinzu</em>; die Zahl, die herauskommt, ist zu hoch –
+            was sich wie ein starker Beleg für die Behauptung liest und
+            von niemandem untersucht wird.</p>
+</li>
+<li class="listitem"><p class="para">Laufen Sie nicht in das hinein, was der Zweig geschützt
+            hat. Wird eine Prüfung auf null umgekehrt, gerät jede Eingabe,
+            die ein null enthält, in den Code, der es liest.</p>
+</li>
+<li class="listitem"><p class="para">Nimmt die Änderung etwas weg, worauf sich späterer Code
+            verlässt, lassen Sie die geänderte Stelle einen Stopp melden,
+            statt die Sache stillschweigend auszulassen. Sonst werden die
+            Einheiten rot, weil das Programm abgestürzt ist, und ein
+            Absturz ist keine Abweichung.</p>
+</li>
+<li class="listitem"><p class="para">Lesen Sie die Liste der Einheiten, nicht die Zahl. Dass
+            eine Gegenprobe missraten ist, erkennt man daran, welche
+            Einheiten umgeschlagen sind und was ihre Meldungen
+            sagen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Gegenprobe, die nichts ausschlagen lässt, hat eine von
+        vier Bedeutungen, und jede verlangt eine andere Antwort: Kein Fall
+        erreicht die Stelle (dann schreiben Sie die Testvorlage); kein Text
+        kann sie erreichen, solange ein anderer Teil der Portierung fehlt;
+        beide Antworten sind <code class="literal">UNPORTED</code>, und Kennungen
+        werden nicht verglichen; oder der Unterschied liegt in etwas, das
+        die Portierung nicht ablegt.</p>
+</section>
+<section id="dev-testing-tree-belongs" class="section">
+<h3 class="title"><span class="label">3.16.11. </span>Solange eine Gegenprobe läuft, gehört der Quellbaum ihr</h3>
+<p class="para">Eine Gegenprobe ändert eine Quelldatei der Portierung, baut und
+        stellt die Datei wieder her. Hat jemand anders diese Datei zwischen
+        der Änderung und der Wiederherstellung bearbeitet, geht seine
+        Bearbeitung dabei verloren; eine Bearbeitung zwischen zwei
+        Gegenproben eines Satzes wird Teil dessen, woran die nächste
+        gemessen wird. Beides sieht genauso aus, als wäre gar nichts
+        bearbeitet worden. Nichts anderes schreibt in den Quellbaum,
+        solange eine Gegenprobe oder ein Satz läuft; die Prüfsumme über
+        alle Eingaben (<code class="function">fingerprint</code>) ist dazu da, zu
+        bemerken, dass es doch geschehen ist.</p>
+<p class="para">Und eine wiederhergestellte Quelle ist noch kein neu gebautes
+        Programm. Die Programme unter
+        <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code> sind
+        bis zum nächsten Lauf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, der alles neu
+        baut, die des geänderten Quellbaums. Die Gegenprobe hinterlässt
+        dort eine Datei
+        <code class="filename made">.built-<wbr>from-<wbr>patched<span class="nb">-t</span>ree</code> und sagt
+        das in ihren letzten Zeilen; das Laufskript entfernt sie nach
+        seinem Build. Solange diese Datei dort liegt, startet niemand eines
+        dieser Programme von Hand.</p>
+</section>
+<section id="dev-testing-define-once" class="section">
+<h3 class="title"><span class="label">3.16.12. </span>Keine zwei Definitionen auf oberster Ebene haben in den Paketen der Portierung denselben Namen</h3>
+<p class="para"><span id="dev-testing-define-once-indexterm-1" class="indexterm"></span>Bevor das Laufskript baut, sammelt es aus den Modulen der
+        Portierung jede Zeile, die auf oberster Ebene eine Definition
+        beginnt (<code class="literal">define</code> in der ersten Spalte), und endet
+        mit Status 2, wenn ein Name in den drei Paketen zusammen zweimal
+        vorkommt. Es nennt den Grund: Aus zwei Records gleichen Namens in
+        zwei Modulen kann beim Bauen ein einziger Record werden, und jeder
+        Zugriff auf ein Feld liest dann in einem der beiden Module nach dem
+        Speicherlayout des anderen – nichts stürzt ab, nur antwortet ein
+        Prädikat falsch, und kein Maßstab nennt die Ursache. Der
+        Scaly-Compiler meldet ein solches Paar, wenn in einer Kompilierung
+        beide ein Speicherlayout erhalten und ihre Felder verschieden sind;
+        die Suche des Laufskripts lehnt das Paar schon ab, wenn es nur im
+        Quelltext steht, ob die heutigen Programme beide verwenden oder
+        nicht, und sie findet auch das Paar mit gleichen Feldern. Geben
+        Sie einem Record des Checkers einen anderen Namen, als ein Record des Baums ihn hat
+        (<a class="xref" href="dev-traps.html">Kapitel 6</a>).</p>
+</section>
+<section id="dev-testing-no-probe" class="section">
+<h3 class="title"><span class="label">3.16.13. </span>Nichts in den portierten Quellen schreibt auf die Standardfehlerausgabe</h3>
+<p class="para">Jeder Maßstab liest, was ein Programm der Portierung auf seine
+        Standardausgabe schreibt, und vergleicht es. Die
+        Standardfehlerausgabe wird von nichts gelesen. Eine Zeile zur
+        Fehlersuche, die in der Portierung stehen geblieben ist und dorthin
+        schreibt, übersteht jeden Vergleich der Suite. Deshalb sucht das
+        Laufskript in den Quellen der drei Pakete nach den Routinen der
+        Laufzeit, die auf die Standardfehlerausgabe schreiben
+        (<code class="literal">scaly_eput</code>), und endet mit Status 2, wenn es
+        eine findet. Wird dort eine solche Ausgabe gebraucht, gehört sie
+        hinter einen Schalter in der Umgebung, und ihre Datei bekommt in
+        der Zeile des Laufskripts eine Ausnahme, mit dem Grund.</p>
+</section>
+</section>
+<section id="dev-testing-tests" class="section">
+<h2 class="title"><span class="label">3.17. </span>Was die Suite sichert</h2>
+<p class="para">Die Suite wird durch das gesichert, was in
+      <a class="xref" href="dev-testing.html#dev-testing-refuter">Abschnitt 3.16.9</a> steht. Jedes davon gilt dem
+      Baustein, zu dem es gehört, und läuft, wenn dieser Baustein geändert
+      wird, nicht bei jeder Änderung der Portierung:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>selftest.sh</code> für
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>battery-<wbr>lib.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle_<wbr>cache_<wbr>check.py</code> für
+      den Cache, die drei Prüfungen der Dumps des Orakels für die
+      Orakelprogramme,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> mit
+      <code class="option"><span class="nb">--s</span>elftest</code> für seinen Leser der Baselines. Eine
+      Änderung am Laufskript oder am Vergleichsprogramm wird so gesichert,
+      wie es deren eigene Köpfe von ihren bisherigen Änderungen sagen:
+      Die Zählwerte, die Liste der Fehlschläge und jede Ausgabe beider Seiten werden über eine
+      ganze Stufe Byte für Byte mit dem verglichen, was die Version davor
+      geliefert hat.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. tscaly bauen</span></a><a rel="next" class="next" href="part-dev-port.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. Die Portierung</span></a></nav>
+</footer>
+</body>
+</html>

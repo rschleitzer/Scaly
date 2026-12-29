@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 10. PdfFont: die Standardschriften – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="ref-document.html" title="Kapitel 9. PdfDocument">
+<link rel="next" href="ref-fontfiles.html" title="Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-font.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 10. PdfFont: die Standardschriften</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-document.html" title="Kapitel 9. PdfDocument"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-fontfiles.html" title="Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-font.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-font" class="chapter">
+<h1 class="title"><span class="label">Kapitel 10. </span>PdfFont: die Standardschriften</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-font.html#ref-font-numbers"><span class="label">10.1. </span>Die zwölf Schriften und ihre Nummern</a></li>
+<li class="section"><a href="ref-font.html#ref-font-choosing"><span class="label">10.2. </span>Eine Schrift wählen</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-select"><span class="label">10.2.1. </span><code class="function">select</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-names"><span class="label">10.2.2. </span><code class="function">names</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-base-name"><span class="label">10.2.3. </span><code class="function">base_name</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-font.html#ref-font-characters"><span class="label">10.3. </span>Die Zeichen einer Standardschrift</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-encode"><span class="label">10.3.1. </span><code class="function">encode</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-font.html#ref-font-measuring"><span class="label">10.4. </span>Messen ohne Dokument</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-text-width"><span class="label">10.4.1. </span><code class="function">text_width</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-width"><span class="label">10.4.2. </span><code class="function">width</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-ascender"><span class="label">10.4.3. </span><code class="function">ascender</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-font.html#ref-font-utf8"><span class="label">10.5. </span>UTF-8 lesen und schreiben</a><ol>
+<li class="section"><a href="ref-font.html#ref-font-decode"><span class="label">10.5.1. </span><code class="function">decode</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-decoded"><span class="label">10.5.2. </span><code class="function">decoded</code></a></li>
+<li class="section"><a href="ref-font.html#ref-font-append"><span class="label">10.5.3. </span><code class="function">append</code></a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="ref-font-indexterm-1" class="indexterm"></span><span id="ref-font-indexterm-2" class="indexterm"></span>Die Standardschriften sind zwölf Schriftschnitte, die ein PDF-Reader
+    mitbringt oder durch eigene Schriften ersetzt: Helvetica, Times und
+    Courier, jeweils aufrecht und kursiv, normal und fett. Ein Dokument
+    nennt nur ihren Namen und bettet nichts ein.
+    <code class="classname">PdfFont</code> aus dem Modul
+    <code class="literal">pdf.Font</code> ist der Typ, der sie kennt; er liest auch
+    UTF-8 für das ganze Paket. Seine Funktionen werden für den Typ
+    aufgerufen, <code class="literal">PdfFont<wbr>.select(...)</code>: Ein Wert dieses
+    Typs wird nicht angelegt.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">use</span> pdf.Font.PdfFont</code></pre>
+<section id="ref-font-numbers" class="section">
+<h2 class="title"><span class="label">10.1. </span>Die zwölf Schriften und ihre Nummern</h2>
+<p class="para"><span id="ref-font-numbers-indexterm-1" class="indexterm"></span>Eine Standardschrift ist eine Nummer von 0 bis 11: die Nummer ihrer
+      Familie, plus 1, wenn sie fett ist, plus 2, wenn sie kursiv
+      ist.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">define</span> PDF_HELVETICA: int <span class="n">0</span>
+<span class="k">define</span> PDF_TIMES: int <span class="n">4</span>
+<span class="k">define</span> PDF_COURIER: int <span class="n">8</span>
+<span class="k">define</span> PDF_BOLD: int <span class="n">1</span>
+<span class="k">define</span> PDF_ITALIC: int <span class="n">2</span>
+<span class="k">define</span> PDF_FONT_COUNT: int <span class="n">12</span></code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Nummer</th>
+<th class="entry" scope="col">die Schrift, wie die Datei sie nennt</th>
+<th class="entry" scope="col">Nummer</th>
+<th class="entry" scope="col">die Schrift</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">Helvetica</td>
+<td class="entry">2</td>
+<td class="entry">Helvetica-Oblique</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">Helvetica-Bold</td>
+<td class="entry">3</td>
+<td class="entry">Helvetica-BoldOblique</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">Times-Roman</td>
+<td class="entry">6</td>
+<td class="entry">Times-Italic</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">Times-Bold</td>
+<td class="entry">7</td>
+<td class="entry">Times-BoldItalic</td>
+</tr>
+<tr class="row"><td class="entry">8</td>
+<td class="entry">Courier</td>
+<td class="entry">10</td>
+<td class="entry">Courier-Oblique</td>
+</tr>
+<tr class="row"><td class="entry">9</td>
+<td class="entry">Courier-Bold</td>
+<td class="entry">11</td>
+<td class="entry">Courier-BoldOblique</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="ref-font-numbers-indexterm-2" class="indexterm"></span>Bei <code class="constant">PDF_FONT_<wbr>COUNT</code> beginnen die Schriften, die
+      einem Dokument übergeben werden: Die erste von ihnen ist Schrift 12.
+      Ein Programm kann die Nummer einer Standardschrift selbst
+      berechnen, <code class="literal">PDF_TIMES + PDF_BOLD</code>, oder mit einem
+      Namen danach fragen.</p>
+</section>
+<section id="ref-font-choosing" class="section">
+<h2 class="title"><span class="label">10.2. </span>Eine Schrift wählen</h2>
+<section id="ref-font-select" class="section">
+<h3 class="title"><span class="label">10.2.1. </span><code class="function">select</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> select(family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-select-indexterm-1" class="indexterm"></span><span id="ref-font-select-indexterm-2" class="indexterm"></span>Liefert die Nummer der Standardschrift, die ein Familienname
+        verlangt, fett oder nicht, kursiv oder nicht. Im Namen wird nach
+        bestimmten Wörtern gesucht, an beliebiger Stelle und ohne
+        Rücksicht auf Groß- und Kleinschreibung, und zwar in dieser
+        Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="literal">courier</code>, <code class="literal">mono</code>,
+            <code class="literal">typewriter</code>: Courier;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">sans</code>, <code class="literal">helvetica</code>,
+            <code class="literal">arial</code>: Helvetica;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">times</code>, <code class="literal">serif</code>,
+            <code class="literal">roman</code>, <code class="literal">palatino</code>,
+            <code class="literal">georgia</code>, <code class="literal">schoolbook</code>,
+            <code class="literal">bookman</code>, <code class="literal">garamond</code>:
+            Times;</p>
+</li>
+<li class="listitem"><p class="para">keines davon oder ein leerer Name: Helvetica.</p>
+</li>
+</ol>
+</div>
+<p class="para">Enthält ein Name zwei der Wörter, entscheidet die Reihenfolge:
+        <span class="quote">„DejaVu Sans Mono“</span> ist Courier, <span class="quote">„Sans
+        Serif“</span> ist Helvetica, <span class="quote">„Liberation Serif“</span> ist
+        Times. Die Funktion liefert immer eine Schrift; ob ein Name
+        bekannt ist, lässt sich mit ihr nicht feststellen.</p>
+</section>
+<section id="ref-font-names" class="section">
+<h3 class="title"><span class="label">10.2.2. </span><code class="function">names</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> names(family: Slice[u8], word: Slice[u8]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="ref-font-names-indexterm-1" class="indexterm"></span>Damit sucht <code class="function">select</code>: Die Funktion antwortet mit wahr, wenn
+        <code class="literal">word</code> in <code class="literal">family</code> vorkommt. Das
+        gesuchte Wort muss in Kleinbuchstaben geschrieben sein; die
+        ASCII-Großbuchstaben des Familiennamens zählen als kleine.</p>
+</section>
+<section id="ref-font-base-name" class="section">
+<h3 class="title"><span class="label">10.2.3. </span><code class="function">base_name</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> base_name(font: int) <span class="k">returns</span> Slice[u8]</code></pre>
+<p class="para"><span id="ref-font-base-name-indexterm-1" class="indexterm"></span>Liefert den Namen, den eine Schrift in einer PDF-Datei trägt, so wie
+        er in der Tabelle oben steht. Für eine Nummer, die keine der zwölf
+        ist, ist die Antwort der Name von Schrift 11.</p>
+</section>
+</section>
+<section id="ref-font-characters" class="section">
+<h2 class="title"><span class="label">10.3. </span>Die Zeichen einer Standardschrift</h2>
+<p class="para"><span id="ref-font-characters-indexterm-1" class="indexterm"></span><span id="ref-font-characters-indexterm-2" class="indexterm"></span><span id="ref-font-characters-indexterm-3" class="indexterm"></span>Text in einer Standardschrift wird mit einem Byte pro Zeichen
+      geschrieben, in der Kodierung, die in einem PDF WinAnsiEncoding heißt;
+      das ist die Codepage 1252 von Windows. Eine Standardschrift hat also
+      diese Zeichen und keine anderen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">U+0020 bis U+007E, die druckbaren Zeichen von
+          ASCII;</p>
+</li>
+<li class="listitem"><p class="para">U+00A0 bis U+00FF, die obere Hälfte von Latin-1: die
+          Buchstaben mit Akzenten der westeuropäischen Sprachen, das
+          geschützte Leerzeichen, Guillemets, Zeichen für Währungen, Brüche
+          und so weiter;</p>
+</li>
+<li class="listitem"><p class="para">die 27 Zeichen, die in der Codepage 1252 auf den Codes 128
+          bis 159 liegen: das Eurozeichen; die tiefen und die hohen
+          Anführungszeichen, einfach und doppelt; die beiden einfachen
+          Guillemets; die Auslassungspunkte; der Halbgeviertstrich und
+          der Geviertstrich; das einfache und das doppelte Kreuz; der
+          Aufzählungspunkt; das Promillezeichen; das Trademark-Zeichen; das
+          Florinzeichen; der Zirkumflex und die kleine Tilde; und die
+          Buchstaben Š, š, Ž, ž, Œ, œ und Ÿ.</p>
+</li>
+</ul>
+</div>
+<p class="para">Einige Zeichen, die der Kodierung fehlen, werden durch das
+      Zeichen ersetzt, das genauso aussieht: der Bindestrich U+2010, der
+      geschützte Bindestrich U+2011 und das Minuszeichen U+2212 durch das
+      Bindestrich-Minus; die Leerzeichen fester Breite, U+2000 bis U+200A,
+      durch das Leerzeichen; der waagerechte Strich U+2015 durch den
+      Geviertstrich.</p>
+<p class="para"><span id="ref-font-characters-indexterm-4" class="indexterm"></span>Jedes andere Zeichen wird als Fragezeichen gesetzt und auch so
+      gemessen: griechische und kyrillische Buchstaben, die Buchstaben
+      Mitteleuropas außer den sieben genannten, Pfeile, mathematische
+      Zeichen – und jedes Zeichen unterhalb von U+0020, darunter
+      Tabulator und Zeilenende.</p>
+<section id="ref-font-encode" class="section">
+<h3 class="title"><span class="label">10.3.1. </span><code class="function">encode</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> encode(ch: u32) <span class="k">returns</span> u8</code></pre>
+<p class="para"><span id="ref-font-encode-indexterm-1" class="indexterm"></span>Liefert den Code eines Zeichens in der Kodierung oder 0, wenn es
+        dort keinen hat. <code class="function">has_character</code> eines
+        Dokuments fragt bei einer Standardschrift diese Funktion.</p>
+</section>
+</section>
+<section id="ref-font-measuring" class="section">
+<h2 class="title"><span class="label">10.4. </span>Messen ohne Dokument</h2>
+<p class="para">Die Breiten der Standardschriften gehören zum Paket; deshalb lässt
+      sich ein Textlauf messen, bevor es ein Dokument gibt.
+      <code class="function">PdfDocument<wbr>.text_<wbr>width</code> und die verwandten
+      Funktionen rufen für eine Standardschrift die Funktionen dieses
+      Abschnitts auf.</p>
+<section id="ref-font-text-width" class="section">
+<h3 class="title"><span class="label">10.4.1. </span><code class="function">text_width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> text_width(font: int, size: int, text: Slice[u8]) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-text-width-indexterm-1" class="indexterm"></span>Liefert die Breite eines Textlaufs in einer Standardschrift bei einer
+        Schriftgröße, in der Einheit der Größe. Ein Zeichen, das die
+        Schriften nicht haben, ist so breit wie das Fragezeichen, das
+        dafür gesetzt wird. Die Schrift ist eine Nummer von 0 bis 11: Bei
+        einer negativen Nummer ist die Antwort 0, und bei einer Nummer
+        über 11 wird wie bei Courier gemessen.</p>
+</section>
+<section id="ref-font-width" class="section">
+<h3 class="title"><span class="label">10.4.2. </span><code class="function">width</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> width(font: int, code: u8) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-width-indexterm-1" class="indexterm"></span>Liefert den Vorschub eines Codes der Kodierung – also dessen, was
+        <code class="function">encode</code> geliefert hat, nicht eines Zeichens –
+        in Tausendsteln der Schriftgröße. In den vier Courier-Schriften
+        ist er für jeden Code 600. In den anderen Schriften ist er 0 für
+        einen Code unter 32 und für einen Code, den die Kodierung
+        undefiniert lässt. Bei einer negativen Schriftnummer ist er für
+        jeden Code 0; eine Nummer über 11 liefert dasselbe wie
+        Courier.</p>
+</section>
+<section id="ref-font-ascender" class="section">
+<h3 class="title"><span class="label">10.4.3. </span><code class="function">ascender</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> ascender(font: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="ref-font-ascender-indexterm-1" class="indexterm"></span><span id="ref-font-ascender-indexterm-2" class="indexterm"></span>Liefert, wie weit eine Familie über die Grundlinie hinaufreicht,
+        und <code class="function">descender</code>, wie weit sie darunter
+        hinabreicht, beides als positive Zahl und in Tausendsteln der
+        Schriftgröße:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> descender(font: int) <span class="k">returns</span> int</code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Familie</th>
+<th class="entry" scope="col"><code class="function">ascender</code></th>
+<th class="entry" scope="col"><code class="function">descender</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Helvetica</td>
+<td class="entry">718</td>
+<td class="entry">207</td>
+</tr>
+<tr class="row"><td class="entry">Times</td>
+<td class="entry">683</td>
+<td class="entry">217</td>
+</tr>
+<tr class="row"><td class="entry">Courier</td>
+<td class="entry">629</td>
+<td class="entry">157</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die vier Schriften einer Familie haben dieselben Werte.</p>
+</section>
+</section>
+<section id="ref-font-utf8" class="section">
+<h2 class="title"><span class="label">10.5. </span>UTF-8 lesen und schreiben</h2>
+<p class="para"><span id="ref-font-utf8-indexterm-1" class="indexterm"></span>Mit den ersten beiden der folgenden drei Funktionen liest das
+      Paket Text, mit der dritten schreibt es ein Zeichen. Auch ein
+      Programm, das einen Text selbst durchläuft – um ihn Zeichen für
+      Zeichen zu setzen oder in Zeilen umzubrechen –, kann sie
+      verwenden.</p>
+<section id="ref-font-decode" class="section">
+<h3 class="title"><span class="label">10.5.1. </span><code class="function">decode</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> decode(text: Slice[u8], at: size_t) <span class="k">returns</span> u32</code></pre>
+<p class="para"><span id="ref-font-decode-indexterm-1" class="indexterm"></span>Liefert das Zeichen, das bei <code class="literal">text[at]</code> beginnt,
+        oder U+FFFD, das Ersatzzeichen, wenn die Bytes dort kein UTF-8
+        sind: wenn mit dem Byte kein Zeichen beginnen kann oder wenn seine
+        Folgebytes fehlen oder keine Fortsetzungsbytes sind. Geprüft wird
+        die Form, nicht die Zahl: Eine überlange Form, ein Surrogat und
+        eine Zahl jenseits von U+10FFFF, die UTF-8 verbietet, werden als
+        die Zahlen geliefert, für die ihre Bytes stehen.</p>
+</section>
+<section id="ref-font-decoded" class="section">
+<h3 class="title"><span class="label">10.5.2. </span><code class="function">decoded</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> decoded(text: Slice[u8], at: size_t) <span class="k">returns</span> size_t</code></pre>
+<p class="para"><span id="ref-font-decoded-indexterm-1" class="indexterm"></span>Liefert, wie viele Bytes das Zeichen bei
+        <code class="literal">text[at]</code> belegt, 1 bis 4; für ein Byte, mit
+        dem kein Zeichen beginnt, 1, sodass ein Durchlauf immer vorankommt.
+        Eine Schleife über einen Text ruft <code class="function">decode</code> auf
+        und zählt dann <code class="function">decoded</code> zu ihrer Stelle
+        hinzu.</p>
+</section>
+<section id="ref-font-append" class="section">
+<h3 class="title"><span class="label">10.5.3. </span><code class="function">append</code></h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> append(<span class="k">mutable</span> to: ref[Array[u8]], ch: u32)</code></pre>
+<p class="para"><span id="ref-font-append-indexterm-1" class="indexterm"></span>Hängt ein Zeichen als UTF-8 an ein Array von Bytes an, in einem bis
+        vier Bytes.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-document.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 9. PdfDocument</span></a><a rel="next" class="next" href="ref-fontfiles.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses</span></a></nav>
+</footer>
+</body>
+</html>

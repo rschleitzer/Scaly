@@ -582,24 +582,24 @@ document.loosen()
       abgelehnter Schritt wird nicht aufgezeichnet und ist in keiner
       Gruppe. <code class="methodname">Document<wbr>.next_<wbr>group</code> zieht eine
       Grenze: Die Schritte, die von nun an ausgeführt werden, sind eine
-      andere Gruppe als die davor. Die Grenzen zieht der Aufrufer der
-      Sitzung (<code class="methodname">Session<wbr>.group</code>): Der Editor zieht
-      eine am Anfang eines Befehls (<a class="xref" href="dev-editor.html">Kapitel 12</a>), und
-      wo er sie zieht, entscheidet darüber, was ein einzelnes
-      Rückgängigmachen zurücknimmt. Eine Folge getippter Zeichen kann
+      andere Gruppe als die davor. Von sich aus zieht das Dokument keine
+      Grenze. Das tut, wer die Sitzung benutzt
+      (<code class="methodname">Session<wbr>.group</code>): Der Editor zieht eine am
+      Anfang eines Befehls (<a class="xref" href="dev-editor.html">Kapitel 12</a>) und entscheidet
+      so, was ein einzelnes Rückgängigmachen zurücknimmt.
+      Eine Folge getippter Zeichen kann
       eine Gruppe sein, und ein Befehl aus zwanzig Schritten ist
       eine.</p>
 <p class="para"><code class="methodname">Document.undo</code> wendet die Umkehrungen
       der letzten Gruppe an, die letzte zuerst, und
       <code class="methodname">Document.redo</code> die Schritte der zuletzt
-      zurückgenommenen Gruppe. Keines von beiden wendet an, was
-      aufgeschrieben wurde, als der Schritt zum ersten Mal ausgeführt
-      wurde. Wird ein Schritt zurückgenommen, ist die
-      <em class="emphasis">Antwort</em> der Schritt, der ihn
-      wiederherstellt, und diese Antwort wird über
-      <code class="property">forth</code> geschrieben; wird er
-      wiederhergestellt, ist die Antwort die Umkehrung, die über
-      <code class="property">back</code> geschrieben wird. Der Verlauf besteht
+      zurückgenommenen Gruppe. Beide schreiben den Verlauf dabei neu. Eine
+      Umkehrung ist ein Schritt wie jeder andere; wird sie angewendet, ist
+      die <em class="emphasis">Antwort</em> deshalb wieder deren Umkehrung: der
+      Schritt, der den ersten wiederherstellt. Diese Antwort wird in
+      <code class="property">forth</code> an die Stelle des Schrittes geschrieben,
+      der dort stand; und wird der Schritt wiederhergestellt, kommt die
+      Antwort darauf in <code class="property">back</code>. Der Verlauf besteht
       so immer aus dem, was der Baum zuletzt gesagt hat, mit den Knoten,
       die der Baum zuletzt losgelöst hat.</p>
 <p class="para"><span id="dev-document-history-indexterm-5" class="indexterm"></span>Die Sitzung ruft diese beiden nicht auf. Sie will jeden Schritt

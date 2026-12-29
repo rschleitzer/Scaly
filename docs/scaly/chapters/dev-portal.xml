@@ -187,8 +187,9 @@
             <entry><literal>lang</literal></entry>
             <entry>the books of Scaly, the set
               <filename>docs/scaly-book.xml</filename>, into
-              <filename>docs/website/lang/</filename>, and their cards
-              onto the page of Scaly</entry>
+              <filename>docs/website/lang/</filename>, the German set
+              into <filename role="made">de/</filename> below it, and
+              their cards onto the page of Scaly</entry>
           </row>
           <row>
             <entry><literal>ml</literal></entry>
@@ -544,15 +545,21 @@
         <filename role="made">.htm</filename> behind it and the first
         page is <filename role="made">index.html</filename>
         (<literal>%html-ext%</literal>,
-        <literal>%html-root-ext%</literal>), with a suffix for a second
-        language (<literal>%html-name-suffix%</literal>). The files a
+        <literal>%html-root-ext%</literal>), with a suffix for the
+        German book on machine learning
+        (<literal>%html-name-suffix%</literal>). The way from a page to
+        the top of the site (<literal>%site%</literal>), which is
+        longer for the German pages of the set
+        (<xref linkend="dev-books-languages"/>). The files a
         page names behind the outfit's own: the fonts of the site and
         the books' style sheet (<literal>%html-css-more%</literal>),
         the words of the language, the list of listings that run, and
         the books' script (<literal>%html-script-more%</literal>). And
         three places: the links at the head of every page that lead out
-        of the book, to its PDF, its other language, the tour and the
-        site (<literal>$html-page-top$</literal>); the buttons under
+        of the book, to its PDF, the tour and the site, and in the book
+        on machine learning to its other language, which every page of
+        the set has from the outfit
+        (<literal>$html-page-top$</literal>); the buttons under
         the title of the first page
         (<literal>$html-under-title$</literal>); and a picture, where
         a drawing in SVG is made an <tag>object</tag>, because only an
@@ -821,7 +828,9 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
         the same, a run of <filename>docs/books.sh</filename> first. The
         PDFs of this repository's own books are not kept out: they are
         committed with their pages and are found in any
-        checkout.</para>
+        checkout -- all but those of the German handbooks in
+        <filename role="made">website/lang/de</filename>, which are
+        left out like those of the other repositories.</para>
     </section>
 
     <section xml:id="dev-portal-leaves">

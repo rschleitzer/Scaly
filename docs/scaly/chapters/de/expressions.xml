@@ -1,0 +1,103 @@
+<chapter xml:id="expressions">
+  <title>Ausdrücke</title>
+
+  <section xml:id="expr-overview">
+    <title>Überblick</title>
+    <para><indexterm zone="category-LITERALS"><primary>Literale</primary></indexterm>Ausdrücke sind die Grundeinheiten, mit denen Scaly rechnet. <indexterm><primary>Ausdrücke</primary></indexterm>Jeder
+      Ausdruck wird zu einem Wert ausgewertet; einer, der nichts liefert,
+      liefert das leere Tupel <literal>()</literal>. Ein Ausdruck ist eine
+      <emphasis>Operation</emphasis>: <indexterm significance="preferred"><primary>Operationen</primary></indexterm>eine Folge von Dingen – Werten, Namen,
+      Operatornamen, Tupeln, Vektorliteralen und Blöcken –, die der Compiler
+      von links nach rechts liest. Die Folge hält dabei einen aktuellen Wert,
+      und der <emphasis>Typ</emphasis> dieses Werts sagt, was das nächste Ding
+      bedeutet:</para>
+    <informaltable>
+      <tgroup cols="3">
+        <thead>
+          <row>
+            <entry>aktueller Wert</entry>
+            <entry>nächstes Ding</entry>
+            <entry>Bedeutung</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>keiner, ein Präfix oder einer, der auf seinen Operanden wartet</entry>
+            <entry>ein Operatorname</entry>
+            <entry><indexterm zone="tests-PREFIX-FUNCTIONS"><primary>Operatoren</primary><secondary>als Präfix</secondary></indexterm>ein Präfix: es nimmt den nächsten Wert (<literal>-x</literal>, <literal>a - -2</literal>, <literal>not not a</literal>)</entry>
+          </row>
+          <row>
+            <entry>ein Wert</entry>
+            <entry>ein Operator, den sein Typ deklariert</entry>
+            <entry>dieser Operator; er wartet auf seinen rechten Operanden</entry>
+          </row>
+          <row>
+            <entry>eine Funktion</entry>
+            <entry>ein Tupel</entry>
+            <entry>der Aufruf; das Tupel ist die Argumentliste</entry>
+          </row>
+          <row>
+            <entry>eine Funktion</entry>
+            <entry>ein einzelner anderer Wert</entry>
+            <entry>der Aufruf mit diesem einen Argument (<literal>print "hi"</literal>, <literal>twice -5</literal>)</entry>
+          </row>
+          <row>
+            <entry>ein Typ</entry>
+            <entry>ein Tupel</entry>
+            <entry>die Konstruktion (<literal>Point(1, 2)</literal>)</entry>
+          </row>
+          <row>
+            <entry>ein Typ</entry>
+            <entry>ein Vektorliteral</entry>
+            <entry>die generische Instanz (<literal>Vector[int]</literal>)</entry>
+          </row>
+          <row>
+            <entry>ein Wert</entry>
+            <entry>ein Vektorliteral</entry>
+            <entry><indexterm><primary sortas="[]"><code>[]</code> (Indizierung)</primary></indexterm>die Indizierung (<literal>v[i]</literal>)</entry>
+          </row>
+          <row>
+            <entry>beliebig</entry>
+            <entry><literal>as T</literal>, <literal>is T</literal></entry>
+            <entry><indexterm significance="preferred" zone="tests-CASTS-WHOLE-OPERATION"><primary>Typumwandlungen</primary></indexterm><indexterm significance="preferred" zone="tests-CASTS-WHOLE-OPERATION"><primary><code>as</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-CASTS-WHOLE-OPERATION"><primary><code>is</code> (Schlüsselwort)</primary></indexterm>die Typumwandlung oder der Test der ganzen bisherigen Operation</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para><indexterm><primary>runde Klammern</primary></indexterm><indexterm zone="tests-PARENTHESES-GROUPING"><primary>runde Klammern</primary></indexterm>Runde Klammern bilden ein Tupel (und ein Tupel aus einem Wert ist
+      dieser Wert, deshalb gruppieren sie auch), eckige Klammern ein
+      Vektorliteral, geschweifte Klammern einen Block, und der Punkt greift auf
+      einen Member zu. Nichts sonst gliedert eine Folge: <indexterm significance="preferred"><primary>Operatoren</primary><secondary>Bindungsstärke</secondary></indexterm><indexterm><primary>Vorrang</primary><see>Operatoren</see></indexterm><indexterm><primary>offene Typen</primary></indexterm>Im Compiler gibt es
+      keine Tabelle für den Vorrang. Wie stark Operatoren binden, legt die
+      Standardbibliothek fest, als ein Protokoll aus
+      <emphasis>offenen</emphasis> Typen: <literal>a +</literal> liefert einen
+      Wert, der auf seinen rechten Operanden wartet, und das Protokoll
+      entscheidet, was ein Operator danach bedeutet. <indexterm zone="category-OPERATIONS"><primary>Operationen</primary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary>Operatoren</primary><secondary>Bindungsstärke</secondary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary sortas="*"><code>*</code> <code>/</code> <code>%</code> (Operatoren)</primary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary sortas="+"><code>+</code> <code>-</code> (Operatoren)</primary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary><code>div</code> und <code>mod</code> (Operatoren)</primary></indexterm>Die Stufen, die stärkste
+      zuerst, stehen unter <xref linkend="category-OPERATIONS"/>.</para>
+    <para>Zwei Folgen davon sollten Sie kennen, bevor Sie den Rest dieses
+      Kapitels lesen:</para>
+    <itemizedlist>
+      <listitem>
+        <para><emphasis>Anwenden ist stärker als Warten.</emphasis>
+          <indexterm><primary>Aufrufe</primary><secondary>vor den Operatoren um sie herum</secondary></indexterm><indexterm zone="tests-APPLICATION"><primary>Aufrufe</primary><secondary>vor den Operatoren um sie herum</secondary></indexterm>Was auf einen Operator folgt, nimmt zuerst das, was darauf
+          angewendet wird; erst dann nimmt es der Operator:
+          <literal>a + f(1)</literal> addiert das Ergebnis des Aufrufs,
+          <literal>a + v[i]</literal> das
+          Element.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Ein Aufruf ohne runde Klammern nimmt genau ein
+          Ding.</emphasis> <literal>print f(x)</literal> ist
+          <literal>(print f)(x)</literal>, und das meldet der Compiler; ein
+          Argument, das selbst ein Aufruf, eine Indizierung oder eine
+          Konstruktion ist, braucht seine runden
+          Klammern:<indexterm><primary>Aufrufe</primary><secondary>ohne runde Klammern</secondary></indexterm><indexterm zone="tests-IDENTIFIER-SHAPES"><primary>Bezeichner</primary></indexterm><indexterm zone="tests-LET-BINDINGS"><primary>Bindungen</primary></indexterm><indexterm significance="preferred" zone="tests-LET-BINDINGS"><primary><code>let</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-TUPLES"><primary>Tupel</primary></indexterm><indexterm zone="tests-TUPLE-APPLICATION"><primary>Tupel</primary></indexterm><indexterm zone="tests-FUNCTION-VALUES"><primary>Funktionen</primary><secondary>als Werte</secondary></indexterm><indexterm zone="tests-FUNCTION-VALUES"><primary>Methoden</primary></indexterm><indexterm zone="tests-EQUALITY"><primary sortas="="><code>=</code> (Gleichheit)</primary></indexterm><indexterm zone="tests-EQUALITY"><primary sortas="&lt;&gt;"><code>&lt;&gt;</code> (Ungleichheit)</primary></indexterm><indexterm zone="tests-RELATIONAL"><primary sortas="&lt;"><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> (Vergleich)</primary></indexterm><indexterm zone="tests-BOOLEAN-NEGATION"><primary><code>not</code> (Operator)</primary></indexterm><indexterm zone="tests-BOOLEAN-NEGATION"><primary sortas="~"><filename>~</filename> (Komplement)</primary></indexterm><indexterm significance="preferred" zone="tests-BOOLEAN-AND-OR"><primary><code>and</code> (Operator)</primary></indexterm><indexterm significance="preferred" zone="tests-BOOLEAN-AND-OR"><primary><code>or</code> (Operator)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary sortas="&amp;&amp;"><code>&amp;&amp;</code> <code>||</code> (<code>and</code>, <code>or</code>)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary sortas="&amp;"><code>&amp;</code> <code>|</code> (bitweise)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary><code>xor</code> (Operator)</primary></indexterm><indexterm zone="tests-BIT-SHIFTS"><primary sortas="&lt;&lt;"><code>&lt;&lt;</code> <code>&gt;&gt;</code> (Verschiebungen)</primary></indexterm><indexterm zone="category-LAMBDAS"><primary>Lambdas</primary></indexterm><indexterm zone="tests-LAMBDA-CAPTURES"><primary>Closures</primary></indexterm><indexterm zone="tests-LAMBDA-DELEGATES"><primary><code>delegate</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-CHOOSE-EXPRESSIONS"><primary><code>choose</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-CHOOSE-MULTIPLE-WHEN"><primary><code>when</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-IS-NULL-CHECK"><primary>optionale Werte</primary><secondary>Nulltests</secondary></indexterm><indexterm zone="tests-IS-NULL-CHECK"><primary><code>null</code></primary></indexterm><indexterm zone="tests-OPTIONAL-SUGAR"><primary>optionale Werte</primary><secondary>geschrieben als <code>T?</code></secondary></indexterm><indexterm zone="tests-OPTIONAL-SUGAR"><primary sortas="?"><code>?</code> (optionaler Typ)</primary></indexterm><indexterm zone="category-VARIANT-CONSTRUCTION"><primary>Unions</primary></indexterm><indexterm significance="preferred" zone="tests-VARIANT-IS"><primary><code>is</code> (Schlüsselwort)</primary></indexterm> <literal>print(f(x))</literal>.</para>
+      </listitem>
+    </itemizedlist>
+  </section>
+
+  &generated-expressions;
+
+  &generated-choose;
+
+</chapter>

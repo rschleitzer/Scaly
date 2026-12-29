@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Schriften – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-file.html" title="Kapitel 2. Wie die Datei geschrieben wird">
+<link rel="next" href="dev-images.html" title="Kapitel 4. Bilder und Form-Objekte">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-fonts.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 3. Schriften</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-file.html" title="Kapitel 2. Wie die Datei geschrieben wird"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-images.html" title="Kapitel 4. Bilder und Form-Objekte"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-fonts.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-fonts" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Schriften</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-standard"><span class="label">3.1. </span>Die Standardschriften</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-encode"><span class="label">3.1.1. </span>Vom Zeichen zum Code</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-metrics"><span class="label">3.1.2. </span>Die Breitentabelle</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-decode"><span class="label">3.1.3. </span>UTF-8 lesen</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-standard-object"><span class="label">3.1.4. </span>Was zu einer Standardschrift in die Datei kommt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-record"><span class="label">3.2. </span>Eine übergebene Schrift ist ein Datensatz aus Zahlen</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-parse"><span class="label">3.3. </span>Eine Schriftdatei lesen</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-name"><span class="label">3.3.1. </span>Der Name</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-line"><span class="label">3.3.2. </span>Unter- und Durchstreichung und die Zeilenmaße</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-glyph"><span class="label">3.4. </span>Vom Zeichen zu seiner Glyphe und deren Vorschub</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-kerning"><span class="label">3.5. </span>Unterschneidung</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-math"><span class="label">3.6. </span>Die Konstanten für Formeln</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-text"><span class="label">3.7. </span>Text in einer übergebenen Schrift</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset"><span class="label">3.8. </span>Die Teilschrift</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-objects"><span class="label">3.9. </span>Die fünf Objekte einer übergebenen Schrift</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-files"><span class="label">3.10. </span>Die Schriftdateien eines Verzeichnisses</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-must"><span class="label">3.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-fonts.html#dev-fonts-generated"><span class="label">3.11.1. </span>Die Breitentabelle wird generiert, nie bearbeitet</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-measured"><span class="label">3.11.2. </span>Gemessen wird, was gesetzt wird</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-numbers"><span class="label">3.11.3. </span>In einer Teilschrift behält jede Glyphe ihre Nummer</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-record-whole"><span class="label">3.11.4. </span>Eine Schrift ist ein vollständiger Datensatz oder gar keiner</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-reads"><span class="label">3.11.5. </span>Die Bytes einer Schrift werden mit Funktionen gelesen, die hinter dem Ende 0 liefern</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tables-whole"><span class="label">3.11.6. </span>Eine Schrift wird nur mit allen Tabellen angenommen, aus denen sie gelesen wird</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-cost"><span class="label">3.11.7. </span>Was eine Schrift kostet, richtet sich nach ihren Bytes, nicht nach dem, was ihre Einträge nennen</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-glyph-count"><span class="label">3.11.8. </span>Eine Glyphe, die die Schrift nicht mitzählt, ist die Glyphe 0</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-family-utf8"><span class="label">3.11.9. </span>Eine Familie wird mit allen ihren Buchstaben aufbewahrt und verglichen</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-buffer"><span class="label">3.11.10. </span>Die Bytes einer übergebenen Schrift werden nie verschoben</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-bit-entry"><span class="label">3.11.11. </span>Das Bit einer Glyphe und ihr Eintrag in der Liste gehören zusammen</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-gpos-alone"><span class="label">3.11.12. </span>Eine Schrift mit dem Feature wird nur nach ihm unterschnitten</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-subset-order"><span class="label">3.11.13. </span>Eine Tabelle der Teilschrift wird mitgezählt und steht in der Reihenfolge der Namen</a></li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tiny"><span class="label">3.11.14. </span>Die Schriften der Tests schreibt ein Skript, und sie gehören niemand anderem</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-fonts.html#dev-fonts-tests"><span class="label">3.12. </span>Die Tests, die die Schriften sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-fonts-indexterm-1" class="indexterm"></span>Ein Dokument setzt Text in zwei Arten von Schriften, und das Paket
+    behandelt sie auf zwei Weisen, die außer den Aufrufen, die ein Programm
+    macht, nichts gemeinsam haben. Eine Standardschrift ist eine Nummer und eine
+    Zeile einer Breitentabelle:
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Font<wbr>.scaly</code> und
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code>. Eine
+    übergebene Schrift ist eine Datei, die dort gelesen wird, wo sie liegt:
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>TrueType<wbr>.scaly</code> findet ihre
+    Tabellen, liefert zu einem Zeichen die Glyphe und deren Breite und
+    schreibt die Schrift neu, mit den Glyphen, die ein Dokument benutzt
+    hat. <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Document<wbr>.scaly</code> hält
+    beides zusammen: Das Modul misst, setzt den Text und schreibt die
+    Schriftobjekte.
+    <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>FontFiles<wbr>.scaly</code> steht neben
+    alldem und findet Schriftdateien nach den Namen, die sie tragen. Was
+    ein Programm von alldem hat, steht in <a class="xref" href="ref-fonts.html">Kapitel 12, „Schriften in der Datei“ im Buch <cite>Benutzerhandbuch</cite></a>;
+    dieses Kapitel beschreibt, wie es gemacht ist.</p>
+<p class="para">Eine Schriftdatei ist ein Verzeichnis von Tabellen, jede mit einem
+    Namen aus vier Zeichen: <code class="literal">head</code> mit den Einheiten der
+    Schrift und ihrer Umrandung, <code class="literal">cmap</code> mit der Zuordnung
+    der Zeichen zu den Glyphen, <code class="literal">hmtx</code> mit den Breiten,
+    <code class="literal">glyf</code> mit den Umrissen und so weiter. In allen Zahlen
+    darin steht das höchstwertige Byte vorn. Mehr muss, wer dieses Kapitel liest,
+    vom Inneren einer Schrift vorab nicht wissen; die Tabellen werden dort
+    erklärt, wo sie gelesen werden.</p>
+<section id="dev-fonts-standard" class="section">
+<h2 class="title"><span class="label">3.1. </span>Die Standardschriften</h2>
+<p class="para"><span id="dev-fonts-standard-indexterm-1" class="indexterm"></span><span id="dev-fonts-standard-indexterm-2" class="indexterm"></span>Eine Standardschrift ist nichts als ihre Nummer, 0 bis 11: eine
+      Familie – <code class="constant">PDF_HELVETICA</code> 0,
+      <code class="constant">PDF_TIMES</code> 4, <code class="constant">PDF_COURIER</code>
+      8 – plus <code class="constant">PDF_BOLD</code> 1 plus
+      <code class="constant">PDF_ITALIC</code> 2. Aufbewahrt wird für sie nichts;
+      jede Funktion von <code class="classname">PdfFont</code>, die nach einer
+      Schrift fragt, erwartet die Nummer und rechnet. Bei <code class="constant">PDF_FONT_<wbr>COUNT</code>, also 12,
+      beginnen die Nummern der übergebenen Schriften, und jede Prozedur des
+      Dokuments, die eine Schrift erwartet, fragt zuerst, auf welcher Seite
+      dieser Grenze die Nummer liegt. Zu einer Nummer unter 0 gibt es keine
+      Schrift, ebenso wenig zu einer jenseits der übergebenen Schriften
+      (<a class="xref" href="dev-file.html#dev-file-edges">Abschnitt 2.7.12</a>).</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> select(family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-standard-indexterm-3" class="indexterm"></span><code class="function">select</code> sucht im Familiennamen nach
+      Wörtern, wobei Groß- und Kleinschreibung der Buchstaben A bis Z keine
+      Rolle spielt (<code class="function">names</code>), und zwar in dieser
+      Reihenfolge: Ein Name, der <code class="literal">courier</code>,
+      <code class="literal">mono</code> oder <code class="literal">typewriter</code> enthält,
+      ist Courier; sonst ist einer mit <code class="literal">sans</code>,
+      <code class="literal">helvetica</code> oder <code class="literal">arial</code> Helvetica;
+      sonst ist einer mit <code class="literal">times</code>,
+      <code class="literal">serif</code>, <code class="literal">roman</code>,
+      <code class="literal">palatino</code>, <code class="literal">georgia</code>,
+      <code class="literal">schoolbook</code>, <code class="literal">bookman</code> oder
+      <code class="literal">garamond</code> Times; jeder andere ist Helvetica. Auf
+      die Reihenfolge kommt es an: „Sans Serif“ enthält sowohl
+      <code class="literal">sans</code> als auch <code class="literal">serif</code> und ist
+      Helvetica, weil die zweite Prüfung vor der dritten kommt.</p>
+<section id="dev-fonts-encode" class="section">
+<h3 class="title"><span class="label">3.1.1. </span>Vom Zeichen zum Code</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> encode(ch: u32) <span class="k">returns</span> u8</code></pre>
+<p class="para"><span id="dev-fonts-encode-indexterm-1" class="indexterm"></span><span id="dev-fonts-encode-indexterm-2" class="indexterm"></span><span id="dev-fonts-encode-indexterm-3" class="indexterm"></span>Text in den Standardschriften wird in der Kodierung geschrieben,
+        die in einem PDF WinAnsiEncoding heißt: Windows-Codepage 1252, ein
+        Byte pro Zeichen. <code class="function">encode</code> liefert den Code
+        eines Zeichens und 0 für eines, das der Kodierung fehlt. Die
+        Zeichen von U+0020 bis U+007E und von U+00A0 bis U+00FF sind ihre
+        eigenen Codes. Auf den Codes 128 bis 159 liegen Zeichen von anderen
+        Stellen in Unicode – das Eurozeichen, die Gedankenstriche, die
+        typografischen Anführungszeichen –, und die Tabelle
+        <code class="constant">PDF_WINANSI_HIGH</code> enthält zu jedem dieser Codes
+        das Zeichen, und 0 für die fünf Codes, die die Kodierung undefiniert
+        lässt; <code class="function">encode</code> durchsucht sie. Zuletzt kommen
+        einige Zeichen, die der Kodierung fehlen und für die ein anderes
+        einsteht: Die Trennstriche U+2010 und U+2011 und das Minuszeichen
+        U+2212 werden zum Bindestrich-Minus, die Leerzeichen fester Breite
+        U+2000 bis U+200A zum Leerzeichen, der waagerechte Strich U+2015
+        zum Geviertstrich. <code class="function">has_character</code> fragt
+        <code class="function">encode</code> und versteht eine 0 als Nein. Wer damit
+        setzt oder misst, nimmt anstelle einer 0 den Code des Fragezeichens,
+        0x3F: <code class="function">PdfFont<wbr>.text_<wbr>width</code>,
+        <code class="function">PdfDocument<wbr>.advance</code> und
+        <code class="function">show_text</code> tun das übereinstimmend
+        (<a class="xref" href="dev-fonts.html#dev-fonts-measured">Abschnitt 3.11.2</a>).</p>
+</section>
+<section id="dev-fonts-metrics" class="section">
+<h3 class="title"><span class="label">3.1.2. </span>Die Breitentabelle</h3>
+<p class="para"><span id="dev-fonts-metrics-indexterm-1" class="indexterm"></span><span id="dev-fonts-metrics-indexterm-2" class="indexterm"></span><span id="dev-fonts-metrics-indexterm-3" class="indexterm"></span><code class="constant">PDF_METRICS</code> ist ein einziges Array aus
+        ganzen Zahlen: Für jede der acht Proportionalschriften steht darin,
+        in der Reihenfolge ihrer Nummern, eine Zeile mit
+        <code class="constant">PDF_METRICS_ROW</code>, also 224, Breiten: denen der
+        Codes 32 bis 255 in Tausendsteln der Schriftgröße.
+        <code class="function">width</code> liefert für eine Schrift ab
+        <code class="constant">PDF_COURIER</code> 600, gleich für welchen Code – die
+        vier Courier-Schriften haben keine Zeile –, 0 für einen Code unter
+        32 und für eine Schriftnummer unter 0 und sonst den Eintrag an der
+        Stelle Schriftnummer mal 224 plus Code minus 32. Ein Code, den die
+        Kodierung undefiniert lässt, hat die Breite 0.</p>
+<p class="para">Die Datei ist generiert.
+        <code class="filename">tools/<wbr>metrics.py</code> liest die Metrikdateien von
+        Adobe (Adobe Font Metrics) für die acht Schriften in
+        <code class="filename">tools<span class="nb">/a</span>fm/</code>. Eine solche Datei hat für jede
+        Glyphe der Schrift eine Zeile mit ihrer Breite
+        (<code class="literal">WX</code>) und ihrem Namen (<code class="literal">N</code>), und
+        auf den Namen kommt es an: Das Skript kennt zu jedem Code der
+        Kodierung den Glyphennamen – <code class="literal">space</code> bis
+        <code class="literal">asciitilde</code> für 32 bis 126,
+        <code class="literal">Euro</code> und seine Nachbarn für 128 bis 159,
+        <code class="literal">exclamdown</code> bis <code class="literal">ydieresis</code> ab
+        161, dazu <code class="literal">space</code> bei 160 und
+        <code class="literal">hyphen</code> bei 173 – und schreibt für jeden Code die
+        Breite der Glyphe dieses Namens, und 0, wenn der Code keine hat. Es
+        schreibt auch die Tabelle <code class="constant">PDF_WINANSI_HIGH</code>,
+        und zwar nach dem, was Pythons eigene Codepage 1252 zu den Codes
+        128 bis 159 angibt. Mit <code class="option"><span class="nb">--c</span>heck</code> schreibt es nichts
+        und vergleicht die Datei im Quellbaum mit dem, was es schreiben
+        würde.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tools/metrics.py --check</code></pre>
+</section>
+<section id="dev-fonts-decode" class="section">
+<h3 class="title"><span class="label">3.1.3. </span>UTF-8 lesen</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> decode(text: Slice[u8], at: size_t) <span class="k">returns</span> u32
+<span class="k">function</span> decoded(text: Slice[u8], at: size_t) <span class="k">returns</span> size_t</code></pre>
+<p class="para"><span id="dev-fonts-decode-indexterm-1" class="indexterm"></span><span id="dev-fonts-decode-indexterm-2" class="indexterm"></span><span id="dev-fonts-decode-indexterm-3" class="indexterm"></span>Jeder Durchlauf durch einen Text besteht im Paket aus denselben
+        zwei Aufrufen: <code class="function">decode</code> liefert das Zeichen, das
+        an einer Stelle beginnt, <code class="function">decoded</code> die Anzahl
+        der Bytes, die es belegt. <code class="function">decoded</code> liest am
+        ersten Byte die Länge ab – zwei, drei oder vier Bytes – und liefert
+        1, wenn so viele Bytes nicht da sind, wenn eines davon kein
+        Fortsetzungsbyte ist und für ein Byte, mit dem überhaupt kein
+        Zeichen beginnt. Für ein solches Byte liefert
+        <code class="function">decode</code> U+FFFD. Ein Text, der kein UTF-8 ist,
+        hält einen Durchlauf also nie an, und nie wird hinter dem Ende des
+        Textes gelesen: Jedes Byte, das nirgends hineinpasst, ist ein
+        U+FFFD; eine Standardschrift setzt es als Fragezeichen, und in einer
+        übergebenen Schrift wird es nachgeschlagen wie jedes andere Zeichen.
+        Geprüft wird nur die Form; ein Zeichen, das mit mehr Bytes
+        geschrieben ist, als es braucht, wird so genommen, wie es
+        dasteht.</p>
+</section>
+<section id="dev-fonts-standard-object" class="section">
+<h3 class="title"><span class="label">3.1.4. </span>Was zu einer Standardschrift in die Datei kommt</h3>
+<p class="para"><span id="dev-fonts-standard-object-indexterm-1" class="indexterm"></span><code class="function">show_text</code> setzt das Bit der Schrift in
+        <code class="property">fonts_used</code>, wandelt den Text in Codes um und
+        schreibt sie als Zeichenkette. Für jedes gesetzte Bit schreibt
+        <code class="function">finish</code> ein Objekt: ein Dictionary mit
+        <code class="literal"><span class="nb">/S</span>ubtype <span class="nb">/T</span>ype1</code>, dem Namen, den
+        <code class="function">base_name</code> liefert, als
+        <code class="literal"><span class="nb">/B</span>aseFont</code> und <code class="literal"><span class="nb">/E</span>ncoding
+        <span class="nb">/W</span>inAnsiEncoding</code>. Auf einer Seite heißt die Schrift
+        <code class="literal"><span class="nb">/F</span></code>, gefolgt von ihrer Nummer plus eins. Die
+        Funktionen <code class="function">ascender</code> und
+        <code class="function">descender</code> liefern drei feste Zahlenpaare, eines
+        für jede Familie, in Tausendsteln der Größe;
+        <code class="function">PdfDocument<wbr>.descent</code> verwendet die zweite Zahl
+        des Paars.</p>
+</section>
+</section>
+<section id="dev-fonts-record" class="section">
+<h2 class="title"><span class="label">3.2. </span>Eine übergebene Schrift ist ein Datensatz aus Zahlen</h2>
+<p class="para"><span id="dev-fonts-record-indexterm-1" class="indexterm"></span><span id="dev-fonts-record-indexterm-2" class="indexterm"></span><span id="dev-fonts-record-indexterm-3" class="indexterm"></span><span id="dev-fonts-record-indexterm-4" class="indexterm"></span><span id="dev-fonts-record-indexterm-5" class="indexterm"></span>Aus einer Schriftdatei wird nichts aufgebaut: keine Liste der
+      Glyphen, keine Zuordnung der Zeichen, keine Tabelle der Paare.
+      <code class="function">add_font</code> hängt die Bytes der Datei an den Puffer
+      <code class="property">font_data</code> des Dokuments an, in dem die Dateien
+      aller übergebenen Schriften hintereinanderliegen, und
+      <code class="function">PdfTrueType<wbr>.parse</code> hängt an
+      <code class="property">font_records</code> einen Datensatz aus 47 ganzen
+      Zahlen (<code class="constant">PTT_SIZE</code>) an und an
+      <code class="property">font_names</code> den PostScript-Namen der Schrift. Der
+      Datensatz gibt an, wo im Puffer die Tabellen der Schrift liegen, und
+      enthält die wenigen Werte, die ein PDF verlangt. Jede Frage – welche
+      Glyphe, wie breit, welche Unterschneidung – wird aus den Tabellen
+      beantwortet, wie sie dastehen, und zwar von einer Funktion, der der
+      Puffer, die Liste der Datensätze und die Stelle <code class="literal">r</code>
+      übergeben werden, an der der Datensatz der Schrift beginnt. Der Typ
+      <code class="classname">PdfTrueType</code> selbst enthält nichts; seine
+      Prozeduren werden für den Typ aufgerufen.</p>
+<p class="para">Die Nummer, die <code class="function">add_font</code> liefert, ist
+      <code class="constant">PDF_FONT_<wbr>COUNT</code> plus die Anzahl der Datensätze
+      vor diesem, und jede Prozedur des Dokuments findet den Datensatz
+      wieder: Seine Stelle ist die Nummer minus 12, multipliziert mit
+      <code class="constant">PTT_SIZE</code>. Neben dem Datensatz führt das Dokument
+      für jede Schrift drei eigene Zahlen in
+      <code class="property">font_state</code>
+      (<code class="constant">PDF_FONT_REC</code>): wo in
+      <code class="property">glyphs_used</code>, das für jede Glyphe jeder Schrift
+      ein Bit hat, die Bits der Schrift beginnen; ob auf einer Seite Text in
+      ihr gesetzt wurde; und die Nummer ihres ersten Objekts, die
+      <code class="function">finish</code> vergibt.</p>
+<p class="para">Es folgen die Felder eines Datensatzes mit den Konstanten, die
+      ihre Stellen benennen. Ein Offset zählt vom Anfang von
+      <code class="property">font_data</code> an; ein Wert „der Schrift“ ist in den
+      eigenen Einheiten der Schrift angegeben.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 40%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Feld</th>
+<th class="entry" scope="col">was es enthält</th>
+<th class="entry" scope="col">gelesen aus</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PTT_UNITS</code> 0</td>
+<td class="entry">wie viele Einheiten der Schrift ihre Größe
+              ausmachen</td>
+<td class="entry"><code class="literal">head</code>, Byte 18</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_GLYPHS</code> 1</td>
+<td class="entry">die Anzahl der Glyphen</td>
+<td class="entry"><code class="literal">maxp</code>, Byte 4</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_METRICS</code> 2</td>
+<td class="entry">wie viele Glyphen einen eigenen Vorschub haben</td>
+<td class="entry"><code class="literal">hhea</code>, Byte 34</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_ASCENDER</code> 3,
+              <code class="constant">PTT_DESCENDER</code> 4</td>
+<td class="entry">Oberlänge und Unterlänge, die zweite negativ</td>
+<td class="entry"><code class="literal">hhea</code>, Bytes 4 und 6</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_BOX</code> 5 bis 8</td>
+<td class="entry">die Umrandung aller Glyphen: kleinstes x, kleinstes y,
+              größtes x, größtes y</td>
+<td class="entry"><code class="literal">head</code>, Bytes 36 bis 43</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_ITALIC</code> 9</td>
+<td class="entry">der Neigungswinkel der Kursiven in ganzen Grad</td>
+<td class="entry"><code class="literal">post</code>, Byte 4 (der ganzzahlige Teil
+              einer gebrochenen Zahl); 0 ohne die Tabelle</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_MAP</code> 10,
+              <code class="constant">PTT_MAP_<wbr>FORMAT</code> 11</td>
+<td class="entry">der Offset der gewählten Zeichentabelle und ihr Format,
+              4 oder 12</td>
+<td class="entry"><code class="literal">cmap</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_LONG</code> 12</td>
+<td class="entry">1: die Stellen der Glyphen sind je vier Bytes lang;
+              0: zwei, und sie zählen Bytepaare</td>
+<td class="entry"><code class="literal">head</code>, Byte 50</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_HEAD</code> 13,
+              <code class="constant">PTT_HHEA</code> 15,
+              <code class="constant">PTT_HMTX</code> 17,
+              <code class="constant">PTT_MAXP</code> 19,
+              <code class="constant">PTT_LOCA</code> 21,
+              <code class="constant">PTT_GLYF</code> 23,
+              <code class="constant">PTT_CVT</code> 25,
+              <code class="constant">PTT_FPGM</code> 27,
+              <code class="constant">PTT_PREP</code> 29</td>
+<td class="entry">je zwei Zahlen: der Offset der Tabelle und ihre Länge;
+              zwei Nullen für eine Tabelle, die es nicht gibt: eine der
+              letzten drei oder, bei PostScript-Umrissen,
+              <code class="literal">loca</code> und <code class="literal">glyf</code></td>
+<td class="entry">dem Tabellenverzeichnis
+              (<code class="function">add_table</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_NAME</code> 31, 32</td>
+<td class="entry">wo in <code class="property">font_names</code> der
+              PostScript-Name beginnt, und seine Länge</td>
+<td class="entry"><code class="literal">name</code>, Name 6</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_STYLE</code> 33</td>
+<td class="entry">Bit 0 fett, Bit 1 kursiv</td>
+<td class="entry"><code class="literal">head</code>, Byte 44</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_UNDERLINE</code> 34,
+              <code class="constant">PTT_UNDERLINE_<wbr>THICKNESS</code> 35</td>
+<td class="entry">wo die Unterstreichung liegt (negativ: unter der
+              Grundlinie) und wie stark sie ist; 0: nicht angegeben</td>
+<td class="entry"><code class="literal">post</code>, Bytes 8 und 10</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_STRIKE</code> 36,
+              <code class="constant">PTT_CAP_<wbr>HEIGHT</code> 37</td>
+<td class="entry">wie hoch über der Grundlinie die Durchstreichung liegt,
+              und die Versalhöhe; 0: nicht angegeben</td>
+<td class="entry"><code class="literal">OS<span class="nb">/2</span></code>, Byte 28, und Byte 88 einer
+              Tabelle der Version 2 oder höher</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_FILE</code> 38,
+              <code class="constant">PTT_FILE_<wbr>LENGTH</code> 39</td>
+<td class="entry">wo die ganze Datei beginnt und wie lang sie ist</td>
+<td class="entry">dem Puffer, wie er ist, wenn die Schrift angenommen
+              wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_MATH</code> 40, 41</td>
+<td class="entry">der Offset und die Länge der Tabelle für Formeln;
+              0: keine</td>
+<td class="entry">dem Tabellenverzeichnis</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_KERN</code> 42,
+              <code class="constant">PTT_LOOKUPS</code> 43</td>
+<td class="entry">die Unterschneidung: siehe
+              <a class="xref" href="dev-fonts.html#dev-fonts-kerning">Abschnitt 3.5</a></td>
+<td class="entry"><code class="literal">GPOS</code> oder <code class="literal">kern</code>
+              (<code class="function">add_kerning</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PTT_LINE_<wbr>ASCENT</code> 44,
+              <code class="constant">PTT_LINE_<wbr>DESCENT</code> 45,
+              <code class="constant">PTT_LINE_GAP</code> 46</td>
+<td class="entry">die Zeilenmaße: über der Grundlinie, darunter (nach
+              unten gezählt) und der Zwischenraum zwischen zwei
+              Zeilen</td>
+<td class="entry"><code class="literal">hhea</code> oder <code class="literal">OS<span class="nb">/2</span></code>
+              (<code class="function">add_line</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-fonts-parse" class="section">
+<h2 class="title"><span class="label">3.3. </span>Eine Schriftdatei lesen</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> parse(data: Slice[u8], file: size_t, <span class="k">mutable</span> records: ref[Array[int]], <span class="k">mutable</span> names: ref[Array[u8]]) <span class="k">returns</span> bool</code></pre>
+<p class="para"><span id="dev-fonts-parse-indexterm-1" class="indexterm"></span><code class="function">parse</code> liest die Datei, die in
+      <code class="literal">data</code> bei <code class="literal">file</code> beginnt, und
+      liefert, ob sie eine Schrift ist, die das Paket verwenden kann. Die
+      Schritte:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Eine Datei mit weniger als zwölf Bytes ist keine
+          Schrift.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-parse-indexterm-2" class="indexterm"></span>Eine Datei, die mit <code class="literal">ttcf</code> beginnt, ist eine
+          Sammlung: Die vier Bytes ab Byte 12 sind der Offset des
+          Tabellenverzeichnisses ihrer ersten Schrift, und dieses
+          Verzeichnis wird gelesen. Die Offsets der Tabellen darin zählen
+          vom Anfang der Datei an, wie in jeder Schrift; für eine Schrift
+          mit TrueType-Umrissen ändert sich also sonst nichts. Eine mit
+          PostScript-Umrissen wird als Schriftdatei eingebettet, und die
+          Sammlung selbst ist keine Schriftdatei, die ein PDF-Reader annimmt:
+          <code class="function">single</code> schreibt die Tabellen der ersten
+          Schrift als eigene Datei, wenn das Dokument geschrieben
+          wird.</p>
+</li>
+<li class="listitem"><p class="para">Das Tabellenverzeichnis beginnt mit einer Version. Drei
+          werden angenommen: 0x00010000 und die Zeichen
+          <code class="literal">true</code> für TrueType-Umrisse,
+          <code class="literal">OTTO</code> für PostScript-Umrisse.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">entry</code> schlägt eine Tabelle nach ihrem
+          Namen nach: Die Anzahl der Tabellen steht bei Byte 4 des
+          Verzeichnisses, und die Einträge von je sechzehn Bytes – Name,
+          Prüfsumme, Offset, Länge – folgen ab Byte 12. Gebraucht werden
+          <code class="literal">head</code>, <code class="literal">hhea</code>,
+          <code class="literal">hmtx</code>, <code class="literal">maxp</code> und
+          <code class="literal">cmap</code>; bei TrueType-Umrissen auch
+          <code class="literal">loca</code> und <code class="literal">glyf</code>, bei
+          PostScript-Umrissen die Tabelle, deren Name aus
+          <code class="literal">CFF</code> und einem Leerzeichen besteht.</p>
+</li>
+<li class="listitem"><p class="para">Jede dieser Tabellen muss vollständig in der Datei liegen.
+          Das prüft <code class="function">whole</code>: Die Tabelle beginnt hinter
+          den zwölf Bytes am Kopf der Datei, endet innerhalb des Puffers
+          und ist so lang wie das, was an festen Stellen aus ihr gelesen
+          wird – 54 Bytes von <code class="literal">head</code>, 36 von
+          <code class="literal">hhea</code>, 6 von <code class="literal">maxp</code>, je 4 von
+          <code class="literal">cmap</code> und von <code class="literal">CFF</code>. Von einer
+          Schrift mit PostScript-Umrissen wird mehr verlangt: Ihr
+          Tabellenverzeichnis liegt mit jedem Eintrag, den es zählt, im
+          Puffer, ebenso jede Tabelle, die ein Eintrag nennt, sofern sie
+          nicht leer ist, und die Tabellen einer Schrift aus einer Sammlung
+          sind zusammen nicht länger als der Puffer vom Anfang der Sammlung
+          an (<a class="xref" href="dev-fonts.html#dev-fonts-tables-whole">Abschnitt 3.11.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-parse-indexterm-3" class="indexterm"></span>Die Tabelle <code class="literal">cmap</code> führt Zeichentabellen auf,
+          jede für eine Plattform und eine Kodierung und jede in einem
+          Format. Jede bekommt einen Rang, und die mit dem höchsten wird
+          genommen: 4 für Format 12 auf Plattform 3, Kodierung 10 (ganz
+          Unicode, für Windows angelegt); 3 für Format 12 auf Plattform 0;
+          2 für Format 4 auf Plattform 3, Kodierung 1 (die Basisebene, für
+          Windows); 1 für Format 4 auf Plattform 0. Von zweien mit
+          demselben Rang bleibt die erste. Eine Schrift, von deren
+          Zeichentabellen keine einen Rang hat, wird abgelehnt.</p>
+</li>
+<li class="listitem"><p class="para">Eine Schrift mit 0 Einheiten wird abgelehnt: Jedes Maß wird
+          durch diese Zahl geteilt. Abgelehnt wird auch eine, die keine
+          Glyphe zählt: Sie hat nicht einmal die Glyphe 0, die für alles
+          steht, was einer Schrift fehlt.</p>
+</li>
+<li class="listitem"><p class="para">Der Datensatz wird angehängt, Feld für Feld.</p>
+</li>
+</ol>
+</div>
+<p class="para">Jedes <code class="literal">return false</code> von
+      <code class="function">parse</code> steht vor dem ersten
+      <code class="literal">records.add</code>. Darauf beruht
+      <a class="xref" href="dev-fonts.html#dev-fonts-record-whole">Abschnitt 3.11.4</a>.
+      <code class="function">add_table</code> schreibt die beiden Zahlen einer
+      Tabelle aus deren Eintrag im Tabellenverzeichnis und zwei Nullen,
+      wenn es keinen Eintrag gibt oder die Tabelle über den Puffer
+      hinausreichen würde. Das Zweite kann nur bei einer Tabelle vorkommen,
+      auf die die Schrift verzichten kann, einer der Hinting-Tabellen oder
+      <code class="literal">MATH</code>: Die anderen sind schon geprüft. Bei einer
+      Schrift, die als eine mit PostScript-Umrissen angenommen wird,
+      übergibt <code class="function">parse</code> der Prozedur
+      <code class="function">add_table</code> für <code class="literal">loca</code> und
+      <code class="literal">glyf</code> keinen Eintrag, was auch immer das
+      Tabellenverzeichnis der Schrift nennt. Deshalb besagt ein Zahlenpaar
+      aus Nullen bei <code class="literal">glyf</code>, dass die Umrisse PostScript-Umrisse sind
+      (<code class="function">is_postscript</code>), und nichts anderes.</p>
+<section id="dev-fonts-name" class="section">
+<h3 class="title"><span class="label">3.3.1. </span>Der Name</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> name(data: Slice[u8], table: size_t, which: int, <span class="k">mutable</span> to: ref[Array[u8]])
+<span class="k">procedure</span> name_as(data: Slice[u8], table: size_t, which: int, all: bool, <span class="k">mutable</span> to: ref[Array[u8]])</code></pre>
+<p class="para"><span id="dev-fonts-name-indexterm-1" class="indexterm"></span><span id="dev-fonts-name-indexterm-2" class="indexterm"></span>Die Tabelle <code class="literal">name</code> enthält die Namen der Schrift
+        mehrfach, für verschiedene Plattformen und Sprachen.
+        <code class="function">name</code> hängt einen davon als einfache Zeichen
+        an; <code class="literal">which</code> ist 6 für den PostScript-Namen, 1 für
+        die Familie. Unter den Datensätzen dieses Namens gewinnt der höchste
+        Rang: 4 für einen Windows-Datensatz (Plattform 3) in amerikanischem
+        Englisch (Sprache 1033), 3 für jeden anderen Windows-Datensatz, 2
+        für einen Macintosh-Datensatz (Plattform 1), 1 für die übrigen. Ein
+        Macintosh-Datensatz hat ein Byte pro Zeichen; alle anderen werden
+        mit zwei Bytes pro Zeichen gelesen, das höherwertige zuerst. Alles, was
+        kein Zeichen von U+0020 bis U+007E ist, wird zu einem Fragezeichen.
+        Bei einer Schrift ohne den Namen ist er leer, und ihre Objekte
+        heißen dann <code class="literal">Font</code>.</p>
+<p class="para"><span id="dev-fonts-name-indexterm-3" class="indexterm"></span><code class="function">name</code> ist <code class="function">name_as</code> mit dem
+        Wert falsch für <code class="literal">all</code>. Ist der Wert wahr, wird ein
+        Name mit zwei Bytes pro Zeichen als UTF-8 angehängt, mit jedem
+        Zeichen, das er hat; die zwei Hälften eines Surrogatpaars werden dabei zu einem
+        Zeichen zusammengesetzt. Nur ein Steuerzeichen von ASCII und ein
+        halbes Paar für sich allein werden zu Fragezeichen. Ein
+        Macintosh-Datensatz behält seine Fragezeichen in beiden Fällen, denn
+        seine Bytes jenseits von ASCII haben eine eigene Kodierung. Der
+        PostScript-Name des Datensatzes wird auf die erste Art gelesen, weil
+        das Format ihn in ASCII verlangt; die Familie einer Schriftdatei
+        wird auf die zweite Art gelesen
+        (<a class="xref" href="dev-fonts.html#dev-fonts-files">Abschnitt 3.10</a>).</p>
+</section>
+<section id="dev-fonts-line" class="section">
+<h3 class="title"><span class="label">3.3.2. </span>Unter- und Durchstreichung und die Zeilenmaße</h3>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_line(data: Slice[u8], file: size_t, hhea_at: size_t, entry: size_t, <span class="k">mutable</span> records: ref[Array[int]])</code></pre>
+<p class="para"><span id="dev-fonts-line-indexterm-1" class="indexterm"></span><span id="dev-fonts-line-indexterm-2" class="indexterm"></span>Die Unterstreichung kommt aus der Tabelle
+        <code class="literal">post</code>, die Durchstreichung und die Versalhöhe aus
+        <code class="literal">OS<span class="nb">/2</span></code>; bei einer Schrift ohne die jeweilige
+        Tabelle stehen dort Nullen, und die Funktionen des Dokuments, die
+        diese Werte liefern, setzen dafür einen Bruchteil der Größe
+        ein.</p>
+<p class="para">Die Zeilenmaße sind drei Zahlen, die
+        <code class="function">add_line</code> zuletzt anhängt. Ausgangspunkt ist
+        <code class="literal">hhea</code>: die Oberlänge, die Unterlänge mit
+        umgekehrtem Vorzeichen, sodass sie nach unten zählt, und der
+        Zeilenzwischenraum. Hat die Schrift eine Tabelle
+        <code class="literal">OS<span class="nb">/2</span></code>, die nach ihrem Eintrag im
+        Tabellenverzeichnis mindestens 78 Bytes lang ist – so weit reicht
+        die älteste Form der Tabelle, und das genügt für alles, was hier
+        gelesen wird –, werden die drei typografischen Werte bei den Bytes
+        68, 70 und 72 betrachtet. Sind alle drei 0, gilt die Tabelle als
+        eine, die nichts angibt, und es bleibt bei den Werten von
+        <code class="literal">hhea</code>. Sonst entscheidet Bit 7 des Feldes bei
+        Byte 62: Ist es gesetzt, sind die typografischen Werte die
+        Zeilenmaße. Ist es nicht gesetzt, sind Oberlänge und Unterlänge die
+        beiden Windows-Werte bei den Bytes 74 und 76, und der Zwischenraum
+        ist der Betrag, um den die Zeile von <code class="literal">hhea</code> –
+        Oberlänge, Unterlänge und ein Zwischenraum über 0 zusammen – höher
+        ist als diese beiden, nie weniger als 0. Was ein Programm davon
+        sieht, steht in <a class="xref" href="ref-fonts.html#ref-fonts-line">Abschnitt 12.6, „Die Zeilenmaße einer Schrift“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+</section>
+<section id="dev-fonts-glyph" class="section">
+<h2 class="title"><span class="label">3.4. </span>Vom Zeichen zu seiner Glyphe und deren Vorschub</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> glyph(data: Slice[u8], records: ref[Array[int]], r: size_t, ch: u32) <span class="k">returns</span> int
+<span class="k">function</span> advance(data: Slice[u8], records: ref[Array[int]], r: size_t, glyph: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-glyph-indexterm-1" class="indexterm"></span><span id="dev-fonts-glyph-indexterm-2" class="indexterm"></span><code class="function">glyph</code> liefert die Nummer der Glyphe eines
+      Zeichens, und 0, wenn die Schrift keine hat: Jede Schrift hat
+      die Glyphe 0 für das, was ihr fehlt. <code class="function">mapped</code>
+      fragt die Zeichentabelle, und <code class="function">glyph</code> gibt die
+      Antwort weiter, wenn die Schrift eine solche Glyphe zählt; sonst
+      liefert die Funktion 0 (<a class="xref" href="dev-fonts.html#dev-fonts-glyph-count">Abschnitt 3.11.8</a>). Die
+      beiden Formate werden verschieden durchsucht.</p>
+<p class="para">Eine Zeichentabelle im Format 12 ist eine sortierte Liste von
+      Gruppen zu je zwölf Bytes: ein erstes Zeichen, ein letztes Zeichen,
+      die Glyphe des ersten. Die Anzahl der Gruppen steht bei Byte 12 der
+      Zeichentabelle, und die Gruppen beginnen bei Byte 16. Eine binäre
+      Suche findet die Gruppe, in der ein Zeichen liegt; seine Glyphe ist
+      die erste Glyphe der Gruppe plus der Abstand des Zeichens vom ersten
+      Zeichen der Gruppe.</p>
+<p class="para">Eine Zeichentabelle im Format 4 deckt nur die Basisebene ab – ein
+      Zeichen über U+FFFF hat darin keine Glyphe – und ist aus Segmenten
+      aufgebaut. Bei Byte 6 steht deren doppelte Anzahl, und ab Byte 14
+      folgen hintereinander vier Arrays mit je zwei Bytes pro Segment: das
+      letzte Zeichen jedes Segments, dann, hinter zwei Bytes ohne
+      Bedeutung, die ersten Zeichen, die Deltas und die Bereichsoffsets.
+      Eine binäre Suche über die letzten Zeichen findet das erste Segment,
+      das nicht vor dem gesuchten Zeichen endet; liegt das Zeichen vor dem
+      ersten dieses Segments, hat es keine Glyphe. Ist der Bereichsoffset
+      des Segments 0, so ist die Glyphe das Zeichen plus das Delta, auf
+      sechzehn Bit gekürzt. Sonst ist der Bereichsoffset ein Abstand in
+      Bytes, gerechnet von seiner eigenen Stelle bis zu einer Liste der
+      Glyphen für die Zeichen des Segments: Dort wird der Eintrag dieses
+      Zeichens gelesen; eine 0 bedeutet, dass es keine Glyphe gibt, und zu
+      jedem anderen Wert wird das Delta addiert.</p>
+<p class="para"><span id="dev-fonts-glyph-indexterm-3" class="indexterm"></span>Die Tabelle <code class="literal">hmtx</code> hat für die ersten
+      <code class="constant">PTT_METRICS</code> Glyphen je vier Bytes: den Vorschub
+      der Glyphe und ihre linke Vorbreite. Eine Schrift, deren letzte
+      Glyphen alle gleich breit sind, lässt deren Einträge weg; deshalb
+      liest <code class="function">advance</code> für jede Glyphe ab dieser Nummer
+      den letzten Eintrag.</p>
+</section>
+<section id="dev-fonts-kerning" class="section">
+<h2 class="title"><span class="label">3.5. </span>Unterschneidung</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> add_kerning(data: Slice[u8], file: size_t, entry: size_t, old: size_t, <span class="k">mutable</span> records: ref[Array[int]])
+<span class="k">function</span> kern(data: Slice[u8], records: ref[Array[int]], r: size_t, first: int, second: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-kerning-indexterm-1" class="indexterm"></span><span id="dev-fonts-kerning-indexterm-2" class="indexterm"></span>Eine Schrift gibt an einer von zwei Stellen an, wie viel enger ein
+      Paar von Glyphen zusammensteht. <code class="function">add_kerning</code>
+      entscheidet ein für alle Mal, wenn die Schrift angenommen wird,
+      welche der beiden gilt, und hinterlegt zwei Zahlen im Datensatz;
+      <code class="function">kern</code> beantwortet von dort aus die Frage nach
+      einem Paar. Was ein Programm davon hat, steht in
+      <a class="xref" href="ref-fonts.html#ref-fonts-kerning">Abschnitt 12.5, „Unterschneidung“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<p class="para"><span id="dev-fonts-kerning-indexterm-3" class="indexterm"></span>Die Tabelle <code class="literal">GPOS</code> hat drei Listen: die der
+      Schriftsysteme, die der Features und die der Lookups. Ein
+      Schriftsystem nennt Sprachsysteme, ein Sprachsystem nennt Features
+      nach ihrer Stelle in der Liste, und ein Feature nennt Lookups, die die
+      Arbeit tun. <code class="function">add_kerning</code> nimmt das
+      Standard-Sprachsystem des Schriftsystems <code class="literal">latn</code>,
+      sonst das von <code class="literal">DFLT</code>, und von dessen Features das
+      erste, das <code class="literal">kern</code> heißt. Findet sich so keines –
+      weil es kein solches Schriftsystem gibt oder weil keines seiner
+      Features das gesuchte ist –, nimmt die Prozedur das erste Feature
+      <code class="literal">kern</code> der ganzen Liste. Ist ein Feature gefunden,
+      so ist <code class="constant">PTT_KERN</code> der Offset des Features und
+      <code class="constant">PTT_LOOKUPS</code> der Offset der Liste der
+      Lookups.</p>
+<p class="para"><span id="dev-fonts-kerning-indexterm-4" class="indexterm"></span><span id="dev-fonts-kerning-indexterm-5" class="indexterm"></span><code class="function">kern</code> geht dann die Lookups durch, die das
+      Feature nennt, und addiert, was jeder für das Paar angibt.
+      <code class="function">pair_lookup</code> liest einen Lookup vom Typ 2,
+      Anpassungen von Paaren, oder vom Typ 9, eine Erweiterung, deren
+      Untertabellen nur den wahren Typ und einen längeren Offset zur wahren
+      Untertabelle angeben; jeder andere Typ ergibt 0. Von den Untertabellen
+      eines Lookups gilt die erste, die das Paar enthält.
+      <code class="function">pair_value</code> liest eine einzelne Untertabelle. Die
+      Funktion fragt <code class="function">coverage</code>, ob die erste Glyphe in
+      der Untertabelle überhaupt vorkommt; wenn nicht, liefert sie
+      <code class="constant">PTT_NO_PAIR</code>, eine Zahl, um die keine Schrift
+      unterschneidet. Daraufhin geht <code class="function">pair_lookup</code> zur
+      nächsten Untertabelle weiter. Danach kommt es auf das Format der
+      Untertabelle an:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Format 1 hat für jede abgedeckte erste Glyphe eine sortierte
+          Liste zweiter Glyphen, jede mit ihren Werten; eine binäre Suche
+          findet die zweite Glyphe, und ein Paar, das nicht aufgeführt ist,
+          ergibt <code class="constant">PTT_NO_PAIR</code>.</p>
+</li>
+<li class="listitem"><p class="para">Format 2 teilt die Glyphen in Klassen ein
+          (<code class="function">class_of</code>; eine Glyphe ohne Klasse gehört zur
+          Klasse 0) und hat für jedes Paar von Klassen einen Wert. Für eine
+          abgedeckte erste Glyphe gibt es hier immer eine Antwort, nämlich
+          0, wenn die Klassen nichts angeben.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Wert in einer solchen Tabelle ist ein Datensatz aus bis zu
+      acht Zahlen von je zwei Bytes, und ein Formatwort gibt mit je einem
+      Bit an, welche der acht vorhanden sind
+      (<code class="function">value_size</code> zählt sie). Gesucht ist der Vorschub
+      der ersten Glyphe des Paars entlang der Zeile, Bit 2; er steht hinter
+      den beiden Verschiebungen, Bit 0 und 1, sofern der Datensatz sie hat.
+      Ein Datensatz ohne diesen Vorschub unterschneidet um 0. Sonst wird
+      aus einem Datensatz nichts gelesen.</p>
+<p class="para"><span id="dev-fonts-kerning-indexterm-6" class="indexterm"></span><span id="dev-fonts-kerning-indexterm-7" class="indexterm"></span>Hat die Schrift das Feature nicht, sucht
+      <code class="function">add_kerning</code> nach der Tabelle
+      <code class="literal">kern</code> und nimmt sie, wenn ihre Version 0 ist; das
+      ist die Form, die Schriften für Windows haben. Dann ist
+      <code class="constant">PTT_KERN</code> der Offset dieser Tabelle, und
+      <code class="constant">PTT_LOOKUPS</code> ist 0; daran unterscheidet
+      <code class="function">kern</code> die beiden Fälle.
+      <code class="function">old_kern</code> geht die Untertabellen der Tabelle
+      durch. Eine zählt, wenn sie das Format 0 hat und entlang der Zeile
+      unterschneidet: Von den unteren Bits ihres Abdeckungsworts ist Bit 0
+      (waagerecht) gesetzt, Bit 1 (ein Mindestwert, keine Unterschneidung)
+      und Bit 2 (quer zur Zeile) nicht. Ihre Paare sind nach beiden Glyphen
+      sortiert und werden durch binäre Suche gefunden. Die Werte aller
+      Untertabellen, die das Paar enthalten, werden addiert; eine
+      Untertabelle, bei der Bit 3 (Überschreiben) gesetzt ist, ersetzt mit
+      ihrem Wert die bisherige Summe.</p>
+</section>
+<section id="dev-fonts-math" class="section">
+<h2 class="title"><span class="label">3.6. </span>Die Konstanten für Formeln</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> math_value(data: Slice[u8], records: ref[Array[int]], r: size_t, k: int) <span class="k">returns</span> int</code></pre>
+<p class="para"><span id="dev-fonts-math-indexterm-1" class="indexterm"></span>Die Tabelle <code class="literal">MATH</code> beginnt mit einem Kopf, in dem
+      bei Byte 4 der Offset ihrer Konstanten steht. Das sind zwei
+      Prozentwerte von je zwei Bytes, zwei Höhen von je zwei Bytes, 51 Maße
+      von je vier Bytes – der Wert steht in den ersten beiden – und ein
+      weiterer Prozentwert. <code class="function">math_value</code> berechnet die
+      Stelle aus <code class="literal">k</code>: -2 und -1 sind die beiden
+      Prozentwerte am Anfang, 0 bis 50 die Maße ab Byte 8, 51 der
+      Prozentwert dahinter; für jede andere Zahl ist die Antwort 0, ebenso
+      bei einer Schrift ohne die Tabelle. Die Zahlen, mit denen ein Programm
+      fragt, sind in <a class="xref" href="ref-fonts.html#ref-fonts-math">Abschnitt 12.8, „Schriften für Formeln“ im Buch <cite>Benutzerhandbuch</cite></a> aufgeführt.</p>
+</section>
+<section id="dev-fonts-text" class="section">
+<h2 class="title"><span class="label">3.7. </span>Text in einer übergebenen Schrift</h2>
+<p class="para"><span id="dev-fonts-text-indexterm-1" class="indexterm"></span><span id="dev-fonts-text-indexterm-2" class="indexterm"></span><span id="dev-fonts-text-indexterm-3" class="indexterm"></span>Text in einer übergebenen Schrift besteht auf der Seite nicht aus
+      Zeichen, sondern aus Nummern von Glyphen:
+      <code class="function">show_text</code> schreibt jede Glyphe als vier
+      Hexadezimalziffern zwischen <code class="literal">&#60;</code> und
+      <code class="literal">&#62;</code>, und die Schriftobjekte geben an, dass ein
+      Code von zwei Bytes die Nummer einer Glyphe ist
+      (<a class="xref" href="dev-fonts.html#dev-fonts-objects">Abschnitt 3.9</a>). Die Prozedur setzt das Flag der
+      Schrift in <code class="property">font_state</code>, und für jede Glyphe tut
+      sie außer dem Schreiben noch zweierlei: Sie setzt das Bit der Glyphe
+      in <code class="property">glyphs_used</code>, und wenn dieses Bit vorher nicht
+      gesetzt war, hängt sie drei Zahlen an
+      <code class="property">glyph_<wbr>characters</code> an – die Schrift, die Glyphe,
+      das Zeichen. Eine Glyphe ist also nur einmal aufgeführt, mit dem
+      ersten Zeichen, das mit ihr gesetzt wurde. Alle Zeichen, die einer
+      Schrift fehlen, teilen sich die Glyphe 0; beim Kopieren und Suchen
+      gelten sie in der Datei deshalb alle als das erste von ihnen. Anhand
+      dieser Liste werden die Breiten und die Tabelle geschrieben, die zurück zu
+      den Zeichen führt.</p>
+<p class="para"><span id="dev-fonts-text-indexterm-4" class="indexterm"></span>Ein Textlauf, in dem kein Paar unterschnitten wird, besteht aus
+      einer einzigen Zeichenkette und dem Operator <code class="literal">Tj</code>. Um
+      zu wissen, welcher Fall vorliegt, durchläuft
+      <code class="function">show_text</code> den Text einmal, bevor die Glyphen
+      geschrieben werden, und hört beim ersten Paar auf, das unterschnitten
+      wird. Gibt es im Textlauf ein solches Paar, schreibt die Prozedur ein
+      Array und den Operator <code class="literal">TJ</code>: Vor einer Glyphe, die mit der
+      vorigen ein unterschnittenes Paar bildet, wird die Zeichenkette
+      geschlossen, eine Zahl folgt, und die Zeichenkette wird wieder
+      geöffnet. Die Zahl zählt in Tausendsteln der Schriftgröße und rückt
+      die nächste Glyphe um so viel zurück; eine Unterschneidung von -80 in
+      einer Schrift mit 1000 Einheiten wird also als 80 geschrieben. Die
+      Zahl ist 0 minus die Unterschneidung mal 1000, geteilt durch die
+      Einheiten, mit bis zu sechs Nachkommastellen.</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">let</span> k PdfTrueType.kern(data, &#38;font_records, r, previous, glyph)
+<span class="k">if</span> k &#60;&#62; <span class="n">0</span>
+{
+    <span class="n">this</span>.put(content, <span class="s">"&#62; "</span>)
+    <span class="n">this</span>.put_fraction(content, <span class="n">0</span> - k * <span class="n">1000</span>, units)
+    <span class="n">this</span>.put(content, <span class="s">" &#60;"</span>)
+}</code></pre>
+<p class="para"><code class="function">unkerned_text</code> ist dieselbe Prozedur mit dem
+      Wert falsch als letztem Argument: Der erste Durchlauf entfällt, und der
+      Textlauf ist immer eine einzige Zeichenkette.</p>
+</section>
+<section id="dev-fonts-subset" class="section">
+<h2 class="title"><span class="label">3.8. </span>Die Teilschrift</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> subset(data: Slice[u8], records: ref[Array[int]], r: size_t, <span class="k">mutable</span> used: ref[Array[u8]], used_at: size_t, <span class="k">mutable</span> out: ref[Array[u8]])</code></pre>
+<p class="para"><span id="dev-fonts-subset-indexterm-1" class="indexterm"></span><span id="dev-fonts-subset-indexterm-2" class="indexterm"></span>Für eine Schrift mit TrueType-Umrissen schreibt
+      <code class="function">subset</code> eine neue Schriftdatei nach
+      <code class="literal">out</code>, die die Umrisse der benutzten Glyphen enthält
+      und keine anderen. Neu nummeriert wird dabei nie: Jede Glyphe behält
+      ihre Nummer, und eine unbenutzte Glyphe wird zu einer leeren
+      (<a class="xref" href="dev-fonts.html#dev-fonts-numbers">Abschnitt 3.11.3</a>).</p>
+<p class="para"><span id="dev-fonts-subset-indexterm-3" class="indexterm"></span>Zuerst wird die Menge der Glyphen vervollständigt. Die Glyphe 0
+      gehört immer dazu. Eine zusammengesetzte Glyphe – ihr Umriss beginnt
+      mit einer negativen Anzahl von Konturen – ist eine Liste anderer
+      Glyphen mit ihren Stellen: Jeder Teil besteht aus vier Bytes für Flags
+      und Glyphennummer und dahinter aus Argumenten, deren Länge die Flags
+      angeben (zwei Wörter statt zweier Bytes bei Bit 0; eine Skalierung aus
+      einer, zwei oder vier Zahlen bei Bit 3, 6 oder 7), und Bit 5 sagt,
+      dass ein weiterer Teil folgt. <code class="function">subset</code> setzt das
+      Bit jedes Teils jeder benutzten Glyphe und geht alle Glyphen von neuem
+      durch, bis ein Durchlauf keine mehr hinzufügt, denn auch ein Teil kann
+      zusammengesetzt sein. Diese Bits werden in
+      <code class="property">glyphs_used</code> des Dokuments gesetzt; in
+      <code class="property">glyph_<wbr>characters</code> kommen die Teile nicht, weil
+      kein Code auf einer Seite sie nennt.</p>
+<p class="para">Dann wird die Datei geschrieben: die Version 0x00010000, die
+      Anzahl der Tabellen, die drei Zahlen, die das Tabellenverzeichnis
+      einer Schrift für eine binäre Suche mitführt, und ein leeres
+      Tabellenverzeichnis. Die Tabellen folgen in der Reihenfolge ihrer
+      Namen, die für ein Tabellenverzeichnis vorgeschrieben ist:
+      <code class="literal">cvt</code>, <code class="literal">fpgm</code>,
+      <code class="literal">glyf</code>, <code class="literal">head</code>,
+      <code class="literal">hhea</code>, <code class="literal">hmtx</code>,
+      <code class="literal">loca</code>, <code class="literal">maxp</code>,
+      <code class="literal">prep</code>. Die ersten beiden und die letzte enthalten,
+      was das Hinting der Schrift braucht, und werden nur geschrieben, wenn
+      die Schrift sie hat, die übrigen sechs immer.
+      <code class="function">begin_<wbr>table</code> schreibt den Namen einer Tabelle und
+      ihre Stelle in den nächsten Eintrag des Tabellenverzeichnisses,
+      <code class="function">end_table</code> schreibt ihre Länge und ihre Prüfsumme
+      und füllt auf ein Vielfaches von vier Bytes auf.
+      <code class="function">checksum</code> ist die Summe einer Folge von Bytes, die
+      dabei als Zahlen zu je vier Bytes gelesen werden.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">glyf</code>: der Umriss jeder benutzten Glyphe,
+          unverändert kopiert und auf ein Vielfaches von vier Bytes
+          aufgefüllt – solange die kopierten Umrisse zusammen nicht länger
+          sind als die Tabelle <code class="literal">glyf</code> der Schrift selbst;
+          ein Umriss, der darüber hinausginge, wird weggelassen
+          (<a class="xref" href="dev-fonts.html#dev-fonts-cost">Abschnitt 3.11.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">loca</code>: für jede Glyphe der Schrift, benutzt
+          oder nicht, die Stelle, an der sie in der neuen Tabelle
+          <code class="literal">glyf</code> beginnt, und ein weiterer Eintrag für das
+          Ende der letzten – immer in der langen Form mit vier Bytes. Eine
+          unbenutzte Glyphe beginnt dort, wo die nächste beginnt, und ist
+          dadurch leer; ebenso eine, deren Umriss weggelassen wurde: Die
+          Schleife prüft bei jeder Glyphe dasselbe wie die Schleife über
+          <code class="literal">glyf</code>, in derselben Reihenfolge.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">head</code>: kopiert, mit zwei geänderten Feldern.
+          Die Bytes 50 und 51 sagen, dass die Stellen in der langen Form
+          stehen. Die Bytes 8 bis 11, der Ausgleichswert der Prüfsumme, sind
+          0, solange die Tabellen geschrieben werden, und erhalten ganz am
+          Ende den Wert 0xB1B0AFBA minus die Prüfsumme der gesamten Datei,
+          wie das Format es verlangt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">hhea</code>, <code class="literal">hmtx</code>,
+          <code class="literal">maxp</code> und die Hinting-Tabellen: vollständig
+          kopiert. Die Anzahl der Glyphen und alle Breiten bleiben.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Teilschrift hat keine Zeichentabelle, keine Namen und keine
+      Tabelle <code class="literal">post</code>: Eine eingebettete Schrift, deren
+      Codes Glyphennummern sind, braucht nichts davon.</p>
+<p class="para"><span id="dev-fonts-subset-indexterm-4" class="indexterm"></span>Eine Schrift mit PostScript-Umrissen wird nicht auf die benutzten
+      Glyphen beschränkt. Ihre Umrisse sind Programme in einer einzigen
+      Tabelle, <code class="literal">CFF</code>, die einen eigenen Aufbau hat, und
+      diese Tabelle mit weniger Glyphen neu zu schreiben, wäre ein Programm
+      für sich. Eine solche Schrift kommt vollständig in die Datei: die
+      Bytes ab <code class="constant">PTT_FILE</code> in der Länge
+      <code class="constant">PTT_FILE_<wbr>LENGTH</code> oder, wenn diese Bytes eine
+      Schriftsammlung sind, die Datei, die <code class="function">single</code> aus
+      den Tabellen der ersten Schrift bildet
+      (<a class="xref" href="dev-fonts.html#dev-fonts-objects">Abschnitt 3.9</a>).</p>
+</section>
+<section id="dev-fonts-objects" class="section">
+<h2 class="title"><span class="label">3.9. </span>Die fünf Objekte einer übergebenen Schrift</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> write_font(<span class="k">mutable</span> <span class="n">this</span>, index: size_t)</code></pre>
+<p class="para"><span id="dev-fonts-objects-indexterm-1" class="indexterm"></span><span id="dev-fonts-objects-indexterm-2" class="indexterm"></span><code class="function">finish</code> vergibt an jede Schrift, deren Flag in
+      <code class="property">font_state</code> gesetzt ist, fünf aufeinanderfolgende
+      Nummern, und <code class="function">write_font</code> schreibt die fünf
+      Objekte. Eine Schrift, in der auf keiner Seite Text gesetzt wurde,
+      bekommt keine Nummer und wird nicht geschrieben.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Die Schrift, die eine Seite nennt, mit <code class="literal"><span class="nb">/S</span>ubtype
+          <span class="nb">/T</span>ype0</code>: eine zusammengesetzte Schrift. Ihre Kodierung ist
+          <code class="literal"><span class="nb">/I</span>dentity<span class="nb">-H</span></code>; das heißt, dass ein Code aus zwei
+          Bytes besteht und die Zahl ist, die sie ergeben. Sie verweist auf
+          das zweite Objekt und auf das fünfte.</p>
+</li>
+<li class="listitem"><p class="para">Der Nachkomme, der sagt, was die Nummern bedeuten. Bei
+          TrueType-Umrissen hat er <code class="literal"><span class="nb">/S</span>ubtype
+          <span class="nb">/C</span>IDFontType2</code> mit <code class="literal"><span class="nb">/C</span>IDToGIDMap
+          <span class="nb">/I</span>dentity</code>: Die Nummer ist die Nummer der Glyphe in der
+          Schriftdatei. Bei PostScript-Umrissen hat er
+          <code class="literal"><span class="nb">/S</span>ubtype <span class="nb">/C</span>IDFontType0</code> und keine solche
+          Zuordnung: Ein Reader nimmt die Nummer als CID und findet die
+          Glyphe über die Tabelle <code class="literal">CFF</code>; in einer Tabelle
+          ohne CIDs ist das die Glyphe mit dieser Nummer. Eine über CIDs
+          adressierte Tabelle hat eine Liste, die zu jeder Glyphe die CID
+          angibt, ihr Charset. <code class="function">write_font</code> liest diese
+          Liste nicht und schreibt auch für eine solche Schrift
+          Glyphennummern. Das ist richtig, wenn die Liste die CIDs so
+          nummeriert wie die Glyphen; tut sie das nicht, werden andere
+          Glyphen gezeigt. Das Array <code class="literal"><span class="nb">/W</span></code> des Nachkommen
+          hat einen Eintrag für jede Glyphe in
+          <code class="property">glyph_<wbr>characters</code>, die zu dieser Schrift
+          gehört: die Nummer der Glyphe und, in eckigen Klammern, ihren
+          Vorschub mal 1000, geteilt durch die Einheiten der Schrift. Für
+          andere Glyphen gilt die Vorgabe
+          <code class="literal"><span class="nb">/D</span>W 1000</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-objects-indexterm-3" class="indexterm"></span>Die Schriftbeschreibung. Ihre Zahlen sind die des Datensatzes, in
+          Tausendstel umgerechnet: <code class="literal"><span class="nb">/F</span>ontBBox</code> aus
+          <code class="constant">PTT_BOX</code>, <code class="literal"><span class="nb">/I</span>talicAngle</code>
+          unverändert aus <code class="constant">PTT_ITALIC</code>,
+          <code class="literal"><span class="nb">/A</span>scent</code> und <code class="literal"><span class="nb">/D</span>escent</code> aus
+          <code class="constant">PTT_ASCENDER</code> und
+          <code class="constant">PTT_DESCENDER</code>. Auch
+          <code class="literal"><span class="nb">/C</span>apHeight</code> wird aus
+          <code class="constant">PTT_ASCENDER</code> geschrieben, nicht aus der
+          Versalhöhe des Datensatzes. <code class="literal"><span class="nb">/F</span>lags</code> ist 4 – eine
+          Schrift, deren Codes nicht die Standardzeichen sind –, dazu kommt
+          64, wenn der Neigungswinkel der Kursiven nicht 0 ist.
+          <code class="literal"><span class="nb">/S</span>temV</code> ist für jede Schrift 80.</p>
+</li>
+<li class="listitem"><p class="para">Die Schriftdatei, ein Stream: entweder die Teilschrift als
+          <code class="literal"><span class="nb">/F</span>ontFile2</code>, deren Länge zweimal angegeben ist,
+          als <code class="literal"><span class="nb">/L</span>ength</code> und als
+          <code class="literal"><span class="nb">/L</span>ength1</code>, oder die vollständige OpenType-Datei
+          als <code class="literal"><span class="nb">/F</span>ontFile3</code> mit <code class="literal"><span class="nb">/S</span>ubtype
+          <span class="nb">/O</span>penType</code>. <span id="dev-fonts-objects-indexterm-4" class="indexterm"></span>Diese Datei bekommt <code class="function">write_font</code> von
+          <code class="function">single</code>: die übergebenen Bytes der Schrift
+          oder, wenn diese eine Schriftsammlung sind, die erste Schrift, als
+          eigene Datei geschrieben – der Kopf, ein
+          Tabellenverzeichnis und jede Tabelle, die das Tabellenverzeichnis
+          der Schrift in der Sammlung nennt, in dieser Reihenfolge, jede an
+          einer durch vier teilbaren Stelle, mit den Prüfsummen der Tabellen
+          und der Datei, wie <code class="function">subset</code> sie berechnet. Eine
+          OpenType-Datei als Schriftdatei kennt ein PDF erst ab Version 1.6.
+          Deshalb schreibt
+          <code class="function">finish</code> diese Version in die erste Zeile,
+          sobald eine der übergebenen Schriften PostScript-Umrisse hat, ob
+          benutzt oder nicht.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-fonts-objects-indexterm-5" class="indexterm"></span><span id="dev-fonts-objects-indexterm-6" class="indexterm"></span>Die Tabelle, die von den Codes zurück zu den Zeichen führt,
+          <code class="literal"><span class="nb">/T</span>oUnicode</code>, ein Stream aus Text: für jede
+          Glyphe in <code class="property">glyph_<wbr>characters</code>, die zu dieser
+          Schrift gehört, eine Zeile mit der Nummer der Glyphe und ihrem
+          Zeichen in UTF-16, beides in Hexadezimalziffern, ein Zeichen
+          oberhalb von U+FFFF als seine zwei Surrogate
+          (<code class="function">put_utf16</code>). Die Zeilen stehen in Blöcken von
+          höchstens hundert, und jeder Block beginnt mit der Anzahl seiner
+          Zeilen und <code class="literal">beginbfchar</code>, denn mehr lässt das Format in
+          einem Block nicht zu. Ohne dieses Objekt sähen die Seiten genauso
+          aus, aber kein Reader könnte ihren Text durchsuchen oder
+          kopieren.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-fonts-objects-indexterm-7" class="indexterm"></span>Die ersten drei Objekte nennen den Namen der Schrift, geschrieben
+      von <code class="function">put_font_name</code>: bei einer Teilschrift sechs
+      Buchstaben, ein Pluszeichen und den PostScript-Namen, bei einer
+      vollständig eingebetteten Schrift den Namen allein. Die sechs
+      Buchstaben geben an, die wievielte der übergebenen Schriften es ist,
+      geschrieben mit den Buchstaben A bis Z als Ziffern, die niedrigste
+      zuerst; so haben zwei Schriften nie dieselben. Ein Zeichen des Namens,
+      das kein Buchstabe, keine Ziffer, kein Unterstrich, kein Bindestrich
+      und kein Punkt ist, wird als Nummernzeichen mit seinen zwei
+      Hexadezimalziffern geschrieben.</p>
+<p class="para"><span id="dev-fonts-objects-indexterm-8" class="indexterm"></span><code class="function">clear</code> vergisst, was die Seiten mit den Schriften
+      getan haben, und behält die Schriften: Es leert
+      <code class="property">glyph_<wbr>characters</code>, setzt jedes Bit von
+      <code class="property">glyphs_used</code> und jedes Flag von
+      <code class="property">font_state</code> auf 0 und mit ihnen
+      <code class="property">fonts_used</code> und lässt
+      <code class="property">font_data</code>, <code class="property">font_records</code> und
+      <code class="property">font_names</code> unangetastet. Die Nummern, die
+      <code class="function">add_font</code> geliefert hat, gelten weiter.</p>
+</section>
+<section id="dev-fonts-files" class="section">
+<h2 class="title"><span class="label">3.10. </span>Die Schriftdateien eines Verzeichnisses</h2>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">procedure</span> scan(<span class="k">mutable</span> <span class="n">this</span>, directory: String, depth: int)
+<span class="k">function</span> find(<span class="n">this</span>, family: Slice[u8], bold: bool, italic: bool) <span class="k">returns</span> String</code></pre>
+<p class="para"><span id="dev-fonts-files-indexterm-1" class="indexterm"></span><span id="dev-fonts-files-indexterm-2" class="indexterm"></span><span id="dev-fonts-files-indexterm-3" class="indexterm"></span><code class="classname">PdfFontFiles</code> ist eine Liste dessen, was
+      Schriftdateien über sich selbst angeben: für jede Datei fünf ganze
+      Zahlen in <code class="property">entries</code>
+      (<code class="constant">PFF_SIZE</code>) – wo ihr Familienname in
+      <code class="property">text</code> steht und wie lang er ist, ihr Schnitt, wo
+      ihr Pfad steht und wie lang er ist. <code class="function">scan</code> listet
+      ein Verzeichnis auf, geht in die Verzeichnisse darin, solange
+      <code class="literal">depth</code> über 0 liegt, und übergibt jede Datei, deren
+      Name auf <code class="literal">.ttf</code>, <code class="literal">.TTF</code>,
+      <code class="literal">.otf</code> oder <code class="literal">.OTF</code> endet, an
+      <code class="function">add_file</code>, das sie für
+      <code class="function">read_file</code> öffnet.</p>
+<p class="para"><code class="function">read_file</code> liest vier Stücke der Datei und
+      nicht mehr: die ersten zwölf Bytes, wegen der Version und der Anzahl
+      der Tabellen; das Tabellenverzeichnis, sechzehn Bytes für jede
+      Tabelle; 54 Bytes der Tabelle <code class="literal">head</code>, deren Byte 44
+      in seinen zwei niedrigsten Bits den Schnitt enthält; und die Tabelle
+      <code class="literal">name</code>, aus der
+      <code class="function">PdfTrueType<wbr>.name_as</code> die Familie liest, den Namen
+      1, in UTF-8. Eine Datei wird übergangen, wenn sie für eines dieser
+      Stücke zu kurz ist, wenn ihre Version keine der drei ist, die
+      <code class="function">parse</code> annimmt – also auch eine
+      Schriftsammlung –, wenn sie nach eigener Angabe keine Tabelle oder
+      mehr als 256 hat, wenn sie kein <code class="literal">head</code> oder kein
+      <code class="literal">name</code> hat, wenn ihr die Tabelle ihrer Umrisse fehlt,
+      wenn ihre Namenstabelle länger als 1 048 576 Bytes ist oder wenn sie
+      keinen Familiennamen hat. Eine Schrift mit PostScript-Umrissen wird
+      aufgenommen wie jede andere. Die übrigen Tabellen werden nicht
+      geprüft, und so kann <code class="function">add_font</code> eine Datei, die in
+      der Liste steht, immer noch ablehnen.</p>
+<p class="para"><span id="dev-fonts-files-indexterm-4" class="indexterm"></span><code class="function">find</code> liefert den Pfad des ersten Eintrags, der
+      genau den verlangten Schnitt und den verlangten Familiennamen hat.
+      Die Namen werden Byte für Byte in UTF-8 verglichen, die Buchstaben A
+      bis Z ohne Rücksicht auf Groß- und Kleinschreibung. Jeder andere
+      Buchstabe wird verglichen, wie er geschrieben ist: Eine Familie
+      mit einem <span class="quote">„ö“</span> wird mit einem <span class="quote">„Ö“</span> nicht
+      gefunden. Gibt es keinen solchen Eintrag, ist die Antwort ein leerer
+      Pfad. Nie wird ein Eintrag für einen anderen genommen: Eine Familie
+      ohne fette Datei hat hier keine fette Schrift.</p>
+</section>
+<section id="dev-fonts-must" class="section">
+<h2 class="title"><span class="label">3.11. </span>Was gelten muss</h2>
+<section id="dev-fonts-generated" class="section">
+<h3 class="title"><span class="label">3.11.1. </span>Die Breitentabelle wird generiert, nie bearbeitet</h3>
+<p class="para"><span id="dev-fonts-generated-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code> ist Byte
+        für Byte das, was <code class="filename">tools/<wbr>metrics.py</code> schreibt.
+        Eine Änderung an der Tabelle – eine andere Schrift, ein anderer
+        Code, ein Kommentar – ist eine Änderung am Skript, das danach
+        ausgeführt wird. Die Tabelle besteht aus 1792 Zahlen, die niemand
+        durch Lesen prüfen kann; prüfen lässt sich, dass sie von Adobe
+        stammen, und das stimmt nur, solange das Skript sie erzeugt hat.
+        Eine von Hand berichtigte Zahl ginge außerdem verloren, sobald das
+        Skript das nächste Mal läuft. <code class="filename">tests/<wbr>run.sh</code> ruft
+        das Skript nach den Testprogrammen mit <code class="option"><span class="nb">--c</span>heck</code> auf
+        und zählt eine Abweichung als Fehlschlag.</p>
+</section>
+<section id="dev-fonts-measured" class="section">
+<h3 class="title"><span class="label">3.11.2. </span>Gemessen wird, was gesetzt wird</h3>
+<p class="para"><span id="dev-fonts-measured-indexterm-1" class="indexterm"></span>Ein Programm bricht seine Zeilen nach
+        <code class="function">text_width</code> um und setzt sie mit
+        <code class="function">text</code>. Beide durchlaufen einen Text auf dieselbe
+        Weise: mit demselben <code class="function">decode</code>, demselben
+        <code class="function">glyph</code> oder <code class="function">encode</code>,
+        demselben Fragezeichen für das, was einer Standardschrift fehlt, und
+        demselben <code class="function">kern</code> zwischen denselben zwei Glyphen.
+        Ebenso gehört <code class="function">unkerned_<wbr>width</code> zu
+        <code class="function">unkerned_text</code>. Wird die eine Hälfte eines
+        solchen Paars geändert und die andere nicht, entstehen Zeilen, die
+        nach der Messung passen und doch zu lang oder zu kurz sind, um einen
+        Betrag, der beim Betrachten eines Tests nicht auffällt.
+        <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> sichert beides für
+        eine übergebene Schrift: die Breiten von Textläufen mit und ohne
+        Unterschneidung, und dass ein Textlauf auf der Seite die
+        Unterschneidung seiner Paare zwischen seinen Glyphen enthält.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> prüft die Breite eines
+        Textlaufs in einer Standardschrift mit einem Zeichen, das ihr
+        fehlt.</p>
+</section>
+<section id="dev-fonts-numbers" class="section">
+<h3 class="title"><span class="label">3.11.3. </span>In einer Teilschrift behält jede Glyphe ihre Nummer</h3>
+<p class="para"><span id="dev-fonts-numbers-indexterm-1" class="indexterm"></span><span id="dev-fonts-numbers-indexterm-2" class="indexterm"></span>Die Codes auf einer Seite sind Glyphennummern der Schrift, wie sie
+        übergeben wurde. Sie werden geschrieben, während die Seiten gesetzt
+        werden, lange bevor feststeht, welche Glyphen das Dokument benutzen
+        wird, und die Breiten und die Tabelle, die zurück zu den Zeichen
+        führt, richten sich nach denselben Nummern. Die eingebettete Schrift muss
+        also die Glyphe <code class="literal">n</code> dort haben, wo das Original sie
+        hat: <code class="function">subset</code> schreibt für jede Glyphe eine
+        Stelle in <code class="literal">loca</code> und kopiert
+        <code class="literal">maxp</code> und <code class="literal">hmtx</code> vollständig.
+        Eine Teilschrift, die ihre Glyphen enger packte, würde verlangen,
+        dass jede Seite mit neuen Codes noch einmal geschrieben wird; eine,
+        die bloß die Stellen unbenutzter Glyphen wegließe, würde andere
+        Glyphen zeigen, als gesetzt wurden, und nichts in der Datei würde
+        darauf hinweisen. <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> prüft die
+        Länge und die Summe der Bytes einer Datei mit zwei Teilschriften,
+        eine davon mit einer zusammengesetzten Glyphe. Dass ein Reader die
+        gesetzten Glyphen zeigt, sichert kein Test des Pakets: Das sieht
+        man, wenn man die Datei in einem Reader öffnet.</p>
+</section>
+<section id="dev-fonts-record-whole" class="section">
+<h3 class="title"><span class="label">3.11.4. </span>Eine Schrift ist ein vollständiger Datensatz oder gar keiner</h3>
+<p class="para"><span id="dev-fonts-record-whole-indexterm-1" class="indexterm"></span><span id="dev-fonts-record-whole-indexterm-2" class="indexterm"></span>Der Datensatz der Schrift <code class="literal">n</code> beginnt bei
+        <code class="literal">n</code> mal <code class="constant">PTT_SIZE</code>, und die
+        Nummer einer neuen Schrift ist 12 plus die Länge von
+        <code class="property">font_records</code>, geteilt durch diese Konstante.
+        Beides gilt nur, solange jede angenommene Schrift genau
+        <code class="constant">PTT_SIZE</code> Zahlen angehängt hat und jede
+        abgelehnte keine. Deshalb entscheidet <code class="function">parse</code>
+        alles, was zur Ablehnung einer Schrift führen kann, bevor es die
+        erste Zahl anhängt, und jede Hilfsprozedur, die dabei
+        etwas anhängt –
+        <code class="function">add_table</code>, <code class="function">add_kerning</code>,
+        <code class="function">add_line</code> –, hängt auf jedem Weg durch ihren
+        Code gleich viele an. Ein neues Feld kommt ans Ende des Datensatzes,
+        bekommt seine Konstante und erhöht <code class="constant">PTT_SIZE</code>;
+        ein neuer Grund zur Ablehnung kommt vor das erste
+        <code class="literal">records.add</code>. Ein Datensatz, dem eine Zahl fehlt,
+        verschiebt jede Schrift dahinter um eins: Aus ihren Einheiten wird
+        ihre Anzahl von Glyphen, und nichts schlägt fehl, bis ein Text
+        gemessen wird. Jeder Test mit mehr als einer Schrift sichert die
+        Größe des Datensatzes: <code class="filename">tests/<wbr>lines<wbr>.scaly</code> liest
+        die letzten drei Felder von vier Schriften in einem Dokument.
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> prüft, dass Bytes, die
+        keine Schrift sind, -1 liefern, und
+        <code class="filename">tests/<wbr>damaged<wbr>.scaly</code>, dass vier nacheinander
+        abgelehnte Schriften keinen Datensatz hinterlassen: Die nächste
+        angenommene Schrift hat die Nummer 12, und mit ihr wird richtig
+        gemessen.</p>
+</section>
+<section id="dev-fonts-reads" class="section">
+<h3 class="title"><span class="label">3.11.5. </span>Die Bytes einer Schrift werden mit Funktionen gelesen, die hinter dem Ende 0 liefern</h3>
+<p class="para"><span id="dev-fonts-reads-indexterm-1" class="indexterm"></span><span id="dev-fonts-reads-indexterm-2" class="indexterm"></span>Eine Schriftdatei kommt von außen, und ihre Offsets können überallhin
+        zeigen. Ein Zugriff über das Ende eines Slice hinaus hält ein
+        Programm an (ein mit <code class="literal">subslice</code> entnommenes Stück
+        wird dagegen stillschweigend am Ende abgeschnitten). Deshalb werden
+        die Bytes einer Schrift mit drei Funktionen gelesen, die vorher
+        nachsehen:</p>
+<pre class="programlisting source">
+<code class="language-scaly"><span class="k">function</span> u16(data: Slice[u8], at: size_t) <span class="k">returns</span> int
+{
+    <span class="k">if</span> at + <span class="n">2</span> &#62; data.length
+        <span class="k">return</span> <span class="n">0</span>
+    ((data[at] <span class="k">as</span> int) &#60;&#60; <span class="n">8</span>) | (data[at + <span class="n">1</span>] <span class="k">as</span> int)
+}</code></pre>
+<p class="para"><code class="function">i16</code> und <code class="function">u32</code> tun
+        dasselbe. Die wenigen Stellen, die selbst
+        <code class="literal">data[...]</code> lesen, haben unmittelbar davor mit der
+        Länge verglichen: <code class="function">entry</code>,
+        <code class="function">is_tag</code>, die ersten Zeilen von
+        <code class="function">parse</code> und <code class="function">name_as</code>, bevor
+        es kopiert. Das Kopieren in <code class="function">subset</code> stützt sich auf
+        <code class="function">parse</code>, das keine Schrift annimmt, bei der eine
+        zu kopierende Tabelle über den Puffer hinausreicht
+        (<a class="xref" href="dev-fonts.html#dev-fonts-tables-whole">Abschnitt 3.11.6</a>), und auf den eigenen
+        Vergleich des Endes einer Glyphe mit der Länge von
+        <code class="literal">glyf</code>. Neuer Code, der eine Schrift liest, benutzt
+        die drei Funktionen oder vergleicht vorher.</p>
+<p class="para"><span id="dev-fonts-reads-indexterm-3" class="indexterm"></span>Die Dateien der übergebenen Schriften liegen in
+        <code class="property">font_data</code> hintereinander, und das Ende des
+        Puffers ist das Ende der letzten. Deshalb lesen die Funktionen, die
+        für eine Schrift antworten – <code class="function">glyph</code>,
+        <code class="function">advance</code>, <code class="function">kern</code>,
+        <code class="function">math_value</code>, <code class="function">subset</code> –,
+        nicht den Puffer, der ihnen übergeben wird, sondern das, was
+        <code class="function">own</code> daraus bildet: die Bytes bis zum Ende der
+        eigenen Datei der Schrift, wie es in ihrem Datensatz steht. Hinter
+        diesem Ende liefern die drei Funktionen 0, gleich welche Schrift
+        danach übergeben wurde; ohne diese Grenze ergäbe das
+        Messen mit einer beschädigten Schrift etwas anderes, sobald eine
+        zweite Schrift hinter ihr liegt. Auch neuer Code, der für eine Schrift antwortet,
+        beginnt mit <code class="function">own</code>.</p>
+<p class="para">Bei einem falschen Offset werden dann hinter der Datei der
+        Schrift Nullen gelesen, innerhalb der Datei andere Bytes, und mit
+        einer Schrift, die dort beschädigt ist, wird falsch gemessen oder
+        nichts unterschnitten; das
+        Lesen selbst hält nichts an. Ein solcher Fall sind die Tabellen
+        <code class="literal">hmtx</code> und <code class="literal">loca</code>: Geprüft wird,
+        dass sie in der Datei liegen, aber nicht, dass sie so lang sind, wie
+        die Anzahl der Glyphen es verlangt, und hinter dem Ende einer zu
+        kurzen Tabelle lesen <code class="function">advance</code> und
+        <code class="function">location</code>, was dort liegt, in derselben Datei.
+        <code class="filename">tests/<wbr>damaged<wbr>.scaly</code> prüft das Ende der Datei
+        mit einer Schrift, deren <code class="literal">hmtx</code> dort beginnt: Das
+        Messen mit ihr ergibt 0, bevor eine weitere Schrift übergeben wird,
+        und auch danach.
+        Aus demselben Grund enden die Suchen: Jede ist eine binäre Suche
+        oder durchläuft so viele Einträge, wie eine Zahl von sechzehn Bit
+        angibt.
+        <code class="filename">tests/<wbr>cut<wbr>.scaly</code> sichert die Regel mit jedem
+        Anfang zweier Schriften, von keinem Byte bis zu allen: Jeder wird
+        entweder abgelehnt oder angenommen, gemessen, gesetzt und
+        geschrieben.</p>
+<p class="para"><code class="property">font_state</code> und
+        <code class="property">glyphs_used</code> sind Listen neben
+        <code class="property">font_records</code>, und der Teil einer Schrift steht
+        in jeder an derselben Stelle: <code class="function">add_font</code> hängt an
+        sie erst an, wenn <code class="function">parse</code> mit wahr geantwortet
+        hat, und füllt die Bits jeder Schrift auf ganze Bytes auf.</p>
+</section>
+<section id="dev-fonts-tables-whole" class="section">
+<h3 class="title"><span class="label">3.11.6. </span>Eine Schrift wird nur mit allen Tabellen angenommen, aus denen sie gelesen wird</h3>
+<p class="para"><span id="dev-fonts-tables-whole-indexterm-1" class="indexterm"></span><span id="dev-fonts-tables-whole-indexterm-2" class="indexterm"></span>Dass einer Schrift eine Tabelle oder ein Teil davon fehlt, zeigt sich
+        bei der Annahme, oder es zeigt sich zu spät.
+        <code class="function">parse</code> fragt <code class="function">whole</code> nach
+        jeder Tabelle, auf die eine Schrift nicht verzichten kann, bevor es
+        irgendetwas anhängt: <code class="literal">head</code>,
+        <code class="literal">hhea</code>, <code class="literal">maxp</code>,
+        <code class="literal">hmtx</code> und <code class="literal">cmap</code>, bei
+        TrueType-Umrissen auch <code class="literal">loca</code> und
+        <code class="literal">glyf</code>. Alles Übrige darf einer Schrift fehlen: Die
+        Hinting-Tabellen, <code class="literal">name</code>, <code class="literal">post</code>,
+        <code class="literal">OS<span class="nb">/2</span></code>, die Unterschneidung und
+        <code class="literal">MATH</code> werden gelesen, wenn sie da sind. Eine
+        Hinting-Tabelle oder eine Tabelle <code class="literal">MATH</code>, die über
+        den Puffer hinausreicht, wird als nicht vorhanden eingetragen
+        (<code class="function">add_table</code>): Im ersten Fall fehlt sie dann in
+        der Teilschrift, im zweiten hat die Schrift keine Werte für
+        Formeln. Die übrigen Tabellen werden dort geprüft, wo sie
+        gelesen werden: Ein Name, dessen Zeichen über die Datei
+        hinausreichen, wird nicht genommen, eine Tabelle
+        <code class="literal">OS<span class="nb">/2</span></code>, die für die Zeilenmaße zu kurz ist, liefert
+        keines davon, und was sonst hinter der Datei gelesen wird, sind
+        Nullen (<a class="xref" href="dev-fonts.html#dev-fonts-reads">Abschnitt 3.11.5</a>).</p>
+<p class="para">Darauf stützen sich drei Dinge. Ein Datensatz sagt
+        <span class="quote">„keine“</span> mit zwei Nullen, und ein Offset von 0 ist
+        zugleich eine Stelle, der Anfang von
+        <code class="property">font_data</code>: Eine Tabelle, die als nicht
+        vorhanden eingetragen ist und trotzdem gelesen wird, liefert die
+        Bytes einer anderen Schrift. <code class="function">subset</code> schreibt an
+        festen Stellen in seine Kopie von <code class="literal">head</code>, also muss
+        die Kopie diese Stellen haben: Sonst hielte das Programm in
+        <code class="function">finish</code> an, lange nachdem die Schrift angenommen
+        wurde. Und eine Schrift ohne <code class="literal">glyf</code> gilt als eine
+        mit PostScript-Umrissen: Eine TrueType-Schrift, deren
+        <code class="literal">glyf</code> nicht vollständig da ist, würde als etwas
+        eingebettet, was sie nicht ist.</p>
+<p class="para">Eine Schrift mit PostScript-Umrissen kommt als vollständige Datei in das
+        PDF, und deshalb wird von ihr mehr verlangt: Ihr Tabellenverzeichnis
+        liegt mit jedem Eintrag, den es zählt, in der Datei, und ebenso jede
+        Tabelle, die ein Eintrag mit einer Länge nennt, ob das Paket sie
+        liest oder nicht. Das gilt auch für die erste Schrift einer
+        Schriftsammlung, deren Tabellen <code class="function">single</code> in eine
+        eigene Datei kopiert, denn die Sammlung ist keine Schriftdatei, die
+        ein Reader annimmt. <code class="function">single</code> durchläuft das
+        Tabellenverzeichnis nach der Anzahl, die es angibt, und beginnt mit
+        jedem Eintrag eine Tabelle der neuen Datei: Ein Eintrag hinter dem
+        Puffer wird als Nullen gelesen, als leere Tabelle, und hat keinen
+        Namen, mit dem eine Tabelle beginnen könnte. Was
+        <code class="function">parse</code> von den Tabellen einer solchen Schrift
+        insgesamt verlangt, ist eine andere Regel (<a class="xref" href="dev-fonts.html#dev-fonts-cost">Abschnitt 3.11.7</a>). Ihr Datensatz hat kein
+        <code class="literal">glyf</code> und kein <code class="literal">loca</code>, auch wenn
+        ihr Tabellenverzeichnis Tabellen dieses Namens nennt: An zwei Nullen
+        in diesen Feldern erkennt <code class="function">is_postscript</code> die
+        Schrift, und <code class="function">parse</code> schreibt sie für jede
+        Schrift, die es als eine solche angenommen hat. Eine Tabelle, die
+        neuer Code liest oder kopiert, bekommt ihre Prüfung in
+        <code class="function">parse</code>, neben den anderen.</p>
+<p class="para"><code class="filename">tests/<wbr>damaged<wbr>.scaly</code> sichert das mit
+        Schriften, die der Test selbst verändert: Abgelehnt werden eine,
+        deren <code class="literal">head</code>, und eine, deren
+        <code class="literal">glyf</code> über die Datei hinausreicht, eine, deren
+        <code class="literal">hmtx</code> hinter der Datei beginnt, und eine ohne
+        Glyphen.
+        Eine Sammlung mit einer TrueType-Schrift wird angenommen und als
+        Teilschrift geschrieben; eine Schrift mit PostScript-Umrissen, deren
+        Tabellenverzeichnis auch eine Tabelle <code class="literal">glyf</code> nennt,
+        wird als die OpenType-Datei eingebettet, die sie ist; und eine
+        Sammlung mit einer Schrift mit PostScript-Umrissen ergibt Byte für
+        Byte die Datei eines Dokuments, dem die Schrift allein übergeben
+        wurde, auch wenn ihr Tabellenverzeichnis hinter ihren Tabellen
+        steht, am Ende der Datei. Von dieser Sammlung wird nur die
+        vollständige Datei angenommen, keiner ihrer Anfänge; abgelehnt wird
+        sie mit einer Anzahl, die um eins höher ist als die der Einträge in
+        der Datei, und mit zweihundert weiteren Einträgen, die alle noch
+        einmal die erste Tabelle nennen – im zweiten Fall nach der Regel in
+        <a class="xref" href="dev-fonts.html#dev-fonts-cost">Abschnitt 3.11.7</a>.
+        <code class="filename">tests/<wbr>cut<wbr>.scaly</code> prüft, dass von allen
+        Anfängen einer Schrift mit PostScript-Umrissen nur die vollständige
+        Datei angenommen wird und von denen einer Schrift mit
+        TrueType-Umrissen nur die, denen höchstens ein Teil von
+        <code class="literal">name</code> und <code class="literal">post</code> fehlt.</p>
+</section>
+<section id="dev-fonts-cost" class="section">
+<h3 class="title"><span class="label">3.11.7. </span>Was eine Schrift kostet, richtet sich nach ihren Bytes, nicht nach dem, was ihre Einträge nennen</h3>
+<p class="para"><span id="dev-fonts-cost-indexterm-1" class="indexterm"></span><span id="dev-fonts-cost-indexterm-2" class="indexterm"></span>Eine Schriftdatei sagt, wo ihre Teile sind, und nichts im Format
+        verhindert, dass zwei ihrer Einträge dieselben Bytes nennen. Code,
+        der für jeden von Tausenden Einträgen einmal kopiert, was dieser
+        nennt, muss deshalb unter Umständen weit mehr kopieren, als die
+        Datei enthält: Der Aufwand für eine Schrift würde sich nach ihren
+        Angaben richten und nicht nach ihren Bytes. An zwei Stellen wird so oft
+        kopiert, wie die Schrift es angibt, und jede hat ihre
+        Grenze.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">subset</code> kopiert den Umriss jeder
+            benutzten Glyphe, von einem Eintrag in <code class="literal">loca</code>
+            bis zum nächsten. In einer einwandfreien Schrift steigen die
+            Einträge an; keine zwei Glyphen teilen sich also ein Byte, und
+            die benutzten Umrisse sind zusammen nicht länger als
+            <code class="literal">glyf</code>. <code class="function">subset</code> zählt, was
+            es kopiert hat, und lässt einen Umriss weg, mit dem die Summe
+            die Länge von <code class="literal">glyf</code> überschritte: Eine solche
+            Glyphe ist in der Teilschrift leer. Die Schleife, die das neue
+            <code class="literal">loca</code> schreibt, zählt auf dieselbe Weise,
+            sonst wären die Stellen nicht die der Umrisse.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">single</code> kopiert jede Tabelle, die das
+            Tabellenverzeichnis der ersten Schrift einer Sammlung nennt, und
+            ein Tabellenverzeichnis kann 65 535 Einträge zählen.
+            <code class="function">parse</code> addiert die Längen dieser Tabellen
+            und lehnt eine Schrift aus einer Sammlung ab, deren Tabellen
+            zusammen länger sind als der Puffer vom Anfang der Sammlung an.
+            Eine Schrift, die keine Sammlung ist, wird mit den Bytes
+            eingebettet, mit denen sie übergeben wurde; mehr können es nicht
+            werden.</p>
+</li>
+</ul>
+</div>
+<p class="para">Keine der beiden Grenzen berührt eine einwandfreie Schrift, und
+        deshalb darf die erste beim Schreiben der Schrift gelten statt bei
+        ihrer Annahme: Dieselben Aufrufe schreiben dieselben Bytes. Ohne die
+        Grenzen verlangt eine Datei, die wenige Kilobytes groß ist, nach
+        Megabytes, und ihre Größe zählt dabei doppelt: Je mehr Glyphen, desto mehr Kopien,
+        und desto länger jede einzelne. Neuer Code, der aus einer Schrift
+        kopiert, was sie über sich selbst angibt, bekommt seine Grenze
+        gleich mit.</p>
+<p class="para">Was sonst von einer Schrift geschrieben wird, braucht keine
+        eigene Grenze. <code class="function">copy_table</code> kopiert höchstens
+        sieben Tabellen in eine Teilschrift, jede einmal und jede ein Teil
+        der Datei; zusammen sind sie also höchstens ein paarmal so lang wie
+        die Datei, wenn eine Schrift für alle dieselben Bytes nennt. Das
+        neue <code class="literal">loca</code> hat vier Bytes für jede Glyphe, die die
+        Schrift zählt, höchstens 65 535, wie kurz das eigene der Schrift
+        auch ist. Und <code class="function">single</code> fügt ein
+        Tabellenverzeichnis hinzu und für jede Tabelle bis zu drei Füllbytes.
+        Eine geschriebene Schrift kann also länger sein als die übergebene,
+        aber nicht um mehr als das.</p>
+<p class="para">Die Zeit, die eine Schrift braucht, ist nicht so eng begrenzt.
+        Die Durchläufe, die die Menge der Glyphen vervollständigen, gehen
+        die Teile jeder benutzten Glyphe jedes Mal von neuem durch, und wenn
+        sich Glyphen nach Angabe der Schrift einen langen Umriss teilen,
+        wird er für jede von ihnen durchlaufen; und ein Buchstabenpaar wird
+        in jeder Untertabelle jedes Lookups gesucht, den die Unterschneidung
+        aufführt, und auch diese können dieselben Bytes nennen. Eine eigens
+        dafür gemachte Schrift kann <code class="function">finish</code> oder eine
+        Messung so lange beschäftigen, wie es den Anzahlen entspricht, die
+        sie nennt, und nicht ihrer Länge.</p>
+<p class="para"><code class="filename">tests/<wbr>damaged<wbr>.scaly</code> sichert beides. Mit
+        einer Schrift, deren <code class="literal">loca</code> von jeder zweiten
+        Glyphe sagt, sie sei das ganze <code class="literal">glyf</code>, werden drei
+        solche Glyphen gesetzt, und das Dokument enthält die Tabelle einmal,
+        für die Glyphe 0, nicht viermal. Eine Sammlung, deren
+        Tabellenverzeichnis seine erste Tabelle zweihundertmal zusätzlich
+        nennt, wird abgelehnt.</p>
+</section>
+<section id="dev-fonts-glyph-count" class="section">
+<h3 class="title"><span class="label">3.11.8. </span>Eine Glyphe, die die Schrift nicht mitzählt, ist die Glyphe 0</h3>
+<p class="para"><span id="dev-fonts-glyph-count-indexterm-1" class="indexterm"></span><span id="dev-fonts-glyph-count-indexterm-2" class="indexterm"></span>Zwei Tabellen sprechen von Glyphen: <code class="literal">maxp</code> sagt, wie
+        viele es gibt, und die Zeichentabelle nennt sie. In einer
+        beschädigten Schrift kann die zweite Tabelle eine Glyphe nennen, die
+        die erste nicht mitzählt. <code class="function">glyph</code>
+        liefert dafür 0 wie für ein Zeichen, das in der Zeichentabelle
+        fehlt. So wird das Zeichen gesetzt und gemessen wie jedes andere,
+        das die Schrift nicht hat, und auch
+        <code class="function">has_character</code> antwortet dafür
+        ebenso.</p>
+<p class="para">Der Grund ist <code class="property">glyphs_used</code>. Es hat für eine
+        Schrift so viele Bits, wie <code class="literal">maxp</code> Glyphen zählt,
+        und dahinter folgen die Bits der nächsten Schrift. Das Bit einer
+        Glyphe jenseits dieser Anzahl liegt zwischen den Bits der danach
+        angenommenen Schrift, die dann mit einer Glyphe eingebettet wird, die niemand
+        gesetzt hat; bei der letzten Schrift liegt es hinter der Liste, und
+        das hält das Programm an. Deshalb ruft nichts außer
+        <code class="function">glyph</code> die Funktion
+        <code class="function">mapped</code> auf, und Code, der die Nummer einer
+        Glyphe in einer anderen Tabelle findet, vergleicht sie mit
+        <code class="constant">PTT_GLYPHS</code>, bevor er ein Bit setzt, wie
+        <code class="function">subset</code> es mit den Teilen einer
+        zusammengesetzten Glyphe tut.
+        <code class="filename">tests/<wbr>damaged<wbr>.scaly</code> sichert das mit einer
+        Schrift, die drei Glyphen zählt und in ihrer Zeichentabelle
+        fünfundsiebzig nennt: Ein
+        <span class="quote">„A“</span> wird als die Glyphe 2 gesetzt, ein
+        <span class="quote">„Z“</span> als die Glyphe 0 und mit deren Breite, und die
+        danach angenommenen Schriften stehen in der Datei, wie sie gesetzt
+        wurden.</p>
+</section>
+<section id="dev-fonts-family-utf8" class="section">
+<h3 class="title"><span class="label">3.11.9. </span>Eine Familie wird mit allen ihren Buchstaben aufbewahrt und verglichen</h3>
+<p class="para"><span id="dev-fonts-family-utf8-indexterm-1" class="indexterm"></span>Der Name einer Familie ist das, was ein Mensch in einem Menü liest
+        und wonach ein Dokument fragt, und er enthält die Buchstaben seiner
+        Sprache. Deshalb bewahrt <code class="function">read_file</code> ihn
+        mithilfe von <code class="function">name_as</code> als UTF-8 auf, und
+        <code class="function">find</code> vergleicht ihn mit einem Namen in UTF-8.
+        <code class="function">name</code>, das aus jedem Buchstaben außerhalb von
+        ASCII ein Fragezeichen macht, ist allein für den PostScript-Namen
+        da. Eine so aufbewahrte Familie ließe sich nicht unter ihrem Namen
+        verlangen, und zwei gleich lange Namen in einem anderen
+        Schriftsystem wären ein und derselbe: Für beide würde die erste Familie
+        gefunden. <code class="filename">tests/<wbr>families<wbr>.scaly</code> sichert das mit
+        <code class="filename">tests/<wbr>data/<wbr>names/<wbr>tiny-<wbr>name.ttf</code>, deren
+        Familienname Buchstaben mit zwei und drei Bytes und ein Zeichen mit
+        vier hat: Die Schrift wird unter ihrem Namen gefunden, auch wenn
+        dessen Buchstaben A bis Z anders groß- oder kleingeschrieben sind,
+        und nicht mit Fragezeichen anstelle der übrigen.</p>
+</section>
+<section id="dev-fonts-buffer" class="section">
+<h3 class="title"><span class="label">3.11.10. </span>Die Bytes einer übergebenen Schrift werden nie verschoben</h3>
+<p class="para"><span id="dev-fonts-buffer-indexterm-1" class="indexterm"></span>Jeder Offset in einem Datensatz zählt vom Anfang von
+        <code class="property">font_data</code> an, dem einen Puffer für alle
+        Schriftdateien: <code class="function">parse</code> addiert
+        <code class="literal">file</code>, die Stelle, an der die Datei dieser Schrift
+        beginnt, zu jedem Offset, den es aus der Schrift liest, und die
+        Funktionen, die später antworten, addieren nichts. Deshalb wächst
+        der Puffer nur. Nichts darin wird weggenommen oder an eine andere
+        Stelle gelegt, weder durch <code class="function">clear</code> noch bei einer
+        abgelehnten Datei, deren Bytes dort bleiben, wo
+        <code class="function">add_font</code> sie angehängt hat. Code, der die Bytes
+        einer Schrift freigäbe, ließe die Datensätze aller Schriften
+        dahinter in andere Tabellen zeigen.
+        <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> lesen die Tabellen einer
+        zweiten, dritten und vierten Schrift eines Dokuments;
+        <code class="filename">tests/<wbr>damaged<wbr>.scaly</code> liest vier Schriften, die
+        hinter den Bytes von vier abgelehnten liegen, und bettet sie ein;
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> setzt seine Seiten, leert das
+        Dokument und setzt sie mit denselben Schriften noch einmal.</p>
+</section>
+<section id="dev-fonts-bit-entry" class="section">
+<h3 class="title"><span class="label">3.11.11. </span>Das Bit einer Glyphe und ihr Eintrag in der Liste gehören zusammen</h3>
+<p class="para"><span id="dev-fonts-bit-entry-indexterm-1" class="indexterm"></span>Am Bit einer Glyphe in <code class="property">glyphs_used</code> erkennt
+        <code class="function">show_text</code>, dass
+        <code class="property">glyph_<wbr>characters</code> die Glyphe schon enthält. Wer
+        das Bit einer Glyphe setzt, die eine Seite nennt, hängt auch den
+        Eintrag an, und wer die Liste leert, setzt die Bits auf 0:
+        <code class="function">clear</code> tut beides. Ein Bit ohne Eintrag steht für
+        eine Glyphe, die eingebettet ist, aber weder eine Breite in
+        <code class="literal"><span class="nb">/W</span></code> noch ein Zeichen in der Tabelle hat, die
+        zurück zu den Zeichen führt: Sie
+        wird mit der Breite 1000 gesetzt und von keiner Suche gefunden. (Nur
+        bei den Teilen zusammengesetzter Glyphen ist das so gewollt: Ihre
+        Bits setzt <code class="function">subset</code>, wenn die Seiten fertig
+        sind.) <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> sichert das: Der Test
+        vergleicht die Bytes einer Datei, deren Seiten gesetzt, geleert und
+        noch einmal gesetzt wurden.</p>
+</section>
+<section id="dev-fonts-gpos-alone" class="section">
+<h3 class="title"><span class="label">3.11.12. </span>Eine Schrift mit dem Feature wird nur nach ihm unterschnitten</h3>
+<p class="para"><span id="dev-fonts-gpos-alone-indexterm-1" class="indexterm"></span>Viele Schriften enthalten sowohl ein Feature
+        <code class="literal">kern</code> als auch eine Tabelle
+        <code class="literal">kern</code>, die Tabelle für alte Programme und oft mit
+        weniger Paaren oder anderen Werten. Das sind zwei Aussagen über
+        dieselbe Sache, nicht zwei Dinge, die zu addieren wären. Deshalb
+        kehrt <code class="function">add_kerning</code> zurück, sobald es ein Feature
+        hat, und sieht sich die Tabelle nur an, wenn es keines gibt, und
+        <code class="function">kern</code> liest eines von beiden, je nachdem, ob
+        <code class="constant">PTT_LOOKUPS</code> 0 ist. Würde beides gelesen, würden
+        solche Schriften doppelt unterschnitten.
+        <code class="filename">tests/<wbr>kerning<wbr>.scaly</code> sichert das mit
+        <code class="filename">tests/<wbr>data/<wbr>tiny-<wbr>kern.ttf</code>, in der Feature und
+        Tabelle verschiedene Werte für dasselbe Paar angeben, und den
+        anderen Weg mit
+        <code class="filename">tests/<wbr>data/<wbr>tiny-<wbr>kern-<wbr>old.ttf</code>, die nur die
+        Tabelle hat.</p>
+</section>
+<section id="dev-fonts-subset-order" class="section">
+<h3 class="title"><span class="label">3.11.13. </span>Eine Tabelle der Teilschrift wird mitgezählt und steht in der Reihenfolge der Namen</h3>
+<p class="para"><span id="dev-fonts-subset-order-indexterm-1" class="indexterm"></span>Das Tabellenverzeichnis der Teilschrift wird angelegt, bevor die
+        Tabellen geschrieben werden, und zwar nach einer Anzahl: sechs und
+        eine weitere für jede Hinting-Tabelle, die die Schrift hat. Kommt
+        eine Tabelle zur Teilschrift hinzu, wird sie unter derselben
+        Bedingung mitgezählt, unter der sie geschrieben wird, und sie wird
+        an ihrem Platz in der Reihenfolge der Namen geschrieben. Ist die
+        Anzahl um eins zu klein, überschreibt der Eintrag der letzten
+        Tabelle den Anfang der ersten; stimmt die Reihenfolge nicht mit der
+        der Namen überein, entsteht eine Schrift, in der manche Reader ihre
+        Tabellen nicht finden. <code class="filename">tests/<wbr>fonts<wbr>.scaly</code>
+        prüft die Bytes zweier Teilschriften; keine der Kleinstschriften
+        hat eine Hinting-Tabelle, und so sichert kein Test die drei
+        Tabellen, die von einer Bedingung abhängen.</p>
+</section>
+<section id="dev-fonts-tiny" class="section">
+<h3 class="title"><span class="label">3.11.14. </span>Die Schriften der Tests schreibt ein Skript, und sie gehören niemand anderem</h3>
+<p class="para"><span id="dev-fonts-tiny-indexterm-1" class="indexterm"></span><span id="dev-fonts-tiny-indexterm-2" class="indexterm"></span>Die Schriften in <code class="filename">tests<span class="nb">/d</span>ata/</code> werden von
+        <code class="filename">tools/<wbr>tinyfont.py</code> geschrieben: Schriften nur der Form nach,
+        deren Glyphen Rechtecke sind, jede wenige Kilobytes groß. Jede ist
+        für eine Sache da, die dieses Kapitel beschreibt: eine Zeichentabelle
+        im Format 12 und eine im Format 4, eine zusammengesetzte Glyphe,
+        PostScript-Umrisse mit einer Tabelle für Formeln, Unterschneidung in
+        einem Feature nach Paaren, nach Klassen und hinter einer
+        Erweiterung, Unterschneidung in der alten Tabelle, die drei Arten,
+        wie Zeilenmaße gelesen werden, und ein Familienname, der über ASCII
+        hinausgeht. Die Schrift mit diesem Namen liegt in einem eigenen
+        Verzeichnis, <code class="filename">tests/<wbr>data/<wbr>names/</code>, weil
+        <code class="filename">tests/<wbr>fonts<wbr>.scaly</code> die Schriften in
+        <code class="filename">tests<span class="nb">/d</span>ata/</code> zählt. Eine beschädigte Schrift ist
+        keine Datei: Ein Test nimmt eine dieser Schriften und ändert die
+        Bytes im Programm, neben der Antwort, die er erwartet. Für einen
+        neuen Fall einer Schrift schreibt das Skript eine neue Schrift oder
+        in eine seiner Schriften eine neue Tabelle, und die Zahlen, die der
+        Test erwartet, stehen daneben. Eine fremde Schriftdatei im
+        Repository brächte ihre Lizenz mit und sagte nichts darüber, was sie
+        sichern soll. Wie die Schriften neu geschrieben werden, steht in
+        <a class="xref" href="dev-testing.html#dev-testing-fonts-written">Abschnitt 5.5.3</a>.</p>
+</section>
+</section>
+<section id="dev-fonts-tests" class="section">
+<h2 class="title"><span class="label">3.12. </span>Die Tests, die die Schriften sichern</h2>
+<p class="para">Sieben Testprogramme und eine Prüfung sichern den Code dieses
+      Kapitels; wie sie ausgeführt werden, steht in
+      <a class="xref" href="dev-testing.html">Kapitel 5</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fonts<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-1" class="indexterm"></span>Findet unter den Dateien eines Verzeichnisses zwei Schriften nach
+            Familie und Schnitt und eine dritte nicht; übergibt sie dem
+            Dokument und bekommt für Bytes, die keine Schrift sind, eine
+            Ablehnung; misst mit einer Zeichentabelle im Format 12 und mit
+            einer im Format 4, misst ein Zeichen jenseits der Basisebene, eine
+            zusammengesetzte Glyphe und in einer Standardschrift; und prüft
+            die Bytes der Datei, nachdem die Seiten zweimal gesetzt
+            wurden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>opentype<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-2" class="indexterm"></span>Eine Schrift mit PostScript-Umrissen: gefunden, gemessen,
+            vollständig und unter ihrem bloßen Namen in eine Datei der
+            Version 1.6 eingebettet, und drei Konstanten aus ihrer Tabelle
+            für Formeln.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>kerning<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-3" class="indexterm"></span>Unterschneidung nach dem Feature – Paare, Klassen, eine
+            Erweiterung, die Wahl des Schriftsystems – und nach der alten
+            Tabelle mit zwei Untertabellen; Breiten mit und ohne
+            Unterschneidung; und wie ein Textlauf mit und einer ohne
+            Unterschneidung auf der Seite aussieht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lines<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-4" class="indexterm"></span>Die Höhe und die Unterlänge der Zeile für eine Schrift ohne die
+            Tabelle <code class="literal">OS<span class="nb">/2</span></code>, für eine, die ihre
+            typografischen Werte verlangt, und für zwei, die nach ihren
+            Windows-Werten gelesen werden, mit und ohne
+            Zeilenzwischenraum.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>damaged<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-5" class="indexterm"></span>Vier beschädigte Schriften, alle abgelehnt; eine Schrift, die
+            weniger Glyphen zählt, als ihre Zeichentabelle nennt; eine
+            Schriftsammlung mit TrueType-Umrissen; eine Schrift mit PostScript-Umrissen,
+            deren Tabellenverzeichnis ein <code class="literal">glyf</code> nennt;
+            eine Schrift, deren <code class="literal">hmtx</code> am Ende ihrer Datei
+            beginnt, gemessen, bevor eine weitere Schrift übergeben wird, und
+            danach noch einmal; die Bytes einer Datei, die mit vier der sechs
+            Schriften gesetzt ist, die nach den abgelehnten angenommen
+            wurden; eine Sammlung
+            mit PostScript-Umrissen, deren Dokument dasselbe ist wie das der
+            Schrift allein; dieselbe Sammlung mit ihrem Tabellenverzeichnis
+            am Ende der Datei: abgeschnitten, mit einer um eins zu hohen
+            Anzahl und mit einer Tabelle, die zweihundertmal genannt wird;
+            und eine Schrift, deren Glyphen sich die Bytes ihrer Umrisse
+            teilen und deren Teilschrift dadurch nicht länger wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>cut<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">Jeder Anfang zweier Schriften, einer für jede Art von Umrissen,
+            übergeben und, wenn er angenommen wird, gesetzt und
+            geschrieben; im Übrigen geht es in diesem Test um Bilder
+            (<a class="xref" href="dev-images.html#dev-images-tests">Abschnitt 4.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>families<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-fonts-tests-indexterm-6" class="indexterm"></span>Eine Familie mit Buchstaben außerhalb von ASCII, unter ihrem
+            Namen gefunden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">die Prüfung der Breiten</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>run.sh</code> ruft
+            <code class="filename">tools/<wbr>metrics.py</code> mit
+            <code class="option"><span class="nb">--c</span>heck</code> auf.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was kein Test sichert: Alle Zeichentabellen der neun Schriften
+      gehören zur Plattform Windows; die beiden Ränge der Plattform 0, 3 und
+      1, kommen also bei keiner von ihnen zum Zug. Keine Schrift hat
+      mehrere Namen, unter denen zu wählen wäre, und keine einen Namen der
+      Plattform Macintosh. Und in einer Sammlung haben die Tests nur eine
+      einzige Schrift; dass von mehreren die erste genommen wird, ist also
+      nicht gesichert.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-file.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Wie die Datei geschrieben wird</span></a><a rel="next" class="next" href="dev-images.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Bilder und Form-Objekte</span></a></nav>
+</footer>
+</body>
+</html>

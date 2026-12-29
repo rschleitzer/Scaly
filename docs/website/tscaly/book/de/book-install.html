@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="index.html" title="Das tscaly-Buch">
+<link rel="prev" href="index.html" title="Das tscaly-Buch">
+<link rel="next" href="install-what.html" title="Kapitel 1. Was gebraucht wird">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../book-install.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><span aria-current="page">Installation</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="index.html" title="Das tscaly-Buch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.html" title="Das tscaly-Buch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="install-what.html" title="Kapitel 1. Was gebraucht wird"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../book-install.html">English</a></nav>
+</header>
+<main id="text">
+<section id="book-install" class="book">
+<header class="titlepage">
+<h1 class="title">Installation</h1>
+<p class="subtitle" role="doc-subtitle">tscaly bauen, ausführen und seine Suite laufen lassen</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">Wie tscaly auf einen Rechner kommt: was dafür nötig ist,
+          wie der Compiler aus seinen Quellen gebaut wird, wie man einen
+          neueren Stand baut und wie man tscaly wieder entfernt, wie ein
+          erster Lauf mit einer TypeScript-Datei aussieht und wie man die
+          Suite ausführt, die die Portierung mit dem Original
+          vergleicht.</p>
+<p class="para">Dies ist das erste der drei Bücher des
+          <cite class="citetitle">tscaly-Buchs</cite>. Wie man den
+          gebauten Compiler benutzt, ist Thema des
+          <cite class="citetitle">Benutzerhandbuchs</cite>; wie die Portierung
+          gemacht ist, steht im
+          <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
+</div>
+<div class="legalnotice">
+<p class="para">tscaly ist ein abgeleitetes Werk von
+          microsoft/typescript-go, Copyright (c) Microsoft Corporation, und
+          wird wie das Original unter der Apache License, Version 2.0,
+          verbreitet. Den Text der Lizenz enthält die Datei
+          <code class="filename">LICENSE</code> des Repositorys, die Urhebervermerke
+          enthält <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>.
+          Dieses Buch liegt in diesem Repository und wird mit ihm
+          verbreitet.</p>
+<p class="para">Das Buch ist in DocBook geschrieben und wird von dazzle mit den
+          dazy-Stylesheets für DocBook gesetzt.
+          Diese Stylesheets sind kein Teil des Repositorys: Sie gehören zu
+          dazy und stehen unter der MIT License.</p>
+</div>
+<p class="releaseinfo">Ein erster Entwurf</p>
+</div>
+<p class="also"><a href="tscaly-install.pdf">Dieses Buch als PDF</a></p>
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="install-what.html"><span class="label">Kapitel 1. </span>Was gebraucht wird</a><ol>
+<li class="section"><a href="install-what.html#install-what-who"><span class="label">1.1. </span>Drei Vorhaben, und was jedes braucht</a></li>
+<li class="section"><a href="install-what.html#install-what-sources"><span class="label">1.2. </span>Die Quellen</a></li>
+<li class="section"><a href="install-what.html#install-what-scaly"><span class="label">1.3. </span>Scaly</a></li>
+<li class="section"><a href="install-what.html#install-what-systems"><span class="label">1.4. </span>Die Systeme</a></li>
+<li class="section"><a href="install-what.html#install-what-memory"><span class="label">1.5. </span>Speicher und Platte</a></li>
+<li class="section"><a href="install-what.html#install-what-suite"><span class="label">1.6. </span>Für die Suite</a></li>
+<li class="section"><a href="install-what.html#install-what-measuring"><span class="label">1.7. </span>Zum Messen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-building.html"><span class="label">Kapitel 2. </span>Den Compiler bauen</a><ol>
+<li class="section"><a href="install-building.html#install-building-command"><span class="label">2.1. </span>Der Klon und der Befehl</a></li>
+<li class="section"><a href="install-building.html#install-building-cost"><span class="label">2.2. </span>Was ein Build kostet</a></li>
+<li class="section"><a href="install-building.html#install-building-stack"><span class="label">2.3. </span>Der Stack</a></li>
+<li class="section"><a href="install-building.html#install-building-cache"><span class="label">2.4. </span>Der Cache und ein zweiter Build</a></li>
+<li class="section"><a href="install-building.html#install-building-programs"><span class="label">2.5. </span>Die anderen Programme</a></li>
+<li class="section"><a href="install-building.html#install-building-newer"><span class="label">2.6. </span>Ein neuerer Stand</a></li>
+<li class="section"><a href="install-building.html#install-building-away"><span class="label">2.7. </span>Alles wieder entfernen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-first-run.html"><span class="label">Kapitel 3. </span>Ein erster Lauf</a><ol>
+<li class="section"><a href="install-first-run.html#install-first-run-program"><span class="label">3.1. </span>Was das Programm entgegennimmt</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-scenario"><span class="label">3.2. </span>Eine Datei und ihr Szenario</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-run"><span class="label">3.3. </span>Der Lauf und seine Antwort</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-javascript"><span class="label">3.4. </span>Das JavaScript herausholen</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-error"><span class="label">3.5. </span>Ein Lauf, der einen Fehler meldet</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-libraries"><span class="label">3.6. </span>Der Stellvertreter und die echten Vorgabebibliotheken</a></li>
+<li class="section"><a href="install-first-run.html#install-first-run-wrong"><span class="label">3.7. </span>Wenn ein Lauf nichts oder das Falsche meldet</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-suite.html"><span class="label">Kapitel 4. </span>Die Suite ausführen</a><ol>
+<li class="section"><a href="install-suite.html#install-suite-reference"><span class="label">4.1. </span>Die Referenz</a></li>
+<li class="section"><a href="install-suite.html#install-suite-order"><span class="label">4.2. </span>Was das Laufskript der Reihe nach tut</a></li>
+<li class="section"><a href="install-suite.html#install-suite-path"><span class="label">4.3. </span>Die Suite läuft unter dem wirklichen Pfad des Klons, und ihre aufbewahrten Antworten gehören zu diesem Pfad</a></li>
+<li class="section"><a href="install-suite.html#install-suite-stage1"><span class="label">4.4. </span>Stufe 1</a></li>
+<li class="section"><a href="install-suite.html#install-suite-reading"><span class="label">4.5. </span>Den Bericht lesen</a></li>
+<li class="section"><a href="install-suite.html#install-suite-stage2"><span class="label">4.6. </span>Stufe 2</a></li>
+<li class="section"><a href="install-suite.html#install-suite-filter"><span class="label">4.7. </span>Ein Filter</a></li>
+<li class="section"><a href="install-suite.html#install-suite-time"><span class="label">4.8. </span>Wie lange es dauert und was es braucht</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-install.html">Stichwortverzeichnis</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Das tscaly-Buch</span></a><a rel="next" class="next" href="install-what.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 1. Was gebraucht wird</span></a></nav>
+</footer>
+</body>
+</html>

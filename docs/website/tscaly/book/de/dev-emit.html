@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Transformer, Printer und Emitter – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-compiler.html" title="Teil III. Der Compiler">
+<link rel="prev" href="dev-checker.html" title="Kapitel 8. Binder, Programm und Checker">
+<link rel="next" href="dev-driver.html" title="Kapitel 10. Das Paket tsdriver">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-emit.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-compiler.html">Teil III. Der Compiler</a></li><li><span aria-current="page">Kapitel 9. Transformer, Printer und Emitter</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-checker.html" title="Kapitel 8. Binder, Programm und Checker"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-compiler.html" title="Teil III. Der Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-driver.html" title="Kapitel 10. Das Paket tsdriver"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-emit.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-emit" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Transformer, Printer und Emitter</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-emit.html#dev-emit-way"><span class="label">9.1. </span>Der Weg einer Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-factory"><span class="label">9.2. </span>Die Knotenfabrik wird generiert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-context"><span class="label">9.3. </span>Der Emit-Kontext</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-transformer"><span class="label">9.4. </span>Die Transformer: ein einziger Record mit einer Kennung</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-tags"><span class="label">9.5. </span>Die Transformer nach ihren Kennungen</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-order"><span class="label">9.6. </span>Die Reihenfolge für eine Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-stops"><span class="label">9.7. </span>Was nicht portiert ist, sagt es</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-printer"><span class="label">9.8. </span>Der Printer</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-comments"><span class="label">9.9. </span>Kommentare</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-sourcemaps"><span class="label">9.10. </span>Source-Maps</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-declarations"><span class="label">9.11. </span>Deklarationsdateien</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-output"><span class="label">9.12. </span>Die Namen der Ausgabedateien, und wer sie schreibt</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-small"><span class="label">9.13. </span>Drei kleine Module, die Text schreiben</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-yardsticks"><span class="label">9.14. </span>Was es sichert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-must"><span class="label">9.15. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-emit.html#dev-emit-generated"><span class="label">9.15.1. </span>Die Fabrik wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-every-slot"><span class="label">9.15.2. </span>Wer einen Knoten anlegt, belegt jedes seiner Fächer</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-said"><span class="label">9.15.3. </span>Ein Zweig, der nicht geschrieben ist, ist ein Stopp, und eine Datei mit einem Stopp hat keinen Text</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-new-transformer"><span class="label">9.15.4. </span>Ein neuer Transformer ist eine Kennung, ein Zweig, seine Felder, ein Platz in der Reihenfolge und das Ablesen seiner Anzahl</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-sub-tag"><span class="label">9.15.5. </span>Ein zweiter Visitor eines Transformers ist eine Unterkennung</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-order-rule"><span class="label">9.15.6. </span>Die Transformer laufen in der Reihenfolge der Referenz</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-string-region"><span class="label">9.15.7. </span>Erzeugter Text wird an den Builder des Aufrufers angehängt; keine Sicht auf eine temporäre Zeichenkette wird aufbewahrt</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-row-context"><span class="label">9.15.8. </span>Nach der Zeile eines Knotens wird über den Kontext gefragt, nie allein mit ihrem Index</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-blocked"><span class="label">9.15.9. </span>Eine Datei, für die das Erzeugen der Deklarationen etwas meldet, bekommt keine Deklarationsdatei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-checker-stop"><span class="label">9.15.10. </span>Ein Stopp des Checkers, während ein Transformer läuft, ist der Stopp dieser Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-typed-binding"><span class="label">9.15.11. </span>Eine lokale Variable, die den alten Wert eines Ausgabeparameters behält, nennt ihren Typ</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-emit-indexterm-1" class="indexterm"></span>Das Prüfen antwortet mit Diagnosen, das Erzeugen mit Dateien.
+    Für jede Datei eines Programms schreibt der Compiler dreierlei: das
+    JavaScript, das übrig bleibt, wenn die Typen entfernt sind und die
+    neuere Syntax auf den Stand der Zielversion gebracht ist; eine
+    Deklarationsdatei, die die Typen behält und den Code weglässt; und
+    zu beiden je eine Source-Map. Der Weg dorthin hat drei Stationen,
+    und jede ist eine Datei von
+    <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/</code>: <dfn class="firstterm">Transformer</dfn>
+    (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>)
+    schreiben einen Syntaxbaum um; ihre neuen Knoten legen sie mit einer
+    <dfn class="firstterm">Knotenfabrik</dfn>
+    (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>)
+    an; und den Baum, der dabei herauskommt, schreibt der
+    <dfn class="firstterm">Printer</dfn>
+    (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code>)
+    als Text. Der Record, der eine Datei durch die drei Stationen führt,
+    ist der <code class="classname">Emitter</code> am Ende der ersten dieser
+    Dateien.</p>
+<p class="para">Dieses Kapitel folgt einer Datei auf diesem Weg und nimmt sich
+    dann die Stationen einzeln vor: die Fabrik und ihren Generator, den
+    Emit-Kontext, die Transformer und die Reihenfolge, in der sie laufen,
+    was geschieht, wenn etwas nicht portiert ist, den Printer mit seinen
+    Kommentaren und Source-Maps und das Erzeugen der Deklarationsdateien,
+    den größten Teil und den, der den Checker am meisten braucht. Danach
+    kommen drei kleine Module, die Text für den Treiber schreiben. Wer
+    den Emitter aufruft und wo aus seinen Texten Dateien werden, steht in
+    <a class="xref" href="dev-driver.html#dev-driver-emitting">Abschnitt 10.8</a>.</p>
+<section id="dev-emit-way" class="section">
+<h2 class="title"><span class="label">9.1. </span>Der Weg einer Datei</h2>
+<p class="para">Eine Datei mit zwei Dingen, die es bei der Zielversion ES2015
+      nicht gibt, einer Potenzierung und einem Nullish Coalescing, und mit
+      einem Typ, den die Quelle nicht ausschreibt:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="c">// The square of a number, and what stands for one that is missing.</span>
+<span class="k">export</span> <span class="k">function</span> square(n: number) {
+    <span class="k">return</span> n ** <span class="n">2</span>;
+}
+<span class="k">export</span> <span class="k">const</span> side = (given?: number) =&#62; given ?? <span class="n">1</span>;</code></pre>
+<p class="para">Die Konfiguration daneben verlangt CommonJS-Module,
+      Deklarationsdateien und Source-Maps:</p>
+<pre class="programlisting">
+<code class="language-json">{
+    <span class="s">"compilerOptions"</span>: {
+        <span class="s">"target"</span>: <span class="s">"es2015"</span>,
+        <span class="s">"module"</span>: <span class="s">"commonjs"</span>,
+        <span class="s">"declaration"</span>: <span class="n">true</span>,
+        <span class="s">"sourceMap"</span>: <span class="n">true</span>
+    },
+    <span class="s">"files"</span>: [<span class="s">"power.ts"</span>]
+}</code></pre>
+<p class="para">Aus den beiden Dateien entsteht ein Szenario, und dieses wird
+      ausgeführt (<a class="xref" href="install-first-run.html">Kapitel 3, „Ein erster Lauf“ im Buch <cite>Installation</cite></a>); der Helfer der Beispiele
+      dieser Bücher zeigt die Antwort Datei für Datei:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../lib/scenario.py make --name power --env NO_COLOR=1 --lib ../lib/small-lib.d.ts src --listEmittedFiles &#62; power.scenario</kbd>
+<kbd class="userinput">tscaly_exec --batch power.scenario | python3 ../lib/scenario.py show</kbd></pre>
+<pre class="screen">
+== power, step 0
+exit status: Success
+!!! List files start
+TSFILE: /home/src/workspaces/project/power.js.map
+TSFILE: /home/src/workspaces/project/power.js
+TSFILE: /home/src/workspaces/project/power.d.ts
+!!! List files end
+-- wrote power.d.ts
+export declare function square(n: number): number;
+export declare const side: (given?: number) =&#62; number;
+-- wrote power.js
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.side = void 0;
+exports.square = square;
+// The square of a number, and what stands for one that is missing.
+function square(n) {
+    return Math.pow(n, 2);
+}
+const side = (given) =&#62; given !== null &#38;&#38; given !== void 0 ? given : 1;
+exports.side = side;
+//# sourceMappingURL=power.js.map</pre>
+<p class="para">Die dritte Datei, <code class="filename made">power<wbr>.js.map</code>,
+      ist eine einzige lange Zeile JSON und hier weggelassen. Alles, was
+      in den beiden Texten oben steht, hat eine der Stationen dieses
+      Kapitels dorthin gebracht:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Annotationen <code class="literal">: number</code> und
+        das Fragezeichen sind weg: Das war der Type-Eraser.</p>
+</li>
+<li class="listitem"><p class="para">Aus <code class="literal">n ** 2</code> ist
+        <code class="literal">Math.pow(n, 2)</code> geworden und aus
+        <code class="literal">??</code> ein Vergleich mit <code class="literal">null</code>
+        und <code class="literal">void 0</code>: Das waren zwei der Transformer,
+        die Syntax auf den Stand einer Zielversion bringen
+        (<a class="xref" href="dev-emit.html#dev-emit-order">Abschnitt 9.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">"use strict"</code> ist die Zeile eines
+        Transformers, der nichts anderes tut; die Zeile mit
+        <code class="literal">__esModule</code> und die Zuweisungen an
+        <code class="literal">exports</code> stammen vom Transformer für
+        CommonJS-Module.</p>
+</li>
+<li class="listitem"><p class="para">Der Kommentar über der Funktion steht in der
+        Ausgabe, obwohl ihn kein Transformer angefasst hat. Kommentare
+        stehen nicht im Baum; der Printer liest sie um jeden Knoten herum
+        aus dem Quelltext
+        (<a class="xref" href="dev-emit.html#dev-emit-comments">Abschnitt 9.9</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die letzte Zeile des JavaScript nennt die
+        Source-Map, die der Printer beim Schreiben gefüllt hat
+        (<a class="xref" href="dev-emit.html#dev-emit-sourcemaps">Abschnitt 9.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">In der Deklarationsdatei hat die Funktion einen
+        Rückgabetyp und die Konstante einen vollständigen Funktionstyp.
+        Keiner von beiden steht in der Quelle: Der Transformer für
+        Deklarationen hat den Checker nach den Typen gefragt und sie
+        wieder in Syntax verwandeln lassen
+        (<a class="xref" href="dev-emit.html#dev-emit-declarations">Abschnitt 9.11</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-emit-way-indexterm-1" class="indexterm"></span>Die beiden Routinen, die das tun, sind
+      <code class="methodname">Emitter<wbr>.emit_js</code> und
+      <code class="methodname">Emitter<wbr>.emit_dts</code>, die Portierung der
+      beiden Hälften von
+      <code class="filename made">internal/<wbr>compiler/<wbr>emitter.go</code> der
+      Referenz. Jede bekommt den Baum der Datei, eine
+      <code class="classname">SourceFileInfo</code>, die Optionen, einen Checker
+      und den Binder der Datei und hängt den Text an einen Builder ihres
+      Aufrufers an. Jede legt einen <code class="classname">EmitContext</code> an,
+      lässt ihre Transformer nacheinander laufen, jeden mit dem Ergebnis
+      des vorigen, und übergibt das letzte Ergebnis einem
+      <code class="classname">Printer</code>. Ein <code class="classname">Emitter</code>
+      enthält selbst fast nichts: die Anzahl und die erste Kennung dessen,
+      was er nicht konnte; ob die Deklarationsdatei gesperrt oder
+      erzwungen ist; den Text der Source-Map; und die Stelle des
+      Kommentars, der sie nennt.</p>
+</section>
+<section id="dev-emit-factory" class="section">
+<h2 class="title"><span class="label">9.2. </span>Die Knotenfabrik wird generiert</h2>
+<p class="para"><span id="dev-emit-factory-indexterm-1" class="indexterm"></span><span id="dev-emit-factory-indexterm-2" class="indexterm"></span><span id="dev-emit-factory-indexterm-3" class="indexterm"></span>Ein Transformer schreibt die Kinder eines Knotens, den er
+      bekommt, nicht um. Er legt einen neuen Knoten an – aus einem binären
+      Ausdruck wird ein Aufruf – oder einen aktualisierten: dieselbe Art
+      mit anderen Kindern. Für jede Art von Knoten hat die Referenz einen
+      Konstruktor; einen Aktualisierer, der mit dem alten Knoten
+      antwortet, wenn sich kein Kind geändert hat; einen Zweig in der
+      Routine, die die Kinder besucht; und eine Routine zum Klonen.
+      Alles das steht in einer einzigen generierten Datei
+      (<code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>).
+      Auch ihr Gegenstück in der Portierung ist generiert.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code> liest diese
+      Datei der Referenz und die eigenen Knoten-Records der Portierung in
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>, ordnet
+      jedem Feld der Referenz das Feld der Portierung zu – nach dem Namen
+      und mit einer Tabelle von Ausnahmen im Skript – und schreibt
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>.
+      Mit <code class="option"><span class="nb">--r</span>eport</code> schreibt es nichts und meldet, was es
+      generieren würde und was es nicht zuordnen konnte:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tools/genfactory.py --report</kbd></pre>
+<pre class="screen">
+193 constructors, 166 updaters, 163 visits, 189 clones; 0 problems</pre>
+<p class="para">Der Record heißt <code class="classname">NodeFactory</code>. Seine
+      generierten Routinen sind nach den Arten benannt:
+      <code class="function">new_binary_<wbr>expression</code>,
+      <code class="function">update_<wbr>binary_<wbr>expression</code> und eine einzige
+      Routine <code class="function">clone</code>, die sich nach der Art richtet.
+      Dreierlei an diesem Record ist der Portierung eigen.</p>
+<p class="para">Ein Parameter eines Konstruktors der Referenz, für den der
+      Record der Portierung kein Feld hat, wird entgegengenommen und
+      verworfen; welche das sind, zählt der Kopf der generierten Datei
+      auf.</p>
+<p class="para">Ein neuer Knoten ist roher Speicher.
+      <code class="methodname">NodeFactory<wbr>.new_node</code> belegt jedes seiner
+      Fächer, die Position an beiden Enden mit -1, und ruft dann den Hook
+      des Kontexts auf (<a class="xref" href="dev-emit.html#dev-emit-every-slot">Abschnitt 9.15.2</a>).</p>
+<p class="para"><span id="dev-emit-factory-indexterm-4" class="indexterm"></span>Eine Fabrik wird für einen einzigen Emit angelegt und kennt
+      zweierlei von ihm: den <code class="classname">EmitContext</code>, dessen
+      Hooks laufen, wenn ein Knoten angelegt, aktualisiert oder geklont
+      wird, und die Tabelle der Listenbereiche der Quelldatei. In der
+      Portierung hat eine Liste von Knoten keine eigene Position; der
+      Parser hält die Bereiche der Listen einer Datei in einer Tabelle
+      neben dem Baum fest. Eine Liste, die ein Visitor neu aufbaut,
+      bekommt den Bereich, den das Original hatte
+      (<code class="methodname">NodeFactory<wbr>.set_<wbr>list_<wbr>range</code>), weil der
+      Printer fragt, wo eine Liste beginnt und endet.</p>
+<p class="para"><span id="dev-emit-factory-indexterm-5" class="indexterm"></span>Der zweite Record der Datei ist der
+      <code class="classname">NodeVisitor</code>. Die generierte Routine
+      <code class="methodname">NodeVisitor<wbr>.visit_<wbr>each_<wbr>child</code> besucht die
+      Kinder eines Knotens und antwortet mit dem Knoten selbst, wenn alle
+      unverändert zurückkamen, sonst mit einem aktualisierten Knoten. Was
+      „besuchen“ für ein Kind bedeutet, sagt in der Referenz ein
+      Funktionswert, eine Closure des Transformers. Die Portierung hat an
+      dieser Stelle keine Closures; ein Visitor trägt stattdessen eine
+      Kennung und richtet sich nach ihr (die Routine ohne ihre
+      Kommentare):</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">procedure</span> visit(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> node: ref[AstNode]) <span class="k">returns</span> ref[AstNode]?
+    {
+        <span class="k">if</span> visit_tag = VisitTagDeepClone
+            <span class="k">return</span> <span class="n">this</span>.deep_clone_visit(node)
+        <span class="k">if</span> visit_tag = VisitTagTransformer
+        {
+            <span class="k">if</span> sub_tag &#60;&#62; <span class="n">0</span>
+                <span class="k">return</span> (transformer <span class="k">as</span> ref[Transformer]).visit_sub(node, sub_tag)
+            <span class="k">return</span> (transformer <span class="k">as</span> ref[Transformer]).visit(node)
+        }
+        node
+    }</code></pre>
+<p class="para">Was die Datei über die generierten Routinen hinaus enthält –
+      weitere Routinen der Fabrik, darunter die Aufrufe der
+      Hilfsfunktionen, und die eigenen Routinen des Visitors mit dem
+      tiefen Klonen –, ist von Hand geschrieben, und zwar im Generator:
+      Das Skript hält die beiden Blöcke als Text und setzt sie ein. In
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>
+      gibt es keine Zeile, die an Ort und Stelle bearbeitet wird
+      (<a class="xref" href="dev-emit.html#dev-emit-generated">Abschnitt 9.15.1</a>).</p>
+</section>
+<section id="dev-emit-context" class="section">
+<h2 class="title"><span class="label">9.3. </span>Der Emit-Kontext</h2>
+<p class="para"><span id="dev-emit-context-indexterm-1" class="indexterm"></span>Die Transformer eines Emits und sein Printer teilen sich einen
+      <code class="classname">EmitContext</code>, definiert in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code>. Er
+      enthält, was sie über Knoten wissen und was nicht im Baum
+      steht.</p>
+<p class="para"><span id="dev-emit-context-indexterm-2" class="indexterm"></span><span id="dev-emit-context-indexterm-3" class="indexterm"></span>Zu einem Knoten bewahrt er eine Zeile auf, einen
+      <code class="classname">EmitNode</code>: die Emit-Flags
+      (<code class="constant">EFNoComments</code>,
+      <code class="constant">EFSingleLine</code> und die übrigen, die dem Printer
+      sagen, wie er den Knoten schreiben soll), je einen Bereich für die
+      Kommentare und für die Source-Map, wenn es nicht der des Knotens
+      selbst ist, die Hilfsfunktionen, die der Knoten braucht,
+      Kommentare, die ein Transformer erfunden hat, und viererlei, das die
+      Referenz in eigenen Maps aufbewahrt: die Beschreibung eines
+      generierten Namens, eine Textquelle, einen zugewiesenen Namen und
+      das <code class="literal">this</code> einer Klasse. Die Referenz findet eine
+      Zeile über den Knoten in einer Map. Die Portierung legt die Stelle
+      der Zeile am Knoten ab: <code class="property">emit_index</code> und
+      <code class="property">emit_context_id</code> stehen neben
+      <code class="property">original</code> in den
+      <code class="classname">NodeExtras</code> des Knotens. Dieser Record ist
+      ausgelagert – ein Knoten hat eine Referenz auf ihn, die null ist,
+      bis etwas hineingeschrieben wird –, weil nur manche Knoten solche
+      Fächer je brauchen.</p>
+<p class="para">Jeder Kontext hat eine Nummer aus einem Zähler des Prozesses,
+      und eine Zeile gehört nur dann zu einem Knoten, wenn der Knoten
+      diese Nummer trägt
+      (<code class="methodname">EmitContext<wbr>.try_<wbr>get_<wbr>emit_node</code>). Ein Baum
+      geht durch mehrere Emits – für das JavaScript, für die
+      Deklarationsdatei, nur für die Diagnosen beim Erzeugen der
+      Deklarationen, für eine Signatur des inkrementellen Programms –,
+      jeder mit einem eigenen Kontext, und der Baum ist jedes Mal der des
+      Parsers. Die Nummer verhindert, dass ein Emit die Zeile eines
+      anderen liest (<a class="xref" href="dev-emit.html#dev-emit-row-context">Abschnitt 9.15.8</a>).</p>
+<p class="para"><span id="dev-emit-context-indexterm-4" class="indexterm"></span>Das <dfn class="firstterm">Original</dfn> eines Knotens ist der
+      Knoten, aus dem er entstanden ist. Die Hooks der Fabrik tragen es
+      ein: <code class="methodname">EmitContext<wbr>.on_<wbr>create</code> kennzeichnet
+      einen Knoten als synthetisch,
+      <code class="methodname">EmitContext<wbr>.on_<wbr>update</code> und
+      <code class="methodname">EmitContext<wbr>.on_<wbr>clone</code> halten den Knoten
+      fest, der aktualisiert oder geklont wurde, und beim ersten
+      Eintragen wird die Zeile des Originals kopiert. Über die Kette der
+      Originale (<code class="methodname">EmitContext<wbr>.most_<wbr>original</code>,
+      <code class="methodname">EmitContext<wbr>.parse_node</code>) führt auch ein
+      Knoten, der durch sechs Transformer gegangen ist, noch zu dem Knoten
+      zurück, den der Parser angelegt hat, und damit zu einer Position in
+      der Quelle: Von dort kommen seine Kommentare und seine Stelle in der
+      Source-Map.</p>
+<p class="para">Der Kontext bewahrt auch auf, was ein Transformer nach oben zieht. Ein
+      Transformer, der eine temporäre Variable braucht oder eine Funktion
+      an den Anfang eines Geltungsbereichs verschiebt, baut die
+      Anweisung nicht sofort. Er meldet die Deklaration beim innersten
+      Bereich eines Stacks von Geltungsbereichen an
+      (<code class="methodname">EmitContext<wbr>.add_<wbr>variable_<wbr>declaration</code>,
+      <code class="methodname">EmitContext<wbr>.add_<wbr>hoisted_<wbr>function_<wbr>declaration</code>).
+      Endet der Bereich
+      (<code class="methodname">EmitContext<wbr>.end_<wbr>variable_<wbr>environment</code>), so
+      macht der Kontext aus den Variablen eine Anweisung
+      <code class="literal">var</code>, und
+      <code class="methodname">EmitContext<wbr>.end_<wbr>and_<wbr>merge_<wbr>variable_<wbr>environment</code>
+      fügt sie mit den nach oben gezogenen Funktionen am Kopf des Rumpfs
+      ein. Außerdem enthält der Kontext die Hilfsfunktionen, die eine Datei
+      angefordert hat (<a class="xref" href="dev-emit.html#dev-emit-printer">Abschnitt 9.8</a>).</p>
+</section>
+<section id="dev-emit-transformer" class="section">
+<h2 class="title"><span class="label">9.4. </span>Die Transformer: ein einziger Record mit einer Kennung</h2>
+<p class="para"><span id="dev-emit-transformer-indexterm-1" class="indexterm"></span>In der Referenz ist jeder Transformer ein eigenes Struct, das
+      ein gemeinsames einbettet, und übergibt dem Visitor eine seiner
+      Methoden als Wert. Die Portierung hat für alle einen einzigen
+      Record, <code class="classname">Transformer</code>. Er trägt eine Kennung
+      <code class="property">tag</code>, die Felder aller Transformer – zuerst die
+      gemeinsamen, dann Gruppe für Gruppe den Zustand jedes einzelnen,
+      mit einem Präfix, wenn sonst zwei denselben Namen hätten – und eine
+      einzige Routine <code class="function">visit</code>, die sich nach der
+      Kennung richtet:</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">procedure</span> visit(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> node: ref[AstNode]) <span class="k">returns</span> ref[AstNode]?
+    {
+        <span class="k">if</span> tag = TransformerTagTypeEraser
+            <span class="k">return</span> <span class="n">this</span>.visit_type_eraser(node)
+        <span class="k">if</span> tag = TransformerTagUseStrict
+            <span class="k">return</span> <span class="n">this</span>.visit_use_strict(node)</code></pre>
+<p class="para">und so weiter durch alle Kennungen; eine Kennung, für die es
+      keinen Zweig gibt, ist ein Stopp.
+      <code class="methodname">Transformer<wbr>.create</code> legt einen Transformer
+      aus einer Kennung und <code class="classname">TransformOptions</code> an –
+      dem Kontext, den Optionen, dem Checker, dem Binder und der
+      <code class="classname">SourceFileInfo</code> der Datei – und verbindet ihn
+      mit einem Visitor des Kontexts.
+      <code class="methodname">Transformer<wbr>.transform_<wbr>source_file</code> wendet
+      diesen Visitor auf die Datei an.</p>
+<p class="para">Ein kleiner Transformer als Ganzes, und zwar der, der oben
+      <code class="literal">Math.pow</code> geschrieben hat:</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">procedure</span> visit_exponentiation(<span class="k">mutable</span> <span class="n">this</span>, <span class="k">mutable</span> node: ref[AstNode]) <span class="k">returns</span> ref[AstNode]?
+    {
+        <span class="k">if</span> (Emitter.subtree_facts(node) &#38; SubtreeContainsExponentiationOperator) = <span class="n">0</span>
+            <span class="k">return</span> node
+        <span class="k">if</span> node.kind = KindBinaryExpression
+        {
+            <span class="k">let</span> op AstNode.binary_operator_kind(node)
+            <span class="k">if</span> op = KindAsteriskAsteriskEqualsToken
+                <span class="k">return</span> <span class="n">this</span>.exp_visit_exponentiation_assignment_expression(node)
+            <span class="k">if</span> op = KindAsteriskAsteriskToken
+            {
+                <span class="k">let</span> f factory
+                <span class="k">let</span> v <span class="n">this</span>.the_visitor()
+                <span class="k">let</span> args &#38;Array[ref[AstNode]?]^host()
+                args.add(v.visit_node(AstNode.binary_left_of(node)))
+                args.add(v.visit_node(AstNode.binary_right_of(node)))
+                <span class="k">let</span> result f.new_global_method_call(<span class="s">"Math"</span>, <span class="s">"pow"</span>, args)
+                result.pos := node.pos
+                result.end := node.end
+                <span class="k">return</span> result
+            }
+        }
+        <span class="n">this</span>.the_visitor().visit_each_child(node)
+    }</code></pre>
+<p class="para">Nach dem Muster seiner drei Teile sind viele Transformer gebaut. Die
+      ersten beiden Zeilen lassen einen Teilbaum unangetastet, in dem es
+      für diesen Transformer nichts zu tun gibt. Der mittlere Teil
+      behandelt die Arten, um die es geht, und besucht dabei zuerst die
+      Operanden, damit auch eine Potenzierung innerhalb einer Potenzierung
+      umgeschrieben wird. Die letzte Zeile besucht die Kinder jedes
+      anderen Knotens; hat sich darunter nichts geändert, kommt der Knoten
+      selbst zurück.</p>
+<p class="para"><span id="dev-emit-transformer-indexterm-2" class="indexterm"></span>Die ersten Zeilen fragen nach den
+      <dfn class="firstterm">Teilbaum-Fakten</dfn>, einer Menge von Bits. Sie
+      sagen, was in einem Knoten oder irgendwo darunter vorkommt –
+      TypeScript-Syntax, JSX, ein Dekorator, ein
+      <code class="literal">await</code>, eine Potenzierung und so weiter, die
+      Konstanten von <code class="constant">SubtreeContainsTypeScript</code> bis
+      <code class="constant">SubtreeContainsInvalidTemplateEscape</code>.
+      <code class="methodname">Emitter<wbr>.subtree_<wbr>facts</code> berechnet sie aus den
+      Kindern, wenn ein Knoten zum ersten Mal gefragt wird, und bewahrt sie
+      am Knoten auf, in <code class="property">subtree_<wbr>facts</code>, zusammen mit
+      einem Bit, das sagt, dass sie berechnet sind. Viele Transformer
+      beginnen so wie dieser. Fehlt in einer Datei die Syntax, um die
+      es einem solchen Transformer geht, so sieht er sich nur eine Zahl am
+      Knoten der Datei an und tut sonst nichts.</p>
+<p class="para"><span id="dev-emit-transformer-indexterm-3" class="indexterm"></span>Manche Transformer der Referenz verwenden mehrere Visitoren –
+      einen für die Elemente einer Klasse, einen für die Namen von
+      Bindungen, einen, der einen Modifizierer entfernt. In der Portierung
+      sind das weitere Visitoren desselben Transformers. Sie unterscheiden
+      sich durch die Unterkennung <code class="property">sub_tag</code>, nach der
+      das Listing von <code class="function">visit</code> in
+      <a class="xref" href="dev-emit.html#dev-emit-factory">Abschnitt 9.2</a> fragt, und
+      <code class="methodname">Transformer<wbr>.visit_sub</code> verzweigt erst nach
+      der Kennung des Transformers und dann nach der Unterkennung. Ein
+      Transformer legt einen solchen Visitor an, wenn er ihn zum ersten
+      Mal braucht. Sechs Transformer haben Unterkennungen, die Konstanten,
+      die mit <code class="literal">EsdSub</code>, <code class="literal">CjsSub</code>,
+      <code class="literal">EsSub</code>, <code class="literal">LdSub</code>,
+      <code class="literal">CfSub</code> und <code class="literal">DtSub</code>
+      beginnen.</p>
+<p class="para">Neben den Transformern enthält die Datei die Records, die sie
+      gemeinsam verwenden: <code class="classname">Flattener</code>, der ein
+      Destrukturierungsmuster in einzelne Zuweisungen oder Deklarationen
+      zerlegt; <code class="classname">ExternalModuleInfo</code> mit dem, was ein
+      Modul importiert und exportiert, so wie die Modul-Transformer es
+      zusammentragen; und die Umgebungen der privaten Namen und der
+      Klassen, die der Transformer für Klassenfelder führt
+      (<code class="classname">PrivateEnvironment</code>,
+      <code class="classname">ClassLexicalEnvironment</code>).</p>
+</section>
+<section id="dev-emit-tags" class="section">
+<h2 class="title"><span class="label">9.5. </span>Die Transformer nach ihren Kennungen</h2>
+<p class="para"><span id="dev-emit-tags-indexterm-1" class="indexterm"></span>Die Kennungen sind Konstanten im ersten Teil von
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>,
+      noch vor dem Record:</p>
+<pre class="screen">
+<kbd class="userinput">grep -c 'define TransformerTag' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly</kbd></pre>
+<pre class="screen">
+26</pre>
+<p class="para">Eine davon ist <code class="constant">TransformerTagNone</code>. Die
+      übrigen stehen in der Tabelle, jede mit der Datei aus
+      <code class="filename made">internal/<wbr>transformers/</code> der
+      Referenz, die der Kommentar am Kopf ihres Abschnitts nennt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 67%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kennung, nach <code class="literal">TransformerTag</code></th>
+<th class="entry" scope="col">Portiert aus</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">TypeEraser</code></td>
+<td class="entry"><code class="filename made">tstransforms/<wbr>typeeraser.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ImportElision</code></td>
+<td class="entry"><code class="filename made">tstransforms/<wbr>importelision.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">RuntimeSyntax</code></td>
+<td class="entry"><code class="filename made">tstransforms/<wbr>runtimesyntax.go</code>: Enums, Namespaces, Parameter-Eigenschaften</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">LegacyDecorators</code></td>
+<td class="entry"><code class="filename made">tstransforms/<wbr>legacydecorators.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Metadata</code></td>
+<td class="entry"><code class="filename made">tstransforms/<wbr>metadata.go</code> und <code class="filename made">typeserializer.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Jsx</code></td>
+<td class="entry"><code class="filename made">jsxtransforms/<wbr>jsx.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Using</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>using.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ESDecorator</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>esdecorator.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ClassFields</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>classfields.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">LogicalAssignment</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>logicalassignment.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">NullishCoalescing</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>nullishcoalescing.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">OptionalChain</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>optionalchain.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">OptionalCatch</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>optionalcatch.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ObjectRestSpread</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>objectrestspread.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ForAwait</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>forawait.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">TaggedTemplate</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>taggedtemplate.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Async</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>async.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Exponentiation</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>exponentiation.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">UseStrict</code></td>
+<td class="entry"><code class="filename made">estransforms/<wbr>usestrict.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ESModule</code></td>
+<td class="entry"><code class="filename made">moduletransforms/<wbr>esmodule.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">CommonJS</code></td>
+<td class="entry"><code class="filename made">moduletransforms/<wbr>commonjsmodule.go</code> mit <code class="filename made">externalmoduleinfo.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ConstEnumInlining</code></td>
+<td class="entry"><code class="filename made">inliners/<wbr>constenum.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ModifierVisitor</code></td>
+<td class="entry"><code class="filename made">modifiervisitor.go</code>: wird innerhalb anderer Transformer angelegt, um aus einer Liste die nicht erlaubten Modifizierer zu entfernen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Chain</code></td>
+<td class="entry"><code class="filename made">chain.go</code>: ein Transformer aus Transformern; nichts in der Portierung legt einen an</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Declaration</code></td>
+<td class="entry">das Verzeichnis <code class="filename made">declarations/</code> (<a class="xref" href="dev-emit.html#dev-emit-declarations">Abschnitt 9.11</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">„Portiert aus“ gibt wieder, was der Kommentar am Kopf des
+      Abschnitts sagt. Es heißt nicht, dass jede Portierung Zeile für
+      Zeile an ihrer Datei geprüft worden wäre; gesichert werden sie durch die Maßstäbe
+      (<a class="xref" href="dev-emit.html#dev-emit-yardsticks">Abschnitt 9.14</a>). Andere Dateien im
+      Verzeichnis der Referenz haben keine Kennung, weil sie hier keine
+      eigenen Transformer sind:
+      <code class="filename made">estransforms/<wbr>namedevaluation.go</code> und
+      die Dateien mit dem Namen
+      <code class="filename made">utilities.go</code> sind Routinen des
+      Records; <code class="filename made">destructuring.go</code> ist der
+      <code class="classname">Flattener</code> mit einigen weiteren Routinen; und
+      was <code class="filename made">estransforms/<wbr>definitions.go</code> und
+      <code class="filename made">moduletransforms/<wbr>impliedmodule.go</code>
+      entscheiden – welche Transformer eine Zielversion braucht, welchen
+      Modul-Transformer eine Datei bekommt –, ist in
+      <code class="methodname">Emitter<wbr>.emit_js</code> ausgeschrieben.</p>
+</section>
+<section id="dev-emit-order" class="section">
+<h2 class="title"><span class="label">9.6. </span>Die Reihenfolge für eine Datei</h2>
+<p class="para"><span id="dev-emit-order-indexterm-1" class="indexterm"></span><code class="methodname">Emitter<wbr>.emit_js</code> erzeugt nichts für
+      eine Deklarationsdatei, für eine JSON-Datei ohne
+      <code class="literal">outDir</code> und für eine JavaScript-Datei ohne
+      <code class="literal">allowJs</code>. Für jede andere Datei lässt die Routine
+      die Transformer in der Reihenfolge laufen, die
+      <code class="code">getScriptTransformers</code> der Referenz vorgibt. Angelegt
+      wird jeder in jedem Fall; ob er läuft, hängt von den Optionen
+      ab:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Metadaten, wenn
+        <code class="literal">emitDecoratorMetadata</code> eingeschaltet
+        ist.</p>
+</li>
+<li class="listitem"><p class="para">Der Type-Eraser, immer.</p>
+</li>
+<li class="listitem"><p class="para">Das Weglassen von Importen, außer wenn
+        <code class="literal">verbatimModuleSyntax</code> eingeschaltet ist oder die
+        Datei JavaScript ist.</p>
+</li>
+<li class="listitem"><p class="para">Laufzeitsyntax, immer.</p>
+</li>
+<li class="listitem"><p class="para">Die alten Dekoratoren, wenn
+        <code class="literal">experimentalDecorators</code> eingeschaltet
+        ist.</p>
+</li>
+<li class="listitem"><p class="para">JSX, für eine Datei der JSX-Variante, wenn der Wert
+        von <code class="literal">jsx</code> eine Umwandlung
+        verlangt.</p>
+</li>
+<li class="listitem"><p class="para">Die Transformer, die von der Zielversion abhängen,
+        von der neuesten Syntax zur ältesten: <code class="literal">using</code>
+        unterhalb der neuesten Zielversion; die Dekoratoren des Standards
+        und die Klassenfelder unterhalb der neuesten Zielversion oder ohne
+        <code class="literal">useDefineForClassFields</code> (die Dekoratoren nur
+        ohne <code class="literal">experimentalDecorators</code>); die logische
+        Zuweisung unterhalb von ES2021; Nullish Coalescing und Optional
+        Chaining unterhalb von ES2020; die optionale Bindung eines
+        <code class="literal">catch</code> unterhalb von ES2019; Rest und Spread bei
+        Objekten, <code class="literal">for await</code> und die Tagged Templates
+        mit einer ungültigen Escape-Sequenz unterhalb von ES2018;
+        asynchrone Funktionen unterhalb von ES2017; die Potenzierung
+        unterhalb von ES2016.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">"use strict"</code>,
+        immer.</p>
+</li>
+<li class="listitem"><p class="para">Der Modul-Transformer: CommonJS, wenn das eigene
+        Format der Datei älter als ES2015 ist, sonst der Transformer für
+        ES-Module, der beim Modulformat <code class="literal">preserve</code>
+        außerdem jede Datei übernimmt.</p>
+</li>
+<li class="listitem"><p class="para">Das Einsetzen der Werte konstanter Enums, außer wenn
+        <code class="literal">isolatedModules</code> eingeschaltet
+        ist.</p>
+</li>
+</ol>
+</div>
+<p class="para">Die Reihenfolge ist nicht beliebig: Ein Transformer sieht, was
+      die vor ihm übrig gelassen haben, und jeder ist genau dafür
+      geschrieben (<a class="xref" href="dev-emit.html#dev-emit-order-rule">Abschnitt 9.15.6</a>).</p>
+<p class="para">Ein Wert einer Option wird schon am Eingang abgewiesen. Beim
+      Modulformat <code class="literal">system</code> vermerkt die Routine den Stopp
+      <code class="literal">transform-<wbr>system</code>, bevor ein Transformer angelegt
+      ist; auch die Referenz, aus der diese Portierung entstanden ist, hat
+      keinen Transformer für dieses Format. Der Treiber kommt gar nicht so
+      weit: Er weist den Wert zusammen mit den anderen entfernten Werten ab
+      (<a class="xref" href="dev-driver.html#dev-driver-program">Abschnitt 10.6</a>).</p>
+</section>
+<section id="dev-emit-stops" class="section">
+<h2 class="title"><span class="label">9.7. </span>Was nicht portiert ist, sagt es</h2>
+<p class="para"><span id="dev-emit-stops-indexterm-1" class="indexterm"></span>Hier gilt die Regel des Checkers
+      (<a class="xref" href="dev-checker.html#dev-checker-said">Abschnitt 8.10.1</a>), und zwar in derselben Form:
+      <code class="function">record_<wbr>unported</code> nimmt eine Kennung und eine
+      Zahl entgegen, behält das erste Paar und zählt. Vier Records des
+      Emits haben diese Routine – <code class="classname">Transformer</code>,
+      <code class="classname">NodeBuilder</code>,
+      <code class="classname">Printer</code> und
+      <code class="classname">Emitter</code> –, und keiner von ihnen hält an, wenn
+      sie aufgerufen wird: Die Routine, die sie aufgerufen hat, antwortet
+      mit etwas Harmlosem, dem unveränderten Knoten oder einem leeren Text,
+      und macht weiter. Zum Stopp wird der Stopp erst dadurch, dass jemand
+      die Anzahl liest. Nach den Transformern fragt
+      <code class="methodname">Emitter<wbr>.emit_js</code> jeden von ihnen nach seiner
+      Anzahl; liegt eine davon über null, kehrt die Routine zurück, bevor
+      ein Printer angelegt wird. Nach dem Printer fragt sie diesen und
+      kehrt gegebenenfalls zurück, bevor der Text angehängt wird. Eine
+      Datei mit einem Stopp hat also keinen Text, und der Treiber, der den
+      Emitter fragt, beendet den Befehl
+      (<a class="xref" href="dev-driver.html#dev-driver-stop">Abschnitt 10.15.3</a>).</p>
+<p class="para">Zwei der Kennungen gehören zu keinem bestimmten
+      Transformer:</p>
+<pre class="screen">
+<kbd class="userinput">grep -o 'record_unported("transform-[a-z-]*"' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly</kbd></pre>
+<pre class="screen">
+record_unported("transform-dropped-source-file"
+record_unported("transform-system"</pre>
+<p class="para">Die zweite weist <code class="literal">system</code> am Eingang ab; die
+      erste steht für einen Visitor, der für eine ganze Datei nichts
+      geantwortet hat
+      (<code class="methodname">Transformer<wbr>.transform_<wbr>source_file</code>). Die
+      anderen Stopps der Datei stehen in einer Routine eines Transformers
+      oder des Node-Builders, meist dort, wo sie auf eine Form von Knoten
+      trifft, für die sie keinen Zweig hat. Der erste Befehl zählt die
+      Kennungen, die in der Datei bei einem Aufruf ausgeschrieben sind; der
+      zweite zeigt die, die an mehr als einer Stelle stehen:</p>
+<pre class="screen">
+<kbd class="userinput">grep -o 'record_unported("[^"]*"' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly | sort -u | grep -c ''</kbd></pre>
+<pre class="screen">
+32</pre>
+<pre class="screen">
+<kbd class="userinput">grep -o 'record_unported("[^"]*"' ../../../packages/tscaly/0.2.0/tscaly/emitter.scaly | sort | uniq -c | sort -rn | sed -e 's/^ *//' -e 6q</kbd></pre>
+<pre class="screen">
+3 record_unported("class-fields-undeclared-private-name"
+2 record_unported("node-builder-pseudo-signature"
+2 record_unported("node-builder-module-specifier"
+2 record_unported("node-builder-enum-symbol"
+2 record_unported("dts-checker-stop"
+2 record_unported("class-fields-weak-set-name"</pre>
+<p class="para">Einige von ihnen stehen, wie die Kommentare daneben sagen, an
+      Stellen, an denen die Referenz selbst in Panik geriete – eine Kette
+      von Transformern, die etwas anderes als eine Datei bekommt, eine
+      Diagnose ohne Kontext. Hier sind sie ein Stopp, weil ein Stopp
+      gezählt wird und ein Absturz nicht. Von derselben Art sind die
+      Stopps des Printers: der letzte Zweig einer Verzweigung nach Arten.
+      Einer davon ist eine wirkliche Lücke, und die Referenz hat sie
+      ebenfalls: Ein JSDoc-Knoten lässt sich nicht ausgeben
+      (<code class="literal">emit<span class="nb">-j</span>sdoc<span class="nb">-n</span>ode</code>).</p>
+</section>
+<section id="dev-emit-printer" class="section">
+<h2 class="title"><span class="label">9.8. </span>Der Printer</h2>
+<p class="para"><span id="dev-emit-printer-indexterm-1" class="indexterm"></span><span id="dev-emit-printer-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code>
+      portiert das Verzeichnis
+      <code class="filename made">internal/<wbr>printer/</code> der Referenz: den
+      Schreiber des Textes, den eigentlichen Printer
+      (<code class="filename made">printer.go</code>), die Hilfsfunktionen,
+      den Emit-Kontext und den Namensgenerator, dazu aus
+      <code class="filename made">internal/<wbr>sourcemap/</code> den Generator
+      der Source-Maps.</p>
+<p class="para"><span id="dev-emit-printer-indexterm-3" class="indexterm"></span>Der Printer der Referenz liest mehreres vom Knoten der
+      Quelldatei ab: den Text, die Zeilenanfänge, den Namen und ob sie
+      eine Deklarationsdatei ist. In der Portierung liegt das beim Parser
+      und beim Binder und nicht am Knoten; deshalb bekommt der Printer
+      einen Record, der es enthält, <code class="classname">SourceFileInfo</code>:
+      <code class="property">node</code>, <code class="property">file_name</code>,
+      <code class="property">text</code>, <code class="property">line_starts</code>,
+      <code class="property">is_declaration_file</code>,
+      <code class="property">script_kind</code>,
+      <code class="property">is_external_<wbr>module</code> und die Menge der
+      Bezeichner der Datei; in dieser Menge sieht der Namensgenerator nach,
+      ob ein Name schon vergeben ist
+      (<code class="methodname">SourceFileInfo<wbr>.has_<wbr>identifier</code>). Den Record
+      baut der Treiber
+      (<code class="methodname">DriverProgram<wbr>.info_of</code>). Bei einem
+      Programm, das Dateien erzeugt, sammelt er die Bezeichner sofort,
+      bevor ein Transformer Namen zum Baum hinzugefügt hat; unter
+      <code class="literal">noEmit</code> lässt er die Menge leer, und sie wird bei
+      der ersten Frage gefüllt. Vor dem Ausgeben trägt der Emitter den
+      umgeschriebenen Baum in <code class="property">node</code> ein. Der Text
+      und die Zeilenanfänge bleiben die der Quelle: In sie zeigen die
+      Positionen der ursprünglichen Knoten.</p>
+<p class="para"><code class="methodname">Printer<wbr>.write_node</code> ist der Einstieg:
+      ein Knoten, der Record der Datei, ein
+      <code class="classname">TextWriter</code> und ein
+      <code class="classname">SourceMapGenerator</code> oder null.
+      <code class="methodname">Printer<wbr>.write_<wbr>node_<wbr>by_kind</code> verzweigt nach
+      der Art – ein Zweig für jede Art, die die Referenz aufzählt, in
+      deren Reihenfolge, danach die Klassen von Arten: Typknoten,
+      Anweisungen, Ausdrücke, Schlüsselwörter, Satzzeichen –, und darunter
+      verzweigen <code class="function">emit_statement</code>,
+      <code class="function">emit_expression_<wbr>by_kind</code> und
+      <code class="function">emit_type_<wbr>node_<wbr>by_kind</code> noch einmal. Eine
+      Quelldatei geht an <code class="function">emit_source_file</code>. Diese
+      Routine generiert die Namen für den Geltungsbereich der Datei,
+      schreibt die Direktiven an ihrem Kopf, die Hilfsfunktionen und bei
+      einer Deklarationsdatei die Triple-Slash-Direktiven, und danach die
+      Anweisungen als Liste.</p>
+<p class="para">Jeder Knoten ist von einem Paar umgeben,
+      <code class="function">enter_node</code> und
+      <code class="function">exit_node</code>: davor erst die Kommentare, dann die
+      Source-Map; danach erst die Source-Map, dann die Kommentare. Das ist
+      die ganze Verbindung zwischen den drei Aufgaben, und deshalb steht in
+      einer Routine, die eine Art von Knoten ausgibt, nichts über
+      Kommentare und nichts über Source-Maps.</p>
+<p class="para"><span id="dev-emit-printer-indexterm-4" class="indexterm"></span>Listen schreibt eine einzige Routine,
+      <code class="function">emit_list</code>, der man sagt, wie: Eine Zahl aus den
+      Bits, die mit <code class="literal">LF</code> beginnen, gibt an, ob Kommas
+      oder senkrechte Striche die Elemente trennen, ob die Liste in
+      geschweiften oder eckigen Klammern steht, ob sie eine Zeile oder
+      mehrere einnimmt und ob sie mit einem Komma enden darf. Die
+      Kombinationen, denen die Referenz Namen gibt, sind Konstanten, jede
+      eine Zahl mit ihrer Formel in einem Kommentar. Gesagt wird der
+      Routine auch, wie ein Element geschrieben wird. Die Referenz
+      übergibt dafür eine Funktion, die Portierung eine der Konstanten,
+      die mit <code class="literal">EmitTag</code> beginnen, und
+      <code class="function">emit_tagged</code> ruft die Routine auf, für die die
+      Kennung steht:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.emit_list(EmitTagClassElement, node, members, LFClassMembers)</code></pre>
+<p class="para"><span id="dev-emit-printer-indexterm-5" class="indexterm"></span>Der <code class="classname">TextWriter</code> ist ein Builder, der
+      weiß, wo er steht: Er kennt die Einrückung, die Zeile und die Spalte,
+      in UTF-16-Einheiten gezählt, wie eine Source-Map sie braucht, und er
+      weiß, ob er am Anfang einer Zeile steht und ob er zuletzt einen
+      Kommentar geschrieben hat. Die Referenz hat zwei Schreiber hinter
+      einem Interface, von denen einer auf jede solche Frage mit 0
+      antwortet; die Portierung hat einen einzigen Record mit dem Flag
+      <code class="property">single_line</code>.</p>
+<p class="para"><span id="dev-emit-printer-indexterm-6" class="indexterm"></span>Namen, die ein Transformer erfunden hat, sind noch kein Text,
+      wenn sie zum Printer kommen. Ein generierter Bezeichner sagt nur,
+      was für einen Namen er haben will – einen temporären, eine
+      Schleifenvariable, einen eindeutigen Namen auf der Grundlage eines
+      gegebenen, einen Namen für einen Knoten –, und der
+      <code class="classname">NameGenerator</code> bildet den Text, wenn der
+      Printer zu dem Geltungsbereich kommt: für temporäre Namen
+      <code class="literal">_a</code> bis <code class="literal">_z</code> ohne
+      <code class="literal">_i</code> und <code class="literal">_n</code> und danach
+      nummerierte; für eindeutige den Grundnamen mit
+      <code class="literal">_1</code>, <code class="literal">_2</code>; und nie einen Namen,
+      den die Datei oder der Geltungsbereich schon verwendet. Bevor der
+      Printer einen Geltungsbereich schreibt, geht er ihn nach den
+      Namen durch, die er brauchen wird
+      (<code class="function">generate_<wbr>names</code>); so ist ein Name bei seiner
+      Deklaration und bei jeder Verwendung derselbe.</p>
+<p class="para"><span id="dev-emit-printer-indexterm-7" class="indexterm"></span><span id="dev-emit-printer-indexterm-8" class="indexterm"></span>Eine Hilfsfunktion ist eine Funktion, die der erzeugte Code
+      aufruft und die deshalb in der Datei stehen muss:
+      <code class="literal">__awaiter</code>, <code class="literal">__rest</code>,
+      <code class="literal">__decorate</code> und die übrigen.
+      <code class="classname">EmitHelpers</code> enthält sie, jede als
+      <code class="classname">EmitHelper</code> mit ihrem JavaScript als einem
+      einzigen Text, einer Priorität und den Hilfsfunktionen, von denen
+      sie abhängt. Ein Transformer schreibt keine Hilfsfunktion. Die
+      Routine der Fabrik, die den Aufruf einer Hilfsfunktion baut, fordert
+      diese beim Kontext an
+      (<code class="methodname">EmitContext<wbr>.request_<wbr>emit_<wbr>helper</code>); am Ende
+      der Datei liest der Transformer, was angefordert wurde, und hängt es
+      an den Knoten der Datei; und der Printer schreibt die
+      Hilfsfunktionen eines Knotens an dessen Kopf, nach der Priorität
+      sortiert (<code class="function">emit_helpers</code>). Unter
+      <code class="literal">noEmitHelpers</code> schreibt er keine außer denen,
+      deren Record sie als an einen Geltungsbereich gebunden (scoped)
+      kennzeichnet. Unter <code class="literal">importHelpers</code> fügen die
+      Modul-Transformer stattdessen einen Import von
+      <code class="literal">tslib</code> hinzu, und der Printer schreibt einen
+      Verweis auf eine Hilfsfunktion als Member dieses
+      Imports.</p>
+</section>
+<section id="dev-emit-comments" class="section">
+<h2 class="title"><span class="label">9.9. </span>Kommentare</h2>
+<p class="para"><span id="dev-emit-comments-indexterm-1" class="indexterm"></span>Portiert ist auch, wie der Printer der Referenz Kommentare
+      behandelt. Ein Kommentar gehört zu einer Position, nicht zu einem
+      Knoten: Bevor ein Knoten geschrieben wird, sucht der Printer den
+      Quelltext vor dem Kommentarbereich des Knotens nach Kommentaren ab
+      und schreibt sie, und nach dem Knoten schreibt er die nachfolgenden
+      (<code class="function">emit_leading_<wbr>comments</code>,
+      <code class="function">emit_trailing_<wbr>comments</code>). Ein Knoten, den ein
+      Transformer neu angelegt hat, hat keine Position und bekommt keine
+      Kommentare, es sei denn, der Transformer hat ihm eine Position
+      gegeben – der im Listing in
+      <a class="xref" href="dev-emit.html#dev-emit-transformer">Abschnitt 9.4</a> kopiert die Position des
+      Ausdrucks, den er ersetzt – oder einen eigenen Kommentarbereich.
+      Einige Fälle haben eigene Regeln:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein <dfn class="firstterm">losgelöster</dfn> Kommentar
+        ist eine Folge von Kommentaren am Kopf einer Datei oder eines
+        Funktionsrumpfs, die durch eine Leerzeile von der ersten Anweisung
+        getrennt ist – ein Copyright-Vermerk zum Beispiel. Er wird einmal
+        geschrieben, am Kopf und vor den Hilfsfunktionen, und nicht noch
+        einmal als vorangehender Kommentar der Anweisung
+        (<code class="function">emit_detached_<wbr>comments</code>).</p>
+</li>
+<li class="listitem"><p class="para">Unter <code class="literal">removeComments</code> beginnt der
+        Printer mit ausgeschalteten Kommentaren, und geschrieben wird nur
+        noch ein Kommentar ganz am Anfang der Datei, der mit
+        <code class="literal"><span class="nb">/*</span>!</code> beginnt
+        (<code class="function">is_pinned_<wbr>comment</code>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Deklarationsdatei wird mit einer Option
+        ausgegeben, die nur Kommentare im Stil von JSDoc und angeheftete
+        behält
+        (<code class="property">only_print_<wbr>jsdoc_<wbr>style</code>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Transformer kann einem Knoten einen Kommentar
+        geben, der in keiner Quelle steht
+        (<code class="methodname">EmitContext<wbr>.add_<wbr>synthetic_<wbr>leading_<wbr>comment</code>);
+        der Printer schreibt solche Kommentare zusammen mit denen, die er
+        im Quelltext findet.</p>
+</li>
+<li class="listitem"><p class="para">Der Kommentar hinter einer Typannotation, die der
+        Type-Eraser entfernt hat, wird trotzdem geschrieben: Der
+        Type-Eraser hinterlässt den entfernten Typknoten in der Zeile, die
+        der Kontext zum Namen der Deklaration führt
+        (<code class="methodname">EmitContext<wbr>.set_<wbr>type_node</code>), und der
+        Printer geht den Bereich dieses Knotens ein zweites Mal
+        durch.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-emit-sourcemaps" class="section">
+<h2 class="title"><span class="label">9.10. </span>Source-Maps</h2>
+<p class="para"><span id="dev-emit-sourcemaps-indexterm-1" class="indexterm"></span><span id="dev-emit-sourcemaps-indexterm-2" class="indexterm"></span>Source-Maps sind portiert.
+      <code class="classname">SourceMapGenerator</code> ist der Generator der
+      Referenz: Er nimmt Zuordnungen entgegen – eine Zeile und eine Spalte
+      der Ausgabe und dazu die Quelle, die Zeile und die Spalte, aus denen
+      sie stammen –, kodiert die Differenzen jeder Zuordnung zur vorigen in
+      VLQ-Ziffern zur Basis 64
+      (<code class="methodname">SourceMapGenerator<wbr>.append_<wbr>base64_vlq</code>) und
+      antwortet mit der fertigen Source-Map als JSON
+      (<code class="methodname">SourceMapGenerator<wbr>.to_json</code>) oder als
+      Data-URL
+      (<code class="methodname">SourceMapGenerator<wbr>.base64_<wbr>data_url</code>). Ein
+      Teil des Generators der Referenz fehlt: die Namen. Die Liste der
+      Namen ist in jeder Source-Map, die diese Portierung schreibt, leer;
+      der Printer fügt keine hinzu.</p>
+<p class="para">Gefüllt wird die Source-Map vom Printer. Wenn das Paar um einen
+      Knoten es verlangt, verbindet <code class="function">emit_pos</code> die
+      Stelle, an der der Schreiber steht, mit Zeile und Zeichen einer
+      Position der Quelle; Zeile und Zeichen ermittelt ein
+      <code class="classname">LineCharacterCache</code>, der schnell ist, solange
+      die Positionen nur vorwärtsgehen. Von den Token werden nur die
+      beiden geschweiften Klammern zugeordnet. Die Emit-Flags eines
+      Knotens können seine Zuordnungen ausschalten
+      (<code class="constant">EFNoSourceMap</code> und dessen Teile), und eine
+      JSON-Datei ist nie eine Quelle.</p>
+<p class="para">Der Emitter entscheidet, ob es überhaupt einen Generator gibt –
+      für JavaScript unter <code class="literal">sourceMap</code> oder
+      <code class="literal">inlineSourceMap</code>, für eine Deklarationsdatei unter
+      <code class="literal">declarationMap</code> –, und schreibt den Kommentar mit
+      der Adresse an das Ende der Ausgabe: den Namen der Datei mit der
+      Source-Map, gebildet über <code class="literal">mapRoot</code>, wenn das
+      angegeben ist, oder die ganze Source-Map als Data-URL
+      (<code class="methodname">Emitter<wbr>.source_<wbr>mapping_url</code>). Der Text
+      einer Source-Map, die eine eigene Datei wird, bleibt in
+      <code class="property">map_text</code>, und der Treiber schreibt ihn vor der
+      Ausgabedatei, zu der er gehört.</p>
+</section>
+<section id="dev-emit-declarations" class="section">
+<h2 class="title"><span class="label">9.11. </span>Deklarationsdateien</h2>
+<p class="para"><span id="dev-emit-declarations-indexterm-1" class="indexterm"></span><span id="dev-emit-declarations-indexterm-2" class="indexterm"></span>Eine Deklarationsdatei sagt, was ein Modul anbietet: jede
+      exportierte Deklaration ohne ihren Rumpf und mit jedem Typ
+      ausgeschrieben. Für die erste Hälfte genügt ein Transformer wie die
+      anderen, für die zweite nicht, denn ein Typ, den die Quelle der
+      Inferenz überlässt, existiert nur im Checker, als Typ, und muss
+      wieder Syntax werden.</p>
+<p class="para"><span id="dev-emit-declarations-indexterm-3" class="indexterm"></span>Der Transformer hat die Kennung
+      <code class="constant">TransformerTagDeclaration</code> und die Routinen, die
+      mit <code class="literal">dt_</code> beginnen; sein Abschnitt in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>
+      portiert die vier Dateien von
+      <code class="filename made">internal/<wbr>transformers/<wbr>declarations/</code>
+      der Referenz. Er geht die Anweisungen der Datei durch und
+      entscheidet für jede Deklaration, ob sie von außen sichtbar ist. Was
+      er mit einer Deklaration tut, die bleibt, zeigt das Beispiel: Der Rumpf und
+      der Initialisierer sind weg, und <code class="literal">declare</code> ist
+      hinzugekommen. Er hat sechs eigene Visitoren mit Unterkennung und
+      drei weitere, die zum Node-Builder gehören (die Konstanten, die mit
+      <code class="literal">DtSub</code> beginnen). Der Symbol-Tracker der Referenz,
+      dort ein eigenes Struct, ist hier eine Gruppe von Feldern des
+      Transformers.</p>
+<p class="para"><span id="dev-emit-declarations-indexterm-4" class="indexterm"></span>Was der Transformer den Checker fragt, geht in der Referenz über
+      den Emit-Resolver, ein Interface, das den Checker umhüllt und mit
+      einer Sperre schützt. Die Portierung hat keine solche Schicht: Der Checker
+      ist der Resolver, und der Transformer ruft ihn über
+      <code class="methodname">Transformer<wbr>.the_<wbr>checker</code> auf. Die Antworten,
+      die er braucht, haben einen eigenen Abschnitt in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>: ob
+      eine Deklaration sichtbar ist
+      (<code class="function">is_declaration_<wbr>visible</code>), ob ein Symbol von
+      einer Stelle aus zugänglich ist und was dafür importiert werden
+      müsste (<code class="function">is_symbol_<wbr>accessible</code>), ob eine Funktion
+      die Implementierung von Überladungen ist, welchen Wert eine
+      Konstante hat. Dazu kommen die gewöhnlichen Antworten:
+      <code class="function">get_type_<wbr>of_<wbr>symbol</code>,
+      <code class="function">get_symbol_<wbr>of_<wbr>declaration</code>. Bevor der
+      Transformer mit einer Datei beginnt, geht der Checker sie einmal
+      durch und markiert, was sichtbar ist
+      (<code class="function">precalculate_<wbr>declaration_<wbr>emit_<wbr>visibility</code>).</p>
+<p class="para"><span id="dev-emit-declarations-indexterm-5" class="indexterm"></span><span id="dev-emit-declarations-indexterm-6" class="indexterm"></span>Hat eine Deklaration keine Annotation, so fragt der Transformer
+      den <code class="classname">NodeBuilder</code>, die Portierung des
+      Node-Builders der Referenz; dort gehört er zum Paket des Checkers.
+      Hier steht er in der Datei des Emitters, und das liegt an der
+      Reihenfolge: Er legt Knoten über die Fabrik an, und die Fabrik ist
+      hinter dem Checker deklariert. Seine Einstiege nehmen eine
+      Deklaration oder einen Typ und antworten mit einem Typknoten
+      (<code class="function">serialize_<wbr>type_<wbr>for_<wbr>declaration_ex</code>,
+      <code class="function">serialize_<wbr>return_<wbr>type_<wbr>for_<wbr>signature_ex</code>,
+      <code class="function">type_to_<wbr>type_<wbr>node_ex</code> und ihre Verwandten).
+      Unterwegs tut er viererlei, das über den bloßen Durchlauf durch einen
+      Typ hinausgeht.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Er verwendet wieder, was in der Quelle steht. Hat
+        die Quelle einen Typknoten für das, wonach gefragt ist, so
+        versucht der Builder, diesen Knoten zu kopieren, statt den Typ
+        auszugeben
+        (<code class="function">try_reuse_<wbr>existing_<wbr>node_<wbr>helper</code>). Das tut er
+        innerhalb einer Grenze (<code class="classname">NbBoundary</code>), die
+        zurückhält, was das Kopieren meldet und welche Symbole es
+        verfolgt. Wird die Grenze aufgehoben, so werden die Meldungen in
+        jedem Fall zugestellt, die verfolgten Symbole nur, wenn die
+        Wiederverwendung nicht gescheitert ist
+        (<code class="function">finalize_<wbr>boundary</code>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-emit-declarations-indexterm-7" class="indexterm"></span>Er liest Typen von der Syntax ab. Der
+        <code class="classname">PseudoChecker</code>, die Portierung von
+        <code class="filename made">internal/<wbr>pseudochecker/</code> der
+        Referenz, antwortet für einen Initialisierer mit einem
+        <code class="classname">PseudoType</code>: dem Skelett seines Typs, wie
+        die Syntax ihn zeigt – ein Literal, ein Objektliteral, die
+        Signatur eines Funktionsausdrucks. Ist dieses Skelett dem Typ des
+        Checkers äquivalent, baut der Builder den Knoten daraus, und die
+        Schreibweise der Quelle bleibt erhalten.</p>
+</li>
+<li class="listitem"><p class="para">Er verfolgt Symbole. Jedes Symbol, das ein Typknoten
+        nennt, wird dem Transformer gemeldet
+        (<code class="function">dt_track_<wbr>symbol</code>), und dieser fragt den
+        Checker, ob sich das Symbol von dieser Datei aus benennen lässt;
+        wenn nicht, ist das eine Diagnose beim Erzeugen der
+        Deklarationen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-emit-declarations-indexterm-8" class="indexterm"></span>Er benennt andere Module. Ein Typ aus einem Modul, das die
+        Datei nicht importiert, wird als
+        <code class="literal">import("...")</code> geschrieben, und der Text
+        zwischen den Anführungszeichen muss berechnet werden. Das tut
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>,
+        die Portierung von
+        <code class="filename made">internal/<wbr>modulespecifiers/</code> der
+        Referenz; der Record <code class="classname">SpecifierHost</code> dieses
+        Moduls antwortet aus der Dateitabelle des Programms, dem
+        Modul-Resolver und den Dateien
+        <code class="filename made">package.json</code>. Der
+        Builder nimmt den ersten der Kandidaten, die er
+        bekommt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Der Builder hat eigene Stopps, deren Kennungen mit
+      <code class="literal">node<span class="nb">-b</span>uilder-</code> beginnen; nach einem Aufruf
+      übernimmt der Transformer sie
+      (<code class="function">dt_absorb_<wbr>builder_<wbr>stops</code>).</p>
+<p class="para"><span id="dev-emit-declarations-indexterm-9" class="indexterm"></span>Die Diagnosen beim Erzeugen der Deklarationen sammelt der
+      Transformer als Tripel aus Position, Ende und Code, mit ihren
+      Argumenten daneben
+      (<code class="function">dt_add_<wbr>diagnostic_with</code>).
+      <code class="methodname">Emitter<wbr>.declaration_<wbr>diagnostics</code> lässt einen
+      Transformer für Deklarationen nur über eine Datei laufen, um diese
+      Diagnosen zu lesen, und der Treiber fragt an zwei Stellen danach: wenn
+      ein Programm sie auch unter <code class="literal">noEmit</code> melden soll, und
+      bevor eine Deklarationsdatei geschrieben wird. An der zweiten Stelle
+      entscheiden sie: Hat das Erzeugen der Deklarationen für eine Datei
+      irgendetwas gemeldet, bekommt sie keine Deklarationsdatei
+      (<a class="xref" href="dev-emit.html#dev-emit-blocked">Abschnitt 9.15.9</a>).</p>
+<p class="para"><code class="methodname">Emitter<wbr>.emit_dts</code> ist damit kurz: keine
+      Deklarationsdatei für eine Deklarationsdatei, für JSON oder, ohne
+      <code class="literal">allowJs</code>, für JavaScript; der Transformer; die
+      Prüfungen auf Stopps; der Printer mit demselben Kontext und mit
+      Optionen, unter denen er keine Hilfsfunktionen schreibt und nur die
+      Dokumentationskommentare behält; die Source-Map. Der Baum, den die
+      Routine ausgibt, ist nie der des Parsers: Auch wenn der Transformer
+      am Knoten der Datei nichts zu ändern hat, legt er eine Kopie an,
+      weil die Ausgabe die Verweise der Eingabe auf Bibliotheken nicht
+      enthalten darf.</p>
+</section>
+<section id="dev-emit-output" class="section">
+<h2 class="title"><span class="label">9.12. </span>Die Namen der Ausgabedateien, und wer sie schreibt</h2>
+<p class="para"><span id="dev-emit-output-indexterm-1" class="indexterm"></span>Der Emitter sagt, wohin eine Ausgabedatei kommt, und schreibt
+      sie nicht. <code class="methodname">Emitter<wbr>.js_<wbr>output_path</code> nennt den
+      Pfad des JavaScript: den Namen der Quelle mit geänderter Endung.
+      Aus <code class="literal">.mts</code> wird <code class="literal">.mjs</code>, aus
+      <code class="literal">.cts</code> wird <code class="literal">.cjs</code>, aus
+      <code class="literal">.tsx</code> wird <code class="literal">.jsx</code>, wenn
+      <code class="literal">jsx</code> den JSX-Code bestehen lässt, eine JSON-Datei behält
+      ihre Endung, und aus allem anderen wird
+      <code class="literal">.js</code>. Außerdem wird der Pfad unter
+      <code class="literal">outDir</code> verlegt, und zwar relativ zum gemeinsamen
+      Verzeichnis der Quellen.
+      <code class="methodname">Emitter<wbr>.dts_<wbr>output_path</code> tut dasselbe für
+      die Deklarationsdatei; dabei geht <code class="literal">declarationDir</code>
+      <code class="literal">outDir</code> vor. Der Lader ruft beide auf, bevor etwas
+      erzeugt wird, um zwei Ausgabedateien mit demselben Namen zu melden
+      und eine Ausgabedatei, die eine Eingabedatei überschreiben würde
+      (<code class="methodname">ProgramLoader<wbr>.verify_<wbr>emit_<wbr>file_<wbr>paths</code>).</p>
+<p class="para">Die Texte werden an Builder des Aufrufers angehängt, unter
+      <code class="literal">emitBOM</code> mit den drei Bytes einer
+      Bytereihenfolge-Markierung davor.
+      <code class="methodname">DriverProgram<wbr>.emit_one</code> sammelt sie in einem
+      <code class="classname">FileEmitOutput</code>, und
+      <code class="methodname">DriverProgram.emit</code> schreibt sie über das
+      System. Die Testprogramme nehmen dieselben Texte und geben sie in
+      einen Dump aus.</p>
+</section>
+<section id="dev-emit-small" class="section">
+<h2 class="title"><span class="label">9.13. </span>Drei kleine Module, die Text schreiben</h2>
+<p class="para"><span id="dev-emit-small-indexterm-1" class="indexterm"></span><span id="dev-emit-small-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code>
+      portiert
+      <code class="filename made">internal/<wbr>diagnosticwriter/</code> der
+      Referenz: eine Diagnose, wie ein Terminal sie zeigt.
+      <code class="methodname">DiagnosticWriter<wbr>.write_<wbr>format_<wbr>diagnostic</code>
+      schreibt die einfache Zeile mit Datei, Zeile, Spalte, Kategorie und
+      Code; <code class="methodname">DiagnosticWriter<wbr>.format_<wbr>with_<wbr>color_<wbr>and_<wbr>context</code>
+      das aufbereitete Format mit Farben, der Zeile der Quelle und den
+      Zusatzinformationen;
+      <code class="methodname">DiagnosticWriter<wbr>.write_<wbr>error_<wbr>summary</code> die
+      Anzahl am Ende. Eine Diagnose des Treibers, eine
+      <code class="classname">DriverDiagnostic</code>, trägt den Namen und den
+      Text ihrer Datei statt eines Knotens, und mehr will der Schreiber
+      von einer Datei nicht wissen. Die Meldungen kommen aus der
+      generierten Tabelle des Pakets <code class="literal">tsbase</code> oder, unter
+      einer Locale, aus einer Übersetzung
+      (<code class="classname">Localization</code>).</p>
+<p class="para"><span id="dev-emit-small-indexterm-3" class="indexterm"></span><span id="dev-emit-small-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>buildinfojson<wbr>.scaly</code>
+      schreibt JSON. <code class="classname">JsonText</code> baut einen Baum von
+      Werten auf und schreibt ihn als Text, kompakt oder eingerückt und so
+      maskiert, wie es der Encoder der Referenz tut; gelesen wird JSON an
+      anderer Stelle, im Modul des Programms.
+      <code class="classname">ReadableBuildInfo</code>, der zweite Record, bringt
+      eine Build-Info in die lesbare Form, die die Tests der Referenz neben
+      jede schreiben. Beide gibt es für das inkrementelle Programm
+      (<a class="xref" href="dev-driver.html#dev-driver-incremental">Abschnitt 10.9</a>).</p>
+<p class="para"><span id="dev-emit-small-indexterm-5" class="indexterm"></span><span id="dev-emit-small-indexterm-6" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>tracing<wbr>.scaly</code>
+      ist die Sitzung von <code class="option"><span class="nb">--g</span>enerateTrace</code>: der Strom der
+      Ereignisse, die die Phasen beginnen und beenden
+      (<code class="methodname">Tracing.push</code>,
+      <code class="methodname">Tracing.pop</code>), und die Legende der Checker.
+      In einem Punkt weicht das Modul von der Referenz ab, und die
+      Reihenfolge der Module erzwingt es: Die Sitzung kann kein
+      Dateisystem halten, weil das Modul vor dem Checker deklariert ist,
+      der selbst Ereignisse einträgt. Deshalb behält sie den ganzen Strom
+      im Speicher, und der Befehl schreibt die Dateien, wenn die Sitzung
+      endet. Die dritte Datei eines Trace, die Beschreibungen der Typen,
+      entsteht im Checker.</p>
+</section>
+<section id="dev-emit-yardsticks" class="section">
+<h2 class="title"><span class="label">9.14. </span>Was es sichert</h2>
+<p class="para"><span id="dev-emit-yardsticks-indexterm-1" class="indexterm"></span>Vier Instrumente sichern den Emit, jedes anhand von Antworten der
+      Referenz (<a class="xref" href="dev-testing.html#dev-testing-yardsticks">Abschnitt 3.2</a>,
+      <a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>). Nur das erste gehört zu einem
+      Lauf von <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>; die drei
+      Skripte ruft das Laufskript nicht auf, sie werden von Hand
+      ausgeführt, wie <a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a> sagt. Eine Regel
+      weiter unten, die durch eines dieser Skripte gesichert wird, ist also
+      dann gesichert, wenn jemand das Skript ausführt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Emit-Maßstab des Laufskripts</dt>
+<dd class="listitem"><p class="para">Für jede Einheit des Korpus das JavaScript unter
+          den Vorgabeoptionen, geprüft an dem, was das Orakel für
+          denselben Text erzeugt. Er erreicht die Transformer, auf die jede
+          Datei trifft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code></dt>
+<dd class="listitem"><p class="para">Für jeden Fall der eigenen Tests der Referenz und
+          jede Konfiguration, die seine Optionszeilen ergeben, die
+          erzeugten Dateien, geprüft an der Baseline der Referenz für diesen
+          Fall. Dieses Skript ist es, das die Transformer erreicht, die
+          erst eine andere Zielversion oder ein anderes Modulformat
+          einschaltet, und dazu die Deklarationsdateien.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code></dt>
+<dd class="listitem"><p class="para">Die Diagnosen derselben Fälle und
+          Konfigurationen, nach Datei, Zeile, Spalte und
+          Code.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code></dt>
+<dd class="listitem"><p class="para">Die Baselines der Kommandozeile
+          (<a class="xref" href="dev-driver.html#dev-driver-yardstick">Abschnitt 10.14</a>), die jede Datei, die ein
+          Befehl geschrieben hat, mit ihrem Text zeigen: Ausgabedateien,
+          Source-Maps, Deklarationsdateien.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein fünftes ist eine Prüfhilfe und kein Maßstab:
+      <b class="command">tscaly_<wbr>type<span class="nb">s --c</span>lone</b> klont jede Anweisung einer
+      Datei über den Visitor der Fabrik, legt die Klone unter eine Kopie
+      der Datei und gibt den Dump der Kopie aus. Er ist gleich dem Dump des
+      Originals, wenn jeder Konstruktor, jeder Aktualisierer und jeder Klon
+      jedes Kind an seinen Platz bringt.</p>
+</section>
+<section id="dev-emit-must" class="section">
+<h2 class="title"><span class="label">9.15. </span>Was gelten muss</h2>
+<section id="dev-emit-generated" class="section">
+<h3 class="title"><span class="label">9.15.1. </span>Die Fabrik wird in ihrem Generator geändert</h3>
+<p class="para">Keine Zeile von
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>
+        wird bearbeitet. Eine Änderung an einem Knoten-Record in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>, eine
+        neuere Referenz, eine neue Routine des Visitors: Jedes davon bedeutet
+        eine Änderung an
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code> oder an
+        dem, was es liest, und danach einen Lauf des Skripts von der Wurzel
+        des Repositorys aus. Das Submodul der Referenz muss dabei vorhanden
+        sein: Das Skript liest es und endet ohne es mit einem Fehler von
+        Python. Eine Bearbeitung in der generierten Datei ist mit dem
+        nächsten Lauf weg, und bis dahin sagt die Datei etwas, was der
+        Generator nicht sagt. Kann das Skript ein Feld nicht
+        zuordnen, so gibt es das als Problem aus, und behoben wird es in
+        der Ausnahmentabelle des Skripts. Ein falscher Konstruktor lässt ein
+        Kind weg, und jeder Transformer, der einen solchen Knoten
+        aktualisiert, verliert dann ohne ein Wort ein Stück des
+        Programms.</p>
+<p class="para">Das sichert das Skript selbst: Mit <code class="option"><span class="nb">--r</span>eport</code>
+        muss es <code class="literal">0 problems</code> (0 Probleme) melden, und ohne
+        die Option muss es eine Datei hinterlassen, die
+        <b class="command">gi<span class="nb">t d</span>iff</b> unverändert findet. Ein Kind, das ein
+        Konstruktor verloren hat, zeigt der Hin- und Rückweg von
+        <b class="command">tscaly_<wbr>type<span class="nb">s --c</span>lone</b>.</p>
+</section>
+<section id="dev-emit-every-slot" class="section">
+<h3 class="title"><span class="label">9.15.2. </span>Wer einen Knoten anlegt, belegt jedes seiner Fächer</h3>
+<p class="para">Ein Knoten wird als roher Speicher einer Region angelegt;
+        niemand füllt ihn mit Nullen. Deshalb weist
+        <code class="methodname">NodeFactory<wbr>.new_node</code> jedem Feld einen Wert
+        zu, und das tut auch jede andere Stelle, die einen Knoten anlegt:
+        Der Parser, der Binder und der Checker haben je eine. Ein Feld, das
+        zum Knoten-Record hinzukommt, kommt an allen diesen Stellen
+        hinzu:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -n <span class="s">'subtree_facts := 0'</span> packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/*.scaly packages/tsbase/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/tsbase/*.scaly</code></pre>
+<p class="para">Der Befehl findet sie über eines der Felder, die sie alle
+        belegen müssen. Wird eine Stelle vergessen, bleibt dort stehen, was
+        vorher im Speicher lag, und bei
+        <code class="property">subtree_<wbr>facts</code> kann das ein Wert sein, der
+        berechnet aussieht: Ein Transformer überspringt dann in manchen
+        Läufen einen Teilbaum, den er hätte umschreiben müssen.</p>
+<p class="para">Das sichern die Emit-Maßstäbe, zuverlässig aber nur ein Lauf
+        mit <code class="envar">SCALY_<wbr>POISON</code>
+        (<a class="xref" href="dev-driver.html#dev-driver-machine">Abschnitt 10.13</a>), bei dem zurückgegebener
+        Speicher nicht mit Nullen gefüllt ist.</p>
+</section>
+<section id="dev-emit-said" class="section">
+<h3 class="title"><span class="label">9.15.3. </span>Ein Zweig, der nicht geschrieben ist, ist ein Stopp, und eine Datei mit einem Stopp hat keinen Text</h3>
+<p class="para">Der letzte Zweig einer Verzweigung – nach Arten, Kennungen,
+        Unterkennungen, Listenformaten – ruft
+        <code class="function">record_<wbr>unported</code> mit einer eigenen Kennung auf,
+        auch dort, wo die Referenz in Panik geriete. Und wer einen
+        Transformer oder einen Printer laufen lässt, liest danach die
+        Anzahl und reicht nichts weiter, wenn sie über null liegt. Beide
+        Hälften sind nötig: Ein Transformer, der einen Stopp vermerkt hat,
+        hat trotzdem mit einem Baum geantwortet, und ein Printer hat
+        trotzdem einen Text geschrieben. Ohne die zweite Hälfte würde
+        dieser Text verglichen, und ein Text, der in einer Anweisung falsch
+        ist, sieht aus wie ein Mangel an ganz anderer Stelle.</p>
+<p class="para">Das sichern die drei Spalten der Maßstäbe: Eine Einheit stimmt
+        überein, ist nicht portiert oder schlägt fehl
+        (<a class="xref" href="dev-testing.html#dev-testing-outcomes">Abschnitt 3.5</a>).</p>
+</section>
+<section id="dev-emit-new-transformer" class="section">
+<h3 class="title"><span class="label">9.15.4. </span>Ein neuer Transformer ist eine Kennung, ein Zweig, seine Felder, ein Platz in der Reihenfolge und das Ablesen seiner Anzahl</h3>
+<p class="para">Das sind fünf Stellen, und der Compiler verlangt nur eine davon,
+        die dritte. Eine Konstante <code class="literal">TransformerTag</code> mit der
+        nächsten Nummer; ein Zweig in
+        <code class="methodname">Transformer<wbr>.visit</code>; die Felder seines
+        Zustands im Record, mit je einem Wert im einzigen
+        Konstruktoraufruf von
+        <code class="methodname">Transformer<wbr>.create</code>, der seine Argumente
+        nach der Position nimmt; sein Platz in
+        <code class="methodname">Emitter<wbr>.emit_js</code>, und zwar der, den die
+        Referenz ihm gibt; und dort hinter den Transformern die beiden
+        Zeilen, die sein <code class="property">unported_<wbr>count</code> lesen und
+        die Kennung seines Stopps dem Emitter übergeben. Ohne die fünfte Stelle zählt
+        niemand einen Stopp des neuen Transformers, und die Datei wird
+        ausgegeben.</p>
+<p class="para">Für den Konstruktor sichert das der Build; ein fehlender Zweig
+        ist der Stopp <code class="literal">transformer<span class="nb">-t</span>ag</code>, und ein falscher
+        Platz in der Reihenfolge zeigt sich in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>. Die fünfte
+        Stelle wird durch nichts gesichert als durch diesen Abschnitt.</p>
+</section>
+<section id="dev-emit-sub-tag" class="section">
+<h3 class="title"><span class="label">9.15.5. </span>Ein zweiter Visitor eines Transformers ist eine Unterkennung</h3>
+<p class="para">Wenn der Transformer der Referenz einem Visitor eine zweite
+        Funktion übergibt, legt der Transformer der Portierung einen zweiten
+        <code class="classname">NodeVisitor</code> an, dessen
+        <code class="property">transformer</code> er selbst ist und dessen
+        <code class="property">sub_tag</code> aus seiner Familie stammt, hebt ihn
+        für die nächste Verwendung auf und hat einen Zweig in
+        <code class="methodname">Transformer<wbr>.visit_sub</code>. Es ist kein zweiter
+        Transformer mit einer anderen Kennung: Die beiden Visitoren müssen
+        denselben Zustand sehen – die Klasse, die gerade umgeschrieben
+        wird, die bisher gebildeten Namen –, und ein zweiter Record hätte
+        seinen eigenen. Eine Unterkennung ohne Zweig ist der Stopp
+        <code class="literal">transformer-<wbr>sub<span class="nb">-t</span>ag</code>.</p>
+<p class="para">Das sichert <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>
+        mit den Fällen des jeweiligen Transformers.</p>
+</section>
+<section id="dev-emit-order-rule" class="section">
+<h3 class="title"><span class="label">9.15.6. </span>Die Transformer laufen in der Reihenfolge der Referenz</h3>
+<p class="para">Die Folge in
+        <code class="methodname">Emitter<wbr>.emit_js</code> ist die von
+        <code class="code">getScriptTransformers</code> der Referenz; die Auswahl nach
+        der Zielversion ist so ausgeschrieben, wie
+        <code class="filename made">estransforms/<wbr>definitions.go</code> der
+        Referenz sie aufbaut. Jeder Transformer ist auf das hin
+        geschrieben, was die vor ihm übrig lassen. Werden zwei vertauscht,
+        kann jeder für sich richtig sein und die Ausgabe trotzdem falsch
+        oder nur für die meisten Dateien richtig.</p>
+<p class="para">Das sichert
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>, dessen Fälle
+        die Zielversion variieren.</p>
+</section>
+<section id="dev-emit-string-region" class="section">
+<h3 class="title"><span class="label">9.15.7. </span>Erzeugter Text wird an den Builder des Aufrufers angehängt; keine Sicht auf eine temporäre Zeichenkette wird aufbewahrt</h3>
+<p class="para"><span id="dev-emit-string-region-indexterm-1" class="indexterm"></span><code class="methodname">Emitter<wbr>.emit_js</code> und
+        <code class="methodname">Emitter<wbr>.emit_dts</code> geben nichts zurück; sie
+        hängen an einen Builder an, der dem Aufrufer gehört. Der Grund liegt
+        darin, wo eine Zeichenkette lebt. Die Zeichenkette, die
+        <code class="function">to_string</code> eines Builders anlegt, gehört zur
+        Region der aufrufenden Routine, und ein Slice, das in die
+        Zeichenkette hineinsieht, zeigt ins Leere, sobald diese Routine zurückkehrt
+        (<a class="xref" href="dev-memory.html">Kapitel 5</a>). Dasselbe gilt innerhalb des
+        Printers: <code class="methodname">Printer<wbr>.slice_of</code> ist eine Sicht
+        auf eine Zeichenkette und nur so lange gut wie diese;
+        <code class="methodname">Printer<wbr>.slice_on</code> kopiert die Bytes auf
+        eine Speicherseite, die man der Routine nennt, und durch diese
+        Routine geht jeder Text, der abgelegt oder zurückgegeben wird. Eine Sicht, die
+        aufbewahrt wurde, liefert bis zu den nächsten Speicheranforderungen
+        den richtigen Text und danach fremde Bytes.</p>
+<p class="para">Das sichern die Emit-Maßstäbe, die den ganzen Text vergleichen,
+        und ein Lauf unter <code class="envar">SCALY_<wbr>POISON</code>.</p>
+</section>
+<section id="dev-emit-row-context" class="section">
+<h3 class="title"><span class="label">9.15.8. </span>Nach der Zeile eines Knotens wird über den Kontext gefragt, nie allein mit ihrem Index</h3>
+<p class="para">Der Index an einem Knoten ist ein Index in die Zeilen eines
+        bestimmten Kontexts, und der Knoten sagt, welches Kontexts. Wer
+        liest, geht über
+        <code class="methodname">EmitContext<wbr>.try_<wbr>get_<wbr>emit_node</code> oder
+        <code class="methodname">EmitContext<wbr>.get_<wbr>emit_node</code>, und diese
+        vergleichen zuerst die Nummer des Kontexts. Die Bäume überleben
+        einen Emit – die Knoten des Parsers gehen durch den Emit des
+        JavaScript und danach durch den der Deklarationsdatei –, und
+        deshalb trägt ein Knoten regelmäßig den Index einer Zeile in einem
+        Kontext, den es nicht mehr gibt. Liest man ohne den Vergleich, so
+        findet man unter diesem Index im gegenwärtigen Kontext die Flags
+        eines anderen Knotens oder gar nichts.</p>
+<p class="para">Das sichert <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>
+        mit den Fällen mit <code class="literal">declaration</code>, in denen jede
+        Datei zweimal durch einen Emit geht.</p>
+</section>
+<section id="dev-emit-blocked" class="section">
+<h3 class="title"><span class="label">9.15.9. </span>Eine Datei, für die das Erzeugen der Deklarationen etwas meldet, bekommt keine Deklarationsdatei</h3>
+<p class="para"><span id="dev-emit-blocked-indexterm-1" class="indexterm"></span>Hat der Transformer für Deklarationen zu einer Datei eine
+        Diagnose hinzugefügt, schreibt die Referenz für sie keine
+        Deklarationsdatei, und die Portierung auch nicht. Der Treiber fragt
+        zuerst <code class="methodname">Emitter<wbr>.declaration_<wbr>diagnostics</code>
+        und kennzeichnet, wenn es eine gibt, die Ausgabedatei als
+        ausgelassen, ohne sie zu erzeugen
+        (<code class="methodname">DriverProgram<wbr>.emit_one</code>);
+        <code class="methodname">Emitter<wbr>.emit_dts</code> hält dieselbe Regel für
+        einen Aufrufer ein, der nicht gefragt hat: Die Routine macht
+        <code class="property">dts_blocked</code> wahr und hängt nichts an. Was der
+        Transformer für eine solche Datei gebaut hat, ist keine
+        Deklarationsdatei, die nur zufällig einen Fehler enthält; an den
+        Stellen, an denen der Node-Builder einen Typ aufgegeben hat, steht
+        darin der Typ <code class="literal">any</code>. Der eine Aufrufer, der den
+        Text trotzdem haben will, sagt es: Das inkrementelle Programm
+        berechnet daraus die Signatur einer Datei und macht dafür
+        <code class="property">forced_dts</code> wahr.</p>
+<p class="para">Das sichern
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>, dessen
+        Baselines die Dateien aufzählen, die ein Fall erzeugt hat, und
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code>.</p>
+</section>
+<section id="dev-emit-checker-stop" class="section">
+<h3 class="title"><span class="label">9.15.10. </span>Ein Stopp des Checkers, während ein Transformer läuft, ist der Stopp dieser Datei</h3>
+<p class="para">Ein Transformer fragt den Checker, und der Checker kann auf
+        etwas treffen, das er nicht kann. Er endet dort nicht
+        (<a class="xref" href="dev-checker.html#dev-checker-goes-on">Abschnitt 8.10.3</a>): Er vermerkt den Stopp und
+        antwortet irgendetwas. Deshalb merken sich
+        <code class="methodname">Emitter<wbr>.emit_dts</code> und
+        <code class="methodname">Emitter<wbr>.declaration_<wbr>diagnostics</code> die
+        <code class="function">unported_mark</code> des Checkers, bevor der
+        Transformer läuft, und vergleichen sie danach. Hat sie sich bewegt,
+        bekommt die Datei einen Stopp mit der eigenen Kennung des Checkers
+        oder mit
+        <code class="literal">dts<span class="nb">-c</span>hecker<span class="nb">-s</span>top</code>. Eine neue Routine, die einen
+        Transformer laufen lässt, der den Checker fragt, tut dasselbe;
+        sonst wird ein Typ, den der Checker geraten hat, in eine
+        Deklarationsdatei geschrieben.</p>
+<p class="para">Das sichert die Anzahl der nicht portierten Einheiten in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>.</p>
+</section>
+<section id="dev-emit-typed-binding" class="section">
+<h3 class="title"><span class="label">9.15.11. </span>Eine lokale Variable, die den alten Wert eines Ausgabeparameters behält, nennt ihren Typ</h3>
+<p class="para">Zweimal merkt sich im Printer eine Routine, wo eine Position
+        stand, bevor die Routine sie verschiebt:
+        <code class="literal">let start_pos: int pos</code>, wobei
+        <code class="varname">pos</code> ein Parameter ist, der als Referenz
+        übergeben wird. Der Typ ist keine Verzierung. Ohne ihn ist die
+        lokale Variable nur ein anderer Name für den Parameter und keine
+        Kopie seines Werts; der Vergleich von „vorher“ und „nachher“
+        vergleicht dann die Position mit sich selbst, und die Routine, die
+        eine Triple-Slash-Direktive erkennen soll, erkennt nie eine
+        (<a class="xref" href="dev-traps.html">Kapitel 6</a>).</p>
+<p class="para">Das sichern die Fälle mit Referenzdirektiven in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-checker.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Binder, Programm und Checker</span></a><a rel="next" class="next" href="dev-driver.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 10. Das Paket tsdriver</span></a></nav>
+</footer>
+</body>
+</html>

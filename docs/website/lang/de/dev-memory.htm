@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Speicher in Regionen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-compiler.htm" title="Teil II. Der Compiler">
+<link rel="prev" href="dev-planner.htm" title="Kapitel 7. Der Planner">
+<link rel="next" href="dev-scaling.htm" title="Kapitel 9. Was von selbst skaliert">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-memory.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-compiler.htm">Teil II. Der Compiler</a></li><li><span aria-current="page">Kapitel 8. Speicher in Regionen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-planner.htm" title="Kapitel 7. Der Planner"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-compiler.htm" title="Teil II. Der Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-scaling.htm" title="Kapitel 9. Was von selbst skaliert"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-memory.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-memory" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Speicher in Regionen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-runtime"><span class="label">8.1. </span>Das Laufzeitsystem: Speicherseiten, Regionen, Buckets</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-page"><span class="label">8.1.1. </span>Eine Speicherseite</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-region"><span class="label">8.1.2. </span>Eine Region</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-buckets"><span class="label">8.1.3. </span>Woher die Seiten kommen</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-frames"><span class="label">8.1.4. </span>Frames: eine Region nur, wenn sie gebraucht wird</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-leaving"><span class="label">8.1.5. </span>Regionen, die ihre Routine verlassen</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-counts"><span class="label">8.1.6. </span>Zählen und Verfolgen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.htm#dev-memory-compiler"><span class="label">8.2. </span>Der Compiler: wo ein Wert lebt</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-marks"><span class="label">8.2.1. </span>Die Marken, von der Grammatik bis zum Plan</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-caller-page"><span class="label">8.2.2. </span>Welche Routine den Frame ihres Aufrufers bekommt</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-placement"><span class="label">8.2.3. </span>Was wo gebaut wird</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-residence"><span class="label">8.2.4. </span>Wo das Ergebnis eines Aufrufs lebt</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-escape"><span class="label">8.2.5. </span>Die Escape-Prüfung</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-reports"><span class="label">8.2.6. </span>Die Berichte</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-poison"><span class="label">8.2.7. </span><code class="envar">SCALY_<wbr>POISON</code>: der Zeuge eines Zugriffs nach der Freigabe</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must"><span class="label">8.3. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-allocator-free"><span class="label">8.3.1. </span>Eine Routine auf dem Weg des Allokators legt nichts an</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-lifo"><span class="label">8.3.2. </span>Wurzelseiten gehen in der umgekehrten Reihenfolge zurück, in der sie kamen</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-mangled"><span class="label">8.3.3. </span>Eine Routine, die der Emitter bei ihrem Symbol nennt, behält ihre Parameter</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-layout"><span class="label">8.3.4. </span>Das Layout der Records des Allokators steht an zwei Stellen</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-oversized"><span class="label">8.3.5. </span>Auf einer Seite, die im Inneren eines übergroßen Blocks gefunden wurde, wird nichts angelegt</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-fits"><span class="label">8.3.6. </span>Ob eine Anforderung auf eine Seite passt, wird samt ihrer Ausrichtung geprüft</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-received"><span class="label">8.3.7. </span>Eine empfangene Region, deren Aufbau scheitert, geht über ihre Tabelle zurück</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-poison-routes"><span class="label">8.3.8. </span>Jeder Weg, auf dem eine Seite zurückgeht, überschreibt sie im Poison-Modus</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-poison-proof"><span class="label">8.3.9. </span>Ein Fehler der Lebensdauer wird im Poison-Modus nachgewiesen, und seine Korrektur ebenso</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-gaps"><span class="label">8.3.10. </span>Was die Regeln für die Seite nicht lesen können, behält die Seite</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-cast"><span class="label">8.3.11. </span>Eine Typumwandlung spricht nicht für den Wert unter ihr</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-implicit"><span class="label">8.3.12. </span>Die Seite des Aufrufers ist nie ein Parameter, und main hat keine</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-resident"><span class="label">8.3.13. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-interface"><span class="label">8.3.14. </span>Eine Schnittstelle sagt über den Speicher, was die Quellen sagen</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-escape-pairs"><span class="label">8.3.15. </span>Zu einer Regel der Escape-Prüfung gehören ein Programm, das sie ablehnt, und eines, das sie annimmt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.htm#dev-memory-tests"><span class="label">8.4. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-memory-indexterm-1" class="indexterm"></span><span id="dev-memory-indexterm-2" class="indexterm"></span>Ein Scaly-Programm hat keinen Garbage Collector und gibt nichts von
+    Hand frei. Was es anlegt, liegt in Regionen, und eine Region geht als
+    Ganzes zurück, wenn der Gültigkeitsbereich endet, dem sie gehört. Was
+    ein Programm darüber sagen kann und was der Compiler darauf antwortet,
+    steht im Benutzerhandbuch (<a class="xref" href="types.htm#types-lifetimes">Abschnitt 16.14, „Lebensdauern und Regionen im Speicher“ im Buch <cite>Benutzerhandbuch</cite></a>). Dieses
+    Kapitel handelt davon, wie das gebaut ist, und es hat zwei Hälften, die
+    sich in einer Aufrufkonvention treffen. Die eine Hälfte, die des
+    Laufzeitsystems, ist der Allokator: Speicherseiten, die Buckets, aus
+    denen die Seiten kommen, die Regionen, die aus ihnen bestehen, und die
+    Frames, über die eine Routine ihre eigene Region und die ihres
+    Aufrufers erreicht. Die
+    andere, die des Compilers, entscheidet, wo jeder Wert lebt: Sie liest die
+    Marken, die ein Programm geschrieben hat, leitet den Rest ab, prüft,
+    dass keine Referenz das überlebt, worauf sie zeigt, und erzeugt die
+    Aufrufe des Allokators.</p>
+<p class="para">Der Allokator ist in Scaly geschrieben und liegt in
+    <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/</code>; das Modul
+    <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory<wbr>.scaly</code> zählt
+    seine Teile auf und enthält seine Tests. Der Teil des Compilers steht
+    in
+    <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Planner<wbr>.scaly</code>
+    und
+    <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>;
+    daneben gibt es vier eigene Durchläufe:
+    <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>PointerCensus<wbr>.scaly</code>,
+    <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>WriteCensus<wbr>.scaly</code>,
+    <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>StoreEffects<wbr>.scaly</code>
+    und
+    <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>StackVectors<wbr>.scaly</code>.</p>
+<section id="dev-memory-runtime" class="section">
+<h2 class="title"><span class="label">8.1. </span>Das Laufzeitsystem: Speicherseiten, Regionen, Buckets</h2>
+<section id="dev-memory-page" class="section">
+<h3 class="title"><span class="label">8.1.1. </span>Eine Speicherseite</h3>
+<p class="para"><span id="dev-memory-page-indexterm-1" class="indexterm"></span><span id="dev-memory-page-indexterm-2" class="indexterm"></span><span id="dev-memory-page-indexterm-3" class="indexterm"></span>Eine Speicherseite ist <code class="constant">PAGE_SIZE</code> Bytes
+        groß, 4096, und beginnt mit ihrem Kopf, dem Record
+        <code class="classname">Page</code> aus
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>Page<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Page
+(
+    <span class="k">var</span> next_object: pointer[void]
+    <span class="k">var</span> current_page: pointer[Page]
+    <span class="k">var</span> next_page: pointer[Page]
+    exclusive_pages: PageList
+    <span class="k">var</span> region: pointer[Page]
+)</code></pre>
+<p class="para"><code class="property">next_object</code> ist der Füllzeiger: die
+        Adresse, die das nächste Objekt bekommt.
+        <code class="property">next_page</code> verkettet die Seiten einer Region,
+        <code class="property">region</code> nennt die erste Seite dieser Kette, und
+        auf dieser ersten Seite nennt <code class="property">current_page</code> die
+        letzte (das Feld ist null, solange die erste Seite die einzige
+        ist). <code class="property">exclusive_<wbr>pages</code> ist eine Liste von
+        Seiten, die dieser Seite außerdem gehören.</p>
+<p class="para"><span id="dev-memory-page-indexterm-4" class="indexterm"></span><code class="function">Page.allocate</code> nimmt eine Größe und eine
+        Ausrichtung entgegen. Die Routine richtet den Füllzeiger aus, und
+        wenn der Rest der Seite für die Anforderung reicht, rückt sie den
+        Zeiger weiter und liefert die Adresse: Eine Allokation besteht aus
+        einer Addition und einem Vergleich. Ist die Seite voll, geht es auf
+        zwei Wegen weiter. Eine Anforderung, die auf einer frischen Seite hinter
+        deren Kopf Platz hat (<code class="function">Page.fits_<wbr>fresh_page</code>),
+        wird vom Ende der Kette der Region bedient, und wenn auch dieses
+        Ende voll ist, wird eine frische Seite angehängt. Eine Anforderung,
+        die auf keine Seite passt, geht an
+        <code class="function">Page.allocate_<wbr>oversized</code>. Diese Routine holt
+        einen eigenen Block vom System, dessen Größe ein Vielfaches der
+        Seitengröße ist, schreibt an seinen Anfang den Kopf einer Seite und
+        liefert die Adresse dahinter, aufgefüllt bis zur Ausrichtung
+        (<code class="function">Page.object_<wbr>start</code>).</p>
+<p class="para"><span id="dev-memory-page-indexterm-5" class="indexterm"></span>Ein übergroßer Block unterscheidet sich von einer Seite durch
+        seinen Kopf:
+        <code class="property">next_object</code> ist null, denn der Block enthält
+        ein einziges Objekt und hat keinen Füllzeiger;
+        <code class="property">current_page</code> enthält die Länge des Blocks und
+        keinen Zeiger; <code class="property">region</code> ist null. Der Block wird
+        in die <code class="property">exclusive_<wbr>pages</code> der Seite eingetragen,
+        auf der er angefordert wurde, und auf diesem Weg wird er
+        zurückgegeben.</p>
+<p class="para"><span id="dev-memory-page-indexterm-6" class="indexterm"></span><code class="function">Page.get</code> liefert die Seite, auf der eine
+        Adresse liegt, und maskiert dazu die Adresse auf ein Vielfaches der
+        Seitengröße herunter. So findet ein Objekt die Region, in der es
+        liegt: Die Container des Standardpakets rufen die Routine mit ihrer
+        eigenen Adresse auf, wenn sie wachsen, und eine mit
+        <code class="literal">^this</code> markierte Konstruktion wird in diesen
+        Aufruf überführt. Das gilt für eine Adresse auf einer Seite und für
+        nichts sonst; die beiden Fälle, in denen es nicht gilt, stehen unten
+        als Regeln (<a class="xref" href="dev-memory.htm#dev-memory-must-oversized">Abschnitt 8.3.5</a>,
+        <a class="xref" href="dev-memory.htm#dev-memory-must-resident">Abschnitt 8.3.13</a>).</p>
+</section>
+<section id="dev-memory-region" class="section">
+<h3 class="title"><span class="label">8.1.2. </span>Eine Region</h3>
+<p class="para"><span id="dev-memory-region-indexterm-1" class="indexterm"></span>Eine Region besteht aus einer Kopfseite, aus der Kette von
+        Erweiterungsseiten, die an deren <code class="property">next_page</code>
+        hängt, und aus allen Seiten und Blöcken, die diesen Seiten exklusiv
+        gehören. Eine frische Seite ist ihre eigene Region
+        (<code class="function">reset_page</code> lässt
+        <code class="property">region</code> auf die Seite selbst zeigen);
+        <code class="function">Page.allocate</code> stellt das Feld auf jeder Seite
+        um, die es anhängt. Jede Seite nennt die Kopfseite, und die
+        Kopfseite nennt das Ende der Kette. Deshalb erreicht eine
+        Allokation, die auf irgendeiner Seite einer Region beginnt, die
+        Seite, die sie bedient, in einem Schritt, wie lang die Kette auch
+        ist.</p>
+<p class="para"><span id="dev-memory-region-indexterm-2" class="indexterm"></span><span id="dev-memory-region-indexterm-3" class="indexterm"></span>Eine exklusive Seite ist eine Region in einer Region: eine
+        Seite mit einer eigenen Kette, die ihr Besitzer vorzeitig
+        zurückgeben kann. <code class="function">allocate_<wbr>exclusive_page</code> legt
+        eine an; <code class="function">allocate_<wbr>exclusive_<wbr>buffer</code> legt eine
+        für einen Puffer an oder nimmt für einen Puffer, der auf keine Seite
+        passt, den Weg des übergroßen Blocks; und
+        <code class="function">deallocate_<wbr>exclusive_page</code> gibt eine mit allem
+        zurück, was ihr gehört. Ein Container, der über seinen Puffer
+        hinauswächst, nutzt das, damit der alte Puffer nicht liegen bleibt,
+        bis die Region stirbt. Die Liste ist eine
+        <code class="classname">PageList</code> aus
+        <code class="classname">PageNode</code>, die eigene Liste des Allokators;
+        ihre Knoten werden auf der Seite angelegt, der die Liste
+        gehört.</p>
+<p class="para"><span id="dev-memory-region-indexterm-4" class="indexterm"></span>Zurück geht eine Region durch
+        <code class="function">deallocate_<wbr>extensions</code>, aufgerufen für ihre
+        Kopfseite: zuerst jede exklusive Seite der Kopfseite mitsamt ihren
+        Erweiterungsseiten, dann jede Seite der Kette mit den exklusiven
+        Seiten, die ihr gehören. Die Kopfseite selbst gibt zurück, wer sie
+        geholt hat. Nichts in einer Region wird Objekt für Objekt
+        freigegeben, und nichts wird ausgeführt, wenn ein Objekt
+        stirbt.</p>
+<p class="para"><span id="dev-memory-region-indexterm-5" class="indexterm"></span>Eine Operation gibt weniger als eine Region zurück:
+        <code class="function">rewind</code> nimmt eine Marke entgegen – die letzte
+        Seite der Region und den Füllzeiger dieser Seite zu einem früheren
+        Zeitpunkt, dazu die Köpfe zweier Listen exklusiver Seiten, wie sie
+        damals waren – und gibt zurück, was seitdem angelegt wurde. Kann die
+        Routine der Marke nicht folgen, etwa weil inzwischen ein übergroßer
+        Block angelegt wurde, liefert sie false und ändert nichts. Nicht
+        wissen kann sie, ob noch etwas auf das verweist, was oberhalb der
+        Marke liegt; das muss ihr Aufrufer nachweisen.</p>
+</section>
+<section id="dev-memory-buckets" class="section">
+<h3 class="title"><span class="label">8.1.3. </span>Woher die Seiten kommen</h3>
+<p class="para"><span id="dev-memory-buckets-indexterm-1" class="indexterm"></span><span id="dev-memory-buckets-indexterm-2" class="indexterm"></span>Vom System werden Seiten in Buckets von
+        <code class="constant">BUCKET_<wbr>PAGES</code>, also 64 Seiten, geholt. Buckets
+        sind auf ihre eigene Größe ausgerichtet, sodass man den Bucket einer
+        Seite findet, indem man die Adresse der Seite maskiert. Die erste
+        Seite eines Buckets enthält seinen Kopf, die übrigen 63 werden
+        ausgegeben. Für zwei Arten von Seiten gibt es zwei Arten von
+        Buckets, beide in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>.</p>
+<p class="para"><span id="dev-memory-buckets-indexterm-3" class="indexterm"></span><span id="dev-memory-buckets-indexterm-4" class="indexterm"></span>Eine <em class="emphasis">Wurzelseite</em> ist die Kopfseite der
+        eigenen Region einer Routine. Wurzelseiten bilden einen Stack:
+        <code class="function">Page.allocate_<wbr>root_page</code> nimmt die Seite hinter
+        der gegenwärtig obersten, und zwar im nächsten Bucket der Kette,
+        wenn der Bucket aufgebraucht ist;
+        <code class="function">scaly_<wbr>release_<wbr>root_page</code> gibt die oberste
+        zurück. Die Buckets sind eine Kette aus
+        <code class="classname">StackBucketHeader</code>.
+        <code class="function">scaly_<wbr>release_<wbr>root_<wbr>page_full</code> wird am Ende
+        einer Routine aufgerufen: Es führt
+        <code class="function">deallocate_<wbr>extensions</code> aus, wenn die Seite
+        überhaupt benutzt wurde, und gibt dann die Seite frei.</p>
+<p class="para"><span id="dev-memory-buckets-indexterm-5" class="indexterm"></span><span id="dev-memory-buckets-indexterm-6" class="indexterm"></span>Jede andere Seite – eine Erweiterungsseite, eine exklusive
+        Seite, die Seite einer Nachricht oder des Records eines Fibers –
+        kommt durch <code class="function">Page.allocate_page</code> aus einem
+        Heap-Bucket und geht durch <code class="function">Page.release_page</code>
+        zurück. Ein <code class="classname">HeapBucketHeader</code> hat eine Bitmap
+        mit einem Bit für jede freie Seite; beim Anlegen wird das niedrigste
+        gesetzte Bit gelöscht, beim Freigeben das Bit der Seite wieder
+        gesetzt. Ein Bucket ohne freie Seite wird aus seiner Kette genommen
+        und kommt wieder hinein, wenn eine seiner Seiten freigegeben wird.
+        <code class="function">Page.release_page</code> gibt auch einen übergroßen
+        Block zurück, den es an seinem Kopf erkennt.</p>
+<p class="para"><span id="dev-memory-buckets-indexterm-7" class="indexterm"></span>Der Zustand des Allokators – die Kette der Heap-Buckets, der
+        Stack der Wurzelseiten – besteht aus globalen Variablen mit
+        <code class="literal">mutable</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>Page<wbr>.scaly</code>,
+        und eine globale Variable mit <code class="literal">mutable</code> ist eine
+        Speicherzelle je Thread: Ein Thread legt ohne Sperre aus seinen
+        eigenen Buckets an. Eine Heap-Seite kann von einem anderen Thread
+        freigegeben werden als dem, der sie geholt hat – die Seite einer
+        Nachricht etwa oder eines Werts, der aus einer parallelen Schleife
+        behalten wird. Deshalb schützt eine Sperre im Kopf des Buckets
+        (<code class="function">bucket_lock</code>) die Bitmap und den Weg des Buckets
+        in eine Kette hinein und wieder heraus. Ein voller Bucket gehört zu
+        keiner Kette, und der Thread, der als Erster eine seiner Seiten
+        freigibt, übernimmt ihn. Endet ein Thread, gibt
+        <code class="function">scaly_<wbr>thread_<wbr>release_<wbr>buckets</code> seine Stack-Buckets
+        und seine leeren Heap-Buckets frei und kennzeichnet die übrigen als
+        <code class="constant">BUCKET_DEAD</code>; die Freigabe, mit der die letzte
+        Seite eines toten Buckets zurückkommt, gibt auch den Bucket frei, in
+        welchem Thread sie auch läuft.</p>
+<p class="para">Drei kleine Vorräte verhindern, dass ein Thread das System
+        immer wieder um Speicher bittet: Ein leerer Heap-Bucket geht erst
+        zurück, wenn <code class="constant">IDLE_BUCKETS_KEPT</code> andere der Kette
+        ebenfalls leer sind; bis zu <code class="constant">OVERSIZED_KEPT</code>
+        übergroße Blöcke werden für die nächste Anforderung einer passenden
+        Größe aufbewahrt; und die Stack-Buckets beendeter Fibers werden für
+        künftige Fibers aufbewahrt, bis zu
+        <code class="constant">STACK_<wbr>BUCKETS_KEPT</code>. Alle werden freigegeben,
+        wenn ihr Thread endet.</p>
+</section>
+<section id="dev-memory-frames" class="section">
+<h3 class="title"><span class="label">8.1.4. </span>Frames: eine Region nur, wenn sie gebraucht wird</h3>
+<p class="para"><span id="dev-memory-frames-indexterm-1" class="indexterm"></span><span id="dev-memory-frames-indexterm-2" class="indexterm"></span><span id="dev-memory-frames-indexterm-3" class="indexterm"></span>Die meisten Routinen, die etwas anlegen könnten, tun es bei den
+        meisten Aufrufen nicht. Deshalb holt eine Routine ihre Wurzelseite
+        nicht schon, wenn sie beginnt. Sie hat einen
+        <code class="classname">Frame</code>, zwei Wörter auf dem
+        Maschinenstack:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Frame
+(
+    <span class="k">var</span> page: pointer[Page]           <span class="c">; null until forced</span>
+    parent: ref[Frame]?       <span class="c">; the frame this function received, or null</span>
+)</code></pre>
+<p class="para">Was ein Aufrufer der aufgerufenen Routine als „die Seite des
+        Aufrufers“ übergibt, ist ein Zeiger auf den Frame des Aufrufers und
+        keine Seite. <code class="function">scaly_<wbr>force_<wbr>frame</code> legt die Seite
+        eines Frames an, wenn gleich etwas auf ihr angelegt werden soll, und
+        <code class="function">scaly_<wbr>release_<wbr>frame</code>, aufgerufen am Ende der
+        Routine, gibt die Seite frei, wenn eine angelegt wurde, und tut
+        sonst nichts. Eine Routine, in deren Region nichts angelegt wurde,
+        kostet beim Verlassen einen Ladebefehl und einen Vergleich.</p>
+<p class="para">Wird die Seite eines Frames erzwungen, so werden zuerst die
+        Seiten der Frames erzwungen, von denen er abstammt. Nur so bleiben
+        die Wurzelseiten ein Stack: Es kann die aufgerufene Routine sein,
+        die als Erste etwas auf der Seite ihres Aufrufers anlegt, und zwar
+        nachdem sie ihre eigene Seite angelegt hat. Ohne die Regel läge die
+        Seite des Aufrufers dann über der Seite der aufgerufenen Routine und
+        müsste nach ihr freigegeben werden
+        (<a class="xref" href="dev-memory.htm#dev-memory-must-lifo">Abschnitt 8.3.2</a>).</p>
+<p class="para"><span id="dev-memory-frames-indexterm-4" class="indexterm"></span>Im Emitter ist der Frame
+        <code class="methodname">Emitter<wbr>.frame_<wbr>struct_type</code>.
+        <code class="methodname">Emitter<wbr>.force_<wbr>frame</code> erzeugt die
+        Prüfung, ob schon eine Seite angelegt ist, inline und den Aufruf
+        nur für einen Frame, dessen Seite noch nicht erzwungen ist;
+        <code class="methodname">Emitter<wbr>.get_<wbr>or_<wbr>create_<wbr>local_page</code> wird
+        überall aufgerufen, wo eine Routine etwas in ihrer eigenen Region
+        anlegt; und <code class="methodname">Emitter<wbr>.patch_<wbr>prior_<wbr>returns</code>
+        versieht die Rücksprünge, die erzeugt wurden, bevor es den Frame
+        gab, mit ihrer Freigabe. Ist ein Modul erzeugt, geht
+        <code class="methodname">Emitter<wbr>.elide_<wbr>unused_<wbr>pages</code> darüber: Eine
+        Routine, die den ihr übergebenen Frame nie benutzt, wird
+        stattdessen mit null aufgerufen, und ein Frame, von dem nur die
+        Initialisierung und die Freigabe übrig sind, wird entfernt. Der
+        erste Schritt wird wiederholt, bis sich nichts mehr ändert; so
+        verliert auch eine Routine ihren Frame, die ihn nur an eine solche
+        Routine weiterreicht.</p>
+</section>
+<section id="dev-memory-leaving" class="section">
+<h3 class="title"><span class="label">8.1.5. </span>Regionen, die ihre Routine verlassen</h3>
+<p class="para"><span id="dev-memory-leaving-indexterm-1" class="indexterm"></span>Drei Dinge lösen eine Region aus der Reihenfolge der Aufrufe.
+        Die ersten beiden verwenden Heap-Seiten, weil eine Heap-Seite
+        überall freigegeben werden kann; das dritte gibt Wurzelseiten
+        zurück, die am Ende keiner Routine freigegeben werden.</p>
+<p class="para">Eine parallele <code class="literal">for</code>-Schleife, deren Rumpf
+        einen Wert behält, den er baut, kann diesen Wert nicht auf einer
+        Wurzelseite des Threads bauen, in dem eine Portion läuft. Jede
+        Portion einer solchen Schleife läuft mit einer Heap-Seite als
+        Region. An ihrem Ende setzt
+        <code class="function">scaly_<wbr>region_<wbr>adopt_push</code> diese Region auf eine
+        Liste der Schleife – oder gibt sie sofort zurück, wenn in ihr nichts
+        angelegt wurde –, und wenn alle Portionen fertig sind, hängt
+        <code class="function">scaly_<wbr>region_<wbr>adopt_<wbr>drain</code> jede Region der Liste
+        als exklusive Seite an die Seite der Routine, die die Schleife
+        ausgeführt hat. Die behaltenen Werte leben dann so lange, wie sie es
+        auch ohne die Verteilung auf die Kerne getan hätten. Die Aufrufe
+        erzeugt
+        <code class="methodname">Emitter<wbr>.emit_<wbr>parallel_for</code>; um die Schleifen
+        selbst geht es in <a class="xref" href="dev-scaling.htm">Kapitel 9</a>.</p>
+<p class="para"><span id="dev-memory-leaving-indexterm-2" class="indexterm"></span><span id="dev-memory-leaving-indexterm-3" class="indexterm"></span><span id="dev-memory-leaving-indexterm-4" class="indexterm"></span>Eine Region, die an einen anderen Prozess gesendet wird, reist
+        in Gestalt ihrer Seiten. <code class="function">Region<wbr>.serialize</code> aus
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>Region<wbr>.scaly</code>
+        schreibt einen Kopf (eine magische Zahl,
+        <code class="constant">REGION_<wbr>WIRE_<wbr>MAGIC</code>, die Länge, die Anzahl der
+        Seiten, die Adresse des Wurzelobjekts), eine Tabelle mit der alten
+        Adresse und der Länge jeder Seite und die Bytes der Seiten, wie sie
+        sind. <code class="function">Region<wbr>.deserialize</code> bringt jede Seite in
+        einer echten Seite oder in einem eigenen übergroßen Block unter,
+        sodass eine empfangene Region stirbt wie jede andere, und schreibt
+        die Zeiger der Seitenköpfe auf die neuen Adressen um. Die Routine
+        liefert eine <code class="classname">ReceivedRegion</code>, deren
+        <code class="function">map</code> eine Adresse des Senders übersetzt und
+        deren <code class="function">fix</code> einen Zeiger an seinem Ort
+        umschreibt; die Zeiger im Inneren der Objekte schreibt eine Routine
+        um, die der Compiler für den Typ der Nachricht erzeugt und die alle
+        Objekte durchläuft. Ein Zeiger, der aus der Region hinausführt, ist
+        ein Laufzeitfehler der Art <code class="literal">InvalidRegion</code> (was
+        davon ein Benutzer sieht, steht in
+        <a class="xref" href="scaling-machines.htm#scaling-machines-messages">Abschnitt 9.4, „Eine Nachricht ist eine Region“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para"><span id="dev-memory-leaving-indexterm-5" class="indexterm"></span>Ein Laufzeitfehler, der abgefangen wird, verlässt seine Stelle
+        mit einem Sprung, und die Routinen, die er überspringt, führen ihre
+        Freigabe nie aus. Einen Frame kann man vom Auffangpunkt aus nicht
+        erreichen, aber die Wurzelseiten sind ein Stack mit einer einzigen
+        obersten Seite: Der Auffangpunkt hält diese oberste Seite fest
+        (<code class="function">scaly_<wbr>panic_mark</code>), bevor er ausführt, was er
+        schützt, und <code class="function">scaly_<wbr>panic_<wbr>unwind_to</code> gibt eine
+        Wurzelseite nach der anderen vollständig frei, bis jene Seite wieder
+        die oberste ist. Wie ein Laufzeitfehler ausgelöst und abgefangen
+        wird, steht in <a class="xref" href="dev-runtime.htm">Kapitel 12</a>.</p>
+</section>
+<section id="dev-memory-counts" class="section">
+<h3 class="title"><span class="label">8.1.6. </span>Zählen und Verfolgen</h3>
+<p class="para"><span id="dev-memory-counts-indexterm-1" class="indexterm"></span><span id="dev-memory-counts-indexterm-2" class="indexterm"></span>Der Allokator zählt nur, wenn man es verlangt.
+        <code class="function">Page.enable_<wbr>statistics</code>, aufgerufen, solange der
+        Prozess nur einen Thread hat, legt einen Record mit Zählern an, die
+        von da an atomar erhöht werden:
+        <code class="function">Page.bytes_held</code> (die Bytes der gehaltenen
+        Seiten und Blöcke), <code class="function">Page.allocation_<wbr>count</code>,
+        <code class="function">Page.live_<wbr>bytes</code> und
+        <code class="function">Page.heap_<wbr>bucket_<wbr>count</code>. Bis dahin liefert jede
+        dieser Routinen 0, und eine Allokation kostet einen Ladebefehl und
+        eine Verzweigung mehr.</p>
+<p class="para">Die Seiten, die zu keiner Region gehören – mit
+        <code class="function">Page.allocate_page</code> geholt und von Hand
+        zurückgegeben, wie es die Fibers für ihre Records tun –, lassen sich
+        mit <code class="envar">SCALY_<wbr>TRACE_HEAP</code> beobachten: Die Routinen
+        <code class="function">allocate_<wbr>page_<wbr>traced</code> und
+        <code class="function">release_<wbr>page_<wbr>traced</code> nehmen eine Bezeichnung
+        entgegen, an beiden Enden eines Paars dieselbe, und zählen unter
+        ihr, solange die Variable gesetzt ist.
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>
+        enthält auch Zähler für die Wurzelseiten je Routine, abzulesen mit
+        <code class="envar">SCALY_<wbr>TRACE_ROOT</code>, aber nichts, was der Emitter
+        erzeugt, ruft sie auf.</p>
+</section>
+</section>
+<section id="dev-memory-compiler" class="section">
+<h2 class="title"><span class="label">8.2. </span>Der Compiler: wo ein Wert lebt</h2>
+<section id="dev-memory-marks" class="section">
+<h3 class="title"><span class="label">8.2.1. </span>Die Marken, von der Grammatik bis zum Plan</h3>
+<p class="para"><span id="dev-memory-marks-indexterm-1" class="indexterm"></span><span id="dev-memory-marks-indexterm-2" class="indexterm"></span>Die Sprache hat drei Marken
+        (<a class="xref" href="types.htm#types-lifetime-explicit">Abschnitt 16.14.3, „Ausdrückliche Lebensdauer-Suffixe“ im Buch <cite>Benutzerhandbuch</cite></a>), und in der Grammatik
+        <code class="filename">scaly.sgm</code> sind sie die drei Formen der Syntax
+        <code class="literal">Lifetime</code>: <code class="literal">Call</code> für
+        <code class="literal">#</code>, <code class="literal">Reference</code> für
+        <code class="literal">^</code> mit einem Namen, <code class="literal">Thrown</code> für
+        <code class="literal">!</code>.
+        <code class="methodname">Modeler<wbr>.handle_<wbr>lifetime</code> macht aus der
+        Syntax die Union des Modells, die zwei weitere Fälle hat:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Lifetime <span class="k">union</span> (
+    Unspecified: Unspecified
+    Call: Call
+    Local: Local
+    Reference: Reference
+    Thrown: Thrown
+)</code></pre>
+<p class="para"><code class="literal">Unspecified</code> steht für ein Programm, das
+        nichts gesagt hat. <code class="literal">Local</code> kann man nicht
+        schreiben; es ist der eigene Stempel des Planners für „in der Region
+        der Routine, die gerade geplant wird“. Im Modell sitzt eine Marke an
+        einem <code class="classname">Type</code> (<code class="property">lifetime</code>),
+        bei der Konstruktion eines generischen Typs an der
+        <code class="classname">Matrix</code> dahinter
+        (<code class="property">life</code>) und bei einer Routine, die mit einer
+        Marke deklariert ist, an der <code class="classname">Function</code>. Im
+        Plan trägt jeder Knoten, der etwas anlegen kann, ein
+        <code class="property">life</code>: <code class="classname">PlannedType</code>,
+        <code class="classname">PlannedCall</code> (für eine Konstruktion durch
+        einen Initialisierer), <code class="classname">PlannedTuple</code> (das
+        daneben <code class="property">is_region_<wbr>alloc</code> und für eine benannte
+        Seite <code class="property">region_arg</code> hat),
+        <code class="classname">PlannedMatrix</code> und
+        <code class="classname">PlannedClosure</code>.</p>
+<p class="para"><span id="dev-memory-marks-indexterm-3" class="indexterm"></span>Der Emitter liest den Stempel in
+        <code class="methodname">Emitter<wbr>.region_<wbr>alloc_life</code> und verwandten
+        Methoden. Bei <code class="literal">Local</code> erzwingt er die Seite des
+        eigenen Frames der Routine. Bei <code class="literal">Call</code> nimmt er den
+        Platz namens <code class="literal">_rp</code>, der den Frame enthält, der der
+        Routine übergeben wurde, und erzwingt dessen Seite. Bei
+        <code class="literal">Reference</code> sucht er den Namen unter den Variablen
+        der Routine und, wenn er dort nicht steht, unter den Feldern des
+        Empfängers
+        (<code class="methodname">Emitter<wbr>.resolve_<wbr>reference_page</code>); der Name
+        <code class="literal">this</code> steht nicht für eine Seite, sondern für ein
+        Objekt, und wird in einen Aufruf von <code class="function">Page.get</code>
+        gehüllt. Jeder andere Name gilt so, wie er dasteht, als Seite: Für
+        den Wert der Variablen wird <code class="function">Page.allocate</code>
+        aufgerufen, und nichts prüft, ob ihr Typ der einer Seite ist. Dann
+        wird <code class="function">Page.allocate</code> für die Seite mit der Größe
+        und der Ausrichtung des Typs aufgerufen. Ein Wert, für den es keine
+        Region gibt, ist ein <code class="literal">alloca</code> auf dem
+        Maschinenstack.</p>
+</section>
+<section id="dev-memory-caller-page" class="section">
+<h3 class="title"><span class="label">8.2.2. </span>Welche Routine den Frame ihres Aufrufers bekommt</h3>
+<p class="para"><span id="dev-memory-caller-page-indexterm-1" class="indexterm"></span><span id="dev-memory-caller-page-indexterm-2" class="indexterm"></span>Eine Routine, die die Seite ihres Aufrufers entgegennimmt, hat
+        einen Parameter mehr, als ihre Deklaration zeigt, und dieser
+        Parameter ist Teil ihres kodierten Namens (Name Mangling): Eine
+        Funktion <code class="literal">plain(n: int)</code> ist das Symbol
+        <code class="literal">_Z5plaini</code>, und dieselbe Funktion mit der Seite
+        ist <code class="literal">_Z6markedPN4scaly6memory4PageEi</code>. Eine
+        Deklaration kann es selbst sagen, mit der Marke
+        <code class="literal">#</code> hinter dem Namen der Routine
+        (<code class="literal">function marked#(n: int)</code>): Die Grammatik hat in
+        einer <code class="literal">Routine</code> und in einem
+        <code class="literal">Init</code> eine optionale <code class="literal">Lifetime</code>,
+        und der Modeler belegt dann
+        <code class="property">page_parameter</code> der Routine mit dem Platz
+        <code class="literal">_rp</code>. Keine Routine der Pakete in diesem
+        Repository tut das, einige Testprogramme der Suiten tun es. Für jede
+        Routine, die es nicht sagt, entscheidet
+        <code class="methodname">Planner<wbr>.function_<wbr>needs_<wbr>caller_page</code>, und
+        jede Stelle, die einen Aufruf oder eine Definition plant, fragt
+        dort, damit beide übereinstimmen. Acht Regeln werden der Reihe nach
+        geprüft, und die erste, die zutrifft, gewährt die Seite:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">needs_<wbr>implicit_<wbr>return_page</code>:
+          der Rückgabetyp. Ein Record oder eine Union, die zurückgegeben
+          wird, braucht für das, was sie enthält, Speicher des Aufrufers;
+          ein primitiver Typ, ein Typparameter und ein Tupel aus einfachen
+          Werten brauchen keinen. Eine Referenz, die null sein darf, sagt
+          nichts darüber, worauf sie zeigt, und ein
+          <code class="literal">Slice</code> ist eine Sicht auf etwas anderes; bei
+          diesen beiden wird deshalb der Rumpf befragt:
+          <code class="function">body_may_<wbr>allocate</code> (eine Referenz auf einen
+          Typparameter, die null sein darf, braucht ohne weitere Prüfung
+          keine Seite: Eine solche Routine kann das, worauf die Referenz
+          zeigt, nicht konstruieren).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">proc_needs_<wbr>caller_<wbr>page_<wbr>for_<wbr>storage</code>:
+          Die Routine ruft <code class="literal">add</code> oder
+          <code class="literal">put</code> an einem anderen Parameter als
+          <code class="literal">this</code> auf, der eine Referenz oder ein Zeiger
+          ist. Bei einer Routine, die nichts zurückgibt, genügt schon diese
+          Form, um die Seite zu gewähren, wenn der Aufruf eine der obersten
+          Anweisungen ihres Rumpfs ist; steht er tiefer oder gibt die Routine etwas
+          zurück, dann gilt die Regel nur, wenn der abgelegte Wert an Ort
+          und Stelle gebaut wird, beim Ablegen.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">body_references_rp</code>: Der Rumpf
+          baut etwas mit der Lebensdauer
+          <code class="literal">^rp</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">body_has_<wbr>call_<wbr>lifetime</code>: Der
+          Rumpf enthält eine mit <code class="literal">#</code> markierte
+          Konstruktion.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">body_returns_<wbr>value_<wbr>ctor_<wbr>as_<wbr>pointer</code>:
+          Die Routine gibt einen Zeiger oder eine Referenz zurück, und ihr
+          letzter Ausdruck konstruiert das, worauf das Ergebnis zeigen soll,
+          als Wert und ohne Marke. Die Konstruktion wird dann geplant, als
+          wäre sie mit <code class="literal">#</code> markiert.</p>
+</li>
+<li class="listitem"><p class="para">Der Name der Routine steht in
+          <code class="property">transitive_<wbr>page_<wbr>names</code>: Sie braucht die Seite
+          nur, weil sie diese weiterreichen muss.
+          <code class="methodname">Planner<wbr>.build_<wbr>transitive_<wbr>page_set</code> beginnt
+          die Menge mit den Routinen, die nichts zurückgeben und mit
+          <code class="literal">^rp</code> bauen, und nimmt jede Routine hinzu, der die
+          Regeln 1 bis 3 die Seite nicht gewähren und deren Rumpf eine
+          Routine der Menge nennt, bis nichts mehr hinzukommt. Die Menge wird
+          nach Namen geführt, und es zählt auch ein Rumpf, der einen solchen
+          Namen bloß erwähnt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Planner<wbr>.return_<wbr>page_has</code>:
+          Die Routine gibt einen Zeiger oder eine Referenz zurück und gibt
+          das Ergebnis eines Aufrufs heraus, der die Seite braucht. Diese
+          Menge wird nach der Routine selbst geführt und nicht nach ihrem
+          Namen, damit eine andere Routine desselben Namens, die eine
+          ausgeliehene Referenz zurückgibt, die Seite nicht
+          erbt.</p>
+</li>
+<li class="listitem"><p class="para">Die Routine steht in
+          <code class="property">store_<wbr>page_<wbr>names</code>
+          (<code class="methodname">Planner<wbr>.build_<wbr>store_<wbr>page_set</code>): Sie legt
+          einen Wert, den sie baut, im Zustand ihres Empfängers oder eines
+          Parameters ab, oder sie übergibt diesen Zustand einer Routine, die
+          das tut. Übergibt eine Routine ohne Seite des Aufrufers einen
+          solchen Zustand einer Routine, die behält, was sie baut, und
+          konnte die Regel dem Aufruf nicht folgen, so wird der Aufruf
+          abgelehnt
+          (<code class="methodname">Planner<wbr>.report_<wbr>lost_<wbr>store_page</code>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Auf eine Routine eines anderen Pakets werden die Regeln nicht
+        angewendet; ihre Schnittstelle enthält die Antwort, die sich beim
+        Kompilieren ihres eigenen Pakets ergeben hat
+        (<a class="xref" href="dev-memory.htm#dev-memory-must-interface">Abschnitt 8.3.14</a>).</p>
+<p class="para"><span id="dev-memory-caller-page-indexterm-3" class="indexterm"></span>Welche Regel eine Seite gewährt hat, sieht man weder an einer
+        Anzahl von Seiten noch an einer Liste von Symbolen. Ist
+        <code class="envar">SCALYC_<wbr>PAGE_<wbr>PROBE</code> gesetzt, schreibt der Compiler für
+        jede Gewährung eine Zeile mit der Nummer der Regel. Für dieses
+        Programm –</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Pair (first: int, second: int)
+
+<span class="k">define</span> Names
+(
+    <span class="k">var</span> all: Array[String]
+)
+{
+    <span class="k">procedure</span> note(<span class="k">mutable</span> <span class="n">this</span>, n: int)
+        all.add(String(<span class="s">"n`n`"</span>))
+}
+
+<span class="k">function</span> twice(n: int) <span class="k">returns</span> int
+    n * <span class="n">2</span>
+
+<span class="k">function</span> greeting(name: String) <span class="k">returns</span> String
+    String(<span class="s">"hello `name`"</span>)
+
+<span class="k">function</span> boxed(n: int) <span class="k">returns</span> pointer[Pair]
+    Pair#(n, n)
+
+<span class="k">function</span> relay(n: int) <span class="k">returns</span> pointer[Pair]
+    boxed(n)
+
+<span class="k">var</span> names Names(Array[String]())
+names.note(<span class="n">1</span>)
+<span class="k">let</span> p relay(twice(<span class="n">2</span>))
+<span class="k">let</span> g greeting(String(<span class="s">"x"</span>))
+print <span class="s">"`g` `(*p).first` `names.all.length as int`"</span></code></pre>
+<p class="para">– sehen die Zeilen, die seine fünf Routinen nennen, so aus (jede
+        wird mehrmals geschrieben, nämlich jedes Mal, wenn die Frage gestellt
+        wurde; auch Routinen des Standardpakets werden genannt):</p>
+<pre class="programlisting">
+<code class="language-sh">SCALYC_PAGE_PROBE=<span class="n">1</span> scalyc --plan probe.scaly <span class="n">2</span>&#62;&#38;<span class="n">1</span> | sort -u |
+    grep -E <span class="s">' (twice|greeting|boxed|relay|note)$'</span></code></pre>
+<pre class="screen">
+page R1 greeting
+page R4 boxed
+page R7 relay
+page R8 note</pre>
+<p class="para"><code class="function">twice</code> fehlt: Die Funktion gibt eine Zahl
+        zurück und baut nichts.</p>
+</section>
+<section id="dev-memory-placement" class="section">
+<h3 class="title"><span class="label">8.2.3. </span>Was wo gebaut wird</h3>
+<p class="para"><span id="dev-memory-placement-indexterm-1" class="indexterm"></span>Ist über die Seite entschieden, stempelt der Planner die
+        Konstruktionen. Ein einfacher Wert braucht keine Region. Eine
+        Konstruktion, die etwas anlegt und keine Marke trägt, gehört der
+        Routine selbst, <code class="literal">Local</code>, es sei denn, ihre
+        Verwendung verlegt sie: Der letzte Ausdruck einer Routine, die eine
+        Seite des Aufrufers hat, wird auf diese Seite umgestempelt
+        (<code class="methodname">Planner<wbr>.promote_<wbr>tail_<wbr>operand</code>), und ein
+        Wert, der für einen Zustand gebaut wird, der die Routine überlebt,
+        wird auf die Seite des Aufrufers verlegt, die die Regeln 2 und 8
+        oben gewähren, oder, wenn er in einem Feld des Empfängers abgelegt
+        wird, auf die Seite des Empfängers (er wird zu
+        <code class="literal">^this</code> umgestempelt, wo die Zuweisung geplant
+        wird).</p>
+<p class="para"><span id="dev-memory-placement-indexterm-2" class="indexterm"></span>Manche Typen müssen auf einer Seite liegen, wie sie auch
+        verwendet werden: Ein Typ, dessen eigene Routinen
+        <code class="function">Page.get</code> mit ihrem Empfänger aufrufen, wie es
+        die Container des Standardpakets tun, um zu wachsen, würde nach der
+        Seite einer Adresse auf dem Maschinenstack fragen, wenn einer seiner
+        Werte ein <code class="literal">alloca</code> wäre.
+        <code class="methodname">Planner<wbr>.structure_<wbr>is_<wbr>resident</code> findet diese
+        Typen – auch einen Record, der einen solchen Typ als Wert in einem
+        Feld enthält –, und die Angabe gelangt als
+        <code class="property">resident</code> von
+        <code class="classname">PlannedStructure</code> in den Plan.</p>
+<p class="para"><span id="dev-memory-placement-indexterm-3" class="indexterm"></span><span id="dev-memory-placement-indexterm-4" class="indexterm"></span>Ein Fall geht den umgekehrten Weg.
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>StackVectors<wbr>.scaly</code>
+        sucht in jeder Routine, die sich nicht in Endposition selbst
+        aufruft, nach einem lokalen <code class="literal">Vector[T](n)</code>, der den
+        ganzen Anfangswert einer Bindung außerhalb jeder Schleife bildet. Der
+        Name des Vektors darf nur einmal gebunden sein und nur als Empfänger
+        von <code class="literal">put</code> und <code class="literal">[]</code> und für seine
+        <code class="literal">length</code> verwendet werden. Dann kann nichts die
+        Adresse des Vektors herausgeben, und
+        <code class="methodname">Emitter<wbr>.emit_<wbr>stack_<wbr>vector</code> baut den Record
+        auf dem Maschinenstack und dort auch den Puffer, in einem Platz von
+        <code class="constant">SV_MAX_<wbr>BYTES</code>, 256 Bytes, wenn die Elemente
+        hineinpassen; sonst kommt der Puffer wie bisher auf die Seite des
+        Frames. Die Region einer Routine und ihr Stackframe sterben
+        gemeinsam, und deshalb ist das zulässig. Die Liste der erlaubten
+        Verwendungen ist so eng, weil beim Überführen die eine Stelle
+        ersetzt wird, an der ein Vektor nach der Seite seiner eigenen
+        Adresse fragt.</p>
+<p class="para"><span id="dev-memory-placement-indexterm-5" class="indexterm"></span>In
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>StoreEffects<wbr>.scaly</code>
+        geht es nicht darum, wo ein Wert lebt, sondern darum, was ihn ändern
+        kann. Ein Record, dessen Felder alle <code class="literal">let</code> sind,
+        auch in den Records, die er als Wert enthält, ändert sich nach
+        seiner Konstruktion nur, wenn er als Ganzes mit einem Wert seines
+        Typs überschrieben wird. Der Durchlauf berechnet für jede Routine
+        mit allem, was sie aufruft, welche solchen Typen sie überschreiben
+        kann – eine Maske, über die Aufrufe bis zu einem Fixpunkt
+        zusammengefasst, mit einem Bit für „nicht zu verfolgen“ –, und
+        <code class="methodname">Emitter<wbr>.mark_<wbr>noalias_<wbr>params</code> kennzeichnet
+        einen Parameter, dessen Typ die Routine nie überschreibt, als
+        <code class="literal">noalias</code>. Der Gewinn liegt beim Kopf eines
+        Containers: Seine Länge und sein Puffer müssen nicht nach jedem
+        Schreiben eines Elements neu geladen werden.
+        <code class="envar">SCALYC_<wbr>SE_<wbr>PROBE</code> nennt den ersten Grund, aus dem ein
+        Rumpf aufgegeben wurde.</p>
+</section>
+<section id="dev-memory-residence" class="section">
+<h3 class="title"><span class="label">8.2.4. </span>Wo das Ergebnis eines Aufrufs lebt</h3>
+<p class="para"><span id="dev-memory-residence-indexterm-1" class="indexterm"></span><span id="dev-memory-residence-indexterm-2" class="indexterm"></span>Ein Aufruf, der der aufgerufenen Routine eine Seite übergibt,
+        bekommt ein Ergebnis, das auf dieser Seite liegen kann. Jedes solche
+        Ergebnis mit <code class="literal">Local</code> zu stempeln ist sicher, aber
+        viel zu grob: Ein Ergebnis, das auf einer vom Aufrufer genannten
+        Seite gebaut ist oder das aus einem Argument stammt, ist nicht
+        lokal, und eine Prüfung, die es für lokal hält, lehnt fehlerfreie
+        Programme ab.
+        <code class="methodname">Planner<wbr>.build_<wbr>return_<wbr>residence_set</code> stuft
+        deshalb jede Routine ein, bevor Rümpfe geplant werden, und zwar
+        anhand des Modells nach dem, was an ihren Rückgabestellen steht
+        (<code class="methodname">Planner<wbr>.rr_<wbr>classify_<wbr>function</code>). Eine
+        Routine, deren Klasse von der einer aufgerufenen Routine abhängt,
+        wird in der nächsten Runde noch einmal geprüft, höchstens acht
+        Runden lang:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 12%"><col style="width: 88%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">das Ergebnis liegt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">1</td>
+<td class="entry">auf der Seite des Aufrufers: am
+              Aufruf mit <code class="literal">Local</code> gestempelt</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">auf einer Seite, die der Routine als
+              Parameter übergeben wurde: nie lokal</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">wo eines ihrer Argumente liegt: so
+              lokal wie dieses Argument</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">nirgends lokal – null, eine globale
+              Variable, eine Zahl</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">wo eines aus einer Menge ihrer
+              Argumente liegt</td>
+</tr>
+<tr class="row"><td class="entry">0</td>
+<td class="entry">unbekannt: mit
+              <code class="literal">Local</code> gestempelt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zu den Klassen 2, 3 und 5 gehört die Position des Parameters
+        oder die Menge der Positionen
+        (<code class="methodname">Planner<wbr>.return_<wbr>residence_arg</code>). Angewendet
+        wird das Urteil dort, wo das Ergebnis eines Aufrufs gestempelt wird
+        (<code class="methodname">Planner<wbr>.rr_<wbr>result_<wbr>not_<wbr>local</code>); welche Seite
+        der Aufruf selbst benutzt, bleibt davon unberührt. Eine Routine
+        eines anderen Pakets trägt ihre Klasse als Attribut ihrer
+        Schnittstelle
+        (<code class="methodname">Planner<wbr>.linked_<wbr>return_<wbr>class</code>).
+        <code class="envar">SCALYC_<wbr>RR_<wbr>PROBE</code> schreibt für jede Routine eine Zeile
+        <code class="literal">rr</code> mit Name, Klasse und Argument – für das
+        Programm oben <code class="literal">rr twice 4 0</code> und
+        <code class="literal">rr relay 1 0</code> –, und
+        <code class="envar">SCALYC_<wbr>RR_OFF</code> stellt den einheitlichen Stempel wieder
+        her, damit sich ein Fehler dieses Durchlaufs von einem anderen
+        unterscheiden lässt.</p>
+</section>
+<section id="dev-memory-escape" class="section">
+<h3 class="title"><span class="label">8.2.5. </span>Die Escape-Prüfung</h3>
+<p class="para"><span id="dev-memory-escape-indexterm-1" class="indexterm"></span><span id="dev-memory-escape-indexterm-2" class="indexterm"></span>Die Prüfung, die das Benutzerhandbuch beschreibt
+        (<a class="xref" href="types.htm#types-escape">Abschnitt 16.14.2, „Escape-Prüfung“ im Buch <cite>Benutzerhandbuch</cite></a>), stellt an mehreren Stellen
+        dieselbe Frage: Verweist dieser Operand in die Region der Routine,
+        die gerade geplant wird, und gelangt er an einen Ort, der die
+        Routine überlebt? Die erste Hälfte beantwortet
+        <code class="methodname">Planner<wbr>.region_<wbr>of_<wbr>operand</code>, das einen Rang
+        liefert: lokal, Aufrufer oder statisch
+        (<code class="function">region_<wbr>rank_<wbr>local</code>,
+        <code class="function">region_<wbr>rank_<wbr>caller</code>,
+        <code class="function">region_<wbr>rank_<wbr>static</code>). Was irgendwohin gelangt,
+        muss mindestens den Rang haben, den
+        <code class="methodname">Planner<wbr>.required_<wbr>region_<wbr>for_<wbr>escape</code>
+        verlangt, und das ist für jedes Ziel der Rang des
+        Aufrufers.</p>
+<p class="para">Die Ziele sind die folgenden, jedes mit dem Wortlaut seiner
+        Meldung:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">eine Rückgabe (<code class="literal">escapes via return</code>)</dt>
+<dd class="listitem"><p class="para">wird geprüft, wo ein <code class="literal">return</code>
+            geplant wird (<code class="methodname">Planner<wbr>.plan_<wbr>return</code>), und
+            für den letzten Ausdruck eines Rumpfs von
+            <code class="methodname">Planner<wbr>.check_<wbr>tail_<wbr>ref_<wbr>escape</code>, das auch
+            in eine zurückgegebene Konstruktion hineinsieht, deren
+            Bestandteile eine solche Referenz enthalten. Eine
+            zurückgegebene Konstruktion, die auf die Seite des Aufrufers
+            verlegt werden kann, wird verlegt und nicht
+            abgelehnt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">ein Ablegen (<code class="literal">escapes via store</code>)</dt>
+<dd class="listitem"><p class="para">in einem Feld eines Parameters, in einer globalen
+            Variablen oder über einen Zeiger; geprüft wird, wo die Zuweisung
+            geplant wird
+            (<code class="methodname">Planner<wbr>.plan_<wbr>action</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">ein Werfen (<code class="literal">escapes via throw</code>)</dt>
+<dd class="listitem"><p class="para">wird geprüft, wo das Werfen geplant wird
+            (<code class="methodname">Planner<wbr>.plan_<wbr>throw</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">ein Aufruf (<code class="literal">escapes via call</code>,
+            <code class="literal">escapes via indirect call</code>)</dt>
+<dd class="listitem"><p class="para">Die aufgerufene Routine legt das Argument ab oder
+            übergibt es einer Routine, die das tut. Wo der Aufruf geplant
+            wird, ist das nicht zu sehen; geprüft wird es, wenn alle Rümpfe
+            geplant sind, von
+            <code class="methodname">Planner<wbr>.check_<wbr>interprocedural_<wbr>escapes</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-memory-escape-indexterm-3" class="indexterm"></span>Dieser Durchlauf geht mehrmals durch die geplanten Routinen. Der
+        erste Gang stellt die Zusammenfassung auf: Ein
+        <code class="classname">EscapeRecord</code> besagt, dass eine Routine ihren
+        Parameter an einer bestimmten Position – als Ganzes oder ein Feld
+        davon, bis zu zwei Felder tief verfolgt – in einem Feld eines
+        anderen ihrer Parameter ablegt oder in Speicher außerhalb jedes
+        Frames. Dann wird die Zusammenfassung über die Aufrufe
+        abgeschlossen: Eine Routine, die einen Parameter nur an eine
+        ablegende Routine weiterreicht, bekommt einen eigenen Record, und
+        der Gang wird wiederholt, bis kein Record mehr hinzukommt. Der
+        letzte Gang prüft jeden Aufruf an den Records der aufgerufenen
+        Routine (<code class="methodname">Planner<wbr>.escape_<wbr>check_<wbr>call_<wbr>record</code>).
+        Bei einem Aufruf über einen Funktionswert gibt es keine Routine, die
+        man befragen könnte; er wird Argument für Argument beurteilt, als
+        würde er jedes ablegen
+        (<code class="methodname">Planner<wbr>.escape_<wbr>check_<wbr>indirect_call</code>).</p>
+<p class="para"><span id="dev-memory-escape-indexterm-4" class="indexterm"></span>Im selben Gang wird ein zweites, schärferes Urteil gefällt:
+        <code class="methodname">Planner<wbr>.escape_<wbr>check_deep</code>, mit der Meldung,
+        dass die aufgerufene Routine dieses Argument über ihren Frame hinaus
+        behält (<code class="literal">keeps this argument beyond its frame</code>). Es
+        liest Angaben, die zusammen mit dem Wohnort der Ergebnisse aus dem
+        Modell gesammelt werden: an welchen Positionen eine Routine
+        dauerhaft behält, was ihr übergeben wird, bis hinunter zu dem, was
+        ein Wert enthält. <code class="envar">SCALYC_<wbr>DEEP_<wbr>GATE_OFF</code> schaltet
+        dieses Urteil aus und lässt das der Zusammenfassung stehen.</p>
+<p class="para"><span id="dev-memory-escape-indexterm-5" class="indexterm"></span>Darauf folgt ein Durchlauf anderer Art,
+        <code class="methodname">Planner<wbr>.check_<wbr>channel_<wbr>moves</code>: Eine
+        Nachricht, die an <code class="literal">Channel.send</code> übergeben wurde,
+        gehört von da an dem Empfänger, und ein Programm, das danach die
+        Bindung liest oder einen anderen Namen, der an dieselbe Nachricht
+        gebunden ist, wird mit <code class="literal">use after send</code>
+        abgelehnt.</p>
+<p class="para">Jede Ablehnung ist eine Diagnose des Planners wie jede andere:
+        Der Compiler nennt Datei, Zeile und Spalte und endet mit Status 4.
+        Für ein Testprogramm der Suite:</p>
+<pre class="programlisting">
+<code class="language-sh">scalyc -c --no-prelude -o e1.o tests/escape/neg_return_local_ptr_nosig.scaly</code></pre>
+<pre class="screen">
+tests/escape/neg_return_local_ptr_nosig.scaly:14:5: error: reference into a local page escapes via return - allocate the target with '#' (caller page) or '^name' (region) so it outlives the use</pre>
+</section>
+<section id="dev-memory-reports" class="section">
+<h3 class="title"><span class="label">8.2.6. </span>Die Berichte</h3>
+<p class="para"><span id="dev-memory-reports-indexterm-1" class="indexterm"></span>Drei Optionen lassen <b class="command">scalyc</b> ausgeben, was es
+        über den Speicher in einem Programm weiß, statt es im Plan zu
+        lassen. Jede schreibt eine Kopfzeile mit Anzahlen und danach eine
+        Zeile je Stelle, mit Datei, Zeile und Spalte. Alle drei Berichte
+        werden vor den Diagnosen geschrieben, sodass sich auch ein Programm
+        vermessen lässt, das der Compiler ablehnt. Sie sind Instrumente für
+        alle, die den Compiler ändern oder Code umstellen, und keine
+        Prüfungen; jeder hat eine Suite, die ihn sichert.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-reports-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--h</span>ost<span class="nb">-r</span>eport</code></dt>
+<dd class="listitem"><p class="para">die Konstruktionen auf einer benannten Seite
+            (<code class="literal">^name</code>), deren Wert nie die Routine verlässt,
+            die ihn baut (<code class="methodname">Planner<wbr>.host_<wbr>census</code>). Ein
+            solcher Wert könnte in der eigenen Region der Routine liegen und
+            mit ihr sterben; auf der benannten Seite bleibt er, bis deren
+            Region stirbt. Das Urteil ist das der Escape-Prüfung selbst,
+            gefällt, als wäre der Wert lokal: <code class="literal">local</code> ist
+            eine Behauptung, <code class="literal">escapes</code> kann bloße Vorsicht
+            sein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-reports-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--p</span>ointer-<wbr>report</code></dt>
+<dd class="listitem"><p class="para">jede Verwendung eines rohen
+            <code class="literal">pointer[T]</code>, nach Klassen
+            (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>PointerCensus<wbr>.scaly</code>;
+            der Kopf dieser Datei ist die Liste der Klassen): in einer
+            Deklaration, dereferenziert, in Zeigerarithmetik – mit der
+            Angabe, woher der weitergerückte Zeiger kam und welche Länge
+            greifbar ist –, in einen anderen Typ umgewandelt, auf null geprüft,
+            zum Schreiben benutzt, weitergereicht. Vier Klassen, deren Namen
+            mit <code class="literal">h-</code> beginnen, sind Gefahrenstellen, etwa
+            ein Zeiger, der bei einem Parameter ankommt, der als Referenz
+            deklariert ist. Die Deklarationen werden aus dem Modell gelesen,
+            die Rümpfe aus dem Plan; dabei wird der Rumpf eines generischen
+            Typs einmal aufgeführt und nicht einmal für jede Instanz.
+            <code class="filename">tools/<wbr>pointer-<wbr>report.sh</code> erstellt den
+            Bericht für die Wurzel jedes Pakets und fügt die Berichte
+            zusammen, jede Stelle einmal.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-memory-reports-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--w</span>rite-<wbr>report</code></dt>
+<dd class="listitem"><p class="para">welche Routinen in Speicher schreiben, den ihre
+            Parameter erreichen, und wie
+            (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>WriteCensus<wbr>.scaly</code>):
+            in ein Feld, über einen Zeiger, in eine globale Variable, durch
+            eine aufgerufene Routine, die schreibt, durch die Übergabe an
+            eine C-Routine und durch eine Konstruktion auf einer benannten
+            Seite, die einen Parameter erreicht – denn das Anlegen schreibt
+            in den Kopf der Seite. Die Seite des Aufrufers ist der Ort für das
+            Ergebnis und zählt nie als Schreibzugriff. Jeder Rumpf bekommt
+            eine Maske über seine Parameter, über die Aufrufe bis zu einem
+            Fixpunkt berechnet. Nennt
+            <code class="envar">SCALYC_<wbr>WRITE_<wbr>FROZEN</code> Typen und
+            <code class="envar">SCALYC_<wbr>WRITE_<wbr>ENTRY</code> Routinen, so führt der Bericht
+            die Schreibzugriffe auf Daten dieser Typen auf, die von diesen
+            Routinen aus erreichbar sind.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-memory-reports-indexterm-5" class="indexterm"></span>Die Zählung der Schreibzugriffe ist auch eine Schranke. In ihrem
+        prüfenden Modus meldet sie jede <code class="literal">function</code>, die
+        in etwas schreibt, was ihre Parameter erreichen, jede
+        <code class="literal">procedure</code>, die in einen Parameter schreibt, den
+        sie nicht als <code class="literal">mutable</code> deklariert hat, und jede
+        <code class="literal">function</code>, die eine globale Variable liest, die
+        sich ändern kann. <code class="option"><span class="nb">--p</span>urity-<wbr>check</code> gibt das als
+        Bericht aus; jedes gewöhnliche Kompilieren führt die Prüfung nach
+        den eigenen Diagnosen des Planners aus und lehnt ein Programm mit
+        einem Verstoß ab.</p>
+<p class="para">So sieht ein Host-Bericht für eine Routine aus, die auf der
+        Seite ihres Empfängers zwei Records baut und einen behält:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Item (value: int)
+
+<span class="k">define</span> Shelf
+(
+    <span class="k">var</span> first: ref[Item]?
+    <span class="k">var</span> count: int
+)
+{
+    <span class="k">procedure</span> fill(<span class="k">mutable</span> <span class="n">this</span>, n: int)
+    {
+        <span class="k">let</span> kept Item^<span class="n">this</span>(n)
+        <span class="k">let</span> scratch Item^<span class="n">this</span>(n + <span class="n">1</span>)
+        first := kept
+        count := count + scratch.value
+    }
+}
+
+<span class="k">var</span> shelf Shelf(<span class="n">null</span>, <span class="n">0</span>)
+shelf.fill(<span class="n">3</span>)
+print <span class="s">"`shelf.count`"</span></code></pre>
+<pre class="programlisting">
+<code class="language-sh">scalyc --plan --host-report host.scaly</code></pre>
+<pre class="screen">
+host-report: 2 candidates, 1 local
+host-report: host.scaly:11:27: escapes ^this Item as kept in fill
+host-report: host.scaly:12:30: local ^this Item as scratch in fill
+Planning completed successfully</pre>
+</section>
+<section id="dev-memory-poison" class="section">
+<h3 class="title"><span class="label">8.2.7. </span><code class="envar">SCALY_<wbr>POISON</code>: der Zeuge eines Zugriffs nach der Freigabe</h3>
+<p class="para"><span id="dev-memory-poison-indexterm-1" class="indexterm"></span><span id="dev-memory-poison-indexterm-2" class="indexterm"></span>Eine Referenz auf eine Seite, die zurückgegangen ist, liest, was
+        die Seite gerade enthält – in der Regel den Wert, der vorher dort
+        stand, bis die Seite wieder ausgegeben und beschrieben wird. Ein
+        Programm mit einem solchen Fehler läuft tausendmal richtig. Deshalb
+        hat das Laufzeitsystem einen Modus, in dem jede Seite, die
+        zurückgeht, zuerst mit dem Byte <code class="literal">0xDD</code>
+        überschrieben wird: eine Wurzelseite in
+        <code class="function">scaly_<wbr>release_<wbr>root_page</code>, eine Heap-Seite und
+        ein übergroßer Block in <code class="function">Page.release_page</code>, das
+        zurückgegebene Stück in <code class="function">rewind</code>. Wer über eine
+        veraltete Referenz liest, bekommt dann einen Wert, der offensichtlich
+        falsch ist, und ein Zeiger, der von dort gelesen wird, führt
+        nirgendwohin, beim ersten Zugriff und jedes Mal.</p>
+<p class="para">Der Modus ist die Speicherzelle
+        <code class="property">page_poison</code>. Legt ein Prozess seinen ersten
+        Bucket an, wird dabei die Umgebung gelesen
+        (<code class="function">poison_<wbr>from_env</code>): Jeder Wert von
+        <code class="envar">SCALY_<wbr>POISON</code> schaltet den Modus ein, in jedem
+        Scaly-Programm und ohne ein Wort im Programm.
+        <code class="function">Page.enable_<wbr>poison</code> tut dasselbe von innen. Im
+        Poison-Modus bewahren zwei der Vorräte des Allokators
+        (<a class="xref" href="dev-memory.htm#dev-memory-buckets">Abschnitt 8.1.3</a>) nichts auf: Ein freigegebener
+        übergroßer Block und der Stack-Bucket eines beendeten Fibers gehen
+        sofort an das System zurück. Ein leerer Heap-Bucket wird aufbewahrt
+        wie immer; seine Seiten wurden schon überschrieben, als sie
+        freigegeben wurden.</p>
+<p class="para">Das Testprogramm <code class="filename">tests/<wbr>regress/<wbr>poison_<wbr>from_<wbr>env<wbr>.scaly</code>
+        zeigt das Ganze in wenigen Zeilen: Es holt eine Seite, schreibt eine
+        7 hinein, gibt die Seite frei und liest das Byte noch einmal.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> keep Page.allocate_page()
+<span class="k">let</span> p Page.allocate_page()
+<span class="k">let</span> raw p <span class="k">as</span> pointer[u8]
+*(raw + <span class="n">100</span>) := <span class="n">7</span>
+Page.release_page(p)
+<span class="k">if</span> *(raw + <span class="n">100</span>) = <span class="n">0xDD</span>
+    print <span class="s">"PASS"</span>
+<span class="k">else</span>
+    print <span class="s">"FAIL"</span></code></pre>
+<pre class="programlisting">
+<code class="language-sh">scaly run poison.scaly
+SCALY_POISON=<span class="n">1</span> scaly run poison.scaly</code></pre>
+<pre class="screen">
+FAIL
+PASS</pre>
+<p class="para">Ohne die Variable ist das freigegebene Byte noch immer 7, und
+        das Programm, das es liest, ist falsch und sieht richtig aus.</p>
+</section>
+</section>
+<section id="dev-memory-must" class="section">
+<h2 class="title"><span class="label">8.3. </span>Was gelten muss</h2>
+<section id="dev-memory-must-allocator-free" class="section">
+<h3 class="title"><span class="label">8.3.1. </span>Eine Routine auf dem Weg des Allokators legt nichts an</h3>
+<p class="para"><span id="dev-memory-must-allocator-free-indexterm-1" class="indexterm"></span><code class="function">Page.allocate_<wbr>root_page</code>,
+        <code class="function">scaly_<wbr>force_<wbr>frame</code>,
+        <code class="function">scaly_<wbr>release_<wbr>root_<wbr>page_full</code>,
+        <code class="function">reset_page</code> und
+        <code class="function">scaly_<wbr>thread_<wbr>release_<wbr>buckets</code> enthalten keine
+        Konstruktion, die eine Region braucht, und kein
+        <code class="literal">for</code> über eine Sammlung, und sie rufen nichts auf,
+        was die Seite eines Aufrufers entgegennimmt. Einer Routine, die
+        etwas davon tut, gibt der Compiler einen Frame, und wird dessen
+        Seite erzwungen, so wird
+        <code class="function">Page.allocate_<wbr>root_page</code> aufgerufen: Der Allokator
+        würde bei sich selbst Speicher anfordern, während er welchen anlegt,
+        und das ohne Ende.
+        Deshalb wird eine Liste dort geleert, indem ihr Kopf mit null belegt
+        wird, und nicht, indem eine leere Liste konstruiert wird. Keine
+        Suite prüft das eigens; eine Routine, die dagegen verstößt, kehrt
+        schon im ersten Programm, das ausgeführt wird, nicht zurück.</p>
+</section>
+<section id="dev-memory-must-lifo" class="section">
+<h3 class="title"><span class="label">8.3.2. </span>Wurzelseiten gehen in der umgekehrten Reihenfolge zurück, in der sie kamen</h3>
+<p class="para"><span id="dev-memory-must-lifo-indexterm-1" class="indexterm"></span><code class="function">scaly_<wbr>release_<wbr>root_page</code> vergleicht die Seite,
+        die ihm übergeben wird, mit der obersten des Stacks und beendet das
+        Programm mit <code class="literal">LIFO violation</code>, wenn sich die beiden
+        unterscheiden: Ein Weg aus einer Routine heraus, der die Freigabe
+        überspringt, ist ein Fehler, den man finden muss und nicht
+        überstehen soll. Zweierlei erhält die Reihenfolge. Die Seite eines
+        Frames wird erst nach den Seiten der Frames erzwungen, von denen er
+        abstammt (<code class="function">scaly_<wbr>force_<wbr>frame</code>). Und ein Frame
+        wird nur als Seite des Aufrufers an einen Aufruf übergeben – nie
+        abgelegt, zurückgegeben oder eingefangen –, sodass keine Routine die
+        Seite eines Frames erzwingen kann, der ihr nicht übergeben wurde.
+        <code class="methodname">Emitter<wbr>.elide_<wbr>unused_<wbr>pages</code> stützt sich auf
+        das Zweite: Die Methode darf einer Routine, die ihren Frame nicht
+        benutzt, nur deshalb null übergeben, weil auch das Weiterreichen als
+        Benutzen zählt. Ein entferntes Paar aus Anlegen und Freigeben erhält
+        die Reihenfolge; alles, was eine Seite außer der Reihe zurückgibt,
+        erhält sie nicht. Das Testprogramm
+        <code class="filename">tests/<wbr>regress/<wbr>frame_<wbr>chain_<wbr>lifo<wbr>.scaly</code> erzwingt
+        die Region eines Aufrufers nach der eigenen der aufgerufenen Routine
+        und umgekehrt, jeweils durch zwei Ebenen von Frames hindurch, deren
+        Seiten noch nicht erzwungen waren.</p>
+</section>
+<section id="dev-memory-must-mangled" class="section">
+<h3 class="title"><span class="label">8.3.3. </span>Eine Routine, die der Emitter bei ihrem Symbol nennt, behält ihre Parameter</h3>
+<p class="para"><span id="dev-memory-must-mangled-indexterm-1" class="indexterm"></span>Der Emitter plant einen Aufruf des Allokators nicht; er sucht
+        die Routine unter dem Namen, den der Linker sieht und der als
+        Zeichenkette dasteht:
+        <code class="literal">_ZN4Page18allocate_<wbr>root_<wbr>pageEv</code>,
+        <code class="literal">_ZN4Page13allocate_<wbr>pageEv</code>,
+        <code class="literal">_ZN4Page8allocateEmm</code>,
+        <code class="literal">_Z3getPv</code>,
+        <code class="literal">_Z17scaly_<wbr>force_<wbr>frameP5Frame</code>,
+        <code class="literal">_Z19scaly_<wbr>release_<wbr>frameP5Frame</code>,
+        <code class="literal">_Z23scaly_<wbr>release_<wbr>root_<wbr>pageP4Page</code>,
+        <code class="literal">_Z28scaly_<wbr>release_<wbr>root_<wbr>page_<wbr>fullP4Page</code>,
+        <code class="literal">_Z23scaly_<wbr>region_<wbr>adopt_<wbr>pushP3u64R4Page</code> und
+        <code class="literal">_Z24scaly_<wbr>region_<wbr>adopt_<wbr>drainR4PageP3u64</code> sowie
+        für das Abwickeln nach einem abgefangenen Laufzeitfehler
+        <code class="literal">_Z16scaly_<wbr>panic_<wbr>markv</code> und
+        <code class="literal">_Z21scaly_<wbr>panic_<wbr>unwind_<wbr>toP4Page</code>. Der Name
+        kodiert die Typen der Parameter, einen Zeiger als
+        <code class="literal">P</code> und eine Referenz als <code class="literal">R</code>. Eine
+        Änderung an einem Parameter einer dieser Routinen – aus einem Zeiger
+        eine Referenz zu machen genügt – lässt sich kompilieren und schlägt
+        erst fehl, wenn ein Programm gelinkt wird, mit einem undefinierten
+        Symbol und ohne Zeile. Der Rückgabetyp steht nicht im Namen und darf
+        sich ändern. Bevor eine dieser Routinen eine andere Signatur bekommt,
+        sucht man ihr Symbol in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>
+        und ändert es dort im selben Commit; das sichert jede Suite, die ein
+        Programm linkt.</p>
+</section>
+<section id="dev-memory-must-layout" class="section">
+<h3 class="title"><span class="label">8.3.4. </span>Das Layout der Records des Allokators steht an zwei Stellen</h3>
+<p class="para"><span id="dev-memory-must-layout-indexterm-1" class="indexterm"></span>Die Records des Allokators sind außerhalb ihres Pakets
+        undurchsichtig: Ein Programm, das ein Feld einer
+        <code class="classname">Page</code> liest, findet kein eingetragenes Layout.
+        Für diesen Fall schreibt
+        <code class="methodname">Emitter<wbr>.synthesize_<wbr>literal_<wbr>struct</code> die
+        Layouts von Hand aus – die von <code class="classname">Page</code>,
+        <code class="classname">PageList</code>, <code class="classname">PageNode</code> und
+        <code class="classname">HeapBucketHeader</code> –, und
+        <code class="function">Region<wbr>.deserialize</code> schreibt die Zeiger eines
+        empfangenen Kopfs Feld für Feld um. Ein Feld, das in einem dieser
+        Records hinzukommt, wegfällt oder verschoben wird, wird im selben
+        Commit auch im Emitter geändert; sonst liest ein Zugriff von
+        außerhalb des Pakets ohne jede Meldung die Bytes eines anderen
+        Felds. Aus diesem Grund ist das Feld <code class="property">region</code> das
+        letzte seines Records. Weil der Compiler aus seinem eigenen Seed
+        gebaut wird, gehört eine Änderung an diesen Layouts zu denen, die
+        einen neuen Seed brauchen (<a class="xref" href="dev-seed.htm">Kapitel 3</a>).
+        <code class="filename">tests/<wbr>regress/<wbr>page_<wbr>field_<wbr>user<wbr>.scaly</code> liest die
+        Felder einer Seite und eines Knotens ihrer Liste von einem Programm
+        aus und sichert ihre Werte.</p>
+</section>
+<section id="dev-memory-must-oversized" class="section">
+<h3 class="title"><span class="label">8.3.5. </span>Auf einer Seite, die im Inneren eines übergroßen Blocks gefunden wurde, wird nichts angelegt</h3>
+<p class="para"><span id="dev-memory-must-oversized-indexterm-1" class="indexterm"></span>Für eine Adresse im Inneren eines übergroßen Blocks liefert
+        <code class="function">Page.get</code> den Kopf dieses Blocks, wenn die
+        Adresse in seiner ersten Seite liegt, und sonst Bytes des Objekts
+        selbst. Keins von beiden ist eine Seite, die eine Allokation
+        bedienen kann. Eine Routine, die etwas neben einem Objekt anlegt,
+        dessen Ort sie nicht kennt, bekommt die Seite ausdrücklich
+        übergeben, statt sie abzuleiten. Für den ersten Fall prüft
+        <code class="function">Page.allocate</code>: Eine Seite, deren
+        <code class="property">next_object</code> null ist, wird mit
+        <code class="literal">Page.allocate: this page is OVERSIZED</code> und Status
+        19 abgelehnt; ohne diese Prüfung bekäme die Anforderung die Adresse
+        0 zurück, und der Füllzeiger würde über den Kopf geschrieben
+        (<code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>oversized_<wbr>page<wbr>.scaly</code>). Den
+        häufigsten Weg dorthin versperrt der Compiler: Ein Record, dessen
+        Routinen eine Seite aus der eigenen Adresse des Records ableiten und
+        der größer ist, als auf einer Seite hinter ihrem Kopf Platz hat,
+        wird beim Kompilieren abgelehnt, und zwar von
+        <code class="methodname">Emitter<wbr>.check_<wbr>receiver_<wbr>fits_page</code>
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>record_<wbr>exceeds_<wbr>page<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-memory-must-fits" class="section">
+<h3 class="title"><span class="label">8.3.6. </span>Ob eine Anforderung auf eine Seite passt, wird samt ihrer Ausrichtung geprüft</h3>
+<p class="para">Das erste Objekt einer frischen Seite beginnt hinter dem Kopf,
+        <em class="emphasis">aufgefüllt bis zur Ausrichtung des Objekts</em>, und
+        die Größe des Kopfs ist nicht von jeder Ausrichtung ein Vielfaches –
+        bei 64-Bit-Zeigern sind es 40 Bytes, und ein Vektortyp verlangt
+        16. <code class="function">Page.fits_<wbr>fresh_page</code> und
+        <code class="function">Page.object_<wbr>start</code> sind die eine Stelle, die das
+        weiß, und der Weg des übergroßen Blocks verwendet denselben Anfang.
+        Fragt man nur „Größe plus Kopf höchstens eine Seite“, so wird eine
+        Anforderung, der nur wenige Bytes zu einer Seite fehlen, von einer
+        frischen Seite bedient und läuft über deren Ende hinaus; und ein
+        Objekt, das unmittelbar hinter den Kopf eines übergroßen Blocks
+        gelegt wird, ist falsch ausgerichtet, was zu einem Fehler führt,
+        wenn der Prozessor auf der Ausrichtung besteht. Die Testprogramme
+        sind <code class="filename">tests/<wbr>regress/<wbr>page_<wbr>fresh_<wbr>align<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>regress/<wbr>page_<wbr>oversized_<wbr>align<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-memory-must-received" class="section">
+<h3 class="title"><span class="label">8.3.7. </span>Eine empfangene Region, deren Aufbau scheitert, geht über ihre Tabelle zurück</h3>
+<p class="para"><span id="dev-memory-must-received-indexterm-1" class="indexterm"></span>Während <code class="function">Region<wbr>.deserialize</code> die Köpfe der
+        kopierten Seiten umschreibt, enthalten die Verkettungen der Seiten,
+        die noch nicht an der Reihe waren, weiterhin Adressen des Senders.
+        Ein Laufzeitfehler, der dort ausgelöst wird – ein Zeiger, der aus
+        der Region hinausführt –, kann abgefangen werden, und noch kennt
+        niemand außer dieser Routine die Seiten; wer ihren Verkettungen
+        nachginge, um sie freizugeben, folgte den Adressen des Senders. Innerhalb der
+        Routine wird ein Zeiger deshalb mit
+        <code class="function">fix_owned</code> umgeschrieben, das
+        <code class="function">release_<wbr>pages</code> aufruft, bevor es den Fehler
+        auslöst: Jede Seite geht über die Tabelle der neuen Adressen zurück,
+        und <code class="function">Page.release_page</code> unterscheidet eine Seite
+        von einem übergroßen Block am kopierten Kopf. Es sind Heap-Seiten,
+        und die rührt das Abwickeln der Wurzelseiten nie an; unterbliebe der
+        Aufruf, gingen mit jeder abgelehnten Nachricht ihre Seiten verloren.
+        Ist die Routine zurückgekehrt, gehört die Region ihrem Aufrufer:
+        <code class="function">fix</code> löst nur noch den Fehler aus, und der
+        Aufrufer ruft <code class="function">release</code> auf, wo er ihn
+        abfängt. <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>region_<wbr>invalid<wbr>.scaly</code>
+        sichert den Laufzeitfehler und seinen Status, 18, und
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>arm_<wbr>catches_<wbr>region<wbr>.scaly</code>,
+        dass er zweihundertmal hintereinander abgefangen wird; ob die Seiten
+        zurückkommen, lässt sich aus einem Programm heraus nicht
+        feststellen, und das steht auch in dem Testprogramm.</p>
+</section>
+<section id="dev-memory-must-poison-routes" class="section">
+<h3 class="title"><span class="label">8.3.8. </span>Jeder Weg, auf dem eine Seite zurückgeht, überschreibt sie im Poison-Modus</h3>
+<p class="para"><span id="dev-memory-must-poison-routes-indexterm-1" class="indexterm"></span>Der Zeuge taugt nur so viel, wie er abdeckt. Gibt ein Weg
+        Speicher zurück, ohne <code class="property">page_poison</code> abzufragen,
+        dann übersteht ein Zugriff nach der Freigabe dort einen Lauf im
+        Poison-Modus, und man hält für nachgewiesen, dass es ihn nicht gibt.
+        Wurzelseiten gehen nicht durch
+        <code class="function">Page.release_page</code> und müssen eigens
+        überschrieben werden; ein
+        zurückgespultes Stück wird gar nicht freigegeben und muss ebenfalls
+        überschrieben werden; und ein Vorrat, der freigegebenen Speicher zur
+        Wiederverwendung aufbewahrt, ohne ihn zu überschreiben – die
+        übergroßen Blöcke, die Stack-Buckets der Fibers –, bewahrt nichts
+        auf, solange der Modus eingeschaltet ist. Auch ein neuer Weg zurück
+        fragt die Speicherzelle ab.
+        <code class="filename">tests/<wbr>regress/<wbr>poison_<wbr>from_<wbr>env<wbr>.scaly</code> sichert,
+        dass die Variable allein den Modus einschaltet;
+        <code class="filename">tests/<wbr>regress/<wbr>return_<wbr>frame_<wbr>var<wbr>.scaly</code> ist ein
+        Testprogramm, dessen Fehler – ein Record, der nach der Freigabe
+        seines Frames gelesen wird – sich nur zeigt, weil Wurzelseiten
+        überschrieben werden.</p>
+</section>
+<section id="dev-memory-must-poison-proof" class="section">
+<h3 class="title"><span class="label">8.3.9. </span>Ein Fehler der Lebensdauer wird im Poison-Modus nachgewiesen, und seine Korrektur ebenso</h3>
+<p class="para">Ein Absturz ist ein zufälliger Zeuge, und ein sauberer Lauf ohne
+        <code class="envar">SCALY_<wbr>POISON</code> beweist nichts über einen Zugriff nach
+        der Freigabe. Ein Testprogramm für einen solchen Fehler hat in
+        seinem Kopf die Zeile
+        <code class="literal">; run<span class="nb">-e</span>nv: SCALY_<wbr>POISON=1</code> – das Testskript
+        <code class="filename">tests/<wbr>regress/<wbr>run.py</code> setzt für den Lauf des
+        Programms, was diese Zeile nennt –, und bevor man ihm glaubt, lässt
+        man es mit dem Compiler aus der Zeit vor der Korrektur laufen, und
+        dort muss es fehlschlagen. Aus demselben Grund lässt die Messlatte
+        (<code class="filename">tools/<wbr>bar.sh</code>) die Suiten der nach Scaly
+        portierten Programme mit dieser Variablen laufen: Eine Änderung an
+        den Regeln aus <a class="xref" href="dev-memory.htm#dev-memory-caller-page">Abschnitt 8.2.2</a>, die einer
+        Routine eine Seite nimmt, die sie braucht, zeigt sich dort oder
+        nirgends.</p>
+</section>
+<section id="dev-memory-must-gaps" class="section">
+<h3 class="title"><span class="label">8.3.10. </span>Was die Regeln für die Seite nicht lesen können, behält die Seite</h3>
+<p class="para"><span id="dev-memory-must-gaps-indexterm-1" class="indexterm"></span><code class="function">body_may_<wbr>allocate</code> und
+        die zugehörigen Routinen, die den Rumpf durchlaufen, antworten bei
+        jeder Form eines Ausdrucks, die sie nicht ausdrücklich freisprechen,
+        mit „legt an“; eine Form, die zur Sprache hinzukommt, behält die
+        Seite also, bis jemand nachweist, dass sie keine braucht. Die andere
+        Richtung ist keine Geschmacksfrage. Eine Routine, der die Seite ihres
+        Aufrufers zu Unrecht fehlt, baut ihr Ergebnis in ihrer eigenen
+        Region, und die wird freigegeben, wenn sie zurückkehrt; viele solche
+        Programme lehnt die Escape-Prüfung mit einer Zeile ab, aber nicht
+        alle, und die übrigen sind Speicherfehler zur Laufzeit. Eine Seite zu
+        viel kostet einen Frame, den
+        <code class="methodname">Emitter<wbr>.elide_<wbr>unused_<wbr>pages</code> oft wieder
+        entfernt. Eine Regel wird deshalb nur verschärft, wenn die Anzahl der
+        Seiten vorher und nachher gemessen ist und die Suiten im Poison-Modus
+        gelaufen sind, und Regel 2 hat zwei Testprogramme, die fehlschlagen,
+        wenn ihr Gang durch den Rumpf einen Fall verliert:
+        <code class="filename">tests/<wbr>regress/<wbr>nonvoid_<wbr>store_<wbr>into_<wbr>ref_<wbr>param<wbr>.scaly</code>
+        für eine Routine, die einen Wert zurückgibt und ablegt, was sie baut,
+        und
+        <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>into_<wbr>ref_<wbr>param_<wbr>in_<wbr>loop<wbr>.scaly</code>
+        für ein Ablegen in einer Schleife.</p>
+</section>
+<section id="dev-memory-must-cast" class="section">
+<h3 class="title"><span class="label">8.3.11. </span>Eine Typumwandlung spricht nicht für den Wert unter ihr</h3>
+<p class="para">Der Typ, den ein <code class="literal">as</code> hinschreibt, hat keine
+        Lebensdauer. Eine Analyse, die den Stempel der Typumwandlung liest
+        statt den Stempel dessen, was umgewandelt wird, hält einen Wert aus
+        der eigenen Region der Routine für einen, der sie überlebt: Die
+        Rückgabe wird nicht auf die Seite des Aufrufers verlegt, und die
+        Escape-Prüfung nimmt es hin, wenn die Adresse eines lokalen Werts in
+        etwas abgelegt wird, das länger lebt. Eine Typumwandlung verlegt
+        nichts. Jede Analyse, die fragt, wo ein Wert lebt, sieht durch sie
+        hindurch; in <code class="methodname">Planner<wbr>.region_<wbr>of_<wbr>operand</code> ist
+        das der erste Fall. Eine neue Routine, die Operanden durchläuft,
+        bekommt denselben Fall. Kein Testprogramm unter
+        <code class="filename">tests/<wbr>escape/</code> hat eine Adresse unter einer
+        Typumwandlung.</p>
+</section>
+<section id="dev-memory-must-implicit" class="section">
+<h3 class="title"><span class="label">8.3.12. </span>Die Seite des Aufrufers ist nie ein Parameter, und main hat keine</h3>
+<p class="para"><span id="dev-memory-must-implicit-indexterm-1" class="indexterm"></span>Die Seite, die einer Routine übergeben wird, reist in einem
+        Platz, den keine Deklaration eines Programms nennen kann,
+        <code class="literal">_rp</code>; eine Konstruktion erreicht sie mit
+        <code class="literal">#</code> oder mit dem Namen <code class="literal">^rp</code>. Ein
+        Parameter, der für sie geschrieben wird – ein Parameter
+        <code class="literal">rp</code> oder <code class="literal">page</code> ohne Typ –, wird
+        abgelehnt, mit dem Hinweis, wie es stattdessen zu schreiben ist
+        (<code class="methodname">Planner<wbr>.report_<wbr>declared_<wbr>caller_page</code>;
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>declared_<wbr>caller_<wbr>page<wbr>.scaly</code>):
+        Die Seite des Aufrufers ist nie einer der deklarierten Parameter.
+        Der Einstieg eines Programms hat keinen Aufrufer, der ihm einen
+        Frame übergeben könnte: Ein <code class="literal">#</code> in
+        <code class="literal">main</code>, im Rumpf oder an der Deklaration, gäbe ihm
+        einen Seitenparameter, den das System mit der Anzahl der Argumente
+        füllt, und wird deshalb abgelehnt
+        (<code class="methodname">Planner<wbr>.report_<wbr>entry_<wbr>caller_page</code>;
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>main_<wbr>caller_<wbr>page<wbr>.scaly</code>).
+        Und ein <code class="literal">^name</code>, dessen Name weder eine Variable
+        noch ein Feld ist, ist ein Fehler und keine Konstruktion, die
+        stillschweigend wegfällt
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>unknown_<wbr>page_<wbr>name<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-memory-must-resident" class="section">
+<h3 class="title"><span class="label">8.3.13. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</h3>
+<p class="para"><span id="dev-memory-must-resident-indexterm-1" class="indexterm"></span>Der Ausweichweg von
+        <code class="methodname">Emitter<wbr>.region_<wbr>alloc_life</code> für eine
+        Konstruktion, deren Seite es in der Routine nicht gibt, ist ein
+        <code class="literal">alloca</code>. Für einen einfachen Wert ist das richtig.
+        Bei einem residenten Typ führt es dazu, dass
+        <code class="function">Page.get</code> beim ersten Wachsen mit einer Adresse
+        auf dem Maschinenstack aufgerufen wird; in diesem Fall bricht der
+        Emitter das Kompilieren deshalb ab
+        (<code class="methodname">Emitter<wbr>.report_<wbr>lost_<wbr>resident_page</code>, Status
+        24, mit dem Typ, dem Namen der Seite und der Routine). Einen solchen
+        Plan soll der Planner nie liefern: Eine Hochstufung, die eine Seite
+        des Aufrufers nennen würde, die die Routine nicht hat, unterbleibt
+        bei einem residenten Typ, und der Wert bleibt lokal. Wer eine Hochstufung
+        hinzufügt, fragt zuerst <code class="property">resident</code> ab. Die
+        Vektoren auf dem Stack aus <a class="xref" href="dev-memory.htm#dev-memory-placement">Abschnitt 8.2.3</a>
+        sind keine Ausnahme von der Regel, sondern ihr einziger
+        nachgewiesener Fall: Beim Überführen wird
+        der Anfangswert ersetzt, der gefragt hätte. Die Testprogramme:
+        <code class="filename">tests/<wbr>regress/<wbr>resident_<wbr>first_<wbr>statement<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>resident_<wbr>caller_<wbr>page_<wbr>sigil<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>record_<wbr>array_<wbr>field_<wbr>resident<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>wrapper_<wbr>resident<wbr>.scaly</code>;
+        für die Vektoren
+        <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector_<wbr>ir<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-memory-must-interface" class="section">
+<h3 class="title"><span class="label">8.3.14. </span>Eine Schnittstelle sagt über den Speicher, was die Quellen sagen</h3>
+<p class="para"><span id="dev-memory-must-interface-indexterm-1" class="indexterm"></span>Ein Programm, das ein Paket aus dem Cache verwendet, sieht die
+        Rümpfe des Pakets nicht. Alles, was nach diesem Kapitel aus einem
+        Rumpf abgeleitet wird – dass eine Routine die Seite ihres Aufrufers
+        entgegennimmt, wo ihr Ergebnis liegt, an welchen Positionen sie
+        etwas ablegt –, schreibt
+        <code class="methodname">Planner<wbr>.facts_<wbr>function</code> als Attribute der
+        Routine in die Schnittstelle des Pakets, und gelesen wird es dort,
+        wo sonst die Regeln geprüft worden wären
+        (<code class="methodname">Planner<wbr>.is_<wbr>linked</code>;
+        <code class="methodname">Planner<wbr>.linked_<wbr>return_<wbr>class</code> für den
+        Wohnort). Wird eine Angabe abgeleitet und nicht geschrieben, so
+        plant ein Aufrufer anders gegen das Paket, als das Paket kompiliert
+        wurde: ein Aufruf ohne die Seite, die die aufgerufene Routine
+        erwartet. Deshalb bekommt eine neue Ableitung über den Speicher
+        einer Routine in derselben Änderung ihr Attribut und die Stelle, die
+        es liest, dazu einen Test von der Art, wie ihn
+        <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> für die Positionen hat, an
+        denen eine Routine etwas ablegt: Ein Programm wird einmal gegen die
+        Schnittstelle eines Pakets und einmal gegen dessen Quellen
+        kompiliert, und die beiden Ergebnisse werden Byte für Byte
+        verglichen. Wie Schnittstellen entstehen, steht in
+        <a class="xref" href="dev-modeler.htm">Kapitel 6</a>.</p>
+</section>
+<section id="dev-memory-must-escape-pairs" class="section">
+<h3 class="title"><span class="label">8.3.15. </span>Zu einer Regel der Escape-Prüfung gehören ein Programm, das sie ablehnt, und eines, das sie annimmt</h3>
+<p class="para">Die Prüfung ist schon der Bauart nach vorsichtig, und eine Regel,
+        die zu viel ablehnt, ist ebenso leicht geschrieben wie eine, die zu
+        wenig ablehnt. Eine neue Regel kommt deshalb mit zwei Testprogrammen
+        in <code class="filename">tests/<wbr>escape/</code>: einem, das mit dem Wort
+        seiner Meldung abgelehnt werden muss, und einem Nachbarn von
+        derselben Form, der fehlerfrei ist und sich kompilieren lassen muss.
+        Ein Bericht braucht dasselbe mit umgekehrtem Vorzeichen: Die Suiten
+        des Zeigerberichts und des Schreibberichts sichern neben den Formen,
+        die aufgeführt werden müssen, auch die, die
+        <em class="emphasis">nicht</em> aufgeführt werden dürfen, denn eine
+        Zählung, die nicht falsch sein kann, misst nichts.</p>
+</section>
+</section>
+<section id="dev-memory-tests" class="section">
+<h2 class="title"><span class="label">8.4. </span>Die Tests</h2>
+<p class="para"><span id="dev-memory-tests-indexterm-1" class="indexterm"></span>Wie die Suiten laufen, steht in <a class="xref" href="dev-testing.htm">Kapitel 4</a>; jede
+      nimmt den Compiler, der getestet werden soll, als Argument
+      entgegen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>escape/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">die Escape-Prüfung. Die Suite kompiliert nur. Nach
+          dem Anfang ihrer Namen bilden die Testprogramme sechs Gruppen:
+          <code class="literal">neg_</code> muss mit <code class="literal">escapes</code>
+          abgelehnt werden, und <code class="literal">pos_</code> muss sich
+          kompilieren lassen, beides ohne das Prelude; für
+          <code class="literal">negp_</code> und <code class="literal">posp_</code> gilt
+          dasselbe mit dem Prelude, für alles, was das Standardpaket
+          braucht; <code class="literal">negm_</code> muss mit
+          <code class="literal">use after send</code> abgelehnt werden, und
+          <code class="literal">posm_</code> muss sich kompilieren lassen. Zwei
+          Programme aus mehreren Dateien (<code class="literal">mfloc</code>) sichern,
+          dass die Meldung Datei und Zeile der fehlerhaften Routine nennt
+          und nicht die der ersten Datei des Programms. Die Schleife steht in
+          <code class="filename">tests/<wbr>escape/<wbr>run.py</code>; dieses Skript kompiliert
+          die Testprogramme nebeneinander und endet mit einer Zeile, die die
+          Anzahlen nennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>pointer-<wbr>report/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">der Zeigerbericht über
+          <code class="filename">tests/<wbr>pointer-<wbr>report/<wbr>fixture<wbr>.scaly</code>, ein
+          Programm mit einer Stelle jeder Klasse, Zeile für Zeile an
+          <code class="filename">tests/<wbr>pointer-<wbr>report/<wbr>fixture<wbr>.expected</code>
+          geprüft; dann die Formen, die nicht aufgeführt werden dürfen, und
+          dass der Bericht auch für ein Programm mit einer Diagnose
+          geschrieben wird. Die erwarteten Zeilen nennen Dateien des
+          Standardpakets mit ihren Pfaden im Repository; deshalb gilt dieser
+          Vergleich für einen Compiler, der im Repository
+          läuft.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>write-<wbr>report/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">der Schreibbericht über
+          <code class="filename">tests/<wbr>write-<wbr>report/<wbr>fixture<wbr>.scaly</code>, sein Modus
+          für eingefrorene Typen über
+          <code class="filename">tests/<wbr>write-<wbr>report/<wbr>frozen<wbr>.scaly</code> und die
+          Reinheitsprüfung über
+          <code class="filename">tests/<wbr>write-<wbr>report/<wbr>purity<wbr>.scaly</code> und, für ein
+          Feld, das nicht <code class="literal">var</code> ist und beschrieben wird,
+          über <code class="filename">tests/<wbr>write-<wbr>report/<wbr>letvar<wbr>.scaly</code>, jeweils
+          mit Routinen, an denen nichts zu beanstanden sein
+          darf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>regress/</code></dt>
+<dd class="listitem"><p class="para">die Testprogramme, die oben bei den Regeln genannt
+          sind, und die übrigen, in deren Kopf
+          <code class="literal">; run<span class="nb">-e</span>nv: SCALY_<wbr>POISON=1</code>
+          steht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">die eigenen Tests des Allokators, Funktionen des
+          Moduls: eine Seite, die geholt und zurückgegeben wird, Objekte,
+          die auf ihr angelegt werden.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-planner.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Der Planner</span></a><a rel="next" class="next" href="dev-scaling.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Was von selbst skaliert</span></a></nav>
+</footer>
+</body>
+</html>

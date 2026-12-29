@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Die Tests – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-building.html" title="Kapitel 2. dazzle bauen">
+<link rel="next" href="dev-port.html" title="Kapitel 4. Eine Portierung, und wie sie eine bleibt">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-testing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 3. Die Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html" title="Kapitel 2. dazzle bauen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-port.html" title="Kapitel 4. Eine Portierung, und wie sie eine bleibt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-testing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Die Tests</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-run"><span class="label">3.1. </span>Ein Befehl</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-reference"><span class="label">3.2. </span>Der Maßstab: was das Original geschrieben hat</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-corpus"><span class="label">3.3. </span>Die Suiten des Parsers</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unit"><span class="label">3.4. </span>Die Tests, die die Module mitbringen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-engine"><span class="label">3.5. </span>Die Satzmaschine, am Original geprüft</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own"><span class="label">3.6. </span>Wofür es kein Original gibt</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-others"><span class="label">3.7. </span>Der Sprachserver, ein Release, die Bücher</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-oracle"><span class="label">3.8. </span>Ein zweiter Maßstab für PDF</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skipped"><span class="label">3.9. </span>Was übersprungen und was nicht ausgeführt wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-browser"><span class="label">3.10. </span>node und ein Browser</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-recorded"><span class="label">3.11.1. </span>Ein erwartetes Ergebnis wird vom Original geschrieben, nie von der Portierung</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-deviations"><span class="label">3.11.2. </span>Eine beabsichtigte Abweichung vom Original hat einen Test, der fehlschlägt, wenn sie verschwindet</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-poison"><span class="label">3.11.3. </span>Während die Suiten laufen, wird freigegebener Speicher überschrieben</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-one-program"><span class="label">3.11.4. </span>Jede Suite prüft das eine Programm, das gebaut wurde, auf jedem System</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip-read"><span class="label">3.11.5. </span>Ein SKIP wird gelesen und nicht als gelungen gezählt</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-scratch"><span class="label">3.11.6. </span>Eine Suite schreibt in ein temporäres Verzeichnis</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-environment"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was die Laufzeitbibliothek behalten darf, oder schaltet das Behalten aus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-documents"><span class="label">3.11.8. </span>Im Quellbaum liegen nur Dokumente, die für diesen Zweck gemacht sind</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-change"><span class="label">3.12. </span>Welche Suiten nach einer Änderung fällig sind</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>Dreiunddreißig Suiten hinter einem einzigen Befehl sichern dazzle. Die
+    meisten tun dasselbe: Sie führen ein Programm mit einem Dokument aus
+    und vergleichen Byte für Byte, was es geschrieben und gemeldet hat
+    und mit welchem Status es geendet hat, mit dem, was das Original in
+    C++ für dasselbe Dokument geschrieben hat. Erst das macht eine
+    Portierung zur Portierung (<a class="xref" href="dev-port.html#dev-port-reference">Abschnitt 4.7.1</a>),
+    und deshalb gibt es hier nur wenige Tests, die in Worten festlegen,
+    was herauskommen soll. Dieses Kapitel beschreibt, wie die Suiten
+    ausgeführt werden, woher die erwarteten Ergebnisse kommen, was jede
+    Suite sichert, was übersprungen wird, wenn einem Rechner etwas
+    fehlt, und was gelten muss, wenn ein Test hinzukommt oder ein
+    Ergebnis neu aufgezeichnet wird.</p>
+<section id="dev-testing-run" class="section">
+<h2 class="title"><span class="label">3.1. </span>Ein Befehl</h2>
+<p class="para"><span id="dev-testing-run-indexterm-1" class="indexterm"></span>In der Wurzel der Arbeitskopie, wenn Scaly installiert ist
+      (<a class="xref" href="dev-building.html#dev-building-need">Abschnitt 2.1</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh</code></pre>
+<p class="para">Das Skript baut die Satzmaschine einmal und führt mit diesem
+      Programm die vierzehn Suiten der Satzmaschine nebeneinander aus.
+      Danach folgen nacheinander die Suiten, die selbst bauen oder
+      nichts bauen. Zuletzt baut es <b class="command">onsgmls</b> und führt
+      die Suiten des Parsers aus. Jeder der fünfunddreißig Schritte –
+      die zwei Builds und die dreiunddreißig Suiten – gibt eine Zeile
+      aus: seinen Namen und die letzte Zeile, die die Suite geschrieben
+      hat, nach hundert Zeichen abgeschnitten. Hier stehen einige dieser
+      Zeilen und die Zeile, mit der der Lauf endet. Sie stammen von
+      einem Lauf auf einem Laptop mit zehn Kernen (einem Apple M1 Pro), auf dem ein
+      wasi-sdk, node und Chrome installiert waren und auf dem vorher
+      nichts kompiliert war:</p>
+<pre class="screen">
+dazzle-cli: dazzle-cli: PASS
+dazzle-coding: dazzle-coding: PASS (192 cells)
+dazzle-fot: dazzle-fot: PASS
+dazzle-grove: dazzle-grove: PASS
+dazzle-pdf: dazzle-pdf: PASS
+dazzle-unit: dazzle: PASS
+dazzle-wasm: dazzle (wasm): 13 of 13 suites PASS
+generated: generated: PASS (19 tables are what their scripts write)
+release-layout: release-layout: PASS (99 checks)
+release-versions: release-versions: PASS (26 checks)
+dazzle-page: page: all 19 checks PASS
+sgml: 386 of 386 models ESIS-identical
+opensp: opensp: PASS (42 passed)
+sgml-wasm: 386 of 386 models ESIS-identical
+page: page: all 11 checks PASS
+tests: all suites PASS</pre>
+<p class="para">Dieser Lauf dauerte vier Minuten und sechs Sekunden. Die
+      meiste Zeit davon braucht das Kompilieren: Die Satzmaschine wird einmal
+      für den Rechner gebaut, einmal vom Testrunner des Werkzeugs, und
+      für WebAssembly von jeder Suite, die sie dort ausführt. Liegen
+      diese Builds im Cache, so dauern die Suiten selbst jeweils nur
+      Sekunden, wie die folgenden Abschnitte zeigen.</p>
+<p class="para">Der Status ist 0, wenn jede Suite gelungen ist. Ist eine Suite
+      fehlgeschlagen, stehen in ihrer Zeile das Wort FAIL und der Pfad
+      ihres Protokolls. Die Protokolle liegen in einem temporären
+      Verzeichnis; es wird entfernt, wenn alle Suiten gelungen sind,
+      und andernfalls in der letzten Zeile genannt.</p>
+<p class="para">Eine einzelne Suite wird ebenso ausgeführt, mit ihrem eigenen
+      Skript. Die Suiten der Satzmaschine bauen das Programm selbst,
+      wenn ihnen keines übergeben wird, und zwar mit seinem vollen
+      Pfad; die Suiten des Parsers nehmen das Programm als
+      Argument:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_PREBUILT=<span class="e">$PWD</span>/dazzle tests/dazzle/fot/run.sh
+tests/sgml/run.sh <span class="e">$PWD</span>/onsgmls</code></pre>
+<p class="para"><span id="dev-testing-run-indexterm-2" class="indexterm"></span>Das Argument des Korpus darf nicht fehlen. Ohne Argument
+      führt <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code> das
+      <b class="command">onsgmls</b> aus, das im <code class="envar">PATH</code> liegt:
+      das Original, wenn es installiert ist, die Portierung eines
+      Release, wenn diese dort liegt, aber nie die Portierung, die
+      gerade gebaut wurde. Mit dem Original prüft ein solcher Lauf das
+      Korpus – er endet mit <code class="literal">382 of 382 models ESIS<span class="nb">-i</span>dentical</code>
+      und nennt die vier Einträge, die er nicht verglichen hat
+      (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>) –, über die Portierung
+      sagt er nichts.</p>
+<p class="para">Jedes Skript nimmt als letztes Argument den Compiler, wenn ein
+      anderer als der installierte ausprobiert werden soll
+      (<code class="filename">tests/<wbr>toolchain.sh</code>).</p>
+</section>
+<section id="dev-testing-reference" class="section">
+<h2 class="title"><span class="label">3.2. </span>Der Maßstab: was das Original geschrieben hat</h2>
+<p class="para"><span id="dev-testing-reference-indexterm-1" class="indexterm"></span><span id="dev-testing-reference-indexterm-2" class="indexterm"></span>Ein Test dieser Art besteht aus drei Dingen in einem
+      Verzeichnis: einem Dokument, oft einem Stylesheet und dem
+      erwarteten Ergebnis. Das Ergebnis wurde weder von Hand noch von
+      der Portierung geschrieben. Es ist das, was das Originalprogramm
+      für dieselben Dateien ausgegeben hat; dieses Programm ist das
+      C++ unter <code class="filename">upstream/</code>, gebaut und installiert
+      (<a class="xref" href="dev-building.html#dev-building-original">Abschnitt 2.6</a>). Das Ergebnis liegt im
+      Quellbaum neben seinem Test. Ein Lauf der Suiten braucht deshalb
+      weder einen C++-Compiler noch ein zweites Programm; das Original
+      braucht nur, wer ein Ergebnis aufzeichnet.</p>
+<p class="para">Die Dateien haben je nach Suite unterschiedliche Namen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie aufzeichnet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">expected.esis</code>, <code class="filename made">expected.err</code>, <code class="filename made">expected.exit</code></td>
+<td class="entry">in einem Eintrag des Korpus des Parsers: die Ausgabe, die Meldungen und den Status von <b class="command">onsgmls</b></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">Name</var>.expected</code></td>
+<td class="entry">in einer Suite der Satzmaschine: was das Backend für das Stylesheet dieses Namens geschrieben hat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">Name</var>.expected.err</code>, <code class="filename made"><var class="replaceable">Name</var>.experr</code></td>
+<td class="entry">die Meldungen dieses Laufs; der Name des Programms ist aus jeder Zeile entfernt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>coding/<wbr>expected.txt</code>, <code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>expected.txt</code></td>
+<td class="entry">eine ganze Matrix in einer Datei: jede Kodierung mit jedem Dokument oder jedem Backend</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><var class="replaceable">Name</var>.expected.pdf</code>, <code class="filename made"><var class="replaceable">Name</var>.expected.json</code></td>
+<td class="entry">in <code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code>: ein PDF und eine Seitenbeschreibung – von dazzle selbst, die einzige Ausnahme (<a class="xref" href="dev-testing.html#dev-testing-own">Abschnitt 3.6</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Welchen Status ein Lauf haben soll, ist für die Suiten der
+      Satzmaschine nicht aufgezeichnet. Er folgt aus den Meldungen:
+      <code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code> gibt jeder Suite eine
+      Funktion, die die erwarteten Meldungen liest und 1 liefert, wenn
+      eine davon ein Fehler ist, sonst 0. Das Original endet nach einem
+      Fehler in einem Stylesheet mit 0. dazzle tut das mit Absicht nicht
+      (<a class="xref" href="dev-cli.html">Kapitel 16</a>). Mit dieser Funktion können die Suiten
+      jedes Byte der Ausgabe und die Meldungen am Original prüfen und
+      trotzdem den Status verlangen, den dazzle liefert.</p>
+<p class="para">Ein Ergebnis wird nur dann neu aufgezeichnet, wenn ein Test
+      hinzukommt oder wenn falsch verstanden wurde, was das Original
+      tut. Der Treiber für das Korpus des Parsers und die Suiten mit
+      einer Matrix zeichnen auf Verlangen selbst neu auf, mit
+      dem Originalprogramm aus dem <code class="envar">PATH</code> oder aus
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/sgml/run.sh --bless --filter <span class="s">'synth-catalog*'</span> /usr/<span class="k">local</span>/bin/onsgmls
+tests/dazzle/coding/run.sh --bless</code></pre>
+<p class="para">Für die übrigen Suiten wird das Original von Hand mit den
+      Dateien des Tests ausgeführt und seine Ausgabe neben sie gelegt.
+      In beiden Fällen schreibt das Original die Datei, und die Skripte,
+      die aufzeichnen, lehnen das Programm der Portierung ab
+      (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>).</p>
+</section>
+<section id="dev-testing-corpus" class="section">
+<h2 class="title"><span class="label">3.3. </span>Die Suiten des Parsers</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>: das Korpus</dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-corpus-indexterm-1" class="indexterm"></span>386 Dokumente, jedes in einem eigenen Verzeichnis unter
+            <code class="filename">tests/<wbr>sgml/<wbr>corpus/</code>, mit seinem
+            Dokumenttyp, seinen Katalogen und allem, was es sonst
+            liest. Fünf davon sind echt: die Grammatik der Sprache Scaly
+            und vier Testsuiten ihres Compilers, alle in SGML
+            geschrieben. Die übrigen sind klein und jeweils für einen
+            einzigen Zweck gemacht. Ihre Namen beginnen mit
+            <code class="literal">synth-</code> und nennen diesen Zweck: ein
+            Katalog an jeder möglichen Stelle, Kurzreferenzen, ein
+            Verknüpfungstyp, markierte Abschnitte, ein mehrdeutiges
+            Inhaltsmodell, Namen in griechischer, kyrillischer und
+            chinesischer Schrift, jede Meldung, die sich hervorrufen
+            ließ. Eine Datei <code class="filename made">manifest</code>
+            im Eintrag gibt an, wie er ausgeführt wird: das Dokument,
+            das Arbeitsverzeichnis, Optionen
+            (<code class="literal">EXTRA_<wbr>ARGS="<span class="nb">-c</span> base.cat"</code>),
+            Umgebungsvariablen, <code class="literal">RAST=1</code>, wenn das
+            andere Ausgabeformat verglichen wird, und
+            <code class="literal">OWN=1</code> in den vier Einträgen, deren
+            Ergebnis mit Absicht das der Portierung ist
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>). <code class="filename">tests/<wbr>sgml/<wbr>run.py</code> ist
+            der Treiber; er führt die Einträge nebeneinander aus und
+            braucht eine Sekunde. Das Programm, das er ausführt, ist
+            sein Argument; fehlt es, nimmt er das
+            <b class="command">onsgmls</b> aus dem <code class="envar">PATH</code>
+            (<a class="xref" href="dev-testing.html#dev-testing-run">Abschnitt 3.1</a>).</p>
+<p class="para"><span id="dev-testing-corpus-indexterm-2" class="indexterm"></span>Die Datei <code class="filename">tests/<wbr>sgml/<wbr>expected-<wbr>models</code>
+            enthält die Zahl 386, und der Lauf schlägt fehl, wenn er
+            weniger oder mehr Einträge findet. Ein Verzeichnis, das
+            nicht in den Commit aufgenommen wurde oder beim
+            Zusammenführen verloren ging, geht so nicht als kleineres
+            Korpus durch. Kommt ein Eintrag hinzu, wird die Zahl im
+            selben Commit angehoben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>: die eigenen Tests der Module</dt>
+<dd class="listitem"><p class="para">Siehe <a class="xref" href="dev-testing.html#dev-testing-unit">Abschnitt 3.4</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>cmscratch/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Der Speicher für die Analyse eines Inhaltsmodells
+            (<a class="xref" href="dev-parser.html#dev-parser-dtd">Abschnitt 5.7</a>): Zehn Dokumente mit
+            großen Dokumenttypen werden mit und ohne temporäre
+            Speicherseite geparst. Die Ausgabe ist beide Male dieselbe,
+            und der Höchstwert des Speichers ist mit dieser Speicherseite
+            niedriger.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>quiet/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para"><b class="command">onsgml<span class="nb">s -s</span></b>: nichts auf der
+            Standardausgabe, die Meldungen und der Status wie ohne die
+            Option.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Skripte, die ein erwartetes Ergebnis aufzeichnen,
+            lehnen das Programm der Portierung ab, und die Einträge, die
+            der Portierung eigen sind, werden nur mit ihr aufgezeichnet
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">Das Korpus noch einmal, mit dem Parser, der für
+            WebAssembly gebaut ist und unter node so ausgeführt wird,
+            wie eine Webseite ihn ausführt; und die Beispielseite des
+            Parsers in einem Browser
+            (<a class="xref" href="dev-testing.html#dev-testing-browser">Abschnitt 3.10</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>run.sh</code>: nicht im Lauf</dt>
+<dd class="listitem"><p class="para">Jeder Decoder und jeder Encoder, den die Umgebung wählen
+            kann, mit elf kleinen Dokumenten, die das Skript Byte für
+            Byte schreibt: 231 Zellen in einer Datei. Das Skript
+            gehört nicht zu den Suiten von
+            <code class="filename">tests/<wbr>run.sh</code> und braucht für sich allein
+            zwölf Sekunden:</p>
+<pre class="screen">
+<kbd class="userinput">tests/sgml/coding/run.sh $PWD/onsgmls</kbd>
+coding: PASS (231 cells)</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-unit" class="section">
+<h2 class="title"><span class="label">3.4. </span>Die Tests, die die Module mitbringen</h2>
+<p class="para"><span id="dev-testing-unit-indexterm-1" class="indexterm"></span>Die meisten Module enden mit einer Routine namens
+      <code class="function">test</code>, die das Modul für sich allein prüft:
+      Ein Trie wird aufgebaut und durchsucht, ein Automat kompiliert und
+      durchlaufen, ein Katalog aus einer Zeichenkette gelesen. Sie
+      liefert 0 oder eine Zahl, die angibt, welche ihrer Prüfungen
+      fehlgeschlagen ist. Die Wurzel eines Pakets ruft diese Routinen
+      nacheinander auf
+      (<code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp<wbr>.scaly</code>), und
+      <b class="command">scal<span class="nb">y t</span>est</b> kompiliert das Paket und führt diese
+      Kette im eigenen Prozess aus, ohne dass ein Programm gelinkt
+      wird:</p>
+<pre class="screen">
+<kbd class="userinput">tests/opensp/run.sh</kbd>
+opensp: PASS (42 passed)</pre>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>run.sh</code> tut dasselbe für die
+      Satzmaschine. Nur in diesen Tests steht im Code, was herauskommen
+      soll. Hierher gehört eine Prüfung, wenn das Original etwas nicht
+      zeigen kann: das Innere einer Tabelle, eine zurückgegebene
+      Speicherseite. Sind die Pakete kompiliert, dauern die Tests der
+      beiden Pakete zwei und fünf Sekunden.</p>
+</section>
+<section id="dev-testing-engine" class="section">
+<h2 class="title"><span class="label">3.5. </span>Die Satzmaschine, am Original geprüft</h2>
+<p class="para"><span id="dev-testing-engine-indexterm-1" class="indexterm"></span>Unter <code class="filename">tests/<wbr>dazzle/</code> liegen
+      vierzehn Verzeichnisse, jedes mit einem Skript
+      <code class="filename made">run.sh</code>, in dessen Kopf
+      ausführlich steht, wozu seine Testvorlagen da sind. Ist die
+      Satzmaschine gebaut, dauern die vierzehn Suiten, nebeneinander
+      ausgeführt, hier neun Sekunden.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 74%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">Was sie sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/c</span>li/</code></td>
+<td class="entry">die Kommandozeile von Anfang bis Ende: die Optionen, die Variablen von <code class="option"><span class="nb">-V</span></code>, mehrere Dokumente, die Ausgabe in eine Datei, die Daten, die das Programm mitführt; und, wenn die Umgebung es verlangt, die Dateinamen und Zeilenenden von Windows</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>coding/</code></td>
+<td class="entry">192 Zellen: was jedes Backend in jeder Kodierung schreibt, die sich mit der Umgebung und mit <code class="option"><span class="nb">-b</span></code> wählen lässt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>engine/</code></td>
+<td class="entry">wie eine Spezifikation gelesen wird: jede Form von Deklaration und Definition, die Schlüsselwörter, die Teile einer Spezifikation und wie sie einander verwenden, die Zusätze eines Musters, die Abfrageregeln – jeweils mit den Meldungen, die das Original bei einer falschen Angabe ausgibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>prims/</code></td>
+<td class="entry">die Prozeduren der Sprache: Zahlen und Größen, Zeichenketten und Zeichen, Listen, die Knotenlisten, die Prozeduren zur Nummerierung, die Sprachen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>grove/</code></td>
+<td class="entry">den Grove: Klassen, Eigenschaften, Achsen, Deklarationen, zweite Dokumente (<a class="xref" href="dev-grove.html#dev-grove-tests">Abschnitt 6.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>flowobj/</code></td>
+<td class="entry">jede Flow-Objekt-Klasse mit jedem Backend, dem sie bekannt ist, samt den Merkmalen, die sie jeweils annimmt, und den Meldungen zu denen, die sie nicht annimmt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/f</span>ot/</code></td>
+<td class="entry">den ausgeschriebenen Flow-Objekt-Baum (<code class="option"><span class="nb">-t f</span>ot</code>): Er zeigt am unmittelbarsten, was die Verarbeitung erzeugt hat, und die meisten Änderungen am Interpreter zeigen sich in dieser Suite zuerst</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/h</span>tml/</code>, <code class="filename">tests/<wbr>dazzle<span class="nb">/r</span>tf/</code>, <code class="filename">tests/<wbr>dazzle<span class="nb">/t</span>ex/</code>, <code class="filename">tests/<wbr>dazzle<span class="nb">/m</span>if/</code></td>
+<td class="entry">die vier Backends des Originals für je ein Format: die Dateien, die jedes für eine Reihe von Stylesheets schreibt, bei HTML mit der zugehörigen Stilvorlage in CSS</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>specarena/</code></td>
+<td class="entry">dass der Speicher vom Parsen einer Spezifikation zurückgegeben wird (<a class="xref" href="dev-port.html#dev-port-memory">Abschnitt 4.5</a>): fünf Stylesheets, dieselbe Ausgabe mit und ohne Rückgabe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>framemark/</code></td>
+<td class="entry">dass der Speicher eines Stackrahmens zurückgegeben wird: Ein größerer Codegenerator läuft damit und wird an der Ausgabe und der Prüfsumme des Originals geprüft; die Rahmenmarke ist von Haus aus eingeschaltet, und beide Schalter schalten sie aus; ein Vektor, in den Prozeduren aus ihren eigenen Rahmen speichern (<code class="option"><span class="nb">-2</span></code>), ergibt denselben Flow-Objekt-Baum mit eingeschalteter Marke, mit überschriebenem freigegebenem Speicher und mit ausgeschalteter Marke</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle<span class="nb">/p</span>df/</code></td>
+<td class="entry">das Backend für Seiten: siehe unten</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-testing-own" class="section">
+<h2 class="title"><span class="label">3.6. </span>Wofür es kein Original gibt</h2>
+<p class="para"><span id="dev-testing-own-indexterm-1" class="indexterm"></span>Das Original setzt keine Seiten. Für das Backend, das
+      Seiten setzt, und für die Satzmaschine, wie eine Webseite sie
+      aufbewahrt, stammen die erwarteten Ergebnisse von dazzle selbst.
+      Oder es gibt keine, und der Test vergleicht zwei Wege zu demselben
+      Ergebnis.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Zweiundzwanzig Dokumente, jedes als PDF und als
+            Seitenbeschreibung gesetzt. Beide werden Byte für Byte mit
+            Dateien verglichen, die beim Aufzeichnen Seite für Seite
+            angesehen wurden: ein kleines Buch, gefundene und
+            eingebettete Schriften, Unterschneidung, Formeln, Links,
+            Lesezeichen, Bilder in SVG und PNG, Fußnoten, Zusammenhalt,
+            Kästen, Tabellen, Spalten. Die Suite weist nach, dass sich
+            nichts unbemerkt ändert, nicht, dass die Seiten richtig
+            sind. Eine beabsichtigte Änderung zeigt sich als Abweichung,
+            wird angesehen und dann mit
+            <code class="envar">BLESS</code><code class="literal">=1</code> aufgezeichnet. Die
+            Suite setzt ohne Schriftdateien des Rechners: mit zwei
+            kleinen eigenen Schriften unter
+            <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code>, deren Glyphen
+            Rechtecke sind, und mit den Standardschriften nach ihren
+            eingebauten Breiten. Ein PDF, das hier entsteht, enthält
+            weder Datum noch Kennung; dieselbe Eingabe ergibt deshalb
+            auf jedem Rechner dieselben Bytes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code></dt>
+<dd class="listitem"><p class="para">Woher der Text einer Seite kommt
+            (<a class="xref" href="dev-grove.html#dev-grove-origins">Abschnitt 6.6</a>): Für achtzehn
+            Dokumente wird jeder Textlauf jeder Zeile an den Zeichen
+            seines Elements geprüft. Nach diesen Zeichen wird die
+            Satzmaschine noch auf einem zweiten Weg gefragt: mit einem
+            Stylesheet, das sie ausgibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></dt>
+<dd class="listitem"><p class="para">Dreizehn der vierzehn Suiten von oben noch einmal (alle
+            außer der für die Rahmenmarke). Ihr Programm ist hier die
+            für WebAssembly gebaute Satzmaschine, unter node von
+            demselben Modul ausgeführt, das sie in einer Webseite
+            ausführt: dieselben Testvorlagen, dieselben erwarteten
+            Dateien. Ein PDF, das in einer Webseite entsteht, gleicht
+            dem PDF der Kommandozeile auf das Byte genau.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code></dt>
+<dd class="listitem"><p class="para">Die Satzmaschine als Bibliothek, eine Instanz, die
+            immer wieder aufgerufen wird: Vierzehn Dokumente der
+            PDF-Suite werden je hundertmal gesetzt. Jede
+            Seitenbeschreibung ist die aufgezeichnete, und der Speicher
+            der Instanz ist nach der letzten Runde auf das Byte so groß
+            wie nach der zehnten
+            (<a class="xref" href="dev-testing.html#dev-testing-environment">Abschnitt 3.11.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code></dt>
+<dd class="listitem"><p class="para">Die Satzmaschine, die aufbewahrt
+            (<a class="xref" href="dev-session.html">Kapitel 15</a>): Dokumente werden mit
+            zufällig gezogenen Tastendrücken und Befehlen geändert, und
+            was aus dem Aufbewahrten gesetzt wird, wird jedes Mal an
+            einem Gesamtsatz geprüft. Dazu kommt ein Buch von 125
+            Seiten, gesetzt mit den Stylesheets, mit denen auch diese
+            Bücher gesetzt werden: Ein Tastendruck darf dort nur sein
+            Kapitel umbrechen und nicht das Buch, und dreihundert
+            Änderungen dürfen den Speicher nicht wachsen lassen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code></dt>
+<dd class="listitem"><p class="para">Die Beispielseite der Satzmaschine in einem Browser: ein
+            Dokument, das gesetzt und gezeichnet wird, ein Stylesheet
+            mit einem Fehler, ein geänderter Maßstab
+            (<a class="xref" href="dev-testing.html#dev-testing-browser">Abschnitt 3.10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-testing-others" class="section">
+<h2 class="title"><span class="label">3.7. </span>Der Sprachserver, ein Release, die Bücher</h2>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> baut
+      <b class="command">dssslls</b>, startet den Server und spricht mit
+      ihm, wie ein Editor es tut, über seine Standardeingabe und
+      Standardausgabe. Geprüft wird, was er von der Sprache weiß, an der
+      Satzmaschine, die in ihn gelinkt ist; jedes Leistungsmerkmal an
+      einer kleinen Spezifikation aus drei Dateien; Dateinamen von
+      Windows; und die 373 Stylesheets aus den Beispielen der Bücher, in
+      denen er keinen Fehler finden darf, den die Satzmaschine nicht
+      auch findet. <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code> verlangt
+      dasselbe von dem Server, der als Bibliothek für eine Webseite
+      gebaut ist, und tippt an zufällig gezogenen Stellen in ein
+      Stylesheet. <code class="filename">tests/<wbr>lsp/<wbr>vscode.sh</code> startet einen
+      wirklichen Editor mit der Erweiterung und gehört nicht zu den
+      Suiten: Niemand darf voraussetzen, dass es einen Editor zu starten
+      gibt (<a class="xref" href="dev-lsp.html">Kapitel 18</a>).</p>
+<p class="para"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code> prüft die
+      Skripte, die ein Release planen und herausgeben. An die Stelle
+      des Hubs tritt dabei ein Stellvertreter, der ein Release als
+      Verzeichnis führt. 99 Prüfungen gelten dem, was gebaut wird, was
+      erscheint und was geschieht, wenn ein System gescheitert ist.
+      Gebaut wird dabei nichts. <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> erprobt
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> an einer Kopie der
+      Pakete in einem eigenen Repository: das Verzeichnis, jede
+      Deklaration und die Nummer, die ein Programm von sich selbst
+      angibt (<a class="xref" href="dev-release.html#dev-release-versions">Abschnitt 19.7</a>). Und
+      <code class="filename">tests/<wbr>generated.sh</code> erzeugt jede Tabelle, die
+      ein Skript geschrieben hat, noch einmal und vergleicht sie mit
+      der, die im Repository liegt
+      (<a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a>).
+      <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code> ist ein Test anderer
+      Art: Er installiert ein Archiv eines Release auf einem Rechner, wie
+      ein Benutzer es täte, und tut, was im ersten Kapitel des
+      <cite class="citetitle">Benutzerhandbuchs</cite> steht. Der Workflow führt
+      ihn auf jedem der sechs Systeme aus, bevor etwas herausgegeben
+      wird (<a class="xref" href="dev-release.html">Kapitel 19</a>).</p>
+<p class="para">Außerdem wird jeder Befehl, den diese Bücher zeigen, beim
+      Bauen der Bücher noch einmal ausgeführt und seine Ausgabe an der
+      gedruckten geprüft: <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>
+      (<a class="xref" href="dev-books.html">Kapitel 20</a>). Das ist der umfassendste Test der
+      Satzmaschine, den es gibt, und derjenige, auf den eine Änderung an
+      einer Meldung oder an einer Vorgabe zuerst trifft.</p>
+</section>
+<section id="dev-testing-oracle" class="section">
+<h2 class="title"><span class="label">3.8. </span>Ein zweiter Maßstab für PDF</h2>
+<p class="para"><span id="dev-testing-oracle-indexterm-1" class="indexterm"></span>Es gibt noch ein Programm, an dem sich ein PDF von dazzle
+      prüfen lässt: ein in C# geschriebenes Backend für PDF, aus dem
+      Teile dieses Umbruchs übernommen wurden und das als Paket
+      veröffentlicht ist. <code class="filename">tools/<wbr>oracle/</code> enthält ein
+      kleines .NET-Programm um dieses Paket herum und ein Skript,
+      <code class="filename">tools/<wbr>oracle/<wbr>compare.py</code>. Das Skript setzt ein
+      Dokument mit beiden Programmen und vergleicht, was sich zwischen
+      zwei Programmen vergleichen lässt, die nicht dieselben Bytes
+      schreiben: die Wörter mit den Rechtecken, in denen sie stehen, die
+      gezeichneten Linien und Rechtecke, die Links. Dieser Vergleich war
+      der Maßstab, solange jene Teile übernommen wurden. Unter
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code> liegt für jeden
+      dieser Teile ein Dokument, und die PDF-Suite sichert die
+      Seitenbeschreibungen dieser Dokumente wie ihre übrigen. Das Programm gehört nicht
+      zur Portierung, keine Suite baut es, und es braucht ein .NET und
+      zwei Werkzeuge für PDF, die sonst nirgends gebraucht werden.</p>
+</section>
+<section id="dev-testing-skipped" class="section">
+<h2 class="title"><span class="label">3.9. </span>Was übersprungen und was nicht ausgeführt wird</h2>
+<p class="para"><span id="dev-testing-skipped-indexterm-1" class="indexterm"></span>Braucht eine Suite etwas, das der Rechner nicht hat, so
+      schlägt sie nicht fehl. Sie gibt eine Zeile aus, in der das Wort
+      SKIP steht und was fehlt, und endet mit Status 0:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Es fehlt</th>
+<th class="entry" scope="col">Übersprungen wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ein wasi-sdk</td>
+<td class="entry">alles, was für WebAssembly baut: <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code>, <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code> und die zwei Webseiten</td>
+</tr>
+<tr class="row"><td class="entry">ein node, das startet</td>
+<td class="entry">was davon unter node läuft (alles außer den zwei Webseiten), dazu <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> und <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, deren Prüfungen in JavaScript geschrieben sind</td>
+</tr>
+<tr class="row"><td class="entry">Chrome oder Chromium, oder python</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>page.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">python</td>
+<td class="entry"><code class="filename">tests/<wbr>generated.sh</code>, das die Skripte ausführt, die die Tabellen schreiben</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">git</b></td>
+<td class="entry"><code class="filename">tests/<wbr>release/<wbr>versions.sh</code>, das ein eigenes Repository anlegt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Auf einem Rechner, der nur Scaly, <b class="command">git</b> und
+      python hat, endet der Lauf also mit „all suites PASS“ (alle Suiten
+      gelungen). Geprüft hat er dann die zwei Programme, wie sie auf
+      einem Arbeitsplatzrechner laufen, und nichts von einer Webseite
+      (<a class="xref" href="dev-testing.html#dev-testing-skip-read">Abschnitt 3.11.5</a>). Fehlt python, wird
+      dagegen nicht alles übersprungen: Der Treiber für das Korpus des
+      Parsers ist in python geschrieben, und ohne python endet
+      <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code> mit Status 2.
+      <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code> und
+      <code class="filename">tests/<wbr>dazzle/<wbr>coding/<wbr>run.sh</code> führen einen
+      Treiber in python aus, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>
+      ruft <code class="filename">tools/<wbr>dssslgen.py</code> auf, und jede dieser
+      Suiten schlägt ohne python fehl. Das sind vier Schritte, dazu das
+      Korpus unter WebAssembly, wenn es ausgeführt wird.</p>
+<p class="para">Einige Skripte unter <code class="filename">tests/</code> sind keine
+      Suiten, und der Befehl führt sie nicht aus.
+      <code class="filename">tests/<wbr>dazzle/<wbr>perf-<wbr>survey.sh</code>,
+      <code class="filename">tests/<wbr>dazzle/<wbr>memhw.sh</code> und
+      <code class="filename">tests/<wbr>dazzle/<wbr>nsweep/</code> messen Zeit und Speicher
+      im Vergleich mit dem Original und brauchen Minuten. Sie messen von
+      außen, mit der Uhr und mit dem Höchstwert des Speichers, den das
+      System für einen Lauf des Programms meldet, und das Programm ist
+      dabei so gebaut wie immer: Nichts in den Quellen der zwei Programme misst die Zeit oder den
+      Speicher eines Laufs. Auch die zwei Optionen, die einen Zählwert
+      ausgeben (<code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code>,
+      <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code>), messen nichts; zwei Suiten
+      verlangen sie als Nachweis, dass eine Speicherseite zurückgegeben
+      wurde. <code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>run.sh</code> wurde oben
+      genannt, und <code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>deviation.sh</code>
+      braucht das Originalprogramm, um alles melden zu können, was es zu
+      melden hat (<a class="xref" href="dev-testing.html#dev-testing-deviations">Abschnitt 3.11.2</a>).</p>
+</section>
+<section id="dev-testing-browser" class="section">
+<h2 class="title"><span class="label">3.10. </span>node und ein Browser</h2>
+<p class="para"><span id="dev-testing-browser-indexterm-1" class="indexterm"></span>Was für WebAssembly gebaut ist, wird unter node ausgeführt,
+      mit den Modulen, die auch eine Webseite benutzt: Das Dateisystem
+      des Programms ist der Speicher des Hosts der Seite. Er wird von
+      der Platte gefüllt, sobald das Programm eine Datei nennt. Ein
+      Skript fragt nicht, ob es ein node gibt, sondern fragt
+      <code class="filename">tests/<wbr>node.sh</code> nach einem, das startet: nach
+      dem in <code class="envar">NODE</code>, nach dem im <code class="envar">PATH</code>, dann
+      nach anderen an den üblichen Orten. Jedes wird probehalber
+      ausgeführt. Würde ein node, das zwar gefunden wird, aber schon in
+      seinem Lader endet, für brauchbar gehalten, so schlüge jeder
+      Eintrag des Korpus unter WebAssembly fehl, obwohl eine einzige
+      Zeile mit SKIP die Wahrheit wäre.</p>
+<p class="para">Die zwei Suiten für eine Webseite brauchen einen Browser, denn
+      sie prüfen die Seite selbst: dass sie ihre Module lädt, dass sie
+      zeichnet und dass sie einer Hand antwortet. Jede baut ihre Seite
+      in ein temporäres Verzeichnis, liefert sie an einem Port aus, den
+      das System wählt, und lädt eine zweite Seite
+      (<code class="filename">tests/<wbr>dazzle/<wbr>page/<wbr>check.html</code>), die die erste
+      in einem Frame enthält und sie steuert, wie ein Leser es täte.
+      <code class="filename">tests/<wbr>dump-<wbr>dom.sh</code> startet dafür Chrome ohne
+      Fenster, mit einem eigenen Profil im temporären Verzeichnis, und
+      beendet es, sobald die Seite ihr Urteil in das Dokument
+      geschrieben hat, eine Zeile für jede Prüfung. Benutzt wird der
+      Browser, den <code class="envar">CHROME</code> nennt, sonst Google Chrome oder
+      Chromium an den üblichen Orten; niemandes eigener Browser und
+      niemandes Profil wird angetastet.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.11. </span>Was gelten muss</h2>
+<section id="dev-testing-recorded" class="section">
+<h3 class="title"><span class="label">3.11.1. </span>Ein erwartetes Ergebnis wird vom Original geschrieben, nie von der Portierung</h3>
+<p class="para"><span id="dev-testing-recorded-indexterm-1" class="indexterm"></span>Schlägt eine Suite nach einer Änderung fehl, so ist der
+        verlockende Ausweg nur einen Befehl entfernt: aufzeichnen, was
+        die Portierung jetzt schreibt. Für jede Suite, die mit dem
+        Original vergleicht, ist das verboten, und die Skripte, die
+        aufzeichnen, sichern das Verbot: Der Treiber des Korpus
+        (<code class="filename">tests/<wbr>sgml/<wbr>run.py</code>) und die zwei Suiten mit
+        einer Matrix enden mit Status 2 und schreiben nichts, wenn sie
+        mit <code class="option"><span class="nb">--b</span>less</code> das Programm der Portierung
+        bekommen. Das Programm selbst können sie nicht fragen, denn
+        beide Programme melden <code class="literal">"OpenSP" version "1.5.2"</code>. Also
+        sehen sie nach, woraus es besteht: Ein mit Scaly gebautes
+        Programm enthält den Namen einer Variablen, die seine
+        Laufzeitbibliothek liest (<code class="filename">tests/<wbr>original.sh</code>
+        und <code class="function">is_port</code> im Treiber). Ein Ergebnis, das
+        die Portierung geschrieben hat, sichert nichts; es besagt nur,
+        dass die Portierung tut, was die Portierung tut. Bestehen Zweifel
+        am Ergebnis des Originals selbst, so wird das Original noch
+        einmal von Hand mit den Dateien des Tests ausgeführt und das
+        Ergebnis angesehen.</p>
+<p class="para">Bei vier Einträgen des Korpus ist es umgekehrt: Was
+        <b class="command">onsgmls</b> bei einem falschen Befehl tut, ist
+        mit Absicht der Portierung eigen (<a class="xref" href="dev-testing.html#dev-testing-deviations">Abschnitt 3.11.2</a>).
+        In ihren Manifesten steht <code class="literal">OWN=1</code> und darüber
+        der Grund. <code class="option"><span class="nb">--b</span>less</code> lässt einen solchen Eintrag
+        unangetastet. <code class="option"><span class="nb">--b</span>less<span class="nb">-o</span>wn</code> zeichnet nur solche
+        Einträge auf und nimmt allein das Programm der Portierung an.
+        Ein Lauf des Korpus mit dem Original nennt die vier und zählt
+        sie nicht mit. <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code>
+        sichert all das.</p>
+<p class="para">Die Ergebnisse, die dazzle eigen sind – die PDF-Suite, die
+        Referenzausgabe der Herkunftsangaben, die festgehaltenen
+        Abweichungen –, werden mit der Portierung aufgezeichnet, denn
+        etwas anderes gibt es nicht. Für sie gilt eine andere Regel:
+        Eine Abweichung wird angesehen, bevor sie aufgezeichnet wird,
+        Seite für Seite, wenn es um Seiten geht, und im Commit steht,
+        was sich geändert hat und warum das richtig ist.</p>
+</section>
+<section id="dev-testing-deviations" class="section">
+<h3 class="title"><span class="label">3.11.2. </span>Eine beabsichtigte Abweichung vom Original hat einen Test, der fehlschlägt, wenn sie verschwindet</h3>
+<p class="para"><span id="dev-testing-deviations-indexterm-1" class="indexterm"></span>An einigen Stellen tut dazzle mit Absicht nicht, was das
+        Original tut. Jede dieser Abweichungen ist festgehalten, damit
+        sie sich weder ausbreiten noch unbemerkt verschwinden
+        kann:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>sgml/<wbr>coding/<wbr>deviation.sh</code>:
+            Bei einem festen Zeichensatz und UTF-16 in
+            <code class="envar">SP_ENCODING</code> schickt das Original auch seine
+            eigenen Meldungen und seine Kommandozeile durch dieses
+            Kodierungssystem und verstümmelt beide. Die Portierung
+            dekodiert und kodiert die Dokumente wie das Original, lässt
+            ihre Meldungen aber lesbar. Acht Zellen zeichnen auf, was
+            die Portierung tut.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>textrun-<wbr>deviation.sh</code>:
+            wo lange zusammenhängende Zeichendaten mit
+            <code class="option"><span class="nb">-t f</span>ot</code> in Stücke zerlegt werden
+            (<a class="xref" href="dev-grove.html#dev-grove-chunks">Abschnitt 6.8.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code>: der Status
+            nach einem Fehler im Stylesheet, wie oben
+            beschrieben.</p>
+</li>
+<li class="listitem"><p class="para">vier Einträge im Korpus des Parsers
+            (<code class="literal">synth-<wbr>bctf-<wbr>unknown</code>,
+            <code class="literal">synth-<wbr>cli-<wbr>error-<wbr>limit<span class="nb">-b</span>ad</code>,
+            <code class="literal">synth-<wbr>encoding-<wbr>unknown</code>,
+            <code class="literal">synth-<wbr>warn-<wbr>unknown</code>): Eine Option von
+            <b class="command">onsgmls</b>, deren Argument nicht verstanden
+            wird, beendet den Lauf mit Status 1 und ohne Ausgabe; das
+            Original läuft weiter. In ihren Manifesten steht
+            <code class="literal">OWN=1</code>
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Die ersten beiden vergleichen nicht nur mit einer Datei.
+        Sie prüfen die Ausgabe der Portierung auch an der des Originals:
+        Der erste Test führt das Originalprogramm aus, wenn es auf dem
+        Rechner liegt; für den zweiten steht dessen Ausgabe in einer
+        Datei. Sind beide Ausgaben inzwischen gleich, so meldet es der
+        erste, und der zweite schlägt fehl. Dann ist die Abweichung
+        durch eine Änderung auf der einen oder der anderen Seite
+        verschwunden, und der Test wird samt seiner Datei entfernt,
+        nicht behalten. Eine neue beabsichtigte Abweichung bekommt einen
+        solchen Test und einen Absatz in der Datei
+        <code class="filename">README.md</code>, nicht weniger; eine Abweichung
+        ohne beides ist ein Mangel
+        (<a class="xref" href="dev-port.html#dev-port-reference">Abschnitt 4.7.1</a>).</p>
+<pre class="screen">
+<kbd class="userinput">tests/sgml/coding/deviation.sh $PWD/onsgmls</kbd>
+deviation: PASS (8 cells pin OUR behaviour)
+deviation: confirmed — the reference still differs (100 golden lines)</pre>
+</section>
+<section id="dev-testing-poison" class="section">
+<h3 class="title"><span class="label">3.11.3. </span>Während die Suiten laufen, wird freigegebener Speicher überschrieben</h3>
+<p class="para"><span id="dev-testing-poison-indexterm-1" class="indexterm"></span>Die Programme geben schon während des Laufs Speicherseiten
+        zurück (<a class="xref" href="dev-port.html#dev-port-regions">Abschnitt 4.7.7</a>). Wer eine
+        zurückgegebene Speicherseite liest, findet dort meist noch, was
+        vorher darin stand. Mit
+        <code class="envar">SCALY_<wbr>POISON</code><code class="literal">=1</code> in der Umgebung
+        lassen beide Programme jede solche Speicherseite zuerst
+        überschreiben, und das Lesen scheitert sofort.
+        <code class="filename">tests/<wbr>run.sh</code> setzt die Variable für die
+        Suiten der Satzmaschine, für das Korpus und für beides unter
+        WebAssembly. Für eine von Hand gestartete Suite ist sie nur
+        gesetzt, wenn Sie auch das von Hand tun. Eine Änderung, die Speicher früher
+        zurückgibt, wird deshalb vor dem ganzen Lauf von Hand mit ihr
+        erprobt:</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_POISON=<span class="n">1</span> DAZZLE_PREBUILT=<span class="e">$PWD</span>/dazzle tests/dazzle/fot/run.sh</code></pre>
+</section>
+<section id="dev-testing-one-program" class="section">
+<h3 class="title"><span class="label">3.11.4. </span>Jede Suite prüft das eine Programm, das gebaut wurde, auf jedem System</h3>
+<p class="para">Die Satzmaschine wird an einer einzigen Stelle gebaut,
+        <code class="filename">tests/<wbr>dazzle/<wbr>build-<wbr>cli.sh</code>, und jede Suite
+        bekommt dieses Programm, auf einem Arbeitsplatzrechner wie unter
+        node (<code class="envar">DAZZLE_<wbr>PREBUILT</code>). Dieselben Skripte,
+        dieselben Testvorlagen und dieselben erwarteten Dateien gelten
+        für Linux, macOS, Windows und WebAssembly. Muss auf einem System
+        etwas anders gemacht werden – ein Zeilenende aus der Ausgabe
+        eines Programms entfernt, ein Name mit <code class="literal">.exe</code>
+        gebildet –, so geschieht das in
+        <code class="filename">tests/<wbr>platform.sh</code> oder in der Hülle unter
+        <code class="filename">tests/<wbr>win32/</code>, und die Suite bleibt, wie sie
+        ist. Eine Suite, die für ein System neu geschrieben ist, oder
+        eine erwartete Datei nur für ein System wäre ein zweiter
+        Maßstab, und von zwei Maßstäben lässt sich jeder für sich allein
+        erfüllen.</p>
+</section>
+<section id="dev-testing-skip-read" class="section">
+<h3 class="title"><span class="label">3.11.5. </span>Ein SKIP wird gelesen und nicht als gelungen gezählt</h3>
+<p class="para">Eine übersprungene Suite endet mit Status 0, damit ein
+        Rechner ohne Browser die übrigen trotzdem ausführen kann. Der
+        Preis dafür ist, dass „all suites PASS“ unter acht Zeilen mit
+        SKIP stehen kann, und unter zehn auf einem Rechner ohne ein
+        node, das startet. Wer etwas ändert, das eine Webseite benutzt –
+        die Bibliothek der Satzmaschine, etwas am Speicher, eine Routine
+        in C (<a class="xref" href="dev-building.html#dev-building-both">Abschnitt 2.7.4</a>) –, liest diese Zeilen
+        und führt die Suiten mit seiner Änderung dort aus, wo sie nicht
+        SKIP melden. Und eine Suite wird nur wegen etwas übersprungen,
+        das dem Rechner fehlt, und nennt es beim Namen. Lässt sich eine Prüfung
+        innerhalb einer Suite nicht ausführen, so ist das ein Fehlschlag
+        oder eine eigene Zeile, nie eine stille Auslassung. Der Workflow
+        eines Release läuft auf Rechnern, die alles haben; so erscheint
+        nichts, was überall übersprungen wurde.</p>
+</section>
+<section id="dev-testing-scratch" class="section">
+<h3 class="title"><span class="label">3.11.6. </span>Eine Suite schreibt in ein temporäres Verzeichnis</h3>
+<p class="para">Jedes Skript legt mit <b class="command">mktemp</b> ein eigenes
+        Verzeichnis an, kopiert seine Testvorlagen dorthin, führt das
+        Programm dort aus und entfernt das Verzeichnis am Ende. Neben
+        eine Testvorlage wird nichts geschrieben. Eine Datei, die im
+        Quellbaum zurückbliebe, würde der nächste Lauf als Testvorlage
+        lesen, oder sie käme versehentlich in einen Commit, oder sie
+        änderte – wenn sie <code class="filename made">catalog</code>
+        heißt –, was jedes spätere Parsen in diesem Verzeichnis findet
+        (<a class="xref" href="dev-parser.html#dev-parser-catalog-beside">Abschnitt 5.13.1</a>). Die Suiten der
+        Satzmaschine laufen nebeneinander; schrieben zwei von ihnen in
+        dasselbe Verzeichnis, ließe außerdem ab und zu die eine die
+        andere fehlschlagen.</p>
+</section>
+<section id="dev-testing-environment" class="section">
+<h3 class="title"><span class="label">3.11.7. </span>Eine Speichermessung gibt an, was die Laufzeitbibliothek behalten darf, oder schaltet das Behalten aus</h3>
+<p class="para"><span id="dev-testing-environment-indexterm-1" class="indexterm"></span><span id="dev-testing-environment-indexterm-2" class="indexterm"></span>Ein Lauf gibt jede Speicherseite zurück, die er genommen
+        hat, und trotzdem ist der Speicher einer Instanz in einer
+        Webseite noch keine feste Zahl. Von den Blöcken, die größer
+        als eine Speicherseite sind, behält die Laufzeitbibliothek von
+        Scaly bis zu vier der zuletzt freigegebenen, zusammen zwei
+        Megabyte, für die nächste Anforderung. Welche vier das sind,
+        hängt davon ab, in welcher Reihenfolge sie freigegeben wurden.
+        Der Speicher kommt deshalb erst spät und in Stufen zur Ruhe,
+        jeweils um einige Speicherseiten des Moduls. In welcher Runde
+        das geschieht, verschiebt sich mit allem, was vorher angefordert
+        wurde: mit dem Build, der Länge des Verzeichnisnamens, der Kopie
+        der Umgebung. Mit <code class="envar">SCALY_<wbr>POISON</code> in der Umgebung
+        behält die Laufzeitbibliothek nichts und gibt jeden Block sofort
+        zurück.</p>
+<p class="para">Ein Test könnte von einer Instanz mit der Umgebung der Shell
+        verlangen, dass ihr Speicher nach der letzten Runde nicht größer
+        ist als nach der zehnten. Sein Urteil hinge dann von der Shell
+        ab: Er gelänge, wenn die Variable gesetzt ist, wie unter
+        <code class="filename">tests/<wbr>run.sh</code>, und könnte, von Hand
+        gestartet, wegen einer solchen Stufe fehlschlagen, ohne dass Speicher
+        verloren geht. <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>
+        prüft stattdessen zweierlei, und beides hängt nicht von der
+        Shell ab. Den Instanzen, die gemessen werden, gibt der Test
+        selbst (<code class="filename">tests/<wbr>dazzle/<wbr>resident.mjs</code>) die
+        Variable, was immer in der Shell gesetzt ist. Wird nichts
+        behalten, so ist der Speicher nach der letzten Runde auf das
+        Byte so groß wie nach der zehnten, und ein Unterschied bedeutet,
+        dass etwas nicht zurückgegeben wurde. Außerdem wird eine Gruppe
+        von Dokumenten mit Schriftdateien noch einmal so gesetzt, wie
+        eine Webseite sie hat, ohne diese Variable und mit einer
+        zusätzlichen langen Variablen. Dort darf der Speicher am Ende um die zwei
+        Megabyte größer sein, die die Laufzeitbibliothek behalten darf,
+        und um nicht mehr. Ein Fehlschlag der ersten Prüfung wird vor
+        allem anderen mit mehr Runden (<code class="envar">ROUNDS</code>)
+        untersucht: Was nicht zurückgegeben wird, wächst mit
+        ihnen.</p>
+<p class="para">Eine neue Speichermessung wird ebenso angelegt. Soll sie
+        „kein Zuwachs“ nachweisen, so wird im gemessenen Prozess
+        ausgeschaltet, dass die Laufzeitbibliothek etwas behält. Soll sie
+        etwas über ein Programm aussagen, wie es wirklich läuft, so
+        nennt sie eine Schranke. Und ein Speichervergleich zwischen zwei
+        Ständen der Satzmaschine wird in einer einzigen Shell mit einer
+        einzigen Umgebung gemacht, die frühere Satzmaschine
+        zuerst.</p>
+</section>
+<section id="dev-testing-own-documents" class="section">
+<h3 class="title"><span class="label">3.11.8. </span>Im Quellbaum liegen nur Dokumente, die für diesen Zweck gemacht sind</h3>
+<p class="para">Am besten prüft man einen Parser mit Dokumenten, die niemand
+        für einen Test geschrieben hat, und solche Dokumente gehören
+        jemandem. Das Korpus enthält davon nur die fünf des
+        Scaly-Projekts; alles andere wurde für das Korpus gemacht. Wer
+        die Programme an eigenen Dokumenten prüfen will, legt sie
+        dorthin, wo <b class="command">git</b> laut Anweisung nicht
+        nachsieht: <code class="filename made">tests/<wbr>sgml/<wbr>corpus-<wbr>private/</code>
+        wird, wenn es vorhanden ist, in derselben Form mit dem Korpus
+        ausgeführt und kommt nie in einen Commit. Auch die Messung von
+        Zeit und Speicher liest Pfade des Rechners aus einer Datei
+        dieser Art. In der Zahl des Korpus sind allein die öffentlichen
+        Einträge gezählt. Ein Mangel, der mit einem solchen Dokument gefunden
+        wird, kommt als kleines, neu geschriebenes Dokument, das ihn
+        zeigt, in den Quellbaum.</p>
+</section>
+</section>
+<section id="dev-testing-change" class="section">
+<h2 class="title"><span class="label">3.12. </span>Welche Suiten nach einer Änderung fällig sind</h2>
+<p class="para">Alle, bevor die Änderung in ein Release kommt; der ganze Lauf
+      dauert vier Minuten. Während der Arbeit antwortet die Suite, die
+      der Änderung am nächsten liegt, in Sekunden, sobald das Programm
+      gebaut ist:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eine Änderung an</th>
+<th class="entry" scope="col">Zuerst</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">dem Parser</td>
+<td class="entry"><code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>, <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>; dann <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>run.sh</code>, denn auch ein Stylesheet wird geparst</td>
+</tr>
+<tr class="row"><td class="entry">dem Grove</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>grove/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">der Sprache oder der Verarbeitung</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>prims/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>engine/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>fot/<wbr>run.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">einem Backend des Originals</td>
+<td class="entry">dessen eigene Suite und <code class="filename">tests/<wbr>dazzle/<wbr>flowobj/<wbr>run.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">dem Umbruch der Seiten</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code>, <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code>, dann <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code> und <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">dem Speicher: einer zurückgegebenen Speicherseite, einer Region</td>
+<td class="entry">die nächstliegende Suite mit <code class="envar">SCALY_<wbr>POISON</code>, dann <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">der Kommandozeile, einer Meldung</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> und die Beispiele der Bücher</td>
+</tr>
+<tr class="row"><td class="entry">allem, was ein Sprachserver wissen könnte</td>
+<td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Was nach einer Änderung sonst noch fällig ist, steht in
+      <a class="xref" href="dev-change.html">Kapitel 21</a>: das README, diese Bücher und die
+      Programme anderer, die lesen, was dazzle schreibt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. dazzle bauen</span></a><a rel="next" class="next" href="dev-port.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Eine Portierung, und wie sie eine bleibt</span></a></nav>
+</footer>
+</body>
+</html>

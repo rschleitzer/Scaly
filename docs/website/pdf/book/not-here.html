@@ -13,6 +13,7 @@
 <link rel="prev" href="ref-beneath.html" title="Chapter 14. The Modules Beneath">
 <link rel="next" href="index-index.html" title="Index">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/not-here.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Appendix A. What Is Not Here</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-beneath.html" title="Chapter 14. The Modules Beneath"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/not-here.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="not-here" class="appendix">
@@ -146,7 +148,7 @@
 <li class="listitem"><p class="para"><span id="not-here-file-indexterm-1" class="indexterm"></span>No compression: the pages and the fonts are in the file as
           they are, the page of a PDF taken as an image is decoded, and
           any other image is as its own file compressed it; only
-          the two images made of a PNG with an alpha channel are
+          what is made of a PNG with an alpha channel is
           packed by the package, by run lengths. A file
           with much text is several times larger than a program that
           compresses would write it; a tool that rewrites PDF files
@@ -185,7 +187,7 @@
 <ul>
 <li class="listitem"><p class="para"><span id="not-here-checks-indexterm-1" class="indexterm"></span>No error reports. A procedure that takes a file answers -1
           for one it cannot use, and does not say why. A call that
-          names a font, an image or a page there is not does nothing,
+          names a font or an image there is not does nothing,
           and a question about one answers 0, false or nothing; so does
           a destination or a link before the first page, or a step of a
           path that was not begun. None of it stops the program, and

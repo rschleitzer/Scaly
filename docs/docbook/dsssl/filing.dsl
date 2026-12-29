@@ -38,8 +38,11 @@
 ;; rules of a language a stylesheet has defined, so the order is written
 ;; here: a group for each place in the alphabet, in it the letters that
 ;; share the place -- small and capital together, the plain letter before
-;; those with a mark. A letter that is in no group is filed behind all of
-;; them, under itself.
+;; those with a mark. So a letter with a mark is filed AS its plain
+;; letter and headed by it (a German a, o or u with two dots under A, O
+;; or U, as a German dictionary has them), and only tells apart what is
+;; the same but for the mark. A letter that is in no group is filed
+;; behind all of them, under itself.
 (define %index-alphabet%
   '(
     (" ")
@@ -92,6 +95,14 @@
                                          out
                                          (cons (list capital g p small capital) out)))))))))))
 
+;; The letters that are filed as their plain letter TWICE: the German
+;; sharp s is "ss", as a German dictionary files it -- so "Fusion" stands
+;; before the foot written with it, where one s alone would put the foot
+;; first. Of two texts that are the same but for it, the one with two
+;; plain letters comes first. It holds for every language: a text
+;; without the letter is filed as it ever was.
+(define %index-doubled% '(#\U-00DF))
+
 ;; The signs: what is no letter and no digit. A term is filed by its
 ;; letters and digits whatever signs stand in it or before it
 ;; (%index-file-by-letters%: "-a" under A, "%bf-size%" under B), and the
@@ -124,6 +135,18 @@
                  (if (and %index-file-by-letters% (null? places))
                      (loop (cdr cs) places among cases signs head)
                      (loop (cdr cs) (cons (cadr known) places) (cons 0 among) (cons 0 cases) signs head)))
+                ((and known (member c %index-doubled%))
+                 ;; (two places of its plain letter, and a letter's head)
+                 (loop (cdr cs)
+                       (cons (cadr known) (cons (cadr known) places))
+                       (cons 0 (cons (caddr known) among))
+                       (cons 0 (cons 0 cases))
+                       signs
+                       (if head
+                           head
+                           (string (list-ref (assoc (string-ref (car (list-ref %index-alphabet% (cadr known))) 0)
+                                                    %index-characters%)
+                                             4)))))
                 (known
                  (loop (cdr cs)
                        (cons (cadr known) places)

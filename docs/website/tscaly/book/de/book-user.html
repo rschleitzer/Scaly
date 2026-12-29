@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benutzerhandbuch – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="index.html" title="Das tscaly-Buch">
+<link rel="prev" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="next" href="user-intro.html" title="Kapitel 1. Was tscaly ist">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../book-user.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><span aria-current="page">Benutzerhandbuch</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="index-install.html" title="Stichwortverzeichnis"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.html" title="Das tscaly-Buch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="user-intro.html" title="Kapitel 1. Was tscaly ist"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../book-user.html">English</a></nav>
+</header>
+<main id="text">
+<section id="book-user" class="book">
+<header class="titlepage">
+<h1 class="title">Benutzerhandbuch</h1>
+<p class="subtitle" role="doc-subtitle">Der Compiler, wie er ist: was er bekommt, was er antwortet und wie das gemessen wird</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">Die Anleitung zu tscaly: was das Programm ist und wie es
+          seine Dateien und seine Kommandozeile bekommt, was es prüft
+          und erzeugt, seine Diagnosen, was vom Original portiert ist
+          und was nicht, wie seine Antworten im Vergleich mit denen des
+          Originals ausfallen, seine Leistung und wie man sie
+          misst. Der Anhang führt die Optionen auf.</p>
+<p class="para">Dies ist das zweite der drei Bücher des
+          <cite class="citetitle">tscaly-Buchs</cite>. Wie der Compiler gebaut
+          wird, ist Thema von <cite class="citetitle">Installation</cite>; wie
+          die Portierung gemacht ist, steht im
+          <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
+</div>
+<div class="legalnotice">
+<p class="para">tscaly ist ein abgeleitetes Werk von
+          microsoft/typescript-go, Copyright (c) Microsoft Corporation, und
+          wird wie das Original unter der Apache License, Version 2.0,
+          verbreitet. Den Text der Lizenz enthält die Datei
+          <code class="filename">LICENSE</code> des Repositorys, die Urhebervermerke
+          enthält <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>.
+          Dieses Buch liegt in diesem Repository und wird mit ihm
+          verbreitet.</p>
+<p class="para">Das Buch ist in DocBook geschrieben und wird von dazzle mit den
+          dazy-Stylesheets für DocBook gesetzt.
+          Diese Stylesheets sind kein Teil des Repositorys: Sie gehören zu
+          dazy und stehen unter der MIT License.</p>
+</div>
+<p class="releaseinfo">Ein erster Entwurf</p>
+</div>
+<p class="also"><a href="tscaly-user.pdf">Dieses Buch als PDF</a></p>
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="user-intro.html"><span class="label">Kapitel 1. </span>Was tscaly ist</a><ol>
+<li class="section"><a href="user-intro.html#user-intro-why"><span class="label">1.1. </span>Warum es diese Portierung gibt</a></li>
+<li class="section"><a href="user-intro.html#user-intro-ported"><span class="label">1.2. </span>Was portiert ist</a></li>
+<li class="section"><a href="user-intro.html#user-intro-form"><span class="label">1.3. </span>Welche Form es heute hat</a></li>
+<li class="section"><a href="user-intro.html#user-intro-licence"><span class="label">1.4. </span>Lizenz</a></li>
+<li class="section"><a href="user-intro.html#user-intro-books"><span class="label">1.5. </span>Die drei Bücher</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-command-line.html"><span class="label">Kapitel 2. </span>Die Kommandozeile</a><ol>
+<li class="section"><a href="user-command-line.html#user-command-line-program"><span class="label">2.1. </span>Die eigenen Argumente des Programms</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-scenario"><span class="label">2.2. </span>Die Szenariendatei</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-answer"><span class="label">2.3. </span>Was das Programm ausgibt</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-status"><span class="label">2.4. </span>Die Exit-Status eines Befehls</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-script"><span class="label">2.5. </span>Das Skript des Buchs für Szenarien</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-arguments"><span class="label">2.6. </span>Wie die Argumente des Befehls gelesen werden</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-order"><span class="label">2.7. </span>Was ein Befehl tut, in der Reihenfolge seiner Entscheidungen</a><ol>
+<li class="section"><a href="user-command-line.html#user-command-line-help"><span class="label">2.7.1. </span>Hilfe, alle Optionen, die Version</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-init"><span class="label">2.7.2. </span>Eine neue Konfigurationsdatei</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-project"><span class="label">2.7.3. </span>Ein Projekt und seine Konfigurationsdatei</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-show"><span class="label">2.7.4. </span>Die Konfiguration und die Dateien anzeigen</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-command-line.html#user-command-line-build"><span class="label">2.8. </span>Der Build-Befehl und das Überwachen</a></li>
+<li class="section"><a href="user-command-line.html#user-command-line-environment"><span class="label">2.9. </span>Die Umgebung</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-compiling.html"><span class="label">Kapitel 3. </span>Prüfen und Erzeugen</a><ol>
+<li class="section"><a href="user-compiling.html#user-compiling-project"><span class="label">3.1. </span>Ein Projekt</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-config"><span class="label">3.2. </span>Die Konfigurationsdatei</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-checked"><span class="label">3.3. </span>Was geprüft wird</a><ol>
+<li class="section"><a href="user-compiling.html#user-compiling-javascript"><span class="label">3.3.1. </span>JavaScript und JSX</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-compiling.html#user-compiling-emitted"><span class="label">3.4. </span>Was erzeugt wird</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-targets"><span class="label">3.5. </span>Zielversionen</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-modules"><span class="label">3.6. </span>Modulformate</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-libraries"><span class="label">3.7. </span>Die Vorgabebibliotheken</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-project-on-disk"><span class="label">3.8. </span>Ein Projekt auf der Platte, mit dem Skript des Repositorys</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-build"><span class="label">3.9. </span>Mehrere Projekte: <code class="option"><span class="nb">--b</span>uild</code></a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-incremental"><span class="label">3.10. </span>Inkrementelle Kompilierung</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-watch"><span class="label">3.11. </span>Überwachen</a></li>
+<li class="section"><a href="user-compiling.html#user-compiling-statistics"><span class="label">3.12. </span>Was eine Kompilierung über sich selbst sagt</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-diagnostics.html"><span class="label">Kapitel 4. </span>Diagnosen</a><ol>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-formats"><span class="label">4.1. </span>Die beiden Formate</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-parts"><span class="label">4.2. </span>Was eine Diagnose enthält</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-codes"><span class="label">4.3. </span>Codes, Kategorien und Texte</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-summary"><span class="label">4.4. </span>Die Zusammenfassung</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-status"><span class="label">4.5. </span>Der Exit-Status, der dazugehört</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-locale"><span class="label">4.6. </span>Meldungen in anderen Sprachen</a></li>
+<li class="section"><a href="user-diagnostics.html#user-diagnostics-unported"><span class="label">4.7. </span>Wenn die Portierung etwas nicht kann</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-ported.html"><span class="label">Kapitel 5. </span>Was portiert ist und was nicht</a><ol>
+<li class="section"><a href="user-ported.html#user-ported-program"><span class="label">5.1. </span>Das Programm spielt Szenarien nach und ist kein <b class="command">tsc</b></a></li>
+<li class="section"><a href="user-ported.html#user-ported-packages"><span class="label">5.2. </span>Die Pakete der Referenz und die Dateien der Portierung</a></li>
+<li class="section"><a href="user-ported.html#user-ported-stops"><span class="label">5.3. </span>Wo die Portierung sagt, dass sie anhält</a><ol>
+<li class="section"><a href="user-ported.html#user-ported-stops-seen"><span class="label">5.3.1. </span>Einen Stopp ansehen</a></li>
+<li class="section"><a href="user-ported.html#user-ported-stops-driver"><span class="label">5.3.2. </span>Die Stopps des Treibers</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-ported.html#user-ported-checker"><span class="label">5.4. </span>Der Checker, Funktion für Funktion</a></li>
+<li class="section"><a href="user-ported.html#user-ported-transformers"><span class="label">5.5. </span>Die Transformer, einer nach dem anderen</a></li>
+<li class="section"><a href="user-ported.html#user-ported-driver"><span class="label">5.6. </span>Der Treiber: Bauen, Überwachen, inkrementell kompilieren</a></li>
+<li class="section"><a href="user-ported.html#user-ported-absent"><span class="label">5.7. </span>Wozu es hier keine Datei gibt</a></li>
+<li class="section"><a href="user-ported.html#user-ported-messages"><span class="label">5.8. </span>Die Texte der Meldungen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-conformance.html"><span class="label">Kapitel 6. </span>Wie seine Antworten mit denen des Originals übereinstimmen</a><ol>
+<li class="section"><a href="user-conformance.html#user-conformance-compared"><span class="label">6.1. </span>Was verglichen wird</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-outcomes"><span class="label">6.2. </span>Die Ausgänge</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-stages"><span class="label">6.3. </span>Das Korpus und seine Stufen</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-run"><span class="label">6.4. </span>Der Befehl, und was ein Lauf ergab</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-accepted"><span class="label">6.5. </span>Akzeptierte Abweichungen</a><ol>
+<li class="section"><a href="user-conformance.html#user-conformance-accepted-sites"><span class="label">6.5.1. </span>Zwei Listen, die keine Listen von Abweichungen sind</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-conformance.html#user-conformance-cases"><span class="label">6.6. </span>Ganze Fälle: JavaScript und Diagnosen</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-driver"><span class="label">6.7. </span>Die Kommandozeile</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-limits"><span class="label">6.8. </span>Was die Zahlen nicht sagen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-performance.html"><span class="label">Kapitel 7. </span>Leistung, und wie sie gemessen wird</a><ol>
+<li class="section"><a href="user-performance.html#user-performance-warning"><span class="label">7.1. </span>Bevor etwas gemessen wird</a></li>
+<li class="section"><a href="user-performance.html#user-performance-scenario"><span class="label">7.2. </span>Ein Projekt als Szenario</a></li>
+<li class="section"><a href="user-performance.html#user-performance-replay"><span class="label">7.3. </span>Das Nachspielen, das gemessen wird</a></li>
+<li class="section"><a href="user-performance.html#user-performance-checkers"><span class="label">7.4. </span>Wie viele Checker, und wie weit der Lauf kam</a></li>
+<li class="section"><a href="user-performance.html#user-performance-runwatch"><span class="label">7.5. </span>Unter Aufsicht</a></li>
+<li class="section"><a href="user-performance.html#user-performance-vscode"><span class="label">7.6. </span>Die Messung an Visual Studio Code</a><ol>
+<li class="section"><a href="user-performance.html#user-performance-vscode-readme"><span class="label">7.6.1. </span>Was das Dokument des Repositorys berichtet</a></li>
+<li class="section"><a href="user-performance.html#user-performance-vscode-run"><span class="label">7.6.2. </span>Ein Lauf für dieses Buch</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-performance.html#user-performance-pgo"><span class="label">7.7. </span>Mit einem Profil bauen</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="user-options.html"><span class="label">Anhang A. </span>Die Optionen</a><ol>
+<li class="section"><a href="user-options.html#user-options-reading"><span class="label">A.1. </span>Wie die Tabellen zu lesen sind</a></li>
+<li class="section"><a href="user-options.html#user-options-compiler"><span class="label">A.2. </span>Die Optionen des Compilers</a><ol>
+<li class="section"><a href="user-options.html#user-options-command-line-options"><span class="label">A.2.1. </span>Kommandozeilenoptionen (Command-line Options)</a></li>
+<li class="section"><a href="user-options.html#user-options-output-formatting"><span class="label">A.2.2. </span>Formatierung der Ausgabe (Output Formatting)</a></li>
+<li class="section"><a href="user-options.html#user-options-compiler-diagnostics"><span class="label">A.2.3. </span>Diagnosen des Compilers (Compiler Diagnostics)</a></li>
+<li class="section"><a href="user-options.html#user-options-projects"><span class="label">A.2.4. </span>Projekte (Projects)</a></li>
+<li class="section"><a href="user-options.html#user-options-emit"><span class="label">A.2.5. </span>Emit</a></li>
+<li class="section"><a href="user-options.html#user-options-type-checking"><span class="label">A.2.6. </span>Typprüfung (Type Checking)</a></li>
+<li class="section"><a href="user-options.html#user-options-watch-and-build-modes"><span class="label">A.2.7. </span>Überwachungs- und Build-Modus (Watch and Build Modes)</a></li>
+<li class="section"><a href="user-options.html#user-options-language-and-environment"><span class="label">A.2.8. </span>Sprache und Umgebung (Language and Environment)</a></li>
+<li class="section"><a href="user-options.html#user-options-modules"><span class="label">A.2.9. </span>Module (Modules)</a></li>
+<li class="section"><a href="user-options.html#user-options-javascript-support"><span class="label">A.2.10. </span>Unterstützung für JavaScript (JavaScript Support)</a></li>
+<li class="section"><a href="user-options.html#user-options-interop-constraints"><span class="label">A.2.11. </span>Einschränkungen für das Zusammenspiel (Interop Constraints)</a></li>
+<li class="section"><a href="user-options.html#user-options-completeness"><span class="label">A.2.12. </span>Vollständigkeit (Completeness)</a></li>
+<li class="section"><a href="user-options.html#user-options-editor-support"><span class="label">A.2.13. </span>Unterstützung für Editoren (Editor Support)</a></li>
+<li class="section"><a href="user-options.html#user-options-without-a-group"><span class="label">A.2.14. </span>Ohne Gruppe</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-options.html#user-options-watch"><span class="label">A.3. </span>Die Optionen des Überwachens</a></li>
+<li class="section"><a href="user-options.html#user-options-build"><span class="label">A.4. </span>Die Optionen eines Builds</a></li>
+<li class="section"><a href="user-options.html#user-options-shared"><span class="label">A.5. </span>Was ein Build mit einer Kompilierung gemeinsam hat</a></li>
+<li class="section"><a href="user-options.html#user-options-keys"><span class="label">A.6. </span>Die Schlüsselwörter</a></li>
+<li class="section"><a href="user-options.html#user-options-codes"><span class="label">A.7. </span>Die Codes, auf die der Probelauf stieß</a></li>
+<li class="section"><a href="user-options.html#user-options-again"><span class="label">A.8. </span>Wie die Tabellen entstehen</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-index.html">Stichwortverzeichnis</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="index-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Stichwortverzeichnis</span></a><a rel="next" class="next" href="user-intro.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 1. Was tscaly ist</span></a></nav>
+</footer>
+</body>
+</html>

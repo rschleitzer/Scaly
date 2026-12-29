@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Woraus tscaly besteht – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="next" href="dev-building.html" title="Kapitel 2. tscaly bauen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-overview.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 1. Woraus tscaly besteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-building.html" title="Kapitel 2. tscaly bauen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-overview.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Woraus tscaly besteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>Der Quellbaum</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-three"><span class="label">1.2. </span>Drei Pakete, jedes auf den vorigen aufgebaut</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tsbase"><span class="label">1.3. </span>Das Paket tsbase, Datei für Datei</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tscaly"><span class="label">1.4. </span>Das Paket tscaly, Datei für Datei</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tsdriver"><span class="label">1.5. </span>Das Paket tsdriver, Datei für Datei</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-programs"><span class="label">1.6. </span>Die Programme</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tools"><span class="label">1.7. </span>Die Suite, die Werkzeuge, das Submodul</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-way"><span class="label">1.8. </span>Der Weg einer Datei durch den Compiler</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-licence"><span class="label">1.9. </span>Die Lizenzgrenze im Aufbau des Repositorys</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tasks"><span class="label">1.10. </span>Wohin sich wendet, wer eine Aufgabe hat</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-code-out"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeit oder Standardbibliothek von Scaly</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-spdx"><span class="label">1.11.2. </span>Jede Quelldatei beginnt mit der Zeile ihrer Lizenz</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-below"><span class="label">1.11.3. </span>Ein Paket liest nur die Pakete darunter</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-order"><span class="label">1.11.4. </span>Ein Modul hat seinen Platz in der Wurzeldatei, und der Grund steht daneben</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-generated"><span class="label">1.11.5. </span>Eine generierte Datei wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-one-dump"><span class="label">1.11.6. </span>Was ein Maßstab ausgibt, hat einen einzigen Rumpf, und der liegt in einem Paket</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-not-copied"><span class="label">1.11.7. </span>Aus dem Submodul wird nichts herauskopiert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-overview.html#dev-overview-tests"><span class="label">1.12. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-overview-indexterm-1" class="indexterm"></span>tscaly besteht aus drei Paketen in Scaly, dreizehn kleinen Programmen,
+    die auf ihnen aufbauen, einer Suite, die beides an der Referenz
+    prüft, und den Werkzeugen, die einen Teil der Quellen schreiben. Dieses Kapitel ist die
+    Landkarte. Es sagt, wo jedes Stück liegt und welchen Teil der Referenz
+    jede Datei portiert. Außerdem verfolgt es den Weg einer TypeScript-Datei
+    vom Szenario bis zur Diagnose und zur erzeugten Datei, Durchgang für
+    Durchgang, und nennt dabei die Typen und Aufrufe beim Namen. Auf die
+    einzelnen Durchgänge gehen die Kapitel von
+    <a class="xref" href="part-dev-compiler.html">Teil III</a> ein; dieses hier sagt, wohin sich
+    wendet, wer eine Aufgabe hat.</p>
+<p class="para">„Die Referenz“ ist hier und in jedem Kapitel dieses Handbuchs der
+    in Go geschriebene TypeScript-Compiler, microsoft/typescript-go, auf dem
+    Stand des Commits, den <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> nennt. Die
+    Pakete dieses Compilers heißen hier, wie sie dort heißen:
+    <code class="filename made">internal/<wbr>checker</code> und so weiter.</p>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.1. </span>Der Quellbaum</h2>
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>Außerhalb von <code class="filename">packages/</code> enthält das
+      Repository wenig: die beiden Dokumente
+      <code class="filename">README.md</code> und <code class="filename">LICENSE</code>,
+      die Dateien <code class="filename">.gitignore</code> und
+      <code class="filename">.gitmodules</code>, von denen die zweite das Submodul
+      nennt, und diese Bücher in <code class="filename">book/</code>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 44%"><col style="width: 22%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Verzeichnis oder Datei</th>
+<th class="entry" scope="col">Was es enthält</th>
+<th class="entry" scope="col">Kapitel</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code></td>
+<td class="entry">Das Paket <code class="literal">tsbase</code>: die Wurzeldatei <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code> und 37 Module – die Konstantentabellen, der Scanner, der Baum, der Parser</td>
+<td class="entry"><a class="xref" href="dev-base.html">Kapitel 7</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code></td>
+<td class="entry">Das Paket <code class="literal">tscaly</code>: die Wurzeldatei <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly<wbr>.scaly</code>, 13 Module – Binder, Programm, Checker, Printer, Emitter – und neben der Wurzeldatei die dreizehn Programme <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_*.scaly</code></td>
+<td class="entry"><a class="xref" href="dev-checker.html">Kapitel 8</a>, <a class="xref" href="dev-emit.html">Kapitel 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code></td>
+<td class="entry">Das Paket <code class="literal">tsdriver</code>: die Wurzeldatei <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver<wbr>.scaly</code> und 10 Module – die Optionen, das Programm, das mit einem Dateisystem arbeitet, die Kommandozeile von <b class="command">tsc</b></td>
+<td class="entry"><a class="xref" href="dev-driver.html">Kapitel 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>published</code></td>
+<td class="entry">Das Register der veröffentlichten Versionen des Pakets <code class="literal">tscaly</code></td>
+<td class="entry"><a class="xref" href="dev-release.html">Kapitel 13</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/</code></td>
+<td class="entry">Die Suite: das Laufskript <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, die Programme in Go, die die Referenz fragen (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>), das Testgerüst in Python, die eigenen Fälle der Portierung (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code>), die Liste der akzeptierten Abweichungen</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Kapitel 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/</code></td>
+<td class="entry">Die Generatoren der generierten Quellen, Werkzeuge, die die Quellen nach einer bestimmten Art von Fehlern durchsuchen, die beiden Skripte für eine Version und <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/</code>, die Messung</td>
+<td class="entry"><a class="xref" href="dev-overview.html#dev-overview-tools">Abschnitt 1.7</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>_submodules/</code></td>
+<td class="entry">Der Ort des Submoduls <code class="filename made">typescript<span class="nb">-g</span>o</code>: die Referenz und in ihr das Korpus, über das die Suite läuft. In einem einfachen Klon ist das Verzeichnis des Submoduls vorhanden und leer</td>
+<td class="entry"><a class="xref" href="dev-upstream.html">Kapitel 11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>, <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>, <code class="filename">packages/<wbr>tscaly/<wbr>LICENSE</code></td>
+<td class="entry">Herkunft, portierter Commit und Änderungserklärung; der Urhebervermerk; die Lizenz. Auch die beiden anderen Pakete haben diese drei Dateien</td>
+<td class="entry"><a class="xref" href="dev-overview.html#dev-overview-licence">Abschnitt 1.9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book/</code></td>
+<td class="entry">Diese Bücher</td>
+<td class="entry"><a class="xref" href="dev-books.html">Kapitel 14</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Quellen eines Pakets liegen zwei Ebenen unter seinem Namen –
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code> –,
+      denn gefunden wird ein Scaly-Paket unter
+      <code class="filename made">packages/<wbr><var class="replaceable">Name</var>/<wbr><var class="replaceable">Version</var>/</code>
+      (<a class="xref" href="dev-building.html#dev-building-packages">Abschnitt 2.2</a>). Was nicht zu den Quellen
+      des Pakets gehört – das Submodul, die Tests, die Werkzeuge, die
+      Dokumente –, liegt über dem Versionsverzeichnis, wo der Compiler
+      nicht liest. Wie viele Module jedes Paket hat, sagt ein
+      Befehl:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">for</span> p <span class="k">in</span> tsbase tscaly tsdriver; <span class="k">do</span> <span class="k">echo</span> <span class="s">"$p $(ls ../../../packages/$p/[0-9]*/$p/*.scaly | grep -c .)"</span>; <span class="k">done</span></code></pre>
+<pre class="screen">
+tsbase 37
+tscaly 13
+tsdriver 10</pre>
+<p class="para">(Die Befehle dieses Handbuchs sind für jemanden geschrieben, der
+      im Verzeichnis mit den Beispielen des Kapitels steht, hier also in
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>overview/</code>. Die Wurzel des
+      Repositorys liegt deshalb drei Ebenen höher. Wie die Befehle erneut
+      ausgeführt werden, sagt <a class="xref" href="dev-books.html">Kapitel 14</a>.)</p>
+</section>
+<section id="dev-overview-three" class="section">
+<h2 class="title"><span class="label">1.2. </span>Drei Pakete, jedes auf den vorigen aufgebaut</h2>
+<p class="para"><span id="dev-overview-three-indexterm-1" class="indexterm"></span><span id="dev-overview-three-indexterm-2" class="indexterm"></span><span id="dev-overview-three-indexterm-3" class="indexterm"></span><span id="dev-overview-three-indexterm-4" class="indexterm"></span>Die Portierung ist ein einziges Programm, aufgeteilt in
+      drei Pakete, die der Reihenfolge folgen, in der ein Compiler
+      arbeitet: <code class="literal">tsbase</code> liest nichts aus den beiden
+      anderen, <code class="literal">tscaly</code> deklariert
+      <code class="literal">tsbase</code>, und <code class="literal">tsdriver</code>
+      deklariert beide. Aufgeteilt ist sie um des Builds willen. Ein
+      Scaly-Paket wird als Ganzes kompiliert, und allein
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code> hat
+      mehr als 150 000 Zeilen. Bei drei Paketen werden nach einer
+      Änderung am Checker Scanner und Parser nicht noch einmal kompiliert
+      und nach einer Änderung am Treiber der Checker nicht (was
+      aufbewahrt wird, sagt <a class="xref" href="dev-building.html#dev-building-cache">Abschnitt 2.5</a>). Die
+      Wurzeldateien sagen es in ihren ersten Zeilen:
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code> ist „a
+      package of its own so that a change above it does not compile it
+      again; nothing here reaches the binder, the checker or the driver“
+      (ein eigenes Paket, damit es bei einer Änderung darüber nicht noch
+      einmal kompiliert wird; nichts hier greift auf den Binder, den
+      Checker oder den Treiber zu).</p>
+<p class="para"><span id="dev-overview-three-indexterm-5" class="indexterm"></span>Diese Aufteilung ist nicht die der Referenz. Die Referenz ist
+      viel feiner unterteilt: Ihr Verzeichnis
+      <code class="filename made">internal/</code> hat allein auf der
+      obersten Ebene fast fünfzig Pakete. Ein Modul der Portierung
+      entspricht meist einem davon oder dem Teil eines Pakets, den die
+      Portierung braucht, und welchem, sagt der Kommentar im Kopf jeder
+      Datei. Aus diesen Köpfen sind die drei folgenden Tabellen
+      entstanden.</p>
+<p class="para"><span id="dev-overview-three-indexterm-6" class="indexterm"></span>Eine Wurzeldatei tut zweierlei: Sie deklariert die Pakete,
+      auf denen sie aufbaut (<code class="literal">package tsbase
+      0.1.0</code>), und sie zählt ihre Module in einer bestimmten
+      Reihenfolge auf. Diese Reihenfolge ist weder alphabetisch noch
+      beliebig: Ein Modul steht hinter den Modulen, deren Konstanten und
+      Typen es liest. In den drei Wurzeldateien sagt der Kommentar über
+      einer <code class="literal">module</code>-Zeile, was das Modul ist und, wenn
+      es auf seinen Platz ankommt, hinter welchen anderen es stehen muss
+      und warum. Ein neues Modul bekommt dort seinen Platz, mit der
+      Begründung (<a class="xref" href="dev-overview.html#dev-overview-order">Abschnitt 1.11.4</a>).</p>
+</section>
+<section id="dev-overview-tsbase" class="section">
+<h2 class="title"><span class="label">1.3. </span>Das Paket tsbase, Datei für Datei</h2>
+<p class="para"><span id="dev-overview-tsbase-indexterm-1" class="indexterm"></span>Der unterste Teil der Portierung, mit vier Arten von Dateien:
+      Tabellen, die ein Generator aus der Referenz schreibt, von Hand
+      geschriebene Tabellen, die portierten Module und die Instrumente.
+      Instrumente sind Module, die nichts portieren; sie liefern bei einem
+      Vergleich mit der Referenz die Seite der Portierung
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Auf den Scanner, den Baum und den
+      Parser geht <a class="xref" href="dev-base.html">Kapitel 7</a> ein.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 36%"><col style="width: 32%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie enthält</th>
+<th class="entry" scope="col">Woraus sie entstanden ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Kind<wbr>.scaly</code></td>
+<td class="entry">Die Syntaxarten, jede eine ganze Zahl, in der Reihenfolge der Referenz</td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>kind_<wbr>generated.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkind.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Keywords<wbr>.scaly</code></td>
+<td class="entry">Die Schlüsselwörter und die Frage, ob ein Bezeichner eines ist</td>
+<td class="entry">Die Map der Schlüsselwörter in <code class="filename made">internal/<wbr>scanner/<wbr>scanner.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genkeywords.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeId<wbr>.scaly</code></td>
+<td class="entry">Die Codepunkte, mit denen ein Bezeichner beginnen und weitergehen darf</td>
+<td class="entry"><code class="filename made">internal/<wbr>stringutil/<wbr>identifier_<wbr>parts_<wbr>generated.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicode.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeProps<wbr>.scaly</code></td>
+<td class="entry">Die Unicode-Eigenschaften, die ein regulärer Ausdruck nennen darf</td>
+<td class="entry"><code class="filename made">internal/<wbr>scanner/<wbr>unicodeproperties.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodeprops.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsCase<wbr>.scaly</code></td>
+<td class="entry">Die Umwandlungen in Groß- und Kleinbuchstaben, wie ECMAScript sie festlegt</td>
+<td class="entry"><code class="filename made">internal/<wbr>stringutil/<wbr>js_<wbr>case_<wbr>generated.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjscase.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeCase<wbr>.scaly</code></td>
+<td class="entry">Die einfachen Umwandlungen zwischen Groß- und Kleinbuchstaben aus Gos eigener Bibliothek; mit ihnen wird gemessen, wie nah ein Schreibvorschlag liegt</td>
+<td class="entry">Die Go-Toolchain, nicht das Submodul, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsxEntities<wbr>.scaly</code></td>
+<td class="entry">Die benannten Zeichenentitäten von JSX</td>
+<td class="entry"><code class="filename made">internal/<wbr>transformers/<wbr>jsxtransforms/<wbr>jsx.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genjsxentities.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticCodes<wbr>.scaly</code></td>
+<td class="entry">Die Nummern der Diagnosen, unter den Namen der Referenz mit <code class="literal">Diag</code> davor</td>
+<td class="entry"><code class="filename made">internal/<wbr>diagnostics/<wbr>diagnostics_<wbr>generated.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendiagnostics.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticMessages<wbr>.scaly</code></td>
+<td class="entry">Text und Kategorie jeder Meldung, zu ihrer Nummer</td>
+<td class="entry">Dieselbe Datei, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genmessages.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>SymbolFlags<wbr>.scaly</code></td>
+<td class="entry">Die Flags eines Symbols und die Mengen, mit denen eine Deklaration nicht zusammengeführt werden darf</td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>symbolflags.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gensymbolflags.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TypeFlags<wbr>.scaly</code></td>
+<td class="entry">Die Flags eines Typs; ihre Bitpositionen bestimmen die Reihenfolge der Member einer Union</td>
+<td class="entry"><code class="filename made">internal/<wbr>checker/<wbr>types.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentypeflags.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DeclarationKinds<wbr>.scaly</code></td>
+<td class="entry">Welche Arten von Knoten Deklarationen sind</td>
+<td class="entry">Abgeleitet aus <code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gendeclarationkinds.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FeatureMap<wbr>.scaly</code></td>
+<td class="entry">Welche Bibliothek welchem Typ welche Eigenschaft hinzufügt, für den Hinweis, eine andere Bibliothek einzustellen</td>
+<td class="entry">Eine Tabelle aus <code class="filename made">internal/<wbr>checker/<wbr>utilities.go</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfeaturemap.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TsOptionDecls<wbr>.scaly</code></td>
+<td class="entry">Die Deklarationen der Optionen des Compilers</td>
+<td class="entry"><code class="filename made">internal/<wbr>tsoptions</code>, durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gentsoptions.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TokenFlags<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>NodeFlags<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ModifierFlags<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FunctionFlags<wbr>.scaly</code></td>
+<td class="entry">Die Flags eines Tokens, eines Knotens, eines Modifikators, einer Funktion</td>
+<td class="entry">Von Hand, jede nach der gleichnamigen Datei in <code class="filename made">internal<span class="nb">/a</span>st</code> (<code class="filename made">tokenflags.go</code> und so weiter)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ScriptTarget<wbr>.scaly</code></td>
+<td class="entry">Die Sprachversionen, mit denen der portierte Code vergleicht</td>
+<td class="entry">Von Hand, nach <code class="filename made">internal/<wbr>core/<wbr>compileroptions.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">DiagnosticList</code>: die Liste, an die Scanner und Parser ihre Diagnosen anhängen</td>
+<td class="entry">Die Diagnosenliste des Parsers und <code class="code">ast.Diagnostic</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>jsnum<wbr>.scaly</code></td>
+<td class="entry">Die Zahlen von ECMAScript: aus Text eine Zahl, aus einer Zahl Text, und die Operationen mit ihnen</td>
+<td class="entry"><code class="filename made">internal/<wbr>jsnum</code> und der Teil von Gos <code class="code">strconv</code>, auf dem es beruht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>scanner<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Scanner</code>, mit der Grammatik der regulären Ausdrücke</td>
+<td class="entry"><code class="filename made">internal/<wbr>scanner/<wbr>scanner.go</code>, <code class="filename made">internal/<wbr>scanner/<wbr>regexp.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code></td>
+<td class="entry">Der Baum: <code class="classname">AstNode</code> und die Union <code class="classname">NodeData</code>; dazu <code class="classname">Symbol</code>, <code class="classname">SymbolTable</code> und <code class="classname">FlowNode</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>ast/<wbr>ast.go</code>, <code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code>; die letzten drei aus <code class="filename made">internal/<wbr>ast/<wbr>symbol.go</code> und <code class="filename made">internal/<wbr>ast/<wbr>flow.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>tspath<wbr>.scaly</code></td>
+<td class="entry">Was die Portierung über einen Pfad und den Namen einer Datei wissen will</td>
+<td class="entry">Der Teil von <code class="filename made">internal/<wbr>tspath</code>, nach dem gefragt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>parser<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Parser</code>, mit dem Parser für JSDoc</td>
+<td class="entry"><code class="filename made">internal/<wbr>parser/<wbr>parser.go</code> und die Dateien daneben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>semver<wbr>.scaly</code></td>
+<td class="entry">Versionen und Versionsbereiche, wie eine <code class="filename made">package.json</code> sie schreibt</td>
+<td class="entry"><code class="filename made">internal/<wbr>semver</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>xxh3<wbr>.scaly</code></td>
+<td class="entry">Das Hashverfahren XXH3</td>
+<td class="entry">Eine Abhängigkeit der Referenz, <code class="code">github<wbr>.com/<wbr>zeebo<span class="nb">/x</span>xh3</code>; der Kopf der Datei enthält den eigenen Vermerk dieses Werks</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>inflate<wbr>.scaly</code></td>
+<td class="entry">Ein Leser für gzip, für die übersetzten Meldungen</td>
+<td class="entry">Keine Portierung: nach RFC 1951 und RFC 1952 geschrieben (die Referenz ruft Gos Bibliothek auf)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>addressindex<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">AddressIndex</code>: von der Adresse eines Objekts zur Zeile einer Tabelle</td>
+<td class="entry">Keine Portierung: tritt an die Stelle der Maps, deren Schlüssel in der Referenz ein Zeiger ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TokenDump<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>AstDump<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>JsDocDump<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FlowDump<wbr>.scaly</code></td>
+<td class="entry">Instrumente: was aus einer Datei im Scanner, im Parser, im Parser für JSDoc und im Flussgraphen geworden ist, als Text</td>
+<td class="entry">Keine Portierung: Das Format ist das der Suite, und ein Programm in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code> schreibt dasselbe aus der Referenz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>NumCheck<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ArithCheck<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>PathCheck<wbr>.scaly</code>, <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>HashCheck<wbr>.scaly</code></td>
+<td class="entry">Instrumente für Code, den keine TypeScript-Datei erreicht: Zahlen, das Rechnen mit ihnen, Pfade, der Hashwert, jedes mit einer eigens angelegten Liste von Eingaben ausgeführt</td>
+<td class="entry">Keine Portierung: an der Referenz geprüft durch <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>numcheck.sh</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>pathcheck.sh</code>, <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>hashcheck.sh</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-tscaly" class="section">
+<h2 class="title"><span class="label">1.4. </span>Das Paket tscaly, Datei für Datei</h2>
+<p class="para"><span id="dev-overview-tscaly-indexterm-1" class="indexterm"></span>Der mittlere Teil und der bei Weitem größte der drei: Mehr
+      als zwei Drittel der Zeilen der Portierung stehen hier, die meisten
+      davon im Checker. Auf dieses Paket gehen
+      <a class="xref" href="dev-checker.html">Kapitel 8</a> und <a class="xref" href="dev-emit.html">Kapitel 9</a>
+      ein.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 36%"><col style="width: 32%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie enthält</th>
+<th class="entry" scope="col">Woraus sie entstanden ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>binder<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Binder</code>: die Symbole einer Datei, ihre Tabellen, der Flussgraph, die Diagnosen des Bindens</td>
+<td class="entry"><code class="filename made">internal/<wbr>binder/<wbr>binder.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">ProgramFiles</code>, die Tabelle der Dateien einer Kompilierung, und <code class="classname">ModuleResolver</code>, der mit ihr arbeitet; <code class="classname">JsonValue</code></td>
+<td class="entry">Ein Teil von <code class="filename made">internal/<wbr>compiler/<wbr>program.go</code>; <code class="filename made">internal/<wbr>module/<wbr>resolver.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>buildinfojson<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">JsonText</code>: ein Baum von JSON-Werten als Text; die lesbare Form der Aufzeichnung eines Builds</td>
+<td class="entry"><code class="filename made">internal<span class="nb">/j</span>son</code> und eine Datei aus den Tests, die die Referenz für <b class="command">tsc</b> hat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>tracing<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Tracing</code>: was <code class="option"><span class="nb">--g</span>enerateTrace</code> aufzeichnet</td>
+<td class="entry"><code class="filename made">internal/<wbr>tracing/<wbr>tracing.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Checker</code>, <code class="classname">Type</code> und die Union <code class="classname">TypeData</code>: die Typen und die semantischen Diagnosen</td>
+<td class="entry"><code class="filename made">internal/<wbr>checker</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code></td>
+<td class="entry">Wie ein Modul von einer anderen Datei aus genannt wird, für das <code class="code">import(".<span class="nb">/x</span>")</code> einer Deklarationsdatei</td>
+<td class="entry"><code class="filename made">internal/<wbr>modulespecifiers</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Printer</code>, <code class="classname">TextWriter</code>, <code class="classname">EmitContext</code>: ein Baum als Text</td>
+<td class="entry"><code class="filename made">internal/<wbr>printer</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">NodeFactory</code> und <code class="classname">NodeVisitor</code>: wie ein Transformer Knoten anlegt und Bäume durchläuft</td>
+<td class="entry">Generiert aus <code class="filename made">internal/<wbr>ast/<wbr>ast_<wbr>generated.go</code> durch <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Emitter</code> und <code class="classname">Transformer</code>: die Transformer, das JavaScript und die Deklarationsdatei einer Quelldatei</td>
+<td class="entry"><code class="filename made">internal/<wbr>compiler/<wbr>emitter.go</code>, <code class="filename made">internal/<wbr>transformers</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">DiagnosticWriter</code>: eine Diagnose, wie ein Terminal sie zeigt, einfach und mit Farben; <code class="classname">DriverDiagnostic</code>; <code class="classname">Localization</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>diagnosticwriter/<wbr>diagnosticwriter.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>SymbolDump<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>TypeDump<wbr>.scaly</code></td>
+<td class="entry">Instrumente: was der Binder und der Checker aus einer Datei gemacht haben, als Text</td>
+<td class="entry">Keine Portierung: Das Format ist das der Suite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>LitCheck<wbr>.scaly</code></td>
+<td class="entry">Ein Instrument für den Namen eines Literaltyps</td>
+<td class="entry">Keine Portierung: an der Referenz geprüft durch <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-tsdriver" class="section">
+<h2 class="title"><span class="label">1.5. </span>Das Paket tsdriver, Datei für Datei</h2>
+<p class="para"><span id="dev-overview-tsdriver-indexterm-1" class="indexterm"></span>Der oberste Teil: was aus den Durchgängen einen Compiler
+      mit einer Kommandozeile macht. Auf ihn geht
+      <a class="xref" href="dev-driver.html">Kapitel 10</a> ein.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 36%"><col style="width: 32%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie enthält</th>
+<th class="entry" scope="col">Woraus sie entstanden ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>tsoptions<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">TsOptions</code>, <code class="classname">TsConfigParser</code>: das Lesen einer <code class="filename made">tsconfig.json</code>, mit dem, was sie erweitert, und den Dateien, auf die ihre Muster passen</td>
+<td class="entry"><code class="filename made">internal/<wbr>tsoptions/<wbr>tsconfigparsing.go</code>, <code class="filename made">internal/<wbr>vfs/<wbr>vfsmatch</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">ProgramLoader</code>: aus welchen Dateien ein Programm besteht und in welcher Reihenfolge; die Prüfung der Optionen gegeneinander</td>
+<td class="entry"><code class="filename made">internal/<wbr>compiler</code>: <code class="filename made">fileloader.go</code>, <code class="filename made">filesparser.go</code>, ein Teil von <code class="filename made">program.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">ExecSystem</code>: das Dateisystem, die Uhr und die Ausgabe, mit denen die Kommandozeile arbeitet – ein Dateibaum im Speicher</td>
+<td class="entry">Das System aus den Tests, die die Referenz selbst für <b class="command">tsc</b> hat, <code class="filename made">internal/<wbr>execute/<wbr>tsctests</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>commandline<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">CommandLine</code>: das Parsen der Argumente</td>
+<td class="entry"><code class="filename made">internal/<wbr>tsoptions/<wbr>commandlineparser.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">DriverProgram</code>: ein Programm wird angelegt, seine Diagnosen werden gesammelt, seine Dateien erzeugt</td>
+<td class="entry">Das Programm aus <code class="filename made">internal/<wbr>compiler</code>, so wie <code class="filename made">internal/<wbr>execute<span class="nb">/t</span>sc</code> es befragt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>incremental<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">IncProgram</code>: eine Kompilierung, die liest und schreibt, was die vorige herausgefunden hat</td>
+<td class="entry"><code class="filename made">internal/<wbr>execute/<wbr>incremental</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>help<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Help</code>: die Texte von <code class="option"><span class="nb">--h</span>elp</code> und <code class="option"><span class="nb">--v</span>ersion</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>execute/<wbr>tsc/<wbr>help.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Execute</code>: das Ausführen einer Kommandozeile</td>
+<td class="entry"><code class="filename made">internal/<wbr>execute/<wbr>tsc.go</code>, <code class="filename made">internal/<wbr>execute<span class="nb">/t</span>sc</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>watcher<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Watcher</code>, <code class="classname">WatchManager</code>: <code class="option"><span class="nb">--w</span>atch</code></td>
+<td class="entry"><code class="filename made">internal/<wbr>execute/<wbr>watcher.go</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>build<wbr>.scaly</code></td>
+<td class="entry"><code class="classname">Orchestrator</code>: <code class="option"><span class="nb">--b</span>uild</code>, Projekte, gebaut in der Reihenfolge ihrer Verweise</td>
+<td class="entry"><code class="filename made">internal/<wbr>execute/<wbr>build</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Sprachdienst der Referenz, sein Server und das, worauf beide
+      beruhen, gehören nicht zur Portierung, und keine Datei hier
+      entspricht ihnen.</p>
+</section>
+<section id="dev-overview-programs" class="section">
+<h2 class="title"><span class="label">1.6. </span>Die Programme</h2>
+<p class="para"><span id="dev-overview-programs-indexterm-1" class="indexterm"></span>Dreizehn Dateien neben der Wurzeldatei des Pakets
+      <code class="literal">tscaly</code> haben eine Funktion
+      <code class="function">main</code>. Keine von ihnen gehört zu einem Paket:
+      Jede deklariert die Pakete, die sie verwendet, und baut auf ihnen
+      auf (<a class="xref" href="dev-building.html#dev-building-yardsticks">Abschnitt 2.4</a>). Die Arbeit
+      steckt in den Paketen: Zehn der Programme haben zwischen fünfzig
+      und gut hundertfünfzig Zeilen, die eine Eingabe lesen, einen
+      Durchgang aufrufen und das Ergebnis ausgeben. Die drei langen sind
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>types<wbr>.scaly</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>, die
+      ein Szenario nachspielen oder mehrere Durchgänge und deren Optionen
+      zusammenführen (welches zu welchen gehört, zeigt
+      <b class="command">w<span class="nb">c -l</span></b> für die dreizehn Dateien).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-programs-indexterm-2" class="indexterm"></span>Der Compiler als Ganzes und das einzige Programm, dessen
+            Build <code class="filename">README.md</code> zeigt. Es arbeitet nicht mit
+            dem Dateisystem des Rechners: Es spielt eine Szenariendatei –
+            einen Dateibaum und die Schritte einer Kommandozeile – mit
+            der portierten Kommandozeile nach und gibt aus, was jeder
+            Schritt hinterlassen hat
+            (<a class="xref" href="user-command-line.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>). Der nächste Abschnitt
+            verfolgt eine Datei auf ihrem Weg hindurch.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>tokens<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>ast<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>jsdoc<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>symbols<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>flow<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>types<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-programs-indexterm-3" class="indexterm"></span>Eines für jeden Durchgang: Es gibt aus, was der Scanner,
+            der Parser, der Parser für JSDoc, der Binder (seine Symbole,
+            sein Flussgraph) oder der Checker aus einer Datei gemacht
+            hat, und zwar in dem Format, in dem es das Programm zum
+            selben Thema in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code> aus der
+            Referenz schreibt. Den Vergleich zweier solcher Texte nennt
+            die Suite einen Maßstab.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">All das für eine Datei in einem einzigen Prozess; das
+            Laufskript startet dieses Programm. Die Rümpfe, die die Ausgabe
+            schreiben, teilt es sich mit den sechs anderen; aus diesem Grund
+            liegen sie in den Paketen
+            (<a class="xref" href="dev-overview.html#dev-overview-one-dump">Abschnitt 1.11.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>nums<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>arith<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>paths<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>hash<wbr>.scaly</code>, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>lits<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">Eines für jedes Instrument, bei dem es nicht um eine
+            TypeScript-Datei geht: Jedes liest eine Liste von Eingaben,
+            eine je Zeile, und gibt für jede Antwort eine Zeile
+            aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Paket <code class="literal">tscaly</code> hat kein Verzeichnis
+      <code class="filename made">programs/</code>; die Programme liegen neben
+      seiner Wurzeldatei. Die Skripte der Suite kennen sie beim
+      Namen.</p>
+</section>
+<section id="dev-overview-tools" class="section">
+<h2 class="title"><span class="label">1.7. </span>Die Suite, die Werkzeuge, das Submodul</h2>
+<p class="para"><span id="dev-overview-tools-indexterm-1" class="indexterm"></span>An der Suite wird die Portierung gemessen, und
+      <a class="xref" href="dev-testing.html">Kapitel 3</a> ist ihr Kapitel. Für die Landkarte
+      genügt dies: <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> baut
+      im Submodul die Go-Programme aus
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>, baut dazu die
+      Programme der Portierung und vergleicht Datei für Datei,
+      was beide Seiten ausgeben, mit
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> prüfen die
+      Portierung an den Antworten, die die Referenz selbst aufgezeichnet
+      hat. Die Skripte
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>controls-<wbr>slice*.sh</code>
+      beschädigen die Portierung mit Absicht und fragen, ob die Suite es
+      sieht. Was ein Lauf hinterlässt, liegt in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>.gitignore</code> hält dieses
+      Verzeichnis aus dem Repository heraus.</p>
+<p class="para"><span id="dev-overview-tools-indexterm-2" class="indexterm"></span>Von den Werkzeugen gibt es vier Arten.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Generatoren</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-tools-indexterm-3" class="indexterm"></span>Fünfzehn Skripte
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gen*.py</code>, von denen
+            jedes eine Quelldatei schreibt, alle bis auf eines aus der
+            Referenz; zwei der Tabellen oben nennen sie bei ihren
+            Dateien. Eine generierte Datei sagt in ihrem Kopf, dass sie
+            generiert ist, und nennt ihren Generator
+            (<a class="xref" href="dev-overview.html#dev-overview-generated">Abschnitt 1.11.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Suchwerkzeuge</dt>
+<dd class="listitem"><p class="para">Skripte, die die Quellen der Portierung oder die
+            Ergebnisse eines Laufs nach einer einzigen Art von Fehlern
+            oder von noch offener Arbeit durchsuchen: nach zwei
+            gleichnamigen Funktionen eines Typs
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code>),
+            nach einer portierten Funktion, die niemand aufruft
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>nocaller.py</code>),
+            nach einer Stelle, die eine Diagnose melden soll und es nie
+            tut (<code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>errorsites.py</code>),
+            und nach anderem; der Kopf jedes Skripts sagt, wonach es
+            sucht und warum. Gemeinsam ist ihnen
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>portfiles.py</code>: Dort
+            steht, wo die Quellen der drei Pakete liegen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Skripte für eine Version</dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> und
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code>
+            (<a class="xref" href="dev-release.html">Kapitel 13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Messung</dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/</code>: ein
+            Build zum Messen, ein Skript, das ein ganzes Projekt als ein
+            einziges Szenario schreibt, ein Skript, das eine Messung
+            unter einer Speichergrenze ausführt, und
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>,
+            das sagt, was gemessen wurde
+            (<a class="xref" href="user-performance.html">Kapitel 7, „Leistung, und wie sie gemessen wird“ im Buch <cite>Benutzerhandbuch</cite></a>,
+            <a class="xref" href="dev-building.html#dev-building-bench">Abschnitt 2.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-overview-tools-indexterm-4" class="indexterm"></span>Das Submodul liegt unter dem Paket, in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript<span class="nb">-g</span>o</code>,
+      und ein einfacher Klon holt es nicht. Nach seinen Quellen wird die
+      Portierung geschrieben, über sein Korpus läuft die Suite, und nichts
+      wird aus ihm in das Repository kopiert. Ein Build des Compilers
+      braucht es nicht. Die Suite braucht es, und ebenso ein Lauf mit den
+      echten Vorgabebibliotheken, die in ihm liegen
+      (<a class="xref" href="dev-upstream.html">Kapitel 11</a>).</p>
+</section>
+<section id="dev-overview-way" class="section">
+<h2 class="title"><span class="label">1.8. </span>Der Weg einer Datei durch den Compiler</h2>
+<p class="para"><span id="dev-overview-way-indexterm-1" class="indexterm"></span><span id="dev-overview-way-indexterm-2" class="indexterm"></span>Im Folgenden geht es um einen einzigen Lauf von
+      <code class="filename made">tscaly_exec</code>, mit einem Szenario aus
+      einem Schritt, <code class="literal">run a.ts</code>, verfolgt im Code von der
+      Funktion <code class="function">main</code> des Programms abwärts. Jeder
+      Absatz beschreibt einen Durchgang oder das Stück zwischen zweien;
+      die Namen sind die der Quellen und dort nachzuschlagen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Aus dem Szenario wird ein System</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-3" class="indexterm"></span><code class="function">main</code> in
+            <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>
+            übergibt die Datei an <code class="function">run_batch</code>. Diese
+            Funktion zerlegt sie in Szenarien, und
+            <code class="function">run_scenario</code> liest eines davon Zeile für
+            Zeile. Beim ersten <code class="literal">step</code> legt sie ein
+            <code class="classname">ExecSystem</code> an
+            (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>system<wbr>.scaly</code>):
+            eine Liste von Dateien im Speicher, jede ein
+            <code class="classname">VfsFile</code> mit einem Pfad, einem Text und
+            einer Zeit, dazu eine Uhr, die mit jeder Frage nach der Zeit um
+            eins weitergeht (<code class="methodname">ExecSystem.now</code>), und
+            ein Puffer für das, was der Befehl auf sein Terminal schreibt.
+            <code class="function">apply_edit</code> legt die Dateien, die der
+            Schritt schreibt, in dieses System
+            (<code class="methodname">ExecSystem<wbr>.put_file</code>). Vor dem ersten
+            Befehl legt <code class="function">ensure_<wbr>default_libs</code> die
+            Vorgabebibliotheken in das Bibliotheksverzeichnis des Systems,
+            jede Datei mit dem Text, den das Szenario hinter
+            <code class="literal">deflib</code> angegeben hat, sofern das Szenario
+            nicht selbst eine Datei mit diesem Pfad angelegt hat. Von hier
+            an abwärts fragt der Compiler für jede Datei das System. (Das
+            Dateisystem des Rechners wird nur in zwei Fällen gelesen: für
+            eine Datei, die das Szenario mit ihrem Pfad auf der Platte
+            nennt, statt ihren Text anzugeben, und für die übersetzten
+            Meldungen einer Locale, die im Submodul liegen.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Kommandozeile</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-4" class="indexterm"></span>Eine <code class="literal">run</code>-Zeile wird in ihre Argumente
+            zerlegt und an
+            <code class="methodname">Execute<wbr>.command_line</code> übergeben
+            (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>execute<wbr>.scaly</code>).
+            Diese Methode verlangt von
+            <code class="methodname">CommandLine<wbr>.parse</code> eine
+            <code class="classname">ParsedCommandLine</code> – die Optionen als
+            <code class="classname">TsOptions</code>, die Dateinamen, die Fehler
+            der Kommandozeile selbst – und ruft
+            <code class="methodname">Execute<wbr>.tsc_<wbr>compilation</code> auf. Dort
+            fällt die Entscheidung, was für ein Lauf dies ist:
+            <code class="option"><span class="nb">--h</span>elp</code>, <code class="option"><span class="nb">--v</span>ersion</code>,
+            <code class="option"><span class="nb">--i</span>nit</code> und <code class="option"><span class="nb">--s</span>howConfig</code>
+            antworten, und der Lauf ist zu Ende; eine
+            <code class="filename made">tsconfig.json</code> wird gesucht
+            und mit <code class="methodname">ConfigFiles<wbr>.parse</code> gelesen;
+            <code class="option"><span class="nb">--w</span>atch</code> geht an einen
+            <code class="classname">Watcher</code>, ein inkrementelles Projekt an
+            <code class="methodname">Execute<wbr>.perform_<wbr>incremental_<wbr>compilation</code>.
+            Ein erstes Argument <code class="option"><span class="nb">--b</span>uild</code> ist noch vor
+            alledem an <code class="methodname">Orchestrator<wbr>.compile</code>
+            gegangen. Der einfache Fall ist
+            <code class="methodname">Execute<wbr>.perform_<wbr>compilation</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Programm entsteht: Scanner und Parser</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-5" class="indexterm"></span><span id="dev-overview-way-indexterm-6" class="indexterm"></span>Das ist die Arbeit von
+            <code class="methodname">DriverProgram<wbr>.create</code> und
+            <code class="methodname">DriverProgram.load</code>
+            (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>).
+            Zuerst trägt <code class="methodname">load</code> jede Datei des
+            Systems außer denen des Bibliotheksverzeichnisses in ein
+            <code class="classname">ProgramFiles</code> ein, die Tabelle aus
+            <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>,
+            und zwar nur ihren Pfad und ihren Text
+            (<code class="methodname">ExecSystem<wbr>.register_in</code>). Die
+            Vorgabebibliotheken stehen nicht in der Tabelle:
+            <code class="methodname">DriverProgram<wbr>.load_<wbr>lib_<wbr>chain</code> liest sie
+            als Nächstes aus dem System und parst sie, vor jeder Datei des
+            Programms. Dann verfolgt ein <code class="classname">ProgramLoader</code>
+            (<code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>)
+            die Verweise und Importe, ausgehend von den Dateien, die die
+            Kommandozeile genannt hat. Jeden Import löst ein
+            <code class="classname">ModuleResolver</code> auf, und geparst wird eine
+            Datei, wenn sie zum ersten Mal erreicht wird:
+            <code class="methodname">ProgramLoader<wbr>.ensure_<wbr>parsed</code> ruft über
+            <code class="methodname">ProgramLoader<wbr>.parse_<wbr>entry</code> die Methode
+            <code class="methodname">Parser<wbr>.parse_ex</code> auf
+            (<code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>parser<wbr>.scaly</code>).
+            Der Parser legt sich für den Text einen
+            <code class="classname">Scanner</code> an und holt sich von ihm die
+            Token; einen Durchgang, der eine Liste von Token anlegt, gibt es
+            nicht. Zurück kommt der <code class="classname">Parser</code>, und sein
+            Baum – <code class="methodname">Parser<wbr>.source_<wbr>file_of</code> – ist ein
+            <code class="classname">AstNode</code>, an dem die syntaktischen
+            Diagnosen der Datei hängen, in einer
+            <code class="classname">DiagnosticList</code>. Danach legt
+            <code class="methodname">ProgramLoader<wbr>.collect_<wbr>files</code> die
+            Reihenfolge der Dateien des Programms fest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Binder</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-7" class="indexterm"></span>Noch in <code class="methodname">load</code>:
+            <code class="methodname">ProgramLoader<wbr>.bind_all</code> geht die
+            Dateien des Programms von der letzten bis zur ersten durch und
+            ruft für jede
+            <code class="methodname">Binder<wbr>.bind_<wbr>source_<wbr>file_ex</code> auf
+            (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>binder<wbr>.scaly</code>).
+            Der <code class="classname">Binder</code>, den diese Methode
+            zurückgibt, wird in der Tabelle neben dem Baum aufbewahrt. Er
+            enthält die Diagnosen des Bindens für die Datei, und in den
+            Baum hat er Flags, Symbole und die Knoten des Flussgraphen
+            geschrieben. Die Bibliotheken werden nach den Dateien des
+            Programms gebunden
+            (<code class="methodname">DriverProgram<wbr>.bind_<wbr>lib_<wbr>chain</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Checker entsteht</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-8" class="indexterm"></span>Am Ende von <code class="methodname">load</code>, wenn jede
+            Datei geparst und gebunden ist, baut
+            <code class="methodname">DriverProgram<wbr>.checker_<wbr>over_on</code> den
+            <code class="classname">Checker</code>
+            (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>)
+            mit den Bibliotheken, der ersten Datei des Programms und der
+            Tabelle.
+            <code class="methodname">DriverProgram<wbr>.apply_<wbr>checker_<wbr>options</code>
+            stellt ein, was die Optionen sagen, und
+            <code class="methodname">Checker<wbr>.initialize_<wbr>checker</code> bereitet
+            ihn auf seine erste Frage vor. Bei einem Pool von Checkern
+            (<code class="methodname">DriverProgram<wbr>.create_<wbr>extra_<wbr>checkers</code>)
+            gibt es mehrere, jeden auf einer eigenen Speicherseite
+            (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Diagnosen werden gesammelt: die Prüfung</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-9" class="indexterm"></span><code class="methodname">DriverProgram<wbr>.diagnostics_<wbr>of_<wbr>any_<wbr>program</code>
+            fragt in der Reihenfolge der Referenz. Zuerst kommen die
+            Diagnosen der Konfiguration, die keine anderen aufhalten, dann
+            Datei für Datei die syntaktischen
+            (<code class="methodname">DriverProgram<wbr>.syntactic</code> liest die
+            Listen, die der Parser hinterlassen hat); gibt es
+            solche, wird nicht weiter gefragt. Es folgen die Diagnosen
+            des Programms und der Optionen und die globalen und, nur wenn
+            es von all diesen keine gab, die semantischen, zuerst die der
+            Bibliotheken und dann die der Dateien des Programms. Für diese
+            holt <code class="methodname">DriverProgram<wbr>.bind_<wbr>and_<wbr>check_on</code>
+            die Diagnosen des Bindens einer Datei aus deren
+            <code class="classname">Binder</code>, wählt die Datei im Checker aus
+            (<code class="methodname">Checker<wbr>.select_<wbr>program_file</code>) und
+            ruft <code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code> auf.
+            Diese Methode prüft die ganze Datei
+            (<code class="methodname">Checker<wbr>.check_<wbr>source_file</code>) und
+            hinterlässt, was sie gefunden hat, in der eigenen
+            <code class="classname">DiagnosticList</code> des Checkers. Aus jeder
+            Diagnose, wer sie auch gefunden hat, wird eine
+            <code class="classname">DriverDiagnostic</code>: ihre Nummer, ihre
+            Stelle, ihre Argumente sowie Name und Text der Datei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Emit: Transformer und Printer</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-10" class="indexterm"></span><code class="methodname">DriverProgram.emit</code> ruft für jede
+            Datei des Programms, für die etwas erzeugt werden darf,
+            <code class="methodname">DriverProgram<wbr>.emit_one</code> auf, von der
+            letzten bis zur ersten. Diese Methode legt einen
+            <code class="classname">Emitter</code> an
+            (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>)
+            und ruft <code class="methodname">Emitter<wbr>.emit_js</code> auf; hier
+            lässt sich die ganze zweite Hälfte des Compilers in einer
+            einzigen Routine lesen. Sie besteht aus einer Kette von
+            <code class="classname">Transformer</code>-Records. Jeder wird von
+            <code class="methodname">Transformer<wbr>.create</code> mit einer Kennung
+            angelegt, die sagt, welcher er ist, und jeder macht mit
+            <code class="methodname">Transformer<wbr>.transform_<wbr>source_file</code> aus
+            dem Baum den nächsten: Die Typen werden entfernt, Importe, die
+            niemand verwendet, weggelassen, <code class="code">enum</code> und
+            <code class="code">namespace</code> umgeschrieben; dann folgt ein
+            Transformer für jede Stufe der Sprache, die der Zielversion
+            fehlt, dann das Modulformat. Am Ende der Kette steht ein
+            <code class="classname">Printer</code>
+            (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>printer<wbr>.scaly</code>),
+            der den letzten Baum mit
+            <code class="methodname">Printer<wbr>.write_node</code> in einen
+            <code class="classname">TextWriter</code> schreibt.
+            <code class="methodname">Emitter<wbr>.emit_dts</code> tut dasselbe für
+            eine Deklarationsdatei. Die Texte kommen zu
+            <code class="methodname">emit</code> zurück, und diese Methode
+            schreibt sie in das System
+            (<code class="methodname">ExecSystem<wbr>.write_file</code>): Das
+            JavaScript liegt im Dateibaum im Speicher, nicht auf der
+            Platte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Bericht</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-way-indexterm-11" class="indexterm"></span><span id="dev-overview-way-indexterm-12" class="indexterm"></span>Wieder in
+            <code class="methodname">perform_<wbr>compilation</code>: Die Diagnosen
+            aller Arten werden sortiert, doppelte werden entfernt
+            (<code class="methodname">DriverProgram<wbr>.sort_<wbr>and_<wbr>deduplicate</code>),
+            und <code class="classname">DiagnosticWriter</code>
+            (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>diagnosticwriter<wbr>.scaly</code>)
+            schreibt sie in die Ausgabe des Systems; den Text der Meldung
+            holt er sich über ihre Nummer aus
+            <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticMessages<wbr>.scaly</code>.
+            Der Status ist einer der Referenz:
+            <code class="constant">ExitStatusSuccess</code> (Erfolg),
+            <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsSkipped</code>
+            (Diagnosen vorhanden, Ausgabedateien ausgelassen),
+            <code class="constant">ExitStatusDiagnosticsPresent_<wbr>OutputsGenerated</code>
+            (Diagnosen vorhanden, Ausgabedateien geschrieben).
+            <code class="function">run_scenario</code> gibt seinen Namen hinter
+            <code class="literal">==== EXIT</code> aus, die Ausgabe hinter
+            <code class="literal">==== OUTPUT</code> und hinter
+            <code class="literal">==== POST</code> den Dateibaum, wie er nun ist,
+            mit der erzeugten Datei darin
+            (<code class="function">print_tree</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-overview-way-indexterm-13" class="indexterm"></span>Eines kommt auf diesem Weg in jedem Durchgang hinzu, und das ist eine
+      Eigenheit der Portierung. Wo ein Stück der Referenz nicht portiert
+      ist, antwortet die Portierung nicht mit etwas Plausiblem: Der
+      Durchgang vermerkt eine kurze Kennung und gibt auf. Der Parser gibt
+      die Kennung über <code class="methodname">Parser<wbr>.parse_ex</code> zurück; der
+      Binder, der Checker, jeder Transformer und der Printer haben je ein
+      <code class="methodname">record_<wbr>unported</code>; der Lader und das Programm
+      geben, was ihnen gemeldet wurde, an
+      <code class="methodname">ExecSystem.stop</code> weiter. Ein Lauf, der
+      angehalten hat, gibt anstelle von Status und Ausgabe
+      <code class="literal">==== UNPORTED</code> (nicht portiert) und die Kennung aus,
+      und <code class="methodname">Execute<wbr>.command_line</code> antwortet mit
+      <code class="constant">ExitStatusNotImplemented</code> (nicht implementiert)
+      (<a class="xref" href="user-ported.html">Kapitel 5, „Was portiert ist und was nicht“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="dev-port.html">Kapitel 4</a>).</p>
+<p class="para">Die Programme der Maßstäbe steigen weiter unten in denselben Weg
+      ein: <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>tokens<wbr>.scaly</code>
+      scannt, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>ast<wbr>.scaly</code>
+      parst, <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>symbols<wbr>.scaly</code>
+      parst und bindet und so fort, und jedes gibt sein Ergebnis über sein
+      Dump-Modul aus, statt weiterzugehen.</p>
+</section>
+<section id="dev-overview-licence" class="section">
+<h2 class="title"><span class="label">1.9. </span>Die Lizenzgrenze im Aufbau des Repositorys</h2>
+<p class="para"><span id="dev-overview-licence-indexterm-1" class="indexterm"></span><span id="dev-overview-licence-indexterm-2" class="indexterm"></span><span id="dev-overview-licence-indexterm-3" class="indexterm"></span>tscaly steht wie die Referenz unter der Apache License 2.0;
+      Scaly – Compiler, Laufzeit, Standardbibliothek – steht unter der
+      MIT-Lizenz und liegt in einem eigenen Repository. Im Aufbau des
+      Repositorys zeigt sich das auf dreierlei Weise. Jedes der drei
+      Pakete hat Lizenz und Vermerk neben sich:
+      <code class="filename">packages/<wbr>tscaly/<wbr>LICENSE</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>,
+      <code class="filename">packages/<wbr>tsbase/<wbr>LICENSE</code> und
+      <code class="filename">packages/<wbr>tsbase/<wbr>NOTICE.txt</code>,
+      <code class="filename">packages/<wbr>tsdriver/<wbr>LICENSE</code> und
+      <code class="filename">packages/<wbr>tsdriver/<wbr>NOTICE.txt</code>.
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> enthält die
+      Änderungserklärung für alle Dateien zusammen – jede Datei ist
+      gegenüber ihrem Gegenstück geändert, keine ist eine Kopie –, und
+      deshalb führt keine Datei ein eigenes Änderungsprotokoll. Und jede
+      Quelldatei der drei Pakete, auch die Wurzeldateien und die
+      Programme, nennt ihre Lizenz in der ersten Zeile:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; SPDX-License-Identifier: Apache-2.0</span></code></pre>
+<p class="para">Es gibt 76 solche Dateien, und alle 76 beginnen so:</p>
+<pre class="programlisting">
+<code class="language-sh">ls ../../../packages/*/[<span class="n">0</span>-<span class="n">9</span>]*/*.scaly ../../../packages/*/[<span class="n">0</span>-<span class="n">9</span>]*/*/*.scaly | grep -c .</code></pre>
+<pre class="screen">
+76</pre>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">for</span> f <span class="k">in</span> ../../../packages/*/[<span class="n">0</span>-<span class="n">9</span>]*/*.scaly ../../../packages/*/[<span class="n">0</span>-<span class="n">9</span>]*/*/*.scaly; <span class="k">do</span> head -n <span class="n">1</span> <span class="s">"$f"</span>; <span class="k">done</span> | grep -c -x <span class="s">'; SPDX-License-Identifier: Apache-2.0'</span></code></pre>
+<pre class="screen">
+76</pre>
+<p class="para">Die Skripte der Suite und der Werkzeuge haben die Zeile als
+      Kommentar in ihrem Kopf, mit wenigen Ausnahmen, zu denen
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> und die
+      beiden Skripte für eine Version gehören. Eine Quelldatei trägt noch
+      einen zweiten Vermerk:
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>xxh3<wbr>.scaly</code> ist die
+      Portierung eines Werks unter einer anderen Lizenz, einer
+      Abhängigkeit der Referenz, und hat den Vermerk dieses Werks in ihrem
+      Kopf.</p>
+</section>
+<section id="dev-overview-tasks" class="section">
+<h2 class="title"><span class="label">1.10. </span>Wohin sich wendet, wer eine Aufgabe hat</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Aufgabe</th>
+<th class="entry" scope="col">Zu lesen</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Den Compiler oder eines der Programme der Suite bauen; ein Build scheitert oder ist zu groß für den Rechner</td>
+<td class="entry"><a class="xref" href="dev-building.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Suite ausführen, lesen, was sie meldet, einen Fall hinzufügen</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Kapitel 3</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Funktion der Referenz portieren, die noch nicht portiert ist</td>
+<td class="entry"><a class="xref" href="dev-port.html">Kapitel 4</a> für den Weg von Go nach Scaly, dann das Kapitel des Durchgangs; <a class="xref" href="dev-change.html">Kapitel 12</a> für das, was nach der Änderung fällig ist</td>
+</tr>
+<tr class="row"><td class="entry">Die Portierung hält mit einer Kennung an, wo die Referenz antwortet</td>
+<td class="entry"><a class="xref" href="user-ported.html">Kapitel 5, „Was portiert ist und was nicht“ im Buch <cite>Benutzerhandbuch</cite></a> dafür, was ein Stopp ist; der Durchgang, der die Kennung vermerkt hat; ihn findet, wer die Quellen mit grep nach der Kennung durchsucht</td>
+</tr>
+<tr class="row"><td class="entry">Ein Token, ein Knoten oder eine syntaktische Diagnose weicht von der Referenz ab</td>
+<td class="entry"><a class="xref" href="dev-base.html">Kapitel 7</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Symbol, ein Typ oder eine semantische Diagnose weicht ab</td>
+<td class="entry"><a class="xref" href="dev-checker.html">Kapitel 8</a></td>
+</tr>
+<tr class="row"><td class="entry">Das erzeugte JavaScript oder eine Deklarationsdatei weicht ab</td>
+<td class="entry"><a class="xref" href="dev-emit.html">Kapitel 9</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Option, eine <code class="filename made">tsconfig.json</code>, <code class="option"><span class="nb">--b</span>uild</code>, <code class="option"><span class="nb">--w</span>atch</code> oder die Ausgabe auf dem Terminal weicht ab</td>
+<td class="entry"><a class="xref" href="dev-driver.html">Kapitel 10</a></td>
+</tr>
+<tr class="row"><td class="entry">Ein Programm arbeitet mit einem Thread richtig und mit mehreren falsch, oder es liest Speicher, den es nicht mehr gibt</td>
+<td class="entry"><a class="xref" href="dev-memory.html">Kapitel 5</a>, <a class="xref" href="dev-traps.html">Kapitel 6</a></td>
+</tr>
+<tr class="row"><td class="entry">Die Referenz hat einen neueren Commit</td>
+<td class="entry"><a class="xref" href="dev-upstream.html">Kapitel 11</a></td>
+</tr>
+<tr class="row"><td class="entry">Eine Version des Pakets soll veröffentlicht werden</td>
+<td class="entry"><a class="xref" href="dev-release.html">Kapitel 13</a></td>
+</tr>
+<tr class="row"><td class="entry">In einem Kapitel dieser Bücher steht etwas Falsches</td>
+<td class="entry"><a class="xref" href="dev-books.html">Kapitel 14</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.11. </span>Was gelten muss</h2>
+<section id="dev-overview-no-code-out" class="section">
+<h3 class="title"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeit oder Standardbibliothek von Scaly</h3>
+<p class="para"><span id="dev-overview-no-code-out-indexterm-1" class="indexterm"></span>Ideen und Gedanken dürfen das, wörtlicher Code nicht.
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> nennt die Regel und
+        ihre Richtung, und
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly<wbr>.scaly</code> wiederholt
+        sie in seinem Kopf. Die erlaubte Richtung – Code unter der
+        MIT-Lizenz, der in ein Werk unter Apache 2.0 übernommen wird – ist
+        nicht die Gefahr. Die Gefahr ist nach den Worten des README eine
+        Hilfsfunktion, die beim Portieren geschrieben wird, so aussieht,
+        als gehörte sie in die Standardbibliothek, und dorthin übernommen
+        wird: Damit stünde ein Stück der Standardbibliothek unter einer
+        anderen Lizenz, ohne dass das jemand entschieden hätte. Aus dem
+        Satz „concepts and ideas yes; literal code no“ (Gedanken und Ideen
+        ja, wörtlicher Code nein) folgt für eine solche Hilfsfunktion,
+        dass sie auf der anderen Seite neu geschrieben wird, ausgehend
+        von dem, was sie leisten muss. Nichts in diesem Repository testet
+        die Regel, und nichts könnte es hier: Die andere Seite ist ein
+        anderes Repository.</p>
+</section>
+<section id="dev-overview-spdx" class="section">
+<h3 class="title"><span class="label">1.11.2. </span>Jede Quelldatei beginnt mit der Zeile ihrer Lizenz</h3>
+<p class="para"><span id="dev-overview-spdx-indexterm-1" class="indexterm"></span>Ein neues Modul, ein neues Programm und eine Datei, die ein
+        Generator schreibt, beginnen mit
+        <code class="literal">; SPDX<span class="nb">-L</span>icense-<wbr>Identifier: Apache<span class="nb">-2</span>.0</code> als
+        erster Zeile, ohne etwas davor. Das verspricht
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> von jeder
+        portierten Datei, und es ist der einzige Hinweis auf die Lizenz,
+        den eine Datei noch hat, wenn sie außerhalb ihres Repositorys
+        gelesen wird. Ein Generator schreibt die Zeile selbst; so behält
+        eine generierte Datei sie, wenn sie neu geschrieben wird. Kein
+        Skript der Suite zählt diese Zeilen. Das tun die beiden Befehle in
+        <a class="xref" href="dev-overview.html#dev-overview-licence">Abschnitt 1.9</a>, und ihre beiden Zahlen
+        sind gleich.</p>
+</section>
+<section id="dev-overview-below" class="section">
+<h3 class="title"><span class="label">1.11.3. </span>Ein Paket liest nur die Pakete darunter</h3>
+<p class="para"><span id="dev-overview-below-indexterm-1" class="indexterm"></span><code class="literal">tsbase</code> nennt nichts aus dem Binder, dem
+        Checker oder dem Treiber und <code class="literal">tscaly</code> nichts aus
+        dem Treiber. Braucht ein Modul etwas aus einem Paket über seinem
+        eigenen, liegt entweder das Modul im falschen Paket oder das, was
+        es braucht: Die Deklarationen der Optionen, die vor allem der
+        Treiber liest, liegen in <code class="literal">tsbase</code>, wo auch der
+        Checker sie lesen kann. Der Compiler sichert die Regel. Die
+        Wurzeldatei eines Pakets deklariert, worauf das Paket aufbaut,
+        und Pakete, die einander im Kreis deklarieren, lehnt der Compiler
+        ab; ein Verstoß lässt sich also nicht bauen. Was die Regel einbringt,
+        steht in <a class="xref" href="dev-overview.html#dev-overview-three">Abschnitt 1.2</a>: Liegt ein Modul ein
+        Paket zu hoch, wird nach jeder Änderung daran mehr kompiliert als
+        nötig.</p>
+</section>
+<section id="dev-overview-order" class="section">
+<h3 class="title"><span class="label">1.11.4. </span>Ein Modul hat seinen Platz in der Wurzeldatei, und der Grund steht daneben</h3>
+<p class="para"><span id="dev-overview-order-indexterm-1" class="indexterm"></span>Die drei Wurzeldateien führen ihre Module in der Reihenfolge
+        auf, in der eines das andere liest, die Konstantentabellen zuerst.
+        Der Kommentar über einer <code class="literal">module</code>-Zeile sagt, was
+        das Modul ist und, wenn es auf seinen Platz ankommt, hinter
+        welchen anderen es stehen muss:
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase<wbr>.scaly</code> deklariert
+        <code class="literal">Kind</code> zuerst, „because module declaration order
+        decides whether a module-level constant is visible“ (weil von der
+        Reihenfolge der Moduldeklarationen abhängt, ob eine Konstante auf
+        Modulebene sichtbar ist), und
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly<wbr>.scaly</code> stellt
+        <code class="literal">tracing</code> vor <code class="literal">checker</code>, weil
+        der Checker in einen Trace schreibt. Ein neues Modul kommt an eine
+        Stelle, hinter der alle stehen, die es lesen, und bekommt seinen
+        Kommentar. Ein Modul, das nur der Ordnung halber verschoben wird,
+        kann eine Konstante für ein anderes Modul, das sie liest,
+        unsichtbar machen (was dann geschieht, steht in
+        <a class="xref" href="dev-traps.html">Kapitel 6</a>). Der Test ist der Build und nach ihm
+        die Suite.</p>
+</section>
+<section id="dev-overview-generated" class="section">
+<h3 class="title"><span class="label">1.11.5. </span>Eine generierte Datei wird in ihrem Generator geändert</h3>
+<p class="para"><span id="dev-overview-generated-indexterm-1" class="indexterm"></span>Vierzehn Dateien von <code class="literal">tsbase</code> und
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>factory<wbr>.scaly</code>
+        werden von den Skripten
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gen*.py</code> geschrieben, alle
+        bis auf eine aus der Referenz in ihrem festgelegten Commit. Im Kopf
+        jeder Datei steht <code class="literal">GENERATED</code> (generiert), welches
+        Skript sie geschrieben hat und dass sie nicht zu bearbeiten ist.
+        Generiert werden diese Dateien, weil ein Versehen darin die
+        Kompilierung nicht scheitern lässt: Ein falsches Bit in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>SymbolFlags<wbr>.scaly</code>
+        führt zwei Deklarationen zusammen, die einander ausschließen
+        sollten. Eine Änderung von Hand ist verloren, sobald der Generator
+        das nächste Mal läuft, also nachdem der Commit der Referenz
+        weitergesetzt wurde (<a class="xref" href="dev-upstream.html">Kapitel 11</a>) oder, bei
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>UnicodeCase<wbr>.scaly</code>,
+        nach einem Wechsel der Go-Toolchain. Das Repository hat kein Skript,
+        das alle Generatoren ausführt und ihre Ausgabe mit den vorhandenen
+        Dateien vergleicht. Wer eine generierte Datei prüfen will, führt bei
+        vorhandenem Submodul ihren Generator aus und sieht sich
+        <b class="command">gi<span class="nb">t d</span>iff</b> an.</p>
+</section>
+<section id="dev-overview-one-dump" class="section">
+<h3 class="title"><span class="label">1.11.6. </span>Was ein Maßstab ausgibt, hat einen einzigen Rumpf, und der liegt in einem Paket</h3>
+<p class="para"><span id="dev-overview-one-dump-indexterm-1" class="indexterm"></span>Den Text, den ein Maßstab vergleicht, schreibt ein Modul eines
+        Pakets – <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>AstDump<wbr>.scaly</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>TypeDump<wbr>.scaly</code>
+        und die anderen, die in den Tabellen Instrumente heißen – und
+        niemals ein Programm. Jeden dieser Texte geben zwei Programme aus:
+        das Programm für den jeweiligen Durchgang und
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>, das
+        vom Laufskript gestartet wird. Stünde der Rumpf in den Programmen,
+        gäbe es zwei Exemplare, die im Gleichschritt bleiben müssten, und
+        das Laufskript würde das eine messen, während jemand am Terminal
+        das andere betrachtet. Ein neuer Abschnitt eines Dumps wird in dem
+        Modul geschrieben, und dieselbe Änderung ist in dem Go-Programm
+        fällig, das ihn aus der Referenz schreibt
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</section>
+<section id="dev-overview-not-copied" class="section">
+<h3 class="title"><span class="label">1.11.7. </span>Aus dem Submodul wird nichts herauskopiert</h3>
+<p class="para"><span id="dev-overview-not-copied-indexterm-1" class="indexterm"></span>Keine Datei, kein Fall seines Korpus, keine aufgezeichnete
+        Antwort: Die Referenz wird dort gelesen, wo sie liegt, und die
+        Suite liest ihr Korpus an Ort und Stelle. Nur deshalb kann
+        <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code> sagen, dass keine
+        Datei des Repositorys eine wörtliche Kopie ist, und deshalb ist
+        ein Klon ohne das Submodul als Quelltext vollständig und lässt
+        sich bauen. Die umgekehrte Richtung kommt einmal vor und wird
+        sofort zurückgenommen: Das Laufskript legt seine Go-Programme in
+        das Submodul, um sie zu bauen, entfernt sie wieder und fragt davor
+        und danach, ob das Submodul sauber ist
+        (<a class="xref" href="dev-upstream.html">Kapitel 11</a>).</p>
+</section>
+</section>
+<section id="dev-overview-tests" class="section">
+<h2 class="title"><span class="label">1.12. </span>Die Tests, die es sichern</h2>
+<p class="para">Der Aufbau des Repositorys ist dadurch gesichert, dass er gebaut
+      wird: Jedes Skript, das von Hand baut, holt sich die drei Pakete in
+      ihrer Reihenfolge aus
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> und findet das
+      Versionsverzeichnis jedes Pakets über
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code>
+      (<a class="xref" href="dev-building.html">Kapitel 2</a>). Die Namen von Dateien, Typen und
+      Routinen, die dieses Kapitel verwendet, prüft
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> an den Quellen, und die drei
+      Zählungen, die es zeigt, sind Beispiele, die erneut ausgeführt werden
+      (<a class="xref" href="dev-books.html">Kapitel 14</a>). Was durch nichts gesichert ist, steht
+      jeweils an seiner Stelle: die Lizenzregel und die Übereinstimmung
+      einer generierten Datei mit dem, was ihr Generator schreibt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-work.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. An die Arbeit</span></a><a rel="next" class="next" href="dev-building.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. tscaly bauen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Schleifen auf allen Kernen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling-why.htm" title="Kapitel 3. Warum Scaly skalieren kann">
+<link rel="next" href="scaling-forks.htm" title="Kapitel 5. Rekursion, die sich gabelt">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-loops.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 4. Schleifen auf allen Kernen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-why.htm" title="Kapitel 3. Warum Scaly skalieren kann"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-forks.htm" title="Kapitel 5. Rekursion, die sich gabelt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-loops.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-loops" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Schleifen auf allen Kernen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-overview"><span class="label">4.1. </span>Ein einfaches for</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-round"><span class="label">4.2. </span>Was eine Runde tun darf</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-order"><span class="label">4.3. </span>Was eine Schleife in ihrer Reihenfolge hält</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-reductions"><span class="label">4.4. </span>Summen, Produkte und das Maximum</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-kept"><span class="label">4.5. </span>Werte, die eine Runde behält</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-when"><span class="label">4.6. </span>Wann sich die Kerne lohnen</a></li>
+</ol>
+</nav>
+<section id="scaling-loops-overview" class="section">
+<h2 class="title"><span class="label">4.1. </span>Ein einfaches for</h2>
+<p class="para"><span id="scaling-loops-overview-indexterm-1" class="indexterm"></span><span id="scaling-loops-overview-indexterm-2" class="indexterm"></span><span id="scaling-loops-overview-indexterm-3" class="indexterm"></span>Scaly hat keine parallele Schleife. Es hat <code class="code">for</code>, und der
+      Compiler entscheidet für jedes <code class="code">for</code> eines Programms, ob
+      dessen Runden gleichzeitig laufen dürfen. <span id="scaling-loops-overview-indexterm-4" class="indexterm"></span>Im Mittelpunkt dieses Kapitels
+      steht ein Programm, das zählt, wie viele Punkte eines Gitters in der
+      Mandelbrot-Menge liegen. Eine Funktion zählt jeweils eine Zeile des
+      Gitters aus, und ein <code class="code">for</code> über die Zeilen legt jede Anzahl
+      auf einen eigenen Platz:</p>
+<pre class="programlisting">
+<code>function row_count(y: int, n: int) returns int
+{
+    let ci (2.0 * (y as double) / (n as double)) - 1.0
+    var count 0
+    var x 0
+    while x &#60; n
+    {
+        let cr (2.0 * (x as double) / (n as double)) - 1.5
+        var zr: double 0.0
+        var zi: double 0.0
+        var i 0
+        var inside true
+        while i &#60; 50 and inside
+        {
+            let tr zr * zr - zi * zi + cr
+            zi := 2.0 * zr * zi + ci
+            zr := tr
+            if zr * zr + zi * zi &#62; 4.0
+                inside := false
+            i := i + 1
+        }
+        if inside
+            count := count + 1
+        x := x + 1
+    }
+    count
+}
+
+let n 2000
+var counts Vector[int](n as size_t)
+for y in n
+    counts.put(y as size_t, row_count(y, n))
+
+var total 0
+for c in counts
+    total := total + c
+print "mandelbrot `n`: `total` points inside"</code></pre>
+<pre class="screen">
+$ scaly run mandelbrot.scaly
+mandelbrot 2000: 1588053 points inside
+$ scalyc --task-plan mandelbrot.scaly
+task-plan: 2 for-loops, 2 parallelizable
+task-plan: mandelbrot.scaly:31:1: parallel
+task-plan: mandelbrot.scaly:35:1: parallel
+$ SCALY_WORKERS=1 scaly run mandelbrot.scaly
+mandelbrot 2000: 1588053 points inside</pre>
+<p class="para">Nichts im Programm sagt, dass die Zeilen nebeneinander ausgezählt
+      werden dürfen; der Compiler sieht es. <code class="code">row_count</code> ist eine
+      <code class="code">function</code>, liest also ihre Argumente und sonst nichts, und
+      die Runde für Zeile <code class="code">y</code> schreibt nur auf den Platz
+      <code class="code">y</code> von <code class="code">counts</code>. Die zweite Schleife zählt die
+      Anzahlen zusammen, und auch das kann der Compiler aufteilen. Die
+      <code class="code">while</code>-Schleifen in <code class="code">row_count</code> laufen, wie sie
+      geschrieben sind: Nur ein <code class="code">for</code> wird je auf die Kerne
+      verteilt.</p>
+<p class="para">Mit <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> gebaut und mit
+      <code class="code">n</code> gleich 8000 brauchte das Programm 4,1 Sekunden mit
+      <kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd> und 0,54 Sekunden ohne, auf einem
+      Laptop mit acht Performance-Kernen und zwei Effizienz-Kernen: Es war
+      7,5-mal so schnell, aus demselben Quelltext.</p>
+</section>
+<section id="scaling-loops-round" class="section">
+<h2 class="title"><span class="label">4.2. </span>Was eine Runde tun darf</h2>
+<p class="para"><span id="scaling-loops-round-indexterm-1" class="indexterm"></span>Eine Runde läuft parallel zu den anderen, wenn keine andere Runde
+      etwas von dem sehen kann, was sie tut. Darauf prüft der Compiler jedes
+      <code class="code">for</code>, und er akzeptiert einen Rumpf, dessen Runden nur
+      Folgendes tun:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">alles lesen, was sich nicht ändert, während die Schleife
+        läuft: die Schleifenvariable, Bindungen, die vor der Schleife
+        entstanden sind, die Elemente eines Vektors;</p>
+</li>
+<li class="listitem"><p class="para">Funktionen aufrufen, die lesen und zurückgeben und sonst
+        nichts tun (<a class="xref" href="scaling-why.htm#scaling-why-functions">Abschnitt 3.2</a>), und Prozeduren,
+        die nur schreiben, was die Runde selbst angelegt
+        hat;</p>
+</li>
+<li class="listitem"><p class="para">eigene Werte anlegen – Bindungen im Rumpf,
+        Zeichenketten, Records –, die mit dem Ende der Runde verschwinden, wenn
+        die Runde sie nicht behält;</p>
+</li>
+<li class="listitem"><p class="para"><span id="scaling-loops-round-indexterm-2" class="indexterm"></span>mit <code class="code">put</code> auf einen Platz eines Vektors schreiben, der
+        vor der Schleife angelegt wurde, und zwar an einem Index, bei dem der
+        Compiler sehen kann, dass keine zwei Runden denselben berechnen: dem
+        Zähler der Schleife, dem Zähler plus oder minus einem Wert, der gleich
+        bleibt, oder einer Stelle in einer Zeile einer Tabelle,
+        <code class="code">y * width + x</code>, wobei <code class="code">x</code> innerhalb der Runde
+        unterhalb von <code class="code">width</code> gezählt wird – unmittelbar oder durch
+        eine Prozedur, deren ganzer Rumpf ein solches <code class="code">put</code> in einen
+        Vektor ihres Empfängers ist, wie das <code class="code">put(i, j, v)</code> einer
+        Matrix mit dem Rumpf
+        <code class="code">this.data.put(i * this.cols + j, v)</code>;</p>
+</li>
+<li class="listitem"><p class="para">zu einer Summe, einem Produkt oder einem Maximum
+        beitragen, das die Schleife bildet
+        (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Abschnitt 4.4</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Die erste Schleife von <code class="filename">mandelbrot<wbr>.scaly</code> tut das
+      Erste, das Zweite und das Vierte davon, die zweite Schleife das
+      Fünfte.</p>
+</section>
+<section id="scaling-loops-order" class="section">
+<h2 class="title"><span class="label">4.3. </span>Was eine Schleife in ihrer Reihenfolge hält</h2>
+<p class="para"><span id="scaling-loops-order-indexterm-1" class="indexterm"></span>Alles andere lässt eine Schleife sequentiell bleiben: Ihre Runden
+      laufen nacheinander in der Reihenfolge, in der sie geschrieben sind,
+      genau wie in einer Sprache, die nie etwas parallel ausführt. Drei
+      Schleifen, die alle harmlos aussehen:</p>
+<pre class="programlisting">
+<code>function cube(x: int) returns int
+    x * x * x
+
+var cubes Array[int]()
+for i in 6
+    cubes.add(cube(i))
+
+var last 0
+for i in 6
+    last := cube(i)
+
+var first 0
+for i in 6
+{
+    if cube(i) &#62; 50
+    {
+        first := i
+        break
+    }
+}
+print "`cubes.length` cubes, the last `last`, the first above 50: `first`"</code></pre>
+<pre class="screen">
+$ scaly run order.scaly
+6 cubes, the last 125, the first above 50: 4
+$ scalyc --task-plan order.scaly
+task-plan: 3 for-loops, 0 parallelizable
+task-plan: order.scaly:5:1: blocked: transitively impure call add
+task-plan: order.scaly:9:1: blocked: writes loop-external last
+task-plan: order.scaly:13:1: blocked: writes loop-external first</pre>
+<p class="para">Die erste Schleife fügt etwas an ein Array an, das nicht in ihr
+      entstanden ist: <code class="code">add</code> ist eine Prozedur, die
+      <code class="code">cubes</code> schreibt, und die Reihenfolge, in der die Runden
+      anfügen, bestimmt die Reihenfolge der Elemente. Die zweite hinterlässt in
+      <code class="code">last</code>, was die letzte Runde dorthin geschrieben hat – liefen
+      die Runden nebeneinander, gewänne diejenige, die zuletzt fertig wird. Die
+      dritte hört bei der ersten Runde auf, die findet, was sie sucht, und
+      welche Runde die erste ist, ist wieder eine Frage der Reihenfolge. Jedes
+      Urteil nennt den ersten Grund, den der Compiler gefunden hat; eine
+      Schleife kann mehr als einen haben.</p>
+<p class="para">Die übrigen Gründe sind von derselben Art. <span id="scaling-loops-order-indexterm-2" class="indexterm"></span><span id="scaling-loops-order-indexterm-3" class="indexterm"></span>Eine Schleife behält ihre
+      Reihenfolge, wenn eine Runde eine globale Variable liest, die sich ändern
+      kann (<code class="code">mutable</code> oder <code class="code">shared</code>), eine globale Variable
+      schreibt, in die Welt außerhalb des Programms wirkt, auf einen Platz
+      eines Vektors an einem Index schreibt, den zwei Runden gemeinsam haben könnten
+      (<code class="code">i / 2</code>, ein Element eines anderen Vektors), den Vektor, in
+      den sie schreibt, an irgendeinem anderen Platz liest, eine Routine
+      aufruft, in die der Compiler nicht hineinsehen kann (einen Delegaten,
+      eine C-Funktion, die er nicht kennt), oder die Schleife mit
+      <code class="code">break</code>, mit <code class="code">return</code> oder durch einen geworfenen
+      Fehler vorzeitig verlässt. Ein <code class="code">while</code> oder ein
+      <code class="code">repeat</code> wird überhaupt nie aufgeteilt; eine Schleife über
+      einen Bereich ist ein <code class="code">for</code>.</p>
+<p class="para">Eine Schleife, die ihre Reihenfolge behält, ist kein Fehler, und der
+      Compiler warnt nicht vor ihr: Sie wurde so geschrieben, dass sie der
+      Reihe nach läuft, und das tut sie. Soll eine Schleife auf allen Kernen
+      laufen, nennt <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code>, was im Weg steht. Meist hilft
+      es, jeder Runde einen eigenen Platz zu geben: die Kubikzahlen mit
+      <code class="code">put</code> in einen <code class="code">Vector</code> mit sechs Plätzen zu legen,
+      wie oben die Anzahlen der Zeilen.</p>
+</section>
+<section id="scaling-loops-reductions" class="section">
+<h2 class="title"><span class="label">4.4. </span>Summen, Produkte und das Maximum</h2>
+<p class="para"><span id="scaling-loops-reductions-indexterm-1" class="indexterm"></span>Eine Schleife, die ihre Runden in einer Variablen zusammenfasst,
+      schreibt etwas, das nicht in ihr entstanden ist, und läuft trotzdem
+      parallel, wenn der Compiler diese Art des Zusammenfassens kennt:
+      <code class="code">v := v + e</code> und dasselbe mit <code class="code">-</code>, mit
+      <code class="code">*</code> bei Gleitkommazahlen, mit den bitweisen Operatoren
+      <code class="code">|</code>, <code class="code">&#38;</code> und <code class="code">xor</code> bei ganzen Zahlen,
+      und <code class="code">if e &#62; v</code>, gefolgt von <code class="code">v := e</code>, für ein
+      Maximum (<code class="code">&#60;</code> für ein Minimum) ganzer Zahlen. Ein Produkt
+      ganzer Zahlen gehört nicht dazu, und seine Schleife läuft der Reihe nach
+      (<code class="code">writes loop<span class="nb">-e</span>xternal</code>, „schreibt außerhalb der Schleife“,
+      und der Name der Variablen). Jeder Teil des Bereichs fasst seine eigenen
+      Runden zusammen, und am Ende werden die Teile zusammengefasst. Hier
+      werden die Flächen der Rechtecke mit dem Umfang 40 summiert, und die
+      größte davon wird gesucht:</p>
+<pre class="programlisting">
+<code>function area(width: int) returns int
+    width * (20 - width)
+
+var sum 0
+var largest 0
+for w in 20
+{
+    let a area(w)
+    sum := sum + a
+    if a &#62; largest
+        largest := a
+}
+print "the areas add up to `sum`, the largest is `largest`"</code></pre>
+<pre class="screen">
+$ scaly run areas.scaly
+the areas add up to 1330, the largest is 100
+$ scalyc --task-plan areas.scaly
+task-plan: 1 for-loops, 1 parallelizable
+task-plan: areas.scaly:6:1: parallel</pre>
+<p class="para">Die Variable muss eine lokale Variable der Routine sein, in der die
+      Schleife steht, und der Rumpf darf sie nur in ihrer Aktualisierung
+      benutzen: Eine Runde, die die laufende Summe auch liest – etwa um sie
+      irgendwo abzulegen –, sieht einen Wert, der davon abhängt, welche Runden
+      vor ihr gelaufen sind, und die Schleife läuft der Reihe nach
+      (<code class="code">reduction variable used outside its update</code>,
+      „Reduktionsvariable außerhalb ihrer Aktualisierung benutzt“). Bei einem
+      Maximum müssen der verglichene und der übernommene Wert derselbe Ausdruck
+      sein, auf beiden Seiten gleich geschrieben – ein Name wie <code class="code">a</code>,
+      ein Element <code class="code">v[i]</code>, ein Feld, der Aufruf einer Funktion. Eine
+      Runde, die einen Wert vergleicht und einen anderen übernimmt, berechnet
+      kein Maximum, und ihre Schleife läuft der Reihe nach.</p>
+<p class="para"><span id="scaling-loops-reductions-indexterm-2" class="indexterm"></span>Die Addition von Gleitkommazahlen ist nicht assoziativ: In einer
+      anderen Reihenfolge addiert, ergeben dieselben Zahlen eine leicht
+      abweichende Summe. Eine parallele Summe von Gleitkommazahlen, die davon
+      abhinge, wie der Bereich aufgeteilt wurde, gäbe auf einem anderen Rechner
+      andere Ziffern aus, oder auf demselben bei anderer Auslastung. In Scaly
+      ist das nicht so: Der Beitrag jeder Runde wird aufbewahrt, und die
+      Beiträge werden in der Reihenfolge der Runden addiert. Deshalb stimmt die
+      Summe Bit für Bit mit der überein, die eine sequentielle Schleife
+      berechnet.</p>
+<pre class="programlisting">
+<code>function term(k: int) returns double
+{
+    let t 4.0 / ((2 * k + 1) as double)
+    if k % 2 = 0: t else 0.0 - t
+}
+
+let n 1000000
+var pi: double 0.0
+for k in n
+    pi := pi + term(k)
+print "`n` terms of Leibniz's series: pi is about `pi`"</code></pre>
+<pre class="screen">
+$ scaly run leibniz.scaly
+1000000 terms of Leibniz's series: pi is about 3.1415916535897743
+$ SCALY_WORKERS=1 scaly run leibniz.scaly
+1000000 terms of Leibniz's series: pi is about 3.1415916535897743</pre>
+</section>
+<section id="scaling-loops-kept" class="section">
+<h2 class="title"><span class="label">4.5. </span>Werte, die eine Runde behält</h2>
+<p class="para"><span id="scaling-loops-kept-indexterm-1" class="indexterm"></span>Eine Runde darf einen Wert aufbauen und behalten: eine
+      selbst angelegte Zeichenkette oder einen selbst angelegten Record auf
+      ihren Platz in einem Vektor legen, der die Schleife überlebt.</p>
+<pre class="programlisting">
+<code>function caption(i: int) returns String
+    "row `i`: `i * i`"
+
+let n 5
+var captions Vector[String](n as size_t)
+for i in n
+    captions.put(i as size_t, caption(i))
+print "`captions[0]` ... `captions[4]`"</code></pre>
+<pre class="screen">
+$ scaly run captions.scaly
+row 0: 0 ... row 4: 16
+$ scalyc --task-plan captions.scaly
+task-plan: 1 for-loops, 1 parallelizable
+task-plan: captions.scaly:6:1: parallel</pre>
+<p class="para">Liefe die Schleife der Reihe nach, entstünde jede Beschriftung auf der
+      Speicherseite des Codes um die Schleife und lebte so lange wie diese
+      Seite.
+      Läuft die Schleife parallel, bauen die Runden eines Teils des Bereichs
+      ihre Werte auf einer eigenen Seite auf; am Ende der Schleife gehen diese
+      Seiten an die Region des Codes um die Schleife über, und die
+      Beschriftungen leben genau so lange, wie sie es sonst getan hätten.
+      Nichts wird kopiert, und die Teile benutzen nie einen gemeinsamen
+      Allokator (<a class="xref" href="scaling-why.htm#scaling-why-regions">Abschnitt 3.4</a>). <span id="scaling-loops-kept-indexterm-2" class="indexterm"></span>Was eine Runde behält, muss
+      ein Wert sein, den sie aufgebaut hat – eine Referenz auf etwas anderes
+      wird abgelehnt, ebenso ein Rumpf, der mit <code class="code">&#38;</code> eine Adresse
+      bildet, denn sie könnte in den Stackframe der Runde selbst zeigen.</p>
+</section>
+<section id="scaling-loops-when" class="section">
+<h2 class="title"><span class="label">4.6. </span>Wann sich die Kerne lohnen</h2>
+<p class="para">Dass eine Schleife parallel laufen <em class="emphasis">darf</em>, <span id="scaling-loops-when-indexterm-1" class="indexterm"></span>heißt
+      nicht, dass sie es sollte. Andere Kerne zu wecken kostet Zeit, und eine
+      Schleife mit einigen Dutzend billigen Runden ist fertig, bevor diese
+      Kerne wach wären. Ob sich die Kerne lohnen, hängt davon ab, wie viele
+      Runden es gibt und wie viel jede tut, und im Allgemeinen kennt der
+      Compiler beides nicht. Deshalb entscheidet nicht er, sondern das laufende
+      Programm.</p>
+<p class="para">Eine Schleife, die der Compiler akzeptiert hat, beginnt der Reihe nach
+      auf dem Kern, der sie erreicht. Ab und zu liest sie die Uhr ab und rechnet
+      aus, was eine Runde kostet – an Prüfpunkten, deren Abstand sich jedes Mal
+      verdoppelt; wo der erste liegt, richtet sich danach, wie der Compiler den
+      Rumpf eingeschätzt hat. Sobald die noch ausstehenden Runden mehr Arbeit
+      versprechen, als das Aufteilen kostet, etwa eine Zehntelmillisekunde,
+      <span id="scaling-loops-when-indexterm-2" class="indexterm"></span>werden sie in Teile zerlegt und an einen Pool von Workern übergeben,
+      mit einem Worker für jeden Kern. Eine kurze Schleife endet vor ihrem
+      ersten Prüfpunkt und zahlt nichts dafür, dass sie in Frage kam. Eine Schleife, die schon oft
+      gelaufen ist, merkt sich, was ihre Runden gekostet haben, und entscheidet
+      beim nächsten Mal gleich zu Beginn, ohne noch einmal zu messen.</p>
+<p class="para">Deshalb erscheinen die Quadrate des vorigen Kapitels und die
+      Kubikzahlen oben so oder so augenblicklich, und deshalb laufen die Zeilen
+      der Mandelbrot-Menge auf allen Kernen. Der Pool hat so viele Worker, wie
+      der Rechner Kerne hat, oder so viele, wie <code class="envar">SCALY_<wbr>WORKERS</code>
+      angibt; mit einem einzigen läuft jede Schleife der Reihe nach, und das
+      Programm gibt dasselbe aus.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-why.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Warum Scaly skalieren kann</span></a><a rel="next" class="next" href="scaling-forks.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Rekursion, die sich gabelt</span></a></nav>
+</footer>
+</body>
+</html>

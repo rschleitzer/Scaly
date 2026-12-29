@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. In ein Projekt – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Kapitel 1. Was installiert wird">
+<link rel="next" href="install-tests.html" title="Kapitel 3. Das Repository und seine Tests">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-project.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 2. In ein Projekt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html" title="Kapitel 1. Was installiert wird"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-tests.html" title="Kapitel 3. Das Repository und seine Tests"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-project.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="install-project" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>In ein Projekt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-project.html#install-project-line"><span class="label">2.1. </span>Die Zeile, die das Paket deklariert</a></li>
+<li class="section"><a href="install-project.html#install-project-fetch"><span class="label">2.2. </span>Der erste Build holt das Paket</a></li>
+<li class="section"><a href="install-project.html#install-project-newer"><span class="label">2.3. </span>Welche Dateien zu einer Version gehören, und ein neuerer Stand</a></li>
+<li class="section"><a href="install-project.html#install-project-copy"><span class="label">2.4. </span>Eine Kopie im Projekt</a></li>
+<li class="section"><a href="install-project.html#install-project-away"><span class="label">2.5. </span>Das Paket entfernen</a></li>
+</ol>
+</nav>
+<section id="install-project-line" class="section">
+<h2 class="title"><span class="label">2.1. </span>Die Zeile, die das Paket deklariert</h2>
+<p class="para"><span id="install-project-line-indexterm-1" class="indexterm"></span><span id="install-project-line-indexterm-2" class="indexterm"></span>Ein Programm sagt ganz am Anfang, aus welchen Paketen es
+      besteht. Für pdf ist das hier die zweite Zeile: der Name, die
+      Version und die Adresse, von der das Paket geholt wird.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">595276</span>, <span class="n">841890</span>)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">72000</span>, <span class="n">100000</span>, <span class="s">"The package is here."</span>)
+doc.end_page()
+<span class="k">if</span> doc.write(String(<span class="s">"install-hello.pdf"</span>))
+    print <span class="s">"install-hello.pdf is written"</span></code></pre>
+<p class="para">Die Zeilen, die mit <code class="literal">use</code> beginnen, nennen die
+      Typen des Pakets, von denen im Programm die Rede ist.
+      <code class="classname">PdfDocument</code> ist das Dokument;
+      <code class="classname">PdfFont</code> kennt die Standardschriften. Ein
+      Programm, das nach Schriftdateien sucht, nennt einen dritten Typ,
+      <code class="literal">pdf.FontFiles<wbr>.PdfFontFiles</code>.</p>
+<p class="para">Ist die Datei als
+      <code class="filename made">hello<wbr>.scaly</code> gespeichert, wird das
+      Programm so gebaut und ausgeführt:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build hello.scaly -o hello
+./hello</code></pre>
+<p class="para"><b class="command">scal<span class="nb">y r</span>u<span class="nb">n h</span>ello<wbr>.scaly</b> erledigt beides auf
+      einmal.</p>
+</section>
+<section id="install-project-fetch" class="section">
+<h2 class="title"><span class="label">2.2. </span>Der erste Build holt das Paket</h2>
+<p class="para"><span id="install-project-fetch-indexterm-1" class="indexterm"></span>Wird auf einem Rechner zum ersten Mal ein Programm gebaut, das
+      das Paket deklariert, holt das Werkzeug das Paket und meldet das.
+      Hier sind dieser erste Build, ein Lauf des Programms, ein Blick auf
+      das, was geholt wurde, und ein zweiter Build:</p>
+<pre class="screen">
+scaly: fetching pdf 0.2.0 from github.com/rschleitzer/pdf
+install-hello.pdf is written
+kept: pdf pdf.scaly 
+published: no
+built again</pre>
+<p class="para">(Dieser Lauf ist eines der Beispiele, die zusammen mit diesen
+      Büchern aufbewahrt und wieder ausgeführt werden, wenn sich das Paket
+      ändert. Damit er ohne Netz auskommt, holt er das Paket aus einer
+      Kopie des Repositorys auf dem Rechner und zeigt an deren Stelle die
+      Adresse, und was er holt, bewahrt er in einem eigenen Verzeichnis
+      auf.)</p>
+<p class="para">Die erste Zeile stammt vom Werkzeug. Danach läuft das Programm.
+      Geholt wurde nur das eine Verzeichnis der Version, mit der
+      Wurzeldatei <code class="filename made">pdf.scaly</code> und dem
+      Verzeichnis der Module; keine andere Datei des Repositorys wird
+      abgelegt. (Daneben unterhält das Werkzeug einen kleinen eigenen
+      Git-Speicher, <code class="filename made">.git<span class="nb">-s</span>tore</code>.) Der
+      zweite Build holt nichts und meldet nichts.</p>
+<p class="para"><span id="install-project-fetch-indexterm-2" class="indexterm"></span><span id="install-project-fetch-indexterm-3" class="indexterm"></span>Geholte Pakete werden für alle Programme eines Benutzers
+      aufbewahrt, und zwar in
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>packages</code> oder in dem
+      Verzeichnis, das die Variable
+      <code class="envar scaly">SCALY_<wbr>PACKAGES</code> nennt. pdf liegt dort
+      unter
+      <code class="filename made">github<wbr>.com/<wbr>rschleitzer/<wbr>pdf/<wbr>packages/<wbr>pdf<span class="nb">/0</span>.2.0</code>.
+      Neben das Verzeichnis schreibt das Werkzeug eine kleine Datei,
+      <code class="filename made">0.2.0.fetched</code>. In ihr stehen der
+      Commit und der Git-Tree dessen, was geholt wurde, die Adresse und ob
+      die Version veröffentlicht war; die Zeile <code class="literal">published:
+      no</code> (veröffentlicht: nein) oben stammt daraus. Die Dateien
+      können Sie jederzeit lesen, sie sind aber schreibgeschützt abgelegt:
+      Geändert wird das Paket in einer Kopie innerhalb eines Projekts
+      (<a class="xref" href="install-project.html#install-project-copy">Abschnitt 2.4</a>), nicht hier.</p>
+</section>
+<section id="install-project-newer" class="section">
+<h2 class="title"><span class="label">2.3. </span>Welche Dateien zu einer Version gehören, und ein neuerer Stand</h2>
+<p class="para"><span id="install-project-newer-indexterm-1" class="indexterm"></span>Von einer veröffentlichten Version bekommt ein Build immer die
+      Dateien des Commits, bei dem sie veröffentlicht wurde, gleich wann
+      er sie verlangt. Was nicht diesen Dateien entspricht, lehnt das
+      Werkzeug beim Holen ab.</p>
+<p class="para"><span id="install-project-newer-indexterm-2" class="indexterm"></span>Ist eine Version noch nicht veröffentlicht – so wie 0.2.0 zu
+      der Zeit, in der diese Bücher geschrieben werden –, nimmt der erste
+      Build die Spitze des Hauptbranches des Repositorys, und der Rechner bleibt bei diesem
+      Commit: Von selbst ändert sich für ein Programm nichts. So
+      kommen Sie zu dem Stand, den das Repository inzwischen hat:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly update hello.scaly</code></pre>
+<p class="para">Der Befehl holt die Pakete des Programms, deren Version nicht
+      veröffentlicht ist, noch einmal und meldet für jedes, ob sich die
+      Spitze bewegt hat; wenn nicht, lautet die Meldung
+      <samp class="computeroutput">pdf 0.2.0: the head is still</samp> (die
+      Spitze ist noch immer), gefolgt vom Commit. Eine veröffentlichte
+      Version lässt er unangetastet.</p>
+</section>
+<section id="install-project-copy" class="section">
+<h2 class="title"><span class="label">2.4. </span>Eine Kopie im Projekt</h2>
+<p class="para"><span id="install-project-copy-indexterm-1" class="indexterm"></span><span id="install-project-copy-indexterm-2" class="indexterm"></span>Das Werkzeug sucht ein Paket an drei Orten, in dieser
+      Reihenfolge: unter den Paketen der Scaly-Installation; im
+      Verzeichnis <code class="filename made">packages</code> des
+      Verzeichnisses, in dem es gestartet wird; und, wenn die Deklaration
+      eine Adresse nennt, unter dem, was von dort geholt wurde. Ein
+      Projekt, das auf seiner obersten Ebene
+      <code class="filename made">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code> hat, wird also
+      mit dieser Kopie gebaut und holt nichts, ob in seiner Deklaration
+      eine Adresse steht oder nicht. So lässt sich ohne Netz arbeiten, ein
+      Projekt auf die Dateien festlegen, mit denen es getestet wurde, und
+      eine Änderung am Paket ausprobieren:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/pdf.git
+mkdir -p <var class="replaceable">project</var>/packages
+cp -R pdf/packages/pdf <var class="replaceable">project</var>/packages/</code></pre>
+<p class="para">Ein Link anstelle der Kopie genügt ebenso. Das Werkzeug wird
+      dann in <var class="replaceable">Projekt</var> gestartet; ein Build, der
+      anderswo gestartet wird, sieht das Verzeichnis nicht, es sei denn,
+      die Variable
+      <code class="envar scaly">SCALY_<wbr>PROJECT</code> nennt das Projekt.</p>
+<p class="para">Eine Deklaration ohne Adresse,
+      <code class="literal">package pdf 0.2.0</code>, lässt sich nur durch eine
+      solche Kopie oder durch die Installation erfüllen. Die Tests des
+      Pakets deklarieren es so, weil sie im Repository selbst gebaut
+      werden.</p>
+</section>
+<section id="install-project-away" class="section">
+<h2 class="title"><span class="label">2.5. </span>Das Paket entfernen</h2>
+<p class="para">Ein Programm benutzt das Paket nicht mehr, sobald die Zeile
+      daraus verschwunden ist. Was geholt wurde, bleibt unter
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>packages</code> liegen, bis dort
+      das Verzeichnis
+      <code class="filename made">github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code> gelöscht
+      wird; das Werkzeug holt das Paket noch einmal, wenn ein Build es
+      verlangt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Was installiert wird</span></a><a rel="next" class="next" href="install-tests.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Das Repository und seine Tests</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 15. Regeln und das Verarbeitungsmodell – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="groves.html" title="Kapitel 14. Groves und Knotenlisten">
+<link rel="next" href="flow-objects.html" title="Kapitel 16. Flow-Objekte">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../processing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 15. Regeln und das Verarbeitungsmodell</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="groves.html" title="Kapitel 14. Groves und Knotenlisten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="flow-objects.html" title="Kapitel 16. Flow-Objekte"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../processing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="processing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 15. </span>Regeln und das Verarbeitungsmodell</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="processing.html#processing-trace"><span class="label">15.1. </span>Zusehen, welche Regel greift</a></li>
+<li class="section"><a href="processing.html#processing-patterns"><span class="label">15.2. </span>Muster</a><ol>
+<li class="section"><a href="processing.html#processing-patterns-chain"><span class="label">15.2.1. </span>Ein Name oder eine Kette von Namen</a></li>
+<li class="section"><a href="processing.html#processing-patterns-attributes"><span class="label">15.2.2. </span>Attribute</a></li>
+<li class="section"><a href="processing.html#processing-patterns-qualifiers"><span class="label">15.2.3. </span>Die Position und die übrigen Zusätze</a></li>
+</ol>
+</li>
+<li class="section"><a href="processing.html#processing-specificity"><span class="label">15.3. </span>Welche Regel sich durchsetzt</a></li>
+<li class="section"><a href="processing.html#processing-modes"><span class="label">15.4. </span>Der Modus geht vor</a></li>
+<li class="section"><a href="processing.html#processing-next"><span class="label">15.5. </span>Weitergeben: <code class="literal">next<span class="nb">-m</span>atch</code></a></li>
+<li class="section"><a href="processing.html#processing-procedures"><span class="label">15.6. </span>Knoten verarbeiten lassen</a></li>
+<li class="section"><a href="processing.html#processing-builtin"><span class="label">15.7. </span>Die eingebauten Regeln</a></li>
+<li class="section"><a href="processing.html#processing-order"><span class="label">15.8. </span>Was wann geschieht</a></li>
+<li class="section"><a href="processing.html#processing-missing"><span class="label">15.9. </span>Was es nicht gibt</a></li>
+<li class="section"><a href="processing.html#processing-exercises"><span class="label">15.10. </span>Übungen</a></li>
+<li class="section"><a href="processing.html#processing-solutions"><span class="label">15.11. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><a class="xref" href="rules.html">Kapitel 8, „Konstruktionsregeln“</a> hat das Verarbeitungsmodell in vier
+    Sätzen beschrieben und zwei Formen von Mustern gezeigt. Dieses Kapitel
+    behandelt beides genau: alle Formen von Mustern, die die Satzmaschine
+    annimmt, die Rangfolge unter Regeln, die miteinander konkurrieren, den
+    Einfluss der Modi darauf, den Weg, auf dem eine Regel an die von ihr
+    verdrängte Regel weitergibt, und alle Prozeduren, mit denen eine Regel
+    andere Knoten verarbeiten lässt. Am Ende steht, was aus dem Modell
+    für die Reihenfolge folgt, in der etwas geschieht, und was die
+    Satzmaschine auslässt.</p>
+<section id="processing-trace" class="section">
+<h2 class="title"><span class="label">15.1. </span>Zusehen, welche Regel greift</h2>
+<p class="para"><span id="processing-trace-indexterm-1" class="indexterm"></span>Damit zu sehen ist, welche Regel ein Knoten bekommt, erzeugen die
+      Stylesheets dieses Kapitels keine Seiten. Jede Regel schreibt mit dem
+      Transformations-Backend eine Textzeile, die angibt, welche Regel es
+      ist. Alle Stylesheets beginnen mit denselben wenigen Definitionen:
+      <code class="literal">line</code> wie in
+      <a class="xref" href="first-transformation.html#first-transformation-text">Abschnitt 13.3</a> und eine Kurzform für den
+      Text des aktuellen Knotens:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
+
+(<span class="k">define</span> newline <span class="s">"
+"</span>)
+
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
+
+(<span class="k">define</span> (text)
+  (data (current-node)))</code></pre>
+<p class="para">Das Dokument ist das Kochbuch aus
+      <a class="xref" href="tree.html#tree-cookbook">Abschnitt 7.1</a>. Die meisten Stylesheets beginnen mit
+      <code class="literal">(default (empty-<wbr>sosofo))</code>, damit nur geschrieben
+      wird, was eine Regel ausdrücklich schreibt. Diese Stylesheets lassen
+      die Elemente, die auf dem Weg zu den untersuchten liegen, mit Regeln
+      durch, die nur aus <code class="literal">(process-<wbr>children)</code>
+      bestehen.</p>
+</section>
+<section id="processing-patterns" class="section">
+<h2 class="title"><span class="label">15.2. </span>Muster</h2>
+<p class="para">Was in einer <span id="processing-patterns-indexterm-1" class="indexterm"></span><code class="literal">element</code>-Regel zwischen dem Wort
+      und dem Ausdruck steht, ist ihr <dfn class="firstterm">Muster</dfn><span id="processing-patterns-indexterm-2" class="indexterm"></span>. Es gibt
+      an, für welche Elemente die Regel da ist.</p>
+<section id="processing-patterns-chain" class="section">
+<h3 class="title"><span class="label">15.2.1. </span>Ein Name oder eine Kette von Namen</h3>
+<p class="para"><span id="processing-patterns-chain-indexterm-1" class="indexterm"></span>Ein Muster ist ein Name oder eine Liste von Namen. In der Liste
+        steht der letzte Name für das Element selbst, der vorletzte für sein
+        Elternelement, der Name davor für dessen Elternelement. Ein Name darf
+        dastehen, wie er ist, oder als Zeichenkette. Das Stylesheet
+        <code class="filename">chain.dsl</code> hat drei Regeln, die auf eine
+        Hervorhebung in einem Arbeitsschritt passen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title
+  (line <span class="s">"a title: "</span> (text)))
+
+(<span class="k">element</span> (recipe title)
+  (line <span class="s">"the title of a recipe: "</span> (text)))
+
+(<span class="k">element</span> em
+  (line <span class="s">"an emphasis: "</span> (text)))
+
+(<span class="k">element</span> (step em)
+  (line <span class="s">"an emphasis in a step: "</span> (text)))
+
+(<span class="k">element</span> (steps step em)
+  (line <span class="s">"an emphasis in a step among steps: "</span> (text)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d chain.dsl xml.dcl cookbook.xml</kbd>
+a title: Three Things to Cook
+the title of a recipe: Tomato Soup
+an emphasis: ripe
+an emphasis in a step among steps: twenty
+the title of a recipe: Flat Bread
+an emphasis in a step among steps: very
+the title of a recipe: Poached Pears</pre>
+<p class="para">Auf die Hervorhebung in der Einleitung der Suppe passt nur die
+        einfache Regel. Auf die beiden in den Arbeitsschritten passen alle
+        drei, und genommen wird die längste Kette. Die Kette darf keine Lücke
+        haben: <code class="literal">(steps em)</code> würde im Kochbuch auf nichts
+        passen, denn kein <code class="literal">em</code> hat ein
+        <code class="literal">steps</code> als Elternelement.</p>
+</section>
+<section id="processing-patterns-attributes" class="section">
+<h3 class="title"><span class="label">15.2.2. </span>Attribute</h3>
+<p class="para"><span id="processing-patterns-attributes-indexterm-1" class="indexterm"></span><span id="processing-patterns-attributes-indexterm-2" class="indexterm"></span>An die Stelle jedes Namens in einem Muster darf eine Liste treten.
+        Sie beginnt mit dem Namen; dahinter stehen Attribute, die das Element
+        haben muss, jedes als Liste aus dem Namen des Attributs und seinem
+        Wert. Das Stylesheet <code class="filename">attributes.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (line <span class="s">"a recipe: "</span> (<span class="k">id</span>)))
+
+(<span class="k">element</span> (recipe (course <span class="s">"dessert"</span>))
+  (line <span class="s">"a dessert: "</span> (<span class="k">id</span>)))
+
+(<span class="k">element</span> (recipe (course <span class="s">"starter"</span>) (serves <span class="s">"4"</span>))
+  (line <span class="s">"a starter for four: "</span> (<span class="k">id</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d attributes.dsl xml.dcl cookbook.xml</kbd>
+a starter for four: soup
+a recipe: bread
+a dessert: pears</pre>
+<p class="para">Verglichen wird mit dem Wert, den das Element im Grove hat. Ein
+        Vorgabewert des Dokumenttyps zählt deshalb ebenso wie ein Wert, der im
+        Dokument steht. Die meisten Unterschiede zwischen Arten eines Elements
+        drückt ein Dokumenttyp durch ein Attribut aus. Mit dieser Form werden
+        sie dort behandelt, wo sie hingehören: im Muster und nicht in einem
+        <code class="literal">case</code> innerhalb einer einzigen großen Regel.</p>
+</section>
+<section id="processing-patterns-qualifiers" class="section">
+<h3 class="title"><span class="label">15.2.3. </span>Die Position und die übrigen Zusätze</h3>
+<p class="para"><span id="processing-patterns-qualifiers-indexterm-1" class="indexterm"></span>Die Norm kennt für Muster weitere Zusätze, die als
+        Schlüsselwörter hinter dem Namen stehen. dazzle nimmt sie nur an, wenn
+        es mit der Option <span id="processing-patterns-qualifiers-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-2</span></code> aufgerufen wird. Sie schaltet
+        die Teile der Sprache ein, die über das hinausgehen, was die ersten
+        DSSSL-Satzmaschinen implementiert haben. Das Stylesheet
+        <code class="filename">position.dsl</code> verwendet drei dieser
+        Zusätze:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (place)
+  (string-append (<span class="k">id</span> (ancestor <span class="s">"recipe"</span>)) <span class="s">" "</span>
+                 (number-&#62;string (child-number))))
+
+(<span class="k">element</span> step
+  (line <span class="s">"a step in the middle: "</span> (place)))
+
+(<span class="k">element</span> (step <span class="a">position:</span> first-of-type)
+  (line <span class="s">"a first step: "</span> (place)))
+
+(<span class="k">element</span> (step <span class="a">position:</span> last-of-type)
+  (line <span class="s">"a last step: "</span> (place)))
+
+(<span class="k">element</span> note
+  (line <span class="s">"one of several notes: "</span> (place)))
+
+(<span class="k">element</span> (note <span class="a">only:</span> of-type)
+  (line <span class="s">"an only note: "</span> (place)))
+
+(<span class="k">element</span> (<span class="n">#t</span> title)
+  (line <span class="s">"a title in whatever: "</span> (text)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -2 -t sgml -d position.dsl xml.dcl cookbook.xml</kbd>
+a title in whatever: Three Things to Cook
+a title in whatever: Tomato Soup
+a first step: soup 1
+a step in the middle: soup 2
+a last step: soup 3
+an only note: soup 1
+a title in whatever: Flat Bread
+a first step: bread 1
+a last step: bread 2
+a title in whatever: Poached Pears
+a first step: pears 1
+a last step: pears 2
+one of several notes: pears 1
+one of several notes: pears 2</pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Zusatz</th>
+<th class="entry" scope="col">Das Element muss</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">position: first-<wbr>of<span class="nb">-t</span>ype</code>,
+                <code class="literal">position: last<span class="nb">-o</span>f<span class="nb">-t</span>ype</code></td>
+<td class="entry">unter seinen Geschwistern das erste oder das letzte
+                seines Namens sein</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position: first-<wbr>of<span class="nb">-a</span>ny</code>,
+                <code class="literal">position: last<span class="nb">-o</span>f<span class="nb">-a</span>ny</code></td>
+<td class="entry">das erste oder das letzte Kind seines Elternelements
+                sein</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">only: of<span class="nb">-t</span>ype</code>,
+                <code class="literal">only: of<span class="nb">-a</span>ny</code></td>
+<td class="entry">unter seinen Geschwistern das einzige seines Namens oder
+                überhaupt das einzige Kind sein</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">id: "<var class="replaceable">Name</var>"</code></td>
+<td class="entry">diese ID haben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">priority: <var class="replaceable">Zahl</var></code>,
+                <code class="literal">importance: <var class="replaceable">Zahl</var></code></td>
+<td class="entry">nichts erfüllen; diese Zusätze heben die Regel nur in der
+                Rangfolge des nächsten Abschnitts an</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Anstelle eines Namens steht <code class="literal">#t</code> für ein
+        beliebiges Element: <code class="literal">(#t title)</code> ist ein Titel, ganz
+        gleich, worin er steht. Auf einen Arbeitsschritt, der zugleich der
+        erste und der letzte seiner Art ist, würden beide Regeln für
+        Arbeitsschritte gleich gut passen, und die Satzmaschine würde das
+        beanstanden; im Kochbuch gibt es kein Rezept mit nur einem
+        Arbeitsschritt.</p>
+<p class="para">Ohne die Option hat dasselbe Stylesheet vier fehlerhafte
+        Regeln:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d position.dsl xml.dcl cookbook.xml</kbd>
+dazzle:position.dsl:31:9:E: "position:" cannot occur in a pattern
+dazzle:position.dsl:34:9:E: "position:" cannot occur in a pattern
+dazzle:position.dsl:40:9:E: "only:" cannot occur in a pattern
+dazzle:position.dsl:43:9:E: "#t" cannot be used as a generic identifier in a pattern</pre>
+<p class="para">Eine Regel, deren Muster die Satzmaschine nicht annimmt, wird
+        gemeldet und verworfen; der Rest des Stylesheets wird verwendet. In der
+        Ausgabe dieses Laufs, die hier nicht gezeigt ist, ist deshalb jeder
+        Arbeitsschritt <span class="quote">„a step in the middle“</span> (ein Schritt in der
+        Mitte) und jede Anmerkung <span class="quote">„one of several“</span> (eine von
+        mehreren). Was die Zusätze zur Position leisten, lässt sich auch in
+        einer Regel erreichen, mit <code class="literal">first-<wbr>sibling?</code>,
+        <code class="literal">last<span class="nb">-s</span>ibling?</code> und
+        <code class="literal">child-<wbr>number</code>
+        (<a class="xref" href="tree.html#tree-position">Abschnitt 7.6</a>). Ein Stylesheet, das ohne Option
+        laufen soll, geht diesen Weg.</p>
+</section>
+</section>
+<section id="processing-specificity" class="section">
+<h2 class="title"><span class="label">15.3. </span>Welche Regel sich durchsetzt</h2>
+<p class="para"><span id="processing-specificity-indexterm-1" class="indexterm"></span>Passen mehrere Regeln auf einen Knoten, wird die spezifischste
+      genommen. Das Stylesheet <code class="filename">specificity.dsl</code> hat vier
+      Regeln für Rezepte, jede auf andere Weise spezifisch:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (line <span class="s">"by its name: "</span> (<span class="k">id</span>)))
+
+(<span class="k">element</span> (recipe (course <span class="s">"dessert"</span>))
+  (line <span class="s">"by an attribute: "</span> (<span class="k">id</span>)))
+
+(<span class="k">element</span> (cookbook recipe)
+  (line <span class="s">"by its parent: "</span> (<span class="k">id</span>)))
+
+(<span class="k">id</span> bread
+  (line <span class="s">"by its ID: "</span> (<span class="k">id</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d specificity.dsl xml.dcl cookbook.xml</kbd>
+by its parent: soup
+by its ID: bread
+by its parent: pears</pre>
+<p class="para">Die Birnen sind eine Nachspeise, und doch hat sich die Regel, die das
+      Elternelement nennt, gegen die Regel durchgesetzt, die das Attribut
+      nennt. Der Rang eines Musters ergibt sich nicht daraus, wie viel es
+      insgesamt angibt. Muster werden in einer festen Folge von
+      Gesichtspunkten verglichen, und der erste Gesichtspunkt, in dem sich
+      zwei Muster unterscheiden, entscheidet:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">ein höheres <code class="literal">importance:</code>;</p>
+</li>
+<li class="listitem"><p class="para">eine ID: eine <code class="literal">id</code>-Regel oder der Zusatz
+          <code class="literal">id:</code>;</p>
+</li>
+<li class="listitem"><p class="para">die Namen: eine längere Kette vor einer kürzeren;</p>
+</li>
+<li class="listitem"><p class="para">ein höheres <code class="literal">priority:</code>;</p>
+</li>
+<li class="listitem"><p class="para">ein Zusatz <code class="literal">only:</code>, danach ein Zusatz
+          <code class="literal">position:</code>;</p>
+</li>
+<li class="listitem"><p class="para">Attribute: mehr vor weniger.</p>
+</li>
+</ol>
+</div>
+<p class="para">Eine ID schlägt also alles, was ein Stylesheet ohne
+      <code class="option"><span class="nb">-2</span></code> schreiben kann, eine Kette schlägt Attribute, und
+      Attribute schlagen den bloßen Namen. Eine
+      <code class="literal">default</code>-Regel steht hinter jeder
+      <code class="literal">element</code>-Regel, und dahinter stehen die eingebauten
+      Regeln.</p>
+<p class="para">Zwei Regeln, die in allen Gesichtspunkten gleich sind und beide auf
+      einen Knoten passen, ergeben einen Gleichstand. Das Stylesheet
+      <code class="filename">tie.dsl</code> hat eine Regel für Nachspeisen und
+      eine Regel für Rezepte, die für zwei Personen reichen, und auf die
+      Birnen trifft beides zu:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> (recipe (course <span class="s">"dessert"</span>))
+  (line <span class="s">"a dessert: "</span> (<span class="k">id</span>)))
+
+(<span class="k">element</span> (recipe (serves <span class="s">"2"</span>))
+  (line <span class="s">"for two: "</span> (<span class="k">id</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d tie.dsl xml.dcl cookbook.xml</kbd>
+dazzle:cookbook.xml:61:2:E: node matches more than one pattern with the same specificity
+a recipe: soup
+a recipe: bread
+a dessert: pears</pre>
+<p class="para">Die Meldung nennt die Stelle im Dokument, nicht die im Stylesheet:
+      Zwei solche Regeln sind erst dann ein Fehler, wenn ein Knoten kommt, auf
+      den beide passen. Die Satzmaschine nimmt dann die Regel, die zuerst
+      dasteht. Sie lösen einen Gleichstand auf, indem Sie angeben, was gemeint
+      ist: mit einer dritten Regel, die beide Attribute hat und damit
+      spezifischer ist als jede der beiden anderen.</p>
+</section>
+<section id="processing-modes" class="section">
+<h2 class="title"><span class="label">15.4. </span>Der Modus geht vor</h2>
+<p class="para"><span id="processing-modes-indexterm-1" class="indexterm"></span>Ein Knoten, der in einem Modus verarbeitet wird, bekommt eine Regel
+      dieses Modus, wenn es eine gibt, und sonst eine Regel von außerhalb der
+      Modi; so stand es in <a class="xref" href="modes.html#modes-fallback">Abschnitt 11.3</a>. Genau gesagt
+      wird zuerst nach dem Modus gefragt und erst danach, welche Regel
+      spezifischer ist. Das Stylesheet
+      <code class="filename">modes.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (sosofo-append
+    (line <span class="s">"In the mode short:"</span>)
+    (<span class="k">with-mode</span> short (process-children))
+    (line <span class="s">"In no mode:"</span>)
+    (process-children)))
+
+(<span class="k">element</span> title
+  (line <span class="s">"  a title: "</span> (text)))
+
+(<span class="k">element</span> (recipe title)
+  (line <span class="s">"  the title of a recipe: "</span> (text)))
+
+(<span class="k">mode</span> short
+  (<span class="k">element</span> title
+    (line <span class="s">"  short, a title: "</span> (text)))
+
+  (<span class="k">default</span>
+    (line <span class="s">"  short, something else: "</span> (gi))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d modes.dsl xml.dcl cookbook.xml</kbd>
+In the mode short:
+  short, a title: Three Things to Cook
+  short, something else: recipe
+  short, something else: recipe
+  short, something else: recipe
+In no mode:
+  a title: Three Things to Cook
+  the title of a recipe: Tomato Soup
+  a note
+  the title of a recipe: Flat Bread
+  the title of a recipe: Poached Pears
+  a note
+  a note</pre>
+<p class="para">Im Modus setzt sich die einfache Regel für <code class="literal">title</code>
+      gegen das spezifischere <code class="literal">(recipe title)</code> außerhalb
+      durch. Und die <span id="processing-modes-indexterm-2" class="indexterm"></span><code class="literal">default</code>-Regel des Modus setzt sich
+      gegen jede <code class="literal">element</code>-Regel außerhalb durch: Die Rezepte
+      haben eine eigene Regel und bekommen trotzdem die Standardregel des
+      Modus. Eine <code class="literal">default</code>-Regel in einem Modus schneidet
+      ihn also vom Rest des Stylesheets ab. In einem Modus für ein
+      Inhaltsverzeichnis ist das erwünscht, denn dort soll alles, was nicht
+      vorgesehen ist, nichts erzeugen. In einem Modus, der nur eine einzige
+      Sache ändern soll, ist es eine Falle.</p>
+</section>
+<section id="processing-next" class="section">
+<h2 class="title"><span class="label">15.5. </span>Weitergeben: <code class="literal">next<span class="nb">-m</span>atch</code></h2>
+<p class="para"><span id="processing-next-indexterm-1" class="indexterm"></span>Eine spezifische Regel soll oft dasselbe tun wie die allgemeine
+      Regel, und noch etwas mehr. Die allgemeine Regel muss sie dazu nicht
+      wiederholen. <span id="processing-next-indexterm-2" class="indexterm"></span><code class="literal">(next<span class="nb">-m</span>atch)</code> liefert das Sosofo, das die
+      nächste Regel der Rangfolge für den aktuellen Knoten im aktuellen Modus
+      geliefert hätte. Das Stylesheet <code class="filename">next.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (sosofo-append
+    (line <span class="s">"recipe "</span> (<span class="k">id</span>))
+    (process-matching-children <span class="s">"title"</span>)))
+
+(<span class="k">element</span> (recipe (course <span class="s">"dessert"</span>))
+  (sosofo-append
+    (line <span class="s">"A dessert comes last:"</span>)
+    (next-match)))
+
+(<span class="k">id</span> soup
+  (sosofo-append
+    (line <span class="s">"The soup is special:"</span>)
+    (next-match)))
+
+(<span class="k">element</span> title
+  (line <span class="s">"  ["</span> (text) <span class="s">"]"</span>))
+
+(<span class="k">element</span> (recipe title)
+  (sosofo-append
+    (line <span class="s">"  its title:"</span>)
+    (next-match)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d next.dsl xml.dcl cookbook.xml</kbd>
+  [Three Things to Cook]
+The soup is special:
+recipe soup
+  its title:
+  [Tomato Soup]
+recipe bread
+  its title:
+  [Flat Bread]
+A dessert comes last:
+recipe pears
+  its title:
+  [Poached Pears]</pre>
+<p class="para">Die Suppe bekommt ihre <code class="literal">id</code>-Regel. Diese schreibt
+      eine Zeile und gibt an die Regel für Rezepte weiter. Die Birnen bekommen
+      die Regel für Nachspeisen, die ebenso verfährt. Jeder Titel eines Rezepts
+      bekommt die spezifische Regel und über sie auch die einfache. Ist keine
+      Regel des Stylesheets mehr übrig, gelangt <code class="literal">next<span class="nb">-m</span>atch</code>
+      zur <code class="literal">default</code>-Regel und danach zur eingebauten.</p>
+<p class="para">Dank <code class="literal">next<span class="nb">-m</span>atch</code> kann ein Stylesheet, das auf
+      einem anderen aufsetzt (<a class="xref" href="stylesheet.html#stylesheet-layer">Abschnitt 12.8</a>), mehr als
+      nur Regeln ersetzen: Eine Regel des oberen Stylesheets kann in einem
+      Sonderfall etwas um das herumlegen, was das untere Stylesheet erzeugt,
+      ohne zu wissen, wie es dort erzeugt wird.</p>
+</section>
+<section id="processing-procedures" class="section">
+<h2 class="title"><span class="label">15.6. </span>Knoten verarbeiten lassen</h2>
+<p class="para"><span id="processing-procedures-indexterm-1" class="indexterm"></span><span id="processing-procedures-indexterm-2" class="indexterm"></span><span id="processing-procedures-indexterm-3" class="indexterm"></span>Um andere Knoten verarbeiten zu lassen, hat eine Regel eine kleine
+      Zahl von Prozeduren. Jede liefert das Sosofo, das diese Knoten im
+      geltenden Modus ergeben.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Prozedur</th>
+<th class="entry" scope="col">Verarbeitet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>children)</code></td>
+<td class="entry">die Kinder des aktuellen Knotens</td>
+</tr>
+<tr class="row"><td class="entry"><span id="processing-procedures-indexterm-4" class="indexterm"></span><code class="literal">(process-<wbr>children<span class="nb">-t</span>rim)</code></td>
+<td class="entry">dasselbe, ohne den Leerraum am Anfang und am Ende des
+              Inhalts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>matching-<wbr>children
+              <var class="replaceable">Muster</var> ...)</code></td>
+<td class="entry">die Kinder, auf die eines der Muster passt, in der
+              Reihenfolge des Dokuments</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>first-<wbr>descendant
+              <var class="replaceable">Muster</var> ...)</code></td>
+<td class="entry">den in der Reihenfolge des Dokuments ersten Nachkommen,
+              auf den eines der Muster passt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>node<span class="nb">-l</span>ist
+              <var class="replaceable">Knoten</var>)</code></td>
+<td class="entry">die Knoten einer Knotenliste, in deren
+              Reihenfolge</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>element-<wbr>with<span class="nb">-i</span>d
+              <var class="replaceable">ID</var>)</code></td>
+<td class="entry">das Element mit dieser ID</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(next<span class="nb">-m</span>atch)</code></td>
+<td class="entry">den aktuellen Knoten noch einmal, mit der nächsten
+              Regel</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(with<span class="nb">-m</span>ode <var class="replaceable">Modus</var>
+              <var class="replaceable">Ausdruck</var>)</code></td>
+<td class="entry">was der Ausdruck verarbeitet, in diesem Modus</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Muster sind hier die von <code class="literal">select-<wbr>elements</code>: ein
+      Name oder eine Liste in der Form, die das Muster einer Regel hat. Das
+      Stylesheet <code class="filename">fetch.dsl</code> verwendet die beiden
+      Prozeduren, die über die Kinder des aktuellen Knotens
+      hinausgreifen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (sosofo-append
+    (line <span class="s">"The pears:"</span>)
+    (process-element-with-id <span class="s">"pears"</span>)
+    (line <span class="s">"The first step of the book:"</span>)
+    (process-first-descendant <span class="s">"step"</span>)
+    (line <span class="s">"The first introduction or note:"</span>)
+    (process-first-descendant <span class="s">"note"</span> <span class="s">"intro"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d fetch.dsl xml.dcl cookbook.xml</kbd>
+The pears:
+  recipe pears
+The first step of the book:
+  step 1 of soup
+The first introduction or note:
+  the introduction of soup</pre>
+<p class="para">Mit zwei Namen sucht <span id="processing-procedures-indexterm-5" class="indexterm"></span><code class="literal">process-<wbr>first-<wbr>descendant</code>
+      nicht erst nach der ersten Anmerkung und dann nach der ersten
+      Einleitung. Die Prozedur nimmt das erste Element des Dokuments, das eines
+      von beiden ist, und das ist die Einleitung der Suppe.</p>
+<p class="para"><span id="processing-procedures-indexterm-6" class="indexterm"></span><code class="literal">process-<wbr>children<span class="nb">-t</span>rim</code> ist für Elemente gedacht,
+      deren Text im Dokument auf eigenen Zeilen steht. Das Dokument
+      <code class="filename">memo.xml</code> besteht aus einem solchen Element:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> memo [
+  <span class="d">&#60;!ELEMENT</span> memo (<span class="k">#PCDATA</span> | b)*&#62;
+  <span class="d">&#60;!ELEMENT</span> b (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">memo</span>&#62;
+   Bring &#60;<span class="t">b</span>&#62;two&#60;/<span class="t">b</span>&#62; lemons.
+&#60;/<span class="t">memo</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">trim.dsl</code> verarbeitet die Kinder
+      dieses Elements auf beide Arten und setzt jedes Ergebnis in eckige
+      Klammern:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (sosofo-append
+    (bracketed (process-children))
+    (bracketed (process-children-trim))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d trim.dsl xml.dcl memo.xml</kbd>
+[
+   Bring two lemons.
+][Bring two lemons.]</pre>
+<p class="para">Die Zeilenenden und die Einrückung um den Satz herum gehören zum
+      Inhalt des Elements, und die erste Form bringt sie mit. Die zweite lässt
+      sie weg und tastet im Inneren nichts an.</p>
+</section>
+<section id="processing-builtin" class="section">
+<h2 class="title"><span class="label">15.7. </span>Die eingebauten Regeln</h2>
+<p class="para"><span id="processing-builtin-indexterm-1" class="indexterm"></span>Hinter allen Regeln des Stylesheets stehen die der Satzmaschine,
+      eine für jede Klasse von Knoten.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Für</th>
+<th class="entry" scope="col">erzeugt die Satzmaschine</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">die Wurzel</td>
+<td class="entry">was ihr Dokumentelement ergibt</td>
+</tr>
+<tr class="row"><td class="entry">ein Element</td>
+<td class="entry">was seine Kinder ergeben</td>
+</tr>
+<tr class="row"><td class="entry">ein Zeichen</td>
+<td class="entry">ein Flow-Objekt <code class="literal">character</code>: das Zeichen
+              als Text, mit den Merkmalen, die es erbt</td>
+</tr>
+<tr class="row"><td class="entry">alles andere</td>
+<td class="entry">nichts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die ersten beiden ersetzt ein Stylesheet durch eine
+      <code class="literal">root</code>-Regel und eine
+      <code class="literal">default</code>-Regel. Attribute werden nie von selbst
+      verarbeitet; eine Regel liest sie. Die Regel für Zeichen lässt sich
+      nicht durch ein Muster ersetzen, und das ist auch nicht nötig: Text wird
+      durch eine Regel für das Element verändert, in dem er steht. Sie liest
+      ihn mit <code class="literal">data</code> und erzeugt mit
+      <code class="literal">literal</code>, was sie will.</p>
+</section>
+<section id="processing-order" class="section">
+<h2 class="title"><span class="label">15.8. </span>Was wann geschieht</h2>
+<p class="para"><span id="processing-order-indexterm-1" class="indexterm"></span>Das Modell legt fest, was für jeden Knoten erzeugt wird und wohin es
+      kommt. Es legt nicht fest, wann. Ein Stylesheet kann nicht herausfinden,
+      in welcher Reihenfolge die Satzmaschine seine Regeln auswertet, und
+      nichts in einem Stylesheet darf davon abhängen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Regel wird so oft ausgewertet, wie ihr Knoten verarbeitet
+          wird. Der Titel des Kochbuchs in <code class="filename">modes.dsl</code>
+          wurde zweimal verarbeitet, in zwei Modi; ein Titel, der auch in
+          einem Kolumnentitel und in einem Verweis steht, wird viermal
+          verarbeitet. Jedes Mal sieht die Regel denselben Knoten und
+          denselben Grove.</p>
+</li>
+<li class="listitem"><p class="para">Ein Sosofo ist eine Beschreibung und keine Handlung. Die
+          Kopfzeile einer Seitenfolge wird als ein einziges Sosofo angegeben
+          und erscheint auf jeder Seite; ob die Satzmaschine sie einmal
+          ausarbeitet oder für jede Seite neu, ist ihre eigene Sache.</p>
+</li>
+<li class="listitem"><p class="para">Manche Werte gibt es noch nicht, während die Regeln laufen. Die
+          Seitenzahl ist ein solcher Wert: Wie
+          <a class="xref" href="modes.html#modes-pages">Abschnitt 11.4</a> gezeigt hat, bekommt eine Regel ein
+          Sosofo, das einmal die Zahl sein wird, nie die Zahl selbst.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die einzige Prozedur, die eine Reihenfolge zu verraten scheint, ist
+      <code class="literal">debug</code>: Ihre Meldungen erscheinen dann, wenn die
+      Satzmaschine zu ihnen kommt. Sie sind ein Werkzeug, um einen Wert
+      herauszufinden, und ihre Reihenfolge ist die dieser Satzmaschine in
+      dieser Version. Dass sich ein Stylesheet darauf verlässt, verhindert die
+      Sprache auf die einzige Weise, die sicher ist: Ein Ausdruck kann nichts
+      anderes tun, als einen Wert zu haben
+      (<a class="xref" href="sosofos.html#sosofos-why">Abschnitt 10.5</a>).</p>
+</section>
+<section id="processing-missing" class="section">
+<h2 class="title"><span class="label">15.9. </span>Was es nicht gibt</h2>
+<p class="para"><span id="processing-missing-indexterm-1" class="indexterm"></span>Die Norm kennt eine vierte Art von Regel, die
+      <code class="literal">query</code>-Regel. Ihr Muster ist ein Ausdruck, der eine
+      Knotenliste ergibt. dazzle hat sie nicht, weder mit noch ohne
+      <code class="option"><span class="nb">-2</span></code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">query</span> (select-elements (descendants (current-root)) <span class="s">"note"</span>)
+  (line <span class="s">"a note"</span>))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d query.dsl xml.dcl cookbook.xml</kbd>
+dazzle:query.dsl:18:1:E: unknown top level form "query"</pre>
+<p class="para">Was eine solche Regel auswählen würde, wählen Sie auf dem
+      umgekehrten Weg aus: mit einer Regel für das Element, die ihren
+      Knoten ansieht und entscheidet, oder indem Sie eine berechnete
+      Knotenliste in einem Modus verarbeiten
+      (<a class="xref" href="modes.html">Kapitel 11, „Modi“</a>).</p>
+<p class="para">Nach der Norm kann ein Sosofo außerdem ein Etikett tragen, nach dem
+      ein Flow-Objekt mit mehreren Ports seinen Inhalt auf die Ports verteilt.
+      Ports sind dort wichtig, wo Seiten mehrere Regionen haben; davon handelt
+      <a class="xref" href="pages.html">Kapitel 18, „Seiten“</a>. Dieses Kapitel lässt Etiketten
+      aus.</p>
+</section>
+<section id="processing-exercises" class="section">
+<h2 class="title"><span class="label">15.10. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Schreiben Sie Regeln, die für jede Zutat des Kochbuchs angeben,
+          ob sie gewogen wird (ihre Maßeinheit ist <code class="literal">g</code> oder
+          <code class="literal">kg</code>), abgemessen wird
+          (<code class="literal">ml</code>) oder keine Maßeinheit hat, und zwar ohne
+          <code class="literal">if</code> und ohne <code class="literal">case</code>.</p>
+</li>
+<li class="listitem"><p class="para">Fügen Sie eine einzige Regel hinzu, die bei den Zutaten einer
+          Nachspeise vor jede dieser Zeilen die Zeile <span class="quote">„For the
+          dessert:“</span> (für die Nachspeise) stellt und die Zeilen selbst
+          lässt, wie sie sind.</p>
+</li>
+<li class="listitem"><p class="para">Welche Regel bekommen in <code class="filename">specificity.dsl</code>
+          die Birnen, wenn Sie die Regel herausnehmen, die das Elternelement
+          nennt? Und welche bekommt das Brot, wenn Sie auch seine
+          <code class="literal">id</code>-Regel herausnehmen?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="processing-solutions" class="section">
+<h2 class="title"><span class="label">15.11. </span>Lösungen</h2>
+<p class="para">1. und 2. Die Regeln aus
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> item
+  (line <span class="s">"something without an amount: "</span> (text)))
+
+(<span class="k">element</span> (item (unit <span class="s">"g"</span>))
+  (line <span class="s">"weighed: "</span> (text)))
+
+(<span class="k">element</span> (item (unit <span class="s">"kg"</span>))
+  (line <span class="s">"weighed: "</span> (text)))
+
+(<span class="k">element</span> (item (unit <span class="s">"ml"</span>))
+  (line <span class="s">"measured: "</span> (text)))
+
+(<span class="k">element</span> (recipe (course <span class="s">"dessert"</span>) ingredients item)
+  (sosofo-append
+    (line <span class="s">"For the dessert:"</span>)
+    (next-match)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d exercises.dsl xml.dcl cookbook.xml</kbd>
+weighed: tomatoes
+something without an amount: onions
+measured: vegetable stock
+something without an amount: salt
+weighed: flour
+measured: water
+weighed: salt
+For the dessert:
+something without an amount: pears
+For the dessert:
+weighed: sugar
+For the dessert:
+measured: water</pre>
+<p class="para">Die letzte Regel hat einen Zusatz an einem Vorfahren, zwei Ebenen
+      weiter oben, und eine Kette aus drei Namen. Damit ist sie spezifischer
+      als die Regeln mit einem Attribut, und <code class="literal">next<span class="nb">-m</span>atch</code>
+      bringt diese wieder ins Spiel.</p>
+<p class="para">3. Die Birnen bekommen die Regel für Nachspeisen, wegen ihres
+      Attributs. Das Brot hat kein Attribut, nach dem eine Regel fragt, und
+      bekommt die einfache Regel für Rezepte.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="groves.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 14. Groves und Knotenlisten</span></a><a rel="next" class="next" href="flow-objects.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 16. Flow-Objekte</span></a></nav>
+</footer>
+</body>
+</html>

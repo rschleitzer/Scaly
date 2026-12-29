@@ -602,7 +602,7 @@ tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
       <filename>tests/platform.sh</filename>). The suites of the packages,
       of the tool and of the books, and card and selfscale, take
       <filename role="made">scalyc/build/scalyc</filename>. The bar hands
-      every one of them the second.</para>
+      every one it runs the second.</para>
   </section>
 
   <section xml:id="dev-testing-literate">

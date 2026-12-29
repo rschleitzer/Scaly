@@ -65,9 +65,11 @@
       der Fähigkeit erwarten könnte und nicht finden wird.</p>
 <p class="para">Der dritte Teil ist der ungewöhnliche und der nützlichste.
       Eine Liste von Leistungsmerkmalen sagt nichts über die Grenzen.
-      „Tables: one comes in, rows and columns come and go“ (Tabellen:
-      Eine kommt herein, Tabellenzeilen und Spalten kommen und gehen)
-      überlässt es dem Leser, durch Ausprobieren herauszufinden, ob eine
+      Das README sagt von einer Tabelle „a row comes in over or under the
+      row of the caret, a column left or right of its column“ (eine
+      Tabellenzeile kommt über oder unter die der Schreibmarke, eine Spalte
+      links oder rechts neben ihre Spalte); das allein überlässt es dem Leser,
+      durch Ausprobieren herauszufinden, ob eine
       Zelle über zwei Spalten reichen kann; „Not here: cells that span
       rows or columns“ (Nicht enthalten: Zellen, die über mehrere
       Tabellenzeilen oder Spalten reichen) sagt es. Der Anhang des
@@ -115,10 +117,11 @@
 <p class="para">Der Teil des Benutzerhandbuchs über eine eigene Seite ist
         die Liste: <a class="xref" href="pieces.html">Kapitel 22, „Die Bausteine“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="editor-api.html">Kapitel 23, „Der Editor ohne Bildschirm“ im Buch <cite>Benutzerhandbuch</cite></a>,
         <a class="xref" href="view-api.html">Kapitel 24, „Die Ansicht und ihre Bedienfelder“ im Buch <cite>Benutzerhandbuch</cite></a> und <a class="xref" href="host.html">Kapitel 25, „Dokumente, Regeln und Dateien eines Hosts“ im Buch <cite>Benutzerhandbuch</cite></a>; der
-        letzte Abschnitt dort ordnet jeden Baustein ein: in das, was
-        eine Änderung nicht beschädigen darf, in das, was für die
-        Anwendung hinzukam, und in das, was überhaupt keine
-        Schnittstelle ist (<a class="xref" href="host.html#host-stable">Abschnitt 25.8, „Worauf sich ein Host verlassen kann“ im Buch <cite>Benutzerhandbuch</cite></a>). Kurz gesagt
+        letzte Abschnitt dort ordnet jeden Baustein ein: in das, was eine
+        Änderung nicht beschädigen darf, in das, was für die Anwendung
+        hinzukam und ohne Angabe ausgeschaltet ist, in das, was davon
+        noch in Bewegung ist, und in das, was überhaupt keine Schnittstelle
+        ist (<a class="xref" href="host.html#host-stable">Abschnitt 25.8, „Worauf sich ein Host verlassen kann“ im Buch <cite>Benutzerhandbuch</cite></a>). Kurz gesagt
         hat ein Host:</p>
 <div class="itemizedlist">
 <ul>
@@ -250,10 +253,11 @@
         dabei die eine für die andere hielt. Die Grenze ist das, was eine
         einbettende Seite an ihren eigenen Daten beobachten kann. Ändert
         die Korrektur, was kopiert wird, was in eine Datei geschrieben
-        wird oder was ein Befehl antwortet, dann geht es um ein
-        Verhalten, und ein Host kann auf das alte gebaut haben: Dann wird
-        doch ein Schalter daraus, und das README sagt zum alten Verhalten, dass das
-        neue für einen Host „Not here“ ist. Die Zwischenablage, die
+        wird oder was ein Befehl antwortet, dann geht es um ein Verhalten,
+        und ein Host kann auf das alte gebaut haben. Dann wird doch ein
+        Schalter daraus: ohne Angabe ausgeschaltet, sodass ein Host behält,
+        was er hatte; und das README sagt beides, was der Schalter tut und
+        was ein Editor ohne ihn weiterhin tut. Die Zwischenablage, die
         einen Absatz so kopiert, wie die Seite ihn setzt, ohne die
         Zeilenenden und die Einrückung der Datei
         (<code class="property">flowed</code>), ist das Beispiel: eindeutig

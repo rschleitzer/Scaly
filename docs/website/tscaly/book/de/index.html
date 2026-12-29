@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="next" href="book-install.html" title="Installation">
+<link rel="index" href="index-install.html" title="Installation: Stichwortverzeichnis">
+<link rel="index" href="index-index.html" title="Benutzerhandbuch: Stichwortverzeichnis">
+<link rel="index" href="index-developer.html" title="Entwicklerhandbuch: Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../index.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page set">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><span aria-current="page">Das tscaly-Buch</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Stichwort suchen"><a href="index.html">Inhaltsverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><span class="prev"></span><a rel="next" class="next" href="book-install.html" title="Installation"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../index.html">English</a></nav>
+</header>
+<main id="text">
+<section id="tscaly-book" class="set" lang="de">
+<header class="titlepage">
+<h1 class="title">Das tscaly-Buch</h1>
+<p class="subtitle" role="doc-subtitle">Der TypeScript-Compiler, von Go nach Scaly portiert</p>
+</header>
+<div class="titlepage-more">
+<div class="legalnotice">
+<p class="para">tscaly ist ein abgeleitetes Werk von
+        microsoft/typescript-go, Copyright (c) Microsoft Corporation, und
+        wird wie das Original unter der Apache License, Version 2.0,
+        verbreitet. Den Text der Lizenz enthält die Datei
+        <code class="filename">LICENSE</code> des Repositorys, die Urhebervermerke
+        enthält <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>.
+        Diese Bücher liegen in diesem Repository und werden mit ihm
+        verbreitet.</p>
+<p class="para">Die Bücher sind in DocBook geschrieben und werden von dazzle mit den
+        dazy-Stylesheets für DocBook gesetzt.
+        Diese Stylesheets sind kein Teil des Repositorys: Sie gehören zu
+        dazy und stehen unter der MIT License.</p>
+</div>
+<p class="releaseinfo">Ein erster Entwurf</p>
+<div class="abstract">
+<p class="para">tscaly ist eine Portierung des TypeScript-Compilers –
+        microsoft/typescript-go, TypeScript 7 – von Go nach Scaly,
+        einer Sprache, deren Compiler die Regionen des Speichers selbst
+        herleitet und Funktionen auf Reinheit prüft und in der Schleifen
+        dank beidem parallel laufen. Dies sind die drei Bücher zu tscaly. <cite class="citetitle">Installation</cite> baut den Compiler
+        aus seinen Quellen, führt ihn ein erstes Mal aus und lässt die
+        Suite laufen, die ihn am Original prüft. Das
+        <cite class="citetitle">Benutzerhandbuch</cite> beschreibt das Programm,
+        wie es ist: wie es seine Dateien und seine Kommandozeile
+        bekommt, was es prüft und erzeugt, was portiert ist und was
+        nicht, und wie seine Antworten und seine Geschwindigkeit am
+        Original gemessen werden. Das
+        <cite class="citetitle">Entwicklerhandbuch</cite> sagt, wie die
+        Portierung gemacht ist, für alle, die sie ändern.</p>
+<p class="para">Die drei sind ein einziges DocBook-Dokument, eine Reihe von
+        Büchern. Die Befehle, die sie mit ihrer Ausgabe zeigen, sind als
+        Beispiele aufbewahrt; ein Skript führt sie erneut aus und
+        prüft, was sie ergeben, an dem, was die Bücher zeigen.</p>
+</div>
+</div>
+<p class="also">Als PDF: <a href="tscaly-install.pdf">Installation</a>, <a href="tscaly-user.pdf">Benutzerhandbuch</a>, <a href="tscaly-developer.pdf">Entwicklerhandbuch</a></p>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="book"><a href="book-install.html">Installation</a><ol>
+<li class="chapter"><a href="install-what.html"><span class="label">Kapitel 1. </span>Was gebraucht wird</a></li>
+<li class="chapter"><a href="install-building.html"><span class="label">Kapitel 2. </span>Den Compiler bauen</a></li>
+<li class="chapter"><a href="install-first-run.html"><span class="label">Kapitel 3. </span>Ein erster Lauf</a></li>
+<li class="chapter"><a href="install-suite.html"><span class="label">Kapitel 4. </span>Die Suite ausführen</a></li>
+<li class="index"><a href="index-install.html">Stichwortverzeichnis</a></li>
+</ol>
+</li>
+<li class="book"><a href="book-user.html">Benutzerhandbuch</a><ol>
+<li class="chapter"><a href="user-intro.html"><span class="label">Kapitel 1. </span>Was tscaly ist</a></li>
+<li class="chapter"><a href="user-command-line.html"><span class="label">Kapitel 2. </span>Die Kommandozeile</a></li>
+<li class="chapter"><a href="user-compiling.html"><span class="label">Kapitel 3. </span>Prüfen und Erzeugen</a></li>
+<li class="chapter"><a href="user-diagnostics.html"><span class="label">Kapitel 4. </span>Diagnosen</a></li>
+<li class="chapter"><a href="user-ported.html"><span class="label">Kapitel 5. </span>Was portiert ist und was nicht</a></li>
+<li class="chapter"><a href="user-conformance.html"><span class="label">Kapitel 6. </span>Wie seine Antworten mit denen des Originals übereinstimmen</a></li>
+<li class="chapter"><a href="user-performance.html"><span class="label">Kapitel 7. </span>Leistung, und wie sie gemessen wird</a></li>
+<li class="appendix"><a href="user-options.html"><span class="label">Anhang A. </span>Die Optionen</a></li>
+<li class="index"><a href="index-index.html">Stichwortverzeichnis</a></li>
+</ol>
+</li>
+<li class="book"><a href="book-developer.html">Entwicklerhandbuch</a><ol>
+<li class="part"><a href="part-dev-work.html"><span class="label">Teil I. </span>An die Arbeit</a></li>
+<li class="part"><a href="part-dev-port.html"><span class="label">Teil II. </span>Die Portierung</a></li>
+<li class="part"><a href="part-dev-compiler.html"><span class="label">Teil III. </span>Der Compiler</a></li>
+<li class="part"><a href="part-dev-keeping.html"><span class="label">Teil IV. </span>Die Pflege</a></li>
+<li class="index"><a href="index-developer.html">Stichwortverzeichnis</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><span class="prev"></span><a rel="next" class="next" href="book-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Installation</span></a></nav>
+</footer>
+</body>
+</html>

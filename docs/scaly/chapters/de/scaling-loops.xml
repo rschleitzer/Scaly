@@ -1,0 +1,309 @@
+<chapter xml:id="scaling-loops">
+  <title>Schleifen auf allen Kernen</title>
+
+  <section xml:id="scaling-loops-overview">
+    <title>Ein einfaches for</title>
+    <para><indexterm><primary>Schleifen</primary><secondary>parallel</secondary></indexterm><indexterm><primary>parallele Schleifen</primary><see>Schleifen</see></indexterm><indexterm significance="preferred"><primary><code>for</code> (Schlüsselwort)</primary></indexterm>Scaly hat keine parallele Schleife. Es hat <code>for</code>, und der
+      Compiler entscheidet für jedes <code>for</code> eines Programms, ob
+      dessen Runden gleichzeitig laufen dürfen. <indexterm><primary>Mandelbrot-Menge (Beispiel)</primary></indexterm>Im Mittelpunkt dieses Kapitels
+      steht ein Programm, das zählt, wie viele Punkte eines Gitters in der
+      Mandelbrot-Menge liegen. Eine Funktion zählt jeweils eine Zeile des
+      Gitters aus, und ein <code>for</code> über die Zeilen legt jede Anzahl
+      auf einen eigenen Platz:</para>
+    <programlisting>function row_count(y: int, n: int) returns int
+{
+    let ci (2.0 * (y as double) / (n as double)) - 1.0
+    var count 0
+    var x 0
+    while x &lt; n
+    {
+        let cr (2.0 * (x as double) / (n as double)) - 1.5
+        var zr: double 0.0
+        var zi: double 0.0
+        var i 0
+        var inside true
+        while i &lt; 50 and inside
+        {
+            let tr zr * zr - zi * zi + cr
+            zi := 2.0 * zr * zi + ci
+            zr := tr
+            if zr * zr + zi * zi &gt; 4.0
+                inside := false
+            i := i + 1
+        }
+        if inside
+            count := count + 1
+        x := x + 1
+    }
+    count
+}
+
+let n 2000
+var counts Vector[int](n as size_t)
+for y in n
+    counts.put(y as size_t, row_count(y, n))
+
+var total 0
+for c in counts
+    total := total + c
+print "mandelbrot `n`: `total` points inside"</programlisting>
+    <screen>$ scaly run mandelbrot.scaly
+mandelbrot 2000: 1588053 points inside
+$ scalyc --task-plan mandelbrot.scaly
+task-plan: 2 for-loops, 2 parallelizable
+task-plan: mandelbrot.scaly:31:1: parallel
+task-plan: mandelbrot.scaly:35:1: parallel
+$ SCALY_WORKERS=1 scaly run mandelbrot.scaly
+mandelbrot 2000: 1588053 points inside</screen>
+    <para>Nichts im Programm sagt, dass die Zeilen nebeneinander ausgezählt
+      werden dürfen; der Compiler sieht es. <code>row_count</code> ist eine
+      <code>function</code>, liest also ihre Argumente und sonst nichts, und
+      die Runde für Zeile <code>y</code> schreibt nur auf den Platz
+      <code>y</code> von <code>counts</code>. Die zweite Schleife zählt die
+      Anzahlen zusammen, und auch das kann der Compiler aufteilen. Die
+      <code>while</code>-Schleifen in <code>row_count</code> laufen, wie sie
+      geschrieben sind: Nur ein <code>for</code> wird je auf die Kerne
+      verteilt.</para>
+    <para>Mit <userinput>scaly build --release</userinput> gebaut und mit
+      <code>n</code> gleich 8000 brauchte das Programm 4,1 Sekunden mit
+      <userinput>SCALY_WORKERS=1</userinput> und 0,54 Sekunden ohne, auf einem
+      Laptop mit acht Performance-Kernen und zwei Effizienz-Kernen: Es war
+      7,5-mal so schnell, aus demselben Quelltext.</para>
+  </section>
+
+  <section xml:id="scaling-loops-round">
+    <title>Was eine Runde tun darf</title>
+    <para><indexterm><primary>Runden einer Schleife</primary><secondary>was eine tun darf</secondary></indexterm>Eine Runde läuft parallel zu den anderen, wenn keine andere Runde
+      etwas von dem sehen kann, was sie tut. Darauf prüft der Compiler jedes
+      <code>for</code>, und er akzeptiert einen Rumpf, dessen Runden nur
+      Folgendes tun:</para>
+    <itemizedlist>
+      <listitem><para>alles lesen, was sich nicht ändert, während die Schleife
+        läuft: die Schleifenvariable, Bindungen, die vor der Schleife
+        entstanden sind, die Elemente eines Vektors;</para></listitem>
+      <listitem><para>Funktionen aufrufen, die lesen und zurückgeben und sonst
+        nichts tun (<xref linkend="scaling-why-functions"/>), und Prozeduren,
+        die nur schreiben, was die Runde selbst angelegt
+        hat;</para></listitem>
+      <listitem><para>eigene Werte anlegen – Bindungen im Rumpf,
+        Zeichenketten, Records –, die mit dem Ende der Runde verschwinden, wenn
+        die Runde sie nicht behält;</para></listitem>
+      <listitem><para><indexterm><primary><code>put</code> (Methode)</primary></indexterm>mit <code>put</code> auf einen Platz eines Vektors schreiben, der
+        vor der Schleife angelegt wurde, und zwar an einem Index, bei dem der
+        Compiler sehen kann, dass keine zwei Runden denselben berechnen: dem
+        Zähler der Schleife, dem Zähler plus oder minus einem Wert, der gleich
+        bleibt, oder einer Stelle in einer Zeile einer Tabelle,
+        <code>y * width + x</code>, wobei <code>x</code> innerhalb der Runde
+        unterhalb von <code>width</code> gezählt wird – unmittelbar oder durch
+        eine Prozedur, deren ganzer Rumpf ein solches <code>put</code> in einen
+        Vektor ihres Empfängers ist, wie das <code>put(i, j, v)</code> einer
+        Matrix mit dem Rumpf
+        <code>this.data.put(i * this.cols + j, v)</code>;</para></listitem>
+      <listitem><para>zu einer Summe, einem Produkt oder einem Maximum
+        beitragen, das die Schleife bildet
+        (<xref linkend="scaling-loops-reductions"/>).</para></listitem>
+    </itemizedlist>
+    <para>Die erste Schleife von <filename>mandelbrot.scaly</filename> tut das
+      Erste, das Zweite und das Vierte davon, die zweite Schleife das
+      Fünfte.</para>
+  </section>
+
+  <section xml:id="scaling-loops-order">
+    <title>Was eine Schleife in ihrer Reihenfolge hält</title>
+    <para><indexterm><primary>Schleifen</primary><secondary>in ihrer Reihenfolge gehalten</secondary></indexterm>Alles andere lässt eine Schleife sequentiell bleiben: Ihre Runden
+      laufen nacheinander in der Reihenfolge, in der sie geschrieben sind,
+      genau wie in einer Sprache, die nie etwas parallel ausführt. Drei
+      Schleifen, die alle harmlos aussehen:</para>
+    <programlisting>function cube(x: int) returns int
+    x * x * x
+
+var cubes Array[int]()
+for i in 6
+    cubes.add(cube(i))
+
+var last 0
+for i in 6
+    last := cube(i)
+
+var first 0
+for i in 6
+{
+    if cube(i) &gt; 50
+    {
+        first := i
+        break
+    }
+}
+print "`cubes.length` cubes, the last `last`, the first above 50: `first`"</programlisting>
+    <screen>$ scaly run order.scaly
+6 cubes, the last 125, the first above 50: 4
+$ scalyc --task-plan order.scaly
+task-plan: 3 for-loops, 0 parallelizable
+task-plan: order.scaly:5:1: blocked: transitively impure call add
+task-plan: order.scaly:9:1: blocked: writes loop-external last
+task-plan: order.scaly:13:1: blocked: writes loop-external first</screen>
+    <para>Die erste Schleife fügt etwas an ein Array an, das nicht in ihr
+      entstanden ist: <code>add</code> ist eine Prozedur, die
+      <code>cubes</code> schreibt, und die Reihenfolge, in der die Runden
+      anfügen, bestimmt die Reihenfolge der Elemente. Die zweite hinterlässt in
+      <code>last</code>, was die letzte Runde dorthin geschrieben hat – liefen
+      die Runden nebeneinander, gewänne diejenige, die zuletzt fertig wird. Die
+      dritte hört bei der ersten Runde auf, die findet, was sie sucht, und
+      welche Runde die erste ist, ist wieder eine Frage der Reihenfolge. Jedes
+      Urteil nennt den ersten Grund, den der Compiler gefunden hat; eine
+      Schleife kann mehr als einen haben.</para>
+    <para>Die übrigen Gründe sind von derselben Art. <indexterm><primary>globale Variablen</primary><secondary>in einer Schleife</secondary></indexterm><indexterm><primary><code>shared</code> (Schlüsselwort)</primary></indexterm>Eine Schleife behält ihre
+      Reihenfolge, wenn eine Runde eine globale Variable liest, die sich ändern
+      kann (<code>mutable</code> oder <code>shared</code>), eine globale Variable
+      schreibt, in die Welt außerhalb des Programms wirkt, auf einen Platz
+      eines Vektors an einem Index schreibt, den zwei Runden gemeinsam haben könnten
+      (<code>i / 2</code>, ein Element eines anderen Vektors), den Vektor, in
+      den sie schreibt, an irgendeinem anderen Platz liest, eine Routine
+      aufruft, in die der Compiler nicht hineinsehen kann (einen Delegaten,
+      eine C-Funktion, die er nicht kennt), oder die Schleife mit
+      <code>break</code>, mit <code>return</code> oder durch einen geworfenen
+      Fehler vorzeitig verlässt. Ein <code>while</code> oder ein
+      <code>repeat</code> wird überhaupt nie aufgeteilt; eine Schleife über
+      einen Bereich ist ein <code>for</code>.</para>
+    <para>Eine Schleife, die ihre Reihenfolge behält, ist kein Fehler, und der
+      Compiler warnt nicht vor ihr: Sie wurde so geschrieben, dass sie der
+      Reihe nach läuft, und das tut sie. Soll eine Schleife auf allen Kernen
+      laufen, nennt <option>--task-plan</option>, was im Weg steht. Meist hilft
+      es, jeder Runde einen eigenen Platz zu geben: die Kubikzahlen mit
+      <code>put</code> in einen <code>Vector</code> mit sechs Plätzen zu legen,
+      wie oben die Anzahlen der Zeilen.</para>
+  </section>
+
+  <section xml:id="scaling-loops-reductions">
+    <title>Summen, Produkte und das Maximum</title>
+    <para><indexterm significance="preferred"><primary>Reduktionen</primary></indexterm>Eine Schleife, die ihre Runden in einer Variablen zusammenfasst,
+      schreibt etwas, das nicht in ihr entstanden ist, und läuft trotzdem
+      parallel, wenn der Compiler diese Art des Zusammenfassens kennt:
+      <code>v := v + e</code> und dasselbe mit <code>-</code>, mit
+      <code>*</code> bei Gleitkommazahlen, mit den bitweisen Operatoren
+      <code>|</code>, <code>&amp;</code> und <code>xor</code> bei ganzen Zahlen,
+      und <code>if e &gt; v</code>, gefolgt von <code>v := e</code>, für ein
+      Maximum (<code>&lt;</code> für ein Minimum) ganzer Zahlen. Ein Produkt
+      ganzer Zahlen gehört nicht dazu, und seine Schleife läuft der Reihe nach
+      (<code>writes loop-external</code>, „schreibt außerhalb der Schleife“,
+      und der Name der Variablen). Jeder Teil des Bereichs fasst seine eigenen
+      Runden zusammen, und am Ende werden die Teile zusammengefasst. Hier
+      werden die Flächen der Rechtecke mit dem Umfang 40 summiert, und die
+      größte davon wird gesucht:</para>
+    <programlisting>function area(width: int) returns int
+    width * (20 - width)
+
+var sum 0
+var largest 0
+for w in 20
+{
+    let a area(w)
+    sum := sum + a
+    if a &gt; largest
+        largest := a
+}
+print "the areas add up to `sum`, the largest is `largest`"</programlisting>
+    <screen>$ scaly run areas.scaly
+the areas add up to 1330, the largest is 100
+$ scalyc --task-plan areas.scaly
+task-plan: 1 for-loops, 1 parallelizable
+task-plan: areas.scaly:6:1: parallel</screen>
+    <para>Die Variable muss eine lokale Variable der Routine sein, in der die
+      Schleife steht, und der Rumpf darf sie nur in ihrer Aktualisierung
+      benutzen: Eine Runde, die die laufende Summe auch liest – etwa um sie
+      irgendwo abzulegen –, sieht einen Wert, der davon abhängt, welche Runden
+      vor ihr gelaufen sind, und die Schleife läuft der Reihe nach
+      (<code>reduction variable used outside its update</code>,
+      „Reduktionsvariable außerhalb ihrer Aktualisierung benutzt“). Bei einem
+      Maximum müssen der verglichene und der übernommene Wert derselbe Ausdruck
+      sein, auf beiden Seiten gleich geschrieben – ein Name wie <code>a</code>,
+      ein Element <code>v[i]</code>, ein Feld, der Aufruf einer Funktion. Eine
+      Runde, die einen Wert vergleicht und einen anderen übernimmt, berechnet
+      kein Maximum, und ihre Schleife läuft der Reihe nach.</para>
+    <para><indexterm><primary>Gleitkomma</primary><secondary>Summen, Reihenfolge der</secondary></indexterm>Die Addition von Gleitkommazahlen ist nicht assoziativ: In einer
+      anderen Reihenfolge addiert, ergeben dieselben Zahlen eine leicht
+      abweichende Summe. Eine parallele Summe von Gleitkommazahlen, die davon
+      abhinge, wie der Bereich aufgeteilt wurde, gäbe auf einem anderen Rechner
+      andere Ziffern aus, oder auf demselben bei anderer Auslastung. In Scaly
+      ist das nicht so: Der Beitrag jeder Runde wird aufbewahrt, und die
+      Beiträge werden in der Reihenfolge der Runden addiert. Deshalb stimmt die
+      Summe Bit für Bit mit der überein, die eine sequentielle Schleife
+      berechnet.</para>
+    <programlisting>function term(k: int) returns double
+{
+    let t 4.0 / ((2 * k + 1) as double)
+    if k % 2 = 0: t else 0.0 - t
+}
+
+let n 1000000
+var pi: double 0.0
+for k in n
+    pi := pi + term(k)
+print "`n` terms of Leibniz's series: pi is about `pi`"</programlisting>
+    <screen>$ scaly run leibniz.scaly
+1000000 terms of Leibniz's series: pi is about 3.1415916535897743
+$ SCALY_WORKERS=1 scaly run leibniz.scaly
+1000000 terms of Leibniz's series: pi is about 3.1415916535897743</screen>
+  </section>
+
+  <section xml:id="scaling-loops-kept">
+    <title>Werte, die eine Runde behält</title>
+    <para><indexterm><primary>Runden einer Schleife</primary><secondary>Werte, die eine behält</secondary></indexterm>Eine Runde darf einen Wert aufbauen und behalten: eine
+      selbst angelegte Zeichenkette oder einen selbst angelegten Record auf
+      ihren Platz in einem Vektor legen, der die Schleife überlebt.</para>
+    <programlisting>function caption(i: int) returns String
+    "row `i`: `i * i`"
+
+let n 5
+var captions Vector[String](n as size_t)
+for i in n
+    captions.put(i as size_t, caption(i))
+print "`captions[0]` ... `captions[4]`"</programlisting>
+    <screen>$ scaly run captions.scaly
+row 0: 0 ... row 4: 16
+$ scalyc --task-plan captions.scaly
+task-plan: 1 for-loops, 1 parallelizable
+task-plan: captions.scaly:6:1: parallel</screen>
+    <para>Liefe die Schleife der Reihe nach, entstünde jede Beschriftung auf der
+      Speicherseite des Codes um die Schleife und lebte so lange wie diese
+      Seite.
+      Läuft die Schleife parallel, bauen die Runden eines Teils des Bereichs
+      ihre Werte auf einer eigenen Seite auf; am Ende der Schleife gehen diese
+      Seiten an die Region des Codes um die Schleife über, und die
+      Beschriftungen leben genau so lange, wie sie es sonst getan hätten.
+      Nichts wird kopiert, und die Teile benutzen nie einen gemeinsamen
+      Allokator (<xref linkend="scaling-why-regions"/>). <indexterm><primary sortas="&amp;"><code>&amp;</code> (Adresse von)</primary></indexterm>Was eine Runde behält, muss
+      ein Wert sein, den sie aufgebaut hat – eine Referenz auf etwas anderes
+      wird abgelehnt, ebenso ein Rumpf, der mit <code>&amp;</code> eine Adresse
+      bildet, denn sie könnte in den Stackframe der Runde selbst zeigen.</para>
+  </section>
+
+  <section xml:id="scaling-loops-when">
+    <title>Wann sich die Kerne lohnen</title>
+    <para>Dass eine Schleife parallel laufen <emphasis>darf</emphasis>, <indexterm><primary>Schleifen</primary><secondary>wann sich das Aufteilen lohnt</secondary></indexterm>heißt
+      nicht, dass sie es sollte. Andere Kerne zu wecken kostet Zeit, und eine
+      Schleife mit einigen Dutzend billigen Runden ist fertig, bevor diese
+      Kerne wach wären. Ob sich die Kerne lohnen, hängt davon ab, wie viele
+      Runden es gibt und wie viel jede tut, und im Allgemeinen kennt der
+      Compiler beides nicht. Deshalb entscheidet nicht er, sondern das laufende
+      Programm.</para>
+    <para>Eine Schleife, die der Compiler akzeptiert hat, beginnt der Reihe nach
+      auf dem Kern, der sie erreicht. Ab und zu liest sie die Uhr ab und rechnet
+      aus, was eine Runde kostet – an Prüfpunkten, deren Abstand sich jedes Mal
+      verdoppelt; wo der erste liegt, richtet sich danach, wie der Compiler den
+      Rumpf eingeschätzt hat. Sobald die noch ausstehenden Runden mehr Arbeit
+      versprechen, als das Aufteilen kostet, etwa eine Zehntelmillisekunde,
+      <indexterm><primary>Worker, Pool der</primary></indexterm>werden sie in Teile zerlegt und an einen Pool von Workern übergeben,
+      mit einem Worker für jeden Kern. Eine kurze Schleife endet vor ihrem
+      ersten Prüfpunkt und zahlt nichts dafür, dass sie in Frage kam. Eine Schleife, die schon oft
+      gelaufen ist, merkt sich, was ihre Runden gekostet haben, und entscheidet
+      beim nächsten Mal gleich zu Beginn, ohne noch einmal zu messen.</para>
+    <para>Deshalb erscheinen die Quadrate des vorigen Kapitels und die
+      Kubikzahlen oben so oder so augenblicklich, und deshalb laufen die Zeilen
+      der Mandelbrot-Menge auf allen Kernen. Der Pool hat so viele Worker, wie
+      der Rechner Kerne hat, oder so viele, wie <envar>SCALY_WORKERS</envar>
+      angibt; mit einem einzigen läuft jede Schleife der Reihe nach, und das
+      Programm gibt dasselbe aus.</para>
+  </section>
+
+</chapter>

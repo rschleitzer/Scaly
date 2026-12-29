@@ -1,0 +1,236 @@
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0" xml:id="playground">
+  <title>Scaly im Browser</title>
+  <para>Scaly läuft in einem Browser, ohne dass etwas installiert wird. Der
+    Scaly Playground unter
+    <uri xlink:href="https://scaly.io/play/playground.html">scaly.io/play/playground.html</uri>
+    führt Schritt für Schritt durch die Sprache, und jeder Schritt ist ein
+    Programm zum Ändern und Ausführen; die Seite unter
+    <uri xlink:href="https://scaly.io/play/">scaly.io/play</uri> ist die
+    interaktive Sitzung. Beide enthalten den Compiler selbst, für WebAssembly
+    gebaut: Was dort getippt wird, wird im Tab des Browsers kompiliert und
+    ausgeführt, und nichts davon verlässt die Seite. Dieses Kapitel sagt, was
+    die Seiten bieten, was ein Programm dort kann und was nicht und wie ein
+    eigenes Programm für einen Browser gebaut wird.</para>
+
+  <section xml:id="playground-steps">
+    <title>Der Playground, Schritt für Schritt</title>
+    <para><indexterm significance="preferred"><primary>Scaly Playground</primary></indexterm><indexterm><primary>Browser, Scaly im</primary></indexterm><indexterm><primary>Rundreise durch Scaly, im Browser</primary></indexterm>Der Playground ist eine Folge von Schritten. Ein Schritt ist ein
+      kurzer Text und, auf einem breiten Bildschirm daneben, ein Editor mit
+      dem Programm des Schritts. Das erste Kapitel ist die Rundreise dieses
+      Buchs (<xref linkend="tut-tour"/>), Abschnitt für Abschnitt und Programm
+      für Programm; dann folgen die eigenen Kapitel des Playgrounds:
+      <emphasis>Du bist dran</emphasis>, das Aufgaben stellt,
+      <emphasis>Zeichnen</emphasis> und <emphasis>Viele Kerne, und die
+      Grafikkarte</emphasis>. Die Adresse
+      <uri>scaly.io/play/tour.html</uri>, unter der die Rundreise zuerst
+      veröffentlicht wurde, führt zum Playground.</para>
+    <para><guibutton>Weiter ›</guibutton> und <guibutton>‹ Zurück</guibutton>
+      unter dem Text führen von Schritt zu Schritt, ebenso die beiden Pfeile
+      am Kopf der Seite; die Liste zwischen den Pfeilen nennt alle Schritte
+      und springt zu einem davon. Zwischen den Schaltflächen steht, wo Sie sind;
+      beim dritten von vierzig Schritten stünde dort
+      <computeroutput>3 / 40</computeroutput>. Die Adresse der Seite
+      endet mit der Nummer des Schritts
+      (<literal>#3</literal>); ein Schritt lässt sich also als Lesezeichen
+      speichern und weitergeben. Beim letzten Schritt führt die Schaltfläche
+      weiter zur interaktiven Sitzung.</para>
+    <para><indexterm><primary><guibutton>Ausführen</guibutton> (im Playground)</primary></indexterm><guibutton>Ausführen</guibutton> kompiliert das Programm im Editor
+      und führt es aus; <keycap>Strg</keycap>+<keycap>Eingabe</keycap> oder
+      <keycap>⌘</keycap>+<keycap>Eingabe</keycap> tut dasselbe von der
+      Tastatur aus. Während das Programm läuft, heißt die Schaltfläche
+      <guibutton>Anhalten</guibutton> und beendet es. Was das Programm
+      ausgibt, erscheint unter dem Editor; dort erscheint auch, was der
+      Compiler zu sagen hat, wenn sich das Programm nicht kompilieren lässt,
+      mit den Zeilennummern des Programms. Die Zeile neben den Schaltflächen
+      sagt, wie der Lauf ausgegangen ist.
+      <guibutton>Zurücksetzen</guibutton> holt das Programm zurück, mit dem
+      der Schritt begonnen hat.</para>
+    <para>Führt die Seite ein Programm direkt aus – das tut sie in jedem
+      Schritt außer denen über die Kerne und die Karte –, dann stehen nach
+      dem Lauf die Werte des Programms neben seinem Code: neben jeder Zeile,
+      die auf der obersten Ebene des Programms bindet oder zuweist, der Wert,
+      den sie gebunden hat, sofern er eine Zahl, ein Text, ein Zeichen oder
+      <code>true</code> oder <code>false</code> ist; ein Wert eines anderen
+      Typs bekommt keine Notiz. Bei einer Zeile in einer Schleife stehen dort
+      der letzte Wert, die Anzahl der Werte und, wenn es Zahlen sind, eine
+      kleine Kurve. Sobald das Programm geändert wird, werden diese Werte als
+      veraltet gekennzeichnet, bis zum nächsten Lauf.</para>
+    <para>Ein Programm, das Sie geändert haben, bleibt so, wie Sie es
+      verlassen haben: Die Seite bewahrt es für jeden Schritt im Speicher
+      auf, den der Browser für diese Adresse führt, und zeigt es beim nächsten
+      Besuch wieder. Nirgends sonst wird etwas davon aufbewahrt: Ein anderer
+      Browser beginnt mit den Programmen, wie sie geschrieben wurden.</para>
+    <para><indexterm><primary>Sprachen des Playgrounds</primary></indexterm>Die Seiten gibt es auf Englisch und auf Deutsch. Sie nehmen von
+      beiden Sprachen die, die der Browser bevorzugt; der Umschalter am Kopf
+      der Seite wählt die andere, und diese Wahl bleibt erhalten. Auf Deutsch
+      sind die Schritte der Rundreise eine Übersetzung des Abschnitts aus
+      diesem Buch.</para>
+  </section>
+
+  <section xml:id="playground-tasks">
+    <title>Aufgaben, Zeichnungen, Kerne und die Karte</title>
+    <para><indexterm><primary>Aufgaben (im Playground)</primary></indexterm>Ein Schritt aus <emphasis>Du bist dran</emphasis> stellt eine
+      Aufgabe: das Programm so zu ändern, dass es ausgibt, was die Aufgabe
+      verlangt. Nach einem Lauf vergleicht die Seite, was das Programm
+      ausgegeben hat, mit dem, was die Aufgabe erwartet, und sagt, wie es
+      ausgegangen ist. <guibutton>Zeig mir einen Hinweis</guibutton> gibt
+      einen Hinweis, dann noch einen; nach dem letzten Hinweis zeigt
+      <guibutton>Zeig mir eine Lösung</guibutton> einen möglichen Weg. Eine
+      gelöste Aufgabe behält ein Häkchen in der Liste der Schritte.</para>
+    <para><indexterm><primary><code>Drawing</code> (Typ)</primary></indexterm>Die Schritte aus <emphasis>Zeichnen</emphasis> verwenden
+      <code>Drawing</code> und <code>Chart</code> aus der Standardbibliothek:
+      ein Blatt mit einer Breite und einer Höhe, auf das ein Programm
+      Rechtecke, Kreise, Linien und Text zeichnet, und ein Diagramm aus
+      Zahlen. <code>show()</code> legt das Blatt neben das Programm. Dasselbe
+      Programm läuft auch außerhalb des Browsers: Dort schreibt
+      <code>show()</code> das Blatt als Datei, das erste als
+      <filename>drawing-1.svg</filename>, in das Verzeichnis, in dem das
+      Programm läuft.</para>
+    <programlisting role="fragment">var sheet Drawing(400, 300)
+sheet.rect(0, 0, 400, 300, "midnightblue")     ; the sky
+sheet.circle(300, 80, 40, "gold")              ; the sun
+sheet.show()</programlisting>
+    <para><indexterm><primary>WebGPU</primary></indexterm>In den Schritten aus <emphasis>Viele Kerne, und die
+      Grafikkarte</emphasis> geht es um die Schleifen aus
+      <xref linkend="scaling-loops"/> und <xref linkend="scaling-gpu"/>. Ein
+      solcher Schritt hat neben seinen Schaltflächen eine Auswahl –
+      <guimenuitem>Auf einem Kern</guimenuitem>, <guimenuitem>Auf allen
+      Kernen</guimenuitem>, <guimenuitem>Auf der Grafikkarte</guimenuitem>,
+      <guimenuitem>Wo es sich lohnt</guimenuitem> –, und jeder Lauf fügt einen
+      Balken hinzu, der so lang ist, wie das Programm gebraucht hat. So lässt
+      sich dasselbe Programm auf einem Kern, auf allen Kernen und auf der
+      Karte mit einem Blick vergleichen. Zwei Schritte haben einen eigenen
+      Versuch: einen Wettlauf des Programms auf 1, 2, 4 und mehr Kernen und
+      auf der Karte und einen Vergleich bei wachsenden Größen, der zeigt, ab
+      welcher Größe die Karte schneller ist. Die Karte ist die, die
+      der Browser der Seite durch WebGPU gibt; gibt er ihr keine, dann meldet
+      die Seite das, und die Kerne tun die Arbeit.</para>
+  </section>
+
+  <section xml:id="playground-repl">
+    <title>Die interaktive Sitzung in der Seite</title>
+    <para><indexterm><primary>interaktive Sitzung</primary></indexterm>Die Seite unter <uri>scaly.io/play</uri> ist die Sitzung, die
+      <command>scaly</command> ohne Argumente in einem Terminal startet
+      (<xref linkend="tut-repl"/>): eine Eingabeaufforderung, eine Eingabe,
+      ihr Wert und ihr Typ, und was eine Eingabe bindet, steht den folgenden
+      Eingaben zur Verfügung. <keycap>Eingabe</keycap> schickt eine Zeile ab;
+      eine offene geschweifte Klammer setzt die Eingabe in der nächsten Zeile
+      fort. Die Pfeiltasten nach oben und nach unten gehen durch die früher
+      abgeschickten Zeilen, die der Browser für den nächsten Besuch
+      aufbewahrt. <userinput>:help</userinput> listet die Befehle der Sitzung
+      auf. In einer Reihe über der Eingabeaufforderung stehen Beispiele; ein
+      Klick schickt eines davon ab. <guibutton>Neu starten</guibutton> beendet
+      die Sitzung und beginnt eine neue, in der nichts gebunden ist;
+      <guibutton>Leeren</guibutton> löscht die Anzeige und lässt die Sitzung,
+      wie sie ist.</para>
+    <para>Die Seiten dieses Buchs auf scaly.io verwenden denselben Compiler:
+      Ein Listing, das ein ganzes Programm ist, hat dort eine Schaltfläche
+      <guibutton>Ausführen</guibutton>, die es in der Seite
+      ausführt.</para>
+  </section>
+
+  <section xml:id="playground-limits">
+    <title>Was dort läuft und was nicht</title>
+    <para><indexterm><primary>WebAssembly</primary><secondary>was ein Programm dort kann</secondary></indexterm>Ein Programm in einer Seite lebt in der Sandbox des Browsers, und
+      die Standardbibliothek erreicht die Welt nur durch das, was diese
+      Sandbox bietet. Im Playground und in der Sitzung gilt also:</para>
+    <itemizedlist>
+      <listitem><para>Die Sprache ist vollständig da, denn es ist derselbe
+        Compiler, und ebenso die Standardbibliothek, soweit sie rechnet:
+        Zeichenketten, Container, Zahlen, Zeit.</para></listitem>
+      <listitem><para>Dateien gibt es nur im Speicher der Seite: Ein Programm
+        kann eine Datei schreiben und wieder lesen, und nichts davon gelangt
+        auf eine Platte.</para></listitem>
+      <listitem><para>Ein Programm des Playgrounds bekommt keine Eingabe: Es
+        nimmt nichts Getipptes entgegen, während es läuft. Die interaktive
+        Sitzung liest, was getippt wird.</para></listitem>
+      <listitem><para>Es gibt kein Netz und kein anderes Programm, das sich
+        starten ließe: Ein Socket, ein Kindprozess und eine C-Bibliothek, die
+        geladen werden soll, werden abgelehnt, so wie ein System ablehnt, was
+        es nicht hat.</para></listitem>
+      <listitem><para>Ein Programm, das direkt ausgeführt wird – jeder Schritt
+        der Rundreise, jede Eingabe der Sitzung –, läuft auf einem Kern. Ein
+        paralleles <code>for</code> führt seine Runden dort nacheinander aus
+        und liefert dasselbe Ergebnis. Nur die Schritte über die Kerne und die
+        Karte werden so gebaut, dass sie mehr nutzen: Sie laufen auf so vielen
+        Kernen, wie gewählt sind, und auf der Karte.</para></listitem>
+    </itemizedlist>
+    <para>Ein Programm, das mit einem anderen Status als 0 endet oder durch
+      einen Laufzeitfehler beendet wird (<xref linkend="failures"/>), endet so,
+      wie es in einem Terminal enden würde: Die Seite zeigt, was es
+      geschrieben hat, und sagt, wie es geendet hat.</para>
+  </section>
+
+  <section xml:id="playground-build">
+    <title>Ein Programm für den Browser bauen</title>
+    <para><indexterm><primary>WebAssembly</primary><secondary>ein Programm dafür bauen</secondary></indexterm><indexterm><primary><option>--target</option></primary></indexterm><indexterm><primary><literal>wasm32-wasip1</literal> (Zielplattform)</primary></indexterm>Ein eigenes Programm wird für WebAssembly so gebaut, wie es
+      geschrieben ist. Als Beispiel dient dieses,
+      <filename>squares.scaly</filename>:</para>
+    <programlisting>function square(n: int) returns int
+    n * n
+
+let n 1000
+var squares Vector[int](n as size_t)
+for i in n
+    squares.put(i as size_t, square(i))
+var total 0
+for s in squares
+    total := total + s
+print "the squares below `n` add up to `total`"</programlisting>
+    <screen>the squares below 1000 add up to 332833500</screen>
+    <para><option>--target</option> baut es für den Browser:</para>
+    <programlisting role="fragment">SCALY_CC=<replaceable>wasi-sdk</replaceable>/bin/clang scaly build --target wasm32-wasip1 squares.scaly -o squares.wasm</programlisting>
+    <para><indexterm><primary>WASI</primary></indexterm>Die Zielplattform <literal>wasm32-wasip1</literal> ist WebAssembly
+      mit WASI, der Schnittstelle, über die ein solches Programm Dateien
+      liest, seine Ausgabe schreibt und die Zeit abfragt. Der Build braucht
+      etwas, das eine Installation von Scaly nicht mitbringt: das WASI SDK,
+      ein clang mit der C-Bibliothek für diese Zielplattform.
+      <envar>SCALY_CC</envar> nennt das clang des SDK
+      (<xref linkend="tools-environment"/>); die Standardbibliothek wird beim
+      ersten Mal für die Zielplattform in den Cache kompiliert, wie für jede
+      andere auch. Ohne das clang des SDK bricht der Build bei der ersten
+      C-Datei der Standardbibliothek ab, denn ein C-Compiler ohne diese
+      C-Bibliothek kann diese Datei nicht für WebAssembly kompilieren.</para>
+    <para>Heraus kommt eine einzige Datei, ein WASI-Modul, und es läuft
+      überall, wo WASI läuft. Die Standardbibliothek bringt dafür einen Host
+      in JavaScript mit, im Verzeichnis <filename>web</filename> des Pakets
+      <literal>scaly</literal>: <filename>run.mjs</filename> führt ein Modul
+      auf der Kommandozeile mit node aus; das Verzeichnis, in dem dieser Host
+      gestartet wird, ist das Verzeichnis des Programms, und die Argumente
+      reicht er weiter. In einer Installation liegt das Paket unter
+      <filename>~/.scaly/toolchain</filename>:</para>
+    <programlisting role="fragment">$ node ~/.scaly/toolchain/packages/scaly/0.2.1/web/run.mjs squares.wasm
+the squares below 1000 add up to 332833500</programlisting>
+    <para><indexterm><primary><filename>web/wasi.mjs</filename></primary></indexterm>Für eine Seite gibt es denselben Host als
+      <filename>wasi.mjs</filename>. Die Seite kompiliert das Modul, gibt an, welche Dateien das Programm
+      vorfinden soll – sie werden im Speicher gehalten –, startet es und
+      liest, was es geschrieben hat:</para>
+    <programlisting role="fragment">import { MemoryFiles, Wasi } from './wasi.mjs';
+
+const module = await WebAssembly.compileStreaming(fetch('squares.wasm'));
+const files = new MemoryFiles({ '/work/input.txt': 'some text' });
+const wasi = new Wasi({ args: ['squares'], cwd: '/work', files });
+const instance = await WebAssembly.instantiate(module, wasi.imports());
+const status = wasi.start(instance);       // the program's exit status
+const printed = wasi.stdout_text();        // what it printed
+const written = files.written;             // the paths it wrote</programlisting>
+    <para>Eine Instanz läuft einmal; für den nächsten Lauf wird das Modul neu
+      instanziiert. Ein Modul, das in der Seite bleiben und immer wieder
+      aufgerufen werden soll, ist kein Programm, sondern eine Bibliothek, die
+      mit <option>--library</option> gebaut wird
+      (<xref linkend="def-library"/>).</para>
+    <para>Ein Programm, das für <literal>wasm32-wasip1</literal> gebaut ist,
+      hat einen Kern, und was die Liste oben über den Playground sagt, gilt
+      auch für dieses Programm. Eine zweite Zielplattform,
+      <literal>wasm32-wasip1-threads</literal>, ist dasselbe mit Threads: Die
+      Schleifen eines dafür gebauten Programms laufen auf den Kernen, die der
+      Host ihm gibt; mit node gibt <filename>run.mjs</filename> sie ihm. Ein
+      Programm, das für eine der beiden Zielplattformen mit
+      <option>--gpu</option> gebaut ist, fragt die Seite, in der es läuft,
+      nach ihrer Grafikkarte (<xref linkend="scaling-gpu"/>). Wie der
+      Playground selbst gebaut wird – der Compiler als WebAssembly-Modul, die
+      Schritte aus diesem Buch gesetzt –, steht in
+      <xref linkend="dev-web"/>.</para>
+  </section>
+
+</chapter>

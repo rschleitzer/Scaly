@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 12. Das Standardpaket und das Laufzeitsystem – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-runtime.htm" title="Teil III. Das Laufzeitsystem und die Pakete">
+<link rel="prev" href="part-dev-runtime.htm" title="Teil III. Das Laufzeitsystem und die Pakete">
+<link rel="next" href="dev-packages.htm" title="Kapitel 13. Pakete">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-runtime.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-runtime.htm">Teil III. Das Laufzeitsystem und die Pakete</a></li><li><span aria-current="page">Kapitel 12. Das Standardpaket und das Laufzeitsystem</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-runtime.htm" title="Teil III. Das Laufzeitsystem und die Pakete"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-runtime.htm" title="Teil III. Das Laufzeitsystem und die Pakete"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-packages.htm" title="Kapitel 13. Pakete"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-runtime.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-runtime" class="chapter">
+<h1 class="title"><span class="label">Kapitel 12. </span>Das Standardpaket und das Laufzeitsystem</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-package"><span class="label">12.1. </span>Was jedes Programm bekommt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-modules"><span class="label">12.2. </span>Die Module</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-native"><span class="label">12.3. </span>Die nativen Dateien, und warum es jede gibt</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-native-link"><span class="label">12.3.1. </span>Wie eine native Datei in ein Programm gelangt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure"><span class="label">12.4. </span>Wie ein Laufzeitfehler ein Programm beendet oder abgefangen wird</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-checks"><span class="label">12.4.1. </span>Woher die Prüfungen kommen</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-place"><span class="label">12.4.2. </span>Die eine Stelle, durch die ein Laufzeitfehler geht</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-kinds"><span class="label">12.4.3. </span>Die Arten, ihre Status, und was tödlich bleibt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-catch"><span class="label">12.4.4. </span>Der Auffangpunkt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-try"><span class="label">12.4.5. </span>Was <code class="code">try</code> und <code class="code">throws</code> damit zu tun haben</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-fiber"><span class="label">12.4.6. </span>Ein Fiber fängt nur seine eigenen Laufzeitfehler ab</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-loop"><span class="label">12.4.7. </span>Ein Laufzeitfehler in einer parallelen Schleife kommt beim Aufrufer an</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-failure-windows"><span class="label">12.4.8. </span>Unter Windows bringt das Laufzeitsystem seinen eigenen Sprung mit</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must"><span class="label">12.5. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-order"><span class="label">12.5.1. </span>Eine Art von Laufzeitfehler hat in <code class="filename">runtime<wbr>.scaly</code> und in <code class="filename">panic.c</code> dieselbe Position</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-mangled"><span class="label">12.5.2. </span>Ein Helfer, dessen kodierten Namen der Emitter schreibt, behält seine Parameter</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-count"><span class="label">12.5.3. </span>Ein Helfer zählt, dann springt er, dann meldet er, dann beendet er den Prozess</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-scalars"><span class="label">12.5.4. </span>Ein Laufzeitfehler bringt nur zwei Zahlen und eine statische Zeichenkette mit</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-frees"><span class="label">12.5.5. </span>Ein Sprung gibt Wurzelseiten zurück und sonst nichts</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.6. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackframe dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-jit"><span class="label">12.5.7. </span><code class="filename">panic.c</code> wird in den Compiler selbst gelinkt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-long"><span class="label">12.5.8. </span>Zwischen Scaly und C wird kein <code class="code">long</code> übergeben</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-system"><span class="label">12.5.9. </span>Eine Scaly-Datei des Pakets nennt nichts, was nur ein einziges System hat</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-status"><span class="label">12.5.10. </span>Eine Bedingung hat einen Status, und eine neue nimmt einen, den sonst nichts hat</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.11. </span>Die Kette der Auffangpunkte geht bei jedem Übergang mit dem Fiber mit</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-fired"><span class="label">12.5.12. </span>Zu einer Prüfung gehört ein Testprogramm, das sie nicht besteht</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-throwing"><span class="label">12.5.13. </span>Ein <code class="code">try</code> über einem Aufruf, der wirft, ist kein Auffangpunkt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.14. </span>Eine Art, die kein Zweig nennt, wird verworfen, wenn es kein <code class="code">else</code> gibt</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-arm"><span class="label">12.5.15. </span>Ein Laufzeitfehler in einem Zweig wird nicht von dessen eigenem <code class="code">try</code> abgefangen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-tests"><span class="label">12.6. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-runtime-indexterm-1" class="indexterm"></span><span id="dev-runtime-indexterm-2" class="indexterm"></span><span id="dev-runtime-indexterm-3" class="indexterm"></span>Jedes Scaly-Programm wird mit einem Paket gelinkt, das es nicht
+    nennen muss: <code class="filename">packages/<wbr>scaly<span class="nb">/0</span>.2.1/</code>, dem
+    Standardpaket. Es enthält den Speicher, in dem ein Programm lebt, die
+    Container und Zeichenketten, das, was ein Programm vom Betriebssystem
+    verlangt, die Fibers und den Pool von Threads hinter einer parallelen
+    Schleife sowie eine Handvoll Bibliotheken, die in Scaly geschrieben
+    sind. Neben den Scaly-Dateien liegen einige wenige Dateien in C und
+    Assembler, jede für etwas, das Scaly nicht für alle Zielplattformen
+    zugleich ausdrücken kann. Dieses Kapitel sagt, woraus das Paket
+    besteht, warum es jede der nativen Dateien gibt und wie sie in ein
+    Programm gelangt, und dann, als sein Hauptteil, wie ein Laufzeitfehler
+    ein Programm beendet oder abgefangen wird. Was davon sieht, wer
+    Programme schreibt, steht in <a class="xref" href="failures.htm">Kapitel 14, „Wenn ein Programm scheitert“ im Buch <cite>Benutzerhandbuch</cite></a>; hier steht,
+    wie es gebaut ist.</p>
+<p class="para">Zwei Teile des Pakets haben eigene Kapitel: Der Speicher in Regionen
+    (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>Page<wbr>.scaly</code>,
+    <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>Region<wbr>.scaly</code>) ist
+    das Thema von <a class="xref" href="dev-memory.htm">Kapitel 8</a>; Fibers, der Pool, die Karte
+    und andere Rechner sind das Thema von <a class="xref" href="dev-scaling.htm">Kapitel 9</a>. Die
+    Dateien des Pakets, mit denen ein Programm in einem Browser läuft
+    (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1<span class="nb">/w</span>eb/</code>), beschreibt
+    <a class="xref" href="dev-web.htm">Kapitel 16</a>.</p>
+<section id="dev-runtime-package" class="section">
+<h2 class="title"><span class="label">12.1. </span>Was jedes Programm bekommt</h2>
+<p class="para"><span id="dev-runtime-package-indexterm-1" class="indexterm"></span><span id="dev-runtime-package-indexterm-2" class="indexterm"></span>Die Wurzeldatei des Pakets ist
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly<wbr>.scaly</code>. Sie definiert
+      <code class="code">scaly</code> und nennt dessen zwölf Module:
+      <code class="code">memory</code>, <code class="code">containers</code>, <code class="code">fiber</code>,
+      <code class="code">os</code>, <code class="code">card</code>, <code class="code">draw</code>,
+      <code class="code">crypto</code>, <code class="code">cluster</code>, <code class="code">tensor</code>,
+      <code class="code">math</code>, <code class="code">operation</code> und <code class="code">logic</code>.
+      Die Reihenfolge ist nicht beliebig: In der Datei steht, dass ein Modul
+      vor den Modulen deklariert wird, die von ihm abhängen, und
+      <code class="code">fiber</code> steht vor <code class="code">os</code>, weil die Konsole und die
+      Dateien von <code class="code">os</code> über die Schicht für Ein- und Ausgabe von
+      <code class="code">fiber</code> schreiben. Die Wurzeldatei enthält auch die eigene
+      Routine <code class="function">test</code> des Pakets, die die Tests von
+      <code class="code">memory</code>, <code class="code">containers</code> und <code class="code">os</code>
+      aufruft.</p>
+<p class="para"><span id="dev-runtime-package-indexterm-3" class="indexterm"></span><span id="dev-runtime-package-indexterm-4" class="indexterm"></span><span id="dev-runtime-package-indexterm-5" class="indexterm"></span>Drei Dinge bekommt ein Programm, ohne danach zu fragen; alle drei
+      bringt <code class="methodname">Modeler<wbr>.build_<wbr>program_<wbr>selected</code> herein
+      (<a class="xref" href="dev-modeler.htm">Kapitel 6</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">das Prelude</dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>prelude<wbr>.scaly</code>
+            hat vierzehn Zeilen: <code class="function">print</code> und
+            <code class="function">println</code>, beide auf der Grundlage von
+            <code class="function">puts</code> aus der C-Bibliothek. Der Modeler liest
+            das Prelude aus dem Verzeichnis, das
+            <code class="function">stdlib_<wbr>directory</code> liefert, und hängt es als
+            eigenes Modul unter das Hauptmodul des Programms; seine Rümpfe
+            werden also <em class="emphasis">in das Programm hinein</em>
+            kompiliert. Deshalb wird das Standardpaket selbst mit
+            <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> kompiliert: Eine Objektdatei des
+            Pakets, die <code class="function">print</code> ebenfalls enthielte,
+            würde es ein zweites Mal definieren. Ein Paket, das für ein
+            Programm kompiliert wird, sieht das Prelude so, wie das Programm
+            es sieht, und deklariert dessen Routinen ohne ihre Rümpfe
+            (<code class="property">prelude_<wbr>external</code> in der Konfiguration des
+            Emitters).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">das Standardpaket</dt>
+<dd class="listitem"><p class="para">Das Paket <code class="code">scaly</code> wird geladen, als hätte das
+            Programm es deklariert, es sei denn, das Programm deklariert es
+            tatsächlich oder wird mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code>
+            kompiliert. Seine Typen – <code class="classname">String</code>,
+            <code class="classname">Vector</code>,
+            <code class="classname">HashMap</code> und die übrigen – sind dann unter
+            ihren bloßen Namen bekannt; was ein Programm von einem
+            generischen Typ verwendet, wird im Programm instanziiert, und die
+            Rümpfe, die nicht generisch sind, werden aus der Objektdatei des
+            Pakets gelinkt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">die Operation und ihre Operatoren mit Kurzschlussauswertung</dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
+            und <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>logic<wbr>.scaly</code>
+            gehören zur Sprache, nicht zur Bibliothek: Der Compiler hat keine
+            Tabelle der Operatoren. Eine Wurzeldatei, die mit
+            <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> kompiliert wird, bekommt diese
+            beiden Module trotzdem, es sei denn, sie deklariert die
+            Bibliothek oder ist selbst die Bibliothek.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-runtime-package-indexterm-6" class="indexterm"></span>Auf einer Datei des Pakets bauen die anderen auf:
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>runtime<wbr>.scaly</code>.
+      Sie deklariert, was das Paket aus der C-Bibliothek und aus seinen
+      eigenen nativen Dateien aufruft – <code class="function">exit</code>,
+      <code class="function">abort</code>, <code class="function">strlen</code>,
+      <code class="function">write</code>, <code class="function">memcpy</code>, die Funktionen
+      der C-Bibliothek hinter den undurchsichtigen Handles
+      <code class="classname">OpaqueFile</code> und
+      <code class="classname">OpaqueDir</code>, das Paar
+      <code class="function">scaly_<wbr>aligned_<wbr>alloc</code> und
+      <code class="function">scaly_<wbr>aligned_free</code> –, und sie definiert die
+      Typen, in denen ein abgefangener Laufzeitfehler übergeben wird:
+      <code class="classname">RuntimeFault</code> und dessen sieben Records
+      (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Abschnitt 12.4.3</a>). Eine Größe der C-Seite
+      ist dort <code class="code">c_size</code>, und ein <code class="code">int</code> von C ist
+      <code class="code">i32</code>; den Grund nennt
+      <a class="xref" href="dev-runtime.htm#dev-runtime-must-long">Abschnitt 12.5.8</a>.</p>
+</section>
+<section id="dev-runtime-modules" class="section">
+<h2 class="title"><span class="label">12.2. </span>Die Module</h2>
+<p class="para"><span id="dev-runtime-modules-indexterm-1" class="indexterm"></span>Ein Absatz je Modul: was es ist und wie es gebaut ist. Alle Pfade
+      liegen unter <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">memory</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-modules-indexterm-2" class="indexterm"></span>Speicherseiten und Regionen
+            (<a class="xref" href="dev-memory.htm">Kapitel 8</a>), die Deklarationen von
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>runtime<wbr>.scaly</code>
+            und in
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>,
+            neben den Buckets, aus denen die Speicherseiten kommen, die
+            Routinen, durch die jeder Laufzeitfehler geht: die Schreiber
+            einer Meldung (<code class="function">scaly_<wbr>eputs</code>,
+            <code class="function">scaly_<wbr>eputi</code>,
+            <code class="function">scaly_<wbr>eputu</code>,
+            <code class="function">scaly_<wbr>eputp</code>,
+            <code class="function">scaly_<wbr>eputnl</code>, die alle mit
+            <code class="function">write</code> in den Deskriptor 2 schreiben und
+            keinen Speicher anlegen) und die Helfer aus
+            <a class="xref" href="dev-runtime.htm#dev-runtime-failure-place">Abschnitt 12.4.2</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">containers</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-modules-indexterm-3" class="indexterm"></span><span id="dev-runtime-modules-indexterm-4" class="indexterm"></span><span id="dev-runtime-modules-indexterm-5" class="indexterm"></span><span id="dev-runtime-modules-indexterm-6" class="indexterm"></span><span id="dev-runtime-modules-indexterm-7" class="indexterm"></span><span id="dev-runtime-modules-indexterm-8" class="indexterm"></span><span id="dev-runtime-modules-indexterm-9" class="indexterm"></span>Achtzehn Module: generische Typen, in Scaly geschrieben und
+            dort instanziiert, wo sie verwendet werden. Ein
+            <code class="classname">Slice</code> besteht aus einem Zeiger und einer
+            Länge und besitzt nichts; eine Sicht, die nur das Lesen erlaubt,
+            ist er nicht, denn <code class="methodname">Slice.put</code> schreibt
+            durch ihn in Speicher, der jemand anderem gehört. Ein
+            <code class="classname">Vector</code> besteht aus einer Länge und einem
+            Zeiger auf einen Puffer, der nicht wächst. Ein
+            <code class="classname">Array</code> wächst durch Verdoppeln: Seine
+            ersten Puffer werden auf der Speicherseite seiner Region
+            angelegt, und erst ein Puffer mit mehr als 0x400 Bytes Daten
+            bekommt eine eigene Seite. Die Klasse eines Puffers wird aus
+            seiner Kapazität abgeleitet; deshalb muss sich jede Stelle in
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>containers/<wbr>Array<wbr>.scaly</code>,
+            die Speicher anlegt, an dieses eine Prädikat halten. Eine
+            <code class="classname">List</code> ist einfach verkettet und hängt
+            hinten an; eine Referenz auf ein Element bleibt also gültig,
+            während die Liste wächst. Einen Zugriff über die Position hat sie
+            nicht. Eine <code class="classname">HashMap</code> und ein
+            <code class="classname">HashSet</code> werden mithilfe der Primzahlen aus
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>containers/<wbr>hashing<wbr>.scaly</code>
+            ein einziges Mal erzeugt, und zwar aus einem
+            <code class="classname">HashMapBuilder</code> oder einem
+            <code class="classname">HashSetBuilder</code>, der sammelt.
+            Ein <code class="classname">String</code> ist ein einziger Zeiger: Die
+            Bytes liegen auf einer Speicherseite hinter einer Länge, die als
+            Zahl variabler Länge von höchstens
+            <code class="constant">PACKED_SIZE</code> (neun) Bytes geschrieben ist,
+            und ein Konstruktor, der Speicher anlegt, findet die
+            Speicherseite über die Adresse der Zeichenkette selbst – deshalb
+            muss ein <code class="classname">String</code> auf einer Speicherseite
+            liegen. Jeder Konstruktor, der Inhalt schreibt, legt ein Byte
+            mehr an und schreibt hinter die Bytes eine Null, die in der Länge
+            nicht mitzählt; <code class="methodname">String<wbr>.to_<wbr>c_<wbr>string</code>
+            liefert für eine Funktion in C eine Kopie, die so endet. Ein
+            <code class="classname">StringBuilder</code> ist ein
+            <code class="classname">Array</code> von Zeichen.
+            <code class="classname">Option</code> ist eine Union aus
+            <code class="code">Some</code> und <code class="code">None</code>, die aus einem einzigen
+            Zeiger besteht, null für <code class="code">None</code>;
+            <code class="classname">Result</code> ist eine Union aus
+            <code class="code">Ok</code> und <code class="code">Error</code>.</p>
+<p class="para">Den Zugriff über einen Index gibt es in zwei Arten, und um
+            ihren Unterschied geht es in der zweiten Hälfte dieses Kapitels.
+            <code class="code">[]</code>, <code class="function">at</code> und
+            <code class="function">put</code> von <code class="classname">Slice</code>,
+            <code class="classname">Vector</code> und <code class="classname">Array</code>
+            prüfen den Index und lassen das Programm scheitern, wenn er
+            außerhalb der Grenzen liegt; <code class="function">get</code> hat den
+            Ergebnistyp <code class="code">ref[T]?</code> und liefert dann null – die
+            Frage, die fehlschlagen darf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">fiber</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>:
+            Fibers und ihr Scheduler, Kanäle, Threads, die Schicht für Ein-
+            und Ausgabe <code class="classname">Io</code> und der Pool
+            (<code class="classname">TaskPool</code>,
+            <code class="classname">TaskGroup</code>), in dem ein paralleles
+            <code class="code">for</code> läuft. Wie sie arbeiten, steht in
+            <a class="xref" href="dev-scaling.htm">Kapitel 9</a>; dieses Kapitel braucht davon zwei
+            Dinge, den Übergang von einem Fiber zu einem anderen
+            (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-fiber">Abschnitt 12.4.6</a>) und die Welle einer
+            Schleife (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-loop">Abschnitt 12.4.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">os</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-modules-indexterm-10" class="indexterm"></span><span id="dev-runtime-modules-indexterm-11" class="indexterm"></span><code class="classname">Console</code>, <code class="classname">File</code>
+            mit <code class="classname">FileError</code>,
+            <code class="classname">Directory</code>,
+            <code class="classname">Path</code>, <code class="classname">Tcp</code> und
+            <code class="classname">Stopwatch</code>, und in
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>os<wbr>.scaly</code> die
+            Argumente des Programms
+            (<code class="function">scaly_<wbr>argument_<wbr>count</code>,
+            <code class="function">scaly_<wbr>argument</code>). Konsole, Dateien und
+            Sockets gehen über <code class="classname">Io</code>: Derselbe Aufruf
+            blockiert, wenn kein Scheduler läuft, und parkt den Fiber, wenn
+            einer läuft, und nichts am Typ einer Routine sagt, was davon
+            geschieht. Was sich von System zu System unterscheidet – die
+            Einträge eines Verzeichnisses, die Position in einer Datei als
+            64 Bit, die Adresse eines Sockets, die Modi des Terminals –, wird
+            von der nativen Datei
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>
+            erfragt, über Funktionen, deren Namen mit
+            <code class="code">scaly_eio_</code> beginnen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">math</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>math<wbr>.scaly</code>:
+            die elementaren Funktionen, in Scaly geschrieben aus den
+            Operationen, die IEEE 754 exakt rundet. So berechnet ein Programm
+            auf jeder Zielplattform, deren Build ein verschmolzenes
+            Multiplizieren und Addieren (FMA) hat, dieselben Bits, während
+            sich die Funktionen einer C-Bibliothek von System zu System im
+            letzten Bit unterscheiden. Ein Build ohne FMA ist ebenso
+            schnell; seine Ergebnisse liegen nahe daran, sind aber nicht Bit
+            für Bit gleich. An welchen Stellen, steht im Kopf der
+            Datei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">crypto</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>crypto<wbr>.scaly</code>:
+            SHA-256 und HMAC-SHA256, <code class="classname">Sha256</code> und
+            <code class="classname">Hmac</code>. Sie sind hier, nach den beiden
+            Standards geschrieben, weil der Handshake von
+            <code class="code">cluster</code> sie braucht und das Standardpaket nicht von
+            einem anderen Paket abhängen kann; für große Datenmengen sind sie
+            nicht gedacht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">draw</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>draw<wbr>.scaly</code>:
+            <code class="classname">Drawing</code> und
+            <code class="classname">Chart</code>, Bilder, die ein Programm erzeugt
+            und als SVG-Dateien in sein Arbeitsverzeichnis schreibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">card</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card<wbr>.scaly</code>:
+            <code class="classname">CardVector</code>, ein Vektor von
+            32-Bit-Zahlen, dessen Ort ein einziges Mal festgelegt wird, wenn
+            er erzeugt wird: auf der Grafikkarte, wenn der Host des Programms
+            eine hat, sonst im Speicher des Programms. Nur eine Seite in
+            einem Browser ist ein solcher Host
+            (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card/<wbr>card_<wbr>wasm.c</code>);
+            überall sonst antworten
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code> und
+            ihr Zwilling für Windows, dass es keine Karte gibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">tensor</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>tensor<wbr>.scaly</code>:
+            <code class="classname">Tape</code>, das Band, Differentiation im
+            Rückwärtsmodus über einer kleinen Menge von Operationen. Ein Band
+            ist eine einzige Region: Jeder Knoten, jeder Wert und jeder
+            Gradient liegt auf der Speicherseite des Bands und vergeht mit
+            ihm.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">cluster</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>:
+            Kanäle zu anderen Rechnern über TCP, die eine Region als die
+            Bytes ihrer Speicherseiten senden
+            (<a class="xref" href="dev-scaling.htm">Kapitel 9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">operation</code> und <code class="code">logic</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-modules-indexterm-12" class="indexterm"></span><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>
+            wird aus <code class="filename">scaly.sgm</code> erzeugt und nicht von Hand
+            geändert (<a class="xref" href="dev-grammar.htm">Kapitel 5</a>). Die Datei enthält die
+            offenen Typen, anhand derer der Planner eine Operation liest
+            (<a class="xref" href="dev-planner.htm">Kapitel 7</a>).
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>logic<wbr>.scaly</code>
+            enthält <code class="code">and</code> und <code class="code">or</code> als Operatoren,
+            deren rechter Operand <code class="code">lazy</code> ist; eine Routine mit
+            einem verzögerten Parameter wird nie zu einer eigenen Routine,
+            daher wird aus dieser Datei nichts aufgerufen, gelinkt oder
+            erzeugt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-runtime-native" class="section">
+<h2 class="title"><span class="label">12.3. </span>Die nativen Dateien, und warum es jede gibt</h2>
+<p class="para"><span id="dev-runtime-native-indexterm-1" class="indexterm"></span><span id="dev-runtime-native-indexterm-2" class="indexterm"></span>Das Paket ist in Scaly geschrieben, und seine Scaly-Dateien müssen
+      auf jeder Zielplattform dasselbe bedeuten: Der Seed des Compilers
+      enthält das Standardpaket nur einmal, als eine einzige Datei in LLVM IR
+      für alle Zielplattformen (<a class="xref" href="dev-seed.htm">Kapitel 3</a>). Was von System
+      zu System anders angeordnet ist oder anders heißt, kann deshalb keine
+      Deklaration in Scaly sein; es steht in einer nativen Datei, hinter
+      Funktionen, deren Parameter überall dieselben sind. Im Kopf jeder Datei
+      steht, welcher dieser Gründe für sie gilt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-native-indexterm-3" class="indexterm"></span>Die Auffangpunkte für einen Laufzeitfehler
+            (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-catch">Abschnitt 12.4.4</a>). In C steht das aus
+            zwei Gründen: Das Layout eines <code class="code">jmp_buf</code> hängt von
+            System und Architektur ab, und <code class="code">setjmp</code> lässt sich
+            nicht in eine Routine einer Bibliothek einhüllen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>,
+          <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code>,
+          <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-native-indexterm-4" class="indexterm"></span>Was das Paket vom System verlangt.
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>
+            bedient macOS und Linux: die Warteschlange der bereiten
+            Deskriptoren (kqueue auf dem einen, epoll auf dem anderen System,
+            beide jeweils für ein einziges Ereignis eingerichtet, damit sie
+            dasselbe bedeuten), die Sockets (das Layout einer Adresse
+            unterscheidet sich), die Aufrufe, die eine Deklaration mit festen
+            Parametern nicht ausdrücken kann – <code class="code">fcntl</code> ist
+            variadisch, <code class="code">errno</code> ist ein Makro –, Verzeichnisse,
+            Uhren, die Position in einer Datei, das Terminal, den Handler für
+            die Schutzseite eines Fibers, die Argumente des Programms, die
+            ausgerichtete Allokation und das absichtliche Auslösen einer
+            Allokation, die misslingt
+            (<code class="function">scaly_<wbr>alloc_<wbr>fail_<wbr>after</code>). Windows hat eine
+            eigene Datei, weil dort nichts davon gleich ist: Windows
+            benachrichtigt, wenn etwas abgeschlossen ist, nicht, wenn etwas
+            bereit ist. Die Datei für WebAssembly stellt dieselben Funktionen
+            für eine Zielplattform ohne Sockets und Signale bereit, damit
+            alles, was das Paket nennt, gelinkt werden kann.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">die fünf Dateien mit Namen <code class="filename made">fcontext_…</code> unter
+          <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-native-indexterm-5" class="indexterm"></span>Der Wechsel vom Stack eines Fibers zum Stack eines anderen,
+            <code class="function">scaly_<wbr>make_<wbr>context</code> und
+            <code class="function">scaly_<wbr>jump_<wbr>context</code>, in Assembler: eine Datei
+            für arm64 und eine für x86-64 unter macOS und Linux; je eine für
+            die beiden ABIs von Windows, die andere Register bewahren und die
+            Grenzen des Stacks im Block des Threads halten; und
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>wasm.c</code>,
+            die keinen Wechsel enthält und ein Programm beendet, das sie
+            erreicht. Die beiden Dateien für Windows enthalten außerdem
+            <code class="function">scaly_<wbr>setjmp</code> und
+            <code class="function">scaly_<wbr>longjmp</code>
+            (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-windows">Abschnitt 12.4.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>time/<wbr>ctime.c</code></dt>
+<dd class="listitem"><p class="para">Die Uhr und die Kalenderzeit –
+            <code class="function">scaly_<wbr>time_now</code>,
+            <code class="function">scaly_<wbr>time_<wbr>format</code> und ihre Verwandten –
+            auf der Grundlage von <code class="code">struct tm</code> aus der
+            C-Bibliothek. Keine Scaly-Datei des Standardpakets ruft sie auf;
+            das Paket <code class="code">http</code> tut es für seine Datumsangaben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>posixcompat_<wbr>windows.c</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-runtime-native-indexterm-6" class="indexterm"></span>Die POSIX-Namen, die die Deklarationen des Pakets verwenden und
+            die Windows nicht hat, und zwei, die die dortige C-Bibliothek zwar
+            hat, die sich aber anders verhalten: <code class="function">creat</code>
+            und <code class="function">close</code>. Die Datei stellt die Namen bereit,
+            statt dass das Paket sie umbenennt: Eine Deklaration, die von der
+            Zielplattform abhinge, würde einen zweiten Seed erfordern.
+            <code class="filename">tools/<wbr>win-<wbr>undef.sh</code> ermittelt die Liste: Das
+            Skript erzeugt das Paket für die Zielplattform Windows und
+            sortiert jedes undefinierte Symbol ein.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>,
+          <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>wasm.c</code>,
+          <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card/<wbr>card_<wbr>wasm.c</code></dt>
+<dd class="listitem"><p class="para">Der Host eines Kernels: das, was eine mit
+            <code class="option"><span class="nb">--g</span>pu</code> kompilierte Schleife der Grafikkarte
+            übergibt. Unter macOS ist es Metal, das beim ersten Kernel
+            geöffnet und bei keinem Linken genannt wird; auf WebAssembly ist
+            es die Seite, in der das Programm läuft. Die dritte Datei ist der
+            Ort eines <code class="classname">CardVector</code> auf der Karte einer
+            Seite (<a class="xref" href="dev-scaling.htm">Kapitel 9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>tensor/<wbr>mgpu.m</code></dt>
+<dd class="listitem"><p class="para">Tensoroperationen über Metal, in Objective-C. Die Datei gehört
+            <em class="emphasis">nicht</em> zu dem, was jedes Programm linkt: Wer
+            sie aufruft, muss die Frameworks von Metal linken, und ein
+            Bestandteil des Archivs, der sie nennt, würde überall sonst jedes
+            Linken scheitern lassen. <code class="filename">tools/<wbr>mgpu.sh</code>
+            kompiliert sie, und ein Programm, das sie braucht, linkt die
+            Objektdatei selbst.</p>
+</dd>
+</div>
+</dl>
+</div>
+<section id="dev-runtime-native-link" class="section">
+<h3 class="title"><span class="label">12.3.1. </span>Wie eine native Datei in ein Programm gelangt</h3>
+<p class="para"><span id="dev-runtime-native-link-indexterm-1" class="indexterm"></span><span id="dev-runtime-native-link-indexterm-2" class="indexterm"></span>Welche Dateien eine Zielplattform bekommt, wird für ein Programm,
+        das das Werkzeug baut (<b class="command">scal<span class="nb">y b</span>uild</b>), an einer
+        einzigen Stelle entschieden,
+        <code class="methodname">tool.select_<wbr>native</code> in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>tool<wbr>.scaly</code>, und
+        zwar anhand der <em class="emphasis">Namen</em> der Dateien. Eine Datei,
+        die auf <code class="filename made">.c</code>, <code class="filename made">.S</code> oder
+        <code class="filename made">.s</code> endet, ist eine native Datei ihres
+        Pakets. Die Kennungen <code class="code">_windows</code>, <code class="code">_linux</code>,
+        <code class="code">_darwin</code>, <code class="code">_wasm</code> und
+        <code class="code">_arm64</code> (oder <code class="code">_aarch64</code>),
+        <code class="code">_x86_64</code> am Ende ihres Stamms, in beliebiger
+        Reihenfolge, sagen, für welche Zielplattform sie da ist. Stimmen
+        mehrere Dateien in dem überein, was ohne die Kennungen vom Stamm
+        übrig bleibt, so wird von denen, deren Kennungen alle passen,
+        diejenige mit den meisten Kennungen genommen. So wird
+        <code class="filename made">eio.c</code> überall genommen außer unter Windows
+        und auf WebAssembly, wo die Datei mit der Kennung an ihre Stelle
+        tritt, und eine Datei in Objective-C wird nie genommen. Jede
+        ausgewählte Datei wird in den Build-Cache kompiliert, neben die
+        Objektdatei des Pakets
+        (<code class="methodname">tool.native_<wbr>objects</code>) – oder gar nicht
+        kompiliert: Enthält das Paket unter
+        <code class="filename made">_native/<wbr><var class="replaceable">System</var>-<wbr><var class="replaceable">Architektur</var>/</code>
+        eine fertige Objektdatei, so wird diese gelinkt, wie sie ist, und kein
+        C-Compiler wird aufgerufen.
+        <code class="filename">tools/<wbr>native-<wbr>objects.sh</code> erzeugt diese
+        Objektdateien für das, was ausgeliefert wird, und weigert sich, sie in
+        eine Arbeitskopie zu schreiben; dort würde sonst ohne ein Wort eine
+        Objektdatei anstelle einer geänderten Quelle gelinkt. Ein Programm,
+        das das Werkzeug aus dem Speicher ausführt
+        (<b class="command">scal<span class="nb">y r</span>un</b>, <b class="command">scal<span class="nb">y t</span>est</b>), nimmt
+        für die nativen Dateien aller anderen Pakete, die es verwendet,
+        denselben Weg, für das Standardpaket aber keinen: Dieses Paket steckt
+        samt seinen nativen Dateien schon im Image des Werkzeugs
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-must-jit">Abschnitt 12.5.7</a>).</p>
+<p class="para">Der Build des Compilers selbst geht nicht über das Werkzeug.
+        Seine Skripte kompilieren die nativen Dateien eine nach der anderen –
+        <code class="filename">tools/<wbr>fcontext.sh</code>,
+        <code class="filename">tools/<wbr>eio.sh</code>,
+        <code class="filename">tools/<wbr>ctime.sh</code>,
+        <code class="filename">tools/<wbr>panic.sh</code>,
+        <code class="filename">tools/<wbr>gpu.sh</code>, dazu für Windows
+        <code class="filename">tools/<wbr>win32compat.sh</code> und
+        <code class="filename">tools/<wbr>posixcompat.sh</code>, beide für die Datei mit den
+        POSIX-Namen – und nennen die Objektdateien in den Linkzeilen des
+        Compilers oder legen sie in das Laufzeitarchiv. Die Skripte beschreibt
+        <a class="xref" href="dev-building.htm">Kapitel 2</a>; eine der Objektdateien muss in jeder
+        solchen Linkzeile stehen, und warum, steht in
+        <a class="xref" href="dev-runtime.htm#dev-runtime-must-jit">Abschnitt 12.5.7</a>.</p>
+</section>
+</section>
+<section id="dev-runtime-failure" class="section">
+<h2 class="title"><span class="label">12.4. </span>Wie ein Laufzeitfehler ein Programm beendet oder abgefangen wird</h2>
+<p class="para"><span id="dev-runtime-failure-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-indexterm-2" class="indexterm"></span><span id="dev-runtime-failure-indexterm-3" class="indexterm"></span>Ein Scaly-Programm kann auf zwei Arten scheitern, die nichts
+      miteinander zu tun haben. Eine mit <code class="code">throws</code> deklarierte
+      Routine gibt ihren Fehler als Wert zurück, in einer Hülle neben ihrem
+      Ergebnis, und der Compiler lehnt einen Aufruf ab, um dessen Fehler sich
+      niemand kümmert; das ist Sache der Sprache und des Planners
+      (<a class="xref" href="dev-planner.htm">Kapitel 7</a>). In diesem Abschnitt geht es um die
+      andere Art: um eine Prüfung <em class="emphasis">zur Laufzeit</em>, die
+      feststellt, dass das Programm falsch ist – ein Index außerhalb der
+      Grenzen, null, wo eine Referenz behauptet wurde, kein Speicher mehr.
+      Ein solcher Laufzeitfehler steht im Typ keiner Routine. Verlangt
+      niemand etwas anderes, so schreibt er eine Zeile in die
+      Standardfehlerausgabe und beendet den Prozess mit einem Status, der
+      sagt, was geschehen ist; in einem <code class="code">try</code>, das ihn abfangen
+      will, beendet er stattdessen den geschützten Aufruf, und das Programm
+      läuft weiter.</p>
+<p class="para">Der Entwurf folgt aus einer einzigen Entscheidung. Bezahlt wird
+      eine Prüfung an Tausenden von Stellen, nämlich bei den Zugriffen;
+      entschieden wird über sie an sehr wenigen, nämlich dort, wo festgelegt
+      ist, was eine nicht bestandene Prüfung bewirkt. Deshalb sagt nichts an
+      einem Zugriff, dass er scheitern kann: Keine Signatur ändert sich, kein
+      Aufrufer behandelt etwas, und ein Programm, das nichts abfängt, verhält
+      sich, als gäbe es das Abfangen nicht. Der ganze Mechanismus sitzt dort,
+      wo der Laufzeitfehler ausgelöst und wo er abgefangen wird.</p>
+<section id="dev-runtime-failure-checks" class="section">
+<h3 class="title"><span class="label">12.4.1. </span>Woher die Prüfungen kommen</h3>
+<p class="para"><span id="dev-runtime-failure-checks-indexterm-1" class="indexterm"></span>Die meisten Prüfungen sind Zeilen des Standardpakets:
+        <code class="code">if index &#62;= length</code> in den Zugriffsroutinen der
+        Container, der Test auf eine übergelaufene Summe in
+        <code class="methodname">Array.add</code> und
+        <code class="methodname">Array<wbr>.extend</code>, der Test des Längenpräfixes
+        einer Zeichenkette in den Routinen, die sie lesen, der Gang durch eine
+        Region, die von einem anderen Rechner empfangen wurde, der Allokator,
+        der keinen Speicher findet, der Scheduler, der nichts findet, was
+        laufen kann. Jede ruft einen Helfer auf und tut sonst nichts.</p>
+<p class="para"><span id="dev-runtime-failure-checks-indexterm-2" class="indexterm"></span>Drei Prüfungen setzt der Compiler selbst ein.
+        <code class="methodname">Emitter<wbr>.emit_<wbr>null_<wbr>unwrap_trap</code> steht an jedem
+        <code class="code">x as ref[T]</code> über einem Wert, der null sein darf: ein
+        Vergleich, ein Sprung in einen Block, der
+        <code class="function">scaly_<wbr>panic_null</code> mit dem Namen der umgebenden
+        Routine als konstanter Zeichenkette aufruft, und
+        <code class="code">unreachable</code>. Die Prüfung steht dort und nicht in einer
+        Zugriffsroutine, weil die Typumwandlung die einzige Stelle ist, an der
+        behauptet wird: „Das ist nicht null.“ Die beiden anderen gelten einem
+        Index in die Spuren (Lanes) eines SIMD-Werts und dem Laden oder
+        Speichern eines SIMD-Werts in einem Container: Sie stehen in Code, den
+        der Emitter schreibt und der dasselbe
+        <code class="function">scaly_<wbr>panic_oob</code> aufruft wie die Container.</p>
+<p class="para">Dass eine Prüfung wenig kostet, beruht auf zwei Attributen, die
+        der Emitter einem Helfer überall gibt, wo ein Modul ihn deklariert
+        (<code class="methodname">Emitter<wbr>.mark_<wbr>noreturn_<wbr>callee</code>). Das eine ist
+        <code class="code">noreturn</code>: Ohne es muss LLVM annehmen, dass der kalte
+        Zweig zurückkehrt und Speicher geschrieben hat, sodass sich über eine
+        Prüfung hinweg nichts gemeinsam nutzen lässt. Das andere ist
+        <code class="code">cold</code> zusammen mit <code class="code">noinline</code>: Ohne dieses Paar
+        zieht der Inliner den Rumpf des Helfers in jede Zugriffsroutine
+        hinein, und die Zugriffsroutinen selbst werden nicht mehr inline
+        eingesetzt. Das Modul eines Programms sieht von einem Helfer nur eine
+        Deklaration, LLVM kann also keines der beiden ableiten; der Emitter
+        kennt die Helfer an ihren kodierten Namen (Name Mangling;
+        <a class="xref" href="dev-runtime.htm#dev-runtime-must-mangled">Abschnitt 12.5.2</a>).</p>
+</section>
+<section id="dev-runtime-failure-place" class="section">
+<h3 class="title"><span class="label">12.4.2. </span>Die eine Stelle, durch die ein Laufzeitfehler geht</h3>
+<p class="para"><span id="dev-runtime-failure-place-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-place-indexterm-2" class="indexterm"></span>Jede Art von Laufzeitfehler, die sich abfangen lässt, hat einen
+        Helfer in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>root_<wbr>pages<wbr>.scaly</code>,
+        und alle sieben haben dieselben vier Schritte in dieser Reihenfolge
+        (das Schreiben der Meldung ist hier gekürzt):</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> scaly_panic_oob(<span class="k">mutable</span> what: pointer[const_char], index: size_t, length: size_t)
+{
+    panic_oob_count := panic_oob_count + <span class="n">1</span>
+    scaly_panic_jump(what, index, length, <span class="n">15</span> <span class="k">as</span> i32)
+    scaly_eputs(what)
+    <span class="c">; ... ": index out of bounds (index ", index, ", length ", length, ")"</span>
+    exit <span class="n">15</span>
+}</code></pre>
+<p class="para">Der Helfer zählt. Er bietet den Laufzeitfehler den Auffangpunkten
+        an: <code class="function">scaly_<wbr>panic_jump</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        liefert 0, wenn kein Auffangpunkt besteht, und kehrt überhaupt nicht
+        zurück, wenn einer besteht. Erst dann schreibt der Helfer seine
+        Meldung und ruft <code class="function">exit</code> mit dem Status auf. Zu
+        seinem Aufrufer kehrt ein Helfer also nie zurück, welchen Weg er auch
+        nimmt. Ein achter Helfer in derselben Datei,
+        <code class="function">scaly_<wbr>panic_<wbr>string</code>, ist für einen Laufzeitfehler
+        da, der nicht abgefangen wird
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Abschnitt 12.4.3</a>): Er zählt, schreibt und
+        beendet den Prozess, und er bietet nichts an.</p>
+<p class="para">Dass es je Art eine einzige Stelle gibt, hat dreierlei Nutzen. Der
+        Sprung zu einem Auffangpunkt wird einmal eingebaut, nicht bei jedem
+        Zugriff. Die Meldung kann nennen, was die Prüfung gesehen hat, denn
+        die Zahlen sind Parameter: <code class="code">what</code> nennt die Routine, die
+        geprüft hat (<code class="code">Vector[]</code>, <code class="code">Array.put</code>), sodass
+        die Meldungen der einzelnen Stellen unterscheidbar bleiben. Und ein
+        Zähler an dieser Stelle zählt jeden Laufzeitfehler seiner Art.</p>
+<p class="para"><span id="dev-runtime-failure-place-indexterm-3" class="indexterm"></span>Gelesen werden die Zähler über <code class="classname">Region</code>
+        (<code class="methodname">Region<wbr>.panic_<wbr>oob_<wbr>count</code>,
+        <code class="methodname">Region<wbr>.panic_<wbr>null_<wbr>count</code> und je eine Routine
+        für jeden weiteren Helfer). Sie zählen die
+        <em class="emphasis">ausgelösten</em> Laufzeitfehler, ob abgefangen oder
+        nicht: Ein Prozess, der jeden Laufzeitfehler abfängt, hinterlässt
+        weder Status noch Meldung, und nur der Zähler sagt, wie oft es
+        geschehen ist. Jeder Zähler ist eine globale Variable mit
+        <code class="code">mutable</code> und gehört damit dem einzelnen Thread: Ein
+        Laufzeitfehler, der in einem Worker einer parallelen Schleife
+        ausgelöst wird, wird dort gezählt. Zurücksetzen lässt sich ein Zähler
+        nicht; wer nur einen Zeitraum betrachten will, bildet die
+        Differenz.</p>
+</section>
+<section id="dev-runtime-failure-kinds" class="section">
+<h3 class="title"><span class="label">12.4.3. </span>Die Arten, ihre Status, und was tödlich bleibt</h3>
+<p class="para"><span id="dev-runtime-failure-kinds-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-kinds-indexterm-2" class="indexterm"></span>Sieben Arten lassen sich abfangen. Jede ist eine Variante der Union
+        <code class="classname">RuntimeFault</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>runtime<wbr>.scaly</code>,
+        mit einem Record, der sagt, was die Prüfung gesehen hat.</p>
+<div id="dev-runtime-failure-kinds-table" class="table">
+<div class="table-box"><table class="frame-all">
+<caption class="title"><span class="label">Tabelle 12.1. </span>Die Laufzeitfehler, die sich abfangen lassen</caption>
+<colgroup><col style="width: 27%"><col style="width: 12%"><col style="width: 24%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variante, Felder</th>
+<th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Helfer</th>
+<th class="entry" scope="col">ausgelöst von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">OutOfBounds</code>: <code class="property">index</code>, <code class="property">length</code></td>
+<td class="entry">15</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_oob</code></td>
+<td class="entry"><code class="code">[]</code>, <code class="function">at</code>, <code class="function">put</code> von <code class="classname">Slice</code>, <code class="classname">Vector</code>, <code class="classname">Array</code>; vier Routinen von <code class="classname">CardVector</code>; einer SIMD-Spur, dem Laden oder Speichern eines SIMD-Werts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">NullReference</code>: <code class="property">where</code></td>
+<td class="entry">21</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_null</code></td>
+<td class="entry"><code class="code">x as ref[T]</code>, wenn <code class="code">x</code> null ist; <code class="property">where</code> ist der kodierte Name der Routine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">InvalidRegion</code>: <code class="property">what</code>, <code class="property">address</code></td>
+<td class="entry">18</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_<wbr>region</code></td>
+<td class="entry">einer empfangenen oder gesendeten Region, die in sich nicht stimmig ist (<code class="methodname">Region<wbr>.deserialize</code>, <code class="methodname">Region<wbr>.serialize</code>, <code class="methodname">ReceivedRegion.fix</code> und dessen zwei Schwestermethoden <code class="methodname">ReceivedRegion<wbr>.fix_<wbr>value</code> und <code class="methodname">ReceivedRegion<wbr>.fix_<wbr>owned</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">SizeOverflow</code>: <code class="property">added</code>, <code class="property">length</code></td>
+<td class="entry">22</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_size</code></td>
+<td class="entry"><code class="methodname">Array.add</code>, <code class="methodname">Array<wbr>.extend</code>: Die neue Länge ist übergelaufen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">OutOfMemory</code>: <code class="property">what</code>, <code class="property">bytes</code></td>
+<td class="entry">23</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_oom</code></td>
+<td class="entry">dem Allokator, der nichts bekommen hat: <code class="methodname">Page.allocate_<wbr>oversized</code>, ein neuer Bucket von Speicherseiten, <code class="methodname">Region<wbr>.deserialize</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">ResourceExhausted</code>: <code class="property">what</code>, <code class="property">requested</code></td>
+<td class="entry">103, 104, 109, 111, 112, 113</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_<wbr>resource</code></td>
+<td class="entry">dem System, das etwas verweigert: den Stack eines Fibers (103), dessen Schutzseite (104), das Starten eines Threads oder das Warten auf sein Ende (109), eine Pipe (111 bei der Schicht für Ein- und Ausgabe, 112 bei einer Welle oder dem Pool); einer der beiden Tabellen eines Knotens, die voll ist (113)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">Deadlock</code>: <code class="property">what</code></td>
+<td class="entry">106</td>
+<td class="entry"><code class="function">scaly_<wbr>panic_<wbr>deadlock</code></td>
+<td class="entry">dem Scheduler: Nichts kann weiterlaufen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die ersten fünf haben je einen Status, der im Helfer steht. Die
+        letzten beiden Helfer nehmen den Status als Parameter. Hinter den
+        Stellen, an denen eine Ressource verweigert wird, stehen verschiedene
+        Bedingungen, und nur der Status sagt, welche es war; die drei Stellen
+        eines Deadlocks übergeben alle 106.</p>
+<p class="para"><span id="dev-runtime-failure-kinds-indexterm-3" class="indexterm"></span>Die übrigen beenden den Prozess, ob ein Auffangpunkt besteht oder
+        nicht, jeder aus einem eigenen Grund:</p>
+<div id="dev-runtime-failure-deadly-table" class="table">
+<div class="table-box"><table class="frame-all">
+<caption class="title"><span class="label">Tabelle 12.2. </span>Die Laufzeitfehler, die den Prozess immer beenden</caption>
+<colgroup><col style="width: 12%"><col style="width: 40%"><col style="width: 48%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">was geschieht</th>
+<th class="entry" scope="col">warum es nicht abgefangen wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">11</td>
+<td class="entry">das Längenpräfix einer Zeichenkette ist länger als <code class="constant">PACKED_SIZE</code> Bytes (<code class="function">scaly_<wbr>panic_<wbr>string</code>, aufgerufen von acht lesenden Routinen in <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>containers/<wbr>String<wbr>.scaly</code>)</td>
+<td class="entry">worauf die Zeichenkette zeigt, ist keine Zeichenkette: Der eigene Speicher des Programms ist schon falsch, und eine Region zurückzugeben behebt die Ursache nicht</td>
+</tr>
+<tr class="row"><td class="entry">19</td>
+<td class="entry"><code class="methodname">Page.allocate</code> auf einer Speicherseite, die ein einziges übergroßes Objekt enthält</td>
+<td class="entry">eine Speicherseite wurde aus einer Adresse bestimmt, für die sie nicht zuständig ist: derselbe Grund</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><code class="methodname">Page.deallocate_<wbr>exclusive_page</code>: Die Speicherseite gehört nicht zu denen ihres Besitzers; keine Meldung</td>
+<td class="entry">die eigene Buchführung des Allokators ist falsch</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">auf WebAssembly ein Wechsel zu einem Fiber: die beiden Funktionen von <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>wasm.c</code>, mit <code class="code">scaly: no fibers on WebAssembly</code> (keine Fibers auf WebAssembly)</td>
+<td class="entry">die Zielplattform hat keinen Stack, zu dem gewechselt werden könnte; die Datei ist da, damit das Paket gelinkt werden kann</td>
+</tr>
+<tr class="row"><td class="entry">abort</td>
+<td class="entry"><code class="function">scaly_<wbr>release_<wbr>root_page</code>: Es wird eine Wurzelseite freigegeben, die nicht die oberste ihres Stacks ist</td>
+<td class="entry">irgendein Weg aus einer Routine hinaus hat die Freigabe übersprungen; auf den Stack der Regionen ist kein Verlass mehr</td>
+</tr>
+<tr class="row"><td class="entry">105, 107, 112</td>
+<td class="entry">in <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>, alle ohne Meldung: Die Rückgabe des Stacks eines Fibers misslang (105); ein Aufruf der Schicht für Ein- und Ausgabe misslang – die Warteschlange der bereiten Deskriptoren oder ihr Wecksignal anlegen, einen Deskriptor anmelden oder überwachen, ihm ein Lesen oder Schreiben übergeben, warten, einen Deskriptor nicht blockierend machen (107); aus der Pipe, an der eine Welle wartet, kam zu wenig (112)</td>
+<td class="entry">was die Arbeit trägt, funktioniert nicht; wer das abfinge, könnte nichts tun</td>
+</tr>
+<tr class="row"><td class="entry">110</td>
+<td class="entry">in einen geschlossenen Kanal wird gesendet; keine Meldung</td>
+<td class="entry">der Quelltext sieht darin einen Fehler im Umgang mit dem Kanal; <code class="function">exit</code> wird an Ort und Stelle aufgerufen, und kein Helfer bietet den Laufzeitfehler einem Auffangpunkt an</td>
+</tr>
+<tr class="row"><td class="entry">108</td>
+<td class="entry">ein Fiber ist über seinen Stack hinaus in die Schutzseite gelaufen</td>
+<td class="entry">das bemerkt ein Handler in der nativen Datei; er läuft, wenn der Stack des Fibers aufgebraucht ist, und kann nur noch eine Zeile schreiben und den Prozess beenden</td>
+</tr>
+<tr class="row"><td class="entry">15</td>
+<td class="entry">der Prozessor greift auf ein Element eines <code class="classname">CardVector</code> zu, während der Vektor auf der Karte liegt (<code class="function">scaly_<wbr>panic_card</code>), und alles andere, wofür der Host einer Karte ein Programm in <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card/<wbr>card_<wbr>wasm.c</code> beendet oder, wenn es keine Karte gibt, in <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code> und ihrem Zwilling für Windows; jeweils mit einer Meldung, die mit <code class="code">card:</code> beginnt</td>
+<td class="entry">diese Laufzeitfehler werden in C ausgelöst und rufen dort <code class="function">exit</code> auf; mit dem Index außerhalb der Grenzen teilen sie den Status, aber nicht den Weg</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Und in einem Fall wird überhaupt nicht geprüft. Ein
+        <code class="code">*x</code> auf eine optionale Referenz, die null ist, wird nicht
+        getestet: Das Programm stirbt durch das Signal des Systems, ohne eine
+        Meldung von Scaly (eine Shell unter macOS zeigt dann Status 139, das
+        sind 128 plus die Nummer des Signals). Die Typumwandlung
+        <code class="code">x as ref[T]</code> ist der geprüfte Weg, dasselbe zu
+        sagen.</p>
+<p class="para"><span id="dev-runtime-failure-kinds-indexterm-4" class="indexterm"></span>Ein Status gehört allein zu einem Lauf aus dem Speicher
+        (<b class="command">scal<span class="nb">y r</span>un</b>, <code class="option"><span class="nb">--j</span>it</code>): 25, mit
+        <code class="code">Scaly: … is defined nowhere in this run</code> (in diesem Lauf
+        nirgends definiert). Er ist nicht der des Laufzeitsystems. Ruft ein
+        solches Programm eine Scaly-Routine auf, die weder das Programm noch
+        das Image des Compilers definiert – etwa weil das Standardpaket neuer
+        ist als das Werkzeug, mit dem es läuft –, so hat der Emitter an ihre
+        Stelle einen Rumpf gesetzt, der das meldet und den Lauf beendet
+        (<code class="methodname">Emitter<wbr>.emit_<wbr>jit_<wbr>missing</code>;
+        <a class="xref" href="dev-emitter.htm">Kapitel 10</a>).</p>
+<p class="para">Und ein Status steht am Ende eines ganzen Modus, nicht einer
+        Prüfung: Ein Programm, das mit <code class="option"><span class="nb">--s</span>caly-<wbr>helper</code>
+        gestartet wird, führt statt seiner Hauptroutine den Helfer eines
+        Clusters aus (<code class="function">scaly_<wbr>helper_main</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>;
+        <a class="xref" href="dev-scaling.htm">Kapitel 9</a>), und ein Helfer, der nicht lauschen
+        oder der Gruppe der Helfer nicht beitreten kann, meldet das und endet
+        mit 3.</p>
+</section>
+<section id="dev-runtime-failure-catch" class="section">
+<h3 class="title"><span class="label">12.4.4. </span>Der Auffangpunkt</h3>
+<p class="para"><span id="dev-runtime-failure-catch-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-catch-indexterm-2" class="indexterm"></span><span id="dev-runtime-failure-catch-indexterm-3" class="indexterm"></span>Ein Auffangpunkt ist ein Frame in einer Kette, die
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        führt: die gesicherten Register eines <code class="code">setjmp</code>, der Frame
+        davor, eine Marke im Stack der Regionen und Raum für das, was ein
+        Laufzeitfehler mitbringt – eine Art, einen Status, eine statische
+        Zeichenkette und zwei Zahlen. Der Kopf der Kette,
+        <code class="code">scaly_<wbr>catch_top</code>, ist dort für jeden Thread ein eigener.
+        Die Sprungfunktion eines Helfers
+        (<code class="function">scaly_<wbr>panic_jump</code> und ihre sechs Schwestern, für
+        jede Art eine) sieht sich den Kopf an: Ist keiner da, liefert sie 0;
+        ist einer da, schreibt sie die Art, den Status und die Wörter in den
+        Frame und springt.</p>
+<p class="para">Übersprungen werden dabei die Rücksprünge aller Routinen zwischen
+        dem Laufzeitfehler und dem Auffangpunkt und mit ihnen die Freigaben
+        ihrer Regionen. Deshalb hält ein Auffangpunkt fest, wo der Stack der
+        Regionen stand, als er angelegt wurde
+        (<code class="function">scaly_<wbr>panic_mark</code> liefert die oberste
+        Wurzelseite), und nach einem Sprung nimmt
+        <code class="function">scaly_<wbr>panic_<wbr>unwind_to</code> die Wurzelseiten bis zu
+        dieser Marke vom Stack und gibt jede vollständig frei, eine nach der
+        anderen. Die Funktion muss sie einzeln herunternehmen und darf nicht
+        bloß die Spitze des Stacks neu belegen: Erst die Freigaben geben die
+        Ketten und die exklusiven Seiten frei, die an einer Wurzelseite
+        hängen, und die Freigabe einer Wurzelseite besteht darauf, dass diese
+        die oberste ist (<a class="xref" href="dev-memory.htm">Kapitel 8</a>). Das kostet eine
+        Freigabe für jede Routine, die eine Region angelegt hatte – so viel,
+        wie auch ihre Rücksprünge gekostet hätten.</p>
+<p class="para">Die beiden Routinen des Abwickelns sind Scaly-Routinen, und die
+        C-Datei erreicht sie über Funktionszeiger, die ihr übergeben werden,
+        nicht über ihre kodierten Namen. Drei Funktionen der Datei dienen
+        einem <code class="code">try</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_<wbr>catch_push</code></dt>
+<dd class="listitem"><p class="para">legt einen Frame an, hält die Marke fest, hängt den Frame in
+              die Kette ein und liefert die Adresse seines Puffers. Wie groß
+              ein <code class="code">jmp_buf</code> ist, erfährt der Compiler nie. Ein
+              Thread hat eine Reserve von vier Frames
+              (<code class="constant">SCALY_<wbr>CATCH_<wbr>RESERVE</code>), die zuerst
+              verwendet wird; nur ein Frame, der alle vier belegt findet,
+              kommt aus <code class="code">malloc</code>. Denn ein <code class="code">try</code>, das
+              den Allokator brauchte, könnte gerade den Laufzeitfehler nicht
+              abfangen, der besagt, dass der Allokator nichts mehr hat, und
+              eine Reserve, die zuerst verwendet wird, wird von jedem Test
+              mitgeprüft, der etwas abfängt. Jeder Platz trägt ein Flag, statt
+              dass die belegten Plätze gezählt würden, denn mit Fibers richtet
+              sich die Reihenfolge, in der die Frames eines Threads abgeräumt
+              werden, nicht nach der, in der sie angelegt wurden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_<wbr>catch_pop</code></dt>
+<dd class="listitem"><p class="para">nimmt den Frame weg, wenn die geschützte Arbeit
+              zurückgekehrt ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly_<wbr>catch_<wbr>caught</code></dt>
+<dd class="listitem"><p class="para">wird dort aufgerufen, wo der Sprung gelandet ist. Die
+              Funktion hängt den Frame <em class="emphasis">zuerst</em> aus, damit
+              ein Laufzeitfehler beim Abwickeln oder in dem Code, der den
+              Laufzeitfehler behandelt, nicht noch einmal in demselben Frame
+              landen kann; dann wickelt sie ab; dann legt sie die Art, den
+              Status und die Wörter in Speicherzellen des Threads ab, wo
+              <code class="function">scaly_<wbr>panic_<wbr>last_kind</code>,
+              <code class="function">scaly_<wbr>panic_fill</code> und die Leseroutinen
+              hinter <code class="methodname">Region<wbr>.panic_what</code>,
+              <code class="methodname">Region<wbr>.panic_<wbr>index</code> und
+              <code class="methodname">Region<wbr>.panic_<wbr>length</code> sie
+              finden.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-runtime-failure-catch-indexterm-4" class="indexterm"></span>Es gibt eine zweite Form, die kein <code class="code">try</code> braucht:
+        <code class="methodname">Region<wbr>.run_<wbr>guarded</code> führt eine Funktion, deren
+        Adresse übergeben wird, mit einem eigenen Auffangpunkt aus
+        (<code class="function">scaly_<wbr>catch_run</code>, dessen Frame auf dem Stack von
+        C liegt) und meldet über einen Zeiger, ob ein Laufzeitfehler
+        abgefangen wurde. Der Pool verwendet sie in seinen Workern
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-loop">Abschnitt 12.4.7</a>).
+        <code class="methodname">Region<wbr>.catch_<wbr>active</code> liefert, ob für den
+        Aufrufer ein Auffangpunkt besteht.</p>
+<p class="para">Eine Lücke ist bekannt und an der Stelle selbst vermerkt: Ist die
+        Reserve aufgebraucht und misslingt auch <code class="code">malloc</code>, so
+        liefert <code class="function">scaly_<wbr>catch_push</code> null, und der Code, den
+        der Compiler erzeugt, prüft das nicht.</p>
+</section>
+<section id="dev-runtime-failure-try" class="section">
+<h3 class="title"><span class="label">12.4.5. </span>Was <code class="code">try</code> und <code class="code">throws</code> damit zu tun haben</h3>
+<p class="para"><span id="dev-runtime-failure-try-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-try-indexterm-2" class="indexterm"></span><span id="dev-runtime-failure-try-indexterm-3" class="indexterm"></span><span id="dev-runtime-failure-try-indexterm-4" class="indexterm"></span>Beiden Arten des Scheiterns dient dieselbe Anweisung, und ihre
+        Bedingung entscheidet, um welche es bei einem bestimmten
+        <code class="code">try</code> geht
+        (<code class="methodname">Planner<wbr>.plan_try</code>). Ist das Letzte, was die
+        Bedingung tut, der Aufruf einer Routine mit <code class="code">throws</code>, so
+        packt das <code class="code">try</code> die Hülle dieser Routine aus, und seine
+        Zweige nennen die Fehler der Routine
+        (<code class="property">is_throwing_cond</code> von
+        <code class="classname">PlannedTry</code>). Andernfalls ist das
+        <code class="code">try</code> ein Auffangpunkt, wenn jeder Zweig eine Variante von
+        <code class="classname">RuntimeFault</code> nennt
+        (<code class="property">catches_<wbr>panic</code>) oder wenn es ein
+        <code class="code">else</code> hat; hat es weder Zweige noch <code class="code">else</code>, so
+        schützt es nichts. Die beiden Formen schließen einander aus. Ein
+        Zweig, der nie laufen könnte, wird abgelehnt:
+        <code class="methodname">Planner<wbr>.report_<wbr>try_<wbr>without_<wbr>throw</code> hat eine
+        Meldung für Zweige über einer Bedingung, die nichts wirft, wenn diese
+        Zweige auch keinen Laufzeitfehler nennen, und eine andere für ein
+        <code class="code">try</code>, das Zweige für Laufzeitfehler mit anderen
+        mischt.</p>
+<p class="para">Für die abfangende Form erzeugt
+        <code class="methodname">Emitter<wbr>.emit_<wbr>try_<wbr>panic_<wbr>catch</code> einen
+        Auffangpunkt um die Bedingung. Für das erste <code class="code">try</code> des
+        weiter unten gezeigten Programms schreibt <b class="command">scalyc</b>
+        <code class="option"><span class="nb">-S</span></code> Folgendes; einige Zeilen und die Anmerkungen hinter
+        den Marken sind weggelassen, und die erste Zeile ist umbrochen:</p>
+<pre class="literallayout monospaced">
+  %catch.buf = call ptr @scaly_catch_push(ptr @_Z16scaly_panic_markv,
+                                          ptr @_Z21scaly_panic_unwind_toP4Page)
+  %catch.sj = call i32 @setjmp(ptr %catch.buf)
+  %catch.first = icmp eq i32 %catch.sj, 0
+  br i1 %catch.first, label %try.body, label %try.catch
+
+try.body:
+  %call = call i64 @_Z5third6VectorIiE(ptr %struct.region12)
+  call void @scaly_catch_pop()
+
+try.catch:
+  call void @scaly_catch_caught()
+  %panic.kind = call i32 @scaly_panic_last_kind()
+  switch i32 %panic.kind, label %try.unmatched [
+    i32 0, label %try.arm
+  ]
+
+try.unmatched:
+  br label %try.end
+
+try.arm:
+  call void @scaly_panic_fill(ptr %panic.payload)
+  %panic.val = load %_Z16OutOfBoundsFault, ptr %panic.payload, align 8
+
+declare i32 @setjmp(ptr) #2
+attributes #2 = { returns_twice }</pre>
+<p class="para">Aufgerufen wird das <code class="code">setjmp</code> vom erzeugten Code und nicht
+        in der C-Datei, denn der gesicherte Zustand einer Funktion, die schon
+        zurückgekehrt ist, ist tot: Der Aufruf muss im Stackframe der Routine
+        stehen, die abfängt. Außerdem steht er vor dem Code der Bedingung.
+        Deshalb zweigt <code class="methodname">Emitter<wbr>.emit_try</code> gleich zu
+        Beginn zu der Methode ab, die den Auffangpunkt erzeugt – sonst würden
+        zuerst die Operanden erzeugt, und ein Auffangpunkt, der erst nach der
+        Arbeit angelegt wird, fängt nichts ab.</p>
+<p class="para">Aus den Zweigen wird eine Verzweigung nach dem Ergebnis von
+        <code class="function">scaly_<wbr>panic_<wbr>last_kind</code>, und dieses Ergebnis ist
+        die Kennung der Variante. Ein Wert der Union wird nie gebildet:
+        Jeder Zweig kennt den Typ des Records seiner eigenen Variante vom
+        Planner, der Emitter schafft Raum für diesen Record, und
+        <code class="function">scaly_<wbr>panic_fill</code> füllt ihn und wählt das Layout
+        nach der Art. So stehen die Layouts an einer einzigen Stelle,
+        und der Emitter weiß nichts von den Arten
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-must-order">Abschnitt 12.5.1</a>).</p>
+<p class="para">So sieht es mit dem installierten <b class="command">scaly</b> aus.
+        Ein Laufzeitfehler, den niemand abfängt:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> third(v: Vector[int]) <span class="k">returns</span> int
+    v[<span class="n">2</span>]
+
+<span class="k">procedure</span> main(argc: int, argv: pointer[pointer[const_char]]) <span class="k">returns</span> int
+{
+    <span class="k">var</span> numbers Array[int]()
+    numbers.add(<span class="n">10</span>)
+    numbers.add(<span class="n">11</span>)
+    <span class="k">let</span> v Vector[int](numbers)
+    third(v)
+}</code></pre>
+<pre class="programlisting">
+<code class="language-sh">scaly run oob.scaly; <span class="k">echo</span> $?</code></pre>
+<pre class="screen">
+Vector[]: index out of bounds (index 2, length 2)
+15</pre>
+<p class="para">Derselbe Aufruf, einmal von einem Zweig und einmal von einem
+        <code class="code">else</code> abgefangen:</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">try</span> <span class="k">let</span> x third(v)
+        <span class="k">when</span> e: OutOfBounds
+        {
+            print <span class="s">"caught: out of bounds"</span>
+            <span class="k">if</span> e.index = <span class="n">2</span> <span class="k">and</span> e.length = <span class="n">2</span>
+                print <span class="s">"index 2, length 2"</span>
+        }
+    <span class="k">try</span> <span class="k">let</span> y third(v)
+        <span class="k">else</span> print <span class="s">"caught again"</span>
+    print <span class="s">"the program goes on"</span>
+    <span class="n">0</span></code></pre>
+<pre class="screen">
+caught: out of bounds
+index 2, length 2
+caught again
+the program goes on
+0</pre>
+<p class="para">Ausgelöst wurde der Laufzeitfehler zwei Aufrufe tiefer, in einer
+        Routine des Standardpakets, durch eine Funktion hindurch, die vom
+        Abfangen nichts weiß.</p>
+</section>
+<section id="dev-runtime-failure-fiber" class="section">
+<h3 class="title"><span class="label">12.4.6. </span>Ein Fiber fängt nur seine eigenen Laufzeitfehler ab</h3>
+<p class="para"><span id="dev-runtime-failure-fiber-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-fiber-indexterm-2" class="indexterm"></span><span id="dev-runtime-failure-fiber-indexterm-3" class="indexterm"></span>Ein Frame der Kette liegt auf dem Stack der Routine, die ihn
+        angelegt hat, und ein Fiber hat einen eigenen Stack. Gehörte die Kette
+        dem Thread, so blieben die Frames eines angehaltenen Fibers darin, und
+        ein Laufzeitfehler in dem, was als Nächstes läuft, spränge in einen
+        Stack, der nicht läuft. Deshalb gehört die Kette dem Fiber.
+        <code class="methodname">Fiber<wbr>.swap_<wbr>allocator</code> läuft bei jedem
+        Übergang – <code class="methodname">Fiber<wbr>.resume</code>,
+        <code class="methodname">Fiber<wbr>.yield</code>,
+        <code class="methodname">Fiber<wbr>.finish</code> – und tauscht mit den beiden
+        Wörtern des Stacks der Regionen auch den Kopf der Kette aus
+        (<code class="function">scaly_<wbr>catch_<wbr>top_get</code>,
+        <code class="function">scaly_<wbr>catch_<wbr>top_set</code>; der Record des Fibers
+        bewahrt in <code class="property">saved_<wbr>catch</code> den Kopf der Seite auf,
+        die gerade nicht läuft).</p>
+<p class="para">Was daraus folgt, ist eine Regel des Laufzeitsystems und keine
+        Lücke darin: Ein Laufzeitfehler in einem Fiber wird nur von einem
+        Auffangpunkt auf dem Stack dieses Fibers abgefangen. Ein
+        <code class="code">try</code> um <code class="methodname">Fiber<wbr>.resume</code> fängt nicht
+        ab, was der Fiber tut. Um den Laufzeitfehler eines Fibers dorthin
+        weiterzureichen, wo der Fiber fortgesetzt wurde, wäre ein Abwickeln
+        nötig, das den Stack wechselt, und ein solches ist nicht
+        gebaut.</p>
+</section>
+<section id="dev-runtime-failure-loop" class="section">
+<h3 class="title"><span class="label">12.4.7. </span>Ein Laufzeitfehler in einer parallelen Schleife kommt beim Aufrufer an</h3>
+<p class="para"><span id="dev-runtime-failure-loop-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-loop-indexterm-2" class="indexterm"></span><span id="dev-runtime-failure-loop-indexterm-3" class="indexterm"></span>Ein <code class="code">for</code>, das der Compiler auf den Pool verteilt
+        (<a class="xref" href="dev-scaling.htm">Kapitel 9</a>), führt seine Runden in anderen Threads
+        aus, und ein Sprung führt nie von einem Stack zu einem anderen. Der
+        Umweg hat drei Schritte, alle in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>.
+        <code class="methodname">TaskGroup<wbr>.create</code> läuft in dem Thread, der die
+        Arbeit abgibt, und vermerkt in <code class="property">guarded</code>, ob dort
+        ein Auffangpunkt bestand. Nur wenn einer bestand, führt ein Worker
+        (<code class="function">task_worker</code>) seinen Task innerhalb von
+        <code class="methodname">Region<wbr>.run_<wbr>guarded</code> aus. Fängt der Worker
+        etwas ab, so beansprucht
+        <code class="methodname">TaskGroup<wbr>.record_<wbr>fault</code> mit einem
+        Compare-and-Swap das Feld <code class="property">fault_kind</code> der Welle –
+        der erste Laufzeitfehler gewinnt, die anderen werden verworfen – und
+        bewahrt dessen Wörter auf.
+        <code class="methodname">TaskGroup.wait</code>, wieder in dem abgebenden
+        Thread und nachdem die Welle zusammengeführt ist, löst ihn mit
+        <code class="function">scaly_<wbr>panic_<wbr>reraise</code> erneut aus: dieselbe Art,
+        dieselben Wörter, derselbe Status, hinein in das <code class="code">try</code>, das
+        der Aufrufer geschrieben hat. Eine Welle, die niemand schützt,
+        bekommt in ihren Workern keinen Auffangpunkt, und ihr Laufzeitfehler
+        beendet den Prozess vom Worker aus, mit der Meldung und dem Status,
+        die er immer hatte.</p>
+<p class="para"><span id="dev-runtime-failure-loop-indexterm-4" class="indexterm"></span><span id="dev-runtime-failure-loop-indexterm-5" class="indexterm"></span>Das Wort, das den ersten Laufzeitfehler enthält, hält auch die
+        übrigen Runden an. <code class="methodname">TaskGroup<wbr>.cancel_word</code>
+        liefert seine Adresse, bei einer ungeschützten Welle null, und die
+        Schleife, die der Emitter für eine Portion von Runden schreibt, liest
+        das Wort zwischen den Runden – bei einem leichten Rumpf zwischen
+        Blöcken von Runden, damit die innere Schleife eine bleibt, die LLVM
+        vektorisieren kann – und bricht ab, sobald es belegt ist. Eine Runde,
+        die schon läuft, wird nicht abgerissen; was sie geschrieben hat,
+        bleibt geschrieben, und der Aufrufer sieht einen Laufzeitfehler, kein
+        Ergebnis.</p>
+<p class="para">Ein <code class="code">try</code> nimmt eine Bedingung und keinen Block; eine
+        Schleife wird daher über den Aufruf einer Routine geschützt, die sie
+        enthält.</p>
+</section>
+<section id="dev-runtime-failure-windows" class="section">
+<h3 class="title"><span class="label">12.4.8. </span>Unter Windows bringt das Laufzeitsystem seinen eigenen Sprung mit</h3>
+<p class="para"><span id="dev-runtime-failure-windows-indexterm-1" class="indexterm"></span><span id="dev-runtime-failure-windows-indexterm-2" class="indexterm"></span>Auf jeder anderen Zielplattform besteht das Paar aus
+        <code class="code">setjmp</code> und <code class="code">longjmp</code> der C-Bibliothek. Unter
+        Windows nicht, und die Notizen bei dem Paar sagen, warum: Das
+        <code class="code">longjmp</code> der dortigen C-Bibliothek wickelt den Stack über
+        die Ausnahmebehandlung des Systems ab, und diese verlangt für jeden
+        Stackframe zwischen dem Sprung und seinem Ziel registrierte Daten zum
+        Abwickeln. Code, den der Compiler für ein <code class="option"><span class="nb">--r</span>un</code> im
+        Speicher erzeugt hat, hat keine, und auf arm64 kann ein Aufrufer
+        keinen Sprung ohne das Abwickeln verlangen. Für eine
+        COFF-Zielplattform ruft der Emitter deshalb
+        <code class="function">scaly_<wbr>setjmp</code> auf
+        (<code class="methodname">Emitter<wbr>.get_<wbr>setjmp_<wbr>fn_coff</code>, ausgewählt durch
+        <code class="property">target_<wbr>is_coff</code>), und
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        springt mit <code class="function">scaly_<wbr>longjmp</code>. Beide sind Routinen,
+        die selbst nichts aufrufen, und stehen in den beiden
+        Assembler-Dateien für Windows neben dem Kontextwechsel: Sie sichern
+        die Register, die eine aufgerufene Routine bewahren muss, darunter die
+        der Gleitkomma-Einheit und deren Steuerwörter, dazu den Stackzeiger
+        und die Rücksprungadresse, stellen sie wieder her und wickeln nichts
+        ab. Verloren geht dadurch nichts: Zwischen einem Laufzeitfehler und
+        seinem Auffangpunkt gibt es keine Destruktoren und keine Handler des
+        Systems, die laufen müssten, und die Regionen werden vom Frame aus
+        abgewickelt, nicht vom Stack aus. Der Puffer ist bei beiden ABIs von
+        Windows 256 Bytes groß (<code class="code">scaly_<wbr>jmp_buf</code>), sodass ein Frame
+        der Kette dort eine einzige Gestalt hat.</p>
+<p class="para">Auf WebAssembly kommt das Paar aus wasi-libc: Das Werkzeug
+        kompiliert die nativen Dateien mit der Option, die aus
+        <code class="code">setjmp</code> die Ausnahmebehandlung von WebAssembly macht, und
+        linkt die Bibliothek, die sie enthält
+        (<a class="xref" href="dev-web.htm">Kapitel 16</a>).</p>
+</section>
+</section>
+<section id="dev-runtime-must" class="section">
+<h2 class="title"><span class="label">12.5. </span>Was gelten muss</h2>
+<section id="dev-runtime-must-order" class="section">
+<h3 class="title"><span class="label">12.5.1. </span>Eine Art von Laufzeitfehler hat in <code class="filename made">runtime<wbr>.scaly</code> und in <code class="filename made">panic.c</code> dieselbe Position</h3>
+<p class="para"><span id="dev-runtime-must-order-indexterm-1" class="indexterm"></span><span id="dev-runtime-must-order-indexterm-2" class="indexterm"></span>Die Kennung einer Variante ist ihre Position in der Deklaration von
+        <code class="classname">RuntimeFault</code>, und
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        schreibt dieselben Zahlen als Konstanten aus
+        (<code class="constant">SCALY_<wbr>FAULT_<wbr>OUT_<wbr>OF_<wbr>BOUNDS</code> 0 bis
+        <code class="constant">SCALY_<wbr>FAULT_<wbr>DEADLOCK</code> 6). Eine neue Art wird in
+        beiden Dateien angehängt, in derselben Reihenfolge, mit einem Fall in
+        <code class="function">scaly_<wbr>panic_fill</code> für ihren Record. Der Planner
+        und der Emitter lesen die Union und kennen keine Art; der Compiler
+        bekommt nur den Namen des neuen Helfers
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-must-mangled">Abschnitt 12.5.2</a>).</p>
+<p class="para">Sind die beiden Dateien nicht im Gleichschritt, so bindet ein
+        Zweig den Record einer anderen Art, und nichts meldet es. Das
+        gefährliche Paar gibt es schon: <code class="code">OutOfBounds</code> und
+        <code class="code">SizeOverflow</code> bringen beide zwei Zahlen mit, und ein Zweig
+        für die eine Art nähme auch die andere, ohne dass es zu merken wäre.
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>arm_<wbr>kind_<wbr>selects<wbr>.scaly</code> stellt
+        Arten mit Zweigen für andere Arten zusammen, darunter dieses Paar, und
+        sichert, dass der falsche Zweig nicht läuft.</p>
+</section>
+<section id="dev-runtime-must-mangled" class="section">
+<h3 class="title"><span class="label">12.5.2. </span>Ein Helfer, dessen kodierten Namen der Emitter schreibt, behält seine Parameter</h3>
+<p class="para"><span id="dev-runtime-must-mangled-indexterm-1" class="indexterm"></span><span id="dev-runtime-must-mangled-indexterm-2" class="indexterm"></span>Der Emitter kennt die Helfer bei ihrem Namen:
+        <code class="methodname">Emitter<wbr>.mark_<wbr>noreturn_<wbr>callee</code> vergleicht mit
+        Literalen wie
+        <code class="literal">_Z15scaly_<wbr>panic_<wbr>oobP10const_<wbr>charmm</code>, und
+        <code class="methodname">Emitter<wbr>.get_<wbr>panic_<wbr>null_fn</code>,
+        <code class="methodname">Emitter<wbr>.get_<wbr>panic_<wbr>mark_fn</code> und
+        <code class="methodname">Emitter<wbr>.get_<wbr>panic_<wbr>unwind_fn</code> deklarieren
+        <code class="function">scaly_<wbr>panic_null</code>,
+        <code class="function">scaly_<wbr>panic_mark</code> und
+        <code class="function">scaly_<wbr>panic_<wbr>unwind_to</code> unter ihrem Namen. Ebenso
+        deklariert der Emitter <code class="methodname">TaskGroup<wbr>.cancel_word</code>,
+        <code class="function">scaly_<wbr>panic_oob</code> für die Prüfungen, die er selbst
+        schreibt, und <code class="function">scaly_<wbr>eputs</code> für die Zeile von
+        <code class="methodname">Emitter<wbr>.emit_<wbr>jit_<wbr>missing</code>. Ein kodierter Name
+        enthält die Typen der Parameter. Wer einen Parameter einer dieser
+        Routinen ändert, ändert den Namen, und das Literal passt nicht
+        mehr.</p>
+<p class="para">Deklariert der Emitter die Routine unter diesem Namen, so lässt
+        sich ein Programm nicht mehr linken. Geht es nur um den Vergleich, so
+        schlägt nichts fehl: Der Helfer verliert <code class="code">noreturn</code>,
+        <code class="code">cold</code> und <code class="code">noinline</code>, der Code um jede Prüfung
+        jedes Programms wird schlechter, und nichts sagt ein Wort. Bevor also
+        ein Parameter einer Routine angetastet wird, deren Name mit
+        <code class="code">scaly_<wbr>panic_</code> beginnt, wird der Emitter nach diesem
+        Namen durchsucht; und ein neues
+        Literal wird aus der IR abgelesen, die der Compiler erzeugt, nicht von
+        Hand zusammengesetzt – ein Parameter vom Typ <code class="code">i32</code> wird als
+        <code class="literal">3i32</code> kodiert, nach dem Namen des Scaly-Typs.</p>
+</section>
+<section id="dev-runtime-must-count" class="section">
+<h3 class="title"><span class="label">12.5.3. </span>Ein Helfer zählt, dann springt er, dann meldet er, dann beendet er den Prozess</h3>
+<p class="para">Die Reihenfolge der vier Schritte in einem Helfer
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-place">Abschnitt 12.4.2</a>) ist der Entwurf. Das
+        Zählen steht vor dem Sprung, weil der Sprung nicht zurückkommt: Hinter
+        dem Sprung würde der Zähler nur die Laufzeitfehler zählen, die den
+        Prozess beenden, und die hinterlassen ohnehin eine Meldung. Die
+        Meldung steht hinter dem Sprung, weil ein abgefangener Laufzeitfehler
+        nichts ausgeben darf. Und der Helfer endet auf dem einzigen Weg, der
+        aus der Sprungfunktion zurückführt, mit <code class="function">exit</code>;
+        er bleibt also eine Routine, die nie zurückkehrt, wie es die Attribute
+        aus <a class="xref" href="dev-runtime.htm#dev-runtime-must-mangled">Abschnitt 12.5.2</a> versprechen.
+        <code class="filename">tests/<wbr>regress/<wbr>panic_<wbr>count<wbr>.scaly</code> sichert das
+        Zählen: nichts vor dem ersten Laufzeitfehler, nichts bei einem
+        zulässigen Zugriff, genau eins für jeden abgefangenen
+        Laufzeitfehler.</p>
+</section>
+<section id="dev-runtime-must-scalars" class="section">
+<h3 class="title"><span class="label">12.5.4. </span>Ein Laufzeitfehler bringt nur zwei Zahlen und eine statische Zeichenkette mit</h3>
+<p class="para"><span id="dev-runtime-must-scalars-indexterm-1" class="indexterm"></span>Wenn ein Zweig läuft, sind die Regionen aller Routinen zwischen dem
+        Laufzeitfehler und dem Auffangpunkt nicht mehr da. Mit ihnen wäre
+        alles verschwunden, was der Laufzeitfehler unterwegs angelegt hätte.
+        Deshalb bringt ein Laufzeitfehler nur mit, was keinen Speicher
+        braucht: eine Art, einen Status, zwei Wörter zu 64 Bit und einen
+        Zeiger auf eine Zeichenkette, die eine Konstante des auslösenden
+        Moduls ist – der Name der Prüfung oder, bei null, der kodierte Name
+        der Routine. Eine Meldung, die mehr enthält, setzt derjenige zusammen,
+        der den Laufzeitfehler abfängt, in seiner eigenen Region.</p>
+<p class="para">Eine neue Art bringt ihre Angaben in diesen Wörtern unter (die
+        ungültige Region trägt ihre Adresse am Platz des Index) und fügt kein
+        Feld hinzu, das in den Speicher zeigt.</p>
+</section>
+<section id="dev-runtime-must-frees" class="section">
+<h3 class="title"><span class="label">12.5.5. </span>Ein Sprung gibt Wurzelseiten zurück und sonst nichts</h3>
+<p class="para">Das Abwickeln räumt den Stack der Regionen ab. Speicherseiten, die
+        von anderswo kommen – die einer Region, die gerade empfangen wird –,
+        liegen nicht darauf, und bei einem abgefangenen Laufzeitfehler gingen
+        sie verloren. Wer einen Laufzeitfehler auslöst, während er solche
+        Seiten besitzt, gibt sie deshalb zuerst frei:
+        <code class="methodname">Region<wbr>.deserialize</code> gibt frei, was es
+        aufgebaut hat, bevor es <code class="function">scaly_<wbr>panic_<wbr>region</code>
+        aufruft, und zwar anhand seiner Tabelle der Seiten und nicht über
+        deren Verkettung, die in diesem Augenblick noch die Adressen des
+        Senders enthält
+        (<code class="methodname">ReceivedRegion<wbr>.fix_<wbr>owned</code>,
+        <code class="methodname">ReceivedRegion<wbr>.release_<wbr>pages</code>). Der andere
+        Laufzeitfehler dieser Methode hält die Regel nicht ein: Bekommt eine
+        übergroße Seite der Region keinen Speicher, so ruft die Methode
+        <code class="function">scaly_<wbr>panic_oom</code> auf, während sie die zuvor
+        angelegten Seiten noch in Händen hält, und ein abgefangener
+        Laufzeitfehler lässt sie zurück. Wird der Laufzeitfehler erst später
+        ausgelöst, bei einem Gang durch eine vollständige Region, so gehört
+        die Region dem Aufrufer, und sein Zweig ruft
+        <code class="methodname">ReceivedRegion<wbr>.release</code> auf.
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>arm_<wbr>catches_<wbr>region<wbr>.scaly</code> fängt
+        diese Art zweihundertmal ab; das Testprogramm sagt selbst, dass es ein
+        Leck solcher Seiten nicht sehen kann.</p>
+</section>
+<section id="dev-runtime-must-setjmp" class="section">
+<h3 class="title"><span class="label">12.5.6. </span>Das <code class="code">setjmp</code> eines <code class="code">try</code> steht im Stackframe dessen, der abfängt, vor der Arbeit, und kehrt zweimal zurück</h3>
+<p class="para">Drei Dinge zu einem einzigen Aufruf. Er wird in die Routine hinein
+        erzeugt, die das <code class="code">try</code> enthält, und nie in eine Funktion
+        eingehüllt, die zurückkehrt. Er wird vor der Bedingung erzeugt. Und
+        seine Deklaration trägt <code class="code">returns_<wbr>twice</code>
+        (<code class="methodname">Emitter<wbr>.mark_<wbr>returns_<wbr>twice_<wbr>callee</code>): Ohne das
+        Attribut darf LLVM eine lokale Variable der abfangenden Routine über
+        den Aufruf hinweg in einem Register halten, und nach dem Sprung
+        enthält das Register, was es zuvor enthielt.
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>else_<wbr>catches_<wbr>panic<wbr>.scaly</code>
+        sichert alle drei anhand dessen, wozu sie da sind: Lokale Variablen
+        der abfangenden Routine, vor dem <code class="code">try</code> geändert, werden im
+        <code class="code">else</code> gelesen; die Regionen der übersprungenen Routinen
+        sind zurückgegeben; und ein <code class="code">try</code> im <code class="code">else</code>
+        eines anderen fängt ab.</p>
+</section>
+<section id="dev-runtime-must-jit" class="section">
+<h3 class="title"><span class="label">12.5.7. </span><code class="filename made">panic.c</code> wird in den Compiler selbst gelinkt</h3>
+<p class="para"><span id="dev-runtime-must-jit-indexterm-1" class="indexterm"></span><span id="dev-runtime-must-jit-indexterm-2" class="indexterm"></span><span id="dev-runtime-must-jit-indexterm-3" class="indexterm"></span>Ein Programm, das aus dem Speicher ausgeführt wird
+        (<code class="option"><span class="nb">--r</span>un</code>, <code class="option"><span class="nb">--j</span>it</code>), linkt das
+        Laufzeitsystem nicht: Es nimmt dessen Routinen aus dem Prozess, in dem
+        es läuft, dem Compiler, der selbst mit dem Standardpaket gelinkt ist
+        (<code class="methodname">Emitter<wbr>.emit_<wbr>jit_<wbr>stubs</code> lässt jede
+        Deklaration unangetastet, die der Host-Prozess definiert). Was dem
+        Image des Compilers fehlt, fehlt auch einem solchen Programm. Die
+        Skripte, die <b class="command">scalyc</b> und <b class="command">scalyls</b>
+        linken, nennen deshalb die Objektdatei, die
+        <code class="filename">tools/<wbr>panic.sh</code> erzeugt, in ihren Linkzeilen,
+        zusätzlich zu ihrem Platz im Laufzeitarchiv
+        (<a class="xref" href="dev-building.htm">Kapitel 2</a>); der Compiler wird aus einzeln
+        genannten Objektdateien gelinkt, nicht aus dem Archiv. Bekommt ein
+        Skript eine neue Linkzeile für den Compiler, so gehört die
+        Objektdatei mit hinein, und eine Funktion, die zu
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        hinzukommt, ist in einem Lauf aus dem Speicher erst dann vorhanden,
+        wenn der Compiler neu gelinkt ist.</p>
+</section>
+<section id="dev-runtime-must-long" class="section">
+<h3 class="title"><span class="label">12.5.8. </span>Zwischen Scaly und C wird kein <code class="code">long</code> übergeben</h3>
+<p class="para"><span id="dev-runtime-must-long-indexterm-1" class="indexterm"></span>Eine einzige Deklaration in Scaly gilt für jede Zielplattform, und das
+        <code class="code">long</code> von C hat unter macOS und Linux 64 Bit und unter
+        Windows 32; das <code class="code">size_t</code> von C hat auf WebAssembly 32 Bit,
+        und dort prüft der Linker jede Signatur. Eine Funktion einer nativen
+        Datei nimmt und liefert deshalb <code class="code">long long</code> und
+        <code class="code">unsigned long long</code> für das, was in Scaly
+        <code class="code">int</code> und <code class="code">size_t</code> heißt, und <code class="code">int</code>
+        für <code class="code">i32</code>. Eine Funktion der C-Bibliothek, deren Parameter
+        ein <code class="code">size_t</code> ist, wird mit <code class="code">c_size</code> deklariert.
+        Und eine, deren Parameter ein <code class="code">long</code> ist, wird gar nicht
+        deklariert, sondern über eine Funktion der nativen Datei erreicht (die
+        Position in einer Datei: <code class="function">scaly_<wbr>eio_seek</code>,
+        <code class="function">scaly_<wbr>eio_tell</code>). Ein Flag, das C als
+        <code class="code">int</code> schreibt, ist auf der Seite von Scaly ein
+        <code class="code">pointer[i32]</code> und kein <code class="code">bool</code>, das eine andere
+        Breite hat. <code class="filename">tests/<wbr>abi/<wbr>run.sh</code> prüft die
+        Deklarationen an der C-Seite (<a class="xref" href="dev-emitter.htm">Kapitel 10</a>).</p>
+</section>
+<section id="dev-runtime-must-system" class="section">
+<h3 class="title"><span class="label">12.5.9. </span>Eine Scaly-Datei des Pakets nennt nichts, was nur ein einziges System hat</h3>
+<p class="para"><span id="dev-runtime-must-system-indexterm-1" class="indexterm"></span>Das ist die Regel, derentwegen es die nativen Dateien gibt
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-native">Abschnitt 12.3</a>), hier als Anweisung formuliert.
+        Eine Funktion gehört aus einem von drei Gründen in eine native Datei,
+        und ihr Kommentar dort nennt den Grund: Sie rührt an ein Symbol, ein
+        Layout oder eine Konstante eines bestimmten Systems; sie hüllt einen
+        variadischen Aufruf der C-Bibliothek ein, bei dem eine Deklaration mit
+        festen Parametern Argumente verliert; oder sie braucht
+        <code class="code">errno</code>. Zwei weitere folgen aus dem ersten. Heißt ein
+        Aufruf überall gleich und liefert doch etwas anderes, so exportiert
+        die native Datei die Abfrage
+        (<code class="function">scaly_<wbr>stack_<wbr>limit</code>); und was sich nicht über die
+        Grenze hinweg aufteilen lässt, geht als Paar hinüber
+        (<code class="function">scaly_<wbr>aligned_<wbr>alloc</code> mit
+        <code class="function">scaly_<wbr>aligned_free</code>: Windows gibt ausgerichteten
+        Speicher mit einer eigenen Funktion frei). Eine solche Funktion hat
+        feste Parameter und bekommt ihren Zwilling in der Datei für Windows
+        und in der für WebAssembly – die drei definieren dieselben Funktionen
+        (die der Karte stehen auf WebAssembly in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card/<wbr>card_<wbr>wasm.c</code>) –,
+        damit alles, was das Paket nennt, auf jeder Zielplattform gelinkt
+        werden kann. Eine Scaly-Datei, die so etwas selbst deklarierte, wäre
+        dort richtig, wo sie geschrieben wurde, und anderswo falsch, ohne eine
+        Meldung; und weil der Seed das Paket nur einmal enthält, gelangte die
+        falsche Deklaration mit ihm auf jede Zielplattform.</p>
+</section>
+<section id="dev-runtime-must-status" class="section">
+<h3 class="title"><span class="label">12.5.10. </span>Eine Bedingung hat einen Status, und eine neue nimmt einen, den sonst nichts hat</h3>
+<p class="para"><span id="dev-runtime-must-status-indexterm-1" class="indexterm"></span>Ein Status wird von Skripten und von Tests gelesen und gehört damit
+        zu dem, was das Laufzeitsystem verspricht. Stellen, die dieselbe
+        Bedingung meinen, teilen sich einen Status und einen Helfer: Die
+        Routinen, die eine Zeichenkette lesen, enden alle mit 11, welche auch
+        immer zuerst hinsieht, und die vier Stellen, an denen der Allokator
+        keinen Speicher finden kann, enden alle mit 23. Stehen hinter den
+        Stellen eines Helfers verschiedene Bedingungen, so unterscheidet sie
+        der Status, und der Helfer nimmt ihn als Parameter
+        (<code class="function">scaly_<wbr>panic_<wbr>resource</code>).</p>
+<p class="para">Auch der Compiler ist ein Scaly-Programm und endet mit eigenen
+        Status: mit 4 bei einem Programm, das er ablehnt; mit 14, wenn der
+        Emitter auf etwas trifft, das er nicht erzeugen kann (einen Operator,
+        den er nicht kennt, Werte einer Zusammenführung, die nicht denselben
+        Typ haben), und wenn eines der beiden Verzeichnisse der Namen im
+        Compiler keinen Platz mehr hat oder keinen Speicher bekommt
+        (<code class="classname">ConceptIndex</code>,
+        <code class="classname">FunctionIndex</code>); mit 17 beim Schutz des Stacks
+        im Planner; mit 16, 20 und 24 bei weiteren Schutzprüfungen des
+        Emitters. Teilte ein Laufzeitfehler eines Programms einen dieser
+        Status, so könnte ihn nichts, was in einem Schritt kompiliert und
+        ausführt, von einem Abbruch des Compilers unterscheiden – und nur
+        eines von beiden darf jemals abgefangen werden. Deshalb hat eine
+        übergelaufene Größe 22 und nicht 14, und eine ungültige Region hat 18
+        und nicht 17. Vollständig ist die Trennung nicht: Drei
+        Schutzprüfungen des Emitters, für einen Gang durch eine Region über
+        einem Typ ohne Layout, beenden das Kompilieren mit 18; lehnt der
+        Emitter eine Zielplattform ab, so endet es mit 2, das auch
+        <code class="methodname">Page.deallocate_<wbr>exclusive_page</code> verwendet; und
+        111 ist sowohl eine Schutzprüfung des Planners als auch eine Pipe, die
+        das System verweigert hat. Auch innerhalb des Laufzeitsystems ist die
+        Trennung nicht vollständig, wie die beiden Tabellen in
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Abschnitt 12.4.3</a> zeigen: 15 ist ein Index
+        außerhalb der Grenzen und jeder Abbruch durch den Host einer Karte;
+        112 ist eine Pipe, die das System verweigert hat, was sich abfangen
+        lässt, und ein zu kurzes Lesen aus der Pipe einer Welle, was sich
+        nicht abfangen lässt; und 2 ist die Buchführung des Allokators und ein
+        Fiber auf WebAssembly. Ein Testprogramm, das einen Status erwartet,
+        besteht deshalb darauf, dass das Programm kompiliert wurde, und legt
+        neben dem Status ein Stück der Meldung fest
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-must-fired">Abschnitt 12.5.12</a>). Eine neue Art nimmt einen
+        Status, den weder das Laufzeitsystem noch der Compiler hat und der nur
+        einmal, in ihrem Helfer, geschrieben steht, und bekommt ihre Zeile in
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-kinds">Abschnitt 12.4.3</a> und in
+        <a class="xref" href="failures.htm">Kapitel 14, „Wenn ein Programm scheitert“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="dev-runtime-must-chain" class="section">
+<h3 class="title"><span class="label">12.5.11. </span>Die Kette der Auffangpunkte geht bei jedem Übergang mit dem Fiber mit</h3>
+<p class="para">Was immer von einem Stack zu einem anderen wechselt, tauscht dabei
+        auch den Kopf der Kette aus, wie
+        <code class="methodname">Fiber<wbr>.swap_<wbr>allocator</code> es tut; eine neue Art
+        des Übergangs geht über diese Routine. Ohne den Austausch führt ein
+        Laufzeitfehler auf dem einen Stack das <code class="code">else</code> eines
+        <code class="code">try</code> auf einem anderen aus, einem Stack, der angehalten
+        ist. <code class="filename">tests/<wbr>fiber/<wbr>panic_<wbr>chain<wbr>.scaly</code> ruft
+        <code class="methodname">Region<wbr>.catch_<wbr>active</code> auf beiden Seiten auf:
+        Der Fiber sieht den Auffangpunkt der Hauptroutine nicht, die
+        Hauptroutine nicht den eines angehaltenen Fibers, und jeder fängt
+        seinen eigenen Laufzeitfehler ab.
+        <code class="filename">tests/<wbr>fiber/<wbr>panic_<wbr>chain_<wbr>cross<wbr>.scaly</code> stellt den
+        Fehler selbst nach: Ein Fiber richtet ein <code class="code">try</code> ein und
+        gibt die Ausführung ab, die Hauptroutine scheitert, und das Programm
+        muss mit Status 15 enden, ohne dass der Zweig des Fibers
+        läuft.</p>
+</section>
+<section id="dev-runtime-must-fired" class="section">
+<h3 class="title"><span class="label">12.5.12. </span>Zu einer Prüfung gehört ein Testprogramm, das sie nicht besteht</h3>
+<p class="para"><span id="dev-runtime-must-fired-indexterm-1" class="indexterm"></span>Eine Prüfung, die kein Test auslöst, wirkt vielleicht längst nicht
+        mehr, und ein Testprogramm, das den Prozess beendet, kann nicht mehr
+        ausgeben, dass es bestanden ist. Deshalb hat die Regressionssuite dafür
+        eine Markierung (<a class="xref" href="dev-testing.htm">Kapitel 4</a>):
+        <code class="code">; expect<span class="nb">-r</span>c:</code> mit dem Status und
+        <code class="code">; expect<span class="nb">-o</span>ut:</code> mit einem Stück der Meldung, damit ein
+        anderer Laufzeitfehler mit demselben Status sie nicht erfüllt; das
+        Programm muss sich zuvor kompilieren lassen. Ein Programm kann auf
+        diese Art nur einmal scheitern, daher hat jede Stelle der drei
+        Container ein eigenes Testprogramm
+        (<code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>slice_<wbr>subscript<wbr>.scaly</code> und
+        seine Geschwister mit Namen <code class="filename made">trap_…</code>), und
+        <code class="filename">tests/<wbr>regress/<wbr>trap_<wbr>boundary_<wbr>ok<wbr>.scaly</code> ist die
+        Gegenprobe beim letzten zulässigen Index; ohne sie könnten alle
+        bestanden sein, weil das Muster immer scheitert. Die Suite der Fibers
+        hat dasselbe in <code class="code">; ExpectedExit:</code> und
+        <code class="code">; ExpectedErr:</code>. Eine neue Prüfung kommt mit ihrem
+        Testprogramm; lässt sich die Bedingung nicht herbeiführen, so wird ein
+        Weg gebaut, sie herbeizuführen, wie es
+        <code class="function">scaly_<wbr>alloc_<wbr>fail_<wbr>after</code> für den Speicher
+        ist.</p>
+</section>
+<section id="dev-runtime-must-throwing" class="section">
+<h3 class="title"><span class="label">12.5.13. </span>Ein <code class="code">try</code> über einem Aufruf, der wirft, ist kein Auffangpunkt</h3>
+<p class="para"><span id="dev-runtime-must-throwing-indexterm-1" class="indexterm"></span>Die beiden Formen eines <code class="code">try</code> schließen einander aus
+        (<a class="xref" href="dev-runtime.htm#dev-runtime-failure-try">Abschnitt 12.4.5</a>), und die Bedingung
+        entscheidet. Endet sie mit dem Aufruf einer Routine mit
+        <code class="code">throws</code>, so wird kein Auffangpunkt angelegt, und ein
+        Laufzeitfehler in dieser Routine beendet den Prozess, ob mit
+        <code class="code">else</code> oder ohne:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Refused <span class="k">union</span>(Negative)
+
+<span class="k">function</span> third(v: Vector[int], n: int) <span class="k">returns</span> int <span class="k">throws</span> Refused
+{
+    <span class="k">if</span> n &#60; <span class="n">0</span>
+        <span class="k">throw</span> Refused.Negative
+    v[<span class="n">2</span>]
+}
+
+<span class="k">procedure</span> main(argc: int, argv: pointer[pointer[const_char]]) <span class="k">returns</span> int
+{
+    <span class="k">var</span> numbers Array[int]()
+    numbers.add(<span class="n">10</span>)
+    numbers.add(<span class="n">11</span>)
+    <span class="k">let</span> v Vector[int](numbers)
+    <span class="k">try</span> <span class="k">let</span> x third(v, <span class="n">1</span>)
+        <span class="k">else</span> print <span class="s">"caught"</span>
+    print <span class="s">"the program goes on"</span>
+    <span class="n">0</span>
+}</code></pre>
+<pre class="screen">
+Vector[]: index out of bounds (index 2, length 2)
+15</pre>
+<p class="para">Wer beides will, schützt den werfenden Aufruf in einer eigenen
+        Routine und legt den Auffangpunkt um deren Aufruf. Wer
+        <code class="methodname">Emitter<wbr>.emit_try</code> oder die Entscheidung des
+        Planners ändert, bedenkt, dass sich Programme darauf verlassen, dass
+        immer nur eine der beiden Bedeutungen gilt; kein Testprogramm sichert
+        das.</p>
+</section>
+<section id="dev-runtime-must-unnamed" class="section">
+<h3 class="title"><span class="label">12.5.14. </span>Eine Art, die kein Zweig nennt, wird verworfen, wenn es kein <code class="code">else</code> gibt</h3>
+<p class="para"><span id="dev-runtime-must-unnamed-indexterm-1" class="indexterm"></span>Die Verzweigung nach der Art hat einen Zweig für alle übrigen. Mit
+        einem <code class="code">else</code> ist er das <code class="code">else</code>. Ohne eines ist
+        er ein Block, der hinter dem <code class="code">try</code> weiterläuft
+        (<code class="code">try.unmatched</code> im Listing von
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-try">Abschnitt 12.4.5</a>): Der Laufzeitfehler wurde
+        abgefangen, die Regionen sind abgewickelt, kein Zweig ist gelaufen,
+        und das Programm geht mit dem weiter, was das <code class="code">try</code> binden
+        sollte und was nun nichts ist, das jemand lesen darf. Das Programm aus
+        <a class="xref" href="dev-runtime.htm#dev-runtime-failure-try">Abschnitt 12.4.5</a> mit einem einzigen Zweig,
+        für die falsche Art:</p>
+<pre class="programlisting">
+<code class="language-scaly">    <span class="k">try</span> <span class="k">let</span> x third(v)
+        <span class="k">when</span> e: NullReference
+            print <span class="s">"caught: a null"</span>
+    print <span class="s">"the program goes on"</span>
+    <span class="n">0</span></code></pre>
+<pre class="screen">
+the program goes on
+0</pre>
+<p class="para">Der Laufzeitfehler wird nicht für einen äußeren Auffangpunkt
+        erneut ausgelöst, und er beendet den Prozess nicht. Ein
+        <code class="code">try</code> mit Zweigen, dem kein Laufzeitfehler entgehen darf,
+        hat ein <code class="code">else</code>. Die Testprogramme, die Arten und Zweige
+        über Kreuz stellen, haben alle eines, daher sichert kein Test, was
+        ohne eines geschieht.</p>
+</section>
+<section id="dev-runtime-must-arm" class="section">
+<h3 class="title"><span class="label">12.5.15. </span>Ein Laufzeitfehler in einem Zweig wird nicht von dessen eigenem <code class="code">try</code> abgefangen</h3>
+<p class="para">Weil <code class="function">scaly_<wbr>catch_<wbr>caught</code> den Frame aushängt,
+        bevor irgendetwas anderes läuft, geht ein Laufzeitfehler, der in einem
+        Zweig oder einem <code class="code">else</code> selbst entsteht, an den äußeren
+        Auffangpunkt, oder er beendet den Prozess, wenn es keinen gibt. Bei
+        dieser Reihenfolge muss es bleiben: Ein Frame, der noch eingehängt
+        ist, während sein Zweig läuft, würde den Laufzeitfehler des Zweigs mit
+        einem Puffer abfangen, dessen Sprung schon verbraucht ist. Das
+        geschachtelte <code class="code">try</code> in
+        <code class="filename">tests/<wbr>regress/<wbr>try_<wbr>else_<wbr>catches_<wbr>panic<wbr>.scaly</code> baut
+        auf der Reihenfolge der Frames auf, die sich daraus ergibt.</p>
+</section>
+</section>
+<section id="dev-runtime-tests" class="section">
+<h2 class="title"><span class="label">12.6. </span>Die Tests, die es sichern</h2>
+<p class="para"><span id="dev-runtime-tests-indexterm-1" class="indexterm"></span>Wie die Suiten ausgeführt werden, steht in
+      <a class="xref" href="dev-testing.htm">Kapitel 4</a>. Für das Thema dieses Kapitels sind es
+      die folgenden:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>regress/</code></dt>
+<dd class="listitem"><p class="para">Die Testprogramme mit Namen <code class="filename made">trap_…</code>:
+            Jede Prüfung beendet den Prozess mit ihrem Status und ihrer
+            Meldung. Die mit Namen <code class="filename made">try_…</code>: Fünf der
+            sieben Arten werden abgefangen (eine verweigerte Ressource und ein
+            Deadlock stehen bei den Fibers), von einem Zweig und von einem
+            <code class="code">else</code>, mit den Feldern des Records, den lokalen
+            Variablen der abfangenden Routine und den Regionen danach.
+            <code class="filename">tests/<wbr>regress/<wbr>panic_<wbr>caught<wbr>.scaly</code> und
+            <code class="filename">tests/<wbr>regress/<wbr>panic_<wbr>count<wbr>.scaly</code>:
+            <code class="methodname">Region<wbr>.run_<wbr>guarded</code> und die Zähler.
+            <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>try_<wbr>without_<wbr>throw<wbr>.scaly</code>
+            und
+            <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>try_<wbr>mixed_<wbr>fault_<wbr>arm<wbr>.scaly</code>:
+            die beiden Ablehnungen des Planners.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fiber/</code></dt>
+<dd class="listitem"><p class="para">Die Kette je Fiber (die beiden Testprogramme aus
+            <a class="xref" href="dev-runtime.htm#dev-runtime-must-chain">Abschnitt 12.5.11</a>); eine verweigerte
+            Ressource und ein Deadlock, die jeweils den Prozess beenden
+            (<code class="filename">tests/<wbr>fiber/<wbr>resource_<wbr>refused<wbr>.scaly</code>,
+            <code class="filename">tests/<wbr>fiber/<wbr>channel_<wbr>deadlock<wbr>.scaly</code>) und
+            abgefangen werden
+            (<code class="filename">tests/<wbr>fiber/<wbr>resource_<wbr>caught<wbr>.scaly</code>,
+            <code class="filename">tests/<wbr>fiber/<wbr>deadlock_<wbr>caught<wbr>.scaly</code>); ein
+            Laufzeitfehler in einer parallelen Schleife, der vom Aufrufer
+            abgefangen wird, der den Prozess beendet und der die anderen
+            Runden anhält
+            (<code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>caught<wbr>.scaly</code>,
+            <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>fatal<wbr>.scaly</code>,
+            <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>cancels<wbr>.scaly</code>);
+            die Schutzseite
+            (<code class="filename">tests/<wbr>fiber/<wbr>guard_<wbr>overflow<wbr>.scaly</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">andere Zielplattformen</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>aot/<wbr>catch_<wbr>on_<wbr>main_<wbr>stack<wbr>.scaly</code>
+            fängt ganz ohne Fiber ab, die Gegenprobe für eine Zielplattform,
+            deren Sprung zweifelhaft ist;
+            <code class="filename">tests/<wbr>win32/<wbr>corpus.sh</code> führt es zusammen mit
+            den Testprogrammen der Fibers unter Windows aus, und
+            <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> führt die Testprogramme der
+            Regressionssuite, darunter die abfangenden, auf WebAssembly
+            aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-dev-runtime.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil III. Das Laufzeitsystem und die Pakete</span></a><a rel="next" class="next" href="dev-packages.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 13. Pakete</span></a></nav>
+</footer>
+</body>
+</html>

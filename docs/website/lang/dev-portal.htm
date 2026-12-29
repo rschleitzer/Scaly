@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-release.htm" title="Chapter 17. A Release">
 <link rel="next" href="dev-books.htm" title="Chapter 19. How These Books Are Made">
 <link rel="index" href="index-developer.htm" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-portal.htm" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
 <script src="runnable.js" defer="defer"></script>
@@ -24,6 +25,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-release.htm">Part V. Releases, the Site and the Books</a></li><li><span aria-current="page">Chapter 18. The Site, scaly.io</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.htm" title="Chapter 17. A Release"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.htm" title="Chapter 19. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-portal.htm">Deutsch</a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
@@ -235,8 +237,9 @@
 <tr class="row"><td class="entry"><code class="literal">lang</code></td>
 <td class="entry">the books of Scaly, the set
               <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, into
-              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code>, and their cards
-              onto the page of Scaly</td>
+              <code class="filename">docs<span class="nb">/w</span>ebsite<span class="nb">/l</span>ang/</code>, the German set
+              into <code class="filename made">de/</code> below it, and
+              their cards onto the page of Scaly</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">ml</code></td>
 <td class="entry">Machine Learning with Scaly in English and German
@@ -576,15 +579,21 @@
         <code class="filename made">.htm</code> behind it and the first
         page is <code class="filename made">index.html</code>
         (<code class="literal">%html<span class="nb">-e</span>xt%</code>,
-        <code class="literal">%html<span class="nb">-r</span>oot<span class="nb">-e</span>xt%</code>), with a suffix for a second
-        language (<code class="literal">%html<span class="nb">-n</span>ame-<wbr>suffix%</code>). The files a
+        <code class="literal">%html<span class="nb">-r</span>oot<span class="nb">-e</span>xt%</code>), with a suffix for the
+        German book on machine learning
+        (<code class="literal">%html<span class="nb">-n</span>ame-<wbr>suffix%</code>). The way from a page to
+        the top of the site (<code class="literal">%site%</code>), which is
+        longer for the German pages of the set
+        (<a class="xref" href="dev-books.htm#dev-books-languages">Section 19.8</a>). The files a
         page names behind the outfit's own: the fonts of the site and
         the books' style sheet (<code class="literal">%html<span class="nb">-c</span>ss<span class="nb">-m</span>ore%</code>),
         the words of the language, the list of listings that run, and
         the books' script (<code class="literal">%html<span class="nb">-s</span>cript<span class="nb">-m</span>ore%</code>). And
         three places: the links at the head of every page that lead out
-        of the book, to its PDF, its other language, the tour and the
-        site (<code class="literal">$html<span class="nb">-p</span>age<span class="nb">-t</span>op$</code>); the buttons under
+        of the book, to its PDF, the tour and the site, and in the book
+        on machine learning to its other language, which every page of
+        the set has from the outfit
+        (<code class="literal">$html<span class="nb">-p</span>age<span class="nb">-t</span>op$</code>); the buttons under
         the title of the first page
         (<code class="literal">$html<span class="nb">-u</span>nder-<wbr>title$</code>); and a picture, where
         a drawing in SVG is made an <code class="tag">object</code>, because only an
@@ -843,7 +852,9 @@ books.sh: an address that goes breaks links -- give the chapter its xml:id back,
         the same, a run of <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> first. The
         PDFs of this repository's own books are not kept out: they are
         committed with their pages and are found in any
-        checkout.</p>
+        checkout -- all but those of the German handbooks in
+        <code class="filename made">website/<wbr>lang<span class="nb">/d</span>e</code>, which are
+        left out like those of the other repositories.</p>
 </section>
 <section id="dev-portal-leaves" class="section">
 <h3 class="title"><span class="label">18.6.5. </span>The Synchronisation Leaves Out What Another Script Publishes</h3>

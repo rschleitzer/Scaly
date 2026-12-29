@@ -13,6 +13,7 @@
 <link rel="prev" href="part-dev-language.html" title="Part III. The Language">
 <link rel="next" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-interpreter.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 7. The Expression Language: Read, Compiled, Run</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-interpreter.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-interpreter" class="chapter">
@@ -1023,8 +1025,7 @@ dazzle:less.dsl:2:27:E: unexpected end of file</pre>
 <tr class="row"><td class="entry"><code class="literal">use:</code>
                 (<code class="constant">KEY_USE</code>)</td>
 <td class="entry" colspan="2">is evaluated before the
-                <code class="literal">make</code> and must be a style; it is
-                the one keyword whose value lies on the stack</td>
+                <code class="literal">make</code> and must be a style; its value lies at the bottom of the stack</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">label:</code>,
                 <code class="literal">content<span class="nb">-m</span>ap:</code></td>
@@ -1484,7 +1485,7 @@ dazzle:trace.dsl:5:15:I: called from here</pre>
 </section>
 <section id="dev-interpreter-messages" class="section">
 <h2 class="title"><span class="label">7.7. </span>Messages</h2>
-<p class="para"><span id="dev-interpreter-messages-indexterm-1" class="indexterm"></span><span id="dev-interpreter-messages-indexterm-2" class="indexterm"></span>Everything the engine says about a stylesheet, from
+<p class="para"><span id="dev-interpreter-messages-indexterm-1" class="indexterm"></span><span id="dev-interpreter-messages-indexterm-2" class="indexterm"></span>Nearly everything the engine says about a stylesheet, from
       "unexpected token" to "called from here", is declared in one
       place, the catalog of the original,
       <code class="filename">upstream/<wbr>style/<wbr>InterpreterMessages.msg</code>. A
@@ -1592,7 +1593,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         every step then pays for making and leaving it. So an arm
         that needs a call is not in this procedure but in
         <code class="methodname">Insn.execute_rest</code>; an arm whose call
-        takes many or large arguments (the fifteen of
+        takes many or large arguments (the sixteen of
         <code class="methodname">Insn.exec_<wbr>make_<wbr>styled_<wbr>flow_obj</code>, a
         <code class="classname">Signature</code> by value) one tier further,
         in <code class="methodname">Insn.execute_cold</code>, because what an
@@ -1634,7 +1635,7 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
 <h3 class="title"><span class="label">7.8.2. </span>Every Instruction Is as Wide as the Widest Arm, so What Is Large Goes Behind a Reference</h3>
 <p class="para">A union has the size of its largest arm, and every
         instruction of every stylesheet is one. The arm of
-        <code class="literal">make</code> has fifteen fields; it is therefore
+        <code class="literal">make</code> has sixteen fields; it is therefore
         the one arm that is a reference to its record
         (<code class="classname">MakeFlowObjInsn</code>, made by
         <code class="methodname">Insn.make_<wbr>flow_obj</code>), and a field
@@ -1666,8 +1667,9 @@ interp.message1(InterpreterMessages.callNonFunction(), text)</code></pre>
         <code class="literal">return vm.fail()</code>. An arm that set
         <code class="property">sp</code> to -1 and went on to a successor
         would let the next instruction store below the stack. A
-        search for <code class="literal">set_sp(0 - 1)</code> in the package
-        finds nothing, and must go on finding nothing. There is one
+        search for <code class="literal">set_sp(0 - 1)</code> in the package finds
+        nothing but the comment that forbids it, and must go on finding
+        nothing else. There is one
         place where the null travels through a second procedure:
         <code class="methodname">VM.apply_<wbr>shuffle</code> fails and answers
         false, and its one caller turns that into null.</p>
@@ -2230,7 +2232,8 @@ defined all the same</pre>
 </section>
 <section id="dev-interpreter-tests" class="section">
 <h2 class="title"><span class="label">7.9. </span>The Tests</h2>
-<p class="para"><span id="dev-interpreter-tests-indexterm-1" class="indexterm"></span><span id="dev-interpreter-tests-indexterm-2" class="indexterm"></span>Four suites hold these modules. All but the first run the
+<p class="para"><span id="dev-interpreter-tests-indexterm-1" class="indexterm"></span><span id="dev-interpreter-tests-indexterm-2" class="indexterm"></span>Five suites hold these modules. All but the first and the last
+      run the
       program over stylesheets and compare what it writes and what it
       says with recorded files; how they are started, and with which
       engine, is <a class="xref" href="dev-testing.html">Chapter 3</a>.</p>
@@ -2317,8 +2320,8 @@ defined all the same</pre>
       user's book are run again when the book is built: those of
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>39-<wbr>messages/</code> hold the words
       and places of the messages a user meets.</p>
-<p class="para">At this state of the sources the four that run the program
-      say:</p>
+<p class="para">At this state of the sources the three that run the program
+      and <code class="filename">tests/<wbr>dazzle/<wbr>coding/</code> say:</p>
 <pre class="screen">
 dazzle-engine: PASS
 dazzle-prims: PASS

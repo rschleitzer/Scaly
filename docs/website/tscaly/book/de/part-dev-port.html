@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil II. Die Portierung – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-testing.html" title="Kapitel 3. Die Golden-Master-Suite">
+<link rel="next" href="dev-port.html" title="Kapitel 4. Von Go nach Scaly">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-port.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil II. Die Portierung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html" title="Kapitel 3. Die Golden-Master-Suite"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-port.html" title="Kapitel 4. Von Go nach Scaly"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-port.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-port" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil II. </span>Die Portierung</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-port.html"><span class="label">Kapitel 4. </span>Von Go nach Scaly</a><ol>
+<li class="section"><a href="dev-port.html#dev-port-method"><span class="label">4.1. </span>Zeile für Zeile, Name für Name</a></li>
+<li class="section"><a href="dev-port.html#dev-port-files"><span class="label">4.2. </span>Welchem Paket der Referenz welche Datei entspricht</a></li>
+<li class="section"><a href="dev-port.html#dev-port-must"><span class="label">4.3. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.4. </span>Was das Vokabular sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-memory.html"><span class="label">Kapitel 5. </span>Regionen, Reinheit und was parallel läuft</a><ol>
+<li class="section"><a href="dev-memory.html#dev-memory-pages"><span class="label">5.1. </span>Speicherseiten, und wie der Code sie benennt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-who"><span class="label">5.2. </span>Welche Region was enthält</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-purity"><span class="label">5.4. </span>Was eine Signatur sagt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-parallel"><span class="label">5.5. </span>Was aus den Goroutinen wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-must"><span class="label">5.6. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-tests"><span class="label">5.7. </span>Was es sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-traps.html"><span class="label">Kapitel 6. </span>Fallen</a><ol>
+<li class="section"><a href="dev-traps.html#dev-traps-status"><span class="label">6.1. </span>Was ein Exit-Status sagt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-must"><span class="label">6.2. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-tests"><span class="label">6.4. </span>Was eine Falle findet</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Die Golden-Master-Suite</span></a><a rel="next" class="next" href="dev-port.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Von Go nach Scaly</span></a></nav>
+</footer>
+</body>
+</html>

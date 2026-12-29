@@ -16,16 +16,23 @@
 #          scripts of Scaly's books, book.css, book.js, words.js and
 #          runnable.js. The directory is made; what lies in it is written
 #          over, and nothing is taken away.
+#          Where docs/ has the set in another language too, every page has
+#          a switch to the same page there -- at its head, by the name of
+#          the language --, and none where the other set has not the page
+#          (SET_ALTERNATES).
 #   pdf    <out-dir>/scaly-install.pdf, scaly-user.pdf,
 #          scaly-developer.pdf: a file for each book of the set, named
 #          after the book's xml:id without its "book-" (what stands
-#          before that is SET_PDF_PREFIX). A reference into another book
-#          says the book and is no link there.
+#          before that is SET_PDF_PREFIX, what stands behind it
+#          SET_PDF_SUFFIX). A reference into another book says the book
+#          and is no link there.
 #
 #   language   en, or nothing: docs/scaly-book.xml, into <out-dir>.
 #              Another (de): docs/scaly-book.<language>.xml, into
-#              <out-dir>/<language>/, under the same names. There is no
-#              such set yet; asked for one, the script says so and fails.
+#              <out-dir>/<language>/, under the same names: its pages lead
+#              to the top of the site by one directory more than the English
+#              ones (%site% of dsssl/scaly-html.dsl). Asked for a language
+#              docs/ has no set in, the script says so and fails.
 #   -V <definition>
 #              handed to the engine as it is, before the stylesheet: a
 #              parameter of the stylesheets defined for this run.
@@ -44,6 +51,22 @@
 #              its book (default: `scaly-`, so scaly-user.pdf) -- for pdf
 #              the files written, for html the files the pages lead to.
 #              Letters, digits and . _ ~ @ % + - alone.
+#   SET_PDF_SUFFIX
+#              what stands between the name of the book and `.pdf` in the
+#              name of each PDF (default: nothing), the same way: `.de`
+#              where the books of two languages hang side by side,
+#              scaly-user.pdf and scaly-user.de.pdf. The same characters.
+#   SET_ALTERNATES
+#              for html: the other languages the pages get a switch to.
+#              Without it: every language docs/ has the set in
+#              (scaly-book.xml is English, scaly-book.<language>.xml
+#              another). `no`: none, and the pages say nothing of another
+#              language. Or languages, with blanks between them (`de`). The
+#              pages of the languages lie as this script lays them, English
+#              in a directory and each other in one of its name under it.
+#              Which pages the other set has is asked of the engine, which
+#              reads that set once for it and writes nothing but their
+#              names (%html-pages-list% of the stylesheets).
 #   SET_FONTS  for pdf: a pattern (grep -E) one of the fonts each PDF is
 #              set in must match (default: LMRoman, the Latin Modern of
 #              docs/book/fonts, which the books are set in on every
@@ -117,6 +140,8 @@ books="$(sed -n 's/^ *<book [^>]*xml:id="book-\([a-z0-9-]*\)".*/\1/p' "$W/docs/$
 # (what the name of a book's PDF begins with)
 prefix="${SET_PDF_PREFIX:-scaly-}"
 case "$prefix" in *[!A-Za-z0-9._~@%+-]*) fail "SET_PDF_PREFIX is what the NAME of a PDF begins with (letters, digits, . _ ~ @ % + -), no path: $prefix" ;; esac
+suffix="${SET_PDF_SUFFIX:-}"
+case "$suffix" in *[!A-Za-z0-9._~@%+-]*) fail "SET_PDF_SUFFIX is what stands before .pdf in the NAME of a PDF (letters, digits, . _ ~ @ % + -), no path: $suffix" ;; esac
 
 if [ "$what" = pdf ]; then
   # the text and the formulas in the faces of docs/book/fonts, laid
@@ -127,7 +152,7 @@ if [ "$what" = pdf ]; then
   done
   wanted="${SET_FONTS-LMRoman}"
   for book in $books; do
-    name="$prefix$book.pdf"
+    name="$prefix$book$suffix.pdf"
     file="$out/$name"
     rm -f "$file"
     ( cd "$W/docs" && DAZZLE_FONTS="$FONTS" "$DAZZLE" -t pdf -o "$file" -V "(define %set-book% \"book-$book\")" "$@" -d dsssl/scaly-print.dsl docbook/xml.dcl "$document" ) > "$W/said" 2>&1 \
@@ -146,7 +171,7 @@ if [ "$what" = pdf ]; then
     fi
     say "$name: $pages pages, set in ${fonts:-fonts the file does not name in the clear}"
   done
-  say "OK -> $out ($(for book in $books; do printf '%s%s.pdf ' "$prefix" "$book"; done | sed 's/ $//'))"
+  say "OK -> $out ($(for book in $books; do printf '%s%s%s.pdf ' "$prefix" "$book" "$suffix"; done | sed 's/ $//'))"
   exit 0
 fi
 
@@ -161,13 +186,54 @@ printf '<!DOCTYPE d [<!ELEMENT d (#PCDATA)>]><d>x</d>\n' > "$W/option.sgml"
 pdfs=""
 if [ -n "${SET_PDFS:-}" ]; then
   case "$SET_PDFS" in .) at="" ;; */) at="$SET_PDFS" ;; *) at="$SET_PDFS/" ;; esac
-  pdfs="(define %book-pdfs% \"$at\") (define %book-pdf-prefix% \"$prefix\")"
+  pdfs="(define %book-pdfs% \"$at\") (define %book-pdf-prefix% \"$prefix\") (define %book-pdf-suffix% \"$suffix\")"
 fi
+# (the way from a page to the top of the site: the pages of another
+# language lie one directory deeper)
+site=""
+[ "$language" = en ] || site="(define %site% \"../../\")"
+# ---- the same set in other languages: the switch of every page leads to
+# the same page there, where that set has the page
+others=""
+case "${SET_ALTERNATES-all}" in
+  no|'') ;;
+  all)
+    [ "$language" = en ] || others="en"
+    for f in "$W"/docs/scaly-book.*.xml; do
+      [ -f "$f" ] || continue
+      l="$(basename "$f" .xml)"; l="${l#scaly-book.}"
+      case "$l" in *[!a-z]*|'') continue ;; esac
+      [ "$l" = "$language" ] || others="$others $l"
+    done ;;
+  *)
+    for l in $SET_ALTERNATES; do
+      case "$l" in *[!a-z]*) fail "SET_ALTERNATES names languages (de), or says no: $SET_ALTERNATES" ;; esac
+      [ "$l" = "$language" ] || others="$others $l"
+    done ;;
+esac
+others="$(echo $others)"
+alternates=""
+mkdir "$W/lists"
+for l in $others; do
+  if [ "$l" = en ]; then theirs=scaly-book.xml; else theirs="scaly-book.$l.xml"; fi
+  [ -f "$W/docs/$theirs" ] || fail "there is no set in \"$l\" to switch to: docs/$theirs is not there"
+  # (the pages that set has, said by the engine with the stylesheet the
+  # pages are made with: one rule for what is a page and how it is named)
+  ( cd "$W/docs" && "$DAZZLE" -t sgml-html -V "(define %html-dir% \"../lists\") (define %html-pages-list% \"$l\")" "$@" -d dsssl/scaly-html.dsl docbook/xml.dcl "$theirs" ) > "$W/said" 2>&1 \
+    || { head -12 "$W/said" >&2; fail "the pages of the set in \"$l\" are not known (SET_ALTERNATES=no sets without a switch)"; }
+  heard "the pages of the set in \"$l\""
+  [ -s "$W/lists/$l" ] || fail "the engine named no page of the set in \"$l\""
+  if grep -q '[^A-Za-z0-9._/-]' "$W/lists/$l"; then fail "a page of the set in \"$l\" has a name a switch cannot say: $(grep '[^A-Za-z0-9._/-]' "$W/lists/$l" | head -1)"; fi
+  # (the way from these pages to those)
+  if [ "$language" = en ]; then way="$l/"; elif [ "$l" = en ]; then way="../"; else way="../$l/"; fi
+  alternates="$alternates (list \"$l\" \"$way\" '($(sed 's/.*/"&"/' "$W/lists/$l" | tr '\n' ' ')))"
+done
+[ -z "$alternates" ] || alternates="(define %html-alternates% (list$alternates))"
 # (into a directory beside the document, named from there: a path in a
 # definition is a string to the shell of a Windows system, which hands an
 # absolute one on as it is, and the engine there knows no /tmp)
 mkdir "$W/pages"
-( cd "$W/docs" && "$DAZZLE" -t sgml-html -V "(define %html-dir% \"../pages\")" ${pdfs:+-V "$pdfs"} "$@" -d dsssl/scaly-html.dsl docbook/xml.dcl "$document" ) > "$W/said" 2>&1 \
+( cd "$W/docs" && "$DAZZLE" -t sgml-html -V "(define %html-dir% \"../pages\")" ${site:+-V "$site"} ${pdfs:+-V "$pdfs"} ${alternates:+-V "$alternates"} "$@" -d dsssl/scaly-html.dsl docbook/xml.dcl "$document" ) > "$W/said" 2>&1 \
   || { head -12 "$W/said" >&2; fail "the pages are not written"; }
 heard "the pages"
 cp -R "$W/pages/." "$out/" || fail "the pages are not laid into $out"
@@ -188,4 +254,4 @@ else
   printf '// runnable.js - no listing was run: the pages were set without the tool\nwindow.SCALY_RUNNABLE = [];\n' > "$out/runnable.js"
   say "no SCALY: no listing has a Run button"
 fi
-say "OK -> $out ($(ls "$out" | grep -c -E '\.html?$') pages of $(echo "$books" | wc -w | tr -d ' ') books)"
+say "OK -> $out ($(ls "$out" | grep -c -E '\.html?$') pages of $(echo "$books" | wc -w | tr -d ' ') books${others:+, each with a switch to the same page in: $others})"

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil IV. Die Backends – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-processing.html" title="Kapitel 10. Verarbeitung: Stile, Sosofos und der Verarbeitungskontext">
+<link rel="next" href="dev-fot.html" title="Kapitel 11. Der Flow-Objekt-Baum und seine Backends">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-backends.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil IV. Die Backends</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-processing.html" title="Kapitel 10. Verarbeitung: Stile, Sosofos und der Verarbeitungskontext"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-fot.html" title="Kapitel 11. Der Flow-Objekt-Baum und seine Backends"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-backends.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-backends" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil IV. </span>Die Backends</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-fot.html"><span class="label">Kapitel 11. </span>Der Flow-Objekt-Baum und seine Backends</a><ol>
+<li class="section"><a href="dev-fot.html#dev-fot-interface"><span class="label">11.1. </span>Die Schnittstelle: ein Baum, in Aufrufen mitgeteilt</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-choosing"><span class="label">11.2. </span>Wie ein Backend gewählt wird</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-save"><span class="label">11.3. </span>Was aufgezeichnet und abgespielt wird</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-ported"><span class="label">11.4. </span>Die fünf portierten Backends</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-transform"><span class="label">11.5. </span>Das Transformations-Backend</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-hold"><span class="label">11.6. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-fot.html#dev-fot-tests"><span class="label">11.7. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-lines.html"><span class="label">Kapitel 12. </span>Absätze und Zeilen</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-divide"><span class="label">12.1. </span>Zwei Kapitel, ein Modul</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected"><span class="label">12.2. </span>Was die Aufrufe hinterlassen</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-atoms"><span class="label">12.3. </span>Atome</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-places"><span class="label">12.4. </span>Die Stellen, an denen eine Zeile enden darf</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-hyphenation"><span class="label">12.5. </span>Silbentrennung</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break"><span class="label">12.6. </span>Von Atomen zu Zeilen</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-set"><span class="label">12.7. </span>Eine Zeile wird gesetzt</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-walk"><span class="label">12.8. </span>Ein Absatz mit drei Sequenzen, vom Aufruf bis zur Operation</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-new"><span class="label">12.9. </span>Ein neues Merkmal für eine Zeile, eine neue Art von Stelle</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-hold"><span class="label">12.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-tests"><span class="label">12.11. </span>Die Tests, und woran eine Änderung am Zeilenumbrecher gemessen wird</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-layout.html"><span class="label">Kapitel 13. </span>Der Umbruch der Seiten</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-tree"><span class="label">13.1. </span>Der Baum, den die Aufrufe aufbauen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-ops"><span class="label">13.2. </span>Alles Platzierte besteht aus neun Zahlen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-passes"><span class="label">13.3. </span>Die Durchgänge</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-sequences"><span class="label">13.4. </span>Eine Seitenfolge, einfach oder mit Modellen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-flow"><span class="label">13.5. </span>Der Fluss: Behälter, Blöcke und der Abstand zwischen ihnen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-areas"><span class="label">13.6. </span>Eine Fläche, und jede Art, sie zu verlassen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-keeps"><span class="label">13.7. </span>Was zusammenbleibt</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-columns"><span class="label">13.8. </span>Spalten und ihr Ausgleich</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-notes"><span class="label">13.9. </span>Fußnoten am Fuß einer Seite</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-tables"><span class="label">13.10. </span>Tabellen, und eine Tabellenzeile in Teilen</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-boxes"><span class="label">13.11. </span>Kästen: ein Rahmen je Fläche</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-fixed"><span class="label">13.12. </span>Linien, Grafiken und Flächen fester Größe</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-marks"><span class="label">13.13. </span>Marken: wo ein Element beginnt</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-written"><span class="label">13.14. </span>Die geschriebene Datei</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-fonts"><span class="label">13.15. </span>Schriften und Bilder</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-hold"><span class="label">13.16. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-measured"><span class="label">13.17. </span>Woran eine Änderung am Umbruch gemessen wird</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-pages.html"><span class="label">Kapitel 14. </span>Die Seitenbeschreibung schreiben</a><ol>
+<li class="section"><a href="dev-pages.html#dev-pages-way"><span class="label">14.1. </span>Ein Umbruch, zwei Ausgaben</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-example"><span class="label">14.2. </span>Das Beispiel dieses Kapitels</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-file"><span class="label">14.3. </span>Die Datei: erst was die Seiten gemeinsam haben, dann die
+      Seiten</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-page"><span class="label">14.4. </span>Eine Seite in einem Durchgang</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-ops"><span class="label">14.5. </span>Die Operationen</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-lines"><span class="label">14.6. </span>Zeilen und Textläufe</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-marks"><span class="label">14.7. </span>Marken</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-notes"><span class="label">14.8. </span>Fußnoten: <code class="literal">notes</code> und <code class="literal">calls</code></a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-links"><span class="label">14.9. </span>Links</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-rules"><span class="label">14.10. </span>Welche Regel was erzeugt hat</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-locations"><span class="label">14.11. </span>Wo die Elemente mit einer ID stehen</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-readers"><span class="label">14.12. </span>Wer sie liest, und worauf sich jeder Leser stützt</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-field"><span class="label">14.13. </span>Ein Feld hinzufügen</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-hold"><span class="label">14.14. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-pages.html#dev-pages-tests"><span class="label">14.15. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-session.html"><span class="label">Kapitel 15. </span>Die Satzmaschine, die aufbewahrt</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-way"><span class="label">15.1. </span>Von einem Aufruf der Sitzung hinab zum Builder</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kept"><span class="label">15.2. </span>Was aufbewahrt wird, und wo</a></li>
+<li class="section"><a href="dev-session.html#dev-session-set"><span class="label">15.3. </span>Ein Gesamtsatz</a></li>
+<li class="section"><a href="dev-session.html#dev-session-numbers"><span class="label">15.4. </span>Ein Element wird an einer Nummer erkannt, die bleibt</a></li>
+<li class="section"><a href="dev-session.html#dev-session-type"><span class="label">15.5. </span>Ein Tastendruck</a></li>
+<li class="section"><a href="dev-session.html#dev-session-change"><span class="label">15.6. </span>Eine Änderung</a></li>
+<li class="section"><a href="dev-session.html#dev-session-provisional"><span class="label">15.7. </span>Was vorläufig ist, von der Satzmaschine aus gesehen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-sequence"><span class="label">15.8. </span>Eine Seitenfolge, für sich allein umbrochen</a></li>
+<li class="section"><a href="dev-session.html#dev-session-answer"><span class="label">15.9. </span>Was geantwortet wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-shift"><span class="label">15.10. </span>Seiten, die nicht geschrieben werden, und die Indizes darin</a></li>
+<li class="section"><a href="dev-session.html#dev-session-memory"><span class="label">15.11. </span>Speicher</a></li>
+<li class="section"><a href="dev-session.html#dev-session-limits"><span class="label">15.12. </span>Was nicht getan wird</a></li>
+<li class="section"><a href="dev-session.html#dev-session-hold"><span class="label">15.13. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">15.14. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-cli.html"><span class="label">Kapitel 16. </span>Die Kommandozeile, von den Argumenten bis zum Status</a><ol>
+<li class="section"><a href="dev-cli.html#dev-cli-entries"><span class="label">16.1. </span>Drei Wege hinein: das Programm, eine Bibliothek, der Sprachserver</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-run"><span class="label">16.2. </span>Ein Lauf, Station für Station</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-options"><span class="label">16.3. </span>Die Optionen: ein Register, eine Schleife, eine Hilfetabelle</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-backend"><span class="label">16.4. </span>Wie <code class="option"><span class="nb">-t</span></code> zu einem Backend wird</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-sheet"><span class="label">16.5. </span>Die Spezifikation wird zuerst geladen und kommt zuletzt zu Wort</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-document"><span class="label">16.6. </span>Was die Kommandozeile dem Parser schuldet</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-messages"><span class="label">16.7. </span>Meldungen: wer sie formatiert, wer sie zählt, wohin sie gehen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-version"><span class="label">16.8. </span>Die Version</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-option"><span class="label">16.9. </span>Eine Option, ein Backend oder eine Ausgabeoption eines Backends hinzufügen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-hold"><span class="label">16.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-tests"><span class="label">16.11. </span>Die Tests</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-processing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 10. Verarbeitung: Stile, Sosofos und der Verarbeitungskontext</span></a><a rel="next" class="next" href="dev-fot.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 11. Der Flow-Objekt-Baum und seine Backends</span></a></nav>
+</footer>
+</body>
+</html>

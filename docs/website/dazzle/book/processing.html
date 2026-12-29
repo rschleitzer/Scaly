@@ -13,6 +13,7 @@
 <link rel="prev" href="groves.html" title="Chapter 14. Groves and Node Lists">
 <link rel="next" href="flow-objects.html" title="Chapter 16. Flow Objects">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/processing.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 15. Rules and the Processing Model</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="groves.html" title="Chapter 14. Groves and Node Lists"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="flow-objects.html" title="Chapter 16. Flow Objects"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/processing.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="processing" class="chapter">
@@ -590,10 +592,10 @@ $ <kbd class="userinput">dazzle -t sgml -d trim.dsl xml.dcl memo.xml</kbd>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">A rule is evaluated as often as its node is processed. The
-          titles of the recipes in <code class="filename">modes.dsl</code> were
+          title of the cookbook in <code class="filename">modes.dsl</code> was
           processed twice, in two modes; a title that also stands in a
-          running head and in a reference is processed four times. Each
-          time the rule sees the same node and the same grove.</p>
+          running head and in a reference is processed four times. Each time
+          the rule sees the same node and the same grove.</p>
 </li>
 <li class="listitem"><p class="para">A sosofo is a description and not an action. The header of
           a page sequence is given as one sosofo and appears on every
@@ -693,9 +695,9 @@ For the dessert:
 weighed: sugar
 For the dessert:
 measured: water</pre>
-<p class="para">The last rule has a qualifier on an ancestor, three levels up,
-      and a chain of four names; it is more specific than the rules with
-      an attribute, and <code class="literal">next<span class="nb">-m</span>atch</code> brings those in
+<p class="para">The last rule has a qualifier on an ancestor, two levels up, and a
+      chain of three names; it is more specific than the rules with an
+      attribute, and <code class="literal">next<span class="nb">-m</span>atch</code> brings those in
       again.</p>
 <p class="para">3. The pears get the rule for desserts, by their attribute. The
       bread has no attribute that a rule asks for and gets the plain rule

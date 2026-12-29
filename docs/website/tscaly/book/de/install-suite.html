@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Die Suite ausführen – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-first-run.html" title="Kapitel 3. Ein erster Lauf">
+<link rel="next" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-suite.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 4. Die Suite ausführen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-first-run.html" title="Kapitel 3. Ein erster Lauf"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-install.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-suite.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-suite" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Die Suite ausführen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-suite.html#install-suite-reference"><span class="label">4.1. </span>Die Referenz</a></li>
+<li class="section"><a href="install-suite.html#install-suite-order"><span class="label">4.2. </span>Was das Laufskript der Reihe nach tut</a></li>
+<li class="section"><a href="install-suite.html#install-suite-path"><span class="label">4.3. </span>Die Suite läuft unter dem wirklichen Pfad des Klons, und ihre aufbewahrten Antworten gehören zu diesem Pfad</a></li>
+<li class="section"><a href="install-suite.html#install-suite-stage1"><span class="label">4.4. </span>Stufe 1</a></li>
+<li class="section"><a href="install-suite.html#install-suite-reading"><span class="label">4.5. </span>Den Bericht lesen</a></li>
+<li class="section"><a href="install-suite.html#install-suite-stage2"><span class="label">4.6. </span>Stufe 2</a></li>
+<li class="section"><a href="install-suite.html#install-suite-filter"><span class="label">4.7. </span>Ein Filter</a></li>
+<li class="section"><a href="install-suite.html#install-suite-time"><span class="label">4.8. </span>Wie lange es dauert und was es braucht</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-suite-indexterm-1" class="indexterm"></span>Dass der in <a class="xref" href="install-building.html">Kapitel 2</a> gebaute Compiler
+    der TypeScript-Compiler ist, sagt die Suite. Sie nimmt die Testfälle
+    des Originals, lässt das Original und die Portierung je für sich
+    ausgeben, was sie aus jeder Datei gemacht haben – Token, Bäume,
+    Symbole, Typen, den erzeugten Text –, und vergleicht die beiden
+    Ausgaben Zeile für Zeile. Nichts darin ist eine Erwartung, die jemand
+    aufgeschrieben hat. In diesem Kapitel wird geholt, was die Suite
+    braucht; dann wird sie ausgeführt und ihre Ausgabe gelesen. Was ihre
+    Maßstäbe vergleichen und wie man einem Unterschied nachgeht, ist
+    Gegenstand von <a class="xref" href="dev-testing.html">Kapitel 3, „Die Golden-Master-Suite“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<section id="install-suite-reference" class="section">
+<h2 class="title"><span class="label">4.1. </span>Die Referenz</h2>
+<p class="para"><span id="install-suite-reference-indexterm-1" class="indexterm"></span><span id="install-suite-reference-indexterm-2" class="indexterm"></span>Das Original ist ein Submodul des Repositorys, und ein Klon
+      lässt es weg. <code class="filename">README.md</code> enthält den Befehl, der
+      es holt; geben Sie ihn auf der obersten Ebene des Klons ein:</p>
+<pre class="screen">
+<kbd class="userinput">git submodule update --init packages/tscaly/_submodules/typescript-go</kbd></pre>
+<p class="para">Er holt microsoft/typescript-go auf dem Stand des Commits, dem
+      die Portierung folgt – <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code>
+      nennt ihn, und was daraus folgt, sagt <a class="xref" href="dev-upstream.html">Kapitel 11, „Dem Original folgen“ im Buch <cite>Entwicklerhandbuch</cite></a> –, 332 MB an Dateien, die meisten davon
+      Testdaten. Mehr braucht Stufe 1 der Suite nicht.</p>
+<p class="para"><span id="install-suite-reference-indexterm-3" class="indexterm"></span>Stufe 2 läuft zusätzlich über die Testfälle von TypeScript
+      selbst. Sie sind ein Submodul des Submoduls, 603 MB, und auch für sie
+      enthält <code class="filename">README.md</code> den Befehl; ein Klon ohne
+      Geschichte genügt, weil nichts die Geschichte liest:</p>
+<pre class="screen">
+<kbd class="userinput">git -C packages/tscaly/_submodules/typescript-go submodule update --init --depth 1 _submodules/TypeScript</kbd></pre>
+<p class="para">Nichts von dem, was hier geschieht, ändert eines der beiden
+      Submodule, und darauf achtet das Laufskript: Es fragt git vor dem Start und
+      noch einmal nach dem Bau seiner Programme, ob das Submodul lokale
+      Änderungen hat, und weigert sich, mit einem geänderten zu
+      laufen.</p>
+</section>
+<section id="install-suite-order" class="section">
+<h2 class="title"><span class="label">4.2. </span>Was das Laufskript der Reihe nach tut</h2>
+<p class="para"><span id="install-suite-order-indexterm-1" class="indexterm"></span>Die Suite ist ein einziges Skript,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>. Es wechselt selbst
+      in die oberste Ebene des Repositorys und lässt sich deshalb von
+      überall starten. Danach geschieht Folgendes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es sucht den Compiler und das Laufzeitarchiv
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code>,
+          <a class="xref" href="install-what.html#install-what-suite">Abschnitt 1.6</a>) und verlangt von der Shell
+          einen Stack von 64 MB: Die Portierung arbeitet rekursiv, wo der
+          Stack des Originals wächst, und ein Fall des Korpus, der einen
+          Ausdruck mit mehreren tausend Gliedern enthält, passt nicht in
+          die üblichen acht.</p>
+</li>
+<li class="listitem"><p class="para">Es sucht, was es braucht: die Referenz, für Stufe 2 das
+          Korpus darin, <b class="command">go</b>, den Compiler, das Archiv.
+          Fehlt etwas davon, endet es mit Status 2 und einer Zeile, die
+          sagt, wie man das Fehlende bekommt.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-suite-order-indexterm-2" class="indexterm"></span>Es baut die <dfn class="firstterm">Orakel</dfn>, acht kleine
+          Go-Programme, die die Seite der Referenz ausgeben. Ihre Quellen
+          gehören zum Repository
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/</code>), aber bauen
+          lassen sie sich nur innerhalb des Moduls der Referenz. Deshalb
+          kopiert das Laufskript sie in ein Verzeichnis
+          <code class="filename made">oracle</code> des Submoduls, baut sie dort
+          und entfernt das Verzeichnis wieder. Die Programme werden
+          aufbewahrt, zusammen mit einem Stempel, der ihre Quellen, den
+          Commit des Submoduls und die Version von Go festhält; ein späterer Lauf baut sie nur
+          dann neu, wenn der Stempel abweicht oder wenn
+          <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code><span id="install-suite-order-indexterm-3" class="indexterm"></span> gesetzt ist.</p>
+</li>
+<li class="listitem"><p class="para">Es durchsucht die Quellen der Portierung nach zwei Dingen,
+          die kein Compiler meldet, und endet mit Status 2, wenn es eines
+          davon findet: zwei Definitionen desselben Namens auf oberster
+          Ebene in den Paketen der Portierung und einen Aufruf der
+          Laufzeitfunktionen, die auf die Standardfehlerausgabe schreiben,
+          also eine vergessene Zeile aus der Fehlersuche (<a class="xref" href="dev-testing.html">Kapitel 3, „Die Golden-Master-Suite“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">Es baut die Portierung: die drei Pakete zu je einer
+          Objektdatei, mit <b class="command">scalyc</b>, und sieben
+          Programme, die auf ihnen aufbauen, jedes mit
+          <b class="command">clang</b> gelinkt. Das ist noch einmal der Build
+          aus <a class="xref" href="install-building.html">Kapitel 2</a>, mit anderen Mitteln und
+          ohne Optimierung, und er findet in jedem Lauf statt.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-suite-order-indexterm-4" class="indexterm"></span><span id="install-suite-order-indexterm-5" class="indexterm"></span>Es sammelt die Fälle: die eigenen Testvorlagen der
+          Portierung unter
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code>, 1116
+          Dateien, und die 316 Fälle, die die Referenz unter
+          <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>compiler</code>
+          und <code class="filename made">testdata/<wbr>tests/<wbr>cases/<wbr>conformance</code>
+          hat; in Stufe 2 außerdem die 12 444 aus
+          <code class="filename made">tests/<wbr>cases/<wbr>compiler</code> und
+          <code class="filename made">tests/<wbr>cases/<wbr>conformance</code> von
+          TypeScript.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-suite-order-indexterm-6" class="indexterm"></span>Es vergleicht
+          (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>compare.py</code>). Ein
+          Orakel zerlegt jeden Fall in seine
+          <dfn class="firstterm">Einheiten</dfn><span id="install-suite-order-indexterm-7" class="indexterm"></span> – ein Fall des Korpus ist ein Skript für das Testgerüst
+          des Originals und kann mehrere Dateien enthalten – und gibt für
+          jede die Antworten der Referenz aus; das Programm
+          <code class="filename made">tscaly_dump</code> der Portierung gibt
+          deren Antworten aus. Beide werden für jede Einheit und jeden
+          Maßstab verglichen, und die Antworten und Urteile kommen in eine
+          einzige Datenbank,
+          <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>run.db</code>.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt den Bericht aus und endet mit Status 0 und dem Wort
+          <code class="literal">OK</code> oder mit Status 1.</p>
+</li>
+</ol>
+</div>
+<p class="para">Was das Laufskript aufbewahrt, bewahrt es in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code> auf, das
+      git ignoriert: die Orakel und ihren Stempel, die Objektdateien und
+      Programme der Portierung, die Protokolle der Builds, die Datenbank,
+      die Antworten des Orakels für den nächsten Lauf und die Listen, aus
+      denen der Bericht entsteht. Außerdem schreibt es an zwei weitere
+      Stellen. Die Schnittstellen der Pakete kommen in Scalys Cache (<a class="xref" href="install-building.html#install-building-cache">Abschnitt 2.4</a>). Und die Liste, in der das
+      Submodul selbst seine ignorierten Dateien führt, bekommt eine Zeile
+      für das Verzeichnis <code class="filename made">oracle</code>, damit
+      die Referenz nicht geändert aussieht, wenn ein abgebrochener Lauf
+      dieses Verzeichnis zurückgelassen hat.</p>
+</section>
+<section id="install-suite-path" class="section">
+<h2 class="title"><span class="label">4.3. </span>Die Suite läuft unter dem wirklichen Pfad des Klons, und ihre aufbewahrten Antworten gehören zu diesem Pfad</h2>
+<p class="para"><span id="install-suite-path-indexterm-1" class="indexterm"></span><span id="install-suite-path-indexterm-2" class="indexterm"></span>Der Maßstab des Binders gibt Symbole aus, deren Name der
+      vollständige Pfad einer Einheit ist, und die beiden Programme des
+      Maßstabs bilden diesen Pfad aus dem aktuellen Verzeichnis, jedes auf
+      seine Weise: Die Orakel fragen <code class="code">os.Getwd</code> von Go danach,
+      die Dump-Programme der Portierung die Funktion
+      <code class="function">getcwd</code> der C-Bibliothek. Wurde das Verzeichnis,
+      in dem das Laufskript gestartet wird, über einen symbolischen Link
+      betreten – oder enthält der Pfad, mit dem das Laufskript aufgerufen
+      wird, einen solchen –, gibt die Seite der Referenz den Pfad mit dem
+      Link darin aus, die Seite der Portierung den Pfad, zu dem der Link
+      führt. Das ist ein Unterschied zwischen den beiden Programmen der
+      Suite, nicht zwischen den beiden Bindern (<a class="xref" href="user-conformance.html">Kapitel 6, „Wie seine Antworten mit denen des Originals übereinstimmen“ im Buch <cite>Benutzerhandbuch</cite></a>), aber der Maßstab verlangt dieselben
+      Bytes: Er zählt fast jede Einheit als
+      <code class="literal">UNEXPLAINED</code> (ungeklärt) – elf der zwölf des
+      unten gezeigten Filters –, die anderen sechs Maßstäbe stimmen
+      überein, und der Lauf endet mit Status 1. Das
+      <code class="filename made"><span class="nb">/t</span>mp</code> eines Mac ist ein solcher
+      Link. <kbd class="userinput">pwd <span class="nb">-P</span></kbd> gibt den wirklichen Pfad des
+      Verzeichnisses aus, in dem sich eine Shell befindet; starten Sie das
+      Laufskript aus einer Shell, die über diesen Pfad dorthin gewechselt
+      ist.</p>
+<p class="para"><span id="install-suite-path-indexterm-3" class="indexterm"></span>Auch die Antworten des Orakels, die das Laufskript für den
+      nächsten Lauf aufbewahrt,
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>oracle-<wbr>cache.db</code>,
+      enthalten diese Pfade, und eine aufbewahrte Antwort wird anhand des
+      Falls wiedergefunden, nicht anhand des Orts, an dem der Klon liegt.
+      Wurde ein Klon verschoben oder umbenannt oder lief die Suite über
+      einen Link, verwendet der nächste Lauf die aufbewahrten Antworten,
+      und der Maßstab des Binders schlägt an den Pfaden darin fehl wie
+      eben beschrieben – in einem Lauf über eine ganze Stufe bei einigen
+      Einheiten auch der Maßstab des Checkers. Löschen Sie die Datei dann;
+      das Laufskript legt sie neu an. Ein Lauf, für den
+      <code class="envar">TSCALY_<wbr>FORCE_<wbr>ORACLE</code> gesetzt ist, erreicht dasselbe
+      ohne das Löschen: Er baut die Orakel neu, fragt sie nach jedem Fall
+      und bewahrt die neuen Antworten auf (<a class="xref" href="dev-testing.html#dev-testing-store">Abschnitt 3.8, „Die Ablage und der Cache der Referenzantworten“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</section>
+<section id="install-suite-stage1" class="section">
+<h2 class="title"><span class="label">4.4. </span>Stufe 1</h2>
+<p class="para"><span id="install-suite-stage1-indexterm-1" class="indexterm"></span>Ohne Argument und ohne gesetzte Variablen führt das Laufskript
+      Stufe 1 aus, die Testvorlagen und die eigenen Fälle der
+      Referenz:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tests/run.sh</kbd></pre>
+<p class="para">Während es baut und vergleicht, meldet es nichts. Dann beginnt
+      der Bericht – hier so, wie ein Rechner ihn für die Quellen ausgab,
+      mit denen dieses Buch geschrieben wurde:</p>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 1432 cases.
+  TSCALY_STAGE=2 adds the submodule corpus.
+
+scanner yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">Danach folgt je ein Block derselben Form für die anderen
+      sechs Maßstäbe: parser, jsdoc, binder, flow, checker, emit.
+      (<code class="filename">README.md</code> zählt sechs Maßstäbe und lässt den
+      letzten aus; das Laufskript gibt sieben aus.) Hinter den Blöcken
+      folgen Absätze, die sagen, was einige der Zählwerte nicht bedeuten –
+      wie viele der Einheiten überhaupt ein Symbol oder JSDoc tragen, wie
+      viele JSON oder JSX sind –, und ganz am Ende das Urteil:</p>
+<pre class="screen">
+1 units have NO reference answer — the oracle panicked inside the
+  reference and exited 3. Not a port defect and not a pass: an UNMEASURED
+  unit. tests/oracle/types.go's header bounds the shape.
+    types/fixtures_parser_jsdoc_reparse_full_signature_guard
+OK</pre>
+</section>
+<section id="install-suite-reading" class="section">
+<h2 class="title"><span class="label">4.5. </span>Den Bericht lesen</h2>
+<p class="para"><span id="install-suite-reading-indexterm-1" class="indexterm"></span>Jeder Block zählt die Einheiten eines Maßstabs danach, was aus
+      ihnen geworden ist, und die Zeilen ergeben zusammen die Zahl in
+      seinem Kopf:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">matched</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-2" class="indexterm"></span>Die Portierung hat Zeile für Zeile ausgegeben, was die
+            Referenz ausgegeben hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">unported</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-3" class="indexterm"></span>Die Portierung ist auf etwas gestoßen, das sie nicht
+            implementiert, und hat das gemeldet, statt zu antworten. Das
+            gilt nicht als bestanden; es wird gezählt, damit es nicht
+            verborgen bleiben kann. (Die Wörter in Klammern hinter der
+            Zahl stammen aus der Zeit, als die Portierung in einzelnen
+            Abschnitten der Arbeit entstand, den „slices“.)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">accepted deviation</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-4" class="indexterm"></span>Die beiden Antworten unterscheiden sich, und
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+            enthält für die Einheit und den Maßstab eine Zeile, die sagt,
+            warum.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNEXPLAINED</code></dt>
+<dd class="listitem"><p class="para"><span id="install-suite-reading-indexterm-5" class="indexterm"></span>Die beiden Antworten unterscheiden sich, und nichts sagt,
+            warum, oder das Programm der Portierung hat nicht ordentlich
+            geendet. Das ist ein Fehlschlag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">no reference answer</code>, <code class="literal">slow</code></dt>
+<dd class="listitem"><p class="para">Zwei Zeilen, die nur ausgegeben werden, wenn ihre Zahl
+            nicht 0 ist: Einheiten, auf die das Orakel nicht antworten
+            konnte, weil die Referenz selbst an ihnen gescheitert ist –
+            jede mit einer Zeile in
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>, die
+            das begründet, sonst zählt sie als
+            <code class="literal">UNEXPLAINED</code> –, und Einheiten, die
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> von einem
+            Zeitlimit ausnimmt. Beide werden weiter unten einzeln genannt,
+            wie die eine Einheit oben.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Lauf ist gut, wenn die letzte Zeile <code class="literal">OK</code>
+      lautet – grün in einem Terminal – und der Status 0 ist. Dafür muss
+      jedes <code class="literal">UNEXPLAINED</code> 0 sein, und zweierlei darf es
+      außerdem nicht geben: eine Zeile in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> für eine
+      Einheit, die inzwischen übereinstimmt, und eine Zeile in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> für eine
+      Einheit, die schnell genug war. Eine Liste von Ausnahmen muss ebenso
+      stimmen wie die Portierung selbst. Ist der Lauf nicht gut, ist der
+      Status 1. Der Bericht nennt dann, was fehlgeschlagen ist – die ersten
+      vierzig Fehlschläge;
+      <code class="envar">TSCALY_SHOW</code><span id="install-suite-reading-indexterm-6" class="indexterm"></span> legt eine andere Zahl fest, und
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>failures.txt</code>
+      enthält sie alle –, und sagt, mit welchem Befehl man sich die beiden
+      Antworten zu einer Einheit ansieht. Status 2 ist nie ein Ergebnis:
+      Etwas, das der Lauf braucht, hat gefehlt, oder das Laufskript selbst
+      ist gescheitert.</p>
+</section>
+<section id="install-suite-stage2" class="section">
+<h2 class="title"><span class="label">4.6. </span>Stufe 2</h2>
+<p class="para"><span id="install-suite-stage2-indexterm-1" class="indexterm"></span><span id="install-suite-stage2-indexterm-2" class="indexterm"></span>Ist das zweite Submodul geholt, läuft mit dem Befehl</p>
+<pre class="screen">
+<kbd class="userinput">TSCALY_STAGE=2 packages/tscaly/tests/run.sh</kbd></pre>
+<p class="para">dasselbe über fast zehnmal so viele Fälle. Dieser Lauf
+      meldet, wie weit er ist, in drei Zeilen auf der
+      Standardfehlerausgabe: die Fälle, auf die das Orakel geantwortet
+      hat, wie viele dieser Antworten es aus einem früheren Lauf
+      aufbewahrt hatte, und die Einheiten, auf die die Portierung
+      geantwortet hat. Der Bericht hat dieselbe Form, und sein Kopf sagt,
+      zu welcher Stufe er gehört – eine Zahl ohne ihr Korpus sagt nichts.
+      Vom selben Rechner:</p>
+<pre class="screen">
+corpus stage 2 — our fixtures + typescript-go's repo-local cases + the
+  TypeScript submodule's own {compiler,conformance} corpus, 13876 cases in all.
+
+scanner yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">Was die Zahlen der beiden Stufen über die Portierung sagen,
+      steht in <a class="xref" href="user-conformance.html">Kapitel 6, „Wie seine Antworten mit denen des Originals übereinstimmen“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="install-suite-filter" class="section">
+<h2 class="title"><span class="label">4.7. </span>Ein Filter</h2>
+<p class="para"><span id="install-suite-filter-indexterm-1" class="indexterm"></span>Das Laufskript nimmt ein einziges Argument an, einen Text, und
+      vergleicht dann nur die Fälle, deren Schlüssel ihn enthält. Der
+      Schlüssel eines Falls ist sein Pfad ohne die Endung
+      <code class="filename made">.ts</code> und mit einem Unterstrich für
+      jeden Schrägstrich: bei einer Testvorlage ab
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/</code>, sodass die Schlüssel
+      aller Testvorlagen mit <code class="literal">fixtures_</code> beginnen; bei
+      einem Fall der Referenz ab dem Verzeichnis der Fälle; und bei einem
+      Fall der Stufe 2 mit <code class="literal">submodule_</code> davor.</p>
+<p class="para">Die zwölf Testvorlagen, deren Namen mit
+      <code class="literal">alias</code> beginnen:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tests/run.sh fixtures_alias</kbd></pre>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 12 cases.
+  TSCALY_STAGE=2 adds the submodule corpus.
+
+scanner yardstick — 12 units (from 12 cases)
+  matched            12
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0</pre>
+<p class="para">und so weiter bis zum <code class="literal">OK</code>. Ein Filter spart am
+      Vergleichen und nichts am Bauen: Die Pakete und die Programme werden
+      kompiliert wie in jedem Lauf, und das ist bei einem kurzen Lauf fast
+      die gesamte Zeit. Die Datenbank des Laufs enthält danach nur die
+      gefilterten Fälle.</p>
+</section>
+<section id="install-suite-time" class="section">
+<h2 class="title"><span class="label">4.8. </span>Wie lange es dauert und was es braucht</h2>
+<p class="para"><span id="install-suite-time-indexterm-1" class="indexterm"></span>Gemessen mit <kbd class="userinput"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>ime <span class="nb">-l</span></kbd> vor dem
+      Befehl, auf dem Rechner dieses Buchs (<a class="xref" href="install-what.html#install-what-systems">Abschnitt 1.4</a>), während er noch anderes tat, mit
+      Scaly 0.2.38 und Go 1.27.0, jeder Lauf einmal:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 20%"><col style="width: 20%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Lauf</th>
+<th class="entry" scope="col">Verstrichene Zeit</th>
+<th class="entry" scope="col">Benutzerzeit</th>
+<th class="entry" scope="col">Größter residenter Speicher eines Prozesses</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Stufe 1, der erste Lauf eines Klons: auch die Orakel werden gebaut</td>
+<td class="entry">106 s</td>
+<td class="entry">307 s</td>
+<td class="entry">6,6 GB</td>
+</tr>
+<tr class="row"><td class="entry">Stufe 2, direkt danach</td>
+<td class="entry">706 s</td>
+<td class="entry">1784 s</td>
+<td class="entry">6,7 GB</td>
+</tr>
+<tr class="row"><td class="entry">die zwölf Fälle des Filters oben, die Orakel schon vorhanden</td>
+<td class="entry">32 s</td>
+<td class="entry">33 s</td>
+<td class="entry">6,7 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Den Speicher braucht der Compiler – auch in der dritten Zeile,
+      bei einem Lauf, der die Portierung baut und fast nichts vergleicht.
+      Beim Vergleichen selbst laufen so viele Programme der Portierung und
+      des Orakels gleichzeitig, wie der Rechner Kerne hat, höchstens
+      sechzehn;
+      <code class="envar">TSCALY_JOBS</code><span id="install-suite-time-indexterm-2" class="indexterm"></span> legt eine andere Zahl fest. Der Kopf des Laufskripts nennt
+      für die beiden Stufen eigene Zeiten, die zu einem anderen Datum und
+      einem früheren Stand gehören: 12 Sekunden und 7 Minuten 23 Sekunden. Die 12
+      Sekunden treffen für einen Lauf der Stufe 1 nicht mehr zu: Jeder Lauf
+      kompiliert zuerst die Portierung, und was das allein kostet, zeigt
+      die dritte Zeile, in der fast nichts verglichen wird.</p>
+<p class="para">Einen Lauf, der zu hängen scheint, bricht das Laufskript nicht
+      ab: Es gibt kein Zeitlimit, solange nicht
+      <code class="envar">TSCALY_<wbr>TIMEOUT</code><span id="install-suite-time-indexterm-3" class="indexterm"></span> eines vorgibt: die Zahl der Sekunden, die ein Programm schweigen
+      darf.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-first-run.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Ein erster Lauf</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

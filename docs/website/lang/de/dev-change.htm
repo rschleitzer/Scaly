@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 20. Wie eine Änderung entsteht – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher">
+<link rel="prev" href="dev-books.htm" title="Kapitel 19. Wie diese Bücher entstehen">
+<link rel="next" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-change.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-release.htm">Teil V. Releases, die Website und die Bücher</a></li><li><span aria-current="page">Kapitel 20. Wie eine Änderung entsteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-books.htm" title="Kapitel 19. Wie diese Bücher entstehen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Teil V. Releases, die Website und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-developer.htm" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-change.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Kapitel 20. </span>Wie eine Änderung entsteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-change.htm#dev-change-generated"><span class="label">20.1. </span>Eine erzeugte Datei wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-published"><span class="label">20.2. </span>Eine veröffentlichte Version ändert sich nicht</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-owes"><span class="label">20.3. </span>Was nach einer Änderung fällig ist</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-ci"><span class="label">20.3.1. </span>Ein Push beweist nichts</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>Die Messlatte ist überall dort fällig, wo eine Änderung schiefgehen kann</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>Eine Änderung am Compiler ist fertig, wenn ihr Seed eingecheckt ist</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.4. </span>Eine übersprungene Suite ist keine bestandene Suite</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.5. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>Der Quellbaum ist öffentlich</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>Was in diesen Quellbaum kommen darf</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.5.1. </span>Kein Code aus einem Repository unter einer anderen Lizenz</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.5.2. </span>Was in die Programme gelinkt ist, wird mit seiner Lizenz genannt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>Die beiden Aufstellungen an der Wurzel</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>Was ein Commit sagt</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>Die Kapitel vor diesem sagen, wie jeder Teil von Scaly gebaut
+    ist und was in ihm gelten muss. Dieses handelt von dem, was für alle
+    gemeinsam gilt: von den Regeln, nach denen in diesem Repository eine
+    Änderung gleich welcher Art entsteht. Eine erzeugte Datei wird in
+    ihrem Generator geändert. Eine veröffentlichte Version ändert sich
+    nicht. Nach einer Änderung ist die Messlatte fällig, auf den Systemen,
+    auf denen die Änderung etwas beschädigen kann. Der Quellbaum ist
+    öffentlich, und manches gehört nicht hinein; mancher Code darf
+    überhaupt nicht hineinkommen. Die beiden Aufstellungen an der Wurzel
+    sagen, was wahr ist. Und ein Commit sagt eine einzige Sache in einer
+    einzigen Zeile.</p>
+<section id="dev-change-generated" class="section">
+<h2 class="title"><span class="label">20.1. </span>Eine erzeugte Datei wird in ihrem Generator geändert</h2>
+<p class="para"><span id="dev-change-generated-indexterm-1" class="indexterm"></span>Ein guter Teil der Dateien, die in diesem Quellbaum
+      eingecheckt sind, ist von einem Programm geschrieben. Eine solche Datei
+      liegt im Repository, damit eine Arbeitskopie sich ohne das Programm
+      bauen lässt, das die Datei schreibt; eine Quelle ist sie trotzdem
+      nicht. Eine Änderung an ihr ist mit dem nächsten Lauf ihres
+      Generators verschwunden, und bis dahin widerspricht sich der
+      Quellbaum. Geändert wird, woraus die Datei erzeugt ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 44%"><col style="width: 33%"><col style="width: 22%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">was erzeugt wird</th>
+<th class="entry" scope="col">woraus</th>
+<th class="entry" scope="col">wodurch</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der Parser und der Syntaxbaum des Compilers
+              (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>parser<wbr>.scaly</code>,
+              <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code>),
+              <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code>,
+              die Grammatik des Sprachservers
+              (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>grammar<wbr>.scaly</code>),
+              die beiden Dateien, mit denen ein Editor Scaly einfärbt
+              (<code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>scaly<wbr>.tmLanguage.json</code>,
+              <code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code>),
+              die Wörter, die auf den Seiten der Bücher eingefärbt werden
+              (<code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code>), und die Grammatik
+              als Kapitel (<code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>)</td>
+<td class="entry">die Grammatik, <code class="filename">scaly.sgm</code>, mit den
+              Stylesheets in <code class="filename">codegen/</code></td>
+<td class="entry"><code class="filename">mkp</code>
+              (<a class="xref" href="dev-grammar.htm">Kapitel 5</a>)</td>
+</tr>
+<tr class="row"><td class="entry">die Programme in
+              <code class="filename">tests/<wbr>selfhosted/</code> und die Kapitel
+              <code class="filename">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code></td>
+<td class="entry">die literaten Tests,
+              <code class="filename">tests<span class="nb">/*</span>.sgm</code></td>
+<td class="entry"><code class="filename">mkp</code>
+              (<code class="filename">mkt</code> ist dasselbe Skript)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed/</code>, die drei Programme als
+              LLVM IR mit ihren Prüfsummen, und
+              <code class="filename">trust/</code>, der Compiler als C++</td>
+<td class="entry">die Quellen des Compilers, des Standardpakets, des
+              Sprachservers und des Pakets
+              <code class="literal">json</code>, das der Sprachserver
+              braucht</td>
+<td class="entry"><code class="filename">tools/<wbr>bar.sh</code>
+              (<a class="xref" href="dev-seed.htm">Kapitel 3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">die Seiten der Bücher unter
+              <code class="filename">docs<span class="nb">/w</span>ebsite/</code>, die PDFs daneben, soweit
+              sie eingecheckt sind, und die Karten der Handbücher
+              auf der Seite eines Projekts</td>
+<td class="entry">die Bücher</td>
+<td class="entry"><code class="filename">docs<span class="nb">/b</span>ooks.sh</code>
+              (<a class="xref" href="dev-portal.htm">Kapitel 18</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/d</span>ocbook/</code></td>
+<td class="entry">die Ausstattung für DocBook des Projekts dazy</td>
+<td class="entry">das Skript jenes Projekts
+              (<a class="xref" href="dev-portal.htm#dev-portal-outfit">Abschnitt 18.6.7</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Datei, die <code class="filename">mkp</code> schreibt, sagt das in
+      ihren ersten Zeilen mit den Worten <code class="literal">DO NOT EDIT</code>
+      (nicht bearbeiten), wenn ihr Format dafür einen Kommentar kennt; in
+      der Grammatik für einen Editor, die JSON ist, und in der Grammatik
+      als Kapitel steht es nicht. <code class="filename">mkp</code> braucht die
+      DSSSL-Satzmaschine, die aus der Arbeitskopie von dazzle neben dieser
+      gebaut wird. Fehlt die Arbeitskopie, so nimmt das Skript ein
+      <b class="command">openjade</b> aus dem Suchpfad, sofern es der Build
+      ist, von dem die Dateien im Repository stammen. Hat es beides nicht, so
+      meldet es in einer Zeile, die mit
+      <code class="literal">mkp: skipping codegen</code> (die Erzeugung wird
+      übersprungen) beginnt, dass es nichts erzeugt, und endet ohne
+      Fehler, weil die Dateien im Repository gültig bleiben. Für einen
+      Build ist das richtig, für eine Änderung an der Grammatik falsch:
+      Eine Änderung an <code class="filename">scaly.sgm</code>, an einer Datei in
+      <code class="filename">codegen/</code> oder an einem literaten Test wird
+      nicht auf einem Rechner gemacht, auf dem diese Zeile
+      erscheint.</p>
+<p class="para"><span id="dev-change-generated-indexterm-2" class="indexterm"></span>Das sichert
+      <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>, ein Schritt der
+      Messlatte. Die Suite lässt die Generatoren in einem temporären
+      Verzeichnis noch einmal laufen und vergleicht, was sie schreiben,
+      Byte für Byte mit den Dateien im Repository: den Parser, den
+      Syntaxbaum, die Grammatik des Sprachservers, die beiden Dateien für
+      den Editor, die Wörter, die erzeugten Kapitel der literaten Tests
+      und jedes Programm in <code class="filename">tests/<wbr>selfhosted/</code>. Bei
+      einer erzeugten Datei, die von Hand geändert wurde, schlägt sie fehl,
+      und ebenso bei einem Generator, der geändert wurde, ohne dass seine
+      Ausgabe eingecheckt wurde. Zwei Dateien der ersten Tabellenzeile sind bei dem
+      Vergleich nicht dabei,
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>operation<wbr>.scaly</code> und
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>: Nach einer Änderung an
+      dem, woraus sie erzeugt werden, liest man das Diff der beiden. Die
+      Suite braucht die Arbeitskopie von dazzle und wird ohne sie
+      namentlich übersprungen.</p>
+<p class="para">Der Seed und das C++ werden nie zusammengeführt und nie von Hand
+      ausgebessert: Sie werden als Ganzes neu geschrieben, aus dem
+      Quellbaum, zu dem sie gehören
+      (<a class="xref" href="dev-change.htm#dev-change-seed">Abschnitt 20.3.3</a>).</p>
+</section>
+<section id="dev-change-published" class="section">
+<h2 class="title"><span class="label">20.2. </span>Eine veröffentlichte Version ändert sich nicht</h2>
+<p class="para"><span id="dev-change-published-indexterm-1" class="indexterm"></span><span id="dev-change-published-indexterm-2" class="indexterm"></span>Zweierlei hat hier Versionen, und für beides gilt: Eine Nummer,
+      die einmal heraus ist, steht für immer für denselben Inhalt. Denn
+      unter dieser Nummer ist er auf Rechnern installiert und in Caches
+      abgelegt, an die niemand herankommt.</p>
+<p class="para">Ein Paket ist ein Verzeichnis mit seiner Version im Pfad,
+      <code class="filename">packages/<wbr>json<span class="nb">/0</span>.2.0/</code>, und die Datei
+      <code class="filename">packages/<wbr>json/<wbr>published</code> daneben nennt die
+      veröffentlichten Versionen: die Version, den Commit und den
+      git-Tree des Verzeichnisses in diesem Commit. Der Quellbaum enthält
+      für jedes Paket ein Verzeichnis. Solange dieses Verzeichnis das
+      einer veröffentlichten Version ist, lässt jede Änderung an einer
+      Datei darin die Messlatte scheitern; die erste Änderung nach einer
+      Veröffentlichung beginnt die nächste Version, mit dem Werkzeug, in
+      der Wurzel des Quellbaums:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly next json <span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span></code></pre>
+<pre class="screen">
+next: json 0.2.0 -&#62; 0.2.1 (packages/json/0.2.1; 7 files named the old directory)
+  0.2.0 is published: it stays what it was, at its commit.
+  Next: look at the diff, run the tests, commit.</pre>
+<p class="para"><code class="filename">tools/<wbr>next-<wbr>version.sh</code> ist dieser Befehl,
+      ausgeführt mit dem Werkzeug dieses Quellbaums. Er benennt das
+      Verzeichnis um und schreibt in den Dateien unter
+      Versionsverwaltung, die es nennen, den neuen Namen: in den
+      Skripten, in den Suiten samt dem, was sie erwarten, in den Büchern.
+      Eine Datei <code class="filename made">published</code> und das
+      Verzeichnis der veröffentlichten Version eines anderen Pakets
+      bleiben, wie sie sind. Nicht mitgeändert wird ein Pfad, den ein
+      Skript aus einer Variablen zusammensetzt: Der Befehl nennt die
+      Dateien, in denen die alte Nummer in einem Pfad steht, der nicht
+      ausgeschrieben ist. Und zu Unrecht mitgeändert wird ein Text in
+      einem Test, der nur wie der Pfad aussieht. Darum lässt man danach
+      die Messlatte laufen und liest das Diff der Tests. Welche Nummer die
+      neue Version bekommt und was <b class="command">scal<span class="nb">y p</span>ublish</b> an ihr
+      prüft, steht in <a class="xref" href="dev-packages.htm">Kapitel 13</a>.</p>
+<p class="para"><code class="filename">tools/<wbr>published.sh</code>, ein Schritt der
+      Messlatte, sichert die Regel ohne Netz. Für jede Version, die eine
+      Datei <code class="filename made">published</code> nennt und die es im
+      Quellbaum gibt, fragt das Skript git, ob das Verzeichnis in der
+      Arbeitskopie noch so ist wie im festgehaltenen Commit; Änderungen,
+      die in keinem Commit sind, und neue Dateien zählen mit. Bei einer
+      Änderung an einem veröffentlichten Verzeichnis sieht die Meldung so
+      aus, und der Status ist 1:</p>
+<pre class="screen">
+published: json 0.2.0 is published and differs here:
+   packages/json/0.2.0/json/Reader.scaly | 1 +
+   1 file changed, 1 insertion(+)
+  put the change into the next version: tools/next-version.sh json &#60;version&#62;</pre>
+<p class="para">Die Toolchain hat eine eigene Version, die Datei
+      <code class="filename">VERSION</code>, und für sie gilt dieselbe Regel:
+      <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> lehnt eine Version ab,
+      die es auf der Website schon gibt, sofern man das Skript nicht
+      anweist, eine Version zu überschreiben, deren Hochladen misslungen
+      ist, und der Workflow für ein Release weigert sich, eine solche
+      Version zu bauen.
+      Bei einem Release wird deshalb <code class="filename">VERSION</code>
+      angehoben, bevor irgendetwas gebaut oder hochgeladen wird
+      (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+</section>
+<section id="dev-change-owes" class="section">
+<h2 class="title"><span class="label">20.3. </span>Was nach einer Änderung fällig ist</h2>
+<p class="para"><span id="dev-change-owes-indexterm-1" class="indexterm"></span><span id="dev-change-owes-indexterm-2" class="indexterm"></span>Die Schranke dieses Repositorys ist ein einziger Befehl,
+      <code class="filename">tools/<wbr>bar.sh</code>, und wer eine Änderung macht, führt
+      ihn auf einem Rechner aus. Er lässt die Generatoren laufen, führt
+      mit den geänderten Quellen einen Bootstrap des Compilers aus dem
+      Seed aus, erzeugt den Seed neu und erneuert ihn, wo er sich geändert
+      hat, baut den Compiler, den danach jede Suite benutzt, und lässt die
+      Suiten in Bahnen nebeneinander laufen. Die Zeile seiner
+      Zusammenfassung, in der die Zeiten stehen, endet mit
+      <code class="literal">PASS</code> (bestanden) oder <code class="literal">FAIL</code>
+      (nicht bestanden), und sein Status ist nur dann 0, wenn jeder
+      Schritt bestanden ist. Scheitert ein Schritt der ersten Phase, so
+      läuft keine Suite. Was jede Suite sichert, steht in
+      <a class="xref" href="dev-testing.htm">Kapitel 4</a>. Eine Änderung an irgendetwas, das die
+      Messlatte baut oder ausführt, ist erst fertig, wenn die Messlatte
+      mit dem Quellbaum bestanden ist, wie er in den Commit kommt.</p>
+<p class="para">Die Tabelle sagt, was nach welcher Art von Änderung fällig
+      ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">was sich geändert hat</th>
+<th class="entry" scope="col">was fällig ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der Compiler, das Standardpaket, der
+              Sprachserver</td>
+<td class="entry">die Messlatte; der Commit mit den erneuerten
+              Verzeichnissen <code class="filename">seed/</code> und
+              <code class="filename">trust/</code>
+              (<a class="xref" href="dev-change.htm#dev-change-seed">Abschnitt 20.3.3</a>); ein Test für das, was
+              sich geändert hat, ausgewählt, wie
+              <a class="xref" href="dev-testing.htm">Kapitel 4</a> es sagt</td>
+</tr>
+<tr class="row"><td class="entry">der Teil davon, der nur ein bestimmtes System
+              betrifft</td>
+<td class="entry">die Messlatte auch auf diesem System
+              (<a class="xref" href="dev-change.htm#dev-change-systems">Abschnitt 20.3.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry">die Grammatik, eine Datei in
+              <code class="filename">codegen/</code>, ein literater Test</td>
+<td class="entry">die Messlatte, auf einem Rechner, der die Satzmaschine
+              hat, und die erzeugten Dateien im Commit
+              (<a class="xref" href="dev-change.htm#dev-change-generated">Abschnitt 20.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Paket neben dem Standardpaket</td>
+<td class="entry">die Messlatte, die die neun Suiten der Pakete laufen
+              lässt (welche davon welches Paket sichert, sagt
+              <a class="xref" href="dev-packages.htm">Kapitel 13</a>; für
+              <code class="literal">scalygpu</code> ist keine dabei). Fehlt die
+              Bibliothek oder der Server, den eine solche Suite braucht,
+              so wird sie namentlich übersprungen, und dann ist die
+              Änderung nicht gesichert
+              (<a class="xref" href="dev-change.htm#dev-change-skipped">Abschnitt 20.3.4</a>). Bei einer
+              veröffentlichten Version zuerst die nächste Version
+              (<a class="xref" href="dev-change.htm#dev-change-published">Abschnitt 20.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Kapitel der Bücher, ein Listing darin</td>
+<td class="entry">die Prüfungen der Bücher
+              (<a class="xref" href="dev-books.htm">Kapitel 19</a>); die Schritte
+              <code class="literal">tour</code>, <code class="literal">book</code> und
+              <code class="literal">mlbook</code> der Messlatte führen Programme
+              aus, die die Bücher zeigen: die der Rundreise und der
+              Kapitel des Playgrounds, die des Teils über das Skalieren
+              und die des Buchs über maschinelles Lernen. Die Programme
+              eines anderen Kapitels führt man aus, indem man
+              <code class="filename">tests/<wbr>book/<wbr>run.sh</code> das Kapitel nennt.
+              Die Seiten der Website werden neu gesetzt, wenn die Website
+              das nächste Mal bereitgestellt wird
+              (<a class="xref" href="dev-portal.htm">Kapitel 18</a>)</td>
+</tr>
+<tr class="row"><td class="entry">eine von Hand geschriebene Seite der Website, ein
+              Skript unter <code class="filename">docs/</code></td>
+<td class="entry">keine Suite, außer für
+              <code class="filename">docs<span class="nb">/f</span>igures.py</code>, das der Schritt
+              <code class="literal">mlbook</code> der Messlatte ausführt: ein Blick
+              in einem Browser auf das, was gesendet würde
+              (<a class="xref" href="dev-portal.htm#dev-portal-tests">Abschnitt 18.7</a>). Für
+              <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>AGENTS.md</code>:
+              <code class="filename">tests/<wbr>agents/<wbr>run.sh</code>, das kein Schritt
+              der Messlatte ist</td>
+</tr>
+<tr class="row"><td class="entry">ein Installationsskript, ein Skript, das ein Archiv
+              erzeugt</td>
+<td class="entry"><code class="filename">tests/<wbr>install/<wbr>run.sh</code>, das kein
+              Schritt der Messlatte ist, und unter Windows
+              <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code>
+              (<a class="xref" href="dev-release.htm">Kapitel 17</a>)</td>
+</tr>
+<tr class="row"><td class="entry">was in einem Browser läuft</td>
+<td class="entry">der Schritt <code class="literal">wasm</code> der Messlatte, der
+              unter node läuft; was nur ein Browser zeigt, prüft
+              <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code>, das kein Schritt
+              der Messlatte ist und von Hand gestartet wird
+              (<a class="xref" href="dev-web.htm">Kapitel 16</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Release</td>
+<td class="entry">die Schritte in <code class="filename">RELEASING.md</code>, in
+              ihrer Reihenfolge</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="dev-change-ci" class="section">
+<h3 class="title"><span class="label">20.3.1. </span>Ein Push beweist nichts</h3>
+<p class="para"><span id="dev-change-ci-indexterm-1" class="indexterm"></span>Kein Workflow dieses Repositorys läuft, wenn ein Commit
+        hochgeladen wird. Die beiden, die es in
+        <code class="filename">.github/<wbr>workflows/</code> gibt, werden von Hand
+        gestartet: <code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> baut
+        die Archive eines Release, nachdem er geprüft hat, dass der als
+        C++ geschriebene Compiler den Seed erzeugt; und
+        <code class="filename">.github/<wbr>workflows/<wbr>bench-<wbr>json.yml</code> misst ein
+        einzelnes Paket auf einem x86_64-Prozessor. Keiner der beiden
+        lässt eine Suite laufen. Steht neben einem Commit ein grüner
+        Haken, so sagt er, dass ein Archiv gebaut wurde.</p>
+<p class="para">Es gibt also nichts, was eine Änderung abfängt, die ohne die
+        Messlatte hochgeladen wurde. Der Nächste findet sie, wenn bei ihm
+        die Messlatte rot ist, aus einem Grund, für den er nichts kann. Die Messlatte auf
+        einem Rechner ist die Schranke, und man lässt sie vor dem Push
+        laufen.</p>
+</section>
+<section id="dev-change-systems" class="section">
+<h3 class="title"><span class="label">20.3.2. </span>Die Messlatte ist überall dort fällig, wo eine Änderung schiefgehen kann</h3>
+<p class="para"><span id="dev-change-systems-indexterm-1" class="indexterm"></span>Die Messlatte läuft unter macOS, unter Linux und, in einer
+        POSIX-Shell, unter Windows. Für die meisten Änderungen genügt
+        eines dieser Systeme. Auf welchen anderen die Messlatte fällig
+        ist, entscheidet sich danach, wo die Änderung liegt, nicht danach,
+        wie groß sie ist. Nichts im Quellbaum sichert diese Regel: Kein
+        Skript weiß, auf welchen Systemen eine Änderung getestet
+        wurde.</p>
+<p class="para">Was der Compiler tut, bevor er etwas erzeugt, hängt wenig
+        davon ab, auf welchem System er läuft und für welches er
+        kompiliert: der Lexer, der Parser, der Modeler, der Planner, die
+        Diagnosen, die Logik des Standardpakets, die Antworten des
+        Sprachservers. Außerdem lässt
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code>, ein Schritt jeder
+        Messlatte, den Compiler Objektdateien für die anderen
+        Zielplattformen erzeugen, darunter die beiden für Windows, gleich
+        auf welchem Rechner. Nach einer Änderung an diesen Teilen ist die
+        Messlatte auf einem einzigen System fällig.</p>
+<p class="para">Ist etwas eigens für ein bestimmtes System geschrieben, so ist
+        die Messlatte auch auf diesem System fällig. Dazu gehören der Teil
+        des Emitters für ein Objektformat oder eine Aufrufkonvention; der Compiler, soweit er
+        ein Programm in seinem eigenen Prozess ausführt; die C-Dateien des
+        Laufzeitsystems, die es für jedes System einmal gibt
+        (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>
+        und <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code>,
+        die Kontextwechsel daneben,
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/</code>); die Art,
+        wie das Werkzeug ein Programm linkt und installiert;
+        Debug-Information; ein Installationsskript. An diesen Stellen
+        zeigt sich ein Fehler auf einem System und auf keinem anderen. Vor
+        einem Release verlangt <code class="filename">RELEASING.md</code> die
+        Schranke der Installationsskripte auf einem Windows-Rechner ebenso
+        wie auf einem POSIX-System
+        (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+<p class="para">Ist eine Suite nur auf einem System rot, so lautet die erste
+        Frage, ob dort das Messinstrument ein anderes ist: ein
+        Zeitbudget in Sekunden auf einem langsameren Rechner, ein Werkzeug
+        des Systems, dessen Ausgabe anders aussieht, eine Datei, die noch
+        in Benutzung ist. Aber eine rote Suite wird nicht so lange
+        wiederholt, bis sie bestanden ist, und ein Test kommt nicht auf eine
+        Liste derer, die fehlschlagen dürfen: Beides verdeckt genau das,
+        wofür man das zweite System laufen lässt. Ein Testprogramm, das
+        auf einer Zielplattform nicht bestanden werden kann, wird
+        namentlich und mit seinem Grund ausgelassen, wie
+        <code class="filename">tests/<wbr>wasm<span class="nb">/s</span>kip</code> es für die
+        32-Bit-Zielplattform tut.</p>
+</section>
+<section id="dev-change-seed" class="section">
+<h3 class="title"><span class="label">20.3.3. </span>Eine Änderung am Compiler ist fertig, wenn ihr Seed eingecheckt ist</h3>
+<p class="para"><span id="dev-change-seed-indexterm-1" class="indexterm"></span><span id="dev-change-seed-indexterm-2" class="indexterm"></span>Der Seed ist der Compiler, das Werkzeug und der Sprachserver,
+        wie der Compiler sie erzeugt, zusammen mit dem Standardpaket, mit
+        dem sie gelinkt sind, und dem Paket <code class="literal">json</code>, das
+        der Sprachserver braucht. Eine Änderung an den Quellen eines
+        dieser Teile ändert deshalb den Seed. Die Messlatte erzeugt ihn in
+        einem temporären Verzeichnis neu, vergleicht jede Datei mit der in
+        <code class="filename">seed/</code>, kopiert die hinein, die sich
+        unterscheiden, schreibt die Prüfsummen neu und nennt die Dateien
+        in einer Zeile, die mit <code class="literal">seed REFRESHED</code> (Seed
+        erneuert) beginnt; ebenso wird der Compiler als C++ in
+        <code class="filename">trust/</code> neu geschrieben. Gibt es keinen
+        Unterschied, so lautet die Zeile
+        <code class="literal">seed unchanged</code> (Seed unverändert). Was die
+        Messlatte erneuert hat, kommt mit der Änderung in das Repository;
+        in dessen Geschichte folgt es der Änderung in eigenen Commits,
+        <code class="literal">Refresh seed</code> (Seed erneuern) und
+        <code class="literal">Refresh trust</code> (C++ erneuern). Ein Quellbaum, dessen Quellen
+        und Seed nicht zusammenpassen, baut aus dem Seed einen anderen
+        Compiler als den, den seine Quellen beschreiben, und diesen
+        Compiler bekommt jede Arbeitskopie und jede Installation aus den
+        Quellen.</p>
+<p class="para">Zwei Arten von Änderungen werden unterschieden, und für jede
+        ist ein eigener Nachweis fällig. Eine Änderung, die nur ändert,
+        was der Compiler über ein Programm
+        <em class="emphasis">sagt</em>, und nicht, was er dafür
+        <em class="emphasis">erzeugt</em>, eine neue Prüfung etwa oder eine
+        bessere Meldung, ist ohne Einfluss auf das Erzeugte: Für eine
+        Quelle, die sich nicht geändert hat, erzeugt der Compiler
+        dieselben Bytes wie zuvor, und eine Änderung dieser Art, nach der
+        es andere sind, hat mehr getan als beabsichtigt. Eine Änderung an
+        dem, was erzeugt wird, muss an einem neuen Fixpunkt zur Ruhe
+        kommen: Der aus dem neuen Seed gebaute Compiler erzeugt wieder
+        eben diesen Seed. <code class="filename">tools/<wbr>seed.sh</code> sichert den
+        Fixpunkt und schlägt sonst fehl, und die Messlatte führt das
+        Skript aus. Wie man an den Dateien, die bei einer Erneuerung
+        genannt werden, erkennt, welche der beiden Arten eine Änderung
+        war, steht in <a class="xref" href="dev-seed.htm">Kapitel 3</a>.</p>
+<p class="para">Aus dem Seed folgt eine Reihenfolge, die man leicht verfehlt:
+        Der Seed muss etwas Neues in der Sprache kennen, bevor eine Quelle
+        des Compilers oder des Standardpakets es benutzt. Das sind zwei
+        Änderungen, jede mit ihrem Seed. Die Gründe und alles Übrige zum
+        Seed stehen in <a class="xref" href="dev-seed.htm">Kapitel 3</a>.</p>
+</section>
+<section id="dev-change-skipped" class="section">
+<h3 class="title"><span class="label">20.3.4. </span>Eine übersprungene Suite ist keine bestandene Suite</h3>
+<p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Viele Schritte der Messlatte brauchen etwas, das ein Rechner
+        vielleicht nicht hat: die Arbeitskopie eines anderen Projekts
+        neben dieser, einen Datenbankserver, eine Bibliothek, node, eine
+        Grafikkarte. Jeder dieser Schritte meldet das namentlich in einer
+        Zeile mit dem Wort <code class="literal">SKIP</code> und schlägt nicht fehl,
+        damit die Messlatte auch auf einem Rechner bestanden werden kann,
+        dem so etwas fehlt. Diese Zeile muss man lesen. Eine Änderung an
+        genau dem, was übersprungen wurde, ist durch eine bestandene
+        Messlatte nicht gesichert, und gerade bei dieser Änderung kommt es
+        auf die Suite am meisten an.</p>
+</section>
+<section id="dev-change-reads" class="section">
+<h3 class="title"><span class="label">20.3.5. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</h3>
+<p class="para">Die Bahnen der Messlatte laufen gleichzeitig, mit ein und
+        demselben Quellbaum. Eine Suite, die etwas erzeugen muss, tut das
+        in einem temporären Verzeichnis und vergleicht dort, wie
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> es tut. Schreibt
+        eine Suite in den Quellbaum, und sei es nur, um
+        wiederherzustellen, was sie vorgefunden hat, so bekommt eine andere,
+        die neben ihr läuft, eine halb geschriebene Datei zu lesen, und ein Lauf, der
+        dazwischen abgebrochen wird, hinterlässt einen veränderten
+        Quellbaum. Ein Skript schließlich, das den Quellbaum aus git
+        wiederherstellt, nimmt die Änderung mit weg, die gerade getestet
+        wird. Nur die erste Phase der Messlatte schreibt: Sie lässt die
+        Generatoren laufen, und sie erneuert
+        <code class="filename">seed/</code> und <code class="filename">trust/</code>.
+        Solange sie läuft, führt auf dem Rechner nichts anderes einen
+        Bootstrap aus, denn die Stufen des Bootstraps liegen an einer
+        einzigen gemeinsamen Stelle
+        (<a class="xref" href="dev-testing.htm">Kapitel 4</a>).</p>
+</section>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">20.4. </span>Der Quellbaum ist öffentlich</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Alles im Repository wird von Fremden gelesen und ist für sie
+      geschrieben.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Die Sprache ist Englisch</em>: Code,
+          Namen, Kommentare, Meldungen des Compilers und der Tests, die
+          Aufstellungen, die Commits. Die Ausnahme ist Text, der in einer
+          zweiten Sprache als deren eigene Fassung veröffentlicht wird: das
+          deutsche Buch über maschinelles Lernen in
+          <code class="filename">docs<span class="nb">/m</span>l<span class="nb">/d</span>e/</code>, die deutschen Kapitel des
+          Playgrounds in <code class="filename">docs<span class="nb">/p</span>layground<span class="nb">/d</span>e/</code>, der
+          deutsche Text dieses Buchs in
+          <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters<span class="nb">/d</span>e/</code> und
+          <code class="filename">docs<span class="nb">/s</span>caly<span class="nb">/d</span>e/</code> und die deutschen Wörter, die eine Seite jemandem zeigt, der Deutsch
+          liest. Die Programme darin bleiben, wie sie im Englischen sind:
+          Die Suite jenes Buchs vergleicht die Programme der beiden
+          Fassungen und das, was sie ausgeben, Zeichen für Zeichen
+          miteinander.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Kein fremder Name.</em> Kein Arbeitgeber,
+          kein Kunde, kein internes Projekt des einen oder des anderen, in
+          keinem Kommentar, keiner Meldung, keinem vorgegebenen Pfad,
+          keinem Bezeichner eines Testprogramms und keinem Commit. Was man
+          aus einem fremden Dokument oder Programm gelernt hat, wird über
+          die Art der Sache gesagt, mit den Zahlen, auf die es ankommt:
+          ein Dokument von so vielen Megabyte, ein Server mit so vielen
+          Anfragen. Ein Dokument, an dem sich ein Fehler gezeigt hat,
+          wird nicht als Testprogramm eingecheckt; man schreibt ein
+          kleines mit eigenen Worten, das denselben Fehler zeigt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Kein Pfad von jemandes eigenem Rechner, keine
+          Adresse einer Person.</em> Ein Skript findet, was es
+          braucht, neben dem Quellbaum, im Suchpfad oder über eine
+          Variable, die es in seinem Kopf nennt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Keine Arbeitsnotizen.</em> Pläne, Listen
+          dessen, was als Nächstes zu tun ist, und das Protokoll einer
+          Arbeitssitzung gehören in ein privates Notizbuch. Was man
+          gelernt hat und was gilt, kommt dorthin, wo ein Leser des Codes
+          es findet: in einen Kommentar an der Zeile, die er erklärt, in
+          einen Test, in eine der beiden Aufstellungen oder in dieses
+          Buch.</p>
+</li>
+</ul>
+</div>
+<p class="para">Kein Skript des Quellbaums sichert eine dieser Regeln. Vor einem
+      Commit liest man das Diff einmal so, wie ein Fremder es lesen würde,
+      und achtet auf sie.</p>
+</section>
+<section id="dev-change-licences" class="section">
+<h2 class="title"><span class="label">20.5. </span>Was in diesen Quellbaum kommen darf</h2>
+<p class="para"><span id="dev-change-licences-indexterm-1" class="indexterm"></span><span id="dev-change-licences-indexterm-2" class="indexterm"></span>Scaly steht unter der MIT-Lizenz,
+      <code class="filename">LICENSE</code> an der Wurzel: der Compiler, das
+      Werkzeug, der Sprachserver, das Standardpaket und die Pakete daneben
+      sowie das Laufzeitsystem, das in jedem mit Scaly gebauten Programm
+      enthalten ist. Dieser letzte Teil ist der Grund, warum die Regel dieses
+      Abschnitts streng ist. Wer mit Scaly ein Programm baut, liefert ein
+      Stück dieses Quellbaums mit aus und muss sich darauf verlassen
+      können, dass es unter dieser einen Lizenz steht.</p>
+<section id="dev-change-licences-code" class="section">
+<h3 class="title"><span class="label">20.5.1. </span>Kein Code aus einem Repository unter einer anderen Lizenz</h3>
+<p class="para">In diesen Quellbaum wird kein Code aus einem Werk kopiert, das
+        unter einer anderen Lizenz steht als er selbst, und das schließt
+        die anderen in Scaly geschriebenen Projekte ein. Zwei von ihnen
+        sind Portierungen und tragen, wie das
+        <code class="filename">README.md</code> sagt, die Lizenz des Werks, von dem
+        sie abgeleitet sind: der SGML-Parser mit der DSSSL-Satzmaschine
+        und der TypeScript-Compiler, der unter der Apache-Lizenz steht.
+        Was man dort lernt, eine Idee, den Aufbau einer Struktur, einen
+        Algorithmus, darf man verwenden; den Text des Codes nicht. Für die
+        TypeScript-Portierung steht die Regel im
+        <code class="filename">README.md</code> unter der letzten Überschrift. Kein
+        Skript sichert sie: Wer die Änderung macht, hält sie ein.</p>
+<p class="para">Die Regel ist leicht aus Versehen gebrochen, denn ein Helfer,
+        der beim Portieren entstanden ist, sieht genau so aus wie etwas,
+        das im Standardpaket fehlt. Würde man ihn herübernehmen, so stünde
+        ein Stück des MIT-lizenzierten Standardpakets unter einer anderen
+        Lizenz, ohne dass jemand das entschieden hätte, und
+        jedes danach gebaute Programm trüge es in sich. Gehört so etwas in
+        das Standardpaket, dann schreibt man es hier noch einmal, ausgehend
+        von dem, was es tun muss, nicht von der anderen Datei, und der
+        Commit sagt das.</p>
+<p class="para">Für die andere Richtung braucht es keine Regel: Jene Projekte
+        werden mit Scaly gebaut, und dessen Lizenz erlaubt, was sie
+        übernehmen.</p>
+</section>
+<section id="dev-change-licences-third" class="section">
+<h3 class="title"><span class="label">20.5.2. </span>Was in die Programme gelinkt ist, wird mit seiner Lizenz genannt</h3>
+<p class="para"><span id="dev-change-licences-third-indexterm-1" class="indexterm"></span>Die drei ausgelieferten Programme enthalten Code anderer
+        Projekte, der hineingelinkt ist, vor allem LLVM.
+        <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code> nennt jedes dieser
+        Projekte, sagt, in welchem Programm und auf welchem System sein
+        Code enthalten ist, und gibt seine Lizenz vollständig wieder. Die
+        Skripte, die die Archive eines Release erzeugen, legen diese Datei
+        und <code class="filename">LICENSE</code> in jedes davon. Eine Änderung,
+        durch die etwas Neues in ein Programm gelinkt wird oder etwas
+        nicht mehr, ändert diese Datei im selben Commit. Dieselbe Datei
+        sagt, was ein mit Scaly gebautes Programm enthält: das
+        Laufzeitsystem und nichts von den anderen.</p>
+<p class="para">Für eine Datei, die kein Code ist, gilt dieselbe Regel, und
+        ihre eigene Lizenz liegt daneben: für die Schriften der Website in
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>fonts/</code>, die Schriften der Bücher
+        in <code class="filename">docs<span class="nb">/b</span>ook/<wbr>fonts/</code>, die Kopie der
+        Ausstattung für DocBook in <code class="filename">docs<span class="nb">/d</span>ocbook/</code>.
+        Eine Schrift, ein Bild oder eine Datendatei, die wir nicht
+        weitergeben dürfen, wird nicht eingecheckt; ein Test, der eine
+        solche Datei braucht, nennt den Ort, an dem er sie erwartet, und
+        wird ohne sie namentlich übersprungen, wie
+        <code class="filename">tests/<wbr>mlbook/<wbr>run.sh</code> es bei den
+        handgeschriebenen Ziffern tut, aus denen ein Kapitel jenes Buchs
+        lernt.</p>
+<p class="para">Der Text von <code class="filename">LICENSE</code> selbst steht an drei
+        weiteren Stellen, die bei einem Release an ihm geprüft werden
+        (<a class="xref" href="dev-portal.htm#dev-portal-license">Abschnitt 18.6.12</a>).</p>
+</section>
+</section>
+<section id="dev-change-records" class="section">
+<h2 class="title"><span class="label">20.6. </span>Die beiden Aufstellungen an der Wurzel</h2>
+<p class="para"><span id="dev-change-records-indexterm-1" class="indexterm"></span><span id="dev-change-records-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> ist das, was ein Besucher des
+      Repositorys zuerst liest: was Scaly ist, wie man es installiert und
+      für welche Systeme es fertige Programme gibt, die ersten Befehle,
+      ein Programm, die vorhandenen Pakete, was mit Scaly gebaut wurde,
+      wie eine Arbeitskopie gebaut wird, und die Lizenzen. Es ist mit
+      Absicht kurz und schickt den Leser für alles Übrige zur Website.
+      <code class="filename">RELEASING.md</code> ist die Aufstellung zu einem
+      Release: was herausgegeben wird, was die beiden Arten von Versionsnummern
+      bedeuten, die Schritte in ihrer Reihenfolge, der Seed und der
+      Compiler als C++.</p>
+<p class="para">Keine Suite liest eine der beiden Dateien. Die Regel ist deshalb
+      die schlichte: Eine Änderung, durch die ein Satz darin nicht mehr
+      stimmt, ändert den Satz, im selben Commit. Bei
+      <code class="filename">README.md</code> ist das ein Befehl des Werkzeugs, der
+      hinzugekommen oder weggefallen ist, ein System, für das ein Archiv
+      erzeugt wird, ein Paket, das hinzugekommen ist, die Version von
+      LLVM, die ein Build braucht. Bei <code class="filename">RELEASING.md</code>
+      ist es jede Änderung an einem Skript, das dort genannt ist, oder an
+      der Reihenfolge der Schritte: Ein Release entsteht, indem man diese
+      Datei von oben nach unten liest, und ein falscher Schritt darin ist
+      ein Release, das misslingt.</p>
+<p class="para">Dieselben Tatsachen stehen nicht nur an diesen beiden Stellen,
+      sondern auch auf der Seite der Website über das Installieren, im
+      Kopf jedes Installationsskripts, im Workflow für ein Release und im
+      Buch über die Installation. Ändert sich, worauf Scaly läuft, so
+      sucht man die Angabe an allen diesen Stellen.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">20.7. </span>Was ein Commit sagt</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Die Nachricht eines Commits ist hier seine Betreffzeile, eine
+      einzige Zeile. Sie sagt, was seit diesem Commit für Scaly gilt, oder
+      nennt, was getan wurde, mit so wenigen Worten, wie
+      dafür nötig sind;
+      fünfzig Zeichen sind das Maß, und die meisten Betreffzeilen in der
+      Geschichte des Repositorys halten es ein. Es gibt keine Liste
+      dessen, was angefasst wurde, und keinen Bericht darüber, wie:
+      Dafür ist das Diff da und, wo es sich nicht selbst erklärt, ein
+      Kommentar an der Zeile. Kaum ein Commit in der Geschichte hat unter
+      seiner Betreffzeile noch einen Absatz; eine Zeile, die ein Werkzeug
+      am Ende angehängt hat, gehört nicht zu dem, was der Commit sagt.
+      Einige Betreffzeilen aus der Geschichte:</p>
+<pre class="screen">
+Prefix operators on records are calls
+Escape: references into a local holder
+Boxes: a local's buffer follows or is refused
+Refresh seed
+Refresh trust
+Toolchain 0.2.38
+Pin dazzle at its release commit</pre>
+<p class="para">Was sie gemeinsam haben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Änderung an der Sprache oder am Compiler wird als eine
+          Tatsache über die Sprache gesagt, im Präsens, und so, dass ein
+          Benutzer sie nachprüfen könnte: was in einem Programm jetzt
+          stehen darf, was der Compiler jetzt damit tut.</p>
+</li>
+<li class="listitem"><p class="para">Hilft ein Wort vor einem Doppelpunkt, so nennt es den Teil
+          mit dem Namen, unter dem ein Benutzer ihn kennt, die
+          Escape-Prüfung, den Emitter für C++, das Buch, und nicht eine
+          Datei.</p>
+</li>
+<li class="listitem"><p class="para">Was nach der Regel auf eine Änderung folgt, ist ein eigener
+          Commit mit einer Betreffzeile in fester Form: der erneuerte
+          Seed, das erneuerte C++, die angehobene Version, ein
+          festgelegter Commit. So kann man die Geschichte des Repositorys
+          allein auf die Änderungen hin lesen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Passt die Tatsache nicht in das Maß, so ist die Betreffzeile ein
+      Satz hinter dem Wort, das den Teil nennt, und immer noch eine
+      einzige Zeile. Die Commits zur Website, die sagen, was deren Seiten
+      jetzt zeigen, sind meistens von dieser Art:</p>
+<pre class="screen">
+The prelude in a package: print and println are declared there, their bodies are the program's
+Portal: the dazzle book's page count where the page tells of the book</pre>
+<p class="para">Ein Commit wird erst hochgeladen, wenn die Messlatte mit ihm
+      bestanden ist (<a class="xref" href="dev-change.htm#dev-change-ci">Abschnitt 20.3.1</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-books.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 19. Wie diese Bücher entstehen</span></a><a rel="next" class="next" href="index-developer.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

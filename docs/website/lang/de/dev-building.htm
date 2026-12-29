@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Scaly bauen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-work.htm" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-overview.htm" title="Kapitel 1. Woraus Scaly besteht">
+<link rel="next" href="dev-seed.htm" title="Kapitel 3. Der Seed und der Bootstrap">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-building.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-work.htm">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 2. Scaly bauen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-overview.htm" title="Kapitel 1. Woraus Scaly besteht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.htm" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-seed.htm" title="Kapitel 3. Der Seed und der Bootstrap"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-building.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Scaly bauen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-building.htm#dev-building-needs"><span class="label">2.1. </span>Was ein Build braucht</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-llvm-env"><span class="label">2.2. </span>Wie LLVM gefunden wird</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-build"><span class="label">2.3. </span>Das Skript <code class="filename">build.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-from-seed"><span class="label">2.4. </span>Vom Seed zu drei Programmen</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-mkp"><span class="label">2.5. </span>Erzeugen: <code class="filename">mkp</code> und <code class="filename">mkt</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-bootstrap"><span class="label">2.6. </span>Den Compiler kompilieren: <code class="filename">tools/<wbr>bootstrap.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive"><span class="label">2.7. </span>Das Laufzeitarchiv</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-native"><span class="label">2.8. </span>Die nativen Objektdateien</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-install"><span class="label">2.9. </span>Eine Arbeitskopie im <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></a></li>
+<li class="section"><a href="dev-building.htm#dev-building-interfaces"><span class="label">2.10. </span>Die Schnittstellen der Pakete</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows"><span class="label">2.11. </span>Windows</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-must"><span class="label">2.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-building.htm#dev-building-llvm-major"><span class="label">2.12.1. </span>LLVM hat Version 21, nicht 21 oder neuer</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-library-not-o2"><span class="label">2.12.2. </span>Eine Bibliothek wird nicht mit <code class="option"><span class="nb">-c -O</span>2</code> kompiliert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive-flags"><span class="label">2.12.3. </span>Das Laufzeitarchiv wird mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> und <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code> kompiliert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-archive-own"><span class="label">2.12.4. </span>Das Laufzeitarchiv wird von dem Compiler gebaut, der damit linkt</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-one-at-a-time"><span class="label">2.12.5. </span>Immer nur ein Build: Die Skripte teilen sich feste Pfade</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-old-product"><span class="label">2.12.6. </span>Ein Build, der scheitert, hinterlässt kein älteres Ergebnis</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-weak-before-link"><span class="label">2.12.7. </span>Was ein im Compiler ausgeführtes Programm braucht, bleibt im Compiler</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-lm-last"><span class="label">2.12.8. </span>Die Mathematikbibliothek steht beim Linken zuletzt</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-from-root"><span class="label">2.12.9. </span>Ein Compiler des Quellbaums läuft in der Wurzel des Quellbaums, und <code class="envar">SCALY_HOME</code> wird nicht exportiert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-engine-named"><span class="label">2.12.10. </span>Nur die Satzmaschine, von der die Dateien im Repository stammen, erzeugt sie</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.11. </span>Im Quellbaum liegt keine fertige native Objektdatei</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.12. </span>Der Compiler wird mit einem Stack von 64 MB kompiliert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.13. </span>Unter Windows wird der Seed als ein Modul gelinkt und beim Linken optimiert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.14. </span>Ein Skript hängt an <code class="envar">LIB</code> und <code class="envar">INCLUDE</code> an und übergibt einem nativen Programm kein Argument, das mit einem Schrägstrich beginnt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.htm#dev-building-tests"><span class="label">2.13. </span>Was den Build sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>In einer Arbeitskopie werden die drei Programme aus dem Seed
+    gebaut, mit den Werkzeugen von LLVM und einem C-Compiler; ein
+    Build-System ist nicht beteiligt, nur Shell-Skripte, die einander
+    aufrufen. Dieses Kapitel sagt, was auf dem Rechner vorhanden sein muss, was jedes Skript tut
+    und hinterlässt, wie das Laufzeitarchiv und die nativen
+    Objektdateien entstehen und was ein Build unter Windows anders
+    macht. Was der Seed ist, wie sich ein neuer Compiler an ihm bewährt
+    und wie der Seed erneuert wird, steht in
+    <a class="xref" href="dev-seed.htm">Kapitel 3</a>.</p>
+<section id="dev-building-needs" class="section">
+<h2 class="title"><span class="label">2.1. </span>Was ein Build braucht</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">LLVM 21: seine Werkzeuge, seine Bibliothek, seine Header</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-1" class="indexterm"></span>Drei Dinge derselben Hauptversion
+            (<a class="xref" href="dev-building.htm#dev-building-llvm-major">Abschnitt 2.12.1</a>). Das Werkzeug
+            <b class="command">llc</b> macht aus der IR des Seeds
+            Objektdateien. Die drei Programme rufen die Bibliothek
+            <code class="literal">libLLVM</code> auf, um Code zu erzeugen, und
+            werden gegen sie gelinkt. Die C++-Header werden
+            für eine einzige Datei gebraucht (siehe unten). Mit
+            <b class="command">opt</b> und <b class="command">llvm<span class="nb">-l</span>ink</b>
+            optimiert der Build jedes Programm als Ganzes; ohne sie
+            kompiliert er den Seed Datei für Datei. Mit
+            <b class="command">llvm<span class="nb">-s</span>plit</b> wird der Code eines Programms
+            in Teilen erzeugt, die nebeneinander laufen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein C-Compiler, und für eine Datei ein C++-Compiler</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-2" class="indexterm"></span><span id="dev-building-needs-indexterm-3" class="indexterm"></span>Die Skripte rufen <b class="command">clang</b> unter diesem
+            Namen auf, um die nativen Dateien des Laufzeitsystems zu
+            kompilieren und um zu linken; <code class="envar">CLANG</code> nennt
+            einen anderen Compiler. Auch der Scaly-Compiler ruft
+            <b class="command">clang</b> unter diesem Namen auf, wenn er
+            unter macOS oder Linux ein Programm linkt, sofern nicht
+            <code class="envar">SCALY_CC</code> oder <code class="envar">CC</code> einen anderen
+            nennt (<a class="xref" href="dev-overview.htm#dev-overview-pipeline">Abschnitt 1.4</a>); ein
+            Programm für Windows linkt er mit dem Linker der Build Tools,
+            den er selbst findet, sofern nicht eine der beiden Variablen
+            einen Compiler nennt. Ein System, auf dem der C-Compiler nur
+            unter einem Namen mit seiner Version installiert ist, etwa
+            als <b class="command">clang<span class="nb">-2</span>1</b>, braucht deshalb zusätzlich
+            den einfachen Namen, oder die Variablen müssen gesetzt sein.
+            Eine Datei des Compilers ist in C++ geschrieben,
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>wasm_<wbr>eh.cpp</code>:
+            Sie stellt das Ausnahmemodell einer Zielmaschine für
+            WebAssembly ein, wofür die C-API von LLVM 21 keine Funktion
+            hat, und in einer zweiten Funktion zwei Einstellungen der
+            Objektschicht des JIT, die sich mit der C-API ebenfalls nicht
+            ausdrücken lassen. Kompiliert wird sie von
+            <b class="command">clang++</b> (<code class="envar">CLANGXX</code> nennt
+            einen anderen Compiler) mit den C++-Headern von LLVM, und
+            ihre Objektdatei wird in jedes der drei Programme gelinkt.
+            Sie ruft nichts aus der C++-Bibliothek von LLVM auf; deshalb
+            wird kein Programm gegen diese gelinkt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">ar</b>, und unter Linux <b class="command">lld</b></dt>
+<dd class="listitem"><p class="para">Das Laufzeitarchiv wird mit <b class="command">ar</b>
+            angelegt. Unter Linux sucht
+            <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> im Verzeichnis
+            von LLVM und im <code class="envar">PATH</code> nach
+            <b class="command">ld.lld</b> und linkt damit, wenn es eines
+            findet, denn der Linker der GNU-Binutils kann nicht gegen
+            <code class="literal">libLLVM</code> linken. Findet es keines, meldet
+            es nichts und linkt mit dem Linker des Systems.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">shasum</b> oder <b class="command">sha256sum</b></dt>
+<dd class="listitem"><p class="para">Für die Prüfsummen des Seeds. Ist keines von beiden zu
+            finden, meldet der Build, dass die Prüfsummen nicht geprüft
+            wurden, und läuft weiter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine DSSSL-Satzmaschine, nur zum Erzeugen</dt>
+<dd class="listitem"><p class="para">Die erzeugten Quellen liegen im Repository, ein Build
+            braucht also keine Satzmaschine. Wer die Grammatik oder einen
+            literaten Test ändert, braucht eine
+            (<a class="xref" href="dev-building.htm#dev-building-mkp">Abschnitt 2.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wie das auf welchem System heißt, sagt das Installationsskript
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> für den Fall, dass es
+      aus den Quellen baut:</p>
+<pre class="programlisting">
+<code class="language-sh">brew install llvm@<span class="n">21</span>                                   <span class="c"># macOS</span>
+sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-dev lld-<span class="n">21</span> clang      <span class="c"># Ubuntu</span></code></pre>
+<p class="para">Unter Windows läuft der Build in Git Bash, mit den Programmen
+      aus dem Installationsprogramm von LLVM und den Visual Studio
+      Build Tools (<a class="xref" href="dev-building.htm#dev-building-windows">Abschnitt 2.11</a>).</p>
+</section>
+<section id="dev-building-llvm-env" class="section">
+<h2 class="title"><span class="label">2.2. </span>Wie LLVM gefunden wird</h2>
+<p class="para"><span id="dev-building-llvm-env-indexterm-1" class="indexterm"></span>Jedes Skript, das LLVM braucht, liest
+      <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> ein
+      (<b class="command">source</b>). Dieses sucht das Verzeichnis, in dem
+      LLVM 21 installiert ist, in der folgenden Reihenfolge und nimmt das
+      erste, das es findet:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><span id="dev-building-llvm-env-indexterm-2" class="indexterm"></span>die Variable <code class="envar">LLVM_PREFIX</code>, dann
+        <code class="envar">LLVM21</code>, falls eine von ihnen gesetzt
+        ist;</p>
+</li>
+<li class="listitem"><p class="para">was <b class="command">bre<span class="nb">w --p</span>refi<span class="nb">x l</span>lvm@21</b>
+        ausgibt;</p>
+</li>
+<li class="listitem"><p class="para">das Verzeichnis
+        <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ib/<wbr>llvm<span class="nb">-2</span>1</code>;</p>
+</li>
+<li class="listitem"><p class="para">was <b class="command">llvm<span class="nb">-c</span>onfig<span class="nb">-2</span><span class="nb">1 --p</span>refix</b>
+        ausgibt;</p>
+</li>
+<li class="listitem"><p class="para">was <b class="command">llvm<span class="nb">-c</span>onfi<span class="nb">g --p</span>refix</b>
+        ausgibt, falls die Version dieses Programms mit 21
+        beginnt.</p>
+</li>
+</ol>
+</div>
+<p class="para">In diesem Verzeichnis, dann im <code class="envar">PATH</code> unter einem
+      Namen mit der Version (<b class="command">llc<span class="nb">-2</span>1</b>), sucht es
+      <b class="command">llc</b>, und auf dieselbe Weise
+      <b class="command">opt</b>, <b class="command">llvm<span class="nb">-l</span>ink</b> und
+      <b class="command">llvm<span class="nb">-s</span>plit</b>. Die Bibliothek wird im Verzeichnis
+      <code class="filename made">lib</code> darunter erwartet; enthält
+      dieses kein <code class="literal">libLLVM</code> – manche Systeme haben es in
+      <code class="filename made">lib64</code> –, wird das
+      <b class="command">llvm<span class="nb">-c</span>onfi<span class="nb">g --l</span>ibdir</b> desselben Verzeichnisses
+      aufgerufen. Jedes Ergebnis ist eine Variable, die ein Aufrufer
+      stattdessen vorher setzen kann: <code class="envar">LLC</code>,
+      <code class="envar">OPT</code>, <code class="envar">LLVM_LINK</code>,
+      <code class="envar">LLVM_SPLIT</code>, <code class="envar">LLVM_LIBDIR</code>,
+      <code class="envar">LLVM_LIBNAME</code>. Die Version ist eine einzige Zahl im
+      Skript, <code class="envar">LLVM_MAJOR</code>.</p>
+<p class="para">Hat das Skript ein Verzeichnis und ein <b class="command">llc</b>
+      gefunden, gibt es eine Zeile aus und setzt
+      <code class="literal">llvm_env_ok</code> auf 1; auf einem Mac mit dem LLVM
+      von Homebrew lautet die Zeile</p>
+<pre class="screen">
+llvm-env: prefix=/opt/homebrew/opt/llvm@21  llc=/opt/homebrew/opt/llvm@21/bin/llc  lib=/opt/homebrew/opt/llvm@21/lib (-lLLVM-21)</pre>
+<p class="para">Fehlt eines der beiden, meldet es, welches, und setzt
+      <code class="literal">llvm_env_ok</code> auf 0;
+      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> und
+      <code class="filename">tools/<wbr>bootstrap.sh</code> brechen dann ab. Die
+      anderen drei Werkzeuge sind entbehrlich, und ihr Fehlen wird nicht
+      gemeldet. Die Meldung
+      <samp class="computeroutput">llc (LLVM 21) not found</samp> (llc nicht
+      gefunden) liest sich, als läge es am <code class="envar">PATH</code>; ebenso
+      oft ist aber ein Paket nicht installiert: Eine Distribution kann
+      die Werkzeuge und die Bibliothek auf zwei Pakete verteilen, und die
+      Bibliothek kann allein vorhanden sein, weil etwas anderes sie
+      gebraucht hat.</p>
+</section>
+<section id="dev-building-build" class="section">
+<h2 class="title"><span class="label">2.3. </span>Das Skript <code class="filename">build.sh</code></h2>
+<p class="para"><span id="dev-building-build-indexterm-1" class="indexterm"></span>Das Skript in der Wurzel des Quellbaums tut drei Dinge
+      nacheinander und bricht beim ersten ab, das misslingt:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="filename">mkp</code> schreibt die erzeugten
+        Quellen
+        (<a class="xref" href="dev-building.htm#dev-building-mkp">Abschnitt 2.5</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> baut
+        die drei Programme aus dem Seed, den Compiler als
+        <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>
+        (<a class="xref" href="dev-building.htm#dev-building-from-seed">Abschnitt 2.4</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tools/<wbr>interfaces.sh</code> schreibt
+        mit diesem Compiler die Schnittstellen der Pakete in den Cache
+        (<a class="xref" href="dev-building.htm#dev-building-interfaces">Abschnitt 2.10</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Mit <b class="command">.<span class="nb">/b</span>uild.s<span class="nb">h t</span>est</b> aufgerufen, lässt es
+      danach vier Suiten mit dem Compiler laufen, den es gebaut hat:
+      <code class="filename">tests/<wbr>regress/<wbr>run.sh</code>,
+      <code class="filename">tests/<wbr>selfhosted/<wbr>run.sh</code>,
+      <code class="filename">tests/<wbr>target/<wbr>run.sh</code> und
+      <code class="filename">tests/<wbr>fiber/<wbr>run.sh</code>
+      (<a class="xref" href="dev-testing.htm">Kapitel 4</a>).</p>
+<p class="para">Was es baut, ist der Compiler <em class="emphasis">des Seeds</em>:
+      Die Quellen unter <code class="filename">packages/<wbr>scalyc/</code> kompiliert
+      es nicht. Eine Änderung am Compiler wird von
+      <code class="filename">tools/<wbr>bootstrap.sh</code> kompiliert
+      (<a class="xref" href="dev-building.htm#dev-building-bootstrap">Abschnitt 2.6</a>).</p>
+</section>
+<section id="dev-building-from-seed" class="section">
+<h2 class="title"><span class="label">2.4. </span>Vom Seed zu drei Programmen</h2>
+<p class="para"><span id="dev-building-from-seed-indexterm-1" class="indexterm"></span><span id="dev-building-from-seed-indexterm-2" class="indexterm"></span><span id="dev-building-from-seed-indexterm-3" class="indexterm"></span><span id="dev-building-from-seed-indexterm-4" class="indexterm"></span><span id="dev-building-from-seed-indexterm-5" class="indexterm"></span><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> bekommt als
+      einziges Argument den Ort des Compilers, ohne Angabe
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>, und legt das
+      Werkzeug und den Sprachserver daneben. Jedes Programm hat eine
+      eigene Wurzeldatei; sie kommt zu den Dateien hinzu, die sich die
+      drei teilen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 80%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Programm</th>
+<th class="entry" scope="col">die Dateien von <code class="filename">seed/</code>, aus denen es besteht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">scalyc</b></td>
+<td class="entry"><code class="filename">seed<span class="nb">/m</span>ain.ll</code>, <code class="filename">seed<span class="nb">/s</span>calyc.ll</code>, <code class="filename">seed<span class="nb">/s</span>caly.ll</code></td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">scaly</b></td>
+<td class="entry"><code class="filename">seed<span class="nb">/s</span>caly_<wbr>main.ll</code>, <code class="filename">seed<span class="nb">/s</span>calyc.ll</code>, <code class="filename">seed<span class="nb">/s</span>caly.ll</code></td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">scalyls</b></td>
+<td class="entry"><code class="filename">seed<span class="nb">/s</span>calyls_<wbr>main.ll</code>, <code class="filename">seed<span class="nb">/s</span>calyls.ll</code>, <code class="filename">seed<span class="nb">/j</span>son.ll</code>, <code class="filename">seed<span class="nb">/s</span>calyc.ll</code>, <code class="filename">seed<span class="nb">/s</span>caly.ll</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Skript geht so vor:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es sucht LLVM
+          (<a class="xref" href="dev-building.htm#dev-building-llvm-env">Abschnitt 2.2</a>) und prüft die
+          Dateien des Seeds an <code class="filename">seed<span class="nb">/S</span>HA256SUMS</code>.
+          Eine Datei, deren Prüfsumme nicht stimmt, beendet den
+          Build.</p>
+</li>
+<li class="listitem"><p class="para">Es baut die fünf Objektdateien, die nicht im Seed stehen:
+          die vier nativen Objektdateien des Laufzeitsystems und die
+          Objektdatei der einen C++-Datei
+          (<a class="xref" href="dev-building.htm#dev-building-native">Abschnitt 2.8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-building-from-seed-indexterm-6" class="indexterm"></span>Es macht aus der IR eines Programms Objektdateien. Wurden
+          <b class="command">opt</b> und <b class="command">llvm<span class="nb">-l</span>ink</b>
+          gefunden, verbindet <b class="command">llvm<span class="nb">-l</span>ink</b> die Dateien
+          des Programms zu einem Modul, <b class="command">op<span class="nb">t -O</span>2</b>
+          optimiert es, und <b class="command">llc</b> bekommt das Ergebnis
+          – über <code class="filename">tools/<wbr>llc-<wbr>split.sh</code>. Dieses Skript
+          zerlegt das optimierte Modul, wenn
+          <b class="command">llvm<span class="nb">-s</span>plit</b> gefunden wurde, in so viele
+          Teile, wie der Rechner Prozessoren hat, und lässt für jeden
+          Teil ein <b class="command">llc</b> laufen, alle gleichzeitig. Beim
+          Compiler und beim Werkzeug rahmen zwei Änderungen am Text der
+          IR diesen Vorgang ein, damit ein Programm, das in ihnen
+          ausgeführt wird, das Laufzeitsystem findet
+          (<a class="xref" href="dev-building.htm#dev-building-weak-before-link">Abschnitt 2.12.7</a>). Fehlt eines
+          der beiden Werkzeuge, geht jede Datei des Seeds für sich durch
+          <b class="command">llc</b>, und nichts wird optimiert.</p>
+</li>
+<li class="listitem"><p class="para">Es linkt: die Objektdateien des Programms, die fünf
+          Objektdateien aus Schritt 2, <code class="literal">libLLVM</code> und
+          zuletzt die Mathematikbibliothek
+          (<a class="xref" href="dev-building.htm#dev-building-lm-last">Abschnitt 2.12.8</a>). Unter Linux steht auf
+          der Kommandozeile außerdem <code class="option"><span class="nb">-r</span>dynamic</code>; diese
+          Option bringt die Funktionen des Laufzeitsystems in die
+          Tabelle, in der ein Programm, das im Compiler ausgeführt wird,
+          sie nachschlägt.</p>
+</li>
+<li class="listitem"><p class="para">Es kopiert den Compiler nach
+          <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code> und
+          schreibt einen Schlüssel daneben, damit der nächste Bootstrap
+          nicht denselben Compiler noch einmal baut
+          (<a class="xref" href="dev-building.htm#dev-building-bootstrap">Abschnitt 2.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">Mit dem Compiler, den es gerade gebaut hat, baut es das
+          Laufzeitarchiv,
+          <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>
+          (<a class="xref" href="dev-building.htm#dev-building-archive">Abschnitt 2.7</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Auf dem Weg über <b class="command">opt</b> werden das Werkzeug und
+      der Sprachserver gleichzeitig mit dem Compiler gebaut, beide im
+      Hintergrund, und ihre Ausgaben werden gezeigt, wenn sie fertig
+      sind; scheitert eines von beiden, wird das zum Status des Skripts.
+      Was den Build verändert:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALYC_<wbr>NO_OPT</code><code class="literal">=1</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-from-seed-indexterm-7" class="indexterm"></span>Kein Programm wird als Ganzes optimiert, obwohl die
+          Werkzeuge vorhanden sind; auch das Laufzeitarchiv wird nicht
+          optimiert.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALYC_<wbr>SEED_<wbr>NO_<wbr>SCALYLS</code><code class="literal">=1</code>, <code class="envar">SCALYC_<wbr>SEED_<wbr>NO_TOOL</code><code class="literal">=1</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-from-seed-indexterm-8" class="indexterm"></span><span id="dev-building-from-seed-indexterm-9" class="indexterm"></span>Lassen den Sprachserver beziehungsweise das Werkzeug weg.
+          <code class="filename">tools/<wbr>bootstrap.sh</code> setzt beide, wenn es
+          seinen ersten Compiler baut, denn dieser braucht keines von
+          beiden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALYC_<wbr>LLC_<wbr>SPLIT</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-from-seed-indexterm-10" class="indexterm"></span>Die Anzahl der Teile, in denen der Code erzeugt wird; 1
+          bedeutet ein einziges <b class="command">llc</b> für das ganze
+          Modul. Vorgabe ist die Anzahl der Prozessoren des
+          Rechners.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="envar">SCALY_<wbr>STATIC_LLVM</code><code class="literal">=1</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-from-seed-indexterm-11" class="indexterm"></span>LLVM wird in die Programme gelinkt, statt aus seiner
+          gemeinsam genutzten Bibliothek geladen zu werden; so sind die
+          Programme eines Release gebaut
+          (<a class="xref" href="dev-release.htm">Kapitel 17</a>). Das Linken braucht dann
+          <b class="command">llvm<span class="nb">-c</span>onfig</b>, das die statischen Bibliotheken
+          nennt, und wird vom C++-Compiler ausgeführt, der die
+          C++-Bibliothek mitbringt, auf der LLVM aufbaut.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-building-mkp" class="section">
+<h2 class="title"><span class="label">2.5. </span>Erzeugen: <code class="filename">mkp</code> und <code class="filename">mkt</code></h2>
+<p class="para"><span id="dev-building-mkp-indexterm-1" class="indexterm"></span><span id="dev-building-mkp-indexterm-2" class="indexterm"></span><code class="filename">mkp</code> schreibt die Dateien aus
+      <a class="xref" href="dev-overview.htm#dev-overview-generated">Abschnitt 1.5</a> in fünf Läufen einer
+      DSSSL-Satzmaschine, einem über die Grammatik und je einem über die
+      vier Testdokumente. <code class="filename">mkt</code> ist dasselbe Skript
+      unter einem zweiten Namen: Es startet <code class="filename">mkp</code> mit
+      seinen Argumenten.</p>
+<p class="para">Die Satzmaschine ist dazzle, das ein eigenes Repository hat. Das
+      Skript nimmt das Programm, das <code class="envar">DAZZLE</code> nennt, ohne
+      Angabe <code class="filename made">scalyc/<wbr>build/<wbr>dazzle</code>. Liegt
+      eine Arbeitskopie von dazzle neben dieser
+      (<code class="filename made">..<span class="nb">/d</span>azzle</code>, oder wo
+      <code class="envar">DAZZLE_REPO</code> es angibt) und ist ein Compiler gebaut
+      (<code class="envar">SCALYC</code>, ohne Angabe
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>), so baut das
+      Skript die Satzmaschine zuerst dort, mit dem Compiler und dem
+      Standardpaket dieses Quellbaums – wenn es noch keine Satzmaschine
+      gibt oder wenn eine Quelldatei jener Arbeitskopie oder von
+      <code class="filename">packages/<wbr>scaly/</code> neuer ist als sie. Was dieser
+      Build ausgibt, kommt nach
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/m</span>kp-<wbr>dazzle-<wbr>build.log</code>;
+      scheitert er, meldet das Skript das, zeigt die letzten Zeilen des
+      Protokolls und macht mit dem weiter, was es hat.</p>
+<p class="para">Dann sagt es in einer Zeile, was es tun wird, und dabei gibt es
+      drei Fälle. Mit einer Satzmaschine an ihrem Platz:</p>
+<pre class="screen">
+mkp: codegen via scalyc/build/dazzle (dazzle)</pre>
+<p class="para">Ohne sie, aber mit einem <b class="command">openjade</b> im
+      <code class="envar">PATH</code>, fragt das Skript dieses Programm nach Namen
+      und Version und nimmt es nur, wenn es der Build ist, mit dem die
+      Dateien im Repository erzeugt wurden
+      (<a class="xref" href="dev-building.htm#dev-building-engine-named">Abschnitt 2.12.10</a>); ein anderes wird
+      abgelehnt, und in den eckigen Klammern stehen der Name und die
+      Version, die es genannt hat – hier die des Programms auf einem
+      bestimmten Rechner:</p>
+<pre class="screen">
+mkp: skipping codegen — openjade on PATH is [openjade 1.3.2], not the porting-source build the committed goldens came from (the generated files stay valid)</pre>
+<p class="para">Und wenn beides fehlt:</p>
+<pre class="screen">
+mkp: skipping codegen — no DSSSL engine (the committed generated files stay valid)</pre>
+<p class="para">In den letzten beiden Fällen endet das Skript mit Status 0 und
+      hat nichts geändert; bei einer frischen Arbeitskopie, die noch
+      keinen Compiler hat, um eine Satzmaschine zu bauen, liegt einer
+      dieser beiden Fälle vor. Deshalb darf
+      <code class="filename">build.sh</code> mit diesem Skript beginnen.</p>
+<p class="para"><span id="dev-building-mkp-indexterm-3" class="indexterm"></span>Die Satzmaschine schreibt jede Datei neu, ob sich deren
+      Inhalt geändert hat oder nicht. Das Skript legt deshalb vor den
+      Läufen Kopien von elf der erzeugten Dateien beiseite und legt
+      danach jede Kopie zurück, deren Inhalt die Satzmaschine genauso
+      wieder geschrieben hat. So behält eine unveränderte Datei die Zeit
+      ihrer letzten Änderung, und alles, was sich nach diesen Zeiten
+      richtet – auch die Frage des Skripts selbst, ob die Satzmaschine
+      älter ist als ihre Quellen –, sieht nur, was sich geändert hat.
+      Unter Windows entfernt das Skript außerdem in jeder Datei, die die
+      Läufe geschrieben haben, den Wagenrücklauf am Ende jeder Zeile,
+      denn die Satzmaschine beendet eine Zeile dort so, wie dieses System
+      es tut, und das Repository enthält nur Zeilenvorschübe.</p>
+</section>
+<section id="dev-building-bootstrap" class="section">
+<h2 class="title"><span class="label">2.6. </span>Den Compiler kompilieren: <code class="filename">tools/<wbr>bootstrap.sh</code></h2>
+<p class="para"><span id="dev-building-bootstrap-indexterm-1" class="indexterm"></span><span id="dev-building-bootstrap-indexterm-2" class="indexterm"></span>Der Compiler des Seeds ist nicht mehr der Compiler der
+      Quellen, sobald eine Zeile von
+      <code class="filename">packages/<wbr>scalyc/</code> geändert ist.
+      <code class="filename">tools/<wbr>bootstrap.sh</code> kompiliert die Quellen: Der
+      aus dem Seed gebaute Compiler, die Wurzel, kompiliert das Paket zu
+      einem ersten Compiler, Stufe 1, und dieser kompiliert das Paket
+      noch einmal zu Stufe 2. Warum es zwei sind und was ihr Vergleich
+      beweist, steht in <a class="xref" href="dev-seed.htm">Kapitel 3</a>. Für alle, die bauen,
+      zählt, was das Skript hinterlässt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code></td>
+<td class="entry">der Compiler des Seeds, mit seinem Schlüssel aufbewahrt und wiederverwendet, solange die drei Dateien des Seeds, aus denen der Compiler besteht, das Skript, das ihn baut, und die eine C++-Datei unverändert sind (<code class="filename">tools/<wbr>seed-<wbr>root-<wbr>key.sh</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</code>, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage1</code></td>
+<td class="entry">der Compiler der Quellen und sein Werkzeug, von der Wurzel gebaut</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage2</code></td>
+<td class="entry">dasselbe, von Stufe 1 gebaut; mit diesen Programmen laufen die Suiten, wenn ihnen kein Compiler übergeben wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code></td>
+<td class="entry">das Laufzeitarchiv, von Stufe 1 kompiliert</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Stufe entsteht in zwei Schritten: Zuerst wird das Paket
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc<wbr>.scaly</code> zu einer
+      einzigen Objektdatei kompiliert und mit der Objektdatei der
+      C++-Datei in ein Archiv gelegt; danach wird jede der beiden
+      Wurzeldateien, <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>main<wbr>.scaly</code>
+      und <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scaly_<wbr>main<wbr>.scaly</code>,
+      kompiliert und gegen dieses Archiv und
+      <code class="literal">libLLVM</code> gelinkt. Keine Stufe wird optimiert; der
+      Compiler einer Stufe ist langsamer als
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> und braucht
+      mehr Stack (<a class="xref" href="dev-building.htm#dev-building-stack">Abschnitt 2.12.12</a>).</p>
+<p class="para"><b class="command">tools/<wbr>bootstrap.s<span class="nb">h --s</span>tage1</b> endet, wenn
+      Stufe 1 und ihr Laufzeitarchiv vorhanden sind. Es entfernt Stufe 2,
+      damit keine Suite einen Compiler nimmt, der älter ist als die
+      Quellen (<a class="xref" href="dev-building.htm#dev-building-no-old-product">Abschnitt 2.12.6</a>); einer
+      Suite wird <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</code> dann
+      ausdrücklich übergeben.</p>
+</section>
+<section id="dev-building-archive" class="section">
+<h2 class="title"><span class="label">2.7. </span>Das Laufzeitarchiv</h2>
+<p class="para"><span id="dev-building-archive-indexterm-1" class="indexterm"></span><span id="dev-building-archive-indexterm-2" class="indexterm"></span>Wenn <b class="command">scalyc</b> ein Programm linkt, setzt
+      es ein Archiv mit auf die Kommandozeile, das das Standardpaket und
+      das Laufzeitsystem enthält:
+      <code class="filename made">libscaly.a</code>. Es enthält</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">das Standardpaket als eine einzige Objektdatei,
+        kompiliert aus
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly<wbr>.scaly</code> mit
+        <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> und <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>
+        (<a class="xref" href="dev-building.htm#dev-building-archive-flags">Abschnitt 2.12.3</a>);</p>
+</li>
+<li class="listitem"><p class="para">die nativen Objektdateien des Laufzeitsystems: den
+        Wechsel zwischen Fibers, die ereignisgesteuerte Ein- und Ausgabe,
+        die Kalenderzeit, den Auffangpunkt eines Laufzeitfehlers,
+        unter macOS den Host der Grafikkarte und unter Windows die
+        Funktionen von POSIX, die diesem System fehlen
+        (<a class="xref" href="dev-building.htm#dev-building-native">Abschnitt 2.8</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-building-archive-indexterm-3" class="indexterm"></span><span id="dev-building-archive-indexterm-4" class="indexterm"></span>Wo der Compiler es sucht, entscheidet
+      <code class="methodname">cli.runtime_<wbr>archive_path</code>: Ist
+      <code class="envar">SCALY_HOME</code> gesetzt, unter
+      <code class="filename made">$SCALY_<wbr>HOME/<wbr>lib/<wbr>libscaly.a</code>; sonst
+      unter <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. Für eine
+      Windows-Zielplattform heißt die Datei
+      <code class="filename made">libscaly.lib</code>, und ohne
+      <code class="envar">SCALY_HOME</code> liegt sie in dem Verzeichnis, das
+      <code class="envar">TMP</code> nennt, sonst in dem, das <code class="envar">TEMP</code>
+      nennt. Der Compiler legt das Archiv nicht selbst an; das tun
+      Skripte, und zu einem Build gehören diese vier:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 33%"><col style="width: 33%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Skript</th>
+<th class="entry" scope="col">das Archiv</th>
+<th class="entry" scope="col">das Standardpaket darin</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></td>
+<td class="entry"><code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code></td>
+<td class="entry">optimiert, wenn <b class="command">opt</b> gefunden wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>bootstrap.sh</code></td>
+<td class="entry"><code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code></td>
+<td class="entry">nicht optimiert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>install.sh</code></td>
+<td class="entry"><code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> in der Arbeitskopie</td>
+<td class="entry">nicht optimiert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>win-<wbr>archive.sh</code></td>
+<td class="entry"><code class="filename made">libscaly.lib</code> in <code class="envar">TMP</code></td>
+<td class="entry">optimiert</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">tools/<wbr>cycle.sh</code>
+      (<a class="xref" href="dev-seed.htm">Kapitel 3</a>) legt ein weiteres an, am selben Ort und
+      auf dieselbe Weise wie der Bootstrap, und das Installationsskript
+      <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code> legt, wenn es aus dem
+      Seed baut, ein optimiertes in das Verzeichnis
+      <code class="filename made">lib</code> der Installation.</p>
+<p class="para">Das optimierte Standardpaket entsteht in vier Befehlen, weil das
+      eigene <code class="option"><span class="nb">-O</span>2</code> des Compilers für eine Bibliothek nicht
+      zu gebrauchen ist
+      (<a class="xref" href="dev-building.htm#dev-building-library-not-o2">Abschnitt 2.12.2</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">scalyc/build/scalyc -S --no-prelude --no-tests -o libscaly.ll packages/scaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scaly.scaly
+sed <span class="s">'s/^define linkonce_odr /define weak_odr /'</span> libscaly.ll &#62; libscaly_weak.ll
+opt -O2 libscaly_weak.ll -o libscaly_opt.bc
+llc -relocation-model=pic -O2 -filetype=obj libscaly_opt.bc -o /tmp/libscaly.o</code></pre>
+<p class="para">und danach die nativen Objektdateien und das Archiv:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/fcontext.sh /tmp/fcontext.o
+tools/eio.sh /tmp/eio.o
+tools/ctime.sh /tmp/ctime.o
+tools/panic.sh /tmp/panic.o
+GPU_O=$(tools/gpu.sh /tmp/gpu.o)
+rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /tmp/eio.o /tmp/ctime.o /tmp/panic.o <span class="e">$GPU_O</span></code></pre>
+<p class="para">Wie das Archiv kompiliert wurde, wirkt sich auf jedes Programm
+      aus, das damit gelinkt wird: Eine Funktion des Standardpakets, die
+      nicht generisch ist, wird nur einmal kompiliert, nämlich in das
+      Archiv, und die Optimierungsstufe, mit der ein Programm kompiliert
+      wird, erreicht sie nicht.</p>
+<p class="para">Das Werkzeug linkt das Archiv nicht.
+      <b class="command">scal<span class="nb">y b</span>uild</b> kompiliert jedes Paket, das ein
+      Programm benutzt, zu einer Objektdatei in seinem Cache, die nativen
+      Dateien des Pakets ebenso, und linkt diese Objektdateien
+      (<a class="xref" href="dev-cli.htm">Kapitel 11</a>). Mit dem
+      Archiv wird gelinkt, was <b class="command">scalyc</b> selbst
+      kompiliert: die Stufen des Bootstraps und die Programme der Suiten,
+      denen ein Compiler übergeben wird.</p>
+</section>
+<section id="dev-building-native" class="section">
+<h2 class="title"><span class="label">2.8. </span>Die nativen Objektdateien</h2>
+<p class="para"><span id="dev-building-native-indexterm-1" class="indexterm"></span>Was das Laufzeitsystem für das System, auf dem ein Build
+      läuft, in C oder Assembler enthält, wird kompiliert, jede Datei von
+      einem eigenen Skript. Jedes bekommt als Argument die Objektdatei,
+      die es schreiben soll, und hat dafür eine Vorgabe unter
+      <code class="filename made"><span class="nb">/t</span>mp</code>; jedes kompiliert mit
+      <b class="command">clang</b> oder mit dem, was <code class="envar">CLANG</code>
+      nennt. (Die Dateien daneben, deren Name auf
+      <code class="literal">_wasm</code> endet, sind für ein Programm in einem
+      Browser bestimmt und gehen diese Skripte nichts an:
+      <a class="xref" href="dev-web.htm">Kapitel 16</a>.)</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Skript</th>
+<th class="entry" scope="col">was es kompiliert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>fcontext.sh</code></td>
+<td class="entry">den Wechsel vom Stack eines Fibers zu dem eines anderen, in Assembler: eine Datei für jede Aufrufkonvention unter <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/</code>, ausgewählt nach dem Rechner (<code class="filename made">fcontext_<wbr>arm64.S</code>, <code class="filename made">fcontext_<wbr>x86_64.S</code>) und unter Windows nach der Zielplattform des installierten <b class="command">clang</b> (<code class="filename made">fcontext_<wbr>arm64_<wbr>windows.S</code>, <code class="filename made">fcontext_<wbr>x86_64_<wbr>windows.S</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>eio.sh</code></td>
+<td class="entry">die ereignisgesteuerte Ein- und Ausgabe: <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>, worin der Präprozessor zwischen dem Verfahren von macOS und dem von Linux wählt; unter Windows eine andere Datei, <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>ctime.sh</code></td>
+<td class="entry">die Kalenderzeit: <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>time/<wbr>ctime.c</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>panic.sh</code></td>
+<td class="entry">den Auffangpunkt eines Laufzeitfehlers: <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>gpu.sh</code></td>
+<td class="entry">den Host der Grafikkarte, nur unter macOS: <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>. Das Skript gibt den Pfad der Objektdatei aus, die es geschrieben hat; auf einem anderen System schreibt es nichts und gibt nichts aus, sodass ein Aufrufer einfach ins Archiv legt, was es ausgegeben hat</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>posixcompat.sh</code></td>
+<td class="entry">nur unter Windows, anderswo abgelehnt: <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>posixcompat_<wbr>windows.c</code>, die Funktionen von POSIX, die das Laufzeitsystem aufruft und die der C-Bibliothek dieses Systems fehlen oder dort anders sind</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>wasmeh.sh</code></td>
+<td class="entry">die eine C++-Datei des Compilers (<a class="xref" href="dev-building.htm#dev-building-needs">Abschnitt 2.1</a>), mit <b class="command">clang++</b> oder mit dem, was <code class="envar">CLANGXX</code> nennt. Das Skript bricht mit einer Meldung ab, wenn die C++-Header von LLVM nicht gefunden werden. Seine Objektdatei gehört nicht zum Laufzeitarchiv: Ein Programm braucht sie nicht, wohl aber die drei Programme, die den Compiler enthalten</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Warum keine dieser Dateien in Scaly geschrieben ist, steht in
+      <a class="xref" href="dev-runtime.htm">Kapitel 12</a>.</p>
+<p class="para"><span id="dev-building-native-indexterm-2" class="indexterm"></span>Auf einem Mac werten die Skripte
+      <code class="envar">SCALY_ARCH</code> aus: Mit
+      <code class="literal">SCALY_<wbr>ARCH=x86_64</code> schreibt ein Rechner mit einem
+      Prozessor von Apple die Objektdateien für einen von Intel;
+      <code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code> linkt damit ein
+      Programm für diese Zielplattform und führt es aus. Dahinter steht
+      die Option <code class="option"><span class="nb">-a</span>rch</code> von <b class="command">clang</b> und
+      nichts weiter; auf einem anderen System lehnen die Skripte die
+      Variable ab und brechen ab, denn dort hätte sie keine Wirkung, und
+      das Archiv wäre das des Rechners selbst unter einem anderen
+      Namen.</p>
+<p class="para"><span id="dev-building-native-indexterm-3" class="indexterm"></span><span id="dev-building-native-indexterm-4" class="indexterm"></span>Ein weiteres Skript baut native Objektdateien für einen
+      anderen Zweck. Was ein Release für Windows ausliefert, enthält für
+      seine Architektur die Objektdatei jeder nativen Datei des
+      Standardpakets fertig, damit <b class="command">scal<span class="nb">y b</span>uild</b> dort
+      keinen C-Compiler für sie braucht
+      (<code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>windows.sh</code> ruft das Skript
+      auf; <a class="xref" href="dev-release.htm">Kapitel 17</a>). Der Befehl
+      <b class="command">tools/<wbr>native-<wbr>objects.sh
+      <var class="replaceable">Compiler</var>
+      <var class="replaceable">Zielverzeichnis</var></b> baut sie: Er
+      baut mit dem Werkzeug neben diesem Compiler ein kleines Programm in
+      einen frischen Cache, wobei <code class="envar">SCALY_HOME</code> auf das zu
+      füllende Verzeichnis gesetzt ist, und kopiert jede native
+      Objektdatei, die der Cache danach enthält, nach
+      <code class="filename made"><var class="replaceable">Zielverzeichnis</var>/<wbr>packages/<wbr><var class="replaceable">Paket</var>/<wbr><var class="replaceable">Version</var>/<wbr>_native/<wbr><var class="replaceable">System</var>-<wbr><var class="replaceable">Architektur</var>/</code>.
+      Welche Dateien eine Zielplattform braucht, wird so an einer
+      einzigen Stelle entschieden, in
+      <code class="methodname">tool.select_<wbr>native</code> des Werkzeugs; und
+      <code class="methodname">tool.native_<wbr>objects</code> linkt eine
+      Objektdatei, die es in jenem Verzeichnis findet, so wie sie ist,
+      statt die Quelldatei zu kompilieren
+      (<a class="xref" href="dev-building.htm#dev-building-no-objects-in-tree">Abschnitt 2.12.11</a>).</p>
+</section>
+<section id="dev-building-install" class="section">
+<h2 class="title"><span class="label">2.9. </span>Eine Arbeitskopie im <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></h2>
+<p class="para"><span id="dev-building-install-indexterm-1" class="indexterm"></span><span id="dev-building-install-indexterm-2" class="indexterm"></span><span id="dev-building-install-indexterm-3" class="indexterm"></span>Ein Compiler des Quellbaums findet die Pakete in dem
+      Verzeichnis, in dem er gestartet wird
+      (<a class="xref" href="dev-building.htm#dev-building-from-root">Abschnitt 2.12.9</a>).
+      <code class="filename">tools/<wbr>install.sh</code> macht die Programme einer
+      Arbeitskopie von überall aus benutzbar, ohne sie zu kopieren: Es
+      schreibt ein kleines Skript namens <b class="command">scalyc</b> und,
+      wenn die beiden anderen Programme gebaut sind, je eines namens
+      <b class="command">scaly</b> und <b class="command">scalyls</b> nach
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code> oder in das
+      Verzeichnis, das <code class="envar">BINDIR</code> nennt. Jedes setzt
+      <code class="envar">SCALY_HOME</code> auf die Arbeitskopie, sofern die Variable
+      nicht schon gesetzt ist, und startet das Programm dieses Namens in
+      <code class="filename made">scalyc/<wbr>build/</code>. So läuft nach einem
+      späteren Build das neue Programm, ohne eine zweite
+      Installation.</p>
+<p class="para">Zuvor baut das Skript aus dem Seed, falls
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> nicht
+      vorhanden ist, und legt in der Arbeitskopie ein Laufzeitarchiv an,
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code>, wo ein Compiler
+      es sucht, für den <code class="envar">SCALY_HOME</code> gesetzt ist. Das Skript
+      für <b class="command">scalyc</b> legt dieses Archiv wieder an, wenn es
+      fehlt. Ist das Verzeichnis nicht beschreibbar, werden die Dateien
+      mit <b class="command">sudo</b> dorthin verschoben.</p>
+<p class="para"><code class="filename">tools/<wbr>uninstall.sh</code> entfernt die drei
+      Skripte – nur solche, in deren Text steht, dass
+      <code class="filename">tools/<wbr>install.sh</code> sie geschrieben hat, sofern
+      nicht <code class="literal">FORCE=1</code> angegeben ist – und die
+      Laufzeitarchive, das der Arbeitskopie und das unter
+      <code class="filename made"><span class="nb">/t</span>mp</code>. Der Build in
+      <code class="filename made">scalyc/<wbr>build/</code> bleibt.</p>
+<p class="para">Dies ist nicht das Installationsskript, das ein Benutzer
+      ausführt. Jenes ist <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code>,
+      das fertige Programme in das Benutzerverzeichnis legt; davon
+      handelt das Buch <a class="xref" href="book-install.htm">„Installation“</a>, und wie das
+      Skript entsteht, steht in <a class="xref" href="dev-release.htm">Kapitel 17</a>.</p>
+</section>
+<section id="dev-building-interfaces" class="section">
+<h2 class="title"><span class="label">2.10. </span>Die Schnittstellen der Pakete</h2>
+<p class="para"><span id="dev-building-interfaces-indexterm-1" class="indexterm"></span><span id="dev-building-interfaces-indexterm-2" class="indexterm"></span><span id="dev-building-interfaces-indexterm-3" class="indexterm"></span>Der Compiler liest ein Paket, das ein Programm benutzt,
+      über die Schnittstelle des Pakets, wenn es eine gibt. Sie besteht
+      aus den Modulen des Pakets ohne die Rümpfe, die nicht generisch
+      sind, und hält fest, was der Compiler aus den Rümpfen ableitet und
+      ein Aufrufer wissen muss (<a class="xref" href="dev-modeler.htm">Kapitel 6</a>). Eine
+      Schnittstelle liegt nicht im Quellbaum. Sie liegt im Cache – dem
+      Verzeichnis, das <code class="envar">SCALY_<wbr>CACHE</code> nennt, sonst
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>cache</code> – unter einem
+      Schlüssel, der aus dem Compiler gebildet ist, der sie geschrieben
+      hat, aus dem Verzeichnis des Pakets und jeder Datei darin und aus
+      dem, was das Paket deklariert; deshalb kann keine veraltet
+      sein.</p>
+<p class="para">Das Werkzeug schreibt die Schnittstelle eines Pakets, wenn es
+      ein Paket kompiliert, dessen Schnittstelle im Cache fehlt. Die
+      Suiten kompilieren mit <b class="command">scalyc</b> und ohne Werkzeug,
+      und für sie schreibt <code class="filename">tools/<wbr>interfaces.sh</code> die
+      Schnittstellen der Pakete des Quellbaums: Es ruft den Compiler, der
+      ihm übergeben wird (ohne Angabe
+      <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>), mit
+      <code class="option"><span class="nb">--e</span>mit<span class="nb">-i</span>nterface</code> für die Wurzeldatei jedes Pakets
+      auf, wobei <code class="envar">SCALY_HOME</code> auf den Quellbaum gesetzt ist,
+      und gibt für jedes eine Zeile der Form
+      <samp class="computeroutput">interfaces: <var class="replaceable">Paket</var>: interface: <var class="replaceable">n</var> files <span class="nb">-&#62;</span> <var class="replaceable">Ort</var></samp>
+      aus. Die Pakete stehen im Skript, und zwar in einer Reihenfolge, in
+      der jedes nach denen kommt, die es deklariert: Der Schlüssel einer
+      Schnittstelle enthält die Schnittstellen dessen, was ihr Paket
+      deklariert; eine, die vor diesen geschrieben wird, läge also unter
+      einem Schlüssel, nach dem niemand fragt. Ein Paket, das eines
+      deklariert, das in der Liste hinter ihm steht, wird abgelehnt, und
+      ein neues Paket bekommt dort seinen Platz. Der Status ist 1, wenn
+      ein Paket gescheitert ist. <code class="filename">build.sh</code>,
+      <code class="filename">tools/<wbr>bar.sh</code> und
+      <code class="filename">tools/<wbr>seed.sh</code> führen das Skript aus.</p>
+<p class="para">Auch ohne die Schnittstellen lässt sich alles kompilieren; jedes
+      Paket wird dann aus seinen Quellen gelesen. Die einzige Stelle, die
+      auf ihnen besteht, ist das Erzeugen des Seeds
+      (<code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code> in
+      <code class="filename">tools/<wbr>seed.sh</code>,
+      <a class="xref" href="dev-seed.htm">Kapitel 3</a>).</p>
+</section>
+<section id="dev-building-windows" class="section">
+<h2 class="title"><span class="label">2.11. </span>Windows</h2>
+<p class="para"><span id="dev-building-windows-indexterm-1" class="indexterm"></span>Dieselben Skripte laufen unter Windows in Git Bash.
+      Installiert sind dort LLVM mit dem Installationsprogramm des
+      LLVM-Projekts, ein Visual Studio oder dessen Build Tools und ein
+      Windows SDK. Die
+      Skripte sind für ein Installationsprogramm geschrieben, das
+      <b class="command">clang</b>, <b class="command">lld<span class="nb">-l</span>ink</b>,
+      <b class="command">llvm<span class="nb">-a</span>r</b> und die Bibliothek der C-API mit ihrer
+      DLL enthält, aber weder <b class="command">llc</b> noch
+      <b class="command">opt</b> noch <b class="command">llvm<span class="nb">-l</span>ink</b>. Den
+      Unterschied gleichen die Skripte unter
+      <code class="filename">tools/</code> aus, deren Name mit
+      <code class="literal">win</code> beginnt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>win-<wbr>env.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-windows-indexterm-2" class="indexterm"></span>Wird in die Skripte eingelesen, die kompilieren oder
+            linken; auf einem anderen System tut es nichts. Es ermittelt,
+            was eine Entwickler-Eingabeaufforderung von Visual Studio
+            gesetzt hätte, und zwar jeweils nur, was fehlt:
+            <b class="command">clang</b> im <code class="envar">PATH</code>; das Tripel,
+            für das gebaut wird, <code class="envar">SCALY_<wbr>WIN_<wbr>TRIPLE</code> – das
+            ist die Zielplattform des installierten
+            <b class="command">clang</b> und nicht das, wofür der Rechner
+            sich ausgibt; die Verzeichnisse der Bibliotheken und Header
+            des neuesten Toolsets und SDK, angehängt an
+            <code class="envar">LIB</code> und <code class="envar">INCLUDE</code>
+            (<a class="xref" href="dev-building.htm#dev-building-windows-names">Abschnitt 2.12.14</a>); das
+            Verzeichnis <code class="filename">tools<span class="nb">/w</span>in/</code> am Ende des
+            <code class="envar">PATH</code>; ein Python, das startet. Es setzt
+            <code class="envar">SCALY_COFF</code> auf 1 und <code class="envar">SCALY_EXE</code>
+            auf <code class="literal">.exe</code>; beide Variablen werden von den
+            anderen Skripten abgefragt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>win<span class="nb">/a</span>r</code>, <code class="filename">tools/<wbr>win<span class="nb">/l</span>lc</code>, <code class="filename">tools/<wbr>win<span class="nb">/o</span>pt</code></dt>
+<dd class="listitem"><p class="para">Drei Programme, die die Skripte unter diesem Namen
+            aufrufen und die das Installationsprogramm nicht enthält,
+            jedes nur ein paar Zeilen, die eines aufrufen, das darin
+            enthalten ist: <b class="command">llvm<span class="nb">-a</span>r</b>,
+            <b class="command">clan<span class="nb">g -c</span></b> und
+            <b class="command">clan<span class="nb">g -e</span>mit<span class="nb">-l</span>lvm</b>. Die letzten beiden
+            nehmen nur die Argumente an, die ihnen die Skripte dieses
+            Quellbaums übergeben, und lehnen jedes andere mit einer
+            Meldung ab. <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> lässt
+            <code class="envar">LLC</code> und <code class="envar">OPT</code> auf sie zeigen,
+            sofern die Variablen nicht gesetzt sind, und hat keinen
+            Stellvertreter für <b class="command">llvm<span class="nb">-l</span>ink</b>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>win-<wbr>lto.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-windows-indexterm-3" class="indexterm"></span>Baut ein Programm aus Dateien mit IR;
+            <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> ruft es dort für
+            jedes der drei Programme auf. Jede Datei wird von
+            <b class="command">clan<span class="nb">g -f</span>lto=full</b> zu einer Objektdatei aus
+            Bitcode kompiliert, und der Linker verbindet sie, optimiert
+            und erzeugt den Code
+            (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Abschnitt 2.12.13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>win-<wbr>link.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-building-windows-indexterm-4" class="indexterm"></span><span id="dev-building-windows-indexterm-5" class="indexterm"></span>Die einzige Stelle, an der dort ein Skript ein Programm
+            linkt. Immer auf seiner Kommandozeile stehen die
+            Socket-Bibliothek des Systems, die Ressource, die UTF-8 zur
+            Codepage des Programms macht
+            (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>utf8.res</code>),
+            die Option, durch die zweimaliges Linken derselben Eingabe
+            dieselben Bytes ergibt, und ein Stack von 64 MB für das
+            Programm (<a class="xref" href="dev-building.htm#dev-building-stack">Abschnitt 2.12.12</a>). Mit
+            <code class="option"><span class="nb">--r</span>untime</code> fügt es das Laufzeitarchiv hinzu;
+            mit <code class="option"><span class="nb">--l</span>lvm</code> die Bibliothek der C-API, deren
+            DLL es neben das Programm kopiert, damit die DLL geladen
+            wird, gegen die gelinkt wurde, und nicht irgendeine, die im
+            <code class="envar">PATH</code> liegt; mit <code class="option"><span class="nb">--l</span>to</code> sind
+            seine Eingaben Bitcode. Ein Programm, das mit
+            <code class="option"><span class="nb">--l</span>lvm</code> und <code class="option"><span class="nb">--r</span>untime</code>
+            gelinkt ist, exportiert die Funktionen des Laufzeitsystems,
+            das es enthält, über eine Definitionsdatei, die das Skript
+            schreibt; denn ein Programm, das darin ausgeführt wird,
+            findet das Laufzeitsystem nur dort.</p>
+<p class="para"><span id="dev-building-windows-indexterm-6" class="indexterm"></span>Nennt <code class="envar">SCALY_<wbr>STATIC_<wbr>LLVM_DIR</code> ein
+            ausgepacktes Release von LLVM mit dessen statischen
+            Bibliotheken, so nimmt das Linken mit <code class="option"><span class="nb">--l</span>lvm</code>
+            diese und kopiert keine DLL.
+            <code class="filename">tests/<wbr>win32/<wbr>static-<wbr>llvm.sh</code> probiert das
+            Schritt für Schritt aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>win-<wbr>archive.sh</code></dt>
+<dd class="listitem"><p class="para">Baut das Laufzeitarchiv
+            <code class="filename made">libscaly.lib</code>
+            (<a class="xref" href="dev-building.htm#dev-building-archive">Abschnitt 2.7</a>): das Standardpaket
+            optimiert, die vier C-Dateien und den Assembler-Code für das
+            Tripel. Die C-Dateien werden mit <code class="option"><span class="nb">-W</span>all</code>,
+            <code class="option"><span class="nb">-W</span>extra</code> und <code class="option"><span class="nb">-W</span>error</code>
+            kompiliert: Eine Warnung ist ein Fehler.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>win-<wbr>undef.sh</code></dt>
+<dd class="listitem"><p class="para">Kein Teil eines Builds, sondern ein Messinstrument: Es
+            sagt für ein Tripel von Windows, welche Symbole beim Linken
+            des Laufzeitsystems gefunden werden müssen und ob jedes davon
+            von etwas im Quellbaum bereitgestellt wird.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">In <code class="filename">tools/<wbr>bootstrap.sh</code> ist darüber hinaus
+      zweierlei anders: Die Wurzel wird bei jedem Lauf neu gebaut, und
+      die Compiler der Stufen werden nicht, wie anderswo, vom Compiler
+      selbst gelinkt, sondern mit <code class="option"><span class="nb">-c</span></code> kompiliert und über
+      <code class="filename">tools/<wbr>win-<wbr>link.sh</code> gelinkt, das ihnen den Stack
+      gibt, den ein Compiler braucht.</p>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.12. </span>Was gelten muss</h2>
+<section id="dev-building-llvm-major" class="section">
+<h3 class="title"><span class="label">2.12.1. </span>LLVM hat Version 21, nicht 21 oder neuer</h3>
+<p class="para"><span id="dev-building-llvm-major-indexterm-1" class="indexterm"></span>Die Werkzeuge, die Bibliothek und die Header haben die
+        Hauptversion, die <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> in
+        <code class="envar">LLVM_MAJOR</code> nennt, und keine andere.</p>
+<p class="para">Bindend ist die Bibliothek. Der Compiler ruft ihre C-API über
+        die Namen der Funktionen auf; deklariert sind diese in
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>LLVM<wbr>.scaly</code>
+        und damit im Seed. Eine Funktion, die in einer anderen
+        Hauptversion anders heißt oder nicht mehr vorhanden ist, lässt
+        sich nicht linken. Die Bibliothek gibt auch die IR aus, ihre
+        Version bestimmt also, wie der Seed aussieht, Byte für Byte. Die
+        Werkzeuge lesen diesen Text nur, doch ein Werkzeug einer anderen
+        Hauptversion kann womöglich nicht lesen, was diese Bibliothek
+        geschrieben hat. Wer den Quellbaum auf eine andere Version
+        umstellt, stellt alle drei zugleich um, korrigiert, was sich nicht
+        mehr linken lässt, und erneuert den Seed
+        (<a class="xref" href="dev-seed.htm">Kapitel 3</a>).</p>
+<p class="para">Was sonst schiefgeht, zeigt sich beim ersten Schritt: Das
+        Skript findet kein LLVM dieser Version und meldet das, oder
+        <b class="command">llc</b> bricht bei der ersten Zeile des Seeds ab,
+        die es nicht lesen kann, oder das Linken endet mit einem Symbol,
+        das niemand definiert.</p>
+</section>
+<section id="dev-building-library-not-o2" class="section">
+<h3 class="title"><span class="label">2.12.2. </span>Eine Bibliothek wird nicht mit <code class="option"><span class="nb">-c -O</span>2</code> kompiliert</h3>
+<p class="para"><span id="dev-building-library-not-o2-indexterm-1" class="indexterm"></span><span id="dev-building-library-not-o2-indexterm-2" class="indexterm"></span>Kompiliert <b class="command">scalyc</b> ein Paket mit seinem
+        eigenen <code class="option"><span class="nb">-O</span>2</code> zu einer Objektdatei, so ist diese
+        leer. Eine optimierte Bibliothek entsteht stattdessen aus ihrer
+        IR: Diese wird mit <code class="option"><span class="nb">-S</span></code> geschrieben, jedes
+        <code class="literal">define linkonce_odr</code> darin wird in
+        <code class="literal">define weak_odr</code> geändert, und dann folgen
+        <b class="command">opt</b> und <b class="command">llc</b>
+        (<a class="xref" href="dev-building.htm#dev-building-archive">Abschnitt 2.7</a>).</p>
+<p class="para">Der Grund ist, wie der Compiler eine Funktion erzeugt. Die
+        Funktion <code class="function">main</code> eines Programms wird so
+        erzeugt, dass sie bleiben muss; eine Funktion, die in einem Paket
+        steht, wird als <code class="literal">linkonce_odr</code> erzeugt, und
+        damit darf der Optimierer sie verwerfen, wenn nichts im Modul auf
+        sie verweist. Eine Bibliothek hat keine Funktion
+        <code class="function">main</code>, also gibt es keine Funktion, die
+        bleiben muss und auf irgendetwas in ihr verweist. Einmal ohne und
+        einmal mit <code class="option"><span class="nb">-O</span>2</code> kompiliert, ergibt das
+        Standardpaket eine Objektdatei mit allen seinen Funktionen und
+        eine von einem Hundertstel der Größe, in der fast keine davon
+        steht. Der Compiler endet beide Male mit Status 0; nichts meldet, dass die
+        zweite Objektdatei leer ist, bis ein Programm gegen sie gelinkt
+        wird.</p>
+<p class="para">Dasselbe gilt unter Windows für die Dateien des Seeds, wo es
+        den Compiler seinen eigenen Eintrittspunkt kostet
+        (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Abschnitt 2.12.13</a>).</p>
+</section>
+<section id="dev-building-archive-flags" class="section">
+<h3 class="title"><span class="label">2.12.3. </span>Das Laufzeitarchiv wird mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> und <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code> kompiliert</h3>
+<p class="para"><span id="dev-building-archive-flags-indexterm-1" class="indexterm"></span><span id="dev-building-archive-flags-indexterm-2" class="indexterm"></span><span id="dev-building-archive-flags-indexterm-3" class="indexterm"></span>Jedes Skript, das
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly<wbr>.scaly</code> für das
+        Archiv kompiliert, gibt beide Optionen an. Ohne
+        <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> würde das Archiv ein zweites Mal
+        neben dem Programm definieren, was das Prelude in jedes Programm
+        bringt, darunter <code class="function">print</code> und
+        <code class="function">println</code>. Ohne <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>
+        stünden die Funktionen darin, die die Tests des Pakets ausführen;
+        sie verweisen auf generische Funktionen, die in einer Bibliothek
+        für keinen Typ instanziiert werden, und die eine Objektdatei des
+        Archivs hätte dann Symbole, die niemand definiert, und zwar bei
+        jedem Linken.</p>
+</section>
+<section id="dev-building-archive-own" class="section">
+<h3 class="title"><span class="label">2.12.4. </span>Das Laufzeitarchiv wird von dem Compiler gebaut, der damit linkt</h3>
+<p class="para"><span id="dev-building-archive-own-indexterm-1" class="indexterm"></span>Für das Archiv gibt es einen einzigen Ort,
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>, und dort liegt
+        das Archiv des Builds, der zuletzt gelaufen ist. Ein Compiler,
+        der gegen das Archiv eines älteren oder eines neueren Compilers
+        linkt, linkt ein Laufzeitsystem, das nicht zu dem passt, was er
+        erzeugt; wenn beide dieselbe generische Funktion definieren,
+        behält der Linker eine der zwei Kopien, womöglich die des
+        Archivs, und ein Fehler, der in den Quellen behoben ist, steckt
+        dann ohne jede Meldung wieder im Programm.</p>
+<p class="para">Deshalb baut <code class="filename">tools/<wbr>bootstrap.sh</code> das
+        Archiv mit Stufe 1 neu, bevor Stufe 1 die Stufe 2 linkt, und
+        deshalb bekommt eine Wurzel, die aus einem früheren Lauf
+        übernommen wird, ein eigenes Archiv, bevor sie Stufe 1 linkt. Wer
+        einen Compiler von Hand aufruft, nachdem ein anderer Build
+        gelaufen ist, baut zuerst mit diesem Compiler das Archiv.</p>
+</section>
+<section id="dev-building-one-at-a-time" class="section">
+<h3 class="title"><span class="label">2.12.5. </span>Immer nur ein Build: Die Skripte teilen sich feste Pfade</h3>
+<p class="para"><span id="dev-building-one-at-a-time-indexterm-1" class="indexterm"></span>Die Skripte schreiben unter Namen, die bei jedem Lauf
+        dieselben sind: das Laufzeitarchiv und die Objektdateien daneben,
+        die Objektdateien und Archive der Stufen
+        (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>c0.o</code>,
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>c1.o</code>,
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscalyc0.a</code>,
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscalyc1.a</code>), die Compiler
+        der Stufen und die Wurzel. Zwei Bootstraps zur selben Zeit, aus
+        zwei Arbeitskopien oder aus einer, schreiben einander in die
+        Dateien, und heraus kommt womöglich ein Compiler, der aus beiden
+        gemischt ist. Auf einem Rechner läuft also immer nur ein Build,
+        und eine zweite Arbeitskopie wartet. Anders ist es mit der
+        Objektdatei, die ein einzelner Kompiliervorgang auf dem Weg zu
+        einem Programm schreibt: In ihrem Namen steht die Prozessnummer
+        des Compilers.</p>
+</section>
+<section id="dev-building-no-old-product" class="section">
+<h3 class="title"><span class="label">2.12.6. </span>Ein Build, der scheitert, hinterlässt kein älteres Ergebnis</h3>
+<p class="para"><span id="dev-building-no-old-product-indexterm-1" class="indexterm"></span>Bevor <code class="filename">tools/<wbr>bootstrap.sh</code> eine Stufe
+        baut, entfernt es, was es gleich bauen wird – für Stufe 1 die
+        Objektdatei des Pakets und die zwei Programme, für Stufe 2 die
+        zwei Programme –, und danach prüft es, ob sie vorhanden sind. Die
+        Suiten nehmen <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>,
+        wenn ihnen kein Compiler übergeben wird, und der Status der
+        Befehle, die eine Stufe bauen, geht in der Pipe verloren, die die
+        Warnungen des Linkers herausfiltert: Ohne das Entfernen bliebe,
+        wenn sich die Quellen nicht kompilieren lassen, der Compiler des
+        letzten Laufs dort liegen, wo die Suiten suchen, und jede Suite
+        wäre bestanden, mit einem Compiler, der von der Änderung nichts
+        weiß. An diese Regel hält sich auch jeder neue Schritt
+        eines Build-Skripts, der ein Ergebnis schreibt: zuerst entfernen,
+        danach prüfen.</p>
+</section>
+<section id="dev-building-weak-before-link" class="section">
+<h3 class="title"><span class="label">2.12.7. </span>Was ein im Compiler ausgeführtes Programm braucht, bleibt im Compiler</h3>
+<p class="para"><span id="dev-building-weak-before-link-indexterm-1" class="indexterm"></span>Ein Programm, das <b class="command">scaly<span class="nb">c --r</span>un</b>,
+        <b class="command">scal<span class="nb">y r</span>un</b> oder die REPL im eigenen Prozess
+        ausführt, wird nicht gelinkt: Ruft es das Laufzeitsystem oder das
+        Standardpaket auf, wird der Aufruf zu der Funktion dieses Namens
+        im laufenden Compiler selbst aufgelöst. Der Compiler muss also
+        auch dann noch jede Funktion des Standardpakets als eigene
+        Funktion unter ihrem Namen enthalten, wenn er als Ganzes
+        optimiert worden ist – auch die, die der Compiler selbst nie
+        aufruft.</p>
+<p class="para">Dafür sorgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> mit
+        zwei Änderungen am Text der IR, und beide sind nötig. Vor
+        <b class="command">llvm<span class="nb">-l</span>ink</b> wird in jeder Datei für sich
+        <code class="literal">define linkonce_odr</code> in
+        <code class="literal">define weak_odr</code> geändert: Eine Funktion,
+        die verworfen werden darf, wird zu einer, die bleiben muss. Das
+        muss geschehen, bevor die Dateien verbunden werden, denn schon das Verbinden
+        verwirft, worauf nichts verweist. Nach <b class="command">opt</b>
+        wird jeder Definition das Attribut
+        <code class="literal">unnamed_addr</code> genommen, denn mit ihm macht der
+        Linker von macOS das Symbol lokal, und es ist nicht mehr über
+        seinen Namen zu finden. Am Sprachserver wird keine der beiden
+        Änderungen vorgenommen.</p>
+<p class="para">Lässt man sie weg, gelingt der Build, und der Compiler
+        kompiliert; nur ein Programm, das in ihm ausgeführt wird,
+        scheitert, und zwar an der ersten Funktion, die fehlt.
+        <code class="filename">tests/<wbr>jit/<wbr>run.sh</code> führt mit
+        <b class="command">scaly<span class="nb">c --j</span>it</b> Programme aus, die Speicher
+        anlegen, und sichert die Regel, wenn ihm
+        <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> übergeben
+        wird: Der Compiler, den es von sich aus nimmt, ist Stufe 2; diese
+        ist aus Objektdateien gelinkt und behält, wie die Suite darüber
+        sagt, jene Funktionen auch ohne die beiden Änderungen.
+        <code class="filename">tools/<wbr>bar.sh</code> lässt diese Suite nicht laufen;
+        wer diesen Teil von
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> ändert, startet sie
+        von Hand.</p>
+</section>
+<section id="dev-building-lm-last" class="section">
+<h3 class="title"><span class="label">2.12.8. </span>Die Mathematikbibliothek steht beim Linken zuletzt</h3>
+<p class="para"><span id="dev-building-lm-last-indexterm-1" class="indexterm"></span>Jeder Link-Befehl, der das Standardpaket einschließt,
+        endet mit <code class="option"><span class="nb">-l</span>m</code>, hinter den Objektdateien und
+        Archiven. Das Standardpaket ruft Funktionen der
+        Mathematikbibliothek von C auf; unter Linux stehen diese in einer
+        eigenen Bibliothek, und ein Linker, der seine Kommandozeile von
+        links nach rechts liest, nimmt aus einer Bibliothek nur, was noch
+        undefiniert ist, wenn er zu ihr kommt. Weil das Standardpaket im
+        Archiv eine einzige Objektdatei ist, braucht jedes Programm, das
+        irgendetwas daraus braucht, alles daraus. Fehlt
+        <code class="option"><span class="nb">-l</span>m</code>, scheitert das Linken unter Linux daran,
+        dass diese Funktionen undefiniert sind; und steht die Option vor
+        den Objektdateien, nimmt ein solcher Linker womöglich nichts aus
+        der Bibliothek. Unter macOS, wo die Funktionen in der Bibliothek des
+        Systems stehen, ist nichts zu bemerken. Auch wenn der Compiler
+        selbst linkt, endet der Befehl mit <code class="option"><span class="nb">-l</span>m</code>, hinter
+        jedem <code class="option"><span class="nb">-l</span></code>, das ihm übergeben wurde.</p>
+</section>
+<section id="dev-building-from-root" class="section">
+<h3 class="title"><span class="label">2.12.9. </span>Ein Compiler des Quellbaums läuft in der Wurzel des Quellbaums, und <code class="envar">SCALY_HOME</code> wird nicht exportiert</h3>
+<p class="para"><span id="dev-building-from-root-indexterm-1" class="indexterm"></span>Der Compiler sucht
+        <code class="filename made">packages/</code> in dem Verzeichnis,
+        das <code class="envar">SCALY_HOME</code> nennt, und ohne die Variable in
+        dem, in dem er gestartet wurde. Ein installierter Compiler setzt
+        die Variable selbst, nach dem Ort, an dem er liegt
+        (<code class="methodname">cli.adopt_home</code>); einer in
+        <code class="filename made">scalyc/<wbr>build/</code> oder
+        <code class="filename made"><span class="nb">/t</span>mp</code> hat keine Installation um
+        sich und tut das nicht. Die Skripte unter
+        <code class="filename">tools/</code> wechseln deshalb zuerst in die Wurzel
+        des Quellbaums und geben jeden Pfad von dort aus an;
+        <code class="filename">build.sh</code> und <code class="filename">mkp</code> tun
+        das nicht und werden in der Wurzel gestartet.</p>
+<p class="para">Die Variable entscheidet noch etwas Zweites: Ist sie gesetzt,
+        wird das Laufzeitarchiv unter
+        <code class="filename made">$SCALY_<wbr>HOME<span class="nb">/l</span>ib</code> erwartet
+        (<a class="xref" href="dev-building.htm#dev-building-archive">Abschnitt 2.7</a>), wohin weder der Build
+        aus dem Seed noch der Bootstrap es legt. Ein Skript, das die
+        Variable für ein einzelnes Programm braucht, setzt sie deshalb
+        nur für diesen Aufruf –
+        <code class="filename">tools/<wbr>interfaces.sh</code> tut das für den
+        Compiler, <code class="filename">mkp</code> für die Satzmaschine – und
+        exportiert sie nie: Jeder Compiler, der danach gestartet wird,
+        würde ein Archiv suchen, das nicht vorhanden ist, oder das
+        finden, das <code class="filename">tools/<wbr>install.sh</code> irgendwann in
+        der Arbeitskopie hinterlassen hat
+        (<a class="xref" href="dev-building.htm#dev-building-archive-own">Abschnitt 2.12.4</a>).</p>
+</section>
+<section id="dev-building-engine-named" class="section">
+<h3 class="title"><span class="label">2.12.10. </span>Nur die Satzmaschine, von der die Dateien im Repository stammen, erzeugt sie</h3>
+<p class="para"><span id="dev-building-engine-named-indexterm-1" class="indexterm"></span><span id="dev-building-engine-named-indexterm-2" class="indexterm"></span><code class="filename">mkp</code> schreibt Quellen, die im
+        Repository liegen, darunter den Parser. Es erzeugt sie mit dem
+        dazzle an seinem Platz oder mit einem
+        <b class="command">openjade</b>, das auf <code class="option"><span class="nb">-v</span></code> hin den
+        Namen <code class="literal">dazzle</code> oder die Version
+        <code class="literal">1.3.3<span class="nb">-p</span>re1</code> nennt; das ist der Build, von dem
+        dazzle portiert wurde. Jedes andere <b class="command">openjade</b>,
+        etwa das einer Distribution, wird mit Namen und Version abgelehnt, und
+        das Skript erzeugt nichts.
+        <code class="envar">MKP_OPENJADE_<wbr>VERSION</code> lässt mit Absicht eine
+        weitere Version zu.</p>
+<p class="para">Eine Satzmaschine, die nur ähnlich ist, würde dieselben
+        Dateien ein wenig anders schreiben, und der Unterschied käme
+        später als Änderung an Quellen zum Vorschein, die niemand
+        angetastet hat. Nichts zu erzeugen ist die sichere Seite, denn
+        was im Repository liegt, bleibt gültig. Die andere Hälfte sichert
+        <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>: dass die
+        Satzmaschine jede Datei im Repository Byte für Byte wiedergibt
+        (<a class="xref" href="dev-overview.htm#dev-overview-generated-edit">Abschnitt 1.6.1</a>).</p>
+</section>
+<section id="dev-building-no-objects-in-tree" class="section">
+<h3 class="title"><span class="label">2.12.11. </span>Im Quellbaum liegt keine fertige native Objektdatei</h3>
+<p class="para"><span id="dev-building-no-objects-in-tree-indexterm-1" class="indexterm"></span>Die Verzeichnisse
+        <code class="filename made">_native/</code> gibt es nur in dem, was
+        ausgeliefert wird. Das Werkzeug linkt eine Objektdatei, die es
+        dort findet, statt die Quelldatei dieses Namens zu kompilieren,
+        und prüft nichts weiter; in einer Arbeitskopie bliebe eine
+        geänderte C-Datei dann ohne jede Meldung unbeachtet, solange die
+        Objektdatei dort liegt.
+        <code class="filename">tools/<wbr>native-<wbr>objects.sh</code> lehnt ein
+        Verzeichnis ab, das eine Arbeitskopie von git ist. Die Suite
+        <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> sichert unter Windows die
+        andere Seite: Liegen die Objektdateien in einer Kopie des
+        Standardpakets, lässt sich ein Programm ohne C-Compiler im
+        <code class="envar">PATH</code> bauen, und der Cache enthält danach keine
+        native Objektdatei, die kompiliert wurde.</p>
+</section>
+<section id="dev-building-stack" class="section">
+<h3 class="title"><span class="label">2.12.12. </span>Der Compiler wird mit einem Stack von 64 MB kompiliert</h3>
+<p class="para"><span id="dev-building-stack-indexterm-1" class="indexterm"></span><span id="dev-building-stack-indexterm-2" class="indexterm"></span>Der Planner ruft sich für jede Ebene, in die ein Konstrukt
+        verschachtelt ist, einmal selbst auf, und in einer langen
+        Kette von <code class="literal">else if</code> ist jeder Zweig eine Ebene.
+        Ein großes Paket braucht dafür mehr Stack, als eine Shell einem
+        Programm von sich aus gibt, und die Compiler der Stufen, die
+        nicht optimiert sind, brauchen ein Mehrfaches dessen, was ein
+        optimierter Compiler braucht.
+        <code class="filename">tools/<wbr>bootstrap.sh</code> ruft deshalb
+        <b class="command">ulimi<span class="nb">t -s 6</span>5520</b> in jeder Shell auf, in der es
+        die Wurzel oder den Compiler einer Stufe für das Paket des
+        Compilers oder für das Standardpaket startet,
+        <code class="filename">tools/<wbr>interfaces.sh</code> tut es für jedes Paket,
+        und wer den Compiler einer Stufe von Hand aufruft, macht es
+        ebenso.</p>
+<p class="para">Der Compiler läuft nicht blind an das Ende seines Stacks. Der
+        Planner prüft auf jeder Ebene, wie viel er verbraucht hat, und
+        jenseits von vier Fünfteln der Grenze beendet er das Kompilieren
+        mit Status 17 und sagt, was zu tun ist. Die Variable
+        <code class="envar">SCALYC_<wbr>STACK_<wbr>BUDGET</code> legt diese Schwelle in Bytes
+        fest. Eine Datei der Suite <code class="filename">tests/<wbr>regress/</code>
+        ist eigens dazu da, dies zu sichern; mit der Schwelle, die sie
+        verlangt, meldet der Compiler:</p>
+<pre class="programlisting">
+<code class="language-sh">SCALYC_STACK_BUDGET=<span class="n">262144</span> scalyc -c -o deep.o tests/regress/xfail_nesting_too_deep.scaly</code></pre>
+<pre class="screen">
+scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte offset 1248
+  The planner recurses once per NESTING level of a construct. Planning this
+  one used 264 KB of stack, past the guard's budget of 256 KB.
+  What to do, in this order:
+    1. Give this run more stack:   ulimit -s 65520
+    2. Or reduce the nesting in that function. An else-if chain nests ONE level
+       per arm (about 15 KB of stack each, ~180 KB under the unoptimized
+       bootstrap compilers) - split it up or dispatch through a table.
+    3. If you are using /tmp/scalyc_stage1 or /tmp/scalyc_stage2 from
+       tools/bootstrap.sh: those are UNOPTIMIZED and need roughly 12x more
+       stack per level than scalyc/build/scalyc. Try the same command with
+       scalyc/build/scalyc before changing any source.
+  (SCALYC_STACK_BUDGET=&#60;bytes&#62; overrides the guard's budget.)</pre>
+<p class="para">Der Offset und die beiden Angaben in Kilobyte stammen von
+        einem bestimmten Compiler auf einem bestimmten Rechner: Wie viel
+        Stack eine Ebene braucht, hängt davon ab, wie der planende
+        Compiler gebaut wurde.</p>
+<p class="para">Unter Windows gibt es kein <b class="command">ulimit</b>: Die
+        Größe des Stacks wird beim Linken in das Programm geschrieben.
+        <code class="filename">tools/<wbr>win-<wbr>link.sh</code> gibt jedem Programm, das
+        es linkt, 64 MB, während der Compiler, wenn er selbst linkt,
+        einem Programm 8 MB gibt; deshalb werden die Compiler der Stufen
+        dort mit diesem Skript gelinkt.</p>
+</section>
+<section id="dev-building-windows-lto" class="section">
+<h3 class="title"><span class="label">2.12.13. </span>Unter Windows wird der Seed als ein Modul gelinkt und beim Linken optimiert</h3>
+<p class="para"><span id="dev-building-windows-lto-indexterm-1" class="indexterm"></span>Für Windows werden die Dateien des Seeds nicht einzeln zu
+        Objektdateien kompiliert und dann gelinkt. Den Grund nennen die
+        Skripte: Ein einziger Text des Seeds dient allen Zielplattformen,
+        deshalb steht an seinen Funktionen nichts, was einem Linker
+        dieses Systems sagt, wie er eine Funktion zusammenführen soll,
+        die in zwei Objektdateien steht, und ein solches Linken endet mit
+        doppelt definierten Symbolen.
+        <code class="filename">tools/<wbr>win-<wbr>lto.sh</code> übergibt dem Linker deshalb
+        Bitcode, und der Linker sieht ein einziges Modul.</p>
+<p class="para">Zweierlei steht in diesem Skript mit Absicht, und über beidem
+        steht dort der Grund. Die Dateien werden ohne Optimierung zu
+        Bitcode kompiliert, und <code class="option"><span class="nb">-O</span>2</code> steht erst beim
+        Linken: Ein Optimierer, der nur eine Datei sieht, verwirft, worauf
+        nur eine andere Datei verweist, und der Eintrittspunkt des
+        Compilers ist eine solche Funktion
+        (<a class="xref" href="dev-building.htm#dev-building-library-not-o2">Abschnitt 2.12.2</a>). Und bevor eine
+        Datei kompiliert wird, wird jede Deklaration einer Funktion
+        entfernt, deren Name sonst nirgends in der Datei vorkommt: In
+        einer Objektdatei hinterlässt eine solche Deklaration nichts, in
+        einem Modul aus Bitcode ist sie ein Symbol, dessen Definition der
+        Linker verlangt.</p>
+</section>
+<section id="dev-building-windows-names" class="section">
+<h3 class="title"><span class="label">2.12.14. </span>Ein Skript hängt an <code class="envar">LIB</code> und <code class="envar">INCLUDE</code> an und übergibt einem nativen Programm kein Argument, das mit einem Schrägstrich beginnt</h3>
+<p class="para"><span id="dev-building-windows-names-indexterm-1" class="indexterm"></span><span id="dev-building-windows-names-indexterm-2" class="indexterm"></span>Zwei Regeln für alle, die ein Skript schreiben, das in Git
+        Bash läuft.</p>
+<p class="para">Die Variablen <code class="envar">LIB</code>, <code class="envar">INCLUDE</code>,
+        <code class="envar">PATH</code> und <code class="envar">TMP</code> gehören dort dem System
+        und der Toolchain, und sie sind exportiert. Ein Skript, das
+        <code class="envar">LIB</code> einen Wert zuweist, nimmt dem Linker seine
+        Verzeichnisse, und als Erstes fehlt eine Bibliothek des Systems.
+        <code class="filename">tools/<wbr>win-<wbr>env.sh</code> hängt nur an, und auch das
+        nur, wenn in den beiden Variablen noch kein Verzeichnis des SDK
+        steht; auf eine leere Variable zu prüfen genügt nicht, denn die
+        Installation eines anderen Produkts kann dort ein eigenes
+        Verzeichnis hinterlassen haben. Ein Skript, das
+        <code class="envar">TMP</code> für ein eigenes temporäres Verzeichnis benutzt,
+        gibt dieses Verzeichnis an jeden Compiler weiter, den es startet,
+        und dieser sucht dann dort das Laufzeitarchiv; aus diesem Grund
+        hebt <code class="filename">tests/<wbr>platform.sh</code>, das die
+        Testskripte der Suiten einlesen, den Export der Variablen
+        auf.</p>
+<p class="para">Git Bash schreibt ein Argument, das mit einem Schrägstrich
+        beginnt, in einen Windows-Pfad um, bevor ein natives Programm es
+        zu sehen bekommt. Eine Option des Linkers wird deshalb mit einem
+        Bindestrich geschrieben (<code class="option"><span class="nb">-s</span>tack:</code>, nicht die Form
+        mit dem Schrägstrich), wie
+        <code class="filename">tools/<wbr>win-<wbr>link.sh</code> es durchweg tut.</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.13. </span>Was den Build sichert</h2>
+<p class="para">Ein Build hat keine eigene Suite; ihn sichert, was mit seinen
+      Ergebnissen geschieht. Der Lauf aller Suiten,
+      <code class="filename">tools/<wbr>bar.sh</code>, beginnt mit vier der Skripte
+      nacheinander – <code class="filename">mkp</code>,
+      <code class="filename">tools/<wbr>bootstrap.sh</code>,
+      <code class="filename">tools/<wbr>seed.sh</code>,
+      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> –, bevor
+      irgendeine Suite läuft
+      (<a class="xref" href="dev-testing.htm">Kapitel 4</a>, <a class="xref" href="dev-seed.htm">Kapitel 3</a>): Ist
+      ein Skript dieses Kapitels kaputt, bleibt der Lauf dort stehen.
+      Darüber hinaus gilt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code>
+        sichert, dass die Satzmaschine von <code class="filename">mkp</code> die
+        Dateien im Repository schreibt;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>jit/<wbr>run.sh</code>, dem der aus
+        dem Seed gebaute Compiler übergeben wird, sichert, dass dieser
+        noch das Laufzeitsystem für ein Programm enthält, das in ihm
+        ausgeführt wird; diese Suite wird von Hand gestartet
+        (<a class="xref" href="dev-building.htm#dev-building-weak-before-link">Abschnitt 2.12.7</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>target/<wbr>rosetta.sh</code> baut
+        die nativen Objektdateien mit <code class="envar">SCALY_ARCH</code>, linkt
+        ein Programm für die andere Architektur eines Mac und führt es
+        aus, und wenn das nicht laufen kann, meldet es, dass es den Test
+        überspringt;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>tool/<wbr>run.sh</code> sichert die
+        fertigen nativen Objektdateien, unter Windows;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>install/<wbr>run.sh</code> sichert
+        das Installationsskript, das ein Benutzer ausführt, und unter
+        vielem anderen, dass ein installierter
+        <b class="command">scalyc</b> ein Programm gegen das installierte
+        Laufzeitarchiv linkt
+        (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Von diesen fünf lässt <code class="filename">tools/<wbr>bar.sh</code>
+      <code class="filename">tests/<wbr>dazzle/<wbr>codegen/<wbr>run.sh</code> laufen, wenn eine
+      Arbeitskopie von dazzle gefunden wird, und
+      <code class="filename">tests/<wbr>tool/<wbr>run.sh</code>; die anderen drei gehören
+      nicht zu seinen Schritten.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-overview.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Woraus Scaly besteht</span></a><a rel="next" class="next" href="dev-seed.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Der Seed und der Bootstrap</span></a></nav>
+</footer>
+</body>
+</html>

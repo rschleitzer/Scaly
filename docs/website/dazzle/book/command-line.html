@@ -13,6 +13,7 @@
 <link rel="prev" href="reference.html" title="Part IV. Reference">
 <link rel="next" href="specifications.html" title="Chapter 34. Stylesheets as Documents">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/command-line.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 33. The Command Line</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/command-line.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="command-line" class="chapter">
@@ -1054,16 +1056,15 @@ dazzle:bad.xml:5:7:E: required attribute "date" not specified
 dazzle:bad.xml:7:12:E: element "b" undefined
 dazzle:bad.xml:8:11:E: element "i" undefined
 dazzle:bad.xml:9:5:E: element "ps" undefined</pre>
-<p class="para">The four options before it concern what the
+<p class="para">The five options before it concern what the
       <em class="emphasis">parser</em> says about the
-      <em class="emphasis">document</em>. What the engine says about a
-      stylesheet is not touched by them: it has no numbers and no open
-      elements. <code class="option"><span class="nb">-f</span></code> takes both kinds of message, and
-      with them what a backend says of its own: a file of the output
-      that cannot be written, a warning of the TeX or of the MIF
-      backend. Only what is wrong with the command itself, an output
-      type that is not known for one, is said on the standard error
-      output, before the file is opened. The
+      <em class="emphasis">document</em>. What the engine says about a stylesheet
+      is not touched by them: it has no numbers and no open elements.
+      <code class="option"><span class="nb">-f</span></code> takes both kinds of message, and with them what a
+      backend says of its own: a file of the output that cannot be written,
+      a warning of the TeX or of the MIF backend. Only what is wrong with
+      the command itself, an output type that is not known for one, is said
+      on the standard error output, before the file is opened. The
       stylesheet <code class="filename">trace.dsl</code> has a mistake:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (half n)

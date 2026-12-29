@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 22. Grafik und Mathematik – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="numbering.html" title="Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis">
+<link rel="next" href="organising.html" title="Kapitel 23. Ein Stylesheet gliedern">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../graphics.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 22. Grafik und Mathematik</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="numbering.html" title="Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="organising.html" title="Kapitel 23. Ein Stylesheet gliedern"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../graphics.html">English</a></nav>
+</header>
+<main id="text">
+<section id="graphics" class="chapter">
+<h1 class="title"><span class="label">Kapitel 22. </span>Grafik und Mathematik</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="graphics.html#graphics-external"><span class="label">22.1. </span>Ein Bild aus einer Datei</a></li>
+<li class="section"><a href="graphics.html#graphics-size"><span class="label">22.2. </span>Größe und Platzierung</a></li>
+<li class="section"><a href="graphics.html#graphics-svg"><span class="label">22.3. </span>Was von SVG gezeichnet wird</a></li>
+<li class="section"><a href="graphics.html#graphics-math"><span class="label">22.4. </span>Formeln</a><ol>
+<li class="section"><a href="graphics.html#graphics-math-sequence"><span class="label">22.4.1. </span>Die Reihe und ihre Zeichen</a></li>
+<li class="section"><a href="graphics.html#graphics-math-ports"><span class="label">22.4.2. </span>Brüche, Hoch- und Tiefstellungen und Klammern</a></li>
+<li class="section"><a href="graphics.html#graphics-math-page"><span class="label">22.4.3. </span>Die Seite</a></li>
+<li class="section"><a href="graphics.html#graphics-math-limits"><span class="label">22.4.4. </span>Was gesetzt wird, und mit welcher Schrift</a></li>
+</ol>
+</li>
+<li class="section"><a href="graphics.html#graphics-exercises"><span class="label">22.5. </span>Übungen</a></li>
+<li class="section"><a href="graphics.html#graphics-solutions"><span class="label">22.6. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Nicht alles auf einer Seite ist Text, der in Zeilen umbrochen wird.
+    Dieses Kapitel handelt von den beiden anderen Dingen, die das
+    PDF-Backend setzt: von Bildern, die aus eigenen Dateien kommen, und von
+    Formeln. Formeln bestehen wie Absätze aus Flow-Objekten, werden aber
+    nach eigenen Regeln angeordnet. Bei beiden sagt das Kapitel offen, wo
+    die Satzmaschine an ihre Grenzen kommt. Sie zeichnet drei Arten von
+    Dateien und bei einer davon nicht alles. Von den Flow-Objekten, die die
+    Norm für die Mathematik vorsieht, setzt sie die gebräuchlichen gut,
+    einige nur grob und einige gar nicht.</p>
+<section id="graphics-external" class="section">
+<h2 class="title"><span class="label">22.1. </span>Ein Bild aus einer Datei</h2>
+<p class="para"><span id="graphics-external-indexterm-1" class="indexterm"></span>Das Flow-Objekt für ein Bild heißt
+      <span id="graphics-external-indexterm-2" class="indexterm"></span><code class="literal">external-<wbr>graphic</code>. Es hat keinen Inhalt. Es zeigt
+      die Datei, die sein Merkmal <span id="graphics-external-indexterm-3" class="indexterm"></span><code class="literal">entity-<wbr>system<span class="nb">-i</span>d:</code>
+      nennt. Das PDF-Backend liest drei Arten von Dateien: PNG und JPEG,
+      also Bilder aus Pixeln, und SVG, also Zeichnungen aus
+      Formen.</p>
+<p class="para">Das Dokument dieses Kapitels ist ein kleiner Wanderführer,
+      <code class="filename">guide.xml</code>. Er enthält Bilder, die zwischen den
+      Absätzen stehen, und ein kleines mitten in einem Satz:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> guide [
+  <span class="d">&#60;!ELEMENT</span> guide   (title, (para | picture)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA</span> | mark)*&#62;
+  <span class="d">&#60;!ELEMENT</span> picture EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> picture
+            file    CDATA  <span class="k">#REQUIRED</span>
+            width   CDATA  <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> mark    EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> mark
+            file    CDATA  <span class="k">#REQUIRED</span>&#62;
+]&#62;
+&#60;<span class="t">guide</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Ridge Path&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;The path is marked with a white bar between two red ones,
+    &#60;<span class="t">mark</span> <span class="a">file</span>=<span class="s">"waymark.png"</span>/&#62;, painted on trees and stones. Where two
+    of them stand one above the other, the path turns.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"waymark.png"</span>/&#62;
+  &#60;<span class="t">para</span>&#62;From the car park the path runs north for an hour.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"compass.svg"</span> <span class="a">width</span>=<span class="s">"30mm"</span>/&#62;
+  &#60;<span class="t">para</span>&#62;The ridge is reached in the evening light.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"evening.jpg"</span> <span class="a">width</span>=<span class="s">"45mm"</span>/&#62;
+&#60;/<span class="t">guide</span>&#62;</code></pre>
+<p class="para">Daneben liegen die drei Dateien:
+      <code class="filename">waymark.png</code>, ein Wegzeichen, 36 mal 24 Pixel und
+      hundert Byte groß; <code class="filename">evening.jpg</code>, eine Art
+      Fotografie, 96 mal 64 Pixel groß; und
+      <code class="filename">compass.svg</code>, ein Kompass, von dem weiter unten
+      mehr zu lesen ist. Das Stylesheet <code class="filename">plain.dsl</code>
+      enthält die üblichen Regeln für die Seite, den Titel und die Absätze
+      und dazu diese beiden:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> picture
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>))
+
+(<span class="k">element</span> mark
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)))</code></pre>
+<p class="para">Die beiden Regeln unterscheiden sich in
+      <span id="graphics-external-indexterm-4" class="indexterm"></span><code class="literal">display?:</code>. Eine Grafik mit <code class="literal">display?: #t</code> ist abgesetzt: Sie
+      steht wie ein Absatz für sich zwischen dem, was vor ihr und nach ihr
+      kommt, und nimmt die Merkmale abgesetzter Flow-Objekte an, also
+      <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>,
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> und die übrigen. Ohne diese
+      Angabe gehört die Grafik in die Zeile. Sie steht in einer Textzeile
+      wie ein sehr großes Zeichen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d plain.dsl xml.dcl guide.xml; grep external-graphic guide.fot</kbd>
+<samp class="computeroutput">&#60;external-graphic entity-system-id="waymark.png" notation-system-id="" scale="max-uniform"/&#62;
+&#60;external-graphic entity-system-id="waymark.png" notation-system-id="" scale="max-uniform" display="true" space-after="6pt"/&#62;
+&#60;external-graphic entity-system-id="compass.svg" notation-system-id="" scale="max-uniform" display="true" space-after="6pt"/&#62;
+&#60;external-graphic entity-system-id="evening.jpg" notation-system-id="" scale="max-uniform" display="true" space-after="6pt"/&#62;</samp></pre>
+<p class="para">Der Flow-Objekt-Baum enthält nicht die Bilder, sondern nur ihre
+      Namen; erst das Backend öffnet die Dateien. Ein relativer Name wird
+      von dem Verzeichnis aus gesucht, in dem <b class="command">dazzle</b>
+      gestartet wird, nicht von dort aus, wo das Dokument oder das
+      Stylesheet liegt.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para"><span id="graphics-external-indexterm-5" class="indexterm"></span>Auf der Seite hat jedes Bild seine eigene Größe. Ein Pixelbild ist
+      so viele Punkt groß, wie es Pixel hat, sofern die Datei keine
+      Auflösung angibt: Das Wegzeichen, ein weißer Balken zwischen zwei
+      roten in einem dunklen Rahmen, ist 36 Punkt breit und 24 Punkt hoch,
+      also etwa einen halben Zoll breit. Eine Zeichnung hat die Größe, die
+      ihre Attribute <code class="literal">width</code> und <code class="literal">height</code>
+      angeben, und eine Einheit von SVG ist drei viertel Punkt groß: Der
+      Kompass ist 120 Einheiten breit und nimmt damit 90 Punkt ein. Die
+      abgesetzten Bilder stehen am linken Rand, jedes unter seinem Absatz.
+      Das Wegzeichen im Satz steht auf der Grundlinie seiner Zeile. Weil es
+      doppelt so hoch ist wie der Zeilenabstand, wird die Zeile nach unten
+      geschoben, um ihm Platz zu schaffen: Im ersten Absatz klafft eine
+      Lücke.</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para"><span id="graphics-external-indexterm-6" class="indexterm"></span>Eine Datei, die es nicht gibt oder die zu keiner der drei Arten
+        gehört, wird stillschweigend ausgelassen: Es erscheint keine
+        Meldung und kein leerer Rahmen, und auch der Exit-Status verrät
+        nichts. Fehlt auf einer Seite ein Bild, dann prüfen Sie den Namen
+        und das Verzeichnis, in dem der Befehl gestartet wurde.</p>
+</aside>
+</section>
+<section id="graphics-size" class="section">
+<h2 class="title"><span class="label">22.2. </span>Größe und Platzierung</h2>
+<p class="para"><span id="graphics-size-indexterm-1" class="indexterm"></span><span id="graphics-size-indexterm-2" class="indexterm"></span>Drei Merkmale bestimmen, wie groß eine Grafik ist:
+      <span id="graphics-size-indexterm-3" class="indexterm"></span><code class="literal">scale:</code>, <span id="graphics-size-indexterm-4" class="indexterm"></span><code class="literal">max<span class="nb">-w</span>idth:</code> und
+      <span id="graphics-size-indexterm-5" class="indexterm"></span><code class="literal">max<span class="nb">-h</span>eight:</code>. Das Stylesheet
+      <code class="filename">scales.dsl</code> übergeht den Text des Wanderführers
+      und setzt das Wegzeichen siebenmal, jedes Mal mit einer Beschriftung,
+      die angibt, wie. Eines der sieben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (shown caption graphic)
+  (sosofo-append
+    (<span class="k">make</span> paragraph
+      <span class="a">space-before:</span> <span class="n">6pt</span>
+      (literal caption))
+    graphic))
+
+    (shown <span class="s">"max-width: 20mm max-height: 4mm"</span>
+           (<span class="k">make</span> external-graphic
+             <span class="a">entity-system-id:</span> <span class="s">"waymark.png"</span>
+             <span class="a">display?:</span> <span class="n">#t</span>
+             <span class="a">max-width:</span> <span class="n">20mm</span>
+             <span class="a">max-height:</span> <span class="n">4mm</span>))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o scales.pdf -d scales.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para">Die Seite zeigt von oben nach unten:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Angabe im Stylesheet</th>
+<th class="entry" scope="col">Größe des Wegzeichens</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">keine</td>
+<td class="entry">36 mal 24 Punkt, seine eigene Größe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale: 2</code></td>
+<td class="entry">doppelt so breit und doppelt so hoch</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale: '(3 0.5)</code></td>
+<td class="entry">dreimal so breit und halb so hoch: ein flaches
+              Band</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">max<span class="nb">-w</span>idth: 20mm</code></td>
+<td class="entry">20 mm breit und so hoch, wie es seine Form dann
+              verlangt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">max<span class="nb">-h</span>eight: 4mm</code></td>
+<td class="entry">4 mm hoch und 6 mm breit</td>
+</tr>
+<tr class="row"><td class="entry">beide Höchstwerte</td>
+<td class="entry">wieder 4 mm hoch und 6 mm breit: die größte Fassung, die
+              ihre Form behält und beide Werte einhält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale: 'max</code> und beide
+              Höchstwerte</td>
+<td class="entry">20 mm breit und 4 mm hoch, die Form ist
+              aufgegeben</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Tabelle liegt diese Regel zugrunde: <code class="literal">scale:</code>
+      ist ein Faktor oder eine Liste aus zwei Faktoren, einem für die Breite
+      und einem für die Höhe; dann spielen die Höchstwerte keine Rolle. Oder
+      der Wert ist eines von zwei Symbolen. <code class="literal">'max<span class="nb">-u</span>niform</code>, das
+      ohne Angabe gilt, macht die Grafik so groß, wie es die Höchstwerte
+      erlauben, ohne ihre Form zu ändern; <code class="literal">'max</code> streckt
+      sie auf beide Werte. Beachten Sie, dass ein Höchstwert nicht nur eine
+      Grenze ist. Das Wegzeichen ist schmaler als 20 mm, und
+      <code class="literal">max<span class="nb">-w</span>idth: 20mm</code> hat es vergrößert. Mit
+      <code class="literal">'max<span class="nb">-u</span>niform</code> ist ein Höchstwert die verlangte
+      Größe.</p>
+<p class="para">Zwei weitere Dinge zeigt die Seite nicht. Eine Grafik ohne Faktor
+      und ohne Höchstwert, die breiter ist als der Text, wird auf die Breite
+      des Texts verkleinert. Ein Faktor oder ein Höchstwert dagegen wird
+      wörtlich genommen, und eine Grafik, die dann zu breit ist, ragt über
+      den Rand hinaus. Außerdem lässt sich ein Höchstwert nicht mit
+      <code class="literal">#f</code> ausschalten: Beide Merkmale nehmen nur Längen
+      an. Eine Regel, die manchmal eine Breite hat und manchmal keine,
+      braucht deshalb zwei <code class="literal">make</code>-Ausdrücke. Darum geht es
+      in der ersten Übung.</p>
+<p class="para">Das Stylesheet <code class="filename">sized.dsl</code> wendet das auf den
+      Wanderführer an:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (millimetres text)
+  (* (string-&#62;number (substring text <span class="n">0</span> (- (string-length text) <span class="n">2</span>)))
+     <span class="n">1mm</span>))
+
+(<span class="k">element</span> picture
+  (<span class="k">let</span> ((width (attribute-string <span class="s">"width"</span>)))
+    (<span class="k">make</span> external-graphic
+      <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+      <span class="a">display?:</span> <span class="n">#t</span>
+      <span class="a">display-alignment:</span> 'center
+      <span class="a">max-width:</span> (<span class="k">if</span> width (millimetres width) <span class="n">20mm</span>)
+      <span class="a">space-after:</span> <span class="n">6pt</span>)))
+
+(<span class="k">element</span> mark
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+    <span class="a">max-height:</span> <span class="n">6pt</span>))</code></pre>
+<p class="para">Ein Bild ist so breit, wie das Dokument es angibt, sonst 20 mm,
+      und <code class="literal">display-<wbr>alignment: 'center</code> stellt es in die
+      Mitte der Zeile; die anderen Werte sind <code class="literal">'start</code> und
+      <code class="literal">'end</code>. Das Wegzeichen im Satz ist 6 Punkt hoch, so
+      hoch wie ein Großbuchstabe in dieser Schriftgröße.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o sized.pdf -d sized.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para">Jetzt hat der erste Absatz drei gleichmäßige Zeilen, und in der
+      zweiten steht ein Wegzeichen von der Größe eines Worts. Darunter
+      stehen zentriert das Wegzeichen mit 20 mm, der Kompass mit 30 mm und
+      der Abendhimmel mit 45 mm Breite, jeweils nach dem zugehörigen Absatz.
+      Bei dem Bild von 96 Pixeln, das auf 45 mm gestreckt ist, sind die
+      Pixel als kleine Quadrate zu sehen: Ein Pixelbild hat die Auflösung,
+      mit der es angelegt wurde, und durch Vergrößern kommt keine hinzu. Die
+      Zeichnung ist in jeder Größe gleich scharf.</p>
+</section>
+<section id="graphics-svg" class="section">
+<h2 class="title"><span class="label">22.3. </span>Was von SVG gezeichnet wird</h2>
+<p class="para"><span id="graphics-svg-indexterm-1" class="indexterm"></span>Eine SVG-Datei wird nicht als Bild eingebettet. Die Satzmaschine
+      liest sie und zeichnet ihre Formen in die Seite, so wie sie ihre
+      eigenen Linien und Rahmenlinien zeichnet. Das ist der Kompass:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">svg</span> <span class="a">xmlns</span>=<span class="s">"http://www.w3.org/2000/svg"</span> <span class="a">width</span>=<span class="s">"120"</span> <span class="a">height</span>=<span class="s">"120"</span>
+     <span class="a">viewBox</span>=<span class="s">"-60 -60 120 120"</span>&#62;
+  &#60;<span class="t">title</span>&#62;A compass rose&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">circle</span> <span class="a">r</span>=<span class="s">"40"</span> <span class="a">fill</span>=<span class="s">"#f4f0e0"</span> <span class="a">stroke</span>=<span class="s">"#333333"</span> <span class="a">stroke-width</span>=<span class="s">"2"</span>/&#62;
+  &#60;<span class="t">circle</span> <span class="a">r</span>=<span class="s">"35"</span> <span class="a">fill</span>=<span class="s">"none"</span> <span class="a">stroke</span>=<span class="s">"#333333"</span> <span class="a">stroke-width</span>=<span class="s">"0.5"</span>/&#62;
+  &#60;<span class="t">path</span> <span class="a">d</span>=<span class="s">"M -24 -24 L 24 24 M -24 24 L 24 -24"</span>
+        <span class="a">stroke</span>=<span class="s">"#999999"</span> <span class="a">stroke-width</span>=<span class="s">"0.5"</span>/&#62;
+  <span class="c">&#60;!-- the four points: one drawn in red, three turned and grey --&#62;</span>
+  &#60;<span class="t">g</span> <span class="a">fill</span>=<span class="s">"#999999"</span>&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">fill</span>=<span class="s">"#c81e1e"</span>/&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">transform</span>=<span class="s">"rotate(90)"</span>/&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">transform</span>=<span class="s">"rotate(180)"</span>/&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">transform</span>=<span class="s">"rotate(270)"</span>/&#62;
+  &#60;/<span class="t">g</span>&#62;
+  &#60;<span class="t">path</span> <span class="a">d</span>=<span class="s">"M 0 -16 A 16 16 0 0 1 16 0"</span> <span class="a">fill</span>=<span class="s">"none"</span> <span class="a">stroke</span>=<span class="s">"#333333"</span>/&#62;
+  &#60;<span class="t">circle</span> <span class="a">r</span>=<span class="s">"3"</span> <span class="a">fill</span>=<span class="s">"#333333"</span>/&#62;
+  &#60;<span class="t">text</span> <span class="a">x</span>=<span class="s">"0"</span> <span class="a">y</span>=<span class="s">"-45"</span> <span class="a">font-size</span>=<span class="s">"12"</span> <span class="a">text-anchor</span>=<span class="s">"middle"</span>
+        <span class="a">fill</span>=<span class="s">"#333333"</span>&#62;N&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">svg</span>&#62;</code></pre>
+<p class="para">Auf der Seite ist er eine cremefarbene Scheibe in einem dunklen
+      Ring, mit einem dünnen Kreis darin und zwei dünnen grauen Diagonalen.
+      Vier spitze Nadeln treffen sich in der Mitte; die nach Norden ist rot,
+      die drei anderen sind grau. Von Norden nach Osten ist ein Viertelkreis
+      gezeichnet, ein dunkler Punkt bedeckt die Mitte, und über dem Ring
+      steht ein N. Alles, was die Datei verwendet, wird gezeichnet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die Formen <code class="literal">rect</code> (auch mit abgerundeten
+          Ecken), <code class="literal">circle</code>, <code class="literal">ellipse</code>,
+          <code class="literal">line</code>, <code class="literal">polyline</code> und
+          <code class="literal">polygon</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">path</code> mit allen seinen Befehlen: gerade
+          Linien, Kurven und Bögen, absolut und relativ;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">g</code> mit dem, was eine Gruppe an ihren Inhalt
+          weitergibt (hier das Grau der Nadeln, an dessen Stelle die rote
+          ihre eigene Farbe angibt), und <code class="literal">transform</code> an
+          jedem Element: <code class="literal">translate</code>,
+          <code class="literal">scale</code>, <code class="literal">rotate</code>,
+          <code class="literal">skewX</code>, <code class="literal">skewY</code>,
+          <code class="literal">matrix</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">fill</code> und <code class="literal">stroke</code> als
+          Farben (<code class="literal">#rrggbb</code>, <code class="literal">#rgb</code>,
+          <code class="literal">rgb(...)</code>, die Grundnamen),
+          <code class="literal">stroke-<wbr>width</code>, die Enden und Verbindungen von
+          Linien und <code class="literal">fill<span class="nb">-r</span>ule</code>, als eigene Attribute
+          oder in einem Attribut <code class="literal">style</code>
+          geschrieben;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">text</code> und <code class="literal">tspan</code> mit
+          <code class="literal">font<span class="nb">-s</span>ize</code>, <code class="literal">font<span class="nb">-f</span>amily</code> und
+          <code class="literal">text<span class="nb">-a</span>nchor</code>; ein Text, der wie das N keine
+          Schriftfamilie nennt, wird in einer Serifenschrift
+          gesetzt;</p>
+</li>
+<li class="listitem"><p class="para">die Größe der Zeichnung aus <code class="literal">width</code> und
+          <code class="literal">height</code>, mit oder ohne Maßeinheit, und eine
+          <code class="literal">viewBox</code>, die darauf abgebildet wird.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="graphics-svg-indexterm-2" class="indexterm"></span>Was sie nicht zeichnet, meldet die Satzmaschine. Die Datei
+      <code class="filename">broken.svg</code> versammelt fünf solche Fälle:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">svg</span> <span class="a">xmlns</span>=<span class="s">"http://www.w3.org/2000/svg"</span> <span class="a">width</span>=<span class="s">"120"</span> <span class="a">height</span>=<span class="s">"60"</span>&#62;
+  &#60;<span class="t">defs</span>&#62;
+    &#60;<span class="t">linearGradient</span> <span class="a">id</span>=<span class="s">"fade"</span>&#62;
+      &#60;<span class="t">stop</span> <span class="a">offset</span>=<span class="s">"0"</span> <span class="a">stop-color</span>=<span class="s">"#ffffff"</span>/&#62;
+      &#60;<span class="t">stop</span> <span class="a">offset</span>=<span class="s">"1"</span> <span class="a">stop-color</span>=<span class="s">"#c81e1e"</span>/&#62;
+    &#60;/<span class="t">linearGradient</span>&#62;
+  &#60;/<span class="t">defs</span>&#62;
+  &#60;<span class="t">rect</span> <span class="a">width</span>=<span class="s">"120"</span> <span class="a">height</span>=<span class="s">"60"</span> <span class="a">fill</span>=<span class="s">"url(#fade)"</span>/&#62;
+  &#60;<span class="t">line</span> <span class="a">x1</span>=<span class="s">"10"</span> <span class="a">y1</span>=<span class="s">"50"</span> <span class="a">x2</span>=<span class="s">"110"</span> <span class="a">y2</span>=<span class="s">"50"</span> <span class="a">stroke</span>=<span class="s">"black"</span>
+        <span class="a">stroke-dasharray</span>=<span class="s">"4 2"</span>/&#62;
+  &#60;<span class="t">image</span> <span class="a">href</span>=<span class="s">"waymark.png"</span> <span class="a">x</span>=<span class="s">"10"</span> <span class="a">y</span>=<span class="s">"10"</span> <span class="a">width</span>=<span class="s">"36"</span> <span class="a">height</span>=<span class="s">"24"</span>/&#62;
+  &#60;<span class="t">text</span> <span class="a">x</span>=<span class="s">"60"</span> <span class="a">y</span>=<span class="s">"30"</span> <span class="a">transform</span>=<span class="s">"rotate(30 60 30)"</span>&#62;turned&#60;/<span class="t">text</span>&#62;
+  &#60;<span class="t">rect</span> <span class="a">x</span>=<span class="s">"60"</span> <span class="a">y</span>=<span class="s">"5"</span> <span class="a">width</span>=<span class="s">"50"</span> <span class="a">height</span>=<span class="s">"20"</span> <span class="a">fill</span>=<span class="s">"black"</span> <span class="a">opacity</span>=<span class="s">"0.5"</span>/&#62;
+&#60;/<span class="t">svg</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o broken.pdf -d broken.dsl xml.dcl guide.xml</kbd>
+<samp class="computeroutput">dazzle:E: a gradient or a pattern of SVG is not supported: what is painted with one is left out
+dazzle:E: stroke-dasharray of SVG is not supported: the line is drawn solid
+dazzle:E: of SVG only g, rect, circle, ellipse, line, polyline, polygon, path, text and tspan are drawn: another element is left out with what is in it
+dazzle:E: text of SVG that is turned, skewed or mirrored is left out
+dazzle:E: opacity of SVG is not supported: what it says is drawn opaque</samp></pre>
+<p class="para">Eine Form, die mit einem Farbverlauf gefüllt ist, wird
+      ausgelassen. Eine gestrichelte Linie wird durchgezogen gezeichnet. Ein
+      Bild in der Zeichnung wird ausgelassen wie jedes Element, das die
+      Satzmaschine nicht kennt (darunter <code class="literal">use</code> und
+      <code class="literal">clipPath</code>), und ebenso ein gedrehter Text. Was halb
+      durchsichtig sein sollte, ist deckend. Jeder dieser Fälle ist ein
+      Fehler, und der Lauf endet mit dem Exit-Status 1. Das PDF wird
+      trotzdem geschrieben, hier mit einer durchgezogenen Linie und einem
+      schwarzen Rechteck. Eines wird stillschweigend übergangen: Die Regeln
+      eines Elements <code class="literal">style</code> werden nicht gelesen, und eine
+      Zeichnung, die ihre Farben über Klassen festlegt, wird deshalb
+      schwarz. Zeichnungen aus einem Programm speichern Sie am besten mit
+      einfachen Attributen und ohne Effekte. (Dasselbe Stylesheet nennt auch
+      eine Datei <code class="filename">nowhere.png</code>, und dazu erscheint keine
+      Meldung, wie es die Anmerkung weiter oben angekündigt hat.)</p>
+</section>
+<section id="graphics-math" class="section">
+<h2 class="title"><span class="label">22.4. </span>Formeln</h2>
+<p class="para"><span id="ix.graphics-math.1" class="indexterm"></span>Eine Formel ist ein Baum: Ein Bruch hat einen Zähler und einen
+      Nenner, und jeder von beiden kann wieder einen Bruch enthalten. Die
+      Norm hat Flow-Objekte, die das ausdrücken, und das Backend ordnet an,
+      was sie beschreiben. Das Dokument <code class="filename">formulas.xml</code>
+      hat für Formeln ein kleines eigenes Vokabular, das für dieses Kapitel
+      erfunden ist:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> notes [
+  <span class="d">&#60;!ENTITY</span> % atoms <span class="s">"v | n | o | r | s | frac | paren | root | text"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> notes   (para | display)+&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA</span> | math)*&#62;
+  <span class="d">&#60;!ELEMENT</span> display (math)&#62;
+  <span class="d">&#60;!ELEMENT</span> math    (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> v       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a variable --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> n       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a number --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> o       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a sign between two terms --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> r       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a relation --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> s       ((<span class="e">%atoms;</span>), (sup | sub)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> sup     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> sub     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> frac    (num, den)&#62;
+  <span class="d">&#60;!ELEMENT</span> num     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> den     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> paren   (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> root    (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> text    (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">para</span>&#62;The mean of two numbers is
+    &#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;m&#60;/<span class="t">v</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;&#60;<span class="t">frac</span>&#62;&#60;<span class="t">num</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">num</span>&#62;
+    &#60;<span class="t">den</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">den</span>&#62;&#60;/<span class="t">frac</span>&#62;&#60;/<span class="t">math</span>&#62;, half their sum.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">para</span>&#62;Written by itself, the same formula has more room:&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">display</span>&#62;&#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;m&#60;/<span class="t">v</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;&#60;<span class="t">frac</span>&#62;&#60;<span class="t">num</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">num</span>&#62;
+    &#60;<span class="t">den</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">den</span>&#62;&#60;/<span class="t">frac</span>&#62;&#60;/<span class="t">math</span>&#62;&#60;/<span class="t">display</span>&#62;
+  &#60;<span class="t">para</span>&#62;In a right triangle the sides obey&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">display</span>&#62;&#60;<span class="t">math</span>&#62;&#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;c&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;/<span class="t">math</span>&#62;&#60;/<span class="t">display</span>&#62;
+  &#60;<span class="t">para</span>&#62;so that &#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;c&#60;/<span class="t">v</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;&#60;<span class="t">root</span>&#62;&#60;<span class="t">v</span>&#62;s&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">root</span>&#62;&#60;/<span class="t">math</span>&#62;
+    where &#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;s&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">math</span>&#62; is the sum of the squares. And for any
+    two numbers&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">display</span>&#62;&#60;<span class="t">math</span>&#62;&#60;<span class="t">paren</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">paren</span>&#62;
+    &#60;<span class="t">paren</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;<span class="e">&#38;#8722;</span>&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">paren</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">o</span>&#62;<span class="e">&#38;#8722;</span>&#60;/<span class="t">o</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">text</span>&#62; whatever &#60;/<span class="t">text</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sub</span>&#62;&#60;<span class="t">n</span>&#62;1&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sub</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">text</span>&#62; is.&#60;/<span class="t">text</span>&#62;&#60;/<span class="t">math</span>&#62;&#60;/<span class="t">display</span>&#62;
+&#60;/<span class="t">notes</span>&#62;</code></pre>
+<p class="para">In einem <code class="literal">math</code> stehen Atome in einer Reihe. Die Atome
+      sind Variablen, Zahlen, Zeichen zwischen Termen, Relationen, ein Atom
+      mit etwas Hoch- oder Tiefgestelltem (<code class="literal">s</code>), Brüche,
+      runde Klammern, Wurzeln und Wörter. Das Stylesheet
+      <code class="filename">formulas.dsl</code> bildet jedes davon auf ein
+      Flow-Objekt ab.</p>
+<section id="graphics-math-sequence" class="section">
+<h3 class="title"><span class="label">22.4.1. </span>Die Reihe und ihre Zeichen</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (characters string class)
+  (<span class="k">let</span> loop ((rest (string-&#62;list string)))
+    (<span class="k">if</span> (null? rest)
+        (empty-sosofo)
+        (sosofo-append
+          (<span class="k">make</span> character
+            <span class="a">char:</span> (car rest)
+            <span class="a">math-class:</span> class)
+          (loop (cdr rest))))))
+
+(<span class="k">element</span> math
+  (<span class="k">make</span> math-sequence
+    (process-children)))
+
+(<span class="k">element</span> v
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))
+
+(<span class="k">element</span> o
+  (characters (data (current-node)) 'binary))
+
+(<span class="k">element</span> r
+  (characters (data (current-node)) 'relation))</code></pre>
+<p class="para"><span id="graphics-math-sequence-indexterm-1" class="indexterm"></span>Die Reihe ist eine <span id="graphics-math-sequence-indexterm-2" class="indexterm"></span><code class="literal">math<span class="nb">-s</span>equence</code>. Darin
+        bekommen die Zeichen ihre Abstände nicht wie die Buchstaben eines
+        Worts, sondern danach, was sie
+        <em class="emphasis">sind</em>. Das gibt das Merkmal
+        <span id="graphics-math-sequence-indexterm-3" class="indexterm"></span><code class="literal">math<span class="nb">-c</span>lass:</code> eines Flow-Objekts
+        <span id="graphics-math-sequence-indexterm-4" class="indexterm"></span><code class="literal">character</code> an: <code class="literal">'ordinary</code>,
+        <code class="literal">'operator</code>, <code class="literal">'binary</code>,
+        <code class="literal">'relation</code>, <code class="literal">'opening</code>,
+        <code class="literal">'closing</code>, <code class="literal">'punctuation</code>,
+        <code class="literal">'inner</code> oder <code class="literal">'space</code>. Ein
+        Pluszeichen der Klasse <code class="literal">'binary</code> bekommt auf beiden
+        Seiten einen Abstand, ein Gleichheitszeichen der Klasse
+        <code class="literal">'relation</code> einen größeren, und zwischen zwei
+        gewöhnlichen Zeichen steht keiner.</p>
+<p class="para">Die Satzmaschine errät die Klasse nicht aus dem Zeichen. Text,
+        der in einer <code class="literal">math<span class="nb">-s</span>equence</code> einfach verarbeitet
+        wird, besteht nur aus gewöhnlichen Zeichen, und
+        <code class="literal">a+b=c</code> erscheint dann so eng, wie es hier
+        geschrieben steht. Deshalb verarbeiten die Regeln für
+        <code class="literal">o</code> und <code class="literal">r</code> ihre Kindknoten nicht.
+        Sie holen sich den Text mit <code class="literal">data</code> und erzeugen die
+        Zeichen selbst, mit je einem <code class="literal">make character</code>, das
+        die Klasse angibt. Variablen und Zahlen sind gewöhnliche Zeichen;
+        für sie genügt <code class="literal">process-<wbr>children</code>. Die Variablen
+        werden kursiv gesetzt. (Für das Element <code class="literal">n</code> gibt es
+        gar keine Regel.)</p>
+</section>
+<section id="graphics-math-ports" class="section">
+<h3 class="title"><span class="label">22.4.2. </span>Brüche, Hoch- und Tiefstellungen und Klammern</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> frac
+  (<span class="k">make</span> fraction
+    (process-children)))
+
+(<span class="k">element</span> num
+  (<span class="k">make</span> math-sequence
+    <span class="a">label:</span> 'numerator
+    (process-children)))
+
+(<span class="k">element</span> den
+  (<span class="k">make</span> math-sequence
+    <span class="a">label:</span> 'denominator
+    (process-children)))
+
+(<span class="k">element</span> s
+  (<span class="k">make</span> script
+    (process-children)))
+
+(<span class="k">element</span> sup
+  (<span class="k">make</span> math-sequence
+    <span class="a">label:</span> 'post-sup
+    (process-children)))
+
+(<span class="k">element</span> paren
+  (<span class="k">make</span> fence
+    (<span class="k">make</span> sequence
+      <span class="a">label:</span> 'open
+      (characters <span class="s">"("</span> 'opening))
+    (<span class="k">make</span> sequence
+      <span class="a">label:</span> 'close
+      (characters <span class="s">")"</span> 'closing))
+    (process-children)))
+
+(<span class="k">element</span> text
+  (<span class="k">make</span> unmath
+    (process-children)))</code></pre>
+<p class="para"><span id="graphics-math-ports-indexterm-1" class="indexterm"></span><span id="graphics-math-ports-indexterm-2" class="indexterm"></span><span id="graphics-math-ports-indexterm-3" class="indexterm"></span>Diese Flow-Objekte haben mehr als eine Stelle für Inhalt, und
+        <code class="literal">label:</code> gibt an, welche gemeint ist, wie schon
+        beim Tabellenkopf in <a class="xref" href="tables.html">Kapitel 20, „Tabellen“</a>. Ein
+        <span id="graphics-math-ports-indexterm-4" class="indexterm"></span><code class="literal">fraction</code> hat die Stellen
+        <code class="literal">numerator</code> für den Zähler und
+        <code class="literal">denominator</code> für den Nenner. Bei einem
+        <span id="graphics-math-ports-indexterm-5" class="indexterm"></span><code class="literal">script</code> ist die Basis der gewöhnliche Inhalt, und
+        die Stellen <code class="literal">post<span class="nb">-s</span>up</code> und
+        <code class="literal">post<span class="nb">-s</span>ub</code> nehmen auf, was dahinter hoch- und
+        tiefgestellt wird (die Regel für <code class="literal">sub</code> gleicht der
+        für <code class="literal">sup</code>, nur nennt sie die andere Stelle). Ein
+        <span id="graphics-math-ports-indexterm-6" class="indexterm"></span><code class="literal">fence</code> hat seinen Inhalt und die Stellen
+        <code class="literal">open</code> und <code class="literal">close</code> für die beiden
+        Zeichen, die ihn einschließen. Was an eine solche Stelle kommt, ist
+        wieder eine <code class="literal">math<span class="nb">-s</span>equence</code> oder, bei den Klammern,
+        eine einfache <code class="literal">sequence</code>. Und
+        <span id="graphics-math-ports-indexterm-7" class="indexterm"></span><code class="literal">unmath</code> führt aus der Formel hinaus: Sein Inhalt
+        wird als Text gesetzt, aufrecht und mit
+        Wortzwischenräumen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o formulas.fot -d formulas.dsl xml.dcl formulas.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">math-sequence</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;m&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">character</span> <span class="a">char</span>=<span class="s">"&#38;#61;"</span> <span class="a">math-class</span>=<span class="s">"relation"</span>
+/&#62;&#60;<span class="t">fraction</span>&#62;
+&#60;<span class="t">fraction.fraction-bar</span>/&#62;
+&#60;<span class="t">fraction.numerator</span>&#62;
+&#60;<span class="t">math-sequence</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;a&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">character</span> <span class="a">char</span>=<span class="s">"&#38;#43;"</span> <span class="a">math-class</span>=<span class="s">"binary"</span>
+/&#62;&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;b&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;/<span class="t">math-sequence</span>&#62;
+&#60;/<span class="t">fraction.numerator</span>&#62;
+&#60;<span class="t">fraction.denominator</span>&#62;
+&#60;<span class="t">math-sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"11"</span>/&#62;
+&#60;<span class="t">text</span>&#62;2&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">math-sequence</span>&#62;
+&#60;/<span class="t">fraction.denominator</span>&#62;
+&#60;/<span class="t">fraction</span>&#62;
+&#60;/<span class="t">math-sequence</span>&#62;</code></pre>
+<p class="para">Das ist die erste Formel des Dokuments als Baum: Die Stellen des
+        Bruchs sind eigene Elemente, und der Bruch hat einen Bruchstrich
+        erzeugt, den keine Regel verlangt hat.</p>
+</section>
+<section id="graphics-math-page" class="section">
+<h3 class="title"><span class="label">22.4.3. </span>Die Seite</h3>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl formulas.xml</kbd></pre>
+<p class="para">Im ersten Absatz steht der Mittelwert in der Zeile:
+        <em class="emphasis">m</em>, ein Gleichheitszeichen mit Abstand auf
+        beiden Seiten und ein kleiner Bruch, <em class="emphasis">a</em> +
+        <em class="emphasis">b</em> über 2, nicht höher, als die Zeile es
+        erlaubt. Unter dem zweiten Absatz steht dieselbe Formel allein und
+        zentriert. Jetzt ist der Bruch in der Größe des Texts gesetzt, mit
+        einem längeren Bruchstrich und mit Abstand um das Pluszeichen. Die
+        dritte Formel enthält drei Quadrate; die 2 steht jeweils klein und
+        hochgestellt hinter ihrem Buchstaben. Im Satz danach ist <em class="emphasis">c</em>
+        gleich einer Wurzel: ein kleines, hoch gesetztes Wurzelzeichen und
+        eine Linie über dem <em class="emphasis">s</em>. Die letzte Formel hat
+        zwei Klammerpaare, echte Minuszeichen und zwei weitere Quadrate,
+        dazu die Wörter <span class="quote">„whatever“</span> und <span class="quote">„is.“</span>
+        aufrecht in der Reihe und zwischen ihnen ein
+        <em class="emphasis">a</em> mit einer tiefgestellten 1.</p>
+<p class="para"><span id="graphics-math-page-indexterm-1" class="indexterm"></span>Die beiden Fassungen des Mittelwerts unterscheiden sich, weil die
+        eine in einer Zeile steht und die andere nicht. Diese Regel stammt
+        von der Satzmaschine selbst, und sie ist die einzige: Eine Formel, die den
+        ganzen Inhalt ihres Absatzes ausmacht, erscheint im abgesetzten
+        Stil, mit viel Raum. Eine Formel, die sich ihren Absatz mit
+        irgendetwas anderem teilt, und sei es nur eine Nummer am Ende der
+        Zeile, erscheint im Textstil, also klein. Das Merkmal, das die
+        Norm für diese Wahl vorsieht, <span id="graphics-math-page-indexterm-2" class="indexterm"></span><code class="literal">math<span class="nb">-d</span>isplay<span class="nb">-m</span>ode:</code>,
+        wird angenommen und bleibt ohne Wirkung.</p>
+</section>
+<section id="graphics-math-limits" class="section">
+<h3 class="title"><span class="label">22.4.4. </span>Was gesetzt wird, und mit welcher Schrift</h3>
+<p class="para"><span id="graphics-math-limits-indexterm-1" class="indexterm"></span>Die Flow-Objekte des Beispiels sind die, die das Backend gut
+        setzt. Bei ihnen und bei den übrigen zeigt eine Testseite
+        Folgendes:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Flow-Objekt</th>
+<th class="entry" scope="col">Auf der Seite</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-s</span>equence</code>,
+                <code class="literal">fraction</code>, <code class="literal">unmath</code>,
+                Zeichen mit einem Merkmal
+                <code class="literal">math<span class="nb">-c</span>lass:</code></td>
+<td class="entry">werden gesetzt wie beschrieben</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-2" class="indexterm"></span><code class="literal">script</code></td>
+<td class="entry"><code class="literal">post<span class="nb">-s</span>up</code> und
+                <code class="literal">post<span class="nb">-s</span>ub</code> werden gesetzt, auch beide an
+                einer Basis; die vier Stellen vor, über und unter der
+                Basis fallen weg</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-3" class="indexterm"></span><code class="literal">fence</code></td>
+<td class="entry">wird gesetzt, aber die Klammerzeichen behalten ihre
+                Größe: Um einen Bruch aus Brüchen sind sie zu klein</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-4" class="indexterm"></span><code class="literal">radical</code></td>
+<td class="entry">ein Wurzelzeichen und eine Linie über dem Inhalt; das
+                Zeichen wächst nicht mit dem, was darunter steht, und ein
+                <code class="literal">degree</code> (Wurzelexponent) fällt
+                weg</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-5" class="indexterm"></span><code class="literal">math<span class="nb">-o</span>perator</code></td>
+<td class="entry">der Operator und dahinter seine Grenzen, gesetzt wie Hoch-
+                und Tiefstellungen, in beiden Stilen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-6" class="indexterm"></span><code class="literal">mark</code></td>
+<td class="entry">das Zeichen hinter seinem Inhalt, nicht darüber oder
+                darunter</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-7" class="indexterm"></span><code class="literal">grid</code>,
+                <span id="graphics-math-limits-indexterm-8" class="indexterm"></span><code class="literal">grid<span class="nb">-c</span>ell</code></td>
+<td class="entry">die Zellen nacheinander in einer Reihe</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-9" class="indexterm"></span><code class="literal">superscript</code>,
+                <span id="graphics-math-limits-indexterm-10" class="indexterm"></span><code class="literal">subscript</code></td>
+<td class="entry"><span id="graphics-math-limits-indexterm-11" class="indexterm"></span>ihr Inhalt in der Zeile, weder hoch- noch
+                tiefgestellt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Summen mit Grenzen und Wurzeln über einzelnen Buchstaben lassen
+        sich also schreiben, Matrizen nicht, und eine Wurzel stößt mit
+        ihrem Inhalt zusammen, sobald er hoch ist. Keine der unteren
+        Tabellenzeilen führt zu einem Fehler. Die Seite ist nur nicht das, was das Stylesheet
+        gemeint hat; deshalb sollten Sie sich eine Seite mit Formeln immer
+        ansehen.</p>
+<p class="para"><span id="graphics-math-limits-indexterm-12" class="indexterm"></span>Eine besondere Schrift ist nicht nötig. Eine Formel wird in der
+        Schrift des umgebenden Texts gesetzt. Die Maße für die Anordnung
+        (wie weit ein Zeichen hochgestellt wird, wie dick ein Bruchstrich
+        ist, wie viel kleiner Hoch- und Tiefgestelltes ist) entnimmt die
+        Satzmaschine der Schrift, wenn die Schrift sie angibt. Schriften,
+        die für die Mathematik gemacht sind, enthalten eine Tabelle mit
+        solchen Maßen, die OpenType-Tabelle <code class="literal">MATH</code>. Bei
+        einer Schrift ohne diese Tabelle verwendet die Satzmaschine eigene
+        Maße; es sind die einer verbreiteten mathematischen Schrift. Die
+        hier beschriebenen Seiten wurden in einer serifenlosen Textschrift
+        gesetzt und sehen richtig aus. Mit einer Schrift, die für Formeln
+        gemacht ist, sehen sie besser aus, weil ihre Buchstaben und Zeichen
+        für diesen Zweck gezeichnet sind. Vor allem aber sind die Zeichen in
+        ihr überhaupt vorhanden: Einer Textschrift kann ein Wurzel- oder ein
+        Summenzeichen fehlen. Und mit den Standardschriften von PDF, auf die
+        die Satzmaschine ausweicht, wenn sie keine Schriftdateien findet
+        (<a class="xref" href="fonts.html">Kapitel 19, „Schriften und Zeichen“</a>), erscheinen beide als
+        Fragezeichen.<span id="graphics-math-limits-indexterm-13" class="indexterm"></span></p>
+</section>
+</section>
+<section id="graphics-exercises" class="section">
+<h2 class="title"><span class="label">22.5. </span>Übungen</h2>
+<p class="para">Beide Übungen ändern <code class="filename">sized.dsl</code>.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Ein Bild, zu dem das Dokument keine Breite angibt, soll seine
+          eigene Größe behalten und nicht auf 20 mm vergrößert werden.
+          Denken Sie daran, dass <code class="literal">max<span class="nb">-w</span>idth:</code> kein
+          <code class="literal">#f</code> annimmt.</p>
+</li>
+<li class="listitem"><p class="para">Das Wegzeichen in der Zeile ist immer 6 Punkt hoch, wie groß
+          der Text auch ist. Geben Sie ihm als Höhe sieben Zehntel der
+          Schriftgröße, die dort gilt, wo es steht (<a class="xref" href="characteristics.html#characteristics-relative">Abschnitt 9.3</a>).</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="graphics-solutions" class="section">
+<h2 class="title"><span class="label">22.6. </span>Lösungen</h2>
+<p class="para">Das Stylesheet <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> picture
+  (<span class="k">let</span> ((width (attribute-string <span class="s">"width"</span>)))
+    (<span class="k">if</span> width
+        (<span class="k">make</span> external-graphic
+          <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+          <span class="a">display?:</span> <span class="n">#t</span>
+          <span class="a">display-alignment:</span> 'center
+          <span class="a">max-width:</span> (millimetres width)
+          <span class="a">space-after:</span> <span class="n">6pt</span>)
+        (<span class="k">make</span> external-graphic
+          <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+          <span class="a">display?:</span> <span class="n">#t</span>
+          <span class="a">display-alignment:</span> 'center
+          <span class="a">space-after:</span> <span class="n">6pt</span>))))
+
+(<span class="k">element</span> mark
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+    <span class="a">max-height:</span> (* <span class="n">0.7</span> (inherited-font-size))))</code></pre>
+<p class="para">Die Entscheidung zwischen einer Grafik mit Höchstwert und einer
+      ohne fällt außerhalb der beiden <code class="literal">make</code>-Ausdrücke,
+      weil sie innerhalb eines solchen Ausdrucks nicht möglich ist. Und
+      <code class="literal">(inherited-<wbr>font<span class="nb">-s</span>ize)</code> darf dort abgefragt werden,
+      wo der Wert eines Merkmals berechnet wird; in einer Überschrift ergäbe
+      dieselbe Regel ein größeres Wegzeichen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para">Auf dieser Seite hat das Wegzeichen unter dem ersten Absatz wieder
+      seine eigenen 36 Punkt und steht zentriert, und die beiden anderen
+      Bilder sind wie zuvor. Das Wegzeichen im Satz ist mit 6,3 Punkt ein
+      wenig größer als vorher.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="numbering.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis</span></a><a rel="next" class="next" href="organising.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 23. Ein Stylesheet gliedern</span></a></nav>
+</footer>
+</body>
+</html>

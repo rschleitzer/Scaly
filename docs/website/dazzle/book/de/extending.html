@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 27. Das Modell erweitern – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung">
+<link rel="prev" href="template.html" title="Kapitel 26. Von der Vorlage zum Generator">
+<link rel="next" href="transform-backend.html" title="Kapitel 28. Das Transformations-Backend">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../extending.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="transformation.html">Teil III. Transformation und Codegenerierung</a></li><li><span aria-current="page">Kapitel 27. Das Modell erweitern</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="template.html" title="Kapitel 26. Von der Vorlage zum Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="transform-backend.html" title="Kapitel 28. Das Transformations-Backend"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../extending.html">English</a></nav>
+</header>
+<main id="text">
+<section id="extending" class="chapter">
+<h1 class="title"><span class="label">Kapitel 27. </span>Das Modell erweitern</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="extending.html#extending-model"><span class="label">27.1. </span>Ein neuer Datensatz und neue Typen</a></li>
+<li class="section"><a href="extending.html#extending-types"><span class="label">27.2. </span>Das Metamodell lernt die Typen</a></li>
+<li class="section"><a href="extending.html#extending-breaks"><span class="label">27.3. </span>Das Erzeugte läuft nicht</a></li>
+<li class="section"><a href="extending.html#extending-taken"><span class="label">27.4. </span>Das Erzeugte wird zur Referenz</a></li>
+<li class="section"><a href="extending.html#extending-hand"><span class="label">27.5. </span>Eine Beziehung, zuerst von Hand</a></li>
+<li class="section"><a href="extending.html#extending-ids"><span class="label">27.6. </span>Das Metamodell: etwas, worauf man verweisen kann</a></li>
+<li class="section"><a href="extending.html#extending-loop"><span class="label">27.7. </span>Eine Schleife, die zu viel durchläuft</a></li>
+<li class="section"><a href="extending.html#extending-swallowed"><span class="label">27.8. </span>Ein Filter, der etwas verschluckt</a></li>
+<li class="section"><a href="extending.html#extending-case"><span class="label">27.9. </span>Der Typ eines Verweises</a></li>
+<li class="section"><a href="extending.html#extending-apply-to"><span class="label">27.10. </span>Vor der dritten Kopie</a></li>
+<li class="section"><a href="extending.html#extending-lists"><span class="label">27.11. </span>Die Listen</a></li>
+<li class="section"><a href="extending.html#extending-whole"><span class="label">27.12. </span>Der Generator, wie er jetzt dasteht</a></li>
+<li class="section"><a href="extending.html#extending-on"><span class="label">27.13. </span>Wie es weitergeht</a></li>
+</ol>
+</nav>
+<p class="para">Ein Generator, der schreibt, was schon von Hand geschrieben war,
+    hat nur seine Kosten wieder eingebracht. Er lohnt sich, wenn sich die
+    Datensätze ändern, und das tun sie: Der Laden will Bestellungen, eine
+    Bestellung hat ein Datum, und eine Bestellung gehört zu einem Kunden.
+    Dieses Kapitel nimmt diese Änderungen vor. Es behält den Takt des
+    vorigen bei, erzeugen und vergleichen, und fügt ihm eine
+    Arbeitsfolge hinzu, die für jede künftige Änderung gilt: zuerst das
+    Modell, danach das Metamodell, dann ein Blick darauf, was erzeugt
+    wird und was das Erzeugte tut, und zuletzt der Generator. Bringt eine
+    Änderung etwas mit, das die Referenz noch nicht zeigen kann, nämlich
+    eine Beziehung zwischen zwei Datensätzen, dann wird zuerst die
+    Referenz erweitert, und zwar von Hand, so wie sie am Anfang von Hand
+    geschrieben wurde.</p>
+<p class="para">Der Generator des vorigen Kapitels liegt im Verzeichnis
+    <code class="filename">g0</code>, seine Zustände in diesem Kapitel in
+    <code class="filename">g1</code> bis <code class="filename">g8</code>, und der letzte
+    Zustand liegt neben dem Modell. Das Skript
+    <code class="filename">try.sh</code> nimmt nun das Modell als zweites
+    Argument und legt das Verzeichnis nicht mehr an, denn das tut der
+    Generator:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># try.sh GENERATOR MODEL: generate from the model with the generator in</span>
+<span class="c"># that directory, and say which files are not what the reference has</span>
+rm -rf shop.generated
+dazzle -t sgml -d <span class="e">$1</span>/generate.dsl xml.dcl <span class="e">$2</span>
+diff -r -q shop shop.generated &#38;&#38; <span class="k">echo</span> <span class="s">"No difference."</span></code></pre>
+<section id="extending-model" class="section">
+<h2 class="title"><span class="label">27.1. </span>Ein neuer Datensatz und neue Typen</h2>
+<p class="para"><span id="extending-model-indexterm-1" class="indexterm"></span>Die Änderung beginnt dort, wo das Wissen steht: im Modell. Zu
+      einer Bestellung gehören der Tag, an dem sie aufgegeben wurde, und
+      die Angabe, ob sie bezahlt ist. Das Modell
+      <code class="filename">m1.xml</code> hat einen dritten Datensatz:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Order"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"placed_on"</span> <span class="a">type</span>=<span class="s">"date"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"paid"</span> <span class="a">type</span>=<span class="s">"bool"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;</code></pre>
+<p class="para">Das Metamodell aus <a class="xref" href="prototype.html#prototype-metamodel">Abschnitt 25.5</a> lässt
+      ihn zu, wie er dasteht, denn als Typ eines Feldes ist jeder Text
+      erlaubt.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g0 m1.xml</kbd>
+Only in shop.generated: Order.py
+Files shop/check.py and shop.generated/check.py differ
+Files shop/index.html and shop.generated/index.html differ</pre>
+<p class="para">Mit diesen drei Zeilen ist es anders als mit denen, die das
+      vorige Kapitel loswerden wollte. Die Referenz kennt zwei
+      Datensätze, und das Modell hat drei; also muss es eine Datei mehr
+      geben und zwei Dateien, die einen Datensatz mehr aufführen. Nach
+      einer Änderung am Modell liest man den Vergleich andersherum: Er
+      zeigt, was die Änderung bewirkt hat, und die Frage ist, ob das, und
+      nur das, beabsichtigt war.</p>
+</section>
+<section id="extending-types" class="section">
+<h2 class="title"><span class="label">27.2. </span>Das Metamodell lernt die Typen</h2>
+<p class="para"><span id="extending-types-indexterm-1" class="indexterm"></span>Im Modell standen <code class="literal">date</code> und
+      <code class="literal">bool</code>, ohne dass irgendwo festgelegt war, dass es
+      solche Typen gibt. Ebenso gut hätte dort <code class="literal">dat</code>
+      stehen können. Das Metamodell folgt dem Modell: Der Typ eines Feldes ist
+      nicht mehr beliebiger Text, sondern eines von vier Wörtern. In
+      <code class="filename">m2.xml</code> lautet die Deklaration des
+      Attributs</p>
+<pre class="programlisting">
+<code class="language-xml">  <span class="d">&#60;!ATTLIST</span> field
+            name CDATA <span class="k">#REQUIRED</span>
+            type (str|int|bool|date) <span class="s">"str"</span>&#62;</code></pre>
+<p class="para"><span id="extending-types-indexterm-2" class="indexterm"></span>Die Wörter in Klammern sind alle Werte, die das Attribut haben
+      kann. Die Zeichenkette dahinter steht an der Stelle von
+      <code class="literal">#REQUIRED</code>: Sie ist der Wert des Attributs, wenn
+      ein Feld keinen angibt. Die meisten Felder sind Text, und so wird
+      das Modell kürzer:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"int"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;</code></pre>
+<p class="para">Von nun an meldet der Parser einen Typ, den es nicht gibt, und
+      nennt diejenigen, die es gibt. In
+      <code class="filename">m2<span class="nb">-w</span>rong.xml</code> steht <code class="literal">float</code>
+      für den Preis:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl m2-wrong.xml; echo "status $?"</kbd>
+dazzle:m2-wrong.xml:21:41:E: value of attribute "type" cannot be "float"; must be one of "str", "int", "bool", "date"
+status 1</pre>
+<p class="para">Ein Editor, der den Dokumenttyp liest, bietet die vier Wörter
+      an, wenn ein Typ geschrieben wird. Und der Generator bemerkt die
+      Änderung nicht:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g0 m2.xml; cat shop.generated/Order.py</kbd>
+Only in shop.generated: Order.py
+Files shop/check.py and shop.generated/check.py differ
+Files shop/index.html and shop.generated/index.html differ
+# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class Order:
+    placed_on: date = None
+    paid: bool = None</pre>
+<p class="para">Es sind dieselben drei Zeilen, obwohl die Felder des Kunden
+      kein <code class="literal">type</code> mehr haben. Der Parser gibt einen
+      Vorgabewert so an das Stylesheet weiter, als wäre er geschrieben
+      worden: <code class="literal">attribute-<wbr>string</code> liefert für diese
+      Felder <code class="literal">"str"</code>. Der zweite Teil des Befehls zeigt
+      die neue Datei, erzeugt für einen Datensatz, für den niemand eine
+      Klasse geschrieben hat.</p>
+</section>
+<section id="extending-breaks" class="section">
+<h2 class="title"><span class="label">27.3. </span>Das Erzeugte läuft nicht</h2>
+<p class="para">Über eine Datei ohne Referenz kann der Vergleich nichts sagen.
+      Ein Lauf kann es:</p>
+<pre class="screen">
+$ <kbd class="userinput">cd shop.generated &#38;&#38; sh show.sh 2&#62;&#38;1 | tail -n 1</kbd>
+NameError: name 'date' is not defined</pre>
+<p class="para"><span id="extending-breaks-indexterm-1" class="indexterm"></span>Der Befehl zeigt die letzte Zeile dessen, was Python gemeldet
+      hat. Der Generator hat den Typ des Modells in den Code geschrieben,
+      und <code class="literal">date</code> ist kein Typ, den dieser Code kennt.
+      Den Typ abzuschreiben war nie richtig; es ging gut, solange das
+      Modell zufällig die Wörter der Zielsprache benutzte. Ein Typ des
+      Modells ist ein Wort des Modells. Was im erzeugten Code daraus
+      wird, ist eine Entscheidung, und der Generator trifft sie an einer
+      bestimmten Stelle: im Helfer <code class="literal">type<span class="nb">-o</span>f</code>. Hier
+      lautet die Entscheidung: Ein Datum wird als Text gehalten. In
+      <code class="filename">g1<span class="nb">/u</span>tilities.dsl</code> steht</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (type-of node)
+  (<span class="k">if</span> (string=? (attribute-string <span class="s">"type"</span> node) <span class="s">"date"</span>)
+      <span class="s">"str"</span>
+      (attribute-string <span class="s">"type"</span> node)))</code></pre>
+<p class="para">Zweierlei aus der Sprache ist im Generator neu.
+      <code class="literal">if</code> hat drei Teile: eine Bedingung, den Ausdruck,
+      der den Wert ergibt, wenn die Bedingung wahr ist, und den Ausdruck,
+      der ihn andernfalls ergibt (<a class="xref" href="decisions.html#decisions-if">Abschnitt 4.1</a>).
+      <code class="literal">string=?</code> ist wahr, wenn die Argumente dieselbe
+      Zeichenkette sind (<a class="xref" href="expressions.html#expressions-booleans">Abschnitt 2.5</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g1 m2.xml; cd shop.generated &#38;&#38; sh show.sh</kbd>
+Only in shop.generated: Order.py
+Files shop/check.py and shop.generated/check.py differ
+Files shop/index.html and shop.generated/index.html differ
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None)
+Article(title=None, price_cents=None)
+Order(placed_on=None, paid=None)</pre>
+<p class="para"><span id="extending-breaks-indexterm-2" class="indexterm"></span>Der Fehler lag im Generator, und im Generator wurde er behoben.
+      Eine Korrektur von Hand in <code class="filename">Order.py</code> hätte bis
+      zum nächsten Lauf gehalten.</p>
+</section>
+<section id="extending-taken" class="section">
+<h2 class="title"><span class="label">27.4. </span>Das Erzeugte wird zur Referenz</h2>
+<p class="para"><span id="extending-taken-indexterm-1" class="indexterm"></span>Die drei Unterschiede waren beabsichtigt, und das Erzeugte
+      läuft. Also wird es übernommen: Der Generator schreibt
+      unmittelbar in <code class="filename">shop</code>, und die Referenz ist wieder das,
+      was der Generator schreibt. Das Skript
+      <code class="filename">real.sh</code> ist der Lauf mit der Definition von
+      der Kommandozeile, mit dem <a class="xref" href="template.html#template-directory">Abschnitt 26.14</a>
+      endete:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># real.sh GENERATOR MODEL: generate into the directory itself, not beside it</span>
+dazzle -t sgml -V <span class="s">'(define generated-extension "")'</span> \
+  -d <span class="e">$1</span>/generate.dsl xml.dcl <span class="e">$2</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh real.sh g1 m2.xml &#38;&#38; sh try.sh g1 m2.xml</kbd>
+No difference.</pre>
+<p class="para">Eine Referenz ist nicht heilig. Sie ist der letzte Zustand, den
+      jemand angesehen und für richtig befunden hat, und sie rückt jedes
+      Mal weiter, wenn ein Unterschied angesehen und für richtig befunden
+      wurde. In einer Versionsverwaltung ist dieser Schritt ein Commit
+      der erzeugten Dateien, zusammen mit der Änderung des Modells, die
+      ihn ausgelöst hat. <a class="xref" href="patterns.html#patterns-testing">Abschnitt 32.7</a> kommt darauf
+      zurück: Auf diese Weise wird ein Generator getestet.</p>
+</section>
+<section id="extending-hand" class="section">
+<h2 class="title"><span class="label">27.5. </span>Eine Beziehung, zuerst von Hand</h2>
+<p class="para"><span id="extending-hand-indexterm-1" class="indexterm"></span><span id="extending-hand-indexterm-2" class="indexterm"></span>Eine Bestellung wird von einem Kunden aufgegeben, und ein Kunde
+      hat Bestellungen. Weder das Modell noch der Generator kennt etwas
+      dergleichen, und noch weiß niemand, wie der Code dafür aussehen
+      soll. Diese letzte Frage ist als erste zu beantworten, und sie wird
+      beantwortet wie am Anfang: Man schreibt den Code von Hand in die
+      Referenz, bis er läuft. Die Bestellung bekommt ein Feld, dessen Typ
+      ein anderer Datensatz ist, <code class="filename">Order.py</code>:</p>
+<pre class="programlisting">
+<code class="language-python"><span class="c"># A record of shop. Do not edit.</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+<span class="k">from</span> Customer <span class="k">import</span> Customer
+
+
+@dataclass
+<span class="k">class</span> Order:
+    customer: Customer = <span class="n">None</span>
+    placed_on: str = <span class="n">None</span>
+    paid: bool = <span class="n">None</span></code></pre>
+<p class="para">und der Kunde eine Liste seiner Bestellungen,
+      <code class="filename">Customer.py</code>:</p>
+<pre class="programlisting">
+<code class="language-python"><span class="c"># A record of shop. Do not edit.</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass, field
+
+
+@dataclass
+<span class="k">class</span> Customer:
+    full_name: str = <span class="n">None</span>
+    email: str = <span class="n">None</span>
+    orders: list[<span class="s">"Order"</span>] = field(default_factory=list)</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">cp hand/Order.py hand/Customer.py shop/ &#38;&#38; cd shop &#38;&#38; sh show.sh</kbd>
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None, orders=[])
+Article(title=None, price_cents=None)
+Order(customer=None, placed_on=None, paid=None)</pre>
+<p class="para">Das Schreiben von Hand hat geklärt, was kein noch so langes
+      Nachdenken über den Generator geklärt hätte: Die Bestellung braucht
+      eine Zeile, die die Klasse importiert, die sie nennt. Der Kunde
+      braucht einen zweiten Namen aus der Bibliothek. Er darf die
+      Bestellung nicht importieren, denn zwei Dateien, die sich
+      gegenseitig importieren, lassen sich nicht laden; deshalb nennt er
+      sie in Anführungszeichen. Und eine Liste ist am Anfang leer und
+      nicht etwa gar nicht vorhanden. Nun ist bekannt, was erzeugt werden
+      soll. Die Referenz ist dem Generator voraus, mit Absicht, und der
+      Vergleich wird das melden, bis der Generator sie eingeholt
+      hat.</p>
+</section>
+<section id="extending-ids" class="section">
+<h2 class="title"><span class="label">27.6. </span>Das Metamodell: etwas, worauf man verweisen kann</h2>
+<p class="para"><span id="extending-ids-indexterm-1" class="indexterm"></span><span id="extending-ids-indexterm-2" class="indexterm"></span>Das Modell muss zweierlei Neues sagen: dass das Feld
+      <code class="literal">customer</code> einer Bestellung ein Kunde ist und dass
+      ein Kunde eine Liste der Bestellungen hat, die ihn nennen. Wieder
+      sagt zuerst das Metamodell, was ein Modell sagen darf, Deklaration
+      für Deklaration.</p>
+<p class="para">Ein Feld, das auf einen Datensatz verweist, ist ein neuer Typ
+      von Feld, <code class="literal">ref</code>, und es muss den Datensatz nennen.
+      Dafür hat der Dokumenttyp eine eigene Art von Attribut. Ein Wert
+      vom Typ <code class="literal">IDREF</code> muss der Wert sein, den irgendein
+      Element des Dokuments in einem Attribut vom Typ
+      <code class="literal">ID</code> hat, und keine zwei Elemente dürfen dort
+      denselben Wert haben. Das Feld bekommt also ein Attribut
+      <code class="literal">of</code> für den Verweis, mit
+      <code class="literal">#IMPLIED</code>, weil die meisten Felder keinen haben,
+      und der Datensatz bekommt einen Bezeichner, der erforderlich ist
+      (<code class="filename">m3.xml</code>):</p>
+<pre class="programlisting">
+<code class="language-xml">  <span class="d">&#60;!ELEMENT</span> record (field+)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            id   ID    <span class="k">#REQUIRED</span>
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field  EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            name CDATA <span class="k">#REQUIRED</span>
+            type (str|int|bool|date|ref) <span class="s">"str"</span>
+            of   IDREF <span class="k">#IMPLIED</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl m3.xml; echo "status $?"</kbd>
+dazzle:m3.xml:17:25:E: required attribute "id" not specified
+dazzle:m3.xml:21:24:E: required attribute "id" not specified
+dazzle:m3.xml:25:22:E: required attribute "id" not specified
+status 1</pre>
+<p class="para">Das Metamodell wurde geändert und das Modell nicht, und der
+      Parser nennt die drei Stellen, an denen das Modell nachziehen muss.
+      So führt das Metamodell seinen Autor durch eine Änderung.</p>
+<p class="para">Die Liste ist die schwierigere Entscheidung. Sie könnte ein
+      sechster Typ von Feld sein. Aber aus einem Modell soll nicht nur das
+      erzeugt werden, was heute erzeugt wird. Ein Feld ist etwas, das ein
+      Datensatz speichert: Eines Tages wird eine Tabelle einer Datenbank für
+      jedes Feld eine Spalte haben. Die Bestellungen eines Kunden sind
+      nirgends beim Kunden gespeichert; es sind die Bestellungen, deren Feld
+      auf ihn verweist, und man findet sie, indem man danach fragt. Was nicht
+      gespeichert wird, ist kein Feld, und ein Generator, der Tabellen
+      schreibt, müsste jedes Mal daran denken, wenn er auf ein solches
+      trifft. Deshalb wird die Liste zu einem eigenen Element, das ein
+      Generator, der es nicht braucht, nie zu sehen bekommt. Wer zwischen einem neuen
+      Wert eines Attributs und einem neuen Element wählt, bedenkt dabei alle
+      Texte, die ein Modell einmal liefern soll.</p>
+<p class="para">Aus demselben Grund verweist die Liste nicht auf den Datensatz,
+      dessen Exemplare sie aufführt, sondern auf das Feld, das die
+      Verbindung herstellt. Dieses Feld bekommt daher ebenfalls einen
+      Bezeichner, der aber fehlen darf. Das ganze Metamodell, in
+      <code class="filename">m4.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> schema [
+  <span class="d">&#60;!ELEMENT</span> schema (record+)&#62;
+  <span class="d">&#60;!ATTLIST</span> schema
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> record (field+, list*)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            id   ID    <span class="k">#REQUIRED</span>
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field  EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            id   ID    <span class="k">#IMPLIED</span>
+            name CDATA <span class="k">#REQUIRED</span>
+            type (str|int|bool|date|ref) <span class="s">"str"</span>
+            of   IDREF <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> list   EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> list
+            name CDATA <span class="k">#REQUIRED</span>
+            of   IDREF <span class="k">#REQUIRED</span>&#62;
+]&#62;</code></pre>
+<p class="para">Der Inhalt eines Datensatzes hat sich geändert: seine Felder,
+      dann seine Listen, die auch ganz fehlen dürfen. Und das
+      Modell:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">id</span>=<span class="s">"customer"</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span>/&#62;
+    &#60;<span class="t">list</span> <span class="a">name</span>=<span class="s">"orders"</span> <span class="a">of</span>=<span class="s">"order.customer"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">id</span>=<span class="s">"article"</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"int"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">id</span>=<span class="s">"order"</span> <span class="a">name</span>=<span class="s">"Order"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">id</span>=<span class="s">"order.customer"</span> <span class="a">name</span>=<span class="s">"customer"</span> <span class="a">type</span>=<span class="s">"ref"</span>
+           <span class="a">of</span>=<span class="s">"customer"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"placed_on"</span> <span class="a">type</span>=<span class="s">"date"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"paid"</span> <span class="a">type</span>=<span class="s">"bool"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
+<p class="para">Einen Verweis, der ins Leere führt, findet der Parser, ebenso
+      wie einen Typ, den es nicht gibt. In
+      <code class="filename">m4<span class="nb">-w</span>rong.xml</code> wird die Bestellung von einem
+      <code class="literal">costumer</code> aufgegeben:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl m4-wrong.xml; echo "status $?"</kbd>
+dazzle:m4-wrong.xml:33:15:X: reference to non-existent ID "costumer"
+status 1</pre>
+</section>
+<section id="extending-loop" class="section">
+<h2 class="title"><span class="label">27.7. </span>Eine Schleife, die zu viel durchläuft</h2>
+<p class="para">Das Modell ist fertig. Der Generator ist noch auf dem
+      Stand mit dem Datum, und eine <code class="literal">list</code> hat er nie
+      gesehen:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g1 m4.xml</kbd>
+dazzle:g1/utilities.dsl:18:6:E: 1st argument for primitive "string=?" of wrong type: "#f" not a string
+Only in shop: Customer.py
+Files shop/Order.py and shop.generated/Order.py differ</pre>
+<p class="para">Die Meldung nennt Zeile 18 von
+      <code class="filename">utilities.dsl</code>, den Vergleich in
+      <code class="literal">type<span class="nb">-o</span>f</code>, und besagt, dass dessen erstes Argument
+      <code class="literal">#f</code> war und keine Zeichenkette.
+      <code class="literal">attribute-<wbr>string</code> liefert <code class="literal">#f</code>
+      für ein Attribut, das ein Knoten nicht hat. Jedes Feld hat einen
+      Typ, seit das Metamodell ihm einen gibt; eine Liste hat keinen.
+      Also wurde <code class="literal">type<span class="nb">-o</span>f</code> für eine Liste aufgerufen,
+      und der einzige Aufrufer ist die Schleife über die Felder eines
+      Datensatzes, nämlich diese:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-fields proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list
+        (children (current-node))))))</code></pre>
+<p class="para">Sie durchläuft alle Kindelemente. Bis vor einer Minute waren die
+      Kindelemente eines Datensatzes seine Felder; das Metamodell hat
+      geändert, was der Generator voraussetzen darf. Die Datei des Kunden
+      wird überhaupt nicht geschrieben, weil sich die Zeichenkette, die
+      ihr Inhalt werden sollte, nicht berechnen ließ.</p>
+<p class="para">Der Helfer muss tun, was sein Name sagt.
+      <code class="literal">select-<wbr>elements</code> nimmt eine Knotenliste und einen
+      Namen und liefert diejenigen Knoten der Liste, die Elemente dieses
+      Namens sind (<a class="xref" href="tree.html#tree-nodes">Abschnitt 7.2</a>). In
+      <code class="filename">g2<span class="nb">/u</span>tilities.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-fields proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list
+        (select-elements (children (current-node)) <span class="s">"field"</span>)))))</code></pre>
+</section>
+<section id="extending-swallowed" class="section">
+<h2 class="title"><span class="label">27.8. </span>Ein Filter, der etwas verschluckt</h2>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g2 m4.xml; diff shop/check.py shop.generated/check.py</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/Order.py and shop.generated/Order.py differ
+Files shop/check.py and shop.generated/check.py differ
+Files shop/index.html and shop.generated/index.html differ
+2,4d1
+&#60; from Customer import Customer
+&#60; from Article import Article
+&#60; from Order import Order
+7,9d3
+&#60; print(Customer())
+&#60; print(Article())
+&#60; print(Order())</pre>
+<p class="para">Die Meldung ist weg, und auf der Liste stehen zwei weitere
+      Dateien, die niemand angerührt hat. Der zweite Teil des Befehls
+      zeigt, was mit einer davon geschehen ist: Jede Zeile, die aus einer
+      Schleife kam, fehlt. Hier ist der Helfer mit dem falschen Namen
+      wieder, den Sie sich im vorigen Kapitel merken sollten
+      (<a class="xref" href="template.html#template-quotes">Abschnitt 26.10</a>).
+      <code class="filename">check.dsl</code> und <code class="filename">page.dsl</code>
+      durchliefen mit <code class="literal">apply-<wbr>to-<wbr>fields</code> die Datensätze
+      des Schemas. Das gelang, solange der Helfer alle Kindelemente
+      durchlief; jetzt sucht er unter den Kindelementen des Schemas nach
+      Feldern und findet keine.</p>
+<p class="para">Der Vergleich hat das sofort aufgedeckt, und zwar in Dateien,
+      an denen gerade nicht gearbeitet wurde. Dazu ist es gut, nach jedem
+      Schritt alles zu vergleichen und nicht nur die Datei, um die es
+      gerade geht. Man hätte es auch schon vor der Änderung wissen
+      können: Der Sprachserver sagt, an welchen Stellen ein Name verwendet
+      wird, über alle Module einer Spezifikation hinweg
+      (<a class="xref" href="language-server.html#language-server-navigation">Abschnitt 38.7</a>). Fragt man ihn an
+      der Definition des Helfers, und zwar für den Generator vor der
+      Änderung, so antwortet er:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py references list/utilities.dsl "(define (apply-to-fields"</kbd>
+list/check.dsl:6:8
+list/check.dsl:11:8
+list/record.dsl:13:8
+list/page.dsl:14:8</pre>
+<p class="para">Der Name wird viermal verwendet, dreimal davon in Modulen, in
+      denen es keine Felder gibt. Diese Module bekommen einen Helfer mit
+      dem richtigen Namen, eine Kopie des ersten mit einem anderen Wort
+      darin (<code class="filename">g3<span class="nb">/u</span>tilities.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-records proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list
+        (select-elements (children (current-node)) <span class="s">"record"</span>)))))</code></pre>
+<p class="para">und <code class="filename">check.dsl</code> und
+      <code class="filename">page.dsl</code> rufen ihn auf.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g3 m4.xml; diff shop/Order.py shop.generated/Order.py</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/Order.py and shop.generated/Order.py differ
+3d2
+&#60; from Customer import Customer
+8c7
+&#60;     customer: Customer = None
+---
+&#62;     customer: ref = None</pre>
+<p class="para">Auf der Liste stehen nur noch die beiden Dateien, die von Hand
+      geändert wurden. In der Datei der Bestellung sind die Unterschiede
+      genau das, was der Generator noch nicht kann: die Zeile, die
+      importiert, und der Typ.</p>
+</section>
+<section id="extending-case" class="section">
+<h2 class="title"><span class="label">27.9. </span>Der Typ eines Verweises</h2>
+<p class="para">Als Typ des Feldes kam <code class="literal">ref</code> heraus, das Wort
+      des Modells; es sollte der Name des Datensatzes sein, auf den das
+      Feld verweist. <code class="literal">type<span class="nb">-o</span>f</code> bekommt also einen
+      dritten Fall. Vorher wird der Helfer aufgeräumt, denn er fragt
+      schon jetzt an zwei Stellen nach dem Attribut.
+      <code class="literal">let</code> gibt einem Wert einen Namen, der für die
+      Ausdrücke in dieser Form gilt (<a class="xref" href="definitions.html#definitions-let">Abschnitt 3.5</a>).
+      <code class="filename">g4<span class="nb">/u</span>tilities.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (type-of node)
+  (<span class="k">let</span> ((type (attribute-string <span class="s">"type"</span> node)))
+    (<span class="k">if</span> (string=? type <span class="s">"date"</span>)
+        <span class="s">"str"</span>
+        type)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g4 m4.xml</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/Order.py and shop.generated/Order.py differ</pre>
+<p class="para">Das Aufräumen hat nichts geändert, und so beginnt die nächste
+      Änderung bei einem Zustand, von dem man weiß, dass er richtig ist.
+      Ein <code class="literal">if</code> in einem <code class="literal">if</code> würde für
+      drei Fälle genügen und wäre bei vieren schwer zu lesen.
+      <code class="literal">case</code> vergleicht einen Wert mit Konstanten, Zweig
+      für Zweig, und der letzte Zweig ist für alles Übrige da
+      (<a class="xref" href="decisions.html#decisions-cond">Abschnitt 4.3</a>).
+      <code class="filename">g5<span class="nb">/u</span>tilities.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (name-of-link node)
+  (name-of
+    (element-with-id
+      (attribute-string <span class="s">"of"</span> node))))
+
+(<span class="k">define</span> (type-of node)
+  (<span class="k">let</span> ((type (attribute-string <span class="s">"type"</span> node)))
+    (<span class="k">case</span> type
+      ((<span class="s">"date"</span>) <span class="s">"str"</span>)
+      ((<span class="s">"ref"</span>) (name-of-link node))
+      (<span class="k">else</span> type))))</code></pre>
+<p class="para">Der Helfer, der darüber steht, führt von einem Verweis zu dem,
+      worauf verwiesen wird: <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> liefert das
+      Element des Dokuments, das den Bezeichner hat
+      (<a class="xref" href="tree.html#tree-search">Abschnitt 7.4</a>), und der Name dieses Datensatzes
+      ist der gesuchte Typ. Die Formen kamen in der Reihenfolge, in der
+      der Generator sie brauchte: <code class="literal">if</code> für eine
+      einzelne Ausnahme, <code class="literal">let</code>, als nach einem Wert
+      zweimal gefragt wurde, <code class="literal">case</code> bei der dritten
+      Möglichkeit.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g5 m4.xml; diff shop/Order.py shop.generated/Order.py</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/Order.py and shop.generated/Order.py differ
+3d2
+&#60; from Customer import Customer</pre>
+</section>
+<section id="extending-apply-to" class="section">
+<h2 class="title"><span class="label">27.10. </span>Vor der dritten Kopie</h2>
+<p class="para">Die Zeile, die importiert, soll einmal für jedes Feld erzeugt
+      werden, das auf einen Datensatz verweist: eine Schleife über einen
+      Teil der Felder. Das wäre ein dritter Helfer von sechs Zeilen, der
+      sich von den beiden anderen in einer einzigen unterscheidet. Zwei
+      Kopien waren zu ertragen. Vor der dritten wird herausgelöst, was
+      ihnen gemeinsam ist
+      (<code class="filename">g6<span class="nb">/u</span>tilities.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (apply-to nodelist proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list nodelist))))
+
+(<span class="k">define</span> (apply-to-fields proc)
+  (apply-to
+    (select-elements (children (current-node)) <span class="s">"field"</span>)
+    proc))
+
+(<span class="k">define</span> (apply-to-records proc)
+  (apply-to
+    (select-elements (children (current-node)) <span class="s">"record"</span>)
+    proc))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g6 m4.xml</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/Order.py and shop.generated/Order.py differ</pre>
+<p class="para">Nichts hat sich geändert. <code class="literal">apply<span class="nb">-t</span>o</code> enthält
+      die Mechanik, und zwar nur einmal: Es nimmt eine Knotenliste und
+      eine Prozedur und verbindet die Zeichenketten, die die Prozedur aus
+      den Knoten bildet. Jeder der anderen Helfer sagt, welche Knoten es
+      sind, und sonst nichts, und der neue ist ebenso kurz
+      (<code class="filename">g7<span class="nb">/u</span>tilities.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ref-field? node)
+  (string=? <span class="s">"ref"</span> (attribute-string <span class="s">"type"</span> node)))
+
+(<span class="k">define</span> (apply-to-ref-fields proc)
+  (apply-to
+    (node-list-filter
+      ref-field?
+      (select-elements (children (current-node)) <span class="s">"field"</span>))
+    proc))</code></pre>
+<p class="para"><code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> nimmt eine Prozedur und
+      eine Knotenliste und behält die Knoten, für die die Prozedur einen
+      wahren Wert liefert (<a class="xref" href="tree.html#tree-through">Abschnitt 7.7</a>). Man braucht
+      diese Prozedur für das, was <code class="literal">select-<wbr>elements</code>
+      nicht ausdrücken kann: eine Auswahl nach etwas anderem als dem
+      Namen. Damit bekommt die Vorlage eines Datensatzes ihre zweite
+      Schleife, und zwar dort, wo die Zeilen in der Datei stehen
+      (<code class="filename">g7<span class="nb">/r</span>ecord.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (string-append
+<span class="s">"# A record of "</span>(name-of (parent (current-node)))<span class="s">". Do not edit.
+from dataclasses import dataclass
+"</span>     (apply-to-ref-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"from "</span>(name-of-link node)<span class="s">" import "</span>(name-of-link node)<span class="s">"
+"</span>     )))
+<span class="s">"
+
+@dataclass
+class "</span>(name-of (current-node))<span class="s">":</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g7 m4.xml</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ</pre>
+<p class="para">Die Bestellung ist fertig. Ein Datensatz ohne ein solches Feld
+      bekommt keine Zeile, und das ganz ohne Bedingung: Eine Schleife
+      über nichts ergibt die leere Zeichenkette.</p>
+</section>
+<section id="extending-lists" class="section">
+<h2 class="title"><span class="label">27.11. </span>Die Listen</h2>
+<p class="para">Dem Kunden fehlt zweierlei. Die Zeile für seine Liste ist
+      wieder eine Schleife, mit einem Helfer
+      <code class="literal">apply-<wbr>to-<wbr>lists</code>, der nun aus drei Zeilen besteht.
+      In der Vorlage beginnt diese Zeile als Kopie der von Hand
+      geschriebenen: Der Name der Liste kommt aus dem Modell, vor jedem
+      Anführungszeichen steht ein umgekehrter Schrägstrich, und
+      <code class="literal">Order</code> steht noch fest da
+      (<code class="filename">g8<span class="nb">/r</span>ecord.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="s">"     (apply-to-fields (lambda (node) (string-append
+"</span>    <span class="s">"(name-of node)"</span>: <span class="s">"(type-of node)"</span> = None
+<span class="s">"     )))
+      (apply-to-lists (lambda (node) (string-append
+"</span>    <span class="s">"(name-of node)"</span>: list[\<span class="s">"Order\"] = field(default_factory=list)
+"</span>     )))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh g8 m4.xml; diff shop/Customer.py shop.generated/Customer.py</kbd>
+Files shop/Customer.py and shop.generated/Customer.py differ
+2c2
+&#60; from dataclasses import dataclass, field
+---
+&#62; from dataclasses import dataclass</pre>
+<p class="para">Die Zeile ist richtig, und ein Unterschied bleibt: in der
+      Zeile, die aus der Bibliothek importiert. Zwei Schnitte vollenden
+      die Vorlage. <code class="filename">record.dsl</code> neben dem
+      Modell:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      <span class="s">".py"</span>)
+    (string-append
+<span class="s">"# A record of "</span>(name-of (parent (current-node)))<span class="s">". Do not edit.
+from dataclasses import dataclass"</span>
+      (<span class="k">if</span> (has-lists? (current-node)) <span class="s">", field"</span> <span class="s">""</span>)
+<span class="s">"
+"</span>     (apply-to-ref-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"from "</span>(name-of-link node)<span class="s">" import "</span>(name-of-link node)<span class="s">"
+"</span>     )))
+<span class="s">"
+
+@dataclass
+class "</span>(name-of (current-node))<span class="s">":
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>     )))
+      (apply-to-lists (<span class="k">lambda</span> (node)
+        (<span class="k">let</span> ((record (parent
+                        (element-with-id
+                          (attribute-string <span class="s">"of"</span> node)))))
+          (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": list[\""</span>(name-of record)<span class="s">"\"]"</span>
+<span class="s">" = field(default_factory=list)
+"</span>     ))))
+)))</code></pre>
+<p class="para"><span id="extending-lists-indexterm-1" class="indexterm"></span>Der erste Schnitt liegt in der zweiten Zeile der Vorlage. Dort
+      soll das Wort <code class="literal">field</code> stehen, wenn ein Datensatz
+      Listen hat, und nichts, wenn er keine hat: ein Stück Text, das da
+      ist oder nicht. Es wird herausgeschnitten wie jedes andere Stück,
+      und in den Schnitt kommt ein <code class="literal">if</code> mit dem Stück
+      als dem einen Wert und der leeren Zeichenkette als dem anderen. Die
+      Bedingung ist ein Helfer in
+      <code class="filename">utilities.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (has-lists? node)
+  (not (node-list-empty? (select-elements (children node) <span class="s">"list"</span>))))</code></pre>
+<p class="para">Der zweite Schnitt ersetzt <code class="literal">Order</code>. Die Liste
+      verweist auf ein Feld, und gesucht ist der Name des Datensatzes, in
+      dem dieses Feld steht: vom Verweis zum Element mit
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>, vom Feld zu seinem Datensatz
+      mit <code class="literal">parent</code>. Der Datensatz bekommt mit
+      <code class="literal">let</code> einen Namen, damit sich die Zeile der
+      Vorlage so liest wie das, was sie schreibt. Diese Zeile war länger
+      geworden, als eine Zeile des Generators sein sollte. Sie wurde noch
+      einmal aufgeschnitten, an einer Stelle, an der nichts variiert, und
+      in den Schnitt kam ein Zeilenende. Die beiden Zeichenketten werden
+      verbunden wie bisher, und die erzeugte Zeile bleibt eine
+      einzige.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh . m4.xml; cd shop.generated &#38;&#38; sh show.sh</kbd>
+No difference.
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None, orders=[])
+Article(title=None, price_cents=None)
+Order(customer=None, placed_on=None, paid=None)</pre>
+<p class="para">Kein Unterschied, und es läuft. Der Generator hat die Referenz
+      eingeholt, und da sich unterwegs an der Referenz sonst nichts
+      geändert hat, wird das Erzeugte übernommen wie zuvor:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh real.sh . m4.xml &#38;&#38; sh try.sh . m4.xml</kbd>
+No difference.</pre>
+</section>
+<section id="extending-whole" class="section">
+<h2 class="title"><span class="label">27.12. </span>Der Generator, wie er jetzt dasteht</h2>
+<p class="para">Die Helfer des Generators aus
+      <code class="filename">utilities.dsl</code>, ohne die Deklarationen der drei
+      Klassen am Anfang der Datei:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (create-file filename content)
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> filename
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> content)))
+
+(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
+
+(<span class="k">define</span> (name-of-link node)
+  (name-of
+    (element-with-id
+      (attribute-string <span class="s">"of"</span> node))))
+
+(<span class="k">define</span> (type-of node)
+  (<span class="k">let</span> ((type (attribute-string <span class="s">"type"</span> node)))
+    (<span class="k">case</span> type
+      ((<span class="s">"date"</span>) <span class="s">"str"</span>)
+      ((<span class="s">"ref"</span>) (name-of-link node))
+      (<span class="k">else</span> type))))
+
+(<span class="k">define</span> (apply-to nodelist proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list nodelist))))
+
+(<span class="k">define</span> (apply-to-fields proc)
+  (apply-to
+    (select-elements (children (current-node)) <span class="s">"field"</span>)
+    proc))
+
+(<span class="k">define</span> (apply-to-records proc)
+  (apply-to
+    (select-elements (children (current-node)) <span class="s">"record"</span>)
+    proc))
+
+(<span class="k">define</span> (apply-to-lists proc)
+  (apply-to
+    (select-elements (children (current-node)) <span class="s">"list"</span>)
+    proc))
+
+(<span class="k">define</span> (has-lists? node)
+  (not (node-list-empty? (select-elements (children node) <span class="s">"list"</span>))))
+
+(<span class="k">define</span> (ref-field? node)
+  (string=? <span class="s">"ref"</span> (attribute-string <span class="s">"type"</span> node)))
+
+(<span class="k">define</span> (apply-to-ref-fields proc)
+  (apply-to
+    (node-list-filter
+      ref-field?
+      (select-elements (children (current-node)) <span class="s">"field"</span>))
+    proc))</code></pre>
+<p class="para">Es sind etwa fünfzig Zeilen, und jede wurde geschrieben, weil
+      ein Lauf oder ein Vergleich sie verlangte. Als Liste gelesen,
+      zeigen sie auch, was dieser Teil des Buchs der Ausdruckssprache
+      entnommen hat: Prozeduren und ihre Parameter, Zeichenketten und
+      ihre Verbindung, die vier Wege von einem Knoten zu anderen Knoten
+      (seine Attribute, seine Kindelemente, sein Elternelement, das
+      Element mit einem Bezeichner), Listen mit <code class="literal">map</code>
+      und <code class="literal">apply</code>, eine Prozedur, die einer anderen
+      übergeben wird, und eine Form, die entscheidet. Alles andere im
+      Generator ist Text der Dateien, die er schreibt.</p>
+<p class="para"><span id="extending-whole-indexterm-1" class="indexterm"></span>Noch einmal die Arbeitsfolge dieses Kapitels, für die nächste
+      Änderung:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Bringt die Änderung eine Art von Code mit, die es noch
+          nicht gibt, dann schreiben Sie ihn von Hand in die Referenz,
+          bis er läuft.</p>
+</li>
+<li class="listitem"><p class="para">Ändern Sie das Modell. Kann es nicht ausdrücken, was
+          gebraucht wird, ändern Sie zuerst das Metamodell und lassen
+          Sie sich dann vom Parser zu den Stellen führen, an denen das Modell
+          nachziehen muss.</p>
+</li>
+<li class="listitem"><p class="para">Erzeugen Sie die Dateien neben der Referenz und vergleichen
+          Sie. Lesen Sie jeden Unterschied: Ist er beabsichtigt?</p>
+</li>
+<li class="listitem"><p class="para">Führen Sie das Erzeugte aus.</p>
+</li>
+<li class="listitem"><p class="para">Korrigieren Sie den Generator, nie das Erzeugte, und zwar
+          in Schritten, nach denen Sie jedes Mal vergleichen; räumen Sie
+          vor der dritten Kopie auf.</p>
+</li>
+<li class="listitem"><p class="para">Wenn jeder Unterschied beabsichtigt ist, übernehmen Sie das
+          Erzeugte als Referenz.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="extending-on" class="section">
+<h2 class="title"><span class="label">27.13. </span>Wie es weitergeht</h2>
+<p class="para">Der Rest dieses Teils greift nacheinander auf, worüber der
+      Lehrgang schnell hinweggegangen ist und was ein Generator braucht,
+      wenn er nicht mehr klein ist.
+      <a class="xref" href="transform-backend.html">Kapitel 28, „Das Transformations-Backend“</a> ist die Referenz des
+      Backends, das hinter <code class="literal">create<span class="nb">-f</span>ile</code> steckt.
+      <a class="xref" href="files.html">Kapitel 29, „Dateien schreiben“</a> handelt von Verzeichnisbäumen, von
+      Dateien, die nicht mehr erzeugt werden, und von erzeugtem Code
+      neben von Hand geschriebenem.
+      <a class="xref" href="models.html">Kapitel 30, „Modelle in XML“</a> entwirft das Modell des Ladens im
+      Ernst: mit dem Dokumenttyp in einer eigenen Datei, mit Namen, die
+      Bezeichner sind, mit Beschreibungen, mit einer Schicht von
+      Prozeduren zwischen dem Modell und den Regeln und mit Prüfungen,
+      die ein Dokumenttyp nicht leisten kann.
+      <a class="xref" href="generators.html">Kapitel 31, „Einen Generator schreiben“</a> schreibt aus diesem Modell Code
+      in zwei Sprachen: Die Namen werden in die Konvention der jeweiligen
+      Sprache umgewandelt und die Werte für sie maskiert, und wo eine
+      einzige Zeichenkette zu viel wäre, werden die Dateien Zeile für
+      Zeile aufgebaut.
+      <a class="xref" href="patterns.html">Kapitel 32, „Muster und Grenzen“</a> handelt von Generatoren in mehreren
+      Spezifikationen, von ihrer Geschwindigkeit bei großen Modellen, von
+      ihren Tests und von den Fällen, in denen dies das falsche Werkzeug
+      ist.</p>
+<p class="para">Das Modell jener Kapitel ist das Modell dieses Lehrgangs,
+      erwachsen geworden. Seine Typen sind die eigenen Wörter des
+      Modells, <code class="literal">text</code> und <code class="literal">integer</code>,
+      denn es wird für mehr als ein Ziel geschrieben. Seine Namen stehen
+      nur einmal da, in der Konvention des Modells, und jeder Generator
+      macht daraus, was seine Sprache verlangt. Und der Name eines
+      Datensatzes ist zugleich sein Bezeichner.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="template.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 26. Von der Vorlage zum Generator</span></a><a rel="next" class="next" href="transform-backend.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 28. Das Transformations-Backend</span></a></nav>
+</footer>
+</body>
+</html>

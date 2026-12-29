@@ -1,0 +1,1133 @@
+<!-- Written by docs/tools/build.py from docs/scaly/generated-expressions.xml and docs/scaly/de/units.txt: do not edit -->
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-LITERALS'>
+    <title>Literale</title>
+    <para>Ausdrücke sind die Grundbausteine jeder Berechnung in Scaly. Jeder Ausdruck wird zu einem Wert ausgewertet.</para>
+
+    <section xml:id='tests-BOOLEAN-LITERALS'>
+      <title>Boolesche Literale</title>
+      <para>Die booleschen Literale sind true und false.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>true</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>false</literal></entry>
+              <entry><literal>false
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-INTEGER-LITERALS'>
+      <title>Ganzzahlige Literale</title>
+      <para>Ganzzahlige Literale sind Folgen von Dezimalziffern; bei negativen Zahlen steht ein Minuszeichen davor.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>42</literal></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>0</literal></entry>
+              <entry><literal>0
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>-7</literal></entry>
+              <entry><literal>-7
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-HEX-LITERALS'>
+      <title>Hexadezimale Literale</title>
+      <para>Hexadezimale Literale beginnen mit 0x oder 0X, darauf folgen hexadezimale Ziffern (0–9, a–f, A–F).</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>0xFF</literal></entry>
+              <entry><literal>255
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>0x1A</literal></entry>
+              <entry><literal>26
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>0x0</literal></entry>
+              <entry><literal>0
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-FLOAT-LITERALS'>
+      <title>Gleitkommaliterale</title>
+      <para>Gleitkommaliterale enthalten einen Dezimalpunkt, der den ganzzahligen Teil vom gebrochenen trennt.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>3.14</literal></entry>
+              <entry><literal>3.14
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>2.0</literal></entry>
+              <entry><literal>2.0
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>0.5</literal></entry>
+              <entry><literal>0.5
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-STRING-LITERALS'>
+      <title>Zeichenkettenliterale</title>
+      <para>Zeichenkettenliterale stehen in doppelten Anführungszeichen. Sie dürfen über mehrere Zeilen gehen; die Zeilenumbrüche bleiben in der entstehenden Zeichenkette erhalten.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>"hello"</literal></entry>
+              <entry><literal>hello
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>""</literal></entry>
+              <entry><literal>
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-CHARACTER-LITERALS'>
+      <title>Zeichenliterale</title>
+      <para>Ein Zeichen wird als Zeichenkettenliteral mit einem einzigen Zeichen geschrieben, wo immer ein char erwartet wird: bei einem Parameter vom Typ char, bei einer Bindung mit Typ oder bei der Typumwandlung <literal>as char</literal>.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>"a" as char</literal></entry>
+              <entry><literal>a
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>"Z" as char</literal></entry>
+              <entry><literal>Z
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-OPERATIONS'>
+    <title>Operationen</title>
+    <para>Eine Operation ist eine Folge von Dingen: Werte, Namen, Operatornamen, Tupel in runden Klammern, Vektorliterale in eckigen und Blöcke in geschweiften Klammern; auf jedes kann mit einem Punkt der Zugriff auf einen Member folgen. Der Compiler liest die Folge von links nach rechts und hält dabei einen aktuellen Wert; der TYP dieses Werts sagt, was das nächste Ding bedeutet. Ein Tupel nach einer Funktion ist der Aufruf, ein Tupel nach einem Typ die Konstruktion, ein Vektorliteral nach einem Wert die Indizierung, ein Operatorname nach einem Wert einer der Operatoren, die sein Typ deklariert. Runde, eckige und geschweifte Klammern und der Punkt gliedern eine Folge, und nichts sonst tut es. Eine Operation endet mit einem Doppelpunkt, einem Zeilenumbruch oder mit allem, was nicht zu ihr gehört.</para>
+
+    <section xml:id='tests-PREFIX-FUNCTIONS'>
+      <title>Präfixoperatoren</title>
+      <para>Wo ein Wert erwartet wird, ist ein Operatorname ein Präfix: Er nimmt den nächsten Wert als Operanden. Ein Wert wird am Anfang einer Operation erwartet, nach einem Operator, nach einer Funktion und nach einem anderen Präfix. Deshalb zieht <literal>a - -2</literal> minus zwei ab, <literal>twice -5</literal> ist <literal>twice(-5)</literal>, und <literal>not not a</literal> liest sich, wie es dasteht. Ein <literal>=</literal> am Anfang einer Operation bewirkt nichts; <literal>let a = 42</literal> liest sich also wie <literal>let a 42</literal>.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>-7</literal></entry>
+              <entry><literal>-7
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>-(-3)</literal></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>+ 3</literal></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>10 - -2</literal></entry>
+              <entry><literal>12
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>- -2</literal></entry>
+              <entry><literal>2
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>not not true</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function twice(n: int) returns int
+    n * 2
+twice -5</programlisting></entry>
+              <entry><literal>-10
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>= 6 * 7</literal></entry>
+              <entry><literal>42
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-OPERATOR-CHAINS'>
+      <title>Ketten von Operatoren</title>
+      <para>Mehrere Operatoren hintereinander verbinden sich nach ihrer Bindungsstärke. Die Standardbibliothek legt sie als Protokoll offener Typen fest: Der Compiler selbst hat keine Vorrangtabelle. Die Stufen, die stärkste zuerst, sind <literal>*</literal> <literal>/</literal> <literal>%</literal> <literal>div</literal> <literal>mod</literal>; <literal>+</literal> <literal>-</literal>; <literal>&lt;&lt;</literal> <literal>&gt;&gt;</literal>; <literal>&lt;</literal> <literal>&gt;</literal> <literal>&lt;=</literal> <literal>&gt;=</literal>; <literal>=</literal> <literal>&lt;&gt;</literal>; <literal>&amp;</literal>; <literal>xor</literal>; <literal>|</literal>; <literal>and</literal> <literal>&amp;&amp;</literal>; <literal>or</literal> <literal>||</literal>. Ein Operator, den ein Typ deklariert und keine Stufe nennt, etwa <literal>==</literal> oder ein mit einem Wort benannter, bindet am schwächsten von allen. Operatoren einer Stufe verbinden sich von links nach rechts.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>3 + 4</literal></entry>
+              <entry><literal>7
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>10 - 3</literal></entry>
+              <entry><literal>7
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>6 * 7</literal></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>84 / 2</literal></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>17 % 5</literal></entry>
+              <entry><literal>2
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>3 + 4 * 2</literal></entry>
+              <entry><literal>11
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>20 - 5 - 3</literal></entry>
+              <entry><literal>12
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>1 &lt;&lt; 2 + 1</literal></entry>
+              <entry><literal>8
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>1 + 2 * 3 = 7</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>1 &lt; 2 and 3 &lt; 4</literal></entry>
+              <entry><literal>true
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-APPLICATION'>
+      <title>Anwendung vor Operatoren</title>
+      <para>Bevor ein Operator das Ding nimmt, das ihm folgt, nimmt dieses Ding, was darauf angewendet wird: eine Funktion ihr Tupel, ein Wert sein Vektorliteral, jedes Ding seine Member. So addiert <literal>a + f(1)</literal> das Ergebnis des Aufrufs und <literal>a + v[i]</literal> das Element. Eine Funktion, die ohne runde Klammern aufgerufen wird, nimmt genau ein Ding; ein Argument, das selbst ein Aufruf, eine Indizierung oder eine Konstruktion ist, steht in runden Klammern: <literal>print(f(x))</literal>.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function twice(n: int) returns int
+    n * 2
+3 + twice(4) * 2</programlisting></entry>
+              <entry><literal>19
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function twice(n: int) returns int
+    n * 2
+twice 21</programlisting></entry>
+              <entry><literal>42
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-PARENTHESES-GROUPING'>
+      <title>Runde Klammern und Gruppen</title>
+      <para>Runde Klammern um einen einzelnen Wert gruppieren ihn: <literal>(a)</literal> ist <literal>a</literal>. Die Gruppe wird als eigene Operation gelesen; deshalb darf sie auch mitten in einer längeren Kette mit einem Präfix beginnen, und sie verbindet sich zuerst.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>5 * (- 2)</literal></entry>
+              <entry><literal>-10
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>2 * (3 + 4)</literal></entry>
+              <entry><literal>14
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>(2 + 3) * (4 + 1)</literal></entry>
+              <entry><literal>25
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-CASTS-WHOLE-OPERATION'>
+      <title>Typumwandlungen gelten für die ganze Operation</title>
+      <para>Eine Typumwandlung <literal>as T</literal> und eine Prüfung <literal>is T</literal> gelten für die ganze Operation vor ihnen: <literal>a + b as T</literal> ist <literal>(a + b) as T</literal>. Soll nur die rechte Seite umgewandelt werden, braucht es runde Klammern.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let a: u8 200
+let b: u8 100
+a + b as int</programlisting></entry>
+              <entry><literal>44
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let a: u8 200
+let b: u8 100
+a + (b as int)</programlisting></entry>
+              <entry><literal>300
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-IDENTIFIER-SHAPES'>
+      <title>Die Form von Bezeichnern</title>
+      <para>Bezeichner können die Form eines Namens haben (Buchstaben und Ziffern) oder die eines Operators (Symbole). Die Form ist rein lexikalisch und legt kein Verhalten fest: Was ein Name bedeutet, hängt von seiner Deklaration ab und davon, was die Operation hält, wenn er erreicht wird.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>10 div 3</literal></entry>
+              <entry><literal>3
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>abs (- 5)</literal></entry>
+              <entry><literal>5
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LET-BINDINGS'>
+      <title>Bindungen mit let</title>
+      <para>Bindungen mit let führen lokale Variablen ein. Geschrieben wird let, danach ein Name und ein Ausdruck für den Wert (ohne Gleichheitszeichen). Mehrere Anweisungen werden durch Doppelpunkte oder Zeilenumbrüche getrennt.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let x 5
+x</programlisting></entry>
+              <entry><literal>5
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let x 5
+x + 3</programlisting></entry>
+              <entry><literal>8
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let x 5
+let y 3
+x + y</programlisting></entry>
+              <entry><literal>8
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let x 2 + 3
+x * 2</programlisting></entry>
+              <entry><literal>10
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-TUPLES'>
+    <title>Tupel und Funktionen als Werte</title>
+    <para>Ein Tupel ist ein Wert: ein anonymer Record, in runden Klammern geschrieben. Seine Komponenten dürfen Namen tragen, und sein Typ wird ebenso geschrieben, <literal>(int, String)</literal>. Das leere Tupel <literal>()</literal> ist der Typ für „kein Wert“; ihn liefert eine Routine ohne Ergebnis. Auch Funktionen sind Werte: Ein Name, der an eine Funktion gebunden ist, oder eine Methode, die an ihren Empfänger gebunden ist, wird später aufgerufen wie die Funktion selbst.</para>
+
+    <section xml:id='tests-TUPLE-VALUES'>
+      <title>Tupel</title>
+      <para>Eine benannte Komponente wird über ihren Namen gelesen. An Komponenten ohne Namen kommt man, indem man das Tupel zerlegt, <literal>let (a, b) t</literal>; ein Tupel ist kein Array und wird nicht indiziert. Eine Routine gibt mehrere Werte als Tupel zurück.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let t (x: 3, y: 4)
+t.x * t.y</programlisting></entry>
+              <entry><literal>12
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let (a, b) (6, 7)
+a * b</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function pair() returns (int, int)
+    (3, 4)
+let (p, q) pair()
+p + q</programlisting></entry>
+              <entry><literal>7
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-TUPLE-APPLICATION'>
+      <title>Ein gebundenes Tupel anwenden</title>
+      <para>Ein Tupel, das an einen Namen gebunden ist, steht dort, wo es angewendet wird, für seine Komponenten: <literal>f args</literal> ruft f mit ihnen auf, und <literal>Point(args)</literal> baut den Record aus ihnen. Seine Komponenten werden einmal ausgewertet, beim Binden.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function add(a: int, b: int) returns int
+    a + b
+let args (40, 2)
+add args</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Point(x: int, y: int)
+let args (1, 2)
+let p Point(args)
+p.y</programlisting></entry>
+              <entry><literal>2
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-FUNCTION-VALUES'>
+      <title>Funktionen als Werte</title>
+      <para><literal>let g twice</literal> bindet die Funktion beim Kompilieren und kostet nichts; <literal>g(21)</literal> ist ein direkter Aufruf. <literal>x.m</literal> ohne Tupel ist die an ihren Empfänger gebundene Methode. Wo ein Delegattyp deklariert ist, wird eine benannte Funktion zu einem Closure-Wert, ausgewählt nach der Signatur des Delegaten.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function twice(n: int) returns int
+    n * 2
+let g twice
+g(21)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define Counter(n: int)
+{
+    function plus(this, k: int) returns int
+        n + k
+}
+let c Counter(40)
+let m c.plus
+m(2)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define IntFn delegate(int) returns int
+function apply(f: IntFn, x: int) returns int
+    f(x)
+function twice(n: int) returns int
+    n * 2
+apply(twice, 21)</programlisting></entry>
+              <entry><literal>42
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-COMPARISON-OPERATORS'>
+    <title>Vergleichsoperatoren</title>
+    <para>Vergleichsoperatoren vergleichen zwei Werte und geben ein boolesches Ergebnis zurück.</para>
+
+    <section xml:id='tests-EQUALITY'>
+      <title>Gleichheit</title>
+      <para>Der Gleichheitsoperator (=) prüft, ob zwei Werte gleich sind. Der Ungleichheitsoperator (nicht gleich) prüft, ob zwei Werte verschieden sind.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>5 = 5</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 = 3</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &lt;&gt; 3</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &lt;&gt; 5</literal></entry>
+              <entry><literal>false
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-RELATIONAL'>
+      <title>Relationale Operatoren</title>
+      <para>Relationale Operatoren vergleichen, wie zwei Werte angeordnet sind.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>3 &lt; 5</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &lt; 3</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &gt; 3</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>3 &gt; 5</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &lt;= 5</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &lt;= 3</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &gt;= 5</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>3 &gt;= 5</literal></entry>
+              <entry><literal>false
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-BOOLEAN-OPERATORS'>
+    <title>Boolesche Operatoren</title>
+    <para>Boolesche Operatoren verknüpfen boolesche Werte.</para>
+
+    <section xml:id='tests-BOOLEAN-NEGATION'>
+      <title>Boolesche Negation</title>
+      <para>Der Wortoperator <literal>not</literal> negiert einen booleschen Wert. Die Tilde ist das bitweise Komplement, was bei einem bool dasselbe ist. Das Ausrufezeichen ist in Scaly keine Negation: Es ist die Marke für die Lebensdauer geworfener Werte.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>not true</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>not false</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>~true</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>~false</literal></entry>
+              <entry><literal>true
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-BOOLEAN-AND-OR'>
+      <title>Boolesches Und/Oder</title>
+      <para>Die Operatoren <literal>and</literal> und <literal>or</literal> (auch <literal>&amp;&amp;</literal> und <literal>||</literal> geschrieben) deklariert die Standardbibliothek mit einem verzögerten rechten Operanden: Die rechte Seite wird nur ausgewertet, wenn die linke nicht schon entscheidet. Die bitweisen Operatoren <literal>&amp;</literal>, <literal>|</literal> und <literal>xor</literal> verknüpfen zwei Werte vom Typ bool ebenfalls und werten beide Seiten aus.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>true and false</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>false or true</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>procedure noisy() returns bool
+{
+    print "evaluated"
+    true
+}
+false and noisy()</programlisting></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>procedure noisy() returns bool
+{
+    print "evaluated"
+    false
+}
+true or noisy()</programlisting></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>true &amp; true</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>true &amp; false</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>false | false</literal></entry>
+              <entry><literal>false
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>true | false</literal></entry>
+              <entry><literal>true
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>true xor true</literal></entry>
+              <entry><literal>false
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-BITWISE-OPERATORS'>
+    <title>Bitweise Operatoren</title>
+    <para>Bitweise Operatoren verändern ganzzahlige Werte auf der Ebene der Bits.</para>
+
+    <section xml:id='tests-BIT-SHIFTS'>
+      <title>Bits verschieben</title>
+      <para>Der Operator für die Verschiebung nach links verschiebt Bits nach links; das wirkt wie eine Multiplikation mit Zweierpotenzen. Der Operator für die Verschiebung nach rechts verschiebt Bits nach rechts; das wirkt wie eine Division durch Zweierpotenzen.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><literal>1 &lt;&lt; 4</literal></entry>
+              <entry><literal>16
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>5 &lt;&lt; 3</literal></entry>
+              <entry><literal>40
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>16 &gt;&gt; 2</literal></entry>
+              <entry><literal>4
+        </literal></entry>
+            </row>
+            <row>
+              <entry><literal>100 &gt;&gt; 3</literal></entry>
+              <entry><literal>12
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>
+
+  <section xmlns='http://docbook.org/ns/docbook' xml:id='category-LAMBDAS'>
+    <title>Lambdas</title>
+    <para>Ein Lambda ist eine anonyme Funktion, geschrieben mit einem umgekehrten Schrägstrich: <literal>\params: body</literal>. Parameter werden durch Leerzeichen getrennt. Ein Lambda, das an einen Namen gebunden ist und auf Argumente angewendet wird, wird an der Aufrufstelle für deren Typen monomorphisiert; dasselbe Lambda funktioniert deshalb mit jedem Argumenttyp.</para>
+
+    <section xml:id='tests-LAMBDA-APPLICATION'>
+      <title>Ein Lambda anwenden</title>
+      <para>Ein Lambda, das an einen Namen gebunden ist, wird aufgerufen wie eine Funktion.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let inc \x: x + 1
+inc(5)</programlisting></entry>
+              <entry><literal>6
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let add \x y: x + y
+add(3, 4)</programlisting></entry>
+              <entry><literal>7
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let dbl \x: x + x
+let a dbl(10)
+let b dbl(21)
+a + b</programlisting></entry>
+              <entry><literal>62
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LAMBDA-CAPTURES'>
+      <title>Eingefangene Werte</title>
+      <para>Ein Lambda fängt umgebende Variablen als Wert ein. Der eingefangene Wert steht fest, sobald das Lambda angewendet wird.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let n 10
+let f \x: x + n
+f(5)</programlisting></entry>
+              <entry><literal>15
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let a 3
+let b 4
+let g \x: x + a + b
+g(10)</programlisting></entry>
+              <entry><literal>17
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LAMBDA-BLOCK-CAPTURES'>
+      <title>Einfangen in Rümpfen mit geschweiften Klammern</title>
+      <para>Die Suche nach einzufangenden Variablen reicht in einen Rumpf mit geschweiften Klammern hinein. Eine Bindung im Rumpf, die einen umgebenden Namen verdeckt, ist die lokale Variable und wird nicht eingefangen.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let n 10
+let cap \x: { x + n }
+cap(5)</programlisting></entry>
+              <entry><literal>15
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let n 10
+let shade \x: { let n 99
+x + n }
+shade(5)</programlisting></entry>
+              <entry><literal>104
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LAMBDA-EMBEDDED'>
+      <title>Aufrufe innerhalb von Ausdrücken</title>
+      <para>Der Aufruf eines Lambdas darf überall in einem größeren Ausdruck stehen, nicht nur als ganze rechte Seite einer Bindung. Wie bei jeder Anwendung nimmt jeder Aufruf seine Argumente, bevor sich die Operatoren um ihn herum verbinden.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>let inc \x: x + 1
+let add \x y: x + y
+inc(5) + add(3, 4)</programlisting></entry>
+              <entry><literal>13
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let inc \x: x + 1
+let n 100
+n + inc(9)</programlisting></entry>
+              <entry><literal>110
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>let n 100
+let cap \x: x + n
+cap(1) + cap(2)</programlisting></entry>
+              <entry><literal>203
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LAMBDA-DELEGATES'>
+      <title>Delegaten als Werte</title>
+      <para>Ein <literal>delegate</literal> benennt einen Funktionstyp. Ein Lambda, das nichts einfängt und einer Bindung mit Delegattyp zugewiesen wird, ist ein Funktionszeiger; er lässt sich an eine Funktion übergeben und indirekt aufrufen. Auch ein Lambda-Literal kann direkt an einen Delegatparameter übergeben werden, und ebenso eine benannte Funktion.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>define IntFn delegate(int) returns int
+function apply(f: IntFn, x: int) returns int
+    f(x)
+let g: IntFn \x: x + 1
+apply(g, 5)</programlisting></entry>
+              <entry><literal>6
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>define IntFn delegate(int) returns int
+function twice(f: IntFn, x: int) returns int
+    f(f(x))
+let dbl: IntFn \x: x + x
+twice(dbl, 20)</programlisting></entry>
+              <entry><literal>80
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section xml:id='tests-LAMBDA-CLOSURES'>
+      <title>Closures</title>
+      <para>Ein einfangendes Lambda, das einem Delegattyp zugewiesen wird, ist ein echter Closure-Wert und trägt die eingefangenen Variablen. (Closures, die eine Funktion zurückgibt, entkommen in die Region des Aufrufers – siehe den AOT-Regressionstest für entkommende Closures.)</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Eingabe</entry>
+              <entry>Ergebnis</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>define IntFn delegate(int) returns int
+function apply(f: IntFn, x: int) returns int
+    f(x)
+let n 10
+let add: IntFn \x: x + n
+apply(add, 5)</programlisting></entry>
+              <entry><literal>15
+</literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+  </section>

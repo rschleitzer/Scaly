@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 30. Modelle in XML – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung">
+<link rel="prev" href="files.html" title="Kapitel 29. Dateien schreiben">
+<link rel="next" href="generators.html" title="Kapitel 31. Einen Generator schreiben">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../models.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="transformation.html">Teil III. Transformation und Codegenerierung</a></li><li><span aria-current="page">Kapitel 30. Modelle in XML</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="files.html" title="Kapitel 29. Dateien schreiben"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="transformation.html" title="Teil III. Transformation und Codegenerierung"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="generators.html" title="Kapitel 31. Einen Generator schreiben"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../models.html">English</a></nav>
+</header>
+<main id="text">
+<section id="models" class="chapter">
+<h1 class="title"><span class="label">Kapitel 30. </span>Modelle in XML</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="models.html#models-what"><span class="label">30.1. </span>Was in ein Modell gehört</a></li>
+<li class="section"><a href="models.html#models-dtd"><span class="label">30.2. </span>Der Dokumenttyp übernimmt die erste Prüfung</a></li>
+<li class="section"><a href="models.html#models-layer"><span class="label">30.3. </span>Das Modell durch eine Schicht lesen</a></li>
+<li class="section"><a href="models.html#models-files"><span class="label">30.4. </span>Ein Modell in mehreren Dateien</a></li>
+<li class="section"><a href="models.html#models-check"><span class="label">30.5. </span>Prüfen, was der Dokumenttyp nicht ausdrücken kann</a></li>
+<li class="section"><a href="models.html#models-exercises"><span class="label">30.6. </span>Übungen</a></li>
+<li class="section"><a href="models.html#models-solutions"><span class="label">30.7. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Ein Generator kann nicht besser sein als das Modell, das er liest.
+    Sagt ein Modell zu wenig, muss das Stylesheet raten; sagt es dasselbe
+    zweimal, werden sich die beiden Angaben irgendwann widersprechen; und
+    lässt es sich falsch schreiben, wird es falsch geschrieben. In diesem
+    Kapitel geht es um den Entwurf eines Modells: was hineingehört, wie
+    sein Dokumenttyp verhindert, dass falsche Modelle geschrieben werden,
+    wie ein Stylesheet es mit einigen eigenen Prozeduren liest, wie man
+    ein Modell auf mehrere Dateien verteilt und wie man prüft, was kein
+    Dokumenttyp ausdrücken kann, bevor irgendetwas erzeugt wird.</p>
+<section id="models-what" class="section">
+<h2 class="title"><span class="label">30.1. </span>Was in ein Modell gehört</h2>
+<p class="para"><span id="models-what-indexterm-1" class="indexterm"></span>Ein Modell nennt Tatsachen über einen Gegenstand. Das Modell des
+      Ladens sagt, dass es Kunden und Bestellungen gibt, dass eine
+      Bestellung zu einem Kunden gehört und dass sie einen von drei
+      Zuständen hat. Es sagt nicht, dass eine Bestellung eine Tabelle mit
+      einer Spalte <code class="literal">customer</code> vom Typ
+      <code class="literal">INTEGER</code> ist oder eine Klasse mit einer
+      Eigenschaft <code class="literal">Customer</code>. Das sind Tatsachen über
+      die Ziele, und sie gehören in die Stylesheets, eines für jedes
+      Ziel.</p>
+<p class="para">Ob etwas in das Modell gehört, zeigt eine Frage, die leicht zu
+      stellen und nicht immer leicht zu beantworten ist: Wäre es noch
+      wahr, wenn der Code für eine andere Sprache erzeugt würde? Darum
+      ist der Typ eines Feldes im Modell <code class="literal">text</code> und
+      nicht <code class="literal">VARCHAR(80)</code>. Der Name des Feldes folgt
+      einer einzigen Konvention, Kleinbuchstaben mit Unterstrichen,
+      welche Konvention die Ziele auch haben. Und dass ein
+      Feld einen Wert haben muss, wird als
+      <code class="literal">required="yes"</code> angegeben und nicht als
+      <code class="literal">NOT NULL</code>.</p>
+<p class="para">Die zweite Regel lautet: Jede Tatsache wird nur einmal genannt.
+      Stünde im Modell zu jedem Datensatz, welche Datensätze auf ihn
+      verweisen, dann müsste man diese Angabe von Hand im Gleichschritt
+      mit den Verweisen selbst halten. Was sich aus dem Modell berechnen
+      lässt, wird berechnet, und zwar vom Stylesheet (genau diese
+      Berechnung ist Gegenstand der Übungen dieses Kapitels).</p>
+<p class="para">Und die dritte: Text für Menschen ist Teil des Modells. Die
+      <code class="literal">doc</code>-Elemente im Modell des Ladens werden am Ende
+      zu Kommentaren im erzeugten Code und zu Text in seiner
+      Dokumentation. Die Beschreibung eines Feldes ist ebenso eine
+      Tatsache über das Feld wie sein Typ, und das Modell ist die eine
+      Stelle, an der jeder Generator sie findet.</p>
+</section>
+<section id="models-dtd" class="section">
+<h2 class="title"><span class="label">30.2. </span>Der Dokumenttyp übernimmt die erste Prüfung</h2>
+<p class="para"><span id="models-dtd-indexterm-1" class="indexterm"></span>Im vorigen Kapitel stand der Dokumenttyp für das Modell des
+      Ladens im Dokument selbst. Ein Dokumenttyp, den sich mehrere
+      Modelle teilen, liegt in einer eigenen Datei, hier
+      <code class="filename">schema.dtd</code>, und ein Modell nennt sie in seiner
+      zweiten Zeile:
+      <code class="literal">&#60;!DOCTYPE schema SYSTEM "schema.dtd"&#62;</code>.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="c">&#60;!-- The document type of schemas: records, their fields, and
+     enumerations. --&#62;</span>
+
+<span class="d">&#60;!ELEMENT</span> schema (doc?, (enum | record)+)&#62;
+<span class="d">&#60;!ATTLIST</span> schema
+          name     NMTOKEN                        <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> doc    (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> enum   (doc?, value+)&#62;
+<span class="d">&#60;!ATTLIST</span> enum
+          name     ID                             <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> value  (doc?)&#62;
+<span class="d">&#60;!ATTLIST</span> value
+          name     NMTOKEN                        <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> record (doc?, field+)&#62;
+<span class="d">&#60;!ATTLIST</span> record
+          name     ID                             <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> field  (doc?)&#62;
+<span class="d">&#60;!ATTLIST</span> field
+          name     NMTOKEN                        <span class="k">#REQUIRED</span>
+          type     (text|integer|date|enum|ref)   <span class="s">"text"</span>
+          of       IDREF                          <span class="k">#IMPLIED</span>
+          required (yes|no)                       <span class="s">"no"</span>
+          default  CDATA                          <span class="k">#IMPLIED</span>&#62;</code></pre>
+<p class="para"><span id="models-dtd-indexterm-2" class="indexterm"></span>Jede Zeile darin ist eine Entscheidung darüber, was ein Modell
+      sagen kann, und jede Art von Deklaration gibt dem Parser etwas zu
+      prüfen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Elemente für das, was Teile hat, Attribute für das, was ein
+          einzelner Wert ist</dt>
+<dd class="listitem"><p class="para">Ein Datensatz hat Felder, also ist er ein Element mit
+            <code class="literal">field</code>-Elementen darin. Der Typ eines
+            Feldes ist ein einziges Wort, also ist er ein Attribut. Das
+            Inhaltsmodell <code class="literal">(doc?, field+)</code> besagt, dass
+            ein Datensatz ohne Felder kein Datensatz ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="models-dtd-indexterm-3" class="indexterm"></span>Eine Liste von Wörtern für eine abgeschlossene
+          Menge</dt>
+<dd class="listitem"><p class="para"><code class="literal">type</code> ist eines von fünf Wörtern. Ein
+            sechstes ist ein Fehler, den der Parser meldet, und jeder
+            Generator kann sich darauf verlassen, dass ihm nur die fünf
+            begegnen. Das Wort hinter der Liste,
+            <code class="literal">"text"</code>, ist die Vorgabe: Der häufigste
+            Fall braucht nicht geschrieben zu werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">ID</code> für das, worauf verwiesen wird,
+          <code class="literal">IDREF</code> für den Verweis</dt>
+<dd class="listitem"><p class="para">Die Namen der Datensätze und Aufzählungen sind vom Typ
+            <code class="literal">ID</code>: Keine zwei dürfen gleich sein.
+            <code class="literal">of</code> ist ein <code class="literal">IDREF</code>: Der
+            Wert muss einer dieser Namen sein. Ein Stylesheet gelangt mit
+            <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> vom Verweis zu dessen
+            Ziel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">NMTOKEN</code> für einen Namen</dt>
+<dd class="listitem"><p class="para">Der Name eines Feldes ist im Modell nicht eindeutig (zwei
+            Datensätze können beide ein Feld <code class="literal">name</code>
+            haben), also kann er keine <code class="literal">ID</code> sein.
+            <code class="literal">NMTOKEN</code> sorgt immerhin dafür, dass er ein
+            einziges Wort ohne Leerzeichen ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">#REQUIRED</code> für das, was keine sinnvolle
+          Vorgabe hat</dt>
+<dd class="listitem"><p class="para">Ein Feld ohne Namen ist nichts. Ein Feld ohne
+            <code class="literal">default</code> hat einfach keinen Vorgabewert
+            (<code class="literal">#IMPLIED</code>), und das Stylesheet bekommt
+            <code class="literal">#f</code>, wenn es danach fragt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Modell <code class="filename">bad.xml</code> verletzt sechs dieser
+      Regeln:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+</pre><pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema SYSTEM <span class="s">"schema.dtd"</span>&#62;
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full name"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"born"</span> <span class="a">type</span>=<span class="s">"day"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"adress"</span>/&#62;
+    &#60;<span class="t">note</span>&#62;To be discussed.&#60;/<span class="t">note</span>&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre></div>
+<p class="para">Soll der Parser ein Modell ansehen und sonst nichts geschehen,
+      dann starten Sie dazzle mit einem Stylesheet, das nichts erzeugt,
+      <code class="filename">nothing.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; Makes nothing: a run with it only parses the document.</span>
+(<span class="k">root</span> (empty-sosofo))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl bad.xml; echo "status $?"</kbd>
+status 1</pre>
+<p class="para">mit diesen Meldungen auf der Standardfehlerausgabe:</p>
+<pre class="screen">
+dazzle:bad.xml:5:21:E: value of attribute "name" must be a single token
+dazzle:bad.xml:6:32:E: value of attribute "type" cannot be "day"; must be one of "text", "integer", "date", "enum", "ref"
+dazzle:bad.xml:8:16:E: ID "customer" already defined
+dazzle:bad.xml:4:16: ID "customer" first defined here
+dazzle:bad.xml:9:34:E: required attribute "name" not specified
+dazzle:bad.xml:10:9:E: element "note" undefined
+dazzle:bad.xml:9:26:X: reference to non-existent ID "adress"</pre>
+<p class="para">Jeder Fehler wird mit seiner Zeile und Spalte im Modell
+      genannt, und der Exit-Status des Programms ist 1. Ein fehlerfreies
+      Modell ergibt keine Meldung und den Status 0:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para"><span id="models-dtd-indexterm-4" class="indexterm"></span>Das ist die erste und billigste Prüfung, und die Stylesheets
+      kostet sie nichts. Nutzen Sie den Dokumenttyp für alles, was er
+      leisten kann. Sie müssen aber wissen, was der Status bedeutet: Er
+      sagt etwas über das Dokument. Die Satzmaschine meldet die Fehler
+      und verarbeitet das Dokument dann trotzdem, so gut sie kann; ein
+      Generator würde auch bei einem Lauf mit
+      <code class="filename">bad.xml</code> Dateien schreiben. Ein Build-Skript
+      muss sich den Status des prüfenden Laufs ansehen, bevor es den
+      erzeugenden startet, oder den Status des erzeugenden, bevor es
+      verwendet, was geschrieben wurde.</p>
+</section>
+<section id="models-layer" class="section">
+<h2 class="title"><span class="label">30.3. </span>Das Modell durch eine Schicht lesen</h2>
+<p class="para"><span id="models-layer-indexterm-1" class="indexterm"></span>Eine Regel, in der
+      <code class="literal">(attribute-<wbr>string "required" field)</code> steht und
+      die das Ergebnis mit <code class="literal">"yes"</code> vergleicht, weiß, wie
+      das Modell eine Tatsache schreibt. Wissen das zwanzig Regeln, dann
+      zieht eine Änderung am Dokumenttyp zwanzig Änderungen nach sich.
+      Darum beginnt ein Generator mit einer kleinen Schicht von
+      Prozeduren, die das Modell in dessen eigenen Begriffen befragen,
+      und die Regeln verwenden nichts anderes. Für den Laden:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
+
+(<span class="k">define</span> (doc-of node)
+  (<span class="k">let</span> ((doc (select-elements (children node) <span class="s">"doc"</span>)))
+    (<span class="k">if</span> (node-list-empty? doc)
+        <span class="n">#f</span>
+        (data doc))))
+
+(<span class="k">define</span> (parts name node)
+  (node-list-&#62;list (select-elements (children node) name)))
+
+(<span class="k">define</span> (records schema) (parts <span class="s">"record"</span> schema))
+(<span class="k">define</span> (enums schema)   (parts <span class="s">"enum"</span> schema))
+(<span class="k">define</span> (fields record)  (parts <span class="s">"field"</span> record))
+(<span class="k">define</span> (values-of enum) (parts <span class="s">"value"</span> enum))
+
+(<span class="k">define</span> (type-of field)
+  (attribute-string <span class="s">"type"</span> field))
+
+(<span class="k">define</span> (required? field)
+  (equal? (attribute-string <span class="s">"required"</span> field) <span class="s">"yes"</span>))
+
+(<span class="k">define</span> (default-of field)
+  (attribute-string <span class="s">"default"</span> field))
+
+(<span class="k">define</span> (target-of field)
+  (<span class="k">let</span> ((of (attribute-string <span class="s">"of"</span> field)))
+    (<span class="k">and</span> of (element-with-id of))))</code></pre>
+<p class="para">Drei Entscheidungen darin sind mit Absicht so getroffen.</p>
+<p class="para">Prozeduren, die mehreres liefern, liefern
+      <em class="emphasis">Listen</em>, keine Knotenlisten:
+      <code class="literal">parts</code> endet mit
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>. Ein Generator verbringt seine
+      Zeit mit <code class="literal">map</code>, <code class="literal">apply</code> und
+      Prozeduren wie <code class="literal">join</code>, und die verlangen Listen.
+      Umgewandelt wird nur einmal, hier.</p>
+<p class="para">Prozeduren, die unter Umständen nichts finden, liefern dann
+      <code class="literal">#f</code>: <code class="literal">doc<span class="nb">-o</span>f</code> für ein Element
+      ohne Beschreibung, <code class="literal">target<span class="nb">-o</span>f</code> für ein Feld, das
+      auf nichts verweist. Ihre Ergebnisse lassen sich dadurch als
+      Bedingungen verwenden (<a class="xref" href="decisions.html#decisions-truth">Abschnitt 4.2</a>).</p>
+<p class="para">Jede Prozedur nimmt den Knoten, den sie befragt, als Argument.
+      Keine verlässt sich auf den aktuellen Knoten. Man kann sie deshalb
+      von überall aufrufen, auch für einen Knoten, der gerade nicht
+      verarbeitet wird, und so arbeitet ein Generator meistens: Er hält
+      einen Datensatz in der Hand und stellt ihm Fragen.</p>
+<p class="para">Auf der Werkbank, mit einer Regel für <code class="literal">schema</code>
+      und zwei Namen für die ersten beiden Datensätze:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(name-of (current-node))       ==&#62; <span class="s">"shop"</span>
+(doc-of (current-node))        ==&#62; <span class="s">"The records of a small shop."</span>
+(map name-of (records (current-node)))
+  ==&#62; (<span class="s">"customer"</span> <span class="s">"purchase_order"</span> <span class="s">"order_line"</span>)
+(map name-of (enums (current-node))) ==&#62; (<span class="s">"order_state"</span>)
+(map name-of (fields (first-record)))
+  ==&#62; (<span class="s">"full_name"</span> <span class="s">"email"</span> <span class="s">"greeting"</span>)
+(map type-of (fields (second-record))) ==&#62; (<span class="s">"ref"</span> <span class="s">"enum"</span> <span class="s">"date"</span>)
+(map required? (fields (second-record))) ==&#62; (<span class="n">#t</span> <span class="n">#f</span> <span class="n">#t</span>)
+(map default-of (fields (second-record))) ==&#62; (<span class="n">#f</span> <span class="s">"open"</span> <span class="n">#f</span>)
+(doc-of (car (fields (first-record)))) ==&#62; <span class="n">#f</span>
+(map (<span class="k">lambda</span> (field)
+       (<span class="k">let</span> ((target (target-of field)))
+         (<span class="k">and</span> target (string-append (gi target) <span class="s">" "</span> (name-of target)))))
+     (fields (second-record)))
+  ==&#62; (<span class="s">"record customer"</span> <span class="s">"enum order_state"</span> <span class="n">#f</span>)
+(map name-of (values-of (car (enums (current-node)))))
+  ==&#62; (<span class="s">"open"</span> <span class="s">"paid"</span> <span class="s">"shipped"</span>)</code></pre>
+<p class="para">Der zehnte Ausdruck folgt den Verweisen der Bestellung: Ihr
+      erstes Feld führt zu einem Datensatz, ihr zweites zu einer
+      Aufzählung, ihr drittes zu nichts.</p>
+</section>
+<section id="models-files" class="section">
+<h2 class="title"><span class="label">30.4. </span>Ein Modell in mehreren Dateien</h2>
+<p class="para"><span id="models-files-indexterm-1" class="indexterm"></span><span id="models-files-indexterm-2" class="indexterm"></span>Ein Modell mit einigen hundert Datensätzen hält man nicht in
+      einer einzigen Datei. XML hat, was man dazu braucht: Ein Teil des
+      Dokuments kann in einer eigenen Datei stehen, die als Entität
+      deklariert und durch eine Referenz hereingeholt wird. Das Modell
+      <code class="filename">shop<span class="nb">-p</span>arts.xml</code> hat seine Datensätze in zwei
+      solchen Dateien:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema SYSTEM <span class="s">"schema.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> customers SYSTEM <span class="s">"customers.xml"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> orders    SYSTEM <span class="s">"orders.xml"</span>&#62;
+]&#62;
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">doc</span>&#62;The records of a small shop.&#60;/<span class="t">doc</span>&#62;
+
+  &#60;<span class="t">enum</span> <span class="a">name</span>=<span class="s">"order_state"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;How far an order has come.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"open"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"paid"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"shipped"</span>&#62;
+      &#60;<span class="t">doc</span>&#62;Handed to the carrier.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">value</span>&#62;
+  &#60;/<span class="t">enum</span>&#62;
+
+  <span class="e">&#38;customers;</span>
+  <span class="e">&#38;orders;</span>
+&#60;/<span class="t">schema</span>&#62;</code></pre>
+<p class="para">Die Datei <code class="filename">customers.xml</code> enthält den
+      Datensatz für die Kunden und sonst nichts, keine Deklaration und
+      keinen Dokumenttyp:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+  &#60;<span class="t">doc</span>&#62;Someone who buys.&#60;/<span class="t">doc</span>&#62;
+  &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"greeting"</span> <span class="a">default</span>=<span class="s">'Dear "valued" customer'</span>&#62;
+    &#60;<span class="t">doc</span>&#62;How a letter to the customer begins.&#60;/<span class="t">doc</span>&#62;
+  &#60;/<span class="t">field</span>&#62;
+&#60;/<span class="t">record</span>&#62;</code></pre>
+<p class="para">Für den Parser und damit für jedes Stylesheet ist das Modell in
+      Teilen dasselbe Dokument wie das Modell in einem Stück. Führt man
+      die Werkbank des vorigen Abschnitts mit dem Modell in Teilen
+      aus,</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d layer.dsl xml.dcl shop-parts.xml</kbd></pre>
+<p class="para">so meldet sie dieselben elf Werte. Verweise über Dateigrenzen hinweg
+      funktionieren, denn es sind Verweise innerhalb eines einzigen
+      Dokuments: Die Bestellung in <code class="filename">orders.xml</code>
+      verweist auf den Kunden in <code class="filename">customers.xml</code>, und
+      der Parser würde einen Verweis, der ins Leere führt, melden, gleich
+      in welcher der Dateien er steht.</p>
+<p class="para">Ein Stylesheet kann auch ein zweites, eigenständiges Dokument
+      lesen, während es das erste verarbeitet
+      (<a class="xref" href="groves.html">Kapitel 14, „Groves und Knotenlisten“</a> beschreibt
+      <span id="models-files-indexterm-3" class="indexterm"></span><code class="literal">sgml<span class="nb">-p</span>arse</code>). Für Modelle ist das selten
+      erwünscht. Zwei Dokumente sind zwei Bäume, ein
+      <code class="literal">IDREF</code> kann nicht vom einen in den anderen
+      führen, und der Parser prüft jedes Dokument für sich. Teile eines
+      einzigen Modells gehören in ein einziges Dokument.</p>
+</section>
+<section id="models-check" class="section">
+<h2 class="title"><span class="label">30.5. </span>Prüfen, was der Dokumenttyp nicht ausdrücken kann</h2>
+<p class="para"><span id="models-check-indexterm-1" class="indexterm"></span>Das Modell <code class="filename">wrong.xml</code> ist gültig. Der
+      Parser hat nichts daran auszusetzen:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">enum</span> <span class="a">name</span>=<span class="s">"order_state"</span>&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"open"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"paid"</span>/&#62;
+  &#60;/<span class="t">enum</span>&#62;
+
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"visits"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">default</span>=<span class="s">"none"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"purchase_order"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"customer"</span> <span class="a">type</span>=<span class="s">"ref"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"state"</span> <span class="a">type</span>=<span class="s">"enum"</span> <span class="a">of</span>=<span class="s">"Customer"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"progress"</span> <span class="a">type</span>=<span class="s">"enum"</span> <span class="a">of</span>=<span class="s">"order_state"</span> <span class="a">default</span>=<span class="s">"sent"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"note"</span> <span class="a">of</span>=<span class="s">"order_state"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
+<p class="para">Und doch ist es in siebenfacher Hinsicht falsch. Ein Name
+      enthält einen Großbuchstaben, womit die Generatoren, die Namen umwandeln
+      (<a class="xref" href="generators.html">Kapitel 31, „Einen Generator schreiben“</a>), nicht rechnen. Ein Datensatz
+      hat zwei Felder mit demselben Namen. Eine Zahl hat den Vorgabewert
+      <span class="quote">„none“</span>. Ein Verweis verweist auf nichts; ein Feld vom
+      Aufzählungstyp nennt als seine Aufzählung einen Datensatz; ein
+      anderes hat einen Vorgabewert, der keiner der Werte ist; ein
+      Textfeld hat ein <code class="literal">of</code>, das nichts bedeutet. Keine
+      dieser Regeln kann ein Dokumenttyp ausdrücken: Sie setzen einen
+      Teil des Dokuments zu einem anderen in Beziehung.</p>
+<p class="para">Ein Stylesheet kann es. Dieselbe Sprache, die aus einem Modell
+      Code erzeugt, kann es auch untersuchen, und zu einem Generator mit
+      einigem Anspruch gehört ein zweites Stylesheet, das dies tut:
+      <code class="filename">check.dsl</code>. Es beginnt mit
+      <code class="literal">line</code> und der Schicht aus dem vorletzten
+      Abschnitt und hat drei kleine Werkzeuge:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (duplicates items)
+  (<span class="k">cond</span> ((null? items) '())
+        ((member (car items) (cdr items))
+         (cons (car items) (duplicates (cdr items))))
+        (<span class="k">else</span> (duplicates (cdr items)))))
+
+(<span class="k">define</span> (every? good? items)
+  (<span class="k">or</span> (null? items)
+      (<span class="k">and</span> (good? (car items))
+           (every? good? (cdr items)))))
+
+(<span class="k">define</span> letters (string-&#62;list <span class="s">"abcdefghijklmnopqrstuvwxyz"</span>))
+(<span class="k">define</span> others  (string-&#62;list <span class="s">"0123456789_"</span>))
+
+(<span class="k">define</span> (plain-name? name)
+  (<span class="k">let</span> ((characters (string-&#62;list name)))
+    (<span class="k">and</span> (member (car characters) letters)
+         (every? (<span class="k">lambda</span> (c) (<span class="k">or</span> (member c letters) (member c others)))
+                 characters))))</code></pre>
+<p class="para">Jede Prüfung ist eine Prozedur, die einen Knoten nimmt und eine
+      Liste von Sätzen liefert, einen für jeden Fehler, den der Knoten
+      hat; für einen fehlerfreien Knoten liefert sie die leere Liste.
+      Listen werden verwendet, weil sie sich aneinanderfügen lassen: Die
+      Prüfung eines Feldes besteht aus den aneinandergehängten Listen
+      dreier Prozeduren.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (check-name node)
+  (<span class="k">if</span> (plain-name? (name-of node))
+      '()
+      (list (string-append <span class="s">"the name "</span> (name-of node)
+                           <span class="s">" is not in small letters with underscores"</span>))))
+
+(<span class="k">define</span> (check-target field)
+  (<span class="k">let</span> ((type   (type-of field))
+        (target (target-of field)))
+    (<span class="k">cond</span> ((equal? type <span class="s">"ref"</span>)
+           (<span class="k">if</span> (<span class="k">and</span> target (equal? (gi target) <span class="s">"record"</span>))
+               '()
+               '(<span class="s">"a ref needs an \"of\" that names a record"</span>)))
+          ((equal? type <span class="s">"enum"</span>)
+           (<span class="k">if</span> (<span class="k">and</span> target (equal? (gi target) <span class="s">"enum"</span>))
+               '()
+               '(<span class="s">"an enum needs an \"of\" that names an enum"</span>)))
+          (target
+           (list (string-append <span class="s">"\"of\" means nothing for the type "</span> type)))
+          (<span class="k">else</span> '()))))
+
+(<span class="k">define</span> (check-default field)
+  (<span class="k">let</span> ((type    (type-of field))
+        (<span class="k">default</span> (default-of field))
+        (target  (target-of field)))
+    (<span class="k">cond</span> ((not <span class="k">default</span>) '())
+          ((<span class="k">and</span> (equal? type <span class="s">"integer"</span>) (not (string-&#62;number <span class="k">default</span>)))
+           (list (string-append <span class="s">"the default "</span> <span class="k">default</span> <span class="s">" is not a number"</span>)))
+          ((<span class="k">and</span> (equal? type <span class="s">"enum"</span>)
+                target
+                (equal? (gi target) <span class="s">"enum"</span>)
+                (not (member <span class="k">default</span> (map name-of (values-of target)))))
+           (list (string-append <span class="s">"the default "</span> <span class="k">default</span> <span class="s">" is not a value of "</span>
+                                (name-of target))))
+          (<span class="k">else</span> '()))))
+
+(<span class="k">define</span> (check-field field)
+  (append (check-name field)
+          (check-target field)
+          (check-default field)))
+
+(<span class="k">define</span> (check-twice record)
+  (map (<span class="k">lambda</span> (name)
+         (string-append <span class="s">"the field "</span> name <span class="s">" is declared more than once"</span>))
+       (duplicates (map name-of (fields record)))))</code></pre>
+<p class="para">Die Regeln durchlaufen das Modell und machen aus den Sätzen
+      Zeilen; vor jeder steht die Stelle, um die es geht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (report place sentences)
+  (apply sosofo-append
+         (map (<span class="k">lambda</span> (sentence) (line place <span class="s">": "</span> sentence))
+              sentences)))
+
+(<span class="k">element</span> record
+  (sosofo-append
+    (report (string-append <span class="s">"record "</span> (name-of (current-node)))
+            (append (check-name (current-node))
+                    (check-twice (current-node))))
+    (process-matching-children <span class="s">"field"</span>)))
+
+(<span class="k">element</span> field
+  (report (string-append <span class="s">"record "</span> (name-of (parent))
+                         <span class="s">", field "</span> (name-of (current-node)))
+          (check-field (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d check.dsl xml.dcl wrong.xml</kbd>
+record Customer: the name Customer is not in small letters with underscores
+record Customer: the field email is declared more than once
+record Customer, field visits: the default none is not a number
+record purchase_order, field customer: a ref needs an "of" that names a record
+record purchase_order, field state: an enum needs an "of" that names an enum
+record purchase_order, field progress: the default sent is not a value of order_state
+record purchase_order, field note: "of" means nothing for the type text</pre>
+<p class="para">Für das Modell des Ladens schreibt das Stylesheet
+      nichts:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d check.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para">Die Prüfung meldet, was sie findet, indem sie
+      <em class="emphasis">schreibt</em>, auf die Standardausgabe, und nicht,
+      indem sie Fehler auslöst. Das hat einen Grund, und er liegt in
+      einer Eigenschaft der Satzmaschine, die man kennen muss. Die
+      Ausdruckssprache hat eine Prozedur <span id="models-check-indexterm-2" class="indexterm"></span><code class="literal">error</code>, die
+      eine Zeichenkette nimmt und wie für diesen Zweck geschaffen
+      scheint. Das Stylesheet <code class="filename">stop.dsl</code> ist ein
+      kleiner Generator, der sie aufruft, wenn er auf einen Verweis ohne
+      Ziel trifft:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> field
+  (<span class="k">if</span> (<span class="k">and</span> (equal? (attribute-string <span class="s">"type"</span>) <span class="s">"ref"</span>)
+           (not (attribute-string <span class="s">"of"</span>)))
+      (error (string-append <span class="s">"the field "</span> (name-of (current-node))
+                            <span class="s">" refers to nothing"</span>))
+      (line <span class="s">"  field "</span> (name-of (current-node)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d stop.dsl xml.dcl wrong.xml; echo "status $?"</kbd>
+dazzle:stop.dsl:24:6:E: "the field customer refers to nothing"
+record Customer
+  field email
+  field email
+  field visits
+record purchase_order
+  field state
+  field progress
+  field note
+status 1</pre>
+<p class="para"><code class="literal">error</code> tut dreierlei, und Anhalten gehört
+      nicht dazu. Die Prozedur schreibt ihre Meldung, mit der Stelle
+      <em class="emphasis">im Stylesheet</em>, an der sie aufgerufen wurde,
+      nicht mit der Stelle im Modell. Sie beendet die Auswertung der
+      Regel, in der sie aufgerufen wurde, und das Element wird
+      verarbeitet, als hätte es keine Regel; ein Feld, das ja keinen Text
+      hat, erzeugt dann nichts: Suchen Sie <code class="literal">customer</code>
+      unter den Feldern der Bestellung. Und der Lauf geht bis zum Ende
+      weiter. Sein Status ist 1, wie nach jedem Fehler eines Stylesheets
+      (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13</a>), also erfährt der Build
+      davon; aber bis dahin ist die Ausgabe, in der ein Feld fehlt, schon
+      geschrieben, und ebenso alles, was der Generator danach noch
+      schreibt.</p>
+<p class="para">Daraus folgt die Arbeitsteilung: Das prüfende Stylesheet
+      schreibt, was falsch ist, und das Skript, das den Generator
+      startet, erzeugt nur dann etwas, wenn nichts geschrieben
+      wurde.</p>
+<pre class="screen">
+$ <kbd class="userinput">test -z "$(dazzle -t sgml -d check.dsl xml.dcl wrong.xml)" &#38;&#38; echo "generating" || echo "the model has problems"</kbd>
+the model has problems</pre>
+<p class="para"><span id="models-check-indexterm-3" class="indexterm"></span>Eine vollständige Schranke hat drei Stufen: den Status des
+      Parsers für den Dokumenttyp, das Schweigen des prüfenden
+      Stylesheets für die Regeln, die darüber hinausgehen, und erst dann
+      den Generator. Im Generator selbst behält <code class="literal">error</code>
+      eine einzige Aufgabe: im <code class="literal">else</code> eines
+      <code class="literal">case</code>, das nicht erreicht werden kann, wenn die
+      Prüfungen stimmen. So zeigt sich eine Lücke in den Prüfungen als
+      Meldung und nicht als falscher Code, den niemand bemerkt.</p>
+</section>
+<section id="models-exercises" class="section">
+<h2 class="title"><span class="label">30.6. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Die Werte einer Aufzählung müssen sich unterscheiden.
+          Schreiben Sie die Prüfung, im Stil von
+          <code class="literal">check-<wbr>twice</code>.</p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie eine Prozedur <code class="literal">referrers</code>,
+          die zu einem Datensatz die Liste aller Felder des Schemas
+          liefert, die auf ihn verweisen. Welche Felder verweisen auf den
+          Kunden? Wie viele Felder verweisen auf jeden der drei
+          Datensätze?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="models-solutions" class="section">
+<h2 class="title"><span class="label">30.7. </span>Lösungen</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (check-values enum)
+  (map (<span class="k">lambda</span> (name)
+         (string-append <span class="s">"the value "</span> name <span class="s">" is declared more than once"</span>))
+       (duplicates (map name-of (values-of enum)))))
+
+(<span class="k">define</span> (referrers record)
+  (node-list-&#62;list
+    (node-list-filter
+      (<span class="k">lambda</span> (field)
+        (equal? (attribute-string <span class="s">"of"</span> field) (name-of record)))
+      (select-elements (descendants (parent record)) <span class="s">"field"</span>))))
+
+(<span class="k">define</span> (full-name field)
+  (string-append (name-of (parent field)) <span class="s">"."</span> (name-of field)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(duplicates '(<span class="s">"open"</span> <span class="s">"paid"</span> <span class="s">"open"</span> <span class="s">"sent"</span> <span class="s">"paid"</span>)) ==&#62; (<span class="s">"open"</span> <span class="s">"paid"</span>)
+(check-values (car (enums (current-node)))) ==&#62; ()
+(map full-name (referrers (car (records (current-node)))))
+  ==&#62; (<span class="s">"purchase_order.customer"</span>)
+(map (<span class="k">lambda</span> (record) (length (referrers record)))
+     (records (current-node)))
+  ==&#62; (<span class="n">1</span> <span class="n">1</span> <span class="n">0</span>)</code></pre>
+<p class="para"><code class="literal">referrers</code> erreicht das Schema als
+      Elternelement des Datensatzes, sieht sich jedes Feld darunter an
+      und behält die Felder, deren <code class="literal">of</code> der Name des
+      Datensatzes ist. Das ist die Berechnung, die der erste Abschnitt
+      versprochen hat: Das Modell sagt einmal, wer auf wen verweist, und
+      nach der anderen Richtung wird gefragt, wenn man sie
+      braucht.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="files.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 29. Dateien schreiben</span></a><a rel="next" class="next" href="generators.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 31. Einen Generator schreiben</span></a></nav>
+</footer>
+</body>
+</html>

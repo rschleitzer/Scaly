@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Das Archiv für eine Webseite – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-editor.html" title="Kapitel 4. Der Sprachserver in einem Editor">
+<link rel="next" href="install-keeping.html" title="Kapitel 6. Ein neueres Release, und dazzle wieder entfernen">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-web.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 5. Das Archiv für eine Webseite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-editor.html" title="Kapitel 4. Der Sprachserver in einem Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-keeping.html" title="Kapitel 6. Ein neueres Release, und dazzle wieder entfernen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-web.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-web" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Das Archiv für eine Webseite</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-web.html#appendix-building-web"><span class="label">5.1. </span>Die Module für eine Webseite</a></li>
+<li class="section"><a href="install-web.html#install-web-node"><span class="label">5.2. </span>Unter node ausprobieren</a></li>
+<li class="section"><a href="install-web.html#install-web-page"><span class="label">5.3. </span>In eine Seite einbinden</a></li>
+<li class="section"><a href="install-web.html#install-web-newer"><span class="label">5.4. </span>Ein neueres Archiv</a></li>
+</ol>
+</nav>
+<p class="para">Die Satzmaschine, der Parser und der Sprachserver laufen auch in
+    einer Webseite und unter node, als Module von WebAssembly. Ein Release
+    hat sie in einem einzigen Archiv, das für jedes System dasselbe ist.
+    Dieses Kapitel sagt, was das Archiv enthält und wie es dorthin kommt,
+    wo eine Seite es einbindet. Was eine Seite dann mit den Modulen tut,
+    ist Thema eines Kapitels im <cite class="citetitle">Benutzerhandbuch</cite>
+    (<a class="xref" href="browser.html">Kapitel 39, „Die Satzmaschine in einer Webseite“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<section id="appendix-building-web" class="section">
+<h2 class="title"><span class="label">5.1. </span>Die Module für eine Webseite</h2>
+<p class="para"><span id="appendix-building-web-indexterm-1" class="indexterm"></span>Das Archiv heißt
+      <code class="filename">dazzle-<wbr><var class="replaceable">Datum</var>-<wbr><var class="replaceable">Commit</var>-<wbr>web<wbr>.tar.gz</code>,
+      und seine Prüfsumme liegt daneben wie bei jeder Datei eines Release.
+      Es ist für jedes System dasselbe, denn ein Modul von WebAssembly
+      läuft überall, wo ein Browser oder node läuft. Ausgepackt ergibt es
+      ein Verzeichnis, das so heißt wie das Archiv:</p>
+<pre class="screen">
+$ <kbd class="userinput">shasum -a 256 -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web.tar.gz.sha256</kbd>
+$ <kbd class="userinput">tar -xzf dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web.tar.gz</kbd></pre>
+<p class="para">Das Verzeichnis enthält:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">dazzle.wasm</code>,
+              <code class="filename">onsgmls.wasm</code></td>
+<td class="entry">die beiden Programme</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">engine.wasm</code>,
+              <code class="filename">engine.mjs</code></td>
+<td class="entry">die Satzmaschine als Bibliothek und das Modul, das sie
+              für eine Seite bereithält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dssslls.wasm</code>,
+              <code class="filename">dssslls.mjs</code></td>
+<td class="entry">der Sprachserver als Bibliothek und das Modul, das ihn
+              für eine Seite bereithält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">wasi.mjs</code>,
+              <code class="filename">library.mjs</code></td>
+<td class="entry">was in einer Seite die Anfragen eines Programms und
+              einer Bibliothek beantwortet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">run.mjs</code></td>
+<td class="entry">führt ein Programmmodul auf der Kommandozeile aus,
+              unter node und mit den Dateien der Platte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">pages.mjs</code></td>
+<td class="entry">zeichnet Seiten nach der Seitenbeschreibung der
+              Satzmaschine auf eine Zeichenfläche, ein Canvas
+              (<a class="xref" href="browser.html#browser-drawing">Abschnitt 39.6, „Die Seiten zeichnen“ im Buch <cite>Benutzerhandbuch</cite></a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">xml.dcl</code></td>
+<td class="entry">die SGML-Deklaration für XML</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">VERSION</code>,
+              <code class="filename">LICENSE</code>,
+              <code class="filename">README.md</code></td>
+<td class="entry">um welchen Build es sich handelt, die Lizenz und die
+              Zeilen, mit denen eine Seite die Satzmaschine
+              einbindet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die beiden Zeilen oben brauchen ein Release und wurden für
+      dieses Buch nicht ausgeführt. Aus den Quellen baut ein einziges
+      Skript dieselben Module, <code class="filename">web<span class="nb">/b</span>uild.sh</code>; das
+      <cite class="citetitle">Entwicklerhandbuch</cite> beschreibt es
+      (<a class="xref" href="dev-web.html">Kapitel 17, „Die Programme für eine Webseite“ im Buch <cite>Entwicklerhandbuch</cite></a>). Das Verzeichnis, das es schreibt,
+      enthält die Dateien der ersten fünf Tabellenzeilen.</p>
+</section>
+<section id="install-web-node" class="section">
+<h2 class="title"><span class="label">5.2. </span>Unter node ausprobieren</h2>
+<p class="para"><span id="install-web-node-indexterm-1" class="indexterm"></span>Aus dem Archiv wird nichts installiert. Unter node führt
+      <code class="filename">run.mjs</code> ein Programmmodul dort aus, wo es
+      liegt; hinter dem Modul stehen die Argumente des Programms. Das
+      Beispiel wiederholt so den ersten Lauf aus
+      <a class="xref" href="install-working.html#install-working-first">Abschnitt 3.1</a>. Eine Variable
+      <code class="literal">DAZZLE_WEB</code> nennt dabei das Verzeichnis der
+      Module, wie in allen Beispielen dieser Bücher:</p>
+<pre class="screen">
+$ <kbd class="userinput">node "$DAZZLE_WEB/run.mjs" --argv0 dazzle "$DAZZLE_WEB/dazzle.wasm" -t sgml -d hello.dsl xml.dcl hello.xml; echo</kbd>
+The engine was built, and six times seven is 42.</pre>
+<p class="para">Die Option <code class="option"><span class="nb">--a</span>rgv0</code> gibt an, mit welchem Namen
+      sich das Programm in seinen Meldungen nennen soll. Damit haben Sie
+      die Satzmaschine der Kommandozeile auf jedem Rechner, auf dem es
+      node gibt, auch auf einem, für den es kein Archiv gibt. Diese
+      Satzmaschine liest und schreibt die Dateien der Platte und setzt
+      Seiten in den Schriften, die sie dort findet.</p>
+</section>
+<section id="install-web-page" class="section">
+<h2 class="title"><span class="label">5.3. </span>In eine Seite einbinden</h2>
+<p class="para"><span id="install-web-page-indexterm-1" class="indexterm"></span>Eine Seite holt die Module von dem Server, von dem sie selbst
+      kommt. Das Verzeichnis wird über HTTP ausgeliefert, wie es ist, oder
+      seine Dateien werden zu denen der Seite gelegt. Für eine Seite, die
+      direkt als Datei geöffnet wurde, lädt ein Browser kein Modul.
+      Probieren Sie eine Seite deshalb von Anfang an über einen Server
+      aus; dafür genügt der, den jede Installation von Python
+      mitbringt:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 -m http.server -d dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web</kbd></pre>
+<p class="para">Die Namen der Dateien bleiben, wie sie sind, denn die Module
+      holen einander unter diesen Namen. Ein Server muss eine
+      <code class="filename">.wasm</code>-Datei mit dem Typ
+      <code class="literal">application<span class="nb">/w</span>asm</code> senden: Die Zeilen, mit denen
+      eine Seite ein Modul einbindet, kompilieren es, während es ankommt,
+      und das tut ein Browser bei keinem anderen Typ. Um die Satzmaschine
+      einzubinden, braucht eine Seite dann ein Dutzend Zeilen; sie stehen
+      in der Datei <code class="filename">README.md</code> des Archivs, und
+      <a class="xref" href="browser.html#browser-engine">Abschnitt 39.4, „Eine Bibliothek, immer wieder ausgeführt“ im Buch <cite>Benutzerhandbuch</cite></a> erklärt sie. Der Befehl oben wurde
+      für dieses Buch nicht ausgeführt: Der Server läuft, bis er beendet
+      wird.</p>
+<p class="para">Eine Seite hat keine Platte. Das Dokument, das Stylesheet,
+      <code class="filename">xml.dcl</code> und, für Seiten in selbst gewählten
+      Schriften, die Schriftdateien werden der Satzmaschine als die
+      Dateien eines Laufs übergeben und die Variablen aus
+      <a class="xref" href="install-working.html">Kapitel 3</a> als seine Umgebung
+      (<a class="xref" href="browser.html#browser-how">Abschnitt 39.1, „Wie ein Programm in eine Webseite kommt“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-web-newer" class="section">
+<h2 class="title"><span class="label">5.4. </span>Ein neueres Archiv</h2>
+<p class="para"><span id="install-web-newer-indexterm-1" class="indexterm"></span>Ein neueres Release bringt ein anderes Verzeichnis mit. Legen
+      Sie seine Dateien an die Stelle der alten, und zwar alle zusammen:
+      Die Module eines Release gehören zusammen. Ob die Datei
+      <code class="filename">engine.mjs</code> des einen mit der Datei
+      <code class="filename">engine.wasm</code> eines anderen zusammenarbeitet, hat
+      nie jemand erprobt. Welches Release in dem Verzeichnis liegt, steht
+      in der Datei <code class="filename">VERSION</code>, mit denselben Worten, die
+      <b class="command">dazzl<span class="nb">e -v</span></b> ausgibt. Ein Browser behält, was er
+      geholt hat. Wird eine Seite so ausgeliefert, dass sie lange im Cache
+      bleibt, legen Sie die Dateien eines Release am besten unter einen
+      Pfad, der das Release nennt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-editor.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Der Sprachserver in einem Editor</span></a><a rel="next" class="next" href="install-keeping.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Ein neueres Release, und dazzle wieder entfernen</span></a></nav>
+</footer>
+</body>
+</html>

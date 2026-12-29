@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 16. Die Kommandozeile, von den Argumenten bis zum Status – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-backends.html" title="Teil IV. Die Backends">
+<link rel="prev" href="dev-session.html" title="Kapitel 15. Die Satzmaschine, die aufbewahrt">
+<link rel="next" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-cli.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-backends.html">Teil IV. Die Backends</a></li><li><span aria-current="page">Kapitel 16. Die Kommandozeile, von den Argumenten bis zum Status</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-session.html" title="Kapitel 15. Die Satzmaschine, die aufbewahrt"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Teil IV. Die Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-cli.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-cli" class="chapter">
+<h1 class="title"><span class="label">Kapitel 16. </span>Die Kommandozeile, von den Argumenten bis zum Status</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-cli.html#dev-cli-entries"><span class="label">16.1. </span>Drei Wege hinein: das Programm, eine Bibliothek, der Sprachserver</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-run"><span class="label">16.2. </span>Ein Lauf, Station für Station</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-options"><span class="label">16.3. </span>Die Optionen: ein Register, eine Schleife, eine Hilfetabelle</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-backend"><span class="label">16.4. </span>Wie <code class="option"><span class="nb">-t</span></code> zu einem Backend wird</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-sheet"><span class="label">16.5. </span>Die Spezifikation wird zuerst geladen und kommt zuletzt zu Wort</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-document"><span class="label">16.6. </span>Was die Kommandozeile dem Parser schuldet</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-messages"><span class="label">16.7. </span>Meldungen: wer sie formatiert, wer sie zählt, wohin sie gehen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-version"><span class="label">16.8. </span>Die Version</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-option"><span class="label">16.9. </span>Eine Option, ein Backend oder eine Ausgabeoption eines Backends hinzufügen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-hold"><span class="label">16.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-cli.html#dev-cli-status"><span class="label">16.10.1. </span>Der Status ist nach jedem Fehler 1, und alles, was falsch ist, gehört zu einer von drei Klassen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-nothing"><span class="label">16.10.2. </span>Eine Prüfung des Befehls steht vor dem Anlegen der ersten Datei</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-reference"><span class="label">16.10.3. </span>Das Original ist der Maßstab dafür, was ein Dokument und ein Stylesheet bedeuten, nicht für den Status</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-kept"><span class="label">16.10.4. </span>Was den ganzen Lauf betrifft, wird nur geprüft, wenn <code class="property">kept</code> null ist</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-page"><span class="label">16.10.5. </span>Ein Lauf für einen Host, der aufbewahrt, legt seine Werte auf die übergebene Speicherseite, nicht in seinen Stackrahmen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-cells"><span class="label">16.10.6. </span>Eine Speicherzelle, die ein Lauf beschreibt, wird von jedem Lauf beschrieben</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-spec-opts"><span class="label">16.10.7. </span>Die Spezifikation wird mit eigenen Optionen geparst</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-msg-fd"><span class="label">16.10.8. </span>Eine Meldung geht durch den Strom der Meldungen, nie von Hand auf den Deskriptor 2</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-held"><span class="label">16.10.9. </span>Was beim Lesen der Spezifikation gemeldet wird, wartet im Zwischenspeicher, und jeder Ausgang hinter dem Laden leert ihn</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-search"><span class="label">16.10.10. </span>Ein Suchverzeichnis darf nicht verdecken, was das Programm mitführt</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-catalog-names"><span class="label">16.10.11. </span>Die Namen eines Katalogs werden so in Großbuchstaben umgewandelt, wie die Syntax des Dokuments Namen umwandelt</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-registry"><span class="label">16.10.12. </span>Eine Option steht im Register, in der Hilfetabelle und in der aufgezeichneten Hilfe an derselben Stelle, und ein Name, mit dem ein anderer beginnt, steht vor diesem</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-types-order"><span class="label">16.10.13. </span>Ein neuer Ausgabetyp kommt ans Ende der Namen</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-version-line"><span class="label">16.10.14. </span>Die Version ist eine einzige Zeile des Quelltexts, und ein Release findet sie an ihrem genauen Wortlaut und schreibt sie um</a></li>
+<li class="section"><a href="dev-cli.html#dev-cli-undone"><span class="label">16.10.15. </span>Drei Dinge fehlen, und jedes davon mit Absicht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-cli.html#dev-cli-tests"><span class="label">16.11. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-cli-indexterm-1" class="indexterm"></span><span id="dev-cli-indexterm-2" class="indexterm"></span>Jeder Lauf von dazzle geht durch eine einzige Prozedur,
+    <code class="function">run_main</code> in
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>Cli<wbr>.scaly</code>. Sie liest
+    die Optionen, lädt die Spezifikation und lässt den Parser das Dokument
+    in einen Grove lesen. Sie erzeugt das Backend, das
+    <code class="option"><span class="nb">-t</span></code> nennt, und lässt einen Verarbeitungskontext den
+    Grove durch die Regeln in dieses Backend führen. Sie meldet, was zu
+    melden ist, und liefert einen Status. Das Programm
+    <b class="command">dazzle</b> besteht aus dieser Prozedur und aus nichts
+    sonst. Die Bibliothek, die eine Webseite im Speicher behält, ruft sie
+    bei jedem Setzen auf. Der Sprachserver startet das Programm und liest,
+    was es meldet. Eine Änderung an dieser Stelle betrifft also alle drei,
+    und der größte Teil dieses Kapitels handelt davon, worauf sich die
+    drei jeweils verlassen.</p>
+<p class="para">Wie sich die Optionen beim Benutzen darstellen, steht in
+    <a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>, für jede mit einem Beispiel, das
+    ausgeführt wurde. Die Meldungen sind in <a class="xref" href="appendix-messages.html">Anhang C, „Meldungen“ im Buch <cite>Benutzerhandbuch</cite></a>
+    aufgeführt. Beides wird hier nicht wiederholt. Dieses Kapitel verfolgt
+    einen Lauf anhand der Namen im Code. Es beschreibt,
+    wie aus <code class="option"><span class="nb">-t</span></code> ein Backend wird, wie Meldungen geschrieben
+    und gezählt werden, welche Fehler einen Lauf beenden, bevor er beginnt,
+    und welche nicht, und was von einem Host, der die Satzmaschine zwischen
+    zwei Aufrufen aufbewahrt, nicht verlangt werden darf. Danach kommen die
+    Regeln, jede in einem eigenen Abschnitt, und die Tests, die sie
+    sichern.</p>
+<p class="para">Das Modul ist eine Portierung wie der Rest der Satzmaschine
+    (<a class="xref" href="dev-port.html">Kapitel 4</a>). Seine Optionen sind die der Kette von
+    Anwendungsklassen des Originals – JadeApp, DssslApp, GroveApp,
+    ParserApp, EntityApp, CmdLineApp –, die hier zu einer einzigen Prozedur
+    zusammengezogen sind. Die Kommentare nennen an jeder Station die
+    Funktion des Originals. Die Kommandozeile ist auch die einzige Stelle,
+    an der dazzle mit Absicht <em class="emphasis">nicht</em> am Original
+    geprüft wird (<a class="xref" href="dev-cli.html#dev-cli-reference">Abschnitt 16.10.3</a>).</p>
+<section id="dev-cli-entries" class="section">
+<h2 class="title"><span class="label">16.1. </span>Drei Wege hinein: das Programm, eine Bibliothek, der Sprachserver</h2>
+<p class="para"><span id="dev-cli-entries-indexterm-1" class="indexterm"></span><span id="dev-cli-entries-indexterm-2" class="indexterm"></span>Die Wurzeldatei des Pakets,
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle<wbr>.scaly</code>, deklariert
+      <code class="classname">Cli</code> als letztes Modul: Es baut auf den anderen
+      auf, und keines von ihnen verwendet es. Das Modul hat zwei Prozeduren
+      für Aufrufer und eine, die die Arbeit tut:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> run(argc: int, <span class="k">mutable</span> argv: pointer[pointer[char]]) <span class="k">returns</span> int
+<span class="k">procedure</span> run_kept(argc: int, <span class="k">mutable</span> argv: pointer[pointer[char]], <span class="k">mutable</span> kept: ref[Kept]) <span class="k">returns</span> int
+<span class="k">procedure</span> run_main(argc: int, <span class="k">mutable</span> argv: pointer[pointer[char]],
+                   <span class="k">mutable</span> frame_mark_out: ref[pointer[i64]], <span class="k">mutable</span> kept: ref[Kept]?) <span class="k">returns</span> int</code></pre>
+<p class="para"><code class="function">run</code> ruft <code class="function">run_main</code> ohne
+      ein <code class="classname">Kept</code> auf; <code class="function">run_kept</code>
+      gibt das weiter, das es bekommen hat. Alles andere im Modul sind
+      Hilfsroutinen dieser einen Prozedur. Das Verzeichnis
+      <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>programs/</code> enthält eine
+      einzige Datei, und das Programm besteht aus deren letzten
+      zwei Zeilen:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> main(argc: int, <span class="k">mutable</span> argv: pointer[pointer[char]]) <span class="k">returns</span> int <span class="k">mutable</span> APP_INPUT_CS, OUTPUT_ENC, STDERR_ENC, html_prog, mif_prog, msg_prog, tex_prog, tfb_prog, xt_extensions_on
+    dazzle.Cli.run(argc, argv)</code></pre>
+<p class="para">Die Angabe hinter <code class="literal">returns int</code> ist bei
+      <code class="function">run</code>, <code class="function">run_kept</code> und
+      <code class="function">run_main</code> dieselbe. In Scaly deklariert eine
+      Prozedur die Speicherzellen der Module, in die sie selbst oder etwas,
+      das sie aufruft, schreibt, und der Compiler weist jede Routine auf dem
+      Weg dorthin zurück, die eine davon auslässt. Die neun Namen sind also
+      der gesamte Zustand eines Laufs, der nicht auf seiner Speicherseite
+      liegt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 26%"><col style="width: 48%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Speicherzelle</th>
+<th class="entry" scope="col">Deklariert in</th>
+<th class="entry" scope="col">Was ein Lauf dorthin schreibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">STDERR_ENC</code></td>
+<td class="entry"><code class="classname">ParserState</code> (Paket <code class="literal">opensp</code>)</td>
+<td class="entry">den Encoder für den Strom der Meldungen, der auch den Deskriptor kennt, an den die Meldungen gehen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">OUTPUT_ENC</code></td>
+<td class="entry"><code class="classname">CodingSystemKit</code></td>
+<td class="entry">den gemeinsamen Encoder aller Backends, die Zeichen schreiben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">APP_INPUT_CS</code></td>
+<td class="entry"><code class="classname">EntityManager</code></td>
+<td class="entry">das Kodierungssystem, mit dem jede Datei des Laufs dekodiert wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">msg_prog</code>, <code class="property">tfb_prog</code>, <code class="property">html_prog</code>, <code class="property">mif_prog</code>, <code class="property">tex_prog</code></td>
+<td class="entry"><code class="classname">Interpreter</code> und den vier Backends, die selbst etwas melden</td>
+<td class="entry">den Namen, unter dem das Programm gestartet wurde; mit ihm beginnt jede Meldung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">xt_extensions_on</code></td>
+<td class="entry"><code class="classname">Interpreter</code></td>
+<td class="entry">ob die Flow-Objekt-Klassen des Transformations-Backends gebunden sind (<a class="xref" href="dev-cli.html#dev-cli-backend">Abschnitt 16.4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-cli-entries-indexterm-3" class="indexterm"></span><span id="dev-cli-entries-indexterm-4" class="indexterm"></span>Der zweite Weg hinein ist
+      <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>, die Satzmaschine, als
+      Bibliothek für WebAssembly gebaut. Eine Bibliothek startet nicht von
+      selbst: Die Seite legt einmal eine Instanz an und ruft deren
+      exportierte Routinen auf. Jede von ihnen stellt einen Argumentvektor
+      zusammen, an dessen Anfang der Name <code class="literal">dazzle</code> steht,
+      und ruft die Kommandozeile auf. <code class="function">dazzle_run</code> ruft
+      <code class="function">run</code> auf und entspricht dem Programm in allem bis
+      auf den Prozess, der es umgibt.
+      <code class="function">dazzle_<wbr>prepare</code>,
+      <code class="function">dazzle_set</code> und
+      <code class="function">dazzle_<wbr>change</code> rufen
+      <code class="function">run_kept</code> mit einem <code class="classname">Kept</code>
+      auf, in dem steht, welches Stück eines Laufs dieser Aufruf ist
+      (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>). Eine Seite übergibt der
+      Satzmaschine also dieselben Zeichenketten wie eine Shell, und was
+      dieses Kapitel über eine Option sagt, gilt für
+      <code class="methodname">Engine.run</code> in
+      <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> ebenso wie für das Programm
+      (<a class="xref" href="browser.html#browser-engine">Abschnitt 39.4, „Eine Bibliothek, immer wieder ausgeführt“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="dev-web.html">Kapitel 17</a>).</p>
+<p class="para"><span id="dev-cli-entries-indexterm-5" class="indexterm"></span>Der dritte Weg hinein ist gar kein Aufruf. Der Sprachserver
+      (<a class="xref" href="dev-lsp.html">Kapitel 18</a>) startet das Programm:
+      <code class="function">engine</code> in
+      <code class="filename">packages/<wbr>dssslls/<wbr>0.1.0/<wbr>dssslls/<wbr>server<wbr>.scaly</code> baut
+      einen Befehl für die Shell und übergibt ihn an
+      <code class="function">system</code>.</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">cd</span> DIRECTORY &#38;&#38; SP_ENCODING=utf-<span class="n">8</span> ENGINE -t BACKEND -o TARGET -d SHEET [DECLARATION] DOCUMENT &#62; SCRATCH <span class="n">2</span>&#62;&#38;<span class="n">1</span></code></pre>
+<p class="para">(So sieht er auf einem POSIX-System aus; für die Shell von
+      Windows wird derselbe Befehl in deren Schreibweise geschrieben.)
+      Danach liest er die temporäre Datei Zeile für Zeile und nimmt jede
+      Zeile der Form
+      <code class="literal">program:<wbr>file:<wbr>line:<wbr>column:<wbr>letter: text</code> als Befund
+      an dieser Stelle des Stylesheets. Den Status, den die Shell liefert,
+      beachtet er nicht. Er verlässt sich auf die
+      <em class="emphasis">Form</em> einer Meldung und darauf, dass jede Meldung
+      des Laufs auf der Standardfehlerausgabe ankommt. In einer Webseite
+      ist auch der Server eine Bibliothek
+      (<code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>) und startet kein Programm;
+      die Seite hat eine eigene Satzmaschine.</p>
+</section>
+<section id="dev-cli-run" class="section">
+<h2 class="title"><span class="label">16.2. </span>Ein Lauf, Station für Station</h2>
+<p class="para"><code class="function">run_main</code> ist eine einzige lange Prozedur von
+      etwa zwölfhundert Zeilen. Sie wird von oben nach unten gelesen, denn
+      nichts darin springt zurück. Ihre Stationen, in der Reihenfolge des
+      Quelltexts:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Die Speicherseite des Laufs.</em> Auf der
+          Speicherseite <code class="property">host</code> wird alles angelegt, was
+          so lange leben muss wie der Lauf. Beim Programm ist sie die
+          Speicherseite des Stackrahmens der Prozedur, bei einem Host, der
+          die Satzmaschine aufbewahrt, <code class="property">Kept.page</code>
+          (<a class="xref" href="dev-cli.html#dev-cli-page">Abschnitt 16.10.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Strom der Meldungen.</em> Für ihn wird
+          nach <code class="envar">SP_ENCODING</code> ein Encoder erzeugt
+          (<code class="function">dz_coding_<wbr>system</code>) und mit
+          <code class="methodname">ParserState<wbr>.set_<wbr>stderr_<wbr>encoder</code>
+          eingetragen, bevor die erste Option gelesen ist: Schon eine
+          Meldung über eine Option wird so kodiert wie jede spätere.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Optionen.</em> Das Register
+          <code class="property">reg</code> wird gefüllt, ein Scanner der Klasse
+          <code class="classname">Options</code> für die Argumente erzeugt, und eine
+          Schleife nimmt in jeder Runde eine Option und behält deren Angabe
+          in einer lokalen Variablen
+          (<a class="xref" href="dev-cli.html#dev-cli-options">Abschnitt 16.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Prüfungen hinter der Schleife.</em> Die
+          Optionen hinter dem Namen eines Ausgabetyps werden daran geprüft,
+          was dieses Backend annimmt, die drei Optionen der Seiten-Backends
+          am Ausgabetyp. Dann folgt
+          <code class="literal">if bad_option return 1</code>: der erste Ausgang für
+          einen Befehl, der nicht verstanden wurde
+          (<a class="xref" href="dev-cli.html#dev-cli-status">Abschnitt 16.10.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Encoder der Ausgabe und die Datei von
+          <code class="option"><span class="nb">-f</span></code>.</em> Der Encoder der Ausgabe wird
+          eingetragen: der von <code class="option"><span class="nb">-b</span></code>, sonst der aus der
+          Umgebung. Die Datei, die <code class="option"><span class="nb">-f</span></code> nennt, wird angelegt
+          und wird zu <code class="property">msg_fd</code>
+          (<a class="xref" href="dev-cli.html#dev-cli-messages">Abschnitt 16.7</a>); lässt sie sich nicht
+          anlegen, endet der Lauf mit 1.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Was keinen Lauf braucht.</em>
+          <code class="option"><span class="nb">--h</span>elp</code> gibt die Hilfetabelle aus und liefert 0;
+          <code class="option"><span class="nb">-v</span></code> ohne eine genannte Datei hat die Version schon
+          gemeldet und liefert 0.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Worauf ein Lauf nicht verzichten kann.</em>
+          Es fehlt <code class="option"><span class="nb">-d</span></code>; eine Spezifikation ist nicht
+          vorhanden oder ist ein Verzeichnis; ein mit <code class="option"><span class="nb">-c</span></code>
+          genannter Katalog ist nicht vorhanden (mit <code class="option"><span class="nb">-R</span></code>
+          sucht ihn der Parser, nicht die Kommandozeile). Jeder dieser
+          Fälle wird gemeldet und liefert 1.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Was der Parser über Dateien erfährt.</em> Es
+          steht in einem <code class="classname">EmConfig</code> auf der
+          Speicherseite des Laufs: die Kataloge, die Suchverzeichnisse,
+          das eingeschränkte Lesen, das Kodierungssystem der Eingabe
+          (<a class="xref" href="dev-cli.html#dev-cli-document">Abschnitt 16.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Argumente für das Dokument.</em> Jedes
+          Argument hinter den Optionen ist ein Teil einer einzigen
+          Dokumententität (<code class="property">specs</code>); ein einzelnes
+          <code class="literal">-</code> oder gar kein Argument steht für die
+          Standardeingabe, die ganz in <code class="property">contents</code> gelesen
+          wird. Die zuletzt genannte Datei bleibt als
+          <code class="property">last_file</code> erhalten: Aus ihr wird der Name der
+          Ausgabe gebildet, wenn keiner angegeben ist.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Der Interpreter.</em>
+          <code class="methodname">Interpreter.make</code> wird mit den Einheiten
+          des Backends und den drei Schaltern <code class="option"><span class="nb">-G</span></code>,
+          <code class="option"><span class="nb">-2</span></code> und <code class="option"><span class="nb">-s</span></code> aufgerufen; die
+          Erweiterungstabellen des Backends werden eingeschaltet; der Prolog,
+          den das Programm mitführt, wird gelesen
+          (<code class="function">install_<wbr>builtins</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Spezifikation.</em>
+          <code class="function">load_stylesheet</code> lädt sie, und was dabei zu
+          melden ist, wird zurückgehalten
+          (<a class="xref" href="dev-cli.html#dev-cli-sheet">Abschnitt 16.5</a>). Eine Spezifikation, die sich
+          nicht laden ließ, beendet den Lauf hier mit 1.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Ausgabedatei.</em> Für
+          <code class="literal">fot</code>, <code class="literal">rtf</code>,
+          <code class="literal">tex</code> und <code class="literal">mif</code> wird die Datei
+          jetzt angelegt, für die Transformation ebenso, wenn
+          <code class="option"><span class="nb">-o</span></code> eine nennt; das gilt auch für die Datei von
+          <code class="option"><span class="nb">--l</span>ocations</code>. Lässt sich eine nicht anlegen,
+          beendet das den Lauf mit 1.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Dokument.</em>
+          <code class="methodname">GroveManager<wbr>.install</code>,
+          <code class="methodname">GroveBuilder<wbr>.begin</code> und
+          <code class="methodname">Parser<wbr>.parse_<wbr>simple_<wbr>stream</code> werden
+          aufgerufen. Der letzte Aufruf nennt
+          <code class="function">grove_<wbr>stream_<wbr>drain</code> als die Routine, an die der
+          Parser seine Ereignisse stückweise übergibt
+          (<a class="xref" href="dev-parser.html">Kapitel 5</a>, <a class="xref" href="dev-grove.html">Kapitel 6</a>).
+          <code class="property">doc_rc</code> ist 1, wenn beim Parsen ein Fehler
+          gezählt wurde.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Regeln, kompiliert.</em> Die
+          zurückgehaltenen Meldungen werden ausgegeben, dann meldet
+          <code class="methodname">Interpreter<wbr>.compile</code>, was diese Routine
+          in den Definitionen und Regeln findet.
+          <code class="methodname">GroveManager<wbr>.fill_<wbr>from_<wbr>parse</code> gibt dem
+          Grove, was nur der Parser weiß: die Elemente nach ihren IDs, den
+          Dokumenttyp und die Tabelle, nach der Namen in Großbuchstaben
+          umgewandelt werden.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das Backend.</em> Für jeden Ausgabetyp gibt
+          es einen Zweig: Der Builder wird erzeugt, mit Interpreter und
+          Builder ein <code class="classname">ProcessContext</code> gebildet und
+          <code class="methodname">ProcessContext<wbr>.process</code> mit der Wurzel
+          aufgerufen; der Builder wird abgeschlossen, die Ausgabe
+          geschrieben und der Status geliefert
+          (<a class="xref" href="dev-cli.html#dev-cli-backend">Abschnitt 16.4</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Die Reihenfolge der Stationen 11 und 13 ist nicht die, die man
+      beim Lesen erwartet: Die Spezifikation wird geladen, bevor das
+      Dokument geparst wird. Der Durchlauf des Parsers durch eine
+      Spezifikation hält diese vollständig als Ereignisse im Speicher. Die
+      Ereignisse belegen ein Vielfaches der Größe des Texts, und erst am
+      Ende des Ladens wird ihr Speicher zurückgegeben. Würde die
+      Spezifikation nach dem Dokument geladen, käme dieser Speicher zu dem
+      des Groves hinzu und bestimmte den Höchststand des Laufs. Der Preis
+      dafür wird in Station 11 bezahlt; von ihm handelt
+      <a class="xref" href="dev-cli.html#dev-cli-held">Abschnitt 16.10.9</a>.</p>
+</section>
+<section id="dev-cli-options" class="section">
+<h2 class="title"><span class="label">16.3. </span>Die Optionen: ein Register, eine Schleife, eine Hilfetabelle</h2>
+<p class="para"><span id="dev-cli-options-indexterm-1" class="indexterm"></span><span id="dev-cli-options-indexterm-2" class="indexterm"></span><span id="dev-cli-options-indexterm-3" class="indexterm"></span>Eine Option steht an drei Stellen des Moduls und an einer vierten
+      außerhalb. <code class="property">reg</code> ist ein Array von
+      <code class="classname">LongOpt</code>: ein langer Name (leer bei einer
+      Option, die nur einen Buchstaben hat), der Wert, den die Schleife
+      bekommt, und die Angabe, ob ein Argument folgt. Der Scanner ist
+      <code class="classname">Options</code> aus
+      <code class="filename">packages/<wbr>opensp/<wbr>0.2.0/<wbr>opensp/<wbr>Options<wbr>.scaly</code>, eine
+      Portierung des Scanners, den die Programme des Originals haben; auch
+      <b class="command">onsgmls</b> verwendet diesen Scanner. Buchstaben lassen sich
+      zusammenschreiben (<code class="literal"><span class="nb">-e</span>gn</code>), ein Argument darf
+      unmittelbar anschließen (<code class="literal"><span class="nb">-t</span>sgml</code>), ein langer Name
+      darf auf einen Anfang gekürzt werden, den kein anderer Name hat, und
+      <code class="literal"><span class="nb">--</span></code> beendet die Optionen. Der Scanner gibt nie etwas
+      aus. <code class="methodname">Options.get</code> liefert den Wert der
+      nächsten Option oder eines von drei Zeichen, aus denen die Schleife
+      sofort eine Meldung und den Status 1 macht: <code class="literal">?</code> für
+      eine Option, die nicht im Register steht oder der ihr Argument fehlt,
+      <code class="literal">-</code> für einen Anfang, den zwei Namen gemeinsam haben,
+      <code class="literal">=</code> für ein Argument bei einer Option, die keines
+      nimmt.</p>
+<p class="para">Bei einer Option mit einem Buchstaben ist der Wert dieser
+      Buchstabe. Die langen Optionen, die nur dazzle hat, haben keinen
+      Buchstaben, und ihre Werte liegen über allen Zeichen, von
+      <code class="literal">0x105</code> an. Drei von ihnen sind für Benutzer gedacht
+      (<code class="option"><span class="nb">--l</span>ocations</code>, <code class="option"><span class="nb">--o</span>rigins</code>,
+      <code class="option"><span class="nb">--a</span>part</code>:
+      <a class="xref" href="page-description.html#page-description-locations">Abschnitt 24.6, „Wo die Elemente mit einer ID stehen“ im Buch <cite>Benutzerhandbuch</cite></a>,
+      <a class="xref" href="page-description.html#page-description-origins">Abschnitt 24.3, „Woher der Text kommt“ im Buch <cite>Benutzerhandbuch</cite></a>,
+      <a class="xref" href="page-description.html#page-description-apart">Abschnitt 24.5, „Die Seiten einzeln“ im Buch <cite>Benutzerhandbuch</cite></a>). Drei weitere sind Werkzeuge
+      der Tests und stehen in keinem Hilfetext:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>rame<span class="nb">-m</span>ark</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-cli-options-indexterm-4" class="indexterm"></span>ruft
+            <code class="methodname">Interpreter<wbr>.disable_<wbr>frame_mark</code> auf
+            (<a class="xref" href="dev-values.html#dev-values-memory">Abschnitt 8.9</a>). Die Rahmenmarke ist ohne
+            Angabe eingeschaltet, und mit dieser Option lässt sie sich ohne
+            eine Umgebungsvariable ausschalten: Steht die Marke im Verdacht
+            und ändert die Option das Ergebnis, so ist der Mechanismus
+            gefunden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code></dt>
+<dd class="listitem"><p class="para">steht im Register, damit der Scanner die Option annimmt.
+            Gelesen wird sie von <code class="function">run</code> selbst, um den
+            Aufruf von <code class="function">run_main</code> herum: Sie gibt aus, wie
+            oft die Marke zurückgesetzt hat, gleich auf welchem Weg der Lauf
+            geendet hat. <code class="function">run_kept</code> sucht nicht nach
+            ihr.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code></dt>
+<dd class="listitem"><p class="para">lässt <code class="function">load_stylesheet</code> melden, wie viel
+            Speicher das Parsen der Spezifikation belegt und zurückgegeben
+            hat (<a class="xref" href="dev-rules.html">Kapitel 9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Schleife ist eine Kette von Vergleichen mit dem Wert. Die
+      meisten Zweige merken sich ein Argument und tun sonst nichts; die
+      Tabelle zeigt, wohin jedes gelangt. Ein Zweig, der sein Argument als
+      falsch erkennen kann, meldet das mit <code class="function">app_msg</code> und
+      macht <code class="property">bad_option</code> wahr. Er beendet die Prozedur
+      nicht; deshalb meldet ein einziger Lauf alle solchen Fehler eines
+      Befehls.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 16%"><col style="width: 30%"><col style="width: 54%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Steht danach in</th>
+<th class="entry" scope="col">Wird gelesen von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t</span></code></td>
+<td class="entry"><code class="property">out_type</code>, <code class="property">out_opts</code>, <code class="property">type_arg</code></td>
+<td class="entry">den Prüfungen hinter der Schleife und dem Zweig des Backends; ein zweites <code class="option"><span class="nb">-t</span></code> beginnt von vorn</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-d</span></code></td>
+<td class="entry"><code class="property">dsl_path</code>, <code class="property">dsl_id</code>, <code class="property">have_dsl</code></td>
+<td class="entry"><code class="function">load_stylesheet</code>; der Name wird am letzten <code class="literal">#</code> abgeschnitten, und was darauf folgt, wird in Großbuchstaben umgewandelt, weil der Parser die IDs so führt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-o</span></code></td>
+<td class="entry"><code class="property">out_path</code></td>
+<td class="entry">dem Code, der die Ausgabedatei anlegt, und den Buildern, die ihre Datei selbst öffnen; ein leerer Name ist ein Fehler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code></td>
+<td class="entry"><code class="property">vsb</code></td>
+<td class="entry"><code class="function">parse_<wbr>cmdline_part</code>: <code class="function">define_<wbr>var_form</code> macht aus jedem Argument eine Form, und alle zusammen werden als eigener Teil gelesen, vor den Teilen der Spezifikation</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-G</span></code>, <code class="option"><span class="nb">-2</span></code>, <code class="option"><span class="nb">-s</span></code></td>
+<td class="entry"><code class="property">debug</code>, <code class="property">dsssl2</code>, <code class="property">strict</code></td>
+<td class="entry"><code class="methodname">Interpreter.make</code>: Mit <code class="option"><span class="nb">-G</span></code> gibt ein Fehler in einem Ausdruck an, von wo dieser aufgerufen wurde, und kein Endaufruf wird ersetzt; <code class="option"><span class="nb">-2</span></code> lässt die Formen von DSSSL2 zu; <code class="option"><span class="nb">-s</span></code> weist die Zeichennamen zurück, die über die der Norm hinausgehen (<a class="xref" href="dev-interpreter.html">Kapitel 7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">-C</span></code>, <code class="option"><span class="nb">-D</span></code>, <code class="option"><span class="nb">-R</span></code></td>
+<td class="entry"><code class="property">catalog_<wbr>sysids</code>, <code class="property">map_catalog_<wbr>document</code>, <code class="property">search_dirs</code>, <code class="property">restrict_<wbr>reading</code></td>
+<td class="entry">dem <code class="classname">EmConfig</code> für das Parsen des Dokuments und <code class="function">load_stylesheet</code> für das der Spezifikation</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">-w</span></code></td>
+<td class="entry"><code class="property">popts</code>, die Namen von <code class="option"><span class="nb">-w</span></code> außerdem in <code class="property">warn_names</code></td>
+<td class="entry">dem Parser beim Dokument; für die Spezifikation wird daraus ein zweiter Satz von Optionen gebildet (<a class="xref" href="dev-cli.html#dev-cli-spec-opts">Abschnitt 16.10.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-E</span></code></td>
+<td class="entry"><code class="property">error_<wbr>limit</code></td>
+<td class="entry">dem Parser beim Dokument und bei jedem Grove, den <code class="literal">sgml<span class="nb">-p</span>arse</code> lädt; ohne Angabe 200, mit 0 keine Grenze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-e</span></code>, <code class="option"><span class="nb">-g</span></code>, <code class="option"><span class="nb">-n</span></code>, <code class="option"><span class="nb">-x</span></code></td>
+<td class="entry"><code class="property">reporter_<wbr>options</code></td>
+<td class="entry">dem Reporter des Parsers beim Dokument; <code class="function">app_msg</code> liest von den vieren nur <code class="option"><span class="nb">-n</span></code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-a</span></code>, <code class="option"><span class="nb">-A</span></code></td>
+<td class="entry"><code class="property">active_<wbr>links</code>, <code class="property">arc_names</code></td>
+<td class="entry">dem Parser beim Dokument</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-b</span></code></td>
+<td class="entry"><code class="property">out_enc</code>, <code class="property">have_b</code></td>
+<td class="entry"><code class="methodname">CodingSystemKit<wbr>.install_<wbr>output_<wbr>encoder</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-f</span></code></td>
+<td class="entry"><code class="property">error_file</code></td>
+<td class="entry">dem Code hinter der Schleife; die Datei wird erst dort geöffnet, damit die Meldungen der Schleife auf der Standardfehlerausgabe ankommen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-v</span></code>, <code class="option"><span class="nb">-h</span></code></td>
+<td class="entry"><code class="property">said_version</code>, <code class="property">want_usage</code></td>
+<td class="entry">den beiden Ausgängen, die ohne einen Lauf 0 liefern</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">--l</span>ocations</code>, <code class="option"><span class="nb">--o</span>rigins</code>, <code class="option"><span class="nb">--a</span>part</code></td>
+<td class="entry"><code class="property">locations_path</code>, <code class="property">origins</code>, <code class="property">apart</code></td>
+<td class="entry">dem Zweig der Seiten-Backends, der sie dem Builder mitteilt (<a class="xref" href="dev-pages.html">Kapitel 14</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-cli-options-indexterm-5" class="indexterm"></span>Die dritte Stelle ist <code class="function">print_<wbr>usage</code>. Diese
+      Prozedur baut mit <code class="function">add_usage_row</code> ein Array von
+      <code class="classname">UsageRow</code> auf – der Buchstabe, der lange Name,
+      der Name des Arguments, der Hilfetext –, und zwar in der Reihenfolge
+      des Registers. Sie ermittelt die größte Breite der linken Spalte und
+      gibt die Zeilen auf der Standardausgabe aus. Die Texte der Optionen,
+      die von den Anwendungen des Parsers stammen, sind Meldungen des Parsers
+      (<code class="classname">CmdLineAppMessages</code>,
+      <code class="classname">EntityAppMessages</code>,
+      <code class="classname">ParserAppMessages</code>). Die Texte der sieben
+      Optionen der Satzmaschine und der drei langen sind am Kopf des Moduls
+      deklariert (<code class="function">dazzle_<wbr>help_g</code> bis
+      <code class="function">dazzle_<wbr>help_<wbr>apart</code>). Eine Zeile mit dem Buchstaben
+      0 gehört zu einer Option, die nur einen langen Namen hat. Die vierte
+      Stelle ist die aufgezeichnete Ausgabe,
+      <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>getopt-<wbr>help<wbr>.expected</code>.</p>
+<p class="para">Ein Dateiname aus einer Option oder einem Argument läuft auf dem
+      Weg hinein durch <code class="function">sp_slashes</code>: Gelten die
+      Dateinamen von MS-DOS, werden aus umgekehrten Schrägstrichen normale,
+      und zwar im Argumentvektor selbst. (Die Namen von <code class="option"><span class="nb">-f</span></code>
+      und <code class="option"><span class="nb">--l</span>ocations</code> werden genommen, wie sie sind.) Der
+      gesamte Code dahinter zerlegt Namen nur am normalen Schrägstrich
+      (<a class="xref" href="dev-cli.html#dev-cli-document">Abschnitt 16.6</a>).</p>
+</section>
+<section id="dev-cli-backend" class="section">
+<h2 class="title"><span class="label">16.4. </span>Wie <code class="option"><span class="nb">-t</span></code> zu einem Backend wird</h2>
+<p class="para"><span id="dev-cli-backend-indexterm-1" class="indexterm"></span><span id="dev-cli-backend-indexterm-2" class="indexterm"></span><code class="function">parse_<wbr>type_arg</code> nimmt das Argument von
+      <code class="option"><span class="nb">-t</span></code> bis zum ersten Bindestrich und sucht unter neun
+      Namen den ersten, der so beginnt. Die Reihenfolge ist die der
+      Konstanten <code class="constant">DZ_TYPE_FOT</code> bis
+      <code class="constant">DZ_TYPE_<wbr>CANVAS</code>: die sieben des Originals in
+      dessen Reihenfolge, dann <code class="literal">pdf</code> und
+      <code class="literal">canvas</code>. Die Prozedur liefert die Konstante oder -1,
+      wenn keiner der Namen so beginnt; auch der leere Name ergibt -1. Was
+      hinter dem Bindestrich steht, wird an weiteren Bindestrichen zerlegt
+      und kommt in <code class="property">out_opts</code>: Das sind die Optionen
+      dieses Backends (<a class="xref" href="dev-cli.html#dev-cli-option">Abschnitt 16.9</a>). Gewählt wird ein
+      Backend erst, wenn die Spezifikation geladen und das Dokument geparst
+      ist. Bis dahin bestimmt der Typ, wie der Interpreter eingerichtet und
+      welche Datei angelegt wird.</p>
+<p class="para">Zu dieser Einrichtung gehört dreierlei. Eines geschieht in jedem
+      Lauf, bevor der Interpreter erzeugt oder übernommen wird: Es betrifft
+      die Klassen des Transformations-Backends.
+      <code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code> wird für die
+      Ausgabetypen der Transformation mit wahr aufgerufen und für alle
+      anderen mit falsch, denn der Schalter ist eine Speicherzelle des
+      Prozesses, und der vorige Lauf kann ihn in jeder der beiden Stellungen
+      hinterlassen haben
+      (<a class="xref" href="dev-cli.html#dev-cli-cells">Abschnitt 16.10.6</a>, <a class="xref" href="dev-rules.html#dev-rules-shared">Abschnitt 9.11.13</a>).
+      Ist er ausgeschaltet, so bindet
+      <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> für
+      <code class="literal">element</code> oder <code class="literal">entity</code> in einem
+      Stylesheet die Klasse eines unbekannten Flow-Objekts, das selbst nichts
+      erzeugt und seinen Inhalt durchlässt. Die beiden anderen Schritte
+      geschehen einmal, wenn der Interpreter erzeugt wird, und entfallen,
+      wenn ein Host einen übergibt (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>). Der eine
+      betrifft die Einheiten: 72 000 je Zoll für jedes Backend, 1440 für
+      <code class="literal">rtf</code>, dessen Längen Twips sind. Der andere betrifft
+      die Tabelle der Erweiterungen, die das Backend hat
+      (<a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 12%"><col style="width: 26%"><col style="width: 30%"><col style="width: 32%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Typ</th>
+<th class="entry" scope="col">Eingeschaltete Erweiterungen</th>
+<th class="entry" scope="col">Builder und Verarbeitungskontext</th>
+<th class="entry" scope="col">Wer die Datei schreibt, und wie sie ohne Angabe heißt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">fot</code></td>
+<td class="entry">keine</td>
+<td class="entry"><code class="methodname">SgmlFOTBuilder.make</code>, <code class="methodname">ProcessContext<wbr>.make_fot</code></td>
+<td class="entry">die Kommandozeile: Die Datei wird angelegt, bevor das Dokument geparst wird, und das Ergebnis von <code class="methodname">SgmlFOTBuilder<wbr>.to_utf8</code> hineingeschrieben; der Name des Dokuments mit <code class="filename made">.fot</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rtf</code></td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.set_<wbr>rtf_<wbr>extensions</code></td>
+<td class="entry"><code class="methodname">RtfFOTBuilder.make</code>, <code class="methodname">ProcessContext<wbr>.make_rtf</code></td>
+<td class="entry">die Kommandozeile, aus den Bytes, die <code class="methodname">RtfFOTBuilder<wbr>.finish</code> liefert; <code class="filename made">.rtf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">tex</code></td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.set_<wbr>tex_<wbr>extensions</code></td>
+<td class="entry"><code class="methodname">TeXFOTBuilder.make</code>, <code class="methodname">ProcessContext<wbr>.make_tex</code></td>
+<td class="entry">die Kommandozeile, aus <code class="methodname">TeXFOTBuilder<wbr>.output</code>; <code class="filename made">.tex</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mif</code></td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.set_<wbr>mif_<wbr>extensions</code></td>
+<td class="entry"><code class="methodname">MifFOTBuilder.make</code> mit dem Namen, <code class="methodname">ProcessContext<wbr>.make_mif</code></td>
+<td class="entry">der Builder, in <code class="methodname">MifFOTBuilder<wbr>.commit</code>; die Kommandozeile legt die Datei nur vorher an, wie das Original es tut; <code class="filename made">.mif</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">html</code></td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.set_<wbr>html_<wbr>extensions</code></td>
+<td class="entry"><code class="methodname">HtmlFOTBuilder.make</code> mit dem Namen, <code class="methodname">ProcessContext<wbr>.make_html</code></td>
+<td class="entry">der Builder, der seine Dateien selbst öffnet; vorher wird keine Datei angelegt; <code class="filename made">.html</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sgml</code>, <code class="literal">xml</code></td>
+<td class="entry">keine; die Klassen der Transformation sind gebunden</td>
+<td class="entry"><code class="methodname">TransformFOTBuilder.make</code>, <code class="methodname">ProcessContext.make</code></td>
+<td class="entry">die Kommandozeile, die das Ergebnis von <code class="methodname">TransformFOTBuilder<wbr>.root_<wbr>to_utf8</code> auf die Standardausgabe schreibt oder in die Datei von <code class="option"><span class="nb">-o</span></code>; die Dateien, die eine <code class="literal">entity</code> nennt, schreibt der Builder</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pdf</code>, <code class="literal">canvas</code></td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.set_<wbr>rtf_<wbr>extensions</code> und <code class="methodname">Interpreter<wbr>.set_<wbr>pdf_<wbr>extensions</code></td>
+<td class="entry"><code class="methodname">PdfFOTBuilder.make</code> mit dem Namen und der Angabe, ob es <code class="literal">canvas</code> ist, <code class="methodname">ProcessContext<wbr>.make_pdf</code></td>
+<td class="entry">der Builder, in <code class="methodname">PdfFOTBuilder<wbr>.finish</code>; <code class="filename made">.pdf</code>, für <code class="literal">canvas</code> <code class="filename made">.json</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Seiten-Backends schalten auch die Tabelle von
+      <code class="literal">rtf</code> ein, weil sie sechs der Merkmale daraus lesen:
+      das Format einer Seitenzahl und den Neubeginn der Zählung, die drei für
+      die Spalten einer Seite (<a class="xref" href="dev-layout.html#dev-layout-columns">Abschnitt 13.8</a>) und die
+      Ebene einer Überschrift (<a class="xref" href="dev-fot.html#dev-fot-choosing">Abschnitt 11.2</a>).
+      <code class="literal">canvas</code> ist kein eigenes Backend: Es ist das
+      PDF-Backend mit der Anweisung, seine Seiten als Beschreibung zu
+      schreiben (<a class="xref" href="dev-pages.html">Kapitel 14</a>).</p>
+<p class="para"><span id="dev-cli-backend-indexterm-3" class="indexterm"></span><span id="dev-cli-backend-indexterm-4" class="indexterm"></span>Ist kein Name angegeben, bildet ihn
+      <code class="function">default_<wbr>output_name</code> aus dem letzten
+      Dateiargument: Eine Endung von bis zu vier Zeichen wird abgenommen, das
+      Verzeichnis bleibt erhalten, und die Endung des Typs wird angehängt.
+      Die Ausgabe liegt also neben dem Dokument und nicht im
+      Arbeitsverzeichnis. Ist keine Datei genannt, so ist der Grundname
+      <code class="literal">jade<span class="nb">-o</span>ut</code>, der des Originals.</p>
+<p class="para">Alle Zweige haben dieselbe Gestalt – erzeugen, verarbeiten,
+      abschließen, schreiben – und unterscheiden sich darin, wem die Datei
+      gehört. Der Zweig der Seiten-Backends ist aus zwei Gründen länger. Der
+      eine ist der Host, der die Satzmaschine aufbewahrt
+      (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>). Der andere ist ein Dokument, dessen
+      Regeln nach etwas fragen, das erst die Seiten entscheiden: Ist nach dem
+      ersten Durchgang <code class="property">indirect_<wbr>pending</code> im
+      Verarbeitungskontext wahr, so sammelt
+      <code class="methodname">PdfFOTBuilder<wbr>.measure</code> die Angaben zu den
+      Seiten. Dann werden ein zweiter Builder und ein zweiter
+      Verarbeitungskontext erzeugt, diesem werden die Angaben mit
+      <code class="methodname">ProcessContext<wbr>.set_<wbr>layout</code> übergeben, und das
+      Dokument wird noch einmal verarbeitet; der zweite Builder schreibt
+      die Ausgabe (<a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>). Wie die Builder selbst gebaut
+      sind und woran jeder geprüft wird, beschreibt
+      <a class="xref" href="dev-fot.html">Kapitel 11</a>.</p>
+</section>
+<section id="dev-cli-sheet" class="section">
+<h2 class="title"><span class="label">16.5. </span>Die Spezifikation wird zuerst geladen und kommt zuletzt zu Wort</h2>
+<p class="para"><span id="dev-cli-sheet-indexterm-1" class="indexterm"></span><span id="dev-cli-sheet-indexterm-2" class="indexterm"></span>Vor der Spezifikation liest der Interpreter den Prolog, den das
+      Programm mitführt: <code class="function">install_<wbr>builtins</code> parst den
+      ersten Text des erzeugten Moduls <code class="classname">DssslData</code>, und
+      zwar mit dem Teilindex -1, damit sich jede Definition eines Stylesheets
+      gegen eine des Prologs durchsetzt
+      (<a class="xref" href="dev-rules.html#dev-rules-data">Abschnitt 9.2</a>).</p>
+<p class="para"><span id="dev-cli-sheet-indexterm-3" class="indexterm"></span><code class="function">load_stylesheet</code> liest die Datei, die
+      <code class="option"><span class="nb">-d</span></code> nennt, und sieht sich deren erstes Zeichen an, das
+      kein Leerraum ist (<code class="function">is_sgml_<wbr>stylesheet</code>). Alles
+      außer <code class="literal">&#60;</code> gilt als Beginn von Ausdrücken ohne
+      Hülle, eine Bequemlichkeit, die die Tests nutzen: Zuerst werden die
+      Definitionen von <code class="option"><span class="nb">-V</span></code> gelesen, dann die Datei, jeweils
+      von einem eigenen <code class="classname">SchemeParser</code>. Eine Datei, die
+      mit Markup beginnt, ist eine DSSSL-Spezifikation und nimmt den langen
+      Weg:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">dsssl_<wbr>directory</code> nennt das Verzeichnis, in
+          dem der Katalog und die Dokumenttypen des Programms liegen, und
+          legt sie beim ersten Lauf dort ab. Es ist ein Verzeichnis unter dem
+          Benutzerverzeichnis, benannt nach einem Stempel der Daten. Jede
+          Datei wird neben ihrem Platz geschrieben und durch Umbenennen
+          dorthin gebracht, sodass zwei gleichzeitige Läufe entweder eine
+          vollständige Datei vorfinden oder keine.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Parser<wbr>.parse_spec</code> parst die Datei in
+          einer eigenen Arena. Übergeben werden die Kataloge von
+          <code class="option"><span class="nb">-c</span></code>, die vor dem programmeigenen stehen, die
+          Suchverzeichnisse, das eingeschränkte Lesen, der Zwischenspeicher
+          für die Meldungen und die Optionen, die dafür gebildet wurden. Die
+          gezählten Fehler werden zu <code class="property">sheet_<wbr>errors</code> des
+          Interpreters addiert.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">DssslSpecEventHandler.load</code> geht die
+          Ereignisse durch und liefert die Teile, die zu lesen sind: die
+          verlangte Spezifikation und was sie verwendet
+          (<a class="xref" href="dev-rules.html">Kapitel 9</a>). Die Arena wird zurückgegeben. Gibt
+          es keine Teile oder hat das Dokument die DSSSL-Architektur nicht
+          als Basisarchitektur, so wird der Wahrheitswert falsch geliefert:
+          Es wurde nichts geladen.</p>
+</li>
+<li class="listitem"><p class="para">Zuerst werden die Deklarationen aller Teile gelesen
+          (<code class="methodname">DssslSpecEventHandler<wbr>.parse_<wbr>declarations</code>),
+          dann die Definitionen von <code class="option"><span class="nb">-V</span></code>
+          (<code class="function">parse_<wbr>cmdline_part</code>), dann die Rümpfe der
+          Teile der Reihe nach, jeder gefolgt von
+          <code class="methodname">Interpreter<wbr>.end_part</code>. Eine Definition
+          eines früheren Teils setzt sich gegen eine spätere durch, und
+          deshalb setzt sich auch eine Definition der Kommandozeile gegen die
+          des Stylesheets durch
+          (<a class="xref" href="command-line.html#command-line-variables">Abschnitt 33.5, „Definitionen von der Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-cli-sheet-indexterm-4" class="indexterm"></span><code class="function">parse_<wbr>cmdline_part</code> vergleicht die
+      Fehlerzahl des Interpreters vorher und nachher: Ließ sich eine
+      Definition nicht lesen, liefert die Prozedur den Wahrheitswert falsch,
+      und damit scheitert auch das Laden. Ein fehlerhaftes <code class="option"><span class="nb">-V</span></code> ist ein Fehler des
+      Befehls, nicht des Stylesheets.</p>
+<p class="para"><span id="dev-cli-sheet-indexterm-5" class="indexterm"></span>Während des Ladens zeigt <code class="property">msg_hold</code> des
+      Interpreters auf <code class="property">sheet_hold</code>, ein Array von Zeichen
+      auf der Speicherseite des Laufs. Der Interpreter und der Parser, wenn er
+      die Spezifikation liest, schreiben über
+      <code class="methodname">ParserState<wbr>.emit_<wbr>or_hold</code>. Diese Routine legt
+      eine Meldung in einen Zwischenspeicher, wenn es einen gibt –
+      Deskriptor, Kodierung, Länge, Zeichen –, und schreibt sie sonst sofort.
+      <code class="methodname">ParserState<wbr>.release_held</code> schreibt die
+      Meldungen später, in der Reihenfolge, in der sie kamen. Zu sehen
+      bekommt man sie deshalb in der Reihenfolge des Originals, obwohl die
+      Arbeit in einer anderen getan wird: zuerst, was der Parser zum Dokument
+      meldet, dann die Meldungen vom Lesen der Spezifikation, dann die vom
+      Kompilieren und Ausführen ihrer Regeln.</p>
+</section>
+<section id="dev-cli-document" class="section">
+<h2 class="title"><span class="label">16.6. </span>Was die Kommandozeile dem Parser schuldet</h2>
+<p class="para"><span id="dev-cli-document-indexterm-1" class="indexterm"></span><span id="dev-cli-document-indexterm-2" class="indexterm"></span><span id="dev-cli-document-indexterm-3" class="indexterm"></span>Der Parser (<a class="xref" href="dev-parser.html">Kapitel 5</a>) liest Dateien, findet
+      sie über Kataloge und meldet Fehler. Er trifft keine Entscheidung,
+      die ihm ein Befehl abnehmen könnte: Jede wird ihm übergeben, die
+      meisten in dem <code class="classname">EmConfig</code>, das die
+      Kommandozeile füllt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Kataloge und Verzeichnisse</dt>
+<dd class="listitem"><p class="para"><span id="dev-cli-document-indexterm-4" class="indexterm"></span><span id="dev-cli-document-indexterm-5" class="indexterm"></span>Die Kataloge von <code class="option"><span class="nb">-c</span></code> kommen zuerst, und ihre
+            Zahl steht in <code class="property">n_must_<wbr>exist</code>: Kann der
+            Parser einen von ihnen nicht öffnen, so meldet er es.
+            <code class="function">split_<wbr>path_env</code> fügt die Einträge von
+            <code class="envar">SGML_CATALOG_<wbr>FILES</code> hinter diesen Katalogen an
+            und die von <code class="envar">SGML_SEARCH_PATH</code> hinter den
+            Verzeichnissen von <code class="option"><span class="nb">-D</span></code>. Hat
+            <code class="envar">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code> den Wert
+            <code class="literal">NO</code> oder <code class="literal">0</code>, so wird
+            <code class="property">use_doc_<wbr>catalog</code> ausgeschaltet. Zu
+            jeder Datei, die der Parser bekommt, liest er eine Datei
+            namens <code class="filename made">catalog</code>, die neben
+            ihr liegt, und das gilt für jeden Durchlauf: den des Dokuments, den der
+            Spezifikation, den der SGML-Deklaration. Die Kommandozeile
+            entscheidet davon nichts; sie gibt nur an, ob es geschehen soll
+            (<a class="xref" href="command-line.html#command-line-catalogs-which">Abschnitt 33.7.1, „Welche Kataloge gelesen werden“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Drei Kodierungssysteme, ein Name</dt>
+<dd class="listitem"><p class="para"><span id="dev-cli-document-indexterm-6" class="indexterm"></span><code class="envar">SP_ENCODING</code> nennt das Kodierungssystem des
+            Laufs, und ein Lauf verwendet es dreifach. Erstens werden die
+            Dateien damit dekodiert:
+            <code class="methodname">CodingSystemKit<wbr>.select_<wbr>app_<wbr>input</code>
+            erzeugt das System, es kommt in das
+            <code class="classname">EmConfig</code> des Dokuments, und
+            <code class="methodname">EmConfig<wbr>.install_<wbr>app_<wbr>input_cs</code> legt
+            es dorthin, wo das Parsen der Spezifikation und jeder Grove,
+            den <code class="literal">sgml<span class="nb">-p</span>arse</code> lädt, es finden. Ein
+            Stylesheet wird deshalb nie mit einem anderen Decoder
+            gelesen als sein Dokument. Zweitens werden die Meldungen
+            damit kodiert. Drittens wird auch die Ausgabe damit kodiert,
+            sofern nicht <code class="option"><span class="nb">-b</span></code> für sie allein ein anderes
+            System nennt.
+            Ohne die Variable sind alle drei die Identität auf einzelnen
+            Bytes; so lässt ein Lauf Bytes, die er nicht versteht,
+            unverändert durch. Ein unbekannter Name oder der Name eines
+            Systems, das mehr als ein Byte je Zeichen schreibt, wird für
+            die Meldungen und die Ausgabe übergangen, und es gilt die
+            Vorgabe. <code class="envar">SP_CHARSET_<wbr>FIXED</code> und
+            <code class="envar">SP_BCTF</code>, die das eigene Programm des Parsers
+            liest, werden nicht abgefragt: Der interne Zeichensatz der
+            Satzmaschine ist immer Unicode, und das Original entscheidet
+            ebenso (<a class="xref" href="command-line.html#command-line-encoding">Abschnitt 33.11, „Kodierungen und Zeilenenden“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Dateinamen und Zeilenenden des Systems</dt>
+<dd class="listitem"><p class="para"><span id="dev-cli-document-indexterm-7" class="indexterm"></span><span id="dev-cli-document-indexterm-8" class="indexterm"></span>Das Original wird für eine bestimmte Konvention der
+            Dateinamen kompiliert. Hier dient ein einziger Quelltext
+            allen Systemen, und nach der Konvention wird gefragt, wenn
+            das Programm läuft: <code class="function">sp_msdos_<wbr>filenames</code>
+            liest <code class="envar">SP_FILENAMES</code> und nimmt ohne diese
+            Variable die Konvention des Systems. Die Kommandozeile
+            schuldet dem Parser Namen mit normalen Schrägstrichen, und
+            sie begleicht diese Schuld an der Grenze: Jeder Name aus
+            einer Option oder einem Argument geht durch
+            <code class="function">sp_slashes</code>, jeder Eintrag einer Liste
+            aus der Umgebung durch <code class="function">sp_file_name</code>, und
+            die Liste selbst wird an
+            <code class="function">sp_path_<wbr>separator</code> geteilt. Eine neue
+            Option, die einen Dateinamen nimmt, muss dasselbe tun, sonst
+            funktioniert sie auf allen Systemen bis auf eines.
+            <code class="function">sp_crlf_<wbr>lines</code> gibt an, mit welchem
+            Zeilenende geschrieben wird, und liest dazu
+            <code class="envar">SP_LINE_TERM</code>; danach fragen die Backends,
+            nicht die Kommandozeile.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Höchstzahl von Fehlern und der Reporter</dt>
+<dd class="listitem"><p class="para"><code class="property">error_<wbr>limit</code> und
+            <code class="property">reporter_<wbr>options</code> gehen an den Durchlauf
+            für das Dokument und über
+            <code class="methodname">GroveManager<wbr>.install</code> an jeden
+            späteren Durchlauf für einen Grove. Die Bits des Reporters
+            sind zweimal definiert: hier als
+            <code class="constant">DZ_REP_<wbr>OPEN_<wbr>ENTITIES</code> bis
+            <code class="constant">DZ_REP_<wbr>CLAUSES</code> und unter anderen Namen
+            in <code class="classname">ParserState</code>, denn die Konstante
+            eines Moduls ist aus einem anderen Paket nicht zu sehen. Die
+            beiden Listen werden von Hand im Gleichschritt
+            gehalten.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-cli-messages" class="section">
+<h2 class="title"><span class="label">16.7. </span>Meldungen: wer sie formatiert, wer sie zählt, wohin sie gehen</h2>
+<p class="para"><span id="dev-cli-messages-indexterm-1" class="indexterm"></span><span id="dev-cli-messages-indexterm-2" class="indexterm"></span>In einem Lauf haben vier Beteiligte etwas zu melden, und aus
+      dem, was sie zählen, entsteht der Status (die Form, die ein Benutzer
+      sieht, steht in <a class="xref" href="appendix-messages.html#appendix-messages-form">Abschnitt C.1, „Die Form einer Meldung“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 40%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wer</th>
+<th class="entry" scope="col">Formatiert mit</th>
+<th class="entry" scope="col">Zählt in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der Parser, zum Dokument</td>
+<td class="entry">seinem eigenen Reporter, mit dem Fundort in einer Datei (<a class="xref" href="dev-parser.html">Kapitel 5</a>)</td>
+<td class="entry"><code class="methodname">ParserState<wbr>.get_<wbr>n_<wbr>errors</code> des Durchlaufs, woraus <code class="property">doc_rc</code> wird</td>
+</tr>
+<tr class="row"><td class="entry">der Parser, zur Spezifikation</td>
+<td class="entry">demselben Reporter</td>
+<td class="entry"><code class="property">sheet_<wbr>errors</code> des Interpreters, von <code class="function">load_stylesheet</code> aufaddiert</td>
+</tr>
+<tr class="row"><td class="entry">der Interpreter</td>
+<td class="entry"><code class="methodname">Interpreter.emit</code>, mit dem Fundort im Stylesheet (<a class="xref" href="dev-interpreter.html#dev-interpreter-messages">Abschnitt 7.7</a>)</td>
+<td class="entry"><code class="methodname">Interpreter<wbr>.get_<wbr>error_<wbr>count</code>: jede Meldung der Art E, ob beim Lesen, beim Kompilieren oder beim Ausführen</td>
+</tr>
+<tr class="row"><td class="entry">die Kommandozeile</td>
+<td class="entry"><code class="function">app_msg</code>, ohne einen Fundort</td>
+<td class="entry">nichts: Sie macht <code class="property">bad_option</code> wahr oder liefert selbst 1</td>
+</tr>
+<tr class="row"><td class="entry">ein Backend</td>
+<td class="entry">eigenen Zeilen, in der Form von <code class="function">app_msg</code></td>
+<td class="entry"><code class="property">file_errors</code> des Builders der Transformation, des HTML- und des MIF-Builders (<code class="function">failed</code>), <code class="property">errors</code> des PDF-Builders</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="function">app_msg</code> schreibt eine Zeile: den Namen des
+      Programms und einen Doppelpunkt, mit <code class="option"><span class="nb">-n</span></code> eine Null,
+      einen Punkt und die Nummer der Meldung, dann den Buchstaben des
+      Schweregrads und den Text, in den der
+      <code class="classname">MessageFormatter</code> des Parsers die Argumente
+      eingesetzt hat. <code class="function">app_msg0</code> und
+      <code class="function">app_msg1</code> leisten dasselbe ohne Argument und mit
+      einem. Die Meldungen der Kommandozeile sind am Kopf des Moduls
+      als Funktionen deklariert, die einen
+      <code class="classname">MessageType</code> liefern: 1000 bis 1002 sind die
+      des Originals (ein unbekannter Ausgabetyp, ein leerer Name der
+      Ausgabedatei, eine Ausgabedatei, die sich nicht öffnen lässt), 1003
+      bis 1006 schließen sich als dazzles eigene an, 1010 bis 1022 sind
+      die Hilfetexte und die Namen von Argumenten, 2000 und 2001 die
+      Version und die fehlende Spezifikation. Eine neue Meldung bekommt
+      die nächste Nummer ihrer Gruppe; diese Nummer gibt
+      <code class="option"><span class="nb">-n</span></code> aus, und ein Skript kann danach suchen.</p>
+<p class="para"><span id="dev-cli-messages-indexterm-3" class="indexterm"></span><span id="dev-cli-messages-indexterm-4" class="indexterm"></span>Alles endet in
+      <code class="methodname">ParserState<wbr>.write_<wbr>stderr</code>, das die Zeichen
+      einer Zeile, ein Flag und einen Deskriptor bekommt. Ist ein Encoder
+      eingetragen (und die Kommandozeile trägt als Allererstes einen ein),
+      so geht jedes Zeichen durch ihn. Ein Zeichen, das der Encoder nicht
+      ausdrücken kann, fällt weg, denn der Strom der Meldungen hat keine
+      Möglichkeit, es zu maskieren. Darauf folgt ein einziges
+      <code class="function">write</code>. Beim Deskriptor kommt
+      <code class="option"><span class="nb">-f</span></code> ins Spiel. Kein Deskriptor des Prozesses wird
+      umgebogen; die Umleitung geschieht im Programm, auf jedem System,
+      auf dem es läuft, in gleicher Weise: Die Datei wird angelegt,
+      <code class="property">msg_fd</code> ist ihr Deskriptor, und
+      <code class="methodname">CodingSystemKit<wbr>.set_<wbr>message_fd</code> legt ihn in
+      <code class="property">msg_fd</code> des
+      <code class="classname">OutputEncoder</code> ab, der zum Strom der Meldungen
+      gehört. <code class="methodname">ParserState<wbr>.write_<wbr>stderr</code> schickt
+      eine Zeile, die für den Deskriptor 2 bestimmt ist, dann stattdessen an
+      den dort abgelegten Deskriptor. Die Kommandozeile und der Durchlauf
+      für das Dokument bekommen <code class="property">msg_fd</code> selbst; der Interpreter und die
+      Durchläufe für eine Spezifikation nennen weiterhin 2, und der
+      Encoder leitet ihre Zeilen um. Der Hilfetext wird durch dieselbe
+      Prozedur geschrieben, mit dem Deskriptor 1.</p>
+</section>
+<section id="dev-cli-version" class="section">
+<h2 class="title"><span class="label">16.8. </span>Die Version</h2>
+<p class="para"><span id="dev-cli-version-indexterm-1" class="indexterm"></span><span id="dev-cli-version-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-v</span></code> schreibt über <code class="function">app_msg</code> eine
+      Zeile zur Information mit dem Namen <code class="literal">dazzle</code> und
+      dem, was <code class="function">dazzle_<wbr>version</code> liefert, und der Lauf
+      geht weiter. Das Original gibt zwei Zeilen aus, seine eigene Version
+      und die seines Parsers; dazzle gibt nur die eigene aus. Die Funktion
+      besteht aus einer einzigen Zeile und liefert eine Zeichenkette, den
+      Namen des Versionsverzeichnisses des Pakets. Ein Programm, das aus
+      einer Arbeitskopie gebaut ist, meldet diesen Namen und nicht
+      mehr:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -v</code></pre>
+<pre class="screen">
+dazzle:I: "dazzle" version "0.2.0"</pre>
+<p class="para">Das Programm eines Release nennt hinter der Nummer sein Datum
+      und seinen Commit. <code class="filename">tools/<wbr>release.sh</code> schreibt vor
+      dem Bauen diese eine Zeile des Quelltexts um und stellt die Datei
+      wieder her, wenn es endet, gleichgültig, wie es endet
+      (<a class="xref" href="dev-release.html">Kapitel 19</a>). Kein eigener Schritt des Builds, keine
+      erzeugte Datei und keine Umgebungsvariable ist daran beteiligt; den
+      Preis dafür nennt <a class="xref" href="dev-cli.html#dev-cli-version-line">Abschnitt 16.10.14</a>.</p>
+</section>
+<section id="dev-cli-option" class="section">
+<h2 class="title"><span class="label">16.9. </span>Eine Option, ein Backend oder eine Ausgabeoption eines Backends hinzufügen</h2>
+<p class="para"><span id="dev-cli-option-indexterm-1" class="indexterm"></span>Der Aufwand ist in den drei Fällen verschieden groß, doch jeder
+      beginnt mit derselben Frage: In welche Klasse aus
+      <a class="xref" href="dev-cli.html#dev-cli-status">Abschnitt 16.10.1</a> fällt ein Fehler darin, und geht es
+      um den Lauf als Ganzes (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>)?</p>
+<p class="para">Für <em class="emphasis">eine Option</em> ist Folgendes fällig, in
+      dieser Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">ein <code class="classname">LongOpt</code> in
+          <code class="property">reg</code>: hat die Option einen Buchstaben, bei
+          den Optionen ihrer Art; hat sie nur einen langen Namen, am Ende,
+          mit dem nächsten Wert über <code class="literal">0x10A</code>
+          (<a class="xref" href="dev-cli.html#dev-cli-registry">Abschnitt 16.10.12</a>);</p>
+</li>
+<li class="listitem"><p class="para">eine lokale Variable, deren Wert „nicht angegeben“ bedeutet,
+          und ein Zweig der Schleife, der sie belegt. Ein Argument, das
+          der Zweig für sich allein beurteilen kann, wird dort beurteilt:
+          mit einer Meldung und mit <code class="property">bad_option</code>;</p>
+</li>
+<li class="listitem"><p class="para">eine Prüfung hinter der Schleife, wenn die Option nur
+          zusammen mit anderen sinnvoll ist (wie die Seitenoptionen
+          mit dem Ausgabetyp): vor <code class="literal">if bad_option</code>, und
+          innerhalb von <code class="literal">if kept = null</code>, wenn sie den
+          Lauf betrifft;</p>
+</li>
+<li class="listitem"><p class="para">für einen Dateinamen der Weg durch
+          <code class="function">sp_slashes</code>; für eine Zeichenkette, die die
+          Schleife überlebt, ein Platz auf der Speicherseite des Laufs
+          (<code class="literal">String^host</code>), nicht im
+          Stackrahmen;</p>
+</li>
+<li class="listitem"><p class="para">für das, was falsch sein kann, eine Meldung mit einer
+          eigenen Nummer, und ein Hilfetext; eine Zeile in
+          <code class="function">print_<wbr>usage</code> an derselben Stelle wie im
+          Register, sofern die Option kein Werkzeug der Tests ist;</p>
+</li>
+<li class="listitem"><p class="para">die Zeile in
+          <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>getopt-<wbr>help<wbr>.expected</code>; in
+          <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> ein Fall für die
+          richtig angegebene Option und einer für jede Art, in der sie
+          falsch sein kann; der Eintrag der Option in
+          <a class="xref" href="command-line.html#command-line-options">Abschnitt 33.2, „Die Optionen“ im Buch <cite>Benutzerhandbuch</cite></a> mit einem Beispiel unter
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>30-<wbr>command<span class="nb">-l</span>ine/</code>; und das
+          README (<a class="xref" href="dev-change.html">Kapitel 21</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-cli-option-indexterm-2" class="indexterm"></span><span id="dev-cli-option-indexterm-3" class="indexterm"></span><em class="emphasis">Eine Ausgabeoption eines Backends</em> ist, was
+      hinter dem Bindestrich eines Typnamens steht. Die Menge ist
+      abgeschlossen: Die Schleife hinter der Schleife über die Optionen geht
+      <code class="property">out_opts</code> durch und kennt
+      <code class="literal">raw</code> und <code class="literal">html</code> für
+      <code class="literal">sgml</code> und <code class="literal">xml</code>,
+      <code class="literal">95</code> für <code class="literal">rtf</code>, das sie als nicht
+      portiert ablehnt, und für die anderen nichts; jedes andere Wort
+      führt zur Meldung 1003 und zu
+      <code class="property">bad_option</code>. (Das Original übergibt jedes Wort
+      seinem Builder, und der übergeht, was er nicht kennt. Ein Name mit
+      einem einzigen Tippfehler wählt dann das Backend ohne die Option, und
+      niemand erfährt davon.) Das Beispiel, dem Sie folgen können, ist
+      <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>. In der Kommandozeile sind es sechs
+      Zeilen:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> transform_html <span class="n">false</span>
+...
+<span class="k">if</span> oo.equals(<span class="s">"html"</span>)
+{
+    transform_html := <span class="n">true</span>
+    known := <span class="n">true</span>
+}
+...
+<span class="k">if</span> transform_html
+    fotb.set_html(<span class="n">true</span>)</code></pre>
+<p class="para">Neben <code class="property">transform_raw</code> steht ein weiteres Flag.
+      Das Wort wird nur bei den Typen erkannt, zu denen es gehört. Der
+      Builder erfährt davon durch eine Prozedur, nachdem er erzeugt ist, nie
+      durch ein neues Argument seines Konstruktors. Was im Backend dazugehört,
+      steht in <a class="xref" href="dev-fot.html#dev-fot-html-option">Abschnitt 11.5.4</a>: ein Feld im
+      Datensatz des Builders, das beim Erzeugen des Builders den Wert
+      „falsch“ hat und nur dort abgefragt wird, wo die Ausgabe abweicht,
+      damit sich ohne die Option kein Byte des Geschriebenen ändert. Was
+      die Option für einen Benutzer leistet, steht in
+      <a class="xref" href="transform-backend.html#transform-backend-html">Abschnitt 28.5.1, „Ein Zeilenende an der Grenze eines Elements“ im Buch <cite>Benutzerhandbuch</cite></a>. Über den Code hinaus ist
+      für die Option eine aufgezeichnete Ausgabe für jeden ihrer Nachbarn
+      fällig: <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre.dsl</code> wird mit
+      <code class="literal">sgml</code>, <code class="literal">sgml<span class="nb">-r</span>aw</code> und
+      <code class="literal">sgml<span class="nb">-h</span>tml</code> ausgeführt, und die ersten beiden
+      Aufzeichnungen sind das, was die Satzmaschine schrieb, bevor es die
+      dritte Option gab. Eine ältere Satzmaschine nimmt
+      <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> ohne ein Wort als
+      <code class="option"><span class="nb">-t s</span>gml</code> hin; wer die Option braucht, stellt durch
+      einen Versuch fest, ob es sie gibt, nicht anhand einer
+      Version.</p>
+<p class="para"><span id="dev-cli-option-indexterm-4" class="indexterm"></span><em class="emphasis">Ein Backend</em> schuldet der Kommandozeile
+      Folgendes: eine Konstante hinter
+      <code class="constant">DZ_TYPE_<wbr>CANVAS</code> und seinen Namen am Ende der Kette
+      in <code class="function">parse_<wbr>type_arg</code>
+      (<a class="xref" href="dev-cli.html#dev-cli-types-order">Abschnitt 16.10.13</a>), wobei die Grenze der
+      Schleife dort angehoben wird; sein Flag neben
+      <code class="property">fot</code>, <code class="property">rtf</code> und den anderen;
+      seinen Platz in der Bedingung, die die Klassen der Transformation
+      ausschaltet, und seine Tabelle von Erweiterungen, die dort
+      eingeschaltet wird, wo der Interpreter erzeugt wird; seinen Zweig,
+      der in <code class="function">status_of</code> endet; eine Entscheidung, wer
+      die Datei anlegt und wann (<a class="xref" href="dev-cli.html#dev-cli-nothing">Abschnitt 16.10.2</a>), und
+      einen Zähler der Dateien, die es nicht schreiben konnte, falls es
+      sie selbst schreibt; den Namen im Hilfetext von <code class="option"><span class="nb">-t</span></code>
+      (Meldung 1015) und in der aufgezeichneten Hilfe. Alles Weitere
+      schuldet es nicht der Kommandozeile: Um die Aufrufe geht es in
+      <a class="xref" href="dev-fot.html#dev-fot-sink">Abschnitt 11.6.1</a>, um seine Merkmale und Klassen in
+      <a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>.</p>
+</section>
+<section id="dev-cli-hold" class="section">
+<h2 class="title"><span class="label">16.10. </span>Was gelten muss</h2>
+<section id="dev-cli-status" class="section">
+<h3 class="title"><span class="label">16.10.1. </span>Der Status ist nach jedem Fehler 1, und alles, was falsch ist, gehört zu einer von drei Klassen</h3>
+<p class="para"><span id="dev-cli-status-indexterm-1" class="indexterm"></span><span id="dev-cli-status-indexterm-2" class="indexterm"></span><span id="dev-cli-status-indexterm-3" class="indexterm"></span>Ein Lauf liefert 0, wenn er getan hat, was der Befehl verlangt,
+        und keinen Fehler zu melden hatte, und 1 nach jedem Fehler,
+        gleichgültig, wer ihn meldet und mit welchem Backend
+        (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13, „Der Exit-Status“ im Buch <cite>Benutzerhandbuch</cite></a> zeigt die Tabelle von neun
+        Backends in fünf Situationen). Verschieden ist, was geschrieben
+        wurde, und danach gehört alles, was falsch ist, zu einer von drei
+        Klassen. Eine neue Option, eine neue Prüfung und ein neues Backend
+        werden einer davon zugeordnet, bevor die erste Zeile Code
+        geschrieben ist.</p>
+<p class="para">Die Beispiele dieses Abschnitts werden mit einer Notiz
+        ausgeführt, <code class="filename made">note.sgml</code>, und mit
+        zwei Stylesheets von je drei Regeln:
+        <code class="filename made">note.dsl</code>, das fehlerfrei ist, und
+        <code class="filename made">broken.dsl</code>, das sich nur durch
+        einen Fehler in der Regel eines Elements davon unterscheidet. Für
+        eine Warnung kommt ein zweites Dokument hinzu,
+        <code class="filename made">mixed.sgml</code>, zu dessen Dokumenttyp
+        der Parser etwas anzumerken hat.</p>
+<pre class="programlisting">
+<code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> note [
+<span class="d">&#60;!ELEMENT</span> note - - (to, body)&#62;
+<span class="d">&#60;!ELEMENT</span> (to|body) - - (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">note</span>&#62;&#60;<span class="t">to</span>&#62;Ada&#60;/<span class="t">to</span>&#62;&#60;<span class="t">body</span>&#62;Tea at four.&#60;/<span class="t">body</span>&#62;&#60;/<span class="t">note</span>&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">; note.dsl</span>
+(<span class="k">element</span> note (process-children))
+(<span class="k">element</span> to (<span class="k">make</span> sequence (literal <span class="s">"To: "</span>) (process-children) (literal <span class="s">"; "</span>)))
+(<span class="k">element</span> body (process-children))
+
+<span class="c">; broken.dsl: the rule of to</span>
+(<span class="k">element</span> to (<span class="k">make</span> sequence (literal (car '())) (process-children)))</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Was am Befehl falsch ist</dt>
+<dd class="listitem"><p class="para">Es wird gemeldet, der Status ist 1, und es wird nichts
+              gelesen und nichts geschrieben (bis auf die Datei von
+              <code class="option"><span class="nb">-f</span></code>, die vor einigen dieser Prüfungen
+              angelegt wird). Dazu gehören: eine Option,
+              die nicht im Register steht oder mehrdeutig ist oder der ihr
+              Argument fehlt; ein Name hinter <code class="option"><span class="nb">-t</span></code>, mit dem
+              kein Ausgabetyp beginnt, auch der leere; eine
+              Ausgabeoption, die das Backend nicht hat; eine unbekannte
+              Kodierung bei <code class="option"><span class="nb">-b</span></code> oder eine unbekannte Art
+              von Warnung bei <code class="option"><span class="nb">-w</span></code>; eine Höchstzahl bei
+              <code class="option"><span class="nb">-E</span></code>, die keine Zahl ist; ein leerer Name
+              hinter <code class="option"><span class="nb">-o</span></code>; eine Definition bei
+              <code class="option"><span class="nb">-V</span></code>, die sich nicht lesen lässt; ein
+              fehlendes <code class="option"><span class="nb">-d</span></code>; eine Spezifikation, die es
+              nicht gibt, die ein Verzeichnis ist oder die keine
+              Spezifikation enthält (überhaupt keine oder keine mit der
+              verlangten ID); ein Katalog bei <code class="option"><span class="nb">-c</span></code>, den es
+              nicht gibt oder der ein Verzeichnis ist; die Datei von
+              <code class="option"><span class="nb">-f</span></code>, die Ausgabedatei oder die Datei von
+              <code class="option"><span class="nb">--l</span>ocations</code>, wenn sie sich nicht anlegen
+              lässt; <code class="option"><span class="nb">--o</span>rigins</code> oder
+              <code class="option"><span class="nb">--a</span>part</code> ohne <code class="literal">canvas</code>,
+              <code class="option"><span class="nb">--l</span>ocations</code> ohne Seiten.</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t sgml-htm -o out.txt -d note.dsl note.sgml; <span class="k">echo</span> <span class="s">"status $?"</span>; ls</code></pre>
+<pre class="screen">
+dazzle:E: unknown option "htm" of output type "sgml"
+status 1
+broken.dsl
+mixed.sgml
+note.dsl
+note.sgml</pre>
+<p class="para">Mehrere Fehler dieser Klasse in den Argumenten von
+              Optionen meldet ein einziger Lauf alle, denn ein Zweig der
+              Schleife macht <code class="property">bad_option</code> wahr, und es
+              geht weiter:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -b nosuch -E many -t bogus -d note.dsl note.sgml; <span class="k">echo</span> <span class="s">"status $?"</span></code></pre>
+<pre class="screen">
+dazzle:E: unknown encoding "nosuch"
+dazzle:E: invalid error limit
+dazzle:E: unknown output type "bogus"
+status 1</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Fehler nach einem Befehl, der verstanden wurde</dt>
+<dd class="listitem"><p class="para">Ein Fehler des Dokuments; ein Fehler in einer
+              Spezifikation, die geladen wurde, sei es in ihrem Markup
+              oder in dem, was der Interpreter beim Lesen und Kompilieren
+              meldet; ein Fehler, während eine Regel ausgeführt wird, auch
+              das eigene <code class="literal">error</code> eines Stylesheets; eine
+              Datei, die ein Backend nicht schreiben konnte; etwas, das
+              das PDF-Backend nicht setzen kann. Die Ausgabe wird so weit
+              geschrieben, wie sich das Dokument lesen ließ und die Regeln
+              fehlerfrei sind, und der Status ist 1. Hier nimmt die Regel für
+              <code class="literal">to</code> in
+              <code class="filename made">broken.dsl</code> das erste Glied
+              einer leeren Liste:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t sgml -o out.txt -d broken.dsl note.sgml; <span class="k">echo</span> <span class="s">"status $?"</span>; cat out.txt</code></pre>
+<pre class="screen">
+dazzle:E: 1st argument for primitive "car" of wrong type: "()" not a pair
+status 1
+AdaTea at four.</pre>
+<p class="para">Das Element, dessen Regel gescheitert ist, wird
+              verarbeitet, als hätte es keine
+              (<a class="xref" href="models.html#models-check">Abschnitt 30.5, „Prüfen, was der Dokumenttyp nicht ausdrücken kann“ im Buch <cite>Benutzerhandbuch</cite></a>), die Datei ist da, und der
+              Status besagt, dass ihr nicht zu trauen ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Warnung</dt>
+<dd class="listitem"><p class="para">Eine Warnung oder eine Zeile zur Information ändert den
+              Status nie:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -w mixed -t sgml -o out.txt -d note.dsl mixed.sgml; <span class="k">echo</span> <span class="s">"status $?"</span></code></pre>
+<pre class="screen">
+dazzle:mixed.sgml:2:32:W: content model is mixed but does not allow #PCDATA everywhere
+status 0</pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Im Code besteht die erste Klasse aus den Stellen, die 1
+        liefern, bevor das Dokument geparst wird: den drei Zeichen des
+        Scanners, <code class="literal">if bad_option</code> und den Prüfungen
+        zwischen dieser Stelle und dem Parsen. Die zweite Klasse besteht
+        aus einer Funktion und drei Ergänzungen dazu:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> status_of(doc_rc: int, interp: ref[Interpreter]) <span class="k">returns</span> int
+{
+    <span class="k">if</span> (interp.sheet_errors &#62; <span class="n">0</span>) <span class="k">or</span> (interp.get_error_count() &#62; <span class="n">0</span>)
+        <span class="k">return</span> <span class="n">1</span>
+    doc_rc
+}</code></pre>
+<p class="para">Sechs Zweige enden in dieser Funktion. Drei von ihnen fragen
+        zuerst ihren Builder: der Zweig von <code class="literal">html</code> mit
+        <code class="methodname">HtmlFOTBuilder<wbr>.failed</code>, der Zweig von
+        <code class="literal">mif</code> mit
+        <code class="methodname">MifFOTBuilder<wbr>.failed</code> (nach der Datei
+        einer Komponente eines Buchs) und der Zweig der Transformation mit
+        <code class="methodname">TransformFOTBuilder<wbr>.failed</code>. Eine Datei,
+        die verlangt und nicht geschrieben wurde, ist nämlich ein Fehler
+        des Laufs, den kein Parser und kein Interpreter gezählt hat. Der
+        Zweig der Seiten-Backends ruft <code class="function">status_of</code>
+        nicht auf. Er liefert 1, wenn <code class="property">errors</code> des
+        Builders etwas gezählt hat, 1 für eine Datei, die
+        <code class="methodname">PdfFOTBuilder<wbr>.finish</code> nicht schreiben
+        konnte, und danach folgen, von Hand ausgeschrieben, die beiden
+        Bedingungen von <code class="function">status_of</code>. Wer ändert, was als
+        Fehler zählt, ändert es an beiden Stellen.</p>
+<p class="para">Es gibt noch zwei weitere Statuswerte. 17 ist die Antwort auf
+        <code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code>, eine Ausgabeoption des Originals, die
+        nicht portiert ist; die Meldung ist von Hand geschrieben, und der
+        Lauf endet sofort. 3 bekommt nur ein Host, der die Satzmaschine
+        aufbewahrt: Ein geändertes Dokument ließ sich mit dem Aufbewahrten
+        nicht setzen (<a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>). Das Programm endet nie mit
+        3.</p>
+<p class="para">Sonst geht schief: Ein Build, der sich auf den Status verlässt,
+        liefert eine Datei aus, die mit gescheiterten Regeln entstanden
+        ist. In dieser Lage lässt das Original einen Build zurück, und
+        deshalb wurden die drei Klassen festgelegt
+        (<a class="xref" href="dev-cli.html#dev-cli-reference">Abschnitt 16.10.3</a>). Gesichert wird die Regel für
+        die erste Klasse Fall für Fall durch
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, für die zweite und
+        dritte durch <code class="function">want_rc</code> in neun Suiten
+        (<a class="xref" href="dev-cli.html#dev-cli-tests">Abschnitt 16.11</a>).</p>
+</section>
+<section id="dev-cli-nothing" class="section">
+<h3 class="title"><span class="label">16.10.2. </span>Eine Prüfung des Befehls steht vor dem Anlegen der ersten Datei</h3>
+<p class="para">„Es wird nichts gelesen und nichts geschrieben“ ergibt sich aus
+        der Reihenfolge in <code class="function">run_main</code>. Eine Prüfung, die
+        an der falschen Station eingefügt wird, verletzt diese Eigenschaft,
+        ohne dass ein Test der Prüfung selbst fehlschlägt. Dreierlei an
+        dieser Reihenfolge ist Absicht.</p>
+<p class="para"><code class="literal">if bad_option return 1</code> steht vor dem Anlegen
+        der Datei von <code class="option"><span class="nb">-f</span></code>. Ein Befehl mit einem
+        vertippten Typ und mit <code class="option"><span class="nb">-f</span></code> hinterlässt keine leere
+        Meldungsdatei, und was die Schleife gemeldet hat, ist auf der
+        wirklichen Standardfehlerausgabe angekommen.</p>
+<p class="para">Die Spezifikation wird geprüft, bevor irgendeine Datei gelesen
+        wird: durch <code class="methodname">Directory<wbr>.is_<wbr>directory</code> und ein
+        <code class="function">fopen</code> zum Lesen, mit der Meldung, die der
+        Parser ausgeben würde. Ohne diesen Versuch läse sich eine Datei, die
+        es nicht gibt, wie eine leere. Das Dokument würde ganz ohne Regeln
+        verarbeitet, und heraus käme sein bloßer Text, ohne Meldung und mit
+        Status 0.</p>
+<p class="para">Die Ausgabedatei von <code class="literal">fot</code>,
+        <code class="literal">rtf</code>, <code class="literal">tex</code> und
+        <code class="literal">mif</code> wird nach dem Laden der Spezifikation und vor
+        dem Parsen des Dokuments angelegt, ebenso die der Transformation,
+        wenn <code class="option"><span class="nb">-o</span></code> eine nennt. Nach dem Laden geschieht das,
+        damit ein Lauf, der wegen der Spezifikation endet, nichts
+        geschrieben hat, auch keine leere Datei über das Ergebnis des
+        vorigen Laufs. Vor dem Parsen geschieht es, wie das Original es
+        hält, damit ein fehlendes Verzeichnis vor minutenlanger Arbeit
+        gemeldet wird und nicht danach. Die Datei von
+        <code class="option"><span class="nb">--l</span>ocations</code> wird aus demselben Grund an derselben Station angelegt: Die
+        Seiten-Backends schreiben sie neben ihrer eigenen, wenn das Dokument gesetzt
+        ist, und ein Fehler würde dort spät und unter dem Namen der anderen
+        Datei gemeldet.</p>
+<p class="para">Nicht jede Datei lässt sich früh anlegen. Die Dateien des
+        HTML-Backends, die einer <code class="literal">entity</code> und die der
+        Seiten-Backends werden von deren Buildern geöffnet, während das
+        Dokument verarbeitet wird oder danach. Misslingt es dort, so ist das ein
+        Fehler der zweiten Klasse, und der Builder zählt ihn. Der Fall „an
+        output file that cannot be created“ (eine Ausgabedatei, die sich
+        nicht anlegen lässt) der Suite führt <code class="literal">fot</code>,
+        <code class="literal">sgml</code> und <code class="literal">pdf</code> mit einer Datei
+        in einem Verzeichnis aus, das es nicht gibt, und verlangt von jedem
+        dieselbe Zeile und dass nichts geschrieben ist.</p>
+</section>
+<section id="dev-cli-reference" class="section">
+<h3 class="title"><span class="label">16.10.3. </span>Das Original ist der Maßstab dafür, was ein Dokument und ein Stylesheet bedeuten, nicht für den Status</h3>
+<p class="para"><span id="dev-cli-reference-indexterm-1" class="indexterm"></span>dazzle wird Byte für Byte an OpenJade geprüft: Was ein Lauf
+        schreibt und jede Meldung, die er ausgibt, wird mit Aufzeichnungen
+        verglichen, die mit den Programmen des Originals entstanden sind
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>,
+        <a class="xref" href="conformance.html#conformance-jade">Abschnitt 36.8, „Wo dazzle bei Jades Weg geblieben ist“ im Buch <cite>Benutzerhandbuch</cite></a>). Diese Regel endet an der
+        Kommandozeile. Der Status des Originals betrifft allein das
+        Dokument, und nach den meisten Fehlern eines Befehls meldet das
+        Original den Fehler und macht mit dem weiter, was es hatte:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 36%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Der Befehl</th>
+<th class="entry" scope="col">Das Original</th>
+<th class="entry" scope="col">dazzle</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ein unbekannter Name hinter <code class="option"><span class="nb">-t</span></code></td>
+<td class="entry">meldet es, behält den bisherigen Typ (<code class="literal">fot</code>), Status des Dokuments</td>
+<td class="entry">gemeldet, 1, nichts geschrieben</td>
+</tr>
+<tr class="row"><td class="entry">ein leerer Name hinter <code class="option"><span class="nb">-t</span></code></td>
+<td class="entry">der erste seiner Tabelle, <code class="literal">fot</code>, ohne ein Wort</td>
+<td class="entry">ein unbekannter Ausgabetyp</td>
+</tr>
+<tr class="row"><td class="entry">ein unbekanntes Wort hinter dem Bindestrich des Typs</td>
+<td class="entry">ohne ein Wort übergangen</td>
+<td class="entry">gemeldet, 1</td>
+</tr>
+<tr class="row"><td class="entry">eine unbekannte Kodierung oder Art von Warnung, eine falsche Höchstzahl, ein leeres <code class="option"><span class="nb">-o</span></code></td>
+<td class="entry">meldet es und macht ohne die Angabe weiter</td>
+<td class="entry">gemeldet, 1</td>
+</tr>
+<tr class="row"><td class="entry">ein <code class="option"><span class="nb">-V</span></code>, das keine Definition ist</td>
+<td class="entry">macht ohne die Definition weiter</td>
+<td class="entry">gemeldet, 1</td>
+</tr>
+<tr class="row"><td class="entry">kein <code class="option"><span class="nb">-d</span></code></td>
+<td class="entry">parst zuerst das Dokument und endet mit dem Status dieses Durchlaufs</td>
+<td class="entry">gemeldet, bevor etwas gelesen wird, 1</td>
+</tr>
+<tr class="row"><td class="entry">eine Spezifikation, die es nicht gibt, oder eine Datei, die keine enthält</td>
+<td class="entry">meldet es, verarbeitet das Dokument ohne Regeln, Status 0</td>
+<td class="entry">gemeldet, 1, nichts gelesen oder geschrieben</td>
+</tr>
+<tr class="row"><td class="entry">ein Katalog bei <code class="option"><span class="nb">-c</span></code>, den es nicht gibt</td>
+<td class="entry">meldet es für jeden Durchlauf, der ihn sucht, macht ohne ihn weiter, endet mit 1</td>
+<td class="entry">einmal gemeldet, 1</td>
+</tr>
+<tr class="row"><td class="entry">eine Ausgabedatei, die sich nicht anlegen lässt</td>
+<td class="entry">parst das Dokument trotzdem, Status des Dokuments</td>
+<td class="entry">gemeldet, 1, nichts verarbeitet</td>
+</tr>
+<tr class="row"><td class="entry">ein Fehler der Spezifikation oder während eine Regel ausgeführt wird; eine <code class="literal">entity</code>, deren Datei sich nicht öffnen lässt</td>
+<td class="entry">Status 0</td>
+<td class="entry">dieselbe Ausgabe, Status 1</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-o</span></code> mit <code class="literal">sgml</code> oder <code class="literal">xml</code></td>
+<td class="entry">nicht beachtet</td>
+<td class="entry">nennt die Datei für das, was sonst auf die Standardausgabe ginge</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-v</span></code> und keine Datei</td>
+<td class="entry">zwei Zeilen, dann wird ein Dokument von der Standardeingabe gelesen</td>
+<td class="entry">eine Zeile, 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">(Die Spalte des Originals gibt wieder, was die Kommentare von
+        <code class="function">run_main</code> und die der Suite darüber
+        festhalten, Station für Station.) Daraus ergibt sich zweierlei, das
+        alle bindet, die an den Tests arbeiten. Hält eine Aufzeichnung
+        „Status 0 neben einem Fehler“ fest, so ist sie falsch und nicht
+        die Satzmaschine: Die Suiten leiten den Status aus den Meldungen ab
+        (<code class="function">want_rc</code>), und die Meldungen und die Ausgabe
+        werden weiterhin für sich mit denen des Originals verglichen. Und
+        kein Fall der ersten Klasse hat eine mit dem Original erzeugte
+        Aufzeichnung, weil das Original dort etwas anderes tut; die
+        erwarteten Zeilen dieser Fälle stehen in
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> selbst.</p>
+<p class="para">Einiges am Original sieht wie ein Fehler aus und wurde dennoch
+        beibehalten: Der Name eines Typs darf auf seinen Anfang verkürzt
+        werden (<code class="option"><span class="nb">-t x</span></code>); ein Dokument, das nicht gültig ist,
+        wird verarbeitet und geschrieben, mit Status 1, weil ein Parser für
+        SGML nach einem Fehler weitermacht; die Spezifikation wird mit
+        <code class="option"><span class="nb">-d</span></code> angegeben und auf keine andere Weise.</p>
+</section>
+<section id="dev-cli-kept" class="section">
+<h3 class="title"><span class="label">16.10.4. </span>Was den ganzen Lauf betrifft, wird nur geprüft, wenn <code class="property">kept</code> null ist</h3>
+<p class="para"><span id="dev-cli-kept-indexterm-1" class="indexterm"></span><span id="dev-cli-kept-indexterm-2" class="indexterm"></span><span id="dev-cli-kept-indexterm-3" class="indexterm"></span><span id="dev-cli-kept-indexterm-4" class="indexterm"></span><span id="dev-cli-kept-indexterm-5" class="indexterm"></span><span id="dev-cli-kept-indexterm-6" class="indexterm"></span><span id="dev-cli-kept-indexterm-7" class="indexterm"></span>Eine Webseite, die bearbeitet, was sie setzt, kann sich nicht
+        für jeden Tastendruck einen Lauf leisten
+        (<a class="xref" href="browser.html#browser-session">Abschnitt 39.5, „Eine Sitzung: ein Dokument, das bearbeitet wird“ im Buch <cite>Benutzerhandbuch</cite></a>). Die Bibliothek gibt ihr
+        einen Lauf in Stücken. Jedes Stück ist ein Aufruf von
+        <code class="function">run_kept</code> mit denselben Argumenten und einem
+        <code class="classname">Kept</code>, das angibt, um welches Stück es sich
+        handelt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 30%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Routine der Bibliothek</th>
+<th class="entry" scope="col">Das <code class="classname">Kept</code>, das sie übergibt</th>
+<th class="entry" scope="col">Was <code class="function">run_main</code> tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>prepare</code></td>
+<td class="entry"><code class="property">sheet_only</code></td>
+<td class="entry">endet hinter dem Laden der Spezifikation, hinterlässt den Interpreter in <code class="property">interp</code> und antwortet 0; liest kein Dokument, erzeugt kein Backend</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_set</code></td>
+<td class="entry"><code class="property">interp</code> aus dem vorbereitenden Aufruf, eine neue <code class="property">page</code></td>
+<td class="entry">erzeugt keinen Interpreter und lädt keine Spezifikation; parst und verarbeitet das Dokument; hinterlässt den Builder in <code class="property">pdf</code>, den Dokumenttyp in <code class="property">dtd</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_<wbr>change</code></td>
+<td class="entry"><code class="property">again</code>, mit <code class="property">parent</code>, <code class="property">at</code>, <code class="property">was</code>, <code class="property">now</code></td>
+<td class="entry">parst das geänderte Dokument und bietet dabei den aufbewahrten Dokumenttyp an; verarbeitet es in den aufbewahrten Builder, von der Wurzel aus oder von einem Element aus, dessen Kontext erfasst wurde; antwortet 3, wenn sich daran nicht anknüpfen lässt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazzle_type</code></td>
+<td class="entry">keines</td>
+<td class="entry">wird nicht aufgerufen: ein Tastendruck geht unmittelbar an den Builder</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Was aufbewahrt wird, warum der Interpreter nur für einen Lauf
+        eines Dokuments taugt und was der Builder mit einer Änderung tut,
+        steht in <a class="xref" href="dev-session.html#dev-session-kept">Abschnitt 15.2</a>,
+        <a class="xref" href="dev-session.html#dev-session-change">Abschnitt 15.6</a> und
+        <a class="xref" href="dev-session.html#dev-session-type">Abschnitt 15.5</a>. Der Anteil der Kommandozeile
+        daran sind die Abfragen von <code class="property">kept</code> in
+        <code class="function">run_main</code>. Es gibt zwei Arten davon, und bei
+        dieser Regel geht es darum, sie auseinanderzuhalten.</p>
+<p class="para">Die erste Art erledigt die Arbeit eines Stücks: Sie bestimmt
+        die Speicherseite des Laufs, übernimmt den Interpreter, statt ihn
+        zu erzeugen, beendet den Lauf hinter dem Laden, bietet den
+        Dokumenttyp an und bewahrt ihn auf, übernimmt den Builder oder erzeugt einen,
+        der aufzeichnet, übergibt dem Verarbeitungskontext die Erfassungen
+        und bewahrt am Ende den Builder auf. Diese Abfragen gehören der
+        Sitzung.</p>
+<p class="para">Die zweite Art ist ein <code class="literal">kept = null</code> um eine
+        Prüfung herum, und es bedeutet: Das wird nur bei einem ganzen Lauf
+        geprüft. Bei fünf Prüfungen ist das so:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">bei den Optionen für Seiten, die am Ausgabetyp geprüft
+            werden (<code class="option"><span class="nb">--o</span>rigins</code>, <code class="option"><span class="nb">--a</span>part</code>,
+            <code class="option"><span class="nb">--l</span>ocations</code>);</p>
+</li>
+<li class="listitem"><p class="para">bei <code class="option"><span class="nb">-v</span></code> ohne eine genannte Datei, das den
+            Lauf mit 0 beendet;</p>
+</li>
+<li class="listitem"><p class="para">beim Fehlen von <code class="option"><span class="nb">-d</span></code>, das gemeldet wird,
+            bevor irgendetwas gelesen ist;</p>
+</li>
+<li class="listitem"><p class="para">bei den Katalogen von <code class="option"><span class="nb">-c</span></code>, die gesucht
+            werden, bevor der Parser sie sucht;</p>
+</li>
+<li class="listitem"><p class="para">bei der Datei von <code class="option"><span class="nb">--l</span>ocations</code>, die
+            angelegt wird, bevor das Dokument geparst wird.</p>
+</li>
+</ul>
+</div>
+<p class="para">Jede von ihnen hält den Aufruf für den ganzen Befehl. Beim
+        Programm trifft das zu, bei einem Host nicht: Ein Stück ist ein
+        Teil eines Laufs, seine Argumente sind die der Läufe, die noch
+        kommen, und was eine Prüfung für einen Befehl einmal tut, täte sie
+        für jedes Stück einmal. Ein Stück, das keine Seite setzt, würde die
+        Datei von <code class="option"><span class="nb">--l</span>ocations</code> anlegen, und bei jeder
+        Änderung des Dokuments würde ein Katalog erneut gesucht. Vor allem
+        aber wird die Antwort eines Stücks von Code gelesen. Die
+        <code class="classname">Session</code> in
+        <code class="filename">web<span class="nb">/e</span>ngine.mjs</code> nimmt die Antwort jedes Stücks
+        – 0, einen anderen Status, die Werte -1 und -2 der Bibliothek
+        selbst – und entscheidet danach, ob sich die Seiten lesen lassen
+        oder das ganze Dokument gesetzt werden muss; und auf dem, was sie
+        dann meldet, baut ein Editor auf. Deshalb ist der Status eines
+        Laufs für einen solchen Host derselbe wie vor der Einführung dieser
+        Prüfungen, und eine neue Prüfung, die den ganzen Lauf betrifft,
+        kommt zu ihnen unter das <code class="literal">kept = null</code>.</p>
+<p class="para">Abgelehnt wird auch bei einem Lauf in Stücken alles, was für
+        sich genommen falsch ist, gleich, wer aufruft: was der Scanner mit
+        einem seiner drei Zeichen beantwortet; ein Argument einer Option,
+        das sich nicht verstehen lässt
+        (<code class="property">bad_option</code> wird ohne Rücksicht auf
+        <code class="property">kept</code> abgefragt); eine Ausgabeoption, die das
+        Backend nicht hat; und eine Spezifikation, die es nicht gibt, wo
+        immer eine geladen wird, also in dem Stück, das vorbereitet. Bei
+        denselben Argumenten – <code class="option"><span class="nb">-t c</span>anvas</code>,
+        <code class="option"><span class="nb">--o</span>rigins</code>, <code class="option"><span class="nb">--a</span>part</code>,
+        <code class="option"><span class="nb">-o</span></code>, eine Spezifikation und ein Dokument, und
+        jeweils eines davon falsch – antworten eine Satzmaschine, die
+        aufbewahrt, und eine, die es nicht tut, so:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 35%"><col style="width: 35%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Argumente</th>
+<th class="entry" scope="col"><code class="methodname">Engine.run</code> (das Programm)</th>
+<th class="entry" scope="col"><code class="methodname">Session.set</code> (ein Lauf in Stücken)</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">kein <code class="option"><span class="nb">-d</span></code></td>
+<td class="entry">1, „no DSSSL specification: use -d to specify“ (keine DSSSL-Spezifikation: mit -d angeben)</td>
+<td class="entry">1, dieselbe Zeile, aus dem Stück, das vorbereitet</td>
+</tr>
+<tr class="row"><td class="entry">eine Spezifikation, die es nicht gibt</td>
+<td class="entry">1, „cannot open …“ (lässt sich nicht öffnen)</td>
+<td class="entry">1, dieselbe Zeile</td>
+</tr>
+<tr class="row"><td class="entry">ein unbekannter Ausgabetyp oder eine unbekannte Ausgabeoption</td>
+<td class="entry">1, die Meldung, und eine weitere für <code class="option"><span class="nb">--a</span>part</code> ohne <code class="literal">canvas</code></td>
+<td class="entry">1, nur die Meldung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t p</span>df</code> mit <code class="option"><span class="nb">--o</span>rigins</code> und <code class="option"><span class="nb">--a</span>part</code></td>
+<td class="entry">1, zwei Meldungen</td>
+<td class="entry">die Satzmaschine antwortet 0; die Sitzung findet in dem, was geschrieben wurde, keine Seitenbeschreibung</td>
+</tr>
+<tr class="row"><td class="entry">ein Katalog von <code class="option"><span class="nb">-c</span></code>, den es nicht gibt</td>
+<td class="entry">1, einmal von der Kommandozeile gemeldet</td>
+<td class="entry">1, vom Parser gemeldet, wenn er den Katalog sucht</td>
+</tr>
+<tr class="row"><td class="entry">eine Datei von <code class="option"><span class="nb">--l</span>ocations</code>, die sich nicht anlegen lässt</td>
+<td class="entry">1, „cannot open output file“ (die Ausgabedatei lässt sich nicht öffnen) mit ihrem Namen, bevor das Dokument gelesen wird</td>
+<td class="entry">1, dieselbe Zeile, wenn die Seiten gesetzt werden</td>
+</tr>
+<tr class="row"><td class="entry">ein Fehler, während eine Regel ausgeführt wird</td>
+<td class="entry">1, die Meldung, die Seiten sind geschrieben</td>
+<td class="entry">1, die Meldung</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Stück meldet, was ein ganzer Lauf meldet, und zwar im
+        Strom der Meldungen und nie auf der Standardausgabe. Hat das Stück, das
+        vorbereitet, keine Spezifikation, die es aufbewahren könnte, so
+        gibt es die Zeile der ersten Tabellenzeile mit
+        <code class="function">app_msg0</code> aus, wie ein ganzer Lauf es tut. Und
+        das Seiten-Backend nennt die Datei, die es nicht schreiben
+        konnte, die Seitenbeschreibung oder die Datei von
+        <code class="option"><span class="nb">--l</span>ocations</code>
+        (<code class="property">locations_<wbr>failed</code> des Builders gibt an, welche
+        von beiden es war). Eine Zeile, die ein Stück auf der
+        Standardausgabe ausgäbe, wäre nicht unter den Meldungen, die ein
+        Host zeigt; und würde eine Datei von <code class="option"><span class="nb">--l</span>ocations</code>
+        unter dem Namen der Seitenbeschreibung gemeldet, so suchte der
+        Benutzer den Fehler bei der falschen Datei. Der Teil „a mistake
+        said by a run in pieces“ von
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> sichert die erste und
+        die sechste Tabellenzeile.</p>
+</section>
+<section id="dev-cli-page" class="section">
+<h3 class="title"><span class="label">16.10.5. </span>Ein Lauf für einen Host, der aufbewahrt, legt seine Werte auf die übergebene Speicherseite, nicht in seinen Stackrahmen</h3>
+<p class="para"><span id="dev-cli-page-indexterm-1" class="indexterm"></span><span id="dev-cli-page-indexterm-2" class="indexterm"></span>In Scaly liegt ein Wert, der ohne Kennzeichnung erzeugt wird,
+        im Stackrahmen der Prozedur, die ihn erzeugt hat, und ist verschwunden,
+        sobald die Prozedur zurückkehrt; <code class="literal">^host</code> legt ihn
+        auf die Speicherseite, die <code class="property">host</code> nennt. Beim
+        Programm ist der Unterschied nicht zu bemerken:
+        <code class="function">run_main</code> kehrt zurück, und der Prozess endet.
+        Bei einem Host, der aufbewahrt, werden der Interpreter des einen
+        Aufrufs und der Builder eines anderen noch benutzt, wenn
+        <code class="function">run_main</code> zurückgekehrt ist, nämlich vom
+        nächsten Aufruf, und dessen Argumente werden in denselben Speicher
+        gelegt, den der vorige Stackrahmen benutzt hat. Alles, was ein solches
+        Objekt enthält, muss deshalb auf
+        <code class="property">Kept.page</code> liegen, die
+        <code class="function">run_main</code> als <code class="property">host</code>
+        nimmt.</p>
+<p class="para">Mit einer Zeichenkette ist die Regel leicht verletzt. Der Name
+        der Ausgabe entsteht im Stackrahmen und wird
+        <code class="methodname">PdfFOTBuilder.make</code> übergeben. Der Builder
+        kopiert ihn auf seine eigene Speicherseite
+        (<code class="literal">String^host(out_name)</code>), denn er schreibt diese
+        Datei bei jedem Tastendruck neu, lange nach dem Lauf, der sie
+        genannt hat. Behielte er die Zeichenkette aus dem Stackrahmen, so
+        würden die Argumente des nächsten Aufrufs den Namen überschreiben,
+        und die Seiten eines Tastendrucks kämen in eine Datei, deren Name
+        ein Bruchstück dieser Argumente ist. Dasselbe gilt für das
+        <code class="classname">EmConfig</code>: Es wird auf der Speicherseite des
+        Laufs erzeugt, weil die Verwaltung der Groves es für spätere
+        Ladevorgänge behält.</p>
+<p class="para">Eine zweite solche Zeichenkette ist der Pfad von
+        <code class="option"><span class="nb">--l</span>ocations</code>, und
+        <code class="methodname">PdfFOTBuilder<wbr>.set_<wbr>locations</code> kopiert ihn
+        ebenso auf die Speicherseite des Builders: Der Builder wird
+        vielleicht länger aufbewahrt, als der Lauf dauert, der die Datei
+        genannt hat. Jede neue Zeichenkette, die ein Builder bekommt, wird
+        so kopiert, gleich, wer sie heute liest.</p>
+<p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code> führt seine
+        Tastendrücke, seine Änderungen und seine Fußnoten ein zweites Mal
+        aus, dann mit gesetztem <code class="envar">SCALY_<wbr>POISON</code>. Daraus machen
+        <code class="function">run</code> und <code class="function">run_kept</code> ein
+        <code class="methodname">Page.enable_<wbr>poison</code>: Jede Speicherseite,
+        die zurückgegeben wird, wird vorher überschrieben. Ein
+        Lesezugriff auf einen Stackrahmen, den es nicht mehr gibt,
+        scheitert deshalb sofort und gelingt nicht durch Glück.
+        <code class="filename">tests/<wbr>run.sh</code> setzt die Variable auch für die
+        nativen Suiten.</p>
+</section>
+<section id="dev-cli-cells" class="section">
+<h3 class="title"><span class="label">16.10.6. </span>Eine Speicherzelle, die ein Lauf beschreibt, wird von jedem Lauf beschrieben</h3>
+<p class="para"><span id="dev-cli-cells-indexterm-1" class="indexterm"></span>Die neun Speicherzellen aus
+        <a class="xref" href="dev-cli.html#dev-cli-entries">Abschnitt 16.1</a> liegen auf keiner Speicherseite.
+        In einem Prozess werden sie einmal beschrieben, und der Prozess
+        endet. In einer Instanz der Bibliothek, die bestehen bleibt,
+        enthalten sie, was der vorige Lauf hinterlassen hat. Ein Lauf muss
+        deshalb jede von ihnen beschreiben, gleich, welche Optionen er hat,
+        und in beiden Richtungen.</p>
+<p class="para">Die beiden Encoder, das Kodierungssystem der Eingabe und der
+        Name, unter dem der Interpreter das Programm kennt, werden am
+        Anfang jedes Laufs belegt; der Name, unter dem ein Backend es
+        kennt, in dem Zweig, der das Backend erzeugt.
+        <code class="property">xt_extensions_on</code> wird dort beschrieben, wo der
+        Ausgabetyp bekannt ist:
+        <code class="methodname">Interpreter<wbr>.set_<wbr>extensions_on</code> wird für
+        <code class="literal">sgml</code> und <code class="literal">xml</code> mit wahr
+        aufgerufen und für jeden anderen Typ mit falsch. Ein Host darf von
+        einer einzigen <code class="classname">Engine</code> abwechselnd Seiten und
+        eine Transformation verlangen. Würde die Speicherzelle nur in einer
+        Richtung beschrieben, nur mit falsch, so ließe ein Lauf mit
+        <code class="option"><span class="nb">-t c</span>anvas</code> die Klassen des
+        Transformations-Backends ungebunden zurück, und ein Lauf mit
+        <code class="option"><span class="nb">-t s</span>gml</code>, der in derselben Instanz folgt, fände sie
+        so vor: Das <code class="literal">element</code> des Stylesheets erzeugt
+        nichts, der Text des Dokuments kommt ohne Markup heraus, der Status
+        ist 0, und es gibt keine Meldung. Eine neue Speicherzelle wird
+        ebenso von jedem Lauf beschrieben, in beiden Richtungen. Der Teil
+        „two output types in one instance“
+        (<code class="function">two_types</code>) von
+        <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> verlangt von einer
+        Instanz sieben Läufe, abwechselnd für <code class="literal">sgml</code>,
+        <code class="literal">canvas</code>, <code class="literal">fot</code>,
+        <code class="literal">xml</code> und <code class="literal">sgml<span class="nb">-h</span>tml</code>, und jeder
+        davon muss schreiben, was er in einer eigenen Instanz
+        schreibt.</p>
+</section>
+<section id="dev-cli-spec-opts" class="section">
+<h3 class="title"><span class="label">16.10.7. </span>Die Spezifikation wird mit eigenen Optionen geparst</h3>
+<p class="para"><span id="dev-cli-spec-opts-indexterm-1" class="indexterm"></span><span id="dev-cli-spec-opts-indexterm-2" class="indexterm"></span><span id="dev-cli-spec-opts-indexterm-3" class="indexterm"></span>Das Original parst die Spezifikation mit den Optionen der
+        Kommandozeile, und ein Stylesheet darf sich darauf verlassen: Ein
+        markierter Abschnitt einer Spezifikation wird mit
+        <code class="option"><span class="nb">-i</span></code> eingeschaltet, und auf diese Weise haben zwei
+        Stylesheets in einer Datei Platz
+        (<a class="xref" href="command-line.html#command-line-include">Abschnitt 33.9, „Teile eines Dokumenttyps einschalten“ im Buch <cite>Benutzerhandbuch</cite></a>). Also müssen
+        <code class="option"><span class="nb">-i</span></code> und <code class="option"><span class="nb">-w</span></code> bei
+        <code class="methodname">Parser<wbr>.parse_spec</code> ankommen.</p>
+<p class="para">Sie dürfen dort aber nicht in dem Objekt ankommen, das für das
+        Parsen des Dokuments dient. Der Parser schreibt in seine
+        <code class="classname">ParserOptions</code>, was in der SGML-Deklaration
+        steht, die er liest, und die Deklaration einer Spezifikation ist
+        nicht die des Dokuments: Das Parsen des Dokuments begänne mit dem,
+        was das der Spezifikation hinterlassen hat. Deshalb legt
+        <code class="function">run_main</code> neben <code class="property">popts</code> mit
+        <code class="property">spec_opts</code> einen zweiten Satz von Optionen an:
+        mit <code class="methodname">ParserOptions.make</code>, mit
+        <code class="methodname">ParserOptions<wbr>.read_<wbr>environment</code>, mit
+        demselben Array der eingeschlossenen Namen und mit
+        <code class="methodname">ParserOptions<wbr>.enable_<wbr>warning</code>, das für
+        jeden Namen in <code class="property">warn_names</code> noch einmal
+        aufgerufen wird. Aus diesem Grund bewahrt der Zweig von
+        <code class="option"><span class="nb">-w</span></code> die Namen auf, statt nur die Schalter
+        einzuschalten: Aus einem Schalter lässt sich kein Name
+        zurückgewinnen. Eine neue Option, die ändert, wie Dateien geparst
+        werden, kommt in beide Sätze von Optionen, sonst gilt sie nur für
+        das Dokument.
+        Der Fall „<code class="option"><span class="nb">-i</span></code> and a stylesheet's marked section“
+        der Suite sichert den Hinweg; den Rückweg sichert nichts als dieser
+        Abschnitt.</p>
+<p class="para">Die Spezifikation, die <code class="option"><span class="nb">-d</span></code> nennt, ist nicht die
+        einzige, die geparst wird. Eine Datei, die sie verwendet und in
+        einer <code class="literal">external-<wbr>specification</code> nennt, wird
+        geparst, während die erste geladen wird, und sie bekommt, was die
+        genannte bekommen hat. <code class="function">load_stylesheet</code>
+        übergibt alles dem Handler, der lädt
+        (<code class="methodname">DssslSpecEventHandler<wbr>.set_<wbr>parse</code>): die
+        Kataloge von <code class="option"><span class="nb">-c</span></code>; die Suchverzeichnisse von
+        <code class="option"><span class="nb">-D</span></code>, bei eingeschränktem Lesen ergänzt um das eigene
+        Verzeichnis des Programms
+        (<a class="xref" href="dev-cli.html#dev-cli-search">Abschnitt 16.10.10</a>); die Einschränkung von
+        <code class="option"><span class="nb">-R</span></code>; und die Optionen. Diese werden als Kopie
+        übergeben, die vor dem ersten Durchlauf des Parsers entstanden ist
+        (<code class="methodname">ParserOptions.copy</code>), denn dieser
+        Durchlauf schreibt wie jeder andere seine Deklaration in
+        <code class="property">spec_opts</code>; und jeder Durchlauf für eine
+        verwendete Datei nimmt eine Kopie dieser Kopie. So schaltet
+        <code class="option"><span class="nb">-i</span></code> auch in einer verwendeten Datei einen
+        markierten Abschnitt ein, <code class="option"><span class="nb">-w</span></code> warnt auch in ihr,
+        und <code class="option"><span class="nb">-R</span></code> gilt auch für sie. Würde eine solche Datei
+        nur mit dem Katalog des Programms geparst, so würde sie trotz
+        <code class="option"><span class="nb">-R</span></code> gelesen, wo immer sie liegt, und keine der vier
+        anderen Optionen käme bei ihr an. Gibt die Kommandozeile dem Parsen
+        der Spezifikation etwas Neues mit, so wird auch das in
+        <code class="methodname">set_parse</code> weitergegeben (was beim
+        Laden damit geschieht, beschreibt
+        <a class="xref" href="dev-rules.html#dev-rules-external">Abschnitt 9.11.8</a>). Die Fälle
+        „an external specification, …“ der Suite sichern das für
+        <code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">-D</span></code>,
+        <code class="option"><span class="nb">-R</span></code> und <code class="option"><span class="nb">-w</span></code>.</p>
+</section>
+<section id="dev-cli-msg-fd" class="section">
+<h3 class="title"><span class="label">16.10.8. </span>Eine Meldung geht durch den Strom der Meldungen, nie von Hand auf den Deskriptor 2</h3>
+<p class="para"><code class="option"><span class="nb">-f</span></code> wird innerhalb des Prozesses ausgeführt
+        (<a class="xref" href="dev-cli.html#dev-cli-messages">Abschnitt 16.7</a>). Die Option erfasst deshalb
+        genau das, was durch
+        <code class="methodname">ParserState<wbr>.write_<wbr>stderr</code> geht oder
+        ausdrücklich auf <code class="property">msg_fd</code> geschrieben wird, und
+        sonst nichts. Eine Zeile, die mit den Routinen der
+        Laufzeitbibliothek für die Standardfehlerausgabe zusammengesetzt
+        wird, geht auf den Deskriptor 2, mit <code class="option"><span class="nb">-f</span></code> wie
+        ohne.</p>
+<p class="para">Eine neue Meldung der Kommandozeile ist ein
+        <code class="classname">MessageType</code> und wird mit
+        <code class="function">app_msg</code> und <code class="property">msg_fd</code>
+        ausgegeben; eine neue Meldung des Interpreters geht durch
+        <code class="methodname">Interpreter.emit</code>
+        (<a class="xref" href="dev-interpreter.html#dev-interpreter-messages">Abschnitt 7.7</a>). Die Backends des
+        Originals haben eigene Meldungen, in denen der Name einer Datei und
+        die Begründung des Systems stehen. Ein Backend, das eine solche
+        Zeile selbst zusammensetzt, schreibt ihre Stücke mit
+        <code class="methodname">ParserState.say</code>,
+        <code class="methodname">ParserState<wbr>.say_<wbr>bytes</code> und
+        <code class="methodname">ParserState<wbr>.say_nl</code>, die auf den Deskriptor
+        schreiben, auf den auch der Strom der Meldungen schreibt
+        (<code class="methodname">ParserState<wbr>.message_fd</code>). So entstehen die
+        Zeile für eine Datei einer <code class="literal">entity</code> oder eines
+        <code class="literal">file<span class="nb">-c</span>opy</code>, die sich nicht schreiben ließ
+        (<code class="methodname">TransformFOTBuilder<wbr>.file_<wbr>error</code>,
+        <code class="methodname">TransformFOTBuilder<wbr>.copy_<wbr>error</code>), die Zeile
+        des HTML- und die des MIF-Builders für eine Datei, die sie nicht
+        schreiben können, die Warnungen des TeX- und des MIF-Builders und
+        die Zeile, die meldet, dass sich der Katalog des Programms nicht
+        ablegen ließ. (Die Zeile für das, was das PDF-Backend nicht setzen
+        kann, wird ausdrücklich auf <code class="property">msg_fd</code>
+        geschrieben.) Was am Befehl selbst falsch ist, wird gemeldet, bevor
+        die Datei von <code class="option"><span class="nb">-f</span></code> geöffnet ist, also auf der
+        Standardfehlerausgabe, wie im Original: ein unbekannter Ausgabetyp
+        und mit ihm die Zeile für <code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code>. Was noch mit
+        den Routinen der Laufzeitbibliothek auf den Deskriptor 2 geht, ist
+        keine Meldung eines Laufs: die Zeilen von
+        <code class="option"><span class="nb">--f</span>rame-<wbr>mark-<wbr>stats</code> und
+        <code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code> und zwei Hinweise, die die
+        Satzmaschine über sich selbst gibt, wenn eine Region nicht
+        zurückgegeben wurde.</p>
+<p class="para">Das ist nicht nur für <code class="option"><span class="nb">-f</span></code> von Bedeutung: Der
+        Sprachserver entnimmt seine Befunde den Zeilen eines Laufs, und ein
+        Host liest die Standardfehlerausgabe eines Aufrufs als einen
+        einzigen Text. Drei Gruppen von Fällen der Suite sichern die Regel.
+        „<code class="option"><span class="nb">-f</span></code> with a stylesheet's messages“ verlangt, dass
+        die Datei jede Zeile eines Laufs mit einem Fehler in einer Regel
+        enthält, „<code class="option"><span class="nb">-f</span></code> with a backend's own message“ die
+        Zeile für eine Datei einer <code class="literal">entity</code>, die sich
+        nicht öffnen lässt. „<code class="option"><span class="nb">-f</span></code> with a line written by
+        hand“ verlangt die Warnungen des MIF- und des TeX-Backends an ihren
+        Stellen zwischen den Meldungen des Interpreters, dazu die Zeilen
+        für eine Datei, die das HTML-Backend nicht schreiben kann, und für
+        eine Datei eines MIF-Buchs. Alle verlangen, dass die
+        Standardfehlerausgabe leer ist.</p>
+</section>
+<section id="dev-cli-held" class="section">
+<h3 class="title"><span class="label">16.10.9. </span>Was beim Lesen der Spezifikation gemeldet wird, wartet im Zwischenspeicher, und jeder Ausgang hinter dem Laden leert ihn</h3>
+<p class="para"><span id="dev-cli-held-indexterm-1" class="indexterm"></span><span id="dev-cli-held-indexterm-2" class="indexterm"></span>Zwischen dem Laden der Spezifikation und
+        <code class="methodname">ParserState<wbr>.release_held</code> vor
+        <code class="methodname">Interpreter<wbr>.compile</code> gibt es die Meldungen
+        des Ladens nur in <code class="property">sheet_hold</code>
+        (<a class="xref" href="dev-cli.html#dev-cli-sheet">Abschnitt 16.5</a>). Ein <code class="literal">return</code> in
+        dieser Strecke, das sie nicht vorher ausgibt, verliert sie: Der
+        Lauf endet mit 1, und der Benutzer erfährt nie, was am Stylesheet
+        falsch war.</p>
+<p class="para">Jeder Ausgang in dieser Strecke gibt den Inhalt des
+        Zwischenspeichers vor seiner eigenen Meldung aus: bei einer
+        Spezifikation, die sich nicht laden ließ, bei einem Stück, das nur
+        vorbereitet, und wenn sich die Ausgabedatei oder die Datei von
+        <code class="option"><span class="nb">--l</span>ocations</code> nicht anlegen lässt. Täte ein Ausgang
+        wegen einer Datei das nicht, so erführe der Benutzer nur von der
+        Datei und nichts von einem Stylesheet, in dem ein Fehler steckt.
+        Ein neuer Ausgang in dieser Strecke wird ebenso geschrieben. Zwei
+        Fälle der Suite, „held messages, …“, führen ein Stylesheet mit
+        einem Syntaxfehler aus, einmal mit einer Ausgabedatei und einmal
+        mit einer Datei von <code class="option"><span class="nb">--l</span>ocations</code>, die sich nicht
+        anlegen lässt, und verlangen die Zeile des Stylesheets vor der
+        Zeile der Datei.</p>
+<p class="para">An den Zwischenspeicher ist auch gebunden, wer eine neue Stelle
+        hinzufügt, an der Meldungen geschrieben werden: Schreibt sie
+        während des Ladens unmittelbar durch
+        <code class="methodname">ParserState<wbr>.write_<wbr>stderr</code>, so erscheint
+        ihre Meldung vor denen des Dokuments, und die Reihenfolge der
+        Zeilen eines Laufs wird verglichen. Dieser Vergleich ist
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>order<wbr>.expected.err</code>: zwei
+        Fehler eines Dokuments, dann ein Syntaxfehler des Stylesheets, dann
+        zwei Fehler beim Kompilieren des Stylesheets, in dieser Reihenfolge
+        und in keiner anderen.</p>
+</section>
+<section id="dev-cli-search" class="section">
+<h3 class="title"><span class="label">16.10.10. </span>Ein Suchverzeichnis darf nicht verdecken, was das Programm mitführt</h3>
+<p class="para"><span id="dev-cli-search-indexterm-1" class="indexterm"></span><span id="dev-cli-search-indexterm-2" class="indexterm"></span>Das Programm liest eine Spezifikation mit einem eigenen Katalog
+        und eigenen Dokumenttypen, die es in einem Verzeichnis des
+        Benutzers ablegt. Der Katalog nennt den Dokumenttyp der
+        DSSSL-Architektur mit einem relativen Namen. Ist ein
+        Suchverzeichnis genannt (<code class="option"><span class="nb">-D</span></code>,
+        <code class="envar">SGML_SEARCH_PATH</code>), so schiebt der Parser das
+        Auflösen eines solchen Namens auf: Der Systembezeichner der Entität
+        wird zu <code class="literal">&#60;OSFILE SOIBASE='base'&#62;name</code>, und
+        gesucht wird er neben der Basis und dann in jedem der
+        Verzeichnisse. Die Klasse für Architekturen
+        (<code class="classname">ArcEngine</code>) öffnet ihren Dokumenttyp selbst,
+        und sie muss diese Form so zerlegen, wie der Parser es beim Öffnen
+        von Dateien tut: zuerst neben der Basis, dann in den
+        Verzeichnissen. Verstünde sie nur die einfache Form, so fände sie
+        keinen Dokumenttyp mehr, sobald irgendein Verzeichnis genannt ist.
+        Von der Spezifikation hieße es dann, sie habe die Architektur nicht
+        als Basis, und für einen Benutzer, der nur seine eigenen Entitäten
+        gefunden haben wollte, wäre jedes Stylesheet unlesbar.</p>
+<p class="para">Bei eingeschränktem Lesen (<code class="option"><span class="nb">-R</span></code>) darf der Parser
+        nur öffnen, was unterhalb eines genannten Verzeichnisses liegt. Das
+        eigene Verzeichnis des Programms liegt unter keinem davon. Deshalb
+        fügt <code class="function">load_stylesheet</code> es bei eingeschränktem
+        Lesen den Verzeichnissen hinzu, die für das Parsen der
+        Spezifikation gelten – diesen, und nie denen des Dokuments: Beim
+        Parsen des Dokuments darf es nicht möglich sein, die Dateien des
+        Programms über einen Namen zu lesen, den ein Dokument angibt. Eine
+        neue Datei, die das Programm für sich ablegt, wird auf demselben Weg
+        erreicht. Der Fall „<code class="option"><span class="nb">-D</span></code> / <code class="option"><span class="nb">-R</span></code> with
+        a stylesheet“ der Suite liest mit beiden Optionen ein Stylesheet,
+        das mit seinem öffentlichen Bezeichner genannt ist, und verlangt
+        die Ausgabe des einfachen Laufs und keine Meldung.</p>
+</section>
+<section id="dev-cli-catalog-names" class="section">
+<h3 class="title"><span class="label">16.10.11. </span>Die Namen eines Katalogs werden so in Großbuchstaben umgewandelt, wie die Syntax des Dokuments Namen umwandelt</h3>
+<p class="para"><span id="dev-cli-catalog-names-indexterm-1" class="indexterm"></span>Der Eintrag <code class="literal">DOCTYPE</code> eines Katalogs ordnet
+        einem Dokumenttyp, der nur mit seinem Namen deklariert ist, eine
+        Datei zu. Ob dieser Name beim Vergleich in Großbuchstaben
+        umgewandelt wird, ist eine Eigenschaft der konkreten Syntax, mit
+        der das Dokument geparst wird
+        (<code class="methodname">Syntax<wbr>.namecase_<wbr>general</code>), und der Parser
+        fragt die Syntax danach, wo immer er einen Namen in einem Katalog
+        nachschlägt. Was die SGML-Deklaration selbst über denselben
+        Schalter festhält, ist kein Ersatz: Es ist nicht belegt, wenn die
+        Deklaration aus einer Datei gelesen wird, und das ist bei jedem
+        XML-Dokument der Fall. Ein Eintrag passt dann auf keinen klein
+        geschriebenen Namen. Das Nachschlagen ist Sache des Parsers
+        (<a class="xref" href="dev-parser.html">Kapitel 5</a>); die Regel steht hier, weil der Fall,
+        der sie sichert, zur Kommandozeile gehört: ein Katalog, mit
+        <code class="option"><span class="nb">-c</span></code> genannt, darin ein Dokumenttyp, ein
+        XML-Dokument mit einem klein geschriebenen Namen, und als Ausgabe
+        der Text des Elements.</p>
+</section>
+<section id="dev-cli-registry" class="section">
+<h3 class="title"><span class="label">16.10.12. </span>Eine Option steht im Register, in der Hilfetabelle und in der aufgezeichneten Hilfe an derselben Stelle, und ein Name, mit dem ein anderer beginnt, steht vor diesem</h3>
+<p class="para"><span id="dev-cli-registry-indexterm-1" class="indexterm"></span><span id="dev-cli-registry-indexterm-2" class="indexterm"></span>Das Register hat die Reihenfolge, in der die Klassen des
+        Originals ihre Optionen anmelden, und die Zeilen der Hilfe folgen
+        ihr. So gibt <code class="option"><span class="nb">--h</span>elp</code> Zeile für Zeile den Text des
+        Originals aus und dahinter die eigenen Zeilen von dazzle.
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>getopt-<wbr>help<wbr>.expected</code> sichert
+        jede Zeile.</p>
+<p class="para">Bei langen Namen ist die Reihenfolge mehr als eine Frage des
+        Aussehens. <code class="methodname">Options<wbr>.search_long</code> geht das
+        Register durch und nimmt den ersten Namen, dessen Anfang das
+        Argument ist. Ein zweiter solcher Name macht es mehrdeutig, es sei
+        denn, der erste war der vollständige Name; dann ist die Suche schon
+        beendet. So wird <code class="option"><span class="nb">--c</span>atalog</code> gefunden, obwohl
+        <code class="option"><span class="nb">--c</span>atalogs</code> ebenso beginnt, denn der kürzere
+        Name ist zuerst eingetragen. Stünde er hinter dem längeren, so wäre
+        er für immer mehrdeutig. Ein neuer langer Name kommt deshalb hinter
+        jeden Namen,
+        mit dem er beginnt, und vor jeden Namen, der mit ihm beginnt. Und
+        er macht eine Abkürzung zunichte: <code class="option"><span class="nb">--o</span>rig</code>
+        funktioniert heute, und ein neuer Name, der ebenso beginnt, macht
+        daraus einen Fehler in jedem Skript, das diese Abkürzung benutzt.
+        Auch die Werkzeuge der Tests zählen hier mit, obwohl keine
+        Hilfe sie zeigt.</p>
+<p class="para">Die Meldungen zu den drei Zeichen des Scanners gehören zu
+        diesem Vertrag: Der Name, den sie anführen, ist aus dem Argument
+        selbst herausgeschnitten, bis zu einem Gleichheitszeichen. Die
+        Fälle „getopt …“ der Suite sichern diese Meldungen; außerdem prüfen
+        sie vier Formen eines Befehls (zusammengeschrieben, mit angehängtem
+        Argument, abgekürzt, mit <code class="literal"><span class="nb">--</span></code>) an der
+        einfachen.</p>
+</section>
+<section id="dev-cli-types-order" class="section">
+<h3 class="title"><span class="label">16.10.13. </span>Ein neuer Ausgabetyp kommt ans Ende der Namen</h3>
+<p class="para"><span id="dev-cli-types-order-indexterm-1" class="indexterm"></span><code class="function">parse_<wbr>type_arg</code> nimmt den ersten Namen, der
+        mit dem Argument beginnt, in der Reihenfolge der Konstanten. Die
+        neun Namen beginnen mit neun verschiedenen Buchstaben. Heute wählt
+        deshalb jede Abkürzung genau einen Typ, gleich, in welcher
+        Reihenfolge sie stehen. Ein zehnter Name, der denselben Anfang hat
+        wie einer von ihnen, ändert die Bedeutung einer Abkürzung nur dann,
+        wenn er vor diesem steht. Am Ende der Kette kann er nichts
+        wegnehmen: <code class="option"><span class="nb">-t s</span></code> bleibt <code class="literal">sgml</code>.
+        Die Konstanten werden in <code class="function">run_main</code> nach ihrem
+        Wert verglichen und nirgends gespeichert; eine neue bekommt also
+        die nächste Zahl.</p>
+<p class="para">Der leere Name ist der Anfang jedes Namens, und das Original
+        wählt für ihn den ersten. Hier gilt er als Anfang von keinem:
+        <code class="function">parse_<wbr>type_arg</code> überspringt die Suche bei der
+        Länge null, und der Fall „empty output type“ sichert das.</p>
+</section>
+<section id="dev-cli-version-line" class="section">
+<h3 class="title"><span class="label">16.10.14. </span>Die Version ist eine einzige Zeile des Quelltexts, und ein Release findet sie an ihrem genauen Wortlaut und schreibt sie um</h3>
+<p class="para"><span id="dev-cli-version-line-indexterm-1" class="indexterm"></span><span id="dev-cli-version-line-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>release.sh</code> findet die Zeile von
+        <code class="function">dazzle_<wbr>version</code> an ihrem ganzen Text – vier
+        Leerzeichen, <code class="literal">StringC("</code>, die Version, die
+        <code class="filename">tools/<wbr>version.sh</code> ausgibt,
+        <code class="literal">")</code> – und bricht mit „the version line … is not
+        where it was“ (die Versionszeile ist nicht mehr dort, wo sie war)
+        ab, wenn keine Zeile genau so lautet.
+        <code class="filename">tools/<wbr>release-<wbr>web.sh</code> prüft dasselbe.
+        <code class="filename">tools/<wbr>release.sh</code> ruft dann das gebaute
+        Programm mit <code class="option"><span class="nb">-v</span></code> auf und vergleicht. Die Zeile
+        behält also ihre Form und ihre Einrückung, und die Zeichenkette
+        darin ist der Name des höchsten Versionsverzeichnisses unter
+        <code class="filename">packages/<wbr>dazzle/</code>. Ein neues
+        Versionsverzeichnis wird mit
+        <code class="filename">tools/<wbr>next-<wbr>version.sh</code> angelegt. Das Skript
+        schreibt den Namen des Verzeichnisses in die Zeile, und es endet
+        mit einem Fehler, wenn
+        das Modul in dem Verzeichnis, das es gerade umbenannt hat, die
+        Zeile nicht enthält, nach der die Release-Skripte suchen. Denn eine
+        Zeile, die anders geschrieben ist, bleibt dabei unverändert,
+        <code class="option"><span class="nb">-v</span></code> gibt dann die alte Nummer aus, und das nächste
+        Release bricht bei seinem ersten Schritt ab.
+        <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> prüft, dass alle
+        drei Skripte denselben Text erwarten
+        (<a class="xref" href="dev-release.html#dev-release-versions">Abschnitt 19.7</a>). Auch der Fall „getopt -v“
+        der Suite nimmt die Version aus
+        <code class="filename">tools/<wbr>version.sh</code>, und er lässt dahinter ein
+        Datum und einen Commit zu; so gilt er für eine Arbeitskopie wie für
+        ein Release.</p>
+</section>
+<section id="dev-cli-undone" class="section">
+<h3 class="title"><span class="label">16.10.15. </span>Drei Dinge fehlen, und jedes davon mit Absicht</h3>
+<p class="para"><span id="dev-cli-undone-indexterm-1" class="indexterm"></span>Wer das Original neben diesem Modul liest, hält diese drei
+        Dinge für Lücken. Eine davon zu schließen, ist eine Entscheidung und keine
+        Reparatur.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Spezifikation wird mit <code class="option"><span class="nb">-d</span></code> genannt.
+            Das Original sucht außerdem eine Datei, die wie das Dokument
+            heißt und die Endung eines Stylesheets hat, und eine
+            Verarbeitungsanweisung im Dokument. Auf diesem Weg stürzt
+            OpenJade 1.3.2 mit einem Speicherzugriffsfehler ab; es gibt also
+            nichts, woran sich dazzle prüfen ließe.</p>
+</li>
+<li class="listitem"><p class="para">Der Katalogeintrag <code class="literal">DTDDECL</code> wird gelesen
+            und bleibt ohne Wirkung. Ihm Wirkung zu geben, wäre Arbeit am
+            Parser.</p>
+</li>
+<li class="listitem"><p class="para"><code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code> wird als nicht portiert
+            gemeldet, und der Lauf antwortet 17. So wird er weder für einen
+            gelungenen Lauf gehalten noch für einen Fehler einer der drei
+            Klassen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein weiterer Unterschied ist keine Entscheidung und steht hier,
+        damit niemand ihn dafür hält. Ein Argument, das als Angabe eines
+        Speicherobjekts geschrieben ist,
+        <code class="literal">&#60;OSFILE&#62;doc.sgml</code>, gilt als Name einer
+        Datei: Der Parser meldet, dass er sie nicht öffnen kann, und der
+        Status ist 1. Das Original liest die Datei, die hinter dem Tag
+        genannt ist. Kein Test sichert das eine oder das andere
+        Verhalten.</p>
+</section>
+</section>
+<section id="dev-cli-tests" class="section">
+<h2 class="title"><span class="label">16.11. </span>Die Tests</h2>
+<p class="para"><span id="dev-cli-tests-indexterm-1" class="indexterm"></span><span id="dev-cli-tests-indexterm-2" class="indexterm"></span><span id="dev-cli-tests-indexterm-3" class="indexterm"></span>Die Suite der Kommandozeile ist
+      <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code>, ein einziges Skript,
+      das beim ersten Fehlschlag mit einer Zeile abbricht, die den Fall
+      nennt. Sie beginnt wie jede native Suite damit, von
+      <code class="filename">tests/<wbr>dazzle/<wbr>build-<wbr>cli.sh</code> die Satzmaschine zu
+      verlangen. Nur dieses Skript baut das Programm, und nur ihm lässt
+      sich sagen, dass es schon ein Programm gibt: Ist
+      <code class="envar">DAZZLE_<wbr>PREBUILT</code> gesetzt, so baut es nichts und schreibt
+      ein vorgeschaltetes Skript von zwei Zeilen, das das genannte
+      Programm aufruft.
+      <code class="filename">tests/<wbr>run.sh</code> baut einmal und reicht das Ergebnis
+      auf diesem Weg an vierzehn Suiten weiter. Für die Arbeit an der
+      Kommandozeile allein:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_PREBUILT=~/bin/dazzle tests/dazzle/cli/run.sh</code></pre>
+<pre class="screen">
+dazzle-cli: PASS</pre>
+<p class="para">Was sie sichert, in der Reihenfolge des Skripts:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Fälle</th>
+<th class="entry" scope="col">Was sie sichern</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der ganze Weg eines Laufs, zwölf Stylesheets, die meisten mit einer aufgezeichneten Ausgabe (<code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>expected.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>wrapped<wbr>.expected</code>, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>public<wbr>.expected</code> und andere)</td>
+<td class="entry">ein Lauf von Anfang bis Ende: der Prolog, eine Spezifikation mit ihrer Hülle, eine, die über den Katalog des Programms mit ihrem öffentlichen Bezeichner genannt ist, eine, die keine Spezifikation ist, Meldungen mit ihrem Fundort und die Aufrufkette von <code class="option"><span class="nb">-G</span></code> (<code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>trace<wbr>.expected</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>vdef<wbr>.expected</code>, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>elimit<wbr>.expected.err</code>, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>order<wbr>.expected.err</code></td>
+<td class="entry"><code class="option"><span class="nb">-V</span></code>, das der Definition des Stylesheets vorgeht; die Höchstzahl von <code class="option"><span class="nb">-E</span></code> mit ihrer letzten Zeile; die Reihenfolge der Meldungen eines Laufs (<a class="xref" href="dev-cli.html#dev-cli-held">Abschnitt 16.10.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">„getopt …“</td>
+<td class="entry">die Formen des Scanners und seine drei Zeichen, <code class="option"><span class="nb">--h</span>elp</code>, geprüft an <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>getopt-<wbr>help<wbr>.expected</code>, <code class="option"><span class="nb">-v</span></code> (<a class="xref" href="dev-cli.html#dev-cli-registry">Abschnitt 16.10.12</a>, <a class="xref" href="dev-cli.html#dev-cli-version-line">Abschnitt 16.10.14</a>)</td>
+</tr>
+<tr class="row"><td class="entry">die Fälle in einem temporären Verzeichnis, von „default type fot“ bis „<code class="option"><span class="nb">-i</span></code> and a stylesheet's marked section“</td>
+<td class="entry">jeder Fehler der ersten Klasse mit seiner Zeile, seinem Status und dem, was danach im Verzeichnis liegt; <code class="option"><span class="nb">-o</span></code> mit <code class="literal">sgml</code>; der Eintrag <code class="literal">DOCTYPE</code> eines Katalogs in XML; <code class="option"><span class="nb">-f</span></code> mit den Meldungen eines Stylesheets und mit denen eines Backends; was beim Laden gemeldet wurde, vor einer Datei, die sich nicht anlegen lässt (<a class="xref" href="dev-cli.html#dev-cli-held">Abschnitt 16.10.9</a>); eine Datei eines MIF-Buchs, die sich nicht schreiben lässt; eine verwendete Spezifikation mit <code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">-D</span></code>, <code class="option"><span class="nb">-R</span></code> und <code class="option"><span class="nb">-w</span></code> (<a class="xref" href="dev-rules.html#dev-rules-external">Abschnitt 9.11.8</a>); <code class="option"><span class="nb">-D</span></code> und <code class="option"><span class="nb">-R</span></code></td>
+</tr>
+<tr class="row"><td class="entry">„own data, away from the tree“</td>
+<td class="entry">das Programm, in einem leeren Verzeichnis mit einem eigenen Benutzerverzeichnis gestartet, legt seinen Katalog ab und liest ein Stylesheet, das mit seinem öffentlichen Bezeichner genannt ist; die erzeugten Daten sind die, die <code class="filename">tools/<wbr>dssslgen.py</code> liefert</td>
+</tr>
+<tr class="row"><td class="entry">„MS-DOS file names“, „line terminator“ (<code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>msdos/</code>)</td>
+<td class="entry">ein Befehl, wie eine Batchdatei von Windows ihn schreibt, mit <code class="envar">SP_FILENAMES</code>; zur Kontrolle derselbe Befehl, mit seinen Namen als POSIX-Namen gelesen; das Zeilenende mit <code class="envar">SP_LINE_TERM</code></td>
+</tr>
+<tr class="row"><td class="entry">„output option“, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>htmlre.dsl</code></td>
+<td class="entry">ein Stylesheet mit <code class="literal">sgml</code>, <code class="literal">sgml<span class="nb">-r</span>aw</code>, <code class="literal">sgml<span class="nb">-h</span>tml</code> (<a class="xref" href="dev-cli.html#dev-cli-option">Abschnitt 16.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">„file-copy“, <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>copy.dsl</code></td>
+<td class="entry">Sache des Backends (<a class="xref" href="dev-fot.html#dev-fot-file-copy">Abschnitt 11.5.3</a>); hier, weil der Fall ein Verzeichnis braucht, in das er schreiben kann</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-cli-tests-indexterm-4" class="indexterm"></span><span id="dev-cli-tests-indexterm-5" class="indexterm"></span><span id="dev-cli-tests-indexterm-6" class="indexterm"></span>In den übrigen Suiten ist kein Status niedergeschrieben. Neun von
+      ihnen (<code class="literal">engine</code>, <code class="literal">flowobj</code>,
+      <code class="literal">fot</code>, <code class="literal">grove</code>,
+      <code class="literal">html</code>, <code class="literal">mif</code>,
+      <code class="literal">prims</code>, <code class="literal">rtf</code>,
+      <code class="literal">tex</code>) lesen
+      <code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code> ein und rufen die einzige
+      Funktion darin auf:</p>
+<pre class="programlisting">
+<code class="language-sh">want_rc() { <span class="c"># &#60;file with the run's standard error&#62;</span>
+  <span class="k">if</span> grep -Eq <span class="s">':[EX]: '</span> <span class="s">"$1"</span>; <span class="k">then</span> <span class="k">echo</span> <span class="n">1</span>; <span class="k">else</span> <span class="k">echo</span> <span class="n">0</span>; <span class="k">fi</span>
+}</code></pre>
+<p class="para">Der Status, den ein Lauf haben muss, folgt aus dem, was er
+      gemeldet hat: 1 genau dann, wenn eine Zeile der Art E geschrieben wurde
+      oder der Art X, mit der der Parser einen Verweis auf eine ID meldet,
+      die kein Element hat. Die Meldungen selbst werden für sich mit der
+      Aufzeichnung verglichen. So braucht eine Suite keine zweite Liste
+      darüber, welche Testvorlagen Fehler ergeben, und ein Fehler, der nicht
+      gemeldet wird, kann sich nicht hinter einem Status verbergen, der
+      zufällig stimmt. Eine neue Suite macht es ebenso.</p>
+<p class="para">Die Befehle aus <a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a> werden ein zweites
+      Mal geprüft: Jeder von ihnen liegt unter
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>30-<wbr>command<span class="nb">-l</span>ine/</code> zusammen mit dem,
+      was das Buch dazu abdruckt, auch mit dem Status, wenn der Befehl mit
+      <code class="literal">echo "status $?"</code> endet, und
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt sie mit dem Programm
+      aus (<a class="xref" href="dev-books.html">Kapitel 20</a>). Eine Änderung an einer Meldung der
+      Kommandozeile macht sich dort ebenso bemerkbar wie in der Suite, und
+      beide werden mit ihr geändert.</p>
+<p class="para">Was die Bibliothek betrifft, sichert
+      <code class="filename">tests/<wbr>dazzle/<wbr>session.mjs</code> zwei Ausgabetypen in
+      einer Instanz (<a class="xref" href="dev-cli.html#dev-cli-cells">Abschnitt 16.10.6</a>) und zwei Zeilen der
+      Tabelle in <a class="xref" href="dev-cli.html#dev-cli-kept">Abschnitt 16.10.4</a>, nämlich einen Lauf in
+      Stücken ohne <code class="option"><span class="nb">-d</span></code> und einen mit einer Datei von
+      <code class="option"><span class="nb">--l</span>ocations</code>, die sich nicht anlegen lässt. Die
+      übrigen Zeilen dieser Tabelle sind von Hand ermittelt, mit
+      <code class="methodname">Session.set</code> und
+      <code class="methodname">Engine.run</code> unter node, und kein Test sichert
+      sie. <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code> und die anderen
+      Tests der Bibliothek sichern die Stücke eines Laufs für Befehle, die
+      richtig sind (<a class="xref" href="dev-session.html">Kapitel 15</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-session.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 15. Die Satzmaschine, die aufbewahrt</span></a><a rel="next" class="next" href="part-dev-around.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil V. Rund um die Satzmaschine</span></a></nav>
+</footer>
+</body>
+</html>

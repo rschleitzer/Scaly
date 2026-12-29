@@ -1,0 +1,58 @@
+<chapter xml:id="introduction">
+  <title>Einleitung</title>
+
+  <section xml:id="intro-overview">
+    <title>Überblick</title>
+    <para>Scaly ist eine kompilierte Programmiersprache. Drei Ideen prägen
+      sie:</para>
+    <itemizedlist>
+      <listitem>
+        <para><emphasis>Skalieren von selbst</emphasis> – <indexterm significance="preferred"><primary>Skalieren von selbst</primary></indexterm>Eine einfache
+        <code>for</code>-Schleife wird auf die Kerne verteilt, wenn der
+        Compiler beweisen kann, dass ihre Runden voneinander unabhängig sind,
+        und wenn die Arbeit den Aufwand lohnt; eine Syntax, um das zu
+        verlangen, gibt es nicht. Der Beweis beruht auf dem Unterschied
+        zwischen einer <code>function</code>, die ihre Argumente nur liest und
+        einen Wert zurückgibt, und einer <code>procedure</code>, die etwas
+        verändern darf.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Speicher ohne Umstände</emphasis> – Der Speicher wird
+        in Regionen verwaltet, die der Compiler ableitet: kein Garbage
+        Collector, keine Referenzzählung, kein Freigeben von Hand und in
+        gewöhnlichem Code keine Annotationen. Eine Escape-Prüfung beweist beim
+        Kompilieren, dass keine Referenz ihren Speicher überlebt.</para>
+      </listitem>
+      <listitem>
+        <para><emphasis>Eine einheitliche Grammatik</emphasis> – Operatoren
+        sind gewöhnliche Bezeichner und keine fest in die Grammatik eingebauten
+        Schlüsselwörter. So haben die Sprache und ihre Standardbibliothek eine
+        gemeinsame kleine, regelmäßige Syntax. Eine Operation wird von links
+        nach rechts gelesen, und der Typ des Werts, der gerade vorliegt,
+        bestimmt, was als Nächstes kommt; wie stark Operatoren binden, legt die
+        Standardbibliothek fest, nicht der Compiler.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Einfache Programme bleiben einfach – ein Programm ist eine Datei mit
+      Anweisungen, in der nichts deklariert und nichts importiert werden
+      muss –, und der Rest der Sprache ist da, wenn ein Programm ihn
+      braucht.</para>
+  </section>
+
+  <section xml:id="intro-change">
+    <title>Eine Sprache, die sich noch ändert</title>
+    <para><indexterm><primary>Versionen von Scaly</primary></indexterm>Scaly hat die Version 1.0 noch nicht erreicht und ändert sich noch.
+      Die Syntax, die Regeln und die Standardbibliothek werden angepasst, wenn
+      sich etwas Besseres findet: Vor Kurzem wurde die Zuweisung zu
+      <code>:=</code>, und die Vorrangtabelle des Compilers wich den
+      Bindungsstärken, die die Standardbibliothek deklariert. Eine Version vor
+      1.0 verspricht nichts über die nächste.</para>
+    <para><indexterm><primary>Versionen von Scaly</primary></indexterm>Was bleibt, ist eine Version, die erschienen ist. Eine
+      veröffentlichte Toolchain und ein veröffentlichtes Paket ändern sich
+      danach nicht mehr. Ein Programm kann also weiter die Versionen benutzen,
+      mit denen es geschrieben wurde: die Toolchain anhand ihrer Nummer
+      (<xref linkend="tools-install-versions"/>), ein Paket anhand der Version,
+      die das Programm deklariert (<xref linkend="mod-package-versions"/>).</para>
+  </section>
+
+</chapter>

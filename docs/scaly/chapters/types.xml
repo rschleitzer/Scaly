@@ -325,12 +325,13 @@ init(x: int, y: int) {
 
     <section xml:id="types-constructors-complete">
       <title>Complete Initialization</title>
-      <para>Every constructor should initialize all fields. The compiler does
-        not yet enforce this: a field an <literal>init</literal> forgets to set
-        contains an undefined value, not an implicit default (no automatic 0,
-        false, or null). Enforcement as a compile-time error is planned; until
-        then, treat a missing assignment in an
-        <literal>init</literal> as a bug.</para>
+      <para>Every constructor should initialize all fields. Where an
+        <literal>init</literal> consists of assignments to fields, bindings and
+        branches alone, the compiler enforces this: a field without a default
+        that it forgets is an error, <computeroutput>field 'y' is never
+        assigned</computeroutput>. An <literal>init</literal> with a loop or a
+        call in it is not checked: a field it forgets contains an undefined
+        value, not an implicit default (no automatic 0, false, or null).</para>
     </section>
 
     <section xml:id="types-constructors-return">
@@ -373,9 +374,11 @@ inc(41)                      ; 42
     <section xml:id="types-closures-capture">
       <title>Capturing Variables</title>
       <para><indexterm><primary>closures</primary></indexterm>Lambdas can capture variables from their enclosing scope. Captures
-        are <emphasis>by value</emphasis>: the lambda receives a copy at the
-        call, so later changes to the original are not seen by the closure, and
-        an assignment to a captured name inside the lambda changes
+        are <emphasis>by value</emphasis>: a lambda bound to a name receives a copy of the variable at each
+        call, and a closure of a delegate type
+        (<xref linkend="types-closures-delegates"/>) copies it when it is made,
+        so later changes to the original are not seen by it. An assignment to a
+        captured name inside the lambda changes
         only the closure's copy — the original stays untouched:</para>
       <programlisting>
 let multiplier 10

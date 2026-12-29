@@ -125,6 +125,43 @@
 ;; A line at the foot of every page, as text; #f for none.
 (define %html-foot-text% #f)
 
+;; ==== HTML: the same pages in other languages
+
+;; The same document in other languages, for the switch from every page
+;; to the same page in each of them: a list with an entry for each such
+;; language, which says three things --
+;;
+;;   (define %html-alternates%
+;;     (list (list "de" "de/" #t)))
+;;
+;; -- the language, as a page says one ("de", "pt-BR"); what stands
+;; before the file of a page there, said from the directory of THESE
+;; pages and ending in a slash ("de/", "../", an address on a server);
+;; and the pages that are there: #t where every page of this document is
+;; there too, else a list of the files of those that are, each as it is
+;; named from the directory of the pages ("index.html", "moon.html",
+;; "tides/moon.html" for a page in the directory of a book). The two
+;; documents have the same IDs, so a page has the same name in both; a
+;; page the other language has not has no switch to it, and a document
+;; says which pages it has with %html-pages-list%. A fourth thing where
+;; the pages there have another %html-name-suffix% than these -- the
+;; same book in two languages in ONE directory: (list "de" "" #t ".de").
+;; The switch stands at the head of the page, behind the way to the
+;; pages around it, and says the name the language has in itself
+;; ("Deutsch": the word "language-name" of its words, the language as it
+;; is written here where the stylesheets have none); the head of the
+;; page names the same address as a link of the kind alternate. '(): no
+;; page has a switch, and no page says anything of another language.
+(define %html-alternates% '())
+
+;; Is nothing written but the list of the pages the document has -- the
+;; name of the file it is written into, in %html-dir%: the file of every
+;; page as it is named from the directory of the pages, a line each, in
+;; the order a reader goes through them? It is what %html-alternates% of
+;; the same document in another language names, made by a run before
+;; that of the pages. #f: the pages are written.
+(define %html-pages-list% #f)
+
 ;; ==== HTML: places for what is one's own
 
 ;; What stands under the title matter of a set, a book or an article on

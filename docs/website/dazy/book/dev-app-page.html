@@ -795,10 +795,10 @@
 </section>
 <section id="dev-app-page-panels" class="section">
 <h2 class="title"><span class="label">19.12. </span>The Stylesheet's Panel, the Index, the PDF</h2>
-<p class="para">The three are modules of <code class="filename">web/</code>
-      (<a class="xref" href="dev-sheet.html">Chapter 17</a>, <a class="xref" href="dev-index.html">Chapter 16</a>); the
-      page gives each what it needs of the directory and of the
-      bar.</p>
+<p class="para">The panel of the stylesheet and that of the index are modules of
+      <code class="filename">web/</code> (<a class="xref" href="dev-sheet.html">Chapter 17</a>, <a class="xref" href="dev-index.html">Chapter 16</a>); the page gives each what it needs of the
+      directory and of the bar. The PDF has no module of its own: the page
+      has a button for it, and the engine writes it.</p>
 <p class="para"><span id="dev-app-page-panels-indexterm-1" class="indexterm"></span>The stylesheet's button is shown only where the page has
       <code class="filename made">dssslls.wasm</code>, which is asked with
       a request for its head. The language server is started when the
@@ -892,13 +892,15 @@
       character. A key that opens or does something is stopped where
       it is taken, so that it is not also a key for the panel or the
       view under it; the key that is only noted is not.</p>
-<p class="para">Three more listeners are on <code class="literal">document</code>.
+<p class="para">Other listeners for keys and for the mouse are on
+      <code class="literal">document</code>.
       Two in the capture phase, for <code class="literal">keydown</code> and
       <code class="literal">mousedown</code>, do nothing but clear
       <code class="varname">said_now</code>
-      (<a class="xref" href="dev-app-page.html#dev-app-page-said">Section 19.17.3</a>). One closes the list of
-      directories at the <kbd class="keycap">Escape</kbd> key, in every state
-      that has a directory. And one, not in the capture phase, takes
+      (<a class="xref" href="dev-app-page.html#dev-app-page-said">Section 19.17.3</a>). Two close the list of
+      directories, at the <kbd class="keycap">Escape</kbd> key and at a click outside
+      of it, in every state that has a directory.
+      And one, not in the capture phase, takes
       <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">F</kbd> where nobody has
       prevented it and calls <code class="literal">view.on_find</code>: in the
       text the view takes that key itself and hands over what is

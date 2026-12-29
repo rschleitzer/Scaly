@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-overview.html" title="Chapter 1. What dazzle Is Made Of">
 <link rel="next" href="dev-testing.html" title="Chapter 3. The Tests">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-building.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 2. Building dazzle</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What dazzle Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-building.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-building" class="chapter">
@@ -330,7 +332,7 @@ web/build.sh dssslls out</code></pre>
       forty, and thirteen), the engine twice because it is built as
       a program and as a library.
       <code class="filename">web<span class="nb">/d</span>azzle/<wbr>build.sh</code> and
-      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>build.sh</code> are the same script
+      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>build.sh</code> call the same script
       with the directory of a sample page as its target; what the
       modules are and how a page uses them is
       <a class="xref" href="dev-web.html">Chapter 17</a>.</p>
@@ -444,8 +446,9 @@ Error: package dazzle did not build</pre>
         is made of them by <b class="command">tools/<wbr>dssslgen.py</b> and
         is what a build takes. A change to a file without the
         script is a change nobody gets, and
-        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> fails on it
-        by name (<a class="xref" href="dev-port.html#dev-port-tables">Section 4.7.3</a>). Because the
+        <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> fails on it with a
+        message that names the module
+        (<a class="xref" href="dev-port.html#dev-port-tables">Section 4.7.3</a>). Because the
         program writes the files out under a stamp of their
         content, nothing has to be removed from a user's machine
         when they change.</p>

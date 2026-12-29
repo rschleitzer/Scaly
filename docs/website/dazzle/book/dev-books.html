@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-release.html" title="Chapter 19. A Release">
 <link rel="next" href="dev-change.html" title="Chapter 21. How a Change Is Made">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-books.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-release.html">Part VI. Releases and the Books</a></li><li><span aria-current="page">Chapter 20. How These Books Are Made</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-release.html" title="Chapter 19. A Release"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.html" title="Chapter 21. How a Change Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-books.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-books" class="chapter">
@@ -66,7 +68,9 @@
 <li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">20.10. </span>Adding a Chapter, and a Book</a></li>
 <li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">20.11. </span>A Set in Another Language</a><ol>
 <li class="section"><a href="dev-books.html#dev-books-languages-step"><span class="label">20.11.1. </span>The Two Sets Stay in Step by Their IDs</a></li>
-<li class="section"><a href="dev-books.html#dev-books-languages-open"><span class="label">20.11.2. </span>What a Second Language Still Needs</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-switch"><span class="label">20.11.2. </span>Every Page Leads to the Same Page in the Other Language</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-words"><span class="label">20.11.3. </span>What a Script Writes Into a Chapter Is in the Chapter's Language</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-open"><span class="label">20.11.4. </span>What a Third Language Needs, and What Is Open</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-books.html#dev-books-tests"><span class="label">20.12. </span>What Holds the Books</a></li>
@@ -315,7 +319,9 @@ python3 book/tools/build.py --check       <span class="c"># nothing written: wha
         they are made again and committed with it. A line added to
         <code class="filename">book<span class="nb">/s</span>rc/<wbr>index.txt</code> for one section may
         move a term in another chapter, since a name is filed where a
-        section <em class="emphasis">first</em> names it.</p>
+        section <em class="emphasis">first</em> names it. And the change is
+        owed to the books in every other language
+        (<a class="xref" href="dev-books.html#dev-books-languages-step">Section 20.11.1</a>).</p>
 </section>
 <section id="dev-books-workbench" class="section">
 <h3 class="title"><span class="label">20.2.2. </span>The Workbench of the Tutorial</h3>
@@ -605,7 +611,9 @@ DAZZLE=<var class="replaceable">dazzle</var> book/examples/run.sh --record <span
       examples are run and fail at
       <code class="filename">book<span class="nb">/e</span>xamples/<wbr>37-<wbr>reference/</code>, the answer is
       recorded anew, a line is written where the server's own does not
-      serve, and the chapters are made again; the procedure is then in
+      serve, and always one in every other language of the books
+      (<a class="xref" href="dev-books.html#dev-books-languages-words">Section 20.11.3</a>), and the chapters
+      are made again; the procedure is then in
       its table and in the index.</p>
 </section>
 <section id="dev-books-index" class="section">
@@ -683,7 +691,8 @@ python3 book/tools/index.py developer    <span class="c"># one</span></code></pr
             of this book (<code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code>,
             below), and a set in another language
             (<code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>,
-            <a class="xref" href="dev-books.html#dev-books-languages">Section 20.11</a>). One line a chapter,
+            <a class="xref" href="dev-books.html#dev-books-languages">Section 20.11</a>). The first three
+            hold such a set too. One line a chapter,
             what the four say, and the status 1 if anything
             failed.</p>
 </dd>
@@ -697,7 +706,7 @@ python3 book/tools/index.py developer    <span class="c"># one</span></code></pr
         is no longer there. The chapters of this book therefore mark up
         every name of the repository as what it is, and
         <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> holds each against the
-        tree it lies in.</p>
+        tree it lies in, in the chapters of every language.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
@@ -831,7 +840,7 @@ set: dazzle-install.pdf: 27 pages, set in Arial-BoldMT ArialMT CourierNewPS-Bold
 ...
 set: OK -&#62; /somewhere/out (dazzle-install.pdf dazzle-user.pdf dazzle-developer.pdf)
 $ <kbd class="userinput">DAZZLE=dazzle book/tools/set.sh html out/html</kbd>
-set: OK -&#62; /somewhere/out/html (88 pages of 3 books)</pre>
+set: OK -&#62; /somewhere/out/html (88 pages of 3 books, each with a switch to the same page in: de)</pre>
 <p class="para">The script fails where the engine says an error, where a
       file or a page it promised is not there afterwards, and where a
       PDF has no pages behind its title page. What the engine says
@@ -916,7 +925,8 @@ set: OK -&#62; /somewhere/out/html (88 pages of 3 books)</pre>
         address that stands for one, never a file. The names of the
         files are fixed: what <code class="envar">SET_PDF_<wbr>PREFIX</code> says,
         <code class="literal">dazzle-</code> as it comes, then the ID of the
-        book without its <code class="literal">book-</code>, then
+        book without its <code class="literal">book-</code>, then what
+        <code class="envar">SET_PDF_<wbr>SUFFIX</code> says, nothing as it comes, then
         <code class="literal">.pdf</code>. So a page leads to
         <code class="filename made">dazzle-<wbr>user.pdf</code> in that
         directory, and <kbd class="userinput">book<span class="nb">/t</span>ools/<wbr>set.sh pdf</kbd>
@@ -930,9 +940,12 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
         the second to
         <code class="uri">https:<span class="nb">//</span><wbr>example<wbr>.org/<wbr>books/<wbr>dazzle-<wbr>2027<span class="nb">-0</span>1<span class="nb">-0</span>1-<wbr>abc1234-<wbr>user.pdf</code>.
         The second is for pages that are to lead to the files of
-        one release, which are named after it. In the stylesheet the
-        two are parameters, <code class="code">%book<span class="nb">-p</span>dfs%</code> and
-        <code class="code">%book<span class="nb">-p</span>df-<wbr>prefix%</code>, and one procedure puts an
+        one release, which are named after it. The suffix tells the
+        books of two languages apart where they hang side by side
+        (<code class="filename made">dazzle-<wbr>user<wbr>.de.pdf</code>). In the
+        stylesheet the three are parameters, <code class="code">%book<span class="nb">-p</span>dfs%</code>,
+        <code class="code">%book<span class="nb">-p</span>df-<wbr>prefix%</code> and
+        <code class="code">%book<span class="nb">-p</span>df-<wbr>suffix%</code>, and one procedure puts an
         address together from them (<code class="function">book<span class="nb">-p</span>df</code>); a
         run that wants other names defines the parameter, never the
         procedure. Whoever sets the pages for a site hands the engine
@@ -1029,9 +1042,10 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
       that, and the workflow sets it to <code class="literal">Liberation</code>.
       That script does three things more than the one it calls: it
       runs <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>
-      first, it holds each book to a number of pages it had long ago,
-      a floor and no measure, and it names the files after the release
-      and writes a checksum beside each.</p>
+      first, it holds each book, in every language, to a number of
+      pages the English one had long ago, a floor and no measure, and
+      it names the files after the release and writes a checksum beside
+      each.</p>
 </section>
 <section id="dev-books-outfit" class="section">
 <h2 class="title"><span class="label">20.9. </span>The Books' Copy of the Outfit</h2>
@@ -1088,6 +1102,11 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
           for this book its terms in the text, and the measure of its
           book clean.</p>
 </li>
+<li class="listitem"><p class="para">The same chapter in every other language of the books:
+          its template or its file, its entity, its lines in the tables
+          of that language
+          (<a class="xref" href="dev-books.html#dev-books-languages">Section 20.11</a>).</p>
+</li>
 <li class="listitem"><p class="para">The checks of <a class="xref" href="dev-books.html#dev-books-checks">Section 20.6</a>, the
           examples and the corpus of
           <a class="xref" href="dev-books.html#dev-books-examples-corpus">Section 20.3.5</a>, and the three
@@ -1111,16 +1130,21 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
       <code class="filename">tools/<wbr>release-<wbr>book.sh</code>, which refuses a book
       the set has and the list has not; the list of
       <code class="filename">tools/<wbr>release-<wbr>publish.sh</code>, which lays no
-      release out that lacks one of them, with its test
+      release out that lacks one of them, in English or in another
+      language it has a book of, with its test
       <code class="filename">tests/<wbr>release/<wbr>layout.sh</code>; and the
-      README.</p>
+      README. The languages of the books are named in none of them: a
+      release finds the sets the tree has
+      (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.17</a>).</p>
 </section>
 <section id="dev-books-languages" class="section">
 <h2 class="title"><span class="label">20.11. </span>A Set in Another Language</h2>
-<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The books are in English. They are meant to be read in
-      German too, and the tools are made for the day the chapters come.
-      What is built is the form, the check and the argument; no chapter
-      in another language is written.</p>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The books are in English and in German. The English set is
+      the one a change is made in first, and the German set follows it
+      chapter by chapter (<a class="xref" href="dev-books.html#dev-books-languages-step">Section 20.11.1</a>).
+      Nothing here is made for German alone: the form, the checks and
+      the argument are those of any language, and a third one is a
+      third document.</p>
 <p class="para">A set in a language is a second document beside the first,
       at the top of <code class="filename">book/</code>:</p>
 <div class="informaltable">
@@ -1132,18 +1156,23 @@ SET_PDFS=https://example.org/books SET_PDF_PREFIX=dazzle-<span class="n">2027</s
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/d</span>azzle-<wbr>book.xml</code></td>
-<td class="entry"><code class="filename made">book<span class="nb">/d</span>azzle-<wbr>book<wbr>.de.xml</code>,
+<td class="entry"><code class="filename">book<span class="nb">/d</span>azzle-<wbr>book<wbr>.de.xml</code>,
               its <code class="tag">set</code> saying
               <code class="literal">xml:lang="de"</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/c</span>hapters/</code><var class="replaceable">name</var><code class="literal">.xml</code></td>
-<td class="entry"><code class="filename made">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code><var class="replaceable">name</var><code class="literal">.xml</code></td>
+<td class="entry"><code class="filename">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code><var class="replaceable">name</var><code class="literal">.xml</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>rc/</code><var class="replaceable">name</var><code class="literal">.xml</code></td>
-<td class="entry"><code class="filename made">book<span class="nb">/s</span>rc<span class="nb">/d</span>e/</code><var class="replaceable">name</var><code class="literal">.xml</code></td>
+<td class="entry"><code class="filename">book<span class="nb">/s</span>rc<span class="nb">/d</span>e/</code><var class="replaceable">name</var><code class="literal">.xml</code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>rc/<wbr>index.txt</code></td>
-<td class="entry"><code class="filename made">book<span class="nb">/s</span>rc/<wbr>de/<wbr>index.txt</code></td>
+<td class="entry"><code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>index.txt</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code></td>
+<td class="entry"><code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>lines.txt</code> and
+              <code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>words.txt</code>
+              (<a class="xref" href="dev-books.html#dev-books-languages-words">Section 20.11.3</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1173,7 +1202,7 @@ book/tools/<span class="k">set</span>.sh pdf <var class="replaceable">out-dir</v
 <p class="para">Asked for a language there is no set in, the script says so
       and fails:</p>
 <pre class="screen">
-set: FAIL -- there is no set in "de": book/dazzle-book.de.xml is not there</pre>
+set: FAIL -- there is no set in "fr": book/dazzle-book.fr.xml is not there</pre>
 <section id="dev-books-languages-step" class="section">
 <h3 class="title"><span class="label">20.11.1. </span>The Two Sets Stay in Step by Their IDs</h3>
 <p class="para">A translation falls behind in ways nobody sees: a section
@@ -1217,9 +1246,10 @@ set: FAIL -- there is no set in "de": book/dazzle-book.de.xml is not there</pre>
 </div>
 <p class="para">With no second set the script says that there is nothing
         to hold, and <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py
-        <span class="nb">--c</span>heck</kbd> runs it every time, so the day a German
-        set is laid into the tree it is held without anything being
-        switched on. Tried on a copy of the English set made into a
+        <span class="nb">--c</span>heck</kbd> runs it every time, so the German set is
+        held with every check, and a set in a third language from the
+        day it is laid into the tree, without anything being switched
+        on. Tried on a copy of the English set made into a
         second one and then changed in six places, it said (shown are
         four of its lines):</p>
 <pre class="screen">
@@ -1228,12 +1258,127 @@ src/de/install-working.xml: does not take what src/install-working.xml takes, in
 chapters/de/first-run.xml: the elements with an ID are not those of chapters/first-run.xml: at 4: &#60;section xml:id="first-run-document"&#62; in English, &#60;section xml:id="first-run-dokument"&#62; here
 chapters/de/expressions.xml: is not there, and chapters/expressions.xml is</pre>
 <p class="para">What the check cannot hold is the prose: that a paragraph
-        added in English was added in German. A translation is begun
-        from a commit, and what changed in the English chapters since
-        that commit is what there is to translate.</p>
+        added in English was added in German. The rule is that of a
+        chapter and its template: a change to an English chapter is
+        made in the German chapter of the same name in the same commit.
+        Where that was not done, the history says what there is to
+        translate, chapter by chapter: what changed in the English file
+        since the commit that last wrote the German one.
+        <kbd class="userinput">git log <span class="nb">-1</span> <span class="nb">--f</span>ormat=%h <span class="nb">--</span>
+        book<span class="nb">/s</span>rc/<wbr>de/<wbr>first-<wbr>run.xml</kbd> names that commit, and
+        <kbd class="userinput">git diff</kbd> from it, asked about
+        <code class="filename">book<span class="nb">/s</span>rc/<wbr>first-<wbr>run.xml</code>, shows the changes;
+        for a chapter without a template the two files are those under
+        <code class="filename">book<span class="nb">/c</span>hapters/</code>. The question is good only
+        as long as a German chapter is committed when it is in step,
+        and not for a comma in between: such a commit moves the mark
+        past changes nobody translated.</p>
+</section>
+<section id="dev-books-languages-switch" class="section">
+<h3 class="title"><span class="label">20.11.2. </span>Every Page Leads to the Same Page in the Other Language</h3>
+<p class="para"><span id="dev-books-languages-switch-indexterm-1" class="indexterm"></span>The pages of two sets have the same names, because the IDs
+        are the same, and <kbd class="userinput">book<span class="nb">/t</span>ools/<wbr>set.sh html</kbd>
+        gives every page a switch to the same page in each other
+        language whose set lies in <code class="filename">book/</code>: at the
+        head of the page, a link by the name the language has in
+        itself. An English page leads to
+        <code class="filename made">de<span class="nb">/f</span>irst-<wbr>run.html</code> and the
+        German one back to
+        <code class="filename made">..<span class="nb">/f</span>irst-<wbr>run.html</code>, as the
+        script lays the languages: English in the directory given,
+        every other language in a directory of its name under
+        it.</p>
+<p class="para">The link is the outfit's (<code class="code">%html<span class="nb">-a</span>lternates%</code> in
+        <code class="filename">book<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code>); the
+        script hands it the parameter. For that it first asks the
+        engine which pages the other set has: one run for each other
+        language, which reads that set with the stylesheet of the pages
+        and writes nothing but the names of its pages. So a page the
+        other set has not has no switch, and nothing in the script
+        knows what a page is.</p>
+<p class="para"><kbd class="userinput">SET_ALTERNATES=no</kbd> sets pages without
+        a switch, byte for byte those of a tree with one language: for
+        whoever hands out one language alone, and for whoever lays the
+        languages out otherwise than the script does and defines the
+        parameter behind <code class="option"><span class="nb">-V</span></code>. With languages named
+        (<kbd class="userinput">SET_ALTERNATES=de</kbd>) only those are
+        switched to. A set that cannot be read fails the run of the
+        other language too, so a broken translation is seen where the
+        pages are made.</p>
+</section>
+<section id="dev-books-languages-words" class="section">
+<h3 class="title"><span class="label">20.11.3. </span>What a Script Writes Into a Chapter Is in the Chapter's Language</h3>
+<p class="para"><span id="dev-books-languages-words-indexterm-1" class="indexterm"></span>Two scripts write prose into a chapter: the index terms and
+        the tables of the reference. For a chapter of another language
+        they take it from three files that lie with its templates, and
+        no English comes in by itself:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>index.txt</code></dt>
+<dd class="listitem"><p class="para">the table of the index terms, in the form of the
+              English one: the same IDs, names and flags, the terms in
+              German, and as the words by which a paragraph is found
+              those of the German paragraph.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>lines.txt</code></dt>
+<dd class="listitem"><p class="para">the line on each name of the language, in the form of
+              <code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code>. It holds every
+              name the tables show, also those that have the language
+              server's line in English: the server speaks English
+              alone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>words.txt</code></dt>
+<dd class="listitem"><p class="para">the words that stand in the scripts, each English
+              text with the German one behind a tab: the heads of the
+              tables, what a value is, and what the index says a name
+              is, <span class="quote">“(procedure)”</span>, <span class="quote">“(flow object
+              class)”</span>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The rule: a line, a term or a word that comes in in English
+        comes in in every language. A chapter that needs one its
+        language has not is not made, and
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> names the file and
+        what it lacks. Otherwise a German table would have a row in
+        English, and an index a term nobody can look up.</p>
+<p class="para">The check goes further where a mistake would make a chapter
+        all the same. <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code>
+        (<code class="function">held</code>) says a line or a word that is there
+        for nothing, and a line that refers to another section than its
+        English does. <code class="filename">book<span class="nb">/t</span>ools/<wbr>index.py</code>
+        (<code class="function">beside</code>) measures the three indexes of the
+        language as it does the English ones, and then holds the
+        chapters of the two sets side by side: the same number of index
+        terms in every section, and in every paragraph, title and cell
+        of it. That finds a term left out of a chapter written by hand,
+        and a line of the table whose words stand in an earlier
+        paragraph too. The words that only refer to another are not
+        held but counted: which other words a reader may come with is
+        each language's own. Both scripts take a language as an
+        argument, <kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>index.py
+        de</kbd>, and then ask about that one alone.</p>
+<p class="para">Tried on a copy with a line of
+        <code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>lines.txt</code> taken out, a
+        paragraph in <code class="filename">book<span class="nb">/s</span>rc/<wbr>de/<wbr>index.txt</code> named
+        by words it does not say, and an index term taken out of a
+        chapter, the checks said (shown are six of their lines):</p>
+<pre class="screen">
+de/first-run IS NOT MADE:
+  src/de/index.txt: [paragraph] command line; form of a command: first-run-fot has no paragraph that says: kein solcher Absatz
+de/appendix-procedures IS NOT MADE:
+  src/de/lines.txt has no line for the procedure append
+index: de: dev-fot: dev-fot-interface has 3 index terms, and 4 in English
+index: de: dev-fot: dev-fot-interface, block 2: no term -- in English: FotSink</pre>
 </section>
 <section id="dev-books-languages-open" class="section">
-<h3 class="title"><span class="label">20.11.2. </span>What a Second Language Still Needs</h3>
+<h3 class="title"><span class="label">20.11.4. </span>What a Third Language Needs, and What Is Open</h3>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">A third language needs its words twice: its file of
@@ -1243,28 +1388,28 @@ chapters/de/expressions.xml: is not there, and chapters/expressions.xml is</pre>
             takes its words from that table by the language of the
             element it stands under, as the outfit's own words are
             taken; English and German are there, and a language that
-            is not reads the English words.</p>
+            is not reads the English words. The file of words begins
+            with the name the language has in itself
+            (<code class="literal">language<span class="nb">-n</span>ame</code>), which the switch of a
+            page says; a language without one is switched to by its
+            code.</p>
 </li>
-<li class="listitem"><p class="para">The words the scripts write into a chapter: the index
-            says what a name is, <span class="quote">“(procedure)”</span>,
-            <span class="quote">“(flow object class)”</span>, and the tables of the
-            reference have their heads and the lines of
-            <code class="filename">book<span class="nb">/s</span>rc/<wbr>lines.txt</code>, all in English in
-            <code class="filename">book<span class="nb">/t</span>ools/<wbr>index.py</code> and
-            <code class="filename">book<span class="nb">/t</span>ools/<wbr>reference.py</code>.</p>
+<li class="listitem"><p class="para">It needs the three files of
+            <a class="xref" href="dev-books.html#dev-books-languages-words">Section 20.11.3</a>, which begin as
+            copies of the German ones.</p>
 </li>
-<li class="listitem"><p class="para">A way from a page to the same page in the other
-            language. The pages of two sets have the same names,
-            because the IDs are the same, so the address is known;
-            nothing writes the link yet.</p>
+<li class="listitem"><p class="para">The files of a release need nothing for it: the script
+            finds the sets of the tree, and a book in another language
+            hangs beside the English one with the language before its
+            ending, <code class="filename made"><span class="nb">-u</span>ser.de.pdf</code>. One
+            line in the text of a release has words for a language and
+            is written by hand
+            (<a class="xref" href="dev-release.html#dev-release-languages">Section 19.12.17</a>).</p>
 </li>
-<li class="listitem"><p class="para">Patterns for parting words, if the German books are to
-            be set with them, on the machine of a release; none is in
-            the repository.</p>
-</li>
-<li class="listitem"><p class="para">The files a release hangs on itself:
-            <code class="filename">tools/<wbr>release-<wbr>book.sh</code> sets the English
-            set alone.</p>
+<li class="listitem"><p class="para">Open: patterns for parting words. The German books are
+            set with every word whole, as the English ones are; the
+            machine of a release has no patterns, and none is in the
+            repository.</p>
 </li>
 </ul>
 </div>
@@ -1285,7 +1430,8 @@ chapters/de/expressions.xml: is not there, and chapters/expressions.xml is</pre>
               <code class="option"><span class="nb">--c</span>heck</code></td>
 <td class="entry">chapters against their templates; the index of each
               book; a line for every name of the language; the names
-              of this book; a set in another language</td>
+              of this book; a set in another language, with its index
+              terms, its lines and its words</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
 <td class="entry">every example against what it gave; the engine's
@@ -1309,8 +1455,10 @@ chapters/de/expressions.xml: is not there, and chapters/expressions.xml is</pre>
               <code class="filename">tests/<wbr>release/<wbr>layout.sh</code></td>
 <td class="entry">before a release: the check of the chapters, the
               books set in the fonts asked for, a book for every name
-              the release lays out; and no release laid out that lacks
-              one of the three</td>
+              the release lays out, in every language the tree has a set
+              in; and no release laid out that lacks one of the three,
+              in English or in another language it has a book
+              of</td>
 </tr>
 </tbody>
 </table>

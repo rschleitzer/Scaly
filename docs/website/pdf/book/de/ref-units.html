@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Einheiten, Koordinaten und Farben – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="part-reference.html" title="Teil II. Referenz">
+<link rel="next" href="ref-document.html" title="Kapitel 9. PdfDocument">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-units.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 8. Einheiten, Koordinaten und Farben</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-document.html" title="Kapitel 9. PdfDocument"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-units.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-units" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Einheiten, Koordinaten und Farben</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-units.html#ref-units-lengths"><span class="label">8.1. </span>Eine Länge ist eine ganze Zahl von Tausendsteln eines Punkts</a></li>
+<li class="section"><a href="ref-units.html#ref-units-coordinates"><span class="label">8.2. </span>Eine Position wird von der linken oberen Ecke aus gemessen</a></li>
+<li class="section"><a href="ref-units.html#ref-units-fonts"><span class="label">8.3. </span>Größen, Breiten und die eigenen Einheiten einer Schrift</a></li>
+<li class="section"><a href="ref-units.html#ref-units-colours"><span class="label">8.4. </span>Farben</a></li>
+<li class="section"><a href="ref-units.html#ref-units-numbers"><span class="label">8.5. </span>Die Nummern, die ein Dokument vergibt</a></li>
+<li class="section"><a href="ref-units.html#ref-units-text"><span class="label">8.6. </span>Text, Bytes und Pfade</a></li>
+</ol>
+</nav>
+<p class="para">Dieser Teil ist die Referenz: was jede Prozedur erwartet und was
+    sie liefert. Sein erstes Kapitel erklärt, was die Zahlen bedeuten,
+    die allen Prozeduren gemeinsam sind.</p>
+<section id="ref-units-lengths" class="section">
+<h2 class="title"><span class="label">8.1. </span>Eine Länge ist eine ganze Zahl von Tausendsteln eines Punkts</h2>
+<p class="para"><span id="ref-units-lengths-indexterm-1" class="indexterm"></span><span id="ref-units-lengths-indexterm-2" class="indexterm"></span>Jede Länge – eine Seitengröße, eine Position, eine
+      Schriftgröße, eine Stärke, ein Radius, ein Abstand – ist ein
+      <code class="literal">int</code> in Tausendsteln eines Punkts. Ein Zoll hat
+      72 Punkt, also gilt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">eine Länge</th>
+<th class="entry" scope="col">in Tausendsteln eines Punkts</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ein Punkt</td>
+<td class="entry">1000</td>
+</tr>
+<tr class="row"><td class="entry">ein Zoll</td>
+<td class="entry">72000</td>
+</tr>
+<tr class="row"><td class="entry">ein Millimeter</td>
+<td class="entry">72000 / 25,4, etwa 2835</td>
+</tr>
+<tr class="row"><td class="entry">ein Zentimeter</td>
+<td class="entry">etwa 28346</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="ref-units-lengths-indexterm-3" class="indexterm"></span><span id="ref-units-lengths-indexterm-4" class="indexterm"></span><span id="ref-units-lengths-indexterm-5" class="indexterm"></span>Die üblichen Papierformate, hochkant, auf ganze
+      Einheiten gerundet:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Format</th>
+<th class="entry" scope="col">Breite</th>
+<th class="entry" scope="col">Höhe</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">A3 (297 mal 420 mm)</td>
+<td class="entry">841890</td>
+<td class="entry">1190551</td>
+</tr>
+<tr class="row"><td class="entry">A4 (210 mal 297 mm)</td>
+<td class="entry">595276</td>
+<td class="entry">841890</td>
+</tr>
+<tr class="row"><td class="entry">A5 (148 mal 210 mm)</td>
+<td class="entry">419528</td>
+<td class="entry">595276</td>
+</tr>
+<tr class="row"><td class="entry">Letter (8,5 mal 11 Zoll)</td>
+<td class="entry">612000</td>
+<td class="entry">792000</td>
+</tr>
+<tr class="row"><td class="entry">Legal (8,5 mal 14 Zoll)</td>
+<td class="entry">612000</td>
+<td class="entry">1008000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Bei einem querliegenden Blatt sind die beiden Zahlen
+      vertauscht. Das Programm <code class="literal">first-<wbr>units</code> aus
+      <a class="xref" href="first.html">Kapitel 1</a> zeigt eine Funktion, die Millimeter
+      umrechnet.</p>
+<p class="para">In der Datei steht eine Länge in Punkt, mit so vielen ihrer
+      drei Nachkommastellen, wie nicht null sind: 72000 wird als
+      <code class="literal">72</code> geschrieben, 500 als
+      <code class="literal">0.5</code>, 595276 als <code class="literal">595.276</code>.
+      Gerundet wird dabei nichts.</p>
+</section>
+<section id="ref-units-coordinates" class="section">
+<h2 class="title"><span class="label">8.2. </span>Eine Position wird von der linken oberen Ecke aus gemessen</h2>
+<p class="para"><span id="ref-units-coordinates-indexterm-1" class="indexterm"></span>x wächst nach rechts und y nach unten, beide von der linken
+      oberen Ecke der offenen Seite aus. Die Datei selbst zählt von der
+      linken unteren Ecke; das Paket rechnet jedes y mit der Höhe der
+      offenen Seite um.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Text</dt>
+<dd class="listitem"><p class="para"><span id="ref-units-coordinates-indexterm-2" class="indexterm"></span>wird mit dem linken Ende seiner Grundlinie an die
+            Position gesetzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Rechteck, ein Bild, ein Link</dt>
+<dd class="listitem"><p class="para">ist durch seine linke obere Ecke, seine Breite und seine
+            Höhe gegeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Kreis</dt>
+<dd class="listitem"><p class="para">ist durch seinen Mittelpunkt und seinen Radius
+            gegeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Linie, ein Punkt eines Pfads</dt>
+<dd class="listitem"><p class="para">ist durch die zugehörigen Punkte gegeben. Die Stärke
+            einer Linie liegt je zur Hälfte auf beiden Seiten dieser
+            Punkte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Sprungziel</dt>
+<dd class="listitem"><p class="para">ist eine Höhe auf seiner Seite, also nur ein y.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nichts hält ein Seitenelement auf der Seite fest: Eine Position
+      darf negativ sein oder jenseits der Seitengröße liegen, und was
+      außerhalb liegt, steht in der Datei und wird nicht gezeigt.</p>
+</section>
+<section id="ref-units-fonts" class="section">
+<h2 class="title"><span class="label">8.3. </span>Größen, Breiten und die eigenen Einheiten einer Schrift</h2>
+<p class="para"><span id="ref-units-fonts-indexterm-1" class="indexterm"></span><span id="ref-units-fonts-indexterm-2" class="indexterm"></span>Eine Schriftgröße ist eine Länge wie jede andere: 12000 sind
+      zwölf Punkt. Was für eine Schriftgröße gemessen wird – mit
+      <code class="function">text_width</code>,
+      <code class="function">unkerned_<wbr>width</code>,
+      <code class="function">line_height</code>, <code class="function">descent</code>,
+      <code class="function">underline</code>,
+      <code class="function">score_<wbr>thickness</code>, <code class="function">strike</code>
+      und <code class="function">cap_height</code> –, wird in der Einheit
+      geliefert, in der die Größe angegeben war. Wer Tausendstel eines
+      Punkts übergibt, bekommt Tausendstel eines Punkts.</p>
+<p class="para">Drei Funktionen liefern ihren Wert stattdessen in den eigenen
+      Einheiten der Schrift, weil sie wiedergeben, was in der Schrift
+      steht, und keine Größe erwarten: <code class="function">advance</code>, die Breite
+      eines einzelnen Zeichens; <code class="function">kern</code>, die
+      Verschiebung eines Paars; und <code class="function">math_value</code>.
+      <code class="function">units</code> liefert, wie viele dieser Einheiten die
+      Schriftgröße ausmachen: 1000 bei einer Standardschrift, bei einer
+      übergebenen Schrift das, was ihre Datei angibt, oft 1000 oder 2048.
+      Die Breite bei einer bestimmten Größe ist der Vorschub mal die
+      Größe, geteilt durch die Einheiten.</p>
+<p class="para">Divisionen sind ganzzahlig und lassen den Rest fallen. Eine
+      Breite wird aus der Summe der Vorschübe und Unterschneidungen eines
+      Textlaufs berechnet und nur einmal am Ende geteilt; ein langer
+      Textlauf ist deshalb so genau wie ein kurzer.</p>
+</section>
+<section id="ref-units-colours" class="section">
+<h2 class="title"><span class="label">8.4. </span>Farben</h2>
+<p class="para"><span id="ref-units-colours-indexterm-1" class="indexterm"></span>Farben bestehen aus Rot, Grün und Blau. Angegeben werden sie
+      auf zwei Arten:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">set_color</code>,
+          <code class="function">fill_rectangle</code> und
+          <code class="function">fill_circle</code> erwarten drei Zahlen, jede
+          von 0 bis 255.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">begin_path</code> erwartet eine Farbe als
+          eine einzige Zahl, <code class="literal">0xRRGGBB</code>: Rot steht im
+          höchsten ihrer drei Bytes. Hier bedeutet -1 keine Farbe: Der
+          Pfad wird nicht gefüllt, oder seine Linie wird nicht
+          gezeichnet.</p>
+</li>
+</ul>
+</div>
+<p class="para">In der Datei steht eine Farbe als drei Zahlen von 0 bis 1 mit
+      drei Nachkommastellen; ein Farbanteil von 200 wird als
+      <code class="literal">0.784</code> geschrieben. Jeder der 256 Werte ergibt
+      eine eigene Zahl. Ein Farbanteil unter 0 zählt als 0, einer über
+      255 als 255. Von der einen Zahl, die
+      <code class="function">begin_path</code> erwartet, zählen die drei
+      niedrigsten Bytes, und jede negative Zahl bedeutet keine Farbe.
+      Seitenelemente stehen im Farbraum der Bildschirme, DeviceRGB; einen
+      anderen gibt es nicht.</p>
+</section>
+<section id="ref-units-numbers" class="section">
+<h2 class="title"><span class="label">8.5. </span>Die Nummern, die ein Dokument vergibt</h2>
+<p class="para"><span id="ref-units-numbers-indexterm-1" class="indexterm"></span><span id="ref-units-numbers-indexterm-2" class="indexterm"></span>Schriften, Bilder und Einträge der Gliederung werden mit
+      Nummern bezeichnet, jede ein <code class="literal">int</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Schrift</dt>
+<dd class="listitem"><p class="para">0 bis 11 sind die Standardschriften
+            (<a class="xref" href="ref-font.html">Kapitel 10</a>). Die einem Dokument übergebenen
+            Schriften haben die Nummern 12, 13 und so weiter, in der
+            Reihenfolge, in der sie übergeben wurden; diese Nummern
+            gelten nur in diesem Dokument.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Bild</dt>
+<dd class="listitem"><p class="para">0, 1 und so weiter, in der Reihenfolge, in der ein
+            Dokument die Bilder angenommen hat, gleich welcher Art sie
+            sind. <code class="function">clear</code> vergisst die Bilder, und die
+            Zählung beginnt von vorn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Eintrag der Gliederung</dt>
+<dd class="listitem"><p class="para">0, 1 und so weiter, in der Reihenfolge, in der die
+            Einträge hinzugefügt wurden. <code class="function">clear</code>
+            vergisst auch sie.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Seite</dt>
+<dd class="listitem"><p class="para">hat keine Nummer, die ein Programm sich merkt. Wo eine
+            Seite genannt wird – in <code class="function">add_page_<wbr>label</code>
+            und in der Antwort von
+            <code class="function">destination_page</code> –, ist die erste Seite
+            0.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="ref-units-numbers-indexterm-3" class="indexterm"></span>-1 ist die Antwort auf das, was nicht angenommen werden konnte
+      oder nicht da ist: eine Datei, die keine Schrift oder kein Bild
+      ist, ein Name, den kein Sprungziel hat. Diese Antwort will geprüft
+      sein. Wird sie weitergereicht, hält sie nichts an und wird auch
+      nirgends gemeldet: Ein Aufruf, der eine Schrift oder ein Bild nennt,
+      die es nicht gibt, tut nichts, und eine Frage danach liefert 0, den
+      Wert falsch oder nichts, oder aber den Wert, den der zugehörige
+      Abschnitt in <a class="xref" href="ref-document.html">Kapitel 9</a> nennt. Ein Programm,
+      das die Antwort nicht prüft, bekommt also Seiten ohne ihren Text
+      oder ihre Bilder und erfährt davon kein Wort.</p>
+</section>
+<section id="ref-units-text" class="section">
+<h2 class="title"><span class="label">8.6. </span>Text, Bytes und Pfade</h2>
+<p class="para"><span id="ref-units-text-indexterm-1" class="indexterm"></span><span id="ref-units-text-indexterm-2" class="indexterm"></span>Text ist überall UTF-8, wo das Paket ihn erwartet: der
+      gesetzte Text, ein Titel, der Titel eines Eintrags der Gliederung.
+      Er wird als <code class="literal">Slice[u8]</code> übergeben, als Folge von
+      Bytes; ein Zeichenkettenliteral eines Programms ist eine solche. Ein
+      Byte, mit dem kein UTF-8-Zeichen beginnt, gilt als U+FFFD, das
+      Ersatzzeichen, das eine Standardschrift nicht hat. Auch die Namen
+      von Sprungzielen und die Adressen von Links sind Bytes; ein Name
+      bleibt am besten bei ASCII-Buchstaben, Ziffern, Bindestrichen,
+      Unterstrichen und Punkten, die unverändert in die Datei
+      kommen.</p>
+<p class="para">Die Bytes einer Schriftdatei oder einer Bilddatei sind
+      ebenfalls ein <code class="literal">Slice[u8]</code>:
+      <code class="literal">File.read_<wbr>to_<wbr>string(path).as_<wbr>slice()</code> liest eine
+      Datei. Der Pfad, den <code class="function">write</code> erwartet, und die
+      Pfade, die <code class="classname">PdfFontFiles</code> erwartet und
+      liefert, sind Werte des Typs <code class="literal">String</code>.</p>
+<p class="para">Ein einzelnes Zeichen ist ein <code class="literal">u32</code>, nämlich
+      seine Nummer in Unicode: <code class="literal">0x20AC</code> für das
+      Eurozeichen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil II. Referenz</span></a><a rel="next" class="next" href="ref-document.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. PdfDocument</span></a></nav>
+</footer>
+</body>
+</html>

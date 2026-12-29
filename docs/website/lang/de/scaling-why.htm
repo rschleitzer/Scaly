@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Warum Scaly skalieren kann – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="next" href="scaling-loops.htm" title="Kapitel 4. Schleifen auf allen Kernen">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-why.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 3. Warum Scaly skalieren kann</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-loops.htm" title="Kapitel 4. Schleifen auf allen Kernen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-why.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-why" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Warum Scaly skalieren kann</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-why.htm#scaling-why-overview"><span class="label">3.1. </span>Zwei Runden gleichzeitig</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-functions"><span class="label">3.2. </span>Funktionen lesen, Prozeduren schreiben</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-mutable"><span class="label">3.3. </span>Eine Prozedur sagt, was sie schreibt</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-regions"><span class="label">3.4. </span>Speicher, den sich die Kerne nicht teilen</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-same"><span class="label">3.5. </span>Dasselbe Programm auf einem Kern</a></li>
+</ol>
+</nav>
+<section id="scaling-why-overview" class="section">
+<h2 class="title"><span class="label">3.1. </span>Zwei Runden gleichzeitig</h2>
+<p class="para">Zwei Runden einer Schleife dürfen gleichzeitig laufen, wenn keine
+      sehen kann, was die andere tut: Keine schreibt etwas, das die andere
+      liest, und keine tut etwas, dessen Reihenfolge die Welt außerhalb des
+      Programms bemerken kann – eine Zeile ausgeben, eine Datei schreiben, eine
+      Anfrage beantworten. Ein Compiler, der das für eine Schleife beweisen
+      kann, kann ihre Runden auf alle Kerne des Rechners verteilen, und das
+      Programm bemerkt den Unterschied nur an der Uhr.</p>
+<p class="para">Die meisten Sprachen geben dem Compiler keine Möglichkeit, das zu
+      beweisen. Jeder Aufruf kann über jeden Zeiger schreiben, der ihm
+      übergeben wurde, eine globale Variable ändern oder etwas ausgeben.
+      Deshalb wird paralleler Code von Hand geschrieben, mit Threads, Sperren
+      und einer Bibliothek, und ob er stimmt, ist Sache des
+      Programmierers. <span id="scaling-why-overview-indexterm-1" class="indexterm"></span>Scaly gibt dem Compiler drei Tatsachen an die Hand und
+      prüft jede von ihnen bei jedem Kompilieren: Was eine Routine schreiben
+      darf, gehört zu ihrer Deklaration; eine <code class="code">function</code> schreibt
+      nichts und führt keine Ein- oder Ausgabe aus; und der Speicher gehört zu
+      Regionen statt zu einem einzigen Heap, den sich alle Kerne teilen. Ein
+      Programm schreibt nicht mehr als eine einfache
+      <code class="code">for</code>-Schleife; ob ihre Runden parallel laufen, entscheidet
+      der Compiler.</p>
+<p class="para">Dieser Teil des Buchs zeigt, was ein Programm davon hat, mit einem
+      Kapitel für jede Art zu skalieren: Schleifen auf allen Kernen, Rekursion,
+      die sich gabelt, die Spuren (Lanes) eines Kerns, viele Verbindungen
+      gleichzeitig, die Grafikkarte und mehr als ein Rechner. Im Mittelpunkt jedes Kapitels
+      steht ein Programm, das Sie ausführen können. Dieses Kapitel handelt von
+      den drei Tatsachen.</p>
+</section>
+<section id="scaling-why-functions" class="section">
+<h2 class="title"><span class="label">3.2. </span>Funktionen lesen, Prozeduren schreiben</h2>
+<p class="para">Eine <code class="code">function</code> liest ihre Argumente und gibt einen Wert
+      zurück. <span id="scaling-why-functions-indexterm-1" class="indexterm"></span><span id="scaling-why-functions-indexterm-2" class="indexterm"></span>Das ist keine Konvention, sondern eine Regel, die der Compiler
+      durchsetzt: Eine Funktion schreibt nichts, was über ihre Parameter
+      erreichbar ist, liest keine globale Variable, die sich ändern kann, und
+      führt keine Ein- oder Ausgabe aus – auch nicht durch die Routinen, die
+      sie aufruft. Eine Funktion, die etwas ausgibt, wird abgelehnt:</p>
+<pre class="programlisting fragment">
+<code>function shout(word: String) returns String
+{
+    print word          ; error: function shout performs I/O
+    word
+}</code></pre>
+<p class="para">Der Aufruf einer Funktion ist also eine Frage mit einer Antwort und
+      sonst nichts, und zwei solche Aufrufe können nebeneinander laufen. Im
+      folgenden Programm berechnet jede Runde der ersten Schleife ein Quadrat
+      und legt es auf einen eigenen Platz; die zweite Schleife zählt die
+      Quadrate zusammen:</p>
+<pre class="programlisting">
+<code>function square(x: int) returns int
+    x * x
+
+let n 1000
+var squares Vector[int](n as size_t)
+for i in n
+    squares.put(i as size_t, square(i))
+
+var total 0
+for s in squares
+    total := total + s
+print "sum of squares below `n`: `total`"</code></pre>
+<pre class="screen">
+$ scaly run squares.scaly
+sum of squares below 1000: 332833500
+$ scalyc --task-plan squares.scaly
+task-plan: 2 for-loops, 2 parallelizable
+task-plan: squares.scaly:6:1: parallel
+task-plan: squares.scaly:10:1: parallel
+$ SCALY_WORKERS=1 scaly run squares.scaly
+sum of squares below 1000: 332833500</pre>
+<p class="para"><code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> <span id="scaling-why-functions-indexterm-3" class="indexterm"></span>zeigt, wie der Compiler für jedes
+      <code class="code">for</code> der Datei entschieden hat: Beide Schleifen laufen
+      parallel. Die erste schreibt in <code class="code">squares</code>, das nicht in der
+      Schleife entstanden ist – aber jede Runde nur auf den Platz, den ihr
+      eigenes <code class="code">i</code> nennt. Keine zwei Runden schreiben also an
+      dieselbe Stelle. Die zweite ist eine Summe, und der Compiler weiß, wie er
+      eine Summe aufteilt und wieder zusammensetzt; <a class="xref" href="scaling-loops.htm">Kapitel 4</a>
+      sagt, welche Schleifen er parallel laufen lässt und welche er so lässt,
+      wie sie sind. Der letzte Befehl führt das Programm auf einem Kern aus;
+      warum es dasselbe ausgibt, steht in
+      <a class="xref" href="scaling-why.htm#scaling-why-same">Abschnitt 3.5</a>.</p>
+</section>
+<section id="scaling-why-mutable" class="section">
+<h2 class="title"><span class="label">3.3. </span>Eine Prozedur sagt, was sie schreibt</h2>
+<p class="para">Eine <code class="code">procedure</code> <span id="scaling-why-mutable-indexterm-1" class="indexterm"></span><span id="scaling-why-mutable-indexterm-2" class="indexterm"></span>darf etwas verändern, und ihre Deklaration
+      sagt, was: Jeder Parameter, den sie schreibt, ist mit
+      <code class="code">mutable</code> gekennzeichnet, auch der Empfänger
+      <code class="code">this</code>, <span id="scaling-why-mutable-indexterm-3" class="indexterm"></span>und jede globale Variable, die sie schreibt, wird hinter ihrer
+      Signatur genannt. Der Compiler vergleicht diese Angaben mit dem Rumpf,
+      sie können also nicht lügen (<a class="xref" href="types.htm#types-params-mutation">Abschnitt 16.8.2</a>).
+      Eine Schleife, die ihren eigenen Zustand einer Prozedur übergibt, die ihn
+      schreibt, behält ihre Reihenfolge – hier fügt jede Runde demselben
+      <code class="code">log</code> etwas hinzu:</p>
+<pre class="programlisting">
+<code>procedure record(mutable log: Array[int], value: int)
+    log.add(value)
+
+var log Array[int]()
+for i in 5
+    record(log, i * i)
+print "`log.length` entries, the last one `log[4]`"</code></pre>
+<pre class="screen">
+$ scaly run record.scaly
+5 entries, the last one 16
+$ scalyc --task-plan record.scaly
+task-plan: 1 for-loops, 0 parallelizable
+task-plan: record.scaly:5:1: blocked: transitively impure call record</pre>
+<p class="para"><span id="scaling-why-mutable-indexterm-4" class="indexterm"></span>Eine Schleife, die etwas ausgibt, behält ihre Reihenfolge aus
+      demselben Grund: <code class="code">print</code> ist eine Prozedur, die in die Welt
+      außerhalb des Programms wirkt, und die Zeilen erscheinen in der
+      Reihenfolge, in der die Runden geschrieben sind.</p>
+<pre class="programlisting">
+<code>for i in 3
+    print "round `i`"</code></pre>
+<pre class="screen">
+round 0
+round 1
+round 2</pre>
+<p class="para">Nichts davon ist ein Fehler. Kann der Compiler nicht beweisen, dass die
+      Runden einer Schleife voneinander unabhängig sind, läuft eine Runde nach
+      der anderen, wie die Schleife geschrieben ist, und das Programm bedeutet in beiden Fällen
+      dasselbe; nur <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> zeigt den Unterschied.</p>
+</section>
+<section id="scaling-why-regions" class="section">
+<h2 class="title"><span class="label">3.4. </span>Speicher, den sich die Kerne nicht teilen</h2>
+<p class="para"><span id="scaling-why-regions-indexterm-1" class="indexterm"></span><span id="scaling-why-regions-indexterm-2" class="indexterm"></span>Die dritte Tatsache betrifft den Speicher. In Scaly gibt es keinen
+      Heap, auf dem jeder Teil eines Programms seine Werte anlegt und den ein
+      Garbage Collector aufräumt. Der Speicher gehört zu Regionen – Speicherseiten, die
+      einem Aufruf gehören oder einem Besitzer, der länger lebt –, und eine
+      Region wird als Ganzes freigegeben. Der Compiler ermittelt, zu welcher
+      Region jeder Wert gehört, und eine Escape-Prüfung lehnt ein Programm ab,
+      in dem ein Wert seine Region überleben würde
+      (<a class="xref" href="types.htm#types-lifetimes">Abschnitt 16.14</a>; woher die Idee stammt, erzählt
+      <a class="xref" href="appendix-heritage.htm#heritage-memory">Abschnitt D.5</a>).</p>
+<p class="para">Für eine Schleife auf vielen Kernen heißt das: Es gibt nichts, wofür
+      die Kerne anstehen müssten. Ein Worker legt seine Werte auf eigenen
+      Speicherseiten an. Die Runden stehen also nicht vor einem gemeinsamen
+      Allokator Schlange, und es gibt keinen Garbage Collector, der alle Kerne
+      anhalten muss, um den ganzen Speicher durchzusehen. Was eine Runde
+      aufbaut und nicht mehr braucht, verschwindet mit ihrer Seite; was eine
+      Runde aufbaut und die Schleife behält
+      (<a class="xref" href="scaling-loops.htm#scaling-loops-kept">Abschnitt 4.5</a>), geht an die Region des Codes um
+      die Schleife über.</p>
+</section>
+<section id="scaling-why-same" class="section">
+<h2 class="title"><span class="label">3.5. </span>Dasselbe Programm auf einem Kern</h2>
+<p class="para"><span id="scaling-why-same-indexterm-1" class="indexterm"></span>Weil eine Schleife nur dann parallel läuft, wenn ihre Runden
+      einander nicht sehen können, gibt ein Programm auf einem Kern dasselbe
+      aus wie auf allen. Die Umgebungsvariable <code class="envar">SCALY_<wbr>WORKERS</code>
+      <span id="scaling-why-same-indexterm-2" class="indexterm"></span>begrenzt, wie viele Kerne ein Programm benutzt; mit
+      <kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd> führt es jede Schleife auf einem
+      einzigen aus, wie der letzte Befehl bei <code class="filename">squares<wbr>.scaly</code>
+      es getan hat. So messen Sie auch, was die übrigen Kerne bringen.</p>
+<p class="para">Jedes Programm dieses Teils wird auf diese Weise geprüft: Was es auf
+      allen Kernen und auf einem ausgibt, ist die Ausgabe, die daneben
+      abgedruckt ist.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil II. Skalieren</span></a><a rel="next" class="next" href="scaling-loops.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Schleifen auf allen Kernen</span></a></nav>
+</footer>
+</body>
+</html>

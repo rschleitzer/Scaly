@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang D. Auf den Schultern von Riesen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-user.htm" title="Benutzerhandbuch">
+<link rel="prev" href="appendix-bootstrap.htm" title="Anhang C. Die Geschichte des Bootstraps und der Seed">
+<link rel="next" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../appendix-heritage.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang D. Auf den Schultern von Riesen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="appendix-bootstrap.htm" title="Anhang C. Die Geschichte des Bootstraps und der Seed"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.htm" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-index.htm" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../appendix-heritage.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="appendix-heritage" class="appendix">
+<h1 class="title"><span class="label">Anhang D. </span>Auf den Schultern von Riesen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="appendix-heritage.htm#heritage-lexical"><span class="label">D.1. </span>Der Text eines Programms</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-bindings"><span class="label">D.2. </span>Namen und Werte</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-control"><span class="label">D.3. </span>Kontrollfluss</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-types"><span class="label">D.4. </span>Typen und Definitionen</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-memory"><span class="label">D.5. </span>Speicher</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-scaling"><span class="label">D.6. </span>Skalieren von selbst</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-modules"><span class="label">D.7. </span>Module und Pakete</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-cql"><span class="label">D.8. </span>Ein unerwarteter Vorfahr</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-own"><span class="label">D.9. </span>Und was ist Scalys Eigenes?</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-implementation"><span class="label">D.10. </span>Die Umsetzung</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.heritage" class="indexterm"></span>Kaum etwas in Scaly ist neu. Fast jede Schreibweise und fast jeden
+    Mechanismus hat jemand anders erfunden, oft vor Jahrzehnten, und zu Scaly
+    kamen sie über eine Kette von Sprachen, von denen jede behielt, was sich
+    bewährt hatte. Dieser Anhang folgt diesen Ketten: Er nennt für jede
+    Einzelheit die Sprache oder die Arbeit, in der die Idee zuerst auftrat,
+    soweit sich das sagen lässt, und die Sprachen, die sie weitertrugen.</p>
+<p class="para">Zwei Vorbehalte. Ein erstes Auftreten ist schwer zu beweisen – taucht
+    eine frühere Quelle auf, ist dieser Anhang falsch und muss berichtigt
+    werden. Und ein Eintrag sagt, woher eine Idee stammt, nicht, dass der Autor
+    von Scaly sie von dort genommen hat: Viele dieser Ideen kamen aus zweiter
+    oder dritter Hand, und manche wurden noch einmal gefunden, bevor ihre
+    Geschichte nachgeschlagen wurde.</p>
+<section id="heritage-lexical" class="section">
+<h2 class="title"><span class="label">D.1. </span>Der Text eines Programms</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Kommentare, die mit <code class="literal">;</code> beginnen</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-1" class="indexterm"></span><span id="heritage-lexical-indexterm-2" class="indexterm"></span>Das Semikolon leitet seit den 1960er Jahren in den meisten
+          Assemblersprachen einen Kommentar ein, ebenso in Lisp und seinen
+          Nachkommen. Scaly hat es von Scheme: Der Parser des Compilers selbst
+          wird von Stylesheets erzeugt, die in DSSSL geschrieben sind, einem
+          Scheme-Dialekt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Blockkommentare <code class="literal">;* … *;</code></dt>
+<dd class="listitem"><p class="para">Das klammernde Paar mit einem Stern ist
+          <code class="literal"><span class="nb">/*</span> … */</code> aus PL/I (1964), das durch B und C überall
+          üblich wurde. Scaly behält die Form und tauscht den Schrägstrich
+          gegen sein eigenes Kommentarzeichen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Zeile als Anweisung, der Doppelpunkt zwischen zweien in einer Zeile</dt>
+<dd class="listitem"><p class="para">Dass ein Zeilenumbruch eine Anweisung beendet, ist so alt
+          wie Fortran (1957). Eine zweite Anweisung hinter einem Doppelpunkt in
+          dieselbe Zeile zu schreiben, war in den BASIC-Dialekten der 1970er
+          Jahre üblich.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Blöcke in geschweiften Klammern</dt>
+<dd class="listitem"><p class="para">Die Blockstruktur – eine Gruppe von Anweisungen, die als
+          eine einzige zählt und eigene Namen hat – stammt aus ALGOL 60, dort
+          <code class="literal">begin</code> … <code class="literal">end</code> geschrieben. CPL
+          klammerte seine Blöcke mit dem Paragraphenzeichen, BCPL mit
+          <code class="literal">$(</code> und <code class="literal">$)</code> und B (Ken Thompson,
+          1969) mit den geschweiften Klammern, die C an alle weitergab. Jede
+          geschweifte Klammer in einer eigenen Zeile zu öffnen, ist der Stil,
+          der nach Eric Allman benannt ist und durch seine BSD-Quellen bekannt
+          wurde; er erhält die senkrechte Ausrichtung von
+          <code class="literal">begin</code> und <code class="literal">end</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Operatoren sind Bezeichner</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-3" class="indexterm"></span><span id="heritage-lexical-indexterm-4" class="indexterm"></span>Dass ein Operator ein gewöhnlicher Name aus Operatorzeichen
+          ist und seine Bedeutung eine gewöhnliche Definition, ist die Art von
+          ML und Haskell und der binären Nachrichten von Smalltalk; Scala hat
+          gezeigt, dass dieser Gedanke eine ganze Sprache trägt, ohne dass ein
+          einziger Operator in die Grammatik eingebaut ist. Die Wörter
+          <code class="literal">and</code>, <code class="literal">or</code> und
+          <code class="literal">not</code> sind die logischen Operatoren von ALGOL 60 in
+          der Schreibweise, die ihnen ALGOL 68 und Pascal gaben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">=</code> vergleicht, <code class="literal">&#60;&#62;</code> heißt ungleich</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-5" class="indexterm"></span><span id="heritage-lexical-indexterm-6" class="indexterm"></span><span id="heritage-lexical-indexterm-7" class="indexterm"></span>Das Gleichheitszeichen für die Gleichheit stammt aus der
+          Mathematik, und ALGOL 60 hielt daran fest, indem es der Zuweisung ein
+          eigenes Zeichen gab. Mit <code class="literal">&#60;&#62;</code> schreiben Pascal,
+          BASIC und SQL das ≠ von ALGOL auf einer Tastatur, die dieses Zeichen
+          nicht hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Vorrang</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-8" class="indexterm"></span>Die Ordnung der Stufen – Multiplikation vor Addition, dann
+          Schiebeoperationen, Vergleiche, Gleichheit und darunter die bitweisen
+          Operatoren – ist die Tabelle von C, das sie von B hat. Im Compiler
+          ist sie keine Tabelle: Die Stufen stehen in der Standardbibliothek
+          als Typen, deren Werte auf das warten, was folgt, und nach ihnen
+          liest der Planner eine Operation.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Hexadezimale Literale mit <code class="literal">0x</code></dt>
+<dd class="listitem"><p class="para">C.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">In eine Zeichenkette eingebettete Ausdrücke</dt>
+<dd class="listitem"><p class="para">Die Interpolation stammt aus der Unix-Shell, in der
+          <code class="literal">$name</code> zwischen doppelten Anführungszeichen durch
+          seinen Wert ersetzt wird; Perl, Ruby und Swift haben sie von Namen
+          auf Ausdrücke erweitert. Auch der Backtick als Zeichen für etwas, das
+          an Ort und Stelle ausgewertet wird, kommt aus der
+          Shell.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-bindings" class="section">
+<h2 class="title"><span class="label">D.2. </span>Namen und Werte</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Zuweisung <code class="literal">:=</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-1" class="indexterm"></span><span id="heritage-bindings-indexterm-2" class="indexterm"></span><span id="heritage-bindings-indexterm-3" class="indexterm"></span>ALGOL 58, der vorläufige Bericht, der ALGOL 60 vorausging,
+          und durch ALGOL 60 die ganze Familie: Simula, Pascal, Modula, Ada,
+          Smalltalk in seiner ASCII-Form. Das Zeichen liest sich
+          <span class="quote">„wird zu“</span> und lässt <code class="literal">=</code> die Bedeutung,
+          die es in der Mathematik hat. Davor schrieben Zuses Plankalkül und
+          Rutishausers Notation einen Pfeil, der auf das Ziel zeigt. Go
+          verwendet dasselbe Zeichen für eine Deklaration, Scaly nicht – ein
+          Name wird mit <code class="literal">let</code> oder <code class="literal">var</code>
+          eingeführt, und <code class="literal">:=</code> ändert immer nur einen, den es
+          schon gibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">let</code> und <code class="literal">var</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">let</code> <span id="heritage-bindings-indexterm-4" class="indexterm"></span>für einen Namen, der an einen Wert
+          gebunden ist, stammt aus Peter Landins ISWIM (1966) und kam von dort
+          zu ML und in jede funktionale Sprache; <code class="literal">var</code> für
+          etwas, das sich ändert, stammt aus Pascal (1970). Das Paar aus zwei
+          gleichrangigen Schlüsselwörtern, einem für den Namen, der bleibt, und
+          einem für den Namen, der sich ändert, ist das von Swift (2014) –
+          Scala und Kotlin schreiben <code class="literal">val</code> und
+          <code class="literal">var</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zuerst der Name, dann ein Doppelpunkt, dann der Typ: <code class="literal">count: int</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-5" class="indexterm"></span><span id="heritage-bindings-indexterm-6" class="indexterm"></span>Parameter, Felder, Bindungen mit Typ und die Varianten einer
+          Union werden alle so deklariert, und unter den Programmiersprachen
+          ist das die Art von Pascal (Niklaus Wirth, 1970). Vor Pascal
+          stellten ALGOL 60 und Wirths eigenes ALGOL W den Typ voran,
+          <code class="literal">integer n</code>, und C folgte ihnen. In älteren Sprachen
+          stand der Name vorn – COBOL (1959) und PL/I (1964) schreiben einen
+          Namen und dann seine Attribute –, aber ohne den Doppelpunkt. Der
+          Doppelpunkt selbst ist älter als das Programmieren: Mit ihm sagt die
+          Mathematik, was ein Ding ist, <code class="literal">f: A → B</code>, und von
+          dort kam er in die Typtheorie (N. G. de Bruijns Automath, 1967) und,
+          unabhängig von Pascal, zu ML. Fast jede seit 2000 entworfene Sprache
+          ist zu dieser Reihenfolge zurückgekehrt, denn ein Typ, der wegbleiben
+          darf, lässt sich am Ende leichter weglassen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Wert eines Rumpfs ist sein letzter Ausdruck</dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-7" class="indexterm"></span><span id="heritage-bindings-indexterm-8" class="indexterm"></span>Lisp (1958), in dem alles ein Ausdruck ist; dann ALGOL 68 und
+          BLISS unter den Sprachen mit Blockstruktur, und heute Ruby, Scala und
+          Rust. Der bedingte <em class="emphasis">Ausdruck</em> selbst – ein
+          <code class="literal">if</code>, das einen Wert hat – ist eine Erfindung von
+          John McCarthy, die in ALGOL 60 übernommen wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Aufruf ohne runde Klammern</dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-9" class="indexterm"></span><span id="heritage-bindings-indexterm-10" class="indexterm"></span>Die Anwendung durch Nebeneinanderstellen, <code class="literal">print
+          "x"</code>, ist die Notation des Lambda-Kalküls und von ML und
+          Haskell; Logo und Ruby brachten sie in imperativen Code. Dass die
+          Argumentliste in runden Klammern ein Tupel ist – ein einziger Wert –,
+          ist die Sicht von ML auf eine Funktion mit mehreren
+          Argumenten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ganzzahl- und Gleitkommatypen, nach ihrer Breite benannt</dt>
+<dd class="listitem"><p class="para"><code class="literal">i32</code>, <code class="literal">u8</code>,
+          <code class="literal">f64</code> <span id="heritage-bindings-indexterm-11" class="indexterm"></span><span id="heritage-bindings-indexterm-12" class="indexterm"></span>sind die Namen von Rust, die denen von
+          LLVM folgen. <code class="literal">size_t</code> stammt aus C. Die Vektortypen
+          <code class="literal">f64x4</code>, <code class="literal">u8x16</code> heißen wie im
+          portablen SIMD von Rust und in WebAssembly.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-control" class="section">
+<h2 class="title"><span class="label">D.3. </span>Kontrollfluss</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">while</code>, <code class="literal">repeat</code>, <code class="literal">for … in</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">while</code> <span id="heritage-control-indexterm-1" class="indexterm"></span><span id="heritage-control-indexterm-2" class="indexterm"></span>begann als Klausel der
+          <code class="literal">for</code>-Anweisung von ALGOL 60 und wurde in ALGOL W,
+          BCPL und Pascal zu einer eigenen Anweisung. <code class="literal">repeat</code> ist
+          das Wort von Pascal; die unbedingte Schleife, für die es in Scaly
+          steht, ist das <code class="literal">REPEAT</code> von BCPL. Ein
+          <code class="literal">for</code>, das die Elemente einer Sammlung durchläuft,
+          statt zu zählen, kommt von den Iteratoren von CLU (1975); die
+          Schreibweise mit <code class="literal">in</code> ist die der Bourne-Shell und
+          von Python.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">break</code>, <code class="literal">continue</code>, benannte Schleifen</dt>
+<dd class="listitem"><p class="para"><code class="literal">break</code> <span id="heritage-control-indexterm-3" class="indexterm"></span>stammt aus BCPL und B,
+          <code class="literal">continue</code> aus C. Das Verlassen einer äußeren
+          Schleife über ihren Namen stammt aus Ada
+          (<code class="literal">exit Outer</code>) und wurde vom markierten
+          <code class="literal">break</code> in Java aufgegriffen. Eine Schleife, die
+          den Wert liefert, den ihr <code class="literal">break</code> mitbringt, ist das
+          <code class="literal">loop</code> von Rust.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">match</code> und <code class="literal">case</code></dt>
+<dd class="listitem"><p class="para">Die Case-Anweisung wurde von Tony Hoare
+          vorgeschlagen und erschien in ALGOL W (1966); ihr bekanntester
+          Abkömmling ist das <code class="literal">switch</code> von C.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Endaufruf an sich selbst ist eine Schleife</dt>
+<dd class="listitem"><p class="para"><span id="heritage-control-indexterm-4" class="indexterm"></span>Scheme (Steele und Sussman, 1975) verlangte als erste Sprache,
+          dass ein Aufruf in Endposition keinen Stack verbraucht, und machte
+          damit die Rekursion zu einer legitimen Art, eine Schleife zu
+          schreiben.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-types" class="section">
+<h2 class="title"><span class="label">D.4. </span>Typen und Definitionen</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Struktur, deren Felder in runden Klammern deklariert sind und die durch einen Aufruf konstruiert wird</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-1" class="indexterm"></span>Simula 67: Eine Klasse wird mit Parametern deklariert, die
+          Parameter sind ihre Attribute, und ein Objekt zu erzeugen heißt,
+          deren Werte zu übergeben. Die meisten Sprachen danach trennten die
+          Felder vom Konstruktor, der sie füllt, und brauchten dann Jahrzehnte,
+          um die Wiederholung wieder loszuwerden – die Klassenparameter von
+          Scala (2004), der primäre Konstruktor von Kotlin (2011), die Records
+          von C# und Java. Scalys <code class="literal">define Point (x: int, y:
+          int)</code> mit <code class="literal">Point(1, 2)</code> ist diese Form, und
+          wie in Scala, Kotlin und Swift ist kein <code class="literal">new</code>
+          nötig.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">init</code> und <code class="literal">this</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">init</code> <span id="heritage-types-indexterm-2" class="indexterm"></span>als Name der Routine, die ein Objekt
+          initialisiert, ist eine Konvention von Objective-C, die Swift zum
+          Schlüsselwort machte. <code class="literal">this</code> stammt aus Simula und
+          kam über C++. Den Empfänger als ersten Parameter einer Methode zu
+          schreiben, folgt dem <code class="literal">self</code> von Python und dem von
+          Rust.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">function</code> und <code class="literal">procedure</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-3" class="indexterm"></span><span id="heritage-types-indexterm-4" class="indexterm"></span><span id="heritage-types-indexterm-5" class="indexterm"></span>Die beiden Wörter stammen aus ALGOL und Pascal, wo sie nur
+          sagen, ob es ein Ergebnis gibt. Dass eine Funktion daraufhin
+          <em class="emphasis">geprüft</em> wird, ob sie frei von Wirkungen ist – kein
+          Schreiben, kein globaler Zustand, keine Ein- oder Ausgabe –, geht auf
+          Euclid (1977) zurück, eine Sprache, die für verifizierbare Programme
+          entworfen wurde; Adas Funktionen, die nur
+          <code class="literal">in</code>-Parameter haben, <code class="literal">PURE</code> in
+          Fortran 95 und <code class="literal">func</code> neben
+          <code class="literal">proc</code> in Nim sind derselbe
+          Gedanke.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">mutable</code> an einem Parameter, in den geschrieben wird</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-6" class="indexterm"></span>Die Parametermodi von Ada (<code class="literal">in</code>,
+          <code class="literal">out</code>, <code class="literal">in out</code>, 1983) ließen eine
+          Routine zum ersten Mal in ihrer Signatur sagen, was sie ändert; das
+          <code class="literal">inout</code> von Swift und das
+          <code class="literal">&#38;mut</code> von Rust sind die modernen Formen. Dass
+          ein Feld sich nur ändern kann, wenn das bei ihm steht, ist die
+          Vorgabe in ML und in Rust.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">returns</code> und <code class="literal">throws</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-7" class="indexterm"></span>CLU (Barbara Liskov, 1975) schrieb das Ergebnis einer Prozedur
+          als <code class="literal">returns (int)</code> und ihre Ausnahmen als
+          <code class="literal">signals (…)</code> hinter die Parameterliste. Für das
+          Zweite ist <code class="literal">throws</code> das Wort von Java.</p>
+<p class="para"><span id="heritage-types-indexterm-8" class="indexterm"></span><span id="heritage-types-indexterm-9" class="indexterm"></span>Was darunter geschieht, stammt aus Rust. Eine Routine, die
+          scheitern kann, gibt ein <code class="literal">Result[Payload, Error]</code>
+          zurück – eine Union aus dem Wert und dem Fehler –, und nichts wird
+          abgewickelt: Das <code class="literal">Result</code> von Rust gab diesem
+          Typ seinen Namen und machte ihn zu dem einen Weg, auf dem eine
+          Systemsprache Fehlschläge meldet, nachdem das
+          <code class="literal">Either</code> von Haskell gezeigt hatte, dass ein Fehler
+          ein gewöhnlicher Wert sein kann. Und <code class="literal">try</code> stammt
+          vom Makro <code class="literal">try!</code> in Rust ab, dem Vorgänger des
+          dortigen Operators <code class="literal">?</code>: das Ergebnis ansehen, mit
+          dem Wert weitermachen oder den Fehler sofort an den Aufrufer
+          zurückgeben – was in Scaly <code class="literal">else throw</code> geschrieben
+          wird. Swift (2015) legte das Vokabular der Ausnahmen,
+          <code class="literal">throws</code> und <code class="literal">try</code>, über denselben
+          Mechanismus, und in den Wörtern folgt Scaly ihm.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Unions und <code class="literal">choose</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-10" class="indexterm"></span><span id="heritage-types-indexterm-11" class="indexterm"></span>Ein Typ, der eine von mehreren benannten Alternativen ist,
+          jede mit ihrer eigenen Nutzlast, und den ein Konstrukt zerlegt, das
+          die Alternative nennt und die Nutzlast bindet: Die erste Form sind
+          die vereinigten Modi und die Konformitätsklausel von ALGOL 68; Hope
+          (Edinburgh, 1980) und ML stellten ihn als algebraischen Datentyp mit
+          Mustervergleich in den Mittelpunkt einer Sprache, und Rust und Swift
+          brachten ihn in die Systemprogrammierung. Das Wort
+          <code class="literal">when</code> für einen Zweig stammt aus
+          Ada.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Option</code>, das <code class="literal">?</code> und <code class="literal">null</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-12" class="indexterm"></span><span id="heritage-types-indexterm-13" class="indexterm"></span><span id="heritage-types-indexterm-14" class="indexterm"></span>Die Nullreferenz stammt von Tony Hoare, der sie 1965 in
+          ALGOL W einführte und später seinen Milliarden-Dollar-Fehler nannte.
+          Die Abhilfe – ein eigener Typ für <span class="quote">„ein Wert oder
+          nichts“</span> – ist das <code class="literal">option</code> von ML. Das
+          Fragezeichen hinter einem Typ stammt aus C# (2005), und Swift und
+          Kotlin machten <code class="literal">T?</code> zum einzigen Typ, der
+          <code class="literal">null</code> enthalten kann, wie es auch Scaly tut. Dass
+          eine optionale Referenz keinen zusätzlichen Platz kostet, weil die
+          Nulladresse für den leeren Fall steht, ist aus Rust
+          bekannt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Generics in eckigen Klammern</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-15" class="indexterm"></span><span id="heritage-types-indexterm-16" class="indexterm"></span>CLU hatte parametrisierte Typen, geschrieben
+          <code class="literal">array[int]</code>; Eiffel und Scala behielten die eckigen
+          Klammern, während C++ und Java spitze Klammern wählten und damit die
+          Schwierigkeiten beim Parsen, die sie mit sich bringen. Eine Kopie des
+          Codes je Typargument zu kompilieren, ist seit jeher die Umsetzung der
+          Generics von Ada und der Templates von C++. Die Namen dieser Kopien
+          in der Objektdatei folgen der Itanium C++ ABI, sodass jeder
+          vorhandene Debugger und jedes Werkzeug rund um den Linker sie lesen
+          kann.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lambdas und Delegaten</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-17" class="indexterm"></span>Die anonyme Funktion ist Alonzo Churchs Lambda-Kalkül (1930er
+          Jahre) und das <code class="literal">LAMBDA</code> von Lisp; der umgekehrte
+          Schrägstrich als das ASCII-Zeichen, das dem
+          <code class="literal">λ</code> am nächsten kommt, stammt aus Haskell.
+          <code class="literal">delegate</code> für den benannten Typ eines
+          Funktionswerts zusammen mit dem, was er eingefangen hat, stammt
+          aus C#.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">ref[T]</code> neben <code class="literal">pointer[T]</code>, <code class="literal">&#38;</code> und <code class="literal">*</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-18" class="indexterm"></span>Die Operatoren, die eine Adresse nehmen und ihr folgen, stammen
+          aus B. Die Referenz – eine Adresse, die verwendet wird, als wäre sie
+          das Ding selbst, und mit der sich nicht rechnen lässt – stammt
+          aus C++ (1985).
+          </p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">is</code> und <code class="literal">as</code></dt>
+<dd class="listitem"><p class="para">Die Typprüfung in der Schreibweise
+          <code class="literal">v IS T</code> stammt aus Oberon (Niklaus Wirth, 1987).
+          Das Paar – <code class="literal">is</code>, um nach einem Typ zu fragen, und
+          <code class="literal">as</code>, um in ihn umzuwandeln, beide hinter dem Wert
+          geschrieben – ist das von Object Pascal, wie Delphi es hatte (1995),
+          und kam mit dessen Entwerfer, Anders Hejlsberg, zu C# (2000). Swift,
+          Kotlin und die Clinical Quality Language haben das Paar von dort;
+          Rust hat <code class="literal">as</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-memory" class="section">
+<h2 class="title"><span class="label">D.5. </span>Speicher</h2>
+<p class="para"><span id="heritage-memory-indexterm-1" class="indexterm"></span>Scaly gibt Speicher nach Regionen frei: Jedes Objekt gehört zu
+      einer Speicherseite, die zu einem Aufruf oder zu einem länger lebenden
+      Besitzer gehört, und die ganze Region verschwindet auf einmal. Speicher
+      nach Lebensdauer anzulegen statt Objekt für Objekt, ist alte Praxis der
+      Systemprogrammierung – die Arenen, Zonen und Pools von Compilern und
+      Servern, 1990 von David Hanson beschrieben. Dass daraus eine Eigenschaft
+      der <em class="emphasis">Sprache</em> wurde, bei der der Compiler herausfindet,
+      zu welcher Region jeder Wert gehört, ist das Werk von Mads Tofte und
+      Jean-Pierre Talpin (1994) und dessen Umsetzung im ML Kit. Cyclone (2002)
+      brachte die Regionen in eine C-ähnliche Sprache und ließ den
+      Programmierer sie benennen; die Lebensdauern von Rust stammen von Cyclone
+      ab.</p>
+<p class="para"><span id="heritage-memory-indexterm-2" class="indexterm"></span><span id="heritage-memory-indexterm-3" class="indexterm"></span>Scaly steht Tofte und Talpin näher als Rust: Die Regionen werden
+      abgeleitet, gewöhnlicher Code nennt keine, und zu sehen bekommt der
+      Programmierer eine Ablehnung, wenn ein Wert seine Region überleben würde.
+      Diese Prüfung ist die Escape-Analyse – mit ihr entscheiden die Compiler
+      von Java und Go, was auf dem Stack leben darf –, die hier von einer
+      Optimierung zur Regel geworden ist.</p>
+<p class="para">Mit dem Muster <code class="literal">0xDD</code>, das
+      <code class="literal">SCALY_<wbr>POISON</code>
+      <span id="heritage-memory-indexterm-4" class="indexterm"></span>über freigegebenen Speicher schreibt, überschreibt auch der
+      Debug-Heap von Microsoft freigegebene Blöcke.</p>
+</section>
+<section id="heritage-scaling" class="section">
+<h2 class="title"><span class="label">D.6. </span>Skalieren von selbst</h2>
+<p class="para"><span id="heritage-scaling-indexterm-1" class="indexterm"></span>Dass eine einfache Schleife parallel läuft, wenn der Compiler
+      beweisen kann, dass das sicher ist, und ohne eine Syntax, die darum
+      bittet, war das Versprechen der automatisch parallelisierenden
+      Fortran-Compiler der 1980er Jahre; Fortress (Guy Steele, Sun, 2006)
+      machte die parallele Schleife zur Vorgabe einer Sprache, und ParaSail
+      (Tucker Taft, 2009) baute eine ganze Sprache um implizite Parallelität
+      ohne globalen Heap. Was sie brauchten und was Scaly in seiner geprüften
+      <code class="literal">function</code> hat, ist eine Möglichkeit, zu wissen, dass ein
+      Rumpf keine Wirkungen hat.</p>
+<p class="para"><span id="heritage-scaling-indexterm-2" class="indexterm"></span>Der
+      Mechanismus darunter ist der von Cilk (MIT, 1994): Fork-Join-Tasks,
+      die durch das Stehlen von Arbeit verteilt werden. Wann aus einer
+      möglichen Gabelung eine wirkliche wird, entscheidet das
+      Heartbeat-Scheduling (Acar, Charguéraud, Guatto, Rainey und Sieczkowski,
+      2018), das die Kosten der Parallelität im Verhältnis zur getanen Arbeit
+      begrenzt.</p>
+<p class="para"><span id="heritage-scaling-indexterm-3" class="indexterm"></span><span id="heritage-scaling-indexterm-4" class="indexterm"></span>Fibers sind Koroutinen (Melvin Conway, 1963); die Routine, die
+      zwischen ihnen umschaltet, ist Boost.Context nachgebildet. Kanäle stammen
+      aus Tony Hoares Communicating Sequential Processes (1978) und kamen über
+      occam und Go zu Scaly, und von Go kommt der Grundsatz, dass eine Routine
+      mit Ein- und Ausgabe aussieht wie jede andere und kein Kennzeichen
+      <code class="literal">async</code> braucht.</p>
+</section>
+<section id="heritage-modules" class="section">
+<h2 class="title"><span class="label">D.7. </span>Module und Pakete</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">module</code> und <code class="literal">use</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-modules-indexterm-1" class="indexterm"></span><span id="heritage-modules-indexterm-2" class="indexterm"></span>Das Modul als Einheit, die ihr Inneres verbirgt, stammt aus
+          Modula (Niklaus Wirth, 1975), und <code class="literal">use</code>, das die
+          Namen einer anderen Einheit sichtbar macht, aus Ada. Das System in
+          der Form, die Scaly hat, ist das von Rust: Eine Datei deklariert ihre
+          Kindmodule mit Namen (<code class="literal">module parser</code>, in Rust
+          <code class="literal">mod parser;</code>), und der Compiler findet die Datei;
+          die Module bilden einen Baum von Pfaden; <code class="literal">use</code>
+          kürzt einen Pfad auf seinen letzten Namen oder öffnet, mit einem
+          Stern, ein ganzes Modul; und ein Paket hat eine Wurzeldatei, von der
+          aus alles andere erreicht wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Schnittstelle neben der Umsetzung</dt>
+<dd class="listitem"><p class="para"><span id="heritage-modules-indexterm-3" class="indexterm"></span>Die Definitionsmodule von Modula-2 und die Paketspezifikationen
+          von Ada trennten das, was eine Einheit verspricht, von der Art, wie
+          sie das Versprechen hält, und wurden von Hand geschrieben. Bei Scaly
+          werden die Schnittstellen aus den Quellen erzeugt, wie die
+          Modulschnittstellen von Swift.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Prelude</dt>
+<dd class="listitem"><p class="para"><span id="heritage-modules-indexterm-4" class="indexterm"></span>Eine Standardbibliothek, die sichtbar ist, ohne dass man sie
+          verlangt, und die diesen Namen trägt, stammt aus
+          Haskell.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Paket besteht aus seinen Quellen</dt>
+<dd class="listitem"><p class="para">Go: Pakete werden als Quellen verteilt und auf dem
+          Rechner, der sie verwendet, in einen Cache kompiliert.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-cql" class="section">
+<h2 class="title"><span class="label">D.8. </span>Ein unerwarteter Vorfahr</h2>
+<p class="para"><span id="heritage-cql-indexterm-1" class="indexterm"></span>Die Clinical Quality Language ist eine Sprache von HL7, einer
+      Normungsorganisation im Gesundheitswesen, in der klinische Regeln und
+      Qualitätsmaße formuliert werden – eine reine Ausdruckssprache über
+      Patientendaten und mit keiner Systemsprache verwandt. Der Autor von Scaly
+      hat mit ihr gearbeitet, und sie hat Spuren hinterlassen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">define</code> als das eine Wort, das etwas
+        Benanntes einführt. Eine CQL-Bibliothek ist eine Liste von
+        <code class="literal">define</code>-Anweisungen, jede ein Name und das, wofür er
+        steht.</p>
+</li>
+<li class="listitem"><p class="para">Die logischen Operatoren als Wörter, auch
+        <code class="literal">xor</code>; CQL schreibt <code class="literal">and</code>,
+        <code class="literal">or</code>, <code class="literal">not</code>,
+        <code class="literal">xor</code> und hat keine Symbole dafür.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">is</code> und <code class="literal">as</code> hinter
+        einem Wert, um seinen Typ zu prüfen und um ihn umzuwandeln – was CQL
+        seinerseits von C# hat.</p>
+</li>
+<li class="listitem"><p class="para">Der Ergebnistyp einer Funktion hinter dem Wort
+        <code class="literal">returns</code>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Bezeichner in Anführungszeichen, der dann Leerzeichen
+        oder jedes andere Zeichen enthalten darf.</p>
+</li>
+<li class="listitem"><p class="para">Die Version einer Bibliothek, genannt an der Stelle, an
+        der die Bibliothek verlangt wird, im Quelltext selbst und nicht in
+        einer Datei daneben.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">=</code> für die Gleichheit in einer Sprache,
+        deren Definitionen das Zeichen für nichts anderes
+        brauchen.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="heritage-own" class="section">
+<h2 class="title"><span class="label">D.9. </span>Und was ist Scalys Eigenes?</h2>
+<p class="para"><span id="ix.own" class="indexterm"></span>Weniger, als man gern behaupten würde. Die ehrliche Bilanz von vier
+      Kandidaten:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein einziges <code class="literal">define</code> für alles</dt>
+<dd class="listitem"><p class="para"><span id="heritage-own-indexterm-2" class="indexterm"></span><span id="heritage-own-indexterm-3" class="indexterm"></span>Eine Struktur, eine Union, ein Namensraum, eine Konstante, ein
+          Typalias und ein Delegatentyp sind alle ein
+          <code class="literal">define</code>, gefolgt von dem, wofür der Name steht;
+          eine Struktur ohne Felder <em class="emphasis">ist</em> ein Namensraum.
+          Der Anspruch ist nicht neu: BETA (Kristensen, Madsen, Møller-Pedersen
+          und Nygaard, ab 1976) vereinte Klasse, Prozedur, Funktion und Typ in
+          einem einzigen Konstrukt, dem Pattern, und Zig bindet Strukturen,
+          Unions und Namensräume gleichermaßen mit einer gewöhnlichen
+          Konstantendeklaration. Die Form von Scaly – ein Schlüsselwort, und
+          die Gestalt dessen, was folgt, entscheidet – ist unabhängig davon
+          entstanden, und es ist keine andere Sprache bekannt, die die Grenze
+          an derselben Stelle zieht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Vorrang gehört nicht zur Grammatik</dt>
+<dd class="listitem"><p class="para">Keine Erfindung von Scaly. In Prolog konnte ein Programm
+          schon in den 1970er Jahren seine Operatoren und deren Prioritäten
+          deklarieren, ML und Haskell haben Fixity-Deklarationen, Swift hat
+          Vorranggruppen; sie alle parsen einen Ausdruck zuerst als flache
+          Folge und geben ihm danach eine Struktur, wie es auch Scaly
+          tut.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Operation, streng von links nach rechts gelesen</dt>
+<dd class="listitem"><p class="para"><span id="heritage-own-indexterm-4" class="indexterm"></span>Smalltalk liest seine binären Nachrichten von links nach rechts
+          ganz ohne Vorrang, APL liest von rechts nach links, und Pony weigert
+          sich zu wählen und verlangt runde Klammern. Was Scaly aufbaut, geht
+          einen Schritt weiter: Der <em class="emphasis">Typ</em> des bisherigen
+          Werts sagt, was das Nächste bedeutet – ein Argument, ein Member, ein
+          Operator, nach dem ein Wert auf seine rechte Seite wartet, wie es
+          eine Section in Haskell tut. Für diese Verbindung kennt der Autor
+          kein Vorbild. Fertig ist sie auch nicht: Die Bindungsstärke der
+          Operatoren ist schon ein solches Protokoll wartender Typen, aber
+          welcher Schritt gewählt wird, entscheidet neben dem Typ noch immer
+          die Gestalt dessen, was folgt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Keine Semikolons</dt>
+<dd class="listitem"><p class="para"><span id="heritage-own-indexterm-5" class="indexterm"></span><span id="heritage-own-indexterm-6" class="indexterm"></span>Das Zeilenende als Trennzeichen stammt aus Fortran und BASIC,
+          und Python, Go, Swift, Kotlin und Scala haben allesamt Wege gefunden, dem
+          Programmierer das Semikolon zu ersparen. Scalys Anteil ist klein: Das
+          Zeilenende und der Doppelpunkt sind dasselbe Token, sodass die
+          Grammatik keine Regel darüber braucht, wo eine Anweisung weitergehen
+          darf, und aus dem Semikolon, das nicht mehr gebraucht wurde, ist
+          das Kommentarzeichen geworden.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="heritage-own-indexterm-7" class="indexterm"></span>Eines ist eher eine Disziplin als eine Erfindung, und der Autor hat
+      sie durchgehend eingehalten: <em class="emphasis">Jedes Zeichen bedeutet genau
+      eines.</em> Runde Klammern sind immer ein Tupel – eine
+      Parameterliste ist ein Tupel, die Felder einer Struktur sind ein Tupel,
+      die Argumente eines Aufrufs sind ein Tupel, und weil ein Tupel aus einem
+      einzigen Wert dieser Wert selbst ist, braucht ein einzelnes Argument überhaupt
+      keine runden Klammern. Geschweifte Klammern sind immer ein Block. Eckige
+      Klammern sind immer eine Liste, von Werten oder von Typen. Und kein
+      Rechenzeichen wird für etwas entlehnt, das kein Rechnen ist:
+      <code class="literal">&#60;</code> und <code class="literal">&#62;</code> vergleichen und
+      umschließen nie Typargumente, <code class="literal">=</code> vergleicht und weist
+      nie zu, und die Zeichen, die keine Rechenzeichen sind –
+      <code class="literal">#</code>, <code class="literal">^</code>, <code class="literal">!</code>,
+      <code class="literal">?</code>, der Doppelpunkt, der umgekehrte Schrägstrich –,
+      kommen in Operatoren gar nicht vor. Die meisten Sprachen, die von C
+      abstammen, geben jeden dieser Grundsätze irgendwo auf: runde Klammern,
+      die gruppieren, aufrufen und Typen umwandeln, geschweifte Klammern, die
+      hier Blöcke sind und dort Werte, spitze Klammern, die Generics sind, bis
+      sie eine Schiebeoperation sind. Die Ausnahmen, die sich Scaly erlaubt,
+      sind geerbt – das <code class="literal">=</code> in ALGOLs
+      <code class="literal">:=</code> und die Präfixe <code class="literal">*</code> und
+      <code class="literal">&#38;</code> aus B, mit denen man einer Adresse folgt und
+      eine nimmt.</p>
+<p class="para"><span id="heritage-own-indexterm-8" class="indexterm"></span>Was wirklich Scalys Eigenes zu sein scheint, liegt anderswo. Die
+      Lebensdauer-Suffixe an einer Konstruktion – <code class="literal">#</code> für die
+      Region des Aufrufers, <code class="literal">^name</code> für eine benannte,
+      <code class="literal">!</code> für einen geworfenen Wert – sind eine Notation, die
+      sich nirgends sonst findet, so klein sie ist. Dasselbe gilt für die
+      Verbindung, die der Sprache ihren Namen gibt: Regionen, die der Compiler
+      ableitet, Funktionen, deren Reinheit der Compiler prüft, und ein
+      einfaches <code class="literal">for</code>, das aufgrund von beidem parallel läuft.
+      Jeder Teil hat seine Geschichte, die oben erzählt ist; dass eine einzige
+      Sprache alle drei aufeinander stützt, ist neu. Und es ist kein anderer
+      Compiler bekannt, dessen Grammatik ein SGML-Dokument
+      ist.<span id="heritage-own-indexterm-9" class="indexterm"></span></p>
+</section>
+<section id="heritage-implementation" class="section">
+<h2 class="title"><span class="label">D.10. </span>Die Umsetzung</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Compiler, in seiner eigenen Sprache geschrieben</dt>
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-1" class="indexterm"></span><span id="heritage-implementation-indexterm-2" class="indexterm"></span>Der Lisp-Compiler von Timothy Hart und Michael Levin (1962) ist
+          der erste, der sich selbst kompilierte. Den Compiler in einer
+          portablen Zwischenform auszuliefern, damit ein neuer Rechner ihn
+          bauen kann, ohne ihn schon zu haben, ist die Idee des Pascal-P-Kits
+          aus Zürich (1970er Jahre); Scalys Seed ist dieselbe Idee, mit der
+          LLVM IR in Textform anstelle von P-Code.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">LLVM</dt>
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-3" class="indexterm"></span>Alles hinter dem Emitter – die Optimierung, die Code-Erzeugung
+          für jede Zielplattform, der JIT im eigenen Prozess – ist LLVM, im
+          Jahr 2000 von Chris Lattner und Vikram Adve an der University of
+          Illinois begonnen. Die Debug-Information ist DWARF.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Grammatik als Dokument</dt>
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-4" class="indexterm"></span>Die Grammatik von Scaly ist ein SGML-Dokument (Charles
+          Goldfarb; ISO 8879, 1986), und Parser, Syntaxbaum und die Grammatik
+          für die Editoren werden daraus von DSSSL-Stylesheets erzeugt
+          (ISO/IEC 10179, 1996). Die Werkzeuge dafür waren SP und Jade von
+          James Clark und sind heute deren Portierungen, in Scaly geschrieben.
+          Dieses Buch ist DocBook und entsteht auf demselben
+          Weg.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tests im Fließtext</dt>
+<dd class="listitem"><p class="para">Die Kapitel über Ausdrücke, Definitionen und Kontrollfluss
+          werden aus Dokumenten erzeugt, deren Beispiele als Tests ausgeführt
+          werden. Dass ein Programm und seine Erklärung ein einziger Text sind,
+          ist Donald Knuths Literate Programming (1984).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die REPL und der Sprachserver</dt>
+<dd class="listitem"><p class="para">Die Read-Eval-Print-Schleife stammt aus Lisp, dem Namen
+          und der Sache nach. Der Sprachserver spricht das Protokoll, das
+          Microsoft 2016 für Visual Studio Code veröffentlicht
+          hat.<span id="heritage-implementation-indexterm-5" class="indexterm"></span></p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="appendix-bootstrap.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang C. Die Geschichte des Bootstraps und der Seed</span></a><a rel="next" class="next" href="index-index.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

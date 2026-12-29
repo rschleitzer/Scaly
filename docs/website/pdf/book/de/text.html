@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Text in den Standardschriften – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="prev" href="first.html" title="Kapitel 1. Das erste Dokument">
+<link rel="next" href="fonts.html" title="Kapitel 3. Eigene Schriften">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../text.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-tour.html">Teil I. Ein Rundgang</a></li><li><span aria-current="page">Kapitel 2. Text in den Standardschriften</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="first.html" title="Kapitel 1. Das erste Dokument"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="fonts.html" title="Kapitel 3. Eigene Schriften"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../text.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="text" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Text in den Standardschriften</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="text.html#text-fonts"><span class="label">2.1. </span>Die zwölf Standardschriften</a></li>
+<li class="section"><a href="text.html#text-page"><span class="label">2.2. </span>Zentriert, rechtsbündig, Zeile für Zeile</a></li>
+<li class="section"><a href="text.html#text-characters"><span class="label">2.3. </span>Welche Zeichen eine Standardschrift hat</a></li>
+</ol>
+</nav>
+<p class="para">Ein Textlauf wird an die Stelle gesetzt, die das Programm nennt.
+    Welche das ist – zentriert, rechtsbündig, eine Zeile unter der
+    vorigen –, errechnet das Programm aus dem, was das Paket dafür misst.
+    Dieses Kapitel setzt auf diese Weise eine kleine Seite, in den
+    Schriften, die jeder PDF-Reader hat.</p>
+<section id="text-fonts" class="section">
+<h2 class="title"><span class="label">2.1. </span>Die zwölf Standardschriften</h2>
+<p class="para"><span id="text-fonts-indexterm-1" class="indexterm"></span><span id="text-fonts-indexterm-2" class="indexterm"></span>Es gibt drei Familien, Helvetica, Times und Courier, jede
+      aufrecht und kursiv, normal und fett. In die Datei kommen nur ihre
+      Namen: Ein PDF-Reader bringt diese Schriften mit oder
+      Schriftschnitte, die sie vertreten.
+      <code class="function">PdfFont<wbr>.select</code> erwartet den Namen einer Familie
+      und liefert die Schrift:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">ein Name, in dem <code class="literal">courier</code>,
+          <code class="literal">mono</code> oder <code class="literal">typewriter</code>
+          vorkommt, ergibt Courier;</p>
+</li>
+<li class="listitem"><p class="para">einer mit <code class="literal">sans</code>,
+          <code class="literal">helvetica</code> oder <code class="literal">arial</code>
+          ergibt Helvetica;</p>
+</li>
+<li class="listitem"><p class="para">einer mit <code class="literal">times</code>,
+          <code class="literal">serif</code>, <code class="literal">roman</code> oder einem
+          der Namen einiger weiterer Buchschriften ergibt Times;</p>
+</li>
+<li class="listitem"><p class="para">jeder andere Name ergibt Helvetica.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Wörter werden überall im Namen gesucht, in Klein- wie in
+      Großbuchstaben und in dieser Reihenfolge. Deshalb ergeben
+      <span class="quote">„Times New Roman“</span>, <span class="quote">„Arial“</span> und
+      <span class="quote">„Courier New“</span>, was man erwartet, und <span class="quote">„Sans
+      Serif“</span> ergibt Helvetica. Ein Programm, dem ein Dokument die
+      Namen von Schriften vorgibt, kann sie unverändert weiterreichen.
+      Die ganze Liste steht in <a class="xref" href="ref-font.html">Kapitel 10</a>.</p>
+</section>
+<section id="text-page" class="section">
+<h2 class="title"><span class="label">2.2. </span>Zentriert, rechtsbündig, Zeile für Zeile</h2>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">let</span> width <span class="n">595276</span>
+<span class="k">let</span> left <span class="n">72000</span>
+<span class="k">let</span> right width - <span class="n">72000</span>
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(width, <span class="n">841890</span>)
+
+<span class="c">; a heading, centred between the margins</span>
+<span class="k">let</span> heavy PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">true</span>, <span class="n">false</span>)
+<span class="k">let</span> title <span class="s">"Tides at the Harbour"</span>
+<span class="k">let</span> wide doc.text_width(heavy, <span class="n">18000</span>, title)
+doc.text(heavy, <span class="n">18000</span>, left + (right - left - wide) / <span class="n">2</span>, <span class="n">90000</span>, title)
+
+<span class="c">; three lines, each a line of the font below the one before</span>
+<span class="k">let</span> serif PdfFont.select(<span class="s">"Times"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> step doc.line_height(serif, <span class="n">11000</span>)
+<span class="k">var</span> y <span class="n">130000</span>
+doc.text(serif, <span class="n">11000</span>, left, y, <span class="s">"High water is twice a day,"</span>)
+y := y + step
+doc.text(serif, <span class="n">11000</span>, left, y, <span class="s">"about fifty minutes later each day."</span>)
+y := y + step
+<span class="k">let</span> italic PdfFont.select(<span class="s">"Times"</span>, <span class="n">false</span>, <span class="n">true</span>)
+doc.text(italic, <span class="n">11000</span>, left, y, <span class="s">"Spring tides follow the moon."</span>)
+
+<span class="c">; a number set flush right, in red; then black again</span>
+<span class="k">let</span> mono PdfFont.select(<span class="s">"Courier"</span>, <span class="n">false</span>, <span class="n">false</span>)
+<span class="k">let</span> figure <span class="s">"4.20 m"</span>
+doc.set_color(<span class="n">200</span>, <span class="n">0</span>, <span class="n">0</span>)
+<span class="k">let</span> figure_wide doc.text_width(mono, <span class="n">11000</span>, figure)
+doc.text(mono, <span class="n">11000</span>, right - figure_wide, <span class="n">130000</span>, figure)
+doc.set_color(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>)
+
+<span class="c">; letters spaced out by a point and a half</span>
+doc.spaced_text(heavy, <span class="n">9000</span>, left, <span class="n">200000</span>, <span class="s">"TIDE TABLE"</span>, <span class="n">1500</span>)
+doc.end_page()
+doc.write(String(<span class="s">"text.pdf"</span>))
+print <span class="s">"the heading is `wide` wide, a line of Times at 11 points `step` high"</span></code></pre>
+<pre class="screen">
+the heading is 175032 wide, a line of Times at 11 points 12650 high</pre>
+<p class="para">Auf der Seite steht in der Mitte ihrer Breite eine fette
+      Überschrift; darunter am linken Rand drei Zeilen in Times, die letzte
+      davon kursiv; in der ersten dieser Zeilen am rechten Rand eine
+      Zahlenangabe in roter Courier; und weiter unten eine kleine fette
+      Zeile, deren Großbuchstaben gesperrt sind.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Messen</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-1" class="indexterm"></span><span id="text-page-indexterm-2" class="indexterm"></span><code class="function">text_width</code> liefert die Breite eines
+            Textlaufs in einer Schrift und einer Größe, und zwar in der
+            Einheit dieser Größe: hier in Tausendsteln eines Punkts. Bei
+            einem zentrierten Textlauf ist der Abstand vom linken Rand die
+            Hälfte des verbleibenden Raums; ein rechtsbündiger beginnt um
+            seine eigene Breite links vom rechten Rand.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Zeilen</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-3" class="indexterm"></span><code class="function">line_height</code> liefert die Höhe einer Zeile
+            der Schrift in einer Größe, wenn zwischen den Zeilen kein
+            zusätzlicher Raum bleibt. Bei einer Standardschrift beträgt
+            sie das 1,15-Fache der Größe. Das Programm addiert diesen Wert für
+            jede Zeile zu y. Wie viel Raum ein Text bekommt, entscheidet
+            das Programm: Jeder andere Wert ist ebenso möglich.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Farbe</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-4" class="indexterm"></span><span id="text-page-indexterm-5" class="indexterm"></span><code class="function">set_color</code> erwartet Rot, Grün und Blau,
+            jeweils von 0 bis 255, und gilt für den Text und die Linien,
+            die auf dieser Seite folgen. Eine neue Seite beginnt in
+            Schwarz. Das Programm stellt die Farbe selbst zurück, wenn die
+            rote Zahlenangabe gesetzt ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Gesperrter Text</dt>
+<dd class="listitem"><p class="para"><span id="text-page-indexterm-6" class="indexterm"></span><code class="function">spaced_text</code> ist <code class="function">text</code>
+            mit einer Zahl mehr: dem Abstand, der hinter jedem Zeichen des
+            Textlaufs hinzukommt, auch hinter dem letzten und hinter einem
+            Leerzeichen, in Tausendsteln eines Punkts. Eine negative Zahl
+            rückt die Buchstaben zusammen. <code class="function">text_width</code>
+            weiß davon nichts: Ein so gesetzter Textlauf aus n Zeichen ist
+            um das n-Fache dieses Abstands breiter, als die Messung
+            angibt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Datei enthält:</p>
+<pre class="screen">
+version 1.4
+bytes 1495 sum 38762
+pages 1
+page 1: 595.276 x 841.89 points, 396 bytes of content, 0 links
+font Helvetica-Bold (standard)
+font Times-Roman (standard)
+font Times-Italic (standard)
+font Courier (standard)</pre>
+<p class="para">Vier Schriften sind genannt, denn die Seite benutzt vier; eine
+      Schrift, die das Programm auswählt und in der es nie Text setzt,
+      steht nicht in der Datei.</p>
+</section>
+<section id="text-characters" class="section">
+<h2 class="title"><span class="label">2.3. </span>Welche Zeichen eine Standardschrift hat</h2>
+<p class="para"><span id="text-characters-indexterm-1" class="indexterm"></span><span id="text-characters-indexterm-2" class="indexterm"></span>Text ist überall im Paket UTF-8. Eine Standardschrift hat
+      allerdings nur die Zeichen der Windows-Codepage 1252: die Buchstaben
+      der westeuropäischen Sprachen, das Eurozeichen, typografische
+      Anführungszeichen und Gedankenstriche und einige Sonderzeichen. Ein
+      paar Zeichen, die einem von diesen ähnlich sehen, werden durch
+      dieses ersetzt (ein Minuszeichen durch den Bindestrich, ein schmales
+      Leerzeichen durch das Leerzeichen). Für jedes andere Zeichen wird ein Fragezeichen
+      gesetzt und auch gemessen. Ob eine Schrift ein Zeichen hat, sagt
+      <code class="function">has_character</code> im Voraus:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="k">var</span> doc PdfDocument()
+doc.begin_page(<span class="n">300000</span>, <span class="n">100000</span>)
+<span class="k">let</span> font PdfFont.select(<span class="s">"Helvetica"</span>, <span class="n">false</span>, <span class="n">false</span>)
+doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">30000</span>, <span class="s">"Café, 20 €, “quoted” — and Ω"</span>)
+doc.end_page()
+doc.write(String(<span class="s">"text-characters.pdf"</span>))
+<span class="k">if</span> doc.has_character(font, <span class="n">0x20AC</span>)
+    print <span class="s">"the euro sign is there"</span>
+<span class="k">if</span> doc.has_character(font, <span class="n">0x3A9</span>) = <span class="n">false</span>
+    print <span class="s">"the omega is not: a question mark is set for it"</span>
+<span class="k">let</span> known doc.text_width(font, <span class="n">12000</span>, <span class="s">"?"</span>)
+<span class="k">let</span> unknown doc.text_width(font, <span class="n">12000</span>, <span class="s">"Ω"</span>)
+print <span class="s">"a question mark is `known` wide, the omega `unknown`"</span></code></pre>
+<pre class="screen">
+the euro sign is there
+the omega is not: a question mark is set for it
+a question mark is 6672 wide, the omega 6672</pre>
+<p class="para">Auf der Seite steht <span class="quote">„Café, 20 €, “quoted” — and ?“</span>:
+      Alles ist da, nur der griechische Buchstabe nicht. Auch ein Tabulator
+      und ein Zeilenende sind Zeichen, die eine Standardschrift nicht hat:
+      Ein Text mit einem Zeilenende darin ergibt eine einzige Zeile mit
+      einem Fragezeichen, nicht zwei Zeilen.</p>
+<p class="para">Für Griechisch, Kyrillisch, Chinesisch oder ein mathematisches
+      Zeichen braucht ein Dokument eine Schrift, die diese Zeichen hat. Wie
+      man ihm eine übergibt, zeigt das nächste Kapitel.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="first.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Das erste Dokument</span></a><a rel="next" class="next" href="fonts.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Eigene Schriften</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. tscaly bauen – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-overview.html" title="Kapitel 1. Woraus tscaly besteht">
+<link rel="next" href="dev-testing.html" title="Kapitel 3. Die Golden-Master-Suite">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-building.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 2. tscaly bauen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-overview.html" title="Kapitel 1. Woraus tscaly besteht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-testing.html" title="Kapitel 3. Die Golden-Master-Suite"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-building.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>tscaly bauen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>Was ein Build braucht</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.2. </span>Wie der Compiler die Pakete findet</a></li>
+<li class="section"><a href="dev-building.html#dev-building-exec"><span class="label">2.3. </span>Der Compiler: ein Befehl</a></li>
+<li class="section"><a href="dev-building.html#dev-building-yardsticks"><span class="label">2.4. </span>Die Programme der Suite: von Hand gebaut</a></li>
+<li class="section"><a href="dev-building.html#dev-building-cache"><span class="label">2.5. </span>Was ein Build aufbewahrt: der Cache und die Schnittstelle</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stack"><span class="label">2.6. </span>Der Stack</a></li>
+<li class="section"><a href="dev-building.html#dev-building-memory"><span class="label">2.7. </span>Speicher und Zeit</a></li>
+<li class="section"><a href="dev-building.html#dev-building-bench"><span class="label">2.8. </span>Der Build zum Messen</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pgo"><span class="label">2.9. </span>Ein Build mit einem Profil</a></li>
+<li class="section"><a href="dev-building.html#dev-building-windows"><span class="label">2.10. </span>Windows</a></li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.11. </span>Die Variablen eines Builds</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seiner Laufzeit genannt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.12.2. </span>Ein Build wird in der Wurzel des Repositorys gestartet</a></li>
+<li class="section"><a href="dev-building.html#dev-building-language"><span class="label">2.12.3. </span>Die Quellen folgen der Sprache, und verwendet wird eine Toolchain, die sie liest</a></li>
+<li class="section"><a href="dev-building.html#dev-building-interface-first"><span class="label">2.12.4. </span>Die Schnittstelle eines Pakets wird geschrieben, bevor das Paket darüber kompiliert wird</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stack-first"><span class="label">2.12.5. </span>Wer ein Programm der Portierung startet, erhöht zuerst die Grenze des Stacks</a></li>
+<li class="section"><a href="dev-building.html#dev-building-one-at-a-time"><span class="label">2.12.6. </span>Immer nur ein Build, und keiner neben einer Messung</a></li>
+<li class="section"><a href="dev-building.html#dev-building-not-over"><span class="label">2.12.7. </span>Ein Programm, das gerade läuft, wird nicht durch einen Build überschrieben</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pgo-named"><span class="label">2.12.8. </span>Ein Profil gehört nicht zum voreingestellten Build, und eine damit entstandene Zahl sagt es dazu</a></li>
+<li class="section"><a href="dev-building.html#dev-building-nothing-committed"><span class="label">2.12.9. </span>Nichts, was ein Build anlegt, kommt in einen Commit</a></li>
+<li class="section"><a href="dev-building.html#dev-building-gates"><span class="label">2.12.10. </span>Das Laufskript durchsucht die Quellen nach zwei Dingen, die kein Maßstab sieht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.13. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>Für den Compiler braucht tscaly kein Build-Skript: Ein
+    einziger Befehl des Scaly-Werkzeugs baut ihn, und
+    <a class="xref" href="install-building.html">Kapitel 2, „Den Compiler bauen“ im Buch <cite>Installation</cite></a> zeigt diesen Befehl bei der
+    Arbeit. Dieses Kapitel ist für alle, die die Portierung ändern. Es
+    sagt, was ein Build braucht, wie der Compiler die drei Pakete findet
+    und wie die Programme der Suite gebaut werden – anders als der
+    Compiler. Es sagt auch, was ein Build aufbewahrt, damit der nächste
+    kürzer wird, und was ein großes Programm dem Stack und dem Speicher
+    des Rechners abverlangt.</p>
+<section id="dev-building-needs" class="section">
+<h2 class="title"><span class="label">2.1. </span>Was ein Build braucht</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly, installiert</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-1" class="indexterm"></span>Das Werkzeug <b class="command">scaly</b> und daneben der
+            Compiler <b class="command">scalyc</b>, von
+            <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>, im
+            <code class="envar">PATH</code>. Die Quellen deklarieren die
+            Standardbibliothek als <code class="literal">package scaly 0.2.0</code>
+            und nennen keine Version der Toolchain. Neu genug ist eine
+            Toolchain, wenn sie diese Versionslinie der
+            Standardbibliothek mitbringt und die Sprache so liest, wie
+            die Quellen sie schreiben
+            (<a class="xref" href="dev-building.html#dev-building-language">Abschnitt 2.12.3</a>). Eine Installation
+            bringt die Laufzeit mit, mit der die Programme gelinkt
+            werden, <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code>, und
+            verwendet zum Linken den C-Compiler des Rechners.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Für die Suite: das Submodul, Go, python3, clang</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-2" class="indexterm"></span>Der Compiler lässt sich ohne all das bauen. Die Suite
+            braucht die Referenz an ihrem Platz
+            (<code class="filename made">packages/<wbr>tscaly/<wbr>_submodules/<wbr>typescript<span class="nb">-g</span>o</code>)
+            und eine Go-Toolchain, um die Programme zu bauen, die die
+            Referenz fragen; fehlt sie, endet
+            <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> mit „no Go
+            toolchain on PATH (the reference needs go 1.26)“ (keine
+            Go-Toolchain im PATH; die Referenz braucht Go 1.26). Sie
+            braucht ferner <b class="command">python3</b> für das Testgerüst
+            und <b class="command">clang</b> unter diesem Namen, denn damit
+            linken die Skripte die Programme der Portierung selbst
+            (<a class="xref" href="dev-building.html#dev-building-yardsticks">Abschnitt 2.4</a>). Auch die
+            Generatoren in <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code>
+            sind Python-Skripte, und sie lesen das Submodul – alle außer
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genunicodecase.py</code>,
+            das laut seinem Kopf stattdessen die Go-Toolchain
+            fragt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Für einen Build mit einem Profil: llvm-profdata</dt>
+<dd class="listitem"><p class="para">Aus dem LLVM, auf dem die Toolchain aufbaut
+            (<a class="xref" href="dev-building.html#dev-building-pgo">Abschnitt 2.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Speicher</dt>
+<dd class="listitem"><p class="para">Mehrere Gigabyte für einen einzigen Build des Compilers
+            (<a class="xref" href="dev-building.html#dev-building-memory">Abschnitt 2.7</a>): Das Paket
+            <code class="literal">tscaly</code> wird von einem einzigen Prozess als
+            Ganzes kompiliert.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-building-packages" class="section">
+<h2 class="title"><span class="label">2.2. </span>Wie der Compiler die Pakete findet</h2>
+<p class="para"><span id="dev-building-packages-indexterm-1" class="indexterm"></span><span id="dev-building-packages-indexterm-2" class="indexterm"></span>Eine Scaly-Datei sagt, welche Pakete sie verwendet, jedes mit einer
+      Version, und der Compiler sucht die Wurzeldatei eines Pakets unter
+      <code class="filename made">packages/<wbr><var class="replaceable">Name</var>/<wbr><var class="replaceable">Version</var>/<wbr><var class="replaceable">Name</var><wbr>.scaly</code>:
+      zuerst in der Installation, dann unter dem Verzeichnis, in dem er
+      gestartet wurde. Das ist die ganze Konfiguration; keine Datei zählt
+      dem Compiler die Pakete der Portierung auf. Die Quellen der
+      Portierung, alle Wurzeldateien und Programme zusammengenommen,
+      deklarieren dies:</p>
+<pre class="programlisting">
+<code class="language-sh">cat ../../../packages/*/[<span class="n">0</span>-<span class="n">9</span>]*/*.scaly | grep <span class="s">'^package '</span> | sort | uniq</code></pre>
+<pre class="screen">
+package scaly 0.2.0
+package tsbase 0.1.0
+package tscaly 0.2.0
+package tsdriver 0.1.0</pre>
+<p class="para">Das erste Paket ist die Standardbibliothek; sie gehört zur
+      Installation. Die drei anderen werden in
+      <code class="filename">packages/</code> des Repositorys gefunden. Ein Paket
+      deklariert selbst, worauf es aufbaut, und so steht die Kette in den
+      Wurzeldateien. In der des obersten Pakets:</p>
+<pre class="programlisting">
+<code class="language-sh">grep <span class="s">'^package '</span> ../../../packages/tsdriver/[<span class="n">0</span>-<span class="n">9</span>]*/tsdriver.scaly</code></pre>
+<pre class="screen">
+package scaly 0.2.0
+package tsbase 0.1.0
+package tscaly 0.2.0</pre>
+<p class="para">Ein Programm deklariert, was es nennt:
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code> alle
+      vier Pakete, die elf anderen Programme die unteren drei.</p>
+<p class="para"><span id="dev-building-packages-indexterm-3" class="indexterm"></span>Eine deklarierte Version ist eine Mindestversion innerhalb
+      ihrer Versionslinie – unterhalb von 1.0 bestimmt die zweite Zahl die
+      Linie –, und der Compiler nimmt die höchste Version dieser Linie,
+      die er findet. Eine Installation, deren Standardbibliothek die
+      Version 0.2.1 hat, erfüllt also
+      <code class="literal">package scaly 0.2.0</code>; eine, die nur 0.1 oder 0.3
+      hat, erfüllt es nicht. Die vollständigen Regeln stehen im Buch über
+      die Sprache Scaly, in seinem Kapitel über Module und Pakete; was sie
+      für die Versionen der eigenen Pakete der Portierung bedeuten, steht
+      in <a class="xref" href="dev-release.html">Kapitel 13</a>.</p>
+<p class="para">Weil die Pakete der Portierung unter dem Verzeichnis gesucht
+      werden, in dem der Compiler läuft, wird jeder Build in der Wurzel
+      des Repositorys gestartet. Wird er anderswo gestartet – etwa im
+      Versionsverzeichnis, mit der bloßen Programmdatei als Pfad –, meldet
+      das Werkzeug, was es nicht gefunden und wo es gesucht hat, und endet
+      mit Status 2 (das Verzeichnis der Installation ist auf jedem Rechner
+      ein anderes):</p>
+<pre class="screen">
+error: package not found: tsbase 0.1.0: <var class="replaceable">installation</var>/packages/tsbase/0.1.0/tsbase.scaly - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in
+error: package not found: tsdriver 0.1.0: <var class="replaceable">installation</var>/packages/tsdriver/0.1.0/tsdriver.scaly - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in
+error: package not found: tscaly 0.2.0: <var class="replaceable">installation</var>/packages/tscaly/0.2.0/tscaly.scaly - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in</pre>
+</section>
+<section id="dev-building-exec" class="section">
+<h2 class="title"><span class="label">2.3. </span>Der Compiler: ein Befehl</h2>
+<p class="para"><span id="dev-building-exec-indexterm-1" class="indexterm"></span><span id="dev-building-exec-indexterm-2" class="indexterm"></span>In der Wurzel des Repositorys:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --release -o tscaly_exec</code></pre>
+<p class="para">Das Werkzeug kompiliert die drei Pakete, jedes einmal, und das
+      Programm und linkt. Mit <code class="option"><span class="nb">--r</span>elease</code> werden das
+      Programm, die Pakete und die Laufzeit gemeinsam als ein einziges
+      Modul optimiert; das ist der Build für den Gebrauch und für jede
+      Messung. Ohne diese Option entfällt der Schritt. Das README der
+      Messung, <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>,
+      nennt das den Debug-Build und sagt dazu, dass der Code eines großen
+      Pakets dabei in Teilen generiert wird, von
+      Worker-Prozessen.</p>
+<p class="para">Der Befehl nimmt die Datei jedes der dreizehn Programme an
+      (<a class="xref" href="dev-overview.html#dev-overview-programs">Abschnitt 1.6</a>); für diese Bücher wurde
+      nur der Compiler damit gebaut. Die Suite baut ihre Programme nicht
+      auf diese Weise; wie sie es tut und warum, sagt der nächste
+      Abschnitt. Eines der Skripte der Suite erwartet ein Programm, das
+      kein Skript baut:
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> verwendet
+      den Compiler unter
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>tscaly_exec</code>,
+      sofern seine Option <code class="option"><span class="nb">--b</span>inary</code> keinen anderen nennt.
+      Dorthin legt ihn der Befehl oben, wenn dieser Pfad hinter
+      <code class="option"><span class="nb">-o</span></code> steht.</p>
+</section>
+<section id="dev-building-yardsticks" class="section">
+<h2 class="title"><span class="label">2.4. </span>Die Programme der Suite: von Hand gebaut</h2>
+<p class="para"><span id="dev-building-yardsticks-indexterm-1" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-2" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-3" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-4" class="indexterm"></span><span id="dev-building-yardsticks-indexterm-5" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> und die
+      Skripte daneben rufen den Compiler <b class="command">scalyc</b> selbst
+      auf, Paket für Paket, und linken mit <b class="command">clang</b>. So
+      teilen sich sieben Programme ein kompiliertes Exemplar der Pakete,
+      jedes Programm ist eine kleine Objektdatei daneben, und die Skripte
+      bestimmen, wo jede Datei liegt: in
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>. Wie das
+      geht, sagen zwei Dateien, die jedes dieser Skripte zuerst
+      liest.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> sagt,
+      welcher Compiler und welche Laufzeit verwendet werden:
+      <code class="envar">SCALYC</code>, ohne Angabe der <b class="command">scalyc</b> im
+      <code class="envar">PATH</code>, und <code class="envar">LIBSCALY</code>, ohne Angabe
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> aus der
+      Installation, zu der dieser Compiler gehört. Gefunden wird sie,
+      indem das Skript dem Link im <code class="envar">PATH</code> bis zum Compiler
+      selbst folgt und dann ein Verzeichnis nach oben geht. Ohne einen
+      Compiler meldet es „no scalyc on the PATH: install Scaly
+      (https://scaly.io) or set SCALYC“ (kein scalyc im PATH:
+      installieren Sie Scaly oder setzen Sie SCALYC), und das Skript, das
+      es gelesen hat, endet mit Status 2.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> sagt,
+      woraus die Portierung besteht und in welcher Reihenfolge:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">package_root</code> <var class="replaceable">Name</var></dt>
+<dd class="listitem"><p class="para">Die Wurzeldatei eines Pakets; nach dessen
+            Versionsverzeichnis wird
+            <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code>
+            gefragt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">build_<wbr>packages</code> <var class="replaceable">Verzeichnis</var> <var class="replaceable">Protokoll</var></dt>
+<dd class="listitem"><p class="para">Die drei Pakete in der Reihenfolge von
+            <code class="literal">PORT_PACKAGES</code> – <code class="literal">tsbase</code>,
+            <code class="literal">tscaly</code>, <code class="literal">tsdriver</code> –,
+            jedes mit <b class="command">scaly<span class="nb">c -c --n</span>o<span class="nb">-p</span>relude</b> in eine
+            Objektdatei
+            <code class="filename made"><var class="replaceable">Verzeichnis</var>/<wbr><var class="replaceable">Name</var>.o</code>
+            kompiliert. Bei den beiden unter dem obersten schreibt zuvor
+            <b class="command">scaly<span class="nb">c --e</span>mit<span class="nb">-i</span>nterface</b> die Schnittstelle
+            des Pakets in den Cache, damit die Pakete darüber sie lesen können
+            (<a class="xref" href="dev-building.html#dev-building-interface-first">Abschnitt 2.12.4</a>). Die Funktion
+            endet beim ersten Paket, das sich nicht kompilieren
+            lässt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">package_<wbr>objects</code> <var class="replaceable">Verzeichnis</var></dt>
+<dd class="listitem"><p class="para">Die drei Objektdateien in der Reihenfolge, die das Linken
+            verlangt, die oberste zuerst.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Programm erfordert dann noch zwei Schritte, und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> führt sie für die
+      sieben Programme seiner Maßstäbe nebeneinander aus:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="s">"$SCALYC"</span> -c -o <span class="s">"$OUT/$prog.o"</span> <span class="s">"$PKG/$(packages/tscaly/tools/version.sh)/$prog.scaly"</span>
+clang -o <span class="s">"$OUT/$prog$EXE"</span> <span class="s">"$OUT/$prog.o"</span> $(package_objects <span class="s">"$OUT"</span>) <span class="s">"$LIBSCALY"</span> <span class="e">$LINK_LIBS</span></code></pre>
+<p class="para">Diese Builds sind nicht optimiert. Für die Suite, die Antworten
+      vergleicht, ist das richtig, für eine Zeitmessung falsch: Im Kopf
+      von <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> steht,
+      eine mit einem solchen Programm gemessene Zeit sei um ein Mehrfaches
+      zu lang, um sie mit der Zeit der Referenz zu vergleichen.</p>
+<p class="para">Die Skripte der fünf Instrumente, bei denen es nicht um eine
+      TypeScript-Datei geht –
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>numcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>pathcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>hashcheck.sh</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code> –, bauen auf
+      dieselbe Weise, jedes in ein eigenes Verzeichnis unter
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>. Jedes
+      kompiliert die drei Pakete noch einmal, den Checker eingeschlossen,
+      obwohl es in seinem Programm um Zahlen, Pfade, einen Hashwert oder
+      die Namen von Literaltypen geht.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code> bauen
+      nichts: Sie nehmen das
+      <code class="filename made">tscaly_dump</code>, das ein Lauf von
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> hinterlassen
+      hat.</p>
+<p class="para">Bevor <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> die
+      Seite der Portierung baut, liest es die Quellen der drei Pakete
+      zweimal als Text und bricht bei zwei Arten von Funden ab, die kein
+      Vergleich von Antworten zutage brächte
+      (<a class="xref" href="dev-building.html#dev-building-gates">Abschnitt 2.12.10</a>).</p>
+</section>
+<section id="dev-building-cache" class="section">
+<h2 class="title"><span class="label">2.5. </span>Was ein Build aufbewahrt: der Cache und die Schnittstelle</h2>
+<p class="para"><span id="dev-building-cache-indexterm-1" class="indexterm"></span><span id="dev-building-cache-indexterm-2" class="indexterm"></span><span id="dev-building-cache-indexterm-3" class="indexterm"></span><b class="command">scal<span class="nb">y b</span>uild</b> schreibt in das Repository nur das
+      verlangte Programm. Was es kompiliert hat, bewahrt es im
+      Cache des Scaly-Werkzeugs auf, im Verzeichnis
+      <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>cache</code> oder in dem, das
+      <code class="literal">SCALY_<wbr>CACHE</code> nennt. Nach dem Release-Build des
+      Compilers enthält dieses Verzeichnis für jedes der drei
+      Pakete:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made"><var class="replaceable">Name</var>-<var class="replaceable">Version</var>-<wbr><var class="replaceable">Schlüssel</var>.bc</code> und eine gleichnamige Datei <code class="filename made">.defs</code></dt>
+<dd class="listitem"><p class="para">Das kompilierte Paket –
+            <code class="filename made">tscaly-<wbr>0.2.0-<wbr><var class="replaceable">Schlüssel</var>.bc</code>
+            für das mittlere. Ein Build ohne <code class="option"><span class="nb">--r</span>elease</code>
+            bewahrt ein Paket stattdessen als Objektdatei auf,
+            <code class="filename made">.o</code>. Bei
+            <code class="literal">tscaly</code> liegen weitere daneben,
+            <code class="filename made">.p1.o</code>,
+            <code class="filename made">.p2.o</code> und so weiter, die
+            Teile, in denen sein Code generiert wurde.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made"><var class="replaceable">Name</var>-<var class="replaceable">Version</var>-<wbr><var class="replaceable">Schlüssel</var><wbr>.iface/</code></dt>
+<dd class="listitem"><p class="para">Die Schnittstelle des Pakets: ein Dateibaum in der Gestalt
+            des Pakets selbst – eine Wurzeldatei, eine Datei für jedes Modul
+            –, mit den Deklarationen und ohne die Rümpfe. Wenn der Compiler
+            ein Paket kompiliert, das dieses verwendet, liest er von ihm die
+            Schnittstelle, nicht die Quellen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">und für das Programm die Datei
+      <code class="filename made">tscaly_<wbr>exec-<wbr>program-<wbr><var class="replaceable">Schlüssel</var>.o</code>.
+      Die Standardbibliothek liegt dort in derselben Weise. Ein Schlüssel
+      wird aus dem gebildet, was in den Eintrag eingegangen ist; ein
+      Eintrag ist deshalb nie falsch, es wird nur irgendwann nicht mehr
+      nach ihm gefragt. Der Cache wächst mit jeder Änderung, und
+      <b class="command">scal<span class="nb">y c</span>lean</b> leert ihn. Was ein Schlüssel
+      umfasst, sagt das Buch über die Sprache Scaly.</p>
+<p class="para">Dafür gibt es die drei Pakete:
+      <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> sagt, dass nach einer
+      Änderung am Checker Scanner und Parser nicht noch einmal kompiliert
+      werden und nach einer Änderung am Treiber der Checker nicht. Das
+      README der Messung nennt die Zahlen eines einzelnen Rechners: Ein
+      Build, vor dem sich nichts geändert hat, dauert eine halbe Sekunde.
+      Nachdem im Checker eine Kommentarzeile hinzugekommen ist, dauert er
+      fast so lange wie ein Build von Grund auf, denn das ganze Paket
+      <code class="literal">tscaly</code> wird neu kompiliert und mit
+      <code class="option"><span class="nb">--r</span>elease</code> das ganze Programm neu optimiert. Von der
+      Toolchain, mit der gemessen wurde, heißt es dort außerdem,
+      <code class="literal">tsbase</code> und <code class="literal">tsdriver</code> kämen aus
+      dem Cache, <code class="literal">tsdriver</code> deshalb, weil sein Schlüssel
+      von der Schnittstelle von <code class="literal">tscaly</code> abhänge und eine
+      Änderung in einem Rumpf diese Schnittstelle unverändert lasse. Der
+      Build, der den Versuch für diese Bücher wiederholt hat
+      (<a class="xref" href="install-building.html#install-building-cache">Abschnitt 2.4, „Der Cache und ein zweiter Build“ im Buch <cite>Installation</cite></a>), ergab für das Paket
+      darüber etwas anderes: Nach der Kommentarzeile hatte der Cache neue
+      Einträge für <code class="literal">tscaly</code> und für
+      <code class="literal">tsdriver</code>, darunter die Schnittstellen beider, und
+      nur <code class="literal">tsbase</code> kam aus ihm. Verlassen kann man sich
+      auf den Teil der Aussage des README, der nach unten gilt: Nach einer
+      Änderung an einem Paket werden die Pakete darunter nicht noch einmal
+      kompiliert.</p>
+<p class="para">Die Schnittstelle ist keine Datei des Repositorys. Die Skripte,
+      die von Hand bauen, verlangen sie ausdrücklich,
+      <b class="command">scaly<span class="nb">c --e</span>mit<span class="nb">-i</span>nterface</b>, und sie kommt in den
+      Cache wie alles andere.</p>
+</section>
+<section id="dev-building-stack" class="section">
+<h2 class="title"><span class="label">2.6. </span>Der Stack</h2>
+<p class="para"><span id="dev-building-stack-indexterm-1" class="indexterm"></span><span id="dev-building-stack-indexterm-2" class="indexterm"></span>Die Portierung arbeitet rekursiv, wo die Referenz es tut, und
+      die Referenz läuft auf den Stacks von Go, die wachsen. Ein Programm
+      der Portierung hat den Stack, den sein Prozess bekommen hat. Was das
+      kostet, sagt <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>: Ein
+      Ausdruck des Korpus mit 6452 Gliedern braucht im Printer etwa
+      zehn Stackrahmen je Glied, und bei den üblichen 8 MB endet das
+      Programm mit einem Speicherfehler – einem Absturz, den die Suite
+      dann jedem Maßstab dieser Datei anlastet. Deshalb erhöhen die
+      Skripte die Grenze, bevor sie etwas starten:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span></code></pre>
+<p class="para">Das sind 64 MB, das Höchste, was macOS erlaubt. Die Zeile steht
+      in <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, wo jedes
+      Programm, das das Laufskript startet, die Grenze erbt, in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code> und in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> vor dem
+      Build selbst;
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> erhöht dieselbe
+      Grenze für seinen eigenen Python-Prozess. Wer
+      <code class="filename made">tscaly_exec</code> von Hand mit einer
+      großen Eingabe startet, tippt zuerst diese Zeile
+      (<a class="xref" href="dev-building.html#dev-building-stack-first">Abschnitt 2.12.5</a>).</p>
+</section>
+<section id="dev-building-memory" class="section">
+<h2 class="title"><span class="label">2.7. </span>Speicher und Zeit</h2>
+<p class="para"><span id="dev-building-memory-indexterm-1" class="indexterm"></span>Die Zahlen eines Builds gelten für einen einzelnen Rechner an
+      einem einzelnen Tag, und dieses Handbuch nennt keine eigenen.
+      <code class="filename">README.md</code> sagt „about 40 seconds and 5.5 GB“
+      (etwa 40 Sekunden und 5,5 GB). Das README der Messung enthält die
+      Tabelle, aus der dieser Satz stammt, gemessen am 16. Oktober 2026
+      mit Scaly 0.2.15 auf einem Rechner, den es beschreibt: ein
+      Release-Build mit 38,0 Sekunden und einem größten residenten
+      Speicher von 5,5 GB, ein Build ohne <code class="option"><span class="nb">--r</span>elease</code> mit
+      30,7 Sekunden und 5,7 GB. Was ein Build mit der Toolchain des Tages
+      brauchte, an dem diese Bücher geschrieben wurden, und mit welchem
+      Befehl das gemessen wird, steht in
+      <a class="xref" href="install-building.html">Kapitel 2, „Den Compiler bauen“ im Buch <cite>Installation</cite></a>; er brauchte mehr Speicher, als
+      die beiden README-Dateien angeben.</p>
+<p class="para">Was aus der Größe folgt, hängt nicht vom Tag ab. Ein Build ist
+      ein einziger Prozess, der ein ganzes Paket im Speicher hält, bei
+      einem Release-Build das ganze Programm. Zwei Builds zugleich
+      brauchen doppelt so viel Speicher. Und ein Build neben einer Messung
+      des Compilers an einem großen Projekt – für das ganze VS Code mit
+      vier Checkern nennt dasselbe README mehr als 9 GB – kann einen
+      Rechner dazu bringen, Speicher auszulagern; danach bedeutet keine
+      der beiden Zahlen mehr etwas
+      (<a class="xref" href="dev-building.html#dev-building-one-at-a-time">Abschnitt 2.12.6</a>).</p>
+</section>
+<section id="dev-building-bench" class="section">
+<h2 class="title"><span class="label">2.8. </span>Der Build zum Messen</h2>
+<p class="para"><span id="dev-building-bench-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> führt den
+      Release-Build aus und tut dazu noch dreierlei: Es wechselt in die
+      Wurzel des Repositorys, von welchem Verzeichnis aus es auch gestartet
+      wird, es erhöht die Grenze des Stacks, und es meldet, wie lange der
+      Build gedauert hat.</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tools/bench/build.sh [out-binary] [scalyc-binary]</code></pre>
+<p class="para">Ohne Argumente kommt das Programm nach
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests/<wbr>out/<wbr>tscaly_<wbr>exec_o2</code>,
+      und der Compiler ist der <b class="command">scalyc</b> im
+      <code class="envar">PATH</code>. Das Skript braucht das Werkzeug
+      <b class="command">scaly</b>, nicht den Compiler: Es nimmt das Werkzeug,
+      das neben dem angegebenen Compiler liegt und so heißt wie dieser ohne
+      den letzten Buchstaben, oder das, welches <code class="envar">SCALY</code> nennt.
+      Danach führt
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code> eine
+      Messung unter einer Grenze für Zeit und Speicher aus
+      (<a class="xref" href="user-performance.html">Kapitel 7, „Leistung, und wie sie gemessen wird“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="dev-building-pgo" class="section">
+<h2 class="title"><span class="label">2.9. </span>Ein Build mit einem Profil</h2>
+<p class="para"><span id="dev-building-pgo-indexterm-1" class="indexterm"></span><span id="dev-building-pgo-indexterm-2" class="indexterm"></span><span id="dev-building-pgo-indexterm-3" class="indexterm"></span>Die profilgesteuerte Optimierung besteht aus zwei Optionen von
+      <b class="command">scal<span class="nb">y b</span>uild</b> und einem Lauf dazwischen: einem
+      instrumentierten Build, einem Lauf des so gebauten Programms mit einer
+      Arbeitslast, der ein Profil hinterlässt, und einem Build, der mit
+      dem Profil optimiert wird. Das Rezept ist der letzte Abschnitt von
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>. Mit dem
+      Szenario eines Projekts (wie eines entsteht, sagt
+      <a class="xref" href="user-performance.html">Kapitel 7, „Leistung, und wie sie gemessen wird“ im Buch <cite>Benutzerhandbuch</cite></a>) und eigenen Verzeichnissen
+      lautet es:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --pgo-train -o bin/tscaly_pgogen
+LLVM_PROFILE_FILE=<span class="e">$PWD</span>/pgo/tscaly-%p.profraw bin/tscaly_pgogen --bench-batch project.scenario &#62; /dev/null
+llvm-profdata merge -o pgo/tscaly.profdata pgo/*.profraw
+scaly build packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly_exec.scaly --pgo pgo/tscaly.profdata -o bin/tscaly_pgo</code></pre>
+<p class="para">Das instrumentierte Programm schreibt sein Profil dorthin, wo
+      <code class="envar">LLVM_PROFILE_FILE</code> es angibt, und
+      <b class="command">llvm<span class="nb">-p</span>rofdata</b> muss aus dem LLVM stammen, auf dem
+      die Toolchain aufbaut – das README nennt die Version 21, unter macOS
+      <code class="literal">llvm@21</code> von Homebrew. Das README sagt auch, wie
+      lange die drei Schritte auf seinem Rechner dauerten und dass der
+      Trainingslauf einen einzigen Checker verwendet. Für dieses Handbuch
+      wurde das Rezept nicht ausgeführt.</p>
+</section>
+<section id="dev-building-windows" class="section">
+<h2 class="title"><span class="label">2.10. </span>Windows</h2>
+<p class="para"><span id="dev-building-windows-indexterm-1" class="indexterm"></span>Die Skripte der Suite sind für eine POSIX-Shell geschrieben
+      und berücksichtigen auch eine solche Shell unter Windows. Mehr, als
+      sie darüber sagen, weiß dieses Handbuch nicht, und nichts davon
+      wurde für diese Bücher ausgeführt.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> nimmt als
+      Laufzeit dort
+      <code class="filename made">lib<span class="nb">/l</span>ibscaly.lib</code>. Wenn
+      <b class="command">unam<span class="nb">e -s</span></b> mit <code class="literal">MINGW</code>,
+      <code class="literal">MSYS</code> oder <code class="literal">CYGWIN</code> antwortet,
+      gibt <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> den
+      Programmen die Endung <code class="filename made">.exe</code> und
+      linkt sie mit der Socket-Bibliothek, die die Laufzeit nach sich
+      zieht, und ohne die Mathematikbibliothek, die dort zur C-Laufzeit
+      gehört. Ein Skript, das <code class="envar">TSCALY_<wbr>WIN_ENV</code> nennt, wird
+      zuerst gelesen: Es setzt die Variablen, die eine
+      Entwickler-Eingabeaufforderung setzt, damit
+      <b class="command">clang</b> und seine Bibliotheken gefunden
+      werden.</p>
+<p class="para">Nur beim Stack ist der Unterschied grundsätzlich. Windows kennt
+      keine Grenze, die sich vor dem Start eines Programms erhöhen ließe;
+      die Größe wird beim Linken in das Programm geschrieben. Deshalb
+      linkt <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> dort mit
+      einer Reserve von 64 MB, und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> erhöht nichts,
+      wenn das System Windows ist. Zwei kleinere Vorkehrungen stehen in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>: Der Pfad
+      eines Programms wird vor dem Start normalisiert, weil ein relativer
+      Pfad mit gewöhnlichen Schrägstrichen dort nicht gefunden wird, und
+      das Testgerüst verlässt sich darauf, dass die Standardströme eines
+      Scaly-Programms dort binär sind, sodass eine Pipe die Bytes
+      weitergibt, die sie bekommen hat.</p>
+</section>
+<section id="dev-building-variables" class="section">
+<h2 class="title"><span class="label">2.11. </span>Die Variablen eines Builds</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 30%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">Gelesen von</th>
+<th class="entry" scope="col">Was sie angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">SCALYC</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code></td>
+<td class="entry">Den Compiler, den die Skripte der Suite aufrufen; sonst den <b class="command">scalyc</b> im <code class="envar">PATH</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">LIBSCALY</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code></td>
+<td class="entry">Die Laufzeit, mit der die Skripte linken; sonst die aus der Installation des Compilers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code></td>
+<td class="entry">Das Werkzeug, das baut; sonst das neben dem Compiler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">TSCALY_<wbr>WIN_ENV</code></td>
+<td class="entry"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code></td>
+<td class="entry">Unter Windows: ein Skript, das die Umgebung des C-Compilers setzt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SCALY_<wbr>CACHE</code></td>
+<td class="entry">dem Scaly-Werkzeug</td>
+<td class="entry">Das Verzeichnis des Caches; sonst <code class="filename made">~<span class="nb">/.</span>scaly/<wbr>cache</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">LLVM_PROFILE_FILE</code></td>
+<td class="entry">einem mit <code class="option"><span class="nb">--p</span>go<span class="nb">-t</span>rain</code> gebauten Programm</td>
+<td class="entry">Wohin es sein Profil schreibt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Variablen, die ein Lauf der Suite liest, stehen in
+      <a class="xref" href="dev-testing.html">Kapitel 3</a>, die Variablen, die ein Lauf des
+      Compilers liest, in <a class="xref" href="user-command-line.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.12. </span>Was gelten muss</h2>
+<section id="dev-building-installed" class="section">
+<h3 class="title"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seiner Laufzeit genannt</h3>
+<p class="para"><span id="dev-building-installed-indexterm-1" class="indexterm"></span>Wer Scaly installiert hat, muss nichts setzen: Das Werkzeug ist im
+        <code class="envar">PATH</code>, und die Skripte finden die Laufzeit ausgehend
+        vom Ort des Compilers. Soll ein Compiler von anderswo bauen, werden
+        <code class="envar">SCALYC</code> und <code class="envar">LIBSCALY</code> beide gesetzt, wie
+        es der Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>toolchain.sh</code> sagt. Ist
+        nur <code class="envar">SCALYC</code> gesetzt, sucht das Skript
+        <code class="filename made">lib<span class="nb">/l</span>ibscaly.a</code> ein Verzeichnis über
+        dem Compiler. Zu einem Compiler, der in einem Build-Verzeichnis
+        liegt, gibt es dort keine solche Datei, und
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> endet mit „runtime
+        archive missing“ (das Laufzeitarchiv fehlt). Findet das Skript doch
+        eine, dann ist es die Laufzeit, die an diesen Ort gehört, und ein
+        Programm, das nicht mit der Laufzeit des Compilers gelinkt ist, der
+        es kompiliert hat, hat niemand getestet.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> fragt nach beidem,
+        bevor es baut: „no compiler at“ (kein Compiler unter) und „runtime
+        archive missing“ sind die beiden Zeilen.</p>
+</section>
+<section id="dev-building-root" class="section">
+<h3 class="title"><span class="label">2.12.2. </span>Ein Build wird in der Wurzel des Repositorys gestartet</h3>
+<p class="para"><span id="dev-building-root-indexterm-1" class="indexterm"></span>Der Compiler sucht die Pakete der Portierung in
+        <code class="filename made">.<span class="nb">/p</span>ackages</code> des Verzeichnisses, in
+        dem er läuft, und nirgends sonst im Repository. Die Skripte, die
+        bauen – <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, die
+        fünf Prüfskripte der Instrumente,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> –,
+        wechseln zuerst anhand ihres eigenen Pfads in die Wurzel und
+        können deshalb von überall aufgerufen werden. Ein Befehl von Hand
+        wird in der Wurzel getippt, und die Pfade darin beginnen mit
+        <code class="filename">packages/</code>. Anderswo endet der Build sofort,
+        mit „package not found“ (Paket nicht gefunden) für jedes Paket der
+        Portierung (die Zeilen stehen in
+        <a class="xref" href="dev-building.html#dev-building-packages">Abschnitt 2.2</a>). Falsch gebaut wird
+        dabei nichts; der einzige Schaden ist das Rätsel einer Meldung,
+        die die Installation nennt.</p>
+</section>
+<section id="dev-building-language" class="section">
+<h3 class="title"><span class="label">2.12.3. </span>Die Quellen folgen der Sprache, und verwendet wird eine Toolchain, die sie liest</h3>
+<p class="para"><span id="dev-building-language-indexterm-1" class="indexterm"></span>Scaly ändert sich, und die Portierung wird mitgeändert. Die
+        öffentliche Geschichte des Repositorys enthält Commits, die nichts
+        anderes tun: Ein Bezeichner wird umbenannt, weil er zu einem Wort
+        der Sprache geworden ist, eine Schreibweise für eine Zuweisung oder
+        ein Komplement wird durch die ersetzt, die die Sprache jetzt hat,
+        die Versionslinie der Standardbibliothek wird von 0.1 auf 0.2
+        angehoben. Der Quellbaum passt daher zu den Toolchains ab einer
+        bestimmten Version und sagt nirgends, ab welcher. Was er sagt, ist
+        die Versionslinie der Standardbibliothek
+        (<code class="literal">package scaly 0.2.0</code>), und eine Toolchain, die
+        diese Linie nicht hat, findet das Paket nicht. Eine Toolchain, die
+        sie hat und älter ist als der neueste dieser Commits, kann die
+        Quellen trotzdem ablehnen, und welche Toolchains das betrifft, kann
+        der Quellbaum nicht sagen. Wie eine solche Änderung jeweils
+        vorgenommen wurde, zeigt die Geschichte des Repositorys: Die Quellen
+        folgen in einem eigenen Commit, dessen Betreffzeile sagt, was die
+        Sprache geändert hat. Eine Regel, die über diese Praxis hinausgeht,
+        nennt das Repository nicht. Diese Bücher fügen eine eigene Folgerung
+        hinzu: <a class="xref" href="install-what.html">Kapitel 1, „Was gebraucht wird“ im Buch <cite>Installation</cite></a> nennt die Version von Scaly,
+        mit der ihre Befehle ausgeführt wurden, und dieser Satz bleibt nur
+        wahr, solange die Version darin mit jedem solchen Commit angehoben
+        wird.</p>
+</section>
+<section id="dev-building-interface-first" class="section">
+<h3 class="title"><span class="label">2.12.4. </span>Die Schnittstelle eines Pakets wird geschrieben, bevor das Paket darüber kompiliert wird</h3>
+<p class="para"><span id="dev-building-interface-first-indexterm-1" class="indexterm"></span><b class="command">scal<span class="nb">y b</span>uild</b> tut das von selbst. Ein Skript, das
+        <b class="command">scalyc</b> Paket für Paket aufruft, muss es
+        ausdrücklich tun, und <code class="function">build_<wbr>packages</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> tut es:
+        <b class="command">scaly<span class="nb">c --e</span>mit<span class="nb">-i</span>nterface</b> für
+        <code class="literal">tsbase</code>, später für <code class="literal">tscaly</code>,
+        jeweils bevor das nächste Paket kompiliert wird. Den Grund nennt der
+        Kommentar dort. Liegt im Cache keine Schnittstelle, liest der
+        Compiler ein Paket, das er verwenden soll, aus dessen Quellen, und
+        so gelesen sagt ein Paket den Prüfungen des Compilers weniger als
+        seine Schnittstelle – zum Beispiel nicht, was vom Ergebnis einer
+        Routine aus erreichbar ist. Deswegen wurde
+        <code class="literal">tsdriver</code> abgelehnt. Ein neues Skript, das die
+        Programme der Portierung baut, liest
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>packages.sh</code> ein und ruft
+        <code class="function">build_<wbr>packages</code> auf; es kopiert nicht die drei
+        Zeilen mit den Compileraufrufen.</p>
+</section>
+<section id="dev-building-stack-first" class="section">
+<h3 class="title"><span class="label">2.12.5. </span>Wer ein Programm der Portierung startet, erhöht zuerst die Grenze des Stacks</h3>
+<p class="para"><span id="dev-building-stack-first-indexterm-1" class="indexterm"></span>Ein neues Skript, das
+        <code class="filename made">tscaly_exec</code> oder eines der
+        Programme der Maßstäbe ausführt, hat davor die Zeile
+        <b class="command">ulimi<span class="nb">t -s 6</span>5520</b>, oder es wird nur von einem
+        Skript gestartet, das sie hat. Ein Python-Programm, das solche
+        Programme startet, erhöht die Grenze seines eigenen Prozesses, wie es
+        <code class="function">stack_<wbr>wrapper</code> in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> tut. Ohne das
+        antwortet die Portierung bei jeder kleinen Datei richtig und endet
+        bei einer tief verschachtelten mit einem Speicherfehler. Dass es
+        daran liegt, ist nicht zu sehen: Das Laufskript zählt ein
+        abgestürztes Programm als eine Antwort, die sich nicht erklären
+        lässt, und zwar für jeden Maßstab dieser Datei, und wer das liest,
+        sucht einen Mangel im Checker
+        (<a class="xref" href="dev-building.html#dev-building-stack">Abschnitt 2.6</a>). Unter Windows ist dasselbe
+        eine Sache des Linkens, und dort erledigt es
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>.</p>
+</section>
+<section id="dev-building-one-at-a-time" class="section">
+<h3 class="title"><span class="label">2.12.6. </span>Immer nur ein Build, und keiner neben einer Messung</h3>
+<p class="para"><span id="dev-building-one-at-a-time-indexterm-1" class="indexterm"></span>Im Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> und im
+        Kopf des README der Messung steht es für den dortigen Rechner: niemals
+        bauen, während eine Messung läuft, und niemals messen, während ein
+        Build oder ein Maßstab läuft. Der Compiler braucht mehrere Gigabyte
+        für das Paket <code class="literal">tscaly</code>, eine Messung an einem
+        großen Projekt noch mehr, und die Zeiten eines Rechners, der
+        Speicher auslagert, sagen nur etwas über seine Platte. Dasselbe
+        folgt für die Skripte der fünf Instrumente, obwohl keine Datei es
+        von ihnen sagt: Jedes kompiliert die drei Pakete selbst
+        (<a class="xref" href="dev-building.html#dev-building-yardsticks">Abschnitt 2.4</a>), und zwei von ihnen
+        nebeneinander sind deshalb zwei Builds. Kein Skript erzwingt die
+        Regel. <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>runwatch.sh</code>
+        begrenzt den Speicher einer einzelnen Messung und bricht sie ab; das
+        ist die andere Hälfte.</p>
+</section>
+<section id="dev-building-not-over" class="section">
+<h3 class="title"><span class="label">2.12.7. </span>Ein Programm, das gerade läuft, wird nicht durch einen Build überschrieben</h3>
+<p class="para"><span id="dev-building-not-over-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> nennt
+        die Regel in seinem Kopf: Gebaut wird unter einem Pfad, den keine
+        laufende Messung verwendet. Wird unter macOS ein Programm neu
+        geschrieben, während ein Prozess es ausführt, verliert es seine
+        Codesignatur, und das System beendet den Prozess. Ein langer Lauf
+        der Suite und eine Messung sind beide solche Prozesse; ein Build,
+        neben dem einer von ihnen läuft, bekommt deshalb hinter
+        <code class="option"><span class="nb">-o</span></code> einen eigenen Namen.</p>
+</section>
+<section id="dev-building-pgo-named" class="section">
+<h3 class="title"><span class="label">2.12.8. </span>Ein Profil gehört nicht zum voreingestellten Build, und eine damit entstandene Zahl sagt es dazu</h3>
+<p class="para"><span id="dev-building-pgo-named-indexterm-1" class="indexterm"></span>Der Build, den <code class="filename">README.md</code> zeigt, und
+        der, den <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>
+        ausführt, haben kein Profil. Ein mit einem Profil gebautes
+        Programm ist schneller, und um wie viel, hängt davon ab, womit es
+        trainiert wurde; eine damit gemessene Zeit ist also eine andere
+        Art von Zahl. Das README der Messung führt beide in getrennten
+        Zeilen und endet: „PGO stays out of the default build: name it
+        whenever its rows are quoted.“ (PGO bleibt aus dem voreingestellten
+        Build heraus: Nennen Sie es, wann immer seine Zeilen zitiert
+        werden.)</p>
+</section>
+<section id="dev-building-nothing-committed" class="section">
+<h3 class="title"><span class="label">2.12.9. </span>Nichts, was ein Build anlegt, kommt in einen Commit</h3>
+<p class="para"><span id="dev-building-nothing-committed-indexterm-1" class="indexterm"></span><span id="dev-building-nothing-committed-indexterm-2" class="indexterm"></span>Kein Programm, keine Objektdatei, nicht die Schnittstelle eines
+        Pakets. Was die Skripte anlegen, liegt in
+        <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>, das
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>.gitignore</code> nennt; was
+        das Werkzeug anlegt, liegt in seinem Cache außerhalb des
+        Repositorys; wer in der Wurzel von Hand ein Programm baut, muss es
+        selbst aus dem Commit heraushalten. Verführerisch
+        ist nur die Schnittstelle: Sie ist Text, sie liest sich wie
+        Quelltext, und das Versionsverzeichnis eines Pakets sieht aus wie
+        der richtige Ort für sie. Eine Schnittstelle im Repository müsste
+        aber mit jeder Änderung an den Quellen neu geschrieben werden und
+        wäre in dem Augenblick falsch, in dem das vergessen wird. Die im
+        Cache dagegen schreibt der Build, der sie braucht, unter einem
+        Schlüssel, der aus den zugrunde liegenden Quellen gebildet
+        ist.</p>
+</section>
+<section id="dev-building-gates" class="section">
+<h3 class="title"><span class="label">2.12.10. </span>Das Laufskript durchsucht die Quellen nach zwei Dingen, die kein Maßstab sieht</h3>
+<p class="para"><span id="dev-building-gates-indexterm-1" class="indexterm"></span>Bevor <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> die
+        Programme der Portierung baut, endet es mit Status 2, wenn es in den
+        Quellen der drei Pakete eines von zwei Dingen findet. Das erste:
+        zwei Module, die auf der obersten Ebene ihrer Datei jeweils einen
+        Typ desselben Namens definieren. Der Name eines solchen Typs enthält
+        im kompilierten Programm kein Modul; aus den beiden Typen wird
+        deshalb einer, und der Code des einen Moduls liest die Felder nach
+        dem Speicherlayout des anderen. Was das einmal stillschweigend in
+        der Portierung angerichtet hat, erzählt der Kommentar im Skript. Das
+        Skript listet jeden Namen auf, der zweimal definiert ist. (Der
+        Compiler meldet ein solches Paar selbst, wenn in einer Kompilierung
+        für beide das Speicherlayout festgelegt wird und ihre Felder sich
+        unterscheiden. Die Suche bleibt trotzdem, weil sie nach der
+        Deklaration fragt: Zwei Typen gleichen Namens sind in der Portierung
+        auch dann ein Portierungsfehler, wenn ihre Felder gleich sind.) Das
+        zweite: ein Aufruf, der auf die Standardfehlerausgabe schreibt,
+        <code class="function">scaly_eput</code> oder eine verwandte Funktion, übrig
+        geblieben von der Suche nach einem Mangel. Jeder Maßstab liest, was
+        ein Programm auf seine Standardausgabe schreibt, und nichts liest
+        den anderen Strom; eine solche Zeile übersteht also jeden Vergleich.
+        Beides sind Textsuchen, und beide kosten wenig. Im ersten Fall
+        wird einer der beiden Typen umbenannt. Im zweiten wird die Zeile
+        entfernt. Soll eine Zeile auf der Standardfehlerausgabe bleiben,
+        wird sie stattdessen von einer Umgebungsvariablen abhängig gemacht
+        und ihre Datei von der Suche ausgenommen, mit der Begründung daneben
+        (<a class="xref" href="dev-traps.html">Kapitel 6</a>).</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.13. </span>Die Tests, die es sichern</h2>
+<p class="para">Ein Build ist dadurch gesichert, dass er verwendet wird. Jeder
+      Lauf von <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code> beginnt mit
+      einem: die Pakete über <code class="function">build_<wbr>packages</code>, dann die
+      sieben Programme. Jeder Fehlschlag wird mit den eigenen Worten des
+      Compilers oder des Linkers gezeigt, und der Lauf endet mit Status 2,
+      dem Status eines Laufs, der nichts gemessen hat. Den Release-Build des
+      Compilers sichert jedes Beispiel dieser Bücher, denn ausgeführt werden
+      sie mit dem Programm, das er liefert. Auch die beiden Befehle, die
+      dieses Kapitel zeigt, sind Beispiele (<a class="xref" href="dev-books.html">Kapitel 14</a>).
+      Kein Test sichert den Build mit einem Profil, den Build unter Windows
+      und die Regeln über den Speicher und über ein laufendes Programm; das
+      sind Regeln für den, der tippt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Woraus tscaly besteht</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Die Golden-Master-Suite</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 17. Absätze und Zeilen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="flow-objects.html" title="Kapitel 16. Flow-Objekte">
+<link rel="next" href="pages.html" title="Kapitel 18. Seiten">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../paragraphs.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 17. Absätze und Zeilen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="flow-objects.html" title="Kapitel 16. Flow-Objekte"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="pages.html" title="Kapitel 18. Seiten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../paragraphs.html">English</a></nav>
+</header>
+<main id="text">
+<section id="paragraphs" class="chapter">
+<h1 class="title"><span class="label">Kapitel 17. </span>Absätze und Zeilen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="paragraphs.html#paragraphs-quadding"><span class="label">17.1. </span>Ausrichtung</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-indents"><span class="label">17.2. </span>Einzüge</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-space"><span class="label">17.3. </span>Abstand zwischen Absätzen</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-heights"><span class="label">17.4. </span>Die Höhe einer Zeile</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-keeps"><span class="label">17.5. </span>Zeilen zusammenhalten</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-whitespace"><span class="label">17.6. </span>Leerraum, Zeilenenden, und wo eine Zeile umbrochen wird</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-asis-wrap"><span class="label">17.7. </span>Eine Zeile, die bleibt, wie sie ist, und zu lang ist</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-hyphenation"><span class="label">17.8. </span>Silbentrennung</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-names"><span class="label">17.9. </span>Ein langer Name in einer Zeile</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-inline"><span class="label">17.10. </span>Was in einer Zeile steht</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-boxes"><span class="label">17.11. </span>Rahmen und Hintergründe: der Kasten</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-more"><span class="label">17.12. </span>Merkmale, die nur dazzle hat</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-exercises"><span class="label">17.13. </span>Übungen</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-solutions"><span class="label">17.14. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="paragraphs-indexterm-1" class="indexterm"></span>Wie aus Text Zeilen werden. Der Lehrgang hat Absätze erzeugt und
+    ihnen eine Schrift gegeben. In diesem Kapitel geht es um alles andere,
+    was zu einem Absatz gehört: wie seine Zeilen ausgerichtet und
+    eingezogen werden, welcher Abstand ihn umgibt und wie sich die Abstände
+    zwischen Nachbarn verbinden, wie hoch eine Zeile ist, welche Zeilen auf
+    einer Seite zusammenbleiben müssen und was aus dem Leerraum und den
+    Zeilenenden des Dokuments wird. Die zweite Hälfte behandelt, was außer
+    Text noch in einer Zeile steht. Das Kapitel beschreibt durchweg, was
+    das PDF-Backend von dazzle setzt, und sagt, wo das weniger ist, als die
+    Norm festlegt.</p>
+<section id="paragraphs-quadding" class="section">
+<h2 class="title"><span class="label">17.1. </span>Ausrichtung</h2>
+<p class="para"><span id="paragraphs-quadding-indexterm-1" class="indexterm"></span>Die Beispiele der ersten Abschnitte setzen vier kurze Absätze
+      über einen Hafen, <code class="filename">harbour.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> notes [
+  <span class="d">&#60;!ELEMENT</span> notes (p+)&#62;
+  <span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">p</span>&#62;The harbour lies on the north side of the town, behind a mole
+    of grey stone that was built when the fishing boats were still
+    under sail.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;In the morning the boats come in with the tide, one after the
+    other, and the catch is sold from the quay before the sun is
+    over the roofs.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;By noon the nets hang on the rails to dry, and nobody is about
+    but the gulls and a man who mends a rudder.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;In the evening the lamps are lit along the mole, and their
+    light lies on the water like a row of coins.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">notes</span>&#62;</code></pre>
+<p class="para">Wie die Zeilen eines Absatzes ausgerichtet sind, bestimmt sein
+      Merkmal <span id="paragraphs-quadding-indexterm-2" class="indexterm"></span><code class="literal">quadding:</code>, ein Wort aus der
+      Druckersprache. Das Stylesheet <code class="filename">quadding.dsl</code> gibt
+      jedem der vier Absätze eine andere Ausrichtung, je nach seiner
+      Nummer:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> notes
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">15mm</span>
+    <span class="a">top-margin:</span> <span class="n">15mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">15mm</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span>
+    <span class="a">line-spacing:</span> <span class="n">13pt</span>
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">quadding:</span> (list-ref '(start end center justify)
+                        (- (child-number) <span class="n">1</span>))
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl harbour.xml</kbd></pre>
+<p class="para"><span id="paragraphs-quadding-indexterm-3" class="indexterm"></span>Auf der Seite steht der erste Absatz linksbündig und flattert
+      rechts (<code class="literal">'start</code>, der Anfangswert), der zweite steht
+      rechtsbündig und flattert links (<code class="literal">'end</code>), und im
+      dritten ist jede Zeile zentriert (<code class="literal">'center</code>). Der
+      vierte steht im Blocksatz: Seine Wortzwischenräume werden gedehnt, bis jede
+      Zeile die Satzbreite füllt. Nur die letzte Zeile bleibt links
+      stehen.</p>
+<p class="para">Die Werte heißen <code class="literal">'start</code> und
+      <code class="literal">'end</code>, nicht links und rechts, weil die Norm von
+      der Schreibrichtung spricht und nicht von den Seiten des Papiers. In
+      diesem Backend laufen die Zeilen von links nach rechts und folgen
+      einander von oben nach unten.</p>
+<p class="para">Eine Zeile wird umbrochen, wenn ein Wort nicht mehr hineinpasst.
+      Die Satzmaschine nimmt sich die Zeilen eine nach der anderen vor und
+      geht nicht zurück, um einen früheren Umbruch einem späteren zuliebe
+      zu verbessern. Wo sie umbrechen darf, ist das Thema von
+      <a class="xref" href="paragraphs.html#paragraphs-whitespace">Abschnitt 17.6</a>.</p>
+</section>
+<section id="paragraphs-indents" class="section">
+<h2 class="title"><span class="label">17.2. </span>Einzüge</h2>
+<p class="para"><span id="paragraphs-indents-indexterm-1" class="indexterm"></span>Drei Merkmale verschieben die Kanten eines Absatzes. Alle drei
+      werden geerbt. Deshalb werden sie ebenso oft an einer Gruppe um
+      mehrere Absätze angegeben wie an einem Absatz.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-indents-indexterm-2" class="indexterm"></span><code class="literal">start-<wbr>indent:</code></dt>
+<dd class="listitem"><p class="para">der Abstand jeder Zeile von der Anfangskante der Fläche, in
+            der der Absatz steht;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-indents-indexterm-3" class="indexterm"></span><code class="literal">end<span class="nb">-i</span>ndent:</code></dt>
+<dd class="listitem"><p class="para">dasselbe an der Endkante;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-indents-indexterm-4" class="indexterm"></span><code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code></dt>
+<dd class="listitem"><p class="para">eine Länge, die allein für die erste Zeile zum Einzug am
+            Anfang hinzukommt. Sie darf negativ sein.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Stylesheet <code class="filename">indents.dsl</code> hat dieselben
+      Seiten wie das vorige, mit <code class="literal">quadding: 'justify</code> an
+      der Seitenfolge, und diese Regel:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">case</span> (child-number)
+    ((<span class="n">1</span>) (<span class="k">make</span> paragraph
+           <span class="a">first-line-start-indent:</span> <span class="n">5mm</span>
+           (process-children)))
+    ((<span class="n">2</span>) (<span class="k">make</span> paragraph
+           <span class="a">start-indent:</span> <span class="n">10mm</span>
+           <span class="a">end-indent:</span> <span class="n">10mm</span>
+           <span class="a">space-before:</span> <span class="n">8pt</span>
+           <span class="a">space-after:</span> <span class="n">8pt</span>
+           (process-children)))
+    ((<span class="n">3</span>) (<span class="k">make</span> paragraph
+           <span class="a">start-indent:</span> <span class="n">8mm</span>
+           <span class="a">first-line-start-indent:</span> <span class="n">-8mm</span>
+           (process-children)))
+    (<span class="k">else</span> (<span class="k">make</span> paragraph
+            <span class="a">space-before:</span> <span class="n">8pt</span>
+            (process-children)))))</code></pre>
+<p class="para">Der erste Absatz auf der Seite beginnt 5 mm weiter innen, seine
+      übrigen Zeilen beginnen am Rand: So sind die Absätze eines Buchs
+      eingezogen. Der zweite ist links und rechts um je einen Zentimeter
+      schmaler als die anderen, ein Block, der vom Text abgesetzt ist. Der
+      dritte ist die Umkehrung des ersten: Seine erste Zeile beginnt am
+      Rand, und die anderen sind um 8 mm eingerückt. Das ist ein <dfn class="firstterm">hängender
+      Einzug</dfn><span id="paragraphs-indents-indexterm-5" class="indexterm"></span>. Die nummerierten Arbeitsschritte in
+      <a class="xref" href="stylesheet.html">Kapitel 12, „Ein vollständiges Stylesheet“</a> sind so entstanden, mit einem
+      Zeilenfeld für die Nummer.</p>
+<p class="para"><span id="paragraphs-indents-indexterm-6" class="indexterm"></span>Ein Einzug ist ein Abstand von der Kante der Fläche, nicht vom
+      Einzug des umgebenden Flow-Objekts. Soll ein Absatz 5 mm weiter innen
+      stehen als seine Umgebung, wie auch immer diese eingezogen ist, so
+      schreibt man
+      <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 5mm)</code>
+      (<a class="xref" href="characteristics.html#characteristics-relative">Abschnitt 9.3</a>).</p>
+<p class="para">Die Norm hat weitere Merkmale für die letzte Zeile eines
+      Absatzes, darunter <span id="paragraphs-indents-indexterm-7" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding:</code>. Die
+      Satzmaschine nimmt sie an, im PDF-Backend bleiben sie aber ohne
+      Wirkung: Die letzte Zeile eines Absatzes im Blocksatz wird am Anfang
+      ausgerichtet.</p>
+</section>
+<section id="paragraphs-space" class="section">
+<h2 class="title"><span class="label">17.3. </span>Abstand zwischen Absätzen</h2>
+<p class="para"><span id="paragraphs-space-indexterm-1" class="indexterm"></span><span id="paragraphs-space-indexterm-2" class="indexterm"></span><span id="paragraphs-space-indexterm-3" class="indexterm"></span><code class="literal">space-<wbr>before:</code> und
+      <span id="paragraphs-space-indexterm-4" class="indexterm"></span><code class="literal">space-<wbr>after:</code> gehören zu jedem abgesetzten
+      Flow-Objekt: zu Absätzen, abgesetzten Gruppen, Linien und Tabellen.
+      Sie werden nicht geerbt. Was geschieht, wenn der Abstand nach einem
+      Flow-Objekt auf den Abstand vor dem nächsten trifft, ist eigens
+      geregelt, und das Stylesheet <code class="filename">space.dsl</code> ist dazu
+      da, diese Regelung zu zeigen. Das Dokument:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">head</span>&#62;Morning&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">p</span>&#62;The boats come in.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The catch is sold.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">head</span>&#62;Noon&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">group</span>&#62;
+    &#60;<span class="t">p</span>&#62;The nets dry.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;A man mends a rudder.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">group</span>&#62;
+  &#60;<span class="t">p</span>&#62;Nobody else is about.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">notes</span>&#62;
+</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-before:</span> <span class="n">24pt</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">3pt</span>
+    <span class="a">space-after:</span> <span class="n">3pt</span>
+    (process-children)))
+
+(<span class="k">element</span> group
+  (<span class="k">make</span> display-group
+    <span class="a">space-before:</span> <span class="n">10pt</span>
+    <span class="a">space-after:</span> <span class="n">10pt</span>
+    <span class="a">start-indent:</span> <span class="n">5mm</span>
+    (process-children)))</code></pre>
+<p class="para">Damit zu sehen ist, was die Satzmaschine daraus gemacht hat,
+      werden die Seiten diesmal nicht als PDF geschrieben, sondern als
+      Seitenbeschreibung. In ihr steht, wo jede Zeile liegt
+      (<a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a> erklärt das
+      Format):</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o space.json -d space.dsl xml.dcl space.xml</kbd></pre>
+<p class="para">Aus <code class="filename">space.json</code> lässt sich ablesen, welchen
+      Abstand die Satzmaschine über jeder der sieben Zeilen gelassen hat,
+      von denen jede 12 Punkt hoch ist:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Zeile</th>
+<th class="entry" scope="col">Abstände, die über ihr zusammentreffen</th>
+<th class="entry" scope="col">Gesetzter Abstand</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Morning</td>
+<td class="entry">24 pt davor, am Anfang der Seite</td>
+<td class="entry">keiner</td>
+</tr>
+<tr class="row"><td class="entry">The boats come in.</td>
+<td class="entry">6 pt nach der Überschrift, 3 pt davor</td>
+<td class="entry">6 pt</td>
+</tr>
+<tr class="row"><td class="entry">The catch is sold.</td>
+<td class="entry">3 pt danach, 3 pt davor</td>
+<td class="entry">3 pt</td>
+</tr>
+<tr class="row"><td class="entry">Noon</td>
+<td class="entry">3 pt danach, 24 pt davor</td>
+<td class="entry">24 pt</td>
+</tr>
+<tr class="row"><td class="entry">The nets dry.</td>
+<td class="entry">6 pt nach der Überschrift, 10 pt vor der Gruppe, 3 pt
+              vor dem Absatz</td>
+<td class="entry">10 pt</td>
+</tr>
+<tr class="row"><td class="entry">A man mends a rudder.</td>
+<td class="entry">3 pt danach, 3 pt davor</td>
+<td class="entry">3 pt</td>
+</tr>
+<tr class="row"><td class="entry">Nobody else is about.</td>
+<td class="entry">3 pt nach dem Absatz, 10 pt nach der Gruppe, 3 pt
+              davor</td>
+<td class="entry">10 pt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zwei Regeln erklären jede dieser Tabellenzeilen.</p>
+<p class="para"><span id="paragraphs-space-indexterm-5" class="indexterm"></span>Abstände, die zusammentreffen, werden nicht addiert. Gesetzt wird
+      der größte von ihnen. Das gilt auch über die Grenze einer Gruppe
+      hinweg: Der Abstand vor einer Gruppe und der Abstand vor dem ersten
+      Absatz darin treffen auf den Abstand nach dem, was davor stand, und
+      einer der drei setzt sich durch. Dank dieser Regel kann ein
+      Stylesheet jeder Art von Element den Abstand geben, den sie um sich
+      haben soll, ohne an die Nachbarn zu denken. Eine Überschrift, die 24
+      Punkt verlangt, bekommt 24 Punkt, nicht 27 nach einem Absatz und 30
+      nach einer Liste.</p>
+<p class="para">Am Anfang einer Seite entfällt der Abstand. Die 24 Punkt vor
+      <span class="quote">„Morning“</span> fehlen, und die Überschrift steht direkt am
+      oberen Rand. Soll ein Abstand auch dort erhalten bleiben, erzeugt man
+      ihn mit der Prozedur <span id="paragraphs-space-indexterm-6" class="indexterm"></span><code class="literal">display-<wbr>space</code>. Sie bildet
+      einen Abstand, zu dem mehr gehört als eine Länge. Das Stylesheet
+      <code class="filename">space-<wbr>kept.dsl</code> unterscheidet sich in einer
+      Zeile:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-before:</span> (display-space <span class="n">24pt</span> <span class="a">conditional?:</span> <span class="n">#f</span>)
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))</code></pre>
+<p class="para">In der Seitenbeschreibung dazu steht die erste Zeile 24 Punkt
+      unter dem oberen Rand. Ein Abstand ist <dfn class="firstterm">bedingt</dfn><span id="paragraphs-space-indexterm-7" class="indexterm"></span>,
+      wenn nichts anderes angegeben ist, und ein bedingter Abstand
+      verschwindet am Anfang einer Seite. Er verschwindet nur vor dem, was
+      auf der Seite als Erstes steht, und sonst nirgends: Ist ein Absatz
+      zusammen mit seiner Überschrift auf die Seite gekommen, bleibt der
+      Abstand zwischen den beiden bestehen
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>).</p>
+</section>
+<section id="paragraphs-heights" class="section">
+<h2 class="title"><span class="label">17.4. </span>Die Höhe einer Zeile</h2>
+<p class="para"><span id="paragraphs-heights-indexterm-1" class="indexterm"></span><span id="paragraphs-heights-indexterm-2" class="indexterm"></span><span id="paragraphs-heights-indexterm-3" class="indexterm"></span><code class="literal">line<span class="nb">-s</span>pacing:</code> ist der Abstand von einer
+      Grundlinie zur nächsten, und für sich allein gilt er exakt: Jede
+      Zeile des Absatzes ist so hoch, was immer in ihr steht. Drei weitere
+      Merkmale ändern diese Regel. Das Dokument
+      <code class="filename">tides.xml</code> enthält viermal denselben Absatz.
+      Darin steht ein Wort, das hier in die dritte Zeile fällt, in einem
+      Element <code class="literal">loud</code>. Das Stylesheet
+      <code class="filename">heights.dsl</code> setzt dieses Wort in 20 Punkt,
+      mitten in einem Text von 10 Punkt mit 12 Punkt Zeilenabstand:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">case</span> (child-number)
+    ((<span class="n">1</span>) (<span class="k">make</span> paragraph
+           <span class="a">space-after:</span> <span class="n">10pt</span>
+           (process-children)))
+    ((<span class="n">2</span>) (<span class="k">make</span> paragraph
+           <span class="a">space-after:</span> <span class="n">10pt</span>
+           <span class="a">min-leading:</span> <span class="n">0pt</span>
+           (process-children)))
+    ((<span class="n">3</span>) (<span class="k">make</span> paragraph
+           <span class="a">space-after:</span> <span class="n">10pt</span>
+           <span class="a">min-leading:</span> <span class="n">2pt</span>
+           (process-children)))
+    (<span class="k">else</span> (<span class="k">make</span> paragraph
+            <span class="a">min-post-line-spacing:</span> <span class="n">5pt</span>
+            (process-children)))))
+
+(<span class="k">element</span> loud
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.json -d heights.dsl xml.dcl tides.xml</kbd></pre>
+<p class="para">Die Höhen der vier Zeilen jedes Absatzes, aus der
+      Seitenbeschreibung:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Absatz</th>
+<th class="entry" scope="col">Zeilen mit einfachem Text</th>
+<th class="entry" scope="col">Die Zeile mit dem großen Wort</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">nichts angegeben</td>
+<td class="entry">12 pt</td>
+<td class="entry">12 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eading: 0pt</code></td>
+<td class="entry">12 pt</td>
+<td class="entry">23 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eading: 2pt</code></td>
+<td class="entry">13,5 pt</td>
+<td class="entry">25 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing: 5pt</code></td>
+<td class="entry">12 pt</td>
+<td class="entry">12 pt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Im ersten Absatz ist die Zeile mit dem großen Wort so hoch wie
+      die anderen, und das Wort ragt in die Zeile darüber hinein. Genau das
+      bedeutet ein exakter Zeilenabstand: Die Höhe des Absatzes ergibt sich
+      aus der Anzahl seiner Zeilen, was auch immer sie enthalten.</p>
+<p class="para">Mit <span id="paragraphs-heights-indexterm-4" class="indexterm"></span><code class="literal">min<span class="nb">-l</span>eading:</code> wird der Zeilenabstand zu
+      einem Mindestwert. Eine Zeile ist dann mindestens so hoch, wie ihre
+      größte Schrift es braucht, zuzüglich des Durchschusses: Die
+      Standardschrift in 20 Punkt braucht 23 Punkt, und die Zeile bekommt
+      sie. Die einfachen Zeilen des zweiten Absatzes brauchen 11,5 Punkt,
+      weniger als die 12 des Zeilenabstands, und bleiben bei 12. Im dritten
+      Absatz, für den 2 Punkt Durchschuss verlangt sind, brauchen sie 13,5
+      und bekommen sie auch. Das ist das Richtige für Text mit Formeln,
+      großen Initialen oder Bildern in den Zeilen, bei dem kein vorher
+      festgelegter Abstand für jede Zeile ausreicht.</p>
+<p class="para">Die letzten beiden Merkmale bestimmen, wo in der Zeile die
+      Grundlinie liegt. Ohne sie steht der Text so tief in seiner Zeile,
+      wie seine Schrift es zulässt: Die Grundlinie liegt um die Unterlänge
+      der Schrift über dem unteren Ende der Zeile.
+      <span id="paragraphs-heights-indexterm-5" class="indexterm"></span><code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing:</code> verlangt unter der
+      Grundlinie mindestens den angegebenen Raum, hier 5 Punkt, und der
+      Text des vierten Absatzes steht etwa 3 Punkt höher in seinen Zeilen
+      als der Text des ersten. <span id="paragraphs-heights-indexterm-6" class="indexterm"></span><code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing:</code>
+      verlangt Raum über der Grundlinie, und was die Zeile sonst noch an
+      Höhe hat, liegt unter ihr.</p>
+</section>
+<section id="paragraphs-keeps" class="section">
+<h2 class="title"><span class="label">17.5. </span>Zeilen zusammenhalten</h2>
+<p class="para"><span id="ix.paragraphs-keeps.1" class="indexterm"></span>Wo eine Seite endet, entscheidet die Satzmaschine. Ein Stylesheet
+      kann diese Entscheidung auf fünf Arten lenken.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-2" class="indexterm"></span><code class="literal">break-<wbr>before:</code>,
+          <span id="paragraphs-keeps-indexterm-3" class="indexterm"></span><code class="literal">break-<wbr>after:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-keeps-indexterm-4" class="indexterm"></span>mit dem Wert <code class="literal">'page</code> beginnt vor oder nach
+            einem abgesetzten Flow-Objekt eine neue Seite. Nicht
+            geerbt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-5" class="indexterm"></span><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code></dt>
+<dd class="listitem"><p class="para">mit dem Wert <code class="literal">#t</code> bleibt ein abgesetztes
+            Flow-Objekt auf derselben Seite wie das folgende. Das braucht
+            eine Überschrift. Nicht geerbt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-6" class="indexterm"></span><code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code></dt>
+<dd class="listitem"><p class="para">mit dem Wert <code class="literal">#t</code> bleibt ein abgesetztes
+            Flow-Objekt auf derselben Seite wie das vorhergehende. Das
+            braucht die Bildunterschrift unter einer Abbildung. Nicht
+            geerbt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-7" class="indexterm"></span><code class="literal">keep:</code></dt>
+<dd class="listitem"><p class="para">mit dem Wert <code class="literal">'page</code> oder
+            <code class="literal">#t</code> bleibt alles, was ein abgesetztes
+            Flow-Objekt enthält, auf einer Seite. Das braucht ein Listing
+            oder eine kleine Tabelle. Nicht geerbt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-8" class="indexterm"></span><code class="literal">orphan-<wbr>count:</code>,
+          <span id="paragraphs-keeps-indexterm-9" class="indexterm"></span><code class="literal">widow-<wbr>count:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-keeps-indexterm-10" class="indexterm"></span>die Anzahl der Zeilen eines Absatzes, die am Fuß einer
+            Seite und am Anfang der nächsten zusammenbleiben müssen. Beide
+            werden geerbt, und beide sind 2, wenn nichts angegeben ist: Ein
+            Absatz wird nie nach seiner ersten oder vor seiner letzten
+            Zeile geteilt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Dokument <code class="filename">log.xml</code> ist das Logbuch eines
+      Hafens über drei Tage. Das Stylesheet <code class="filename">keeps.dsl</code>
+      setzt es auf Seiten, die so klein sind, dass auf jede nur fünf Zeilen
+      passen, damit die einzelnen Fälle eintreten:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">log</span>&#62;
+  &#60;<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Wind from the west.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Two boats out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Rain at nine.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Both back by ten.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">head</span>&#62;The catch&#60;/<span class="t">head</span>&#62;
+    &#60;<span class="t">p</span>&#62;Herring for the most part, and more of it than the quay could
+      sell before noon, so that half of it went to the smokehouse.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">day</span>&#62;
+  &#60;<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Wind from the north.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;No boat out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Nets mended.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Mole inspected.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Three stones of the outer course have moved since the autumn
+      and will have to be set again before the winter storms.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">day</span>&#62;
+  &#60;<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Calm.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;All boats out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The buyer from the town came with his cart at seven and
+      waited on the quay until the first boat was in, which was not
+      before ten.&#60;/<span class="t">p</span>&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> log
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">80mm</span>
+    <span class="a">page-height:</span> <span class="n">110pt</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">25pt</span>
+    <span class="a">bottom-margin:</span> <span class="n">25pt</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (process-children)))
+
+(<span class="k">element</span> day
+  (<span class="k">make</span> display-group
+    <span class="a">break-before:</span> 'page
+    (process-children)))
+
+(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.dsl xml.dcl log.xml</kbd></pre>
+<p class="para">Die Seitenbeschreibung hat sechs Seiten, zwei für jeden
+      Tag.</p>
+<p class="para"><span id="paragraphs-keeps-indexterm-11" class="indexterm"></span>Am ersten Tag füllen vier kurze Absätze vier Zeilen, und die
+      Überschrift <span class="quote">„The catch“</span> würde als fünfte noch passen.
+      Sie steht trotzdem auf der zweiten Seite, über dem Absatz, zu dem sie
+      gehört: <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>.</p>
+<p class="para"><span id="paragraphs-keeps-indexterm-12" class="indexterm"></span>Am zweiten Tag wäre die fünfte Zeile der Seite die erste eines
+      vierzeiligen Absatzes. Die Seite endet nach vier Zeilen, und der
+      Absatz beginnt auf der nächsten: Die erste Zeile allein wäre ein
+      Schusterjunge gewesen.</p>
+<p class="para">Am dritten Tag beginnt ein vierzeiliger Absatz in der dritten
+      Zeile der Seite. Drei seiner Zeilen würden passen. Die Satzmaschine
+      setzt zwei dorthin und nimmt zwei auf die nächste Seite, denn die
+      letzte Zeile allein wäre ein Hurenkind gewesen.</p>
+<p class="para">Das Stylesheet <code class="filename">keeps-<wbr>loose.dsl</code> ist das
+      gleiche ohne den Zusammenhalt an der Überschrift und mit den
+      Zeilen</p>
+<pre class="programlisting">
+<code class="language-dsssl">    <span class="a">widow-count:</span> <span class="n">1</span>
+    <span class="a">orphan-count:</span> <span class="n">1</span></code></pre>
+<p class="para">an der Seitenfolge. In der Seitenbeschreibung dazu hat jede erste
+      Seite fünf Zeilen: Die Überschrift steht am Fuß einer Seite und ihr
+      Absatz auf der nächsten, vom Absatz des zweiten Tages steht eine Zeile
+      vor dem Umbruch, und vom Absatz des dritten steht eine Zeile danach.
+      Das sind die drei Fehler, die einem Leser auffallen, und zwei davon
+      vermeiden die Vorgaben der Sprache, ohne dass man es
+      verlangt.</p>
+<p class="para">Bei den anderen beiden Merkmalen geht es um ganze Blöcke. Das
+      Dokument <code class="filename">watch.xml</code> ist das Wachbuch eines
+      Leuchtturmwärters über drei Nächte. Die Signale, die er gezeigt hat,
+      stehen darin als Zeilen, die so bleiben sollen, wie sie getippt
+      wurden:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">watch</span>&#62;
+  &#60;<span class="t">night</span>&#62;
+    &#60;<span class="t">p</span>&#62;Monday. Wind from the west.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The light was lit at five.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Two boats were out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Signals shown:&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">signals</span>&#62;17:10  one ball   boats out
+19:40  two balls  gale warning
+21:05  cone up    wind veering
+23:30  none       all in&#60;/<span class="t">signals</span>&#62;
+  &#60;/<span class="t">night</span>&#62;
+  &#60;<span class="t">night</span>&#62;
+    &#60;<span class="t">p</span>&#62;Tuesday. Calm.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The light was lit at five.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;All boats were out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;No signals were shown.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The depths at the bar:&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">chart</span>&#62;( the chart of the bar )&#60;/<span class="t">chart</span>&#62;
+    &#60;<span class="t">caption</span>&#62;Depths at low water, in feet.&#60;/<span class="t">caption</span>&#62;
+  &#60;/<span class="t">night</span>&#62;
+  &#60;<span class="t">night</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">whole.dsl</code> setzt eine Nacht auf
+      Seiten mit sechs Zeilen. Die Tabelle der Signale ist ein Absatz, der
+      ganz bleiben soll, und eine Unterschrift bleibt bei dem, wozu sie
+      gehört:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> loose <span class="n">#f</span>)
+
+(<span class="k">element</span> signals
+  (<span class="k">make</span> paragraph
+    <span class="a">keep:</span> (<span class="k">if</span> loose <span class="n">#f</span> 'page)
+    <span class="a">lines:</span> 'asis
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">font-size:</span> <span class="n">8pt</span>
+    (process-children)))
+
+(<span class="k">element</span> caption
+  (<span class="k">make</span> paragraph
+    <span class="a">keep-with-previous?:</span> (not loose)
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<p class="para">Das Skript <code class="filename">lines.sh</code>, das bei den Beispielen
+      liegt, gibt die Zeilen einer Seitenbeschreibung aus
+      (<a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a>): für jede Seite das
+      Wort <code class="literal">page</code>, danach jede Zeile mit der Stelle, an
+      der sie beginnt, in Punkt von links und von oben.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o whole.json -d whole.dsl xml.dcl watch.xml &#38;&#38; sh lines.sh whole.json</kbd>
+page
+  28   34  Monday. Wind from the west.
+  28   46  The light was lit at five.
+  28   58  Two boats were out.
+  28   70  Signals shown:
+page
+  28   35  17:10 one ball boats out
+  28   47  19:40 two balls gale warning
+  28   59  21:05 cone up wind veering
+  28   71  23:30 none all in
+page
+  28   34  Tuesday. Calm.
+  28   46  The light was lit at five.
+  28   58  All boats were out.
+  28   70  No signals were shown.
+  28   82  The depths at the bar:
+page
+  79   34  ( the chart of the bar )
+  28   46  Depths at low water, in feet.
+page
+  28   34  Wednesday. Gale from the north.
+  28   46  Signals shown:
+  28   59  06:00 two balls gale warning
+  28   71  07:30 two balls gale warning
+  28   83  09:00 two balls gale warning
+  28   95  10:30 two balls gale warning
+page
+  28   35  12:00 two balls gale warning
+  28   47  13:30 cone down wind backing
+  28   59  15:00 one ball boats out
+  28   71  16:30 none all in</pre>
+<p class="para"><span id="paragraphs-keeps-indexterm-13" class="indexterm"></span>Die erste Nacht hat vier Zeilen Text und vier Zeilen Signale.
+      Zwei der Signale würden noch unter den Text passen. Die Seite endet
+      aber schon nach dem Text, und die vier Zeilen stehen zusammen auf der
+      nächsten: <code class="literal">keep: 'page</code>. In der zweiten Nacht wäre
+      die Karte die sechste Zeile ihrer Seite und ihre Unterschrift die
+      erste der nächsten. Die Karte ist mit der Unterschrift
+      hinübergegangen: <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>. Die dritte
+      Nacht hat acht Zeilen Signale, mehr, als auf eine Seite passen. Ein
+      solcher Block wird nicht verschoben. Er beginnt dort, wo er steht, und
+      wird geteilt, als wäre für ihn nichts verlangt worden.</p>
+<p class="para">Wird die Variable <code class="literal">loose</code> auf der Kommandozeile
+      definiert (<a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a>), verlangt
+      dasselbe Stylesheet keines von beiden:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V loose -o loose.json -d whole.dsl xml.dcl watch.xml &#38;&#38; sh lines.sh loose.json</kbd>
+page
+  28   34  Monday. Wind from the west.
+  28   46  The light was lit at five.
+  28   58  Two boats were out.
+  28   70  Signals shown:
+  28   83  17:10 one ball boats out
+  28   95  19:40 two balls gale warning
+page
+  28   35  21:05 cone up wind veering
+  28   47  23:30 none all in
+page
+  28   34  Tuesday. Calm.
+  28   46  The light was lit at five.
+  28   58  All boats were out.
+  28   70  No signals were shown.
+  28   82  The depths at the bar:
+  79   94  ( the chart of the bar )
+page
+  28   34  Depths at low water, in feet.
+...</pre>
+<p class="para">Jetzt sind die Signale der ersten Nacht in zwei und zwei Zeilen
+      geteilt, und die Unterschrift der zweiten Nacht steht ohne ihre Karte
+      am Anfang einer Seite.</p>
+<p class="para"><span id="paragraphs-keeps-indexterm-14" class="indexterm"></span>Was auf die nächste Seite mitgeht, nimmt dort seinen Platz am
+      Anfang ein, und der Block, bei dem es bleibt, steht darunter wie
+      überall sonst. Am Anfang einer Seite entfällt der Abstand vor einem
+      Block (<a class="xref" href="paragraphs.html#paragraphs-space">Abschnitt 17.3</a>). Ein Block, der seine
+      Überschrift mitgebracht hat, steht aber nicht am Anfang: Dort steht
+      die Überschrift. Das Stylesheet <code class="filename">keeps-<wbr>room.dsl</code>
+      entspricht <code class="filename">keeps.dsl</code>, mit 6 Punkt nach einer
+      Überschrift:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o room.json -d keeps-room.dsl xml.dcl log.xml &#38;&#38; sh lines.sh room.json | sed -n "1,9p"</kbd>
+page
+  28   34  Wind from the west.
+  28   46  Two boats out.
+  28   58  Rain at nine.
+  28   70  Both back by ten.
+page
+  28   34  The catch
+  28   52  Herring for the most part, and more of
+  28   64  it than the quay could sell before</pre>
+<p class="para">Die Überschrift des ersten Tages steht am oberen Rand der zweiten
+      Seite, und der Absatz beginnt 18 Punkt darunter: eine Zeile und die
+      6 Punkt, die auch mitten auf einer Seite zwischen den beiden
+      liegen.</p>
+<p class="para"><code class="literal">keep:</code> wirkt an einem Absatz, einer abgesetzten
+      Gruppe, einer Tabelle und einem abgesetzten Kasten, und die beiden
+      anderen Merkmale wirken dort ebenso. An einer abgesetzten Gruppe
+      bezieht sich <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> auf ihren letzten
+      Block und <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code> auf ihren ersten.
+      Vier Grenzen sollte man kennen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Was beim nächsten Block bleiben soll, geht nur dann mit auf
+          die nächste Seite, wenn es weniger als eine halbe Seite
+          einnimmt. Bei einer Überschrift ist das so. Eine Kette von
+          Blöcken, von denen jeder am nächsten hängt, wird dort geteilt, wo
+          sie darüber hinauswächst. Der Block, bei dem etwas bleiben soll, darf
+          beliebig hoch sein. Es genügt, wenn es bei einem Stück dieses
+          Blocks bleibt: bei den ersten Zeilen eines Absatzes, so vielen,
+          wie <code class="literal">orphan-<wbr>count:</code> zusammenhält, und bei einer
+          Tabellenzeile, die in Teilen gesetzt wird, beim ersten Teil
+          (<a class="xref" href="tables.html#tables-pages">Abschnitt 20.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">Was beim vorigen Block bleiben soll, bleibt beim Ende dieses
+          Blocks. Unter einem Absatz sind das die letzten Zeilen, so viele,
+          wie <code class="literal">widow-<wbr>count:</code> zusammenhält: Der Absatz wird
+          vor ihnen geteilt wie jeder andere, und diese Zeilen gehen mit.
+          Der ganze Absatz geht nur dann mit, wenn er zu wenige Zeilen hat,
+          um geteilt zu werden.</p>
+</li>
+<li class="listitem"><p class="para">Läuft der Text in Spalten
+          (<a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>), geht ein Block, der ganz
+          bleibt, in die nächste Spalte, bei <code class="literal">'page</code>
+          ebenso wie bei <code class="literal">'column</code>. Eine Einschränkung
+          gibt es: Sind die Spalten mit dem Merkmal
+          <code class="literal">column<span class="nb">-s</span>et:</code> erzeugt
+          (<a class="xref" href="extensions.html#extensions-own-columns">Abschnitt 37.5.1</a>), so wird eine Gruppe,
+          die ganz bleiben soll und nicht als Erstes in den Spalten steht,
+          am Fuß einer Spalte geteilt wie jede andere. Ein Absatz, der ganz
+          bleiben soll, bleibt auch dort ganz.</p>
+</li>
+<li class="listitem"><p class="para">Was in einer einzelnen Zelle einer Tabelle steht, wird nur
+          dann auf mehrere Seiten verteilt, wenn die Tabellenzeile höher
+          als eine Seite ist (<a class="xref" href="tables.html#tables-pages">Abschnitt 20.7</a>).<span id="paragraphs-keeps-indexterm-15" class="indexterm"></span></p>
+</li>
+</ul>
+</div>
+</section>
+<section id="paragraphs-whitespace" class="section">
+<h2 class="title"><span class="label">17.6. </span>Leerraum, Zeilenenden, und wo eine Zeile umbrochen wird</h2>
+<p class="para"><span id="paragraphs-whitespace-indexterm-1" class="indexterm"></span>Der Text eines Dokuments bringt den Leerraum seiner Quelle mit:
+      mehrere Leerzeichen hintereinander, die Zeilenenden und die
+      Einrückung der Datei. Im Dokument <code class="filename">signals.xml</code>
+      kommt all das vor:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">p</span>&#62;The   harbour   master   keeps
+     the  signals  in  a  table.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">code</span>&#62;flag    meaning
+----    -------
+red     stay in
+green   come in
+  both  wait outside&#60;/<span class="t">code</span>&#62;
+  &#60;<span class="t">p</span>&#62;A boat that sees both flags lies outside the mole until the
+    harbour<span class="e">&#38;#173;</span>master has cleared the en<span class="e">&#38;#173;</span>trance; this is
+    seldom longer than a quarter-hour.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">notes</span>&#62;
+</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> code
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">lines:</span> 'asis
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o verbatim.pdf -d verbatim.dsl xml.dcl signals.xml</kbd></pre>
+<p class="para"><span id="paragraphs-whitespace-indexterm-2" class="indexterm"></span>Der erste Absatz auf der Seite lautet <span class="quote">„The harbour master
+      keeps the signals in a table.“</span>, mit einem Leerzeichen zwischen
+      den Wörtern, und seine Zeilen sind dort umbrochen, wo die Satzbreite
+      endet. In einem Absatz setzt das PDF-Backend jede Folge von
+      Leerzeichen und Zeilenenden als ein einziges Leerzeichen, an dem die
+      Zeile umbrochen werden darf. Für fortlaufenden Text ist das richtig,
+      und es muss dafür nichts angegeben werden.</p>
+<p class="para"><span id="paragraphs-whitespace-indexterm-3" class="indexterm"></span><span id="paragraphs-whitespace-indexterm-4" class="indexterm"></span>Die Tabelle der Signale ist in einer Schreibmaschinenschrift
+      gesetzt, Zeile für Zeile, wie sie im Dokument steht. Die Spalten
+      stehen untereinander, und das Wort <span class="quote">„both“</span> ist zwei
+      Zeichen eingerückt. Das bewirkt <code class="literal">lines: 'asis</code>:
+      Jedes Zeilenende des Texts beendet eine Zeile, und Leerzeichen
+      bleiben, wie sie sind. Eine Zeile, die für die Satzbreite zu lang
+      ist, läuft über den Rand hinaus. Mit
+      <code class="literal">lines: 'asis<span class="nb">-w</span>rap</code> wird sie auch am Ende der
+      Satzbreite umbrochen, und <a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Abschnitt 17.7</a>
+      zeigt, wie man einem Leser mitteilt, dass das geschehen ist.</p>
+<p class="para">Für den Leerraum selbst hat die Norm das Merkmal
+      <span id="paragraphs-whitespace-indexterm-5" class="indexterm"></span><code class="literal">input-<wbr>whitespace-<wbr>treatment:</code> mit den Werten
+      <code class="literal">'preserve</code>, <code class="literal">'collapse</code> und
+      <code class="literal">'ignore</code>. Hier weicht dieses Backend von der Norm
+      ab, und man sollte genau wissen, wie:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Gibt ein Stylesheet nichts an, wird Leerraum
+          zusammengezogen, obwohl der Anfangswert des Merkmals
+          <code class="literal">'preserve</code> ist.</p>
+</li>
+<li class="listitem"><p class="para">Gibt es <code class="literal">'preserve</code> an, bleiben Leerzeichen
+          erhalten, und ein Zeilenende beendet die Zeile, auch in einem
+          Absatz, dessen <span id="paragraphs-whitespace-indexterm-6" class="indexterm"></span><code class="literal">lines:</code> den üblichen Wert
+          <code class="literal">'wrap</code> hat.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">'ignore</code> wird wie
+          <code class="literal">'collapse</code> behandelt.</p>
+</li>
+<li class="listitem"><p class="para">Mit <code class="literal">lines: 'asis</code> oder
+          <code class="literal">'asis<span class="nb">-w</span>rap</code> bleibt Leerraum erhalten, was auch
+          immer dieses Merkmal angibt.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="paragraphs-whitespace-indexterm-7" class="indexterm"></span>Der dritte Absatz der Seite zeigt, wo eine Zeile außer am
+      Leerraum noch umbrochen werden darf. In seiner Quelle steht in zwei
+      Wörtern das Zeichen 173, das <dfn class="firstterm">weiche
+      Trennzeichen</dfn><span id="paragraphs-whitespace-indexterm-8" class="indexterm"></span>. Die zweite Zeile endet mit
+      <span class="quote">„harbour-“</span>, und die dritte beginnt mit
+      <span class="quote">„master“</span>: Die Satzmaschine hat am weichen Trennzeichen
+      umbrochen und dort einen Trennstrich gesetzt. In
+      <span class="quote">„entrance“</span>, das in seine Zeile passt, ist vom weichen
+      Trennzeichen nichts zu sehen. Umbrochen werden darf eine Zeile auch
+      nach einem Bindestrich zwischen Buchstaben, wie in
+      <span class="quote">„quarter-hour“</span>, und an einem Leerzeichen ohne Breite, dem
+      Zeichen 8203.</p>
+<p class="para">Ein Wort, in dem nichts davon vorkommt, wird nur dann getrennt,
+      wenn das Stylesheet Silbentrennung verlangt und die Satzmaschine
+      Trennmuster für die Sprache des Texts hat. Davon handelt der nächste
+      Abschnitt. Ein Fall bleibt übrig: ein Wort, das breiter ist als seine
+      Zeile und vor dem es nichts gibt, woran die Zeile enden könnte. Es
+      wird am Ende der Zeile ohne Trennstrich umbrochen und läuft nicht
+      über die Kante seiner Spalte hinaus. Meistens ist ein solches Wort
+      ein Name, ein Pfad oder ein Bezeichner.
+      <a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a> handelt von den Stellen, an denen
+      ein Name umbrochen werden darf, bevor es so weit kommt, und von einem
+      Zeichen, das anzeigt, dass ein Wort umbrochen wurde.</p>
+</section>
+<section id="paragraphs-asis-wrap" class="section">
+<h2 class="title"><span class="label">17.7. </span>Eine Zeile, die bleibt, wie sie ist, und zu lang ist</h2>
+<p class="para"><span id="paragraphs-asis-wrap-indexterm-1" class="indexterm"></span><span id="paragraphs-asis-wrap-indexterm-2" class="indexterm"></span><span id="paragraphs-asis-wrap-indexterm-3" class="indexterm"></span>Ein Listing, dessen Zeilen am Ende der Satzbreite umbrochen
+      werden, hat einen Mangel, den fortlaufender Text nicht hat: Niemand
+      kann eine Zeile des Dokuments von der zweiten Hälfte einer Zeile
+      unterscheiden. Die Norm hat dafür zwei Merkmale, und im PDF-Backend
+      wirken beide. <span id="paragraphs-asis-wrap-indexterm-4" class="indexterm"></span><code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent:</code> ist eine Länge: Um
+      so viel ist die Fortsetzung einer Zeile gegenüber dem Einzug am
+      Anfang eingerückt. <span id="paragraphs-asis-wrap-indexterm-5" class="indexterm"></span><code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> ist ein
+      Zeichen oder <code class="literal">#f</code> für keines: Es wird an das Ende
+      einer umbrochenen Zeile gesetzt, und die Zeile wird so früh
+      umbrochen, dass Platz dafür bleibt. Eine Zeile, die dort endet, wo
+      das Dokument sie beendet, hat keines von beiden. Die Notizen in
+      <code class="filename">commands.xml</code> enthalten drei Befehle, von denen
+      zwei länger sind, als die Seite breit ist:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">notes</span>&#62;
+&#60;<span class="t">p</span>&#62;The tide tables are fetched once a year:&#60;/<span class="t">p</span>&#62;
+&#60;<span class="t">listing</span>&#62;fetch --quiet --year 1997 --port Westhaven --output tides.txt https://tides.example/tables
+sort tides.txt
+print --columns 2 --title Westhaven --paper A5 tides.txt&#60;/<span class="t">listing</span>&#62;
+&#60;/<span class="t">notes</span>&#62;</code></pre>
+<p class="para">und <code class="filename">wraps.dsl</code> setzt sie so:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> plain <span class="n">#f</span>)
+
+(<span class="k">element</span> listing
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">lines:</span> 'asis-wrap
+    <span class="a">asis-wrap-indent:</span> (<span class="k">if</span> plain <span class="n">0pt</span> <span class="n">12pt</span>)
+    <span class="a">asis-wrap-char:</span> (<span class="k">if</span> plain <span class="n">#f</span> <span class="n">#\+</span>)
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o wraps.json -d wraps.dsl xml.dcl commands.xml &#38;&#38; sh lines.sh wraps.json</kbd>
+page
+  28   37  The tide tables are fetched once a year:
+  28   54  fetch --quiet --year 1997 --port +
+  40   65  Westhaven --output tides.txt +
+  40   76  https://tides.example/tables
+  28   87  sort tides.txt
+  28   98  print --columns 2 --title Westhaven +
+  40  109  --paper A5 tides.txt</pre>
+<p class="para">Der erste Befehl braucht drei Zeilen. Die ersten beiden enden mit
+      dem Pluszeichen, und die zweite und die dritte beginnen 12 Punkt
+      weiter innen, bei 40. Der zweite Befehl ist im Dokument wie auf der
+      Seite eine einzige Zeile und hat an seinem Ende nichts. Der dritte
+      nimmt wieder zwei Zeilen ein. Mit <code class="option"><span class="nb">-V p</span>lain</code> verlangt
+      das Stylesheet weder einen Einzug noch ein Zeichen, und denselben
+      sechs Zeilen ist nicht anzusehen, wo ein Befehl beginnt:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V plain -o plain.json -d wraps.dsl xml.dcl commands.xml &#38;&#38; sh lines.sh plain.json</kbd>
+page
+  28   37  The tide tables are fetched once a year:
+  28   54  fetch --quiet --year 1997 --port
+  28   65  Westhaven --output tides.txt
+  28   76  https://tides.example/tables
+  28   87  sort tides.txt
+  28   98  print --columns 2 --title Westhaven
+  28  109  --paper A5 tides.txt</pre>
+<p class="para">Hier enden die Zeilen in beiden Läufen nach denselben Wörtern. Eine
+      Zeile, die den Platz für ihr Zeichen braucht, kann aber ein Wort
+      früher enden, als sie es ohne Zeichen täte. Das Zeichen gehört nicht
+      zum Dokument. In einer Seitenbeschreibung mit
+      <code class="option"><span class="nb">--o</span>rigins</code> ist es ein Textlauf, der kein Element
+      nennt, wie jeder Text, den ein Stylesheet schreibt
+      (<a class="xref" href="page-description.html#page-description-lines">Abschnitt 24.3.1</a>). Wer ein solches Listing
+      liest, muss erfahren, was das Zeichen bedeutet. Dieses Buch verwendet
+      eines und erklärt es dort, wo es zum ersten Mal vorkommt
+      (<a class="xref" href="first-run.html#first-run-setup">Abschnitt 1.2</a>).</p>
+<p class="para">Der dritte Wert dieser Art,
+      <code class="literal">lines: 'asis<span class="nb">-t</span>runcate</code>, ist in der Norm für eine
+      Zeile gedacht, die am Ende der Satzbreite abgeschnitten wird. Gesetzt
+      wird sie wie mit <code class="literal">'asis</code>: Die Zeile läuft über den
+      Rand hinaus, und <span id="paragraphs-asis-wrap-indexterm-6" class="indexterm"></span><code class="literal">asis<span class="nb">-t</span>runcate<span class="nb">-c</span>har:</code> wird nicht
+      gezeichnet.</p>
+</section>
+<section id="paragraphs-hyphenation" class="section">
+<h2 class="title"><span class="label">17.8. </span>Silbentrennung</h2>
+<p class="para"><span id="ix.paragraphs-hyphenation.1" class="indexterm"></span>Ein Absatz im Blocksatz mit schmaler Satzbreite braucht Wörter,
+      die sich trennen lassen, sonst sind seine Zeilen voller Löcher.
+      Fünf geerbte Merkmale eines Absatzes betreffen die Trennung:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-2" class="indexterm"></span><code class="literal">hyphenate?:</code></dt>
+<dd class="listitem"><p class="para">mit <code class="literal">#t</code> dürfen Wörter am Ende einer
+            Zeile getrennt werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-3" class="indexterm"></span><code class="literal">language:</code>,
+          <span id="paragraphs-hyphenation-indexterm-4" class="indexterm"></span><code class="literal">country:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-hyphenation-indexterm-5" class="indexterm"></span>die Sprache des Texts und, wenn es darauf ankommt, das
+            Land, als Symbole in Großbuchstaben:
+            <code class="literal">'EN</code>, <code class="literal">'US</code>. Sie
+            bestimmen, wessen Trennmuster verwendet werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-6" class="indexterm"></span><code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code>,
+          <span id="paragraphs-hyphenation-indexterm-7" class="indexterm"></span><code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code></dt>
+<dd class="listitem"><p class="para">wie viele Buchstaben mindestens vor dem Trennstrich
+            bleiben und wie viele mindestens in die nächste Zeile gehen;
+            ohne Angabe sind es jeweils 2.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wo ein Wort einer Sprache getrennt werden darf, ist Wissen über
+      diese Sprache, und die Satzmaschine bringt davon nichts mit. Sie
+      liest <dfn class="firstterm">Trennmuster</dfn><span id="paragraphs-hyphenation-indexterm-8" class="indexterm"></span> aus Dateien. Diese liegen
+      in den Verzeichnissen, die die Umgebungsvariable
+      <span id="paragraphs-hyphenation-indexterm-9" class="indexterm"></span><code class="literal">DAZZLE_<wbr>HYPHENATION</code> nennt; mehrere werden durch
+      Doppelpunkte getrennt. Für die Sprache <code class="literal">'EN</code> und
+      das Land <code class="literal">'US</code> sucht die Satzmaschine
+      <code class="filename">hyph<span class="nb">-e</span>n-<wbr>us<wbr>.pat.txt</code> und, wenn es diese Datei
+      nicht gibt, <code class="filename">hyph<span class="nb">-e</span>n<wbr>.pat.txt</code>; die Dateinamen
+      sind kleingeschrieben. Eine solche Datei enthält ein Muster je
+      Zeile, in UTF-8 und in der Form, in der TeX seine Trennmuster hat
+      und in der die Textdateien der zugehörigen Sammlung
+      <code class="literal">hyph<span class="nb">-u</span>tf8</code> geschrieben sind: Buchstaben,
+      zwischen zweien von ihnen eine Ziffer, wenn diese Stelle bewertet
+      ist (eine ungerade Ziffer erlaubt eine Trennung, eine gerade
+      verbietet sie, die höhere Ziffer setzt sich durch), und ein Punkt
+      für den Anfang oder das Ende eines Worts. Daneben kann eine Datei
+      <code class="filename">.hyp.txt</code> desselben Namens liegen, in der ganze
+      Wörter mit ihren Trennstrichen stehen; diese werden getrennt, wie
+      sie dort geschrieben sind, und nirgends sonst.</p>
+<p class="para">Die Trennmuster einer wirklichen Sprache hat jemand erarbeitet,
+      und sie stehen jeweils unter einer eigenen Lizenz. Mit dazzle werden
+      keine ausgeliefert: Wer einen Text setzt, legt die Datei für dessen
+      Sprache in ein solches Verzeichnis. Das Beispiel erfindet deshalb
+      eine Sprache. Das Verzeichnis <code class="filename">patterns</code> enthält
+      unter dem Namen <code class="literal">zz</code> eine Handvoll Muster für die
+      Wörter eines einzigen Satzes und dazu ein Wort, das eine Ausnahme
+      ist:</p>
+<pre class="programlisting">
+<code class="language-tex"><span class="c">% A handful of patterns for the words of narrow.xml. They are the</span>
+<span class="c">% patterns of no language; that is why the language is called zz.</span>
+<span class="n">1bour</span>
+<span class="n">1house</span>
+<span class="n">1wa</span>
+<span class="n">1ter</span>
+<span class="n">1mas</span>
+<span class="n">1side</span></code></pre>
+<pre class="programlisting">
+<code class="language-tex"><span class="c">% Words parted otherwise than the patterns part them.</span>
+break-water</code></pre>
+<p class="para">Das Stylesheet <code class="filename">parted.dsl</code> setzt den Satz
+      aus <code class="filename">narrow.xml</code> viermal in einer Satzbreite von
+      40 mm, jedes Mal unter einer Überschrift, die sagt, wie:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (column heading language least)
+  (<span class="k">make</span> display-group
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal heading))
+    (<span class="k">make</span> paragraph
+      <span class="a">quadding:</span> 'justify
+      <span class="a">hyphenate?:</span> (<span class="k">if</span> language <span class="n">#t</span> <span class="n">#f</span>)
+      <span class="a">language:</span> language
+      <span class="a">hyphenation-remain-char-count:</span> least
+      <span class="a">hyphenation-push-char-count:</span> least
+      (process-children))))
+
+(<span class="k">element</span> p
+  (sosofo-append
+    (column <span class="s">"Whole words"</span> <span class="n">#f</span> <span class="n">2</span>)
+    (column <span class="s">"The patterns of ZZ"</span> 'ZZ <span class="n">2</span>)
+    (column <span class="s">"Five letters at least"</span> 'ZZ <span class="n">5</span>)
+    (column <span class="s">"A language without patterns"</span> 'YY <span class="n">2</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_HYPHENATION=patterns DAZZLE_FONTS= dazzle -t canvas -o parted.json -d parted.dsl xml.dcl narrow.xml &#38;&#38; sh lines.sh parted.json</kbd>
+page
+  28   37  Whole words
+  28   48  The harbourmaster keeps
+  28   59  the lighthouse and the
+  28   70  breakwater, and the
+  28   81  harbourmaster knows every
+  28   92  lighthouse on the waterside.
+  28  111  The patterns of ZZ
+  28  122  The har bour mas ter keeps
+  28  133  the light house and the
+  28  144  break water, and the har -
+  28  155  bour mas ter knows every
+  28  166  light house on the wa ter side.
+  28  185  Five letters at least
+  28  196  The harbour master keeps
+  28  207  the light house and the
+  28  218  break water, and the
+  28  229  harbour master knows every
+  28  240  light house on the waterside.
+  28  259  A language without
+  28  270  patterns
+  28  281  The harbourmaster keeps
+  28  292  the lighthouse and the
+  28  303  breakwater, and the
+  28  314  harbourmaster knows every
+  28  325  lighthouse on the waterside.</pre>
+<p class="para">Eine Seitenbeschreibung gibt ein Wort in den Stücken wieder, die
+      zwischen den möglichen Trennstellen liegen. Die zweite Fassung zeigt
+      also, was die Muster gefunden haben: <span class="quote">„har“</span>,
+      <span class="quote">„bour“</span>, <span class="quote">„mas“</span>, <span class="quote">„ter“</span>. Eine
+      dieser Stellen wurde genutzt. Die dritte Zeile dieser Fassung endet
+      mit <span class="quote">„har“</span> und einem Trennstrich, den die Satzmaschine
+      dort gesetzt hat, und die vierte beginnt mit dem Rest des Worts. Die
+      eine Silbe füllt eine Zeile, der sie vorher gefehlt hat, und die
+      Wortzwischenräume der Zeile im Blocksatz sind dadurch schmaler.
+      <span class="quote">„breakwater“</span> hat nur eine Trennstelle und nicht die zwei,
+      die es nach den Mustern hätte: Es ist die Ausnahme. In der dritten
+      Fassung fehlen die Stellen, vor oder hinter denen weniger als fünf
+      Buchstaben stehen. <span class="quote">„harbourmaster“</span> hat deshalb noch
+      eine Trennstelle und <span class="quote">„waterside“</span> keine. Die vierte nennt
+      eine Sprache, für die keine Datei da ist, und gleicht wieder der
+      ersten.</p>
+<p class="para">Fehlen die Muster, wird das nicht gemeldet. Derselbe Befehl ohne
+      die Variable setzt den zweiten Absatz wie den ersten:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o nowhere.json -d parted.dsl xml.dcl narrow.xml; echo "status $?"; sh lines.sh nowhere.json | sed -n "8,13p"</kbd>
+status 0
+  28  111  The patterns of ZZ
+  28  122  The harbourmaster keeps
+  28  133  the lighthouse and the
+  28  144  breakwater, and the
+  28  155  harbourmaster knows every
+  28  166  lighthouse on the waterside.</pre>
+<p class="para">Ein Stylesheet darf also Silbentrennung verlangen, ohne zu
+      wissen, ob der Rechner, auf dem es läuft, sie leisten kann. Sind in
+      einem gesetzten Text alle Wörter ungetrennt, dann fehlt die Datei
+      für seine Sprache. Ob eine Zeile an einer Stelle endet, die die
+      Muster erlauben, wird so entschieden wie bei einem weichen
+      Trennzeichen, und die Merkmale, die diese Entscheidung verfeinern,
+      gelten für beide (<a class="xref" href="extensions.html#extensions-own-hyphen">Abschnitt 37.5.4</a>). Zwei
+      Grenzen bleiben: Ein Wort wird nicht über zwei Elemente hinweg
+      getrennt (steht in einem Wort eine Hervorhebung, wird jeder Teil für
+      sich getrennt), und Sprachen, in denen ein Wort anders geschrieben
+      wird, wenn man es trennt, kennt die Satzmaschine nicht.<span id="paragraphs-hyphenation-indexterm-10" class="indexterm"></span></p>
+</section>
+<section id="paragraphs-names" class="section">
+<h2 class="title"><span class="label">17.9. </span>Ein langer Name in einer Zeile</h2>
+<p class="para"><span id="ix.paragraphs-names.1" class="indexterm"></span>Ein Text über Programme ist voller Wörter, die kein Trennmuster
+      einer Sprache kennt und die so lang sind wie eine kurze Zeile: ein
+      Pfad, eine Option, ein Bezeichner, der Name eines Parameters. Ohne
+      weitere Angabe geht ein solcher Name ungeteilt in die nächste Zeile,
+      und einer, der breiter ist als seine Zeile, wird umbrochen, wo die
+      Zeile endet. Ein Trennstrich würde daran nichts bessern, denn in einem
+      Namen liest man ihn als eines seiner Zeichen. Einen Umbruch erkennt
+      man dagegen an einer Zeile, die an einem der Sonderzeichen des
+      Namens selbst endet, hinter einem Schrägstrich oder einem
+      Unterstrich, ohne dass etwas eingeschoben ist. Das PDF-Backend hat
+      dafür drei Merkmale. Sie stammen von dazzle und nicht aus der Norm. Ein
+      Stylesheet deklariert deshalb jedes davon, bevor es das Merkmal
+      verwendet, und zwar mit dem Wert, den es ohne Angabe hat:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> break-after-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-after-chars"</span> <span class="s">""</span>)
+
+(<span class="k">declare-characteristic</span> break-before-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-before-chars"</span> <span class="s">""</span>)
+
+(<span class="k">declare-characteristic</span> word-wrap-char
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::word-wrap-char"</span> <span class="n">#f</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-names-indexterm-2" class="indexterm"></span><code class="literal">break-<wbr>after-<wbr>chars:</code></dt>
+<dd class="listitem"><p class="para">eine Zeichenkette: die Zeichen, hinter denen eine Zeile
+            innerhalb eines Worts enden darf. Das Zeichen bleibt in der
+            oberen Zeile, und nichts wird eingeschoben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-names-indexterm-3" class="indexterm"></span><code class="literal">break-<wbr>before-<wbr>chars:</code></dt>
+<dd class="listitem"><p class="para">eine Zeichenkette: die Zeichen, vor denen eine Zeile enden
+            darf. Es sind die Zeichen, die man am Ende einer Zeile als
+            etwas anderes lesen würde, vor allem der Punkt, der dort wie
+            das Ende eines Satzes aussieht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-names-indexterm-4" class="indexterm"></span><code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code></dt>
+<dd class="listitem"><p class="para">ein Zeichen, oder <code class="literal">#f</code> für keines: Es
+            wird ans Ende einer Zeile gesetzt, die innerhalb eines Worts
+            endet, und zwar weder an einem Leerzeichen noch an einem
+            Bindestrich noch an einer Stelle der beiden anderen Merkmale.
+            So sieht man, dass das Wort weitergeht.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Alle drei werden geerbt. Die beiden Zeichenketten sind für kurze
+      Textstücke gedacht, nämlich für die Namen, die ein Stylesheet in
+      Schreibmaschinenschrift setzt, und nicht für die Sätze eines
+      Absatzes. Dort steht ein Punkt auch in <span class="quote">„e.g.“</span> (zum
+      Beispiel) und ein Doppelpunkt in einer Uhrzeit. Der Aushang
+      <code class="filename">names.xml</code> ist ein einziger Absatz mit sieben
+      Namen darin:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;<span class="t">p</span>&#62;The tables lie in
+    &#60;<span class="t">name</span>&#62;/var/harbour/westhaven-tides-1997.txt&#60;/<span class="t">name</span>&#62; and are printed
+    by &#60;<span class="t">name</span>&#62;tide_table_printer&#60;/<span class="t">name</span>&#62;, version &#60;<span class="t">name</span>&#62;0.2.38&#60;/<span class="t">name</span>&#62;,
+    which takes &#60;<span class="t">name</span>&#62;--high-water-only&#60;/<span class="t">name</span>&#62; and &#60;<span class="t">name</span>&#62;-q&#60;/<span class="t">name</span>&#62;. The
+    keeper's own program is &#60;<span class="t">name</span>&#62;lighthousekeepersalmanack&#60;/<span class="t">name</span>&#62;,
+    and it asks &#60;<span class="t">name</span>&#62;is_harbourmasteronduty&#60;/<span class="t">name</span>&#62; first.&#60;/<span class="t">p</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">names.dsl</code> setzt den Absatz
+      dreimal in einer Satzbreite von 40 mm, und jedes Mal entscheidet ein
+      Modus, was für einen Namen angegeben wird: nichts; die beiden
+      Zeichenketten; die beiden Zeichenketten und dazu ein Zeichen für den
+      Umbruch, wobei vor und hinter einer Stelle je fünf Buchstaben
+      verlangt werden:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (typewriter behind before least sign)
+  (<span class="k">make</span> sequence
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">break-after-chars:</span> behind
+    <span class="a">break-before-chars:</span> before
+    <span class="a">hyphenation-remain-char-count:</span> least
+    <span class="a">hyphenation-push-char-count:</span> least
+    <span class="a">word-wrap-char:</span> sign
+    (process-children)))
+
+(<span class="k">element</span> p
+  (sosofo-append
+    (setting <span class="s">"Nothing said"</span>
+             (process-children))
+    (setting <span class="s">"The places of a name"</span>
+             (<span class="k">with-mode</span> places (process-children)))
+    (setting <span class="s">"Five letters, and a sign"</span>
+             (<span class="k">with-mode</span> signed (process-children)))))
+
+(<span class="k">element</span> name
+  (typewriter <span class="s">""</span> <span class="s">""</span> <span class="n">2</span> <span class="n">#f</span>))
+
+(<span class="k">mode</span> places
+  (<span class="k">element</span> name
+    (typewriter <span class="s">"-_/:"</span> <span class="s">"."</span> <span class="n">2</span> <span class="n">#f</span>)))
+
+(<span class="k">mode</span> signed
+  (<span class="k">element</span> name
+    (typewriter <span class="s">"-_/:"</span> <span class="s">"."</span> <span class="n">5</span> <span class="n">#\+</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o names.json -d names.dsl xml.dcl names.xml &#38;&#38; sh lines.sh names.json</kbd>
+page
+  28   37  Nothing said
+  28   48  The tables lie in
+  28   59  /var/harbour/westhav
+  28   70  en- tides-1997.txt and
+  28   81  are printed by
+  28   92  tide_table_printer ,
+  28  103  version 0.2.38 , which
+  28  114  takes --high- water-
+  28  125  only and -q . The keeper's
+  28  136  own program is
+  28  147  lighthousekeepersalm
+  28  158  anack , and it asks
+  28  169  is_harbourmasterondu
+  28  180  ty first.
+  28  199  The places of a name
+  28  210  The tables lie in /var/
+  28  221  harbour/ westhaven-
+  28  232  tides- 1997 .txt and are
+  28  243  printed by tide_ table_
+  28  254  printer , version 0.2.38 ,
+  28  265  which takes --high-
+  28  276  water- only and -q . The
+  28  287  keeper's own program is
+  28  298  lighthousekeepersalm
+  28  309  anack , and it asks is_
+  28  320  harbourmasteronduty
+  28  331  first.
+  28  350  Five letters, and a sign
+  28  361  The tables lie in
+  28  372  /var/ harbour/
+  28  383  westhaven- tides-
+  28  394  1997 .txt and are printed
+  28  405  by tide_ table_ printer ,
+  28  416  version 0.2.38 , which
+  28  427  takes
+  28  438  --high- water- only and
+  28  449  -q . The keeper's own
+  28  460  program is
+  28  471  lighthousekeepersal +
+  28  482  manack , and it asks
+  28  493  is_
+  28  504  harbourmasteronduty
+  28  515  first.</pre>
+<p class="para">In der ersten Fassung hat der Pfad hinter <span class="quote">„lie in“</span>
+      keinen Platz mehr. Er geht in die nächste Zeile, und weil auch sie
+      ihn nicht fasst, wird er nach zwanzig Zeichen umbrochen, mitten in
+      einem Wort. Der Name des Programms rückt ungeteilt nach unten und
+      lässt die Zeile davor halb leer, und der letzte Name verliert seine
+      beiden letzten Buchstaben an die nächste Zeile. (Der Filter gibt die
+      Stücke einer Zeile mit Leerzeichen dazwischen aus. Ein Stück endet,
+      wo die Schrift wechselt oder wo die Zeile hätte enden können. Die
+      Bindestriche in <code class="literal">westhaven-<wbr>tides</code> und in der Option
+      sind auch ohne Angabe solche Stellen: Eine Zeile darf hinter einem
+      Bindestrich enden, der zwischen zwei Buchstaben steht,
+      <a class="xref" href="paragraphs.html#paragraphs-whitespace">Abschnitt 17.6</a>, und die siebte Zeile tut
+      es.)</p>
+<p class="para"><span id="paragraphs-names-indexterm-5" class="indexterm"></span>In der zweiten Fassung nimmt die erste Zeile so viel von dem
+      Pfad auf, wie sie Platz hat, bis zu einem Schrägstrich. Die zweite
+      endet hinter einem Bindestrich des Pfads, die vierte hinter einem
+      Unterstrich im Namen des Programms, und der letzte Name wird hinter
+      <code class="literal">is_</code> geteilt. An den Stücken sieht man alle
+      Stellen, die es gibt, und damit auch die Regeln, nach denen eine
+      Stelle gefunden wird:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Stehen mehrere der Zeichen hintereinander, gelten sie als
+          eine Folge, und eine Folge hat eine einzige Stelle. Diese liegt
+          hinter der Folge: <code class="literal">std::vector</code> darf hinter den
+          beiden Doppelpunkten geteilt werden und nie zwischen ihnen. Ist
+          das letzte Zeichen einer Folge ein anderes als das davor, dann
+          gehört es zum Anfang des Folgenden, und die Stelle liegt vor
+          ihm: Zählt der Punkt zu den Zeichen, wird
+          <code class="literal"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>.config</code> hinter dem Schrägstrich
+          geteilt, und der Punkt geht mit <code class="literal">config</code> in die
+          nächste Zeile. Zeichen aus beiden Zeichenketten bilden zusammen
+          eine Folge; ihre Stelle liegt vor dem ersten der Zeichen, vor
+          denen eine Zeile enden darf. Von dieser Art ist die Stelle vor
+          <code class="literal">.txt</code>.</p>
+</li>
+<li class="listitem"><p class="para">Eine Folge hat ihre Stelle nur, wenn ein Buchstabe oder eine
+          Ziffer vor ihr steht und ebenso hinter ihr. Deshalb bleiben von
+          <code class="literal"><span class="nb">--h</span>igh<span class="nb">-w</span>ater<span class="nb">-o</span>nly</code> nicht die beiden ersten
+          Bindestriche allein am Ende einer Zeile stehen, und
+          <code class="literal"><span class="nb">-q</span></code> bleibt ganz.</p>
+</li>
+<li class="listitem"><p class="para">Zwischen zwei Ziffern liegt keine Stelle. Die Version
+          <code class="literal">0.2.38</code> ist ein einziges Stück, und eine
+          Uhrzeit wäre es auch.</p>
+</li>
+<li class="listitem"><p class="para">Auch der Bindestrich unterliegt diesen Regeln. In jedem
+          anderen Text darf eine Zeile hinter einem Bindestrich zwischen
+          zwei Buchstaben enden. In einem Text, für den eine der beiden
+          Zeichenketten angegeben ist, darf sie es nur, wenn der
+          Bindestrich zu den genannten Zeichen gehört und die übrigen
+          Regeln dort eine Stelle erlauben: Ein Stylesheet, das
+          <code class="literal">"_<span class="nb">/:</span>"</code> nennt, hält die Option in einer Zeile
+          zusammen.</p>
+</li>
+<li class="listitem"><p class="para">Eine Stelle verlangt auf beiden Seiten Buchstaben oder
+          Ziffern des Worts: vor sich so viele, wie
+          <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code> angibt, und
+          hinter sich so viele, wie
+          <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code> angibt
+          (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8</a>). Ohne Angabe sind es
+          jeweils zwei, und deshalb bleibt <span class="quote">„e.g.“</span> ganz. Eine
+          Stelle, die auf einer Seite weniger hat, ist nicht verloren. Sie
+          ist eine Stelle für den Notfall, und um solche Stellen geht es in
+          der dritten Fassung.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="paragraphs-names-indexterm-6" class="indexterm"></span>Die dritte Fassung verlangt fünf Buchstaben davor und fünf
+      dahinter, wie es ein Stylesheet tut, das kurze Namen ganz lassen
+      will. Sechs Stellen haben nun davor oder dahinter zu wenige: die hinter
+      <code class="literal"><span class="nb">/v</span>ar/</code>, <code class="literal">tide_</code>,
+      <code class="literal"><span class="nb">--h</span>igh-</code>, <code class="literal">water-</code> und
+      <code class="literal">is_</code> und die vor <code class="literal">.txt</code>. An den
+      Stücken sieht man sie weiterhin. Keine Zeile endet an einer Stelle
+      für den Notfall, solange der Name in der nächsten Zeile Platz hat.
+      Die erste Zeile nimmt daher <code class="literal"><span class="nb">/v</span>ar/</code> nicht mehr auf,
+      und die Option, die in der zweiten Fassung geteilt wurde, geht als
+      Ganzes nach unten und lässt <span class="quote">„takes“</span> allein in seiner
+      Zeile zurück. Eine Zeile aber, die sonst gewaltsam mitten im Wort
+      enden müsste, endet an einer solchen Stelle, wenn das den Umbruch im
+      Wort erspart. Der letzte Name ist breiter als die Satzbreite. Die
+      erste Fassung hat ihn durchgeschnitten, wo die Zeile endete; hier
+      endet seine Zeile hinter <code class="literal">is_</code>, und der Rest bleibt
+      ganz. Am wichtigsten ist das in einer schmalen Tabellenspalte: Ein
+      Name aus kurzen Teilen wird zwischen zweien von ihnen geteilt und
+      nicht dort, wo die Spalte zufällig endet.</p>
+<p class="para"><span id="paragraphs-names-indexterm-7" class="indexterm"></span>Für die Zeile ist eine solche Stelle dasselbe wie der
+      Bindestrich in einem zusammengesetzten Wort: ein Zwischenraum, der
+      keinen Platz braucht. Die Zeile endet an der letzten Stelle, die in
+      sie passt, auch wenn weiter vorn ein Leerzeichen steht, und im
+      Blocksatz wird sie an einer solchen Stelle nicht gedehnt. Ist ein
+      Teil eines Namens anders gesetzt als der Rest, vielleicht kursiv,
+      dann gibt es eine Stelle, wo beide zusammentreffen, sofern die
+      Regeln dort eine erlauben. Und ein Text, für den eine der beiden
+      Zeichenketten angegeben ist, wird nicht nach den Trennmustern einer
+      Sprache getrennt. Fehlen die Zeichenketten, wird ein Name in einem
+      Absatz mit Silbentrennung wie jedes andere Wort getrennt und bekommt
+      einen Trennstrich, der nicht zu ihm gehört.</p>
+<p class="para"><span id="paragraphs-names-indexterm-8" class="indexterm"></span>Nur wenn keine Stelle hilft, auch keine für den Notfall, wird ein
+      Wort dort umbrochen, wo die Zeile endet. Der Name, den das Programm
+      des Leuchtturmwärters trägt, hat gar keine Stelle, und in der dritten
+      Fassung zeigt seine Zeile, was geschehen ist: Sie endet mit dem
+      Pluszeichen, das im Stylesheet als
+      <code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> angegeben ist, und enthält einen
+      Buchstaben weniger als zuvor, weil für das Zeichen Platz
+      gelassen wird. Das Zeichen wird in der Schrift des Worts gesetzt,
+      hinter dem es steht. Das Merkmal gehört zum Text und lässt sich
+      für die Namen allein angeben, wie hier, oder für einen ganzen
+      Absatz. Wie das Zeichen in einem umbrochenen Listing
+      (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Abschnitt 17.7</a>) ist es kein Zeichen des
+      Dokuments, und in einer Seitenbeschreibung mit
+      <code class="option"><span class="nb">--o</span>rigins</code> steht es als Textlauf, der kein Element
+      nennt. Für Namen sollte man ein Zeichen wählen, das in keinem Namen
+      vorkommt; das Pluszeichen dieses Beispiels ist in einer Ausgabe von
+      Zeilen gut zu erkennen und wäre für ein Buch über Programme eine
+      schlechte Wahl. Die Namen im Text dieses Buchs sind auf diese Weise
+      gesetzt, mit einem eigenen Zeichen
+      (<a class="xref" href="dev-books.html#dev-books-look">Abschnitt 20.7.5, „Womit die Seiten gesetzt werden“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+<p class="para">Die Norm hat einen eigenen Weg, um anzugeben, wo eine Zeile
+      enden darf: die Merkmale <code class="literal">break-<wbr>before-<wbr>priority:</code>
+      und <code class="literal">break-<wbr>after-<wbr>priority:</code>. Sie werden jeweils für
+      ein einzelnes Flow-Objekt in der Zeile angegeben, etwa für ein
+      einzelnes <code class="literal">character</code>, und nicht geerbt. Ein
+      Stylesheet müsste also jedes Zeichen eines Namens selbst aus einer
+      Zeichenkette erzeugen, und der Text auf der Seite wäre nicht mehr
+      der des Dokuments. Das PDF-Backend nimmt diese Merkmale an, richtet
+      sich beim Umbrechen der Zeilen aber nicht nach ihnen.</p>
+<p class="para">Grenzen bleiben auch hier: Eine Zeile, die bleibt, wie sie ist,
+      kennt keine dieser Stellen. Ein Listing, das mit
+      <code class="literal">lines: 'asis<span class="nb">-w</span>rap</code> gesetzt wird, wird an seinen
+      Leerzeichen umbrochen und dort, wo die Zeile endet; ist ein
+      <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> angegeben, steht dieses Zeichen
+      am Ende jeder umbrochenen Zeile, an welcher Stelle auch immer sie
+      umbrochen wurde. Zwischen zwei Buchstaben gibt es keine Stelle; ein
+      Bezeichner wie <code class="literal">likeThisOne</code> wird also nicht vor
+      seinen Großbuchstaben geteilt. Eine Stelle wird genutzt wie ein
+      Leerzeichen: Ein Name wird auch dann an seiner ersten Stelle
+      umbrochen, wenn die Zeile davor ohne sie voll genug gewesen wäre. Und
+      die anderen Backends nehmen die drei Merkmale an, ohne dass sie dort
+      etwas bewirken.<span id="paragraphs-names-indexterm-9" class="indexterm"></span></p>
+</section>
+<section id="paragraphs-inline" class="section">
+<h2 class="title"><span class="label">17.10. </span>Was in einer Zeile steht</h2>
+<p class="para"><span id="paragraphs-inline-indexterm-1" class="indexterm"></span>Eine Zeile enthält Zeichen, und dazwischen enthält sie andere
+      Flow-Objekte, die in der Zeile stehen. Das Dokument
+      <code class="filename">price-<wbr>list.xml</code> ist die Preisliste eines
+      Fischhändlers:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">list</span>&#62;
+  &#60;<span class="t">title</span>&#62;From the Boats Today&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">name</span>&#62;Herring&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;4.00&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">state</span>=<span class="s">"new"</span>&#62;&#60;<span class="t">name</span>&#62;Mackerel&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;6.50&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">state</span>=<span class="s">"gone"</span>&#62;&#60;<span class="t">name</span>&#62;Plaice&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;9.00&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">name</span>&#62;Cod&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;11.00&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">remark</span>&#62;Prices for a kilogram&#60;<span class="t">sup</span>&#62;1&#60;/<span class="t">sup</span>&#62;, kept on clean
+    H&#60;<span class="t">sub</span>&#62;2&#60;/<span class="t">sub</span>&#62;O ice.&#60;/<span class="t">remark</span>&#62;
+&#60;/<span class="t">list</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">inline.dsl</code> verwendet das
+      meiste von dem, was es dafür gibt. Zuerst kommt ein abgesetztes
+      Flow-Objekt, das gar kein Text ist, eine <code class="literal">rule</code>
+      (Linie) unter dem Titel:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title
+  (sosofo-append
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> <span class="n">14pt</span>
+      <span class="a">line-spacing:</span> <span class="n">18pt</span>
+      <span class="a">font-weight:</span> 'bold
+      (process-children))
+    (<span class="k">make</span> rule
+      <span class="a">orientation:</span> 'horizontal
+      <span class="a">line-thickness:</span> <span class="n">1pt</span>
+      <span class="a">space-before:</span> <span class="n">2pt</span>
+      <span class="a">space-after:</span> <span class="n">6pt</span>)))</code></pre>
+<p class="para">Mit <code class="literal">orientation: 'horizontal</code> geht eine solche
+      Linie über die ganze Satzbreite, oder sie ist so lang, wie
+      <code class="literal">length:</code> angibt. Sie hat eine
+      <code class="literal">line<span class="nb">-t</span>hickness:</code> (Linienstärke) und einen Abstand
+      davor und danach wie ein Absatz. (Dieselbe Klasse mit
+      <code class="literal">orientation: 'escapement</code> und einer Länge ergibt eine
+      Linie innerhalb einer Textzeile, die auf der Grundlinie
+      verläuft.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> entry
+  (<span class="k">make</span> paragraph
+    (<span class="k">make</span> line-field
+      <span class="a">field-width:</span> <span class="n">8mm</span>
+      <span class="a">field-align:</span> 'end
+      (literal (number-&#62;string (child-number)) <span class="s">". "</span>))
+    (process-children)))
+
+(<span class="k">element</span> name
+  (<span class="k">case</span> (attribute-string <span class="s">"state"</span> (parent))
+    ((<span class="s">"new"</span>)  (<span class="k">make</span> score <span class="a">type:</span> 'after (process-children)))
+    ((<span class="s">"gone"</span>) (<span class="k">make</span> score <span class="a">type:</span> 'through (process-children)))
+    (<span class="k">else</span>     (process-children))))
+
+(<span class="k">element</span> price
+  (sosofo-append
+    (<span class="k">make</span> leader (literal <span class="s">" ."</span>))
+    (<span class="k">make</span> line-field
+      <span class="a">field-width:</span> <span class="n">14mm</span>
+      <span class="a">field-align:</span> 'end
+      (process-children))))</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-inline-indexterm-2" class="indexterm"></span><code class="literal">line<span class="nb">-f</span>ield</code></dt>
+<dd class="listitem"><p class="para">ist ein Stück einer Zeile mit einer eigenen Breite,
+            <code class="literal">field-<wbr>width:</code>, in dem der Inhalt am Anfang,
+            am Ende oder in der Mitte steht
+            (<code class="literal">field-<wbr>align:</code>). Felder gleicher Breite in
+            aufeinanderfolgenden Zeilen ergeben Spalten. Ist der Inhalt
+            breiter als sein Feld, wird er nicht abgeschnitten; das Feld
+            wächst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-inline-indexterm-3" class="indexterm"></span><code class="literal">leader</code></dt>
+<dd class="listitem"><p class="para">wiederholt seinen Inhalt so lange, bis der Rest der Zeile
+            gefüllt ist. Mehrere Füllzeichen in einer Zeile teilen sich
+            diesen Rest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-inline-indexterm-4" class="indexterm"></span><code class="literal">score</code></dt>
+<dd class="listitem"><p class="para">zeichnet eine Linie an seinem Inhalt entlang: mit
+            <code class="literal">type: 'after</code> darunter, mit
+            <code class="literal">'through</code> hindurch, mit
+            <code class="literal">'before</code> darüber oder, wenn statt des
+            Symbols eine Länge angegeben ist, um diese Länge unterhalb der
+            Grundlinie. <code class="literal">score-<wbr>spaces?: #f</code> spart die
+            Wortzwischenräume aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> pale
+  (color (color-space
+           <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>)
+         <span class="n">0.9</span> <span class="n">0.9</span> <span class="n">0.8</span>))
+
+(<span class="k">element</span> remark
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">10pt</span>
+    <span class="a">background-color:</span> pale
+    (process-children)))
+
+(<span class="k">element</span> sup
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> (* <span class="n">0.7</span> (inherited-font-size))
+    <span class="a">position-point-shift:</span> <span class="n">3pt</span>
+    (process-children)))
+
+(<span class="k">element</span> sub
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> (* <span class="n">0.7</span> (inherited-font-size))
+    <span class="a">position-point-shift:</span> <span class="n">-2pt</span>
+    (process-children)))</code></pre>
+<p class="para"><span id="paragraphs-inline-indexterm-5" class="indexterm"></span><code class="literal">position-<wbr>point-<wbr>shift:</code> verschiebt Text um eine
+      Länge von der Grundlinie nach oben oder, wenn die Länge negativ ist,
+      nach unten; zusammen mit einer kleineren Schrift entstehen so Hoch-
+      und Tiefstellungen. <span id="paragraphs-inline-indexterm-6" class="indexterm"></span><code class="literal">background-<wbr>color:</code> an einem
+      Absatz legt eine Farbe hinter seine Zeilen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl price-list.xml</kbd></pre>
+<p class="para">Die Seite zeigt den Titel in fetter Schrift und darunter eine
+      Linie über die ganze Satzbreite. Es folgen vier Zeilen: die Zahlen 1
+      bis 4, deren Punkte untereinander stehen, die Namen, Punktreihen, die
+      in jeder Zeile an derselben Stelle enden, und die Preise, deren
+      letzte Ziffern am rechten Rand stehen. <span class="quote">„Mackerel“</span> ist
+      unterstrichen und <span class="quote">„Plaice“</span> durchgestrichen. Die
+      Bemerkung ganz unten steht auf einem blassen Streifen, mit einer
+      kleinen hochgestellten 1 hinter <span class="quote">„kilogram“</span> und einer
+      kleinen tiefgestellten 2 in der Formel.</p>
+</section>
+<section id="paragraphs-boxes" class="section">
+<h2 class="title"><span class="label">17.11. </span>Rahmen und Hintergründe: der Kasten</h2>
+<p class="para"><span id="paragraphs-boxes-indexterm-1" class="indexterm"></span><span id="ix.paragraphs-boxes.1" class="indexterm"></span>Das Flow-Objekt <span id="paragraphs-boxes-indexterm-3" class="indexterm"></span><code class="literal">box</code> (Kasten) zeichnet einen
+      Rahmen um seinen Inhalt oder legt eine Farbe dahinter. Mit
+      <code class="literal">display?: #t</code> ist es ein abgesetztes Flow-Objekt,
+      das Absätze enthält, und nimmt wie jedes andere die Merkmale für
+      Abstand, Umbruch und Zusammenhalt an.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-boxes-indexterm-4" class="indexterm"></span><code class="literal">box<span class="nb">-t</span>ype:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-boxes-indexterm-5" class="indexterm"></span><span id="paragraphs-boxes-indexterm-6" class="indexterm"></span><code class="literal">'border</code> für einen Rahmen,
+            <code class="literal">'background</code> für einen Hintergrund,
+            <code class="literal">'both</code> für beides. Der Rahmen wird mit der
+            <code class="literal">line<span class="nb">-t</span>hickness:</code> und der
+            <code class="literal">color:</code> des Kastens gezeichnet, der
+            Hintergrund mit dessen
+            <code class="literal">background-<wbr>color:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">start-<wbr>indent:</code>,
+          <code class="literal">end<span class="nb">-i</span>ndent:</code></dt>
+<dd class="listitem"><p class="para">wo der Rahmen steht: Er reicht vom Einzug des Kastens am
+            Anfang bis zu dessen Einzug am Ende.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-boxes-indexterm-7" class="indexterm"></span><code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code></dt>
+<dd class="listitem"><p class="para">mit <code class="literal">#t</code> bleibt ein Rahmen, den das Ende
+            einer Seite durchschneidet, dort offen, ebenso oben auf der
+            nächsten Seite.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Einen Innenabstand hat ein Kasten nicht. Was in ihm steht, hält
+      durch seine eigenen Einzüge Abstand von den Seiten des Rahmens und
+      durch seinen eigenen Abstand davor und danach auch von dessen oberer
+      und unterer Linie. Das Stylesheet <code class="filename">boxes.dsl</code>
+      setzt jedes Stück der Preisliste in einen Kasten: den Titel in einen
+      Rahmen, die Einträge auf einen Hintergrund, die Bemerkung in einen
+      Kasten mit beidem:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (framed type sosofo)
+  (<span class="k">make</span> box
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">box-type:</span> type
+    <span class="a">line-thickness:</span> <span class="n">1pt</span>
+    <span class="a">background-color:</span> (<span class="k">if</span> (equal? type 'border) <span class="n">#f</span> pale)
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    sosofo))
+
+(<span class="k">define</span> (inside)
+  (<span class="k">make</span> paragraph
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">4pt</span>)
+    <span class="a">end-indent:</span> (+ (inherited-end-indent) <span class="n">4pt</span>)
+    <span class="a">space-before:</span> <span class="n">3pt</span>
+    <span class="a">space-after:</span> <span class="n">3pt</span>
+    (process-children)))
+
+(<span class="k">element</span> title (framed 'border (inside)))
+
+(<span class="k">element</span> entry (framed 'background (inside)))
+
+(<span class="k">element</span> remark (framed 'both (inside)))</code></pre>
+<p class="para">Das Skript <code class="filename">ruled.sh</code>, das ebenfalls zu den
+      Beispielen gehört, gibt aus, was eine Seitenbeschreibung außer Text
+      zeichnet: bei einer Linie, von wo bis wo sie geht, in Punkt von links
+      und von oben, und wie stark sie ist, in Tausendsteln eines Punkts;
+      bei einem Rechteck seine Lage und seine Größe.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o boxes.json -d boxes.dsl xml.dcl price-list.xml &#38;&#38; sh ruled.sh boxes.json</kbd>
+page
+line 27 28 to 269 28 of 1000
+line 27 46 to 269 46 of 1000
+line 28 28 to 28 46 of 1000
+line 269 28 to 269 46 of 1000
+rect 28 52 size 240 18
+rect 28 76 size 240 18
+rect 28 100 size 240 18
+page
+rect 28 28 size 240 15
+rect 28 49 size 240 18
+line 27 49 to 269 49 of 1000
+line 27 67 to 269 67 of 1000
+line 28 49 to 28 67 of 1000
+line 269 49 to 269 67 of 1000</pre>
+<p class="para">Die Seiten sind klein, und die Liste braucht zwei davon. Um den
+      Titel liegen vier Linien. Der Rahmen, den sie bilden, reicht in der
+      Breite von 28 bis 269 Punkt und ist 18 Punkt hoch: Das ist die
+      Textzeile mit den je 3 Punkt, die der Absatz über und unter ihr
+      verlangt hat. Die drei Einträge der ersten Seite
+      und der vierte, der oben auf der zweiten steht, sind Rechtecke
+      derselben Breite, und die Bemerkung darunter hat ein Rechteck und
+      vier Linien.</p>
+<p class="para">Ein Kasten darf länger sein als der Rest der Seite. Das
+      Stylesheet <code class="filename">frames.dsl</code> setzt den ersten Tag
+      aus dem Logbuch des Hafens (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>) in
+      einen einzigen Kasten, auf den Seiten zu fünf Zeilen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> open <span class="n">#f</span>)
+
+(<span class="k">element</span> day
+  (<span class="k">make</span> box
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">box-type:</span> 'border
+    <span class="a">box-open-end?:</span> open
+    <span class="a">line-thickness:</span> <span class="n">1pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o frames.json -d frames.dsl xml.dcl log.xml &#38;&#38; sh ruled.sh frames.json</kbd>
+page
+line 27 25 to 198 25 of 1000
+line 27 73 to 198 73 of 1000
+line 28 25 to 28 73 of 1000
+line 198 25 to 198 73 of 1000
+page
+line 27 25 to 198 25 of 1000
+line 27 85 to 198 85 of 1000
+line 28 25 to 28 85 of 1000
+line 198 25 to 198 85 of 1000
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V open -o open.json -d frames.dsl xml.dcl log.xml &#38;&#38; sh ruled.sh open.json</kbd>
+page
+line 27 25 to 198 25 of 1000
+line 28 25 to 28 73 of 1000
+line 198 25 to 198 73 of 1000
+page
+line 27 85 to 198 85 of 1000
+line 28 25 to 28 85 of 1000
+line 198 25 to 198 85 of 1000</pre>
+<p class="para">Im ersten Lauf hat jede Seite einen vollständigen Rahmen: Der
+      Kasten wird am Ende der Seite geschlossen und auf der nächsten neu
+      begonnen. Im zweiten fehlt auf der ersten Seite die untere Linie des
+      Rahmens und auf der zweiten die obere, sodass man die beiden Stücke
+      als einen Kasten liest, der weitergeht.</p>
+<p class="para">Ein Kasten, der nicht abgesetzt ist, steht in einer Zeile. Von
+      einem solchen setzt das PDF-Backend bisher nur den Inhalt, ohne
+      Rahmen. Einige Wörter in einer Zeile bekommen einen
+      Hintergrund durch <code class="literal">background-<wbr>color:</code> und eine
+      Unterstreichung durch eine Linie am Text.<span id="paragraphs-boxes-indexterm-8" class="indexterm"></span></p>
+</section>
+<section id="paragraphs-more" class="section">
+<h2 class="title"><span class="label">17.12. </span>Merkmale, die nur dazzle hat</h2>
+<p class="para">Für Dokumente, die mit den Seiten einer Textverarbeitung
+      übereinstimmen sollen, hat das PDF-Backend einige Merkmale, die es in
+      der Norm nicht gibt: einen Abstand hinter jedem Zeichen
+      (<code class="literal">letter-<wbr>spacing</code>), Zeilen im Blocksatz, die sich
+      nicht nur dehnen, sondern auch stauchen lassen
+      (<code class="literal">justify-<wbr>squeeze</code> und verwandte Merkmale),
+      Bedingungen, unter denen eine Zeile an einem weichen Trennzeichen
+      enden darf (<code class="literal">hyphenation<span class="nb">-z</span>one</code> und andere), und
+      Zeilenhöhen, die aus dem Text der jeweiligen Zeile berechnet werden
+      (<code class="literal">line<span class="nb">-h</span>eight-<wbr>factor</code>,
+      <code class="literal">text<span class="nb">-l</span>ine-<wbr>height</code>). Ein Stylesheet muss jedes davon
+      deklarieren, bevor es das Merkmal verwendet.
+      <a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a> führt sie
+      mit ihren Deklarationen auf. Die drei Merkmale für die Namen in einem
+      Text sind von derselben Art (<a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a>).</p>
+</section>
+<section id="paragraphs-exercises" class="section">
+<h2 class="title"><span class="label">17.13. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Setzen Sie <code class="filename">harbour.xml</code> so, wie die
+          Absätze eines Romans gesetzt sind: im Blocksatz, ohne Abstand
+          dazwischen, die erste Zeile jedes Absatzes um die Schriftgröße
+          eingezogen, nur nicht die erste Zeile des ersten
+          Absatzes.</p>
+</li>
+<li class="listitem"><p class="para">Heben Sie den zweiten Absatz von
+          <code class="filename">harbour.xml</code> von den anderen ab: links und
+          rechts um je 8 mm eingezogen, in 9 Punkt mit einem Zeilenabstand von
+          11 Punkt, darüber und darunter eine dünne Linie, die so breit
+          ist wie der Absatz und 3 Punkt Abstand von seinem Text
+          hat.</p>
+</li>
+<li class="listitem"><p class="para">In <code class="filename">space.dsl</code> sind vor einer Überschrift
+          24 Punkt Abstand angegeben und nach einem Absatz 3 Punkt. Wie
+          groß ist der Abstand zwischen dem letzten Absatz eines
+          Abschnitts und der Überschrift des nächsten, und
+          wie groß wäre er, wenn der Absatz 30 Punkt danach verlangte?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="paragraphs-solutions" class="section">
+<h2 class="title"><span class="label">17.14. </span>Lösungen</h2>
+<p class="para">1. Aus <code class="filename">exercise<span class="nb">-1</span>.dsl</code>, mit
+      <code class="literal">quadding: 'justify</code> an der Seitenfolge:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">first-line-start-indent:</span> (<span class="k">if</span> (first-sibling?)
+                                 <span class="n">0pt</span>
+                                 (inherited-font-size))
+    (process-children)))</code></pre>
+<p class="para">Die Sprache hat keine Maßeinheit, die sich nach der Schrift
+      richtet, aber die Schriftgröße lässt sich dort abfragen, wo ein
+      Merkmal seinen Wert bekommt. In der Seitenbeschreibung beginnt die
+      erste Zeile des zweiten Absatzes 10 Punkt rechts vom Rand und die
+      erste Zeile des ersten Absatzes am Rand.</p>
+<p class="para">2. Aus <code class="filename">exercise<span class="nb">-2</span>.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (thin-rule)
+  (<span class="k">make</span> rule
+    <span class="a">orientation:</span> 'horizontal
+    <span class="a">line-thickness:</span> <span class="n">0.5pt</span>))
+
+(<span class="k">element</span> p
+  (<span class="k">if</span> (= (child-number) <span class="n">2</span>)
+      (<span class="k">make</span> display-group
+        <span class="a">start-indent:</span> <span class="n">8mm</span>
+        <span class="a">end-indent:</span> <span class="n">8mm</span>
+        <span class="a">font-size:</span> <span class="n">9pt</span>
+        <span class="a">line-spacing:</span> <span class="n">11pt</span>
+        <span class="a">space-before:</span> <span class="n">8pt</span>
+        <span class="a">space-after:</span> <span class="n">8pt</span>
+        (thin-rule)
+        (<span class="k">make</span> paragraph
+          <span class="a">space-before:</span> <span class="n">3pt</span>
+          <span class="a">space-after:</span> <span class="n">3pt</span>
+          (process-children))
+        (thin-rule))
+      (<span class="k">make</span> paragraph
+        (process-children))))</code></pre>
+<p class="para">Die Einzüge und die Schrift sind an einer Gruppe angegeben, und
+      der Absatz und die Linien erben sie. Deshalb sind die Linien so breit
+      wie der Absatz, ohne dass es bei ihnen angegeben ist. Die Linien
+      haben keinen eigenen Abstand; die 3 Punkt stammen von dem Absatz
+      zwischen ihnen.</p>
+<p class="para">3. 24 Punkt, der größere Wert von 3 und 24; und 30 Punkt, der
+      größere von 30 und 24. Niemals 27 oder 54.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="flow-objects.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 16. Flow-Objekte</span></a><a rel="next" class="next" href="pages.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 18. Seiten</span></a></nav>
+</footer>
+</body>
+</html>

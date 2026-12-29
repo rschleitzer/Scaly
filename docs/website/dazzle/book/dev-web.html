@@ -13,6 +13,7 @@
 <link rel="prev" href="part-dev-around.html" title="Part V. Around the Engine">
 <link rel="next" href="dev-lsp.html" title="Chapter 18. The Language Server">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-web.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-around.html">Part V. Around the Engine</a></li><li><span aria-current="page">Chapter 17. The Programs for a Web Page</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-lsp.html" title="Chapter 18. The Language Server"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-web.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-web" class="chapter">
@@ -228,8 +230,9 @@ web/build.sh dssslls out      <span class="c"># dssslls.wasm, dssslls.mjs, wasi.
             map from absolute paths to bytes. A page writes into it
             before a run and reads from it afterwards, and it notes in
             <code class="property">written</code>, <code class="property">made</code> and
-            <code class="property">removed</code> what the program created.
-            Asked for a path it does not have, it asks three functions
+            <code class="property">removed</code> what the program wrote, made
+            and removed. Asked for a path it does not have, it asks
+            three functions
             the page may give it, <code class="property">fallback</code>,
             <code class="property">fallback_list</code> and
             <code class="property">fallback_kind</code>, and keeps what they
@@ -340,7 +343,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
       <code class="classname">Session</code> over them, keep a stylesheet
       loaded and a layout standing between two calls. They are the
       subject of <a class="xref" href="dev-session.html">Chapter 15</a>. The language server is
-      made a library the same way, with one export,
+      made a library the same way, with one export a page calls,
       <code class="function">dssslls_<wbr>message</code>
       (<a class="xref" href="dev-lsp.html#dev-lsp-page">Section 18.6</a>).</p>
 </section>
@@ -700,7 +703,8 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
 <p class="para"><span id="dev-web-tests-indexterm-1" class="indexterm"></span><span id="dev-web-tests-indexterm-2" class="indexterm"></span><span id="dev-web-tests-indexterm-3" class="indexterm"></span>All of these are in <code class="filename">tests/<wbr>run.sh</code>, and each
       is skipped by name where its tool is missing: a wasi-sdk, a node
       that starts (<code class="filename">tests/<wbr>node.sh</code> asks by running
-      it), for the last two a Chrome. <a class="xref" href="dev-testing.html">Chapter 3</a>
+      it), for the last two a Chrome and python.
+      <a class="xref" href="dev-testing.html">Chapter 3</a>
       has the suites themselves.</p>
 <div class="variablelist">
 <dl>
@@ -716,7 +720,7 @@ files.write(<span class="s">'/work/a.xml'</span>, next);  <span class="c">// the
 <dt class="term"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></dt>
 <dd class="listitem"><p class="para">thirteen of the engine's suites with
             <code class="filename made">dazzle.wasm</code> as their
-            program, by a front end of one line that starts node with
+            program, by a front end of two lines that starts node with
             <code class="filename made">run.mjs</code> and hands the
             program's name on. The one suite left out is that of
             <code class="filename">tests/<wbr>dazzle/<wbr>framemark/</code>, which holds

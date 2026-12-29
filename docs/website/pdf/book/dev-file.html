@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-overview.html" title="Chapter 1. What the Package Is Made Of">
 <link rel="next" href="dev-fonts.html" title="Chapter 3. Fonts">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-file.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 2. How the File Is Written</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What the Package Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-fonts.html" title="Chapter 3. Fonts"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-file.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="dev-file" class="chapter">
@@ -821,8 +823,8 @@ startxref
             or a PDF, no bytes and false for a document without a
             page.</p>
 </li>
-<li class="listitem"><p class="para">A call that names a font, an image or a page there is
-            not does nothing. <code class="function">show_text</code> sets
+<li class="listitem"><p class="para">A call that names a font or an image there is not, or
+            that needs a page before there is one, does nothing. <code class="function">show_text</code> sets
             nothing in a font below 0 or beyond the fonts given,
             <code class="function">image</code> draws nothing for a number
             without a record, and a destination or a link before the
@@ -835,8 +837,8 @@ startxref
             <code class="function">has_math</code>,
             <code class="function">text_width</code>. A few answer what a
             caller can go on with: <code class="function">descent</code> and
-            <code class="function">line_height</code> a share of the size,
-            <code class="function">units</code> 1000.</p>
+            <code class="function">line_height</code> a value that goes by the
+            size alone, <code class="function">units</code> 1000.</p>
 </li>
 </ul>
 </div>

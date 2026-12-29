@@ -13,6 +13,7 @@
 <link rel="prev" href="generators.html" title="Chapter 31. Writing a Generator">
 <link rel="next" href="reference.html" title="Part IV. Reference">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/patterns.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 32. Patterns and Limits</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="generators.html" title="Chapter 31. Writing a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="reference.html" title="Part IV. Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/patterns.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="patterns" class="chapter">
@@ -617,6 +619,13 @@ shop.ts</pre>
       problems:</p>
 <pre class="screen">
 $ <kbd class="userinput">sh generate.sh wrong.xml; echo "status $?"; test -d generated || echo "no generated files"</kbd>
+record Customer: the name Customer is not in small letters with underscores
+record Customer: the field email is declared more than once
+record Customer, field visits: the default none is not a number
+record purchase_order, field customer: a ref needs an "of" that names a record
+record purchase_order, field state: an enum needs an "of" that names an enum
+record purchase_order, field progress: the default sent is not a value of order_state
+record purchase_order, field note: "of" means nothing for the type text
 status 1
 no generated files</pre>
 </section>
@@ -776,11 +785,11 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
 </div>
 <div class="varlistentry">
 <dt class="term">Failures must stop the build on their own</dt>
-<dd class="listitem"><p class="para">The engine goes on after an error in a rule and returns
-            success (<a class="xref" href="models.html#models-check">Section 30.5</a>). The script of
-            <a class="xref" href="patterns.html#patterns-build">Section 32.8</a> makes up for it; a setting
-            in which no such script can be put around the generator is
-            one in which its errors will be missed.</p>
+<dd class="listitem"><p class="para">The engine goes on after an error in a rule and says so only
+            in its status at the end (<a class="xref" href="models.html#models-check">Section 30.5</a>). The
+            script of <a class="xref" href="patterns.html#patterns-build">Section 32.8</a> makes up for it; a
+            setting in which no such script can be put around the generator
+            is one in which its errors will be missed.</p>
 </dd>
 </div>
 <div class="varlistentry">

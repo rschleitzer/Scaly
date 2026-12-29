@@ -13,6 +13,7 @@
 <link rel="prev" href="ref-units.html" title="Chapter 8. Units, Coordinates and Colours">
 <link rel="next" href="ref-font.html" title="Chapter 10. PdfFont: the Standard Fonts">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/ref-document.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-reference.html">Part II. Reference</a></li><li><span aria-current="page">Chapter 9. PdfDocument</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="ref-units.html" title="Chapter 8. Units, Coordinates and Colours"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-reference.html" title="Part II. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-font.html" title="Chapter 10. PdfFont: the Standard Fonts"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/ref-document.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="ref-document" class="chapter">
@@ -138,8 +140,8 @@
 <p class="para"><span id="ref-document-indexterm-2" class="indexterm"></span><span id="ref-document-indexterm-3" class="indexterm"></span>No call stops the program for a number, a name or a text it is
     handed. What cannot be taken is refused, and the refusal is an
     answer: -1 for the bytes of a file, no bytes and false for a
-    document without a page. A call that names a font, an image or a
-    page there is not does nothing, and a question about one answers
+    document without a page. A call that names a font or an image
+    there is not does nothing, and a question about one answers
     0, false or nothing, or the value named at the question. None of
     this is reported in another way, so what a program must look at is
     what the procedures that take a file answer.</p>
@@ -569,11 +571,13 @@
         colour and filled here is filled in the colour the page had,
         and the same holds for its line. Such a line, begun without a
         line colour, also has no thickness, ends and corners of its
-        own: it is as thick as the last line or circle of the page
-        was, one point if there was none. The current colour is
-        afterwards what it was before the path, whatever was set while
-        it was open. Without an open path the call does
-        nothing.</p>
+        own: it is as thick as the last <code class="function">line</code> or
+        <code class="function">circle</code> drawn on the page before it, one
+        point if there was none; a dashed line does not count, nor,
+        after a <code class="function">restore</code>, what was drawn since its
+        <code class="function">save</code>. The current colour is afterwards what it was before the path,
+        whatever was set while it was open. Without an open path the
+        call does nothing.</p>
 </section>
 </section>
 <section id="ref-document-state" class="section">

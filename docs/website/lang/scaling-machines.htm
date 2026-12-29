@@ -13,6 +13,7 @@
 <link rel="prev" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card">
 <link rel="next" href="working.htm" title="Part III. Working with Scaly">
 <link rel="index" href="index-index.htm" title="Index">
+<link rel="alternate" hreflang="de" href="de/scaling-machines.htm" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
 <script src="runnable.js" defer="defer"></script>
@@ -24,6 +25,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-user.htm">User's Guide</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 9. More Than One Machine</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Search the index"><a href="index-index.htm">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="working.htm" title="Part III. Working with Scaly"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/scaling-machines.htm">Deutsch</a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-user.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
@@ -140,7 +142,7 @@ $ SCALY_CLUSTER=on ./primes
       <a class="xref" href="scaling-gpu.htm#scaling-gpu-where">Section 8.4</a>): a loop that would take this
       machine less than 20 milliseconds is never offered; the helpers take
       part where, with what their stretches cost there and back, they end
-      it a quarter sooner, and what their stretches took teaches the next
+      it at least a fifth sooner, and what their stretches took teaches the next
       offer. Here the helpers share the cores of one machine and gain
       nothing — the runtime would find that out and keep the loop at home —,
       so the transcript sends it anyway: <code class="code">SCALY_<wbr>CLUSTER=on</code>
@@ -358,7 +360,7 @@ counts.send(c)      ; error: send builds the message on a page of its own</code>
       <code class="code">acos</code>, <code class="code">pow</code>, <code class="code">hypot</code>,
       <code class="code">cbrt</code>, <code class="code">sinh</code>, <code class="code">cosh</code> and
       <code class="code">tanh</code>, for <code class="code">f64</code> and <code class="code">f32</code>. Their
-      result is the double nearest to the exact value for nearly every
+      result is the floating-point number nearest to the exact value for nearly every
       argument, and never more than about 0.52 units in the last place
       from it. They are generic, so each is made in the program that
       calls it: put in line, and a loop over it can use the processor's

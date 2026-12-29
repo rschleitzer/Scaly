@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 37. Erweiterungen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="reference.html" title="Teil IV. Referenz">
+<link rel="prev" href="conformance.html" title="Kapitel 36. dazzle und die Norm">
+<link rel="next" href="language-server.html" title="Kapitel 38. Stylesheets in einem Editor schreiben">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../extensions.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="reference.html">Teil IV. Referenz</a></li><li><span aria-current="page">Kapitel 37. Erweiterungen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="conformance.html" title="Kapitel 36. dazzle und die Norm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="language-server.html" title="Kapitel 38. Stylesheets in einem Editor schreiben"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../extensions.html">English</a></nav>
+</header>
+<main id="text">
+<section id="extensions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 37. </span>Erweiterungen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="extensions.html#extensions-door"><span class="label">37.1. </span>Eine Erweiterung anfordern</a></li>
+<li class="section"><a href="extensions.html#extensions-procedures"><span class="label">37.2. </span>Die externen Prozeduren</a></li>
+<li class="section"><a href="extensions.html#extensions-transformation"><span class="label">37.3. </span>Die Klassen des Transformations-Backends</a></li>
+<li class="section"><a href="extensions.html#extensions-backends"><span class="label">37.4. </span>Was einzelne Backends hinzufügen</a></li>
+<li class="section"><a href="extensions.html#extensions-own"><span class="label">37.5. </span>Was von dazzle selbst stammt</a><ol>
+<li class="section"><a href="extensions.html#extensions-own-columns"><span class="label">37.5.1. </span>Spalten und die erste Seite</a></li>
+<li class="section"><a href="extensions.html#extensions-own-type"><span class="label">37.5.2. </span>Laufweite und Zeilenhöhe</a></li>
+<li class="section"><a href="extensions.html#extensions-own-squeeze"><span class="label">37.5.3. </span>Blocksatz, der ein wenig nachgibt</a></li>
+<li class="section"><a href="extensions.html#extensions-own-hyphen"><span class="label">37.5.4. </span>Wann an einem weichen Trennzeichen getrennt wird</a></li>
+<li class="section"><a href="extensions.html#extensions-own-once"><span class="label">37.5.5. </span>Eine Seitenzahl, die nur einmal genannt wird</a></li>
+<li class="section"><a href="extensions.html#extensions-own-rows"><span class="label">37.5.6. </span>Die Höhe einer Tabellenzeile</a></li>
+</ol>
+</li>
+<li class="section"><a href="extensions.html#extensions-footnotes"><span class="label">37.6. </span>Fußnoten</a><ol>
+<li class="section"><a href="extensions.html#extensions-footnotes-class"><span class="label">37.6.1. </span>Eine Fußnote am Fuß der Seite</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-parted"><span class="label">37.6.2. </span>Eine Fußnote, die für ihre Seite zu lang ist</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-moved"><span class="label">37.6.3. </span>Eine Zeile, die für ihre Fußnote keinen Platz hat</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-separator"><span class="label">37.6.4. </span>Die Linie über den Fußnoten</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-stay"><span class="label">37.6.5. </span>Wann eine Fußnote nicht verschoben wird</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-others"><span class="label">37.6.6. </span>Die anderen Backends, Gleitobjekte und Spalten</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-zone"><span class="label">37.6.7. </span>Die Fußnotenzone der Norm</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-end"><span class="label">37.6.8. </span>Anmerkungen hinter dem Text</a></li>
+</ol>
+</li>
+<li class="section"><a href="extensions.html#extensions-declarations"><span class="label">37.7. </span>Deklarationen für Zeichen und Sprachen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="extensions-indexterm-1" class="indexterm"></span>Die Norm hat vorhergesehen, dass eine Satzmaschine auch Eigenes
+    mitbringt, und hat dem eine Tür geöffnet: Eine Prozedur, eine
+    Flow-Objekt-Klasse oder ein Merkmal, das nicht aus der Norm stammt, hat
+    einen öffentlichen Bezeichner, und mit diesem Bezeichner fordert ein
+    Stylesheet es an. Ein solches Stylesheet gibt in seinen ersten Zeilen an,
+    was es über die Norm hinaus braucht, und eine Satzmaschine, der etwas
+    davon fehlt, kann das erkennen. Dieses Kapitel führt auf, was dazzle
+    hinter dieser Tür bereithält: was es von Jade und OpenJade übernommen
+    hat, was die einzelnen Backends hinzufügen und was von dazzle selbst
+    stammt. Es beschreibt auch, was mit einer Erweiterung geschieht, wenn
+    sie dem Backend fehlt; an dieser Stelle scheitern Stylesheets, die für
+    mehrere Backends geschrieben sind. Ein weiterer Abschnitt behandelt
+    Fußnoten: Die Norm überlässt sie einer Erweiterung, und zwei Backends
+    setzen sie, jedes auf seine Weise.</p>
+<p class="para">Die Beispiele arbeiten mit einem Merkblatt aus sechs Absätzen,
+    <code class="filename">quay.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> leaflet [
+  <span class="d">&#60;!ELEMENT</span> leaflet (p+)&#62;
+  <span class="d">&#60;!ELEMENT</span> p       (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">leaflet</span>&#62;
+  &#60;<span class="t">p</span>&#62;The harbour master keeps a list of every boat that lies at the quay overnight and of the hour it came in.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;A boat that leaves before six pays nothing for the night.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The crane is worked by the yard and by nobody else.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;Water is taken at the green pump, fuel at the far end of the mole.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;Dogs are welcome on the quay and stay off the pontoons.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The office is open from eight to noon on every day but Sunday.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">leaflet</span>&#62;</code></pre>
+<section id="extensions-door" class="section">
+<h2 class="title"><span class="label">37.1. </span>Eine Erweiterung anfordern</h2>
+<p class="para"><span id="extensions-door-indexterm-1" class="indexterm"></span><span id="extensions-door-indexterm-2" class="indexterm"></span><span id="extensions-door-indexterm-3" class="indexterm"></span><span id="extensions-door-indexterm-4" class="indexterm"></span><span id="extensions-door-indexterm-5" class="indexterm"></span>Es gibt drei Formen, für jede Art von Erweiterung eine.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(external-<wbr>procedure
+          <var class="replaceable">öffentlicher-Bezeichner</var>)</code></dt>
+<dd class="listitem"><p class="para">liefert die Prozedur mit diesem Bezeichner. Mit
+            <code class="literal">define</code> wird sie an einen Namen gebunden, den
+            das Stylesheet frei wählt. Für einen Bezeichner, den die
+            Satzmaschine nicht kennt, liefert die Form
+            <code class="literal">#f</code>, und zwar ohne Meldung. So kann ein
+            Stylesheet nachfragen und notfalls ohne die Prozedur
+            auskommen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(declare-<wbr>flow-<wbr>object-<wbr>class
+          <var class="replaceable">Name</var>
+          <var class="replaceable">öffentlicher-Bezeichner</var>)</code></dt>
+<dd class="listitem"><p class="para">macht <var class="replaceable">Name</var> zu einer Klasse, die
+            <code class="literal">make</code> annimmt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(declare-<wbr>characteristic
+          <var class="replaceable">Name</var>
+          <var class="replaceable">öffentlicher-Bezeichner</var>
+          <var class="replaceable">Anfangswert</var>)</code></dt>
+<dd class="listitem"><p class="para">macht <var class="replaceable">Name</var> zu einem geerbten
+            Merkmal und bestimmt den Wert, den es hat, wenn es nirgends
+            angegeben wird.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="extensions-door-indexterm-6" class="indexterm"></span>Die öffentlichen Bezeichner dessen, was die Satzmaschine
+      mitbringt, beginnen mit einem von fünf Eigentümern:
+      <code class="literal">UNREGISTERED::<wbr>James Clark</code> steht für das, was Jade
+      hatte, <code class="literal">UNREGISTERED::<wbr>OpenJade</code> für das, was das
+      OpenJade-Projekt hinzugefügt hat,
+      <code class="literal">UNREGISTERED::<wbr>Sebastian Rahtz</code> und
+      <code class="literal">UNREGISTERED::<wbr>ISOGEN</code> für die Klassen des TeX- und
+      des MIF-Backends; der fünfte ist
+      <code class="literal">UNREGISTERED::<wbr>Dazzle</code>. Auch die Prozeduren der Norm
+      haben Bezeichner. Sie beginnen mit
+      <code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//</span><wbr>Procedure::</code>, und die
+      Prozeduren lassen sich auf demselben Weg holen. Das ist nützlich,
+      wenn ein Stylesheet einen ihrer Namen für etwas anderes vergeben
+      hat.</p>
+<p class="para"><span id="extensions-door-indexterm-7" class="indexterm"></span>Die beiden Deklarationen schlagen nie fehl. Eine Klasse oder ein
+      Merkmal, das die Satzmaschine gar nicht oder nicht mit dem Backend
+      dieses Laufs kennt, wird trotzdem deklariert und bewirkt dann so wenig
+      wie möglich: Das Merkmal wird überall angenommen, wo es steht, und
+      bleibt ohne Wirkung. Die Klasse nimmt jedes Merkmal an und erzeugt
+      selbst nichts, nur ihr Inhalt erscheint. Das Stylesheet
+      <code class="filename">lacking.dsl</code> deklariert eine Klasse und ein
+      Merkmal, die es nirgends gibt, dazu die Fußnote, die das TeX- und das
+      PDF-Backend setzen. Ausgeführt wird es mit einem Backend, das nichts
+      von alledem kennt:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; A class and a characteristic the engine has never heard of, and the</span>
+<span class="c">;; footnote of the TeX backend.</span>
+
+(<span class="k">declare-flow-object-class</span> gadget
+  <span class="s">"UNREGISTERED::Nobody//Flow Object Class::gadget"</span>)
+
+(<span class="k">declare-flow-object-class</span> page-footnote
+  <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote"</span>)
+
+(<span class="k">declare-characteristic</span> sparkle
+  <span class="s">"UNREGISTERED::Nobody//Characteristic::sparkle"</span> <span class="n">0</span>)
+
+(<span class="k">element</span> leaflet
+  (<span class="k">make</span> simple-page-sequence
+    (process-matching-children <span class="s">"p"</span>)))
+
+(<span class="k">element</span> p
+  (<span class="k">case</span> (child-number)
+    ((<span class="n">1</span>) (<span class="k">make</span> paragraph
+           <span class="a">sparkle:</span> <span class="n">7</span>
+           (<span class="k">make</span> gadget
+             <span class="a">colour:</span> 'red
+             (literal <span class="s">"[in a gadget] "</span>))
+           (process-children)))
+    ((<span class="n">2</span>) (<span class="k">make</span> paragraph
+           (<span class="k">make</span> page-footnote
+             (literal <span class="s">"[in a footnote] "</span>))
+           (process-children)))
+    ((<span class="n">3</span>) (<span class="k">make</span> paragraph
+           (<span class="k">make</span> gadget)))
+    (<span class="k">else</span> (empty-sosofo))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d lacking.dsl xml.dcl quay.xml</kbd></pre>
+<p class="para">Keine Meldung. Der Flow-Objekt-Baum,
+      <code class="filename">quay.fot</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;[in a gadget] &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;The harbour master keeps a list of every boat that lies at the quay overnight and of the hour it came in.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;[in a footnote] &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;A boat that leaves before six pays nothing for the night.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;The crane is worked by the yard and by nobody else.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;</code></pre>
+<p class="para">Die ersten beiden Absätze zeigen die Regel: Die Wörter im Gadget
+      und in der Fußnote stehen als reiner Text in ihren Absätzen, und von
+      <code class="literal">sparkle:</code> und <code class="literal">colour:</code> ist nichts
+      zu sehen. Der dritte Absatz zeigt eine Falle. Seine Regel erzeugt ein
+      Gadget ohne Inhalt und verarbeitet die Kinder des Absatzes nirgends,
+      und doch ist der Text des Absatzes da. Fehlt einem
+      <code class="literal">make</code> der Ausdruck für den Inhalt, so ist sein
+      Inhalt nach der Norm
+      <code class="literal">(process-<wbr>children)</code>, und eine Klasse, die dem Backend
+      fehlt, gilt als eine Klasse, die Inhalt aufnimmt, was immer sie
+      eigentlich sein sollte. Manche Klasse nimmt dort, wo es sie gibt,
+      keinen Inhalt auf, zum Beispiel die des MIF-Backends für Einträge im
+      Stichwortverzeichnis. Mit jedem anderen Backend bringt eine solche
+      Klasse deshalb den Text des Elements ein zweites Mal herein. Das
+      unterbleibt nur, wenn sie einen leeren Inhalt bekommt:
+      <code class="literal">(make index-<wbr>entry ... (empty-<wbr>sosofo))</code>.</p>
+<p class="para"><span id="extensions-door-indexterm-8" class="indexterm"></span>Ein Stylesheet, das mehreren Backends dient, kann sich also nicht
+      darauf verlassen, dass die Satzmaschine etwas ablehnt. Es muss
+      wissen, mit welchem Backend es läuft. In der Sprache gibt es nichts,
+      was darüber Auskunft gibt. Üblich ist eine Variable für jedes
+      Backend, die auf der Kommandozeile mit <code class="option"><span class="nb">-V</span></code> definiert
+      wird (<a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a>).</p>
+</section>
+<section id="extensions-procedures" class="section">
+<h2 class="title"><span class="label">37.2. </span>Die externen Prozeduren</h2>
+<p class="para"><span id="extensions-procedures-indexterm-1" class="indexterm"></span>Neun Prozeduren sind nur über einen öffentlichen Bezeichner zu
+      haben, mit <code class="literal">external-<wbr>procedure</code>. Fünf stammen von
+      James Clark: <span id="extensions-procedures-indexterm-2" class="indexterm"></span><code class="literal">debug</code>,
+      <code class="literal">read<span class="nb">-e</span>ntity</code>,
+      <code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code>,
+      <code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code> und
+      <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code>. Drei stammen von OpenJade:
+      <code class="literal">sgml<span class="nb">-p</span>arse</code>, <span id="extensions-procedures-indexterm-3" class="indexterm"></span><code class="literal">language</code> und
+      <span id="extensions-procedures-indexterm-4" class="indexterm"></span><code class="literal">expt</code>. Eine gehört zu dazzle:
+      <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code>, mit der ein Stylesheet
+      fragt, ob die Satzmaschine eine Klasse hat
+      (<a class="xref" href="conformance.html#conformance-expressions-asking">Abschnitt 36.3.2</a>). Die Tabelle in
+      <a class="xref" href="appendix-procedures.html#appendix-procedures-external">Abschnitt A.4</a> nennt zu jeder die
+      Argumente und den Abschnitt, der sie verwendet.</p>
+<p class="para">Der Bezeichner besteht jeweils aus dem Eigentümer, geschrieben
+      <code class="literal">UNREGISTERED::<wbr>James Clark</code>,
+      <code class="literal">UNREGISTERED::<wbr>OpenJade</code> oder
+      <code class="literal">UNREGISTERED::<wbr>Dazzle</code>, dann
+      <code class="literal"><span class="nb">//P</span>rocedure::</code> und dem Namen. Das Stylesheet
+      <code class="filename">procedures.dsl</code> holt einige dieser Prozeduren und
+      noch zwei andere Dinge:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+ 29 
+ 30 
+ 31 
+ 32 
+ 33 
+ 34 
+</pre><pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> debug
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::debug"</span>))
+
+(<span class="k">define</span> read-entity
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::read-entity"</span>))
+
+(<span class="k">define</span> all-element-number
+  (external-procedure
+    <span class="s">"UNREGISTERED::James Clark//Procedure::all-element-number"</span>))
+
+(<span class="k">define</span> language
+  (external-procedure <span class="s">"UNREGISTERED::OpenJade//Procedure::language"</span>))
+
+<span class="c">;; A procedure of the standard, asked for by its public identifier.</span>
+(<span class="k">define</span> pair
+  (external-procedure <span class="s">"ISO/IEC 10179:1996//Procedure::cons"</span>))
+
+<span class="c">;; A public identifier the engine does not know.</span>
+(<span class="k">define</span> missing
+  (external-procedure <span class="s">"UNREGISTERED::Nobody//Procedure::missing"</span>))
+
+(<span class="k">define</span> (show <span class="n">#!rest</span> values)
+  (empty-sosofo))
+
+(<span class="k">element</span> leaflet
+  (show (debug (read-entity <span class="s">"greeting.txt"</span>))
+        (debug (all-element-number (current-node)))
+        (debug (map all-element-number
+                    (node-list-&#62;list (children (current-node)))))
+        (debug (pair <span class="n">1</span> <span class="n">2</span>))
+        (debug missing)
+        (debug (language 'en 'us))))</code></pre></div>
+<p class="para"><code class="literal">show</code> ist ein Hilfsmittel für dieses Beispiel:
+      eine Prozedur, die beliebig viele Werte nimmt und nichts erzeugt. So
+      können die Werte in einer Reihe stehen, und
+      <code class="literal">debug</code> meldet jeden auf dem Weg hinein.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d procedures.dsl xml.dcl quay.xml</kbd>
+dazzle:procedures.dsl:28:8:I: debug ""Kept in a file of its own.
+""
+dazzle:procedures.dsl:29:8:I: debug "1"
+dazzle:procedures.dsl:30:8:I: debug "(2 3 4 5 6 7)"
+dazzle:procedures.dsl:32:8:I: debug "(1 . 2)"
+dazzle:procedures.dsl:33:8:I: debug "#f"
+dazzle:procedures.dsl:34:8:I: debug "#f"</pre>
+<p class="para">Die Datei wurde mit ihrem Zeilenende gelesen. Das Merkblatt ist
+      in seinem Dokument das Element 1, und seine Absätze sind die Elemente
+      2 bis 7. Das <code class="literal">cons</code> der Norm, unter einem anderen
+      Namen geholt, arbeitet wie immer. Der Bezeichner, den niemand kennt,
+      ergab <code class="literal">#f</code>. Dasselbe ergab auch
+      <code class="literal">language</code>: Die Prozedur ist vorhanden, liefert aber
+      nur dann eine Sprache, wenn die Satzmaschine eine aus dem System
+      übernehmen kann, auf dem sie läuft, und die Satzmaschine, mit der
+      dieses Buch geschrieben wurde, übernahm keine. Ein Stylesheet, das
+      Großbuchstaben oder eine Ordnung für Zeichenketten braucht,
+      definiert seine Sprache selbst
+      (<a class="xref" href="generators.html#generators-language">Abschnitt 31.3</a>).</p>
+<p class="para">Bei <code class="literal">expt</code> ist Vorsicht geboten. Der Name ist in
+      jedem Stylesheet ohne jede Deklaration an die Prozedur der Norm
+      gebunden, die eine Zahl in eine Potenz erhebt. Die externe Prozedur
+      mit demselben Namen ist eine andere. Sie wurde hinzugefügt, damit
+      sich auch eine <em class="emphasis">Größe</em> in eine ganzzahlige Potenz
+      erheben lässt und dabei ihre Dimension behält. Das Stylesheet
+      <code class="filename">expt.dsl</code> holt sie unter einem eigenen Namen und
+      ruft beide auf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> other-expt
+  (external-procedure <span class="s">"UNREGISTERED::OpenJade//Procedure::expt"</span>))
+
+(<span class="k">element</span> leaflet
+  (show (debug (expt <span class="n">2</span> <span class="n">10</span>))
+        (debug (expt <span class="n">3</span> <span class="n">2</span>))
+        (debug (other-expt <span class="n">2pt</span> <span class="n">3</span>))
+        (debug (other-expt <span class="n">3</span> <span class="n">2</span>))
+        (debug (other-expt <span class="n">2</span> <span class="n">10</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d expt.dsl xml.dcl quay.xml</kbd>
+dazzle:expt.dsl:14:8:I: debug "1024"
+dazzle:expt.dsl:15:8:I: debug "9"
+dazzle:expt.dsl:16:8:I: debug "8pt3"
+dazzle:expt.dsl:17:8:I: debug "27"
+dazzle:expt.dsl:18:8:I: debug "4"</pre>
+<p class="para">Die ersten drei Ergebnisse sind richtig: 1024, 9 und ein Volumen
+      von acht Kubikpunkt. Die letzten beiden sind falsch. Bekommt die
+      externe Prozedur zwei reine Zahlen, potenziert sie die erste mit sich
+      selbst und beachtet die zweite nicht: 3 hoch 3, 2 hoch 2. So hielt
+      sie es schon in OpenJade, und dazzle, das dem Original auch dort
+      folgt, wo das Original falsch ist, hält es ebenso. Verwenden Sie die
+      externe Prozedur für Größen, denn dort rechnet sie richtig, und die
+      Prozedur der Norm für Zahlen.</p>
+</section>
+<section id="extensions-transformation" class="section">
+<h2 class="title"><span class="label">37.3. </span>Die Klassen des Transformations-Backends</h2>
+<p class="para">Sieben Flow-Objekt-Klassen machen das Transformations-Backend zu
+      dem, was es ist: <code class="literal">element</code>,
+      <code class="literal">empty-<wbr>element</code>,
+      <code class="literal">processing-<wbr>instruction</code>,
+      <code class="literal">document<span class="nb">-t</span>ype</code>, <code class="literal">entity</code>,
+      <code class="literal">entity<span class="nb">-r</span>ef</code> und
+      <code class="literal">formatting-<wbr>instruction</code>. Ihre Bezeichner beginnen
+      alle mit
+      <code class="literal">UNREGISTERED::<wbr>James Clark<span class="nb">//F</span>low Object Class::</code>.
+      Eine achte, <code class="literal">directory</code>, stammt von dazzle und hat
+      den Bezeichner
+      <code class="literal">UNREGISTERED::<wbr>Dazzle<span class="nb">//F</span>low Object Class::<wbr>directory</code>.
+      Sie ist die einzige Ergänzung, die dazzle auch an der
+      C++-Satzmaschine vorgenommen hat, aus der es portiert wurde. Eine
+      neunte, <code class="literal">file<span class="nb">-c</span>opy</code>, deren Bezeichner dieselbe Form
+      hat, gibt es nur in der Portierung.
+      <a class="xref" href="transform-backend.html#transform-backend-classes">Abschnitt 28.2</a> beschreibt alle neun,
+      <a class="xref" href="files.html#files-directory">Abschnitt 29.4</a> die achte und
+      <a class="xref" href="files.html#files-beside">Abschnitt 29.5</a> die neunte.</p>
+<p class="para">Mit den anderen Backends sind sieben davon Klassen, die dem
+      Backend fehlen, und für sie gilt, was der erste Abschnitt dazu sagt.
+      <code class="literal">formatting-<wbr>instruction</code> und
+      <code class="literal">file<span class="nb">-c</span>opy</code> sind jedem Backend bekannt, und die
+      zweite bleibt ohne Wirkung, wenn keine Dateien angelegt werden. Zu
+      einer der Klassen ist noch etwas zu sagen, zu
+      <code class="literal">formatting-<wbr>instruction</code>, deren Daten unverändert in
+      die Ausgabe geschrieben werden. In Jade schrieben auch das TeX- und
+      das HTML-Backend sie, also rohes TeX und rohes HTML mitten in ihrer
+      sonstigen Ausgabe, und Stylesheets für diese Backends nutzen das. Hier
+      ist es ebenso: Das Transformations-, das TeX- und das HTML-Backend
+      schreiben sie. Mit den anderen Backends wird sie angenommen, und es
+      erscheint nichts.</p>
+</section>
+<section id="extensions-backends" class="section">
+<h2 class="title"><span class="label">37.4. </span>Was einzelne Backends hinzufügen</h2>
+<p class="para"><span id="extensions-backends-indexterm-1" class="indexterm"></span><span id="extensions-backends-indexterm-2" class="indexterm"></span><span id="extensions-backends-indexterm-3" class="indexterm"></span>Die Backends von Jade und OpenJade haben Merkmale für das
+      erhalten, was ihr Ziel konnte und die einfache Seitenfolge der Norm
+      nicht ausdrücken konnte. Es sind sechzehn, von
+      <span id="extensions-backends-indexterm-4" class="indexterm"></span><code class="literal">heading-<wbr>level:</code> und der Form der Seitenzahlen bis zu
+      Spalten, beidseitig bedruckten Seiten und den Längen in Formeln.
+      Sobald sie deklariert sind, sind sie geerbte Merkmale wie alle
+      anderen. <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Abschnitt B.4</a> führt sie
+      mit den Backends auf, die sie kennen. Mit jedem anderen Backend werden
+      sie angenommen und bleiben ohne Wirkung. Alle Bezeichner beginnen mit
+      <code class="literal">UNREGISTERED::<wbr>James Clark<span class="nb">//</span><wbr>Characteristic::</code>, außer
+      denen der beiden Merkmale für beidseitig bedruckte Seiten, die mit
+      <code class="literal">UNREGISTERED::<wbr>OpenJade<span class="nb">//</span><wbr>Characteristic::</code>
+      beginnen.</p>
+<p class="para">Drei Flow-Objekt-Klassen gehören zu einzelnen Backends:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="extensions-backends-indexterm-5" class="indexterm"></span><code class="literal">page<span class="nb">-f</span>loat</code>,
+          <code class="literal">page<span class="nb">-f</span>ootnote</code> (TeX; die zweite auch
+          PDF)</dt>
+<dd class="listitem"><p class="para"><code class="literal">UNREGISTERED::<wbr>Sebastian Rahtz<span class="nb">//F</span>low Object
+            Class::<wbr>page-<wbr>float</code> und
+            <code class="literal">...::page<span class="nb">-f</span>ootnote</code>. Mit dem TeX-Backend wird
+            ihr Inhalt als Gleitobjekt und als Fußnote an TeX übergeben,
+            und TeX bestimmt, wohin er kommt. Das PDF-Backend setzt die
+            Fußnote selbst, am Fuß der Seite
+            (<a class="xref" href="extensions.html#extensions-footnotes">Abschnitt 37.6</a>); das Gleitobjekt fehlt
+            ihm.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="extensions-backends-indexterm-6" class="indexterm"></span><code class="literal">index-<wbr>entry</code> (MIF)</dt>
+<dd class="listitem"><p class="para"><code class="literal">UNREGISTERED::<wbr>ISOGEN<span class="nb">//F</span>low Object
+            Class::<wbr>index-<wbr>entry</code>. Die Klasse nimmt keinen Inhalt
+            auf. Ihr Merkmal <span id="extensions-backends-indexterm-7" class="indexterm"></span><code class="literal">components:</code> ist eine Liste von
+            Zeichenketten, der Eintrag und seine Untereinträge, und aus ihr
+            wird eine Marke für das Stichwortverzeichnis.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Stylesheet <code class="filename">backend.dsl</code> deklariert das
+      meiste davon und verwendet es:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> leaflet
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">120mm</span>
+    <span class="a">page-height:</span> <span class="n">60mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">10mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    <span class="a">page-n-columns:</span> <span class="n">2</span>
+    <span class="a">page-column-sep:</span> <span class="n">5mm</span>
+    <span class="a">page-balance-columns?:</span> <span class="n">#t</span>
+    <span class="a">page-two-side?:</span> <span class="n">#t</span>
+    <span class="a">two-side-start-on-right?:</span> <span class="n">#t</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">heading-level:</span> <span class="n">1</span>
+      <span class="a">font-weight:</span> 'bold
+      (literal <span class="s">"At the quay"</span>))
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">case</span> (child-number)
+    ((<span class="n">2</span>) (<span class="k">make</span> paragraph
+           (<span class="k">make</span> index-entry
+             <span class="a">components:</span> (list <span class="s">"boats"</span> <span class="s">"leaving"</span>)
+             (empty-sosofo))
+           (process-children)))
+    ((<span class="n">3</span>) (<span class="k">make</span> page-float
+           (<span class="k">make</span> paragraph
+             (process-children))))
+    (<span class="k">else</span> (<span class="k">make</span> paragraph
+            (process-children)))))</code></pre>
+<p class="para">Jedes Backend, das einen Teil davon beherrscht, drückt ihn auf
+      seine Weise aus. RTF enthält die Zahl der Spalten und ihren Abstand
+      in Zwanzigsteln eines Punkts sowie die Überschrift als Absatz mit der
+      Formatvorlage 1:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t rtf -o backend.rtf -d backend.dsl xml.dcl quay.xml &#38;&#38; grep -o 'cols[x0-9]*' backend.rtf &#38;&#38; grep -o 's1.\{0,24\}At the quay' backend.rtf</kbd>
+cols2
+colsx283
+s1\sl-220 \b\fs18 At the quay</pre>
+<p class="para">TeX bekommt alles als Definitionen und das Gleitobjekt als ein
+      Paar von Makros. (Der Befehl entfernt aus der Datei die Zeilenenden,
+      die das Backend an die seltsamsten Stellen schreibt, und greift die
+      Definitionen ab der Seitenfolge heraus.)</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t tex -o backend.tex -d backend.dsl xml.dcl quay.xml &#38;&#38; tr -d '%\n' &#60; backend.tex | grep -o '\\def\\[A-Za-z]*{[0-9a-z.\\@]*}\|\\PageFloat\|\\endPageFloat' | sed -n '/PageNColumns{2}/,$p' | grep 'Page\|TwoSide\|Heading'</kbd>
+\def\PageNColumns{2}
+\def\PageColumnSep{14.173\p@}
+\def\PageBalanceColumns{1}
+\def\PageTwoSide{1}
+\def\TwoSideStartOnRight{1}
+\def\HeadingLevel{1}
+\PageFloat
+\endPageFloat</pre>
+<p class="para">MIF enthält die Marke für das Stichwortverzeichnis, deren
+      Bestandteile durch einen Doppelpunkt verbunden sind, und die Spalten
+      als Eigenschaft des Textrahmens:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t mif -o backend.mif -d backend.dsl xml.dcl quay.xml &#38;&#38; grep -A 3 '&#60;Marker' backend.mif &#38;&#38; grep -m 3 'TRNumColumns\|TRColumnGap\|TRColumnBalance' backend.mif</kbd>
+      &#60;Marker 
+        &#60;MType 2&#62;
+        &#60;MText `boats:leaving'&#62;
+      &#62;
+    &#60;TRNumColumns 2&#62;
+    &#60;TRColumnGap 14.173pt&#62;
+    &#60;TRColumnBalance Yes&#62;</pre>
+<p class="para">Auch das PDF-Backend beherrscht die Spalten und die Nummerierung
+      der Seiten (<a class="xref" href="pages.html#pages-numbers">Abschnitt 18.2</a>,
+      <a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>). Das Skript
+      <code class="filename">lines.sh</code> gibt den Text einer Seitenbeschreibung
+      Zeile für Zeile aus, jede mit der Stelle, an der sie beginnt, in
+      Punkt von links und von oben:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># lines.sh FILE: the text of a page description line by line -- where a</span>
+<span class="c"># line begins, in whole points from the left and from the top of the page,</span>
+<span class="c"># and its words. Whatever else is drawn is named with its place.</span>
+sed -E <span class="s">'s/\{"width":/[&#38;/g'</span> <span class="s">"$1"</span> | tr <span class="s">'['</span> <span class="s">'\n'</span> | sed -E -n \
+  -e <span class="s">'s/.*\{"width":[0-9]+,"height":[0-9]+,"ops":$/page/p'</span> \
+  -e <span class="s">'s/^"text",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3},[0-9]+,[0-9]+,"[^"]*","([^"]*)".*/text \1 \2 \3/p'</span> \
+  -e <span class="s">'s/^"(line|rect|link|image)",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3}.*/\1 \2 \3/p'</span> |
+awk <span class="s">'</span>
+  <span class="k">function</span> flush() { <span class="k">if</span> (line != <span class="s">""</span>) print line; line = <span class="s">""</span>; y = <span class="s">""</span> }
+  <span class="e">$1</span> != <span class="s">"text"</span> { flush(); print; next }
+  <span class="e">$3</span> != y      { flush(); y = <span class="e">$3</span>; line = sprintf(<span class="s">"%4d %4d  %s"</span>, <span class="e">$2</span>, <span class="e">$3</span>, <span class="e">$4</span>); next }
+               { line = line <span class="s">" "</span> <span class="e">$4</span> }
+  END          { flush() }<span class="s">'</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o backend.json -d backend.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh backend.json</kbd>
+page
+  28   37  At the quay
+  28   48  The harbour master keeps a list
+  28   59  of every boat that lies at the quay
+  28   70  overnight and of the hour it came
+  28   81  in.
+  28   92  A boat that leaves before six
+  28  103  pays nothing for the night.
+  28  114  The crane is worked by the yard
+  28  125  and by nobody else.
+ 177   37  Water is taken at the green
+ 177   48  pump, fuel at the far end of the
+ 177   59  mole.
+ 177   70  Dogs are welcome on the quay
+ 177   81  and stay off the pontoons.
+ 177   92  The office is open from eight to
+ 177  103  noon on every day but Sunday.</pre>
+<p class="para">Die Zeilen beginnen bei 28 Punkt und bei 177: zwei Spalten mit den
+      verlangten 5 Millimetern dazwischen. Weil die Seitenfolge auch den
+      Spaltenausgleich verlangt, ist ihre einzige Seite so aufgeteilt, dass
+      beide Spalten nahezu auf gleicher Höhe enden. Die Überschrift steht in der
+      ersten Spalte. Der Absatz im Gleitobjekt steht dort, wo er erzeugt
+      wurde, an dritter Stelle, und der Eintrag für das Stichwortverzeichnis
+      hat keine Spur hinterlassen. Die beiden Merkmale für beidseitig
+      bedruckte Seiten werden angenommen und ändern nichts. Die Ebene der
+      Überschrift ist auf der Seite nirgends zu sehen, erzeugt aber einen
+      Eintrag in der Gliederung einer PDF-Datei
+      (<a class="xref" href="numbering.html#numbering-outline">Abschnitt 21.7</a>).</p>
+</section>
+<section id="extensions-own" class="section">
+<h2 class="title"><span class="label">37.5. </span>Was von dazzle selbst stammt</h2>
+<p class="para"><span id="extensions-own-indexterm-1" class="indexterm"></span><span id="extensions-own-indexterm-2" class="indexterm"></span><span id="ix.extensions-own.1" class="indexterm"></span>Was dazzle zu OpenJade hinzufügt, ist zuallererst ein Backend:
+      <code class="option"><span class="nb">-t p</span>df</code> und <code class="option"><span class="nb">-t c</span>anvas</code>
+      (<a class="xref" href="backends.html#backends-pdf">Abschnitt 35.4</a>) mit den Optionen
+      <code class="option"><span class="nb">--o</span>rigins</code>, <code class="option"><span class="nb">--a</span>part</code> und
+      <code class="option"><span class="nb">--l</span>ocations</code>
+      (<a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a>). Dazu kommen eine Option
+      des Transformations-Backends für alles, was als HTML gelesen wird,
+      <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>
+      (<a class="xref" href="transform-backend.html#transform-backend-html">Abschnitt 28.5.1</a>), und die
+      Umgebungsvariablen <code class="literal">DAZZLE_<wbr>FONTS</code>
+      (<a class="xref" href="fonts.html#fonts-directories">Abschnitt 19.2.1</a>) und
+      <code class="literal">DAZZLE_<wbr>HYPHENATION</code>
+      (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8</a>). Neben den
+      Flow-Objekt-Klassen <code class="literal">directory</code> und
+      <code class="literal">file<span class="nb">-c</span>opy</code> gibt es
+      26 zusätzliche Merkmale, die
+      alle zum PDF-Backend gehören und deren Bezeichner alle mit
+      <code class="literal">UNREGISTERED::<wbr>Dazzle<span class="nb">//</span><wbr>Characteristic::</code> beginnen:
+      für Spalten und die Ränder einer ersten Seite, für die Laufweite der
+      Buchstaben und die Höhe der Zeilen, für Zeilen im Blocksatz und weiche
+      Trennzeichen, für die Höhe einer Tabellenzeile, für die Linie über den
+      Fußnoten, für eine Seitenzahl, die nur einmal genannt wird, und für
+      die Stellen, an denen ein langer Name umbrochen wird
+      (<a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a>). Mit mehreren davon umbricht das
+      Backend Zeilen und bemisst ihre Abstände so, wie es Textverarbeitungen
+      tun. Gedacht sind diese Merkmale für Dokumente, die ebenso aussehen
+      müssen wie dort. <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Abschnitt B.4</a> führt alle
+      auf. Der Rest dieses Abschnitts zeigt die gebräuchlicheren bei der
+      Arbeit; zu erkennen ist ihre Wirkung jeweils daran, wo die Zeilen auf
+      der Seite stehen.</p>
+<section id="extensions-own-columns" class="section">
+<h3 class="title"><span class="label">37.5.1. </span>Spalten und die erste Seite</h3>
+<p class="para"><span id="extensions-own-columns-indexterm-1" class="indexterm"></span>Zu Spalten führt in der Norm eine
+        <code class="literal">column-<wbr>set-<wbr>sequence</code> mit einem Modell
+        (<a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>).
+        <span id="extensions-own-columns-indexterm-2" class="indexterm"></span><code class="literal">column<span class="nb">-s</span>et:</code> ist ein kürzerer Weg für den
+        gewöhnlichen Fall. Das Merkmal wird an einer abgesetzten Gruppe
+        angegeben, und sein Wert ist eine Zeichenkette aus Zahlen: der
+        Anfang der ersten Spalte, von der linken Kante des Texts aus, und
+        ihre Breite; dann für jede weitere Spalte der Zwischenraum davor
+        und ihre Breite, alles in Punkt. Aus dem Stylesheet
+        <code class="filename">columns.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> leaflet
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">120mm</span>
+    <span class="a">page-height:</span> <span class="n">60mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">10mm</span>
+    <span class="a">first-page-top-margin:</span> <span class="n">25mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      (literal <span class="s">"At the quay"</span>))
+    (<span class="k">make</span> display-group
+      <span class="a">column-set:</span> <span class="s">"0 135 13.46 135"</span>
+      <span class="a">balance-columns?:</span> <span class="n">#t</span>
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o columns.json -d columns.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh columns.json</kbd>
+page
+  28   80  At the quay
+  28   95  The harbour master keeps a list
+  28  106  of every boat that lies at the quay
+  28  117  overnight and of the hour it came
+  28  128  in.
+ 176   95  A boat that leaves before six
+ 176  106  pays nothing for the night.
+ 176  121  The crane is worked by the yard
+ 176  132  and by nobody else.
+page
+  28   37  Water is taken at the green
+  28   48  pump, fuel at the far end of the
+  28   59  mole.
+ 176   37  Dogs are welcome on the quay
+ 176   48  and stay off the pontoons.
+ 176   63  The office is open from eight to
+ 176   74  noon on every day but Sunday.</pre>
+<p class="para"><span id="extensions-own-columns-indexterm-3" class="indexterm"></span>Die Überschrift steht 80 Punkt unter der oberen Kante der
+        ersten Seite, unter einem Rand von 25 Millimetern. Die zweite Seite
+        beginnt dagegen bei 37, unter einem Rand von 10. Das bewirkt
+        <span id="extensions-own-columns-indexterm-4" class="indexterm"></span><code class="literal">first-<wbr>page-<wbr>top-<wbr>margin:</code>. Unter der Überschrift
+        laufen die Absätze in zwei Spalten von 135 Punkt Breite, von denen
+        die zweite 176 Punkt von links beginnt. Die erste Seite wird Spalte
+        für Spalte gefüllt. Auf der zweiten, der letzten der Gruppe, sind
+        die drei übrigen Absätze so aufgeteilt, dass die Spalten nahezu auf
+        gleicher Höhe enden, mit drei und mit vier Zeilen. Dafür sorgt
+        <span id="extensions-own-columns-indexterm-5" class="indexterm"></span><code class="literal">balance-<wbr>columns?:</code>. Wie bei den Spalten einer
+        Seitenfolge reißt der Ausgleich nicht auseinander, was
+        zusammengehalten wird: Eine Überschrift in einer solchen Gruppe, die
+        mit dem nächsten Block zusammengehalten wird, steht in derselben
+        Spalte wie dessen Anfang.</p>
+<p class="para">Soll der ganze Inhalt einer Seitenfolge in Spalten gleicher
+        Breite laufen, geht das mit den drei Merkmalen des vorigen
+        Abschnitts einfacher (<a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>).
+        <code class="literal">column<span class="nb">-s</span>et:</code> ist für das da, was sie nicht
+        ausdrücken können: Spalten unter einer Überschrift, die sich über
+        alle erstreckt, Spalten verschiedener Breite, Spalten für einen
+        Teil einer Seite.</p>
+</section>
+<section id="extensions-own-type" class="section">
+<h3 class="title"><span class="label">37.5.2. </span>Laufweite und Zeilenhöhe</h3>
+<p class="para"><span id="extensions-own-type-indexterm-1" class="indexterm"></span><span id="extensions-own-type-indexterm-2" class="indexterm"></span><span id="extensions-own-type-indexterm-3" class="indexterm"></span><span id="extensions-own-type-indexterm-4" class="indexterm"></span>Aus dem Stylesheet <code class="filename">type.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (three-lines text)
+  (sosofo-append
+    (literal text <span class="s">" one"</span>)
+    (<span class="k">make</span> paragraph-break)
+    (literal text <span class="s">" two"</span>)
+    (<span class="k">make</span> paragraph-break)
+    (literal text <span class="s">" three"</span>)))
+
+(<span class="k">element</span> leaflet
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">120mm</span>
+    <span class="a">page-height:</span> <span class="n">120mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">space-after:</span> <span class="n">6pt</span>
+      <span class="a">quadding:</span> 'end
+      (literal <span class="s">"harbour wall"</span>)
+      (<span class="k">make</span> paragraph-break)
+      (<span class="k">make</span> sequence
+        <span class="a">letter-spacing:</span> <span class="n">1pt</span>
+        (literal <span class="s">"harbour wall"</span>))
+      (<span class="k">make</span> paragraph-break)
+      (<span class="k">make</span> sequence
+        <span class="a">letter-spacing:</span> <span class="n">-0.3pt</span>
+        (literal <span class="s">"harbour wall"</span>)))
+    (<span class="k">make</span> paragraph
+      <span class="a">space-after:</span> <span class="n">6pt</span>
+      (three-lines <span class="s">"plain"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">space-after:</span> <span class="n">6pt</span>
+      <span class="a">line-height-factor:</span> <span class="n">1500</span>
+      (three-lines <span class="s">"by factor"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">line-height-factor:</span> <span class="n">1000</span>
+      (literal <span class="s">"a line"</span>)
+      (<span class="k">make</span> paragraph-break)
+      (literal <span class="s">"a line with a "</span>)
+      (<span class="k">make</span> sequence
+        <span class="a">text-line-height:</span> <span class="n">24pt</span>
+        <span class="a">text-descent:</span> <span class="n">8pt</span>
+        (literal <span class="s">"tall run"</span>))
+      (<span class="k">make</span> paragraph-break)
+      (literal <span class="s">"a line"</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o type.json -d type.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh type.json</kbd>
+page
+ 262   37  harbour wall
+ 250   48  harbour wall
+ 266   59  harbour wall
+  28   76  plain one
+  28   87  plain two
+  28   98  plain three
+  28  114  by factor one
+  28  130  by factor two
+  28  145  by factor three
+  28  167  a line
+  28  185  a line with a tall run
+  28  201  a line</pre>
+<p class="para"><span id="extensions-own-type-indexterm-5" class="indexterm"></span>Der erste Absatz ist rechtsbündig gesetzt, sodass sich die
+        Breite seiner Zeilen daran ablesen lässt, wo sie beginnen.
+        Dieselben zwei Wörter sind mit einer Laufweite von einem Punkt
+        zwölf Punkt breiter, zwölf Zeichen zu je einem Punkt, und fast vier
+        Punkt schmaler, wenn jedem Zeichen drei Zehntel eines Punkts
+        genommen werden.</p>
+<p class="para"><span id="extensions-own-type-indexterm-6" class="indexterm"></span>Der zweite Absatz hat den Zeilenabstand der Seitenfolge, 11
+        Punkt von Zeile zu Zeile. Der dritte hat
+        <code class="literal">line<span class="nb">-h</span>eight-<wbr>factor: 1500</code>, und seine Zeilen
+        liegen etwa 15,5 Punkt auseinander. Das ist das Anderthalbfache der
+        Höhe, die die Schrift selbst in dieser Größe verlangt, etwas mehr
+        als 10 Punkt. So bemisst eine Textverarbeitung die Abstände der
+        Zeilen, nach der Schrift und einem Faktor, und
+        <span id="extensions-own-type-indexterm-7" class="indexterm"></span><code class="literal">line<span class="nb">-s</span>pacing:</code> entscheidet dann nicht mehr. Im
+        letzten Absatz verlangt ein Textlauf mehr Höhe als seine Schrift,
+        nämlich 24 Punkt, davon 8 unter der Grundlinie, und seine Zeile
+        nimmt sich diesen Raum: 18 Punkt bis zu ihr und 16 bis zur
+        nächsten.</p>
+</section>
+<section id="extensions-own-squeeze" class="section">
+<h3 class="title"><span class="label">37.5.3. </span>Blocksatz, der ein wenig nachgibt</h3>
+<p class="para"><span id="extensions-own-squeeze-indexterm-1" class="indexterm"></span>Eine Zeile im Blocksatz wird so breit wie die Satzbreite, indem
+        ihre Wortzwischenräume gedehnt werden.
+        <span id="extensions-own-squeeze-indexterm-2" class="indexterm"></span><code class="literal">justify-<wbr>squeeze:</code> erlaubt der Satzmaschine
+        außerdem, ein Wort, das nicht ganz passt, noch in die Zeile
+        aufzunehmen und die Zwischenräume stattdessen zu stauchen, jeden um
+        höchstens so viele Tausendstel, wie das Merkmal angibt. Das
+        Stylesheet <code class="filename">squeeze.dsl</code> bezieht den Wert von
+        der Kommandozeile:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> squeeze <span class="n">0</span>)
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">quadding:</span> 'justify
+    <span class="a">justify-squeeze:</span> squeeze
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o loose.json -d squeeze.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh loose.json</kbd>
+page
+  28   37  The harbour master keeps a list of every boat that lies at the
+  28   48  quay overnight and of the hour it came in.
+  28   59  A boat that leaves before six pays nothing for the night.
+  28   70  The crane is worked by the yard and by nobody else.
+  28   81  Water is taken at the green pump, fuel at the far end of the
+  28   92  mole.
+  28  103  Dogs are welcome on the quay and stay off the pontoons.
+  28  114  The office is open from eight to noon on every day but
+  28  125  Sunday.
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V "(define squeeze 300)" -o tight.json -d squeeze.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh tight.json</kbd>
+page
+  28   37  The harbour master keeps a list of every boat that lies at the
+  28   48  quay overnight and of the hour it came in.
+  28   59  A boat that leaves before six pays nothing for the night.
+  28   70  The crane is worked by the yard and by nobody else.
+  28   81  Water is taken at the green pump, fuel at the far end of the mole.
+  28   92  Dogs are welcome on the quay and stay off the pontoons.
+  28  103  The office is open from eight to noon on every day but Sunday.</pre>
+<p class="para">Ohne das Merkmal enden zwei Absätze mit einer Zeile aus einem
+        einzigen Wort, <span class="quote">„mole.“</span> und <span class="quote">„Sunday.“</span>.
+        Darf die Satzmaschine die Zwischenräume um drei Zehntel stauchen,
+        nimmt sie beide Wörter in die Zeile davor auf, und das Merkblatt
+        ist zwei Zeilen kürzer.</p>
+</section>
+<section id="extensions-own-hyphen" class="section">
+<h3 class="title"><span class="label">37.5.4. </span>Wann an einem weichen Trennzeichen getrennt wird</h3>
+<p class="para"><span id="extensions-own-hyphen-indexterm-1" class="indexterm"></span>Eine Zeile darf mitten in einem Wort enden, an einem weichen
+        Trennzeichen oder an einer Stelle, die die Trennmuster der Sprache
+        erlauben (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8</a>), und ohne
+        weitere Angabe tut sie das überall, wo es hilft, die Zeile zu
+        füllen. <span id="extensions-own-hyphen-indexterm-2" class="indexterm"></span><code class="literal">hyphenation<span class="nb">-z</span>one:</code> macht die Satzmaschine
+        wählerischer: Das Wort wird nur getrennt, wenn ohne die Trennung
+        mehr von der Zeile leer bliebe, als das Merkmal angibt. Aus dem
+        Stylesheet
+        <code class="filename">hyphen.dsl</code>, das denselben Satz zweimal
+        setzt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (text)
+  (literal <span class="s">"The harbour&#38;#173;master keeps a list of every boat that lies "</span>
+           <span class="s">"at the quay over&#38;#173;night and of the hour it came in."</span>))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o hyphen.json -d hyphen.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh hyphen.json</kbd>
+page
+  28   37  The harbour master keeps a list of
+  28   48  every boat that lies at the quay over -
+  28   59  night and of the hour it came in.
+  28   76  The harbour master keeps a list of
+  28   87  every boat that lies at the quay
+  28   98  over night and of the hour it came in.</pre>
+<p class="para">(Der Filter zeigt die beiden Hälften eines Worts mit weichem
+        Trennzeichen als zwei Wörter, auch wenn das Wort nicht getrennt
+        ist, und den Trennstrich als eigenes Wort.) Im ersten Absatz wird
+        <span class="quote">„overnight“</span> am Ende der zweiten Zeile getrennt. Im
+        zweiten, mit einer Zone von 40 Punkt, kommt es ungetrennt in die
+        dritte Zeile: Der Platz, den es hinter <span class="quote">„quay“</span> frei
+        lässt, ist kleiner als die Zone.</p>
+</section>
+<section id="extensions-own-once" class="section">
+<h3 class="title"><span class="label">37.5.5. </span>Eine Seitenzahl, die nur einmal genannt wird</h3>
+<p class="para"><span id="extensions-own-once-indexterm-1" class="indexterm"></span>Der Eintrag eines Stichwortverzeichnisses nennt die Seiten
+        seines Stichworts, und zwei Stellen des Stichworts können auf
+        derselben Seite liegen. Ein Stylesheet kann die zweite Zahl nicht
+        weglassen, weil es nie erfährt, welche Nummer eine Seite hat:
+        <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code> ist ein Sosofo,
+        das erst ausgefüllt wird, wenn die Seiten entstehen
+        (<a class="xref" href="numbering.html#numbering-references">Abschnitt 21.4</a>).
+        <span id="extensions-own-once-indexterm-2" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> überträgt diese Aufgabe der
+        Satzmaschine. In einem Absatz mit diesem Merkmal wird eine
+        Seitenzahl weggelassen, wenn sie der Seitenzahl gleicht, die in
+        diesem Absatz vor ihr steht, und mit ihr alles, was zwischen den
+        beiden steht.</p>
+<p class="para">Das Dokument <code class="filename">pilot.xml</code> besteht aus zwei
+        Seiten Segelanweisungen mit markierten Stellen und einem
+        Stichwortverzeichnis, das auf diese Stellen verweist, auf einzelne
+        und auf eine Strecke von einer Stelle zu einer anderen:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;<span class="t">index</span>&#62;
+    &#60;<span class="t">entry</span>&#62;bell&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"bell.1"</span>/&#62;&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"bell.2"</span>/&#62;&#60;/<span class="t">entry</span>&#62;
+    &#60;<span class="t">entry</span>&#62;lights&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"light.1"</span>/&#62;&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"light.2"</span>/&#62;&#60;/<span class="t">entry</span>&#62;
+    &#60;<span class="t">entry</span>&#62;mole&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"mole.1"</span>/&#62;&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"mole.2"</span>/&#62;&#60;<span class="t">at</span> <span class="a">to</span>=<span class="s">"mole.3"</span>/&#62;&#60;/<span class="t">entry</span>&#62;
+    &#60;<span class="t">entry</span>&#62;rocks&#60;<span class="t">span</span> <span class="a">from</span>=<span class="s">"rocks.1"</span> <span class="a">to</span>=<span class="s">"rocks.2"</span>/&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;/<span class="t">index</span>&#62;</code></pre>
+<p class="para">Aus <code class="filename">once.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> page-number-once?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::page-number-once?"</span> <span class="n">#f</span>)
+
+(<span class="k">element</span> entry
+  (<span class="k">make</span> paragraph
+    <span class="a">page-number-once?:</span> (not every)
+    (process-children)))
+
+(<span class="k">define</span> (page-of <span class="k">id</span>)
+  (<span class="k">with-mode</span> page
+    (process-node-list (element-with-id <span class="k">id</span>))))
+
+(<span class="k">element</span> at
+  (<span class="k">make</span> sequence
+    (literal <span class="s">", "</span>)
+    (page-of (attribute-string <span class="s">"to"</span>))))
+
+(<span class="k">element</span> span
+  (<span class="k">make</span> sequence
+    (literal <span class="s">", "</span>)
+    (page-of (attribute-string <span class="s">"from"</span>))
+    (literal <span class="s">"-"</span>)
+    (page-of (attribute-string <span class="s">"to"</span>))))
+
+(<span class="k">mode</span> page
+  (<span class="k">element</span> t (current-node-page-number-sosofo)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o once.json -d once.dsl xml.dcl pilot.xml &#38;&#38; sh lines.sh once.json | tail -n 6</kbd>
+page
+ 125  154  3
+  28   37  bell , 1 , 2
+  28   48  lights , 1 , 2
+  28   59  mole , 1 , 2
+  28   70  rocks , 1</pre>
+<p class="para">Das Stichwortverzeichnis ist die dritte Seite. (Der Filter gibt
+        zwischen den Stücken einer Zeile Leerzeichen aus.) Die Mole („mole“)
+        ist auf der ersten Seite zweimal und auf der zweiten einmal markiert,
+        und ihr Eintrag nennt 1 und 2. Die Felsen („rocks“) sind von einer
+        Stelle bis zu einer anderen auf derselben Seite markiert, und die
+        Strecke besteht aus dieser einen Seite. Ist die Variable <code class="literal">every</code>
+        definiert, verlangen die Absätze das Merkmal nicht:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V every -o every.json -d once.dsl xml.dcl pilot.xml &#38;&#38; sh lines.sh every.json | tail -n 4</kbd>
+  28   37  bell , 1 , 2
+  28   48  lights , 1 , 2
+  28   59  mole , 1 , 1 , 2
+  28   70  rocks , 1 - 1</pre>
+<p class="para">Weggelassen werden die Zahl und alles, was das Stylesheet zwischen
+        sie und die Zahl davor setzt, hier das Komma oder der Strich der
+        Strecke. Das Merkmal macht aus einer Seitenzahl keinen Wert, mit
+        dem das Stylesheet rechnen könnte; das bleibt unmöglich
+        (<a class="xref" href="conformance.html#conformance-style">Abschnitt 36.7</a>).</p>
+</section>
+<section id="extensions-own-rows" class="section">
+<h3 class="title"><span class="label">37.5.6. </span>Die Höhe einer Tabellenzeile</h3>
+<p class="para"><span id="extensions-own-rows-indexterm-1" class="indexterm"></span><span id="extensions-own-rows-indexterm-2" class="indexterm"></span><span id="extensions-own-rows-indexterm-3" class="indexterm"></span>Eine Tabellenzeile ist so hoch wie ihre höchste Zelle. Zwei
+        Merkmale der Tabellenzeile bestimmen es anders. Aus
+        <code class="filename">rows.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> leaflet
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">120mm</span>
+    <span class="a">page-height:</span> <span class="n">80mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    (<span class="k">make</span> table
+      (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">30mm</span>)
+      (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">30mm</span>)
+      (<span class="k">make</span> table-row
+        (cell <span class="s">"as high as"</span>) (cell <span class="s">"its text"</span>))
+      (<span class="k">make</span> table-row
+        <span class="a">min-row-height:</span> <span class="n">20pt</span>
+        (cell <span class="s">"at least"</span>) (cell <span class="s">"20pt"</span>))
+      (<span class="k">make</span> table-row
+        <span class="a">row-height:</span> <span class="n">30pt</span>
+        (cell <span class="s">"exactly"</span>) (cell <span class="s">"30pt"</span>))
+      (<span class="k">make</span> table-row
+        (cell <span class="s">"as high as"</span>) (cell <span class="s">"its text"</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o rows.json -d rows.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh rows.json</kbd>
+page
+  28   37  as high as its text
+  28   48  at least 20pt
+  28   68  exactly 30pt
+  28   98  as high as its text</pre>
+<p class="para">Die erste Tabellenzeile nimmt 11 Punkt ein, den Zeilenabstand
+        ihres Texts, die zweite 20, die dritte 30.</p>
+<p class="para">Die übrigen Merkmale, die die Tabelle im Anhang aufführt, sind
+        nach dem Quelltext der Satzmaschine beschrieben und haben hier kein
+        Beispiel: <code class="literal">first-<wbr>page-<wbr>bottom-<wbr>margin:</code>, die beiden
+        Grenzen für das Stauchen, die Verfeinerungen der Trennzone und
+        <code class="literal">grows<span class="nb">-l</span>ine?:</code>.<span id="extensions-own-rows-indexterm-4" class="indexterm"></span></p>
+</section>
+</section>
+<section id="extensions-footnotes" class="section">
+<h2 class="title"><span class="label">37.6. </span>Fußnoten</h2>
+<p class="para"><span id="ix.extensions-footnotes.1" class="indexterm"></span>Eine Fußnote ist ein Stück Text, das mitten in einem Absatz
+      erzeugt und am Fuß der Seite gesetzt wird, auf der der Absatz steht.
+      Die Norm hat kein Flow-Objekt dafür. Das PDF-Backend setzt Fußnoten
+      mit einer Erweiterungsklasse, die es mit dem TeX-Backend gemeinsam
+      hat, <code class="literal">page<span class="nb">-f</span>ootnote</code>. Dieser Abschnitt zeigt, was
+      dabei geschieht: wo die Fußnoten stehen, was aus einer Fußnote wird,
+      die für ihre Seite zu lang ist, und aus einer Zeile, die für ihre
+      Fußnote keinen Platz hat, wie die Linie über den Fußnoten gesetzt
+      wird und wann eine Fußnote doch im Text bleibt.</p>
+<section id="extensions-footnotes-class" class="section">
+<h3 class="title"><span class="label">37.6.1. </span>Eine Fußnote am Fuß der Seite</h3>
+<p class="para">Das Dokument ist eine Geschichte aus drei Absätzen, von denen
+        zwei mittendrin eine Fußnote haben,
+        <code class="filename">story.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> story [
+  <span class="d">&#60;!ELEMENT</span> story (p+)&#62;
+  <span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA</span> | note)*&#62;
+  <span class="d">&#60;!ELEMENT</span> note  (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">story</span>&#62;
+  &#60;<span class="t">p</span>&#62;The ferry leaves at seven&#60;<span class="t">note</span>&#62;At eight on Sundays.&#60;/<span class="t">note</span>&#62; from the old pier.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;Tickets are sold on board.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The crossing takes an hour&#60;<span class="t">note</span>&#62;Longer against the tide.&#60;/<span class="t">note</span>&#62; in fair weather.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">story</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">footnote.dsl</code> erzeugt dort,
+        wo eine Fußnote steht, ein Zeichen und die Fußnote selbst als
+        <span id="extensions-footnotes-class-indexterm-1" class="indexterm"></span><code class="literal">page<span class="nb">-f</span>ootnote</code>. Deklariert wird die Klasse mit
+        dem öffentlichen Bezeichner, den sie hat, seit sie dem TeX-Backend
+        von Jade hinzugefügt wurde:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> page-footnote
+  <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote"</span>)
+
+(<span class="k">element</span> note
+  (sosofo-append
+    (literal <span class="s">"*"</span>)
+    (<span class="k">make</span> page-footnote
+      (<span class="k">make</span> paragraph
+        <span class="a">font-size:</span> <span class="n">7pt</span>
+        <span class="a">line-spacing:</span> <span class="n">9pt</span>
+        (literal <span class="s">"* "</span>)
+        (process-children)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o footnote.json -d footnote.dsl xml.dcl story.xml &#38;&#38; sh lines.sh footnote.json</kbd>
+page
+  28   37  The ferry leaves at seven * from the old pier.
+  28   54  Tickets are sold on board.
+  28   71  The crossing takes an hour * in fair weather.
+line 28 158
+  28  170  * At eight on Sundays.
+  28  179  * Longer against the tide.</pre>
+<p class="para">Die Seite ist 74 Millimeter hoch, rund 210 Punkt, und hat
+        Ränder von zehn Millimetern. Die drei Absätze stehen oben, jeder in
+        einer Zeile, mit einem Sternchen dort, wo eine Fußnote erzeugt
+        wurde, und dahinter geht der Satz weiter. Am Fuß der Seite ist vom
+        linken Rand aus eine dünne Linie gezogen, zwei Zoll lang. Darunter
+        stehen die beiden Fußnoten in ihrer kleinen Schrift, in der
+        Reihenfolge, in der sie aufgerufen werden, und die letzte Zeile der
+        zweiten ist die letzte, die die Seite hat.</p>
+<p class="para">Der Fuß ist so breit wie der Satzspiegel der Seite. Der
+        Inhalt der Fußnote wird wie jeder Inhalt nach dem formatiert, was er
+        an der Stelle erbt, an der er erzeugt wird: Eine Fußnote, die in einem
+        eingezogenen Absatz aufgerufen wird, ist ebenso weit eingezogen und
+        übernimmt die Schrift dieses Absatzes, sofern ihre eigenen Absätze
+        nichts anderes angeben. Eine Regel für die Absätze einer Fußnote
+        gibt deshalb Schriftgröße, Zeilenabstand und Einzüge selbst
+        an.</p>
+<p class="para">Die Klasse schafft den Platz für die Fußnote und sonst nichts.
+        Das Zeichen im Text und das Zeichen vor der Fußnote sind Sache des
+        Stylesheets: hier ein Sternchen, zweimal geschrieben. Ein
+        Stylesheet, das seine Fußnoten nummeriert, berechnet die Nummer an
+        beiden Stellen, wie es das nächste Beispiel tut.</p>
+<p class="para">Eine Seite ohne Fußnote hat keinen Fuß, und ihr Text reicht bis
+        zum unteren Rand.</p>
+<p class="para"><span id="extensions-footnotes-class-indexterm-2" class="indexterm"></span>Stylesheets, die für das TeX-Backend von Jade geschrieben
+        wurden, erzeugen diese Klasse bereits, und mit diesem Backend
+        stehen ihre Fußnoten nun dort, wohin TeX sie gestellt hätte.
+        Von dieser Art sind die DocBook-Stylesheets für den Druck. Im
+        Lieferzustand nummerieren sie eine Fußnote dort, wo sie erzeugt
+        wird, und sammeln die Fußnoten hinter dem Text
+        (<a class="xref" href="extensions.html#extensions-footnotes-end">Abschnitt 37.6.8</a>). Teilt man ihnen mit
+        <code class="option"><span class="nb">-V t</span>ex<span class="nb">-b</span>acken<span class="nb">d -V b</span>op<span class="nb">-f</span>ootnotes</code> mit, dass das
+        Backend das von TeX ist und Fußnoten unten auf die Seite gehören,
+        erzeugen sie für jede eine <code class="literal">page<span class="nb">-f</span>ootnote</code>, und
+        das PDF-Backend setzt sie an den Fuß.</p>
+</section>
+<section id="extensions-footnotes-parted" class="section">
+<h3 class="title"><span class="label">37.6.2. </span>Eine Fußnote, die für ihre Seite zu lang ist</h3>
+<p class="para"><span id="extensions-footnotes-parted-indexterm-1" class="indexterm"></span>Das zweite Dokument, <code class="filename">voyage.xml</code>, hat einen
+        Titel mit einer Fußnote und eine Fußnote aus zehn kurzen
+        Absätzen:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">voyage</span>&#62;
+  &#60;<span class="t">title</span>&#62;The crossing&#60;<span class="t">note</span>&#62;&#60;<span class="t">np</span>&#62;As told by the mate.&#60;/<span class="t">np</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">p</span>&#62;The ferry leaves at seven from the old pier. Tickets are sold on
+    board, and nobody has ever been turned away for want of one.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The crossing takes an hour in fair weather&#60;<span class="t">note</span>&#62;
+      &#60;<span class="t">np</span>&#62;Longer against the tide.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;In the winter of the great frost it took a day.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;The record the other way is forty minutes.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;That was with a following wind.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;Nobody has tried since.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;The engine was not the same afterwards.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;It was replaced in the spring.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;The new one is slower.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;The captain prefers it.&#60;/<span class="t">np</span>&#62;
+      &#60;<span class="t">np</span>&#62;The mate does not.&#60;/<span class="t">np</span>&#62;
+    &#60;/<span class="t">note</span>&#62; and the captain will say so to anyone who asks.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;On the far side a bus waits at the quay. It leaves when the driver
+    has finished his tea&#60;<span class="t">note</span>&#62;&#60;<span class="t">np</span>&#62;Which nobody hurries.&#60;/<span class="t">np</span>&#62;&#60;/<span class="t">note</span>&#62; and
+    not before.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The last boat back is at six. Whoever misses it sleeps at the inn,
+    which has four rooms and a view of the water.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">voyage</span>&#62;</code></pre>
+<p class="para"><span id="extensions-footnotes-parted-indexterm-2" class="indexterm"></span>Sein Stylesheet, <code class="filename">voyage.dsl</code>, nummeriert
+        die Fußnoten durch das ganze Dokument. Die Nummer steht
+        hochgestellt dort, wo die Fußnote aufgerufen wird, und noch einmal
+        vor dem ersten Absatz der Fußnote. Die Regel für die Absätze einer
+        Fußnote gibt deren Schriftstärke und Einzug selbst an. Die erste
+        Fußnote wird in einem fett gesetzten Titel aufgerufen und wäre ohne
+        diese Angabe ebenfalls fett.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (number-of note)
+  (number-&#62;string (element-number note)))
+
+(<span class="k">element</span> note
+  (sosofo-append
+    (<span class="k">make</span> sequence
+      <span class="a">font-size:</span> <span class="n">6pt</span>
+      <span class="a">position-point-shift:</span> <span class="n">3pt</span>
+      (literal (number-of (current-node))))
+    (<span class="k">make</span> page-footnote
+      (process-children))))
+
+(<span class="k">element</span> np
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">7pt</span>
+    <span class="a">line-spacing:</span> <span class="n">9pt</span>
+    <span class="a">font-weight:</span> 'medium
+    <span class="a">start-indent:</span> <span class="n">0pt</span>
+    (<span class="k">if</span> (= (child-number) <span class="n">1</span>)
+        (literal (number-of (parent)) <span class="s">" "</span>)
+        (empty-sosofo))
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o voyage.json -d voyage.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh voyage.json</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  The ferry leaves at seven from the old pier. Tickets are sold
+  28   65  on board, and nobody has ever been turned away for want
+  28   76  of one.
+  28   93  The crossing takes an hour in fair weather
+ 195   90  2
+ 201   93  and the captain
+  28  104  will say so to anyone who asks.
+line 28 122
+  28  134  1 As told by the mate.
+  28  143  2 Longer against the tide.
+  28  152  In the winter of the great frost it took a day.
+  28  161  The record the other way is forty minutes.
+  28  170  That was with a following wind.
+  28  179  Nobody has tried since.
+page
+  28   37  On the far side a bus waits at the quay. It leaves when the
+  28   48  driver has finished his tea
+ 130   45  3
+ 136   48  and not before.
+  28   65  The last boat back is at six. Whoever misses it sleeps at the
+  28   76  inn, which has four rooms and a view of the water.
+line 28 122
+  28  134  The engine was not the same afterwards.
+  28  143  It was replaced in the spring.
+  28  152  The new one is slower.
+  28  161  The captain prefers it.
+  28  170  The mate does not.
+  28  179  3 Which nobody hurries.</pre>
+<p class="para">Die erste Seite nimmt den Text bis zum Ende des zweiten Absatzes
+        auf.<sup class="footnote-call"><a id="extensions-footnotes-parted-footnote-1-call" href="extensions.html#extensions-footnotes-parted-footnote-1" role="doc-noteref">1</a></sup> Unter der Linie stehen Fußnote 1 und die ersten
+        fünf Absätze von Fußnote 2, bis zur letzten Zeile der Seite. Mehr
+        hätte unter dem Text, der die Fußnoten aufruft, keinen Platz. Geteilt wird
+        die Fußnote dort, wo einer ihrer Absätze beginnt. Ihre übrigen fünf
+        Absätze stehen am Fuß der zweiten Seite, wieder unter einer Linie
+        und vor Fußnote 3, die auf dieser Seite aufgerufen wird. Auf diese
+        Weise läuft eine Fußnote über so viele Seiten, wie sie
+        braucht.</p>
+<p class="para">Der Text der zweiten Seite endet ein gutes Stück über ihren
+        Fußnoten. Die Satzmaschine nimmt den Platz für die Fußnoten von der
+        Seite, auf der sie stehen, und füllt den Rest von oben mit
+        Text.</p>
+</section>
+<section id="extensions-footnotes-moved" class="section">
+<h3 class="title"><span class="label">37.6.3. </span>Eine Zeile, die für ihre Fußnote keinen Platz hat</h3>
+<p class="para"><span id="extensions-footnotes-moved-indexterm-1" class="indexterm"></span>Eine Fußnote beginnt auf der Seite der Zeile, die sie aufruft.
+        Ist das nicht möglich, weil die Zeile die letzte ist, die auf die
+        Seite passt, und unter ihr nichts frei bleibt, kommt die Zeile auf
+        die nächste Seite und nimmt ihre Fußnote mit. Im Dokument
+        <code class="filename">tight.xml</code> steht eine Fußnote in dem Absatz,
+        der der letzte auf der ersten Seite wäre. Die letzten Zeilen des
+        Ergebnisses:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o tight.json -d voyage.dsl xml.dcl tight.xml &#38;&#38; sh lines.sh tight.json | tail -n 9</kbd>
+  28  143  at the buoy.
+  28  160  On the far side a bus waits at the quay.
+page
+  28   37  It leaves late
+  78   34  1
+  84   37  and comes back early.
+  28   54  The last boat back is at six.
+line 28 167
+  28  179  1 When the driver has finished his tea.</pre>
+<p class="para">Die erste Seite endet mit <span class="quote">„On the far side a bus waits at
+        the quay.“</span> bei 160 Punkt, obwohl sie bis 181 Platz hat. Die
+        Zeile mit der Fußnote eröffnet die zweite Seite, und die Fußnote
+        steht am Fuß dieser Seite. Dasselbe Dokument ohne die Fußnote
+        zeigt, dass die Zeile der Fußnote wegen verschoben wurde:</p>
+<pre class="screen">
+$ <kbd class="userinput">sed 's/&#60;note&#62;.*&#60;\/note&#62;//' tight.xml &#62; loose.xml &#38;&#38; DAZZLE_FONTS= dazzle -t canvas -o loose.json -d voyage.dsl xml.dcl loose.xml &#38;&#38; sh lines.sh loose.json | tail -n 4</kbd>
+  28  160  On the far side a bus waits at the quay.
+  28  177  It leaves late and comes back early.
+page
+  28   37  The last boat back is at six.</pre>
+<p class="para">Eine Seite eines solchen Dokuments kann deshalb vorzeitig enden,
+        wie eine Seite vor einer Überschrift, die mit ihrem Absatz
+        zusammengehalten wird.</p>
+</section>
+<section id="extensions-footnotes-separator" class="section">
+<h3 class="title"><span class="label">37.6.4. </span>Die Linie über den Fußnoten</h3>
+<p class="para"><span id="extensions-footnotes-separator-indexterm-1" class="indexterm"></span><span id="extensions-footnotes-separator-indexterm-2" class="indexterm"></span><span id="extensions-footnotes-separator-indexterm-3" class="indexterm"></span><span id="extensions-footnotes-separator-indexterm-4" class="indexterm"></span>Ohne weitere Angabe setzt eine Linie die Fußnoten einer Seite
+        vom Text ab. Sie ist zwei Zoll lang und einen halben Punkt dick und
+        steht in der Mitte von zehn Punkt Abstand. Drei Merkmale, die nur
+        dieses Backend hat, bestimmen es anders. Deklariert werden sie wie
+        jedes Merkmal einer Erweiterung
+        (<a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1</a>), und weil sie geerbt werden,
+        genügt es, sie einmal an der Seitenfolge anzugeben. Aus dem
+        Stylesheet <code class="filename">separator.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> footnote-separator-length
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::footnote-separator-length"</span> <span class="n">144pt</span>)
+
+(<span class="k">declare-characteristic</span> footnote-separator-thickness
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::footnote-separator-thickness"</span> <span class="n">0.5pt</span>)
+
+(<span class="k">declare-characteristic</span> footnote-separator-space
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::footnote-separator-space"</span> <span class="n">10pt</span>)
+
+(<span class="k">define</span> rule-length <span class="n">30mm</span>)
+
+(<span class="k">element</span> voyage
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">footnote-separator-length:</span> rule-length
+    <span class="a">footnote-separator-thickness:</span> <span class="n">2pt</span>
+    <span class="a">footnote-separator-space:</span> <span class="n">20pt</span>
+    ...</code></pre>
+<p class="para">Die Linie ist eine Operation der Seitenbeschreibung
+        (<a class="xref" href="page-description.html#page-description-ops">Abschnitt 24.2</a>), mit ihren beiden Enden
+        und ihrer Dicke in Tausendsteln eines Punkts:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o separator.json -d separator.dsl xml.dcl voyage.xml &#38;&#38; grep -o '\["line",[^]]*\]' separator.json</kbd>
+["line",28346,126417,113385,126417,2000,"#000000"]
+["line",28346,108417,113385,108417,2000,"#000000"]</pre>
+<p class="para">Auf jeder Seite steht eine Linie von 28,3 bis 113,4 Punkt, also
+        dreißig Millimeter lang, und zwei Punkt dick. Bei der Länge null
+        wird keine Linie gezogen, und allein der Abstand setzt die Fußnoten
+        ab. Hier wird die Länge von der Kommandozeile aus ersetzt
+        (<a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a>), und gezeigt werden die
+        Zeilen um die Stelle, an der die Linie stünde:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V '(define rule-length 0pt)' -o none.json -d separator.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh none.json | sed -n '9,13p'</kbd>
+ 201   93  and the captain
+  28  104  will say so to anyone who asks.
+  28  143  1 As told by the mate.
+  28  152  2 Longer against the tide.
+  28  161  In the winter of the great frost it took a day.</pre>
+<p class="para">Für eine Seite gilt, was die erste Fußnote dieser Seite angibt.
+        So können Fußnoten in verschiedenen Teilen eines Dokuments
+        verschiedene Linien haben, wenn das Stylesheet die Merkmale an
+        einer Gruppe um jeden Teil angibt.</p>
+</section>
+<section id="extensions-footnotes-stay" class="section">
+<h3 class="title"><span class="label">37.6.5. </span>Wann eine Fußnote nicht verschoben wird</h3>
+<p class="para"><span id="extensions-footnotes-stay-indexterm-1" class="indexterm"></span>Drei Fälle sollten Sie kennen, denn jeden könnte man für einen
+        Fehler halten.</p>
+<p class="para"><em class="emphasis">Was sich auf jeder Seite wiederholt.</em> Ein
+        Titel, der eine Fußnote enthält, wird oft am Kopf der Seiten noch
+        einmal gezeigt. Das Stylesheet <code class="filename">head.dsl</code> tut
+        das und verarbeitet den Titel dafür in einem Modus für die
+        Kopfzeile:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    <span class="a">header-margin:</span> <span class="n">4mm</span>
+    <span class="a">left-header:</span> (<span class="k">with-mode</span> head
+                   (process-node-list
+                     (select-elements (children (current-node)) <span class="s">"title"</span>)))
+    (process-children)))
+
+<span class="c">;; The title again at the head of every page, small, with its note.</span>
+(<span class="k">mode</span> head
+  (<span class="k">element</span> title
+    (<span class="k">make</span> sequence
+      <span class="a">font-size:</span> <span class="n">7pt</span>
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o head.json -d head.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh head.json | grep -e page -e "The crossing$" -e "As told"</kbd>
+page
+  28   20  The crossing
+  28   37  The crossing
+  28  134  1 As told by the mate.
+page
+  28   20  The crossing</pre>
+<p class="para">Der Titel steht am Kopf beider Seiten, klein, bei 20 Punkt, und
+        einmal im Text. Seine Fußnote steht am Fuß der ersten Seite und
+        sonst nirgends. Für eine Fußnote, die in einer Kopfzeile, in einer
+        Fußzeile oder in einem Tabellenkopf erzeugt wird, der sich auf der
+        nächsten Seite der Tabelle wiederholt, gibt es keinen zweiten
+        Aufruf: Die Nummer erscheint dort, die Fußnote
+        nicht.</p>
+<p class="para"><em class="emphasis">Eine Fußnote in einer Fußnote.</em> Das
+        Dokument <code class="filename">nested.xml</code> hat eine Fußnote innerhalb
+        einer Fußnote:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">voyage</span>&#62;
+  &#60;<span class="t">title</span>&#62;The crossing&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">p</span>&#62;The crossing takes an hour&#60;<span class="t">note</span>&#62;&#60;<span class="t">np</span>&#62;Longer against the
+    tide&#60;<span class="t">note</span>&#62;&#60;<span class="t">np</span>&#62;Which turns twice a day.&#60;/<span class="t">np</span>&#62;&#60;/<span class="t">note</span>&#62;, and longer still
+    in fog.&#60;/<span class="t">np</span>&#62;&#60;/<span class="t">note</span>&#62; in fair weather.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">voyage</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o nested.json -d voyage.dsl xml.dcl nested.xml &#38;&#38; sh lines.sh nested.json</kbd>
+page
+  28   37  The crossing
+  28   54  The crossing takes an hour
+ 136   51  1
+ 142   54  in fair weather.
+line 28 149
+  28  161  1 Longer against the tide
+ 105  158  2
+  28  170  2 Which turns twice a day.
+  28  179  , and longer still in fog.</pre>
+<p class="para">Fußnote 1 steht am Fuß der Seite. Fußnote 2, die in ihr
+        aufgerufen wird, steht dort, wo sie aufgerufen wird: als Absatz
+        mitten in Fußnote 1, deren Satz darunter weitergeht. Ein Stylesheet
+        für Dokumente mit verschachtelten Fußnoten sollte der inneren
+        Fußnote in einem Modus eine andere Form geben.</p>
+<p class="para"><em class="emphasis">Flächen, die nicht zum Satzspiegel der Seite
+        gehören.</em> Der Fuß gehört zu der Fläche, durch die der
+        Text der Seite fließt. Eine Fußnote, die in einem Inhalt für eine
+        andere Region eines Seitenmodells aufgerufen wird
+        (<a class="xref" href="pages.html#pages-ports">Abschnitt 18.3.1</a>), wird dort gesetzt, wo ihr Aufruf
+        steht. Das Stylesheet <code class="filename">port.dsl</code> schickt den
+        Titel in eine eigene Region über dem Text:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-page-model</span> two-regions
+  (width <span class="n">105mm</span>)
+  (height <span class="n">74mm</span>)
+  (region
+    (x-origin <span class="n">10mm</span>) (y-origin <span class="n">46mm</span>)
+    (width <span class="n">85mm</span>) (height <span class="n">18mm</span>)
+    (flow heading))
+  (region
+    (x-origin <span class="n">10mm</span>) (y-origin <span class="n">10mm</span>)
+    (width <span class="n">85mm</span>) (height <span class="n">32mm</span>)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">label:</span> 'heading
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o port.json -d port.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh port.json | sed -n "1,13p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   46  1 As told by the mate.
+  28   99  The ferry leaves at seven from the old pier. Tickets are sold
+  28  110  on board, and nobody has ever been turned away for want
+  28  121  of one.
+  28  138  The crossing takes an hour in fair weather
+ 195  135  2
+ 201  138  and the captain
+  28  149  will say so to anyone who asks.
+line 28 167
+  28  179  2 Longer against the tide.</pre>
+<p class="para">Fußnote 1 steht direkt unter dem Titel, der sie aufruft, in der
+        Region des Titels und ohne Linie. Fußnote 2, die im Text aufgerufen
+        wird, beginnt am Fuß der Seite.</p>
+<p class="para">Dasselbe gilt innerhalb einer
+        <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code>
+        (<a class="xref" href="pages.html#pages-areas">Abschnitt 18.5</a>). In
+        <code class="filename">area.dsl</code> wird jeder Absatz des Texts in einer
+        solchen Fläche gesetzt, 80 Millimeter breit und 14 hoch:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> included-container-area
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">width:</span> <span class="n">80mm</span>
+    <span class="a">height:</span> <span class="n">14mm</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">space-after:</span> <span class="n">6pt</span>
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o area.json -d area.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh area.json | sed -n "1,13p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  The ferry leaves at seven from the old pier. Tickets are
+  28   65  sold on board, and nobody has ever been turned away
+  28   76  for want of one.
+  28   94  The crossing takes an hour in fair weather
+ 195   91  2
+  28  103  2 Longer against the tide.
+  28  112  In the winter of the great frost it took a day.
+  28  121  The record the other way is forty minutes.
+line 28 167
+  28  179  1 As told by the mate.</pre>
+<p class="para">Fußnote 2 folgt ihrer Zeile innerhalb der Fläche, als Teil von
+        deren Inhalt. Fußnote 1, im Titel außerhalb der Flächen aufgerufen,
+        steht allein am Fuß der Seite.</p>
+<p class="para">Eine Fußnote, die in einer Liste oder in der Zelle einer
+        Tabelle aufgerufen wird, ist kein solcher Fall: Ihre Zeile steht im
+        Satzspiegel der Seite, und die Fußnote kommt an den Fuß der Seite,
+        auf der diese Zeile steht. In <code class="filename">cell.dsl</code> ist
+        jeder Absatz die zweite Zelle einer Tabellenzeile:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o cell.json -d cell.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh cell.json | sed -n "1,18p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  1 The ferry leaves at seven from the old
+ 113   65  pier. Tickets are sold on board, and
+ 113   76  nobody has ever been turned away for
+ 113   87  want of one.
+  28   98  2 The crossing takes an hour in fair
+ 113  109  weather
+ 145  106  2
+ 151  109  and the captain will say so to
+ 113  120  anyone who asks.
+line 28 131
+  28  143  1 As told by the mate.
+  28  152  2 Longer against the tide.
+  28  161  In the winter of the great frost it took a day.
+  28  170  The record the other way is forty minutes.
+  28  179  That was with a following wind.</pre>
+</section>
+<section id="extensions-footnotes-others" class="section">
+<h3 class="title"><span class="label">37.6.6. </span>Die anderen Backends, Gleitobjekte und Spalten</h3>
+<p class="para"><span id="extensions-footnotes-others-indexterm-1" class="indexterm"></span>Mit dem TeX-Backend wird eine <span id="extensions-footnotes-others-indexterm-2" class="indexterm"></span><code class="literal">page<span class="nb">-f</span>ootnote</code>
+        übergeben, damit TeX sie an den Fuß der Seite stellt:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t tex -o footnote.tex -d footnote.dsl xml.dcl story.xml &#38;&#38; tr -d '%\n' &#60; footnote.tex | grep -o 'seven.\{0,150\}'</kbd>
+seven\Node{\def\Element{2}}*\PageFootnote{}{\Par{\def\fSize{7\p@}\def\LineSpacing{9\p@}\def\LineSpacingFactor{0}}* At eight on Sundays.\endPar{}}\endNode{}</pre>
+<p class="para">Jedem anderen Backend als diesen beiden fehlt die Klasse, und
+        nach der Regel aus <a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1</a> wird ihr
+        Inhalt dort gesetzt, wo das Flow-Objekt steht. Der
+        Flow-Objekt-Baum zeigt ihn als Absatz mitten in einem
+        Absatz:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o footnote.fot -d footnote.dsl xml.dcl story.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">space-after</span>=<span class="s">"6pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;The ferry leaves at seven&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;*&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"7pt"</span> <span class="a">line-spacing</span>=<span class="s">"9pt"</span>&#62;
+&#60;<span class="t">text</span>&#62;* &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;At eight on Sundays.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62; from the old pier.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
+<p class="para"><span id="extensions-footnotes-others-indexterm-3" class="indexterm"></span>Die Schwesterklasse aus dem TeX-Backend,
+        <span id="extensions-footnotes-others-indexterm-4" class="indexterm"></span><code class="literal">page<span class="nb">-f</span>loat</code>, ist für eine Abbildung gedacht, die
+        an den Kopf einer Seite wandern darf. Das PDF-Backend setzt sie
+        nicht. Die Klasse fehlt ihm, und ihr Inhalt bleibt an Ort und
+        Stelle. Das Stylesheet <code class="filename">float.dsl</code> entspricht
+        <code class="filename">voyage.dsl</code>, nur steht die eine Klasse anstelle
+        der anderen:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o float.json -d float.dsl xml.dcl nested.xml &#38;&#38; sh lines.sh float.json</kbd>
+page
+  28   37  The crossing
+  28   54  The crossing takes an hour
+ 136   51  1
+  28   63  1 Longer against the tide
+ 105   60  2
+  28   72  2 Which turns twice a day.
+  28   81  , and longer still in fog.
+  28   92  in fair weather.</pre>
+<p class="para">Auch eine Spalte eines Spaltensatzes hat keinen eigenen Fuß.
+        Fußnoten, die in Spalten aufgerufen werden, nehmen die ganze
+        Breite des Satzspiegels ein, unter Spalten, die über ihnen enden. Das
+        Stylesheet <code class="filename">in<span class="nb">-c</span>olumns.dsl</code> setzt die Absätze
+        der Geschichte in zwei Spalten
+        (<a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-column-set-model</span> two
+  (column-subset
+    (column (x-origin <span class="n">0mm</span>) (width <span class="n">39mm</span>))
+    (column (x-origin <span class="n">46mm</span>) (width <span class="n">39mm</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o in-columns.json -d in-columns.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh in-columns.json | sed -n "1,21p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  The ferry leaves at seven
+  28   65  from the old pier. Tickets
+  28   76  are sold on board, and
+  28   87  nobody has ever been
+  28   98  turned away for want of
+  28  109  one.
+  28  126  The crossing takes an hour
+  28  137  in fair weather
+  84  134  2
+  90  137  and the
+ 158   54  captain will say so to
+ 158   65  anyone who asks.
+ 158   82  On the far side a bus waits
+ 158   93  at the quay. It leaves when
+line 28 149
+  28  161  1 As told by the mate.
+  28  170  2 Longer against the tide.
+  28  179  In the winter of the great frost it took a day.</pre>
+<p class="para">Die erste Spalte reicht von 54 bis 137 Punkt und ruft in ihrer
+        letzten Zeile Fußnote 2 auf. Die zweite beginnt 158 Punkt von links
+        und endet bei 93. Die Linie und die Fußnoten beginnen am linken
+        Rand und sind so breit wie beide Spalten zusammen. Dasselbe gilt
+        für Spalten, die mit <code class="literal">column<span class="nb">-s</span>et:</code> erzeugt werden
+        (<a class="xref" href="extensions.html#extensions-own-columns">Abschnitt 37.5.1</a>).</p>
+</section>
+<section id="extensions-footnotes-zone" class="section">
+<h3 class="title"><span class="label">37.6.7. </span>Die Fußnotenzone der Norm</h3>
+<p class="para"><span id="extensions-footnotes-zone-indexterm-1" class="indexterm"></span><span id="extensions-footnotes-zone-indexterm-2" class="indexterm"></span>Die Norm selbst geht für Fußnoten einen anderen Weg. Sie kennt
+        Spalten mit vier Zonen, eine davon für Fußnoten, und ein
+        Spaltensatzmodell gibt an, in welche Zone der Inhalt mit welchem
+        Etikett fließt. Die Satzmaschine setzt das nicht. Das Stylesheet
+        <code class="filename">zone.dsl</code> verlangt es:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-column-set-model</span> with-notes
+  (column-subset
+    (flow ((<span class="n">#f</span> body-text) (note footnote)))
+    (column (x-origin <span class="n">0mm</span>) (width <span class="n">85mm</span>))))
+
+(<span class="k">element</span> note
+  (sosofo-append
+    (literal <span class="s">"*"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">label:</span> 'note
+      <span class="a">font-size:</span> <span class="n">7pt</span>
+      <span class="a">line-spacing:</span> <span class="n">9pt</span>
+      (literal <span class="s">"* "</span>)
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o zone.json -d zone.dsl xml.dcl story.xml; echo "status $?"</kbd>
+dazzle:zone.dsl:8:5:E: not supported in the page model: "(flow ((#f body-text) (note footnote))) in column-subset, only (flow ((#f body-text)))"
+dazzle:zone.dsl:22:24:E: reference to undefined variable "with-notes"
+dazzle:zone.dsl:34:14:E: no port for label "note"
+dazzle:zone.dsl:34:14:E: no port for label "note"
+dazzle:E: a column-set-sequence without a column-set-model
+status 1</pre>
+<p class="para">Die erste Meldung ist die Antwort: In der Zuordnung, die in
+        einem Spaltensatz bestimmt, was wohin fließt, nimmt die
+        Satzmaschine nur den einen Eintrag an, der alles in den Hauptteil
+        der Spalten schickt. Die übrigen Meldungen sind Folgen davon, weil
+        das Modell nicht definiert wurde. Dieser Weg scheitert mit
+        deutlichen Meldungen, und <code class="literal">page<span class="nb">-f</span>ootnote</code> ist der
+        Weg, der funktioniert.</p>
+</section>
+<section id="extensions-footnotes-end" class="section">
+<h3 class="title"><span class="label">37.6.8. </span>Anmerkungen hinter dem Text</h3>
+<p class="para"><span id="extensions-footnotes-end-indexterm-1" class="indexterm"></span>Fußnoten müssen nicht an den Fuß der Seite kommen. Man kann sie
+        sammeln: Sie werden dort nummeriert, wo sie erzeugt werden, und
+        alle zusammen noch einmal hinter dem Text gesetzt, zu dem sie
+        gehören. Dafür braucht es keine Erweiterung, nur einen Modus
+        (<a class="xref" href="modes.html">Kapitel 11, „Modi“</a>), und es funktioniert mit jedem
+        Backend. Aus dem Stylesheet
+        <code class="filename">endnotes.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (number-of note)
+  (number-&#62;string (element-number note)))
+
+(<span class="k">element</span> note
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> <span class="n">6pt</span>
+    <span class="a">position-point-shift:</span> <span class="n">3pt</span>
+    (literal (number-of (current-node)))))
+
+(<span class="k">mode</span> notes
+  (<span class="k">element</span> note
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> <span class="n">7pt</span>
+      <span class="a">line-spacing:</span> <span class="n">9pt</span>
+      (literal (number-of (current-node)) <span class="s">" "</span>)
+      (process-children))))</code></pre>
+<p class="para">Die Regel für die Geschichte verarbeitet deren Kinder, erzeugt
+        eine kurze Linie und verarbeitet dann alle Anmerkungen der
+        Geschichte im Modus <code class="literal">notes</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o endnotes.json -d endnotes.dsl xml.dcl story.xml &#38;&#38; sh lines.sh endnotes.json</kbd>
+page
+  28   37  The ferry leaves at seven
+ 129   34  1
+ 135   37  from the old pier.
+  28   54  Tickets are sold on board.
+  28   71  The crossing takes an hour
+ 136   68  2
+ 142   71  in fair weather.
+line 28 79
+  28   91  1 At eight on Sundays.
+  28  100  2 Longer against the tide.</pre>
+<p class="para">Die Nummern stehen hochgestellt in ihren Zeilen, drei Punkt
+        über der Grundlinie, die Sätze werden nicht unterbrochen, und unter
+        einer kurzen Linie folgen die beiden Anmerkungen mit ihren Nummern.
+        In einem Buch geschieht dasselbe Kapitel für Kapitel. Wer
+        wissenschaftliche Bücher liest, kennt das als Endnoten: Eine
+        Anmerkung steht auf der Seite, auf der der Text endet, nicht auf
+        der Seite ihres Zeichens.<span id="extensions-footnotes-end-indexterm-2" class="indexterm"></span></p>
+</section>
+</section>
+<section id="extensions-declarations" class="section">
+<h2 class="title"><span class="label">37.7. </span>Deklarationen für Zeichen und Sprachen</h2>
+<p class="para"><span id="extensions-declarations-indexterm-1" class="indexterm"></span>Zwei Familien von Deklarationen gehören zur Norm selbst. Sie
+      werden hier genannt, weil wenige Satzmaschinen sie haben und weil
+      ihr Fehlen im Lehrgang schon zu spüren war: Ohne eine deklarierte
+      Sprache verweigern die Prozeduren für Großbuchstaben und für die
+      Ordnung von Zeichenketten den Dienst.</p>
+<p class="para"><code class="literal">define-<wbr>language</code> und
+      <code class="literal">declare-<wbr>default-<wbr>language</code> definieren eine Sprache
+      und machen sie zu der, die verwendet wird.
+      <a class="xref" href="generators.html#generators-language">Abschnitt 31.3</a> und
+      <a class="xref" href="generators.html#generators-sorted">Abschnitt 31.12</a> zeigen die Klauseln einer
+      Sprachdefinition bei der Arbeit.</p>
+<p class="para"><span id="extensions-declarations-indexterm-2" class="indexterm"></span><span id="extensions-declarations-indexterm-3" class="indexterm"></span><code class="literal">declare-<wbr>char-<wbr>property</code> gibt jedem Zeichen eine
+      Eigenschaft, die das Stylesheet selbst bestimmt, mit einem Wert für
+      alle, und <span id="extensions-declarations-indexterm-4" class="indexterm"></span><code class="literal">add<span class="nb">-c</span>har-<wbr>properties</code> gibt einigen Zeichen
+      einen anderen Wert. <span id="extensions-declarations-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-p</span>roperty</code> fragt den Wert
+      ab. Das Stylesheet <code class="filename">properties.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-char-property</span> vowel? <span class="n">#f</span>)
+
+(<span class="k">add-char-properties</span> <span class="a">vowel?:</span> <span class="n">#t</span>
+  <span class="n">#\a</span> <span class="n">#\e</span> <span class="n">#\i</span> <span class="n">#\o</span> <span class="n">#\u</span>)
+
+(<span class="k">element</span> leaflet
+  (show (debug (char-property 'vowel? <span class="n">#\a</span>))
+        (debug (char-property 'vowel? <span class="n">#\q</span>))
+        (debug (map (<span class="k">lambda</span> (c) (char-property 'vowel? c))
+                    (string-&#62;list <span class="s">"quay"</span>)))
+        (debug (char-property 'space? <span class="n">#\space</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d properties.dsl xml.dcl quay.xml</kbd>
+dazzle:properties.dsl:17:8:I: debug "#t"
+dazzle:properties.dsl:18:8:I: debug "#f"
+dazzle:properties.dsl:19:8:I: debug "(#f #t #t #f)"
+dazzle:properties.dsl:21:8:I: debug "#t"</pre>
+<p class="para">Die letzte Zeile fragt nach einer Eigenschaft, die die
+      Satzmaschine selbst definiert, <code class="literal">space?</code>. Eine
+      Eigenschaft, die nirgends deklariert ist, führt zu einem Fehler:
+      <span class="quote">„unknown character property“</span> (unbekannte
+      Zeicheneigenschaft).</p>
+<p class="para">Eine weitere Gruppe von Ergänzungen wird nicht mit einem
+      öffentlichen Bezeichner angefordert, sondern mit einer Option der
+      Kommandozeile: <code class="option"><span class="nb">-2</span></code> schaltet ein, was OpenJade seine
+      experimentellen Erweiterungen nannte, darunter die Zuweisung,
+      <code class="literal">begin</code>, weitere Zusätze in den Mustern von Regeln
+      und Makros für Flow-Objekte. Welche Formen die Option brauchen, steht
+      in <a class="xref" href="conformance.html">Kapitel 36, „dazzle und die Norm“</a>.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="extensions-footnotes-parted-footnote-1" class="footnote" value="1"><p class="para">Die hochgestellten Zahlen haben eine eigene Grundlinie, und der Filter zeigt sie und das, was in der Zeile auf sie folgt, als eigene Zeilen.</p>
+<a class="footnote-back" href="#extensions-footnotes-parted-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="conformance.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 36. dazzle und die Norm</span></a><a rel="next" class="next" href="language-server.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 38. Stylesheets in einem Editor schreiben</span></a></nav>
+</footer>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-memory.html" title="Chapter 5. Regions, Purity and What Runs in Parallel">
 <link rel="next" href="part-dev-compiler.html" title="Part III. The Compiler">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-traps.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-port.html">Part II. The Port</a></li><li><span aria-current="page">Chapter 6. Traps</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-memory.html" title="Chapter 5. Regions, Purity and What Runs in Parallel"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-port.html" title="Part II. The Port"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-compiler.html" title="Part III. The Compiler"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-traps.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-traps" class="chapter">
@@ -72,8 +74,9 @@
     <b class="command">book<span class="nb">/e</span>xamples/<wbr>run.s<span class="nb">h d</span>ev<span class="nb">-t</span>raps</b> builds them all
     again and says where a newer compiler answers otherwise; a
     directory that builds is run only when it is named. A message of the compiler that names the
-    fault and the remedy is no trap, and the last section lists
-    mistakes that are refused so.</p>
+    fault and the remedy is no trap, and
+    <a class="xref" href="dev-traps.html#dev-traps-refused">Section 6.3</a> lists mistakes that are refused
+    so.</p>
 <section id="dev-traps-status" class="section">
 <h2 class="title"><span class="label">6.1. </span>What an Exit Status Says</h2>
 <p class="para"><span id="dev-traps-status-indexterm-1" class="indexterm"></span>The first thing a failure shows is often a number, and the
@@ -589,7 +592,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 </section>
 <section id="dev-traps-tests" class="section">
 <h2 class="title"><span class="label">6.4. </span>What Finds a Trap</h2>
-<p class="para">The compiler finds those of the last section. The runtime
+<p class="para">The compiler finds those of the section before. The runtime
       finds an unwrap of a null and a store past the end, on the
       input that reaches them, with a line that names the fault. The
       yardsticks of <a class="xref" href="dev-testing.html">Chapter 3</a> find a wrong answer

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 34. Stylesheets als Dokumente – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="reference.html" title="Teil IV. Referenz">
+<link rel="prev" href="command-line.html" title="Kapitel 33. Die Kommandozeile">
+<link rel="next" href="backends.html" title="Kapitel 35. Die Backends">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../specifications.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="reference.html">Teil IV. Referenz</a></li><li><span aria-current="page">Kapitel 34. Stylesheets als Dokumente</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="command-line.html" title="Kapitel 33. Die Kommandozeile"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="backends.html" title="Kapitel 35. Die Backends"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../specifications.html">English</a></nav>
+</header>
+<main id="text">
+<section id="specifications" class="chapter">
+<h1 class="title"><span class="label">Kapitel 34. </span>Stylesheets als Dokumente</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="specifications.html#specifications-document"><span class="label">34.1. </span>Der Dokumenttyp der Stylesheets</a></li>
+<li class="section"><a href="specifications.html#specifications-elements"><span class="label">34.2. </span>Die Elemente und ihre Attribute</a></li>
+<li class="section"><a href="specifications.html#specifications-choice"><span class="label">34.3. </span>Welche Spezifikation ein Lauf nimmt</a></li>
+<li class="section"><a href="specifications.html#specifications-use"><span class="label">34.4. </span>Was eine Spezifikation von denen bekommt, die sie verwendet</a></li>
+<li class="section"><a href="specifications.html#specifications-external"><span class="label">34.5. </span>Spezifikationen anderer Dateien</a></li>
+<li class="section"><a href="specifications.html#specifications-entities"><span class="label">34.6. </span>Teile eines Rumpfs in Dateien, und Teile, die wegbleiben</a></li>
+<li class="section"><a href="specifications.html#specifications-markup"><span class="label">34.7. </span>Was der Parser für Markup hält</a></li>
+<li class="section"><a href="specifications.html#specifications-own"><span class="label">34.8. </span>Ein Stylesheet in einem eigenen Dokumenttyp</a></li>
+<li class="section"><a href="specifications.html#specifications-prolog"><span class="label">34.9. </span>Der Prolog</a></li>
+</ol>
+</nav>
+<p class="para"><span id="specifications-indexterm-1" class="indexterm"></span>Ein Stylesheet ist ein SGML-Dokument. Der Lehrgang brauchte davon
+    nur eine Zeile, die erste jedes Stylesheets, und
+    <a class="xref" href="organising.html">Kapitel 23, „Ein Stylesheet gliedern“</a> und <a class="xref" href="patterns.html">Kapitel 32, „Muster und Grenzen“</a> verwendeten
+    mehr davon, um ein Stylesheet in Teile zu gliedern. Dieses
+    Kapitel enthält alles dazu, zum Nachschlagen: den Dokumenttyp der
+    Stylesheets, die Elemente und ihre Attribute, wie eine Spezifikation
+    ausgewählt wird und was sie von den Spezifikationen bekommt, die sie
+    verwendet, wie Dateien hereingeholt werden, welche Zeichen eines Rumpfs
+    es genau sind, die der Parser für Markup hält, ein Stylesheet in einem eigenen
+    Dokumenttyp und die Definitionen, die die Satzmaschine vor jedem
+    Stylesheet liest.</p>
+<p class="para">Die Beispiele verarbeiten eine Notiz aus zwei Absätzen,
+    <code class="filename">note.xml</code>, mit dem Transformations-Backend und
+    schreiben eine Textzeile mit einer Prozedur <code class="literal">say</code>. Jede
+    Spezifikation in diesem Kapitel definiert oder verwendet diese
+    Prozedur:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
+
+(<span class="k">define</span> (say text)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append text <span class="s">"
+"</span>)))</code></pre>
+<section id="specifications-document" class="section">
+<h2 class="title"><span class="label">34.1. </span>Der Dokumenttyp der Stylesheets</h2>
+<p class="para"><span id="specifications-document-indexterm-1" class="indexterm"></span>Die erste Zeile eines Stylesheets,</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;</code></pre>
+<p class="para">ist eine Dokumenttypdeklaration. Sie besagt, dass das
+      Dokumentelement <code class="literal">style-<wbr>sheet</code> heißt, und nennt den
+      Dokumenttyp mit einem öffentlichen Bezeichner. Die Satzmaschine führt
+      diesen Dokumenttyp mit, zusammen mit einem Katalog, der angibt, für
+      welche Datei der öffentliche Bezeichner steht
+      (<a class="xref" href="command-line.html#command-line-catalogs-which">Abschnitt 33.7.1</a>). Beim ersten Lauf
+      schreibt sie beides und drei weitere Dateien in ein Verzeichnis
+      unterhalb des Benutzerverzeichnisses. Um sich diese Dateien
+      anzusehen, geben Sie dem Programm für einen Lauf ein anderes
+      Benutzerverzeichnis:</p>
+<pre class="screen">
+$ <kbd class="userinput">HOME=$PWD/home dazzle -t sgml -d full.dsl xml.dcl note.xml &#38;&#38; mkdir engine &#38;&#38; cp home/.cache/dazzle/*/* engine &#38;&#38; rm -r home &#38;&#38; ls engine</kbd>
+a note
+builtins.dsl
+catalog
+dsssl.dtd
+fot.dtd
+style-sheet.dtd</pre>
+<p class="para"><span id="specifications-document-indexterm-2" class="indexterm"></span>Die erste Zeile der Ausgabe stammt vom Stylesheet. Die fünf
+      Dateien sind die der Satzmaschine: der Prolog
+      (<a class="xref" href="specifications.html#specifications-prolog">Abschnitt 34.9</a>), der Katalog, der
+      Dokumenttyp der DSSSL-Architektur, der Dokumenttyp des
+      Flow-Objekt-Baums, den <code class="option"><span class="nb">-t f</span>ot</code> schreibt, und der
+      Dokumenttyp der Stylesheets. Der Katalog:</p>
+<pre class="programlisting">
+<code>PUBLIC "-//James Clark//DTD DSSSL Flow Object Tree//EN" "fot.dtd"
+PUBLIC "ISO/IEC 10179:1996//DTD DSSSL Architecture//EN" "dsssl.dtd"
+PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" "style-sheet.dtd"
+PUBLIC "-//OpenJade//DTD DSSSL Style Sheet//EN" "style-sheet.dtd"
+SYSTEM "builtins.dsl" "builtins.dsl"</code></pre>
+<p class="para"><span id="specifications-document-indexterm-3" class="indexterm"></span><span id="specifications-document-indexterm-4" class="indexterm"></span>Zwei öffentliche Bezeichner nennen den Dokumenttyp der
+      Stylesheets, der von James Clark und der des OpenJade Project; ein
+      Stylesheet darf mit jedem von beiden beginnen. Die Deklarationen der
+      Elemente, um die es in diesem Kapitel geht, stehen in
+      <code class="filename">style-<wbr>sheet.dtd</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
+&#60;!element style-sheet o o ((%declarations;)*, style-specification,
+			   (external-specification|style-specification)*)&#62;
+&#60;!element style-specification o o ((%declarations;)*, style-specification-body)&#62;
+&#60;!attlist style-specification
+  id id #implied
+  use idrefs #implied
+&#62;
+&#60;!element style-specification-body o o (#pcdata)&#62;
+&#60;!attlist style-specification-body
+  content entity #conref
+&#62;
+&#60;!element external-specification - o empty&#62;
+&#60;!attlist external-specification
+  id id #required
+  document entity #required
+  specid name #implied
+&#62;</pre>
+<p class="para">Als Beschreibung eines Stylesheets gelesen, heißt das: Ein
+      <code class="literal">style-<wbr>sheet</code> enthält ein oder mehrere Elemente
+      <code class="literal">style-<wbr>specification</code> und zwischen und hinter ihnen
+      Elemente <code class="literal">external-<wbr>specification</code>. Eine Spezifikation
+      kann eine ID haben, darf in <code class="literal">use</code> andere nennen und
+      enthält einen <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, dessen
+      Inhalt Text ist: die Ausdrücke.</p>
+<p class="para">Die zwei Buchstaben <code class="literal">o o</code> hinter den Namen der
+      ersten drei Elemente bedeuten, dass ihre Start-Tags und End-Tags
+      fehlen dürfen, sofern der Parser sie erschließen kann. Mehr steckt
+      nicht hinter der Kurzform eines Stylesheets. Das Stylesheet
+      <code class="filename">minimal.dsl</code> beendet seine Deklaration und beginnt
+      gleich mit Ausdrücken:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define (say text)
+  (make formatting-instruction
+    data: (string-append text "
+")))
+
+(element note
+  (say "a note"))</code></pre>
+<p class="para">Der Parser trifft auf Text, wo ein <code class="literal">style-<wbr>sheet</code>
+      beginnen muss, und ergänzt die drei Start-Tags, durch die dort Text
+      stehen kann. <code class="filename">full.dsl</code> ist dasselbe Stylesheet,
+      nur sind alle Tags ausgeschrieben:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"main"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define (say text)
+  (make formatting-instruction
+    data: (string-append text "
+")))
+
+(element note
+  (say "a note"))
+
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d minimal.dsl xml.dcl note.xml</kbd>
+a note</pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d full.dsl xml.dcl note.xml</kbd>
+a note</pre>
+<p class="para">Die Kurzform reicht nicht mehr, sobald eine zweite Spezifikation
+      oder ein Attribut gebraucht wird: Ein Attribut braucht sein
+      Start-Tag.</p>
+<p class="para">Ein Stylesheet wird nach der SGML-Deklaration gelesen, die in den
+      Parser eingebaut ist, nicht nach der von XML, gleich welcher Art das
+      Dokument ist. Daraus folgt zweierlei. Bei den Namen von Elementen und
+      Attributen und bei IDs wird nicht zwischen Groß- und Kleinschreibung
+      unterschieden; der Parser wandelt sie in Großbuchstaben um, und so
+      erscheinen sie in den Meldungen. Und keine der Regeln von XML gilt:
+      Ein leeres Element hat keinen Schrägstrich, wie oben
+      <code class="literal">external-<wbr>specification</code>, und ein End-Tag darf
+      fehlen. In <code class="filename">capitals.dsl</code> sind die Tags auf drei
+      Arten geschrieben, und die ID hat einen Großbuchstaben. Verlangt wird
+      die Spezifikation <code class="literal">MAIN</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> STYLE-SHEET PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;<span class="t">Style-Sheet</span>&#62;
+&#60;<span class="t">STYLE-SPECIFICATION</span> <span class="a">ID</span>=<span class="s">"Main"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
+  ...
+
+&#60;/<span class="t">STYLE-SPECIFICATION-BODY</span>&#62;
+&#60;/<span class="t">STYLE-SPECIFICATION</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d "capitals.dsl#MAIN" xml.dcl note.xml</kbd>
+a note, from capitals</pre>
+<p class="para"><span id="specifications-document-indexterm-5" class="indexterm"></span>Eine Form gibt es nur bei <b class="command">dazzle</b>, und sie ist
+      noch kürzer als die Kurzform. Eine Datei, deren erstes Zeichen, vom
+      Leerraum abgesehen, kein <code class="literal">&#60;</code> ist, wird überhaupt
+      nicht als SGML geparst. Sie wird als ein einziger Rumpf von Ausdrücken
+      gelesen, und nichts darin ist Markup:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; raw.dsl: no declaration and no tags, expressions alone.</span>
+
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
+
+(<span class="k">define</span> (say text)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append text <span class="s">"
+"</span>)))
+
+(<span class="k">element</span> note
+  (say <span class="s">"&#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;?x&#62;: nothing is markup here"</span>))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d raw.dsl xml.dcl note.xml</kbd>
+&#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;?x&#62;: nothing is markup here</pre>
+<p class="para">Eine solche Datei ist praktisch für einen schnellen Versuch und
+      für einen Rumpf voller spitzer Klammern. Von allem, worum es in diesem
+      Kapitel geht, hat sie nichts: keine zweite Spezifikation, kein
+      <code class="literal">use</code>, keine Entitäten; und keine andere
+      Satzmaschine für DSSSL liest sie.</p>
+</section>
+<section id="specifications-elements" class="section">
+<h2 class="title"><span class="label">34.2. </span>Die Elemente und ihre Attribute</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Element</th>
+<th class="entry" scope="col">Attribut</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="specifications-elements-indexterm-1" class="indexterm"></span><code class="literal">style-<wbr>sheet</code></td>
+<td class="entry">keines</td>
+<td class="entry">Das Dokumentelement.</td>
+</tr>
+<tr class="row"><td class="entry"><span id="specifications-elements-indexterm-2" class="indexterm"></span><code class="literal">style-<wbr>specification</code></td>
+<td class="entry"><code class="literal">id</code></td>
+<td class="entry">Der Name, unter dem die Kommandozeile und andere
+              Spezifikationen diese hier ansprechen. Darf fehlen.</td>
+</tr>
+<tr class="row"><td class="entry"></td>
+<td class="entry"><code class="literal">use</code></td>
+<td class="entry">Die IDs der Spezifikationen, aus denen diese neben ihrem
+              eigenen Rumpf besteht, durch Leerzeichen getrennt
+              (<a class="xref" href="specifications.html#specifications-use">Abschnitt 34.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code></td>
+<td class="entry">keines, das eine Wirkung hat</td>
+<td class="entry">Die Ausdrücke.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>specification</code></td>
+<td class="entry"><code class="literal">id</code></td>
+<td class="entry">Der Name, den die Spezifikation einer anderen Datei in
+              dieser hat. Erforderlich.</td>
+</tr>
+<tr class="row"><td class="entry"></td>
+<td class="entry"><code class="literal">document</code></td>
+<td class="entry">Die Entität, die für die andere Datei steht.
+              Erforderlich.</td>
+</tr>
+<tr class="row"><td class="entry"></td>
+<td class="entry"><code class="literal">specid</code></td>
+<td class="entry">Die ID der Spezifikation, die in jener Datei gemeint ist
+              (<a class="xref" href="specifications.html#specifications-external">Abschnitt 34.5</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Drei Dinge, die eine Spezifikation nach der Beschreibung der Norm
+      hat, fehlen in diesem Dokumenttyp oder bleiben ohne Wirkung, und jedes
+      davon misslingt auf seine eigene Weise.</p>
+<p class="para">Nicht deklariert sind die Attribute <code class="literal">desc</code>, für
+      eine Beschreibung, und <code class="literal">partial</code>, das angibt, ob eine
+      Spezifikation vollständig ist oder nur dazu da, von anderen verwendet
+      zu werden. Der Parser meldet sie, und das Stylesheet wird trotzdem
+      verwendet:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"main"</span> <span class="a">desc</span>=<span class="s">"For notes."</span> <span class="a">partial</span>=<span class="s">"complete"</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d attributes.dsl xml.dcl note.xml</kbd>
+dazzle:attributes.dsl:3:36:E: there is no attribute "DESC"
+dazzle:attributes.dsl:3:57:E: there is no attribute "PARTIAL"
+a note</pre>
+<p class="para">Das Attribut <code class="literal">content</code> eines Rumpfs, mit dem
+      sich eine Entität als Rumpf angeben ließe, ist deklariert, bleibt aber
+      ohne Wirkung. In <code class="filename">content.dsl</code> besteht der Rumpf nur aus
+      diesem Attribut, und das Dokument wird ohne eine Meldung so
+      verarbeitet, als wäre das Stylesheet leer:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> body SYSTEM <span class="s">"body.scm"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span>&#62;
+&#60;<span class="t">style-specification-body</span> <span class="a">content</span>=<span class="s">"body"</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d content.dsl xml.dcl note.xml; echo</kbd>
+First.Second.</pre>
+<p class="para">Für einen Rumpf in einer eigenen Datei nehmen Sie eine
+      Entitätsreferenz (<a class="xref" href="specifications.html#specifications-entities">Abschnitt 34.6</a>).</p>
+<p class="para"><span id="specifications-elements-indexterm-3" class="indexterm"></span>Schließlich darf eine Spezifikation vor ihrem Rumpf Deklarationen
+      über Zeichen enthalten, die Elemente, die in den ersten Zeilen des
+      Dokumenttyps genannt sind. Eines davon ist von Nutzen:
+      <code class="literal">standard-<wbr>chars</code> gibt Zeichen anhand ihrer Nummern in
+      Unicode Namen, und diese Namen sind dann hinter
+      <code class="literal">#\</code> bekannt.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">style-specification</span>&#62;
+&#60;<span class="t">standard-chars</span>&#62;dot 8226 ring 8728&#60;/<span class="t">standard-chars</span>&#62;
+  ...
+(element note
+  (say (string #\dot #\space #\ring)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml -d chars.dsl xml.dcl note.xml</kbd>
+• ∘</pre>
+<p class="para">(Die Satzmaschine kennt mehrere hundert Zeichen schon von sich aus
+      mit Namen; welche das sind, steht in <a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>, und die Option
+      <code class="option"><span class="nb">-s</span></code> nimmt sie weg.) Von den übrigen Deklarationen
+      führen <code class="literal">add<span class="nb">-n</span>ame-<wbr>chars</code> und
+      <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code> zu der Meldung
+      <samp class="computeroutput">error in declaration element</samp> (Fehler
+      im Deklarationselement). Gebraucht werden sie nicht: Jedes Zeichen
+      jenseits von ASCII darf in einem Namen stehen, wie es ist.</p>
+</section>
+<section id="specifications-choice" class="section">
+<h2 class="title"><span class="label">34.3. </span>Welche Spezifikation ein Lauf nimmt</h2>
+<p class="para"><span id="specifications-choice-indexterm-1" class="indexterm"></span>Ein Lauf nimmt eine einzige Spezifikation: die erste der Datei
+      oder diejenige, deren ID in der Option <span id="specifications-choice-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-d</span></code> hinter dem
+      Namen der Datei und einem <code class="literal">#</code> steht. Die Datei
+      <code class="filename">several.dsl</code> hat zwei, und jede besteht nur aus
+      einer Regel, denn <code class="literal">say</code> und eine Definition von
+      <code class="literal">who</code> bekommen beide aus einer anderen Datei:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> lib SYSTEM <span class="s">"lib.dsl"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"plain"</span> <span class="a">use</span>=<span class="s">"words"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
+
+(element note
+  (say (string-append "plain, with " who)))
+
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"shouted"</span> <span class="a">use</span>=<span class="s">"shouts"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
+
+(element note
+  (say (string-append "shouted, with " who)))
+
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"words"</span>  <span class="a">document</span>=<span class="s">"lib"</span> <span class="a">specid</span>=<span class="s">"text"</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"shouts"</span> <span class="a">document</span>=<span class="s">"lib"</span> <span class="a">specid</span>=<span class="s">"loud"</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d several.dsl xml.dcl note.xml</kbd>
+plain, with text, of lib.dsl</pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d "several.dsl#shouted" xml.dcl note.xml</kbd>
+shouted, with loud, of lib.dsl</pre>
+<p class="para">Die Anführungszeichen verhindern, dass die Shell das
+      <code class="literal">#</code> auswertet. Eine ID, die es in der Datei nicht
+      gibt, ist ein Fehler, und nichts wird verarbeitet:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d "several.dsl#whispered" xml.dcl note.xml; echo "status $?"</kbd>
+dazzle:E: no style-specification or external-specification with ID "WHISPERED"
+status 1</pre>
+<p class="para">Spezifikationen, die weder genommen noch von der genommenen
+      verwendet werden, werden mit dem Rest der Datei geparst und sonst
+      nicht beachtet. Ein Fehler in ihrem Markup wird gemeldet, ein Fehler in
+      ihren Ausdrücken nicht.</p>
+</section>
+<section id="specifications-use" class="section">
+<h2 class="title"><span class="label">34.4. </span>Was eine Spezifikation von denen bekommt, die sie verwendet</h2>
+<p class="para"><span id="specifications-use-indexterm-1" class="indexterm"></span>Eine Spezifikation besteht aus ihrem eigenen Rumpf und aus den
+      Rümpfen aller Spezifikationen, die sie unmittelbar oder über andere
+      verwendet. Die Satzmaschine liest sie als <dfn class="firstterm">Teile</dfn>
+      in einer festen Reihenfolge: zuerst den Rumpf der Spezifikation
+      selbst, dann die in <span id="specifications-use-indexterm-2" class="indexterm"></span><code class="literal">use</code> genannten Spezifikationen
+      von links nach rechts. Auf jede folgen sofort diejenigen, die
+      <em class="emphasis">sie</em> verwendet, noch vor dem nächsten Namen der
+      Liste. Ein Teil, der ein zweites Mal erreicht wird, wird nicht noch
+      einmal gelesen.</p>
+<p class="para">Alles, was die Teile enthalten, bildet ein einziges Stylesheet:
+      Definitionen, Regeln in allen Modi, die Deklarationen von
+      Flow-Objekt-Klassen, von Anfangswerten und der Sprache. Definieren
+      zwei Teile denselben Namen oder haben sie eine Regel für dasselbe
+      Muster im selben Modus, so setzt sich der Teil durch, der in dieser
+      Reihenfolge zuerst kommt, und gemeldet wird das nicht. Das Stylesheet
+      <code class="filename">order.dsl</code> macht die Reihenfolge sichtbar. Darin
+      verwendet die Spezifikation <code class="literal">top</code> die Spezifikationen
+      <code class="literal">left</code> und <code class="literal">right</code>, und
+      <code class="literal">left</code> verwendet <code class="literal">deep</code>. Jede
+      definiert einige von vier Namen und gibt sich darin selbst zu
+      erkennen:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"top"</span> <span class="a">use</span>=<span class="s">"left right"</span>&#62;
+(define a "top")
+  ...
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"left"</span> <span class="a">use</span>=<span class="s">"deep"</span>&#62;
+(define a "left")
+(define b "left")
+  ...
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"right"</span>&#62;
+(define a "right")
+(define b "right")
+(define c "right")
+  ...
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"deep"</span>&#62;
+(define a "deep")
+(define b "deep")
+(define c "deep")
+(define d "deep")</code></pre>
+<p class="para"><code class="literal">left</code> und <code class="literal">right</code> haben
+      außerdem je eine Regel für <code class="literal">p</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d order.dsl xml.dcl note.xml</kbd>
+a is of top
+b is of left
+c is of deep
+d is of deep
+a paragraph, by left
+a paragraph, by left</pre>
+<p class="para">Merken sollten Sie sich die Zeile für <code class="literal">c</code>:
+      <code class="literal">deep</code> wird in <code class="literal">top</code> nicht einmal
+      genannt und kommt doch vor <code class="literal">right</code>, weil
+      <code class="literal">left</code> es verwendet.</p>
+<p class="para">Auf diesem Mechanismus beruhen ein Stylesheet, das ein anderes
+      anpasst (<a class="xref" href="organising.html#organising-use">Abschnitt 23.3</a>), und ein Generator in
+      mehreren Dateien (<a class="xref" href="patterns.html#patterns-specifications">Abschnitt 32.2</a>). Drei
+      weitere Regeln machen ihn vollständig.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Definition in einem späteren Teil sieht von jedem Namen
+          die Definition, die sich durchgesetzt hat, gleich aus welchem Teil
+          sie stammt. Steht in einer Grundlage
+          <code class="literal">(define (heading) (size %body<span class="nb">-s</span>ize%))</code>, so
+          verwendet diese Definition das <code class="literal">%body<span class="nb">-s</span>ize%</code>
+          derjenigen Spezifikation, die die Grundlage anpasst.</p>
+</li>
+<li class="listitem"><p class="para"><span id="specifications-use-indexterm-3" class="indexterm"></span>Innerhalb eines Teils kann ein Name nur einmal definiert
+          werden. Eine zweite Definition ist ein Fehler, und die erste
+          bleibt bestehen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d twice.dsl xml.dcl note.xml</kbd>
+dazzle:twice.dsl:12:20:E: identifier "who" already defined in same part
+dazzle:twice.dsl:11:1: first definition was here
+first</pre>
+<p class="para">Zwei Regeln für dasselbe Muster in einem Teil fallen erst auf,
+          wenn beide auf einen Knoten passen (<a class="xref" href="rules.html">Kapitel 8, „Konstruktionsregeln“</a>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Definition von der Kommandozeile, mit
+          <code class="option"><span class="nb">-V</span></code>, kommt vor allen Teilen
+          (<a class="xref" href="command-line.html#command-line-variables">Abschnitt 33.5</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Name in <code class="literal">use</code>, zu dem es keine ID gibt, wird
+      gleich dreimal gemeldet: vom Parser, von seiner Prüfung der
+      Architektur und von der Satzmaschine. Danach wird die Spezifikation
+      ohne ihn verwendet:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d unknown.dsl xml.dcl note.xml; echo</kbd>
+dazzle:unknown.dsl:3:36:X: reference to non-existent ID "HELPERS"
+dazzle:unknown.dsl:3:36:X: reference in architecture to non-existent ID "HELPERS"
+dazzle:unknown.dsl:3:36:E: no style-specification or external-specification with ID "HELPERS"
+a note</pre>
+<p class="para">Zwei Spezifikationen, die einander verwenden, werden gemeldet, und
+      jeder Teil wird trotzdem nur einmal gelesen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d circular.dsl xml.dcl note.xml</kbd>
+dazzle:E: circular use of specification parts
+one</pre>
+</section>
+<section id="specifications-external" class="section">
+<h2 class="title"><span class="label">34.5. </span>Spezifikationen anderer Dateien</h2>
+<p class="para"><span id="specifications-external-indexterm-1" class="indexterm"></span>Ein Element <span id="specifications-external-indexterm-2" class="indexterm"></span><code class="literal">external-<wbr>specification</code> gibt einer
+      Spezifikation, die in einer anderen Datei steht, eine ID in der
+      eigenen, sodass
+      <code class="literal">use</code> sie nennen kann. Dazu braucht es zwei Schritte,
+      und beide sind oben in <code class="filename">several.dsl</code> zu
+      sehen.</p>
+<p class="para">Zunächst wird die andere Datei als Entität deklariert, in den
+      eckigen Klammern der Dokumenttypdeklaration:</p>
+<pre class="programlisting">
+<code class="language-xml">  <span class="d">&#60;!ENTITY</span> lib SYSTEM <span class="s">"lib.dsl"</span> CDATA DSSSL&#62;</code></pre>
+<p class="para">Auf die zwei Wörter hinter dem Dateinamen kommt es an.
+      <code class="literal">CDATA DSSSL</code> deklariert die Entität als Daten in der
+      Notation <code class="literal">DSSSL</code>, also als etwas, worauf man verweist
+      und was nicht an der Stelle der Referenz eingelesen
+      wird.<sup class="footnote-call"><a id="specifications-external-footnote-1-call" href="specifications.html#specifications-external-footnote-1" role="doc-noteref">1</a></sup> Die Datei ist ein
+      vollständiges Stylesheet mit einer eigenen Deklaration, und die
+      Satzmaschine parst sie für sich. Ein relativer Dateiname gilt von dem
+      Verzeichnis aus, in dem die Datei liegt, die ihn deklariert,
+      und ein Katalog kann ihn an eine andere Stelle lenken (<a class="xref" href="command-line.html#command-line-catalogs">Abschnitt 33.7</a>).
+      Geparst wird die Datei mit allem, was die Kommandozeile dem Stylesheet
+      mitgegeben hat, von dem sie verwendet wird: mit den Katalogen von
+      <code class="option"><span class="nb">-c</span></code>, den Suchverzeichnissen von <code class="option"><span class="nb">-D</span></code>
+      und dem Zaun, zu dem <code class="option"><span class="nb">-R</span></code> sie macht, den
+      Parameterentitäten von <code class="option"><span class="nb">-i</span></code> und den Warnungen von
+      <code class="option"><span class="nb">-w</span></code>
+      (<a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“</a>).</p>
+<p class="para">Ohne die zwei Wörter ist die Entität ein Stück Text, und das
+      Attribut <code class="literal">document</code> lehnt sie ab:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d text-entity.dsl xml.dcl note.xml; echo</kbd>
+dazzle:text-entity.dsl:13:45:E: "lib" is not a data or subdocument entity
+dazzle:text-entity.dsl:13:45:E: "lib" is not a data or subdocument entity
+dazzle:text-entity.dsl:5:36:E: no style-specification or external-specification with ID "WORDS"
+dazzle:text-entity.dsl:9:3:E: reference to undefined variable "say"
+dazzle:text-entity.dsl:9:7:E: reference to undefined variable "who"
+First.Second.</pre>
+<p class="para">Beheben müssen Sie, was die erste Meldung nennt. Die übrigen sind
+      Folgen davon, bis hin zu dem Dokument, das ohne Stylesheet verarbeitet
+      wird.</p>
+<p class="para">Im zweiten Schritt gibt das Element mit <span id="specifications-external-indexterm-3" class="indexterm"></span><code class="literal">specid</code>
+      an, welche Spezifikation jener Datei gemeint ist. Nach der Norm darf
+      <code class="literal">specid</code> fehlen; gemeint ist dann die erste
+      Spezifikation der Datei. Verlassen Sie sich nicht darauf. Sobald ein
+      zweites <code class="literal">external-<wbr>specification</code> für dieselbe Datei
+      ein <code class="literal">specid</code> nennt, bekommt das Element ohne diese
+      Angabe ebenfalls die dort genannte Spezifikation.
+      <code class="filename">nospecid.dsl</code> ist
+      <code class="filename">several.dsl</code> ohne
+      <code class="literal">specid="text"</code>, und seine erste Spezifikation
+      bekommt <code class="literal">who</code> jetzt von der falschen Stelle:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nospecid.dsl xml.dcl note.xml</kbd>
+plain, with loud, of lib.dsl</pre>
+<p class="para">Eine Spezifikation, die auf diesem Weg erreicht wird, bringt mit,
+      was sie in ihrer eigenen Datei verwendet: <code class="literal">loud</code> in
+      <code class="filename">lib.dsl</code> verwendet dort <code class="literal">text</code>,
+      und von dort kommt <code class="literal">say</code> in den beiden Läufen weiter
+      oben. Die Reihenfolge der Teile ist die aus dem vorigen Abschnitt,
+      auch über Dateien hinweg. Eine Datei kann auf mehreren Wegen erreicht werden;
+      gelesen wird sie einmal.</p>
+</section>
+<section id="specifications-entities" class="section">
+<h2 class="title"><span class="label">34.6. </span>Teile eines Rumpfs in Dateien, und Teile, die wegbleiben</h2>
+<p class="para"><span id="specifications-entities-indexterm-1" class="indexterm"></span>Der andere Weg, eine Datei hereinzuholen, ist der gewöhnliche von
+      SGML: eine Entität, die Text ist. Sie wird ohne
+      <code class="literal">CDATA DSSSL</code> deklariert, und eine Referenz auf sie,
+      nämlich <code class="literal">&#38;</code>, ihr Name und ein Semikolon, wird
+      durch den Inhalt der Datei ersetzt, bevor die Satzmaschine den Rumpf
+      zu sehen bekommt.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> rules SYSTEM <span class="s">"rules.scm"</span>&#62;
+]&#62;
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define (say text)
+  (make formatting-instruction
+    data: (string-append text "
+")))
+
+<span class="e">&#38;rules;</span></code></pre>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; rules.scm: a part of parts.dsl. No declaration, no tags.</span>
+(<span class="k">element</span> note
+  (say (<span class="k">if</span> (&#38;#60<span class="c">; 1 2)</span>
+           <span class="s">"a note, from a part"</span>
+           <span class="s">""</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d parts.dsl xml.dcl note.xml</kbd>
+a note, from a part</pre>
+<p class="para">Die beiden Wege haben nichts gemeinsam als das Wort
+      Entität:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"></th>
+<th class="entry" scope="col">Eine Textentität</th>
+<th class="entry" scope="col">Eine externe Spezifikation</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Die Datei ist</td>
+<td class="entry">ein Stück eines Rumpfs: keine Deklaration, keine
+              Tags</td>
+<td class="entry">ein Stylesheet</td>
+</tr>
+<tr class="row"><td class="entry">Sie wird</td>
+<td class="entry">zu Text des Teils, in dem ihre Referenz steht</td>
+<td class="entry">zu einem eigenen Teil</td>
+</tr>
+<tr class="row"><td class="entry">Ein Name, der in ihr und im Rumpf definiert ist,</td>
+<td class="entry">ist in einem Teil zweimal definiert: ein Fehler</td>
+<td class="entry">hat die Definition aus dem Rumpf</td>
+</tr>
+<tr class="row"><td class="entry">Sie lässt sich an <code class="option"><span class="nb">-d</span></code> übergeben</td>
+<td class="entry">nein</td>
+<td class="entry">ja</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><a class="xref" href="organising.html#organising-parts">Abschnitt 23.2</a> zeigt ein so aufgeteiltes
+      Stylesheet. Die Datei einer Textentität wird
+      vom selben Parser gelesen wie der Rumpf. Was der nächste Abschnitt über Markup
+      sagt, gilt also auch in ihr: Oben in <code class="filename">rules.scm</code>
+      ist das <code class="literal">&#60;</code> als Zeichenreferenz
+      geschrieben.</p>
+<p class="para"><span id="specifications-entities-indexterm-2" class="indexterm"></span>Parameterentitäten, die Art mit einem Prozentzeichen, schalten
+      Stücke eines Rumpfs ein und aus. Ein markierter Abschnitt, dessen
+      Schlüsselwort eine Referenz auf eine Parameterentität ist, wird
+      gelesen, wenn in der Entität <code class="literal">INCLUDE</code> steht, und
+      übersprungen, wenn darin <code class="literal">IGNORE</code> steht:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> % draft <span class="s">"IGNORE"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> % final <span class="s">"INCLUDE"</span>&#62;
+]&#62;
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define (say text)
+  (make formatting-instruction
+    data: (string-append text "
+")))
+
+&#60;![%draft;[
+(element note
+  (say "a note, in draft"))
+]]&#62;
+
+&#60;![%final;[
+(element note
+  (say "a note, final"))
+]]&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d conditional.dsl xml.dcl note.xml</kbd>
+a note, final</pre>
+<p class="para">Große Stylesheets früherer Zeiten hielten auf diese Weise ihre
+      Varianten auseinander. Der Schalter steht in der Datei, und umlegen
+      lässt er sich von der Kommandozeile aus: Die Option
+      <code class="option"><span class="nb">-i</span></code> deklariert eine solche Entität als
+      <code class="literal">INCLUDE</code>, bevor die Deklaration der Datei selbst
+      gelesen wird, und zwar mit einem einzigen Namen für das Dokument und
+      für jede Datei des Stylesheets
+      (<a class="xref" href="command-line.html#command-line-include">Abschnitt 33.9</a>). Die Option kann einen Teil
+      einschalten, aber keinen ausschalten. Ein Schalter, den ein Ausdruck
+      abfragt, ist ein Name, der mit <code class="option"><span class="nb">-V</span></code> definiert und in einem
+      <code class="literal">if</code> abgefragt wird
+      (<a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a>).</p>
+</section>
+<section id="specifications-markup" class="section">
+<h2 class="title"><span class="label">34.7. </span>Was der Parser für Markup hält</h2>
+<p class="para"><span id="specifications-markup-indexterm-1" class="indexterm"></span><span id="specifications-markup-indexterm-2" class="indexterm"></span><span id="specifications-markup-indexterm-3" class="indexterm"></span>Der Inhalt eines Rumpfs ist als <code class="literal">#pcdata</code>
+      deklariert: als Text, in dem der Parser nach Markup sucht. Den beiden
+      häufigen Fällen sind Sie in <a class="xref" href="expressions.html#expressions-markup">Abschnitt 2.7</a>
+      begegnet. Hier ist die ganze Liste. In einem Rumpf und in jeder Datei,
+      die als Text in ihn hereingeholt wird, hält der Parser für
+      Markup:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">&#60;</code>, gefolgt von einem Buchstaben: ein
+          Start-Tag; <code class="literal">&#60;/</code>, gefolgt von einem Buchstaben
+          oder von <code class="literal">&#62;</code>: ein End-Tag; und
+          <code class="literal">&#60;&#62;</code>: ein leeres Start-Tag.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">&#60;!</code>, gefolgt von einem Buchstaben, von
+          <code class="literal"><span class="nb">--</span></code> oder von <code class="literal">[</code>: eine
+          Deklaration, ein Kommentar, ein markierter Abschnitt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">&#60;?</code>, gleich was folgt: eine
+          Verarbeitungsanweisung. Dieser Fall macht es unmöglich,
+          <code class="literal">char&#60;?</code> und
+          <code class="literal">string&#60;?</code> so zu schreiben, wie sie
+          heißen.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">&#38;</code>, gefolgt von einem Buchstaben: eine
+          Entitätsreferenz; und <code class="literal">&#38;#</code>, gefolgt von einer
+          Ziffer oder einem Buchstaben: eine Zeichenreferenz.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">]]&#62;</code>: das Ende eines markierten
+          Abschnitts.</p>
+</li>
+</ul>
+</div>
+<p class="para">Sonst nichts. Ein <code class="literal">&#60;</code> vor einem Leerzeichen,
+      einer Ziffer, einem Gleichheitszeichen oder einer runden Klammer ist
+      ein Zeichen, ebenso ein <code class="literal">&#38;</code> vor einem Leerzeichen
+      oder einer Ziffer; <code class="literal">(&#60; a b)</code> und
+      <code class="literal">(&#60;= a b)</code> verlangen keine Vorsicht.
+      Anführungszeichen und das Semikolon eines Kommentars bedeuten dem
+      Parser nichts: Er findet Markup in den Zeichenketten der
+      Ausdruckssprache ebenso wie in ihren Kommentaren.</p>
+<p class="para">Was der Parser mit einem Stück Markup macht, das nicht als solches
+      gemeint war, hängt von dem Stück ab, und in den Meldungen ist von
+      Elementen und Entitäten die Rede, nie von Zeichenketten:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> note
+  (sosofo-append
+    (say <span class="s">"&#60;b&#62;bold&#60;/b&#62;"</span>)
+    (say <span class="s">"AT&#38;T"</span>)
+    (say <span class="s">"done ]]&#62;"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d taken.dsl xml.dcl note.xml; echo</kbd>
+dazzle:taken.dsl:13:12:E: element "B" undefined
+dazzle:taken.dsl:14:13:W: cannot generate system identifier for general entity "T"
+dazzle:taken.dsl:14:13:E: general entity "T" not defined and no default entity
+dazzle:taken.dsl:14:14:E: reference to entity "T" for which no system identifier could be generated
+dazzle:taken.dsl:14:12: entity was defined here
+dazzle:taken.dsl:15:15:E: marked section end not in marked section declaration
+bold
+AT
+done </pre>
+<p class="para">Solche Zeichen lassen sich auf vier Arten schreiben, und
+      <code class="filename">escaped.dsl</code> verwendet sie alle:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> lt  CDATA <span class="s">"&#60;"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> amp CDATA <span class="s">"&#38;"</span>&#62;
+]&#62;
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define (say text)
+  (make formatting-instruction
+    data: (string-append text "
+")))
+
+(define (smaller a b)
+  (if (&#60; a b) a b))
+
+(element note
+  (sosofo-append
+    (say "1. x &#60; y, x &#60;= y, x&#60;<span class="t">1,</span> <span class="a">a</span> &#38; <span class="a">b,</span> <span class="a">a</span> &#38;<span class="n">1</span><span class="s">")
+    (say "</span><span class="n">2.</span> &#38;<span class="a">#60</span>;<span class="a">b</span>&#62;bold<span class="e">&#38;#60;</span>/b&#62;, AT<span class="e">&#38;#38;</span>T")
+    (say "3. <span class="e">&#38;lt;</span>b&#62;bold<span class="e">&#38;lt;</span>/b&#62;, AT<span class="e">&#38;amp;</span>T")
+&#60;![CDATA[
+    (say "4. &#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;!-- kept --&#62;, &#60;?kept&#62;")
+]]&#62;
+    (say (number-&#62;string (smaller 3 4)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d escaped.dsl xml.dcl note.xml</kbd>
+1. x &#60; y, x &#60;= y, x&#60;1, a &#38; b, a &#38;1
+2. &#60;b&#62;bold&#60;/b&#62;, AT&#38;T
+3. &#60;b&#62;bold&#60;/b&#62;, AT&#38;T
+4. &#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;!-- kept --&#62;, &#60;?kept&#62;
+3</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Das Zeichen lassen, wie es ist (Zeile 1)</dt>
+<dd class="listitem"><p class="para">wenn es durch das, was folgt, ohnehin nur ein Zeichen
+            ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Zeichenreferenz mit der Nummer (Zeile 2)</dt>
+<dd class="listitem"><p class="para"><code class="literal">&#38;#60;</code> für <code class="literal">&#60;</code> und
+            <code class="literal">&#38;#38;</code> für <code class="literal">&#38;</code>. Die
+            Nummer ist dezimal; die Form mit einem <code class="literal">x</code>, die
+            es in XML gibt, gibt es hier nicht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine eigene Entität (Zeile 3)</dt>
+<dd class="listitem"><p class="para">Die Namen <code class="literal">lt</code> und <code class="literal">amp</code>
+            sind für Stylesheets nicht deklariert. Die beiden
+            Deklarationen am Anfang der Datei holen das nach, und zwar mit
+            <code class="literal">CDATA</code>-Entitäten, deren Text eingesetzt wird,
+            ohne dass der Parser ihn noch einmal ansieht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein markierter Abschnitt (Zeile 4)</dt>
+<dd class="listitem"><p class="para"><span id="specifications-markup-indexterm-4" class="indexterm"></span>Zwischen <code class="literal">&#60;![CDATA[</code> und
+            <code class="literal">]]&#62;</code> ist nichts Markup außer dem Ende
+            selbst. Ein solcher Abschnitt kann eine Zeichenkette
+            einschließen, eine Definition oder den ganzen Rumpf eines
+            Stylesheets, das sehr oft Zeichen und Zeichenketten vergleicht
+            (<a class="xref" href="generators.html#generators-sorted">Abschnitt 31.12</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="specifications-markup-indexterm-5" class="indexterm"></span>Markup, das als solches gemeint ist, steht natürlich zur
+      Verfügung: Die Kommentare von SGML,
+      <code class="literal">&#60;!<span class="nb">--</span> ... <span class="nb">--&#62;</span></code>, können zwischen Ausdrücken
+      stehen und viele Zeilen eines Stylesheets auf einmal außer Kraft
+      setzen.</p>
+</section>
+<section id="specifications-own" class="section">
+<h2 class="title"><span class="label">34.8. </span>Ein Stylesheet in einem eigenen Dokumenttyp</h2>
+<p class="para"><span id="specifications-own-indexterm-1" class="indexterm"></span>Der Dokumenttyp der vorigen Abschnitte ist eine Annehmlichkeit,
+      keine Vorschrift. Die Norm verlangt von einem Spezifikationsdokument,
+      dass es der <dfn class="firstterm">DSSSL-Architektur</dfn><span id="specifications-own-indexterm-2" class="indexterm"></span> entspricht: Seine
+      Elemente müssen sich auf die eines Dokumenttyps abbilden lassen, den
+      die Norm definiert und dessen Dokumentelement
+      <code class="literal">dsssl-<wbr>specification</code> ist. Der Mechanismus dafür sind
+      die Architekturformen aus der Norm HyTime (ISO/IEC 10744). Ein
+      Element gibt mit einem festen Attribut, das nach der Architektur
+      benannt ist, an, welchem Element der Architektur es entspricht. Ein
+      Element, das nichts angibt und dessen Namen die Architektur nicht hat,
+      gehört mit seinem ganzen Inhalt nicht zur Spezifikation.</p>
+<p class="para">Ein Stylesheet darf also in jedem Dokumenttyp geschrieben sein,
+      der diese Abbildung deklariert. Nutzen lässt sich diese Freiheit etwa
+      für ein Stylesheet, das ein Text über sich selbst ist und bei dem der
+      Code in Elementen zwischen der Prosa steht.
+      <code class="filename">literate.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> sheet [
+  <span class="d">&#60;?IS10744</span> <span class="a">ArcBase</span> <span class="a">DSSSL</span>&#62;
+  <span class="d">&#60;!NOTATION</span> DSSSL PUBLIC
+    <span class="s">"ISO/IEC 10179:1996//NOTATION DSSSL Architecture Definition Document//EN"</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> <span class="k">#NOTATION</span> DSSSL
+            ArcQuant CDATA <span class="k">#FIXED</span> <span class="s">"NAMELEN 64"</span>
+            ArcDTD   CDATA <span class="k">#FIXED</span> <span class="s">"%DSSSLDTD"</span>
+            ArcDocF  NAME  <span class="k">#FIXED</span> dsssl-specification
+            ArcDataF NAME  <span class="k">#FIXED</span> dsssl-specification&#62;
+  <span class="d">&#60;!ENTITY</span> % DSSSLDTD PUBLIC <span class="s">"ISO/IEC 10179:1996//DTD DSSSL Architecture//EN"</span>&#62;
+
+  <span class="d">&#60;!ELEMENT</span> sheet - - (part+)&#62;
+  <span class="d">&#60;!ATTLIST</span> sheet DSSSL NAME <span class="k">#FIXED</span> dsssl-specification&#62;
+  <span class="d">&#60;!ELEMENT</span> part  - - (about, code)+&#62;
+  <span class="d">&#60;!ATTLIST</span> part  DSSSL NAME <span class="k">#FIXED</span> style-specification
+                  id    ID   <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> about - - (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> code  - - CDATA&#62;
+  <span class="d">&#60;!ATTLIST</span> code  DSSSL NAME <span class="k">#FIXED</span> style-specification-body&#62;
+]&#62;
+&#60;<span class="t">sheet</span>&#62;
+&#60;<span class="t">part</span> <span class="a">id</span>=<span class="s">"main"</span>&#62;
+
+&#60;<span class="t">about</span>&#62;Lines of text are made by one procedure.&#60;/<span class="t">about</span>&#62;
+&#60;<span class="t">code</span>&#62;
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define (say text)
+  (make formatting-instruction
+    data: (string-append text "
+")))
+&#60;/<span class="t">code</span>&#62;
+
+&#60;<span class="t">about</span>&#62;A note says what it is, as long as 1 &#60; 2 &#38; nothing changes
+that.&#60;/<span class="t">about</span>&#62;
+&#60;<span class="t">code</span>&#62;
+(element note
+  (say (if (&#60; 1 2)
+           "a note, &#38; nothing escaped"
+           "")))
+&#60;/<span class="t">code</span>&#62;
+
+&#60;/<span class="t">part</span>&#62;
+&#60;/<span class="t">sheet</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d literate.dsl xml.dcl note.xml</kbd>
+a note, &#38; nothing escaped</pre>
+<p class="para">Die ersten vier Deklarationen sind in jedem solchen Dokumenttyp
+      gleich: eine Verarbeitungsanweisung, die die Architektur nennt, ihre
+      Notation, die Attribute, die angeben, wo ihr Dokumenttyp zu finden ist
+      und wie ihr Dokumentelement heißt, und die Entität für diesen
+      Dokumenttyp, die der Katalog der Satzmaschine auflöst. Der Rest ist
+      der Dokumenttyp selbst. Das Element <code class="literal">sheet</code>
+      entspricht <code class="literal">dsssl-<wbr>specification</code>,
+      <code class="literal">part</code> entspricht
+      <code class="literal">style-<wbr>specification</code> und <code class="literal">code</code>
+      entspricht <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>;
+      <code class="literal">about</code> bedeutet der Satzmaschine nichts. Die Rümpfe
+      eines Teils werden in ihrer Reihenfolge zusammengefügt.</p>
+<p class="para">Das Beispiel nutzt noch eine zweite Freiheit.
+      <code class="literal">code</code> ist mit dem Inhalt <code class="literal">CDATA</code>
+      deklariert, in dem nichts Markup ist außer dem End-Tag des Elements.
+      Die Regel des Beispiels enthält <code class="literal">(&#60; 1 2)</code> und
+      <code class="literal">&#38;</code> so, wie sie sind, und könnte genauso
+      <code class="literal">char&#60;?</code> enthalten; zu vermeiden bleibt nur
+      <code class="literal">&#60;/</code> vor einem Buchstaben. Die Prosa in
+      <code class="literal">about</code> ist dagegen gewöhnlicher Text eines
+      SGML-Dokuments.</p>
+<p class="para">Die Satzmaschine prüft, ob das Dokument der Architektur
+      entspricht. Ein Dokument, das die Architektur nicht deklariert, wird
+      mit der Meldung
+      <samp class="computeroutput">specification document does not have the DSSSL
+      architecture as a base architecture</samp> abgelehnt (das
+      Spezifikationsdokument hat die DSSSL-Architektur nicht als
+      Basisarchitektur). Dieselbe Meldung erscheint auch, wenn die Datei
+      einer externen Spezifikation nicht gelesen werden konnte.</p>
+</section>
+<section id="specifications-prolog" class="section">
+<h2 class="title"><span class="label">34.9. </span>Der Prolog</h2>
+<p class="para"><span id="specifications-prolog-indexterm-1" class="indexterm"></span><span id="specifications-prolog-indexterm-2" class="indexterm"></span>Bevor die Satzmaschine ein Stylesheet liest, liest sie ein
+      eigenes, <code class="filename">builtins.dsl</code>, eine der fünf Dateien aus
+      dem ersten Abschnitt. Es besteht aus etwa vierhundert Zeilen der
+      Ausdruckssprache und definiert die Prozeduren der Norm, die sich durch
+      andere ausdrücken lassen: die Verkettungen von
+      <code class="literal">car</code> und <code class="literal">cdr</code> bis hin zu
+      <code class="literal">cddddr</code>, die Vergleiche von Zeichen und
+      Zeichenketten ohne Rücksicht auf Groß- und Kleinschreibung,
+      <code class="literal">map</code> und viele der Prozeduren für Knotenlisten, von
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code> und
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> bis <code class="literal">ancestors</code>.
+      In <a class="xref" href="appendix-procedures.html">Anhang A, „Die Prozeduren der Ausdruckssprache“</a> ist jede Prozedur
+      gekennzeichnet, die von dort kommt.</p>
+<p class="para">Ob eine Prozedur aus dem Prolog kommt oder in die Satzmaschine
+      eingebaut ist, macht für ein Stylesheet an zwei Stellen einen
+      Unterschied. Eine Prozedur des Prologs läuft wie die eigenen
+      Prozeduren des Stylesheets, und manche sind deshalb bei langen Listen
+      langsam (<a class="xref" href="groves.html#groves-cost">Abschnitt 14.9</a>). Und ein Fehler in einer
+      solchen Prozedur wird ohne Angabe der Stelle gemeldet, und die Meldung
+      kann eine Prozedur nennen, die das Stylesheet nie aufgerufen hat.
+      <code class="filename">inside.dsl</code> übergibt eine Zahl an
+      <code class="literal">cadr</code>, das der Prolog mit
+      <code class="literal">list<span class="nb">-r</span>ef</code> definiert:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> note
+  (literal (cadr <span class="n">5</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d inside.dsl xml.dcl note.xml; echo</kbd>
+dazzle:E: 1st argument for primitive "list-ref" of wrong type: "5" not a list</pre>
+<p class="para">Die Option <span id="specifications-prolog-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-G</span></code> findet die Stelle im Stylesheet
+      (<a class="xref" href="command-line.html#command-line-messages">Abschnitt 33.10</a>):</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -G -t sgml -d inside.dsl xml.dcl note.xml; echo</kbd>
+dazzle:E: 1st argument for primitive "list-ref" of wrong type: "5" not a list
+dazzle:inside.dsl:4:11:I: called from here</pre>
+<p class="para"><span id="specifications-prolog-indexterm-4" class="indexterm"></span>Der Prolog ist der erste Teil jedes Stylesheets, und doch darf ein
+      Stylesheet die Namen des Prologs neu definieren; die Definition des
+      Stylesheets setzt sich durch. Dasselbe gilt für die eingebauten Prozeduren.
+      <code class="filename">prolog.dsl</code> definiert von jeder Art eine:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (cadr items)
+  <span class="s">"my own cadr"</span>)
+
+(<span class="k">define</span> (length items)
+  <span class="n">-1</span>)
+
+(<span class="k">element</span> note
+  (sosofo-append
+    (say (cadr '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)))
+    (say (number-&#62;string (length '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d prolog.dsl xml.dcl note.xml</kbd>
+my own cadr
+-1</pre>
+<p class="para">Keine Meldung warnt davor. Ein Stylesheet, das eine
+      Hilfsprozedur <code class="literal">length</code>, <code class="literal">list</code> oder
+      <code class="literal">data</code> nennt, hat die Sprache für sich und für jede
+      Spezifikation geändert, von der es verwendet wird, und die Fehler, die
+      daraus folgen, werden weit weg von ihrer Ursache gemeldet. Der Sprachserver
+      (<a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“</a>) gibt zu einem Namen an, ob
+      die Satzmaschine ihn schon hat.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="specifications-external-footnote-1" class="footnote" value="1"><p class="para">Die Notation ist im Dokumenttyp der Stylesheets deklariert.</p>
+<a class="footnote-back" href="#specifications-external-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="command-line.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 33. Die Kommandozeile</span></a><a rel="next" class="next" href="backends.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 35. Die Backends</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1374 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-cli">
+  <title>Die Frontends</title>
+  <para><indexterm significance="preferred"><primary>Frontends</primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename></primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename></primary></indexterm>Zwei der drei Programme, <command>scalyc</command> und
+    <command>scaly</command>, sind ein einziges Paket mit zwei
+    Eintrittspunkten. Zwischen der Kommandozeile und dem Compiler stehen vier
+    Module dieses Pakets:
+    <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename> liest die
+    Optionen und steuert einen Kompiliervorgang;
+    <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename> ist alles,
+    was <command>scaly</command> um das Kompilieren herum tut – der
+    Build-Cache, das Holen, das Installieren, das Veröffentlichen –;
+    <filename>packages/scalyc/0.2.1/scalyc/repl.scaly</filename> ist die
+    interaktive Sitzung und
+    <filename>packages/scalyc/0.2.1/scalyc/lineedit.scaly</filename> der
+    Editor für deren Eingabezeile. Was ein Benutzer tippt und was er darauf
+    bekommt, steht in <xref linkend="tools"/> und
+    <xref linkend="modules"/>; dieses Kapitel sagt, wo all das entsteht und
+    was bei einer Änderung daran erhalten bleiben muss. Das dritte Programm,
+    der Sprachserver, hat sein eigenes Paket und sein eigenes Kapitel,
+    <xref linkend="dev-lsp"/>; was ein Paket ist und welchen Regeln seine
+    Versionen folgen, steht in <xref linkend="dev-packages"/>.</para>
+
+  <section xml:id="dev-cli-roots">
+    <title>Drei Programme, drei Wurzeldateien</title>
+    <para><indexterm><primary>Wurzeldateien der Programme</primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/main.scaly</filename></primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scaly_main.scaly</filename></primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc.scaly</filename></primary></indexterm>Das Paket <literal>scalyc</literal> hat neben dem Verzeichnis seiner
+      Module drei Dateien.
+      <filename>packages/scalyc/0.2.1/scalyc.scaly</filename> ist die
+      Wurzeldatei des Pakets: Sie deklariert die Module
+      <literal>compiler</literal>, <literal>tool</literal>,
+      <literal>lineedit</literal>, <literal>repl</literal> und
+      <literal>cli</literal>, in dieser Reihenfolge. Die beiden anderen sind
+      Programme, die das Paket deklarieren und sonst nur eine Funktion
+      <function>main</function> enthalten:</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>packages/scalyc/0.2.1/main.scaly</filename></term>
+        <listitem><para>die Wurzeldatei von <command>scalyc</command>; ihr
+          <function>main</function> gibt zurück, was
+          <function>cli.main</function> liefert.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>packages/scalyc/0.2.1/scaly_main.scaly</filename></term>
+        <listitem><para>die Wurzeldatei von <command>scaly</command>; ihr
+          <function>main</function> gibt zurück, was
+          <function>cli.tool_main</function> liefert.</para></listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Keines der beiden Programme achtet auf den Namen, unter dem es
+      gestartet wurde. Jedes ist eine eigene ausführbare Datei, in die der
+      Code des Pakets gelinkt ist; eine Kopie oder ein Link unter einem
+      anderen Namen verhält sich also wie das Programm, das dahintersteht.
+      <command>scalyc</command> nimmt Optionen und eine Datei an, aber keinen
+      Befehl: Ohne Argument gestartet, gibt es seine Aufrufübersicht aus und
+      endet mit Status 1. <command>scaly</command> nimmt einen Befehl an: Ohne
+      Argument gestartet, ist es die interaktive Sitzung, und auf alles, was
+      keiner seiner Befehle ist – eine bloße Datei, eine Option –, antwortet
+      es mit <literal>scaly: unknown command</literal> (unbekannter Befehl),
+      der Aufrufübersicht und Status 1. Ein Build, der ein
+      <command>scalyc</command> erzeugt, erzeugt daneben das zugehörige
+      <command>scaly</command>, dessen Name sich nur durch das fehlende
+      <literal>c</literal> unterscheidet; eine Suite bekommt den Compiler
+      übergeben und fragt <filename>tools/scaly-of.sh</filename> nach dem
+      Werkzeug.</para>
+    <para><indexterm><primary><function>cli.main</function></primary></indexterm><indexterm><primary><function>cli.tool_main</function></primary></indexterm><indexterm><primary><function>Parts.run_if_worker</function></primary></indexterm>Beide Eintrittspunkte beginnen mit denselben zwei Schritten, bevor sie
+      ihre Argumente ansehen. <function>Parts.run_if_worker</function> prüft,
+      ob dieser Prozess als Worker gestartet wurde, der den Code für einen Teil
+      eines großen Moduls erzeugt (dafür startet das Programm sich selbst noch
+      einmal, mit dem Wort <literal>--scalyc-part</literal>); wenn ja, erledigt
+      der Prozess diese Arbeit und endet mit ihrem Status. Danach findet
+      <function>cli.adopt_home</function> die Installation, zu der das Programm
+      gehört (<xref linkend="dev-cli-home"/>). Anschließend übergibt
+      <function>cli.main</function> seine Argumente an
+      <function>cli.parse_args</function> und das Ergebnis an
+      <function>cli.run</function>, und <function>cli.tool_main</function>
+      vergleicht sein erstes Argument mit den Befehlen, die es kennt
+      (<xref linkend="dev-cli-tool"/>).</para>
+  </section>
+
+  <section xml:id="dev-cli-options">
+    <title>Die Optionen</title>
+    <para><indexterm significance="preferred"><primary><classname>Options</classname></primary></indexterm><indexterm><primary><function>cli.parse_args</function></primary></indexterm><indexterm><primary>Optionen des Compilers</primary></indexterm>Einen Kompiliervorgang beschreibt ein einziger Record,
+      <classname>Options</classname>, am Kopf von
+      <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>: ein Feld für
+      jede Option, meist mit einem Kommentar, der sagt, für welche, und ein
+      Konstruktor, bei dem jedes Feld ausgeschaltet, leer oder mit 0 beginnt.
+      <function>cli.parse_args</function> füllt den Record in einer einzigen
+      Schleife aus <literal>argc</literal> und <literal>argv</literal>;
+      <function>cli.run</function> liest ihn und sonst nichts. Wer etwas
+      kompiliert haben will – die Kommandozeile, ein Befehl des Werkzeugs, das
+      Werkzeug, wenn es ein Paket in seinen Cache baut –, legt ein
+      <classname>Options</classname> an und ruft <function>cli.run</function>
+      auf (<xref linkend="dev-cli-one-door"/> nennt die beiden Stellen dieses
+      Pakets, die das nicht tun).</para>
+    <para>Die Schleife von <function>cli.parse_args</function> ist eine Kette
+      von Vergleichen. Ein Argument, das mit einem Bindestrich beginnt, ist
+      eine Option oder der Fehler <literal>Unknown option</literal>
+      (unbekannte Option); eine Option, die einen Wert braucht
+      (<option>-o</option>, <option>--run</option>,
+      <option>--target</option>, <option>--pgo</option>), nimmt das nächste
+      Argument und ist ohne eines ein Fehler; bei <option>-L</option>,
+      <option>-l</option> und <option>-mcpu=</option> steht der Wert im
+      selben Argument. Ein Argument ohne Bindestrich, das auf
+      <literal>.a</literal> oder <literal>.o</literal> endet, wird
+      mitgelinkt; jedes andere ist die Eingabedatei, und eine zweite ergibt
+      den Fehler <literal>Multiple input files not yet supported</literal>
+      (mehrere Eingabedateien werden noch nicht unterstützt). Ein Fehler
+      hält die Schleife nicht an: Er wird in
+      <property>Options.error_message</property> aufbewahrt, und
+      <function>cli.run</function> gibt ihn aus und endet mit 1. Die
+      Argumente ab der Eingabedatei werden als
+      <property>Options.program_argc</property> und
+      <property>Options.program_argv</property> gemerkt: Ein Programm, das
+      mit <option>--jit</option> läuft, bekommt als erstes Argument seine
+      Datei und danach, was auf der Kommandozeile hinter ihr steht. Die
+      Schleife liest diese Wörter trotzdem; hinter der Datei von
+      <command>scalyc</command> darf deshalb nur etwas stehen, was die
+      Schleife selbst annimmt: Ein anderes Wort ist eine zweite Eingabedatei
+      und damit ein Fehler. <command>scaly run</command> geht nicht durch
+      diese Schleife und übergibt einem Programm beliebige Argumente
+      (<xref linkend="dev-cli-tool"/>).</para>
+    <para>Dies sind die Optionen, die die Schleife annimmt, mit dem Feld, das
+      jede belegt, und der Stelle, die es liest:</para>
+    <informaltable>
+      <tgroup cols="3">
+        <colspec colwidth="3*"/><colspec colwidth="3*"/><colspec colwidth="6*"/>
+        <thead>
+          <row><entry>Option</entry><entry>Feld</entry><entry>wo es gelesen wird</entry></row>
+        </thead>
+        <tbody>
+          <row><entry><option>-h</option>, <option>--help</option></entry><entry><property>show_help</property></entry><entry>das Erste, was <function>cli.run</function> prüft: die Aufrufübersicht, Status 0</entry></row>
+          <row><entry><option>-v</option>, <option>--verbose</option></entry><entry><property>verbose</property></entry><entry>eine Zeile nach jeder Stufe von <function>cli.run</function></entry></row>
+          <row><entry><option>--lex</option>, <option>--parse</option>, <option>--model</option>, <option>--plan</option></entry><entry><property>lex_only</property>, <property>parse_only</property>, <property>model_only</property>, <property>plan_only</property></entry><entry><function>cli.run</function> hört nach dieser Stufe mit Status 0 auf</entry></row>
+          <row><entry><option>--no-prelude</option></entry><entry><property>no_prelude</property></entry><entry>wird <function>Modeler.build_program_selected</function> übergeben: Das Prelude wird nicht geladen</entry></row>
+          <row><entry><option>--use-vis</option>, <option>--no-use-vis</option></entry><entry><property>use_vis</property>, <property>no_use_vis</property></entry><entry>werden im Planner belegt, bevor er plant; die erste gibt außerdem nach dem Plan ihren Bericht aus</entry></row>
+          <row><entry><option>--host-report</option>, <option>--pointer-report</option>, <option>--write-report</option>, <option>--purity-check</option></entry><entry><property>host_report</property>, <property>pointer_report</property>, <property>write_report</property>, <property>purity_check</property></entry><entry>Berichte aus dem Plan, ausgegeben, bevor die Diagnosen des Planners den Kompiliervorgang beenden: Auch ein Quellbaum, der sich noch nicht kompilieren lässt, wird so vermessen. Mit einer der beiden letzten läuft die Reinheitsprüfung, die ein Programm ablehnt, nicht, und es wird keine Schnittstelle geschrieben</entry></row>
+          <row><entry><option>--emit-interface</option>, <option>--emit-surface</option></entry><entry><property>emit_interface</property>, <property>emit_surface</property></entry><entry><function>cli.emit_interface</function>, nach der Reinheitsprüfung; die zweite belegt beide Felder</entry></row>
+          <row><entry><option>--task-plan</option>, <option>--loop-census</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></entry><entry><property>task_plan</property>, <property>loop_census</property>, <property>gpu_plan</property>, <property>gpu_msl</property>, <property>gpu_wgsl</property></entry><entry>Berichte, die nach der Reinheitsprüfung ausgegeben werden; ist sonst nichts verlangt, endet <function>cli.run</function> dort mit Status 0</entry></row>
+          <row><entry><option>--run</option> <replaceable>Funktion</replaceable>, <option>--jit</option></entry><entry><property>run_mode</property> mit <property>run_function</property>, <property>jit_program</property></entry><entry>der Plan wird im Prozess des Compilers selbst ausgeführt; der Status ist, was die Funktion oder das Programm zurückgibt</entry></row>
+          <row><entry><option>--emit-cpp</option></entry><entry><property>emit_cpp</property></entry><entry>der <classname>CppEmitter</classname> schreibt den Plan als C++ in die Datei, die <option>-o</option> nennt</entry></row>
+          <row><entry><option>--no-tests</option></entry><entry><property>no_tests</property></entry><entry><property>skip_tests</property> des Emitters: Testfunktionen werden weggelassen</entry></row>
+          <row><entry><option>-g</option></entry><entry><property>debug</property></entry><entry>der Emitter bekommt den Quelltext für die Debug-Information; das Linken bewahrt sie – bei einer Windows-Zielplattform durch Flags des Linkers, sonst durch einen Aufruf von <command>dsymutil</command> nach dem Linken</entry></row>
+          <row><entry><option>-O0</option> bis <option>-O3</option></entry><entry><property>opt_level</property></entry><entry>die Optimierungsstufe des Emitters</entry></row>
+          <row><entry><option>--target</option> <replaceable>Tripel</replaceable>, <option>-mcpu=</option><replaceable>Prozessor</replaceable>, <option>--portable-simd</option></entry><entry><property>target_triple</property>, <property>target_cpu</property>, <property>portable_simd</property></entry><entry>die Konfiguration des Emitters; von der Zielplattform hängt außerdem ab, wie gelinkt wird</entry></row>
+          <row><entry><option>--gpu</option>, <option>--cluster</option></entry><entry><property>gpu</property>, <property>cluster</property></entry><entry>die Konfiguration des Emitters; nicht für Code, den ein nativer Compiler in seinem eigenen Prozess ausführt (<option>--jit</option>, <option>--run</option>, ein Test)</entry></row>
+          <row><entry><option>-S</option>, <option>-c</option>, <option>-o</option> <replaceable>Datei</replaceable></entry><entry><property>emit_ir</property>, <property>compile_only</property>, <property>output_file</property></entry><entry>das Ende von <function>cli.run</function>: LLVM IR als Text, eine Objektdatei oder ein gelinktes Programm</entry></row>
+          <row><entry><option>-L</option><replaceable>Pfad</replaceable>, <option>-l</option><replaceable>Name</replaceable>, eine Datei mit der Endung <literal>.a</literal> oder <literal>.o</literal></entry><entry><property>library_paths</property>, <property>libraries</property>, <property>extra_objects</property></entry><entry>die Linkzeile</entry></row>
+          <row><entry><option>--release</option>, <option>--pgo-train</option>, <option>--pgo</option> <replaceable>Profil</replaceable></entry><entry><property>release</property>, <property>pgo_train</property>, <property>pgo_profile</property>; jede belegt außerdem <property>opt_level</property> mit 2, und die beiden letzten schalten <property>release</property> ein</entry><entry>mehr als <option>-O2</option> nur bei <command>scaly build</command> (<xref linkend="dev-cli-cache-release"/>)</entry></row>
+          <row><entry><option>--export</option></entry><entry><property>export_symbols</property></entry><entry>zusammen mit <option>--release</option> bei <command>scaly build</command>: Jede Definition bleibt erhalten und sichtbar</entry></row>
+          <row><entry><option>--library</option></entry><entry><property>c_library</property></entry><entry>vor dem Planen (nur eine WebAssembly-Zielplattform, keine Anweisung auf oberster Ebene) und nach dem Emitter (kein <function>main</function>, mindestens eine exportierte Routine)</entry></row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Nach der Schleife steht eine Prüfung, die zwei Optionen braucht:
+      <option>-mcpu=native</option> nennt den Rechner, der kompiliert; zusammen
+      mit <option>--target</option> ist es deshalb ein Fehler.</para>
+    <para><indexterm><primary><function>cli.print_usage</function></primary></indexterm><indexterm><primary><function>cli.print_tool_usage</function></primary></indexterm>Die Aufrufübersichten sind in zwei Prozeduren von Hand geschrieben,
+      <function>cli.print_usage</function> für <command>scalyc</command> und
+      <function>cli.print_tool_usage</function> für <command>scaly</command>.
+      Die erste führt weniger Optionen auf, als die Schleife annimmt:
+      <option>-g</option>, <option>-O0</option> bis <option>-O3</option>,
+      <option>--use-vis</option>, <option>--no-use-vis</option>,
+      <option>--host-report</option>, <option>--emit-cpp</option> und die fünf
+      aus den letzten drei Zeilen der Tabelle haben dort keine Zeile.</para>
+    <para>Zu einigen Feldern von <classname>Options</classname> gibt es keine
+      Option. Das Werkzeug belegt sie, wenn es selbst etwas kompilieren lässt,
+      und wer <function>cli.run</function> liest, trifft überall auf
+      sie:</para>
+    <variablelist>
+      <varlistentry>
+        <term><property>tool_build</property></term>
+        <listitem><para><command>scaly build</command>: Das Programm wird mit
+          den Objektdateien seiner Pakete aus dem Build-Cache gelinkt, und
+          gezeigt wird die Aufrufübersicht des Werkzeugs.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><property>test_mode</property>, <property>test_filter</property>, <property>test_list</property></term>
+        <listitem><para><command>scaly test</command>
+          (<xref linkend="dev-cli-test"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><property>library</property>, <property>bitcode</property>, <property>defs_file</property>, <property>code_parts</property>, <property>prelude_external</property></term>
+        <listitem><para>ein Paket, das in den Cache kompiliert wird: mit der
+          Linkage einer Bibliothek oder als Bitcode; mit einer Liste dessen,
+          was es definiert, die daneben geschrieben wird; mit Code-Erzeugung in
+          Teilen, wenn das Modul groß ist; und so, dass es die Deklarationen
+          des Preludes sieht, ohne dessen Rümpfe zu enthalten
+          (<xref linkend="dev-cli-cache"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><property>selected_versions</property></term>
+        <listitem><para>die Versionen, in denen das Programm seine Pakete
+          nimmt, als Zeilen <literal>name version</literal>; ein Paket, das für
+          dieses Programm kompiliert wird, wird gegen dieselbe Auswahl
+          kompiliert.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><property>interface_dir</property>, <property>interface_quiet</property>, <property>surface_lenient</property></term>
+        <listitem><para>wo ein Paket auf dem Weg in den Cache seine
+          Schnittstelle hinterlässt; eine Schnittstelle, die ohne eine Meldung
+          geschrieben wird; und, für <command>scaly publish</command>, die
+          Deklarationen einer schon veröffentlichten Version, geschrieben auch
+          dann, wenn der heutige Compiler etwas an ihr zu beanstanden
+          hat.</para></listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="dev-cli-run">
+    <title>Ein Kompiliervorgang</title>
+    <para><indexterm significance="preferred"><primary><function>cli.run</function></primary></indexterm><indexterm><primary>Exit-Status</primary><secondary>des Compilers</secondary></indexterm><function>cli.run</function> ist eine einzige lange Prozedur, die die
+      Stufen der Reihe nach durchläuft und beim Ersten aufhört, was verlangt
+      ist oder schiefgeht. Sie liest die Datei, parst sie, lässt den
+      <literal>Modeler</literal>, der dabei die Pakete lädt, das Modell bauen,
+      legt einen Planner an, registriert bei ihm die Pakete des Modells und
+      lässt ihn planen; sie gibt die Berichte aus, die auch bei einem
+      gescheiterten Kompiliervorgang erscheinen sollen, dann die Diagnosen des
+      Planners; sie lässt die Reinheitsprüfung laufen, schreibt eine
+      Schnittstelle, wenn eine verlangt ist, und gibt die Berichte über
+      Schleifen aus. Danach nimmt sie einen von fünf Ausgängen: die Tests von
+      <command>scaly test</command>, eine einzelne Funktion bei
+      <option>--run</option>, das ganze Programm bei <option>--jit</option>,
+      C++ bei <option>--emit-cpp</option> oder den Emitter – dessen Modul dann
+      als IR geschrieben wird (<option>-S</option>), als Objektdatei
+      (<option>-c</option>) oder als Objektdatei, die gelinkt wird. Die Stufen
+      selbst sind das Thema von <xref linkend="dev-modeler"/>,
+      <xref linkend="dev-planner"/> und <xref linkend="dev-emitter"/>.</para>
+    <para>Der Status sagt, wie weit der Kompiliervorgang gekommen ist:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="1*"/><colspec colwidth="9*"/>
+        <thead>
+          <row><entry>Status</entry><entry>was den Kompiliervorgang beendet hat</entry></row>
+        </thead>
+        <tbody>
+          <row><entry>1</entry><entry>eine falsche Option, keine Eingabedatei, eine Datei, die sich nicht lesen lässt oder leer ist, <option>--library</option> für eine Zielplattform, für die es das nicht gibt, eine Schnittstelle, die sich nicht schreiben ließ; bei <command>scaly test</command> ein fehlgeschlagener Test</entry></row>
+          <row><entry>2</entry><entry>die Datei lässt sich nicht parsen; ein Modul oder Paket, das sie lädt, lässt sich nicht parsen oder wird nicht gefunden</entry></row>
+          <row><entry>3</entry><entry>eine Anweisung auf oberster Ebene in einer Datei, die mit <option>--library</option> gebaut wird</entry></row>
+          <row><entry>4</entry><entry>der Planner hat aufgegeben oder hat Diagnosen; die Reinheitsprüfung hat etwas gefunden; ein Paket, das ein Lauf braucht, ließ sich nicht bauen</entry></row>
+          <row><entry>5</entry><entry>der Emitter ist gescheitert; eine Bibliothek mit einem <function>main</function> oder ohne exportierte Routine</entry></row>
+          <row><entry>6</entry><entry><option>-S</option>, <option>-c</option> oder <option>--emit-cpp</option> ohne <option>-o</option>; die IR ließ sich nicht schreiben</entry></row>
+          <row><entry>7</entry><entry>ein Programm soll gelinkt werden, und kein <option>-o</option> nennt eine Datei</entry></row>
+          <row><entry>8</entry><entry>der Emitter hat gemeldet, dass er die Objektdatei nicht schreiben konnte, oder die Liste dessen, was ein Paket definiert, ließ sich nicht schreiben</entry></row>
+          <row><entry>9</entry><entry>ein Paket ließ sich nicht in den Cache bauen, ein Profil ließ sich nicht lesen, der Bitcode eines Pakets ließ sich nicht in das Programm linken, es gibt keinen C-Compiler oder Linker, oder der Linker ist gescheitert</entry></row>
+          <row><entry>10</entry><entry>die Funktion, die <option>--run</option> nennt, steht nicht im Plan</entry></row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Bei <option>--jit</option> und <option>--run</option> endet ein
+      gelungener Kompiliervorgang mit dem, was das Programm oder die Funktion
+      zurückgegeben hat; ein Status aus dieser Tabelle kann dort also auch der
+      des Programms selbst sein.</para>
+
+    <section xml:id="dev-cli-link">
+      <title>Das Linken</title>
+      <para><indexterm><primary>Linken</primary></indexterm><indexterm><primary><function>cli.link_compiler</function></primary></indexterm><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm><indexterm><primary><envar>CC</envar></primary></indexterm>Gelinkt wird ein Programm von einem C-Compiler, den
+        <function>cli.run</function> über <function>system</function>
+        startet, mit einer Kommandozeile, die es in einem
+        <classname>StringBuilder</classname> zusammensetzt. Die Objektdatei,
+        um die es geht, wird vorher geschrieben, und zwar in eine temporäre
+        Datei mit der Nummer des Prozesses im Namen
+        (<filename role="made">/tmp/scalyc_out_<replaceable>pid</replaceable>.o</filename>;
+        bei einer Windows-Zielplattform in dem Verzeichnis, das
+        <envar>TMP</envar> oder <envar>TEMP</envar> nennt,
+        <function>cli.windows_scratch_dir</function>), und nach dem Linken
+        gelöscht; nur die Objektdatei, die ein Release-Build im Cache
+        aufbewahrt (<xref linkend="dev-cli-cache-release"/>), wird von dort
+        gelinkt und bleibt. Welcher Compiler es ist, bestimmt
+        <function>cli.link_compiler</function>: der, den
+        <envar>SCALY_CC</envar> nennt, sonst der, den <envar>CC</envar>
+        nennt, sonst <command>clang</command>.</para>
+      <para><emphasis>Womit</emphasis> das Programm gelinkt wird, ist der eine
+        Unterschied zwischen den beiden Programmen. <command>scalyc</command>
+        für sich allein linkt ein Laufzeitarchiv, das jemand vorher gebaut hat
+        (<function>cli.runtime_archive_path</function>:
+        <filename role="made">lib/libscaly.a</filename> in dem Verzeichnis, das
+        <envar>SCALY_HOME</envar> nennt, sonst
+        <filename role="made">/tmp/libscaly.a</filename>, und
+        <filename role="made">libscaly.lib</filename> bei einer
+        Windows-Zielplattform; wie dieses Archiv entsteht, steht in
+        <xref linkend="dev-building"/>). Bei <command>scaly build</command>
+        (<property>Options.tool_build</property>) gibt es kein Archiv: Die
+        Kommandozeile nennt die Objektdateien aller Pakete, die das Programm
+        benutzt, aus dem Build-Cache, jedes Paket vor denen, von denen es
+        abhängt, und die Standardbibliothek zuletzt – die Reihenfolge, die ein
+        Linker braucht, der von links nach rechts liest.</para>
+      <para><indexterm><primary><function>cli.developer_tools_missing</function></primary></indexterm>Bevor der voreingestellte Compiler gestartet wird, prüft
+        <function>cli.developer_tools_missing</function>, ob es ihn gibt, damit
+        das Werkzeug mit eigenen Worten melden kann, was fehlt: auf einem Mac,
+        ob die Entwicklerwerkzeuge installiert sind
+        (<command>xcode-select -p</command>, das den Installationsdialog des
+        Systems nicht öffnet), sonst, ob die Shell <command>clang</command>
+        findet. Nennt <envar>SCALY_CC</envar> oder <envar>CC</envar> einen
+        Compiler, so prüft die Routine nichts.</para>
+      <para><indexterm><primary>Windows</primary><secondary>das Linken</secondary></indexterm><indexterm><primary><function>cli.msvc_link_head</function></primary></indexterm>Ein Programm für Windows (eine COFF-Zielplattform) linkt der Linker der
+        Visual Studio Build Tools, der direkt aufgerufen wird:
+        <function>cli.msvc_link_head</function> sucht das Toolset
+        (<envar>VCToolsInstallDir</envar>, sonst die Installationen, die
+        <command>vswhere</command> auflistet; ohne die Variable
+        <envar>ProgramFiles(x86)</envar> fragt die Routine nichts ab) und das
+        Windows SDK (<envar>WindowsSdkDir</envar>, sonst dessen
+        Standardverzeichnis) und liefert den Anfang der Kommandozeile oder
+        nichts – und dann wird mit der Kommandozeile für
+        <command>clang</command> gelinkt, wie bei einer
+        Windows-Zielplattform, für die auf einem anderen System gebaut wird.
+        Ein Compiler, den <envar>SCALY_CC</envar> oder <envar>CC</envar> nennt, linkt an
+        seiner Stelle, und ebenso <command>clang</command> bei
+        <option>--pgo-train</option>: Das Laufzeitsystem für das Profil, das
+        ein instrumentiertes Programm braucht, kennt nur dieser Compiler.
+        <function>cli.llvm_program</function> findet das
+        <command>clang</command> und das <command>llvm-profdata</command>
+        des LLVM, gegen das der Compiler gelinkt ist;
+        <function>cli.indexed_profile</function> macht aus der
+        <filename role="made">.profraw</filename>-Datei, die ein Programm in
+        seinem Trainingslauf geschrieben hat, das indizierte Profil, das
+        LLVM liest.</para>
+      <para>Ein Programm für eine WebAssembly-Zielplattform wird genauso
+        gelinkt, wenn der Compiler nativ läuft. Der Compiler, der selbst
+        <emphasis>für</emphasis> WebAssembly gebaut ist, startet keinen
+        Prozess: <function>cli.wasm_link</function> linkt im Prozess des
+        Compilers (<xref linkend="dev-web"/>).</para>
+    </section>
+
+    <section xml:id="dev-cli-home">
+      <title>Wo ein Programm seine Installation findet</title>
+      <para><indexterm significance="preferred"><primary><envar>SCALY_HOME</envar></primary></indexterm><indexterm><primary><function>cli.adopt_home</function></primary></indexterm><indexterm><primary><function>cli.adopt_compiler</function></primary></indexterm>Alles, was zu einer Installation gehört, wird über eine einzige
+        Variable gefunden, <envar>SCALY_HOME</envar>: die Pakete
+        (<function>Modeler.scaly_home_base</function>), das Laufzeitarchiv, die
+        Dateien, die das Linken für Windows aus der Standardbibliothek nimmt.
+        Niemand muss sie setzen. <function>cli.adopt_home</function>, das beide
+        Programme aufrufen, bevor sie ihre Argumente ansehen, setzt sie für den
+        eigenen Prozess: Ist die Variable nicht gesetzt oder leer, so fragt die
+        Routine das Laufzeitsystem, wo das laufende Programm liegt
+        (<function>scaly_eio_self_path</function>, das vorher einen Link
+        auflöst), schneidet zwei Namen vom Pfad ab und nimmt den Rest als
+        Home, sofern dieses Verzeichnis
+        <filename role="made">packages/scaly</filename> enthält. Ein
+        installiertes Programm liegt als
+        <filename role="made">libexec/scaly</filename> in seiner Toolchain und
+        findet sie so; ein Programm, das in einer Arbeitskopie gebaut wurde,
+        hat keinen solchen Nachbarn, übernimmt nichts und sucht Pakete von dem
+        Verzeichnis aus, in dem es gestartet wird. Eine gesetzte Variable geht
+        vor.</para>
+      <para>Hat das Programm eine Installation übernommen, so liest
+        <function>cli.adopt_compiler</function> dort die Datei
+        <filename role="made">CC</filename> – eine einzige Zeile, die das
+        Installationsskript schreibt, wenn der C-Compiler, den es gefunden hat,
+        nicht einfach <command>clang</command> heißt – und setzt
+        <envar>SCALY_CC</envar> auf diesen Wert, sofern die Variable nicht
+        schon gesetzt ist. Weil beide Variablen in der Umgebung stehen, findet
+        sie jeder, der sie später liest, ohne von der Übernahme zu wissen: der
+        <literal>Modeler</literal>, das Linken, ein Prozess, den das Programm
+        startet.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-cli-tool">
+    <title>Die Befehle von <command>scaly</command></title>
+    <para><indexterm><primary>Befehle von <command>scaly</command></primary></indexterm><function>cli.tool_main</function> ist eine Reihe von Vergleichen des
+      ersten Arguments; zu jedem gehört ein kurzes Stück Code, das die
+      übrigen Argumente auf seine Weise liest. Ein Befehl mit zu wenigen oder
+      zu vielen Argumenten gibt eine eigene Zeile
+      <literal>Usage: scaly</literal> … aus und endet mit 1;
+      <literal>build</literal> hat keine und überlässt eine fehlende Datei
+      <function>cli.run</function>, das sie meldet, die Aufrufübersicht des
+      Werkzeugs ausgibt und mit 1 endet. Dies sind alle Befehle, jeder mit der
+      Prozedur, in der er endet, und dem, was er vorher tut:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="3*"/><colspec colwidth="8*"/>
+        <thead>
+          <row><entry>Befehl</entry><entry>was <function>cli.tool_main</function> tut</entry></row>
+        </thead>
+        <tbody>
+          <row><entry>keiner</entry><entry><function>repl.main</function> (<xref linkend="dev-cli-repl"/>)</entry></row>
+          <row><entry><literal>run</literal></entry><entry>nimmt <option>--gpu</option> nur unmittelbar nach dem Befehl an; <function>tool.fetch_declared</function>, <function>tool.prepare_interfaces</function>, dann <function>cli.run</function> mit <property>jit_program</property> und den Argumenten ab der Datei als denen des Programms</entry></row>
+          <row><entry><literal>test</literal></entry><entry>holt und bereitet vor wie <literal>run</literal>; <function>cli.run</function> mit <property>test_mode</property>; von den Argumenten nach der Datei schaltet <option>--list</option> das Feld <property>test_list</property> ein, und jedes andere ist der Filter (von zweien das letzte)</entry></row>
+          <row><entry><literal>build</literal></entry><entry><function>cli.parse_args</function> über die Argumente nach dem Befehl, der deshalb jede Option von <command>scalyc</command> annimmt; schaltet <property>tool_build</property> ein; <function>tool.fetch_declared</function>, <function>tool.prepare_packages</function>; ohne <option>-o</option> wird die Ausgabe nach der Datei benannt (<function>cli.extract_program_name</function>); <function>cli.run</function></entry></row>
+          <row><entry><literal>new</literal></entry><entry><function>tool.new_project</function> (<xref linkend="dev-cli-new"/>)</entry></row>
+          <row><entry><literal>clean</literal></entry><entry><function>tool.clean</function> (<xref linkend="dev-cli-clean-only"/>)</entry></row>
+          <row><entry><literal>update</literal></entry><entry><function>tool.update</function>; meldet es, wenn die Datei kein geholtes Paket benutzt</entry></row>
+          <row><entry><literal>next</literal></entry><entry><function>tool.next_version</function> (<xref linkend="dev-cli-next"/>)</entry></row>
+          <row><entry><literal>publish</literal></entry><entry><option>--check</option> an beliebiger Stelle unter den Argumenten, höchstens ein weiteres Wort, das Remote (ohne Angabe <literal>origin</literal>); <function>tool.publish_run</function> (<xref linkend="dev-cli-publish"/>)</entry></row>
+          <row><entry><literal>install</literal></entry><entry>ohne Argumente <function>tool.list_installed</function>; mit drei oder vier Argumenten <function>tool.install</function> (<xref linkend="dev-cli-install"/>)</entry></row>
+          <row><entry><literal>uninstall</literal></entry><entry><function>tool.uninstall</function></entry></row>
+          <row><entry><literal>help</literal>, <option>-h</option>, <option>--help</option></entry><entry><function>cli.print_tool_usage</function>, Status 0</entry></row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>So gibt das Programm seine Aufrufübersicht aus; sie ist die Liste,
+      in die ein neuer Befehl eingetragen wird:</para>
+    <programlisting language="sh">scaly help</programlisting>
+    <screen>Usage: scaly                            the REPL
+       scaly run [--gpu] &lt;file&gt; [arguments]   compile and run a program
+       scaly build &lt;file&gt; [-o &lt;out&gt;] [--release]   build an executable
+             --pgo-train          ... instrumented: its run writes default.profraw ($LLVM_PROFILE_FILE)
+             --pgo &lt;profile&gt;      ... optimised with that profile
+             --export             ... every definition kept and visible: a program that runs others in process
+             --library            a library instead: the routines the file exports (extern with a body), no program (--target wasm32-wasip1)
+             --target &lt;t&gt;, -g, -mcpu=&lt;cpu&gt;, -L&lt;path&gt;, -l&lt;name&gt;   as scalyc takes them
+       scaly test &lt;file&gt; [filter]       run its test functions
+       scaly new &lt;name&gt; [--lib]         a directory with a root file: a program, with --lib a package
+       scaly install &lt;source&gt; &lt;package&gt; &lt;version&gt; [program]   build the programs a package offers (its programs/) from git
+       scaly install                    what was installed so
+       scaly uninstall &lt;program&gt;        remove one of them
+       scaly clean                      empty the cache of compiled packages and interfaces (they are made again when needed)
+       scaly update &lt;file&gt;              fetch again the packages it uses whose version is not published yet (taken from their head)
+       scaly publish [remote]           record the new versions of the packages here as published, commit and push (origin)
+       scaly publish --check [remote]   ... only check: no published version changed, each new number says its change
+       scaly next &lt;package&gt; &lt;version&gt;   begin a package's next version: rename its directory, and what names it follows
+
+The compiler with a command line like a C compiler's is scalyc,
+the language server scalyls.</screen>
+
+    <section xml:id="dev-cli-find">
+      <title>Wie ein Paket gefunden wird</title>
+      <para><indexterm significance="preferred"><primary><function>Modeler.package_directory</function></primary></indexterm><indexterm><primary>Pakete</primary><secondary>wo der Compiler eines sucht</secondary></indexterm><indexterm><primary><envar>SCALY_PROJECT</envar></primary></indexterm><indexterm><primary><envar>SCALY_PACKAGES</envar></primary></indexterm>Die Frage „Wo ist das Paket <replaceable>Name</replaceable> in der
+        Version <replaceable>Version</replaceable>?“ beantwortet eine einzige
+        Prozedur des Compilers, <function>Modeler.package_directory</function>,
+        und auch das Werkzeug fragt sie; die beiden können sich also nicht
+        widersprechen. Sie versucht der Reihe nach drei Stellen
+        (<xref linkend="mod-package"/> nennt sie dem Benutzer):</para>
+      <orderedlist>
+        <listitem><para>die Installation:
+          <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>
+          im Home (<function>Modeler.scaly_home_base</function>, leer, wenn
+          <envar>SCALY_HOME</envar> nicht gesetzt ist);</para></listitem>
+        <listitem><para>das Projekt: derselbe Pfad unter
+          <function>Modeler.project_base</function> – dem Verzeichnis, in dem
+          das Programm läuft, sofern nicht <envar>SCALY_PROJECT</envar> ein
+          anderes nennt; das tut nur <command>scaly publish</command>, für die
+          Dauer eines Kompiliervorgangs
+          (<xref linkend="dev-cli-publish"/>);</para></listitem>
+        <listitem><para>bei einer Deklaration, die eine Quelle nennt, das, was
+          von dort geholt wurde:
+          <function>Modeler.fetched_directory</function>, unter
+          <function>Modeler.fetched_base</function> – dem Verzeichnis, das
+          <envar>SCALY_PACKAGES</envar> nennt, sonst
+          <filename role="made">.scaly/packages</filename> im
+          Benutzerverzeichnis –, und dort unter der Quelle als Pfad
+          (<function>Modeler.source_path</function>), gefolgt von
+          <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>.</para></listitem>
+      </orderedlist>
+      <para>An den ersten beiden Stellen ist die verlangte Version auch
+        gegenüber dem, was dort liegt, ein Minimum
+        (<function>Modeler.version_at</function>): Hat die Version selbst
+        kein Verzeichnis, so tritt die höchste Version ihrer Versionslinie,
+        die nicht niedriger ist, an ihre Stelle. Ein Paket liegt an einer
+        Stelle, wenn sein Verzeichnis die Wurzeldatei enthält
+        (<function>Modeler.has_package_root</function>). Die Prozedur sieht
+        nur nach. Sie holt nie etwas, und wenn sie nichts findet, liefert
+        sie den Pfad in der Installation – bei einer Deklaration mit einer
+        Quelle die Stelle, an die das Holen das Paket legen würde –, und der
+        Lader meldet das Paket dann als fehlend.</para>
+      <para>Welche Version eines Pakets ein ganzes Programm nimmt, entscheidet
+        vorher <function>Modeler.select_versions</function>: Die Routine liest
+        jede Deklaration, die von der Wurzeldatei aus zu erreichen ist, und von
+        jedem Paket bleibt je Versionslinie die höchste Version. Das Werkzeug
+        lässt sich diese Auswahl für ein Programm geben und reicht sie an jeden
+        Kompiliervorgang weiter, den es für ein Paket startet
+        (<property>Options.selected_versions</property>). Wie der Lader ein
+        gefundenes Paket liest – über seine Schnittstelle im Cache oder aus
+        seinen Quellen –, ist das Thema von
+        <xref linkend="dev-modeler"/>.</para>
+    </section>
+
+    <section xml:id="dev-cli-fetch">
+      <title>Das Holen</title>
+      <para><indexterm significance="preferred"><primary><function>tool.fetch_package</function></primary></indexterm><indexterm><primary><function>tool.fetch_declared</function></primary></indexterm><indexterm><primary>Holen eines Pakets</primary></indexterm><indexterm><primary><command>git</command></primary></indexterm><function>tool.fetch_declared</function> läuft vor
+        <literal>run</literal>, <literal>test</literal> und
+        <literal>build</literal> und für jedes Programm, das
+        <literal>install</literal> baut. Die Prozedur liest die Pakete, die
+        eine Wurzeldatei deklariert
+        (<function>Modeler.declared_packages</function>), und fragt für jedes
+        <function>Modeler.package_directory</function>, wo es ist – mit der
+        Quelle, die die Deklaration nennt, oder, wenn sie keine nennt und in
+        einem geholten Paket steht, mit der Quelle, aus der ihre eigene Datei
+        kam (<function>Modeler.inherited_source</function>). Nur wenn es eine
+        Quelle gibt und die gelieferte Stelle im Verzeichnis der geholten
+        Pakete liegt und keine Wurzeldatei enthält, ruft sie
+        <function>tool.fetch_package</function> auf; danach macht sie mit der
+        Wurzeldatei dieses Pakets weiter. Eine Liste der schon gelesenen
+        Wurzeldateien sorgt dafür, dass der Gang ein Ende hat.</para>
+      <para><function>tool.fetch_package</function> legt ein Paket allein
+        mit <command>git</command> ab. Ein Aufruf, der aus einem
+        benennbaren Grund scheitern kann, geht über
+        <function>tool.quiet</function>; es hält in einer Datei fest, was der
+        Befehl ausgibt, damit sich dessen erste Zeile in einer Fehlermeldung
+        zitieren lässt. Die Schritte, mit der Quelle als Adresse
+        (<function>tool.source_url</function>):</para>
+      <orderedlist>
+        <listitem><para>Ein bloßes Repository (bare)
+          <filename role="made">.git-store</filename> wird für jede Quelle
+          einmal angelegt, neben der Stelle, an der ihre Pakete liegen werden,
+          und die Spitze der Quelle wird mit der Tiefe eins
+          hineingeholt.</para></listitem>
+        <listitem><para>Die Liste der veröffentlichten Versionen des Pakets
+          wird aus dieser Spitze gelesen
+          (<xref linkend="dev-packages-published"/>). Eine Version, die in ihr
+          steht, wird noch einmal geholt, aus dem Commit ihrer Zeile; eine, die
+          nicht in ihr steht, wird von der Spitze
+          genommen.</para></listitem>
+        <listitem><para>Der git-Tree von
+          <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable></filename>
+          in diesem Commit wird abgefragt. Eine veröffentlichte Version,
+          deren git-Tree nicht der ist, den ihre Zeile nennt, wird
+          abgelehnt. Ebenso eine Version, die hier schon einmal mit einem
+          anderen git-Tree geholt wurde: Die Datei
+          <filename role="made"><replaceable>Version</replaceable>.fetched</filename>
+          neben dem Verzeichnis enthält den Commit, den git-Tree, die Quelle
+          und die Angabe, ob die Version veröffentlicht war.</para></listitem>
+        <listitem><para>Das eine Verzeichnis wird in eine eigens dafür
+          angelegte Arbeitskopie ausgecheckt und durch Umbenennen an seine
+          Stelle gebracht; seine Dateien werden schreibgeschützt, wenn das
+          System <command>chmod</command> hat, und die Datei mit den Angaben
+          wird geschrieben.</para></listitem>
+        <listitem><para>Hat das Paket Dateien in C oder Assembler, die für die
+          Zielplattform dieses Rechners bestimmt sind, so meldet das eine Zeile
+          auf der Standardfehlerausgabe: Gleich läuft fremdes C durch den
+          Compiler dieses Rechners.</para></listitem>
+      </orderedlist>
+      <para><indexterm><primary><function>tool.update</function></primary></indexterm><function>tool.update</function> durchläuft für
+        <command>scaly update</command> dieselben Deklarationen. Ein geholtes
+        Paket, das laut den Angaben daneben veröffentlicht war, bleibt, wie es
+        ist; jedes andere legt <function>tool.update_one</function> mitsamt
+        diesen Angaben beiseite, holt es neu und legt die alte Kopie zurück,
+        wenn das scheitert; eines, das noch nicht da ist, wird geholt.</para>
+    </section>
+
+    <section xml:id="dev-cli-cache">
+      <title>Der Build-Cache</title>
+      <para><indexterm significance="preferred"><primary>Build-Cache</primary></indexterm><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm><indexterm><primary><function>Modeler.cache_root</function></primary></indexterm>Der Cache ist ein einziges flaches Verzeichnis:
+        <function>Modeler.cache_root</function> liefert das Verzeichnis, das
+        <envar>SCALY_CACHE</envar> nennt, sonst
+        <filename role="made">.scaly/cache</filename> in dem Verzeichnis,
+        das <envar>HOME</envar> nennt (fehlt diese Variable, in dem, das
+        <envar>USERPROFILE</envar> nennt). Was ein Benutzer davon sieht,
+        steht in <xref linkend="mod-package-cache"/>. Was zu einem Paket
+        gehört, heißt
+        <replaceable>Paket</replaceable><literal>-</literal><replaceable>Version</replaceable><literal>-</literal><replaceable>Schlüssel</replaceable>
+        mit einer Endung, und der Schlüssel besteht aus sechzehn
+        hexadezimalen Ziffern. Nach <command>scaly build</command> für ein
+        Programm, das nur die Standardbibliothek benutzt, enthält der Cache
+        auf einem Mac mit Apple Silicon:</para>
+      <screen>scaly-0.2.1-744fb3e24df94b3a-scaly-fiber-eio.c.o
+scaly-0.2.1-744fb3e24df94b3a-scaly-fiber-fcontext_arm64.S.o
+scaly-0.2.1-744fb3e24df94b3a-scaly-gpu-gpu_darwin.c.o
+scaly-0.2.1-744fb3e24df94b3a-scaly-memory-panic.c.o
+scaly-0.2.1-744fb3e24df94b3a-scaly-time-ctime.c.o
+scaly-0.2.1-744fb3e24df94b3a.defs
+scaly-0.2.1-744fb3e24df94b3a.o
+scaly-0.2.1-b5b71612b8e0d2ad.iface</screen>
+      <para>Das sind die Objektdatei aus dem Scaly-Code des Pakets, die Liste
+        dessen, was sie definiert, eine Objektdatei für jede Datei in C oder
+        Assembler, die für die Zielplattform bestimmt ist
+        (<xref linkend="dev-packages-native"/>), und – ein Verzeichnis, unter
+        einem eigenen Schlüssel – die Schnittstelle des Pakets. Die Ziffern
+        gehören zu einem bestimmten Compiler und einem bestimmten Stand des
+        Pakets; ändert sich eines von beiden, sind es andere. In den Schlüssel
+        der Schnittstelle geht auch das Verzeichnis des Pakets ein
+        (<function>Modeler.interface_home</function>); dasselbe Paket an einer
+        anderen Stelle hat also einen anderen.</para>
+      <para><indexterm><primary><function>tool.package_base</function></primary></indexterm><indexterm><primary><function>tool.package_key</function></primary></indexterm><indexterm><primary><function>tool.compile_package</function></primary></indexterm><function>tool.package_base</function> bildet den Namen ohne seine
+        Endung und <function>tool.package_key</function> den Schlüssel: einen
+        FNV-Hash über</para>
+      <itemizedlist>
+        <listitem><para>den Stempel des laufenden Compilers,
+          <function>Modeler.compiler_stamp</function> – die globale Variable
+          <literal>scaly_package_stamp</literal>, in die der Emitter, wenn er
+          den Compiler kompiliert, einen Hash über dessen eigene IR
+          einträgt;</para></listitem>
+        <listitem><para>das Tripel der Zielplattform
+          (<function>tool.target_triple</function>: das, das
+          <option>--target</option> genannt hat, sonst das des
+          Hosts);</para></listitem>
+        <listitem><para>die Ausführung: <literal>O2</literal>, der Prozessor,
+          den <option>-mcpu=</option> genannt hat, und
+          <literal>+gpu</literal> bei <option>--gpu</option> – beides wirkt
+          sich auf den Code des Pakets aus;</para></listitem>
+        <listitem><para>die Abhängigkeiten des Pakets, wie sie für dieses
+          Programm sind, <function>Modeler.dependency_text</function>: für
+          jedes Paket, das es deklariert, die gewählte Version und die
+          Prüfsumme der Schnittstelle jenes Pakets im Cache oder, wenn der
+          Cache keine Schnittstelle hat, die seiner Dateien;</para></listitem>
+        <listitem><para>jede Datei des Pakets mit ihrem Pfad, aufsummiert,
+          damit es nicht auf die Reihenfolge ankommt, in der das Dateisystem
+          sie auflistet (<function>Modeler.files_sum</function> über
+          <function>Modeler.package_files</function>: der Verzeichnisbaum
+          ohne ein Verzeichnis <filename role="made">interface</filename>
+          auf der obersten Ebene und ohne jeden Namen, der mit
+          <literal>_</literal> oder einem Punkt beginnt).</para></listitem>
+      </itemizedlist>
+      <para>Für <command>scaly build</command> ruft <function>cli.run</function>
+        die Prozedur <function>tool.package_objects</function> auf, mit den
+        Namen und Wurzeldateien der Pakete des Modells – und mit der
+        Standardbibliothek dazu, wenn das Programm sie nicht geladen hat, denn
+        jedes Programm braucht das Laufzeitsystem. Für jedes Paket ruft sie
+        ihrerseits <function>tool.compile_package</function> auf. Diese
+        Prozedur kehrt sofort zurück, wenn die Objektdatei und die
+        Liste der Definitionen da sind
+        (<function>tool.package_compiled</function>); sonst legt sie für die
+        Wurzeldatei des Pakets ein <classname>Options</classname> an – eine
+        Objektdatei, auf Stufe 2, mit der Linkage einer Bibliothek, ohne Tests,
+        in Teilen, gegen die Auswahl des Programms; die Standardbibliothek ohne
+        das Prelude, jedes andere Paket mit dem Prelude als extern – und ruft
+        <function>cli.run</function> auf. Fehlt die Schnittstelle des Pakets im
+        Cache (<function>tool.interface_wanted</function>), so wird sie im
+        selben Lauf geschrieben. Dann fügt
+        <function>tool.native_objects</function> die Objektdateien der C- und
+        Assembler-Dateien des Pakets hinzu; die fehlenden lässt es von dem Compiler kompilieren, der auch linkt.
+        Zuletzt liest <function>tool.check_definitions</function> die Listen
+        der Definitionen und lehnt zwei Pakete ab, die dasselbe Symbol
+        definieren (<xref linkend="dev-cli-definitions"/>).</para>
+      <para><indexterm><primary><function>tool.prepare_packages</function></primary></indexterm>Davor, und noch vor dem Kompilieren des Programms selbst, hat
+        <function>tool.prepare_packages</function> die Pakete durchlaufen, die
+        das Programm erreicht (<function>tool.collect_packages</function>; was
+        ein Paket deklariert, kommt vor dem Paket selbst). Es bildet die
+        Prüfsumme über die Dateien jedes Pakets einmal und hinterlässt die
+        Prüfsummen in der Umgebung (<envar>SCALY_PACKAGE_SUMS</envar>), wo die
+        Schlüssel, die später im selben Prozess gebildet werden, sie finden;
+        und es sorgt dafür, dass jedes Paket seine Schnittstelle im Cache hat,
+        bevor das Programm geprüft wird. Bei <command>scaly build</command>
+        wird ein Paket, dem sowohl die Schnittstelle als auch die Objektdatei
+        fehlt, jetzt kompiliert, damit ein einziger Lauf beide schreibt; bei
+        <literal>run</literal> und <literal>test</literal>
+        (<function>tool.prepare_interfaces</function>) wird nur die
+        Schnittstelle geschrieben.</para>
+
+      <section xml:id="dev-cli-cache-release">
+        <title>Ein Release-Build</title>
+        <para><indexterm><primary>Release-Build</primary></indexterm><indexterm><primary><function>tool.program_object</function></primary></indexterm>Bei <command>scaly build --release</command> kommt ein Paket aus
+          demselben Cache, aber als nicht optimierter Bitcode – derselbe
+          Name mit der Endung <literal>.bc</literal>, geschrieben mit
+          <property>Options.bitcode</property> –, und der Emitter linkt ihn
+          in das Modul des Programms, jedes Paket vor denen, von denen es
+          abhängt, bevor das Ganze als ein einziges Modul optimiert und
+          erzeugt wird. Die C- und Assembler-Dateien bleiben Objektdateien.
+          Auch die optimierte Objektdatei des Programms wird aufbewahrt, als
+          <replaceable>Programm</replaceable><literal>-program-</literal><replaceable>Schlüssel</replaceable><literal>.o</literal>:
+          <function>tool.program_object</function> bildet ihren Schlüssel
+          aus dem Stempel des Compilers, einem Hash über das Modul des
+          Programms selbst als Bitcode, dem Tripel, dem Prozessor, der
+          Angabe, ob <option>--export</option> verlangt ist, und den Namen
+          der Bitcode-Dateien der Pakete, von denen jeder den Schlüssel
+          seines Pakets enthält. Ein Build, bei dem sich nichts geändert
+          hat, findet die Objektdatei und linkt keinen Bitcode hinein,
+          optimiert nichts und erzeugt nichts; nur das Programm wird
+          gelinkt. Mit einem Profil, ob es im Trainingslauf entsteht oder
+          benutzt wird, wird nichts aufbewahrt: Der Inhalt des Profils geht
+          nicht in den Schlüssel ein.</para>
+      </section>
+
+      <section xml:id="dev-cli-cache-jit">
+        <title>Ein Lauf</title>
+        <para><indexterm><primary><function>tool.jit_package_objects</function></primary></indexterm><literal>run</literal>, <literal>test</literal>,
+          <option>--jit</option> und <option>--run</option> führen das Programm
+          im Prozess des Compilers selbst aus, und die Standardbibliothek ist
+          dort schon vorhanden: Sie ist in den Compiler gelinkt. Jedes andere
+          Paket, das das Programm benutzt, wird in den Cache kompiliert, als
+          Objektdatei, die der Linker im Prozess hinzufügt
+          (<function>cli.compile_jit_dependencies</function>,
+          <function>tool.jit_package_objects</function>,
+          <function>cli.compile_dep_package_to_object</function>). Im Schlüssel
+          steht als Ausführung <literal>jit</literal> anstelle der Stufe und
+          des Prozessors, und die Dateien enden auf <literal>.jit.o</literal>,
+          <literal>.jit.defs</literal> und <literal>.jit.syms</literal> – die
+          letzte enthält die kodierten Namen (Name Mangling), die die
+          Objektdatei definiert und die der Lauf nicht durch Stubs ersetzen
+          darf. Ein Programm, das mit einem eigenen Paket erst ausgeführt und
+          dann gebaut wird, hinterlässt beide Ausführungen
+          nebeneinander:</para>
+        <screen>shapes-0.1.0-4d03c3a864c12c8a.defs
+shapes-0.1.0-4d03c3a864c12c8a.o
+shapes-0.1.0-5deb09109e8a871c.jit.defs
+shapes-0.1.0-5deb09109e8a871c.jit.o
+shapes-0.1.0-5deb09109e8a871c.jit.syms
+shapes-0.1.0-b61d63ecf2ac9250.iface</screen>
+      </section>
+
+      <section xml:id="dev-cli-libraries">
+        <title>C-Bibliotheken</title>
+        <para><indexterm><primary>C-Bibliotheken, finden</primary></indexterm><indexterm><primary><envar>SCALY_LIBRARY_PATH</envar></primary></indexterm><indexterm><primary><function>tool.find_library</function></primary></indexterm>Die C-Bibliotheken zu finden, die eine Wurzeldatei nennt, ist Sache
+          des Werkzeugs; wo es sucht und in welcher Reihenfolge, steht in
+          <xref linkend="dev-packages-native"/>. Im Code sind das fünf
+          Prozeduren: <function>tool.declared_libraries</function> parst eine
+          Wurzeldatei noch einmal, um die Deklaration zu lesen, die der
+          Compiler ignoriert; <function>tool.libraries_of</function> sammelt
+          die eigenen Bibliotheken des Programms und danach die seiner Pakete,
+          vom zuletzt geladenen bis zum ersten;
+          <function>tool.find_library</function> liefert das Verzeichnis, in
+          dem eine Bibliothek liegt, oder nichts;
+          <function>tool.library_flags</function> bildet die Flags für das
+          Linken und die Include-Flags für die C-Dateien der Pakete; und
+          <function>tool.load_libraries</function> lädt die Bibliotheken für
+          einen Lauf in den Prozess des Compilers selbst, wo der Linker im
+          Prozess die Symbole nachschlägt. Sowohl
+          <function>tool.package_objects</function> als auch
+          <function>tool.jit_package_objects</function> beginnen mit
+          ihnen.</para>
+      </section>
+    </section>
+
+    <section xml:id="dev-cli-test">
+      <title><command>scaly test</command></title>
+      <para><indexterm><primary><function>cli.is_test_function</function></primary></indexterm><indexterm><primary>Tests</primary><secondary>wie das Werkzeug sie findet</secondary></indexterm>Der Zweig von <function>cli.run</function> für
+        <property>Options.test_mode</property> steht nach dem Planner. Er
+        durchläuft die Funktionen des Plans und nimmt die, die
+        <function>cli.is_test_function</function> anerkennt: Sie heißen
+        <literal>test</literal> oder beginnen mit <literal>test_</literal>,
+        haben keinen Parameter, geben ein <literal>int</literal> zurück, haben
+        auch keinen Parameter für eine Speicherseite, stehen nicht in einer
+        Datei eines Pakets, das das Programm benutzt, und der Name, den das
+        Werkzeug zeigt, enthält den Filter
+        (<function>cli.label_of_test</function>, der Name mit Punkten,
+        zurückgewonnen aus dem kodierten). Mit
+        <property>Options.test_list</property> wird jede mit Name, Datei und
+        Zeile ausgegeben, durch Tabulatoren getrennt, und nichts läuft –
+        diese Form liest ein Editor für seine Liste der Tests. Sonst laufen alle
+        nacheinander in einer einzigen Sitzung des Linkers im Prozess
+        (<methodname>Emitter.jit_run</methodname> mit den Namen und ihren
+        angezeigten Formen), und der Status ist 1, wenn eine fehlgeschlagen
+        ist. Die eigenen Anweisungen der Datei laufen nicht.</para>
+      <para>Nach derselben Namensregel lässt <option>--no-tests</option>
+        Funktionen weg (<xref linkend="dev-cli-test-names"/>).</para>
+    </section>
+
+    <section xml:id="dev-cli-new">
+      <title><command>scaly new</command></title>
+      <para><indexterm><primary><function>tool.new_project</function></primary></indexterm><function>tool.new_project</function> schreibt eine einzige Datei und
+        sonst nichts: für ein Programm
+        <filename role="made"><replaceable>Name</replaceable>/<replaceable>Name</replaceable>.scaly</filename>,
+        für ein Paket (<option>--lib</option>)
+        <filename role="made"><replaceable>Name</replaceable>/packages/<replaceable>Name</replaceable>/0.1.0/<replaceable>Name</replaceable>.scaly</filename>
+        – die Stelle, an der der Compiler ein eigenes Paket eines Projekts
+        sucht und an der es auch beim Holen mit git erwartet wird. Die
+        Funktion und ihr Test kommen für beide aus
+        <function>tool.new_body</function>. Ein Name muss aus Buchstaben,
+        Ziffern und <literal>_</literal> bestehen und mit einem Buchstaben
+        beginnen (<function>tool.is_project_name</function>), denn aus ihm
+        werden eine Datei und ein Namensraum; ein Name, den es schon gibt,
+        wird abgelehnt.</para>
+      <programlisting language="sh">scaly new hello
+cd hello
+scaly test hello.scaly</programlisting>
+      <screen>created hello/hello.scaly
+  cd hello &amp;&amp; scaly run hello.scaly
+test test_greeting ... ok
+1 passed</screen>
+    </section>
+
+    <section xml:id="dev-cli-install">
+      <title><command>scaly install</command></title>
+      <para><indexterm><primary><function>tool.install</function></primary></indexterm><indexterm><primary><envar>SCALY_BIN</envar></primary></indexterm><indexterm><primary><filename role="made">.scaly-installed</filename></primary></indexterm><function>tool.install</function> holt das Paket, wie jedes
+        deklarierte, an die Stelle, die
+        <function>Modeler.fetched_directory</function> nennt. Die Programme,
+        die es anbietet, sind die Dateien mit der Endung
+        <literal>.scaly</literal> in seinem Verzeichnis
+        <filename role="made">programs</filename>, oder das eine, das genannt
+        wurde. Jedes wird, nach <function>tool.fetch_declared</function> für
+        seine eigenen Deklarationen, von <function>cli.run</function> mit
+        <property>tool_build</property> und <property>release</property> gebaut
+        und in das Verzeichnis geschrieben, das
+        <function>tool.install_bin</function> liefert: das, das
+        <envar>SCALY_BIN</envar> nennt; sonst bei einer installierten Toolchain
+        – einem Home, das ein Verzeichnis
+        <filename role="made">libexec</filename> hat – das
+        <filename role="made">bin</filename> neben diesem Home; sonst
+        <filename role="made">.scaly/bin</filename> im Benutzerverzeichnis. Ein
+        Programm, das sich nicht bauen lässt, wird gezählt, und die anderen
+        werden trotzdem gebaut; der Status ist 1, wenn eines gescheitert ist.
+        Sind alle gebaut, so prüft <function>tool.on_path</function>, ob dieses
+        Verzeichnis im <envar>PATH</envar> steht – verglichen wird, wie es
+        geschrieben ist, abgesehen von der Art des Schrägstrichs und, wenn
+        Semikolons die Liste trennen, von Groß- und Kleinschreibung –, und wenn
+        nicht, sagt das ein Hinweis.</para>
+      <para>Was installiert wurde, wird in diesem Verzeichnis in der Datei
+        <filename role="made">.scaly-installed</filename> festgehalten, je
+        Programm eine Zeile mit Programm, Paket, Version und Quelle
+        (<function>tool.record_installed</function>).
+        <function>tool.list_installed</function> gibt nur diese Liste aus,
+        und <function>tool.uninstall</function> entfernt ein Programm nur,
+        wenn sie es nennt
+        (<xref linkend="dev-cli-uninstall-record"/>).</para>
+    </section>
+
+    <section xml:id="dev-cli-next">
+      <title><command>scaly next</command></title>
+      <para><indexterm significance="preferred"><primary><function>tool.next_version</function></primary></indexterm><function>tool.next_version</function> beginnt die nächste Version eines
+        Pakets in dem Repository, in dem es läuft (wann sie fällig ist,
+        steht in <xref linkend="dev-packages-versions"/>). Mit Status 2
+        lehnt es ein Verzeichnis ab, das in keinem git-Repository liegt oder
+        nicht dessen Wurzel mit
+        <filename role="made">packages/<replaceable>Paket</replaceable></filename>
+        darin ist; und mit Status 1 einen Paketnamen, der kein einfacher
+        Name ist, eine Version, die nicht aus drei Zahlen besteht, ein Paket
+        ohne ein Verzeichnis für eine Version, eine Version, die nicht höher
+        ist als das höchste Verzeichnis dort
+        (<function>Modeler.version_newer</function>), und ein Repository mit
+        Änderungen, die in keinem Commit stehen – das Umbenennen soll eine
+        Änderung für sich sein. Dann:</para>
+      <orderedlist>
+        <listitem><para><command>git mv</command> benennt das Verzeichnis der
+          höchsten Version auf die neue Nummer um;</para></listitem>
+        <listitem><para><command>git grep</command> listet jede von git
+          verwaltete Textdatei auf, die den Pfad des alten Verzeichnisses
+          enthält, und <function>tool.renamed_text</function> schreibt den Pfad
+          in jeder um – nur nicht in einer Datei, die
+          <function>tool.is_frozen_file</function> nennt: einer Liste
+          <filename role="made">published</filename> oder einer Datei in einer
+          veröffentlichten Version eines anderen Pakets;</para></listitem>
+        <listitem><para>ein zweites <command>git grep</command> sucht die alte
+          Nummer zwischen zwei Schrägstrichen, und
+          <function>tool.spells_loosely</function> wählt die Dateien aus, in
+          denen vor ihr etwas anderes steht als ein ausgeschriebenes
+          Paketverzeichnis – ein Pfad, der mit einer Variablen gebildet ist.
+          Bis zu zwölf werden als Dateien aufgelistet, die nicht umgeschrieben
+          wurden;</para></listitem>
+        <listitem><para>eine Zeile sagt, ob die alte Version veröffentlicht war
+          (sie bleibt, was sie war, in ihrem Commit) oder nicht (dann hat das
+          Umbenennen sie nur neu nummeriert).</para></listitem>
+      </orderedlist>
+      <para>Ein Commit wird nicht angelegt. Auch die Deklarationen bleiben
+        unangetastet: Eine deklarierte Version ist ein Minimum, und
+        <function>Modeler.version_at</function> findet für sie das neue
+        Verzeichnis.</para>
+    </section>
+
+    <section xml:id="dev-cli-publish">
+      <title><command>scaly publish</command></title>
+      <para><indexterm significance="preferred"><primary><function>tool.publish_run</function></primary></indexterm><indexterm><primary><function>tool.publish_compare</function></primary></indexterm><indexterm><primary>öffentliche Oberfläche eines Pakets</primary></indexterm><function>tool.publish_run</function> ist die Prüfung und, mit seinem
+        zweiten Parameter, das Schreiben. Die Regeln, die es sichert, gelten
+        für jeden Benutzer (<xref linkend="mod-package-versions"/>), und für
+        diesen Quellbaum stehen sie in <xref linkend="dev-packages-versions"/>;
+        hier steht, wie es sie sichert. Es läuft in der Wurzel eines
+        Repositorys, das ein Verzeichnis <filename>packages/</filename> hat,
+        und beginnt mit <command>git fetch</command> für die Spitze des
+        Remotes; ohne ein Repository, in einem anderen Verzeichnis als dessen
+        Wurzel oder ohne Antwort des Remotes ist der Status 2. Es befasst sich
+        nur mit Paketen, von denen dieses Repository eine Datei verwaltet
+        (<function>tool.repository_has</function>); ein Paket, das aus einer
+        anderen Arbeitskopie verlinkt ist, wird also nicht geprüft. Dann folgen
+        zwei Runden:</para>
+      <orderedlist>
+        <listitem><para><emphasis>Nichts Veröffentlichtes hat sich
+          geändert.</emphasis> Für jedes Paket wird die Liste an der Spitze des
+          Remotes mit <command>git show</command> gelesen, und jede ihrer
+          Zeilen muss mit demselben Commit und demselben git-Tree in der
+          hiesigen Liste stehen
+          (<function>tool.published_field</function>). Und jede Version, die
+          die hiesige Liste nennt und deren Verzeichnis noch im Quellbaum
+          liegt, muss in einem Commit stehen, der git-Tree sein, den ihre Zeile
+          nennt (<command>git rev-parse</command>), und darf keine Änderung
+          enthalten, die in keinem Commit steht. Jeder Verstoß ergibt eine
+          Zeile; schon einer beendet den Befehl mit
+          Status 1.</para></listitem>
+        <listitem><para><emphasis>Jede neue Nummer sagt, was sich geändert
+          hat.</emphasis> Ein Verzeichnis einer Version ohne Zeile ist neu. Die
+          Version davor ist die höchste niedrigere, im Quellbaum oder in der
+          Liste, und <function>tool.publish_compare</function> vergleicht die
+          beiden; eine erste Version wird nur gemeldet.</para></listitem>
+      </orderedlist>
+      <para><function>tool.publish_compare</function> kompiliert beide Versionen
+        zu ihrer <emphasis>öffentlichen Oberfläche</emphasis> – den
+        Deklarationen allein, die der Compiler mit
+        <property>Options.emit_surface</property> schreibt
+        (<function>tool.surface_of</function>) –, bringt jede Datei in eine
+        Form mit einer Deklaration je Zeile
+        (<function>tool.surface_text</function>,
+        <function>tool.surface_lines</function>: ohne Kommentare, Folgen von
+        Leerzeichen zu einem zusammengezogen, vor jeder Zeile ihre Datei und
+        die Kette der Definitionen, die sie umgeben) und zählt die Zeilen der
+        alten, die der neuen fehlen, und umgekehrt
+        (<function>tool.surface_missing</function>). Ein Paket, das beide
+        Versionen deklarieren und das zu einer anderen Versionslinie
+        übergegangen ist, zählt als weggefallene Deklaration. Aus den beiden
+        Anzahlen und den beiden Nummern folgt die niedrigste Nummer, die die
+        neue Version haben darf; eine niedrigere wird abgelehnt, mit bis zu
+        drei der Deklarationen als Beispielen. Drei Dinge an dieser Prozedur
+        gehen leicht kaputt:</para>
+      <itemizedlist>
+        <listitem><para>Eine Version einer anderen Versionslinie
+          (<function>Modeler.version_compatible</function> verneint) wird
+          gar nicht verglichen, nur kompiliert: Ihre Nummer sagt bereits,
+          dass sich alles geändert haben kann, und die Version davor kann in
+          einer Sprache geschrieben sein, die der heutige Compiler nicht
+          mehr liest.</para></listitem>
+        <listitem><para>Die Version davor kann den Quellbaum verlassen haben.
+          Dann wird ihr Commit aus ihrer Zeile genommen, mit
+          <command>git worktree add</command> daneben ausgecheckt und
+          anschließend wieder entfernt; und für diesen einen Kompiliervorgang
+          nennt <envar>SCALY_PROJECT</envar> diese Arbeitskopie, damit die
+          Pakete, die die alte Version deklariert, im Quellbaum ihrer Zeit
+          gesucht werden und nicht in einem, der inzwischen weiter
+          ist.</para></listitem>
+        <listitem><para>Die Version davor wird mit
+          <property>Options.surface_lenient</property> kompiliert: Sie ist
+          veröffentlicht, und eine Prüfung, die der Compiler seither gelernt
+          hat, darf nicht verhindern, dass ihre Deklarationen gelesen werden.
+          Die neue Version wird streng kompiliert; eine, die sich nicht
+          kompilieren lässt, wird also abgelehnt.</para></listitem>
+      </itemizedlist>
+      <para><function>tool.publish_notes</function> fügt einen Hinweis an, nie
+        eine Ablehnung, wenn eine neue Version ein Paket deklariert, von dem
+        eine neuere Versionslinie veröffentlicht ist. Ohne
+        <option>--check</option> verlangt danach
+        <function>tool.publish_write</function>, dass unter
+        <filename>packages/</filename> nichts liegt, was in keinem Commit
+        steht, hängt an jede Liste die Zeile aus Version, aktuellem Commit und
+        git-Tree des Verzeichnisses an, legt für die Listen einen Commit an und
+        lädt ihn zum Remote hoch. Scheitert das Hochladen, so ist die Liste hier
+        in einem Commit festgehalten, und die Meldung sagt das.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-cli-repl">
+    <title>Die interaktive Sitzung</title>
+    <para><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/repl.scaly</filename></primary></indexterm><indexterm><primary>interaktive Sitzung</primary></indexterm><indexterm><primary><function>repl.run_entry</function></primary></indexterm><function>repl.main</function> ist eine Schleife über Eingaben
+      (<xref linkend="tut-repl"/> zeigt eine Sitzung). Eine Eingabe ist eine
+      Zeile und so viele weitere, wie es braucht, um ihre geschweiften, runden
+      und eckigen Klammern zu schließen (<function>repl.read_entry</function>,
+      <function>repl.open_count</function>), und dann so viele weitere, wie nötig
+      sind, bis der Parser nicht mehr ganz am Ende des Textes stehen bleibt
+      (<function>repl.incomplete</function>) – der Kopf einer Funktion wartet
+      also auf ihren Rumpf. Eine Eingabe, die mit einem Doppelpunkt beginnt,
+      ist ein Befehl (<function>repl.command</function>); keine Anweisung in
+      Scaly beginnt so.</para>
+    <para>Jede andere Eingabe führt <function>repl.run_entry</function> als
+      ganzes Programm aus. Die Sitzung bewahrt zwei Texte und eine Tabelle auf:
+      die bisher eingegebenen Definitionen, die bisher eingegebenen Anweisungen
+      (für <literal>:save</literal>) und eine Tabelle mit
+      <constant>REPL_SLOTS</constant> Plätzen, in der für jeden Wert, den die
+      Sitzung aufbewahrt (<classname>ReplValue</classname>), die Adresse seiner
+      Speicherzelle steht. Der Parser teilt die Eingabe in Deklarationen und
+      Anweisungen. Deklarationen allein werden einmal geplant, um zu sehen, ob
+      sie richtig sind, und kommen zu den Definitionen. Sind Anweisungen dabei,
+      so wird das Programm zusammengesetzt
+      (<function>repl.compose</function>): aus den Definitionen und einem
+      <function>main</function>. Diese Funktion bekommt die Tabelle als ihre
+      Argumente, bindet jeden Wert der Sitzung, den die Eingabe oder die
+      Definitionen nennen und den die Eingabe nicht neu bindet, als Referenz
+      auf seine Speicherzelle und enthält danach die Anweisungen der Eingabe.
+      <function>repl.process</function> kompiliert das Programm
+      zweimal:</para>
+    <orderedlist>
+      <listitem><para>als Probe, die nur geplant wird.
+        <function>repl.learn</function> liest aus ihrem Plan den Typ jedes
+        Namens, den die Eingabe bindet, und den ihrer letzten Anweisung, wenn
+        diese ein Ausdruck mit einem Wert ist
+        (<classname>ReplProbe</classname>);</para></listitem>
+      <listitem><para>für den Lauf: dasselbe Programm, in dem der letzte
+        Ausdruck an <literal>it</literal> gebunden ist, mit einem Schlussteil,
+        der jede neue Bindung in eine Speicherzelle der Tabelle kopiert; es
+        wird erzeugt und im Prozess ausgeführt.</para></listitem>
+    </orderedlist>
+    <para>Ein Wert bleibt, wo seine Eingabe ihn angelegt hat. Der Emitter wird
+      angewiesen, die Seite des Frames von <function>main</function> bei jeder
+      Eingabe zu behalten
+      (<property>EmitterConfig.keep_main_frame</property>), und eine spätere
+      Eingabe liest und schreibt den Wert durch die Referenz auf seine
+      Speicherzelle; nichts wird also zweimal berechnet, und eine Zuweisung
+      bleibt bestehen. Was die Sitzung dann zeigt, erzeugen
+      <function>repl.show</function> und <function>repl.value_text</function>;
+      sie lesen die Speicherzelle nach dem Text des Typs und zerlegen einen
+      Record Feld für Feld (<classname>ReplField</classname>). Eine Diagnose
+      wird auf die Eingabe zurückgerechnet
+      (<function>repl.report</function>): Jede Eingabe wird unter demselben
+      Dateinamen kompiliert, und der Offset, an dem die Eingabe im
+      zusammengesetzten Programm beginnt, wird abgezogen.</para>
+
+    <section xml:id="dev-cli-lineedit">
+      <title>Der Zeileneditor</title>
+      <para><indexterm significance="preferred"><primary><filename>packages/scalyc/0.2.1/scalyc/lineedit.scaly</filename></primary></indexterm><indexterm><primary><function>lineedit.read_line</function></primary></indexterm><indexterm><primary>Verlauf der interaktiven Sitzung</primary></indexterm>Zu einer Zeile kommt die Sitzung nur über
+        <function>lineedit.read_line</function>. Es fragt das Laufzeitsystem,
+        ob die Standardeingabe ein Terminal ist und ob es sich in den Raw-Modus
+        schalten lässt; ist eine der beiden Antworten nein, ruft es
+        <function>lineedit.read_plain</function> auf, das die
+        Eingabeaufforderung schreibt und Bytes bis zum Zeilenvorschub liest,
+        wobei ein Wagenrücklauf davor wegfällt. An einem Terminal liest es Byte
+        für Byte, führt die Zeile und eine Schreibmarke mit und zeichnet die
+        Zeile nach jedem Tastendruck neu
+        (<function>lineedit.redraw</function>); die Schreibmarke bewegt sich um
+        Zeichen von UTF-8, nicht um Bytes
+        (<function>lineedit.char_start</function>,
+        <function>lineedit.char_end</function>). Im Raw-Modus ist das Terminal
+        nur, solange eine Zeile gelesen wird. Der Kopf der Datei führt die
+        Tasten auf.</para>
+      <para>Eine Zeile, die an einem Terminal eingegeben wurde, wird gemerkt
+        (<function>lineedit.remember</function>): in der Liste der Sitzung und
+        in der Datei <filename role="made">.scaly/history</filename> im
+        Benutzerverzeichnis (<function>lineedit.history_file</function>), von
+        der die letzten <constant>HISTORY_KEPT</constant> Zeilen aufbewahrt
+        werden und die <function>lineedit.load_history</function> zu Beginn
+        einer Sitzung liest. Eine Zeile, die der vorigen gleicht, wird nicht
+        zweimal gemerkt.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-cli-env">
+    <title>Die Variablen, die die Frontends lesen</title>
+    <para><indexterm significance="preferred"><primary>Umgebungsvariablen</primary></indexterm>Dies sind alle Umgebungsvariablen, nach denen
+      <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>,
+      <filename>packages/scalyc/0.2.1/scalyc/tool.scaly</filename>,
+      <filename>packages/scalyc/0.2.1/scalyc/repl.scaly</filename> und
+      <filename>packages/scalyc/0.2.1/scalyc/lineedit.scaly</filename> fragen,
+      und die, nach denen der <literal>Modeler</literal> fragt, wenn er Pakete
+      und den Cache sucht. Der <literal>Modeler</literal> liest noch eine
+      weitere, wenn er ein Paket lädt,
+      <envar>SCALY_REQUIRE_INTERFACES</envar>; <xref linkend="dev-packages"/>
+      erklärt sie. Die übrigen Module des Compilers lesen eigene Schalter, mit
+      denen sich etwas ausprobieren oder verfolgen lässt.</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="3*"/><colspec colwidth="8*"/>
+        <thead>
+          <row><entry>Variable</entry><entry>wer sie liest und wofür</entry></row>
+        </thead>
+        <tbody>
+          <row><entry><envar>SCALY_HOME</envar></entry><entry><function>Modeler.scaly_home_base</function>, <function>cli.runtime_archive_path</function>, <function>cli.wasm_link</function>: die Installation. <function>cli.adopt_home</function> setzt sie, wenn sie nicht gesetzt ist.</entry></row>
+          <row><entry><envar>SCALY_CACHE</envar></entry><entry><function>Modeler.cache_root</function>: der Build-Cache. <function>tool.clean</function> prüft, ob sie gesetzt ist.</entry></row>
+          <row><entry><envar>SCALY_PACKAGES</envar></entry><entry><function>Modeler.fetched_base</function>: wo geholte Pakete liegen.</entry></row>
+          <row><entry><envar>SCALY_BIN</envar></entry><entry><function>tool.install_bin</function>: wohin installierte Programme kommen.</entry></row>
+          <row><entry><envar>SCALY_LIBRARY_PATH</envar></entry><entry><function>tool.find_library</function>: Verzeichnisse mit C-Bibliotheken.</entry></row>
+          <row><entry><envar>SCALY_CC</envar>, <envar>CC</envar></entry><entry><function>cli.link_compiler</function>, <function>cli.compiler_named</function>, <function>cli.llvm_program</function>, <function>cli.developer_tools_missing</function>: der C-Compiler, der linkt und die C-Dateien eines Pakets kompiliert. <function>cli.adopt_compiler</function> setzt die erste, wenn sie nicht gesetzt ist.</entry></row>
+          <row><entry><envar>SCALY_PROJECT</envar></entry><entry><function>Modeler.project_base</function>: das Verzeichnis, dessen Pakete die des Projekts sind. <function>tool.publish_compare</function> setzt und löscht sie; kein Benutzer setzt sie.</entry></row>
+          <row><entry><envar>SCALY_PACKAGE_SUMS</envar></entry><entry>geschrieben von <function>tool.prepare_packages</function> und von <function>Modeler.files_sum</function>, wenn es eine Prüfsumme selbst bilden musste; gelesen vom <literal>Modeler</literal> im selben Prozess: die Prüfsummen über die Dateien der Pakete. Keine Eingabe.</entry></row>
+          <row><entry><envar>HOME</envar>, <envar>USERPROFILE</envar></entry><entry>das Benutzerverzeichnis, die zweite, wenn die erste nicht gesetzt ist: die voreingestellten Stellen für den Cache, die geholten Pakete und die installierten Programme, und die Datei mit dem Verlauf.</entry></row>
+          <row><entry><envar>TMPDIR</envar>, <envar>TMP</envar>, <envar>TEMP</envar></entry><entry><function>tool.scratch_base</function>, in dieser Reihenfolge, sonst <filename role="made">/tmp</filename>: die Dateien, die <literal>next</literal> und <literal>publish</literal> für die Dauer eines Befehls aufbewahren. <function>cli.windows_scratch_dir</function> fragt die beiden letzten für die Objektdatei beim Linken für Windows ab.</entry></row>
+          <row><entry><envar>PATH</envar></entry><entry><function>tool.on_path</function>: ob das Verzeichnis der installierten Programme darin steht.</entry></row>
+          <row><entry><envar>ProgramFiles(x86)</envar>, <envar>VCToolsInstallDir</envar>, <envar>WindowsSdkDir</envar></entry><entry><function>cli.msvc_link_head</function> und die Meldungen über einen fehlenden Linker: die Build Tools und das SDK eines Hosts mit Windows.</entry></row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="dev-cli-must">
+    <title>Was gelten muss</title>
+
+    <section xml:id="dev-cli-one-door">
+      <title>Jeder Kompiliervorgang geht durch <function>cli.run</function>, mit einem <classname>Options</classname></title>
+      <para>Ein Befehl des Werkzeugs, der den Compiler braucht, legt ein
+        <classname>Options</classname> an, belegt die Felder, auf die es ihm
+        ankommt, und ruft <function>cli.run</function> auf; den Planner oder
+        den Emitter ruft er nicht selbst auf. Die Reinheitsprüfung, die
+        Diagnosen, die Schnittstelle, die ein Paket auf dem Weg in den Cache
+        hinterlässt, und die Status stecken alle in dieser einen Prozedur, und
+        einem zweiten Weg zu einem kompilierten Paket würde eines davon fehlen
+        – dann gäbe es ein Paket, das das Werkzeug annimmt und der Compiler
+        ablehnt. Braucht das Werkzeug beim Kompilieren ein neues Verhalten, so
+        ist das ein neues Feld mit seinem Kommentar, das der Konstruktor
+        ausschaltet, und eine Stelle in <function>cli.run</function>, die es
+        liest. Es gibt zwei Ausnahmen, und beide durchlaufen die Stufen selbst.
+        <function>repl.process</function> tut es, weil es den Plan liest: Aus
+        ihm erfährt es die Typen dessen, was eine Eingabe bindet; die
+        Reinheitsprüfung lässt es laufen wie <function>cli.run</function>.
+        <function>cli.compile_dep_package_to_object</function>, das die
+        Objektdatei eines Pakets für einen Lauf erzeugt
+        (<xref linkend="dev-cli-cache-jit"/>), lässt sie nicht laufen: Es
+        meldet nur, ob sich das Paket kompilieren ließ. Bei
+        <command>scaly run</command> und <command>scaly test</command> ist
+        dasselbe Paket vorher für seine Schnittstelle durch
+        <function>cli.run</function> gegangen
+        (<function>tool.prepare_interfaces</function>), und dort wird gemeldet,
+        was an ihm zu beanstanden ist.</para>
+    </section>
+
+    <section xml:id="dev-cli-build-options">
+      <title>Eine Option von <command>scalyc</command> ist eine Option von <command>scaly build</command></title>
+      <para><literal>build</literal> übergibt seine Argumente an
+        <function>cli.parse_args</function>; jede Option, die dort hinzukommt,
+        gilt deshalb vom selben Tag an auch bei <command>scaly build</command>,
+        ob sie mit dem Build-Cache einen Sinn ergibt oder nicht. Eine Option,
+        die den Code eines Pakets ändert – wie <option>-mcpu=</option> und
+        <option>--gpu</option> –, muss also
+        <function>tool.package_objects</function> und den Schlüssel im Cache
+        erreichen (<xref linkend="dev-cli-key-all"/>), sonst wird das Programm
+        mit Paketen gebaut, die ohne sie kompiliert wurden.
+        <literal>run</literal> und <literal>test</literal> lesen ihre Argumente
+        selbst und nehmen nur ihre eigenen Optionen an.</para>
+    </section>
+
+    <section xml:id="dev-cli-key-all">
+      <title>Alles, was das kompilierte Paket verändert, geht in seinen Schlüssel im Cache ein</title>
+      <para>Ist der Name eines Eintrags im Cache gefunden, wird der Eintrag nie
+        mehr angesehen: Es gibt keinen Zeitstempel und keine Prüfung seines
+        Inhalts. In den Schlüssel muss deshalb alles eingehen, wovon die
+        Objektdatei abhängt – der Compiler, die Zielplattform, die
+        Ausführung, die Dateien des Pakets und der Inhalt seiner
+        Abhängigkeiten, nicht nur deren Versionen
+        (<xref linkend="dev-cli-cache"/>). Eine Einstellung, die sich auf
+        den Code eines Pakets auswirkt und in
+        <function>tool.package_base</function> fehlt, gibt einem Programm
+        eine Objektdatei, die für ein anderes gebaut wurde; die Folge ist
+        ein Absturz in einem Record, dessen Datenlayout sich geändert hat,
+        oder ein Linken, das stillschweigend alten Code nimmt. Die Suite
+        sichert das mit vier Teilen von
+        <filename>tests/tool/run.sh</filename>: <literal>cached</literal>
+        (ein zweiter Build schreibt keine Datei des Caches),
+        <literal>dependent</literal> (ein Record hat sich in einem Paket
+        geändert, dessen Version gleich geblieben ist: Das Paket darüber
+        wird neu kompiliert), <literal>body</literal> (ein Rumpf hat sich
+        geändert, die Schnittstelle ist dieselbe: Das Paket darüber wird
+        <emphasis>nicht</emphasis> neu kompiliert, und das Programm enthält
+        den neuen Rumpf) und <literal>parts</literal> (zwei Caches bekommen
+        dieselben Objektdateien, Byte für Byte).</para>
+    </section>
+
+    <section xml:id="dev-cli-moved-whole">
+      <title>Eine Datei des Caches wird neben ihrer Stelle geschrieben und als Ganzes dorthin verschoben</title>
+      <para><indexterm><primary><function>tool.publish</function></primary></indexterm>Eine Objektdatei, der Bitcode eines Pakets, die Objektdatei einer
+        C-Datei, eine Liste von Symbolen für einen Lauf und eine Schnittstelle
+        werden jeweils unter einem Namen geschrieben, der die Nummer des
+        Prozesses und <literal>.tmp</literal> enthält, und
+        <function>tool.publish</function> benennt sie um. Zwei Builds können im
+        selben Augenblick denselben Schlüssel verlangen – die Bahnen von
+        <filename>tools/bar.sh</filename> haben einen gemeinsamen Cache –, und
+        jeder muss entweder keine Datei finden oder eine vollständige. Auch auf
+        die Reihenfolge kommt es an: Wurde der Code einer Objektdatei in Teilen
+        erzeugt, so werden die weiteren Teile vor der Objektdatei selbst
+        verschoben, denn an ihrem Vorhandensein ist zu erkennen, dass das Paket
+        da ist. Dasselbe gilt für die temporäre Objektdatei des Compilers: kein
+        fester Name, den zwei Prozesse gemeinsam haben könnten. Als einzige
+        Datei wird die Liste dessen, was ein Paket definiert, gleich unter
+        ihrem eigenen Namen geschrieben, bevor die Objektdatei verschoben wird.
+        Kein Teil von <filename>tests/tool/run.sh</filename> startet zwei
+        Builds zugleich: Nur die Messlatte selbst stellt diese Regel auf die
+        Probe.</para>
+    </section>
+
+    <section xml:id="dev-cli-definitions">
+      <title>Zwei Pakete, die dasselbe Symbol definieren, werden auf jedem Weg abgelehnt</title>
+      <para><indexterm><primary><function>tool.check_definitions</function></primary></indexterm>Ein Symbol, das zwei Pakete jeweils definieren, wäre nach dem Linken
+        eine einzige Funktion, und welche der beiden das wäre, hinge davon
+        ab, wie das Programm gebaut wird. Die Symbole eines Pakets tragen
+        seinen Namen und seine Versionslinie; bei Scaly-Code, den diese
+        Kennzeichnung erfasst, kommt das deshalb nicht vor.
+        <function>tool.check_definitions</function> ist das Netz darunter.
+        Es liest die Liste, die jeder Kompiliervorgang eines Pakets neben
+        die Objektdatei schreibt (<property>Options.defs_file</property>:
+        Zeilen, die mit <literal>g</literal> beginnen, nennen die
+        generischen Funktionen, die anderen die definierten Symbole), lässt
+        die Instanzen von Generics aus, die jedes Paket, das sie benutzt, aus
+        derselben Quelle definiert, und nennt jedes Symbol, das zwei Pakete
+        gemeinsam haben. Es läuft sowohl am Ende von
+        <function>tool.package_objects</function> als auch am Ende von
+        <function>tool.jit_package_objects</function>. Vor beiden lehnt
+        <function>tool.lines_may_double</function> zwei Versionslinien eines
+        Pakets ab, das Dateien in C oder Assembler mitbringt: Deren Symbole
+        tragen keine Versionslinie. Die Teile <literal>collide</literal>,
+        <literal>twobox</literal> und <literal>diamond</literal> von
+        <filename>tests/tool/run.sh</filename> sichern, was über dem Netz
+        steht: Zwei Pakete mit einer Funktion, einem Record und einer
+        globalen Variablen desselben Namens und zwei Versionslinien eines
+        Pakets liefern auf den drei Wegen – <literal>run</literal>,
+        <literal>build</literal> und <option>--release</option> – dasselbe
+        Ergebnis. <literal>diamond</literal> sichert auch, dass zwei
+        Versionslinien abgelehnt werden, die eine C-Datei mitbringen. Für
+        die Ablehnung durch <function>tool.check_definitions</function>
+        selbst gibt es keinen Teil.</para>
+    </section>
+
+    <section xml:id="dev-cli-no-network">
+      <title>Der Compiler sieht nur nach; geholt wird von den Befehlen des Werkzeugs</title>
+      <para><function>Modeler.package_directory</function> liefert einen Pfad
+        und startet nie ein Programm, und
+        <function>tool.fetch_declared</function> wird von den Befehlen
+        aufgerufen, vor dem Kompilieren. <command>scalyc</command> greift
+        deshalb nie auf das Netz zu, was immer eine Datei deklariert: Es
+        meldet ein Paket, das nicht geholt wurde, als fehlend und nennt die
+        Befehle, die es holen. Würde der Compiler holen, so wären der
+        Sprachserver jedes Editors und jedes Build-Skript Clients eines fremden
+        Repositorys. Das sichert der Teil <literal>fetch</literal> von
+        <filename>tests/tool/run.sh</filename>; er und der Teil
+        <literal>publish</literal> arbeiten mit Repositorys in einem temporären
+        Verzeichnis, sodass auch die Suite selbst kein Netz braucht.</para>
+    </section>
+
+    <section xml:id="dev-cli-source-safe">
+      <title>Eine Quelle kommt nur als Adresse in einen Shell-Befehl</title>
+      <para><indexterm><primary><function>tool.source_is_safe</function></primary></indexterm>Die Quelle eines Pakets ist Text aus einem fremden Programm, und sie
+        landet in Kommandozeilen für <command>git</command>.
+        <function>tool.source_is_safe</function> lässt Buchstaben, Ziffern und
+        die Zeichen durch, aus denen eine Adresse oder ein Pfad besteht, und
+        nichts, was mit einem Bindestrich beginnt, denn das würde
+        <command>git</command> als Option lesen.
+        <function>tool.fetch_package</function> fragt es als Erstes, und ebenso
+        fragen es <function>tool.publish_run</function> für sein Remote,
+        <function>tool.next_version</function> für den Namen des Pakets und
+        <function>tool.source_record</function>. Auch ein neuer Befehl, der ein
+        Wort des Benutzers oder einer Quelldatei an
+        <function>system</function> weitergibt, muss es fragen. Im Teil
+        <literal>fetch</literal> gibt es eine Quelle, die keine Adresse
+        ist.</para>
+    </section>
+
+    <section xml:id="dev-cli-fetched-same">
+      <title>Eine noch einmal geholte Version ist derselbe git-Tree wie zuvor</title>
+      <para>In den Angaben neben einem geholten Verzeichnis steht der git-Tree,
+        der geholt wurde, und <function>tool.fetch_package</function> lehnt es
+        ab, wenn ein zweites Holen einen anderen bringt, und nennt beide
+        Commits. Sonst käme eine veröffentlichte Version, die jemand doch noch
+        geändert hat, ohne ein Wort in einen Build. Nur
+        <command>scaly update</command> bewegt eine Version, und auch das nur,
+        wenn sie von einer Spitze genommen wurde; der Befehl legt vorher die
+        Angaben beiseite, damit der Vergleich nicht ablehnt, was verlangt war.
+        Beides sichert der Teil <literal>fetch</literal>.</para>
+    </section>
+
+    <section xml:id="dev-cli-clean-only">
+      <title><command>scaly clean</command> entfernt nur, was ein Cache sein kann</title>
+      <para><indexterm><primary><function>tool.clean</function></primary></indexterm><function>tool.clean</function> entfernt einen ganzen Verzeichnisbaum;
+        deshalb lehnt es eine Stelle ab, die nicht wie ein Cache aussieht:
+        einen Pfad mit weniger als vier Zeichen und einen, den
+        <envar>SCALY_CACHE</envar> nicht nennt und der auch nicht auf
+        <filename role="made">/.scaly/cache</filename> endet.
+        <function>tool.remove_tree</function> versucht jeden Eintrag zuerst als
+        Datei zu entfernen; ein Link wird deshalb als Link entfernt, und
+        die Prozedur folgt ihm nie zu dem, worauf er zeigt. Geholte Pakete
+        und installierte Programme liegen neben dem Cache, nicht darin, und
+        bleiben. Der Teil <literal>clean</literal> von
+        <filename>tests/tool/run.sh</filename> sichert, dass der Cache danach
+        leer ist und der nächste Build ihn wieder füllt; für die Ablehnung
+        einer Stelle, die kein Cache ist, und für den Link, dem nicht gefolgt
+        wird, gibt es keinen Teil.</para>
+    </section>
+
+    <section xml:id="dev-cli-uninstall-record">
+      <title><command>scaly uninstall</command> richtet sich nach seiner eigenen Liste</title>
+      <para>Das Verzeichnis, in das Programme installiert werden, enthält auch
+        die drei Programme der Toolchain und was ein Benutzer sonst noch in den
+        <envar>PATH</envar> gelegt hat. <function>tool.uninstall</function>
+        entfernt eine Datei deshalb nur, wenn
+        <filename role="made">.scaly-installed</filename> dort eine Zeile für
+        sie hat, und meldet es andernfalls. Der Teil
+        <literal>fetch</literal> entfernt in seinem Abschnitt über
+        <command>scaly install</command> ein installiertes Programm; bei
+        einer Datei, die der Befehl nicht installiert hat, wird er
+        abgelehnt.</para>
+    </section>
+
+    <section xml:id="dev-cli-next-frozen">
+      <title><command>scaly next</command> schreibt keine Liste veröffentlichter Versionen um und kein veröffentlichtes Verzeichnis eines anderen Pakets</title>
+      <para>Das Umbenennen erfasst jede von git verwaltete Datei, die den alten
+        Pfad ausschreibt. Zwei Arten von Dateien enthalten einen solchen Pfad
+        und müssen ihn behalten: eine Liste veröffentlichter Versionen, deren
+        Zeilen sich nicht ändern, und eine Datei in einer veröffentlichten
+        Version eines anderen Pakets, deren git-Tree sonst nicht mehr der wäre,
+        den ihre Zeile nennt (<xref linkend="dev-packages-published"/>).
+        <function>tool.is_frozen_file</function> nennt beide. Ein Pfad, den der
+        Befehl nicht umschreiben kann – einer, der mit einer Variablen gebildet
+        ist –, wird aufgelistet und bleibt dem überlassen, der den Befehl
+        aufgerufen hat. Der Teil <literal>next</literal> sichert das
+        Umbenennen, beide Ausnahmen, die Auflistung und drei der
+        Ablehnungen.</para>
+    </section>
+
+    <section xml:id="dev-cli-test-names">
+      <title>Eine Funktion, die wie ein Test heißt und keinen Parameter hat, fehlt in jeder Objektdatei eines Pakets, die ein Build erzeugt</title>
+      <para><indexterm><primary><option>--no-tests</option></primary></indexterm><function>tool.compile_package</function> kompiliert jedes Paket eines
+        Builds mit <property>Options.no_tests</property>, und der Emitter lässt
+        dann jede Funktion weg, deren Name <literal>test</literal> ist oder mit
+        <literal>test_</literal> beginnt und die keinen Parameter hat – was
+        immer sie zurückgibt. Eine Hilfsfunktion dieser Gestalt, die anderer
+        Code des Pakets aufruft, fehlt beim Linken. Eine Methode mit einem
+        solchen Namen hat ihr Objekt als Parameter und bleibt. Der Teil
+        <literal>no-tests method</literal> von
+        <filename>tests/tool/run.sh</filename> baut für diese zweite Hälfte
+        <filename>tests/tool/testmethod.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-cli-home-wins">
+      <title>Ein Programm findet seine Installation neben sich, und eine gesetzte Variable geht vor</title>
+      <para>Die Installationsskripte schreiben kein Startskript, das
+        <envar>SCALY_HOME</envar> setzt; unter macOS und Linux enthält das
+        Verzeichnis im <envar>PATH</envar> Links auf die Programme, unter Windows
+        nennt der <envar>PATH</envar> das Verzeichnis, in dem sie liegen.
+        <function>cli.adopt_home</function> muss deshalb weiterhin den Link
+        auflösen, bevor es die beiden Namen abschneidet, und darf nur ein
+        Verzeichnis übernehmen, das die Standardbibliothek enthält – sonst
+        hielte ein Programm, das in einer Arbeitskopie gebaut wurde, irgendein
+        Verzeichnis zwei Namen weiter oben für eine Installation. Und eine
+        gesetzte Variable muss es unangetastet lassen: Auf diese Weise starten
+        die Suiten einen installierten oder frisch gebauten Compiler mit den
+        Paketen eines Quellbaums. Der Teil <literal>moved</literal> von
+        <filename>tests/install/run.sh</filename> kopiert eine Toolchain an
+        eine andere Stelle und startet ihre Programme, ohne dass die Variable
+        gesetzt ist. Der Sprachserver beginnt mit demselben Aufruf.</para>
+    </section>
+
+    <section xml:id="dev-cli-windows-line">
+      <title>Ein Flag der Linkzeile wird zweimal geschrieben, und eine Zeile mit Anführungszeichen bekommt auf einem Host mit Windows ein weiteres Paar</title>
+      <para>Die Kommandozeile, mit der <function>cli.run</function> linkt, wird
+        für zwei Linker gebaut, und jedes Flag hat neben seiner Schreibweise
+        für <command>clang</command> eine für den Linker der Build Tools: Ein
+        Flag, das für den einen hinzukommt, ist auch für den anderen fällig
+        (<function>cli.msvc_library_flags</function> überträgt die
+        Bibliotheken). Außerdem ruft <function>system</function> auf einem Host
+        mit Windows <command>cmd.exe</command> auf, und das entfernt das erste
+        und das letzte Anführungszeichen einer Zeile, die mit einem beginnt und
+        mehr als zwei enthält – dort wird deshalb eine Zeile, die mit einem Pfad
+        in Anführungszeichen beginnt, in ein eigenes Paar eingeschlossen. Es
+        entscheidet der <emphasis>Host</emphasis>, nicht die Zielplattform:
+        Wird auf einem anderen System für Windows gebaut, so läuft eine
+        POSIX-Shell, und die würde das Paar als leeres Argument lesen. Vier
+        Zeilen werden so gebaut: die Anfrage an <command>vswhere</command> und
+        das Linken mit dem Linker der Build Tools, die es nur auf einem Host
+        mit Windows gibt, und das Kompilieren einer C-Datei eines Pakets
+        (<function>tool.native_objects</function>) und das Indizieren eines
+        Profils (<function>cli.indexed_profile</function>), die zuerst nach dem
+        Tripel des Hosts fragen. Und ein Befehl, der auch auf einem Host mit
+        Windows läuft, schickt seine Ausgabe in eine eigene Datei und nicht
+        nach <filename role="made">/dev/null</filename>, das
+        <command>cmd.exe</command> nicht kennt. Diese Wege werden nur unter
+        Windows durchlaufen: vom Teil <literal>bare</literal> von
+        <filename>tests/tool/run.sh</filename> und von der ganzen Suite, wenn
+        sie dort läuft; auf den anderen Systemen wird der Teil namentlich
+        übersprungen.</para>
+    </section>
+
+    <section xml:id="dev-cli-plain-input">
+      <title>Eine Eingabe, die kein Terminal ist, wird gelesen, wie sie kommt, und schreibt keinen Verlauf</title>
+      <para>Die Suite steuert die Sitzung durch eine Pipe und vergleicht die
+        Ausgabe der Sitzung Byte für Byte;
+        <function>lineedit.read_plain</function> muss deshalb frei bleiben
+        von allem, was ein Terminal bekommt – kein Raw-Modus, kein Neuzeichnen, keine Escape-Sequenz –, und es muss die
+        Eingabeaufforderung schreiben, die zur erwarteten Ausgabe gehört. Es
+        ruft <function>lineedit.remember</function> nicht auf: Eine Sitzung
+        durch eine Pipe lässt die Datei mit dem Verlauf des Benutzers
+        unangetastet. Gesichert werden die beiden Wege von den Teilen
+        <literal>repl</literal>
+        (<filename>tests/tool/repl.session</filename>, geprüft an
+        <filename>tests/tool/repl.expected</filename>) und
+        <literal>repl-pty</literal>
+        (<filename>tests/tool/repl_pty.py</filename>, das den Editor durch ein
+        Pseudoterminal steuert, mit einem eigenen
+        Benutzerverzeichnis).</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-cli-tests">
+    <title>Die Suite</title>
+    <para><indexterm significance="preferred"><primary><filename>tests/tool/run.sh</filename></primary></indexterm><indexterm><primary>Suite des Werkzeugs</primary></indexterm>Ein einziges Skript sichert all das:
+      <filename>tests/tool/run.sh</filename>, ein Schritt von
+      <filename>tools/bar.sh</filename>. Es nimmt den Compiler als einziges
+      Argument (ohne Angabe den Compiler aus dem Build des Quellbaums), fragt
+      <filename>tools/scaly-of.sh</filename> nach dem Werkzeug daneben und
+      arbeitet in einem eigenen temporären Verzeichnis, in das auch
+      <envar>SCALY_CACHE</envar> zeigt; in den Quellbaum wird also nichts
+      geschrieben. Ein Teil, der etwas holt oder installiert, lässt auch
+      <envar>SCALY_PACKAGES</envar> und <envar>SCALY_BIN</envar> dorthin
+      zeigen. Der Kommentar am Kopf des Skripts nennt die meisten Teile und
+      was jeder sichert; diese Liste ist bei einem neuen Befehl zu ergänzen.
+      Die Programme, die das Skript baut, sind die Dateien daneben
+      (<filename>tests/tool/hello.scaly</filename>,
+      <filename>tests/tool/sums.scaly</filename> mit seinem einen Test, der
+      fehlschlägt, <filename>tests/tool/listed.scaly</filename> für
+      <option>--list</option> und die übrigen) und die von
+      <filename>tests/http/</filename>; alles Größere – die Pakete, die
+      Repositorys für <literal>fetch</literal> und <literal>publish</literal> –
+      schreibt es in sein temporäres Verzeichnis.</para>
+    <para>Was es außer dem Compiler braucht, prüft es selbst, und fehlt etwas
+      davon, so überspringt es den betreffenden Teil namentlich:
+      <command>git</command> für <literal>next</literal>,
+      <literal>fetch</literal> und <literal>publish</literal>;
+      <command>clang</command> und <command>llvm-profdata</command> von LLVM
+      und dessen Laufzeitsystem für Profile für <literal>pgo</literal>;
+      <command>python3</command> und ein Pseudoterminal für
+      <literal>repl-pty</literal>; einen Mac mit Apple Silicon und Rosetta,
+      oder Windows, für <literal>target</literal>; Windows für
+      <literal>bare</literal> und <literal>spaced-scratch</literal>;
+      <literal>export</literal> wird unter Windows übersprungen. Am Ende steht
+      eine Zeile, die zählt, was bestanden und was fehlgeschlagen ist, und
+      darunter wird jeder Fehlschlag genannt. Wie die Suiten zusammen
+      laufen, steht in <xref linkend="dev-testing"/>.</para>
+  </section>
+</chapter>

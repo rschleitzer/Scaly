@@ -1,0 +1,193 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-keeping">
+  <title>Eine neuere Version, eine andere, und Scaly wieder entfernen</title>
+  <para>Was installiert ist, bleibt, wie es ist, bis wieder ein
+    Installationsskript ausgeführt wird: Die drei Programme suchen nicht
+    nach einer neueren Version und holen von sich aus nichts von Scaly.
+    Dieses Kapitel sagt, wie Sie sehen, welche Version installiert ist, wie
+    Sie eine neuere oder eine bestimmte bekommen, was ein solcher Lauf
+    ersetzt und was er bestehen lässt, wohin sich Scaly sonst noch
+    installieren lässt, was der Cache ist und wie er geleert wird und wie
+    alles wieder entfernt wird.</para>
+
+  <section xml:id="install-keeping-which">
+    <title>Welche Version installiert ist</title>
+    <para><indexterm><primary>Versionen von Scaly</primary></indexterm><indexterm><primary><filename>VERSION</filename></primary></indexterm>Die Version einer installierten Toolchain steht in der einen Zeile
+      ihrer Datei <filename role="made">VERSION</filename>:</para>
+    <screen>$ cat ~/.scaly/toolchain/VERSION
+0.2.38</screen>
+    <para>Unter Windows ist es die Datei
+      <filename role="made">%USERPROFILE%\.scaly\toolchain\VERSION</filename>.
+      Die Programme haben keine Option, die die Version ausgibt:
+      <command>scaly</command> und <command>scalyc</command> lehnen
+      <option>--version</option> beide als unbekannt ab.</para>
+  </section>
+
+  <section xml:id="install-keeping-newer">
+    <title>Eine neuere Version</title>
+    <para><indexterm><primary>Installieren</primary><secondary>eine neuere Version</secondary></indexterm>Der Befehl, der Scaly installiert hat, installiert auch die
+      neueste Version darüber:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | sh</programlisting>
+    <programlisting language="sh">irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>Es ist derselbe Lauf wie der erste, auch mit der Frage zur
+      Lizenz (<xref linkend="install-installer-steps"/>). Die neue Toolchain
+      wird geholt, neben der installierten ausgepackt und dort erprobt; erst
+      wenn sie diese Prüfung bestanden hat, tritt sie an die Stelle der
+      alten. Ein Lauf, der unterwegs scheitert, lässt die installierte
+      Version, wie sie war.</para>
+    <para>Ein solcher Lauf ersetzt das Verzeichnis
+      <filename role="made">toolchain</filename> als Ganzes – Programme,
+      Pakete, Seed, Laufzeitarchiv – und unter macOS und Linux die drei
+      Links in <filename role="made">bin</filename>. Bestehen lässt
+      er:</para>
+    <itemizedlist>
+      <listitem>
+        <para>den Cache. Was mit der alten Version kompiliert wurde, liegt
+          dort unter Schlüsseln, nach denen die neue Version nicht fragt; es
+          ist nicht falsch, nur unbenutzt, und
+          <userinput>scaly clean</userinput> entfernt es
+          (<xref linkend="install-keeping-cache"/>);</para>
+      </listitem>
+      <listitem>
+        <para>die aus git-Repositorys geholten Pakete;</para>
+      </listitem>
+      <listitem>
+        <para>die Programme in <filename role="made">bin</filename>, die
+          <userinput>scaly install</userinput> gebaut hat. Sie bleiben
+          dieselben Programme, gebaut mit der Version von damals;</para>
+      </listitem>
+      <listitem>
+        <para>den Verlauf der REPL und alles, was Sie selbst in das Präfix
+          gelegt haben;</para>
+      </listitem>
+      <listitem>
+        <para>die Zeile im Profil Ihrer Shell oder, unter Windows, die beiden
+          Einträge im <envar>Path</envar>: Sie nennen Stellen, die
+          bleiben.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Nichts, was Sie in <filename role="made">toolchain</filename>
+      geändert haben, bleibt erhalten: Das Verzeichnis wird entfernt, nicht
+      zusammengeführt. Das gilt auch für die Datei
+      <filename role="made">CC</filename>: Das Installationsskript schreibt
+      sie neu oder lässt sie weg, je nachdem, welchen C-Compiler es diesmal
+      findet.</para>
+    <para>Schließen Sie einen Editor, der Scaly benutzt, bevor Sie das
+      Installationsskript ausführen, und starten Sie ihn danach wieder: Ein
+      Sprachserver, der schon läuft, ist noch der alte.</para>
+  </section>
+
+  <section xml:id="install-keeping-version">
+    <title>Eine bestimmte Version</title>
+    <para><indexterm><primary><envar>SCALY_VERSION</envar></primary></indexterm><envar>SCALY_VERSION</envar> nennt die Version, die installiert
+      werden soll, ob sie neuer oder älter ist als die vorhandene:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.38 sh</programlisting>
+    <programlisting language="sh">$env:SCALY_VERSION = '0.2.38'; irm https://scaly.io/install.ps1 | iex</programlisting>
+    <para>Eine Version, die erschienen ist, ändert sich nicht mehr. Dieselbe
+      Nummer ergibt deshalb jedes Mal dieselbe Toolchain, und ihre Archive
+      werden an den Prüfsummen dieser Version geprüft
+      (<xref linkend="install-verifying-installer"/>). Das ist auch der Weg
+      zurück zu einer älteren Version: In einem Präfix liegt genau eine
+      Toolchain, und wer eine Version installiert, ersetzt damit die, die
+      gerade dort liegt. Lässt sich die verlangte Version nicht holen,
+      meldet das Installationsskript dies und auch, dass Versionen vor 0.2.29
+      nicht mehr angeboten werden.</para>
+    <para>Denken Sie daran, dass die Variable in der PowerShell für das
+      Fenster gesetzt bleibt: Ein späterer Lauf dort nimmt wieder diese
+      Version, bis die Variable entfernt wird
+      (<userinput>Remove-Item Env:SCALY_VERSION</userinput>).</para>
+  </section>
+
+  <section xml:id="install-keeping-place">
+    <title>Eine andere Stelle, und zwei Versionen nebeneinander</title>
+    <para><indexterm><primary>Präfix</primary></indexterm><indexterm><primary><envar>SCALY_PREFIX</envar></primary></indexterm><envar>SCALY_PREFIX</envar> nennt das Verzeichnis, in das Scaly
+      installiert wird:</para>
+    <programlisting language="sh">curl -fsSL https://scaly.io/install.sh | SCALY_PREFIX="$HOME/scaly-0.2.38" SCALY_VERSION=0.2.38 SCALY_NO_MODIFY_PATH=1 sh</programlisting>
+    <para>Es muss ein Verzeichnis sein, in das Sie schreiben dürfen: Das
+      Installationsskript schreibt in das Präfix mit Ihren eigenen Rechten und
+      benutzt dafür kein <command>sudo</command>. Eine Toolchain in einem
+      eigenen Präfix lässt die in
+      <filename role="made">~/.scaly</filename> unangetastet; so können zwei
+      Versionen nebeneinander liegen. Welche davon ein bloßes
+      <command>scaly</command> startet, entscheidet allein der
+      <envar>PATH</envar>, und
+      <envar>SCALY_NO_MODIFY_PATH</envar><literal>=1</literal> verhindert,
+      dass die zweite Installation sich dort einträgt. Ein Programm, das mit
+      seinem vollen Pfad gestartet wird, findet seine eigenen Pakete
+      (<xref linkend="install-installer-layout"/>).</para>
+    <para>Gemeinsam haben die beiden, was dem Präfix nicht folgt: den Cache,
+      die geholten Pakete und den Verlauf der REPL im Verzeichnis
+      <filename role="made">.scaly</filename> Ihres Benutzerverzeichnisses.
+      Der Cache ist dafür eingerichtet – was eine Version kompiliert hat,
+      hält eine andere nicht für ihr Eigenes.</para>
+    <para>Ein installiertes Präfix lässt sich auch als Ganzes verschieben
+      oder umbenennen: Die Links darin sind relativ, und die Programme finden
+      ihre Pakete anhand der Stelle, an der sie selbst liegen. Genannt wird
+      das Präfix nur außerhalb: in der Zeile im Profil der Shell, die Sie von
+      Hand ändern.</para>
+    <para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>Eine Variable kann ein installiertes Programm in die Irre führen:
+      <envar>SCALY_HOME</envar>. Kein Installationsskript setzt sie, und ein
+      installiertes Programm braucht sie nicht. Ist sie aber gesetzt – etwa
+      für eine Arbeitskopie der Quellen
+      (<xref linkend="install-source"/>) –, richten sich auch die
+      installierten Programme nach ihr, und sie lesen dann die Pakete jenes
+      Verzeichnisses.</para>
+  </section>
+
+  <section xml:id="install-keeping-cache">
+    <title>Der Cache</title>
+    <para><indexterm><primary>Cache</primary></indexterm><indexterm><primary><command>scaly clean</command></primary></indexterm>Benutzt ein Programm ein Paket zum ersten Mal, wird das Paket
+      kompiliert und das Ergebnis aufbewahrt: in
+      <filename role="made">~/.scaly/cache</filename>, unter Windows in
+      <filename role="made">%USERPROFILE%\.scaly\cache</filename>, oder dort,
+      wohin <envar>SCALY_CACHE</envar> zeigt
+      (<xref linkend="mod-package-cache"/>). Jede Datei dort wurde aus
+      Quellen erzeugt und wird bei Bedarf wieder erzeugt. Der Cache wächst
+      nur: Jede Änderung an einem Paket und jede neue Version der Toolchain
+      lässt die Dateien des vorigen Zustands zurück.</para>
+    <programlisting language="sh">scaly clean</programlisting>
+    <para>leert ihn und meldet, wie viele Dateien entfernt wurden. Der Befehl
+      entfernt den Cache und sonst nichts: Die mit git geholten Pakete und
+      die Programme, die <userinput>scaly install</userinput> gebaut hat,
+      bleiben. Der nächste Build kompiliert die Standardbibliothek wieder und
+      dauert einmal um so viel länger.</para>
+  </section>
+
+  <section xml:id="install-keeping-away">
+    <title>Scaly entfernen</title>
+    <para><indexterm significance="preferred"><primary>Entfernen</primary></indexterm><indexterm><primary><filename role="made">~/.scaly</filename></primary></indexterm>Für das, was die Installationsskripte installiert haben, gibt es
+      kein Programm zum Entfernen, und es braucht auch keines: Es besteht
+      aus einem Verzeichnis und einer Zeile. Unter macOS und Linux:</para>
+    <programlisting language="sh">rm -rf ~/.scaly</programlisting>
+    <para>Entfernen Sie außerdem die Zeile, die das Installationsskript an das
+      Profil Ihrer Shell angefügt hat; sie endet auf
+      <literal># added by scaly-install</literal> (in welcher Datei sie
+      steht, sagt <xref linkend="install-installer-path"/>). Machen Sie sich
+      vorher klar, was sonst noch in diesem Verzeichnis liegt: der Cache und
+      die geholten Pakete, die bei Bedarf neu entstehen; die Programme, die
+      <userinput>scaly install</userinput> gebaut hat; der Verlauf der REPL;
+      und ein Schlüssel für einen Cluster, falls Sie einen erzeugt haben
+      (<xref linkend="scaling-machines"/>).</para>
+    <para>Unter Windows, in der PowerShell:</para>
+    <programlisting language="sh">Remove-Item -Recurse "$env:USERPROFILE\.scaly"</programlisting>
+    <para>Entfernen Sie außerdem die beiden Einträge, die das
+      Installationsskript an den <envar>Path</envar> Ihres Benutzerkontos
+      angehängt hat, die Verzeichnisse
+      <filename role="made">toolchain\libexec</filename> und
+      <filename role="made">bin</filename> des Präfixes.</para>
+    <para>Wurde Scaly mit <envar>SCALY_PREFIX</envar> installiert, ist das
+      Präfix das Verzeichnis, das zu entfernen ist, und das Verzeichnis
+      <filename role="made">.scaly</filename> Ihres Benutzerverzeichnisses,
+      mit dem Cache, den geholten Paketen und dem Verlauf der REPL, ist ein
+      zweites. Haben <envar>SCALY_CACHE</envar>,
+      <envar>SCALY_PACKAGES</envar> oder <envar>SCALY_BIN</envar> den Cache,
+      geholte Pakete oder installierte Programme anderswohin gelegt, liegen
+      sie dort, wohin die Variable zeigt.</para>
+    <para>Nicht entfernt wird dabei, was nicht zu Scaly gehörte: ein
+      C-Compiler, den das Installationsskript geholt hat – die Command Line
+      Tools von Apple, <command>clang</command> aus den Paketen des Systems,
+      die Visual Studio Build Tools –, der so entfernt wird, wie das System
+      seine Software entfernt; LLVM 21, falls Sie es für einen Build aus dem
+      Seed installiert haben; und die Erweiterungen in Ihren Editoren, die
+      von den Editoren entfernt werden.</para>
+  </section>
+</chapter>

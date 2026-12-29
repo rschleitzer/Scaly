@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil II. Der Parser – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-port.html" title="Kapitel 4. Eine Portierung, und wie sie eine bleibt">
+<link rel="next" href="dev-parser.html" title="Kapitel 5. Der Parser">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-parser.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil II. Der Parser</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-port.html" title="Kapitel 4. Eine Portierung, und wie sie eine bleibt"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-parser.html" title="Kapitel 5. Der Parser"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-parser.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-parser" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil II. </span>Der Parser</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-parser.html"><span class="label">Kapitel 5. </span>Der Parser</a><ol>
+<li class="section"><a href="dev-parser.html#dev-parser-modules"><span class="label">5.1. </span>Die Module</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-run"><span class="label">5.2. </span>Ein Durchlauf des Parsers</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-entities"><span class="label">5.3. </span>Entitäten, Dateien und der Text, der gerade gelesen wird</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-catalogs"><span class="label">5.4. </span>Kataloge</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-scanner"><span class="label">5.5. </span>Die Deklaration, die Syntax und der Scanner</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-names"><span class="label">5.6. </span>Namen in jedem Schriftsystem</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dtd"><span class="label">5.7. </span>Der Dokumenttyp und seine Automaten</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-events"><span class="label">5.8. </span>Ereignisse</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-messages"><span class="label">5.9. </span>Meldungen</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-encodings"><span class="label">5.10. </span>Kodierungen, Dateinamen und Zeilenenden</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-onsgmls"><span class="label">5.11. </span>Das Programm <b class="command">onsgmls</b></a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-dazy"><span class="label">5.12. </span>Was dazy vom Parser nimmt</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-must"><span class="label">5.13. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-parser.html#dev-parser-tests"><span class="label">5.14. </span>Was den Parser sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-grove.html"><span class="label">Kapitel 6. </span>Der Grove</a><ol>
+<li class="section"><a href="dev-grove.html#dev-grove-node"><span class="label">6.1. </span>Ein Datensatz für jeden Knoten</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-builder"><span class="label">6.2. </span>Der Builder</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-axes"><span class="label">6.3. </span>Zwei Wege nach oben, und die Geschwister</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-properties"><span class="label">6.4. </span>Klassen und Eigenschaften nach Namen</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-manager"><span class="label">6.5. </span>Mehr als ein Grove</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-origins"><span class="label">6.6. </span>Von Knoten zu Herkunftsangaben</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-session"><span class="label">6.7. </span>Ein Grove in einer Sitzung</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-must"><span class="label">6.8. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-grove.html#dev-grove-tests"><span class="label">6.9. </span>Was den Grove sichert</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-port.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Eine Portierung, und wie sie eine bleibt</span></a><a rel="next" class="next" href="dev-parser.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Der Parser</span></a></nav>
+</footer>
+</body>
+</html>

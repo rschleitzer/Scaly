@@ -13,6 +13,7 @@
 <link rel="prev" href="typesetting.html" title="Part II. Typesetting">
 <link rel="next" href="processing.html" title="Chapter 15. Rules and the Processing Model">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/groves.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 14. Groves and Node Lists</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/groves.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="groves" class="chapter">
@@ -414,10 +416,10 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       node, and the result is one node list of all of them, strung
       together. It answers questions of the form <span class="quote">“the recipes of all
       references”</span>: three references, three recipes, the pears
-      twice. <span id="groves-reduce-indexterm-7" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code> does the same and
-      removes the duplicates. To get a list of strings or numbers out of a
-      node list, it is still <code class="literal">map</code> over
-      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>.</p>
+      twice. <span id="groves-reduce-indexterm-7" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code> does the same, but
+      removes the duplicates and puts what the last node gives first. To get
+      a list of strings or numbers out of a node list, it is still
+      <code class="literal">map</code> over <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>.</p>
 <p class="para"><span id="groves-reduce-indexterm-8" class="indexterm"></span><code class="literal">match-<wbr>element?</code> asks whether a node would be
       matched by a pattern of the kind
       <code class="literal">select-<wbr>elements</code> takes: a name, or a list of names

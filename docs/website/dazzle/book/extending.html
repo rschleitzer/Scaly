@@ -13,6 +13,7 @@
 <link rel="prev" href="template.html" title="Chapter 26. From a Template to a Generator">
 <link rel="next" href="transform-backend.html" title="Chapter 28. The Transformation Backend">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/extending.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 27. Extending the Model</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="template.html" title="Chapter 26. From a Template to a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="transform-backend.html" title="Chapter 28. The Transformation Backend"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/extending.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="extending" class="chapter">
@@ -303,17 +305,16 @@ status 1</pre>
 <p class="para">The metamodel was changed and the model was not, and the
       parser names the three places the model has to follow at. This
       is the metamodel leading its author through a change.</p>
-<p class="para">The list is the harder decision. It could be a fifth type of
-      field. But what is to be generated from a model is not only what
-      is generated today. A field is something a record stores: one
-      day a table of a database will have a column for each. The
-      orders of a customer are stored nowhere in the customer; they
-      are the orders whose field says so, found by asking. A thing
-      that is not stored is no field, and a generator that writes
-      tables would have to remember that every time it meets one. So
-      the list becomes an element of its own, which a generator that
-      has no use for it never sees. The choice between a new value of
-      an attribute and a new element is made with all the texts in
+<p class="para">The list is the harder decision. It could be a sixth type of
+      field. But what is to be generated from a model is not only what is
+      generated today. A field is something a record stores: one day a table
+      of a database will have a column for each. The orders of a customer
+      are stored nowhere in the customer; they are the orders whose field
+      says so, found by asking. A thing that is not stored is no field, and
+      a generator that writes tables would have to remember that every time
+      it meets one. So the list becomes an element of its own, which a
+      generator that has no use for it never sees. The choice between a new
+      value of an attribute and a new element is made with all the texts in
       mind that one model may have to give.</p>
 <p class="para">For the same reason the list does not refer to the record
       whose things it lists but to the field that makes the
@@ -768,9 +769,8 @@ No difference.</pre>
       four ways from a node to other nodes (its attributes, its
       children, its parent, the element with an identifier), lists
       with <code class="literal">map</code> and <code class="literal">apply</code>, a
-      procedure handed to another, and three forms that decide.
-      Everything else in the generator is text of the files it
-      writes.</p>
+      procedure handed to another, and one form that decides. Everything
+      else in the generator is text of the files it writes.</p>
 <p class="para"><span id="extending-whole-indexterm-1" class="indexterm"></span>The order of work of this chapter, once more, for the next
       change:</p>
 <div class="orderedlist">

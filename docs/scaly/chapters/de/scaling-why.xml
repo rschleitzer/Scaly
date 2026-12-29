@@ -1,0 +1,159 @@
+<chapter xml:id="scaling-why">
+  <title>Warum Scaly skalieren kann</title>
+
+  <section xml:id="scaling-why-overview">
+    <title>Zwei Runden gleichzeitig</title>
+    <para>Zwei Runden einer Schleife dürfen gleichzeitig laufen, wenn keine
+      sehen kann, was die andere tut: Keine schreibt etwas, das die andere
+      liest, und keine tut etwas, dessen Reihenfolge die Welt außerhalb des
+      Programms bemerken kann – eine Zeile ausgeben, eine Datei schreiben, eine
+      Anfrage beantworten. Ein Compiler, der das für eine Schleife beweisen
+      kann, kann ihre Runden auf alle Kerne des Rechners verteilen, und das
+      Programm bemerkt den Unterschied nur an der Uhr.</para>
+    <para>Die meisten Sprachen geben dem Compiler keine Möglichkeit, das zu
+      beweisen. Jeder Aufruf kann über jeden Zeiger schreiben, der ihm
+      übergeben wurde, eine globale Variable ändern oder etwas ausgeben.
+      Deshalb wird paralleler Code von Hand geschrieben, mit Threads, Sperren
+      und einer Bibliothek, und ob er stimmt, ist Sache des
+      Programmierers. <indexterm><primary>Skalieren von selbst</primary></indexterm>Scaly gibt dem Compiler drei Tatsachen an die Hand und
+      prüft jede von ihnen bei jedem Kompilieren: Was eine Routine schreiben
+      darf, gehört zu ihrer Deklaration; eine <code>function</code> schreibt
+      nichts und führt keine Ein- oder Ausgabe aus; und der Speicher gehört zu
+      Regionen statt zu einem einzigen Heap, den sich alle Kerne teilen. Ein
+      Programm schreibt nicht mehr als eine einfache
+      <code>for</code>-Schleife; ob ihre Runden parallel laufen, entscheidet
+      der Compiler.</para>
+    <para>Dieser Teil des Buchs zeigt, was ein Programm davon hat, mit einem
+      Kapitel für jede Art zu skalieren: Schleifen auf allen Kernen, Rekursion,
+      die sich gabelt, die Spuren (Lanes) eines Kerns, viele Verbindungen
+      gleichzeitig, die Grafikkarte und mehr als ein Rechner. Im Mittelpunkt jedes Kapitels
+      steht ein Programm, das Sie ausführen können. Dieses Kapitel handelt von
+      den drei Tatsachen.</para>
+  </section>
+
+  <section xml:id="scaling-why-functions">
+    <title>Funktionen lesen, Prozeduren schreiben</title>
+    <para>Eine <code>function</code> liest ihre Argumente und gibt einen Wert
+      zurück. <indexterm><primary>Funktionen</primary><secondary>reine</secondary></indexterm><indexterm><primary>reine Funktionen</primary><see>Funktionen</see></indexterm>Das ist keine Konvention, sondern eine Regel, die der Compiler
+      durchsetzt: Eine Funktion schreibt nichts, was über ihre Parameter
+      erreichbar ist, liest keine globale Variable, die sich ändern kann, und
+      führt keine Ein- oder Ausgabe aus – auch nicht durch die Routinen, die
+      sie aufruft. Eine Funktion, die etwas ausgibt, wird abgelehnt:</para>
+    <programlisting role="fragment">function shout(word: String) returns String
+{
+    print word          ; error: function shout performs I/O
+    word
+}</programlisting>
+    <para>Der Aufruf einer Funktion ist also eine Frage mit einer Antwort und
+      sonst nichts, und zwei solche Aufrufe können nebeneinander laufen. Im
+      folgenden Programm berechnet jede Runde der ersten Schleife ein Quadrat
+      und legt es auf einen eigenen Platz; die zweite Schleife zählt die
+      Quadrate zusammen:</para>
+    <programlisting>function square(x: int) returns int
+    x * x
+
+let n 1000
+var squares Vector[int](n as size_t)
+for i in n
+    squares.put(i as size_t, square(i))
+
+var total 0
+for s in squares
+    total := total + s
+print "sum of squares below `n`: `total`"</programlisting>
+    <screen>$ scaly run squares.scaly
+sum of squares below 1000: 332833500
+$ scalyc --task-plan squares.scaly
+task-plan: 2 for-loops, 2 parallelizable
+task-plan: squares.scaly:6:1: parallel
+task-plan: squares.scaly:10:1: parallel
+$ SCALY_WORKERS=1 scaly run squares.scaly
+sum of squares below 1000: 332833500</screen>
+    <para><option>--task-plan</option> <indexterm significance="preferred"><primary><option>--task-plan</option></primary></indexterm>zeigt, wie der Compiler für jedes
+      <code>for</code> der Datei entschieden hat: Beide Schleifen laufen
+      parallel. Die erste schreibt in <code>squares</code>, das nicht in der
+      Schleife entstanden ist – aber jede Runde nur auf den Platz, den ihr
+      eigenes <code>i</code> nennt. Keine zwei Runden schreiben also an
+      dieselbe Stelle. Die zweite ist eine Summe, und der Compiler weiß, wie er
+      eine Summe aufteilt und wieder zusammensetzt; <xref linkend="scaling-loops"/>
+      sagt, welche Schleifen er parallel laufen lässt und welche er so lässt,
+      wie sie sind. Der letzte Befehl führt das Programm auf einem Kern aus;
+      warum es dasselbe ausgibt, steht in
+      <xref linkend="scaling-why-same"/>.</para>
+  </section>
+
+  <section xml:id="scaling-why-mutable">
+    <title>Eine Prozedur sagt, was sie schreibt</title>
+    <para>Eine <code>procedure</code> <indexterm significance="preferred"><primary>Prozeduren</primary></indexterm><indexterm><primary><code>mutable</code> (Schlüsselwort)</primary></indexterm>darf etwas verändern, und ihre Deklaration
+      sagt, was: Jeder Parameter, den sie schreibt, ist mit
+      <code>mutable</code> gekennzeichnet, auch der Empfänger
+      <code>this</code>, <indexterm><primary>globale Variablen</primary><secondary>von einer Prozedur geschrieben</secondary></indexterm>und jede globale Variable, die sie schreibt, wird hinter ihrer
+      Signatur genannt. Der Compiler vergleicht diese Angaben mit dem Rumpf,
+      sie können also nicht lügen (<xref linkend="types-params-mutation"/>).
+      Eine Schleife, die ihren eigenen Zustand einer Prozedur übergibt, die ihn
+      schreibt, behält ihre Reihenfolge – hier fügt jede Runde demselben
+      <code>log</code> etwas hinzu:</para>
+    <programlisting>procedure record(mutable log: Array[int], value: int)
+    log.add(value)
+
+var log Array[int]()
+for i in 5
+    record(log, i * i)
+print "`log.length` entries, the last one `log[4]`"</programlisting>
+    <screen>$ scaly run record.scaly
+5 entries, the last one 16
+$ scalyc --task-plan record.scaly
+task-plan: 1 for-loops, 0 parallelizable
+task-plan: record.scaly:5:1: blocked: transitively impure call record</screen>
+    <para><indexterm><primary><code>print</code> (Routine)</primary></indexterm>Eine Schleife, die etwas ausgibt, behält ihre Reihenfolge aus
+      demselben Grund: <code>print</code> ist eine Prozedur, die in die Welt
+      außerhalb des Programms wirkt, und die Zeilen erscheinen in der
+      Reihenfolge, in der die Runden geschrieben sind.</para>
+    <programlisting>for i in 3
+    print "round `i`"</programlisting>
+    <screen>round 0
+round 1
+round 2</screen>
+    <para>Nichts davon ist ein Fehler. Kann der Compiler nicht beweisen, dass die
+      Runden einer Schleife voneinander unabhängig sind, läuft eine Runde nach
+      der anderen, wie die Schleife geschrieben ist, und das Programm bedeutet in beiden Fällen
+      dasselbe; nur <option>--task-plan</option> zeigt den Unterschied.</para>
+  </section>
+
+  <section xml:id="scaling-why-regions">
+    <title>Speicher, den sich die Kerne nicht teilen</title>
+    <para><indexterm><primary>Regionen</primary><secondary>von den Kernen nicht gemeinsam benutzt</secondary></indexterm><indexterm><primary>Garbage Collection, keine</primary><see>Regionen</see></indexterm>Die dritte Tatsache betrifft den Speicher. In Scaly gibt es keinen
+      Heap, auf dem jeder Teil eines Programms seine Werte anlegt und den ein
+      Garbage Collector aufräumt. Der Speicher gehört zu Regionen – Speicherseiten, die
+      einem Aufruf gehören oder einem Besitzer, der länger lebt –, und eine
+      Region wird als Ganzes freigegeben. Der Compiler ermittelt, zu welcher
+      Region jeder Wert gehört, und eine Escape-Prüfung lehnt ein Programm ab,
+      in dem ein Wert seine Region überleben würde
+      (<xref linkend="types-lifetimes"/>; woher die Idee stammt, erzählt
+      <xref linkend="heritage-memory"/>).</para>
+    <para>Für eine Schleife auf vielen Kernen heißt das: Es gibt nichts, wofür
+      die Kerne anstehen müssten. Ein Worker legt seine Werte auf eigenen
+      Speicherseiten an. Die Runden stehen also nicht vor einem gemeinsamen
+      Allokator Schlange, und es gibt keinen Garbage Collector, der alle Kerne
+      anhalten muss, um den ganzen Speicher durchzusehen. Was eine Runde
+      aufbaut und nicht mehr braucht, verschwindet mit ihrer Seite; was eine
+      Runde aufbaut und die Schleife behält
+      (<xref linkend="scaling-loops-kept"/>), geht an die Region des Codes um
+      die Schleife über.</para>
+  </section>
+
+  <section xml:id="scaling-why-same">
+    <title>Dasselbe Programm auf einem Kern</title>
+    <para><indexterm><primary>Kerne</primary><secondary>einer oder alle, dieselbe Ausgabe</secondary></indexterm>Weil eine Schleife nur dann parallel läuft, wenn ihre Runden
+      einander nicht sehen können, gibt ein Programm auf einem Kern dasselbe
+      aus wie auf allen. Die Umgebungsvariable <envar>SCALY_WORKERS</envar>
+      <indexterm><primary><envar>SCALY_WORKERS</envar></primary></indexterm>begrenzt, wie viele Kerne ein Programm benutzt; mit
+      <userinput>SCALY_WORKERS=1</userinput> führt es jede Schleife auf einem
+      einzigen aus, wie der letzte Befehl bei <filename>squares.scaly</filename>
+      es getan hat. So messen Sie auch, was die übrigen Kerne bringen.</para>
+    <para>Jedes Programm dieses Teils wird auf diese Weise geprüft: Was es auf
+      allen Kernen und auf einem ausgibt, ist die Ausgabe, die daneben
+      abgedruckt ist.</para>
+  </section>
+
+</chapter>

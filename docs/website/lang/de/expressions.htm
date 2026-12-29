@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 19. Ausdrücke – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="reference.htm" title="Teil IV. Sprachreferenz">
+<link rel="prev" href="definitions.htm" title="Kapitel 18. Definitionen">
+<link rel="next" href="controlflow.htm" title="Kapitel 20. Kontrollfluss">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../expressions.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="reference.htm">Teil IV. Sprachreferenz</a></li><li><span aria-current="page">Kapitel 19. Ausdrücke</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="definitions.htm" title="Kapitel 18. Definitionen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.htm" title="Teil IV. Sprachreferenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="controlflow.htm" title="Kapitel 20. Kontrollfluss"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../expressions.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="expressions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 19. </span>Ausdrücke</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="expressions.htm#expr-overview"><span class="label">19.1. </span>Überblick</a></li>
+<li class="section"><a href="expressions.htm#category-LITERALS"><span class="label">19.2. </span>Literale</a><ol>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-LITERALS"><span class="label">19.2.1. </span>Boolesche Literale</a></li>
+<li class="section"><a href="expressions.htm#tests-INTEGER-LITERALS"><span class="label">19.2.2. </span>Ganzzahlige Literale</a></li>
+<li class="section"><a href="expressions.htm#tests-HEX-LITERALS"><span class="label">19.2.3. </span>Hexadezimale Literale</a></li>
+<li class="section"><a href="expressions.htm#tests-FLOAT-LITERALS"><span class="label">19.2.4. </span>Gleitkommaliterale</a></li>
+<li class="section"><a href="expressions.htm#tests-STRING-LITERALS"><span class="label">19.2.5. </span>Zeichenkettenliterale</a></li>
+<li class="section"><a href="expressions.htm#tests-CHARACTER-LITERALS"><span class="label">19.2.6. </span>Zeichenliterale</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-OPERATIONS"><span class="label">19.3. </span>Operationen</a><ol>
+<li class="section"><a href="expressions.htm#tests-PREFIX-FUNCTIONS"><span class="label">19.3.1. </span>Präfixoperatoren</a></li>
+<li class="section"><a href="expressions.htm#tests-OPERATOR-CHAINS"><span class="label">19.3.2. </span>Ketten von Operatoren</a></li>
+<li class="section"><a href="expressions.htm#tests-APPLICATION"><span class="label">19.3.3. </span>Anwendung vor Operatoren</a></li>
+<li class="section"><a href="expressions.htm#tests-PARENTHESES-GROUPING"><span class="label">19.3.4. </span>Runde Klammern und Gruppen</a></li>
+<li class="section"><a href="expressions.htm#tests-CASTS-WHOLE-OPERATION"><span class="label">19.3.5. </span>Typumwandlungen gelten für die ganze Operation</a></li>
+<li class="section"><a href="expressions.htm#tests-IDENTIFIER-SHAPES"><span class="label">19.3.6. </span>Die Form von Bezeichnern</a></li>
+<li class="section"><a href="expressions.htm#tests-LET-BINDINGS"><span class="label">19.3.7. </span>Bindungen mit let</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-TUPLES"><span class="label">19.4. </span>Tupel und Funktionen als Werte</a><ol>
+<li class="section"><a href="expressions.htm#tests-TUPLE-VALUES"><span class="label">19.4.1. </span>Tupel</a></li>
+<li class="section"><a href="expressions.htm#tests-TUPLE-APPLICATION"><span class="label">19.4.2. </span>Ein gebundenes Tupel anwenden</a></li>
+<li class="section"><a href="expressions.htm#tests-FUNCTION-VALUES"><span class="label">19.4.3. </span>Funktionen als Werte</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-COMPARISON-OPERATORS"><span class="label">19.5. </span>Vergleichsoperatoren</a><ol>
+<li class="section"><a href="expressions.htm#tests-EQUALITY"><span class="label">19.5.1. </span>Gleichheit</a></li>
+<li class="section"><a href="expressions.htm#tests-RELATIONAL"><span class="label">19.5.2. </span>Relationale Operatoren</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-BOOLEAN-OPERATORS"><span class="label">19.6. </span>Boolesche Operatoren</a><ol>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-NEGATION"><span class="label">19.6.1. </span>Boolesche Negation</a></li>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-AND-OR"><span class="label">19.6.2. </span>Boolesches Und/Oder</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-BITWISE-OPERATORS"><span class="label">19.7. </span>Bitweise Operatoren</a><ol>
+<li class="section"><a href="expressions.htm#tests-BIT-SHIFTS"><span class="label">19.7.1. </span>Bits verschieben</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-LAMBDAS"><span class="label">19.8. </span>Lambdas</a><ol>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-APPLICATION"><span class="label">19.8.1. </span>Ein Lambda anwenden</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-CAPTURES"><span class="label">19.8.2. </span>Eingefangene Werte</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-BLOCK-CAPTURES"><span class="label">19.8.3. </span>Einfangen in Rümpfen mit geschweiften Klammern</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-EMBEDDED"><span class="label">19.8.4. </span>Aufrufe innerhalb von Ausdrücken</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-DELEGATES"><span class="label">19.8.5. </span>Delegaten als Werte</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-CLOSURES"><span class="label">19.8.6. </span>Closures</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-CHOOSE-EXPRESSIONS"><span class="label">19.9. </span>Ausdrücke mit choose</a><ol>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-ON-VARIANTS"><span class="label">19.9.1. </span>choose bei einer gerade konstruierten Variante</a></li>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-BINDING"><span class="label">19.9.2. </span>choose mit Bindung</a></li>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-MULTIPLE-WHEN"><span class="label">19.9.3. </span>Mehrere when-Klauseln</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-OPTIONAL-TYPES"><span class="label">19.10. </span>Optionale Typen</a><ol>
+<li class="section"><a href="expressions.htm#tests-IS-NULL-CHECK"><span class="label">19.10.1. </span>Prüfen mit is null</a></li>
+<li class="section"><a href="expressions.htm#tests-OPTIONAL-SUGAR"><span class="label">19.10.2. </span>Kurzschreibweise für optionale Typen</a></li>
+<li class="section"><a href="expressions.htm#tests-GENERIC-OPTION"><span class="label">19.10.3. </span>Generische Option-Typen</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-VARIANT-CONSTRUCTION"><span class="label">19.11. </span>Varianten konstruieren</a><ol>
+<li class="section"><a href="expressions.htm#tests-VARIANT-CONSTRUCT"><span class="label">19.11.1. </span>Varianten mit einem Wert</a></li>
+<li class="section"><a href="expressions.htm#tests-VARIANT-IS"><span class="label">19.11.2. </span>Prüfen einer Variante mit is</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<section id="expr-overview" class="section">
+<h2 class="title"><span class="label">19.1. </span>Überblick</h2>
+<p class="para"><span id="expr-overview-indexterm-1" class="indexterm"></span>Ausdrücke sind die Grundeinheiten, mit denen Scaly rechnet. <span id="expr-overview-indexterm-2" class="indexterm"></span>Jeder
+      Ausdruck wird zu einem Wert ausgewertet; einer, der nichts liefert,
+      liefert das leere Tupel <code class="literal">()</code>. Ein Ausdruck ist eine
+      <em class="emphasis">Operation</em>: <span id="expr-overview-indexterm-3" class="indexterm"></span>eine Folge von Dingen – Werten, Namen,
+      Operatornamen, Tupeln, Vektorliteralen und Blöcken –, die der Compiler
+      von links nach rechts liest. Die Folge hält dabei einen aktuellen Wert,
+      und der <em class="emphasis">Typ</em> dieses Werts sagt, was das nächste Ding
+      bedeutet:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">aktueller Wert</th>
+<th class="entry" scope="col">nächstes Ding</th>
+<th class="entry" scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">keiner, ein Präfix oder einer, der auf seinen Operanden wartet</td>
+<td class="entry">ein Operatorname</td>
+<td class="entry"><span id="expr-overview-indexterm-4" class="indexterm"></span>ein Präfix: es nimmt den nächsten Wert (<code class="literal"><span class="nb">-x</span></code>, <code class="literal">a - <span class="nb">-2</span></code>, <code class="literal">not not a</code>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Wert</td>
+<td class="entry">ein Operator, den sein Typ deklariert</td>
+<td class="entry">dieser Operator; er wartet auf seinen rechten Operanden</td>
+</tr>
+<tr class="row"><td class="entry">eine Funktion</td>
+<td class="entry">ein Tupel</td>
+<td class="entry">der Aufruf; das Tupel ist die Argumentliste</td>
+</tr>
+<tr class="row"><td class="entry">eine Funktion</td>
+<td class="entry">ein einzelner anderer Wert</td>
+<td class="entry">der Aufruf mit diesem einen Argument (<code class="literal">print "hi"</code>, <code class="literal">twice <span class="nb">-5</span></code>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Typ</td>
+<td class="entry">ein Tupel</td>
+<td class="entry">die Konstruktion (<code class="literal">Point(1, 2)</code>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Typ</td>
+<td class="entry">ein Vektorliteral</td>
+<td class="entry">die generische Instanz (<code class="literal">Vector[int]</code>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Wert</td>
+<td class="entry">ein Vektorliteral</td>
+<td class="entry"><span id="expr-overview-indexterm-5" class="indexterm"></span>die Indizierung (<code class="literal">v[i]</code>)</td>
+</tr>
+<tr class="row"><td class="entry">beliebig</td>
+<td class="entry"><code class="literal">as T</code>, <code class="literal">is T</code></td>
+<td class="entry"><span id="expr-overview-indexterm-6" class="indexterm"></span><span id="expr-overview-indexterm-7" class="indexterm"></span><span id="expr-overview-indexterm-8" class="indexterm"></span>die Typumwandlung oder der Test der ganzen bisherigen Operation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="expr-overview-indexterm-9" class="indexterm"></span><span id="expr-overview-indexterm-10" class="indexterm"></span>Runde Klammern bilden ein Tupel (und ein Tupel aus einem Wert ist
+      dieser Wert, deshalb gruppieren sie auch), eckige Klammern ein
+      Vektorliteral, geschweifte Klammern einen Block, und der Punkt greift auf
+      einen Member zu. Nichts sonst gliedert eine Folge: <span id="expr-overview-indexterm-11" class="indexterm"></span><span id="expr-overview-indexterm-12" class="indexterm"></span><span id="expr-overview-indexterm-13" class="indexterm"></span>Im Compiler gibt es
+      keine Tabelle für den Vorrang. Wie stark Operatoren binden, legt die
+      Standardbibliothek fest, als ein Protokoll aus
+      <em class="emphasis">offenen</em> Typen: <code class="literal">a +</code> liefert einen
+      Wert, der auf seinen rechten Operanden wartet, und das Protokoll
+      entscheidet, was ein Operator danach bedeutet. <span id="expr-overview-indexterm-14" class="indexterm"></span><span id="expr-overview-indexterm-15" class="indexterm"></span><span id="expr-overview-indexterm-16" class="indexterm"></span><span id="expr-overview-indexterm-17" class="indexterm"></span><span id="expr-overview-indexterm-18" class="indexterm"></span>Die Stufen, die stärkste
+      zuerst, stehen unter <a class="xref" href="expressions.htm#category-OPERATIONS">Abschnitt 19.3</a>.</p>
+<p class="para">Zwei Folgen davon sollten Sie kennen, bevor Sie den Rest dieses
+      Kapitels lesen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Anwenden ist stärker als Warten.</em>
+          <span id="expr-overview-indexterm-19" class="indexterm"></span><span id="expr-overview-indexterm-20" class="indexterm"></span>Was auf einen Operator folgt, nimmt zuerst das, was darauf
+          angewendet wird; erst dann nimmt es der Operator:
+          <code class="literal">a + f(1)</code> addiert das Ergebnis des Aufrufs,
+          <code class="literal">a + v[i]</code> das
+          Element.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Ein Aufruf ohne runde Klammern nimmt genau ein
+          Ding.</em> <code class="literal">print f(x)</code> ist
+          <code class="literal">(print f)(x)</code>, und das meldet der Compiler; ein
+          Argument, das selbst ein Aufruf, eine Indizierung oder eine
+          Konstruktion ist, braucht seine runden
+          Klammern:<span id="expr-overview-indexterm-21" class="indexterm"></span><span id="expr-overview-indexterm-22" class="indexterm"></span><span id="expr-overview-indexterm-23" class="indexterm"></span><span id="expr-overview-indexterm-24" class="indexterm"></span><span id="expr-overview-indexterm-25" class="indexterm"></span><span id="expr-overview-indexterm-26" class="indexterm"></span><span id="expr-overview-indexterm-27" class="indexterm"></span><span id="expr-overview-indexterm-28" class="indexterm"></span><span id="expr-overview-indexterm-29" class="indexterm"></span><span id="expr-overview-indexterm-30" class="indexterm"></span><span id="expr-overview-indexterm-31" class="indexterm"></span><span id="expr-overview-indexterm-32" class="indexterm"></span><span id="expr-overview-indexterm-33" class="indexterm"></span><span id="expr-overview-indexterm-34" class="indexterm"></span><span id="expr-overview-indexterm-35" class="indexterm"></span><span id="expr-overview-indexterm-36" class="indexterm"></span><span id="expr-overview-indexterm-37" class="indexterm"></span><span id="expr-overview-indexterm-38" class="indexterm"></span><span id="expr-overview-indexterm-39" class="indexterm"></span><span id="expr-overview-indexterm-40" class="indexterm"></span><span id="expr-overview-indexterm-41" class="indexterm"></span><span id="expr-overview-indexterm-42" class="indexterm"></span><span id="expr-overview-indexterm-43" class="indexterm"></span><span id="expr-overview-indexterm-44" class="indexterm"></span><span id="expr-overview-indexterm-45" class="indexterm"></span><span id="expr-overview-indexterm-46" class="indexterm"></span><span id="expr-overview-indexterm-47" class="indexterm"></span><span id="expr-overview-indexterm-48" class="indexterm"></span><span id="expr-overview-indexterm-49" class="indexterm"></span><span id="expr-overview-indexterm-50" class="indexterm"></span> <code class="literal">print(f(x))</code>.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="category-LITERALS" class="section">
+<h2 class="title"><span class="label">19.2. </span>Literale</h2>
+<p class="para">Ausdrücke sind die Grundbausteine jeder Berechnung in Scaly. Jeder Ausdruck wird zu einem Wert ausgewertet.</p>
+<section id="tests-BOOLEAN-LITERALS" class="section">
+<h3 class="title"><span class="label">19.2.1. </span>Boolesche Literale</h3>
+<p class="para">Die booleschen Literale sind true und false.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">true</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">false</code></td>
+<td class="entry"><code class="literal">false
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-INTEGER-LITERALS" class="section">
+<h3 class="title"><span class="label">19.2.2. </span>Ganzzahlige Literale</h3>
+<p class="para">Ganzzahlige Literale sind Folgen von Dezimalziffern; bei negativen Zahlen steht ein Minuszeichen davor.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">42</code></td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0</code></td>
+<td class="entry"><code class="literal">0
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-7</span></code></td>
+<td class="entry"><code class="literal"><span class="nb">-7</span>
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-HEX-LITERALS" class="section">
+<h3 class="title"><span class="label">19.2.3. </span>Hexadezimale Literale</h3>
+<p class="para">Hexadezimale Literale beginnen mit 0x oder 0X, darauf folgen hexadezimale Ziffern (0–9, a–f, A–F).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">0xFF</code></td>
+<td class="entry"><code class="literal">255
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0x1A</code></td>
+<td class="entry"><code class="literal">26
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0x0</code></td>
+<td class="entry"><code class="literal">0
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-FLOAT-LITERALS" class="section">
+<h3 class="title"><span class="label">19.2.4. </span>Gleitkommaliterale</h3>
+<p class="para">Gleitkommaliterale enthalten einen Dezimalpunkt, der den ganzzahligen Teil vom gebrochenen trennt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">3.14</code></td>
+<td class="entry"><code class="literal">3.14
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">2.0</code></td>
+<td class="entry"><code class="literal">2.0
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0.5</code></td>
+<td class="entry"><code class="literal">0.5
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-STRING-LITERALS" class="section">
+<h3 class="title"><span class="label">19.2.5. </span>Zeichenkettenliterale</h3>
+<p class="para">Zeichenkettenliterale stehen in doppelten Anführungszeichen. Sie dürfen über mehrere Zeilen gehen; die Zeilenumbrüche bleiben in der entstehenden Zeichenkette erhalten.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">"hello"</code></td>
+<td class="entry"><code class="literal">hello
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">""</code></td>
+<td class="entry"><code class="literal">
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-CHARACTER-LITERALS" class="section">
+<h3 class="title"><span class="label">19.2.6. </span>Zeichenliterale</h3>
+<p class="para">Ein Zeichen wird als Zeichenkettenliteral mit einem einzigen Zeichen geschrieben, wo immer ein char erwartet wird: bei einem Parameter vom Typ char, bei einer Bindung mit Typ oder bei der Typumwandlung <code class="literal">as char</code>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">"a" as char</code></td>
+<td class="entry"><code class="literal">a
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">"Z" as char</code></td>
+<td class="entry"><code class="literal">Z
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-OPERATIONS" class="section">
+<h2 class="title"><span class="label">19.3. </span>Operationen</h2>
+<p class="para">Eine Operation ist eine Folge von Dingen: Werte, Namen, Operatornamen, Tupel in runden Klammern, Vektorliterale in eckigen und Blöcke in geschweiften Klammern; auf jedes kann mit einem Punkt der Zugriff auf einen Member folgen. Der Compiler liest die Folge von links nach rechts und hält dabei einen aktuellen Wert; der TYP dieses Werts sagt, was das nächste Ding bedeutet. Ein Tupel nach einer Funktion ist der Aufruf, ein Tupel nach einem Typ die Konstruktion, ein Vektorliteral nach einem Wert die Indizierung, ein Operatorname nach einem Wert einer der Operatoren, die sein Typ deklariert. Runde, eckige und geschweifte Klammern und der Punkt gliedern eine Folge, und nichts sonst tut es. Eine Operation endet mit einem Doppelpunkt, einem Zeilenumbruch oder mit allem, was nicht zu ihr gehört.</p>
+<section id="tests-PREFIX-FUNCTIONS" class="section">
+<h3 class="title"><span class="label">19.3.1. </span>Präfixoperatoren</h3>
+<p class="para">Wo ein Wert erwartet wird, ist ein Operatorname ein Präfix: Er nimmt den nächsten Wert als Operanden. Ein Wert wird am Anfang einer Operation erwartet, nach einem Operator, nach einer Funktion und nach einem anderen Präfix. Deshalb zieht <code class="literal">a - <span class="nb">-2</span></code> minus zwei ab, <code class="literal">twice <span class="nb">-5</span></code> ist <code class="literal">twice(<span class="nb">-5</span>)</code>, und <code class="literal">not not a</code> liest sich, wie es dasteht. Ein <code class="literal">=</code> am Anfang einer Operation bewirkt nichts; <code class="literal">let a = 42</code> liest sich also wie <code class="literal">let a 42</code>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-7</span></code></td>
+<td class="entry"><code class="literal"><span class="nb">-7</span>
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-(</span><span class="nb">-3</span>)</code></td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">+ 3</code></td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">10 - <span class="nb">-2</span></code></td>
+<td class="entry"><code class="literal">12
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">- <span class="nb">-2</span></code></td>
+<td class="entry"><code class="literal">2
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">not not true</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function twice(n: int) returns int
+    n * 2
+twice -5</code></pre>
+</td>
+<td class="entry"><code class="literal"><span class="nb">-1</span>0
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">= 6 * 7</code></td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-OPERATOR-CHAINS" class="section">
+<h3 class="title"><span class="label">19.3.2. </span>Ketten von Operatoren</h3>
+<p class="para">Mehrere Operatoren hintereinander verbinden sich nach ihrer Bindungsstärke. Die Standardbibliothek legt sie als Protokoll offener Typen fest: Der Compiler selbst hat keine Vorrangtabelle. Die Stufen, die stärkste zuerst, sind <code class="literal">*</code> <code class="literal">/</code> <code class="literal">%</code> <code class="literal">div</code> <code class="literal">mod</code>; <code class="literal">+</code> <code class="literal">-</code>; <code class="literal">&#60;&#60;</code> <code class="literal">&#62;&#62;</code>; <code class="literal">&#60;</code> <code class="literal">&#62;</code> <code class="literal">&#60;=</code> <code class="literal">&#62;=</code>; <code class="literal">=</code> <code class="literal">&#60;&#62;</code>; <code class="literal">&#38;</code>; <code class="literal">xor</code>; <code class="literal">|</code>; <code class="literal">and</code> <code class="literal">&#38;&#38;</code>; <code class="literal">or</code> <code class="literal">||</code>. Ein Operator, den ein Typ deklariert und keine Stufe nennt, etwa <code class="literal">==</code> oder ein mit einem Wort benannter, bindet am schwächsten von allen. Operatoren einer Stufe verbinden sich von links nach rechts.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">3 + 4</code></td>
+<td class="entry"><code class="literal">7
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">10 - 3</code></td>
+<td class="entry"><code class="literal">7
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">6 * 7</code></td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">84 / 2</code></td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">17 % 5</code></td>
+<td class="entry"><code class="literal">2
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">3 + 4 * 2</code></td>
+<td class="entry"><code class="literal">11
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">20 - 5 - 3</code></td>
+<td class="entry"><code class="literal">12
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">1 &#60;&#60; 2 + 1</code></td>
+<td class="entry"><code class="literal">8
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">1 + 2 * 3 = 7</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">1 &#60; 2 and 3 &#60; 4</code></td>
+<td class="entry"><code class="literal">true
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-APPLICATION" class="section">
+<h3 class="title"><span class="label">19.3.3. </span>Anwendung vor Operatoren</h3>
+<p class="para">Bevor ein Operator das Ding nimmt, das ihm folgt, nimmt dieses Ding, was darauf angewendet wird: eine Funktion ihr Tupel, ein Wert sein Vektorliteral, jedes Ding seine Member. So addiert <code class="literal">a + f(1)</code> das Ergebnis des Aufrufs und <code class="literal">a + v[i]</code> das Element. Eine Funktion, die ohne runde Klammern aufgerufen wird, nimmt genau ein Ding; ein Argument, das selbst ein Aufruf, eine Indizierung oder eine Konstruktion ist, steht in runden Klammern: <code class="literal">print(f(x))</code>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function twice(n: int) returns int
+    n * 2
+3 + twice(4) * 2</code></pre>
+</td>
+<td class="entry"><code class="literal">19
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function twice(n: int) returns int
+    n * 2
+twice 21</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-PARENTHESES-GROUPING" class="section">
+<h3 class="title"><span class="label">19.3.4. </span>Runde Klammern und Gruppen</h3>
+<p class="para">Runde Klammern um einen einzelnen Wert gruppieren ihn: <code class="literal">(a)</code> ist <code class="literal">a</code>. Die Gruppe wird als eigene Operation gelesen; deshalb darf sie auch mitten in einer längeren Kette mit einem Präfix beginnen, und sie verbindet sich zuerst.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">5 * (- 2)</code></td>
+<td class="entry"><code class="literal"><span class="nb">-1</span>0
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">2 * (3 + 4)</code></td>
+<td class="entry"><code class="literal">14
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(2 + 3) * (4 + 1)</code></td>
+<td class="entry"><code class="literal">25
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-CASTS-WHOLE-OPERATION" class="section">
+<h3 class="title"><span class="label">19.3.5. </span>Typumwandlungen gelten für die ganze Operation</h3>
+<p class="para">Eine Typumwandlung <code class="literal">as T</code> und eine Prüfung <code class="literal">is T</code> gelten für die ganze Operation vor ihnen: <code class="literal">a + b as T</code> ist <code class="literal">(a + b) as T</code>. Soll nur die rechte Seite umgewandelt werden, braucht es runde Klammern.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let a: u8 200
+let b: u8 100
+a + b as int</code></pre>
+</td>
+<td class="entry"><code class="literal">44
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let a: u8 200
+let b: u8 100
+a + (b as int)</code></pre>
+</td>
+<td class="entry"><code class="literal">300
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-IDENTIFIER-SHAPES" class="section">
+<h3 class="title"><span class="label">19.3.6. </span>Die Form von Bezeichnern</h3>
+<p class="para">Bezeichner können die Form eines Namens haben (Buchstaben und Ziffern) oder die eines Operators (Symbole). Die Form ist rein lexikalisch und legt kein Verhalten fest: Was ein Name bedeutet, hängt von seiner Deklaration ab und davon, was die Operation hält, wenn er erreicht wird.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">10 div 3</code></td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">abs (- 5)</code></td>
+<td class="entry"><code class="literal">5
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LET-BINDINGS" class="section">
+<h3 class="title"><span class="label">19.3.7. </span>Bindungen mit let</h3>
+<p class="para">Bindungen mit let führen lokale Variablen ein. Geschrieben wird let, danach ein Name und ein Ausdruck für den Wert (ohne Gleichheitszeichen). Mehrere Anweisungen werden durch Doppelpunkte oder Zeilenumbrüche getrennt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let x 5
+x</code></pre>
+</td>
+<td class="entry"><code class="literal">5
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let x 5
+x + 3</code></pre>
+</td>
+<td class="entry"><code class="literal">8
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let x 5
+let y 3
+x + y</code></pre>
+</td>
+<td class="entry"><code class="literal">8
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let x 2 + 3
+x * 2</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-TUPLES" class="section">
+<h2 class="title"><span class="label">19.4. </span>Tupel und Funktionen als Werte</h2>
+<p class="para">Ein Tupel ist ein Wert: ein anonymer Record, in runden Klammern geschrieben. Seine Komponenten dürfen Namen tragen, und sein Typ wird ebenso geschrieben, <code class="literal">(int, String)</code>. Das leere Tupel <code class="literal">()</code> ist der Typ für „kein Wert“; ihn liefert eine Routine ohne Ergebnis. Auch Funktionen sind Werte: Ein Name, der an eine Funktion gebunden ist, oder eine Methode, die an ihren Empfänger gebunden ist, wird später aufgerufen wie die Funktion selbst.</p>
+<section id="tests-TUPLE-VALUES" class="section">
+<h3 class="title"><span class="label">19.4.1. </span>Tupel</h3>
+<p class="para">Eine benannte Komponente wird über ihren Namen gelesen. An Komponenten ohne Namen kommt man, indem man das Tupel zerlegt, <code class="literal">let (a, b) t</code>; ein Tupel ist kein Array und wird nicht indiziert. Eine Routine gibt mehrere Werte als Tupel zurück.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let t (x: 3, y: 4)
+t.x * t.y</code></pre>
+</td>
+<td class="entry"><code class="literal">12
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let (a, b) (6, 7)
+a * b</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function pair() returns (int, int)
+    (3, 4)
+let (p, q) pair()
+p + q</code></pre>
+</td>
+<td class="entry"><code class="literal">7
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-TUPLE-APPLICATION" class="section">
+<h3 class="title"><span class="label">19.4.2. </span>Ein gebundenes Tupel anwenden</h3>
+<p class="para">Ein Tupel, das an einen Namen gebunden ist, steht dort, wo es angewendet wird, für seine Komponenten: <code class="literal">f args</code> ruft f mit ihnen auf, und <code class="literal">Point(args)</code> baut den Record aus ihnen. Seine Komponenten werden einmal ausgewertet, beim Binden.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function add(a: int, b: int) returns int
+    a + b
+let args (40, 2)
+add args</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+let args (1, 2)
+let p Point(args)
+p.y</code></pre>
+</td>
+<td class="entry"><code class="literal">2
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-FUNCTION-VALUES" class="section">
+<h3 class="title"><span class="label">19.4.3. </span>Funktionen als Werte</h3>
+<p class="para"><code class="literal">let g twice</code> bindet die Funktion beim Kompilieren und kostet nichts; <code class="literal">g(21)</code> ist ein direkter Aufruf. <code class="literal">x.m</code> ohne Tupel ist die an ihren Empfänger gebundene Methode. Wo ein Delegattyp deklariert ist, wird eine benannte Funktion zu einem Closure-Wert, ausgewählt nach der Signatur des Delegaten.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function twice(n: int) returns int
+    n * 2
+let g twice
+g(21)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Counter(n: int)
+{
+    function plus(this, k: int) returns int
+        n + k
+}
+let c Counter(40)
+let m c.plus
+m(2)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define IntFn delegate(int) returns int
+function apply(f: IntFn, x: int) returns int
+    f(x)
+function twice(n: int) returns int
+    n * 2
+apply(twice, 21)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-COMPARISON-OPERATORS" class="section">
+<h2 class="title"><span class="label">19.5. </span>Vergleichsoperatoren</h2>
+<p class="para">Vergleichsoperatoren vergleichen zwei Werte und geben ein boolesches Ergebnis zurück.</p>
+<section id="tests-EQUALITY" class="section">
+<h3 class="title"><span class="label">19.5.1. </span>Gleichheit</h3>
+<p class="para">Der Gleichheitsoperator (=) prüft, ob zwei Werte gleich sind. Der Ungleichheitsoperator (nicht gleich) prüft, ob zwei Werte verschieden sind.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">5 = 5</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 = 3</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#60;&#62; 3</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#60;&#62; 5</code></td>
+<td class="entry"><code class="literal">false
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-RELATIONAL" class="section">
+<h3 class="title"><span class="label">19.5.2. </span>Relationale Operatoren</h3>
+<p class="para">Relationale Operatoren vergleichen, wie zwei Werte angeordnet sind.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">3 &#60; 5</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#60; 3</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#62; 3</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">3 &#62; 5</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#60;= 5</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#60;= 3</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#62;= 5</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">3 &#62;= 5</code></td>
+<td class="entry"><code class="literal">false
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-BOOLEAN-OPERATORS" class="section">
+<h2 class="title"><span class="label">19.6. </span>Boolesche Operatoren</h2>
+<p class="para">Boolesche Operatoren verknüpfen boolesche Werte.</p>
+<section id="tests-BOOLEAN-NEGATION" class="section">
+<h3 class="title"><span class="label">19.6.1. </span>Boolesche Negation</h3>
+<p class="para">Der Wortoperator <code class="literal">not</code> negiert einen booleschen Wert. Die Tilde ist das bitweise Komplement, was bei einem bool dasselbe ist. Das Ausrufezeichen ist in Scaly keine Negation: Es ist die Marke für die Lebensdauer geworfener Werte.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">not true</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">not false</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">~true</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">~false</code></td>
+<td class="entry"><code class="literal">true
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-BOOLEAN-AND-OR" class="section">
+<h3 class="title"><span class="label">19.6.2. </span>Boolesches Und/Oder</h3>
+<p class="para">Die Operatoren <code class="literal">and</code> und <code class="literal">or</code> (auch <code class="literal">&#38;&#38;</code> und <code class="literal">||</code> geschrieben) deklariert die Standardbibliothek mit einem verzögerten rechten Operanden: Die rechte Seite wird nur ausgewertet, wenn die linke nicht schon entscheidet. Die bitweisen Operatoren <code class="literal">&#38;</code>, <code class="literal">|</code> und <code class="literal">xor</code> verknüpfen zwei Werte vom Typ bool ebenfalls und werten beide Seiten aus.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">true and false</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">false or true</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>procedure noisy() returns bool
+{
+    print "evaluated"
+    true
+}
+false and noisy()</code></pre>
+</td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>procedure noisy() returns bool
+{
+    print "evaluated"
+    false
+}
+true or noisy()</code></pre>
+</td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">true &#38; true</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">true &#38; false</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">false | false</code></td>
+<td class="entry"><code class="literal">false
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">true | false</code></td>
+<td class="entry"><code class="literal">true
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">true xor true</code></td>
+<td class="entry"><code class="literal">false
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-BITWISE-OPERATORS" class="section">
+<h2 class="title"><span class="label">19.7. </span>Bitweise Operatoren</h2>
+<p class="para">Bitweise Operatoren verändern ganzzahlige Werte auf der Ebene der Bits.</p>
+<section id="tests-BIT-SHIFTS" class="section">
+<h3 class="title"><span class="label">19.7.1. </span>Bits verschieben</h3>
+<p class="para">Der Operator für die Verschiebung nach links verschiebt Bits nach links; das wirkt wie eine Multiplikation mit Zweierpotenzen. Der Operator für die Verschiebung nach rechts verschiebt Bits nach rechts; das wirkt wie eine Division durch Zweierpotenzen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">1 &#60;&#60; 4</code></td>
+<td class="entry"><code class="literal">16
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">5 &#60;&#60; 3</code></td>
+<td class="entry"><code class="literal">40
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">16 &#62;&#62; 2</code></td>
+<td class="entry"><code class="literal">4
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">100 &#62;&#62; 3</code></td>
+<td class="entry"><code class="literal">12
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-LAMBDAS" class="section">
+<h2 class="title"><span class="label">19.8. </span>Lambdas</h2>
+<p class="para">Ein Lambda ist eine anonyme Funktion, geschrieben mit einem umgekehrten Schrägstrich: <code class="literal">\params: body</code>. Parameter werden durch Leerzeichen getrennt. Ein Lambda, das an einen Namen gebunden ist und auf Argumente angewendet wird, wird an der Aufrufstelle für deren Typen monomorphisiert; dasselbe Lambda funktioniert deshalb mit jedem Argumenttyp.</p>
+<section id="tests-LAMBDA-APPLICATION" class="section">
+<h3 class="title"><span class="label">19.8.1. </span>Ein Lambda anwenden</h3>
+<p class="para">Ein Lambda, das an einen Namen gebunden ist, wird aufgerufen wie eine Funktion.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let inc \x: x + 1
+inc(5)</code></pre>
+</td>
+<td class="entry"><code class="literal">6
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let add \x y: x + y
+add(3, 4)</code></pre>
+</td>
+<td class="entry"><code class="literal">7
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let dbl \x: x + x
+let a dbl(10)
+let b dbl(21)
+a + b</code></pre>
+</td>
+<td class="entry"><code class="literal">62
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAMBDA-CAPTURES" class="section">
+<h3 class="title"><span class="label">19.8.2. </span>Eingefangene Werte</h3>
+<p class="para">Ein Lambda fängt umgebende Variablen als Wert ein. Der eingefangene Wert steht fest, sobald das Lambda angewendet wird.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let n 10
+let f \x: x + n
+f(5)</code></pre>
+</td>
+<td class="entry"><code class="literal">15
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let a 3
+let b 4
+let g \x: x + a + b
+g(10)</code></pre>
+</td>
+<td class="entry"><code class="literal">17
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAMBDA-BLOCK-CAPTURES" class="section">
+<h3 class="title"><span class="label">19.8.3. </span>Einfangen in Rümpfen mit geschweiften Klammern</h3>
+<p class="para">Die Suche nach einzufangenden Variablen reicht in einen Rumpf mit geschweiften Klammern hinein. Eine Bindung im Rumpf, die einen umgebenden Namen verdeckt, ist die lokale Variable und wird nicht eingefangen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let n 10
+let cap \x: { x + n }
+cap(5)</code></pre>
+</td>
+<td class="entry"><code class="literal">15
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let n 10
+let shade \x: { let n 99
+x + n }
+shade(5)</code></pre>
+</td>
+<td class="entry"><code class="literal">104
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAMBDA-EMBEDDED" class="section">
+<h3 class="title"><span class="label">19.8.4. </span>Aufrufe innerhalb von Ausdrücken</h3>
+<p class="para">Der Aufruf eines Lambdas darf überall in einem größeren Ausdruck stehen, nicht nur als ganze rechte Seite einer Bindung. Wie bei jeder Anwendung nimmt jeder Aufruf seine Argumente, bevor sich die Operatoren um ihn herum verbinden.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let inc \x: x + 1
+let add \x y: x + y
+inc(5) + add(3, 4)</code></pre>
+</td>
+<td class="entry"><code class="literal">13
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let inc \x: x + 1
+let n 100
+n + inc(9)</code></pre>
+</td>
+<td class="entry"><code class="literal">110
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>let n 100
+let cap \x: x + n
+cap(1) + cap(2)</code></pre>
+</td>
+<td class="entry"><code class="literal">203
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAMBDA-DELEGATES" class="section">
+<h3 class="title"><span class="label">19.8.5. </span>Delegaten als Werte</h3>
+<p class="para">Ein <code class="literal">delegate</code> benennt einen Funktionstyp. Ein Lambda, das nichts einfängt und einer Bindung mit Delegattyp zugewiesen wird, ist ein Funktionszeiger; er lässt sich an eine Funktion übergeben und indirekt aufrufen. Auch ein Lambda-Literal kann direkt an einen Delegatparameter übergeben werden, und ebenso eine benannte Funktion.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define IntFn delegate(int) returns int
+function apply(f: IntFn, x: int) returns int
+    f(x)
+let g: IntFn \x: x + 1
+apply(g, 5)</code></pre>
+</td>
+<td class="entry"><code class="literal">6
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define IntFn delegate(int) returns int
+function twice(f: IntFn, x: int) returns int
+    f(f(x))
+let dbl: IntFn \x: x + x
+twice(dbl, 20)</code></pre>
+</td>
+<td class="entry"><code class="literal">80
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAMBDA-CLOSURES" class="section">
+<h3 class="title"><span class="label">19.8.6. </span>Closures</h3>
+<p class="para">Ein einfangendes Lambda, das einem Delegattyp zugewiesen wird, ist ein echter Closure-Wert und trägt die eingefangenen Variablen. (Closures, die eine Funktion zurückgibt, entkommen in die Region des Aufrufers – siehe den AOT-Regressionstest für entkommende Closures.)</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define IntFn delegate(int) returns int
+function apply(f: IntFn, x: int) returns int
+    f(x)
+let n 10
+let add: IntFn \x: x + n
+apply(add, 5)</code></pre>
+</td>
+<td class="entry"><code class="literal">15
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-CHOOSE-EXPRESSIONS" class="section">
+<h2 class="title"><span class="label">19.9. </span>Ausdrücke mit choose</h2>
+<p class="para">Ausdrücke mit choose sind ein Mustervergleich über Union-Typen: Je nachdem, welche Variante vorliegt, läuft anderer Code.</p>
+<section id="tests-CHOOSE-ON-VARIANTS" class="section">
+<h3 class="title"><span class="label">19.9.1. </span>choose bei einer gerade konstruierten Variante</h3>
+<p class="para">choose kann direkt auf konstruierte Varianten angewendet werden.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+choose Option.Some(7): when v: Some: v else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">7
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+choose Option.None: when v: Some: v else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">0
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-CHOOSE-BINDING" class="section">
+<h3 class="title"><span class="label">19.9.2. </span>choose mit Bindung</h3>
+<p class="para">Trägt eine Variante einen Wert, kann er an einen Namen gebunden werden.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: int)
+choose Result.Ok(42): when x: Ok: x + 1 else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">43
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-CHOOSE-MULTIPLE-WHEN" class="section">
+<h3 class="title"><span class="label">19.9.3. </span>Mehrere when-Klauseln</h3>
+<p class="para">choose kann mehrere when-Klauseln haben, für jede Variante eine andere.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: int)
+choose Result.Ok(10): when x: Ok: x when e: Err: e + 100</code></pre>
+</td>
+<td class="entry"><code class="literal">10
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: int)
+choose Result.Err(5): when x: Ok: x when e: Err: e + 100</code></pre>
+</td>
+<td class="entry"><code class="literal">105
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-OPTIONAL-TYPES" class="section">
+<h2 class="title"><span class="label">19.10. </span>Optionale Typen</h2>
+<p class="para">Optionale Typen nutzen die Nullzeiger-Optimierung (null pointer optimization, NPO) und sind dadurch sparsam dargestellt.</p>
+<section id="tests-IS-NULL-CHECK" class="section">
+<h3 class="title"><span class="label">19.10.1. </span>Prüfen mit is null</h3>
+<p class="para">Der Ausdruck is null prüft, ob ein optionaler Wert None ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option[T] union: (Some: T, None)
+function check(x: int?) returns int: if x is null: 0 else 1
+check(Option[int].None)</code></pre>
+</td>
+<td class="entry"><code class="literal">0
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option[T] union: (Some: T, None)
+function check(x: int?) returns int: if x is null: 0 else 1
+check(Option[int].Some(42))</code></pre>
+</td>
+<td class="entry"><code class="literal">1
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-OPTIONAL-SUGAR" class="section">
+<h3 class="title"><span class="label">19.10.2. </span>Kurzschreibweise für optionale Typen</h3>
+<p class="para">T? ist die Kurzschreibweise für Option[T].</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option[T] union: (Some: T, None)
+function unwrap(x: int?) returns int: choose x: when v: Some: v else 0
+unwrap(Option[int].Some(42))</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-GENERIC-OPTION" class="section">
+<h3 class="title"><span class="label">19.10.3. </span>Generische Option-Typen</h3>
+<p class="para">Generische Unions wie Option[T] funktionieren mit dem Mustervergleich durch choose.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option[T] union: (Some: T, None)
+choose Option[int].Some(42): when v: Some: v else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option[T] union: (Some: T, None)
+choose Option[int].None: when v: Some: v else -1</code></pre>
+</td>
+<td class="entry"><code class="literal"><span class="nb">-1</span>
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="category-VARIANT-CONSTRUCTION" class="section">
+<h2 class="title"><span class="label">19.11. </span>Varianten konstruieren</h2>
+<p class="para">Die Varianten einer Union lassen sich mit der Schreibweise Type.Variant ausdrücklich konstruieren.</p>
+<section id="tests-VARIANT-CONSTRUCT" class="section">
+<h3 class="title"><span class="label">19.11.1. </span>Varianten mit einem Wert</h3>
+<p class="para">Varianten werden mit der Schreibweise Type.Variant(value) konstruiert.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union: (Ok: int, Error: int)
+choose Result.Ok(42): when x: Ok: x else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union: (Ok: int, Error: int)
+choose Result.Error(100): when e: Error: e else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">100
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-VARIANT-IS" class="section">
+<h3 class="title"><span class="label">19.11.2. </span>Prüfen einer Variante mit is</h3>
+<p class="para">Der Ausdruck mit is prüft, ob ein Union-Wert einer Variante entspricht.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eingabe</th>
+<th class="entry" scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union: (Ok: int, Error: int)
+if Result.Ok(50) is Ok : 1 else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">1
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union: (Ok: int, Error: int)
+if Result.Error(33) is Ok : 1 else 0</code></pre>
+</td>
+<td class="entry"><code class="literal">0
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="definitions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 18. Definitionen</span></a><a rel="next" class="next" href="controlflow.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 20. Kontrollfluss</span></a></nav>
+</footer>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-interpreter.html" title="Chapter 7. The Expression Language: Read, Compiled, Run">
 <link rel="next" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-values.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 8. Values, Their Memory, and the Primitives</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-interpreter.html" title="Chapter 7. The Expression Language: Read, Compiled, Run"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-values.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-values" class="chapter">
@@ -623,8 +625,9 @@
 <p class="para"><span id="dev-values-printing-indexterm-1" class="indexterm"></span><code class="methodname">ELObj<wbr>.equal</code> is
       <code class="literal">equal?</code>: the same object, or
       <code class="methodname">ELObj<wbr>.is_<wbr>equal</code>, which compares what the
-      two hold. <code class="methodname">ELObj.eqv</code> differs for a vector
-      alone, which is equivalent only to itself. Both are the
+      two hold. <code class="methodname">ELObj.eqv</code> differs only for a
+      vector, which is equivalent only to itself, and for a list that
+      holds one. Both are the
       original's, with what is odd in it, because a stylesheet written
       for it may lean on that:</p>
 <div class="itemizedlist">
@@ -873,8 +876,9 @@ dazzle:ask.dsl:16:12:I: debug "#&#60;unknown object 513633711784&#62;"</pre>
         back when it is done
         (<code class="methodname">FrameMark<wbr>.nest_back</code>). A primitive
         that also changes the region, as
-        <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> does for each member, keeps
-        the generation and the counter as well and restores all four
+        <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> does for each member, keeps the
+        generation and the counter beside the base and the innermost
+        live frame and restores all four
         (<code class="methodname">FrameMark.nest</code>,
         <code class="methodname">FrameMark<wbr>.unnest</code>): what the inner
         evaluation stored, it stored into objects of its own region,
@@ -1266,7 +1270,7 @@ frame-mark: 3701 rewound</pre>
 <td class="entry"><code class="literal">sgml<span class="nb">-p</span>arse</code> parses a second document into a grove of its own; the external procedure <code class="literal">read<span class="nb">-e</span>ntity</code> answers the content of a file.</td>
 </tr>
 <tr class="row"><td class="entry">procedures that call a procedure</td>
-<td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code>, <code class="literal">map<span class="nb">-c</span>onstructor</code> and <code class="literal">with<span class="nb">-l</span>anguage</code> run the procedure they are given on a machine of their own, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> also on a region of its own for each member (<a class="xref" href="dev-values.html#dev-values-frames">Section 8.9.1</a>). The other procedures over node lists that take a procedure, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code> among them, are written in the prolog over these.</td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code>, <code class="literal">map<span class="nb">-c</span>onstructor</code> and <code class="literal">with<span class="nb">-l</span>anguage</code> run the procedure they are given on a machine of their own, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> also on a region of its own for each member (<a class="xref" href="dev-values.html#dev-values-frames">Section 8.9.1</a>). The other procedures over node lists that take a procedure, <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code> among them, are written in the prolog: <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code> is a recursion with <code class="literal">node<span class="nb">-l</span>ist-<wbr>first</code> and <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code>, and the others call it.</td>
 </tr>
 </tbody>
 </table>

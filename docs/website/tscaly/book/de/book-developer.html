@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwicklerhandbuch – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="index.html" title="Das tscaly-Buch">
+<link rel="prev" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="next" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../book-developer.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><span aria-current="page">Entwicklerhandbuch</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="index-index.html" title="Stichwortverzeichnis"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.html" title="Das tscaly-Buch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../book-developer.html">English</a></nav>
+</header>
+<main id="text">
+<section id="book-developer" class="book">
+<header class="titlepage">
+<h1 class="title">Entwicklerhandbuch</h1>
+<p class="subtitle" role="doc-subtitle">Wie tscaly gemacht ist – für alle, die es ändern</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">Wie die Portierung gemacht ist, und was gelten muss, wenn
+          sie geändert wird: die Methode, die ein Programm von Go nach
+          Scaly bringt, die drei Pakete Durchgang für Durchgang, die
+          Golden-Master-Suite als Maßstab, wie die Portierung dem
+          Original folgt, der Weg einer Änderung, ein Release und diese
+          Bücher. Jedes Kapitel sagt, wozu sein Baustein da ist, wie
+          dessen Teile zusammenarbeiten und was darin gelten muss: die
+          Regeln, die man bricht, wenn man das Naheliegende tut, jede mit
+          dem Test, der sie sichert.</p>
+<p class="para">Dies ist das dritte der drei Bücher des
+          <cite class="citetitle">tscaly-Buchs</cite>. Was tscaly für alle tut,
+          die es benutzen, steht im
+          <cite class="citetitle">Benutzerhandbuch</cite>, und wie es gebaut
+          wird, in <cite class="citetitle">Installation</cite>.</p>
+</div>
+<div class="legalnotice">
+<p class="para">tscaly ist ein abgeleitetes Werk von
+          microsoft/typescript-go, Copyright (c) Microsoft Corporation, und
+          wird wie das Original unter der Apache License, Version 2.0,
+          verbreitet. Den Text der Lizenz enthält die Datei
+          <code class="filename">LICENSE</code> des Repositorys, die Urhebervermerke
+          enthält <code class="filename">packages/<wbr>tscaly/<wbr>NOTICE.txt</code>.
+          Dieses Buch liegt in diesem Repository und wird mit ihm
+          verbreitet.</p>
+<p class="para">Das Buch ist in DocBook geschrieben und wird von dazzle mit den
+          dazy-Stylesheets für DocBook gesetzt.
+          Diese Stylesheets sind kein Teil des Repositorys: Sie gehören zu
+          dazy und stehen unter der MIT License.</p>
+</div>
+<p class="releaseinfo">Ein erster Entwurf</p>
+</div>
+<p class="also"><a href="tscaly-developer.pdf">Dieses Buch als PDF</a></p>
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="part"><a href="part-dev-work.html"><span class="label">Teil I. </span>An die Arbeit</a><ol>
+<li class="chapter"><a href="dev-overview.html"><span class="label">Kapitel 1. </span>Woraus tscaly besteht</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>Der Quellbaum</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-three"><span class="label">1.2. </span>Drei Pakete, jedes auf den vorigen aufgebaut</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tsbase"><span class="label">1.3. </span>Das Paket tsbase, Datei für Datei</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tscaly"><span class="label">1.4. </span>Das Paket tscaly, Datei für Datei</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tsdriver"><span class="label">1.5. </span>Das Paket tsdriver, Datei für Datei</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-programs"><span class="label">1.6. </span>Die Programme</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tools"><span class="label">1.7. </span>Die Suite, die Werkzeuge, das Submodul</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-way"><span class="label">1.8. </span>Der Weg einer Datei durch den Compiler</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-licence"><span class="label">1.9. </span>Die Lizenzgrenze im Aufbau des Repositorys</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tasks"><span class="label">1.10. </span>Wohin sich wendet, wer eine Aufgabe hat</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-code-out"><span class="label">1.11.1. </span>Kein Code gelangt aus tscaly in Compiler, Laufzeit oder Standardbibliothek von Scaly</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-spdx"><span class="label">1.11.2. </span>Jede Quelldatei beginnt mit der Zeile ihrer Lizenz</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-below"><span class="label">1.11.3. </span>Ein Paket liest nur die Pakete darunter</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-order"><span class="label">1.11.4. </span>Ein Modul hat seinen Platz in der Wurzeldatei, und der Grund steht daneben</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-generated"><span class="label">1.11.5. </span>Eine generierte Datei wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-one-dump"><span class="label">1.11.6. </span>Was ein Maßstab ausgibt, hat einen einzigen Rumpf, und der liegt in einem Paket</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-not-copied"><span class="label">1.11.7. </span>Aus dem Submodul wird nichts herauskopiert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-overview.html#dev-overview-tests"><span class="label">1.12. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-building.html"><span class="label">Kapitel 2. </span>tscaly bauen</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>Was ein Build braucht</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.2. </span>Wie der Compiler die Pakete findet</a></li>
+<li class="section"><a href="dev-building.html#dev-building-exec"><span class="label">2.3. </span>Der Compiler: ein Befehl</a></li>
+<li class="section"><a href="dev-building.html#dev-building-yardsticks"><span class="label">2.4. </span>Die Programme der Suite: von Hand gebaut</a></li>
+<li class="section"><a href="dev-building.html#dev-building-cache"><span class="label">2.5. </span>Was ein Build aufbewahrt: der Cache und die Schnittstelle</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stack"><span class="label">2.6. </span>Der Stack</a></li>
+<li class="section"><a href="dev-building.html#dev-building-memory"><span class="label">2.7. </span>Speicher und Zeit</a></li>
+<li class="section"><a href="dev-building.html#dev-building-bench"><span class="label">2.8. </span>Der Build zum Messen</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pgo"><span class="label">2.9. </span>Ein Build mit einem Profil</a></li>
+<li class="section"><a href="dev-building.html#dev-building-windows"><span class="label">2.10. </span>Windows</a></li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.11. </span>Die Variablen eines Builds</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed"><span class="label">2.12.1. </span>Die Portierung wird mit einem installierten Scaly gebaut, und ein Compiler wird nur zusammen mit seiner Laufzeit genannt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.12.2. </span>Ein Build wird in der Wurzel des Repositorys gestartet</a></li>
+<li class="section"><a href="dev-building.html#dev-building-language"><span class="label">2.12.3. </span>Die Quellen folgen der Sprache, und verwendet wird eine Toolchain, die sie liest</a></li>
+<li class="section"><a href="dev-building.html#dev-building-interface-first"><span class="label">2.12.4. </span>Die Schnittstelle eines Pakets wird geschrieben, bevor das Paket darüber kompiliert wird</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stack-first"><span class="label">2.12.5. </span>Wer ein Programm der Portierung startet, erhöht zuerst die Grenze des Stacks</a></li>
+<li class="section"><a href="dev-building.html#dev-building-one-at-a-time"><span class="label">2.12.6. </span>Immer nur ein Build, und keiner neben einer Messung</a></li>
+<li class="section"><a href="dev-building.html#dev-building-not-over"><span class="label">2.12.7. </span>Ein Programm, das gerade läuft, wird nicht durch einen Build überschrieben</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pgo-named"><span class="label">2.12.8. </span>Ein Profil gehört nicht zum voreingestellten Build, und eine damit entstandene Zahl sagt es dazu</a></li>
+<li class="section"><a href="dev-building.html#dev-building-nothing-committed"><span class="label">2.12.9. </span>Nichts, was ein Build anlegt, kommt in einen Commit</a></li>
+<li class="section"><a href="dev-building.html#dev-building-gates"><span class="label">2.12.10. </span>Das Laufskript durchsucht die Quellen nach zwei Dingen, die kein Maßstab sieht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.13. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-testing.html"><span class="label">Kapitel 3. </span>Die Golden-Master-Suite</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-runner"><span class="label">3.1. </span>Das Laufskript</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-yardsticks"><span class="label">3.2. </span>Die sieben Maßstäbe</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-oracle"><span class="label">3.3. </span>Das Orakel</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unit"><span class="label">3.4. </span>Was verglichen wird: eine Einheit, kein Fall</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-outcomes"><span class="label">3.5. </span>Die Ausgänge</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-report"><span class="label">3.6. </span>Den Bericht lesen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-stages"><span class="label">3.7. </span>Die Stufen des Korpus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-store"><span class="label">3.8. </span>Die Ablage und der Cache der Referenzantworten</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-lists"><span class="label">3.9. </span>Die Listen, die ein Mensch führt</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixtures"><span class="label">3.10. </span>Die Testvorlagen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-cases"><span class="label">3.11. </span>Ganze Fälle, an den Baselines der Referenz geprüft</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-cross-checks"><span class="label">3.12. </span>Gegenvergleiche mit einem generierten Korpus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-instruments"><span class="label">3.13. </span>Instrumente, die einen Lauf lesen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-controls"><span class="label">3.14. </span>Gegenproben</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-work-list"><span class="label">3.15. </span>Was noch fehlt: Stopps, Front, Abdeckung</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.16. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-reference-only"><span class="label">3.16.1. </span>Die erwartete Seite kommt von der Referenz, nie von der Portierung</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-submodule-clean"><span class="label">3.16.2. </span>Das Submodul ist sauber, bevor und nachdem ein Orakel gebaut wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-unported"><span class="label">3.16.3. </span>UNPORTED gilt nicht als bestanden, und was nicht getan ist, wird gemeldet</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-accepted"><span class="label">3.16.4. </span>Eine akzeptierte Abweichung ist eine Zeile, die ein Mensch mit ihrem Grund eintippt, und der Lauf schlägt fehl, wenn sie nicht mehr gebraucht wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-columns"><span class="label">3.16.5. </span>Eine Spalte, die den Lauf nicht fehlschlagen lassen kann, wird nicht gemessen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-nothing-measured"><span class="label">3.16.6. </span>Ein Lauf, der nichts gemessen hat, sagt das und endet mit Status 2</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-keys"><span class="label">3.16.7. </span>Keine zwei Fälle haben denselben Schlüssel, und eine Einheit erkennt man an ihrem Platz, nicht an ihrem Schlüssel</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixture-own"><span class="label">3.16.8. </span>Zu allem, was der Portierung beigebracht wurde, gehört eine eigene Testvorlage im Repository</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-refuter"><span class="label">3.16.9. </span>Ein Instrument muss zeigen, dass es fehlschlagen kann, bevor man ihm glaubt</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-control-one"><span class="label">3.16.10. </span>Eine Gegenprobe ändert eine einzige Stelle und macht eine einzige Behauptung falsch</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tree-belongs"><span class="label">3.16.11. </span>Solange eine Gegenprobe läuft, gehört der Quellbaum ihr</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-define-once"><span class="label">3.16.12. </span>Keine zwei Definitionen auf oberster Ebene haben in den Paketen der Portierung denselben Namen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-no-probe"><span class="label">3.16.13. </span>Nichts in den portierten Quellen schreibt auf die Standardfehlerausgabe</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-tests"><span class="label">3.17. </span>Was die Suite sichert</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-port.html"><span class="label">Teil II. </span>Die Portierung</a><ol>
+<li class="chapter"><a href="dev-port.html"><span class="label">Kapitel 4. </span>Von Go nach Scaly</a><ol>
+<li class="section"><a href="dev-port.html#dev-port-method"><span class="label">4.1. </span>Zeile für Zeile, Name für Name</a></li>
+<li class="section"><a href="dev-port.html#dev-port-files"><span class="label">4.2. </span>Welchem Paket der Referenz welche Datei entspricht</a></li>
+<li class="section"><a href="dev-port.html#dev-port-must"><span class="label">4.3. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-port.html#dev-port-dispatch"><span class="label">4.3.1. </span>Ein Interface mit vielen Implementierungen ist eine Union, und eine Methode darauf ein choose</a></li>
+<li class="section"><a href="dev-port.html#dev-port-payload"><span class="label">4.3.2. </span>Die Bindung eines when ist eine Kopie: Ein Feld eines Zweigs wird geschrieben, indem man den Zweig herauskopiert und zurückschreibt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-embedding"><span class="label">4.3.3. </span>Ein eingebettetes Struct ist ein benanntes Feld, und ein hochgereichtes Feld wird gesucht, bevor es als Nullwert gilt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-strings"><span class="label">4.3.4. </span>Eine Zeichenkette von Go ist ein einziges Slice[char]</a></li>
+<li class="section"><a href="dev-port.html#dev-port-bytes"><span class="label">4.3.5. </span>Ein Byte des Textes ist ein Byte, und hinter dem Ende steht -1</a></li>
+<li class="section"><a href="dev-port.html#dev-port-slices"><span class="label">4.3.6. </span>Ein Slice, das wächst, ist ein Array auf einer Speicherseite; eingefügt wird durch Anhängen und Verschieben</a></li>
+<li class="section"><a href="dev-port.html#dev-port-maps"><span class="label">4.3.7. </span>Eine Map ist eine von drei eigenen Tabellen der Portierung, gewählt nach ihrem Schlüssel</a></li>
+<li class="section"><a href="dev-port.html#dev-port-zero"><span class="label">4.3.8. </span>Ein Record hat kein init, das seine Felder wiederholt; eine Konstruktion füllt mit dem Nullwert, was ihr nicht mitgegeben wird</a></li>
+<li class="section"><a href="dev-port.html#dev-port-optional"><span class="label">4.3.9. </span>Ob ein Kind fehlen darf, wird an der Markierung der Referenz abgelesen, nicht geraten</a></li>
+<li class="section"><a href="dev-port.html#dev-port-constants"><span class="label">4.3.10. </span>Eine Konstante der Referenz ist ein define in einer Tabelle, die die Reihenfolge der Referenz beibehält, und wird mit ihrem Namen verwendet</a></li>
+<li class="section"><a href="dev-port.html#dev-port-names-taken"><span class="label">4.3.11. </span>Ein Name der Referenz, den Scaly schon vergeben hat, bekommt einen anderen Namen, nie eine andere Gestalt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-and-not"><span class="label">4.3.12. </span>Das Und-Nicht von Go ist ein Und mit einem Komplement</a></li>
+<li class="section"><a href="dev-port.html#dev-port-returns"><span class="label">4.3.13. </span>Von mehreren Ergebnissen ist eines das Ergebnis, und die anderen gehen durch Ausgabezellen</a></li>
+<li class="section"><a href="dev-port.html#dev-port-error"><span class="label">4.3.14. </span>Keine Routine wirft einen Fehler: Scheitern ist ein Ergebnis, und das nicht Portierte ist ein Stopp</a></li>
+<li class="section"><a href="dev-port.html#dev-port-defer"><span class="label">4.3.15. </span>Was Go aufschiebt, steht dort, wo es geschieht</a></li>
+<li class="section"><a href="dev-port.html#dev-port-closures"><span class="label">4.3.16. </span>Aus einer Closure wird ein Record mit dem, was sie einfing, und eine Methode, die tut, was sie tat</a></li>
+<li class="section"><a href="dev-port.html#dev-port-flag"><span class="label">4.3.17. </span>Ein Funktionswert, dessen Aufrufer Konstanten übergeben, ist ein Flag</a></li>
+<li class="section"><a href="dev-port.html#dev-port-tag"><span class="label">4.3.18. </span>Ein Funktionswert mit mehreren Rümpfen ist eine Kennung und die Vereinigung dessen, was die Rümpfe einfangen</a></li>
+<li class="section"><a href="dev-port.html#dev-port-cell"><span class="label">4.3.19. </span>Ein Wert der ganzen Berechnung ist ein Feld des Checkers, gesichert und wiederhergestellt, wo sich die Berechnung verschachtelt</a></li>
+<li class="section"><a href="dev-port.html#dev-port-children"><span class="label">4.3.20. </span>ForEachChild ist eine Anzahl und ein Index, in der Reihenfolge der Referenz; fehlende Kinder werden übersprungen</a></li>
+<li class="section"><a href="dev-port.html#dev-port-lookahead"><span class="label">4.3.21. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, fragt und zurücksetzt, und was sie nicht beantworten kann, ist „nicht portiert“, nicht „falsch“</a></li>
+<li class="section"><a href="dev-port.html#dev-port-seq"><span class="label">4.3.22. </span>Ein Generator ist eine Liste, wenn sein Verbraucher nie vorzeitig aufhört</a></li>
+<li class="section"><a href="dev-port.html#dev-port-mark"><span class="label">4.3.23. </span>Eine Liste von Diagnosen, die ein Aufrufer verwerfen darf, ist eine Marke in der einen Liste</a></li>
+<li class="section"><a href="dev-port.html#dev-port-identity"><span class="label">4.3.24. </span>Identität ist die Adresse; eine Nummer wird bei der ersten Frage vergeben, aus einem einzigen Zähler für den Prozess</a></li>
+<li class="section"><a href="dev-port.html#dev-port-links"><span class="label">4.3.25. </span>Eine Link-Tabelle legt bei der ersten Frage eine Zeile an und findet sie über die Ordnungszahl oder die Adresse des Schlüssels; eine Tabelle mit einem anderen Schlüssel bewahrt ihn neben der Antwort auf</a></li>
+<li class="section"><a href="dev-port.html#dev-port-single"><span class="label">4.3.26. </span>Ein Interface mit einer einzigen portierten Implementierung wird zu den Daten dieser Implementierung, und zwei Implementierungen, die sich durch Weglassen unterscheiden, werden zu einem Record mit einem Flag</a></li>
+<li class="section"><a href="dev-port.html#dev-port-generated"><span class="label">4.3.27. </span>Was die Referenz generiert und was sie als Tabelle schreibt, schreibt hier ein Generator</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-port.html#dev-port-tests"><span class="label">4.4. </span>Was das Vokabular sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-memory.html"><span class="label">Kapitel 5. </span>Regionen, Reinheit und was parallel läuft</a><ol>
+<li class="section"><a href="dev-memory.html#dev-memory-pages"><span class="label">5.1. </span>Speicherseiten, und wie der Code sie benennt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-who"><span class="label">5.2. </span>Welche Region was enthält</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-gc"><span class="label">5.3. </span>Was aus dem Garbage-Collector wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-purity"><span class="label">5.4. </span>Was eine Signatur sagt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-parallel"><span class="label">5.5. </span>Was aus den Goroutinen wurde</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-must"><span class="label">5.6. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-memory.html#dev-memory-anchor"><span class="label">5.6.1. </span>Der Anker einer Region ist ein kleines, eigens angelegtes Stück Speicher</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-outlives"><span class="label">5.6.2. </span>Was seine Routine überlebt, nennt die Speicherseite, auf der es lebt</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-keep-copy"><span class="label">5.6.3. </span>Eine Tabelle, die einen Namen behält, kopiert ihn auf ihre eigene Speicherseite</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-scratch"><span class="label">5.6.4. </span>Abfall in großer Menge kommt auf eine Speicherseite, die zurückgegeben wird</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-memo"><span class="label">5.6.5. </span>Was sich ein Checker merkt, gehört dem Checker, nie dem Baum</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-shared-options"><span class="label">5.6.6. </span>Eine globale Variable, die Worker lesen, ist shared und wird belegt, bevor sie starten</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-atomic"><span class="label">5.6.7. </span>Ein Zähler, den Threads gemeinsam haben, ist shared atomic und wird nur durch die atomaren Routinen geschrieben</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-clause"><span class="label">5.6.8. </span>Eine Prozedur, die eine globale Variable schreibt, nennt sie, und jeder Aufrufer nennt sie auch</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-locks"><span class="label">5.6.9. </span>Zwei Sperren, eine Reihenfolge, und nichts unter der gemeinsamen Sperre betritt sie noch einmal</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-worker"><span class="label">5.6.10. </span>Außerhalb der Sperren schreibt ein Worker in seinen eigenen Job und auf seine eigenen Speicherseiten, und er reicht nie etwas ein</a></li>
+<li class="section"><a href="dev-memory.html#dev-memory-single"><span class="label">5.6.11. </span>Die Maßstäbe laufen in einem einzigen Thread; an dessen Antwort wird ein Pool geprüft</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-memory.html#dev-memory-tests"><span class="label">5.7. </span>Was es sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-traps.html"><span class="label">Kapitel 6. </span>Fallen</a><ol>
+<li class="section"><a href="dev-traps.html#dev-traps-status"><span class="label">6.1. </span>Was ein Exit-Status sagt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-must"><span class="label">6.2. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-traps.html#dev-traps-reserved"><span class="label">6.2.1. </span>Ein Name der Referenz kann ein Wort von Scaly sein, und die Meldung sagt es nicht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-prelude"><span class="label">6.2.2. </span>Ein Typ, der heißt wie einer der Standardbibliothek, bringt die Bibliothek zum Scheitern, nicht die Datei</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.4. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.5. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.6. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.7. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.8. </span>Ein put hinter das Ende beendet das Programm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.9. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.10. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.11. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.12. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.13. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.14. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-tests"><span class="label">6.4. </span>Was eine Falle findet</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-compiler.html"><span class="label">Teil III. </span>Der Compiler</a><ol>
+<li class="chapter"><a href="dev-base.html"><span class="label">Kapitel 7. </span>Das Paket tsbase: Scanner, Baum und Parser</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-modules"><span class="label">7.1. </span>Die Module und ihre Reihenfolge</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tables"><span class="label">7.2. </span>Die Konstantentabellen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-scanner"><span class="label">7.3. </span>Der Scanner</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tree"><span class="label">7.4. </span>Der Baum</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-walk"><span class="label">7.4.1. </span>Die Kinder eines Knotens durchgehen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-identity"><span class="label">7.4.2. </span>Welcher Knoten, welches Symbol</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-base.html#dev-base-parser"><span class="label">7.5. </span>Der Parser</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-jsdoc"><span class="label">7.5.1. </span>JSDoc wird geparst, wenn jemand danach fragt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-base.html#dev-base-ports"><span class="label">7.6. </span>Die kleinen Portierungen daneben</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dumps"><span class="label">7.7. </span>Womit ein Maßstab seine Ausgabe schreibt</a></li>
+<li class="section"><a href="dev-base.html#dev-base-must"><span class="label">7.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-generated"><span class="label">7.8.1. </span>Eine generierte Tabelle wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-base.html#dev-base-kind-order"><span class="label">7.8.2. </span>Die Arten stehen in der Reihenfolge der Referenz</a></li>
+<li class="section"><a href="dev-base.html#dev-base-go-tables"><span class="label">7.8.3. </span>Die Tabelle von <code class="literal">UnicodeCase</code> stammt von der Go-Toolchain, nicht aus der Referenz</a></li>
+<li class="section"><a href="dev-base.html#dev-base-module-order"><span class="label">7.8.4. </span>Eine Konstante wird nur in einem Modul gelesen, das nach dem ihren deklariert ist</a></li>
+<li class="section"><a href="dev-base.html#dev-base-bytes"><span class="label">7.8.5. </span><code class="methodname">Scanner.char</code> antwortet mit einem Byte, und hinter dem Ende mit -1</a></li>
+<li class="section"><a href="dev-base.html#dev-base-ifs"><span class="label">7.8.6. </span>Ein langes switch ist eine Folge unabhängiger Abfragen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-state"><span class="label">7.8.7. </span>Was ein Scan ändert und ein Parser nach dem Zurücksetzen liest, steht im <code class="classname">ScannerState</code></a></li>
+<li class="section"><a href="dev-base.html#dev-base-shared-list"><span class="label">7.8.8. </span>Scanner und Parser schreiben in eine einzige Diagnoseliste</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dedup"><span class="label">7.8.9. </span>Eine zweite Meldung an derselben Stelle wird verworfen und kennzeichnet den Knoten trotzdem</a></li>
+<li class="section"><a href="dev-base.html#dev-base-walk-order"><span class="label">7.8.10. </span>Die Kinder eines Knotens werden in der Reihenfolge der Referenz durchgegangen, die fehlenden ausgelassen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Ein neuer Zweig kommt ans Ende von <code class="classname">NodeData</code>, und ein großer ist eine Referenz</a></li>
+<li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf sein Zweig und seine Extras zeigen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> schreibt jedes Feld eines Knotens</a></li>
+<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.14. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.15. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</a></li>
+<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.16. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</a></li>
+<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.17. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.18. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.19. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</a></li>
+<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.20. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-base.html#dev-base-tests"><span class="label">7.9. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-checker.html"><span class="label">Kapitel 8. </span>Binder, Programm und Checker</a><ol>
+<li class="section"><a href="dev-checker.html#dev-checker-binder"><span class="label">8.1. </span>Der Binder: Symbole und Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-flow"><span class="label">8.2. </span>Der Flussgraph</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-program"><span class="label">8.3. </span>Das Programm: eine Tabelle von Dateien und ein Resolver</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-map"><span class="label">8.4. </span>Der Checker: eine Karte der Datei</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-records"><span class="label">8.5. </span>Die zentralen Records und wie sie abgelegt sind</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-diagnostics"><span class="label">8.6. </span>Wie eine Diagnose entsteht</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unported"><span class="label">8.7. </span>Wie sich ein noch nicht portiertes Konstrukt meldet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-options"><span class="label">8.8. </span>Die Optionen des Checkers</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-pool"><span class="label">8.9. </span>Mehrere Checker zugleich</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-must"><span class="label">8.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-checker.html#dev-checker-said"><span class="label">8.10.1. </span>Was nicht portiert ist, hält an und sagt es; es antwortet nie</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-binder-stops"><span class="label">8.10.2. </span>Der Binder beendet seinen Durchlauf beim ersten Stopp</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-goes-on"><span class="label">8.10.3. </span>Der Checker macht nach einem Stopp weiter, und ein Aufrufer fragt die Marke</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.4. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.5. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.6. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.7. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.8. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.9. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.10. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.11. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.12. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.13. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.14. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.15. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-checker.html#dev-checker-tests"><span class="label">8.11. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-emit.html"><span class="label">Kapitel 9. </span>Transformer, Printer und Emitter</a><ol>
+<li class="section"><a href="dev-emit.html#dev-emit-way"><span class="label">9.1. </span>Der Weg einer Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-factory"><span class="label">9.2. </span>Die Knotenfabrik wird generiert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-context"><span class="label">9.3. </span>Der Emit-Kontext</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-transformer"><span class="label">9.4. </span>Die Transformer: ein einziger Record mit einer Kennung</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-tags"><span class="label">9.5. </span>Die Transformer nach ihren Kennungen</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-order"><span class="label">9.6. </span>Die Reihenfolge für eine Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-stops"><span class="label">9.7. </span>Was nicht portiert ist, sagt es</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-printer"><span class="label">9.8. </span>Der Printer</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-comments"><span class="label">9.9. </span>Kommentare</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-sourcemaps"><span class="label">9.10. </span>Source-Maps</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-declarations"><span class="label">9.11. </span>Deklarationsdateien</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-output"><span class="label">9.12. </span>Die Namen der Ausgabedateien, und wer sie schreibt</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-small"><span class="label">9.13. </span>Drei kleine Module, die Text schreiben</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-yardsticks"><span class="label">9.14. </span>Was es sichert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-must"><span class="label">9.15. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-emit.html#dev-emit-generated"><span class="label">9.15.1. </span>Die Fabrik wird in ihrem Generator geändert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-every-slot"><span class="label">9.15.2. </span>Wer einen Knoten anlegt, belegt jedes seiner Fächer</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-said"><span class="label">9.15.3. </span>Ein Zweig, der nicht geschrieben ist, ist ein Stopp, und eine Datei mit einem Stopp hat keinen Text</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-new-transformer"><span class="label">9.15.4. </span>Ein neuer Transformer ist eine Kennung, ein Zweig, seine Felder, ein Platz in der Reihenfolge und das Ablesen seiner Anzahl</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-sub-tag"><span class="label">9.15.5. </span>Ein zweiter Visitor eines Transformers ist eine Unterkennung</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-order-rule"><span class="label">9.15.6. </span>Die Transformer laufen in der Reihenfolge der Referenz</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-string-region"><span class="label">9.15.7. </span>Erzeugter Text wird an den Builder des Aufrufers angehängt; keine Sicht auf eine temporäre Zeichenkette wird aufbewahrt</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-row-context"><span class="label">9.15.8. </span>Nach der Zeile eines Knotens wird über den Kontext gefragt, nie allein mit ihrem Index</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-blocked"><span class="label">9.15.9. </span>Eine Datei, für die das Erzeugen der Deklarationen etwas meldet, bekommt keine Deklarationsdatei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-checker-stop"><span class="label">9.15.10. </span>Ein Stopp des Checkers, während ein Transformer läuft, ist der Stopp dieser Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-typed-binding"><span class="label">9.15.11. </span>Eine lokale Variable, die den alten Wert eines Ausgabeparameters behält, nennt ihren Typ</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-driver.html"><span class="label">Kapitel 10. </span>Das Paket tsdriver</a><ol>
+<li class="section"><a href="dev-driver.html#dev-driver-modules"><span class="label">10.1. </span>Die Module und was jedes portiert</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-system"><span class="label">10.2. </span>Das System: ein Dateibaum im Speicher und eine Uhr</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-replay"><span class="label">10.3. </span>Das Programm, das nachspielt</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-run"><span class="label">10.4. </span>Der Weg eines Laufs</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-options"><span class="label">10.5. </span>Optionen: die Kommandozeile und die Konfigurationsdatei</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-program"><span class="label">10.6. </span>Das Programm und sein Lader</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-check"><span class="label">10.7. </span>Das Prüfen, und eine einzige Reihenfolge der Diagnosen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-emitting"><span class="label">10.8. </span>Das Erzeugen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-incremental"><span class="label">10.9. </span>Inkrementelle Programme und die Build-Info</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-build"><span class="label">10.10. </span>Der Build mehrerer Projekte</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-watch"><span class="label">10.11. </span>Der Überwachungsmodus ohne Überwacher</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-help"><span class="label">10.12. </span>Hilfe, Version und eine neue Konfigurationsdatei</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-machine"><span class="label">10.13. </span>Was der Treiber vom Rechner liest</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-yardstick"><span class="label">10.14. </span>Der Maßstab des Treibers</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-must"><span class="label">10.15. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-driver.html#dev-driver-clock"><span class="label">10.15.1. </span>Die Uhr tickt, wo die der Referenz tickt, und sonst nirgends</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-through-system"><span class="label">10.15.2. </span>Was ein Befehl liest und schreibt, geht durch das System</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-stop"><span class="label">10.15.3. </span>Was der Treiber nicht kann, ist ein Stopp mit einer Kennung, und der erste bleibt</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-lifo"><span class="label">10.15.4. </span>Gearbeitet wird in der Reihenfolge der Arbeitsgruppe der Referenz, gelesen werden die Ergebnisse in der des Programms</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-first-reach"><span class="label">10.15.5. </span>Was davon abhängt, wer eine Datei zuerst erreicht hat, entscheidet <code class="function">collect_<wbr>files</code></a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-same-bytes"><span class="label">10.15.6. </span>Ein Checker und mehrere liefern dieselben Bytes</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-pool-off"><span class="label">10.15.7. </span>Der Pool ist ausgeschaltet, solange kein Treiber ihn einschaltet</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-never-submits"><span class="label">10.15.8. </span>Eine Aufgabe des parallelen Durchlaufs reicht nie selbst etwas ein, und die Sperre des Laders wird zuerst genommen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-scratch-page"><span class="label">10.15.9. </span>Eine Auflösung arbeitet auf einer Speicherseite, die zurückgegeben wird; was sie überleben muss, wird kopiert</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-raw-map"><span class="label">10.15.10. </span>Die unbearbeitete Map der Kommandozeile behält, was geschrieben wurde</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-version"><span class="label">10.15.11. </span>Die Version ist ein einziger Text in mehreren Dateien</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-keeping.html"><span class="label">Teil IV. </span>Die Pflege</a><ol>
+<li class="chapter"><a href="dev-upstream.html"><span class="label">Kapitel 11. </span>Dem Original folgen</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-pin"><span class="label">11.1. </span>Welcher Commit portiert ist</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-submodule"><span class="label">11.2. </span>Wozu das Submodul da ist</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-nested"><span class="label">11.3. </span>Das Korpus in der Referenz</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generators"><span class="label">11.4. </span>Die Generatoren</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-tools"><span class="label">11.5. </span>Werkzeuge, die die Portierung lesen</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-newer"><span class="label">11.6. </span>Einen neueren Commit übernehmen</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-places"><span class="label">11.6.1. </span>Wo der festgelegte Commit steht</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-steps"><span class="label">11.6.2. </span>Die Schritte, die sich aus den Werkzeugen ergeben</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must"><span class="label">11.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-nothing-out"><span class="label">11.7.1. </span>Aus dem Submodul wird nichts herauskopiert</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-clean"><span class="label">11.7.2. </span>Das Submodul ist vor und nach jedem Lauf sauber</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generated"><span class="label">11.7.3. </span>Eine generierte Datei wird nie von Hand bearbeitet</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-go"><span class="label">11.7.4. </span>Ein Wechsel der Go-Toolchain ist eine Änderung der Referenz</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-readme"><span class="label">11.7.5. </span>Das README nennt den festgelegten Commit mit seinem Git-Tag</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-absent"><span class="label">11.7.6. </span>Ein Skript, dem die Referenz fehlt, sagt das und misst nichts</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-fixture"><span class="label">11.7.7. </span>Ein Fehler, den ein Fall des Korpus gezeigt hat, bekommt eine eigene Testvorlage im Repository</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-accepted"><span class="label">11.7.8. </span>Nach dem Weitersetzen des festgelegten Commits wird jede neue Abweichung behoben oder mit einem Grund akzeptiert</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Kapitel 12. </span>Der Weg einer Änderung</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">12.1. </span>Von der Funktion der Referenz zu der der Portierung</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop"><span class="label">12.2. </span>Was noch nicht getan ist, wird gemeldet: der Stopp</a></li>
+<li class="section"><a href="dev-change.html#dev-change-owes"><span class="label">12.3. </span>Was nach einer Änderung fällig ist</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">12.4. </span>Die READMEs sind die öffentliche Aufstellung</a></li>
+<li class="section"><a href="dev-change.html#dev-change-licence"><span class="label">12.5. </span>Die Lizenzgrenze</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">12.6. </span>Was öffentlich ist</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">12.7. </span>Der Commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">12.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-reference-order"><span class="label">12.8.1. </span>Die Portierung folgt der Reihenfolge und den Namen der Referenz, auch wenn eine andere Form besser aussieht</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stop-said"><span class="label">12.8.2. </span>Ein Stopp wird gemeldet, nie als ein Wert zurückgegeben, der schon etwas bedeutet</a></li>
+<li class="section"><a href="dev-change.html#dev-change-stage2-once"><span class="label">12.8.3. </span>Stufe 1, während die Änderung entsteht, Stufe 2 einmal vor dem Commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-no-code-out"><span class="label">12.8.4. </span>Kein Code wandert von tscaly nach Scaly</a></li>
+<li class="section"><a href="dev-change.html#dev-change-spdx"><span class="label">12.8.5. </span>Eine Quelldatei der Portierung beginnt mit ihrer Lizenzzeile</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme-true"><span class="label">12.8.6. </span>Macht eine Änderung einen Satz eines README unwahr, ändert sie ihn mit, und die Zahlen des README tragen ihr Datum</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public-tree"><span class="label">12.8.7. </span>Der Quellbaum ist öffentlich und englisch und nennt kein Dokument, das nicht in ihm liegt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-one-line"><span class="label">12.8.8. </span>Ein Commit ist eine Zeile, die sagt, was die Portierung jetzt tut</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-release.html"><span class="label">Kapitel 13. </span>Ein Release herausgeben</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-what"><span class="label">13.1. </span>Was ein Release ist und was es nicht gibt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-versions"><span class="label">13.2. </span>Die Versionen der drei Pakete</a></li>
+<li class="section"><a href="dev-release.html#dev-release-record"><span class="label">13.3. </span>Das Register</a></li>
+<li class="section"><a href="dev-release.html#dev-release-history"><span class="label">13.4. </span>Woraus die bisherigen Releases bestanden</a></li>
+<li class="section"><a href="dev-release.html#dev-release-next"><span class="label">13.5. </span>Die nächste Version beginnen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-publishing"><span class="label">13.6. </span>Veröffentlichen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-user"><span class="label">13.7. </span>Was eine veröffentlichte Version für jemanden ist, der das Paket verwendet</a></li>
+<li class="section"><a href="dev-release.html#dev-release-must"><span class="label">13.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-line-stays"><span class="label">13.8.1. </span>Eine Zeile des Registers ändert sich nicht, und niemand schreibt eine von Hand</a></li>
+<li class="section"><a href="dev-release.html#dev-release-first-change"><span class="label">13.8.2. </span>Die erste Änderung nach einer Veröffentlichung beginnt eine neue Version</a></li>
+<li class="section"><a href="dev-release.html#dev-release-number"><span class="label">13.8.3. </span>Die Nummer sagt, was die Version geändert hat, und das Werkzeug entscheidet darüber</a></li>
+<li class="section"><a href="dev-release.html#dev-release-declared"><span class="label">13.8.4. </span>Geht ein Paket zu einer neuen Linie über, zieht jede Deklaration nach, die es nennt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-asked"><span class="label">13.8.5. </span>Ein Skript fragt nach dem Versionsverzeichnis, oder es gehört zu denen, die die Umbenennung umschreibt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-read-diff"><span class="label">13.8.6. </span>Der Diff einer Umbenennung wird gelesen, bevor der Commit angelegt wird</a></li>
+<li class="section"><a href="dev-release.html#dev-release-documents"><span class="label">13.8.7. </span>Die Dokumente nennen das Verzeichnis, das es gibt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-together"><span class="label">13.8.8. </span>Die drei Pakete werden aus einem einzigen Commit veröffentlicht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">13.9. </span>Die Tests, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Kapitel 14. </span>Wie diese Bücher entstehen</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">14.1. </span>Die Reihe und ihre Dateien</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">14.2. </span>Kapitel aus Vorlagen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">14.3. </span>Beispiele, die noch einmal ausgeführt werden</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">14.4. </span>Die Prüfungen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">14.5. </span>Die Bücher setzen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">14.6. </span>Die Kopie der Ausstattung, die zu den Büchern gehört</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">14.7. </span>Eine Reihe in einer anderen Sprache</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">14.8. </span>Ein Kapitel hinzufügen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">14.9. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">14.9.1. </span>Eine ID gibt es in der Reihe einmal, und eine veröffentlichte bleibt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-recorded"><span class="label">14.9.2. </span>Eine gezeigte Ausgabe ist aufgezeichnet, nicht getippt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates-src"><span class="label">14.9.3. </span>Ein Kapitel mit Vorlage wird in seiner Vorlage geändert</a></li>
+<li class="section"><a href="dev-books.html#dev-books-machine"><span class="label">14.9.4. </span>Was ein Befehl ausgibt, ist auf jedem Rechner dasselbe</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit-laid"><span class="label">14.9.5. </span>Die Kopie der Ausstattung wird hingelegt, nie bearbeitet</a></li>
+<li class="section"><a href="dev-books.html#dev-books-names"><span class="label">14.9.6. </span>Was dieses Buch als Namen auszeichnet, ist einer</a></li>
+<li class="section"><a href="dev-books.html#dev-books-listings"><span class="label">14.9.7. </span>Ein Listing nennt seine Sprache</a></li>
+<li class="section"><a href="dev-books.html#dev-books-public"><span class="label">14.9.8. </span>Ein Buch sagt nichts, was nur für einen Rechner, einen Tag oder einen Menschen gilt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">14.9.9. </span>Setzen und Ausführen schreiben nichts in den Quellbaum</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-step"><span class="label">14.9.10. </span>Die Reihen zweier Sprachen bleiben durch ihre IDs im Gleichschritt</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="index"><a href="index-developer.html">Stichwortverzeichnis</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="index-index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Stichwortverzeichnis</span></a><a rel="next" class="next" href="part-dev-work.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil I. An die Arbeit</span></a></nav>
+</footer>
+</body>
+</html>

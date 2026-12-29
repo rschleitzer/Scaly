@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil III. Der Compiler – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-traps.html" title="Kapitel 6. Fallen">
+<link rel="next" href="dev-base.html" title="Kapitel 7. Das Paket tsbase: Scanner, Baum und Parser">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-compiler.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil III. Der Compiler</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-traps.html" title="Kapitel 6. Fallen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-base.html" title="Kapitel 7. Das Paket tsbase: Scanner, Baum und Parser"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-compiler.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-compiler" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil III. </span>Der Compiler</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-base.html"><span class="label">Kapitel 7. </span>Das Paket tsbase: Scanner, Baum und Parser</a><ol>
+<li class="section"><a href="dev-base.html#dev-base-modules"><span class="label">7.1. </span>Die Module und ihre Reihenfolge</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tables"><span class="label">7.2. </span>Die Konstantentabellen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-scanner"><span class="label">7.3. </span>Der Scanner</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tree"><span class="label">7.4. </span>Der Baum</a></li>
+<li class="section"><a href="dev-base.html#dev-base-parser"><span class="label">7.5. </span>Der Parser</a></li>
+<li class="section"><a href="dev-base.html#dev-base-ports"><span class="label">7.6. </span>Die kleinen Portierungen daneben</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dumps"><span class="label">7.7. </span>Womit ein Maßstab seine Ausgabe schreibt</a></li>
+<li class="section"><a href="dev-base.html#dev-base-must"><span class="label">7.8. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-base.html#dev-base-tests"><span class="label">7.9. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-checker.html"><span class="label">Kapitel 8. </span>Binder, Programm und Checker</a><ol>
+<li class="section"><a href="dev-checker.html#dev-checker-binder"><span class="label">8.1. </span>Der Binder: Symbole und Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-flow"><span class="label">8.2. </span>Der Flussgraph</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-program"><span class="label">8.3. </span>Das Programm: eine Tabelle von Dateien und ein Resolver</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-map"><span class="label">8.4. </span>Der Checker: eine Karte der Datei</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-records"><span class="label">8.5. </span>Die zentralen Records und wie sie abgelegt sind</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-diagnostics"><span class="label">8.6. </span>Wie eine Diagnose entsteht</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unported"><span class="label">8.7. </span>Wie sich ein noch nicht portiertes Konstrukt meldet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-options"><span class="label">8.8. </span>Die Optionen des Checkers</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-pool"><span class="label">8.9. </span>Mehrere Checker zugleich</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-must"><span class="label">8.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-tests"><span class="label">8.11. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-emit.html"><span class="label">Kapitel 9. </span>Transformer, Printer und Emitter</a><ol>
+<li class="section"><a href="dev-emit.html#dev-emit-way"><span class="label">9.1. </span>Der Weg einer Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-factory"><span class="label">9.2. </span>Die Knotenfabrik wird generiert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-context"><span class="label">9.3. </span>Der Emit-Kontext</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-transformer"><span class="label">9.4. </span>Die Transformer: ein einziger Record mit einer Kennung</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-tags"><span class="label">9.5. </span>Die Transformer nach ihren Kennungen</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-order"><span class="label">9.6. </span>Die Reihenfolge für eine Datei</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-stops"><span class="label">9.7. </span>Was nicht portiert ist, sagt es</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-printer"><span class="label">9.8. </span>Der Printer</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-comments"><span class="label">9.9. </span>Kommentare</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-sourcemaps"><span class="label">9.10. </span>Source-Maps</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-declarations"><span class="label">9.11. </span>Deklarationsdateien</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-output"><span class="label">9.12. </span>Die Namen der Ausgabedateien, und wer sie schreibt</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-small"><span class="label">9.13. </span>Drei kleine Module, die Text schreiben</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-yardsticks"><span class="label">9.14. </span>Was es sichert</a></li>
+<li class="section"><a href="dev-emit.html#dev-emit-must"><span class="label">9.15. </span>Was gelten muss</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-driver.html"><span class="label">Kapitel 10. </span>Das Paket tsdriver</a><ol>
+<li class="section"><a href="dev-driver.html#dev-driver-modules"><span class="label">10.1. </span>Die Module und was jedes portiert</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-system"><span class="label">10.2. </span>Das System: ein Dateibaum im Speicher und eine Uhr</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-replay"><span class="label">10.3. </span>Das Programm, das nachspielt</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-run"><span class="label">10.4. </span>Der Weg eines Laufs</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-options"><span class="label">10.5. </span>Optionen: die Kommandozeile und die Konfigurationsdatei</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-program"><span class="label">10.6. </span>Das Programm und sein Lader</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-check"><span class="label">10.7. </span>Das Prüfen, und eine einzige Reihenfolge der Diagnosen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-emitting"><span class="label">10.8. </span>Das Erzeugen</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-incremental"><span class="label">10.9. </span>Inkrementelle Programme und die Build-Info</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-build"><span class="label">10.10. </span>Der Build mehrerer Projekte</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-watch"><span class="label">10.11. </span>Der Überwachungsmodus ohne Überwacher</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-help"><span class="label">10.12. </span>Hilfe, Version und eine neue Konfigurationsdatei</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-machine"><span class="label">10.13. </span>Was der Treiber vom Rechner liest</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-yardstick"><span class="label">10.14. </span>Der Maßstab des Treibers</a></li>
+<li class="section"><a href="dev-driver.html#dev-driver-must"><span class="label">10.15. </span>Was gelten muss</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-traps.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Fallen</span></a><a rel="next" class="next" href="dev-base.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Das Paket tsbase: Scanner, Baum und Parser</span></a></nav>
+</footer>
+</body>
+</html>

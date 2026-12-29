@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. dazzle bauen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-overview.html" title="Kapitel 1. Woraus dazzle besteht">
+<link rel="next" href="dev-testing.html" title="Kapitel 3. Die Tests">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-building.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 2. dazzle bauen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-overview.html" title="Kapitel 1. Woraus dazzle besteht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-testing.html" title="Kapitel 3. Die Tests"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-building.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>dazzle bauen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-building.html#dev-building-need"><span class="label">2.1. </span>Was ein Build braucht</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.2. </span>Die Pakete und ihre Versionen</a></li>
+<li class="section"><a href="dev-building.html#dev-building-programs"><span class="label">2.3. </span>Die drei Programme</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pdf"><span class="label">2.4. </span>Das Paket <code class="literal">pdf</code></a></li>
+<li class="section"><a href="dev-building.html#dev-building-web"><span class="label">2.5. </span>Die Builds für WebAssembly</a></li>
+<li class="section"><a href="dev-building.html#dev-building-original"><span class="label">2.6. </span>Das Original</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.7.1. </span>Alles wird aus der Wurzel der Arbeitskopie gebaut und ausgeführt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-versions"><span class="label">2.7.2. </span>Kein Skript nennt eine Version, und eine veröffentlichte Version wird nicht angetastet</a></li>
+<li class="section"><a href="dev-building.html#dev-building-pdf-kept"><span class="label">2.7.3. </span>Welches <code class="literal">pdf</code> eingebaut wurde, ist eine Frage mit drei Antworten</a></li>
+<li class="section"><a href="dev-building.html#dev-building-both"><span class="label">2.7.4. </span>Eine Änderung wird für beide Zielsysteme gebaut, bevor sie als fertig gilt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-data"><span class="label">2.7.5. </span>Die Daten der Satzmaschine werden als Dateien bearbeitet und als Modul mitgeführt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.8. </span>Was den Build sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>Ein Release liefert fertige Programme aus
+    (<a class="xref" href="book-install.html">„Installation“</a>). Dieses Kapitel ist für alle, die
+    eine Arbeitskopie der Quellen haben und die Programme wollen, die
+    darin stecken. Es sagt, was der Rechner braucht, nennt die drei
+    Befehle und was sie kosten, beschreibt die Builds für eine
+    Webseite und die wenigen Dinge am Build, die nicht offensichtlich
+    sind und so bleiben müssen, wie sie sind. Wie aus alldem ein
+    Release entsteht, steht in
+    <a class="xref" href="dev-release.html">Kapitel 19</a>.</p>
+<section id="dev-building-need" class="section">
+<h2 class="title"><span class="label">2.1. </span>Was ein Build braucht</h2>
+<p class="para"><span id="dev-building-need-indexterm-1" class="indexterm"></span>Drei Dinge, und für die Builds für eine Webseite ein
+      viertes.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly</dt>
+<dd class="listitem"><p class="para">Die Sprache, in der die Quellen geschrieben sind,
+            installiert: Eine Zeile von
+            <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code> legt das Werkzeug
+            <b class="command">scaly</b> und den Compiler
+            <b class="command">scalyc</b> in den <code class="envar">PATH</code> und
+            daneben die Standardbibliothek und die Laufzeitbibliothek. Die
+            Zahlen dieses Kapitels gelten für Scaly 0.2.38. Sonst
+            ist am Kompilieren nichts beteiligt: Es gibt kein Makefile
+            und keinen Konfigurationsschritt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">git</b></dt>
+<dd class="listitem"><p class="para">für die Arbeitskopie, und weil das Werkzeug damit ein
+            Paket aus einem anderen Repository holt
+            (<a class="xref" href="dev-building.html#dev-building-pdf">Abschnitt 2.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Platz auf dem Stack für den Compiler</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-need-indexterm-2" class="indexterm"></span>unter macOS und Linux; er wird vor dem Build in der Shell verlangt:
+            <b class="command">ulimi<span class="nb">t -s 6</span>5520</b>, 64 MB. Die
+            Satzmaschine hat Routinen mit Tausenden von Zeilen – die
+            Verteilung auf alle Primitive der Sprache, den Umbruch
+            einer Seite –, und der Compiler steigt durch Rekursion in
+            sie hinab. Wie tief das auf dem Stack reicht, hängt davon
+            ab, wie der Compiler selbst gebaut wurde. Der Compiler von
+            Scaly 0.2.38, wie er installiert wird, baut die
+            Satzmaschine mit den acht Megabyte, die eine Shell ohne
+            weitere Angabe gewährt; das wurde hier gemessen. Ein
+            Compiler, der ohne Optimierung gebaut ist, braucht ein
+            Vielfaches. Die Skripte, die bauen
+            (<code class="filename">tests/<wbr>run.sh</code>,
+            <code class="filename">tools/<wbr>release.sh</code>), heben die Grenze
+            an, und bei einem Build von Hand tun Sie es ebenso, denn
+            es kostet nichts. Reicht der Stack dennoch nicht, meldet
+            der Compiler das selbst und nennt die Routine und diesen
+            Befehl. Unter Windows bringt er seinen eigenen Stack
+            mit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein wasi-sdk und node</dt>
+<dd class="listitem"><p class="para">nur für die Builds für WebAssembly und die Suiten, die
+            sie ausführen (<a class="xref" href="dev-building.html#dev-building-web">Abschnitt 2.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Auf den Speicher kommt es mehr an als auf den Prozessor: Die
+      Satzmaschine zu kompilieren braucht in der Spitze viereinhalb
+      Gigabyte.</p>
+<p class="para">Auch die Skripte der Tests nehmen das installierte Scaly;
+      ihnen lässt sich aber ein anderes nennen.
+      <code class="filename">tests/<wbr>toolchain.sh</code>, das von jedem dieser
+      Skripte zuerst gelesen wird, nimmt den Compiler aus <code class="envar">SCALYC</code>,
+      sonst das <b class="command">scalyc</b> aus dem <code class="envar">PATH</code>,
+      und leitet daraus das Werkzeug daneben ab
+      (<code class="envar">SCALY</code>) und das Laufzeitarchiv derselben
+      Installation (<code class="envar">LIBSCALY</code>). Ein Skript, dem ein
+      Compiler als Argument übergeben wird, gibt ihn an die Skripte
+      weiter, die es startet. Das ist für alle, die am Compiler
+      arbeiten: dazzle ist ein großes Programm in einer jungen Sprache,
+      und seine Suiten testen einen gerade gebauten Compiler ebenso
+      wie die Satzmaschine.</p>
+</section>
+<section id="dev-building-packages" class="section">
+<h2 class="title"><span class="label">2.2. </span>Die Pakete und ihre Versionen</h2>
+<p class="para"><span id="dev-building-packages-indexterm-1" class="indexterm"></span>Die Quellen sind drei Pakete von Scaly. Jedes ist ein
+      Verzeichnis unter <code class="filename">packages/</code>, darin liegt
+      ein Verzeichnis für seine Version und in diesem eine
+      Wurzeldatei, die Module und die Programme:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 26%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Paket</th>
+<th class="entry" scope="col">Sein Programm</th>
+<th class="entry" scope="col">Es deklariert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>opensp<span class="nb">/0</span>.2.0/</code></td>
+<td class="entry"><b class="command">onsgmls</b></td>
+<td class="entry">die Standardbibliothek</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazzle<span class="nb">/0</span>.2.0/</code></td>
+<td class="entry"><b class="command">dazzle</b></td>
+<td class="entry">die Standardbibliothek, <code class="literal">opensp</code> und <code class="literal">pdf</code> aus einem anderen Repository</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dssslls<span class="nb">/0</span>.1.0/</code></td>
+<td class="entry"><b class="command">dssslls</b></td>
+<td class="entry">die Standardbibliothek, deren Paket <code class="literal">json</code>, <code class="literal">opensp</code>, <code class="literal">dazzle</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Wurzeldatei
+      (<code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle<wbr>.scaly</code>) nennt
+      die Pakete, die sie verwendet, jedes mit einer Version, und ihre
+      Module in deren Reihenfolge. Der Compiler sucht ein deklariertes
+      Paket zuerst unter <code class="filename">packages/</code> in dem
+      Verzeichnis, in dem er gestartet wird, dann in seiner
+      Installation, dann unter den Paketen, die er geholt hat.</p>
+<p class="para"><span id="dev-building-packages-indexterm-2" class="indexterm"></span>Eine veröffentlichte Version ändert sich nicht: Die Datei
+      <code class="filename">packages/<wbr>dazzle/<wbr>published</code> nennt jede mit
+      ihrem Commit, und wer diese Version deklariert, erhält die
+      Dateien dieses Commits. Das Verzeichnis im Quellbaum enthält
+      deshalb immer eine noch nicht veröffentlichte Version, nämlich
+      die, an der gearbeitet wird. <code class="filename">tools/<wbr>version.sh</code> gibt
+      an, welche das ist (die höchste unter dem Paket), und
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> beginnt die nächste,
+      wenn eine veröffentlicht wurde: Das Skript benennt das
+      Verzeichnis um und zieht jede Deklaration nach, ebenso die
+      Nummer, die ein Programm als seine Version ausgibt.</p>
+</section>
+<section id="dev-building-programs" class="section">
+<h2 class="title"><span class="label">2.3. </span>Die drei Programme</h2>
+<p class="para"><span id="dev-building-programs-indexterm-1" class="indexterm"></span>Aus der Wurzel der Arbeitskopie:</p>
+<pre class="programlisting">
+<code class="language-sh">ulimit -s <span class="n">65520</span>
+scaly build packages/dazzle/$(tools/version.sh dazzle)/programs/dazzle.scaly --release -o dazzle
+scaly build packages/opensp/$(tools/version.sh opensp)/programs/onsgmls.scaly --release -o onsgmls
+scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly --release -o dssslls</code></pre>
+<p class="para">Das Werkzeug kompiliert jedes Paket einmal und bewahrt das
+      Ergebnis in seinem Cache auf (<code class="envar">SCALY_<wbr>CACHE</code>, sonst
+      ein Verzeichnis unter dem Benutzerverzeichnis); auch die
+      Schnittstellen der Pakete liegen dort, und keine liegt im
+      Quellbaum. Mit <code class="option"><span class="nb">--r</span>elease</code> wird danach das ganze
+      Programm optimiert und als eine einzige Einheit geschrieben. Auf
+      einem Laptop mit zehn Kernen (einem Apple M1 Pro) und mit einem
+      leeren Cache kostet das:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 18%"><col style="width: 18%"><col style="width: 24%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Build</th>
+<th class="entry" scope="col">Zeit</th>
+<th class="entry" scope="col">Speicher</th>
+<th class="entry" scope="col">Das Programm</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">dazzle</b>, <code class="option"><span class="nb">--r</span>elease</code></td>
+<td class="entry">27 s</td>
+<td class="entry">4,3 GB</td>
+<td class="entry">3,1 MB</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">onsgmls</b>, <code class="option"><span class="nb">--r</span>elease</code>, das Paket des Parsers schon kompiliert</td>
+<td class="entry">8 s</td>
+<td class="entry">0,5 GB</td>
+<td class="entry">1,2 MB</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dssslls</b>, <code class="option"><span class="nb">--r</span>elease</code>, die beiden anderen schon kompiliert</td>
+<td class="entry">15 s</td>
+<td class="entry">1,6 GB</td>
+<td class="entry">2,1 MB</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dazzle</b> ohne <code class="option"><span class="nb">--r</span>elease</code></td>
+<td class="entry">30 s</td>
+<td class="entry">4,5 GB</td>
+<td class="entry">7,1 MB</td>
+</tr>
+<tr class="row"><td class="entry">jedes davon noch einmal, nichts geändert</td>
+<td class="entry">unter 1 s</td>
+<td class="entry"></td>
+<td class="entry"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Kompiliert wird immer ein ganzes Paket: Nach einer Änderung
+      an einem Modul der Satzmaschine wird das Paket der Satzmaschine
+      vollständig neu kompiliert, nach einer Änderung am Parser alle
+      drei. Die Zeit in der ersten Tabellenzeile kostet eine Änderung
+      also, bevor sie sich ausprobieren lässt, und so lange warten
+      zuerst auch die Suiten
+      (<a class="xref" href="dev-testing.html#dev-testing-run">Abschnitt 3.1</a>). Ein Build ohne
+      <code class="option"><span class="nb">--r</span>elease</code> spart hier nichts und ergibt ein
+      doppelt so großes Programm, das langsamer läuft. Die Suiten
+      bauen mit dieser Option, und so sollte auch ein Programm gebaut
+      werden, das gemessen werden soll.</p>
+<p class="para">Ein so gebautes Programm gibt als seine Version die Nummer
+      seines Pakets aus:</p>
+<pre class="screen">
+<kbd class="userinput">./dazzle -v &#60; /dev/null</kbd>
+./dazzle:I: "dazzle" version "0.2.0"</pre>
+<p class="para">Das Datum und den Commit, die ein Programm aus einem Release
+      ausgibt, stempelt das Skript ein, das ein Release baut;
+      <b class="command">onsgmls</b> gibt wie das Original die Version des
+      OpenSP aus, dessen Portierung es ist, 1.5.2.</p>
+<p class="para"><span id="dev-building-programs-indexterm-2" class="indexterm"></span>Die Programme brauchen nichts neben sich. Was das Original in
+      einem Datenverzeichnis installiert – die Definitionen, mit denen
+      jedes Stylesheet beginnt, und den Katalog mit den Dokumenttypen,
+      mit denen ein Stylesheet gelesen wird –, führt die Satzmaschine
+      als Zeichenketten mit
+      (<a class="xref" href="dev-port.html#dev-port-generated">Abschnitt 4.4</a>). Bei ihrem ersten Lauf
+      schreibt sie diese Daten in ein Verzeichnis des Benutzers:
+      <code class="filename made">.cache/<wbr>dazzle/<wbr>dsssl-<wbr><var class="replaceable">Stempel</var>/</code>
+      unter dem Benutzerverzeichnis; der Stempel ist eine Prüfsumme der
+      fünf Dateien. Eine geänderte Datei ergibt einen neuen Stempel und
+      ein neues Verzeichnis; so liest eine Satzmaschine von gestern
+      nicht die Dateien einer von heute und umgekehrt.</p>
+</section>
+<section id="dev-building-pdf" class="section">
+<h2 class="title"><span class="label">2.4. </span>Das Paket <code class="literal">pdf</code></h2>
+<p class="para"><span id="dev-building-pdf-indexterm-1" class="indexterm"></span>Die Satzmaschine schreibt ihr PDF mit einem Paket aus einem
+      eigenen Repository,
+      <code class="literal">github<wbr>.com/<wbr>rschleitzer<span class="nb">/p</span>df</code>: Darin stecken das
+      Dateiformat, Schriften und ihre Tabellen und die Unicode-Daten
+      für den Zeilenumbruch. Die Wurzeldatei von dazzle deklariert es
+      mit seiner Adresse. Findet ein Build es nicht unter
+      <code class="filename">packages/</code>, holt er es mit
+      <b class="command">git</b>, einmal, in das Verzeichnis, in dem das
+      Werkzeug geholte Pakete ablegt, und schreibt daneben, welchen
+      Commit er genommen hat.</p>
+<p class="para">Wer in der Satzmaschine ändert, was die Seiten betrifft, wird
+      früher oder später auch dieses Paket ändern. Dafür wird eine
+      Arbeitskopie davon verlinkt; ein Paket im Verzeichnis geht einem
+      geholten vor:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/pdf ../pdf
+ln -s ../../pdf/packages/pdf packages/pdf</code></pre>
+<p class="para"><b class="command">git</b> ist angewiesen, den Link zu übergehen
+      (<code class="filename">.gitignore</code>). Mit dem Link wird der Stand
+      dieser Arbeitskopie gebaut, samt allen Änderungen darin
+      (<a class="xref" href="dev-building.html#dev-building-pdf-kept">Abschnitt 2.7.3</a>).</p>
+</section>
+<section id="dev-building-web" class="section">
+<h2 class="title"><span class="label">2.5. </span>Die Builds für WebAssembly</h2>
+<p class="para"><span id="dev-building-web-indexterm-1" class="indexterm"></span><span id="dev-building-web-indexterm-2" class="indexterm"></span>Dieselben Quellen, ohne jede Änderung und ohne jeden Schalter,
+      werden von einem einzigen Skript für
+      <code class="literal">wasm32-<wbr>wasip1</code> kompiliert:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh onsgmls out
+web/build.sh dazzle out
+web/build.sh dssslls out</code></pre>
+<p class="para">Es braucht ein wasi-sdk, dessen clang das C der
+      Laufzeitbibliothek für dieses Zielsystem kompiliert: das
+      Verzeichnis, das <code class="envar">WASI_SDK</code> nennt, sonst das letzte
+      <code class="filename made">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi<span class="nb">-s</span>dk<span class="nb">-*</span></code>. Ist keines da,
+      meldet das Skript das in einer Zeile und endet mit dem Status 3,
+      den die Suiten als „übersprungen“ lesen. In das Verzeichnis
+      schreibt es:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">onsgmls.wasm</code>, <code class="filename made">dazzle.wasm</code></td>
+<td class="entry">die beiden Programme, wie sie sind, mit einem <code class="function">main</code>: für jeden Lauf einmal gestartet (1,6 MB und 4,0 MB)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.wasm</code></td>
+<td class="entry">die Satzmaschine als Bibliothek, gebaut aus <code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>: eine Instanz, die bestehen bleibt und für jedes Setzen aufgerufen wird (4,0 MB)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dssslls.wasm</code></td>
+<td class="entry">der Sprachserver als Bibliothek, aus <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code> (2,9 MB)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">wasi.mjs</code>, <code class="filename made">run.mjs</code>, <code class="filename made">library.mjs</code></td>
+<td class="entry">was in einer Webseite oder unter node ein System vertritt; aus der Standardbibliothek der Scaly-Installation kopiert, nicht hier geschrieben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">engine.mjs</code>, <code class="filename made">dssslls.mjs</code></td>
+<td class="entry">die beiden Module, die eine Seite lädt, kopiert aus <code class="filename">web/</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die drei zusammen dauern hier etwa eine Minute (zehn
+      Sekunden, vierzig und dreizehn); die Satzmaschine wird dabei
+      zweimal gebaut, als Programm und als Bibliothek.
+      <code class="filename">web<span class="nb">/d</span>azzle/<wbr>build.sh</code> und
+      <code class="filename">web<span class="nb">/o</span>nsgmls/<wbr>build.sh</code> rufen dasselbe Skript
+      mit dem Verzeichnis einer Beispielseite als Ziel auf. Was die
+      Module sind und wie eine Seite sie verwendet, steht in
+      <a class="xref" href="dev-web.html">Kapitel 17</a>.</p>
+</section>
+<section id="dev-building-original" class="section">
+<h2 class="title"><span class="label">2.6. </span>Das Original</h2>
+<p class="para">Das C++ unter <code class="filename">upstream/</code> wird von
+      <code class="filename">upstream/<wbr>build.sh</code> gebaut, mit einem
+      C++-Compiler und den üblichen Werkzeugen eines solchen Builds. Das
+      Skript installiert unter <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal</code> ein Programm,
+      das ebenfalls <b class="command">dazzle</b> heißt, und ein
+      <b class="command">onsgmls</b>. Kein Build der Portierung und keine
+      Suite braucht das Original: Was es zu jedem Test geschrieben hat,
+      ist im Quellbaum aufgezeichnet. Gebaut wird es von denen, die eine
+      erwartete Ausgabe neu aufzeichnen oder einen Test hinzufügen, der
+      mit ihm vergleicht
+      (<a class="xref" href="dev-testing.html#dev-testing-reference">Abschnitt 3.2</a>). Seinetwegen ist auch
+      darauf zu achten, welches <b class="command">dazzle</b> im
+      <code class="envar">PATH</code> liegt.</p>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.7. </span>Was gelten muss</h2>
+<section id="dev-building-root" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>Alles wird aus der Wurzel der Arbeitskopie gebaut und ausgeführt</h3>
+<p class="para">Der Compiler findet die Pakete dieses Repositorys in
+        <code class="filename">packages/</code> unter dem Verzeichnis, in dem er
+        gestartet wird, und auf keinem anderen Weg. Wird er ein
+        Verzeichnis tiefer gestartet oder aus einem Skript, das sein
+        Verzeichnis gewechselt hat, endet der Build der Satzmaschine
+        sofort:</p>
+<pre class="screen">
+error: package not found: opensp 0.2.0: ... - looked in the installation (SCALY_HOME) and in ./packages of the directory this runs in</pre>
+<p class="para">Das ist der harmlose Fall. Der andere ist ein Rechner, auf
+        dem ein Paket mit demselben Namen und derselben Version in der
+        Installation oder unter den geholten Paketen liegt: Dann wird
+        dieses hineinkompiliert, und die gerade geänderten Quellen
+        werden es nicht. Deshalb wechselt jedes Skript des Repositorys
+        zuerst in die Wurzel, und ein neues tut es auch. Die Tests
+        unter <code class="filename">tests/</code>, die ein Programm starten,
+        tun das in einem temporären Verzeichnis, und zwar nach dem
+        Build, nicht umgekehrt.</p>
+</section>
+<section id="dev-building-versions" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>Kein Skript nennt eine Version, und eine veröffentlichte Version wird nicht angetastet</h3>
+<p class="para"><span id="dev-building-versions-indexterm-1" class="indexterm"></span>Ein Pfad, der in ein Paket führt, enthält den Aufruf von
+        <b class="command">tools/<wbr>version.sh</b>, und zwar in jedem
+        Skript, jedem Workflow und jeder Anleitung, auch in den
+        Listings dieses Buchs. Ein Skript, in dem eine Nummer steht,
+        funktioniert bis zu dem Tag, an dem die Version weiterzählt.
+        Danach baut es nichts oder, schlimmer, ein altes Verzeichnis,
+        das jemand zurückgelassen hat. Auch wird das Verzeichnis einer
+        veröffentlichten Version nicht unter derselben Nummer geändert:
+        Wer diese Version deklariert, erwartet die Dateien ihres
+        Commits. Die erste Änderung nach einer Veröffentlichung beginnt
+        die nächste Version mit
+        <b class="command">tools/<wbr>next-<wbr>version.sh</b>. Das Skript lehnt
+        das ab, wenn das Paket Änderungen hat, für die noch kein
+        Commit angelegt ist.</p>
+</section>
+<section id="dev-building-pdf-kept" class="section">
+<h3 class="title"><span class="label">2.7.3. </span>Welches <code class="literal">pdf</code> eingebaut wurde, ist eine Frage mit drei Antworten</h3>
+<p class="para"><span id="dev-building-pdf-kept-indexterm-1" class="indexterm"></span>Die Satzmaschine deklariert eine Version von
+        <code class="literal">pdf</code>, an der ebenso noch gearbeitet wird wie
+        an ihrer eigenen. Ein Build nimmt, in dieser Reihenfolge, die
+        Arbeitskopie, die als
+        <code class="filename made">packages<span class="nb">/p</span>df</code> verlinkt ist, mit
+        allen Änderungen darin; sonst die Kopie, die das Werkzeug
+        einmal geholt und seitdem aufbewahrt hat, auf dem Commit jenes
+        Tages; sonst holt er das Paket jetzt. Drei Rechner können so
+        aus einem Commit von dazzle drei verschiedene Satzmaschinen
+        bauen. Zwei Folgen davon sollten Sie kennen.</p>
+<p class="para">Eine aufbewahrte Kopie wird nicht auf den neuesten Stand
+        gebracht. Verwendet die Satzmaschine eines Tages etwas, was das
+        Paket erst später erhalten hat, scheitert der Build auf einem
+        Rechner, der das Paket vorher geholt hat, mitten im Backend der
+        Satzmaschine, mit Zeilen wie diesen, die eine Datei von dazzle
+        nennen und über die Ursache nichts sagen:</p>
+<pre class="screen">
+packages/dazzle/0.2.0/dazzle/PdfFOTBuilder.scaly:8882:43: error: method not found: close_path in type PdfDocument
+Error: package dazzle did not build</pre>
+<p class="para">Abhilfe schafft der Link, und zwar auf eine Arbeitskopie,
+        die auf dem neuesten Stand ist. Und ein Build, der an jemand
+        anderen weitergegeben werden soll, gibt an, welches Paket er
+        enthält: <code class="filename">tools/<wbr>release.sh</code> schreibt den
+        Git-Baum des Pakets in die Datei
+        <code class="filename made">VERSION</code> des Archivs und lehnt
+        eine verlinkte Arbeitskopie ab, die Änderungen ohne Commit hat
+        (<a class="xref" href="dev-release.html">Kapitel 19</a>). Eine Änderung an dazzle, die
+        eine Änderung an <code class="literal">pdf</code> braucht, besteht aus
+        zwei Commits in zwei Repositorys, und der des Pakets kommt
+        zuerst.</p>
+</section>
+<section id="dev-building-both" class="section">
+<h3 class="title"><span class="label">2.7.4. </span>Eine Änderung wird für beide Zielsysteme gebaut, bevor sie als fertig gilt</h3>
+<p class="para">Die Suiten, die für WebAssembly bauen, werden namentlich
+        übersprungen, wenn kein wasi-sdk da ist
+        (<a class="xref" href="dev-testing.html#dev-testing-skipped">Abschnitt 3.9</a>). Auf einem solchen
+        Rechner gelingt deshalb alles, auch was dort nie versucht
+        wurde. Was nur im Build für WebAssembly scheitert, ist immer von
+        derselben Art: Es geht um eine Breite. Zeiger und das
+        <code class="literal">size_t</code> von C haben dort 32 Bit, und eine
+        Routine in C, die mit der falschen Breite deklariert ist, lässt
+        sich linken und endet dann mit einem Trap
+        (<a class="xref" href="dev-port.html#dev-port-externs">Abschnitt 4.7.8</a>). Auch ist der Speicher ein
+        einziger Block, der nur wächst; ein Lauf, der auf einem
+        Arbeitsplatzrechner ein Gigabyte braucht, scheitert deshalb in
+        einer Webseite. Und weil die beiden Bibliotheken für eine Seite
+        eigene Routinen haben (<code class="filename">web<span class="nb">/e</span>ngine<wbr>.scaly</code>,
+        <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>), kann es auch sein, dass
+        sie sich nach der Änderung einer Signatur in den Paketen
+        schlicht nicht mehr kompilieren lassen. Von den Rechnern, auf
+        denen eine Änderung geprüft wird, bevor sie in ein Release kommt,
+        hat einer das wasi-sdk.</p>
+</section>
+<section id="dev-building-data" class="section">
+<h3 class="title"><span class="label">2.7.5. </span>Die Daten der Satzmaschine werden als Dateien bearbeitet und als Modul mitgeführt</h3>
+<p class="para">Die fünf Dateien unter
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dsssl/</code> sind die
+        Quelle; das Modul
+        <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>DssslData<wbr>.scaly</code>
+        wird von <b class="command">tools/<wbr>dssslgen.py</b> aus ihnen erzeugt,
+        und ein Build nimmt dieses Modul. Wird eine der Dateien geändert und
+        das Skript nicht ausgeführt, kommt die Änderung bei niemandem
+        an, und <code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> schlägt
+        mit einer Meldung fehl, die das Modul nennt
+        (<a class="xref" href="dev-port.html#dev-port-tables">Abschnitt 4.7.3</a>). Weil das Programm die
+        Dateien unter einem Stempel ihres Inhalts ablegt, muss auf dem
+        Rechner eines Benutzers nichts entfernt werden, wenn sie sich
+        ändern.</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.8. </span>Was den Build sichert</h2>
+<p class="para"><code class="filename">tests/<wbr>run.sh</code> baut die beiden Programme,
+      die Satzmaschine als ersten Schritt und
+      <b class="command">onsgmls</b> dort, wo die Suiten des Parsers
+      beginnen; die vierzehn Suiten der Satzmaschine und das Korpus mit
+      seinen drei Prüfungen führen aus, was gebaut wurde
+      (<a class="xref" href="dev-testing.html#dev-testing-run">Abschnitt 3.1</a>).
+      <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code> und die Suite des
+      Sprachservers (<code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>) bauen das
+      Programm der Satzmaschine für sich selbst, und die zweite baut
+      auch den Server. Die Builds für WebAssembly werden von den
+      Suiten gesichert, die sie ausführen (<code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>,
+      <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>,
+      <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>). Und ein Release wird auf
+      sechs Systemen gebaut und nachgewiesen; dort zeigt sich ein
+      Unterschied zwischen ihnen
+      (<a class="xref" href="dev-release.html">Kapitel 19</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Woraus dazzle besteht</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Die Tests</span></a></nav>
+</footer>
+</body>
+</html>

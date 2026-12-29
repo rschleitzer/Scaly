@@ -1,0 +1,272 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="install-verifying">
+  <title>Prüfen, was Sie bekommen haben</title>
+  <para>Ein Installationsskript, das über eine Pipe in eine Shell gelangt,
+    verlangt Vertrauen. Dieses Kapitel sagt, was Sie prüfen können, statt darauf
+    zu vertrauen, von der billigsten Prüfung bis zur gründlichsten: was
+    die Installationsskripte von sich aus prüfen, wie ein Download von Hand
+    geprüft wird, bevor etwas ausgeführt wird, wie man sich eine Installation
+    hinterher ansieht, wie der Seed – der Compiler als LLVM IR, aus dem alles
+    gebaut wird – mit einem C++-Compiler Ihrer Wahl an den Quellen geprüft
+    wird und wie ein Archiv mit Programmen aus seinem Commit noch einmal
+    erzeugt und Byte für Byte verglichen wird.</para>
+
+  <section xml:id="install-verifying-installer">
+    <title>Was die Installationsskripte selbst prüfen</title>
+    <para><indexterm><primary>Prüfsummen</primary><secondary>von den Installationsskripten geprüft</secondary></indexterm><indexterm><primary><filename role="made">SHA256SUMS</filename></primary></indexterm>Neben den Archiven einer Version liegt eine Datei mit der SHA-256
+      eines jeden,
+      <filename role="made">SHA256SUMS-<replaceable>Version</replaceable></filename>.
+      Beide Installationsskripte holen sie und prüfen jedes Archiv an seiner
+      Zeile, bevor sie es auspacken:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Ein Archiv, dessen Bytes nicht zu seiner Zeile passen, wird
+          nicht ausgepackt, und das Installationsskript endet: Der Download
+          ist beschädigt oder nicht der, der veröffentlicht wurde.</para>
+      </listitem>
+      <listitem>
+        <para>Ein Archiv, das keine Zeile in der Datei hat, wird ebenfalls
+          nicht ausgepackt.</para>
+      </listitem>
+      <listitem>
+        <para>Ist für die Version keine solche Datei veröffentlicht, meldet
+          das Installationsskript, dass die Archive nicht geprüft werden, und
+          installiert.</para>
+      </listitem>
+      <listitem>
+        <para>Unter macOS und Linux braucht die Prüfung
+          <command>sha256sum</command> oder <command>shasum</command>; auf
+          einem Rechner, der keines von beiden hat, meldet das
+          Installationsskript, dass die Archive nicht geprüft werden, und
+          installiert. Unter Windows prüft die PowerShell selbst.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Lesen Sie also die ersten Zeilen eines Laufs: Wurde eine
+      Installation nicht geprüft, steht es dort.</para>
+    <para>Drei weitere Prüfungen folgen. Werden die Programme aus dem Seed
+      gebaut, werden dessen sieben Dateien an der Datei
+      <filename role="made">SHA256SUMS</filename> geprüft, die mit ihnen kam,
+      und eine Abweichung beendet das Installationsskript; auf einem Rechner,
+      der keines der beiden Prüfprogramme hat, entfällt diese Prüfung, und
+      nichts weist darauf hin. Unter macOS und Linux werden fertige Programme nur
+      genommen, wenn der Compiler unter ihnen auf diesem Rechner ein Programm
+      kompiliert. Und welcher Weg auch immer gegangen wurde: Die neue
+      Toolchain muss ein Programm ausführen und, wenn sie es kann, eines
+      bauen, bevor sie ersetzt, was installiert war
+      (<xref linkend="install-installer-steps"/>).</para>
+    <para>Was diese Prüfungen wert sind, offen gesagt: Die Prüfsummen kommen
+      von derselben Stelle wie die Archive, über dasselbe HTTPS. Sie decken
+      einen Download auf, der abgebrochen oder beschädigt wurde, und ein
+      Archiv, das für sich allein ausgetauscht wurde. Sie sagen Ihnen nicht,
+      wer die Archive erzeugt hat. Keines der beiden Installationsskripte
+      prüft eine Signatur, und mit dem Release werden Prüfsummen
+      veröffentlicht, keine Signaturen. Was an die Stelle einer Signatur
+      tritt, steht in zwei späteren Abschnitten dieses Kapitels: Der Seed
+      lässt sich aus Quellen herleiten, die Sie lesen können, und die
+      Programme aus dem Seed.</para>
+  </section>
+
+  <section xml:id="install-verifying-hand">
+    <title>Einen Download von Hand prüfen</title>
+    <para><indexterm><primary>Prüfsummen</primary><secondary>von Hand geprüft</secondary></indexterm><indexterm><primary>Downloads</primary></indexterm>Um sich anzusehen, was ein Installationsskript holen würde, muss man
+      nichts ausführen. Die Archive und ihre Prüfsummen sind
+      gewöhnliche Dateien:</para>
+    <programlisting language="sh">curl -fsSLO https://scaly.io/downloads/SHA256SUMS-0.2.38
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.38.tar.gz
+curl -fsSLO https://scaly.io/downloads/scaly-0.2.38-darwin-arm64.tar.gz
+shasum -a 256 --ignore-missing -c SHA256SUMS-0.2.38</programlisting>
+    <para>Der letzte Befehl prüft jedes der beiden Archive an seiner Zeile in
+      der Liste und gibt den Namen des Archivs mit
+      <computeroutput>OK</computeroutput> aus, oder mit
+      <computeroutput>FAILED</computeroutput> (fehlgeschlagen) und einem
+      Status, der nicht 0 ist. Die Liste nennt mehr Dateien als diese beiden,
+      darunter die Archive der anderen Systeme;
+      <option>--ignore-missing</option> übergeht die, die nicht da sind. Unter
+      Linux heißt das Programm <command>sha256sum</command> und hat dieselben
+      Optionen; in der PowerShell gibt
+      <userinput>Get-FileHash -Algorithm SHA256</userinput> mit dem Namen
+      einer Datei deren SHA-256 in Großbuchstaben aus, zum Vergleich mit der
+      Zeile der Datei in der Liste.</para>
+    <para>Die Archive sind gewöhnliche Archive: <command>tar</command> listet
+      auf, was darin ist (<userinput>tar -tzf</userinput>), ohne sie
+      auszupacken, und die Pakete im ersten sind Quellen, die man lesen kann.
+      Das Installationsskript selbst ist die Datei
+      <uri>https://scaly.io/install.sh</uri>, und dasselbe Skript liegt im
+      Repository als <filename>docs/website/install.sh</filename>.</para>
+    <para><indexterm><primary><envar>SCALY_INSTALL_BASE</envar></primary></indexterm>Geprüfte Dateien lassen sich so installieren, wie sie daliegen, ohne
+      einen zweiten Download. Das Installationsskript holt alles von der
+      Adresse, die <envar>SCALY_INSTALL_BASE</envar> nennt, dort unter
+      <filename role="made">downloads/</filename>, und diese Adresse darf ein
+      Verzeichnis des Rechners sein. Liegen die drei Dateien in einem
+      Verzeichnis <filename role="made">downloads</filename> und das
+      Installationsskript neben diesem Verzeichnis:</para>
+    <programlisting language="sh">SCALY_INSTALL_BASE="file://$PWD" SCALY_VERSION=0.2.38 sh install.sh</programlisting>
+    <para>So installiert auch der eigene Test des Installationsskripts, mit
+      <command>curl</command>: aus Archiven in einem Verzeichnis, samt
+      Prüfsummen. Ohne <envar>SCALY_VERSION</envar> sucht das
+      Installationsskript in diesem Verzeichnis eine Datei
+      <filename role="made">latest</filename>, in der die Version
+      steht.</para>
+  </section>
+
+  <section xml:id="install-verifying-installed">
+    <title>Ansehen, was installiert ist</title>
+    <para><indexterm><primary>Toolchain</primary></indexterm>Eine Installation lässt sich ansehen, ohne etwas daraus zu starten:
+      Sie besteht aus Dateien in einem einzigen Verzeichnis
+      (<xref linkend="install-installer-layout"/>). Der Seed, der mit ihr kam,
+      hat seine eigenen Prüfsummen dabei:</para>
+    <screen>$ cd ~/.scaly/toolchain/seed &amp;&amp; shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</screen>
+    <para>Und dies ist die letzte Prüfung des Installationsskripts, von Hand
+      ausgeführt: ein Programm, das zuerst im Werkzeug selbst läuft, dann
+      gebaut wird und für sich allein läuft.</para>
+    <screen>$ printf 'print("Hello, World!")\n' > hello.scaly
+$ scaly run hello.scaly
+Hello, World!
+$ scaly build hello.scaly -o hello
+$ ./hello
+Hello, World!</screen>
+    <para>Findet <userinput>scaly build</userinput> den Cache leer vor,
+      kompiliert es die Standardbibliothek und braucht um so viel länger: beim
+      ersten Mal nach <userinput>scaly clean</userinput>, und unter Windows
+      beim ersten Mal nach einer Installation, deren eigene Prüfung einen
+      eigenen Cache benutzt. Ein Build, der gelingt, gibt nichts aus.
+      Funktioniert <userinput>scaly run</userinput>, aber
+      <userinput>scaly build</userinput> nicht, sehen Sie zuerst nach dem
+      C-Compiler: Zum Ausführen ist keiner nötig, zum Bauen schon
+      (<xref linkend="install-installer-tools"/>).</para>
+  </section>
+
+  <section xml:id="install-verifying-seed">
+    <title>Der Seed, und der Compiler als C++</title>
+    <para><indexterm><primary>Seed</primary></indexterm><indexterm><primary>Vertrauen in den Compiler</primary></indexterm><indexterm><primary><filename>trust/check.sh</filename></primary></indexterm>Der Compiler von Scaly ist in Scaly geschrieben und baut sich
+      selbst. Jeder Build beginnt mit dem Seed, dem Compiler als LLVM IR, und
+      jeden neuen Seed erzeugt der Compiler, der aus dem vorigen gebaut wurde.
+      Ein Seed könnte also etwas enthalten, was nicht in seinen Quellen steht,
+      und es weitergeben. Ob er das tut, lässt sich beantworten, ohne dass man
+      Scaly vertrauen muss.</para>
+    <para>Das Repository enthält den Compiler ein zweites Mal, als C++, in
+      <filename>trust/</filename>. Bauen Sie diesen mit einem C++-Compiler
+      Ihrer Wahl, lassen Sie das Ergebnis die Quellen des Compilers
+      kompilieren, und vergleichen Sie, was herauskommt, mit dem Seed im
+      Repository. Sind beide Byte für Byte gleich, entspricht der Seed seinen
+      Quellen: Alles, was darin versteckt wäre, hätte auch aus dem C++ kommen
+      müssen, und dort kann man es lesen. In einer Arbeitskopie
+      (<xref linkend="install-source-needs"/>):</para>
+    <programlisting language="sh">trust/check.sh
+CXX=g++ CC=gcc trust/check.sh</programlisting>
+    <para>Die erste Zeile baut aus dem C++, erzeugt den Seed und vergleicht;
+      die zweite tut dasselbe mit GCC und ganz ohne die eigenen Compiler von
+      LLVM. Die Prüfung braucht einen Compiler für C++20, einen C-Compiler
+      und LLVM 21 mit seinen Headern; einen Scaly-Compiler braucht sie nicht.
+      Sie gibt <computeroutput>OK</computeroutput> aus, wenn alle sieben
+      Dateien des Seeds so herausgekommen sind, wie sie im Repository liegen.
+      <filename>trust/check-gcc.sh</filename> führt die zweite Zeile in einem
+      Container mit AlmaLinux 9 aus, der kein <command>clang</command> hat,
+      und diese Prüfung führt auch der Release-Workflow aus, bevor er etwas
+      baut: Eine Version, deren Seed nicht aus dem C++ herauskommt, wird nicht
+      veröffentlicht.</para>
+    <para>Worauf man nach dieser Prüfung noch vertraut, steht in
+      <filename>trust/README.md</filename>: auf Ihren C++-Compiler, und genau
+      darum geht es; auf die Bibliothek von LLVM 21, die beide Builds
+      aufrufen, um die IR zu schreiben; auf die wenigen C- und
+      Assembler-Dateien des Laufzeitsystems und eine C++-Datei, die beide
+      Builds kompilieren, wie sie sind; und auf das C++ selbst, und das ist
+      es, was zu lesen ist.</para>
+    <para>Dass der Seed in einer Arbeitskopie der ist, den sein Manifest
+      nennt, ist in einem Augenblick geprüft:</para>
+    <screen>$ cd seed &amp;&amp; shasum -a 256 -c SHA256SUMS
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</screen>
+    <para>Die Seite <uri>https://scaly.io/trust/</uri> sagt dasselbe mit einem
+      Beispiel aus dem C++; wie der Seed und das C++ entstehen, sagt
+      <xref linkend="dev-seed"/>.</para>
+  </section>
+
+  <section xml:id="install-verifying-rebuild">
+    <title>Die Programme, aus ihrem Commit noch einmal erzeugt</title>
+    <para><indexterm><primary>Archive einer Version</primary></indexterm><indexterm><primary><filename>tools/verify-archive.sh</filename></primary></indexterm><indexterm><primary>buildinfo</primary></indexterm>Der Seed entspricht den Quellen; die Programme, die ein
+      Installationsskript ausliefert, entstehen aus dem Seed. Auch das lässt
+      sich prüfen: Ein Archiv mit Programmen wird so erzeugt, dass drei Dinge
+      genügen, um es Byte für Byte noch einmal zu erzeugen – der Commit, das
+      Profil, mit dem sein Compiler optimiert wurde, und die Werkzeuge, mit
+      denen es erzeugt wurde. Neben einem Archiv mit Programmen liegen unter
+      den Downloads seine Buildinfo und, sofern darin nicht
+      <computeroutput>profile none</computeroutput> (kein Profil) steht, das
+      Profil:</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename role="made"><replaceable>Archiv</replaceable>.buildinfo</filename></term>
+        <listitem>
+          <para>Zeilen aus Text: die Version und das System; der Commit und
+            seine Zeit; die Versionen von LLVM, des C-Compilers und des
+            Linkers; das SDK des Systems oder die Pakete und das Image des
+            Containers, in dem es gebaut wurde; die SHA-256 des Profils; und
+            die SHA-256 jeder Datei im Archiv.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename role="made">scaly-<replaceable>Version</replaceable>-<replaceable>System</replaceable>.profdata</filename></term>
+        <listitem>
+          <para>Das Profil. Es ist eine Eingabe wie der Seed: Es steuert,
+            welche Funktionen der Optimierer inline einsetzt und wie der Code
+            angeordnet wird, nicht, was ein Programm tut. Erzeugt man ein
+            Profil ein zweites Mal, entsteht nicht dieselbe Datei; deshalb
+            wird es veröffentlicht und übernommen, nicht noch einmal
+            erzeugt.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>In einer Arbeitskopie erledigt ein einziges Skript den ganzen
+      Vergleich:</para>
+    <programlisting language="sh">tools/verify-archive.sh 0.2.38
+tools/verify-archive.sh 0.2.38 linux-x86_64</programlisting>
+    <para>Die erste Zeile nimmt das Archiv für das System dieses Rechners, die
+      zweite nennt eines. Das Skript holt das Archiv, dessen
+      <filename role="made">.buildinfo</filename> und das Profil von scaly.io
+      – oder nimmt sie aus einem Verzeichnis, das mit
+      <option>--from</option> angegeben wird –, prüft das Profil an der
+      Prüfsumme in der Buildinfo, legt für den Commit eine eigene Arbeitskopie
+      an und baut das Archiv dort aus dem Seed dieses Commits; kein Scaly auf
+      dem Rechner ist daran beteiligt. Dann meldet es, welche Werkzeuge des
+      neuen Builds nicht die waren, mit denen das Archiv erzeugt wurde, und
+      vergleicht die Bytes: <computeroutput>SAME</computeroutput> (gleich)
+      oder <computeroutput>DIFFERENT</computeroutput> (verschieden) mit den
+      Dateien, die sich unterscheiden. Sein Status ist 0, wenn die Bytes
+      gleich sind, 1, wenn sie sich unterscheiden, und 2, wenn es nicht neu
+      bauen konnte.</para>
+    <para>Ein Archiv ist nur dann Byte für Byte gleich, wenn die Werkzeuge
+      gleich sind, und das Skript bringt die Werkzeuge nicht mit. Das Archiv
+      für einen Mac wird auf einem Mac neu gebaut, mit dem LLVM, das seine
+      Buildinfo nennt. Ein Archiv für Linux wird in dem Container neu gebaut,
+      in dem es erzeugt wurde; der Rechner braucht also
+      <command>docker</command>. Ein Archiv für Windows wird unter Windows neu
+      gebaut. Ein Archiv, das vor Version 0.2.36 erzeugt wurde, hat keine
+      Buildinfo und lässt sich auf diese Weise nicht prüfen.</para>
+  </section>
+
+  <section xml:id="install-verifying-report">
+    <title>Eine Sicherheitslücke melden</title>
+    <para><indexterm><primary>Sicherheitslücken, melden</primary></indexterm>Eine Sicherheitslücke wird vertraulich gemeldet, nicht als
+      öffentliches Issue: auf GitHub, unter dem Tab
+      <guilabel>Security</guilabel> (Sicherheit) des Repositorys, mit
+      <guibutton>Report a vulnerability</guibutton> (eine Sicherheitslücke
+      melden). Was dorthin gehört, steht in
+      <filename>SECURITY.md</filename>. Die Installationsskripte und die
+      Archive, die sie holen, fallen darunter, ebenso der Compiler, das
+      Werkzeug, der Sprachserver, das Laufzeitsystem und die Standardpakete.
+      Korrekturen kommen in das neueste Release; ältere Versionen werden
+      nicht nachgebessert – ein Grund mehr, von Zeit zu Zeit eine neuere
+      Version zu nehmen (<xref linkend="install-keeping-newer"/>).</para>
+  </section>
+</chapter>

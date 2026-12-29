@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 11. Modi – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="sosofos.html" title="Kapitel 10. Sosofos sind Werte">
+<link rel="next" href="stylesheet.html" title="Kapitel 12. Ein vollständiges Stylesheet">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../modes.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 11. Modi</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="sosofos.html" title="Kapitel 10. Sosofos sind Werte"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="stylesheet.html" title="Kapitel 12. Ein vollständiges Stylesheet"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../modes.html">English</a></nav>
+</header>
+<main id="text">
+<section id="modes" class="chapter">
+<h1 class="title"><span class="label">Kapitel 11. </span>Modi</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="modes.html#modes-problem"><span class="label">11.1. </span>Zweimal dasselbe Element</a></li>
+<li class="section"><a href="modes.html#modes-mode"><span class="label">11.2. </span>Ein zweites Regelwerk</a></li>
+<li class="section"><a href="modes.html#modes-fallback"><span class="label">11.3. </span>Ein Modus gibt nur an, was anders ist</a></li>
+<li class="section"><a href="modes.html#modes-pages"><span class="label">11.4. </span>Seitenzahlen und Links</a></li>
+<li class="section"><a href="modes.html#modes-exercises"><span class="label">11.5. </span>Übungen</a></li>
+<li class="section"><a href="modes.html#modes-solutions"><span class="label">11.6. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Der Titel eines Rezepts steht über dem Rezept. Er steht auch im
+    Inhaltsverzeichnis, im Kolumnentitel einer Seite und überall dort, wo
+    ein anderes Rezept auf dieses verweist, und an jeder dieser Stellen soll
+    er anders aussehen. Eine einzige Regel für <code class="literal">title</code>
+    kann das nicht alles leisten. Dieses Kapitel führt Modi ein. Mit ihnen
+    hat ein Stylesheet mehrere Regelwerke und gibt an, welches davon wann
+    gilt. Das Kapitel verwendet sie für ein Inhaltsverzeichnis mit
+    Seitenzahlen und für Querverweise.</p>
+<section id="modes-problem" class="section">
+<h2 class="title"><span class="label">11.1. </span>Zweimal dasselbe Element</h2>
+<p class="para">Die Beispiele kehren zum ganzen Kochbuch mit seinen drei Rezepten
+      zurück. Das Stylesheet <code class="filename">again.dsl</code> soll am Anfang
+      des Buchs eine Liste der Rezepte ausgeben. Die Titel nach vorn zu
+      holen ist nicht schwer; <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code>
+      erledigt das:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">space-before:</span> <span class="n">12pt</span>
+      (literal <span class="s">"In this book:"</span>))
+    (process-node-list
+      (select-elements (descendants (current-node)) '(<span class="s">"recipe"</span> <span class="s">"title"</span>)))
+    (process-matching-children <span class="s">"recipe"</span>)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-before:</span> <span class="n">12pt</span>
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span>&#62;
+&#60;<span class="t">text</span>&#62;In this book:&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span> <span class="a">font-size</span>=<span class="s">"16pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span> <span class="a">font-size</span>=<span class="s">"16pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"19"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Flat Bread&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span> <span class="a">font-size</span>=<span class="s">"16pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"29"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Poached Pears&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">Die Titel sind da, aber jeder als vollständige Überschrift: 16
+      Punkt, fett und mit Abstand davor. Denn die Regel für
+      <code class="literal">title</code> verlangt es so. Einen Knoten zu verarbeiten
+      heißt, seine Regel zu finden; der Knoten kann nicht wissen, dass er
+      diesmal als Zeile in einer Liste gemeint war.</p>
+</section>
+<section id="modes-mode" class="section">
+<h2 class="title"><span class="label">11.2. </span>Ein zweites Regelwerk</h2>
+<p class="para">Ein <dfn class="firstterm">Modus</dfn><span id="modes-mode-indexterm-1" class="indexterm"></span> ist ein Regelwerk mit einem
+      Namen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> <var class="replaceable">name</var>
+  <var class="replaceable">rule</var> ...)</code></pre>
+<p class="para">Und <span id="modes-mode-indexterm-2" class="indexterm"></span><code class="literal">with<span class="nb">-m</span>ode</code> gibt an, dass etwas nach den
+      Regeln eines Modus verarbeitet werden soll:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">with-mode</span> <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<p class="para">Der Ausdruck ist einer von denen, die Knoten verarbeiten:
+      <code class="literal">(process-<wbr>children)</code>,
+      <code class="literal">(process-<wbr>matching-<wbr>children ...)</code>,
+      <code class="literal">(process-<wbr>node<span class="nb">-l</span>ist ...)</code>. Sein Wert ist das Sosofo,
+      das diese Knoten nach den Regeln des Modus erzeugen. Das Stylesheet
+      <code class="filename">contents.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">space-before:</span> <span class="n">12pt</span>
+      (literal <span class="s">"In this book:"</span>))
+    (<span class="k">with-mode</span> contents
+      (process-matching-children <span class="s">"recipe"</span>))
+    (process-matching-children <span class="s">"recipe"</span>)))
+
+(<span class="k">mode</span> contents
+  (<span class="k">element</span> recipe
+    (<span class="k">make</span> paragraph
+      <span class="a">start-indent:</span> <span class="n">5mm</span>
+      (literal (number-&#62;string (child-number)) <span class="s">". "</span>)
+      (process-matching-children <span class="s">"title"</span>)))
+
+  (<span class="k">element</span> title
+    (process-children)))</code></pre>
+<p class="para">Die Regel für das Kochbuch verarbeitet dessen Rezepte jetzt
+      zweimal: einmal im Modus <code class="literal">contents</code> und einmal wie
+      gewohnt. Im Modus erzeugt ein Rezept einen einzigen Absatz mit seiner
+      Nummer und seinem Titel, und ein Titel erzeugt gar keinen Absatz,
+      sondern nur seinen Text.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span>&#62;
+&#60;<span class="t">text</span>&#62;In this book:&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">start-indent</span>=<span class="s">"14.173pt"</span>&#62;
+&#60;<span class="t">text</span>&#62;1. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">start-indent</span>=<span class="s">"14.173pt"</span>&#62;
+&#60;<span class="t">text</span>&#62;2. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Flat Bread&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">start-indent</span>=<span class="s">"14.173pt"</span>&#62;
+&#60;<span class="t">text</span>&#62;3. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Poached Pears&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span> <span class="a">font-size</span>=<span class="s">"16pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">An diesem Beispiel zeigt sich zweierlei darüber, wie Modi
+      arbeiten.</p>
+<p class="para">Der Modus bleibt auf dem Weg nach unten in Kraft. In der Regel
+      für <code class="literal">recipe</code> im Modus steht
+      <code class="literal">(process-<wbr>matching-<wbr>children "title")</code> ohne ein
+      <code class="literal">with<span class="nb">-m</span>ode</code>, und trotzdem wird der Titel im Modus
+      <code class="literal">contents</code> verarbeitet. Eine Verarbeitung, die eine
+      Regel eines Modus anstößt, läuft in diesem Modus weiter, bis ein
+      anderes <code class="literal">with<span class="nb">-m</span>ode</code> etwas anderes bestimmt.</p>
+<p class="para">Auch die Regeln außerhalb jedes <span id="modes-mode-indexterm-3" class="indexterm"></span><code class="literal">mode</code> bilden
+      einen Modus. Er hat keinen Namen, und in ihm beginnt die
+      Verarbeitung. Einen Namen braucht er nicht; in ihm stehen alle Regeln,
+      die Sie bisher geschrieben haben.</p>
+</section>
+<section id="modes-fallback" class="section">
+<h2 class="title"><span class="label">11.3. </span>Ein Modus gibt nur an, was anders ist</h2>
+<p class="para"><span id="modes-fallback-indexterm-1" class="indexterm"></span>Was geschieht, wenn ein Knoten in einem Modus verarbeitet wird,
+      der keine Regel für ihn hat? Dann werden die Regeln außerhalb der Modi
+      versucht und nach ihnen die eingebauten. Ein Modus muss das Stylesheet
+      deshalb nicht wiederholen. Er enthält Regeln für die Elemente, die
+      anders aussehen sollen, und lässt die übrigen unangetastet. Im
+      Stylesheet <code class="filename">fallback.dsl</code> werden die Arbeitsschritte
+      eines Rezepts in einem einzigen Absatz aneinandergehängt, als
+      Kurzfassung des Rezepts:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (sosofo-append
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">with-mode</span> brief
+      (process-matching-children <span class="s">"steps"</span>))))
+
+(<span class="k">mode</span> brief
+  (<span class="k">element</span> step
+    (sosofo-append
+      (process-children)
+      (literal <span class="s">" "</span>))))
+
+(<span class="k">element</span> steps (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step  (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> em    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;Chop the onions and fry them until they are soft.&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Add the tomatoes and the stock, and simmer for
+        &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">text</span>&#62;twenty&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; minutes.&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Blend, and season with salt.&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">Der Modus <code class="literal">brief</code> hat eine einzige Regel, die für
+      <code class="literal">step</code>. Das Element <code class="literal">steps</code> wird im
+      Modus verarbeitet und hat dort keine Regel; also erzeugt die
+      gewöhnliche Regel seinen Absatz. Für jeden Arbeitsschritt darin gilt
+      die Regel des Modus, und er erzeugt keinen eigenen Absatz. Auch für
+      das <code class="literal">em</code> im zweiten Arbeitsschritt hat der Modus
+      nichts; es wird nach der gewöhnlichen Regel kursiv.</p>
+</section>
+<section id="modes-pages" class="section">
+<h2 class="title"><span class="label">11.4. </span>Seitenzahlen und Links</h2>
+<p class="para"><span id="modes-pages-indexterm-1" class="indexterm"></span>Ein Inhaltsverzeichnis gibt an, wo etwas steht. Während die
+      Satzmaschine die Regeln auswertet, weiß sie nicht, auf welcher Seite
+      ein Rezept beginnen wird; die Seiten entstehen erst danach. Eine Regel
+      kann die Seitenzahl also nicht abfragen und mit ihr rechnen. Sie kann
+      aber ein Sosofo verlangen, das die Seitenzahl
+      <em class="emphasis">sein wird</em>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="modes-pages-indexterm-2" class="indexterm"></span><code class="literal">(current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo)</code></dt>
+<dd class="listitem"><p class="para">liefert die Nummer der Seite, auf der das beginnt, was der
+            aktuelle Knoten im Haupttext erzeugt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="modes-pages-indexterm-3" class="indexterm"></span><code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code></dt>
+<dd class="listitem"><p class="para">liefert die Nummer der Seite, auf der das Sosofo selbst
+            steht. Es ist für die Kopfzeile oder die Fußzeile einer Seite
+            gedacht; das nächste Kapitel verwendet es.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Das Stylesheet <code class="filename">references.dsl</code> erzeugt ein
+      Inhaltsverzeichnis, wie man es erwartet, und löst die Verweise der
+      <code class="literal">see</code>-Elemente des Kochbuchs auf. Das Stylesheet
+      beginnt mit der Prozedur <code class="literal">title<span class="nb">-o</span>f</code> aus
+      <a class="xref" href="tree.html#tree-attributes">Abschnitt 7.3</a> und hat drei kleine Modi:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> recipe
+    (<span class="k">make</span> paragraph
+      (<span class="k">make</span> link
+        <span class="a">destination:</span> (node-list-address (current-node))
+        (<span class="k">with-mode</span> plain
+          (process-node-list (title-of (current-node)))))
+      (<span class="k">make</span> leader (literal <span class="s">"."</span>))
+      (current-node-page-number-sosofo))))
+
+(<span class="k">mode</span> plain
+  (<span class="k">element</span> title (process-children)))
+
+(<span class="k">mode</span> page
+  (<span class="k">element</span> recipe (current-node-page-number-sosofo)))</code></pre>
+<p class="para"><span id="modes-pages-indexterm-4" class="indexterm"></span><span id="modes-pages-indexterm-5" class="indexterm"></span>Eine Zeile des Inhaltsverzeichnisses ist ein Absatz aus drei
+      Teilen. Der erste ist der Titel des Rezepts, verarbeitet im Modus
+      <code class="literal">plain</code>, in dem ein Titel nur sein Text ist. Um ihn
+      liegt ein <span id="modes-pages-indexterm-6" class="indexterm"></span><code class="literal">link</code>, dessen
+      <span id="modes-pages-indexterm-7" class="indexterm"></span><code class="literal">destination:</code> die Adresse des Rezepts ist;
+      <span id="modes-pages-indexterm-8" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>address</code> macht aus einem Knoten eine
+      Adresse. Der zweite ist das Flow-Objekt <code class="literal">leader</code>
+      (Füllzeichen), das seinen Inhalt, einen Punkt, so lange wiederholt, bis
+      die Zeile gefüllt ist. Der dritte ist die Seitenzahl des aktuellen
+      Knotens, und der aktuelle Knoten ist in dieser Regel das
+      Rezept.</p>
+<p class="para"><span id="modes-pages-indexterm-9" class="indexterm"></span>Der Modus <code class="literal">page</code> wirkt zunächst seltsam: Seine
+      einzige Regel macht aus einem Rezept nichts als dessen Seitenzahl. Es
+      gibt diesen Modus, weil sich
+      <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code> auf den aktuellen
+      Knoten bezieht. Die Regel, die die Seitenzahl eines Rezepts braucht,
+      hat aber nicht immer dieses Rezept als aktuellen Knoten. Die Regel für
+      <code class="literal">see</code> ist ein solcher Fall:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> see
+  (<span class="k">let</span> ((target (element-with-id (attribute-string <span class="s">"ref"</span>))))
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> (node-list-address target)
+      (<span class="k">with-mode</span> plain (process-node-list (title-of target)))
+      (literal <span class="s">" (page "</span>)
+      (<span class="k">with-mode</span> page (process-node-list target))
+      (literal <span class="s">")"</span>))))</code></pre>
+<p class="para"><span id="modes-pages-indexterm-10" class="indexterm"></span>Ein <code class="literal">see</code> findet das Rezept, auf das es verweist,
+      mit <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> und nennt es
+      <code class="literal">target</code> (Ziel). Dann erzeugt es einen Link dorthin.
+      Der Link enthält den Titel des Ziels, im Modus
+      <code class="literal">plain</code>, und dessen Seitenzahl. Für die Seitenzahl
+      wird das Ziel selbst im Modus <code class="literal">page</code> verarbeitet;
+      dadurch wird das Rezept zum aktuellen Knoten einer Regel, die seine
+      Seitenzahl liefert. Ein Modus, der nur dazu da ist, von anderer Stelle
+      aus eine einzelne Angabe über einen Knoten zu bekommen, ist eine
+      verbreitete Wendung.</p>
+<p class="para">Damit sich die Seitenzahlen unterscheiden, beginnt mit jedem
+      Rezept eine neue Seite:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (<span class="k">make</span> display-group
+    <span class="a">break-before:</span> 'page
+    (process-children)))</code></pre>
+<p class="para">Im Flow-Objekt-Baum sind die Zahlen noch offen; ein Element
+      <code class="literal">page<span class="nb">-n</span>umber</code> nennt das Element, dessen Seite gemeint
+      ist:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">link</span> <span class="a">destination</span>=<span class="s">"soup"</span>&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">link</span>&#62;
+&#60;<span class="t">leader</span>&#62;
+&#60;<span class="t">text</span>&#62;.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">leader</span>&#62;
+&#60;<span class="t">page-number</span> <span class="a">ref</span>=<span class="s">"soup"</span>/&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
+<p class="para">Das PDF-Backend trägt sie ein:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o references.pdf -d references.dsl xml.dcl cookbook.xml</kbd></pre>
+<p class="para">Die Datei hat vier Seiten. Auf der ersten steht der Titel des Buchs
+      und darunter drei Zeilen: <span class="quote">„Tomato Soup“</span>,
+      <span class="quote">„Flat Bread“</span> und <span class="quote">„Poached Pears“</span>. In
+      jeder folgen darauf Punkte bis zum rechten Rand und die Seitenzahl,
+      also 2, 3 und 4. Auf der zweiten Seite steht die Suppe; ihre Anmerkung
+      lautet <span class="quote">„Good with Flat Bread (page 3).“</span> (Passt zu Fladenbrot,
+      Seite 3.) In einem Leseprogramm für PDF sind die Zeilen des
+      Inhaltsverzeichnisses und die Verweise in den Anmerkungen Links: Ein
+      Klick darauf führt zum Rezept.</p>
+</section>
+<section id="modes-exercises" class="section">
+<h2 class="title"><span class="label">11.5. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Erzeugen Sie ein Inhaltsverzeichnis, in dem jede Zeile aus dem
+          Titel eines Rezepts besteht und dahinter in Klammern angibt, für
+          wie viele Personen es reicht:
+          <span class="quote">„Tomato Soup (4)“</span>.</p>
+</li>
+<li class="listitem"><p class="para">Erzeugen Sie am Ende des Buchs ein Verzeichnis der Zutaten:
+          für jedes <code class="literal">item</code> einen Absatz mit seinem Text,
+          einem Doppelpunkt und dem Titel des Rezepts, zu dem es gehört.
+          <code class="literal">ancestor</code> findet das Rezept einer
+          Zutat.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="modes-solutions" class="section">
+<h2 class="title"><span class="label">11.6. </span>Lösungen</h2>
+<p class="para">Beide stehen im Stylesheet
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">with-mode</span> contents
+      (process-matching-children <span class="s">"recipe"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">space-before:</span> <span class="n">12pt</span>
+      (literal <span class="s">"Where things are used"</span>))
+    (<span class="k">with-mode</span> index
+      (process-node-list
+        (select-elements (descendants (current-node)) <span class="s">"item"</span>)))))
+
+(<span class="k">mode</span> contents
+  (<span class="k">element</span> recipe
+    (<span class="k">make</span> paragraph
+      (<span class="k">with-mode</span> plain (process-node-list (title-of (current-node))))
+      (literal <span class="s">" ("</span> (<span class="k">or</span> (attribute-string <span class="s">"serves"</span>) <span class="s">"?"</span>) <span class="s">")"</span>))))
+
+(<span class="k">mode</span> index
+  (<span class="k">element</span> item
+    (<span class="k">make</span> paragraph
+      (process-children)
+      (literal <span class="s">": "</span>)
+      (<span class="k">with-mode</span> plain
+        (process-node-list (title-of (ancestor <span class="s">"recipe"</span>)))))))
+
+(<span class="k">mode</span> plain
+  (<span class="k">element</span> title (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; (4)&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;Flat Bread&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; (8)&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;Poached Pears&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; (2)&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"12pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">text</span>&#62;Where things are used&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;: &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+...</code></pre>
+<p class="para">Das Zutatenverzeichnis verarbeitet Knoten aus dem ganzen Buch auf
+      einmal: jedes <code class="literal">item</code>, im Modus
+      <code class="literal">index</code>. In dieser Regel ist der aktuelle Knoten eine
+      Zutat, <code class="literal">(ancestor "recipe")</code> ist ihr Rezept, und der
+      Titel dieses Rezepts wird in einem weiteren Modus verarbeitet. Modi
+      lassen sich so tief verschachteln, wie die Regeln es
+      verlangen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="sosofos.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 10. Sosofos sind Werte</span></a><a rel="next" class="next" href="stylesheet.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 12. Ein vollständiges Stylesheet</span></a></nav>
+</footer>
+</body>
+</html>

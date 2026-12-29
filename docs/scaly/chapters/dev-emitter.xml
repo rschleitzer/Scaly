@@ -310,7 +310,7 @@ entry:
         <listitem><para><indexterm><primary><code>sret</code></primary></indexterm>A routine with a nested symbol (a method, a routine of a
           definition: a name that begins with <code>_ZN</code>)
           whose result is neither a number, a pointer, a reference
-          nor an option of one returns it through a first parameter
+          nor an optional pointer or reference returns it through a first parameter
           marked <code>sret</code>
           (<function>needs_sret_for_return</function>; the call
           asks the same with

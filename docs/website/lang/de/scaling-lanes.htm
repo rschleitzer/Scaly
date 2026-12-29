@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Spuren – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling-forks.htm" title="Kapitel 5. Rekursion, die sich gabelt">
+<link rel="next" href="scaling-connections.htm" title="Kapitel 7. Viele Verbindungen">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-lanes.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 6. Spuren</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-forks.htm" title="Kapitel 5. Rekursion, die sich gabelt"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-connections.htm" title="Kapitel 7. Viele Verbindungen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-lanes.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-lanes" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Spuren</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-overview"><span class="label">6.1. </span>Vier Zahlen in einer</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-masks"><span class="label">6.2. </span>Masken</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-memory"><span class="label">6.3. </span>Spuren aus dem Speicher</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-mandelbrot"><span class="label">6.4. </span>Mandelbrot, acht Punkte auf einmal</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-cores"><span class="label">6.5. </span>Spuren und Kerne</a></li>
+</ol>
+</nav>
+<section id="scaling-lanes-overview" class="section">
+<h2 class="title"><span class="label">6.1. </span>Vier Zahlen in einer</h2>
+<p class="para"><span id="scaling-lanes-overview-indexterm-1" class="indexterm"></span><span id="scaling-lanes-overview-indexterm-2" class="indexterm"></span>Ein Kern kann mit einem Befehl mehr als eine Sache tun. Seine
+      Vektorregister enthalten mehrere Zahlen nebeneinander – zwei, vier oder
+      mehr Zahlen vom Typ double, sechzehn oder zweiunddreißig Bytes –, und ein
+      einziger Befehl addiert oder multipliziert sie alle auf einmal, jede in
+      ihrer eigenen <dfn class="firstterm">Spur</dfn> (Lane). Die Kerne der vorigen
+      Kapitel vervielfachen die Arbeit entsprechend ihrer Anzahl; Spuren
+      vervielfachen sie noch einmal, auf jedem Kern.</p>
+<p class="para">Manchmal kann ein Compiler die Spuren in einer Schleife selbst finden,
+      aber nicht in einer Schleife, die vorzeitig aufhört oder für jede Zahl
+      einen anderen Weg nimmt. Deshalb kann ein Programm in Scaly die Spuren
+      selbst angeben: <span id="scaling-lanes-overview-indexterm-3" class="indexterm"></span>Ein
+      Vektortyp enthält eine feste Anzahl von Werten als einen einzigen Wert,
+      und seine Operatoren arbeiten Spur für Spur.</p>
+<pre class="programlisting">
+<code>let a f64x4(1.0, 2.0, 3.0, 4.0)
+let b f64x4.splat(0.5)
+let c f64x4.iota(10.0, 0.25)
+let d a * b + c
+print "`d[0]` `d[1]` `d[2]` `d[3]`"
+let e a.with(2, 9.0) * 2.0
+print "`e[0]` `e[1]` `e[2]` `e[3]`"</code></pre>
+<pre class="screen">
+10.5 11.25 12 12.75
+2 4 18 8</pre>
+<p class="para"><code class="code">f64x4(…)</code> <span id="scaling-lanes-overview-indexterm-4" class="indexterm"></span><span id="scaling-lanes-overview-indexterm-5" class="indexterm"></span><span id="scaling-lanes-overview-indexterm-6" class="indexterm"></span><span id="scaling-lanes-overview-indexterm-7" class="indexterm"></span>gibt jeder Spur ihren Wert,
+      <code class="code">splat</code> gibt allen Spuren denselben Wert, und
+      <code class="code">iota(base, step)</code> zählt von <code class="code">base</code> an aufwärts.
+      <code class="code">a * b + c</code> sind vier Multiplikationen und vier Additionen,
+      ausgeführt wie je eine einzige. Ein Skalar auf einer Seite eines
+      Operators gilt mit seinem Wert in jeder Spur, wie hier
+      <code class="code">2.0</code>. <code class="code">d[i]</code> <span id="scaling-lanes-overview-indexterm-8" class="indexterm"></span>liest eine Spur und beendet das
+      Programm mit dem Exit-Status 15, wenn es keine Spur <code class="code">i</code> gibt;
+      <code class="code">a.with(i, x)</code> ist eine Kopie von <code class="code">a</code>, in der eine
+      Spur ersetzt ist. Ein Vektor ist ein Wert wie ein <code class="code">double</code>: Er
+      wird in Registern kopiert, übergeben und zurückgegeben und liegt nie auf
+      einer Speicherseite.</p>
+<p class="para"><span id="scaling-lanes-overview-indexterm-9" class="indexterm"></span>Die Typen sind nach ihrem Element und der Anzahl ihrer Spuren
+      benannt: <code class="code">f64x2</code>, <code class="code">f64x4</code>, <code class="code">f64x8</code>;
+      <code class="code">f32x4</code>, <code class="code">f32x8</code>, <code class="code">f32x16</code>;
+      <code class="code">i64x2</code>, <code class="code">i64x4</code>, <code class="code">i32x4</code>,
+      <code class="code">i32x8</code>; <code class="code">u8x16</code>, <code class="code">u8x32</code>,
+      <code class="code">u32x4</code>, <code class="code">u32x8</code>. Ein Vektor darf breiter sein als
+      die Hardware: Auf einem Kern, dessen Register zwei Zahlen vom Typ double
+      fassen, belegt ein <code class="code">f64x4</code> zwei Register, und jede seiner
+      Operationen besteht aus zwei Befehlen.</p>
+</section>
+<section id="scaling-lanes-masks" class="section">
+<h2 class="title"><span class="label">6.2. </span>Masken</h2>
+<p class="para"><span id="scaling-lanes-masks-indexterm-1" class="indexterm"></span>Ein Vergleich zweier Vektoren vergleicht Spur für Spur, und sein
+      Ergebnis ist eine <dfn class="firstterm">Maske</dfn> – <code class="code">mask2</code> bis
+      <code class="code">mask32</code>, mit einem Flag je Spur. Eine Maske gibt Auskunft über
+      ihre Spuren, lässt sich mit <code class="code">and</code>, <code class="code">or</code> und
+      <code class="code">not</code> Spur für Spur verknüpfen und wählt mit
+      <code class="code">select</code> zwischen zwei Vektoren:</p>
+<pre class="programlisting">
+<code>let a f64x4(1.0, 2.0, 3.0, 4.0)
+let big a &#62; 2.5
+print "`big.count()` lanes above 2.5, any: `big.any()`, all: `big.all()`"
+let clipped select(big, f64x4.splat(2.5), a)
+print "`clipped[0]` `clipped[1]` `clipped[2]` `clipped[3]`"
+print "sum `a.sum()`, largest `a.max_lane()`"</code></pre>
+<pre class="screen">
+2 lanes above 2.5, any: true, all: false
+1 2 2.5 2.5
+sum 10, largest 4</pre>
+<p class="para"><span id="scaling-lanes-masks-indexterm-2" class="indexterm"></span><span id="scaling-lanes-masks-indexterm-3" class="indexterm"></span><span id="scaling-lanes-masks-indexterm-4" class="indexterm"></span><span id="scaling-lanes-masks-indexterm-5" class="indexterm"></span>Mit Masken nimmt ein Vektorprogramm in jeder Spur einen anderen
+      Weg: Es berechnet beide Wege für alle Spuren und behält mit
+      <code class="code">select</code>, was jede Spur haben soll. Und mit <code class="code">any</code>
+      und <code class="code">all</code> verlässt es eine Schleife: dann, wenn keine Spur mehr
+      etwas zu tun hat. <code class="code">sum</code>, <code class="code">product</code>,
+      <code class="code">min_lane</code> und <code class="code">max_lane</code> fassen die Spuren zu einer
+      Zahl zusammen; eine Summe von Gleitkomma-Spuren addiert sie der Reihe
+      nach, Spur 0 zuerst, und liefert deshalb dieselben Ziffern wie eine
+      einfache Schleife über die Spuren.</p>
+</section>
+<section id="scaling-lanes-memory" class="section">
+<h2 class="title"><span class="label">6.3. </span>Spuren aus dem Speicher</h2>
+<p class="para"><code class="code">f64x4<wbr>.load(xs, i)</code> <span id="scaling-lanes-memory-indexterm-1" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-2" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-3" class="indexterm"></span>liest die Elemente
+      <code class="code">xs[i]</code> bis <code class="code">xs[i + 3]</code> eines <code class="code">Slice</code>,
+      <code class="code">Vector</code> oder <code class="code">Array</code> als einen Vektor, und
+      <code class="code">v.store(ys, i)</code> schreibt sie. Beide prüfen ein einziges Mal,
+      ob alle vier Elemente vorhanden sind – eine skalare Schleife prüft jedes
+      einzeln. Das folgende Skalarprodukt verarbeitet vier Elemente auf einmal,
+      mit einem verschmolzenen Multiplizieren und Addieren (FMA) je Schritt, und
+      den Rest einzeln:</p>
+<pre class="programlisting">
+<code>function dot(a: Vector[double], b: Vector[double]) returns double
+{
+    var acc f64x4.splat(0.0)
+    var i: size_t 0
+    while i + 4 &#60;= a.length
+    {
+        acc := f64x4.load(a, i).fma(f64x4.load(b, i), acc)
+        i := i + 4
+    }
+    var sum acc.sum()
+    while i &#60; a.length
+    {
+        sum := sum + a[i] * b[i]
+        i := i + 1
+    }
+    sum
+}
+
+let n 1001
+var a Vector[double](n as size_t)
+var b Vector[double](n as size_t)
+for i in n
+{
+    a.put(i as size_t, (i as double) * 0.5)
+    b.put(i as size_t, 2.0)
+}
+print "a · b = `dot(a, b)`"</code></pre>
+<pre class="screen">
+a · b = 500500</pre>
+<p class="para"><code class="code">v.fma(w, acc)</code> ist <code class="code">v * w + acc</code> <span id="scaling-lanes-memory-indexterm-4" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-5" class="indexterm"></span>mit einer Rundung
+      statt zweien; auch <code class="code">sqrt</code>, <code class="code">abs</code>,
+      <code class="code">floor</code>, <code class="code">min</code> und <code class="code">max</code> arbeiten Spur
+      für Spur. Die vier Spuren von <code class="code">acc</code> sind vier laufende Summen,
+      die am Ende zusammengezählt werden. <span id="scaling-lanes-memory-indexterm-6" class="indexterm"></span>Addiert wird dabei in einer anderen
+      Reihenfolge als in einer Schleife über ein Element nach dem anderen, und
+      bei Zahlen, die nicht ganz sind, kann das die letzten Ziffern ändern. Die
+      Reihenfolge steht aber im Programm, deshalb ist das Ergebnis bei jedem
+      Lauf und auf jedem Rechner dasselbe.</p>
+</section>
+<section id="scaling-lanes-mandelbrot" class="section">
+<h2 class="title"><span class="label">6.4. </span>Mandelbrot, acht Punkte auf einmal</h2>
+<p class="para">Das Programm aus <a class="xref" href="scaling-loops.htm#scaling-loops-overview">Abschnitt 4.1</a> zählt einen
+      Punkt nach dem anderen, und jeder Punkt verlässt seine Schleife, wenn er
+      entkommt. <span id="scaling-lanes-mandelbrot-indexterm-1" class="indexterm"></span>Mit Spuren wird eine Zeile in Schritten von acht Punkten
+      ausgezählt, in Form von zwei <code class="code">f64x4</code> – zwei, weil der Kern
+      schon die nächste Multiplikation beginnen kann, während die vorige noch
+      unterwegs ist. Die acht Punkte durchlaufen ihre Iterationen gemeinsam;
+      nach jeweils acht Iterationen prüft das Programm, ob noch irgendeine Spur
+      innerhalb der Menge ist, und hört auf, wenn keine mehr darin ist. Ein
+      Punkt, der entkommen ist, iteriert mit den anderen weiter; nach
+      fünfzig Iterationen liegt sein Wert über 4,0 oder ist unendlich oder
+      keine Zahl mehr, und der Vergleich mit 4,0 sortiert ihn am Ende aus:</p>
+<pre class="programlisting">
+<code>function count8(x: int, y: int, n: int) returns int
+{
+    let step 2.0 / (n as double)
+    let ci f64x4.splat(step * (y as double) - 1.0)
+    let cr0 f64x4.iota(step * (x as double) - 1.5, step)
+    let cr1 cr0 + 4.0 * step
+    var zr0 cr0
+    var zi0 ci
+    var zr1 cr1
+    var zi1 ci
+    var s0 f64x4.splat(0.0)
+    var s1 s0
+    var block 0
+    while block &#60; 6
+    {
+        var k 0
+        while k &#60; 8
+        {
+            let r0 zr0 * zr0
+            let i0 zi0 * zi0
+            let ri0 zr0 * zi0
+            s0 := r0 + i0
+            zr0 := r0 - i0 + cr0
+            zi0 := ri0 + ri0 + ci
+            let r1 zr1 * zr1
+            let i1 zi1 * zi1
+            let ri1 zr1 * zi1
+            s1 := r1 + i1
+            zr1 := r1 - i1 + cr1
+            zi1 := ri1 + ri1 + ci
+            k := k + 1
+        }
+        if ((s0 &#60;= 4.0) or (s1 &#60;= 4.0)).any() = false
+            return 0
+        block := block + 1
+    }
+    var k 0
+    while k &#60; 2
+    {
+        let r0 zr0 * zr0
+        let i0 zi0 * zi0
+        let ri0 zr0 * zi0
+        s0 := r0 + i0
+        zr0 := r0 - i0 + cr0
+        zi0 := ri0 + ri0 + ci
+        let r1 zr1 * zr1
+        let i1 zi1 * zi1
+        let ri1 zr1 * zi1
+        s1 := r1 + i1
+        zr1 := r1 - i1 + cr1
+        zi1 := ri1 + ri1 + ci
+        k := k + 1
+    }
+    (s0 &#60;= 4.0).count() + (s1 &#60;= 4.0).count()
+}
+
+function row_count(y: int, n: int) returns int
+{
+    var count 0
+    var x 0
+    while x &#60; n
+    {
+        count := count + count8(x, y, n)
+        x := x + 8
+    }
+    count
+}
+
+let n 2000
+var counts Vector[int](n as size_t)
+for y in n
+    counts.put(y as size_t, row_count(y, n))
+
+var total 0
+for c in counts
+    total := total + c
+print "mandelbrot `n`: `total` points inside"</code></pre>
+<pre class="screen">
+$ scaly run mandelbrot.scaly
+mandelbrot 2000: 1588053 points inside
+$ scalyc --task-plan mandelbrot.scaly
+task-plan: 2 for-loops, 2 parallelizable
+task-plan: mandelbrot.scaly:71:1: parallel
+task-plan: mandelbrot.scaly:75:1: parallel
+$ SCALY_WORKERS=1 scaly run mandelbrot.scaly
+mandelbrot 2000: 1588053 points inside</pre>
+<p class="para">Die Anzahl ist dieselbe wie beim skalaren Programm. Die Schleife über
+      die Zeilen ist dasselbe einfache <code class="code">for</code> wie zuvor, und sie läuft
+      nach wie vor auf allen Kernen: Ein Vektor ist ein Wert wie eine Zahl, und
+      <code class="code">count8</code> ist eine Funktion, wie <code class="code">row_count</code> eine
+      war. Mit <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> gebaut und mit
+      <code class="code">n</code> gleich 8000 brauchte das skalare Programm 4,1 Sekunden auf
+      einem Kern und 0,54 auf allen zehn; dieses braucht 0,76 auf einem Kern und
+      0,11 auf allen zehn – die Spuren bringen das Fünffache, die Kerne noch
+      einmal das Siebenfache, zusammen das Siebenunddreißigfache.</p>
+</section>
+<section id="scaling-lanes-cores" class="section">
+<h2 class="title"><span class="label">6.5. </span>Spuren und Kerne</h2>
+<p class="para"><span id="scaling-lanes-cores-indexterm-1" class="indexterm"></span>Spuren und Kerne lassen sich verbinden, weil sie die Arbeit an
+      verschiedenen Stellen aufteilen: die Spuren innerhalb einer Runde, die
+      Kerne über die Runden hinweg. Was der Compiler bei einem <code class="code">for</code>
+      prüft, ändert sich nicht. Eines darf eine Runde mit Spuren nicht tun:
+      einen Vektor in Speicher außerhalb der Runde schreiben. Dass zwei Runden
+      verschiedene <em class="emphasis">Elemente</em> schreiben, beweist der Compiler
+      nämlich nur für <code class="code">put</code> am Index der Schleife, nicht für
+      vier Elemente, die auf einmal geschrieben werden.</p>
+<pre class="programlisting">
+<code>let n 1000
+var xs Vector[double](n as size_t)
+for i in n
+    xs.put(i as size_t, i as double)
+
+var ys Vector[double](n as size_t)
+for k in n / 4
+{
+    let v f64x4.load(xs, (4 * k) as size_t)
+    (v * 2.0).store(ys, (4 * k) as size_t)
+}
+print "ys[999] = `ys[999]`"</code></pre>
+<pre class="screen">
+$ scaly run double.scaly
+ys[999] = 1998
+$ scalyc --task-plan double.scaly
+task-plan: 2 for-loops, 1 parallelizable
+task-plan: double.scaly:3:1: parallel
+task-plan: double.scaly:7:1: blocked: SIMD store</pre>
+<p class="para">Eine solche Schleife läuft der Reihe nach, auf einem Kern, mit ihren
+      Spuren. Eine Schleife, deren Runden laden, rechnen und Zahlen abliefern –
+      eine Summe, eine Anzahl, einen eigenen Platz –, läuft mit ihren Spuren auf
+      allen Kernen, wie es die Zeilen der Mandelbrot-Menge tun.</p>
+<p class="para"><span id="scaling-lanes-cores-indexterm-2" class="indexterm"></span>Welche Befehle aus den Spuren werden, hängt von dem Prozessor ab, für
+      den das Programm kompiliert wird, und ohne Angabe kompiliert der Compiler
+      für einen allgemeinen Prozessor aus der Familie der Zielplattform: Auf
+      x86-64 bedeutet das kein AVX, auch wenn der Rechner es hat.
+      <kbd class="userinput">scaly build <span class="nb">--r</span>elease <span class="nb">-m</span>cpu=native</kbd> kompiliert für
+      den Rechner, auf dem der Compiler läuft (oder <code class="option"><span class="nb">-m</span>cpu=</code> mit
+      dem Namen eines Prozessors für einen anderen). Auf dem Laptop, auf dem hier gemessen
+      wurde, änderte das nichts: Seine Vektorregister sind so breit wie die des
+      allgemeinen Prozessors.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-forks.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Rekursion, die sich gabelt</span></a><a rel="next" class="next" href="scaling-connections.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Viele Verbindungen</span></a></nav>
+</footer>
+</body>
+</html>

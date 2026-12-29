@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 12. Absätze und Zeilen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-backends.html" title="Teil IV. Die Backends">
+<link rel="prev" href="dev-fot.html" title="Kapitel 11. Der Flow-Objekt-Baum und seine Backends">
+<link rel="next" href="dev-layout.html" title="Kapitel 13. Der Umbruch der Seiten">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-lines.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-backends.html">Teil IV. Die Backends</a></li><li><span aria-current="page">Kapitel 12. Absätze und Zeilen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-fot.html" title="Kapitel 11. Der Flow-Objekt-Baum und seine Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Teil IV. Die Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-layout.html" title="Kapitel 13. Der Umbruch der Seiten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-lines.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-lines" class="chapter">
+<h1 class="title"><span class="label">Kapitel 12. </span>Absätze und Zeilen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-lines.html#dev-lines-divide"><span class="label">12.1. </span>Zwei Kapitel, ein Modul</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected"><span class="label">12.2. </span>Was die Aufrufe hinterlassen</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-bracket"><span class="label">12.2.1. </span>Die Klammer und die Momentaufnahme</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-nodes"><span class="label">12.2.2. </span>Die Knoten einer Zeile</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-text"><span class="label">12.2.3. </span>Wie der Text in den Pool kommt</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-sources"><span class="label">12.2.4. </span>Woher der Text kommt</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-collected-whose"><span class="label">12.2.5. </span>Wessen Absatz es ist</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lines.html#dev-lines-atoms"><span class="label">12.3. </span>Atome</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-places"><span class="label">12.4. </span>Die Stellen, an denen eine Zeile enden darf</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-hyphenation"><span class="label">12.5. </span>Silbentrennung</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break"><span class="label">12.6. </span>Von Atomen zu Zeilen</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-break-first"><span class="label">12.6.1. </span>Der Zeilenumbrecher nimmt, was als Erstes passt</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break-after"><span class="label">12.6.2. </span>Was <code class="function">flush_<wbr>lines</code> nach dem Zeilenumbrecher entscheidet</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-break-area"><span class="label">12.6.3. </span>Die Zeile und ihre Fläche</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lines.html#dev-lines-set"><span class="label">12.7. </span>Eine Zeile wird gesetzt</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-walk"><span class="label">12.8. </span>Ein Absatz mit drei Sequenzen, vom Aufruf bis zur Operation</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-new"><span class="label">12.9. </span>Ein neues Merkmal für eine Zeile, eine neue Art von Stelle</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-hold"><span class="label">12.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-lines.html#dev-lines-snap"><span class="label">12.10.1. </span>Wer <code class="property">next</code> schreibt, leert <code class="property">snap</code>, und ein Feld von <code class="classname">PdfChars</code> wird an vier Stellen geschrieben</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-blocks"><span class="label">12.10.2. </span>Die Seiten hängen nicht davon ab, wo der Parser den Text zerschnitten hat</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-pool"><span class="label">12.10.3. </span>Der Pool wächst nur, Text wird in Bytes angegeben, und was der Umbruch schreibt, hat keine Herkunft</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-source-one"><span class="label">12.10.4. </span>Ein Herkunftseintrag hat für jedes Zeichen im Pool ein Zeichen des Dokuments, außer bei dem einen Leerzeichen, das für eine Leerraumfolge steht</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-blank"><span class="label">12.10.5. </span>Eine Stelle ist ein <code class="constant">PAT_SPACE</code> ohne Breite und ohne Text, und wer ein Leerzeichen des Dokuments meint, fragt nach <code class="property">b</code></a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-bits"><span class="label">12.10.6. </span>Wer die Flags liest, prüft Bits, und zwei der Bits gelten nur für eine Zeile</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-bound"><span class="label">12.10.7. </span>Eine Stelle in einer Sequenz, die Zeilenumbrüche verbietet, wird angelegt und gekennzeichnet, nie weggelassen</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-names-stay"><span class="label">12.10.8. </span>Die Stellen, die eine Sequenz selbst nennt, bleiben, und „selbst“ heißt: wofür <code class="function">set_ic</code> seit dem Beginn der Klammer aufgerufen wurde</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-run"><span class="label">12.10.9. </span>Die Stellen eines Namens werden in einer einzigen Schleife gefunden, die über Texte hinweg zurückblickt und nie voraus</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-weak"><span class="label">12.10.10. </span>Eine Stelle für den Notfall wird trotzdem angelegt, und deshalb wird ein Text für jede Stelle in einem eigenen Stück gesetzt</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-sign"><span class="label">12.10.11. </span>Das Zeichen am Ende einer Zeile ist kein Atom, und <code class="function">ends_in_word</code> findet seinen Text so, wie <code class="function">part_word</code> es tut</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-dry"><span class="label">12.10.12. </span><code class="function">lines_<wbr>ahead</code> ändert kein Atom, und nur <code class="function">flush_<wbr>lines</code> umbricht ein Wort</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-back"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Datensatz</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-once"><span class="label">12.10.14. </span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> vergleicht den Text zweier Zahlen unter den Atomen, die gerade gesammelt werden</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-patterns"><span class="label">12.10.15. </span>Im Repository liegt keine Trennmusterdatei, und eine Sprache ohne eine solche Datei löst keine Meldung aus</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-asis"><span class="label">12.10.16. </span>Der Einzug hinter einer umbrochenen Zeile wird zweimal berechnet, und <code class="literal">'asis<span class="nb">-t</span>runcate</code> ist nicht gebaut</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-font"><span class="label">12.10.17. </span>Ein Atom hat eine einzige Schrift, und deshalb kann ein Wort aus mehreren Atomen ohne Stelle dazwischen bestehen</a></li>
+<li class="section"><a href="dev-lines.html#dev-lines-kern"><span class="label">12.10.18. </span>Ein Text wird so gemessen, wie er geschrieben wird, mit Unterschneidung oder ohne</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lines.html#dev-lines-tests"><span class="label">12.11. </span>Die Tests, und woran eine Änderung am Zeilenumbrecher gemessen wird</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-lines-indexterm-1" class="indexterm"></span><span id="dev-lines-indexterm-2" class="indexterm"></span>Das PDF-Backend ist ein einziges Modul,
+    <code class="filename">packages/<wbr>dazzle/<wbr>0.2.0/<wbr>dazzle/<wbr>PdfFOTBuilder<wbr>.scaly</code>,
+    und es ist keine Portierung: Jade hat kein Backend, das PDF schreibt,
+    und so gibt es für den Umbruch in dieser Datei kein Original, an dem
+    man ihn prüfen könnte. Es arbeitet auch anders als die übrigen
+    Backends. Diese schreiben, während ihnen der Flow-Objekt-Baum
+    mitgeteilt wird (<a class="xref" href="dev-fot.html">Kapitel 11</a>). Das PDF-Backend bewahrt
+    auf, was ihm mitgeteilt wird: einen Baum von Knoten, jeder mit den
+    Merkmalen, unter denen er erzeugt wurde, und den Text aller Knoten in
+    einem einzigen Puffer. Die Seiten bricht es um, wenn der letzte Aufruf
+    gekommen ist. Hinter <code class="option"><span class="nb">-t p</span>df</code> und
+    <code class="option"><span class="nb">-t c</span>anvas</code> steht beide Male dieses Modul: ein und
+    derselbe Umbruch, geschrieben als PDF-Datei oder als
+    Seitenbeschreibung.</p>
+<p class="para">Dieses Kapitel folgt dem Text. Es beschreibt, was die Aufrufe der
+    Builder-Schnittstelle hinterlassen, soweit es um Text geht, und wie
+    aus dem Inhalt eines Absatzes eine Liste von Atomen wird. Es
+    beschreibt, an welchen dieser Atome eine Zeile enden darf, wie der
+    Zeilenumbrecher unter diesen Stellen wählt und wie aus einer gewählten
+    Zeile Operationen zum Zeichnen werden. Es hört dort auf, wo eine Zeile
+    von der Seite Raum verlangt. Was ein Stylesheet von alledem sieht, steht in
+    <a class="xref" href="paragraphs.html">Kapitel 17, „Absätze und Zeilen“ im Buch <cite>Benutzerhandbuch</cite></a>, mit einem Beispiel zu jedem Satz; das
+    wird hier nicht wiederholt. Dieses Kapitel beschreibt anhand der Namen
+    im Code, wie der Code das macht und was eine Änderung so lassen muss,
+    wie es ist.</p>
+<section id="dev-lines-divide" class="section">
+<h2 class="title"><span class="label">12.1. </span>Zwei Kapitel, ein Modul</h2>
+<p class="para">Das Modul ist lang, weil zu Seiten viel gehört, und zwei Kapitel
+      dieses Handbuchs teilen es sich. Aufgeteilt ist es danach, was ein
+      Leser sucht, nicht nach der Stelle in der Datei:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was</th>
+<th class="entry" scope="col">Wo es steht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">die Merkmale, unter denen ein Flow-Objekt erzeugt wird: <code class="classname">PdfChars</code>, <code class="function">set_ic</code>, <code class="function">snapshot</code>, <code class="function">fo_start</code>, <code class="function">fo_end</code>, <code class="function">fo_atomic</code></td>
+<td class="entry">hier, <a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a></td>
+</tr>
+<tr class="row"><td class="entry">Text und seine Herkunft: <code class="function">characters</code>, <code class="function">put_characters</code>, der Pool, <code class="function">note_source</code>, <code class="function">source_at</code>, <code class="function">take_paragraph</code>, <code class="function">adopt_<wbr>paragraph</code></td>
+<td class="entry">hier, <a class="xref" href="dev-lines.html#dev-lines-collected">Abschnitt 12.2</a></td>
+</tr>
+<tr class="row"><td class="entry">was in einer Zeile steht: Sequenzen, Zeilenfelder, Füllzeichen, Links und Linien am Text als Aufrufe; Seitenzahlen; eine Formel, ein Bild, eine Fläche, eine Linie und der Aufruf einer Fußnote, jeweils als ein einziges Ding in der Zeile</td>
+<td class="entry">hier, <a class="xref" href="dev-lines.html#dev-lines-atoms">Abschnitt 12.3</a></td>
+</tr>
+<tr class="row"><td class="entry">von <code class="function">text_atoms</code> bis <code class="function">set_atoms</code>: Stellen, Silbentrennung, der Zeilenumbrecher, eine gesetzte Zeile</td>
+<td class="entry">hier, <a class="xref" href="dev-lines.html#dev-lines-places">Abschnitt 12.4</a> bis <a class="xref" href="dev-lines.html#dev-lines-set">Abschnitt 12.7</a></td>
+</tr>
+<tr class="row"><td class="entry">die abgesetzten Teile des Baums, die Durchgänge des Umbruchs, Seitenfolgen und Seitenmodelle, Flächen, der Zusammenhalt, Spalten, Fußnoten am Fuß der Seite, Tabellen, Kästen, Marken, wie der Umbruch sie platziert, das Finden und Laden der Schriften, die geschriebene Datei</td>
+<td class="entry"><a class="xref" href="dev-layout.html">Kapitel 13</a></td>
+</tr>
+<tr class="row"><td class="entry">die Seitenbeschreibung und was <code class="option"><span class="nb">--o</span>rigins</code> ihr hinzufügt</td>
+<td class="entry"><a class="xref" href="dev-pages.html">Kapitel 14</a></td>
+</tr>
+<tr class="row"><td class="entry">was eine Satzmaschine, die ihren Baum aufbewahrt, nach einem Tastendruck oder einer Änderung mit Knoten und Text tut</td>
+<td class="entry"><a class="xref" href="dev-session.html">Kapitel 15</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die beiden Kapitel treffen sich in
+      <code class="function">flush_<wbr>lines</code>. Dort ist es eine einzige Schleife,
+      die den Absatz umbricht und die fragt, ob die Fläche noch Raum für
+      die nächste Zeile hat; denn eine Zeile, die in einer Fläche von
+      anderer Breite weitergeht, wird für diese Breite neu umbrochen. Die
+      Schleife steht in diesem Kapitel. Von der Seite kommen hier nur die
+      Aufrufe vor, die die Schleife macht
+      (<code class="function">open_page</code>, <code class="function">make_room</code>,
+      <code class="function">new_page</code>, <code class="function">settle_<wbr>notes</code>);
+      was in ihnen geschieht, bleibt
+      <a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>,
+      <a class="xref" href="dev-layout.html#dev-layout-keeps">Abschnitt 13.7</a> und
+      <a class="xref" href="dev-layout.html#dev-layout-notes">Abschnitt 13.9</a> überlassen.</p>
+</section>
+<section id="dev-lines-collected" class="section">
+<h2 class="title"><span class="label">12.2. </span>Was die Aufrufe hinterlassen</h2>
+<p class="para">Solange das Dokument verarbeitet wird, wird nichts gemessen und
+      keine Zeile umbrochen. Jeder Aufruf der Schnittstelle
+      (<a class="xref" href="dev-fot.html#dev-fot-interface">Abschnitt 11.1</a>) ändert entweder die Merkmale
+      des Flow-Objekts, das als Nächstes kommt, oder er fügt dem Baum einen
+      Knoten hinzu, oder er hängt Text an den Pool an. Viererlei wird
+      aufbewahrt: Momentaufnahmen der Merkmale, Knoten, Text und, nur wenn
+      die Seitenbeschreibung es angeben soll, wo jedes Zeichen dieses Texts
+      im Dokument steht.</p>
+<section id="dev-lines-collected-bracket" class="section">
+<h3 class="title"><span class="label">12.2.1. </span>Die Klammer und die Momentaufnahme</h3>
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-1" class="indexterm"></span><span id="dev-lines-collected-bracket-indexterm-2" class="indexterm"></span>Merkmale treffen vor dem Flow-Objekt ein, für das sie gelten.
+        Der Verarbeitungskontext ruft <code class="function">set_ic</code> einmal
+        für jedes Merkmal auf, das der Stil eines Flow-Objekts angibt, und
+        danach kommt der Aufruf, mit dem das Flow-Objekt beginnt
+        (<a class="xref" href="dev-processing.html">Kapitel 10</a>). Der Builder führt deshalb einen
+        Datensatz mit den Merkmalen des <em class="emphasis">nächsten</em>
+        Flow-Objekts, das Feld <code class="property">next</code>, ein
+        <code class="classname">PdfChars</code>. Das ist ein einfacher Datensatz
+        aus hundertfünf Feldern, eines für jede Angabe, die der Umbruch
+        liest: Schriftgröße, Schriftfamilie, Schriftstärke und Schriftlage,
+        Farben, Einzüge, Zeilenabstand, Ausrichtung, Maße und Ränder der
+        Seite, bis hin zu den drei Zahlen der Trennlinie über den Fußnoten.
+        <code class="function">set_ic</code> schreibt eines dieser Felder. Gibt kein
+        Stil ein Merkmal an, so hat das Feld den Wert, den
+        <code class="methodname">PdfChars.init</code> ihm gegeben hat. Diese Werte
+        sind die des Builders und nicht in jedem Fall die Anfangswerte der
+        Norm (Leerraum wird ohne Angabe zusammengezogen,
+        <a class="xref" href="paragraphs.html#paragraphs-whitespace">Abschnitt 17.6, „Leerraum, Zeilenenden, und wo eine Zeile umbrochen wird“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para"><code class="function">set_ic</code> bekommt ein
+        <code class="classname">InheritedC</code> und findet das Feld auf einem von
+        drei Wegen. Ist <code class="property">ext_setter</code> nicht 0, so ist das
+        Merkmal eine Erweiterung, und die Zahl ist die, die ihm seine
+        Tabelle gegeben hat, als das Stylesheet es deklarierte
+        (<code class="methodname">Interpreter<wbr>.match_<wbr>pdf_<wbr>extension</code> für
+        dazzles eigene, die Tabelle des RTF-Backends für
+        <code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code> und dergleichen;
+        <a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a>). Drei Arten, deren Wert ein
+        Objekt ist, werden an der Art erkannt
+        (<code class="constant">IC_PAGE_<wbr>MODELS</code>,
+        <code class="constant">IC_LINE_DASH</code>,
+        <code class="constant">IC_COLUMN_<wbr>SET_<wbr>MODEL</code>). Jedes andere Merkmal
+        wird an dem Index erkannt, den es in der Merkmalstabelle des
+        Interpreters hat
+        (<code class="methodname">InheritedC<wbr>.get_<wbr>index</code>): 0 ist
+        <code class="literal">font<span class="nb">-s</span>ize:</code>, 43 ist
+        <code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code>. Ein Merkmal, für das die
+        Prozedur keinen Zweig hat, wird angenommen und bewirkt nichts.
+        Eine Zeile liest die folgenden Merkmale:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Erkannt an</th>
+<th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Feld von <code class="classname">PdfChars</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Index 0, 1, 2, 3</td>
+<td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code>, <code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code>, <code class="literal">font<span class="nb">-w</span>eight:</code>, <code class="literal">font<span class="nb">-p</span>osture:</code></td>
+<td class="entry"><code class="property">font_size</code>, <code class="property">family</code> (eine Position in der Liste der Schriftfamilien des Builders, <code class="function">family_of</code>), <code class="property">bold</code>, <code class="property">italic</code></td>
+</tr>
+<tr class="row"><td class="entry">4, 6, 13</td>
+<td class="entry"><code class="literal">quadding:</code>, <code class="literal">field-<wbr>align:</code>, <code class="literal">field-<wbr>width:</code></td>
+<td class="entry"><code class="property">quadding</code>, <code class="property">field_<wbr>align</code>, <code class="property">field_<wbr>width</code></td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry"><code class="literal">lines:</code></td>
+<td class="entry"><code class="property">asis</code> (einer der drei Werte, die mit <code class="literal">asis</code> beginnen) und <code class="property">wraps</code> (<code class="literal">'wrap</code> oder <code class="literal">'asis<span class="nb">-w</span>rap</code>)</td>
+</tr>
+<tr class="row"><td class="entry">8, 9, 10, 12</td>
+<td class="entry"><code class="literal">start-<wbr>indent:</code>, <code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code>, <code class="literal">end<span class="nb">-i</span>ndent:</code>, <code class="literal">line<span class="nb">-s</span>pacing:</code></td>
+<td class="entry"><code class="property">start_<wbr>indent</code>, <code class="property">first_<wbr>line_<wbr>indent</code>, <code class="property">end_indent</code>, <code class="property">line_spacing</code></td>
+</tr>
+<tr class="row"><td class="entry">157, 158, 159</td>
+<td class="entry"><code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing:</code>, <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing:</code>, <code class="literal">min<span class="nb">-l</span>eading:</code></td>
+<td class="entry"><code class="property">min_pre</code>, <code class="property">min_post</code>, <code class="property">min_leading</code>, jedes mit einem Flag dafür, dass es nicht <code class="literal">#f</code> ist</td>
+</tr>
+<tr class="row"><td class="entry">31, 45, 47</td>
+<td class="entry"><code class="literal">position-<wbr>point-<wbr>shift:</code>, <code class="literal">kern?:</code>, <code class="literal">score-<wbr>spaces?:</code></td>
+<td class="entry"><code class="property">shift</code>, <code class="property">kern</code>, <code class="property">score_<wbr>spaces</code></td>
+</tr>
+<tr class="row"><td class="entry">70</td>
+<td class="entry"><code class="literal">input-<wbr>whitespace-<wbr>treatment:</code></td>
+<td class="entry"><code class="property">preserve</code></td>
+</tr>
+<tr class="row"><td class="entry">35, 140</td>
+<td class="entry"><code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent:</code>, <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code></td>
+<td class="entry"><code class="property">asis_wrap_<wbr>indent</code>, <code class="property">asis_wrap_char</code></td>
+</tr>
+<tr class="row"><td class="entry">43</td>
+<td class="entry"><code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code></td>
+<td class="entry"><code class="property">inhibit</code> und damit zusammen <code class="property">names_stay</code> (<a class="xref" href="dev-lines.html#dev-lines-names-stay">Abschnitt 12.10.8</a>)</td>
+</tr>
+<tr class="row"><td class="entry">44, 132, 133, 101, 102, 135</td>
+<td class="entry"><code class="literal">hyphenate?:</code>, <code class="literal">language:</code>, <code class="literal">country:</code>, <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code>, <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code>, <code class="literal">hyphenation-<wbr>ladder-<wbr>count:</code></td>
+<td class="entry"><code class="property">hyphenate</code>, <code class="property">language</code>, <code class="property">country</code>, <code class="property">hyphen_<wbr>remain</code>, <code class="property">hyphen_push</code>, <code class="property">hyphenation_<wbr>ladder_<wbr>count</code></td>
+</tr>
+<tr class="row"><td class="entry">103, 104</td>
+<td class="entry"><code class="literal">widow-<wbr>count:</code>, <code class="literal">orphan-<wbr>count:</code></td>
+<td class="entry"><code class="property">widow_<wbr>count</code>, <code class="property">orphan_<wbr>count</code></td>
+</tr>
+<tr class="row"><td class="entry">155, 156</td>
+<td class="entry"><code class="literal">color:</code>, <code class="literal">background-<wbr>color:</code></td>
+<td class="entry"><code class="property">color</code>, <code class="property">background</code> mit <code class="property">has_background</code></td>
+</tr>
+<tr class="row"><td class="entry">Erweiterung 15, 16</td>
+<td class="entry"><code class="literal">grows<span class="nb">-l</span>ine?:</code>, <code class="literal">letter-<wbr>spacing:</code></td>
+<td class="entry"><code class="property">grows_line</code>, <code class="property">letter_<wbr>spacing</code></td>
+</tr>
+<tr class="row"><td class="entry">Erweiterung 21, 22, 23</td>
+<td class="entry"><code class="literal">text<span class="nb">-l</span>ine-<wbr>height:</code>, <code class="literal">text<span class="nb">-d</span>escent:</code>, <code class="literal">line<span class="nb">-h</span>eight-<wbr>factor:</code></td>
+<td class="entry"><code class="property">text_line_<wbr>height</code>, <code class="property">text_descent</code>, <code class="property">line_height_<wbr>factor</code></td>
+</tr>
+<tr class="row"><td class="entry">Erweiterung 24 bis 31</td>
+<td class="entry"><code class="literal">justify-<wbr>squeeze:</code> mit seinen beiden Grenzen, <code class="literal">hyphenation<span class="nb">-z</span>one:</code> mit seinen beiden Schaltern, <code class="literal">hyphenation-<wbr>stretch:</code>, <code class="literal">hyphenation-<wbr>next<span class="nb">-c</span>har?:</code></td>
+<td class="entry"><code class="property">justify_<wbr>squeeze</code>, <code class="property">justify_<wbr>squeeze_word</code>, <code class="property">justify_<wbr>squeeze_<wbr>hyphen</code>, <code class="property">hyphenation_zone</code>, <code class="property">hyphenation_<wbr>zone_<wbr>space</code>, <code class="property">hyphenation_<wbr>zone_<wbr>indent</code>, <code class="property">hyphenation_<wbr>stretch</code>, <code class="property">hyphenation_<wbr>next_char</code></td>
+</tr>
+<tr class="row"><td class="entry">Erweiterung 35</td>
+<td class="entry"><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code></td>
+<td class="entry"><code class="property">number_once</code></td>
+</tr>
+<tr class="row"><td class="entry">Erweiterung 36, 38, 37</td>
+<td class="entry"><code class="literal">break-<wbr>after-<wbr>chars:</code>, <code class="literal">break-<wbr>before-<wbr>chars:</code>, <code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code></td>
+<td class="entry"><code class="property">break_<wbr>after</code> und <code class="property">break_<wbr>before</code> (jeweils eine Position in <code class="property">break_sets</code> plus eins, 0 für keine: <code class="function">break_set</code>), <code class="property">word_wrap_char</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-3" class="indexterm"></span><span id="dev-lines-collected-bracket-indexterm-4" class="indexterm"></span>Ein Knoten kopiert den Datensatz nicht. Er zeigt auf eine
+        <em class="emphasis">Momentaufnahme</em>:
+        <code class="function">snapshot</code> liefert ein
+        <code class="classname">PdfChars</code> auf der Speicherseite des Builders,
+        das mit <code class="property">next</code> übereinstimmt, und legt nur dann
+        ein neues an, wenn es nötig ist. Solange seit der letzten
+        Momentaufnahme kein Merkmal angegeben wurde, liefert die Prozedur diese noch einmal
+        (<code class="property">snap</code>). Ist <code class="property">next</code> zu den
+        Merkmalen des offenen Flow-Objekts zurückgekehrt, so liefert sie
+        dessen Momentaufnahme, die oberste auf dem Stack
+        <code class="property">stack</code>
+        (<code class="methodname">PdfChars.same</code> vergleicht alle Felder).
+        Sonst legt sie eine Kopie an, und deren
+        <code class="property">id</code> ist ihre Position in der Liste
+        <code class="property">snaps</code>. Mit dieser Nummer geben ein Atom einer
+        Zeile und eine Marke an, dass „diese Merkmale“ gemeint sind, und
+        <code class="function">atom_chars</code> macht aus der Nummer wieder den
+        Datensatz. Ein Absatz aus einfachem Text hat eine
+        einzige Momentaufnahme, gleich wie viele Aufrufe seinen Text
+        geliefert haben.</p>
+<p class="para"><span id="dev-lines-collected-bracket-indexterm-5" class="indexterm"></span><code class="function">fo_start</code> legt die Momentaufnahme des
+        Flow-Objekts, das beginnt, auf den Stack
+        <code class="property">stack</code>. <code class="function">fo_end</code> nimmt sie
+        wieder herunter und ruft <code class="function">fo_atomic</code> auf. Diese
+        Prozedur kopiert, was nun oben auf dem Stack liegt, nach
+        <code class="property">next</code> zurück
+        (<code class="methodname">PdfChars.copy</code>): Das nächste Flow-Objekt
+        wird wieder unter den Merkmalen des offenen erzeugt, bis
+        <code class="function">set_ic</code> etwas anderes angibt. Mehr weiß der
+        Builder von der Vererbung nicht. Der eigentliche Stil-Stack gehört
+        dem Verarbeitungskontext, und die Werte, die dem Builder mitgeteilt
+        werden, sind fertig ermittelt.</p>
+<p class="para">Zwei Flow-Objekt-Klassen sind gar keine Knoten, sondern nur
+        Klammern, die <code class="property">next</code> ändern:
+        <code class="function">start_link</code> schreibt nach
+        <code class="property">link</code>, wo die Adresse aufbewahrt ist, und
+        <code class="function">start_<wbr>score</code> schreibt die Art der Linie nach
+        <code class="property">score_type</code> (oder, wenn sie mit einer Länge
+        angegeben ist, diese Länge nach
+        <code class="property">score_<wbr>length</code>). Beide rufen danach
+        <code class="function">fo_start</code> auf. Jeder Text, der darin erzeugt
+        wird, hat den Link oder die Linie in seiner Momentaufnahme, und die
+        Zeile zeichnet beides von dort aus
+        (<a class="xref" href="dev-lines.html#dev-lines-set">Abschnitt 12.7</a>).</p>
+</section>
+<section id="dev-lines-collected-nodes" class="section">
+<h3 class="title"><span class="label">12.2.2. </span>Die Knoten einer Zeile</h3>
+<p class="para"><span id="dev-lines-collected-nodes-indexterm-1" class="indexterm"></span><code class="function">add</code> erzeugt unter dem Behälter
+        <code class="property">cur</code> einen <code class="classname">PdfNode</code> einer
+        bestimmten Art, mit der Momentaufnahme dieses Augenblicks.
+        <code class="function">open</code> macht den Knoten zum Behälter und ruft
+        <code class="function">fo_start</code> auf; <code class="function">close</code> kehrt
+        zu seinem Elternknoten zurück und ruft <code class="function">fo_end</code>
+        auf. Ein Knoten hat seine Art, seine Verkettung über
+        <code class="property">next</code>, <code class="property">first</code>,
+        <code class="property">last</code> und <code class="property">parent</code>, seine
+        Momentaufnahme <code class="property">chars</code>, die Angabe, wo sein Text
+        im Pool steht (<code class="property">text_at</code>,
+        <code class="property">text_length</code>), sechzehn Zahlen
+        <code class="property">i0</code> bis <code class="property">i15</code>, deren
+        Bedeutung sich nach der Art richtet, und die Merkmale eines
+        abgesetzten Blocks. Die Arten für Abgesetztes stehen in
+        <a class="xref" href="dev-layout.html#dev-layout-tree">Abschnitt 13.1</a>; aus den folgenden besteht eine
+        Zeile:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Erzeugt von</th>
+<th class="entry" scope="col">Was der Knoten enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PN_PARAGRAPH</code></td>
+<td class="entry"><code class="function">start_<wbr>paragraph</code></td>
+<td class="entry">der Behälter, aus dessen Inhalt Zeilen werden; <code class="property">element</code> gibt an, für welches Element des Dokuments er erzeugt wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_SEQUENCE</code></td>
+<td class="entry"><code class="function">start_<wbr>sequence</code></td>
+<td class="entry">nichts als seine Kindknoten und seine Momentaufnahme; unter einer Tabelle oder einer Tabellenzeile, wo die Satzmaschine Zellen in eine Sequenz hüllt, wird kein Knoten erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_TEXT</code></td>
+<td class="entry"><code class="function">characters</code></td>
+<td class="entry">ein zusammenhängendes Stück Text im Pool</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_MARK</code></td>
+<td class="entry"><code class="function">start_node</code> und für eine Überschrift <code class="function">start_<wbr>paragraph</code></td>
+<td class="entry"><code class="property">i0</code>: das Element, das hier beginnt, bei einer Überschrift -2 minus deren Nummer; <code class="property">i1</code>: wie dieses Element seinen Text setzt (<a class="xref" href="dev-pages.html#dev-pages-marks">Abschnitt 14.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_FIELD</code></td>
+<td class="entry"><code class="function">start_<wbr>line_<wbr>field</code></td>
+<td class="entry"><code class="property">i0</code>: die Breite des Feldes; sein Inhalt sind seine Kindknoten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_LEADER</code></td>
+<td class="entry"><code class="function">start_<wbr>leader</code></td>
+<td class="entry">sein erster Kindknoten mit Text ist das Muster</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_BREAK</code></td>
+<td class="entry"><code class="function">paragraph_<wbr>break</code></td>
+<td class="entry">nichts: Die Zeilen bis hierher enden hier</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_PAGE_<wbr>NUMBER</code>, <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry"><code class="function">page_number</code>, <code class="function">current_<wbr>node_<wbr>page_<wbr>number</code></td>
+<td class="entry">keinen Text: Der Umbruch erzeugt ihn, wenn er die Seite kennt; <code class="property">i0</code>: das Element, nach dessen Seite gefragt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_RULE</code> mit <code class="property">i0</code> 2 oder 3, <code class="constant">PN_GRAPHIC</code> und <code class="constant">PN_CONTAINER</code> mit <code class="property">i0</code> 0, <code class="constant">PN_MATH</code> mit den Arten, die darauf folgen, <code class="constant">PN_NOTE</code></td>
+<td class="entry"><code class="function">rule</code>, <code class="function">external_<wbr>graphic</code>, <code class="function">start_<wbr>included_<wbr>container_area</code>, <code class="function">start_<wbr>math_<wbr>sequence</code>, <code class="function">start_<wbr>page_<wbr>footnote</code></td>
+<td class="entry">eine Linie in der Zeile, ein nicht abgesetztes Bild, eine Fläche in der Zeile, eine Formel, den Aufruf einer Fußnote: jeweils ein einziges Ding in der Zeile</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ob ein Knoten zu einer Zeile gehört oder ein eigener Block ist,
+        steht nicht im Baum. Das entscheidet der Umbruch bei seinem
+        Durchgang durch den Baum (<code class="function">flow_node</code>,
+        <a class="xref" href="dev-lines.html#dev-lines-atoms">Abschnitt 12.3</a>): Was er als Teil einer Zeile
+        kennt, wird zu Atomen; alles andere beendet die bis dahin
+        gesammelten Zeilen und wird als Block gesetzt.</p>
+</section>
+<section id="dev-lines-collected-text" class="section">
+<h3 class="title"><span class="label">12.2.3. </span>Wie der Text in den Pool kommt</h3>
+<p class="para"><span id="dev-lines-collected-text-indexterm-1" class="indexterm"></span><span id="dev-lines-collected-text-indexterm-2" class="indexterm"></span>Aller Text steht in einem einzigen Puffer aus Bytes, dem Feld
+        <code class="property">pool</code>, und zwar als UTF-8
+        (<code class="methodname">PdfFont<wbr>.append</code> schreibt ein Zeichen;
+        <code class="methodname">PdfFont<wbr>.decode</code> und
+        <code class="methodname">PdfFont<wbr>.decoded</code> lesen eines und geben an,
+        wie viele Bytes es belegt hat). Ein Textknoten, ein Atom und eine
+        Textoperation bezeichnen Text alle auf dieselbe Weise: wo er im
+        Pool beginnt und wie viele Bytes er lang ist. Der Pool enthält mehr
+        als den Text des Dokuments: die IDs von Elementen, die Adressen von
+        Links, die Titel der Gliederung, den Namen einer Bilddatei und
+        alles, was der Umbruch später selbst dazu erzeugt
+        (<a class="xref" href="dev-lines.html#dev-lines-pool">Abschnitt 12.10.3</a>).</p>
+<p class="para"><code class="function">characters</code> ist der Aufruf für Text, der
+        vom Stylesheet selbst stammt,
+        <code class="function">characters_<wbr>from_node</code> der für einen Datenknoten
+        des Dokuments. Beide enden in <code class="function">characters_of</code>,
+        und diese Prozedur entscheidet dreierlei.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Was vom Leerraum erhalten bleibt</dt>
+<dd class="listitem"><p class="para">Der Text <em class="emphasis">behält seine Zeilen</em>, wenn
+              in seiner Momentaufnahme <code class="property">asis</code> oder
+              <code class="property">preserve</code> gilt. Dann lässt
+              <code class="function">put_characters</code> Leerzeichen und
+              Tabulatoren stehen und schreibt jedes Datensatzende, allein
+              oder mit seinem Zeilenvorschub, als ein einziges U+000A.
+              Überall sonst gehen Leerzeichen, Tabulator und Zeilenende
+              durch <code class="function">add_space</code>. Diese Prozedur schreibt
+              ein Leerzeichen, sofern das Stück Text nicht schon mit einem
+              endet. So ist eine Leerraumfolge im Pool ein einziges Byte,
+              noch ehe ein Atom erzeugt wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was gar nicht gesetzt wird</dt>
+<dd class="listitem"><p class="para">Die beiden Verbindungszeichen U+200C und U+200D und die
+              Bytereihenfolge-Markierung werden weggelassen, die übrigen
+              Steuerzeichen unter U+0020 ebenso. Ein weiches Trennzeichen
+              und ein Leerzeichen ohne Breite <em class="emphasis">bleiben</em>
+              im Pool: Sie sind Stellen für den Zeilenumbrecher und werden
+              erst aus dem Text genommen, wenn Atome erzeugt werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ob ein neuer Knoten entsteht</dt>
+<dd class="listitem"><p class="para">Schließt ein Text dort an, wo der letzte Textknoten des
+              Behälters endet, mit derselben Momentaufnahme und ohne dass
+              der Pool seither gewachsen ist, so wird kein neuer Knoten
+              erzeugt, sondern jener verlängert
+              (<a class="xref" href="dev-lines.html#dev-lines-blocks">Abschnitt 12.10.2</a>). Andernfalls kommt ein
+              <code class="constant">PN_TEXT</code> hinzu.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">In einer Formel (<code class="property">math_depth</code> über 0) wird
+        kein Textknoten erzeugt: Jedes Zeichen, das kein Leerraum ist, ist
+        ein eigener Knoten, <code class="constant">PN_MCHAR</code>. Das Flow-Objekt
+        <code class="literal">character</code> endet mit seinem einen Zeichen in
+        <code class="function">characters</code>; sein Text wird also behandelt wie
+        der eines Literals und hat keine Herkunft.</p>
+</section>
+<section id="dev-lines-collected-sources" class="section">
+<h3 class="title"><span class="label">12.2.4. </span>Woher der Text kommt</h3>
+<p class="para"><span id="dev-lines-collected-sources-indexterm-1" class="indexterm"></span><span id="dev-lines-collected-sources-indexterm-2" class="indexterm"></span>Mit <code class="option"><span class="nb">--o</span>rigins</code> bewahrt der Builder für den
+        Text des Dokuments außerdem auf, welches Zeichen welches Elements
+        jedes Stück des Pools ist. Ein Element wird durch seinen Index in
+        der Dokumentreihenfolge bezeichnet (über
+        <code class="function">id_of</code>,
+        <a class="xref" href="dev-session.html#dev-session-numbers">Abschnitt 15.4</a>), ein Zeichen durch seinen
+        Offset unter den <em class="emphasis">eigenen</em> Zeichen dieses
+        Elements. Das sind die Zeichen seiner Datenkinder, eines nach dem
+        anderen; eine Referenz auf eine SDATA-Entität zählt dabei als ein
+        Zeichen.</p>
+<p class="para"><code class="function">characters_<wbr>from_node</code> ermittelt beides. Der
+        Slice, den die Prozedur bekommt, zeigt in das Stück
+        zusammenhängender Daten, zu dem der Knoten gehört; der Offset in
+        diesem Stück ist also die Differenz zweier Adressen.
+        <code class="function">characters_<wbr>before</code> addiert die Zeichen der
+        Datenkinder, die das Element vor diesem Stück hat, und zählt
+        von dem Kind aus weiter, bei dem die Prozedur zuletzt stehen
+        geblieben ist, denn der Text kommt in der Dokumentreihenfolge. Text,
+        der nicht zu den Daten eines Elements gehört, und jeder Text,
+        solange keine Herkunftsangaben verlangt sind, geht an
+        <code class="function">characters</code> und hat keine Herkunft.</p>
+<p class="para">Die Liste <code class="property">sources</code> hat sechs Zahlen je
+        Herkunftseintrag (<code class="constant">PSRC_SIZE</code>): wo der Text im
+        Pool beginnt, wie viele Bytes er lang ist, das Element, den Offset
+        seines ersten Zeichens, für wie viele Zeichen des Dokuments er
+        steht, und Flags. <code class="function">put_characters</code> ruft
+        <code class="function">note_source</code> für jedes geschriebene Zeichen
+        auf, und diese Prozedur verlängert den letzten Herkunftseintrag,
+        wenn das neue Zeichen im Pool und im Dokument an ihn anschließt und
+        dieselben Flags hat. Ein Herkunftseintrag reicht also so weit, wie
+        der Text ohne Lücke geschrieben wurde, und die Liste hat die
+        Reihenfolge des Pools. <code class="function">source_at</code> findet den
+        Herkunftseintrag zu einer Stelle durch Halbieren und zählt in
+        <code class="property">found_<wbr>chars</code>, wie viele seiner Zeichen vor der
+        Stelle liegen.</p>
+<p class="para">Die Flags sind <code class="constant">PSF_MODE</code> (der Text wurde in
+        einem anderen Modus als dem Anfangsmodus verarbeitet und ist
+        vielleicht ein zweites Vorkommen),
+        <code class="constant">PSF_COLLAPSED</code>
+        (<a class="xref" href="dev-lines.html#dev-lines-source-one">Abschnitt 12.10.4</a>) und, oberhalb von
+        <code class="constant">PSF_USE</code> Bits, die Regel, durch die der Text
+        hierher kam. Was die Seitenbeschreibung aus einem Herkunftseintrag
+        macht, steht in <a class="xref" href="dev-pages.html#dev-pages-lines">Abschnitt 14.6</a>; wie ein Leser
+        der Seitenbeschreibung ihn sieht, steht in
+        <a class="xref" href="page-description.html#page-description-origins">Abschnitt 24.3, „Woher der Text kommt“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="dev-lines-collected-whose" class="section">
+<h3 class="title"><span class="label">12.2.5. </span>Wessen Absatz es ist</h3>
+<p class="para"><span id="dev-lines-collected-whose-indexterm-1" class="indexterm"></span><code class="function">start_<wbr>paragraph</code> fügt einen
+        <code class="constant">PN_PARAGRAPH</code> hinzu, gibt ihm die Merkmale
+        eines abgesetzten Flow-Objekts aus seinem Aufruf
+        (<code class="function">display</code>: Abstand davor und danach,
+        Zusammenhalt, Umbrüche; alles dazu in
+        <a class="xref" href="dev-layout.html#dev-layout-keeps">Abschnitt 13.7</a>) und öffnet ihn. Sein
+        <code class="property">element</code> ist das Element, dessen Regel gerade
+        im Anfangsmodus ausgeführt wird, das oberste in
+        <code class="property">node_elements</code>. Wird ein Element in einem
+        anderen Modus verarbeitet, so steht dort -2 minus die Nummer dieses
+        Elements. Jeder Leser dieses Feldes versteht das als „keines
+        Elements“, und die Zeilen geben es als „in einem Modus erzeugt“ an.
+        <code class="property">paragraph_made</code> zählt, wie viele Absätze für
+        jedes Element erzeugt wurden.</p>
+<p class="para"><span id="dev-lines-collected-whose-indexterm-2" class="indexterm"></span><span id="dev-lines-collected-whose-indexterm-3" class="indexterm"></span>Zwei Prozeduren berichtigen, wessen Absatz es ist, wenn die
+        Regel, die ihn erzeugt hat, nicht die Regel des Elements ist, dessen
+        Text er enthält. <code class="function">take_paragraph</code> ist für einen
+        Absatz da, den die Regel einer Tabellenzeile oder einer Tabelle um
+        den Inhalt einer Zelle erzeugt: Trifft der erste Inhalt
+        ein und gehört er zu einem Element <em class="emphasis">innerhalb</em>
+        desjenigen, für das der Absatz erzeugt wurde, so gehört der
+        Absatz fortan diesem inneren Element, und für dieses kommt eine
+        Marke hinzu.
+        <code class="function">adopt_<wbr>paragraph</code> ist für einen Absatz da, den
+        die Regel eines Abschnitts um dessen Titel erzeugt oder die Regel
+        eines Listenpunkts um dessen ersten Absatz: Das Element, das dann in
+        einem Modus verarbeitet wird, übernimmt den offenen Absatz von
+        seinem Elternelement, sofern dieses keine eigenen Daten hat. Beide
+        Prozeduren gibt es für alle, die das Dokument auf seinen Seiten
+        bearbeiten; was die Seiten dann angeben, steht in
+        <a class="xref" href="dev-pages.html#dev-pages-lines">Abschnitt 14.6</a> und
+        <a class="xref" href="dev-pages.html#dev-pages-marks">Abschnitt 14.7</a>. Für die Zeilen selbst ist das
+        Element eine einzige Zahl, die <code class="function">set_line</code> mit
+        jeder Zeile schreibt.</p>
+</section>
+</section>
+<section id="dev-lines-atoms" class="section">
+<h2 class="title"><span class="label">12.3. </span>Atome</h2>
+<p class="para"><span id="dev-lines-atoms-indexterm-1" class="indexterm"></span><span id="dev-lines-atoms-indexterm-2" class="indexterm"></span>Der Umbruch durchläuft den Baum
+      (<a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>). Kommt er zu einem Knoten, der
+      Inhalt von Zeilen enthalten kann, so ruft er
+      <code class="function">flow_children</code> auf, und diese Prozedur ist das
+      Gerüst für alles in diesem Kapitel. Sie hält fest, wo die Atome dieses
+      Behälters beginnen (<code class="property">para_base</code>), wessen Merkmale
+      seine Zeilen haben (<code class="property">para_chars</code>: die
+      Momentaufnahme des Absatzes; keine bei einer abgesetzten Gruppe, einer
+      Seitenfolge oder einer Zelle, in denen Text ohne einen Absatz stehen
+      kann), dass seine erste Zeile noch aussteht
+      (<code class="property">para_first</code>), ob er mit dem Folgenden
+      zusammenbleibt (<code class="property">para_keep</code>) und für welches
+      Element seine Zeilen sind (<code class="property">para_element</code>). Dann
+      übergibt sie jedes Kind an <code class="function">flow_node</code> und ruft am
+      Ende <code class="function">flush_<wbr>lines</code> auf, das aus den gesammelten
+      Atomen Zeilen bildet.</p>
+<p class="para"><code class="function">flow_node</code> entscheidet nach der Art des
+      Knotens, was in einer Zeile steht:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Knoten</th>
+<th class="entry" scope="col">Was <code class="function">flow_node</code> tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PN_TEXT</code></td>
+<td class="entry"><code class="function">text_atoms</code> für seinen Text, mit seiner Momentaufnahme</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_SEQUENCE</code></td>
+<td class="entry">seine Kinder, eines nach dem anderen (<code class="function">flow_inside</code>): Von einer Sequenz bleiben in einer Zeile nur die Momentaufnahmen dessen, was sie enthält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_MARK</code></td>
+<td class="entry">ein <code class="constant">PAT_MARK</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_FIELD</code></td>
+<td class="entry"><code class="constant">PAT_FIELD_<wbr>START</code> mit der Breite des Feldes, seine Kinder, <code class="constant">PAT_FIELD_END</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_LEADER</code></td>
+<td class="entry"><code class="function">leader_atom</code>: ein einziges <code class="constant">PAT_LEADER</code>, dessen Text das Muster ist; enthält das Füllzeichen keinen Text, so wird dafür ein Punkt an den Pool angefügt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_PAGE_<wbr>NUMBER</code>, <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code></td>
+<td class="entry">die Zahl, von <code class="function">number_text</code> im Format der Seitenfolge in den Pool geschrieben, dann <code class="function">text_atoms</code> dafür</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_BREAK</code></td>
+<td class="entry"><code class="function">flush_<wbr>lines</code>, und die nächste Zeile ist wieder eine erste Zeile</td>
+</tr>
+<tr class="row"><td class="entry">eine Formel, ein Bild in der Zeile, eine Fläche in der Zeile, eine Linie in der Zeile</td>
+<td class="entry"><code class="function">math_atom</code>, <code class="function">image_atom</code>, <code class="function">container_<wbr>atoms</code>, ein <code class="constant">PAT_RULE</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PN_NOTE</code></td>
+<td class="entry"><code class="function">hold_note</code> setzt den Inhalt der Fußnote für sich und bewahrt ihn auf; die Zeile erhält ein <code class="constant">PAT_NOTE</code>, das angibt, wo die Fußnote aufgerufen wird (<a class="xref" href="dev-layout.html#dev-layout-notes">Abschnitt 13.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">alles andere</td>
+<td class="entry"><code class="function">flush_<wbr>lines</code>, dann <code class="function">flow_block</code>: Ein Block mitten im Text beendet die Zeilen vor ihm, und der Text hinter ihm geht in weiteren Zeilen desselben Behälters weiter</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Atom besteht aus sieben Zahlen in der Liste
+      <code class="property">atoms</code> (<code class="constant">PAT_SIZE</code>), die
+      <code class="function">atom</code> anfügt: der Art, der Nummer seiner
+      Momentaufnahme, zwei Operanden, die hier wie in dem Code, der sie
+      liest, <code class="property">a</code> und <code class="property">b</code> heißen,
+      seiner Breite, einer Schrift und den Flags.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Art</th>
+<th class="entry" scope="col"><code class="property">a</code>, <code class="property">b</code></th>
+<th class="entry" scope="col">Breite</th>
+<th class="entry" scope="col">Sechste Zahl</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PAT_TEXT</code></td>
+<td class="entry">sein Text im Pool: wo er beginnt, wie viele Bytes er hat</td>
+<td class="entry">die des Texts, wie er gesetzt wird</td>
+<td class="entry">die Schrift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SPACE</code></td>
+<td class="entry">der Leerraum im Pool, für den es steht; 0 und 0 bei einer Stelle, die kein Zeichen ist</td>
+<td class="entry">die eines Leerzeichens; 0 bei einem Leerzeichen ohne Breite und bei einer Stelle</td>
+<td class="entry">die Schrift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_NEWLINE</code></td>
+<td class="entry">0, 0</td>
+<td class="entry">0</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_TAB</code></td>
+<td class="entry">der Tabulator im Pool</td>
+<td class="entry">0: Er reicht bis zum nächsten Tabstopp; vom Anfang der Fläche an steht alle <code class="constant">PDF_DEFAULT_TAB</code> (36 pt) einer</td>
+<td class="entry">die Schrift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SOFT_<wbr>HYPHEN</code></td>
+<td class="entry">wo der eine Trennstrich des Pools steht (<code class="function">hyphen_text</code>), 1</td>
+<td class="entry">die des Trennstrichs: gezählt und gezeichnet nur, wenn das Atom das letzte seiner Zeile ist</td>
+<td class="entry">die Schrift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_LEADER</code></td>
+<td class="entry">das Muster im Pool</td>
+<td class="entry">die eines einzelnen Musters</td>
+<td class="entry">die Schrift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MARK</code></td>
+<td class="entry">das Element; die Momentaufnahme, mit der seine erste Sequenz erzeugt wurde, plus eins, 0 für keine</td>
+<td class="entry">0</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_FIELD_<wbr>START</code>, <code class="constant">PAT_FIELD_END</code></td>
+<td class="entry">0, 0</td>
+<td class="entry">beim Anfang: die Breite des Feldes</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_IMAGE</code></td>
+<td class="entry">das Bild des Dokuments oder die gelesene Zeichnung; seine Höhe</td>
+<td class="entry">seine Breite</td>
+<td class="entry">1 für eine Zeichnung (SVG), 0 für ein Pixelbild</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MATH</code></td>
+<td class="entry">wo seine Operationen in <code class="property">mops</code> stehen; seine Höhe über dem Platzierungspfad</td>
+<td class="entry">seine Breite</td>
+<td class="entry">seine Tiefe unter dem Platzierungspfad</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_RULE</code></td>
+<td class="entry">seine Länge; 0 längs der Zeile, 1 quer zu ihr</td>
+<td class="entry">seine Länge, wenn es längs der Zeile liegt, 0 quer zu ihr</td>
+<td class="entry">0</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_AREA</code></td>
+<td class="entry">wo sein Inhalt in <code class="property">holds</code> aufbewahrt wird; seine Höhe über dem Platzierungspfad</td>
+<td class="entry">seine Breite hinter seinem Positionspunkt</td>
+<td class="entry">seine Tiefe unter dem Platzierungspfad</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_NOTE</code></td>
+<td class="entry">wo die Fußnote in <code class="property">notes</code> aufbewahrt wird; 0</td>
+<td class="entry">0</td>
+<td class="entry">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die sechste Zahl ist bei den Arten, die Text haben, eine Schrift
+      und bei drei anderen etwas anderes. Wer sie als Schrift liest, fragt
+      zuerst nach der Art, wie es <code class="function">line_metrics</code>
+      tut.</p>
+<p class="para"><span id="dev-lines-atoms-indexterm-3" class="indexterm"></span>Die Flags sind Bits, und nur ein <code class="constant">PAT_SPACE</code>
+      und ein <code class="constant">PAT_SOFT_<wbr>HYPHEN</code> haben jemals eines:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Flag</th>
+<th class="entry" scope="col">Was es besagt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PAF_BREAKABLE</code></td>
+<td class="entry">eine Zeile darf hier enden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_STRETCHES</code></td>
+<td class="entry">ein Leerzeichen, das der Blocksatz dehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_HOLDS</code></td>
+<td class="entry">ein Leerzeichen ohne Breite: Es wird am Anfang einer Zeile nicht übergangen, und ein Absatz, der sonst nichts enthält, hat trotzdem eine Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_WEAK</code></td>
+<td class="entry">eine Stelle in einem Namen, die vor oder hinter sich weniger Buchstaben hat, als ihr Text verlangt: eine Stelle für den Notfall</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAF_BOUND</code>, <code class="constant">PAF_BOUND_WEAK</code></td>
+<td class="entry">hier wäre eine Stelle oder eine Stelle für den Notfall, stünde sie nicht in einer Sequenz mit <code class="literal">inhibit-<wbr>line-<wbr>breaks?: #t</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lines-atoms-indexterm-4" class="indexterm"></span><span id="dev-lines-atoms-indexterm-5" class="indexterm"></span>Fast alle Atome kommen von <code class="function">text_atoms</code>, das
+      die Zeichen eines Texts einmal durchgeht. Es zerlegt den Text an den
+      Stellen, um die es im nächsten Abschnitt geht, in Wörter und übergibt
+      jedes Wort an <code class="function">word_atoms</code>. Ohne Silbentrennung
+      läuft das auf <code class="function">word_runs</code> hinaus: ein
+      <code class="constant">PAT_TEXT</code> für das Wort – oder mehrere, denn ein
+      Atom hat nur eine Schrift. Für jedes Zeichen oberhalb von U+007E wird
+      geprüft, ob die Schrift des Dokuments es hat. Hat sie es nicht, so
+      sucht <code class="function">other_font</code> eine Schrift, die es hat. Wo die
+      Schrift wechselt, endet das Atom, und das nächste beginnt, ohne eine
+      Stelle zwischen den beiden.</p>
+<p class="para"><span id="dev-lines-atoms-indexterm-6" class="indexterm"></span><span id="dev-lines-atoms-indexterm-7" class="indexterm"></span><code class="function">other_font</code> hat eine feste Liste von
+      Schriftfamilien: zuerst die üblichen Schriften der Systeme, dann
+      solche, die alles enthalten sollen. Es fragt sie in dieser Reihenfolge
+      ab und nimmt die erste, deren Datei gefunden wird, die eingebettet
+      wird (eine Standardschrift wird es nicht: Ihre Nummer liegt unter
+      <code class="constant">PDF_FONT_<wbr>COUNT</code>) und die das Zeichen hat. Die
+      Datei einer Familie wird erst gelesen, wenn die Suche nach einem
+      Zeichen bis zu ihr gelangt. Findet sich keine, so bleibt das Atom in
+      der verlangten Schrift, und was dann gedruckt wird, steht in
+      <a class="xref" href="fonts.html#fonts-missing">Abschnitt 19.6.1, „Ein Zeichen, das die Schrift nicht hat“ im Buch <cite>Benutzerhandbuch</cite></a>. Von der Liste hängt mit ab, wie eine
+      Seite auf einem Rechner aussieht. Ein Editor, der einer Seite im
+      Browser die Schriften des Rechners unterlegt (dazy), nennt dieselben
+      Familien, damit seine Seiten die sind, die
+      <code class="option"><span class="nb">-t p</span>df</code> dort schreibt; kommt hier eine Familie hinzu,
+      so kommt sie auch dort hinzu.</p>
+<p class="para">Die Breite eines Textatoms liefert
+      <code class="function">spaced_<wbr>width</code>: Sie besteht aus der Breite, die
+      <code class="function">run_width</code> beim Paket pdf erfragt – mit der
+      Unterschneidung der Zeichenpaare, wenn die Momentaufnahme
+      <code class="property">kern</code> angibt, sonst jedes Zeichen mit seinem
+      eigenen Vorschub –, und <code class="property">letter_<wbr>spacing</code> hinter
+      jedem Zeichen.</p>
+<p class="para">Eine Seitenzahl ist, sobald sie geschrieben ist, Text wie jeder
+      andere. Von einem Wort vor ihr kann sie deshalb nur an einer Stelle
+      abgetrennt werden, wie Text sie hat.
+      <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code> liest die Seite aus
+      <code class="property">element_page</code>, das der erste Durchgang des
+      Umbruchs füllt (<a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>); solange die
+      Seite nicht bekannt ist, schreibt es zwei Nullen. Das ist der Raum,
+      den eine Zahl braucht. Mit <code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> lässt
+      es außerdem eine Zahl weg, die die vorige wiederholt
+      (<a class="xref" href="dev-lines.html#dev-lines-once">Abschnitt 12.10.14</a>).</p>
+<p class="para">Die anderen Arten werden jeweils zuerst für sich gesetzt und
+      stehen dann als ein einziger Kasten in der Zeile.
+      <code class="function">math_atom</code> setzt eine Formel in eigene
+      Operationen, bezogen auf den Nullpunkt ihres Kastens
+      (<code class="function">math_box</code>; im abgesetzten Stil, wenn der Absatz
+      nichts als die Formel enthält). Das Atom gibt an, wo diese Operationen
+      stehen und wie hoch, breit und tief der Kasten ist
+      (<a class="xref" href="graphics.html#graphics-math">Abschnitt 22.4, „Formeln“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      <code class="function">image_atom</code> berechnet die Größe eines Bilds nach
+      der Breite der Fläche; eine SVG-Datei wird als Zeichnung gelesen
+      (<code class="function">svg_of</code>) und später mit Linien und Kurven der
+      Seite gezeichnet (<a class="xref" href="graphics.html#graphics-svg">Abschnitt 22.3, „Was von SVG gezeichnet wird“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      <code class="function">container_<wbr>atoms</code> lässt
+      <code class="function">hold_container</code> den Inhalt einer Container-Fläche
+      setzen und erzeugt für jede Fläche, die dabei gefüllt wurde, ein Atom.
+      Bei einer Fläche und bei einer Fußnote dient die Liste
+      <code class="property">atoms</code> als Stack: Der Inhalt der Fläche oder der
+      Fußnote wird mit einem eigenen Aufruf von
+      <code class="function">flow_children</code> gesetzt, dessen eigene <code class="property">para_base</code> über den Atomen des wartenden
+      Absatzes liegt. Bei der Rückkehr sind diese Atome
+      unangetastet.</p>
+</section>
+<section id="dev-lines-places" class="section">
+<h2 class="title"><span class="label">12.4. </span>Die Stellen, an denen eine Zeile enden darf</h2>
+<p class="para"><span id="dev-lines-places-indexterm-1" class="indexterm"></span>Wenn es nicht anders geht, kann eine Zeile zwischen zwei beliebigen
+      Atomen enden. Eine <em class="emphasis">Stelle</em> ist dort, wo sie ohne
+      Zwang enden darf, und mit einer Ausnahme ist jede Stelle ein eigenes
+      Atom: ein <code class="constant">PAT_SPACE</code> mit
+      <code class="constant">PAF_BREAKABLE</code> oder ein
+      <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>. Die Ausnahme ist ein
+      <code class="constant">PAT_NEWLINE</code>, an dem eine Zeile enden muss. Sie
+      alle werden in der einen Schleife von
+      <code class="function">text_atoms</code> erzeugt; dorthin gehört also auch eine
+      neue Art von Stelle. Wie sich die Stellen von einem Stylesheet aus
+      gesehen verhalten, steht in <a class="xref" href="paragraphs.html#paragraphs-whitespace">Abschnitt 17.6, „Leerraum, Zeilenenden, und wo eine Zeile umbrochen wird“ im Buch <cite>Benutzerhandbuch</cite></a>,
+      <a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8, „Silbentrennung“ im Buch <cite>Benutzerhandbuch</cite></a> und
+      <a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9, „Ein langer Name in einer Zeile“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Leerzeichen</dt>
+<dd class="listitem"><p class="para">Ein Leerzeichen, ein Tabulator oder ein Zeilenende in Text,
+            der seine Zeilen nicht behält, beendet das Wort davor und wird
+            zu einem <code class="constant">PAT_SPACE</code>, so breit wie ein
+            Leerzeichen der Schrift, mit
+            <code class="constant">PAF_STRETCHES</code> und
+            <code class="constant">PAF_BREAKABLE</code>. Sein
+            <code class="property">a</code> und sein <code class="property">b</code> nennen
+            das Byte im Pool; daher kann die Seitenbeschreibung später
+            angeben, welches Zeichen des Dokuments der Zwischenraum ist. Noch etwas
+            wird hier entschieden: Ist das Atom unmittelbar davor schon ein
+            <code class="constant">PAT_SPACE</code> mit
+            <code class="constant">PAF_STRETCHES</code>, so wird kein zweites
+            erzeugt. Im Pool steht nämlich nur innerhalb eines einzelnen
+            Texts ein einziges Leerzeichen für eine Leerraumfolge. Endet ein
+            Text mit einem Leerzeichen und beginnt der nächste mit einem,
+            zum Beispiel bei zwei Literalen hintereinander, so werden beide
+            erst hier zu einem vereint. Geprüft wird nur das
+            letzte Atom und keines davor. Beginnt zwischen zwei Leerzeichen
+            ein Element, so steht dessen Marke zwischen ihnen, und beide
+            werden gesetzt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Leerraum in Text, der seine Zeilen behält</dt>
+<dd class="listitem"><p class="para">Jedes Leerzeichen ist ein Atom, und eine Zeile darf nur dann
+            daran enden, wenn die Zeilen umbrochen werden
+            (<code class="literal">lines: 'asis<span class="nb">-w</span>rap</code>). Ein Zeilenende ist ein
+            <code class="constant">PAT_NEWLINE</code>, das seine Zeile beendet, wie
+            breit sie auch ist. Ein Tabulator ist ein
+            <code class="constant">PAT_TAB</code> und keine Stelle.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Leerzeichen ohne Breite</dt>
+<dd class="listitem"><p class="para">U+200B ist ein <code class="constant">PAT_SPACE</code> ohne Breite mit
+            <code class="constant">PAF_BREAKABLE</code> und
+            <code class="constant">PAF_HOLDS</code>. Es ist ein Zeichen des
+            Dokuments: Sein <code class="property">b</code> gibt seine drei Bytes
+            an.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein weiches Trennzeichen</dt>
+<dd class="listitem"><p class="para">U+00AD ist ein <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>. Sein
+            Text ist nicht das Zeichen des Dokuments, sondern der eine
+            Trennstrich (U+002D), den <code class="function">hyphen_text</code> an
+            den Pool anfügt, und seine Breite ist die dieses Trennstrichs.
+            Ob eine Zeile dort endet, hängt nicht allein davon ab, was
+            hineinpasst (<a class="xref" href="dev-lines.html#dev-lines-break">Abschnitt 12.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Hinter einem Bindestrich zwischen zwei Buchstaben</dt>
+<dd class="listitem"><p class="para">Hinter einem Bindestrich, vor und hinter dem ein Buchstabe
+            steht (<code class="function">is_letter</code>: lateinisch, griechisch
+            und kyrillisch), darf die Zeile enden, wie in einem
+            zusammengesetzten Wort. Kein Zeichen des Texts ist diese Stelle;
+            deshalb wird für sie ein Atom eingesetzt: ein
+            <code class="constant">PAT_SPACE</code> mit <code class="property">a</code> 0,
+            <code class="property">b</code> 0, ohne Breite und mit
+            <code class="constant">PAF_BREAKABLE</code>. Das Wort besteht dann aus
+            zwei Textatomen mit diesem Atom dazwischen. Der Buchstabe vor
+            dem Bindestrich, oder auch der Bindestrich selbst, kann in dem
+            Text vor diesem stehen (wenn ein Wort über die Grenze eines
+            Elements hinweggeht). Dafür sucht
+            <code class="function">text_atoms</code> rückwärts über Marken hinweg das
+            letzte Atom davor und liest, wie dessen Text endet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An einem Zeichen, an dem ein Name umbrochen werden darf</dt>
+<dd class="listitem"><p class="para">Ein Text, dessen Momentaufnahme in
+            <code class="property">break_<wbr>after</code> oder
+            <code class="property">break_<wbr>before</code> eine Zeichenmenge hat,
+            der umbrochen wird und seine Zeilen nicht behält, ist ein
+            <em class="emphasis">Name</em>. Die Schleife führt Buch über die Folge
+            solcher Zeichen, in der sie sich befindet: wie lang sie ist
+            (<code class="property">run</code>), ob sie hinter einem Buchstaben oder
+            einer Ziffer steht (<code class="property">run_ok</code>), wo ihr letztes
+            Zeichen steht und ob es ein anderes ist als das davor
+            (<code class="property">last_at</code>, <code class="property">run_same</code>)
+            und wo in ihr das erste Zeichen aus
+            <code class="literal">break-<wbr>before-<wbr>chars:</code> steht
+            (<code class="property">lead_at</code>). Beim ersten Buchstaben oder der
+            ersten Ziffer hinter einer solchen Folge entscheidet sie: Eine
+            Folge, die hinter einem Buchstaben oder einer Ziffer stand und
+            nicht zwischen zwei Ziffern liegt, hat
+            <em class="emphasis">eine</em> Stelle. Diese liegt vor ihrem ersten
+            Zeichen aus <code class="literal">break-<wbr>before-<wbr>chars:</code>, sonst hinter
+            der Folge, oder vor ihrem letzten Zeichen, wenn es ein anderes
+            ist als das davor (<code class="property">split_at</code>). Die Stelle
+            ist das gleiche Atom wie hinter einem Bindestrich: ein
+            <code class="constant">PAT_SPACE</code>, das für nichts steht. Es hat
+            <code class="constant">PAF_BREAKABLE</code>, wenn mindestens
+            <code class="property">hyphen_<wbr>remain</code> Buchstaben und Ziffern des
+            Worts vor ihm stehen und mindestens
+            <code class="property">hyphen_push</code> hinter ihm, und sonst
+            <code class="constant">PAF_WEAK</code>. In einem Namen ist ein
+            Bindestrich zwischen zwei Buchstaben nicht schon von sich aus
+            eine Stelle. Er ist eine, wenn der Text den Bindestrich nennt,
+            und dann gelten diese Mindestzahlen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Wo die Trennmuster einer Sprache ein Wort trennen</dt>
+<dd class="listitem"><p class="para">Wieder ein <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>, erzeugt von
+            <code class="function">parted_<wbr>atoms</code>
+            (<a class="xref" href="dev-lines.html#dev-lines-hyphenation">Abschnitt 12.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-lines-places-indexterm-2" class="indexterm"></span><span id="dev-lines-places-indexterm-3" class="indexterm"></span>Auch Text in einer Sequenz mit
+      <code class="literal">inhibit-<wbr>line-<wbr>breaks?: #t</code> hat all diese Atome, aber
+      mit anderen Flags. Jede Stelle erhält ihre Flags über
+      <code class="function">bound</code>. Verbietet die Momentaufnahme
+      Zeilenumbrüche, so macht diese Funktion aus
+      <code class="constant">PAF_BREAKABLE</code> ein
+      <code class="constant">PAF_BOUND</code> und aus <code class="constant">PAF_WEAK</code>
+      ein <code class="constant">PAF_BOUND_WEAK</code>; ein weiches Trennzeichen
+      erhält dort <code class="constant">PAF_BOUND</code> von
+      <code class="function">bound_<wbr>hyphen</code>. Ein so gebundenes Atom ist keine
+      Stelle, solange seine Sequenz in einer Zeile Raum hat. Ob sie ihn hat,
+      stellt der Zeilenumbrecher für jede Zeile fest:
+      <code class="function">bind_span</code> betrachtet die Atome um ein gebundenes
+      herum, deren Text Zeilenumbrüche verbietet, als eines und misst sie
+      ohne den Leerraum an ihren Enden. Sind sie breiter als der Raum der
+      Zeile, so erhalten die gebundenen Atome
+      <code class="constant">PAF_BREAKABLE</code> und
+      <code class="constant">PAF_WEAK</code> zurück, sonst werden ihnen beide
+      genommen. Eine Sequenz, die sich nicht zusammenhalten lässt, wird so
+      umbrochen, als wäre nichts angegeben, und läuft nie über die Kante
+      hinaus. Was von ihr übrig ist, wird für die nächste Zeile neu
+      geprüft und bleibt beisammen, wenn es dort Raum hat.</p>
+<p class="para">Die Stellen, die eine solche Sequenz mit
+      <code class="literal">break-<wbr>after-<wbr>chars:</code> oder
+      <code class="literal">break-<wbr>before-<wbr>chars:</code> selbst nennt, sind nicht
+      gebunden: Ihre Leerzeichen werden festgehalten, ihre langen Namen
+      umbrochen. Das ist der einzige Fall, in dem
+      <code class="function">text_atoms</code> die Funktion
+      <code class="function">bound</code> nicht aufruft
+      (<a class="xref" href="dev-lines.html#dev-lines-names-stay">Abschnitt 12.10.8</a>).</p>
+</section>
+<section id="dev-lines-hyphenation" class="section">
+<h2 class="title"><span class="label">12.5. </span>Silbentrennung</h2>
+<p class="para"><span id="dev-lines-hyphenation-indexterm-1" class="indexterm"></span><span id="dev-lines-hyphenation-indexterm-2" class="indexterm"></span>In <code class="function">word_atoms</code> entscheidet sich, ob ein Wort
+      ganz bleibt oder nach Trennmustern getrennt wird. Getrennt wird es,
+      wenn seine Momentaufnahme <code class="property">hyphenate</code> und eine
+      <code class="property">language</code> angibt, wenn es umbrochen wird, seine
+      Zeilen nicht behält und kein Name ist und wenn sich Trennmuster für
+      diese Sprache finden. Alles andere geht unverändert an
+      <code class="function">word_runs</code>.</p>
+<p class="para"><span id="dev-lines-hyphenation-indexterm-3" class="indexterm"></span>Die Satzmaschine bringt keine Trennmuster mit.
+      <code class="function">patterns_of</code> liefert die Wurzel der Trennmuster
+      für eine Sprache und ein Land und ruft beim ersten Mal
+      <code class="function">read_patterns</code> auf. Diese Prozedur geht die
+      Verzeichnisse durch, die <code class="envar">DAZZLE_<wbr>HYPHENATION</code> nennt,
+      durch Doppelpunkte getrennt. Zuerst sucht sie, sofern ein Land
+      angegeben ist, in allen nach
+      <code class="filename made">hyph-<var class="replaceable">Sprache</var>-<wbr><var class="replaceable">Land</var><wbr>.pat.txt</code>,
+      dann nach
+      <code class="filename made">hyph-<var class="replaceable">Sprache</var><wbr>.pat.txt</code>,
+      die Namen in Kleinbuchstaben. Die erste Datei, die vorhanden und nicht
+      leer ist, wird genommen, und mit ihr die Datei
+      <code class="filename made">.hyp.txt</code> desselben Namens daneben, in
+      der Wörter stehen, die anders getrennt werden, als die Trennmuster sie
+      trennen. Was gefunden wurde, wird in <code class="property">hy_langs</code>
+      aufbewahrt, drei Zahlen für jede Sprache. Eine Sprache ohne Datei
+      steht dort mit der Wurzel -1; so werden die Verzeichnisse für sie nur
+      einmal gelesen, und ihre Wörter bleiben ohne eine Meldung
+      ungetrennt.</p>
+<p class="para"><code class="function">take_patterns</code> liest eine Datei, in der jede
+      Zeile ein Trennmuster ist (außer denen, die mit einem Prozentzeichen
+      oder einem Nummernzeichen beginnen), in einen Baum von Buchstaben
+      ein, die Liste <code class="property">hy</code>. Jeder Knoten hat vier Zahlen:
+      den Buchstaben, sein erstes Kind, seinen nächsten Geschwisterknoten
+      und die Angabe, wo in <code class="property">hy_digits</code> die Zahlen des
+      Trennmusters stehen, das an diesem Knoten endet. Die Trennmuster sind
+      die von Liang, wie sie in den Dateien von hyph-utf8 für TeX stehen:
+      Buchstaben mit Ziffern dazwischen, ein Punkt für das Ende eines Worts.
+      Ein Wort der zweiten Datei ist mit seinen Trennstrichen geschrieben
+      und wird zu einem Trennmuster für das ganze Wort zwischen zwei
+      Punkten, mit einer 9 an jedem Trennstrich und einer 8 zwischen allen
+      anderen Buchstabenpaaren. So setzt es sich gegen alles durch, was
+      sonst noch passt.</p>
+<p class="para"><span id="dev-lines-hyphenation-indexterm-4" class="indexterm"></span><code class="function">parted_<wbr>atoms</code> nimmt jede zusammenhängende Folge
+      von Buchstaben im Wort, in Kleinbuchstaben
+      (<code class="function">lower_<wbr>letter</code>) und mit einem Punkt an beiden
+      Enden. Jedes Trennmuster, das darin vorkommt, gibt seine Zahlen an die
+      Lücken zwischen den Buchstaben, und die größte setzt sich durch. Eine
+      Lücke mit einer ungeraden Zahl ist eine Stelle, wenn sie mindestens
+      <code class="property">hyphen_<wbr>remain</code> Buchstaben vom Anfang der Folge und
+      mindestens <code class="property">hyphen_push</code> von ihrem Ende entfernt
+      ist: Der Text bis dorthin geht an <code class="function">word_runs</code>, und
+      ein <code class="constant">PAT_SOFT_<wbr>HYPHEN</code> folgt, mit den Flags, die
+      <code class="function">bound_<wbr>hyphen</code> liefert. Eine Folge, die kürzer ist
+      als beide Mindestzahlen zusammen, wird nicht geprüft. Was kein
+      Buchstabe ist – eine Ziffer, ein Sonderzeichen –, bleibt in dem Text,
+      der es umgibt.</p>
+<p class="para">Von hier an ist eine solche Stelle ein weiches Trennzeichen wie
+      eines aus dem Dokument, und später lässt sich nicht mehr erkennen,
+      welches von beiden sie war. Ob eine Zeile daran endet, entscheidet der
+      Zeilenumbrecher für beide auf gleiche Weise.</p>
+<p class="para"><code class="literal">language:</code> und <code class="literal">country:</code>
+      kommen bei <code class="function">set_ic</code> als zwei Großbuchstaben an oder
+      gar nicht: Die Umwandlung des Werts
+      (<code class="methodname">Convert<wbr>.convert_<wbr>letter2</code>) nimmt wie das
+      Original nur eine Zeichenkette oder ein Symbol aus genau zwei
+      Buchstaben von A bis Z an. <code class="function">two_letters</code> macht aus
+      den entsprechenden Kleinbuchstaben eine einzige Zahl, und in
+      Kleinbuchstaben steht die Sprache auch im Namen der Datei.</p>
+</section>
+<section id="dev-lines-break" class="section">
+<h2 class="title"><span class="label">12.6. </span>Von Atomen zu Zeilen</h2>
+<p class="para"><span id="dev-lines-break-indexterm-1" class="indexterm"></span><span id="dev-lines-break-indexterm-2" class="indexterm"></span><code class="function">flush_<wbr>lines</code> bildet aus den Atomen von
+      <code class="property">para_base</code> bis zum Ende der Liste Zeilen, eine in
+      jeder Runde seiner Schleife, und schneidet die Liste am Ende wieder
+      auf <code class="property">para_base</code> zurück. Die Merkmale der Zeilen, im
+      Code <code class="property">p</code>, sind die des Absatzes oder bei Text, der
+      in keinem Absatz steht, die des ersten Atoms, das etwas zeigt. Zeigt
+      kein Atom etwas – nur Marken sind da oder Leerzeichen, die übergangen
+      würden –, so gibt es keine Zeile: Die Elemente der Marken werden an
+      <code class="property">marks</code> angefügt und warten dort auf das Nächste,
+      was gesetzt wird (<a class="xref" href="dev-layout.html#dev-layout-marks">Abschnitt 13.13</a>).</p>
+<p class="para">Eine Runde tut Folgendes, in dieser Reihenfolge:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">line_start</code> übergeht Leerzeichen: Eine
+          Zeile beginnt nicht mit einem. In Text, der seine Zeilen behält,
+          bleiben Leerzeichen erhalten, außer denen unmittelbar hinter einer
+          wegen ihrer Breite umbrochenen Zeile, an denen eine Zeile enden
+          darf; ein Leerzeichen ohne Breite wird nie übergangen.</p>
+</li>
+<li class="listitem"><p class="para">Der Raum der Zeile wird berechnet. Ihr Einzug ist
+          <code class="property">start_<wbr>indent</code>, dazu
+          <code class="property">first_<wbr>line_<wbr>indent</code>, solange
+          <code class="property">para_first</code> wahr ist, und
+          <code class="property">asis_wrap_<wbr>indent</code> hinter einer umbrochenen
+          Zeile von Text, der seine Zeilen behält;
+          <code class="property">available</code> ist die Breite der Fläche abzüglich
+          dieses Einzugs und <code class="property">end_indent</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">line_break</code> ermittelt, wo die Zeile endet
+          (<code class="property">to</code>), wo die nächste beginnt
+          (<code class="property">next</code>) und ob ein Zeilenende des Dokuments
+          sie beendet hat (<code class="property">ended</code>).</p>
+</li>
+<li class="listitem"><p class="para">Was nur <code class="function">flush_<wbr>lines</code> entscheidet, wird
+          entschieden: ob eine Stelle für den Notfall gilt oder aufgegeben
+          wird, ob ein Wort umbrochen wird, ob ein Zeichen am Ende der Zeile
+          steht.</p>
+</li>
+<li class="listitem"><p class="para">Es wird geprüft, ob die Fläche Raum für die Zeile hat. Hat sie
+          keinen, so werden vielleicht schon gesetzte Zeilen zurückgenommen,
+          der Fluss geht in der nächsten Fläche weiter, und wenn sich
+          dadurch etwas ändert, beginnt die Runde von vorn.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">set_line</code> setzt die Zeile, und die nächste
+          Runde beginnt bei <code class="property">next</code>.</p>
+</li>
+</ol>
+</div>
+<section id="dev-lines-break-first" class="section">
+<h3 class="title"><span class="label">12.6.1. </span>Der Zeilenumbrecher nimmt, was als Erstes passt</h3>
+<p class="para"><span id="dev-lines-break-first-indexterm-1" class="indexterm"></span><code class="function">line_break</code> arbeitet nach einem gierigen
+        Verfahren. Es geht die Atome vom Anfang der Zeile an durch, merkt
+        sich die letzte Stelle, an der es vorbeikam (in
+        <code class="property">break_at</code>; in <code class="property">break_next</code>
+        steht, wo dann die nächste Zeile begänne), und das letzte
+        Leerzeichen (<code class="property">space_at</code>). Es hält an, sobald es auf eines von drei Dingen trifft:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">ein <code class="constant">PAT_NEWLINE</code>: Die Zeile endet davor,
+            und die nächste beginnt dahinter;</p>
+</li>
+<li class="listitem"><p class="para">ein Atom, mit dem die Zeile breiter wäre als
+            <code class="property">available</code>: Die Zeile endet an der gemerkten
+            Stelle oder, wenn hinter dem Anfang der Zeile keine liegt, vor
+            diesem Atom;</p>
+</li>
+<li class="listitem"><p class="para">das Ende der Atome.</p>
+</li>
+</ul>
+</div>
+<p class="para">Für den zweiten Fall gelten vier Bedingungen. Der Absatz muss
+        umbrochen werden (<code class="property">wraps</code>): Mit
+        <code class="literal">lines: 'asis</code> beendet nur ein Zeilenende eine
+        Zeile. Die Zeile muss schon etwas enthalten
+        (<code class="property">held</code>; eine Marke und der Aufruf einer Fußnote
+        zählen nicht). Ein erstes Wort, das breiter ist als die Zeile,
+        bleibt deshalb in ihr und wird danach behandelt; sonst bliebe eine
+        Zeile übrig, in der nur eine Marke steht. Das Atom darf kein
+        Leerzeichen sein, an dem eine Zeile enden darf: Ein solches wird nie
+        an der Kante gemessen. Die Leerzeichen am Ende einer vollen Zeile
+        ragen daher über die Kante hinaus und werden nicht in die nächste
+        mitgenommen. Und verglichen wird die Breite, die
+        <code class="function">line_width</code> liefert, mit
+        <code class="property">available</code> und dem, was
+        <code class="function">squeeze</code> einer Zeile im Blocksatz an
+        Überschreitung erlaubt
+        (<a class="xref" href="extensions.html#extensions-own-squeeze">Abschnitt 37.5.3, „Blocksatz, der ein wenig nachgibt“ im Buch <cite>Benutzerhandbuch</cite></a>). In dieser Breite zählt
+        ein Füllzeichen als ein einzelnes Muster, ein Zeilenfeld mindestens
+        mit seiner Breite, ein Tabulator bis zu seinem Tabstopp und ein
+        weiches Trennzeichen nur, wenn es das letzte Atom ist.</p>
+<p class="para">Ein Leerzeichen, an dem eine Zeile enden darf, wird im
+        Vorbeigehen zur gemerkten Stelle. Das Leerzeichen, an dem eine Zeile
+        endet, gehört zu keiner der beiden Zeilen:
+        <code class="property">to</code> ist das Leerzeichen und
+        <code class="property">next</code> das Atom dahinter. Bei einem
+        weichen Trennzeichen liegt die Stelle dahinter, denn der Trennstrich
+        bleibt in der Zeile. Gemerkt wird sie nur unter drei
+        Voraussetzungen: Das Trennzeichen ist nicht gebunden, die Zeile
+        passt samt dem Trennstrich, und <code class="function">hyphen_<wbr>breaks</code>
+        stimmt zu. Für diese Zustimmung dürfen nicht mehr Zeilen
+        hintereinander als <code class="property">hyphenation_<wbr>ladder_<wbr>count</code> mit einem Trennstrich
+        enden (der Aufrufer zählt sie in
+        <code class="property">hyphen_<wbr>lines</code>); das Zeichen hinter dem
+        Trennstrich muss ebenfalls noch passen, wenn das verlangt ist; und
+        steht in dieser Zeile ein Leerzeichen vor dem Wort, so muss der
+        Raum, der ohne das Wort übrig bliebe, größer sein, als die Trennzone
+        oder die Dehnung angibt
+        (<a class="xref" href="extensions.html#extensions-own-hyphen">Abschnitt 37.5.4, „Wann an einem weichen Trennzeichen getrennt wird“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para">Bei Sequenzen, die Zeilenumbrüche verbieten, ruft der
+        Zeilenumbrecher <code class="function">bind_span</code> auf, sobald er zum
+        ersten gebundenen Atom einer Spanne kommt, und liest danach die
+        Flags, die <code class="function">bind_span</code> geschrieben hat. In einem
+        Dokument, in dem kein Text das Merkmal angibt, läuft davon nichts
+        (<code class="property">bound_any</code>).</p>
+<p class="para">Eine Stelle für den Notfall ist für den Zeilenumbrecher
+        dasselbe wie gar keine Stelle; er bricht nie ein Wort um und weiß
+        nichts von Zeichen am Zeilenende. Er hinterlässt eine Zeile, die
+        zwischen zwei Atomen endet, oder eine, die zu breit ist, und
+        <code class="function">flush_<wbr>lines</code> macht daraus, was der nächste
+        Abschnitt beschreibt.</p>
+</section>
+<section id="dev-lines-break-after" class="section">
+<h3 class="title"><span class="label">12.6.2. </span>Was <code class="function">flush_<wbr>lines</code> nach dem Zeilenumbrecher entscheidet</h3>
+<p class="para"><span id="dev-lines-break-after-indexterm-1" class="indexterm"></span><span id="dev-lines-break-after-indexterm-2" class="indexterm"></span>Bei einem Absatz, der umbrochen wird, folgen drei Korrekturen, in
+        dieser Reihenfolge.</p>
+<p class="para"><em class="emphasis">Eine Stelle für den Notfall.</em> Hat der
+        Zeilenumbrecher die Zeile zwischen zwei Atomen beendet, von denen
+        das hintere ein Text und das vordere eine Stelle mit
+        <code class="constant">PAF_WEAK</code> ist, so endet die Zeile nur dann an
+        dieser Stelle, wenn das einen Umbruch mitten im Wort erspart:
+        <code class="function">rest_width</code> misst, was von dem Wort noch übrig
+        ist, bis zum nächsten Leerzeichen, an dem eine Zeile enden darf,
+        oder bis zum Zeilenende. Hat auch das in einer Zeile keinen Raum, so
+        nimmt die Zeile den nächsten Text noch auf und ist dann zu
+        breit.</p>
+<p class="para"><em class="emphasis">Das Zeichen.</em>
+        <code class="function">ends_in_word</code> liefert das Textatom,
+        <em class="emphasis">in</em> dem die Zeile enden wird. Passt die Zeile,
+        so ist es der Text vor <code class="property">to</code>, sofern die Zeile
+        zwischen zwei Texten endet, zwischen denen nur Marken stehen
+        (<code class="function">between_<wbr>texts</code>); ist sie zu breit, so ist es
+        der Text, der dann umbrochen wird. Hat die Momentaufnahme dieses
+        Texts ein <code class="property">word_wrap_char</code>, so schreibt
+        <code class="function">word_glyph</code> das Zeichen in den Pool, sucht seine
+        Schrift und liefert seine Breite, und um so viel weniger Raum hat
+        die Zeile. Ein Zeichen, das so breit ist wie die Zeile oder breiter,
+        wird weggelassen.</p>
+<p class="para"><em class="emphasis">Ein Wort, das breiter ist als seine Zeile.</em>
+        <code class="function">part_word</code> wird tätig, wenn die Zeile breiter
+        ist als ihr Raum und nichts vor dem Atom, das hinausläuft, sie hätte
+        beenden können: kein Leerzeichen, an dem eine Zeile enden darf, kein
+        Zeilenfeld, kein Tabulator und kein Füllzeichen. Dieses Atom muss
+        ein Text sein. Von seinen Zeichen bleiben so viele, wie der Raum
+        fasst, und mindestens eines, wenn nichts davor steht; passt nicht
+        ein einziges und steht etwas davor, so beginnt der ganze Text die
+        nächste Zeile. Aus dem Atom werden zwei: An die Liste werden sieben
+        Zahlen angefügt, alles dahinter rückt nach hinten, und das zweite
+        Atom ist der Rest des Texts mit derselben Momentaufnahme, derselben
+        Schrift und denselben Flags. Die Zeile endet dann zwischen den
+        beiden. Das Zeichen erscheint nur, wenn die Zeile nach alledem
+        wirklich zwischen zwei Texten endet
+        (<code class="property">glyph_at</code>, <code class="property">glyph_<wbr>length</code>:
+        was <code class="function">set_line</code> hinzufügen soll).</p>
+<p class="para">Einen anderen Weg geht Text, der seine Zeilen behält, wenn sein
+        Absatz umbrochen wird und ein <code class="property">asis_wrap_char</code>
+        hat. Dessen Zeichen gehört an jede Zeile, die wegen ihrer
+        Breite umbrochen wurde, wo auch immer sie endet: Eine solche Zeile
+        wird von <code class="function">line_break</code> und
+        <code class="function">part_word</code> ein zweites Mal umbrochen, wobei der
+        Raum um das Zeichen kleiner ist (<code class="function">wrap_glyph</code>),
+        und die nächste Zeile wird eingezogen
+        (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Abschnitt 17.7, „Eine Zeile, die bleibt, wie sie ist, und zu lang ist“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="dev-lines-break-area" class="section">
+<h3 class="title"><span class="label">12.6.3. </span>Die Zeile und ihre Fläche</h3>
+<p class="para"><span id="dev-lines-break-area-indexterm-1" class="indexterm"></span><span id="dev-lines-break-area-indexterm-2" class="indexterm"></span>Bevor eine Zeile gesetzt wird, prüft die Schleife, ob sie Raum
+        hat: <code class="function">line_metrics</code> liefert ihre Höhe, und sie
+        hat keinen, wenn <code class="property">y</code> und dazu der noch
+        ausstehende Abstand vor ihr, diese Höhe und das, was eine in ihr
+        aufgerufene Fußnote am Fuß braucht (<code class="function">line_notes</code>), zusammen
+        unter <code class="property">body_bottom</code> hinabreichen. Nicht geprüft
+        wird das am Anfang einer Fläche, wo gesetzt wird, was auch immer
+        kommt, und innerhalb von etwas, das nicht geteilt wird
+        (<code class="property">nobreak</code> über 0: eine Zelle, ein Block, der
+        ganz bleibt).</p>
+<p class="para">Hat die Zeile keinen Raum, so geht der Absatz in der nächsten
+        Fläche weiter, und wie viele seiner Zeilen mitgehen, richtet sich
+        nach <code class="property">widow_<wbr>count</code> und
+        <code class="property">orphan_<wbr>count</code>. Für jede Zeile, die
+        <code class="function">flush_<wbr>lines</code> in einer Fläche setzt, fügt es
+        einen Datensatz aus zwölf Zahlen an <code class="property">lines</code> an
+        (<code class="constant">LR_SIZE</code>): das erste Atom der Zeile, wo ihre
+        Operationen beginnen und wie der Fluss stand, bevor sie gesetzt
+        wurde – <code class="property">y</code>, die beiden ausstehenden Abstände,
+        <code class="property">at_top</code>, <code class="property">para_first</code>, ob die
+        Zeile davor wegen ihrer Breite umbrochen wurde, der Zählwert der
+        Zeilen mit einem Trennstrich am Ende, <code class="property">keep_at</code>
+        und <code class="property">keep_y</code> und wie viele Marken warteten. Damit
+        probiert die Schleife der Reihe nach, ob es genügt, keine Zeile
+        zurückzunehmen, dann eine, dann zwei und so weiter: Hier
+        müssen genug Zeilen bleiben, damit kein Schusterjunge entsteht, und
+        <code class="function">lines_<wbr>ahead</code> muss von dort an, wo der Absatz
+        weiterginge, in der Breite der nächsten Fläche
+        (<code class="function">next_frame_<wbr>width</code>) genug Zeilen zählen, damit
+        kein Hurenkind entsteht. Eine Zeile zurückzunehmen heißt,
+        <code class="property">ops</code> dort abzuschneiden, wo es ihr Datensatz
+        angibt, ihre
+        Marken wieder warten zu lassen und den Fluss aus dem Datensatz
+        wiederherzustellen; die Atome sind noch da, denn die Liste wird erst
+        zurückgeschnitten, wenn der Absatz fertig ist. Dann verlässt
+        <code class="function">new_page</code> die Fläche
+        (<a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>). Wurden Zeilen zurückgenommen
+        oder hat die neue Fläche eine andere Breite, so beginnt die Runde
+        von vorn, und die Zeile wird neu umbrochen; sonst steht die Zeile,
+        wie sie umbrochen wurde, am Anfang der neuen Fläche.</p>
+<p class="para"><code class="function">lines_<wbr>ahead</code> ist ein Trockenlauf derselben
+        Schleife – <code class="function">line_start</code>, der Einzug,
+        <code class="function">line_break</code>, der zweite Umbruch für ein Zeichen
+        in Text, der seine Zeilen behält –; er zählt Zeilen bis zu einer
+        Höchstzahl und setzt nichts. Die Schleife verwendet ihn für die
+        Hurenkinder und für einen Absatz, mit dem das Folgende zusammenbleibt.
+        Dieses bleibt mit den letzten Zeilen eines solchen Absatzes
+        zusammen, nicht mit allen, und <code class="function">lines_<wbr>ahead</code>
+        stellt fest, ob die Zeile, die gerade gesetzt werden soll, zu ihnen
+        gehört (<code class="property">tail</code>) oder ob der Absatz so kurz ist,
+        dass er ganz mitgeht (<code class="property">whole</code>). Was
+        Zusammenhalten auf der Seite bedeutet, steht in
+        <a class="xref" href="dev-layout.html#dev-layout-keeps">Abschnitt 13.7</a> und
+        <a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5, „Zeilen zusammenhalten“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<p class="para">Die Entscheidungen über eine Zeile fallen also an mehreren
+        Orten, und eine Änderung gehört dorthin, wo die betreffende
+        Entscheidung fällt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Entscheidung</th>
+<th class="entry" scope="col">Wo sie fällt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">wo eine Stelle ist und von welcher Art</td>
+<td class="entry"><code class="function">text_atoms</code>, <code class="function">parted_<wbr>atoms</code>, wenn die Atome erzeugt werden</td>
+</tr>
+<tr class="row"><td class="entry">ob eine gebundene Stelle in dieser Zeile eine Stelle ist</td>
+<td class="entry"><code class="function">bind_span</code>, aufgerufen von <code class="function">line_break</code></td>
+</tr>
+<tr class="row"><td class="entry">an welcher Stelle die Zeile endet; ob ein weiches Trennzeichen genutzt oder übergangen wird; wie weit eine Zeile im Blocksatz hinauslaufen darf</td>
+<td class="entry"><code class="function">line_break</code></td>
+</tr>
+<tr class="row"><td class="entry">ob eine Stelle für den Notfall gilt oder aufgegeben wird; ob ein Wort wegen seiner Breite umbrochen wird; das Zeichen am Ende; ob eine umbrochene Zeile von Text, der seine Zeilen behält, noch einmal umbrochen wird</td>
+<td class="entry"><code class="function">flush_<wbr>lines</code>, nach dem Zeilenumbrecher</td>
+</tr>
+<tr class="row"><td class="entry">ob die Zeile hier oder in der nächsten Fläche steht; ob Zeilen wegen Schusterjungen und Hurenkindern zurückgenommen werden; ob die Zeile für eine andere Breite noch einmal umbrochen wird</td>
+<td class="entry"><code class="function">flush_<wbr>lines</code> mit <code class="function">lines_<wbr>ahead</code>, dann <code class="function">new_page</code></td>
+</tr>
+<tr class="row"><td class="entry">der Abstand vor der Zeile, was mit ihr zusammenbleibt, die Marken, die gewartet haben, die Fußnoten, die sie aufruft</td>
+<td class="entry"><code class="function">make_room</code> und <code class="function">settle_<wbr>notes</code>: Sache der Seite (<a class="xref" href="dev-layout.html">Kapitel 13</a>)</td>
+</tr>
+<tr class="row"><td class="entry">wo innerhalb der Zeile was steht</td>
+<td class="entry"><code class="function">set_line</code> und <code class="function">set_atoms</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="dev-lines-set" class="section">
+<h2 class="title"><span class="label">12.7. </span>Eine Zeile wird gesetzt</h2>
+<p class="para"><span id="dev-lines-set-indexterm-1" class="indexterm"></span><span id="dev-lines-set-indexterm-2" class="indexterm"></span><code class="function">line_metrics</code> ermittelt, wie hoch eine Zeile
+      ist und wo ihr Platzierungspfad liegt. Die Prozedur nimmt dafür
+      die Zeilenhöhe und die Unterlänge der höchsten Schrift, die unter
+      den Texten, Füllzeichen, Leerzeichen und weichen Trennzeichen der
+      Zeile vorkommt (<code class="function">text_line_<wbr>height</code>,
+      <code class="function">text_descent</code>: die Werte der Schrift selbst,
+      wenn die Momentaufnahme keine anderen angibt). Ein tiefer
+      gestellter Text zählt dabei mit seiner Verschiebung. Hinzu kommt
+      die Höhe eines Bilds, das seine Zeile wachsen lässt, einer Formel
+      oder einer Fläche, und wenn die Zeile gar keinen Text enthält,
+      gilt die Schrift des Absatzes. Die Höhe der Zeile ist
+      <code class="property">line_spacing</code>, und sie ist größer, wenn
+      <code class="property">min_leading</code> oder ein hoher Kasten das
+      verlangt. <code class="property">below</code> gibt an, wie weit die Zeile
+      unter den Platzierungspfad reicht, und <code class="property">past</code>,
+      wie viel davon über das Ende einer Fläche hinausragen darf. Die
+      Prozedur zählt auch, was der Blocksatz braucht: die dehnbaren
+      Leerzeichen, die nicht das erste Atom der Zeile sind, und die
+      Füllzeichen. Die Regeln hinter den Zahlen beschreiben
+      <a class="xref" href="paragraphs.html#paragraphs-heights">Abschnitt 17.4, „Die Höhe einer Zeile“ im Buch <cite>Benutzerhandbuch</cite></a> und
+      <a class="xref" href="extensions.html#extensions-own-type">Abschnitt 37.5.2, „Laufweite und Zeilenhöhe“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<p class="para"><code class="function">set_line</code> ruft zuerst
+      <code class="function">make_room</code> auf, und zwar mit der Höhe abzüglich
+      <code class="property">past</code>. Dieser Aufruf addiert den Abstand, der
+      vor der Zeile noch aussteht, zu <code class="property">y</code>, bringt die
+      Marken, die gewartet haben, auf die Seite und hält fest, was mit dem
+      nächsten Block zusammenbleiben muss
+      (<a class="xref" href="dev-layout.html#dev-layout-areas">Abschnitt 13.6</a>). Nach seiner Rückkehr ist
+      <code class="property">y</code> die Oberkante der Zeile. Dann wird die Zeile
+      in ihrem Raum ausgerichtet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Enthält sie Füllzeichen, bekommt jedes davon den gleichen
+          Anteil am übrigen Raum (<code class="property">fill</code>), und die
+          Ausrichtung spielt keine Rolle.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">'end</code> und <code class="literal">'center</code>
+          verschieben den Anfang der Zeile.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">'justify</code> gibt jedem dehnbaren
+          Leerzeichen den gleichen Anteil am übrigen Raum
+          (<code class="property">extra</code>), und zwar in jeder Zeile außer der
+          letzten des Absatzes und außer einer, die an einem
+          Zeilenende des Dokuments endet. Eine Zeile im Blocksatz, die breiter
+          werden durfte als ihr Raum, bekommt einen negativen Anteil, der
+          ihre Leerzeichen schmaler macht.</p>
+</li>
+<li class="listitem"><p class="para">In einem Teil einer Kopf- oder Fußzeile hat ein Absatz, für
+          den <code class="literal">'start</code> angegeben ist, die Ausrichtung
+          dieses Teils (<code class="property">area_align</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Absatz mit einer Hintergrundfarbe bekommt ein Rechteck, das
+      so hoch ist wie die Zeile. Mit <code class="option"><span class="nb">--o</span>rigins</code> stehen die
+      Operationen der Zeile zwischen einem
+      <code class="constant">POP_LINE_<wbr>BEGIN</code> und einem
+      <code class="constant">POP_LINE_END</code>. Diese beiden zeichnen nichts und
+      sind nur deshalb Operationen, weil sie so jede Verschiebung der
+      Zeile mitmachen (<a class="xref" href="dev-pages.html#dev-pages-lines">Abschnitt 14.6</a>). Hinter den
+      Atomen folgt das Zeichen am Zeilenende, wenn eines verlangt
+      ist: eine weitere Textoperation am Ende der Zeile, mit der
+      Momentaufnahme des Texts, in dem die Zeile endet
+      (<code class="property">glyph_<wbr>chars</code>), oder mit der des Absatzes, wenn
+      es eine Zeile aus Text ist, der seine Zeilen behält. Zuletzt werden
+      die Flächen, die in der Zeile stehen, dorthin gelegt, wohin ihre
+      Atome geraten sind (<code class="function">put_hold</code>), und
+      <code class="property">y</code> wird zur Unterkante der Zeile.</p>
+<p class="para"><span id="dev-lines-set-indexterm-3" class="indexterm"></span><code class="function">set_atoms</code> geht noch einmal durch die Atome
+      der Zeile, mit einem <code class="property">x</code>, das dabei wächst, und
+      schreibt Operationen in <code class="property">ops</code>
+      (<code class="function">op</code>: eine Art, x, y und sechs Operanden;
+      <a class="xref" href="dev-layout.html">Kapitel 13</a> beschreibt die Operationen insgesamt):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Atom</th>
+<th class="entry" scope="col">Was geschrieben wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">PAT_TEXT</code></td>
+<td class="entry">ein <code class="constant">POP_TEXT</code> auf der Grundlinie abzüglich der Verschiebung: Schrift, Größe, Farbe, der Text im Pool und die Laufweite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SPACE</code></td>
+<td class="entry">gezeichnet wird nichts: <code class="property">x</code> wächst um die Breite des Atoms und zusätzlich um <code class="property">extra</code>, wenn es dehnbar und nicht das erste Atom ist. Sind Herkunftsangaben verlangt und ist <code class="property">b</code> größer als 0, gibt ein <code class="constant">POP_SPACE</code> an, welchem Leerraum des Pools der Zwischenraum entspricht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_TAB</code></td>
+<td class="entry"><code class="property">x</code> rückt zum nächsten Tabstopp vor; ein <code class="constant">POP_SPACE</code> wie bei einem Leerzeichen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_SOFT_<wbr>HYPHEN</code></td>
+<td class="entry">ein <code class="constant">POP_TEXT</code> mit dem Trennstrich, wenn es das letzte Atom der Zeile ist; sonst nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_LEADER</code></td>
+<td class="entry">so viele Muster, wie in seine Breite und seinen Anteil am Raum passen, im Pool hintereinandergeschrieben und als ein Text gesetzt, der mit dem Ende dieses Raums abschließt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_IMAGE</code></td>
+<td class="entry">ein <code class="constant">POP_IMAGE</code> oder die Operationen, die <code class="function">draw_svg</code> aus einer Zeichnung erzeugt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MATH</code></td>
+<td class="entry">die Operationen der Formel aus <code class="property">mops</code>, dorthin verschoben, wo der Kasten steht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_AREA</code></td>
+<td class="entry">in <code class="property">line_holds</code> vermerkt und erst auf die Seite gelegt, wenn die Zeile zu Ende ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_RULE</code></td>
+<td class="entry">ein <code class="constant">POP_LINE</code> längs oder quer zur Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_MARK</code></td>
+<td class="entry">ein <code class="constant">POP_MARK</code> für das Element an diesem x, mit der Größe, der Grundlinie sowie der Schriftlage und Schriftstärke der Momentaufnahme, die die Marke nennt (<a class="xref" href="dev-pages.html#dev-pages-marks">Abschnitt 14.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_FIELD_<wbr>START</code>, <code class="constant">PAT_FIELD_END</code></td>
+<td class="entry">gezeichnet wird nichts: Ist der Inhalt schmaler als das Feld, verschiebt <code class="property">field_<wbr>align</code> ihn an dessen Ende oder in dessen Mitte, und hinter dem Feld liegt <code class="property">x</code> mindestens am Ende des Feldes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">PAT_NOTE</code></td>
+<td class="entry">ein <code class="constant">POP_NOTE</code>, das jede Verschiebung der Zeile mitmacht und erst von der Seite festgelegt wird (<a class="xref" href="dev-layout.html#dev-layout-notes">Abschnitt 13.9</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zweierlei wird über mehrere Atome hinweg gezeichnet. Eine Linie
+      am Text ist eine einzige Linie vom ersten Text, der sie hat, bis
+      zum letzten (<code class="function">draw_score</code>). Über die Leerzeichen
+      dazwischen läuft sie hinweg, wenn
+      <code class="property">score_<wbr>spaces</code> gilt, und sie endet, wo die Art,
+      die Länge oder die Farbe der Linie wechselt
+      (<code class="function">same_score</code>) oder etwas folgt, das kein Text
+      ist. Ein Link ist ein Rechteck, ein
+      <code class="constant">POP_LINK</code>, über jeder Strecke von Atomen, deren
+      Momentaufnahmen denselben Link nennen. Beide lesen nur die
+      Momentaufnahmen, und deshalb brauchen ein Link und eine Linie am
+      Text keinen Knoten.</p>
+<p class="para">Die Farbe einer Textoperation enthält ein zusätzliches Bit,
+      <code class="constant">PTC_UNKERNED</code>
+      (<code class="function">text_color</code>), wenn die Zeichenpaare des Texts
+      nicht unterschnitten werden: Wer den Text ausgibt, setzt ihn so,
+      wie er gemessen wurde (<a class="xref" href="dev-lines.html#dev-lines-kern">Abschnitt 12.10.18</a>).</p>
+</section>
+<section id="dev-lines-walk" class="section">
+<h2 class="title"><span class="label">12.8. </span>Ein Absatz mit drei Sequenzen, vom Aufruf bis zur Operation</h2>
+<p class="para">Ein kleines Dokument zeigt den ganzen Weg. Sein einziger Absatz
+      enthält einen Namen in Schreibmaschinenschrift, ein kursives Wort
+      und eine Option mit ihrem Argument, die in einer Zeile bleiben
+      soll:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">doc</span>&#62;&#60;<span class="t">p</span>&#62;The tool &#60;<span class="t">code</span>&#62;tools/release.sh&#60;/<span class="t">code</span>&#62; builds a   release, &#60;<span class="t">em</span>&#62;every&#60;/<span class="t">em</span>&#62; day &#60;<span class="t">opt</span>&#62;-t pdf&#60;/<span class="t">opt</span>&#62;.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> break-after-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-after-chars"</span> <span class="s">""</span>)
+(<span class="k">root</span> (<span class="k">make</span> simple-page-sequence <span class="a">page-width:</span> <span class="n">120pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+        <span class="a">left-margin:</span> <span class="n">10pt</span> <span class="a">right-margin:</span> <span class="n">10pt</span> <span class="a">top-margin:</span> <span class="n">10pt</span> <span class="a">bottom-margin:</span> <span class="n">10pt</span>
+        (process-children)))
+(<span class="k">element</span> p (<span class="k">make</span> paragraph <span class="a">font-size:</span> <span class="n">10pt</span> <span class="a">line-spacing:</span> <span class="n">12pt</span> (process-children)))
+(<span class="k">element</span> em (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))
+(<span class="k">element</span> code (<span class="k">make</span> sequence <span class="a">font-family-name:</span> <span class="s">"Courier"</span> <span class="a">break-after-chars:</span> <span class="s">"/._"</span>
+                (process-children)))
+(<span class="k">element</span> opt (<span class="k">make</span> sequence <span class="a">font-family-name:</span> <span class="s">"Courier"</span> <span class="a">inhibit-line-breaks?:</span> <span class="n">#t</span>
+               (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE_FONTS= dazzle -t canvas --origins -o three.json -d three.dsl three.sgml</code></pre>
+<p class="para"><em class="emphasis">Die Aufrufe.</em> Für <code class="tag">p</code> fügt
+      <code class="function">start_node</code> der Seitenfolge eine Marke hinzu.
+      <code class="function">set_ic</code> wird für die Größe und den
+      Zeilenabstand aufgerufen, und
+      <code class="function">start_<wbr>paragraph</code> fügt den Absatz mit einer
+      neuen Momentaufnahme hinzu.
+      <code class="function">characters_<wbr>from_node</code> bringt „The tool “: neun
+      Bytes in den Pool, einen Textknoten, einen Herkunftseintrag
+      (Element 1, Offset 0, neun Zeichen). Für <code class="tag">code</code> kommt eine
+      Marke in den Absatz, <code class="function">set_ic</code> wird für die
+      Schriftfamilie und, als Erweiterung 36, für die Zeichenmenge
+      aufgerufen, und <code class="function">start_<wbr>sequence</code> fügt eine
+      Sequenz mit einer zweiten Momentaufnahme hinzu. Der Text der
+      Sequenz ist ein zweiter Textknoten, und
+      <code class="function">end_sequence</code> stellt in
+      <code class="property">next</code> die Merkmale des Absatzes wieder her. Der
+      Text dahinter hat wieder die Momentaufnahme des Absatzes, und zwar
+      dasselbe Objekt: <code class="function">fo_atomic</code> hat es vom Stack
+      genommen. Die drei Leerzeichen hinter „a“ sind ein einziges Byte des
+      Pools: <code class="function">add_space</code> hat das erste geschrieben, und
+      <code class="function">note_collapsed</code> hat für dieses Byte einen
+      eigenen Herkunftseintrag angelegt, der für drei Zeichen steht. Mit
+      <code class="tag">em</code> und <code class="tag">opt</code> geht es wie mit <code class="tag">code</code>,
+      jeweils mit einer eigenen Momentaufnahme; bei <code class="tag">opt</code>
+      schaltet der Zweig von <code class="function">set_ic</code> für den Index 43
+      außerdem <code class="property">bound_any</code> ein. Wenn der Absatz endet,
+      hat er zehn Kinder: vier Texte und für jedes der drei Elemente eine
+      Marke und eine Sequenz.</p>
+<p class="para"><em class="emphasis">Die Atome.</em> Wenn der Umbruch zu dem Absatz
+      kommt, reicht <code class="function">flow_children</code> die Kinder an
+      <code class="function">flow_node</code> weiter, und
+      <code class="function">text_atoms</code> bildet daraus: Text „The“, ein
+      Leerzeichen, Text „tool“, ein Leerzeichen, die Marke von
+      <code class="tag">code</code>, Text „tools/“, eine Stelle, Text „release.“, eine
+      Stelle, Text „sh“, ein Leerzeichen, Text „builds“, ein Leerzeichen,
+      Text „a“, ein Leerzeichen, Text „release,“, ein Leerzeichen, die
+      Marke von <code class="tag">em</code>, Text „every“, ein Leerzeichen, Text „day“,
+      ein Leerzeichen, die Marke von <code class="tag">opt</code>, Text „-t“, ein
+      gebundenes Leerzeichen, Text „pdf“ und Text „.“. Die beiden Stellen
+      sind Atome ohne Breite und ohne Text, eines hinter dem Schrägstrich
+      und eines hinter dem Punkt des Namens. Vor dem Schrägstrich wie vor
+      dem Punkt steht ein Buchstabe, und vor und hinter jeder der beiden
+      Stellen hat das Wort mindestens zwei Buchstaben. Das Leerzeichen in
+      der Option ist so breit wie ein Leerzeichen seiner Schrift und hat
+      <code class="constant">PAF_BOUND</code>, während die anderen
+      <code class="constant">PAF_BREAKABLE</code> haben.</p>
+<p class="para"><em class="emphasis">Die Zeilen.</em> Die Fläche ist 100 Punkt breit.
+      In der ersten Runde kommt <code class="function">line_break</code> an zwei
+      Leerzeichen und an der Stelle hinter dem Schrägstrich vorbei und
+      hält bei „release.“ an, mit dem die Zeile 122,9 Punkt breit wäre.
+      Die Prozedur geht zu der Stelle zurück, und die Zeile lautet „The
+      tool tools/“. Die zweite Runde beginnt bei „release.“, kommt an der
+      zweiten Stelle vorbei, ohne sie zu brauchen, und endet an dem
+      Leerzeichen hinter „a“. In der dritten kommt der Zeilenumbrecher zu
+      dem gebundenen Leerzeichen und fragt
+      <code class="function">bind_span</code>: Die Spanne besteht aus „-t“, dem
+      Leerzeichen und „pdf“. Sie ist 36 Punkt breit und hat in einer Zeile
+      Raum; es bleibt also dabei, dass das Leerzeichen keine Stelle ist.
+      Danach ragt „pdf“ über das Ende der Zeile hinaus, und der
+      Zeilenumbrecher geht zur
+      letzten Stelle zurück, an der er vorbeigekommen ist, dem Leerzeichen
+      vor der Option. Die vierte Runde nimmt die Option als Ganzes und den
+      Punkt am Satzende auf. Kein Wort wird umbrochen, kein Zeichen am Zeilenende ist
+      verlangt, und die Seite hat Raum für alle vier Zeilen; so wird
+      <code class="function">set_line</code> viermal aufgerufen. Das sind die
+      Textoperationen der Seite, jede mit ihrem x, ihrer Grundlinie, ihrer
+      Schrift (0 ist Helvetica, 8 Courier, 2 Helvetica-Oblique), ihrer
+      Größe und dem Vorschub jedes Zeichens:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">19930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"The"</span>,[<span class="n">611</span>,<span class="n">556</span>,<span class="n">556</span>]]
+[<span class="s">"text"</span>,<span class="n">30010</span>,<span class="n">19930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"tool"</span>,[<span class="n">278</span>,<span class="n">556</span>,<span class="n">556</span>,<span class="n">222</span>]]
+[<span class="s">"text"</span>,<span class="n">48910</span>,<span class="n">19930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"tools/"</span>,[<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">31930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"release."</span>,[<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">58000</span>,<span class="n">31930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"sh"</span>,[<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">72780</span>,<span class="n">31930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"builds"</span>,[<span class="n">556</span>,<span class="n">556</span>,<span class="n">222</span>,<span class="n">222</span>,<span class="n">556</span>,<span class="n">500</span>]]
+[<span class="s">"text"</span>,<span class="n">101680</span>,<span class="n">31930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"a"</span>,[<span class="n">556</span>]]
+[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">43930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"release,"</span>,[<span class="n">333</span>,<span class="n">556</span>,<span class="n">222</span>,<span class="n">556</span>,<span class="n">556</span>,<span class="n">500</span>,<span class="n">556</span>,<span class="n">278</span>]]
+[<span class="s">"text"</span>,<span class="n">48350</span>,<span class="n">43930</span>,<span class="n">2</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"every"</span>,[<span class="n">556</span>,<span class="n">500</span>,<span class="n">556</span>,<span class="n">333</span>,<span class="n">500</span>]]
+[<span class="s">"text"</span>,<span class="n">75580</span>,<span class="n">43930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"day"</span>,[<span class="n">556</span>,<span class="n">556</span>,<span class="n">500</span>]]
+[<span class="s">"text"</span>,<span class="n">10000</span>,<span class="n">55930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"-t"</span>,[<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">28000</span>,<span class="n">55930</span>,<span class="n">8</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"pdf"</span>,[<span class="n">600</span>,<span class="n">600</span>,<span class="n">600</span>]]
+[<span class="s">"text"</span>,<span class="n">46000</span>,<span class="n">55930</span>,<span class="n">0</span>,<span class="n">10000</span>,<span class="s">"#000000"</span>,<span class="s">"."</span>,[<span class="n">278</span>]]</code></pre>
+<p class="para">Steht <code class="literal">#f</code> anstelle von <code class="literal">#t</code>,
+      nimmt die dritte Zeile auch „-t“ auf, mit 94,48 Punkt, und die
+      vierte beginnt mit „pdf“. Der Name besteht aus drei Operationen,
+      obwohl nur eine seiner Stellen eine Zeile beendet hat: Jede Stelle
+      teilt einen Text in Stücke, die einzeln gesetzt werden
+      (<a class="xref" href="dev-lines.html#dev-lines-weak">Abschnitt 12.10.10</a>). An der zweiten Zeile, wie die
+      Herkunftsangaben sie beschreiben, sieht man, was aus den Atomen
+      geworden ist – ein Textlauf für jeden Text, ein Textlauf ohne
+      Operation für jedes Leerzeichen und keiner für die Stellen und für
+      das Leerzeichen, an dem die Zeile endete:</p>
+<pre class="programlisting">
+<code class="language-json">[<span class="n">10000</span>,<span class="n">22000</span>,<span class="n">97240</span>,<span class="n">12000</span>,<span class="n">31930</span>,
+ [[<span class="n">10000</span>,<span class="n">48000</span>,<span class="n">3</span>,<span class="n">0</span>,<span class="n">8</span>,<span class="n">2</span>,<span class="n">6</span>],[<span class="n">58000</span>,<span class="n">12000</span>,<span class="n">4</span>,<span class="n">0</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">14</span>],[<span class="n">70000</span>,<span class="n">2780</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">9</span>],
+  [<span class="n">72780</span>,<span class="n">26120</span>,<span class="n">5</span>,<span class="n">0</span>,<span class="n">6</span>,<span class="n">1</span>,<span class="n">10</span>],[<span class="n">98900</span>,<span class="n">2780</span>,-<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">16</span>],[<span class="n">101680</span>,<span class="n">5560</span>,<span class="n">6</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">17</span>]],<span class="n">1</span>]</code></pre>
+</section>
+<section id="dev-lines-new" class="section">
+<h2 class="title"><span class="label">12.9. </span>Ein neues Merkmal für eine Zeile, eine neue Art von Stelle</h2>
+<p class="para">Ein Merkmal, das die Zeile lesen soll, durchläuft in diesem
+      Modul die folgenden Stationen, sobald der Interpreter es kennt
+      (<a class="xref" href="dev-rules.html#dev-rules-extension">Abschnitt 9.10</a> für ein Merkmal, das dem
+      Backend eigen ist, mit allen anderen Stellen, an denen ein solches
+      Merkmal einzutragen ist;
+      <a class="xref" href="dev-processing.html#dev-processing-characteristic">Abschnitt 10.10.9</a>, wenn sein Wert von
+      einer Art ist, die noch kein Merkmal hatte):</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">ein Feld von <code class="classname">PdfChars</code>, an vier
+          Stellen: in der Definition, in
+          <code class="methodname">PdfChars.init</code> mit dem Wert, der ohne
+          Angabe gilt, in <code class="methodname">PdfChars.copy</code> und in
+          <code class="methodname">PdfChars.same</code>
+          (<a class="xref" href="dev-lines.html#dev-lines-snap">Abschnitt 12.10.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">sein Zweig in <code class="function">set_ic</code>, nach der Nummer
+          seiner Erweiterung oder nach seinem Index;</p>
+</li>
+<li class="listitem"><p class="para">der Leser. Was ändert, wo eine Zeile enden darf, wird in
+          <code class="function">text_atoms</code> gelesen und wird zu Atomen oder
+          Flags. Was ändert, welche Stelle genommen wird, wird in
+          <code class="function">line_break</code> aus <code class="property">p</code>
+          gelesen, den Merkmalen der Zeilen. Was die Höhe einer Zeile
+          ändert oder den Ort, an dem etwas in ihr steht, wird in
+          <code class="function">line_metrics</code>,
+          <code class="function">set_line</code> oder
+          <code class="function">set_atoms</code> gelesen. Ein Merkmal, das aus
+          <code class="property">p</code> gelesen wird, gehört dem Absatz und ist
+          für die ganze Zeile dasselbe; eines, das aus
+          <code class="function">atom_chars</code> gelesen wird, gehört dem Text
+          selbst und kann von Atom zu Atom verschieden sein.</p>
+</li>
+<li class="listitem"><p class="para">wenn es die Breite einer Zeile oder die Anzahl der Zeilen
+          ändert, auch <code class="function">lines_<wbr>ahead</code>, das es auf
+          dieselbe Weise lesen muss (<a class="xref" href="dev-lines.html#dev-lines-dry">Abschnitt 12.10.12</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Eine neue Art von Stelle ist ein Zweig in der Schleife von
+      <code class="function">text_atoms</code>, der das bisherige Wort beendet
+      (<code class="function">word_atoms</code> bis zu der Stelle) und ein
+      <code class="constant">PAT_SPACE</code> ohne Breite und ohne Text anhängt –
+      oder ein <code class="constant">PAT_SOFT_<wbr>HYPHEN</code>, wenn die Stelle einen
+      Trennstrich zeigt, sobald eine Zeile an ihr endet. Ihre Flags gehen
+      durch <code class="function">bound</code> oder
+      <code class="function">bound_<wbr>hyphen</code>
+      (<a class="xref" href="dev-lines.html#dev-lines-bound">Abschnitt 12.10.7</a>). Auf diese Weise angelegt,
+      braucht die Stelle nichts weiter: Der Zeilenumbrecher, der
+      Blocksatz, der Umbruch im Wort und die Seitenbeschreibung nehmen sie
+      als das, was das Atom angibt. Eine Stelle, die mehr braucht als ein
+      Atom dieser beiden Arten, verlangt eine Änderung an jedem Leser aus
+      <a class="xref" href="dev-lines.html#dev-lines-blank">Abschnitt 12.10.5</a>.</p>
+</section>
+<section id="dev-lines-hold" class="section">
+<h2 class="title"><span class="label">12.10. </span>Was gelten muss</h2>
+<section id="dev-lines-snap" class="section">
+<h3 class="title"><span class="label">12.10.1. </span>Wer <code class="property">next</code> schreibt, leert <code class="property">snap</code>, und ein Feld von <code class="classname">PdfChars</code> wird an vier Stellen geschrieben</h3>
+<p class="para"><span id="dev-lines-snap-indexterm-1" class="indexterm"></span><span id="dev-lines-snap-indexterm-2" class="indexterm"></span><code class="function">snapshot</code> liefert die aktuelle
+        Momentaufnahme, ohne <code class="property">next</code> anzusehen. Deshalb
+        kommt ein Absatz von tausend Wörtern mit einer einzigen
+        Momentaufnahme aus. Richtig ist das aber nur, solange jeder, der
+        <code class="property">next</code> schreibt, vorher
+        <code class="property">snap</code> auf null setzt:
+        <code class="function">set_ic</code> tut es in seiner ersten Zeile, und
+        <code class="function">start_link</code> und
+        <code class="function">start_<wbr>score</code> tun es auch.
+        (<code class="function">open</code> schreibt ein Feld, ohne das zu tun:
+        einen Schalter für Spalten, der allein aus
+        <code class="property">next</code> und aus keiner Momentaufnahme gelesen
+        wird.) Ein neuer Aufruf, der ein Merkmal ändert und das versäumt,
+        erzeugt sein Flow-Objekt mit der vorherigen Momentaufnahme, und
+        das Merkmal fehlt einfach.</p>
+<p class="para">Ein Feld des Datensatzes wird außer in seinem Zweig in
+        <code class="function">set_ic</code> an vier Stellen geschrieben: in der
+        Definition, in <code class="methodname">PdfChars.init</code>, in
+        <code class="methodname">PdfChars.copy</code> und in
+        <code class="methodname">PdfChars.same</code>. Fehlt es an einer davon,
+        zeigt sich das jedes Mal anders. Ein Feld, das
+        <code class="methodname">PdfChars.copy</code> nicht kopiert, geht beim
+        ersten <code class="function">fo_atomic</code> verloren: Das Merkmal gilt
+        für das Erste in einem Absatz und für nichts dahinter. Bei einem
+        Feld, das <code class="methodname">PdfChars.same</code> nicht vergleicht,
+        hält <code class="function">snapshot</code> die Momentaufnahme des offenen
+        Flow-Objekts für gleich: Eine Sequenz, die nur dieses eine Merkmal
+        angibt, wird gesetzt, als gäbe sie nichts an. Ein Feld ohne Zeile
+        in <code class="methodname">PdfChars.init</code> hat den Wert, der gerade
+        im Speicher stand. Kein Test zählt die Felder. Eine Testvorlage,
+        die das neue Merkmal nur für eine Sequenz angibt, hinter einer
+        anderen Sequenz, deckt alle drei Fehler auf.</p>
+</section>
+<section id="dev-lines-blocks" class="section">
+<h3 class="title"><span class="label">12.10.2. </span>Die Seiten hängen nicht davon ab, wo der Parser den Text zerschnitten hat</h3>
+<p class="para"><span id="dev-lines-blocks-indexterm-1" class="indexterm"></span>Der Parser übergibt die Daten eines Elements in Stücken, und ein
+        Stück endet, wo ein aus der Datei gelesener Block endet. Wie groß
+        ein Block ist, bestimmt das Dateisystem: 4096 Bytes auf der einen
+        Platte, 8192 mit WASI. Dasselbe Dokument erreicht den Builder im
+        Programm also in anderen Aufrufen als in einer Webseite, und die
+        Seiten müssen trotzdem dieselben sein.</p>
+<p class="para">Dreierlei sorgt dafür. <code class="function">characters_of</code>
+        legt keinen neuen Knoten an, wenn ein Text dort weitergeht, wo der
+        letzte Textknoten seines Behälters endet, mit derselben
+        Momentaufnahme und ohne dass dazwischen etwas in den Pool
+        geschrieben wurde: Die Prozedur verlängert diesen Knoten. Das
+        Zusammenziehen von Leerraum zählt von dort an, wo dieser Knoten
+        begann (<code class="property">run_at</code>), sodass ein Leerzeichen am
+        Ende des einen Stücks und eines am Anfang des nächsten zusammen
+        eines sind. Und <code class="function">characters_<wbr>before</code> zählt den
+        Offset eines Zeichens unter den eigenen Zeichen seines Elements
+        über alle Datenkinder hinweg, gleichgültig, wie die Stücke geschnitten sind. So
+        erkennt <code class="function">note_source</code>, dass das neue Stück den
+        letzten Herkunftseintrag fortsetzt, und verlängert diesen.</p>
+<p class="para">Eine Änderung, die für jeden Aufruf einen Knoten anlegt oder
+        das Zusammenziehen mit jedem Aufruf neu beginnt, ist für jedes
+        kleine Dokument richtig und für einen langen Absatz falsch, der
+        zufällig über eine Blockgrenze reicht: Ein Wort, das dort
+        zerschnitten wird, besteht aus zwei Atomen, also aus zwei
+        Textoperationen, wo es vorher eine war, und zwischen ihnen gibt es
+        keine Unterschneidung. Leerraum, der dort zerschnitten wird,
+        besteht aus zwei Bytes des Pools mit je einem Herkunftseintrag,
+        und einer davon hat keine Stelle auf der Seite. <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>
+        sichert die Regel: Das Skript führt die Suite des PDF-Backends mit
+        dem für WebAssembly gebauten Programm aus und prüft es an den
+        Referenzausgaben des nativen, und
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code> ist länger als
+        drei Blöcke der einen wie der anderen Größe.</p>
+</section>
+<section id="dev-lines-pool" class="section">
+<h3 class="title"><span class="label">12.10.3. </span>Der Pool wächst nur, Text wird in Bytes angegeben, und was der Umbruch schreibt, hat keine Herkunft</h3>
+<p class="para"><span id="dev-lines-pool-indexterm-1" class="indexterm"></span>Ein Textknoten, ein Atom, eine Textoperation und ein
+        Herkunftseintrag verweisen alle mit einer Stelle und einer Anzahl
+        von Bytes in den Pool, und die Seiten werden als Operationen
+        aufbewahrt, bis sie geschrieben werden. Deshalb wird aus dem Pool
+        nie etwas entfernt und in ihm nie etwas verschoben. Der Pool ist
+        UTF-8, und ein Text wird nur zwischen Zeichen zerschnitten:
+        <code class="function">part_word</code> geht mit
+        <code class="methodname">PdfFont<wbr>.decoded</code> vorwärts, und was
+        rückwärts geht (<code class="function">char_before</code>), überspringt
+        die Bytes, die ein Zeichen fortsetzen.</p>
+<p class="para">Auch der Umbruch hängt etwas an den Pool an: den Text jeder
+        Seitenzahl (<code class="function">number_text</code>), die Muster, mit
+        denen ein Füllzeichen gefüllt wurde, den Punkt eines Füllzeichens
+        ohne Text, den einen Trennstrich aller weichen Trennzeichen
+        (<code class="function">hyphen_text</code>) und die Zeichen am
+        Zeilenende (<code class="function">wrap_glyph</code>,
+        <code class="function">word_glyph</code>). Er tut das in jedem Durchgang,
+        und deshalb enthält der Pool eines Dokuments, das zweimal
+        umbrochen wurde, seine Seitenzahlen zweimal. Nichts von diesem
+        Text hat eine Herkunft: <code class="function">source_at</code> liefert
+        dafür -1, und die Seitenbeschreibung gibt einen Textlauf ohne
+        Element an. Daran erkennt ein Leser der Seiten Text, den das
+        Dokument nicht hat
+        (<a class="xref" href="page-description.html#page-description-shown">Abschnitt 24.3.3, „Text, den das Dokument nicht hat, und zweimal gezeigter
+        Text“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para">Die Regel für eine Änderung: Text, den der Umbruch selbst
+        bildet, wird angehängt und bekommt nie eine Herkunft.
+        <code class="function">source_at</code> findet einen Herkunftseintrag durch
+        Halbieren und braucht die Einträge deshalb in der Reihenfolge des
+        Pools. Diese Reihenfolge ergibt sich, weil beide Listen gemeinsam
+        wachsen, während das Dokument verarbeitet wird. Ein Eintrag, der
+        später für früher geschriebenen Text hinzukäme, würde die Suche
+        für alles dahinter zerstören.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> sichert für achtzehn
+        Dokumente, dass jeder Textlauf eines Elements aus Zeichen dieses
+        Elements besteht und dass die Zeichen am Zeilenende und die
+        Seitenzahlen Textläufe ohne Element sind.</p>
+</section>
+<section id="dev-lines-source-one" class="section">
+<h3 class="title"><span class="label">12.10.4. </span>Ein Herkunftseintrag hat für jedes Zeichen im Pool ein Zeichen des Dokuments, außer bei dem einen Leerzeichen, das für eine Leerraumfolge steht</h3>
+<p class="para"><span id="dev-lines-source-one-indexterm-1" class="indexterm"></span><span id="dev-lines-source-one-indexterm-2" class="indexterm"></span>Innerhalb eines Herkunftseintrags ist das n-te Zeichen im Pool das
+        Zeichen des Dokuments, das beim Offset des Eintrags plus n steht.
+        Nur deshalb kann die Seitenbeschreibung für jedes Stück einer
+        Textoperation durch Zählen angeben, welche Zeichen des Dokuments
+        es sind (<code class="function">source_at</code>,
+        <code class="property">found_<wbr>chars</code>).</p>
+<p class="para">Zusammengezogener Leerraum würde dieses Zählen stören: Drei
+        Leerzeichen des Dokuments sind ein Byte des Pools.
+        <code class="function">note_collapsed</code> trennt dieses eine Leerzeichen
+        deshalb von dem Eintrag ab, an dessen Ende es stand, und gibt ihm
+        einen eigenen mit <code class="constant">PSF_COLLAPSED</code>, dessen
+        Zeichenzahl mit jedem weiteren Leerraumzeichen wächst, das nichts
+        geschrieben hat. In jedem anderen Eintrag bleibt es bei eins zu
+        eins. Ein Zeichen, das ganz weggelassen wird, etwa ein
+        Verbindungszeichen, braucht nichts: Der Text dahinter setzt den
+        letzten Eintrag im Dokument nicht fort, und so beginnt ein
+        neuer.</p>
+<p class="para">Was künftig Text auf seinem Weg in den Pool ändert, muss sich
+        daran halten oder ein eigenes Flag bekommen, das der Schreiber der
+        Textläufe kennt (<a class="xref" href="dev-pages.html#dev-pages-lines">Abschnitt 14.6</a>). Ein Zeichen,
+        das innerhalb eines Eintrags als zwei geschrieben wird, oder zwei,
+        die als eines geschrieben werden, verschieben jedes Zeichen
+        dahinter um eins, und in einem Editor landet das Getippte dann ein
+        Zeichen neben der Stelle, an der seine Schreibmarke steht. Der Kern von
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> ist die Prüfung, dass
+        ein Textlauf aus den Zeichen seines Elements besteht, eins zu
+        eins, und aus Leerraum, wo der Textlauf ein Leerzeichen
+        ist.</p>
+</section>
+<section id="dev-lines-blank" class="section">
+<h3 class="title"><span class="label">12.10.5. </span>Eine Stelle ist ein <code class="constant">PAT_SPACE</code> ohne Breite und ohne Text, und wer ein Leerzeichen des Dokuments meint, fragt nach <code class="property">b</code></h3>
+<p class="para"><span id="dev-lines-blank-indexterm-1" class="indexterm"></span>Ein
+        <code class="constant">PAT_SPACE</code> kann dreierlei sein: ein Leerzeichen (ein Byte des
+        Pools, die Breite eines Leerzeichens,
+        <code class="constant">PAF_STRETCHES</code>), ein Leerzeichen ohne Breite
+        (drei Bytes des Pools, keine Breite,
+        <code class="constant">PAF_HOLDS</code>) und eine Stelle, die gar kein
+        Zeichen ist (<code class="property">a</code> 0, <code class="property">b</code> 0,
+        keine Breite). Das dritte hat diese Form mit Absicht: So war die
+        Stelle hinter einem Bindestrich zwischen zwei Buchstaben schon
+        immer beschaffen, und als die Stellen eines Namens hinzukamen,
+        mussten der Zeilenumbrecher, der Blocksatz und die
+        Seitenbeschreibung nichts Neues lernen.</p>
+<p class="para">Der Preis dafür ist, dass die Art allein wenig besagt und
+        jeder Leser nach dem fragt, was er meint:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wer dies meint</th>
+<th class="entry" scope="col">fragt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Stelle, an der eine Zeile enden darf (<code class="function">line_break</code>, <code class="function">rest_width</code>, <code class="function">ends_in_word</code>, <code class="function">part_word</code>)</td>
+<td class="entry">nach der Art und <code class="constant">PAF_BREAKABLE</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Leerzeichen, das der Blocksatz verbreitert (<code class="function">line_metrics</code>, <code class="function">set_atoms</code>, <code class="function">space_<wbr>width_<wbr>between</code>, <code class="function">hyphen_<wbr>breaks</code>)</td>
+<td class="entry">nach der Art, nach <code class="constant">PAF_STRETCHES</code> und ob es nicht das erste Atom der Zeile ist</td>
+</tr>
+<tr class="row"><td class="entry">ein Zeichen des Dokuments, das mit den Herkunftsangaben auszugeben ist (<code class="function">set_atoms</code>)</td>
+<td class="entry">ob <code class="property">b</code> größer als 0 ist</td>
+</tr>
+<tr class="row"><td class="entry">das, womit eine Zeile nicht beginnt (<code class="function">line_start</code>)</td>
+<td class="entry">nach der Art, ob <code class="constant">PAF_HOLDS</code> fehlt, und bei Text, der seine Zeilen behält, ob die Zeile davor dort umbrochen wurde</td>
+</tr>
+<tr class="row"><td class="entry">ob ein Behälter überhaupt eine Zeile hat (<code class="function">flush_<wbr>lines</code>)</td>
+<td class="entry">bei dieser Art: nach Text, der seine Zeilen behält, oder nach <code class="constant">PAF_HOLDS</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Leerzeichen, das ein Wort beendet, beim Blick zurück über die Atome (<code class="function">text_atoms</code>)</td>
+<td class="entry">nach der Art und ob <code class="property">b</code> ungleich 0 ist: Eine Stelle wird übergangen, das Wort geht vor ihr weiter</td>
+</tr>
+<tr class="row"><td class="entry">Leerraum, der über zwei Texte hinweg weitergeht und ein einziges Leerzeichen sein soll (<code class="function">text_atoms</code>)</td>
+<td class="entry">nach der Art und <code class="constant">PAF_STRETCHES</code>: Ein Leerzeichen ohne Breite ist kein Leerraum, den ein Leerzeichen dahinter fortsetzt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein neuer Leser, der durch die Atome geht und „ein
+        Leerzeichen“ meint, fragt nach <code class="property">b</code>, nach der
+        Breite oder nach <code class="constant">PAF_STRETCHES</code> und nicht nach
+        der Art. Was sonst geschieht, zeigt die letzte Zeile der Tabelle.
+        Eine Bedingung, die nur fragt, ob das letzte Atom ein
+        <code class="constant">PAT_SPACE</code> von Text ist, der seine Zeilen
+        nicht behält, nimmt auch ein Leerzeichen ohne Breite für ein
+        gewöhnliches. Ein Leerzeichen unmittelbar dahinter gilt dann als
+        Fortsetzung desselben Leerraums und wird nicht gesetzt: In
+        <code class="literal">zero&#38;#8203; width</code> steht das zweite Wort
+        dort, wo das erste endet. (Eine Stelle ist nie das letzte Atom,
+        wenn ein Leerzeichen kommt: Sie wird nur vor einem Buchstaben oder
+        einer Ziffer angelegt, und dieses Zeichen ist dann schon ein
+        Atom.) In <code class="filename">tests/<wbr>dazzle/<wbr>origins/<wbr>spaces.sgml</code>
+        steht das Leerzeichen hinter einem Leerzeichen ohne Breite, vor
+        einem solchen, auf beiden Seiten eines solchen und in dem Text vor
+        einem anderen, der mit einem Leerzeichen ohne Breite beginnt.
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> verlangt, dass jedes
+        dieser Leerzeichen genau eine Stelle hat, dass die Zeilen mit
+        einem Leerzeichen ohne Breite vor oder hinter ihrem Leerzeichen so
+        breit sind wie die Zeile mit dem Leerzeichen allein und dass die
+        Zeile mit einem Leerzeichen auf beiden Seiten breiter ist.</p>
+<p class="para">Dass eine Stelle nichts auf die Seite bringt, wird dort
+        geprüft, wo die Seiten gelesen werden: In
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> hat eine Zeile von
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code>, die hinter einem
+        Zeichen endet, an dem ein Name umbrochen werden darf, keinen Text,
+        der nicht aus dem Dokument stammt, und die Textläufe einer
+        Operation umfassen genau deren Zeichen, jedes einmal.</p>
+</section>
+<section id="dev-lines-bits" class="section">
+<h3 class="title"><span class="label">12.10.6. </span>Wer die Flags liest, prüft Bits, und zwei der Bits gelten nur für eine Zeile</h3>
+<p class="para"><span id="dev-lines-bits-indexterm-1" class="indexterm"></span>Kein Leser vergleicht die siebte Zahl eines Atoms mit einem
+        Wert. Jeder prüft das Bit, das er meint. Ein Atom kann deshalb
+        zugleich eine Zeile enden lassen, dehnbar sein und am Anfang einer
+        Zeile erhalten bleiben. Ein neues Flag ist das nächste Bit, ohne
+        dass ein Leser der anderen zu ändern wäre. Auch wer Flags aus
+        Flags ableitet, hält sich daran: <code class="function">bound</code> und
+        <code class="function">bind_span</code> prüfen ein Bit, bevor sie es
+        entfernen, und <code class="function">part_word</code> gibt beiden Hälften
+        eines Texts die Flags des ganzen.</p>
+<p class="para">Zwei Bits sind keine Eigenschaft des Atoms, sondern eine des
+        Atoms in der Zeile, die gerade umbrochen wird.
+        <code class="function">bind_span</code> setzt
+        <code class="constant">PAF_BREAKABLE</code> und
+        <code class="constant">PAF_WEAK</code> bei gebundenen Atomen oder entfernt
+        sie, und zwar jedes Mal, wenn <code class="function">line_break</code> zu
+        deren Spanne kommt, für den Raum dieser Zeile.
+        <code class="function">lines_<wbr>ahead</code> ruft den Zeilenumbrecher
+        ebenfalls auf, mit der Breite einer anderen Fläche, und hinterlässt
+        die beiden Bits so, wie sie sich aus dieser Breite ergeben haben.
+        Das ist zulässig: Wer die beiden Bits eines gebundenen Atoms
+        liest, tut es nach dem Aufruf von
+        <code class="function">line_break</code> für die Zeile, über die er gerade
+        entscheidet, so der Umbruch im Wort und das Messen dessen, was von
+        einem Wort übrig ist, und <code class="function">set_line</code> liest
+        keines von beiden. Ein neuer
+        Leser von <code class="constant">PAF_BREAKABLE</code> außerhalb dieser
+        Strecke, der die Atome einer schon gesetzten Zeile ansieht oder
+        auf eine noch nicht umbrochene vorausblickt, liest die Antwort für
+        eine andere Zeile. (<code class="function">line_start</code> ist heute ein
+        solcher Leser, bei den Leerzeichen am Anfang einer Zeile aus Text,
+        der seine Zeilen behält, und liegt nur insoweit richtig, als
+        gebundener Text kein solcher Text ist.)</p>
+</section>
+<section id="dev-lines-bound" class="section">
+<h3 class="title"><span class="label">12.10.7. </span>Eine Stelle in einer Sequenz, die Zeilenumbrüche verbietet, wird angelegt und gekennzeichnet, nie weggelassen</h3>
+<p class="para"><span id="dev-lines-bound-indexterm-1" class="indexterm"></span><span id="dev-lines-bound-indexterm-2" class="indexterm"></span>Soll eine Sequenz in einer Zeile bleiben, liegt es nahe, in
+        ihr keine Stellen anzulegen. Das versagt bei einer Sequenz, die
+        breiter ist als ihre Zeile: Ohne eine Stelle läuft sie über die
+        Kante hinaus, in den Rand oder in die nächste Zelle. Ob eine
+        Sequenz Raum hat, weiß man erst, wenn eine Zeile umbrochen wird,
+        und dieselben Atome werden für Flächen verschiedener Breite
+        umbrochen. Deshalb werden die Atome der Stellen angelegt, und zwar
+        mit <code class="constant">PAF_BOUND</code> oder
+        <code class="constant">PAF_BOUND_WEAK</code>, wo gewöhnlicher Text
+        <code class="constant">PAF_BREAKABLE</code> oder
+        <code class="constant">PAF_WEAK</code> hat. Die Entscheidung trifft
+        <code class="function">bind_span</code>, Zeile für Zeile.</p>
+<p class="para">Weil <code class="function">bind_span</code> die gewöhnlichen Flags
+        zurückschreibt, liest alles, was in dieser Zeile auf den
+        Zeilenumbrecher folgt, die Atome wie immer und weiß nichts von
+        Sequenzen: der Umbruch eines Worts, die Suche nach dem Text, in dem
+        eine Zeile endet, die Messung dessen, was von einem Wort übrig ist.
+        Für eine Änderung heißt das:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine neue Art von Stelle bekommt ihre Flags durch
+            <code class="function">bound</code> oder, wenn sie ein weiches
+            Trennzeichen ist, durch <code class="function">bound_<wbr>hyphen</code>. Wird
+            sie unmittelbar mit <code class="constant">PAF_BREAKABLE</code>
+            angelegt, ist sie die einzige Stelle, an der eine Option von
+            ihrem Argument getrennt wird.</p>
+</li>
+<li class="listitem"><p class="para">Neuer Code, der ein weiches Trennzeichen als Stelle
+            liest, fragt wie <code class="function">line_break</code>, ob
+            <code class="constant">PAF_BOUND</code> fehlt oder
+            <code class="constant">PAF_BREAKABLE</code> wieder gesetzt ist.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">bind_span</code> geht nicht über ein
+            <code class="constant">PAT_NEWLINE</code> hinweg und rechnet Leerraum an
+            den Enden der Spanne nicht in ihre Breite ein. Soll eine neue
+            Art von Atom eine Spanne beenden oder nicht mitzählen, wird das
+            dort festgelegt.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="property">bound_any</code> wird wahr, sobald irgendein Text
+        das Merkmal mit <code class="literal">#t</code> angibt, und vorher fragt der
+        Zeilenumbrecher nicht nach gebundenen Atomen: Ein Dokument, in dem
+        das Merkmal nie angegeben ist, wird genau so umbrochen wie zu der
+        Zeit, als es das Merkmal noch nicht gab.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code> enthält die Fälle:
+        eine Option mit ihrem Argument und die Tasten einer Kombination,
+        daneben denselben Absatz ohne jede Angabe; einen Bindestrich
+        zwischen Buchstaben, ein weiches Trennzeichen und eine Stelle der
+        Trennmuster, von denen dort keines eine Stelle ist; eine Sequenz,
+        die breiter ist als ihre Zeile; eine Sequenz in einer solchen
+        Sequenz und eine darin, die <code class="literal">#f</code> angibt; die
+        Zellen einer Tabelle.</p>
+</section>
+<section id="dev-lines-names-stay" class="section">
+<h3 class="title"><span class="label">12.10.8. </span>Die Stellen, die eine Sequenz selbst nennt, bleiben, und „selbst“ heißt: wofür <code class="function">set_ic</code> seit dem Beginn der Klammer aufgerufen wurde</h3>
+<p class="para"><span id="dev-lines-names-stay-indexterm-1" class="indexterm"></span>Die Norm verbietet jeden Zeilenumbruch in einem
+        Flow-Objekt, das <code class="literal">inhibit-<wbr>line-<wbr>breaks?: #t</code>
+        angibt, und die Stellen, die eine Sequenz von ihrer Umgebung erbt,
+        sind dementsprechend gebunden. Ein Stylesheet gibt das Merkmal aber
+        gerade für die Sequenz an, die einen Namen setzt, zusammen mit
+        <code class="literal">break-<wbr>after-<wbr>chars:</code>, und meint damit: Halte die
+        Leerzeichen fest, und umbrich einen langen Pfad dort, wo er
+        umbrochen werden darf. Gibt eine Sequenz beides an oder gibt sie
+        die Zeichen innerhalb einer Sequenz an, die Zeilenumbrüche
+        verbietet, gilt das als ebendieser Wunsch, und die Stellen ihrer
+        Namen werden nicht gebunden (<code class="property">names_stay</code> der
+        Momentaufnahme).</p>
+<p class="para">Der Builder sieht das Stylesheet nicht. Welche Merkmale ein
+        Flow-Objekt selbst angegeben hat, weiß er nur aus den Aufrufen von
+        <code class="function">set_ic</code> seit dem letzten
+        <code class="function">fo_start</code> oder <code class="function">fo_atomic</code>,
+        die beide <code class="property">said_names</code> löschen. Die zwei Angaben
+        dürfen in beliebiger Reihenfolge kommen: Der Zweig für
+        <code class="literal">inhibit-<wbr>line-<wbr>breaks?:</code> schaltet
+        <code class="property">names_stay</code> ein, wenn die Zeichen schon
+        angegeben sind, und <code class="function">names_said</code>, das die Zweige
+        der beiden Zeichenmengen aufrufen, schaltet es ein, wenn
+        <code class="property">next</code> Zeilenumbrüche bereits verbietet. Das
+        trifft auch innerhalb einer Sequenz zu, die Zeilenumbrüche
+        verbietet; nennt eine Sequenz darin Zeichen, ergeben diese also
+        Stellen.</p>
+<p class="para">Für eine Änderung folgt daraus zweierlei. Ein neues Merkmal,
+        das Stellen nennt, ruft <code class="function">names_said</code> auf. Und
+        „aufgerufen“ muss weiterhin „von diesem Flow-Objekt angegeben“
+        bedeuten: Ein Merkmal, dessen Wert von einem anderen abhängt, wird
+        auf tieferen Ebenen neu berechnet und dem Builder noch einmal
+        mitgeteilt (<a class="xref" href="dev-processing.html">Kapitel 10</a>). Die beiden
+        Zeichenmengen sind Zeichenketten, die von nichts abhängen. Würde
+        eine davon je durch einen Ausdruck angegeben, der einen geerbten
+        Wert liest, dann gälte jedes Flow-Objekt darin als eines, das diese
+        Zeichenmenge nennt. Die Testvorlage ist wieder
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code>: Die Zeichen von
+        <code class="literal">break-<wbr>after-<wbr>chars:</code> ergeben keine Stellen, wenn
+        die Sequenz sie erbt, und sie ergeben Stellen, wenn die Sequenz sie
+        selbst nennt, während ihr Leerzeichen festgehalten wird.</p>
+</section>
+<section id="dev-lines-run" class="section">
+<h3 class="title"><span class="label">12.10.9. </span>Die Stellen eines Namens werden in einer einzigen Schleife gefunden, die über Texte hinweg zurückblickt und nie voraus</h3>
+<p class="para"><span id="dev-lines-run-indexterm-1" class="indexterm"></span>Ein Name kommt nicht als ein einziger Text an. Mitten in ihm
+        kann ein Element beginnen, und das Stylesheet kann seine Teile auf
+        zweierlei Weise setzen; jeder Teil ist ein eigener Aufruf von
+        <code class="function">text_atoms</code>. Die Schleife liest deshalb zuerst,
+        was von dem Wort schon da ist, und geht dazu über die Atome des
+        Absatzes zurück: die Folge von Namenszeichen, mit der der Text
+        davor endet, nach den Zeichenmengen dieses Texts, und die
+        Buchstaben und Ziffern vor dem jetzigen Text, zwischen denen nur
+        Marken und Stellen stehen (<code class="property">earlier</code>).</p>
+<p class="para">In die andere Richtung kann sie nicht blicken. Die folgenden
+        Texte sind noch keine Atome. Die Buchstaben hinter einer Stelle
+        werden deshalb nur so weit gezählt, wie der jetzige Text das Wort
+        enthält (<code class="function">word_count</code>). Auch lässt sich keine
+        Stelle vor ein Zeichen legen, das schon zu einem Atom des Texts
+        davor gehört. Liegt dort das erste Zeichen einer Folge, das zu
+        <code class="literal">break-<wbr>before-<wbr>chars:</code> gehört
+        (<code class="property">lead_far</code>), hat die Folge keine Stelle; liegt
+        dort nur das letzte Zeichen der Folge
+        (<code class="property">last_at</code> vor dem Anfang des Worts), liegt die
+        Stelle hinter der Folge und nicht vor diesem Zeichen. Das sind
+        Grenzen des Entwurfs und keine Versehen: Sonst müsste man die Atome
+        eines Absatzes in zwei Durchgängen anlegen.</p>
+<p class="para">Die Bedingungen für eine Stelle sind ein einziger Ausdruck in
+        dieser Schleife, beim ersten Buchstaben oder der ersten Ziffer
+        hinter einer Folge. Die Regel für den Bindestrich zwischen
+        Buchstaben steht in derselben Schleife, weil die beiden einander
+        ausschließen: In einem Text, der Zeichen nennt, ist ein Bindestrich
+        nur als eines dieser Zeichen eine Stelle. Eine neue Bedingung wird
+        ein weiteres Glied dieses Ausdrucks; eine neue Art von Zeichen, die
+        eine Stelle tragen darf, kommt dort zur Folge hinzu, wo
+        <code class="property">leads</code> berechnet wird. Wer eine der beiden
+        Regeln ändert, ohne die andere zu lesen, bekommt leicht eine
+        Zeile, die in einem Namen hinter einem Bindestrich endet, obwohl
+        die Mindestzahlen das verbieten.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code> hat für jeden Fall
+        eine schmale Tabellenzelle, so breit wie zwölf Zeichen ihrer
+        Schreibmaschinenschrift. Einen Fall stellt man also her, indem man
+        Buchstaben zählt.</p>
+</section>
+<section id="dev-lines-weak" class="section">
+<h3 class="title"><span class="label">12.10.10. </span>Eine Stelle für den Notfall wird trotzdem angelegt, und deshalb wird ein Text für jede Stelle in einem eigenen Stück gesetzt</h3>
+<p class="para"><span id="dev-lines-weak-indexterm-1" class="indexterm"></span>Eine Stelle in einem Namen, die vor oder hinter sich
+        weniger Buchstaben hat, als
+        <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code> und
+        <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code> verlangen, wird
+        nicht verworfen. Sie wird als Atom mit
+        <code class="constant">PAF_WEAK</code> und ohne
+        <code class="constant">PAF_BREAKABLE</code> angelegt, und für den
+        Zeilenumbrecher ist sie damit keine Stelle: Ein kurzer Name geht
+        als Ganzes in die nächste Zeile. Nur wenn das Wort breiter ist als
+        seine Zeile und dem Zeilenumbrecher nichts Besseres bleibt, als die
+        Zeile zwischen zwei Atomen zu beenden, kommt das Zeilenende an
+        einem solchen Atom zu liegen, und
+        <code class="function">flush_<wbr>lines</code> behält dieses Zeilenende bei, wenn
+        es einen Umbruch im Wort erspart
+        (<a class="xref" href="dev-lines.html#dev-lines-break-after">Abschnitt 12.6.2</a>). In einer Spalte, die für
+        einen Namen zu schmal ist, wird der Name dann immer noch dort
+        umbrochen, wo ein Leser ihn teilen würde.</p>
+<p class="para">Die Folge davon reicht über den Zeilenumbruch hinaus. Jede
+        Stelle, auch eine schwache, beendet ein Textatom, und ein Atom ist
+        eine Textoperation: Ein Name wird in einem Stück mehr gesetzt, als
+        er Stellen hat, ob nun eine Zeile an einer von ihnen endet
+        oder nicht (<a class="xref" href="dev-lines.html#dev-lines-walk">Abschnitt 12.8</a>). Zwischen zwei
+        Operationen wird nicht unterschnitten. Und wer eine Operation
+        sucht, deren Text der Name <em class="emphasis">ist</em>, ein Test etwa
+        oder ein Werkzeug, das die Seitenbeschreibung liest, findet keine
+        und muss die Zeile aus ihren Stücken zusammensetzen. Eine Änderung,
+        die gewöhnlichem Text Stellen hinzufügt, lässt schon deshalb die
+        Referenzausgaben aller Dokumente anders ausfallen und kostet in
+        jeder Datei Operationen.</p>
+</section>
+<section id="dev-lines-sign" class="section">
+<h3 class="title"><span class="label">12.10.11. </span>Das Zeichen am Ende einer Zeile ist kein Atom, und <code class="function">ends_in_word</code> findet seinen Text so, wie <code class="function">part_word</code> es tut</h3>
+<p class="para"><span id="dev-lines-sign-indexterm-1" class="indexterm"></span>Die beiden Zeichen, die am Ende einer Zeile stehen können,
+        <code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> und
+        <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code>, gehören zu einer Zeile und
+        nicht zum Text: Werden dieselben Atome für eine andere Breite
+        umbrochen, steht das Zeichen anderswo oder gar nicht da. Ein Atom,
+        das man dafür in die Liste stellte, fände sich als Text wieder,
+        wenn Zeilen zurückgenommen und neu umbrochen werden. Deshalb
+        besteht das Zeichen aus drei Feldern,
+        <code class="property">glyph_at</code>, <code class="property">glyph_<wbr>length</code>
+        und <code class="property">glyph_<wbr>width</code>, dazu
+        <code class="property">glyph_font</code> und
+        <code class="property">glyph_<wbr>chars</code> dafür, wie es gesetzt wird.
+        Eine <code class="property">glyph_<wbr>length</code> von 0 bedeutet, dass es kein
+        Zeichen gibt:
+        <code class="function">flush_<wbr>lines</code> setzt sie am Anfang jeder Runde
+        auf 0 und <code class="function">set_line</code>, sobald es sie gelesen hat.
+        Die Felder gelten also für die nächste Zeile, die gesetzt wird, und
+        für keine andere.</p>
+<p class="para">Der Raum für das Zeichen muss abgezogen werden, bevor das Wort
+        umbrochen wird. Ob es ein Zeichen gibt, hängt aber von dem Text ab,
+        in dem die Zeile enden wird, und den wählt erst
+        <code class="function">part_word</code>.
+        <code class="function">ends_in_word</code> wiederholt daher die Suche von
+        <code class="function">part_word</code>: Es geht denselben Weg vom Anfang
+        der Zeile bis zum ersten Atom, das über sie hinausläuft, und wird
+        von denselben Atomen angehalten. Die beiden Schleifen stehen zweimal da und müssen
+        gleich bleiben. Weichen sie voneinander ab, bekommt eine Zeile
+        Raum für ein Zeichen und endet dann anderswo, oder ein Wort wird
+        umbrochen, ohne dass Raum für das Zeichen bleibt, das die Zeile dann
+        bekommt, und dieses Zeichen steht im Rand. In
+        <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> wird geprüft, dass
+        jede Zeile von <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code> und
+        von <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>wraps.sgml</code>, die ein
+        solches Zeichen hat, es als letzten Textlauf hat, als Textlauf
+        keines Elements und innerhalb des Raums der Zeile, und dass keine
+        Zeile eines Absatzes über ihre Kante hinausläuft.</p>
+</section>
+<section id="dev-lines-dry" class="section">
+<h3 class="title"><span class="label">12.10.12. </span><code class="function">lines_<wbr>ahead</code> ändert kein Atom, und nur <code class="function">flush_<wbr>lines</code> umbricht ein Wort</h3>
+<p class="para"><code class="function">lines_<wbr>ahead</code> wird gefragt, wie viele Zeilen
+        der Rest eines Absatzes ergeben wird, manchmal mehrmals für eine
+        Zeile und für eine Breite, in der der Absatz vielleicht nie gesetzt
+        wird. Es darf deshalb nur ändern, wovon die Antwort ohnehin
+        abhängt. <code class="function">part_word</code> ändert die Atome: Es fügt
+        eines hinzu, und alles dahinter rückt um sieben Zahlen weiter.
+        Aufgerufen wird es daher nur aus
+        <code class="function">flush_<wbr>lines</code>, wo das Ende der Atome eine
+        Variable ist, die nach jedem Umbruch im Wort neu gelesen wird.
+        <code class="function">lines_<wbr>ahead</code> kommt ohne diesen Aufruf aus: Es kennt weder
+        den Umbruch im Wort noch die Zeichen am Zeilenende noch die Stellen
+        für den Notfall, und bei einem Absatz mit einem Wort, das breiter
+        ist als seine Zeile, kann es sich um eine Zeile verzählen. Das wird
+        hingenommen, denn die Anzahl entscheidet nur darüber, wie viele
+        Zeilen mit in die nächste Fläche gehen.</p>
+<p class="para">Was <code class="function">lines_<wbr>ahead</code> mit der Schleife gemeinsam
+        hat, muss dagegen genau übereinstimmen, denn eine falsche Anzahl
+        bei gewöhnlichem Text verschiebt Seitenumbrüche: der Anfang einer
+        Zeile, der Einzug mit seinen drei Teilen, der Zeilenumbrecher und
+        der zweite Umbruch einer umbrochenen Zeile von Text, der seine
+        Zeilen behält. Eine Änderung an einem davon in
+        <code class="function">flush_<wbr>lines</code> wird an beiden Stellen gemacht.
+        Die Testvorlagen, in denen Zeilen zurückgenommen werden, sind
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/<wbr>widows.xml</code> und
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code>.</p>
+</section>
+<section id="dev-lines-back" class="section">
+<h3 class="title"><span class="label">12.10.13. </span>Eine gesetzte Zeile kann zurückgenommen werden, und was ihr Setzen geändert hat, steht in ihrem Datensatz</h3>
+<p class="para"><span id="dev-lines-back-indexterm-1" class="indexterm"></span>Solange ein Absatz nicht fertig ist, lässt sich jede seiner
+        Zeilen in der Fläche, in der der Fluss gerade steht, noch
+        rückgängig machen (<a class="xref" href="dev-lines.html#dev-lines-break-area">Abschnitt 12.6.3</a>). Das
+        geschieht mit dem Datensatz aus zwölf Zahlen, der vor dem Setzen
+        der Zeile angelegt wurde, und mit nichts anderem: Die Operationen
+        hinter der vermerkten Stelle werden abgeschnitten, und der Fluss
+        ist wieder so, wie es im Datensatz steht. Nur die Marken werden
+        eigens zurückgeholt: Diejenigen, die mit der Zeile auf die Seite
+        gekommen sind, werden aus ihren ersten Operationen gelesen und
+        warten wieder.</p>
+<p class="para">Ändert <code class="function">set_line</code> oder
+        <code class="function">make_room</code> künftig noch etwas, was keine
+        Operation der Seite ist, gehört also eine Zahl dafür in diesen
+        Datensatz und dorthin, wo die Zeilen zurückgenommen werden, eine
+        Anweisung, die den Wert wiederherstellt. Sonst nimmt ein Absatz, der zwei
+        Zeilen auf die nächste Seite verschoben hat, den geänderten Wert
+        mit. Die Datensätze gelten nur für eine einzige Fläche: Hat der
+        Zähler <code class="property">areas</code> weitergezählt, werden sie
+        verworfen, und eine Zeile, die allein weitergegangen ist, ist die
+        erste ihrer neuen Fläche. Dasselbe gilt eine Ebene höher für einen
+        Block, der nur gesetzt wird, um ihn zu messen; davon handelt
+        <a class="xref" href="dev-layout.html#dev-layout-carried">Abschnitt 13.16.2</a>.</p>
+<p class="para">Daraus folgt auch, dass die Atome eines Absatzes seine Zeilen
+        überdauern. Die Liste wird erst gekürzt, wenn die letzte Zeile
+        gesetzt ist, und eine Runde, die von vorn beginnt, findet die Atome
+        so vor, wie <code class="function">text_atoms</code> sie angelegt hat, bis
+        auf die umbrochenen Texte: Ein Text, der in zwei zerschnitten
+        wurde, besteht weiterhin aus zwei Atomen ohne eine Stelle
+        dazwischen.</p>
+</section>
+<section id="dev-lines-once" class="section">
+<h3 class="title"><span class="label">12.10.14. </span><code class="literal">page<span class="nb">-n</span>umber<span class="nb">-o</span>nce?:</code> vergleicht den Text zweier Zahlen unter den Atomen, die gerade gesammelt werden</h3>
+<p class="para"><span id="dev-lines-once-indexterm-1" class="indexterm"></span>Ein Eintrag im Stichwortverzeichnis führt die Seiten seiner
+        Stichwörter auf, und bei zwei Stichwörtern auf einer Seite soll die
+        Seite nur einmal dastehen
+        (<a class="xref" href="extensions.html#extensions-own-once">Abschnitt 37.5.5, „Eine Seitenzahl, die nur einmal genannt wird“ im Buch <cite>Benutzerhandbuch</cite></a>). Hat
+        <code class="function">flow_node</code> die Zahl eines
+        <code class="constant">PN_NODE_<wbr>PAGE_<wbr>NUMBER</code> geschrieben, dessen
+        Momentaufnahme <code class="property">number_once</code> angibt, vergleicht
+        es diesen Text mit dem Text der Zahl davor in denselben Zeilen
+        (<code class="property">once_text</code>,
+        <code class="property">once_length</code>). Sind beide gleich, werden aus
+        der neuen Zahl keine Atome, und alles, was seit der letzten Zahl
+        gesammelt wurde, das Komma oder der Strich eines Bereichs, wird bis
+        <code class="property">once_at</code> abgeschnitten. Nur Marken und Aufrufe
+        von Fußnoten darin bleiben, damit ein Element, das dort beginnt,
+        weiterhin irgendwo beginnt.</p>
+<p class="para">Zweierlei hält das zusammen. Verglichen wird, was ein Leser
+        sähe, der Text in seinem Format, nicht die Seitenzahl als Wert. Und
+        <code class="property">once_at</code> ist eine Position in der Liste der
+        Atome. Es wird deshalb überall auf -1 gestellt, wo diese Liste neu
+        beginnt oder gekürzt wird: in <code class="function">flow_children</code>
+        und an beiden Enden von <code class="function">flush_<wbr>lines</code>. Kommt
+        eine Stelle im Code hinzu, die Atome abschneidet oder
+        <code class="property">para_base</code> neu belegt, tut sie dasselbe. Sonst
+        wird eine Zahl mit der eines anderen Absatzes verglichen und ihr
+        Komma aus Atomen herausgeschnitten, die es nicht mehr gibt.</p>
+<p class="para">Im ersten Durchgang des Umbruchs sind die Seiten nicht bekannt,
+        eine Zahl besteht aus zwei Nullen, und nichts wird weggelassen:
+        Eine unbekannte Zahl gleicht keiner anderen. Die Zeilen eines
+        Stichwortverzeichnisses können daher in dem Durchgang, der die
+        Seiten ermittelt, länger sein als in dem, der sie setzt. Was der
+        Umbruch tut, wenn sich Seiten zwischen seinen Durchgängen
+        verschieben, steht in <a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 13.3</a>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code> hat einen
+        Eintrag, der eine Seite für zwei Stichwörter nur einmal nennt, und
+        einen Bereich, der auf einer einzigen Seite liegt und als diese
+        Seite erscheint.</p>
+</section>
+<section id="dev-lines-patterns" class="section">
+<h3 class="title"><span class="label">12.10.15. </span>Im Repository liegt keine Trennmusterdatei, und eine Sprache ohne eine solche Datei löst keine Meldung aus</h3>
+<p class="para"><span id="dev-lines-patterns-indexterm-1" class="indexterm"></span>Die Trennmuster einer Sprache sind jemandes Arbeit unter
+        einer eigenen Lizenz, und für jede Sprache gibt es eigene. Die
+        Satzmaschine liest sie dort, wohin
+        <code class="envar">DAZZLE_<wbr>HYPHENATION</code> zeigt, und bringt keine mit. Die
+        drei Dateien unter
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>patterns/</code> gehören der Suite:
+        eine Handvoll Muster, geschrieben für die Wörter in
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>hyphens.sgml</code>, unter einem
+        Sprachkürzel, das zu keiner Sprache gehört. Sie bleiben die
+        einzigen im Quellbaum.</p>
+<p class="para">Auch dass eine fehlende Datei keine Meldung auslöst, ist
+        Absicht: Ein Stylesheet gibt <code class="literal">hyphenate?: #t</code> für
+        alle Leser an, und die meisten Rechner haben keine Trennmuster. Der
+        Preis dafür ist, dass die Seiten desselben Dokuments ohne ein Wort
+        der Warnung von Rechner zu Rechner verschieden sind, in der Anzahl
+        der Zeilen und damit der Seiten. Ein Test, der ein Dokument mit
+        einem wirklichen Stylesheet setzt, gibt die Variable an, leer oder
+        mit den Dateien der Suite als Ziel, wie es
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code> für jede Testvorlage
+        tut.</p>
+<p class="para">Eine Stelle aus den Trennmustern ist ein Atom wie ein weiches
+        Trennzeichen des Dokuments, mit den Flags von
+        <code class="function">bound_<wbr>hyphen</code>. Wäre sie etwas anderes, etwa
+        durch ein Flag mit der Bedeutung „aus einem Trennmuster“ oder als
+        eigene Art, müsste jeder Code, der weiche Trennzeichen liest, das
+        lernen. Und ein Name wird nie an die Trennmuster übergeben
+        (<code class="function">word_atoms</code> fragt nach
+        <code class="property">break_<wbr>after</code> und
+        <code class="property">break_<wbr>before</code>): Einen Trennstrich, der in einen
+        Pfad gestellt wird, läse man als eines seiner Zeichen. Das sichert
+        der letzte Absatz der Testvorlage.</p>
+</section>
+<section id="dev-lines-asis" class="section">
+<h3 class="title"><span class="label">12.10.16. </span>Der Einzug hinter einer umbrochenen Zeile wird zweimal berechnet, und <code class="literal">'asis<span class="nb">-t</span>runcate</code> ist nicht gebaut</h3>
+<p class="para"><span id="dev-lines-asis-indexterm-1" class="indexterm"></span>Wurde eine Zeile von Text, der seine Zeilen behält, wegen
+        ihrer Breite umbrochen, beginnt die nächste um
+        <code class="property">asis_wrap_<wbr>indent</code> weiter innen. Die Bedingung
+        (die Zeile davor wurde umbrochen, der Absatz behält seine Zeilen
+        und darf umbrochen werden) und die Summe stehen in
+        <code class="function">flush_<wbr>lines</code> und noch einmal in
+        <code class="function">lines_<wbr>ahead</code>, und ebenso der zweite Umbruch mit
+        Raum für das Zeichen am Zeilenende. Ob die Zeile davor umbrochen
+        wurde, steht im Datensatz einer Zeile, damit eine zurückgenommene
+        Zeile wieder so eingezogen wird wie zuvor.</p>
+<p class="para"><code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> erreicht
+        <code class="function">set_ic</code> über seinen Index und mit seinem Wert
+        als Objekt, einem Zeichen oder <code class="literal">#f</code>, obwohl das
+        Merkmal in der Tabelle des Interpreters unter denen steht, die das
+        Original ignoriert; der Zweig liest das Zeichen aus dem
+        Objekt.</p>
+<p class="para"><code class="literal">lines: 'asis<span class="nb">-t</span>runcate</code> schaltet
+        <code class="property">asis</code> ein und <code class="property">wraps</code> nicht,
+        und das entspricht genau <code class="literal">'asis</code>: Eine zu lange Zeile
+        läuft über die Kante hinaus. Sie dort abzuschneiden ist nicht
+        gebaut, und das liegt nicht daran, dass eine Operation zum
+        Zuschneiden fehlte: Die abgeschnittenen Zeichen und die Elemente,
+        die zwischen ihnen beginnen, stünden im Dokument und nirgends auf
+        seinen Seiten, und die Herkunftsangaben können das nicht ausdrücken.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>wraps.sgml</code> hat ein Listing
+        ohne Einzug und Zeichen, je eines mit einem von beiden und eines
+        mit beiden, eine Zeile aus einem einzigen Wort, die hinter dessen
+        Bindestrichen umbrochen wird, und ein Listing in einer
+        Tabellenzelle.</p>
+<p class="para">Ein Fall ist nicht richtig gelöst, und keine Testvorlage
+        enthält ihn: ein Wort, das breiter ist als die Zeile und keine
+        Stelle enthält, in einem Absatz mit dem Zeichen am Zeilenende.
+        <code class="function">flush_<wbr>lines</code> ruft
+        <code class="function">part_word</code> für die Breite der Zeile auf. Weil
+        die Zeile damit eine umbrochene ist, umbricht die Prozedur sie
+        danach noch einmal und ruft <code class="function">part_word</code> für die Breite ohne
+        das Zeichen auf. Der erste Aufruf hat das Atom schon zerschnitten.
+        Der zweite schneidet deshalb von dem Teil, der die Zeile füllen
+        sollte, so viel ab, wie das Zeichen braucht, in der Regel einen
+        Buchstaben, und nichts fügt diesen Buchstaben wieder mit dem Rest
+        des Worts zusammen: Die nächste Zeile besteht aus dem Buchstaben
+        und dem Zeichen. Ein solches Wort wird abwechselnd in einer vollen
+        Zeile und in einer Zeile mit einem einzigen Buchstaben gesetzt. Ein
+        Wort mit Stellen, wie das der Testvorlage, wird nicht zerschnitten
+        und ist von dem Fall nicht betroffen.</p>
+</section>
+<section id="dev-lines-font" class="section">
+<h3 class="title"><span class="label">12.10.17. </span>Ein Atom hat eine einzige Schrift, und deshalb kann ein Wort aus mehreren Atomen ohne Stelle dazwischen bestehen</h3>
+<p class="para"><span id="dev-lines-font-indexterm-1" class="indexterm"></span>Weil ein Zeichen, das der Schrift fehlt, Atom für Atom aus
+        einer anderen Schrift genommen wird, ist ein Textatom kein Wort.
+        Ein Wort besteht aus den Atomen bis zur nächsten Stelle. Sie können
+        verschiedene Schriften haben, und zwischen ihnen stehen Marken, wo
+        innerhalb des Worts Elemente beginnen. Code, der das Wort braucht,
+        richtet sich nach den Stellen: <code class="function">rest_width</code>
+        misst bis zum nächsten Leerzeichen, an dem umbrochen werden darf,
+        der Rückweg in <code class="function">text_atoms</code> geht über Marken und
+        Stellen hinweg, und für <code class="function">between_<wbr>texts</code> endet
+        eine Zeile zwischen zwei Textatomen, zwischen denen nur Marken
+        stehen, in einem Wort, welche Schriften die Atome auch
+        haben.</p>
+<p class="para">Die Kehrseite: Der Zeilenumbrecher darf eine Zeile zwischen
+        zwei solchen Atomen beenden, wenn nichts anderes möglich ist, genau
+        wie zwischen den beiden Hälften eines umbrochenen Worts, und
+        <code class="function">part_word</code> zerschneidet ein Atom, nicht das
+        Wort. Ein Wort aus mehreren Schriften, das breiter ist als seine
+        Zeile, wird daher zuerst dort zerschnitten, wo die Schrift
+        wechselt, und erst danach nach der Breite. Außerdem wird
+        <code class="function">other_font</code> nur nach Zeichen oberhalb von
+        U+007E gefragt; fehlt einer Schrift ein Buchstabe aus ASCII, wird
+        er also so gesetzt, wie die Schrift es tut
+        (<a class="xref" href="fonts.html#fonts-missing">Abschnitt 19.6.1, „Ein Zeichen, das die Schrift nicht hat“ im Buch <cite>Benutzerhandbuch</cite></a>). Das Ausweichen selbst sichert
+        keine Testvorlage: Die Schriften, auf die ausgewichen wird, sind
+        die eines Rechners, und die Suite setzt ohne Schriftdateien oder
+        mit ihren eigenen, und dabei gibt es nichts, worauf ausgewichen
+        werden könnte. Ihre eigenen sind vier synthetische Schriften, drei mit TrueType-Umrissen in
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts/</code> und eine mit
+        PostScript-Umrissen in
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>mathfonts/</code>.
+        <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts.sgml</code> sichert die andere
+        Hälfte: Zeichen weit jenseits der Codepage 1252, aus einer
+        eingebetteten Schrift gemessen und gesetzt.</p>
+</section>
+<section id="dev-lines-kern" class="section">
+<h3 class="title"><span class="label">12.10.18. </span>Ein Text wird so gemessen, wie er geschrieben wird, mit Unterschneidung oder ohne</h3>
+<p class="para"><span id="dev-lines-kern-indexterm-1" class="indexterm"></span>Die Breite jedes Atoms wird beim Paket pdf erfragt, wenn das
+        Atom angelegt wird, und dasselbe Paket schreibt den Text, wenn die
+        Seite geschrieben wird. Mit <code class="literal">kern?: #t</code> rücken die
+        Zeichenpaare eines Texts so weit zusammen, wie seine Schrift es
+        vorgibt; ohne diese Angabe steht jedes Zeichen mit seinem eigenen
+        Vorschub da (<a class="xref" href="fonts.html#fonts-embedding">Abschnitt 19.7, „Einbettung und Unterschneidung“ im Buch <cite>Benutzerhandbuch</cite></a>). Beides muss gleich
+        entschieden werden, sonst verfehlt eine Zeile im Blocksatz ihre
+        Kante um die Summe ihrer Unterschneidungen.
+        <code class="function">run_width</code> fragt für die Breite nach
+        <code class="property">kern</code> in der Momentaufnahme, und
+        <code class="function">text_color</code> legt
+        <code class="constant">PTC_UNKERNED</code> in die Farbe der Operation, wo
+        beide Ausgaben es lesen. Neuer Code, der Text misst, geht über
+        <code class="function">run_width</code> oder
+        <code class="function">spaced_<wbr>width</code>, nie unmittelbar an das Paket,
+        und neuer Code, der eine Textoperation schreibt, nimmt ihre Farbe
+        aus <code class="function">text_color</code>.</p>
+<p class="para">Unterschnitten wird innerhalb einer Operation. Zwischen zwei
+        Atomen eines Worts gibt es keine Unterschneidung, und auch dadurch
+        ändert eine neue Stelle die Breite einer Zeile, die gar nicht an
+        ihr endet. <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>kern.sgml</code> setzt
+        einen Absatz ohne Angabe, denselben mit
+        <code class="literal">kern?: #t</code>, der in seine erste Zeile ein Wort
+        mehr aufnimmt, und eine Sequenz mit Unterschneidung in einem Absatz
+        ohne sie.</p>
+<p class="para"><span id="dev-lines-kern-indexterm-2" class="indexterm"></span>Über die Unterschneidung hinaus wird Text nicht geformt.
+        Für ein Zeichen wird die Glyphe gesetzt, die die Zeichentabelle
+        seiner Schrift ihm zuordnet, eine Glyphe für ein Zeichen: Ligaturen
+        werden nicht gebildet, und das Paket pdf liest keine Tabelle einer
+        Schrift, die eine Glyphe an die Stelle mehrerer anderer setzt.
+        <code class="literal">ligature?:</code> und
+        <code class="literal">allowed-<wbr>ligatures:</code> sind Merkmale, die der
+        Interpreter kennt, und <code class="function">set_ic</code> hat für keines
+        von beiden einen Zweig: Ein Stylesheet, das sie angibt, ändert
+        keine Seite und löst auch keine Meldung aus.</p>
+</section>
+</section>
+<section id="dev-lines-tests" class="section">
+<h2 class="title"><span class="label">12.11. </span>Die Tests, und woran eine Änderung am Zeilenumbrecher gemessen wird</h2>
+<p class="para"><span id="dev-lines-tests-indexterm-1" class="indexterm"></span><span id="dev-lines-tests-indexterm-2" class="indexterm"></span>Die Suite des Backends ist
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code>, und ihr Kopf beschreibt
+      jede Testvorlage. Sie setzt jede Testvorlage zweimal, mit
+      <code class="option"><span class="nb">-t p</span>df</code> und mit <code class="option"><span class="nb">-t c</span>anvas</code>, und
+      vergleicht die Bytes beider Ausgaben mit einer Referenzausgabe neben
+      der Testvorlage
+      (<code class="filename made"><var class="replaceable">Name</var>.expected.pdf</code>,
+      <code class="filename made"><var class="replaceable">Name</var>.expected.json</code>).
+      Es gibt keine Referenz, von der man eine Referenzausgabe nehmen könnte.
+      Die Referenzausgaben hat dieses Backend selbst geschrieben; sie
+      wurden Seite für Seite angesehen, als sie festgehalten wurden, und
+      die Suite weist nach, dass sich die Seiten nicht unbemerkt ändern.
+      Mit <code class="envar">BLESS</code> gleich 1 werden sie neu geschrieben.
+      Außerdem prüft die Suite die beiden Ausgaben aneinander: gleich viele
+      Seiten und in der Seitenbeschreibung eine Textoperation für jeden
+      Text, den das PDF zeigt. Bei den Testvorlagen ist
+      <code class="envar">DAZZLE_<wbr>FONTS</code> leer oder nennt die synthetischen
+      Schriften der Suite, damit keine Referenzausgabe von den Schriften
+      eines Rechners abhängt (<a class="xref" href="dev-layout.html#dev-layout-fonts">Abschnitt 13.15</a>).</p>
+<p class="para">Um Zeilen geht es in diesen Testvorlagen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Testvorlage</th>
+<th class="entry" scope="col">Was sie von diesem Kapitel sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code></td>
+<td class="entry">den gewöhnlichen Fall: Absätze im Blocksatz, Füllzeichen und Seitenzahlen in einem Inhaltsverzeichnis, Zeilenfelder, Text, der seine Zeilen behält, über neun Seiten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>hyphens.sgml</code> mit <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>patterns/</code></td>
+<td class="entry">nach Trennmustern getrennte Wörter, die beiden Mindestzahlen, eine Sprache ohne Trennmuster, keine zwei Trennstriche hintereinander, die Trennmuster eines Landes, ein anders getrenntes Wort, einen Namen, der nicht getrennt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code></td>
+<td class="entry">die Stellen eines Namens und was keine ist, das Zeichen an einem Wort, das wegen seiner Breite umbrochen wurde, ohne beides, mit einem von beiden und mit beidem, im Blocksatz, in schmalen Zellen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>bound.sgml</code></td>
+<td class="entry">Sequenzen, in denen keine Zeile endet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>wraps.sgml</code></td>
+<td class="entry">wegen ihrer Breite umbrochene Zeilen von Text, der seine Zeilen behält, ihren Einzug und ihr Zeichen am Zeilenende</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>kern.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>fonts.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>math.sgml</code></td>
+<td class="entry">Breiten mit und ohne Unterschneidung; Text, aus einer eingebetteten Schrift gemessen, mit Zeichen weit jenseits der Codepage 1252; eine Formel als einen einzigen Kasten in einer Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>numbers.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>tables.sgml</code></td>
+<td class="entry">eine Seitenzahl, die nur einmal genannt wird; ein Wort, das breiter ist als seine Spalte und am Ende seiner Zeile umbrochen wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>keeps.sgml</code>, <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>room.sgml</code></td>
+<td class="entry">zurückgenommene Zeilen und die letzten Zeilen eines Absatzes, die mitgehen (zusammen mit <a class="xref" href="dev-layout.html#dev-layout-keeps">Abschnitt 13.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code>: <code class="literal">lines</code>, <code class="literal">lineheights</code>, <code class="literal">spacing</code>, <code class="literal">squeeze</code>, <code class="literal">hyphenation</code>, <code class="literal">score</code>, <code class="literal">widows</code></td>
+<td class="entry">die Höhe einer Zeile und ihre Grundlinie; Laufweite und Bilder in einer Zeile; Zeilen im Blocksatz, die nachgeben; wann eine Zeile an einem weichen Trennzeichen endet; Linien am Text; Hurenkinder und Schusterjungen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-lines-tests-indexterm-3" class="indexterm"></span>Für die Dokumente unter
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>oracle/</code> gibt es einen zweiten
+      Maßstab. Jedes steht für einen Teil des Umbruchs, der aus Dazzle.Pdf
+      übernommen wurde, einem in C# geschriebenen Backend.
+      <code class="filename">tools/<wbr>oracle/<wbr>compare.py</code> setzt ein Dokument mit
+      beiden Backends und denselben Schriftdateien und vergleicht, was die
+      Seiten zeigen: jedes Wort mit seinem Rechteck, die gezeichneten
+      Linien und Rechtecke, die Links und die Stellen, an denen die
+      Elemente mit einer ID beginnen, auf einen halben Punkt genau. Die
+      Suite selbst vergleicht diese Dokumente nur mit ihren eigenen
+      Referenzausgaben. Das Skript wird von Hand gestartet und braucht
+      dotnet, pdftotext und pypdf.</p>
+<p class="para"><span id="dev-lines-tests-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> liest die
+      Seitenbeschreibungen von achtzehn Dokumenten mit
+      <code class="option"><span class="nb">--o</span>rigins</code> und sichert, was dieses Kapitel über Text
+      verspricht: Die Seiten sind mit und ohne Herkunftsangaben dieselben;
+      ein Textlauf liegt in seiner Zeile und nicht vor dem Textlauf davor;
+      die Textläufe einer Operation umfassen genau deren Zeichen, jedes
+      einmal und in der richtigen Reihenfolge; ein Textlauf eines Elements
+      besteht aus den Zeichen, die dieses Element ab dem Offset des
+      Textlaufs hat, und danach fragt
+      der Test die Satzmaschine auf einem zweiten Weg, über die
+      Formatierungssprache; eine Zeile, die in einem Wort umbrochen wurde,
+      hat das Zeichen am Zeilenende als letzten Textlauf, der zu keinem
+      Element gehört; in eine Zeile, die an einer Stelle eines Namens
+      endet, ist nichts eingeschoben. Die letzte Zeile der Ausgabe gibt an,
+      wie viel der Test gesehen hat:</p>
+<pre class="screen">
+dazzle-origins: PASS (18 documents, 1764 lines, 16 of them of a paragraph made in a mode, 24912 runs, 62086 characters of the documents at their place; ... 20 lines of a listing that were broken with the stylesheet's character at their end, no character of the document, and 21 lines indented behind one that was broken; 19 lines that end in a word parted for its width with the stylesheet's character at their end, 37 that end behind a character a name may be broken behind and 3 before one, with nothing put in; ...)</pre>
+<p class="para">Eine Änderung am Zeilenumbrecher oder an den Stellen wird in
+      dieser Reihenfolge gemessen.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">Welche Referenzausgaben anders ausfallen.</em>
+          Lassen Sie die Suite zuerst ohne <code class="envar">BLESS</code> laufen. Sie
+          hält bei der ersten Testvorlage an, die abweicht; setzen Sie die
+          übrigen also von Hand, um alle zu sehen. Eine Änderung, die einer
+          bestimmten Art von Stelle gilt, sollte die Testvorlagen dieser
+          Art betreffen und keine andere. Fällt
+          <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>book.sgml</code> anders aus, dann ändert sich
+          jedes Dokument, das mit der Satzmaschine gesetzt wird, auch die
+          Bücher, und so groß ist die Änderung dann, was immer mit ihr
+          beabsichtigt war.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Was sich in ihnen geändert hat.</em>
+          Vergleichen Sie die Seitenbeschreibung, nicht das PDF: Sie ist
+          Text, je Operation ein Array. An drei Dingen lassen sich
+          Änderungen unterscheiden. Die Texte der Operationen in ihrer
+          Reihenfolge zeigen, ob sich die Atome geändert haben (ein Wort in
+          mehr oder in weniger Stücken). Die Grundlinien zeigen, ob eine
+          Zeile anderswo endet. Die Anzahl der Seiten zeigt, ob das bis zu
+          den Seitenumbrüchen durchgeschlagen hat. Bei einer Änderung an
+          den Stellen, die keine Zeile ändern sollte, sieht man nur das
+          Erste; bei einer Änderung am Zeilenumbrecher sieht man das Zweite
+          ohne das Erste.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Was die Herkunftsangaben zählen.</em> Die
+          Zahlen in der letzten Zeile von
+          <code class="filename">tests/<wbr>dazzle/<wbr>origins.mjs</code> werden nicht an
+          Konstanten geprüft. Eine Änderung aber, die Namen nicht betreffen
+          sollte und die Angabe „37 that end behind a character“ verändert,
+          hat mehr getan als beabsichtigt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Das andere Programm.</em>
+          <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code> prüft die
+          Satzmaschine, die in einer Webseite läuft, an denselben
+          Referenzausgaben (<a class="xref" href="dev-lines.html#dev-lines-blocks">Abschnitt 12.10.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Satzmaschine, die aufbewahrt.</em> Wird
+          in einen Absatz ein Zeichen getippt, werden die Zeilen des
+          Absatzes aus dem Aufbewahrten neu umbrochen, und die Suiten der
+          Sitzung prüfen die so entstandenen Seiten an den Seiten eines
+          Laufs über das ganze Dokument
+          (<a class="xref" href="dev-session.html#dev-session-type">Abschnitt 15.5</a>). Ein Zeilenumbrecher, der
+          etwas anderes liest als die Atome, die Merkmale der Zeilen und
+          die Breite der Fläche, scheitert zuerst dort.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Bücher.</em> Auch die aufgezeichneten
+          Ausgaben zu den Beispielen des Benutzerhandbuchs sind Seitenbeschreibungen,
+          und die Bücher werden mit der Satzmaschine gesetzt. Woran eine
+          Änderung am Umbruch über ihre eigene Suite hinaus gemessen wird,
+          steht in <a class="xref" href="dev-layout.html#dev-layout-measured">Abschnitt 13.17</a>, und wie die
+          Beispiele neu aufgezeichnet werden, in
+          <a class="xref" href="dev-books.html">Kapitel 20</a>.</p>
+</li>
+</ol>
+</div>
+<p class="para">Erst danach werden die Referenzausgaben festgehalten, werden die
+      Testvorlagen, die anders ausfallen, als Seiten angesehen und wird das
+      README um das ergänzt, was das Backend jetzt tut
+      (<a class="xref" href="dev-change.html">Kapitel 21</a>). Eine neue Art von Stelle oder ein
+      neues Merkmal bekommt eine eigene Testvorlage nach dem Vorbild von
+      <code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>names.sgml</code>: denselben Absatz
+      ohne das Neue und mit ihm, die Fälle, die Stellen sind, und die Fälle, die
+      keine sind, nebeneinander, jeder so schmal gesetzt, dass sich das
+      Ergebnis abzählen lässt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-fot.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 11. Der Flow-Objekt-Baum und seine Backends</span></a><a rel="next" class="next" href="dev-layout.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 13. Der Umbruch der Seiten</span></a></nav>
+</footer>
+</body>
+</html>

@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives">
 <link rel="next" href="dev-processing.html" title="Chapter 10. Processing: Styles, Sosofos and the Process Context">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-rules.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 9. A Specification Loaded: Definitions, Rules and Modes</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-values.html" title="Chapter 8. Values, Their Memory, and the Primitives"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-processing.html" title="Chapter 10. Processing: Styles, Sosofos and the Process Context"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-rules.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-rules" class="chapter">
@@ -445,7 +447,9 @@
               kinds: the text that stood in the element, gathered
               (<code class="classname">ImmediateBody</code>), or the entity
               its attribute <code class="tag">content</code>
-              names (<code class="classname">EntityBody</code>).</p>
+              names (<code class="classname">EntityBody</code>), which is read
+              only if it is internal
+              (<a class="xref" href="dev-rules.html#dev-rules-content">Section 9.11.9</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1061,8 +1065,8 @@ doc:ok.two</pre>
             characteristic stays; a second in the same part is
             "initial value already declared for characteristic ... in same part".
             <code class="methodname">Interpreter<wbr>.compile_<wbr>initial_<wbr>values</code>
-            turns each into a characteristic -- a value the optimizer
-            has resolved through the converter of its kind
+            turns each into a characteristic -- a constant through the
+            converter of its kind
             (<code class="methodname">Convert<wbr>.ic_<wbr>from_<wbr>value</code>), anything
             else as code that is evaluated where the value is asked
             for -- and makes of all of them one style,
@@ -1453,8 +1457,9 @@ dazzle:doc.sgml:6:5:E: node matches more than one pattern with the same specific
       is what there is to look at. A rule that is not in the lists was
       not added: the reader said why while it read (a pattern, a form
       of <code class="option"><span class="nb">-2</span></code> without the option). A rule that is there
-      and loses, loses by one of the three lines above, and the first
-      of them is the one that surprises: a rule in a specification
+      and loses, loses to a rule of the node's own mode or by one of the
+      three lines above, and the first of these lines is the one that
+      surprises: a rule in a specification
       that is used can never beat a rule for the same node in the
       specification that uses it. A rule that should have matched and
       did not is a question of names and attributes
@@ -1707,7 +1712,9 @@ dazzle:char.dsl:6:60:E: invalid value for "break-after-chars" characteristic</pr
 <p class="para"><code class="filename">tests/<wbr>dazzle/<wbr>specarena/<wbr>run.sh</code> holds
         this from outside. Its five fixtures are five messages, since
         a message is what reads a place after the parse that made it;
-        each is run with the region given back and, with
+        each is run with the region given back (that of the body named
+        by <code class="tag">content</code> is held either way) and,
+        with
         <code class="envar">DZ_SPEC_<wbr>ARENA</code> set to <code class="literal">0</code>, kept
         to the end, against the same expected output. The hidden
         option <code class="option"><span class="nb">--s</span>pec<span class="nb">-a</span>rena-<wbr>stats</code> prints the

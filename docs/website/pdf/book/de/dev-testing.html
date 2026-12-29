@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Tests und Werkzeuge – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-images.html" title="Kapitel 4. Bilder und Form-Objekte">
+<link rel="next" href="dev-change.html" title="Kapitel 6. Wie eine Änderung entsteht und eine Version veröffentlicht wird">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-testing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 5. Tests und Werkzeuge</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-images.html" title="Kapitel 4. Bilder und Form-Objekte"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-change.html" title="Kapitel 6. Wie eine Änderung entsteht und eine Version veröffentlicht wird"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-testing.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Tests und Werkzeuge</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-run"><span class="label">5.1. </span>Ein einziges Skript</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-program"><span class="label">5.2. </span>Ein Testprogramm</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tools"><span class="label">5.3. </span>Die beiden Werkzeuge</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-examples"><span class="label">5.4. </span>Die Programme dieser Bücher</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">5.5. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-bytes"><span class="label">5.5.1. </span>Ein Test, der eine Datei erzeugt, gibt ihre Länge und die Summe ihrer Bytes aus</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-expected"><span class="label">5.5.2. </span>Ein Test sagt an seinem Anfang, was seine Zeile bedeutet</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fonts-written"><span class="label">5.5.3. </span>Die Schriften der Tests schreibt ein Skript, und sie gehören niemand anderem</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-generated"><span class="label">5.5.4. </span>Die Breitentabelle wird generiert, nie bearbeitet</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip"><span class="label">5.5.5. </span>Was sich nicht fragen lässt, wird namentlich übersprungen und gilt nie als bestanden</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-new"><span class="label">5.5.6. </span>Eine neue Fähigkeit kommt mit ihrem Test und mit dem, was sie ablehnt</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Ein einziges Skript, das wenige Sekunden braucht, sichert das
+    Paket: zwanzig Programme, von denen jedes etwas erzeugt und eine Zeile
+    ausgibt, zwei Prüfungen, ob Dateien des Repositorys das sind, was sie
+    sein sollen, und ein Test der zweiten dieser Prüfungen. Zwei Werkzeuge
+    generieren, was niemand von Hand schreiben sollte. Und die Programme
+    dieser Bücher sind eine zweite Suite neben der ersten. Dieses Kapitel
+    sagt, wie jeder dieser Teile arbeitet und was davon nach einer
+    Änderung fällig ist.</p>
+<section id="dev-testing-run" class="section">
+<h2 class="title"><span class="label">5.1. </span>Ein einziges Skript</h2>
+<p class="para"><span id="dev-testing-run-indexterm-1" class="indexterm"></span><span id="dev-testing-run-indexterm-2" class="indexterm"></span>Die Tests lassen sich aus jedem Verzeichnis starten; das
+      Skript wechselt selbst in die Wurzel des Repositorys:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh
+tests/run.sh <var class="replaceable">path-to-scaly</var>
+SCALY=<var class="replaceable">path-to-scaly</var> tests/run.sh</code></pre>
+<p class="para"><span id="dev-testing-run-indexterm-3" class="indexterm"></span>Welches Scaly-Werkzeug es verwendet, sagt ihm sein Argument,
+      sonst die Variable <code class="envar">SCALY</code>; fehlt beides, nimmt es das
+      <b class="command">scaly</b> aus dem <code class="envar system">PATH</code>.
+      Gibt es keines, meldet es das und endet mit Status 2. Danach tut es
+      viererlei:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Jede Datei <code class="filename">tests<span class="nb">/*</span>.scaly</code> wird mit
+          <b class="command">scal<span class="nb">y b</span>uild</b> in ein temporäres Verzeichnis
+          gebaut und ausgeführt. Ein Test ist bestanden, wenn er mit
+          Status 0 endet und die Zeile, die er ausgegeben hat, Zeichen für
+          Zeichen die Zeile ist, die in seinem Quelltext hinter
+          <code class="literal">; Expected:</code> (erwartet) steht.</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">python<span class="nb">3 t</span>ools/<wbr>metrics.p<span class="nb">y --c</span>heck</b>: Die
+          Breitentabelle im Quellbaum ist das, was ihr Generator
+          schreibt.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-testing-run-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>published.sh</code> ruft
+          <b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b> auf und sagt, was die
+          Antwort bedeutet: Keine veröffentlichte Version des Pakets wurde
+          geändert, und die Nummer der Version, an der gearbeitet wird,
+          gibt deren Änderungen nicht zu gering an
+          (<a class="xref" href="dev-change.html">Kapitel 6</a>). Das Skript gibt eine Zeile aus
+          und endet mit einem Status: <code class="literal">PASS</code> (bestanden)
+          und 0; <code class="literal">FAIL</code> (fehlgeschlagen) und 1 für jeden
+          der beiden Befunde des Befehls, in dessen eigenen Worten;
+          <code class="literal">SKIP</code> (übersprungen) und 3, wenn der Befehl
+          nicht fragen konnte
+          (<a class="xref" href="dev-testing.html#dev-testing-skip">Abschnitt 5.5.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-testing-run-indexterm-5" class="indexterm"></span><code class="filename">tests/<wbr>published-<wbr>test.sh</code> prüft dieses
+          Skript in eigenen temporären Repositorys: einer Kopie des
+          Quellbaums, in der die Version, an der gearbeitet wird,
+          veröffentlicht ist, und einem Klon dieser Kopie, für den sie das
+          Remote-Repository ist. Es betrachtet fünf Antworten, die
+          ersten vier im Klon: Nichts ist geändert; in der
+          veröffentlichten Version ist ein Rumpf geändert; eine nächste
+          Version, mit <b class="command">scal<span class="nb">y n</span>ext</b> angelegt, enthält
+          eine anders lautende Deklaration, und ihre Nummer gibt diese
+          Änderung zu gering an; in einer nächsten Version ist nur ein Rumpf
+          geändert; und der Quellbaum ist eine Kopie, die kein Repository
+          ist. Geprüft werden
+          jeweils das erste Wort der Zeile und der Status. Außerhalb
+          seines temporären Verzeichnisses fragt das Skript nichts ab und
+          schreibt nichts.</p>
+</li>
+</ol>
+</div>
+<p class="para">Die Zeile <code class="literal">pdf:</code> mit den beiden Zahlen zählt,
+      was bestanden hat und was fehlgeschlagen ist. Jeder Fehlschlag hat
+      darunter eine eigene Zeile: der Test, wie er endete und was er
+      anstelle des Erwarteten ausgab. Der Status ist 0, wenn nichts
+      fehlgeschlagen ist. In einer Kopie des Quellbaums, die kein
+      Git-Repository ist, lautet die Zahl 22: die zwanzig Programme, die
+      Breitentabelle und der Test der Prüfung. Die Prüfung selbst wird
+      dort namentlich übersprungen; kann sie fragen, ist sie die
+      dreiundzwanzigste.</p>
+<p class="para"><span id="dev-testing-run-indexterm-6" class="indexterm"></span>Beim Bauen muss die Wurzel des Repositorys das
+      Arbeitsverzeichnis sein, und dafür sorgt das Skript: Deklariert ein
+      Programm ein Paket ohne Adresse, findet das Scaly-Werkzeug es im
+      Verzeichnis <code class="filename">packages/</code> des Verzeichnisses, in
+      dem es gestartet wird, und die Tests deklarieren
+      <code class="literal">package pdf 0.2.0</code> auf diese Weise. Auch ihre
+      Daten nennen sie von dort aus, als
+      <code class="filename">tests<span class="nb">/d</span>ata/</code>. Wer einen Test von Hand baut, tut
+      das ebenfalls in der Wurzel.</p>
+</section>
+<section id="dev-testing-program" class="section">
+<h2 class="title"><span class="label">5.2. </span>Ein Testprogramm</h2>
+<p class="para"><span id="dev-testing-program-indexterm-1" class="indexterm"></span>Jeder Test ist ein vollständiges Programm mit einem
+      <code class="literal">main</code>. Sein Kopfkommentar sagt, worum es in dem
+      Test geht, und dann Wort für Wort, was jeder Teil der einen Zeile
+      bedeutet, die er ausgibt; die Zeile
+      <code class="literal">; Expected:</code> darunter ist die Ausgabe selbst. Das
+      Programm legt ein Dokument an, ruft auf, was es testet, lässt sich
+      mit <code class="function">finish</code> die Bytes des Dokuments geben und
+      untersucht sie auf zweierlei Weise. Es zählt, wie oft ein
+      Textstück, das in der Datei stehen muss, darin vorkommt – der Inhalt
+      einer Seite ist nicht komprimiert, also lässt sich ein Operator oder
+      ein Objekt als Text suchen –, und es gibt die Länge der Datei und
+      die Summe ihrer Bytes aus.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Test</th>
+<th class="entry" scope="col">was er prüft</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>hello<wbr>.scaly</code></td>
+<td class="entry">das kleinste Dokument: die drei Familien, eine Farbe,
+              eine Linie, ein gefülltes Rechteck, ein Sprungziel, eine
+              Seitenbezeichnung; eine Breite aus den Metriken</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>circles<wbr>.scaly</code></td>
+<td class="entry">gezeichnete und gefüllte Kreise</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>paths<wbr>.scaly</code></td>
+<td class="entry">Pfade: mit einem Loch gefüllt, gezeichnet, beides;
+              Enden und Ecken; die Farbe danach</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>states<wbr>.scaly</code></td>
+<td class="entry">Sichern und Wiederherstellen, Beschneiden, Drehen und
+              Skalieren; die Farbe nach dem Wiederherstellen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>fonts<wbr>.scaly</code></td>
+<td class="entry">Schriften, nach Familie und Schnitt gefunden,
+              übergeben, gemessen und als Teilschriften eingebettet; ein
+              Zeichen jenseits der Basisebene, eine zusammengesetzte
+              Glyphe, eine abgelehnte Datei; Seiten, die gesetzt, geleert
+              und noch einmal gesetzt werden; ein Titel mit Zeichen
+              außerhalb von ASCII</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>opentype<wbr>.scaly</code></td>
+<td class="entry">eine Schrift mit PostScript-Umrissen, vollständig
+              eingebettet; die Version der Datei; die
+              MATH-Konstanten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>kerning<wbr>.scaly</code></td>
+<td class="entry">Unterschneidung aus der GPOS-Tabelle nach Paaren und
+              nach Klassen, aus der alten Tabelle, und was nicht zählen
+              darf; Text, mit und ohne Unterschneidung gesetzt und
+              gemessen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>lines<wbr>.scaly</code></td>
+<td class="entry">die Zeilenhöhe und die Unterlänge für die vier Arten,
+              auf die eine Schrift sie angibt, und für eine
+              Standardschrift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>images<wbr>.scaly</code></td>
+<td class="entry">ein JPEG und vier Arten von PNG werden angenommen, eine
+              mit weicher Maske; ein PNG mit Interlacing und ein Text
+              werden abgelehnt; ein beschädigtes PNG wird so geschrieben,
+              dass es nichts zeigt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>forms<wbr>.scaly</code></td>
+<td class="entry">die erste Seite eines PDF als Form-Objekt mit seiner
+              Matrix; ein PDF mit einem Stream unter seinen Ressourcen
+              wird abgelehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>links<wbr>.scaly</code></td>
+<td class="entry">Links auf eine Adresse und auf ein Sprungziel, das erst
+              später angelegt wird; eine maskierte Adresse</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>outline<wbr>.scaly</code></td>
+<td class="entry">die Gliederung: Ebenen, Zählwerte, ein Titel in
+              UTF-16</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>nothing<wbr>.scaly</code></td>
+<td class="entry">Aufrufe, die ins Leere gehen: ein Sprungziel und
+              Links vor der ersten Seite, ein Dokument ohne Seite, Nummern,
+              zu denen es kein Bild und keine Schrift gibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>colours<wbr>.scaly</code></td>
+<td class="entry">eine Farbe, die festgelegt wird, während ein Pfad offen
+              ist – eine andere und die von vor dem Pfad –, und dieselben
+              Farben danach; Farbanteile außerhalb von 0 bis 255; die
+              Punkte eines Pfads und sein Ende ohne Pfad; ein zweimal
+              begonnener Pfad</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>labels<wbr>.scaly</code></td>
+<td class="entry">Seitenbezeichnungen, die außer der Reihe, zweimal für
+              eine Seite oder mit einer Zählart übergeben werden, die es
+              nicht gibt; die Bezeichnung der ersten Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>twice<wbr>.scaly</code></td>
+<td class="entry">Seiten mit einer Gliederung, gesetzt, geleert und noch
+              einmal gesetzt: was das Leeren vergisst und was es behält;
+              ein geleertes Dokument ohne Seiten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>boxes<wbr>.scaly</code></td>
+<td class="entry">die erste Seite eines PDF, wie ein Reader sie zeigt:
+              ein noch einmal angehängtes Objekt; eine MediaBox, deren
+              Ecken in der anderen Reihenfolge stehen oder von der eine
+              Zahl in einem Objekt steht, das es nicht gibt; ein Filter in
+              einem Array, ein Prädiktor, eine CropBox; eine gedrehte
+              Seite, einmal um ein Viertel, einmal um einen Winkel, der
+              keine Vierteldrehung ist;
+              jeder Anfang einer Datei, deren Trailer vorn steht; Arrays,
+              die 256-fach, 257-fach und eine Million Mal verschachtelt
+              sind; Ressourcen, die beim Kopieren anschwellen würden; ein
+              komprimierter Stream, der auf eine Stelle vor seinem eigenen
+              Anfang zurückgreift</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>damaged<wbr>.scaly</code></td>
+<td class="entry">Schriften mit einer Tabelle, die nicht in der Datei
+              ist, ohne Glyphe, mit weniger Glyphen, als ihre
+              Zeichentabelle nennt; Sammlungen mit den beiden Arten von
+              Umrissen und eine, deren Tabellenverzeichnis abgeschnitten
+              ist, zu viele Tabellen zählt oder eine Tabelle viele Male
+              nennt; eine Schrift,
+              deren Glyphen sich ihre Umrisse teilen; PostScript-Umrisse
+              neben einer Tabelle namens <code class="literal">glyf</code>; eine
+              Schrift, die am Ende ihrer eigenen Datei gelesen wird,
+              während eine andere Schrift dahinter liegt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>families<wbr>.scaly</code></td>
+<td class="entry">eine Familie, deren Name Buchstaben jenseits von ASCII
+              hat, unter ihrem Namen gefunden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>cut<wbr>.scaly</code></td>
+<td class="entry">jeder Anfang eines JPEG, dreier PNGs, zweier Schriften
+              und eines PDF wird übergeben, und mit jedem, der angenommen
+              wird, wird ein Dokument geschrieben; ein PNG, dessen Kopf
+              mehr ankündigt, als es enthält; die Arten von Frames eines
+              JPEG und ein Frame ohne Scan; vier Komponenten mit und ohne
+              das Segment von Adobe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-testing-program-indexterm-2" class="indexterm"></span>Alle außer <code class="filename">tests/<wbr>lines<wbr>.scaly</code> und
+      <code class="filename">tests/<wbr>families<wbr>.scaly</code>, die keine Datei erzeugen,
+      schreiben ihre Datei, wenn ihnen ein Name übergeben wird; so
+      lässt sie sich in einem PDF-Reader ansehen:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build tests/paths.scaly -o <var class="replaceable">scratch</var>/paths
+<var class="replaceable">scratch</var>/paths <var class="replaceable">scratch</var>/paths.pdf</code></pre>
+<p class="para"><span id="dev-testing-program-indexterm-3" class="indexterm"></span>Das Skript führt jeden Test mit <code class="envar">SCALY_<wbr>POISON</code>
+      gleich 1 aus. Das schaltet eine Betriebsart von Scalys
+      Speicherverwaltung ein, in der jedes Stück Speicher, das
+      zurückgegeben wird, zuerst überschrieben wird. Ein Programm, das
+      Speicher liest, der ihm nicht mehr gehört, schlägt dann genau an
+      dieser Stelle fehl, statt nur deshalb zu bestehen, weil die alten
+      Bytes zufällig noch da waren. Bei Slices von Puffern, die wachsen,
+      ist das der Fehler,
+      der in diesem Code am ehesten vorkäme.</p>
+</section>
+<section id="dev-testing-tools" class="section">
+<h2 class="title"><span class="label">5.3. </span>Die beiden Werkzeuge</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>metrics.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-tools-indexterm-1" class="indexterm"></span><span id="dev-testing-tools-indexterm-2" class="indexterm"></span>schreibt
+            <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code>, die
+            Breiten der acht proportionalen Standardschriften für die
+            Codes 32 bis 255 ihrer Kodierung, aus den Metrikdateien von
+            Adobe (Adobe Font Metrics) in
+            <code class="filename">tools<span class="nb">/a</span>fm/</code>. Das Versionsverzeichnis
+            findet es selbst: das höchste, das der Quellbaum enthält. Mit
+            <code class="option"><span class="nb">--c</span>heck</code> schreibt es nichts und meldet, ob die
+            Datei im Quellbaum das ist, was es schreiben würde. Die
+            Metrikdateien gehören Adobe und dürfen mit ihrem Vermerk,
+            <code class="filename">tools/<wbr>afm/<wbr>MustRead.html</code>, weitergegeben
+            werden. Im Verzeichnis liegen die Dateien von neun Schriften,
+            von denen das Skript acht liest: Jede Glyphe der Courier ist
+            600 breit, und das sagt der Code ohne Tabelle.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>tinyfont.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-testing-tools-indexterm-3" class="indexterm"></span><span id="dev-testing-tools-indexterm-4" class="indexterm"></span>schreibt die neun Schriften in
+            <code class="filename">tests<span class="nb">/d</span>ata/</code>. Schriften sind sie nur der
+            Form nach: Jede Glyphe ist ein Rechteck, dessen Breite und
+            Höhe sich aus ihrem Code ergeben, und eine Glyphe, das e mit
+            Akut, ist aus zwei anderen zusammengesetzt. Jede Schrift ist
+            auf das zugeschnitten, was ein Test verlangt: eine normale mit einem
+            Zeichen jenseits der Basisebene und deshalb mit beiden Arten
+            von Zeichentabellen; eine fette, die nur die Zeichentabelle
+            der Basisebene hat; eine mit PostScript-Umrissen und einer
+            MATH-Tabelle; eine mit Unterschneidung in der GPOS-Tabelle,
+            darunter Einträge, die nicht zählen dürfen; eine, die nur die
+            alte Unterschneidungstabelle hat; drei, deren OS/2-Tabelle die
+            Zeilenmaße auf die drei möglichen Arten angibt; und eine
+            fette, deren Familienname Buchstaben jenseits von ASCII und
+            ein Zeichen jenseits der Basisebene hat. Diese letzte liegt in
+            einem eigenen Verzeichnis,
+            <code class="filename">tests/<wbr>data/<wbr>names/</code>, damit die acht anderen
+            die Schriften bleiben, die ein Test in
+            <code class="filename">tests<span class="nb">/d</span>ata/</code> zählt. Das Skript erwartet
+            keine Argumente und schreibt die Dateien neu.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Beide brauchen python3 und außer dessen Standardbibliothek
+      nichts. Die Bilder und die beiden PDF-Dateien in
+      <code class="filename">tests<span class="nb">/d</span>ata/</code> werden als Dateien aufbewahrt; kein
+      Skript schreibt sie. Was ein Test darüber hinaus braucht, erzeugt er
+      selbst: <code class="filename">tests/<wbr>boxes<wbr>.scaly</code> schreibt seine PDFs
+      als Text, <code class="filename">tests/<wbr>cut<wbr>.scaly</code> die Segmente eines
+      JPEG mit vier Komponenten, und
+      <code class="filename">tests/<wbr>damaged<wbr>.scaly</code> ändert Bytes in zweien der
+      Schriften und verpackt sie als Sammlungen.</p>
+</section>
+<section id="dev-testing-examples" class="section">
+<h2 class="title"><span class="label">5.4. </span>Die Programme dieser Bücher</h2>
+<p class="para"><span id="dev-testing-examples-indexterm-1" class="indexterm"></span><span id="dev-testing-examples-indexterm-2" class="indexterm"></span>Jedes Programm, das die drei Bücher zeigen, liegt unter
+      <code class="filename">book<span class="nb">/e</span>xamples/</code>, und
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> baut sie alle und führt
+      sie aus, so wie ein Benutzer sie schreiben würde: mit der Adresse
+      des Pakets in ihrer Deklaration. Das Skript prüft die Ausgabe jedes
+      Programms an dem, was das Buch zeigt, und liest jedes geschriebene
+      PDF mit <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> wieder ein: ob
+      die Querverweistabelle der Datei zu jedem Objekt führt, ob jeder
+      Stream so lang ist, wie er angibt, ob die gezählten Seiten da sind.
+      Und was in der Datei steht – ihre Länge und die Summe ihrer Bytes,
+      ihre Seiten, Schriften, Bilder, Links, Sprungziele, ihre Gliederung
+      –, wird mit dem verglichen, was aufgezeichnet wurde. Ist
+      <b class="command">pdfinfo</b> aus poppler auf dem Rechner vorhanden,
+      liest auch dieses Programm jede Datei. Die Einzelheiten stehen in
+      <a class="xref" href="dev-books.html">Kapitel 7</a>.</p>
+<p class="para">Die beiden Suiten überschneiden sich mit Absicht. Die Tests des
+      Pakets sichern einzelne Fähigkeiten und deren Grenzen; die Beispiele
+      sichern, dass das Paket Aufruf für Aufruf tut, was seine Bücher
+      einem Benutzer sagen. Ändern sich die Bytes einer Datei, schlagen
+      beide fehl.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">5.5. </span>Was gelten muss</h2>
+<section id="dev-testing-bytes" class="section">
+<h3 class="title"><span class="label">5.5.1. </span>Ein Test, der eine Datei erzeugt, gibt ihre Länge und die Summe ihrer Bytes aus</h3>
+<p class="para"><span id="dev-testing-bytes-indexterm-1" class="indexterm"></span><span id="dev-testing-bytes-indexterm-2" class="indexterm"></span>Auf die Bytes, die eine Datei bei bestimmten Aufrufen hat,
+        verlassen sich die Benutzer
+        (<a class="xref" href="dev-file.html#dev-file-same-bytes">Abschnitt 2.7.1</a>), und hier wird das
+        gesichert. Ein Test addiert die Bytes der fertigen Datei modulo
+        65521 und gibt in seiner Zeile hinter dem Wort
+        <code class="literal">bytes</code> die Länge und diese Summe aus. Sechzehn
+        der zwanzig tun das; <code class="filename">tests/<wbr>opentype<wbr>.scaly</code>
+        gibt nur die Länge aus, <code class="filename">tests/<wbr>kerning<wbr>.scaly</code>
+        und <code class="filename">tests/<wbr>lines<wbr>.scaly</code> prüfen gemessene
+        Zahlen, und <code class="filename">tests/<wbr>families<wbr>.scaly</code> fragt nach
+        Dateien. Was immer eine Änderung an einer Datei bewirkt, die diese
+        Tests erzeugen – eine Ziffer einer Koordinate, die Reihenfolge
+        zweier Schlüssel eines Dictionarys –, zeigt sich als andere
+        Summe.</p>
+<p class="para">Deshalb wird eine Summe, die nicht stimmt, nie einfach
+        angepasst. Zuerst muss die Änderung verstanden sein: welche Bytes
+        sich geändert haben und warum. War das beabsichtigt, wird die
+        erwartete Zeile im selben Commit geändert, und der Commit sagt,
+        dass sich die Ausgabe geändert hat; dann sind auch bei der
+        Satzmaschine, die auf dem Paket aufbaut, Dateien zu erneuern. War
+        es nicht beabsichtigt, ist die Änderung falsch. Ein neuer Test, der
+        eine Datei erzeugt, gibt die beiden Zahlen aus wie die
+        anderen.</p>
+</section>
+<section id="dev-testing-expected" class="section">
+<h3 class="title"><span class="label">5.5.2. </span>Ein Test sagt an seinem Anfang, was seine Zeile bedeutet</h3>
+<p class="para">Die erwartete Zeile eines Tests ist eine Reihe von Wörtern und
+        Zahlen. Lesbar bleibt sie auch nach einem Jahr durch den Kommentar
+        darüber: Er nennt jedes Wort der Zeile und sagt, was die Zahl
+        dahinter ist und warum sie so lautet.
+        <code class="filename">tests/<wbr>lines<wbr>.scaly</code> leitet jede seiner Höhen
+        aus den Werten ab, die <code class="filename">tools/<wbr>tinyfont.py</code> in
+        die Schrift geschrieben hat. Kommt zu einem Test eine Prüfung
+        hinzu, kommt sie auch in diesen Kommentar. Eine Zahl in einer
+        erwarteten Zeile, die niemand herleiten kann, wird auch
+        niemand zu ändern wagen.</p>
+</section>
+<section id="dev-testing-fonts-written" class="section">
+<h3 class="title"><span class="label">5.5.3. </span>Die Schriften der Tests schreibt ein Skript, und sie gehören niemand anderem</h3>
+<p class="para">Im Repository liegt keine Schriftdatei eines
+        Schriftherstellers, und es kommt auch keine hinein. Braucht ein
+        Test eine Schrift – eine mit einer Tabelle in einer noch nicht
+        abgedeckten Form, eine mit einem Namen bestimmter Art –, dann ist
+        das eine neue Schrift, die
+        <code class="filename">tools/<wbr>tinyfont.py</code> schreibt wie die neun
+        vorhandenen. Eine Schrift, die auf bestimmte Weise beschädigt ist,
+        ist eine von ihnen, deren Bytes der Test, der sie braucht, im
+        Programm ändert; so steht der Schaden neben der Antwort, die er
+        hervorrufen soll (<code class="filename">tests/<wbr>damaged<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>cut<wbr>.scaly</code>). Im Quellbaum liegt keine
+        beschädigte Datei. Das hält das Repository frei von fremden
+        Lizenzen und die Schriften wenige Kilobyte klein, und jede Zahl,
+        die ein Test erwartet, lässt sich aus dem Skript ablesen. Wird das
+        Skript geändert, wird es erneut ausgeführt, und die Schriften, die
+        es geschrieben hat, kommen in denselben Commit. Dass die Schriften
+        im Quellbaum das sind, was das Skript schreibt, sichert keine
+        Prüfung, anders als bei der Breitentabelle: Ob sich eine Schrift
+        geändert hat, sagt git, nachdem das Skript gelaufen ist.</p>
+</section>
+<section id="dev-testing-generated" class="section">
+<h3 class="title"><span class="label">5.5.4. </span>Die Breitentabelle wird generiert, nie bearbeitet</h3>
+<p class="para">Im Kopf von
+        <code class="filename">packages/<wbr>pdf/<wbr>0.2.0/<wbr>pdf/<wbr>Metrics<wbr>.scaly</code> steht,
+        dass die Datei generiert ist. Scheint eine Breite falsch,
+        wird sie in der Metrikdatei der Schrift nachgeschlagen; soll die
+        Tabelle eine andere Form bekommen, wird
+        <code class="filename">tools/<wbr>metrics.py</code> geändert und dann
+        ausgeführt. Die Prüfung in <code class="filename">tests/<wbr>run.sh</code>
+        schlägt fehl, wenn die Tabelle von Hand angetastet wurde, und
+        ebenso, wenn der Generator geändert, aber nicht ausgeführt
+        wurde.</p>
+</section>
+<section id="dev-testing-skip" class="section">
+<h3 class="title"><span class="label">5.5.5. </span>Was sich nicht fragen lässt, wird namentlich übersprungen und gilt nie als bestanden</h3>
+<p class="para"><span id="dev-testing-skip-indexterm-1" class="indexterm"></span>Die Prüfung der veröffentlichten Versionen fragt das
+        Remote-Repository, <code class="literal">origin</code>, was dort
+        veröffentlicht ist, und das geht nicht immer: Vielleicht gibt es
+        kein Netz, kein Git-Repository um den Quellbaum, oder das
+        Scaly-Werkzeug ist zu alt, um den Befehl zu kennen. Dann gibt
+        <code class="filename">tests/<wbr>published.sh</code> eine Zeile aus, die mit
+        <code class="literal">SKIP publish <span class="nb">--c</span>heck</code> beginnt und den Grund
+        nennt, und <code class="filename">tests/<wbr>run.sh</code> gibt diese Zeile
+        weiter und zählt weder einen bestandenen noch einen
+        fehlgeschlagenen Test. Eine Prüfung, die nicht laufen konnte, wird
+        genannt; zu den bestandenen zählt sie nicht. Eine Kopie des
+        Quellbaums, die kein Repository ist, fragt niemanden und wird auf
+        diese Weise übersprungen. Auch
+        <code class="filename">tests/<wbr>published-<wbr>test.sh</code> wird namentlich
+        übersprungen, wenn es kein git gibt oder das Werkzeug kein
+        <b class="command">scal<span class="nb">y n</span>ext</b> kennt – es sei denn, eine Antwort,
+        nach der es auch ohne diesen Befehl fragen konnte, war falsch: Das
+        ist ein Fehlschlag. Und
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> hält es ebenso mit einem
+        Befehl, der etwas braucht, was der Rechner nicht hat. Wer ein
+        Ergebnis liest, liest die Zeilen über der Zahl mit.</p>
+<p class="para"><span id="dev-testing-skip-indexterm-2" class="indexterm"></span>Die andere Hälfte der Regel ist ebenso streng: Eine Antwort
+        zu bekommen ist etwas anderes, als nicht fragen zu können. Der
+        Befehl endet mit Status 1, wenn er etwas gefunden hat: ein
+        veröffentlichtes Verzeichnis oder eine Zeile des
+        Registers, die nicht mehr so ist, wie sie war, oder eine Nummer,
+        die zu gering angibt, was die Version, an der gearbeitet wird, an
+        den Deklarationen geändert hat. Konnte er nicht fragen, endet er
+        mit einem anderen Status. (Ein Werkzeug, das den Befehl nicht
+        kennt, endet ebenfalls mit 1; an seinen Worten lässt sich das von
+        einem Befund unterscheiden.) Übersprungen wird nur, was sich nicht
+        fragen ließ; jeder Befund lässt die Suite fehlschlagen, mit den
+        ersten beiden Zeilen, die der Befehl ausgibt, als Meldung. Ein
+        Skript, das einen Befund so behandelte, als hätte der Befehl nicht
+        fragen können, würde ihn zwischen den Zeilen ausgeben, die niemand
+        als Fehlschläge liest, und mit Status 0 enden.
+        <code class="filename">tests/<wbr>published-<wbr>test.sh</code> sichert beide
+        Hälften: zwei Befunde, bei denen die Prüfung fehlschlagen muss, zwei
+        Zustände, bei denen sie bestehen muss, und eine Kopie, bei der sie
+        übersprungen werden muss.</p>
+</section>
+<section id="dev-testing-new" class="section">
+<h3 class="title"><span class="label">5.5.6. </span>Eine neue Fähigkeit kommt mit ihrem Test und mit dem, was sie ablehnt</h3>
+<p class="para">Zu jeder Fähigkeit des Pakets gibt es einen Test, der sie
+        benutzt und die Datei untersucht. Die Tests für alles, was eine
+        Datei annimmt – eine Schrift, ein Bild, ein PDF –, übergeben
+        jeweils auch etwas, das abgelehnt werden muss, und prüfen, dass -1
+        zurückkommt. Eine neue Prozedur kommt mit einem neuen Test oder
+        einem neuen Teil eines Tests. Er sucht in den Bytes, was sie
+        schreibt; er prüft, was sie an ihren Grenzen liefert, und die Länge
+        und die Summe. Liest sie eine Datei, so ist das eine, die ein
+        Skript des Repositorys schreibt oder die klein ist und niemand
+        anderem gehört. Der Test übergibt dann auch jeden Anfang dieser
+        Datei, wie <code class="filename">tests/<wbr>cut<wbr>.scaly</code> es tut: Eine
+        Datei, die zu früh endet, wird abgelehnt oder angenommen und hält
+        nichts an.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-images.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Bilder und Form-Objekte</span></a><a rel="next" class="next" href="dev-change.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Wie eine Änderung entsteht und eine Version veröffentlicht wird</span></a></nav>
+</footer>
+</body>
+</html>

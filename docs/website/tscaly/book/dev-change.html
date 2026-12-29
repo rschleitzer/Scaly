@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-upstream.html" title="Chapter 11. Following Upstream">
 <link rel="next" href="dev-release.html" title="Chapter 13. Releasing">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-change.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The tscaly Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-keeping.html">Part IV. Keeping It</a></li><li><span aria-current="page">Chapter 12. A Change's Way</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-upstream.html" title="Chapter 11. Following Upstream"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Part IV. Keeping It"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The tscaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-release.html" title="Chapter 13. Releasing"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-change.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-change" class="chapter">
@@ -357,23 +359,23 @@
 <p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>The repository is public, all of it and all of its history.
       What it holds is the port, its suite, its tools, the READMEs
       with the licence and notice files, and these books; its text
-      is English. It does not hold working notes: no journal of how
+      is English, and the books are there in German too. It does not hold working notes: no journal of how
       a thing was found, no plan of what comes next, no record of a
       working session. What a later reader needs of such a note --
       the reason for a decision, the trap behind a rule -- is
       written where that reader will look for it: as the comment
       over the code it explains, or as a section of the Developer's
       Guide (<a class="xref" href="dev-books.html">Chapter 14</a>).</p>
-<p class="para">A reader of the sources and of the suite's scripts meets
-      marks of the form <code class="literal">§3.5v</code> in many comments.
-      They refer to sections of notes that are not part of this
-      repository, and a few comments and two fixtures name such a
-      document by the name of its file. Read such a mark as "there
-      was a longer argument";
-      what the comment needs to say it says itself, and the rules
-      that came out of those arguments are in these books. A new
-      comment carries no such mark, and names no document that is
-      not in the tree.</p>
+<p class="para">A few messages the suite's scripts print, and one entry of
+      its list of accepted deviations, carry a mark of the form
+      <code class="literal">§3.5v</code>. It refers to a section of notes that
+      are not part of this repository. Read such a mark as "there
+      was a longer argument": what the message needs to say it says
+      itself, and the rules that came out of those arguments are in
+      these books. A comment carries no such mark, and names no
+      document that is not in the tree. (A section sign behind the
+      name of a public standard, <code class="literal">ECMA<span class="nb">-2</span>62 §7.1.12.1</code>,
+      is that standard's own.)</p>
 </section>
 <section id="dev-change-commit" class="section">
 <h2 class="title"><span class="label">12.7. </span>The Commit</h2>
@@ -539,9 +541,11 @@ README: how to get the stage-<span class="n">2</span> corpus</code></pre>
 </section>
 <section id="dev-change-public-tree" class="section">
 <h3 class="title"><span class="label">12.8.7. </span>The tree is public and English, and names no document that is not in it</h3>
-<p class="para">No working note, no plan and no record of a session is
-        committed, and no new comment, fixture or commit names one;
-        the marks older comments carry
+<p class="para">Everything is written in English but the German set of
+        these books (<a class="xref" href="dev-books.html#dev-books-languages">Section 14.7</a>). No working
+        note, no plan and no record of a session is
+        committed, and no comment, fixture or commit names one;
+        the marks a few messages of the scripts still carry
         (<a class="xref" href="dev-change.html#dev-change-public">Section 12.6</a>) are what this rule
         ends. The reason for a rule is
         written with the rule. What goes wrong otherwise is small

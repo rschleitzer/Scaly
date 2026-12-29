@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 20. Tabellen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="fonts.html" title="Kapitel 19. Schriften und Zeichen">
+<link rel="next" href="numbering.html" title="Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../tables.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 20. Tabellen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="fonts.html" title="Kapitel 19. Schriften und Zeichen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="numbering.html" title="Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../tables.html">English</a></nav>
+</header>
+<main id="text">
+<section id="tables" class="chapter">
+<h1 class="title"><span class="label">Kapitel 20. </span>Tabellen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="tables.html#tables-objects"><span class="label">20.1. </span>Die Flow-Objekte einer Tabelle</a></li>
+<li class="section"><a href="tables.html#tables-plain"><span class="label">20.2. </span>Tabellenzeilen und Zellen</a></li>
+<li class="section"><a href="tables.html#tables-columns"><span class="label">20.3. </span>Spalten</a></li>
+<li class="section"><a href="tables.html#tables-cells"><span class="label">20.4. </span>Ränder, Rahmenlinien und Hintergründe</a></li>
+<li class="section"><a href="tables.html#tables-spans"><span class="label">20.5. </span>Zellen über mehrere Spalten und Tabellenzeilen</a></li>
+<li class="section"><a href="tables.html#tables-parts"><span class="label">20.6. </span>Lange Tabellen: Kopf und Fuß</a></li>
+<li class="section"><a href="tables.html#tables-pages"><span class="label">20.7. </span>Wenn eine Tabelle auf das Ende einer Seite trifft</a></li>
+<li class="section"><a href="tables.html#tables-model"><span class="label">20.8. </span>Vom Tabellenmodell zu Flow-Objekten</a></li>
+<li class="section"><a href="tables.html#tables-exercises"><span class="label">20.9. </span>Übungen</a></li>
+<li class="section"><a href="tables.html#tables-solutions"><span class="label">20.10. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.tables.1" class="indexterm"></span>Für Tabellen hat die Formatierungssprache die reichste Auswahl an
+    Flow-Objekten: die Tabelle selbst, ihre Teile, Spalten, Tabellenzeilen und
+    Zellen und die Rahmenlinien dazwischen. Dieses Kapitel baut für
+    einen kleinen eigenen Dokumenttyp Schritt für Schritt eine Tabelle auf:
+    zuerst nur Tabellenzeilen und Zellen, dann Spalten mit Breite und
+    Ausrichtung, Ränder, Rahmenlinien und Hintergründe, Zellen, die sich
+    über mehrere Spalten und Tabellenzeilen erstrecken, und zuletzt eine
+    Tabelle, die über mehrere Seiten läuft und auf jeder ihren Kopf
+    wiederholt. Unterwegs erfahren Sie, was dazzles PDF-Backend aus jedem
+    dieser Stücke macht und wo ein Stylesheet der Satzmaschine helfen
+    muss.</p>
+<section id="tables-objects" class="section">
+<h2 class="title"><span class="label">20.1. </span>Die Flow-Objekte einer Tabelle</h2>
+<p class="para">Eine Tabelle besteht aus Flow-Objekten von fünf Klassen, eines im
+      anderen. Eine sechste Klasse beschreibt eine Linie.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-1" class="indexterm"></span><code class="literal">table</code></td>
+<td class="entry">das Ganze: ein abgesetztes Flow-Objekt wie ein Absatz,
+              mit Abstand davor und danach</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-p</span>art</code></td>
+<td class="entry">eine Folge von Tabellenzeilen mit eigenem Kopf und
+              eigenem Fuß; eine Tabelle, die beides nicht braucht, kommt
+              ohne Tabellenteil aus</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>column</code></td>
+<td class="entry">nichts Sichtbares: Sie gibt an, wie breit eine Spalte
+              ist und was die Zellen der Spalte erben</td>
+</tr>
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-2" class="indexterm"></span><code class="literal">table<span class="nb">-r</span>ow</code></td>
+<td class="entry">eine Zeile aus Zellen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-3" class="indexterm"></span><code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">eine Zelle; ihr Inhalt sind abgesetzte Flow-Objekte,
+              gewöhnlich Absätze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>border</code></td>
+<td class="entry">eine Linie um die Tabelle oder an einer Kante einer
+              Zelle; sie ist nie Inhalt, sondern immer nur der Wert eines
+              Merkmals</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Nichts davon ist eine Tabelle des Dokuments. Ein Stylesheet kann
+      aus allem eine Tabelle erzeugen: aus den Zutaten eines Rezepts, aus
+      einem Stichwortverzeichnis, aus Elementen, die im Dokumenttyp
+      <code class="literal">table</code>, <code class="literal">row</code> und
+      <code class="literal">cell</code> heißen. Der letzte Fall ist der häufigste.
+      Um ihn geht es in diesem Kapitel, weil er die ganze Zuordnung
+      zeigt.</p>
+</section>
+<section id="tables-plain" class="section">
+<h2 class="title"><span class="label">20.2. </span>Tabellenzeilen und Zellen</h2>
+<p class="para">Das Dokument dieses Kapitels ist ein Merkblatt für einen
+      Gemüsegarten, <code class="filename">garden.xml</code>, mit zwei Tabellen. Sein
+      Dokumenttyp hat das einfachste Tabellenmodell, mit dem sich etwas
+      anfangen lässt: Spalten, die eine Breite und eine Ausrichtung angeben,
+      auf Wunsch einen Tabellenkopf und einen Tabellenfuß, Tabellenzeilen
+      und Zellen, die über mehrere Spalten oder über mehrere Tabellenzeilen
+      nach unten reichen dürfen.</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> leaflet [
+  <span class="d">&#60;!ELEMENT</span> leaflet (title, (para | table)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> table   (col+, head?, row+, foot?)&#62;
+  <span class="d">&#60;!ELEMENT</span> col     EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> col
+            width   CDATA               <span class="k">#REQUIRED</span>
+            align   (start|center|end)  <span class="s">"start"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> head    (row+)&#62;
+  <span class="d">&#60;!ELEMENT</span> foot    (row+)&#62;
+  <span class="d">&#60;!ELEMENT</span> row     (cell+)&#62;
+  <span class="d">&#60;!ELEMENT</span> cell    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> cell
+            across  CDATA               <span class="s">"1"</span>
+            down    CDATA               <span class="s">"1"</span>
+            column  CDATA               <span class="k">#IMPLIED</span>&#62;
+]&#62;
+&#60;<span class="t">leaflet</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Kitchen Garden&#60;/<span class="t">title</span>&#62;
+
+  &#60;<span class="t">para</span>&#62;What goes into which bed this year.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">table</span>&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"26mm"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"34mm"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"34mm"</span>/&#62;
+    &#60;<span class="t">head</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Bed&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Spring&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Summer&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">head</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">down</span>=<span class="s">"2"</span>&#62;By the wall&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Peas&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Lettuce&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">column</span>=<span class="s">"2"</span> <span class="a">across</span>=<span class="s">"2"</span>&#62;Broad beans, all season&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;By the gate&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Radishes&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Leeks&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+  &#60;/<span class="t">table</span>&#62;
+
+  &#60;<span class="t">para</span>&#62;What to sow, and when.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">table</span>&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"28mm"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"18mm"</span> <span class="a">align</span>=<span class="s">"center"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"22mm"</span> <span class="a">align</span>=<span class="s">"center"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"1*"</span>/&#62;
+    &#60;<span class="t">head</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Plant&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Sow&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Harvest&#60;/<span class="t">cell</span>&#62;
+           &#60;<span class="t">cell</span>&#62;Remarks&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">head</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Broad beans&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;March&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;July&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Stand the cold; sow as soon as the soil can be
+           worked.&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    ...
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Garlic&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;October&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;July&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Plant the cloves a hand apart.&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">foot</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">across</span>=<span class="s">"4"</span>&#62;Months are for a mild climate.&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">foot</span>&#62;
+  &#60;/<span class="t">table</span>&#62;
+
+  &#60;<span class="t">para</span>&#62;Where winters are hard, wait two weeks with everything.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">leaflet</span>&#62;</code></pre>
+<p class="para">Das erste Stylesheet, <code class="filename">plain.dsl</code>, macht daraus
+      das Mindeste, was noch eine Tabelle ist. Nach Regeln für die Seite, den
+      Titel und die Absätze, wie sie im Lehrgang oft vorkamen,
+      enthält es diese vier:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    (process-children)))
+
+(<span class="k">element</span> col
+  (<span class="k">make</span> table-column
+    <span class="a">width:</span> <span class="n">30mm</span>))
+
+(<span class="k">element</span> row
+  (<span class="k">make</span> table-row
+    (process-children)))
+
+(<span class="k">element</span> cell
+  (<span class="k">make</span> table-cell
+    (<span class="k">make</span> paragraph
+      (process-children))))</code></pre>
+<p class="para">Aus jedem Element des Modells wird das entsprechende Flow-Objekt.
+      Jede Spalte ist 30 mm breit, gleich was im Dokument steht, und der
+      Inhalt einer Zelle ist ein einziger Absatz. Die Elemente
+      <code class="literal">head</code> und <code class="literal">foot</code> haben keine Regel;
+      ihre Tabellenzeilen werden deshalb verarbeitet wie die anderen
+      (<a class="xref" href="rules.html#rules-none">Abschnitt 8.2</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o plain.fot -d plain.dsl xml.dcl garden.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">table</span>&#62;
+&#60;<span class="t">table.before-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table.after-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table.before-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table.after-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">width</span>=<span class="s">"85.039pt"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"2"</span> <span class="a">width</span>=<span class="s">"85.039pt"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"3"</span> <span class="a">width</span>=<span class="s">"85.039pt"</span>/&#62;
+&#60;<span class="t">table-row</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">table-cell</span> <span class="a">column-number</span>=<span class="s">"1"</span>&#62;
+&#60;<span class="t">table-cell.before-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.before-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Bed&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">table-cell</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+...</code></pre>
+<p class="para">Der Flow-Objekt-Baum einer Tabelle ist lang, und es lohnt sich zu
+      wissen, was darin steht. Eine <code class="literal">table</code> beginnt mit
+      ihren vier Rahmenlinien, die hier fehlen, und ebenso eine Zelle. Dann
+      folgen die Spalten, von der Satzmaschine nummeriert. Zu jeder Zelle
+      ist angegeben, in welcher Spalte sie steht. Und um die Zellen legt die
+      Satzmaschine eigene Elemente <code class="literal">sequence</code>: Über sie
+      erhält eine Zelle, was ihre Spalte und ihre Tabellenzeile angegeben
+      haben, wie die nächsten Abschnitte zeigen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.xml</kbd></pre>
+<p class="para">Die Seite zeigt zwei Tabellen ohne eine einzige Linie: drei und
+      vier Spalten Text, und jede Spalte beginnt 30 mm hinter der vorigen;
+      vier Spalten zusammen sind 2 mm breiter als der Text der Seite. Ist ein Text
+      länger, als seine Spalte breit ist, wie die meisten Bemerkungen der
+      zweiten Tabelle, so wird er innerhalb der Spalte in Zeilen umbrochen,
+      und die Tabellenzeile ist so hoch wie ihre höchste Zelle. Eine Zelle
+      ist eine kleine Seite für sich: Was in ihr steht, wird auf die Breite
+      der Zelle gesetzt.</p>
+<p class="para">An einer Stelle ist die erste Tabelle falsch. <span class="quote">„Broad beans,
+      all season“</span> (dicke Bohnen, die ganze Saison) steht in der
+      ersten Spalte unter <span class="quote">„By the wall“</span> (an der Mauer); im
+      Dokument ist die Zelle für die zweite und dritte Spalte bestimmt.
+      Das Stylesheet beachtet die Attribute der Zellen noch nicht;
+      <a class="xref" href="tables.html#tables-spans">Abschnitt 20.5</a> bringt das in Ordnung.</p>
+</section>
+<section id="tables-columns" class="section">
+<h2 class="title"><span class="label">20.3. </span>Spalten</h2>
+<p class="para"><span id="tables-columns-indexterm-1" class="indexterm"></span><span id="tables-columns-indexterm-2" class="indexterm"></span>Die Breite einer Spalte ist das Merkmal <span id="tables-columns-indexterm-3" class="indexterm"></span><code class="literal">width:</code>
+      ihrer <span id="tables-columns-indexterm-4" class="indexterm"></span><code class="literal">table-<wbr>column</code>. Sie ist eine Länge oder ein
+      Anteil an dem, was übrig bleibt, wenn die Spalten mit einer Länge
+      ihren Teil bekommen haben: <span id="tables-columns-indexterm-5" class="indexterm"></span><code class="literal">(table<span class="nb">-u</span>nit 1)</code> ist ein
+      Anteil, <code class="literal">(table<span class="nb">-u</span>nit 2)</code> sind zwei. Im Dokument steht
+      eine Breite als <code class="literal">28mm</code> oder als <code class="literal">1*</code>, und
+      das Stylesheet <code class="filename">columns.dsl</code> hat eine Prozedur, die
+      aus einer solchen Zeichenkette das eine oder das andere macht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (width-of col)
+  (<span class="k">let*</span> ((text (attribute-string <span class="s">"width"</span> col))
+         (end  (string-length text)))
+    (<span class="k">if</span> (equal? (substring text (- end <span class="n">1</span>) end) <span class="s">"*"</span>)
+        (table-unit (string-&#62;number (substring text <span class="n">0</span> (- end <span class="n">1</span>))))
+        (* (string-&#62;number (substring text <span class="n">0</span> (- end <span class="n">2</span>))) <span class="n">1mm</span>))))
+
+(<span class="k">element</span> col
+  (<span class="k">make</span> table-column
+    <span class="a">width:</span> (width-of (current-node))
+    <span class="a">quadding:</span> (string-&#62;symbol (attribute-string <span class="s">"align"</span>))))</code></pre>
+<p class="para">Die Prozedur zerlegt die Zeichenkette mit
+      <code class="literal">substring</code>: Ist das letzte Zeichen ein Sternchen, so
+      ist das, was davor steht, die Zahl der Anteile. Wenn nicht, gelten die
+      letzten beiden Zeichen als <code class="literal">mm</code>, und der Rest wird
+      mit einem Millimeter multipliziert. (Ein Attribut ist immer eine
+      Zeichenkette, und eine Länge lässt sich nicht in einem Schritt aus
+      einer Zeichenkette lesen; sie entsteht aus einer Zahl und einer
+      Maßeinheit wie in
+      <a class="xref" href="quantities.html">Kapitel 6, „Größen, Symbole und Schlüsselwörter“</a>.)</p>
+<p class="para"><span id="tables-columns-indexterm-6" class="indexterm"></span>Die Regel für <code class="literal">col</code> gibt ein zweites Merkmal an,
+      und dieses gehört nicht der Spalte selbst.
+      <span id="tables-columns-indexterm-7" class="indexterm"></span><code class="literal">quadding:</code> ist ein geerbtes Merkmal von Absätzen.
+      Steht es an einer <code class="literal">table-<wbr>column</code>, so erben es die
+      Zellen dieser Spalte, obwohl die Zellen in keinem Baum innerhalb der
+      Spalte liegen: Die Spalte steht vor den Tabellenzeilen, und die Zellen
+      stehen in den Tabellenzeilen. Nur an dieser einen Stelle folgt die
+      Vererbung nicht dem Baum der Flow-Objekte. Der Dokumenttyp erlaubt die
+      Ausrichtungen <code class="literal">start</code>, <code class="literal">center</code> und
+      <code class="literal">end</code>. Genau diese Symbole nimmt
+      <code class="literal">quadding:</code> als Wert, und so ist
+      <code class="literal">string<span class="nb">-&#62;</span>symbol</code> schon die ganze Übersetzung.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">width</span>=<span class="s">"73.701pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"2"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"3"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-row</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">quadding</span>=<span class="s">"start"</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">table-cell</span> <span class="a">column-number</span>=<span class="s">"1"</span>&#62;
+...</code></pre>
+<p class="para">Die Breiten der Spalten stehen nun in Punkt da, und die erste
+      <code class="literal">sequence</code> um eine Zelle trägt das
+      <code class="literal">quadding</code> ihrer Spalte. Auf der Seite füllt die
+      zweite Tabelle die Breite des Texts: Ihre vierte Spalte, die mit
+      <code class="literal">1*</code>, nimmt, was die anderen drei übrig lassen, und
+      die Bemerkungen brauchen nur dann zwei Zeilen, wenn sie lang sind. Die
+      Monate in den beiden mittleren Spalten stehen zentriert.</p>
+<p class="para">Noch dreierlei zu den Breiten, in Kürze. Erzeugt ein Stylesheet
+      für eine Tabelle überhaupt keine <code class="literal">table-<wbr>column</code>, so
+      bekommt sie gleich breite Spalten, so viele, wie ihre Tabellenzeilen
+      Zellen haben. Eine Tabelle ist so breit wie der Text um sie herum, es
+      sei denn, sie hat nur Spalten mit Längen wie die erste Tabelle des
+      Merkblatts; dann ist sie so breit wie diese zusammen. Und das Merkmal
+      <span id="tables-columns-indexterm-8" class="indexterm"></span><code class="literal">table-<wbr>width:</code> der <code class="literal">table</code> gibt ihr
+      unmittelbar eine Breite. Eine Tabelle, die schmaler ist als der Text,
+      steht am Anfang der Zeile oder, mit
+      <code class="literal">display-<wbr>alignment: 'center</code>, in der Mitte.</p>
+</section>
+<section id="tables-cells" class="section">
+<h2 class="title"><span class="label">20.4. </span>Ränder, Rahmenlinien und Hintergründe</h2>
+<p class="para"><span id="tables-cells-indexterm-1" class="indexterm"></span><span id="tables-cells-indexterm-2" class="indexterm"></span><span id="tables-cells-indexterm-3" class="indexterm"></span><span id="tables-cells-indexterm-4" class="indexterm"></span><span id="tables-cells-indexterm-5" class="indexterm"></span><span id="tables-cells-indexterm-6" class="indexterm"></span><span id="tables-cells-indexterm-7" class="indexterm"></span><span id="tables-cells-indexterm-8" class="indexterm"></span>Eine Tabelle ohne Linien ist selten das, was man will, und Text,
+      der die Kante seiner Zelle berührt, nie. Das Stylesheet
+      <code class="filename">borders.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> shade
+  (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>)
+         <span class="n">0.85</span> <span class="n">0.9</span> <span class="n">0.85</span>))
+
+(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+    (process-children)))
+
+(<span class="k">element</span> (head row)
+  (<span class="k">make</span> table-row
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> cell
+  (<span class="k">let</span> ((heading? (have-ancestor? <span class="s">"head"</span>)))
+    (<span class="k">make</span> table-cell
+      <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-row-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0.3pt</span>)
+      <span class="a">cell-after-column-border:</span> (<span class="k">if</span> (last-sibling?)
+                                    <span class="n">#f</span>
+                                    (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0.3pt</span>))
+      <span class="a">cell-background?:</span> heading?
+      <span class="a">background-color:</span> (<span class="k">if</span> heading? shade <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph
+        (process-children)))))</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="tables-cells-indexterm-9" class="indexterm"></span>Ränder</dt>
+<dd class="listitem"><p class="para">Die vier Merkmale <code class="literal">cell<span class="nb">-.</span>..<span class="nb">-m</span>argin:</code> halten
+            den Inhalt einer Zelle von ihren Kanten fern. In den Namen steht
+            nicht <span class="quote">„oben“</span> und <span class="quote">„links“</span>. Sie geben
+            an, wo die Kante in der Ordnung der Tabelle liegt:
+            <code class="literal">before<span class="nb">-r</span>ow</code> ist die Kante zur vorigen
+            Tabellenzeile hin, also oben; <code class="literal">after<span class="nb">-r</span>ow</code> ist
+            unten; <code class="literal">before-<wbr>column</code> ist die Kante zur
+            vorigen Spalte hin, in einem Text, der von links nach rechts
+            läuft, also links; <code class="literal">after-<wbr>column</code> ist
+            rechts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tables-cells-indexterm-10" class="indexterm"></span>Rahmenlinien</dt>
+<dd class="listitem"><p class="para"><span id="tables-cells-indexterm-11" class="indexterm"></span><code class="literal">table-<wbr>border:</code> ist die Linie um die ganze
+            Tabelle. Eine Zelle hat vier eigene Rahmenlinien, benannt wie
+            ihre Ränder: <span id="tables-cells-indexterm-12" class="indexterm"></span><code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>border:</code> und die
+            drei verwandten Merkmale. Der Wert ist jeweils
+            <code class="literal">#f</code> für keine Linie, <code class="literal">#t</code> für
+            eine einfache Linie oder ein an Ort und Stelle erzeugtes
+            Flow-Objekt <span id="tables-cells-indexterm-13" class="indexterm"></span><code class="literal">table-<wbr>border</code> mit einer eigenen
+            <code class="literal">line<span class="nb">-t</span>hickness:</code> und, wenn gewünscht, einer
+            eigenen <code class="literal">color:</code>. Hier zeichnet jede Zelle eine
+            dünne Linie unter sich und, wenn sie nicht die letzte ihrer
+            Tabellenzeile ist, eine rechts von sich. Die Linien über der
+            ersten Tabellenzeile und links der ersten Spalte bleiben der
+            Rahmenlinie der Tabelle überlassen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tables-cells-indexterm-14" class="indexterm"></span>Hintergründe</dt>
+<dd class="listitem"><p class="para">Eine Zelle wird mit ihrer
+            <span id="tables-cells-indexterm-15" class="indexterm"></span><code class="literal">background-<wbr>color:</code> gefüllt, wenn
+            <span id="tables-cells-indexterm-16" class="indexterm"></span><code class="literal">cell<span class="nb">-b</span>ackground?:</code> wahr ist. Hier werden beide
+            zusammen angegeben, und das hat einen Grund:
+            <code class="literal">background-<wbr>color:</code> wird geerbt, und ein Absatz
+            malt seine Zeilen auf die Hintergrundfarbe, die er erbt. Wäre
+            die Farbe für jede Zelle angegeben und der Schalter nur für den
+            Tabellenkopf, so stünde der Text aller anderen Zellen
+            auf grauen Streifen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tabellenzeilen</dt>
+<dd class="listitem"><p class="para">Eine <span id="tables-cells-indexterm-17" class="indexterm"></span><code class="literal">table<span class="nb">-r</span>ow</code> hat weder Linien noch
+            Ränder. Die geerbten Merkmale aber, die sie angibt, erben ihre
+            Zellen; auf diesem Weg macht die Regel für eine Zeile im
+            Tabellenkopf deren Zellen fett.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">table-row</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">quadding</span>=<span class="s">"start"</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">table-cell</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">...</span>&#62;
+&#60;<span class="t">table-cell.before-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-row-border</span> <span class="a">line-thickness</span>=<span class="s">".3pt"</span>/&#62;
+&#60;<span class="t">table-cell.before-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-column-border</span> <span class="a">line-thickness</span>=<span class="s">".3pt"</span>/&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Bed&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">table-cell</span>&#62;
+...</code></pre>
+<p class="para">Die zweite <code class="literal">sequence</code> um eine Zelle ist die der
+      Tabellenzeile: Sie trägt die Schriftstärke. Auf der Seite stehen beide
+      Tabellen nun in einem Rahmen von einem Punkt Dicke, mit dünnen Linien
+      zwischen ihren Tabellenzeilen und Spalten. Die Zellen im Tabellenkopf
+      sind fett auf blassem Grün, und der Text hält Abstand von den Linien.
+      Die verirrte Zelle der ersten Tabelle steht noch immer, wo sie
+      stand.</p>
+</section>
+<section id="tables-spans" class="section">
+<h2 class="title"><span class="label">20.5. </span>Zellen über mehrere Spalten und Tabellenzeilen</h2>
+<p class="para"><span id="tables-spans-indexterm-1" class="indexterm"></span>Mit <span id="tables-spans-indexterm-2" class="indexterm"></span><code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code> erstreckt sich eine
+      Zelle über mehrere Spalten, mit <span id="tables-spans-indexterm-3" class="indexterm"></span><code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code>
+      nach unten über mehrere Tabellenzeilen. Im Dokument kommt beides vor:
+      Das Beet an der Mauer ist eine einzige Zelle für zwei Tabellenzeilen,
+      und die dicken Bohnen nehmen beide Jahreszeiten ein.</p>
+<pre class="programlisting">
+<code class="language-xml">    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">down</span>=<span class="s">"2"</span>&#62;By the wall&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Peas&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Lettuce&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">column</span>=<span class="s">"2"</span> <span class="a">across</span>=<span class="s">"2"</span>&#62;Broad beans, all season&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;</code></pre>
+<p class="para">Die zweite dieser Tabellenzeilen zeigt das Einzige an Tabellen,
+      was die Satzmaschine Ihnen nicht abnimmt. Eine Zelle ohne Angabe steht
+      in der Spalte hinter der vorigen Zelle, und die erste Zelle einer
+      Tabellenzeile steht in der ersten Spalte. Dass eine Zelle aus einer
+      früheren Tabellenzeile in diese hinunterreicht, wird nicht
+      berücksichtigt, und die Norm sagt das ausdrücklich: Hat eine frühere
+      Tabellenzeile Zellen, die sich über mehr als eine Tabellenzeile
+      erstrecken, so <em class="emphasis">müssen</em> die Zellen der
+      Tabellenzeilen darunter mit dem Merkmal
+      <span id="tables-spans-indexterm-4" class="indexterm"></span><code class="literal">column-<wbr>number:</code> angeben, wo sie stehen. Deshalb darf
+      eine Zelle in diesem Dokumenttyp ihre Spalte nennen, und das
+      Stylesheet <code class="filename">spans.dsl</code> berechnet die Spalte jeder
+      Zelle:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (number-of name node)
+  (string-&#62;number (attribute-string name node)))
+
+(<span class="k">define</span> (column-of cell)
+  (<span class="k">let</span> ((named  (attribute-string <span class="s">"column"</span> cell))
+        (before (ipreced cell)))
+    (<span class="k">cond</span> (named (string-&#62;number named))
+          ((node-list-empty? before) <span class="n">1</span>)
+          (<span class="k">else</span> (+ (column-of before) (number-of <span class="s">"across"</span> before))))))</code></pre>
+<p class="para"><code class="literal">column<span class="nb">-o</span>f</code> ist eine Rekursion entlang einer
+      Tabellenzeile, von einer Zelle zurück bis zur ersten. Die Spalte einer
+      Zelle ist die, die das Dokument nennt. Nennt es keine und steht keine
+      Zelle davor, so ist es die erste. Andernfalls ist es die Spalte der
+      vorigen Zelle plus die Zahl der Spalten, die jene Zelle einnimmt.
+      <code class="literal">ipreced</code> liefert den Knoten, der unter den
+      Geschwistern eines Knotens unmittelbar vor ihm steht, oder die leere
+      Knotenliste.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> thin
+  (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0.3pt</span>))
+
+(<span class="k">element</span> cell
+  (<span class="k">let</span> ((heading? (have-ancestor? <span class="s">"head"</span>)))
+    (<span class="k">make</span> table-cell
+      <span class="a">column-number:</span> (column-of (current-node))
+      <span class="a">n-columns-spanned:</span> (number-of <span class="s">"across"</span> (current-node))
+      <span class="a">n-rows-spanned:</span> (number-of <span class="s">"down"</span> (current-node))
+      <span class="a">cell-row-alignment:</span> 'center
+      <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-before-row-border:</span> thin
+      <span class="a">cell-after-row-border:</span> thin
+      <span class="a">cell-before-column-border:</span> thin
+      <span class="a">cell-after-column-border:</span> thin
+      <span class="a">cell-background?:</span> heading?
+      <span class="a">background-color:</span> (<span class="k">if</span> heading? shade <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph
+        (process-children)))))</code></pre>
+<p class="para"><span id="tables-spans-indexterm-5" class="indexterm"></span>Die Regel für eine Zelle teilt der Satzmaschine nun für jede Zelle
+      die Spalte mit und dazu, über wie viele Spalten und Tabellenzeilen sie
+      sich erstreckt. (Die Attribute <code class="literal">across</code> und
+      <code class="literal">down</code> sind immer da, denn der Dokumenttyp gibt ihnen
+      den Vorgabewert 1.) Die Regel zeichnet alle vier Rahmenlinien jeder
+      Zelle. Denn sobald es Zellen über mehrere Spalten und Tabellenzeilen
+      gibt, ist eine Zelle nicht mehr unbedingt die letzte ihrer Tabellenzeile,
+      wenn sie das letzte Kind ihres <code class="literal">row</code> ist. Eine
+      Rahmenlinie ist ein Wert, und <code class="literal">thin</code> gibt dem Wert,
+      der viermal gebraucht wird, einen Namen. Außerdem gibt die Regel
+      <span id="tables-spans-indexterm-6" class="indexterm"></span><code class="literal">cell<span class="nb">-r</span>ow-<wbr>alignment:</code> an. Dieses Merkmal bestimmt, wo
+      der Inhalt einer Zelle steht, wenn die Tabellenzeile höher ist als er:
+      <code class="literal">'start</code>, <code class="literal">'center</code> oder
+      <code class="literal">'end</code>.</p>
+<p class="para">Die Zellen im Flow-Objekt-Baum tragen inzwischen so viele
+      Merkmale, dass ihre Zeilen schwer zu lesen sind. Ohne
+      <code class="option"><span class="nb">-o</span></code> wird der Baum nach <code class="filename">garden.fot</code>
+      geschrieben, und <b class="command">grep</b> sucht die Zellen heraus, die
+      sich über mehrere Spalten oder Tabellenzeilen erstrecken:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d spans.dsl xml.dcl garden.xml; grep -o 'number="." n-[^ ]*' garden.fot</kbd>
+<samp class="computeroutput">number="1" n-rows-spanned="2"
+number="2" n-columns-spanned="2"
+number="1" n-columns-spanned="4"</samp></pre>
+<p class="para">Auf der Seite stimmt die erste Tabelle endlich. <span class="quote">„By the
+      wall“</span> steht in einer Zelle, die zwei Tabellenzeilen hoch ist,
+      auf halber Höhe; daneben stehen <span class="quote">„Peas“</span> (Erbsen) und
+      <span class="quote">„Lettuce“</span> (Salat) und darunter, in einer Zelle so breit
+      wie diese beiden, <span class="quote">„Broad beans, all season“</span>. In der
+      zweiten Tabelle ist der Tabellenfuß eine einzige Zelle über alle vier
+      Spalten, und die Pflanzen, deren Bemerkungen zwei Zeilen brauchen,
+      stehen in der Mitte ihrer Tabellenzeilen.</p>
+<p class="para">Was ohne die Nummer der Spalte geschieht, haben die Seiten der
+      früheren Stylesheets in milder Form gezeigt. Mit Rahmenlinien und
+      Hintergründen an Zellen, die nach unten reichen, ist es schlimmer: Die
+      Zelle ohne Nummer wird dorthin gesetzt, wo die hinunterreichende Zelle
+      schon steht, eine über die andere. Sieht eine Tabelle mit Zellen über
+      mehrere Tabellenzeilen zerrissen aus, so suchen Sie nach einer Zelle,
+      der ihre Spalte nicht mitgeteilt wurde.</p>
+</section>
+<section id="tables-parts" class="section">
+<h2 class="title"><span class="label">20.6. </span>Lange Tabellen: Kopf und Fuß</h2>
+<p class="para"><span id="tables-parts-indexterm-1" class="indexterm"></span><span id="tables-parts-indexterm-2" class="indexterm"></span><span id="tables-parts-indexterm-3" class="indexterm"></span>Eine Tabelle, die länger ist als der Rest der Seite, geht auf der
+      nächsten weiter. Sie wird zwischen zwei Tabellenzeilen geteilt; eine
+      Tabellenzeile selbst wird nur dann zerschnitten, wenn keine Seite sie
+      fassen könnte (<a class="xref" href="tables.html#tables-pages">Abschnitt 20.7</a>). Damit auch auf der
+      zweiten Seite zu sehen ist, was die Spalten bedeuten, sollte der
+      Tabellenkopf dort noch einmal stehen, und dafür gibt es
+      <span id="tables-parts-indexterm-4" class="indexterm"></span><code class="literal">table<span class="nb">-p</span>art</code>. Das Stylesheet
+      <code class="filename">leaflet.dsl</code> ist <code class="filename">spans.dsl</code>
+      mit Seiten von nur 105 mm Höhe und mit diesen geänderten oder neuen
+      Regeln:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+    <span class="a">space-after:</span> <span class="n">4pt</span>
+    (<span class="k">make</span> table-part
+      (process-children))))
+
+(<span class="k">element</span> (head row)
+  (<span class="k">make</span> table-row
+    <span class="a">label:</span> 'header
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> (foot row)
+  (<span class="k">make</span> table-row
+    <span class="a">label:</span> 'footer
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))</code></pre>
+<p class="para"><span id="tables-parts-indexterm-5" class="indexterm"></span>Ein <code class="literal">table<span class="nb">-p</span>art</code> hat drei Stellen für
+      Tabellenzeilen: seinen Kopf, seinen Fuß und das, was die Norm seinen
+      Hauptport nennt, den Tabellenkörper. In den Kopf oder den Fuß kommt
+      eine Tabellenzeile, indem sie es angibt:
+      <code class="literal">label: 'header</code>, <code class="literal">label: 'footer</code>.
+      <span id="tables-parts-indexterm-6" class="indexterm"></span><code class="literal">label:</code> ist kein Merkmal von Tabellenzeilen. Jedes
+      <code class="literal">make</code> nimmt es an, und es schickt das Flow-Objekt an
+      die Stelle mit diesem Namen im nächstgelegenen umgebenden
+      Flow-Objekt, das eine solche hat. Die Tabellenzeilen ohne diese
+      Angabe bilden den Tabellenkörper. Im Flow-Objekt-Baum sind die drei Stellen eigene
+      Elemente:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">table-part</span>&#62;
+&#60;<span class="t">table-part.principal</span>&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">width</span>=<span class="s">"73.701pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"2"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"3"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-row</span>&#62;
+...
+&#60;/<span class="t">table-part.principal</span>&#62;
+&#60;<span class="t">table-part.header</span>&#62;
+&#60;<span class="t">table-row</span>&#62;
+...
+&#60;/<span class="t">table-part.header</span>&#62;
+&#60;<span class="t">table-part.footer</span>&#62;
+&#60;/<span class="t">table-part.footer</span>&#62;
+&#60;/<span class="t">table-part</span>&#62;
+&#60;/<span class="t">table</span>&#62;</code></pre>
+<p class="para">Beachten Sie, dass die Spalten nun innerhalb des
+      <code class="literal">table<span class="nb">-p</span>art</code> erzeugt werden. Breiten erreichen die
+      Zellen auch von Spalten aus, die unmittelbar in der
+      <code class="literal">table</code> erzeugt werden. Was eine Spalte dagegen an
+      ihre Zellen vererbt, hier die Ausrichtung, erreicht nur die Zellen des
+      Tabellenteils, in dem die Spalte steht.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o leaflet.pdf -d leaflet.dsl xml.dcl garden.xml</kbd></pre>
+<p class="para">Das Merkblatt hat drei Seiten. Die erste enthält den Titel, die
+      Tabelle der Beete und von der zweiten Tabelle den Tabellenkopf und die
+      ersten beiden Pflanzen. Dort schließt sich der Rahmen der Tabelle
+      unter der letzten Tabellenzeile der Seite, und er beginnt neu über dem
+      Tabellenkopf der nächsten. Die zweite Seite beginnt wieder mit dem
+      Tabellenkopf, fett auf blassem Grün, und enthält die Pflanzen vom
+      Lauch bis zum Spinat. Auf der dritten stehen der Tabellenkopf zum
+      dritten Mal, der Knoblauch und der Tabellenfuß, kursiv über alle
+      Spalten, danach der Schlussabsatz.</p>
+<p class="para">Der Kopf wird auf jeder Seite wiederholt, auf die der Tabellenteil
+      reicht. Für den Fuß gilt das nicht: dazzle setzt ihn einmal, hinter
+      der letzten Tabellenzeile.<sup class="footnote-call"><a id="tables-parts-footnote-1-call" href="tables.html#tables-parts-footnote-1" role="doc-noteref">1</a></sup></p>
+</section>
+<section id="tables-pages" class="section">
+<h2 class="title"><span class="label">20.7. </span>Wenn eine Tabelle auf das Ende einer Seite trifft</h2>
+<p class="para"><span id="tables-pages-indexterm-1" class="indexterm"></span><span id="ix.tables-pages.1" class="indexterm"></span>Drei Dinge geschehen, wenn eine Tabelle auf das Ende einer Seite
+      trifft, und um alle drei kümmert sich die Satzmaschine
+      ungefragt.</p>
+<p class="para"><em class="emphasis">Die Linien der Tabelle selbst.</em> Die eigenen
+      Rahmenlinien einer Tabelle, die um alle ihre Tabellenzeilen laufen
+      (<a class="xref" href="tables.html#tables-cells">Abschnitt 20.4</a>), werden für jedes ihrer Stücke
+      gezeichnet: die Linie hinter der letzten Tabellenzeile auch unter der
+      letzten Tabellenzeile einer Seite, nach der die Tabelle weitergeht,
+      und die Linie vor der ersten Tabellenzeile auch über dem Tabellenkopf,
+      wenn er noch einmal gesetzt wird. Das Skript
+      <code class="filename">ruled.sh</code> (<a class="xref" href="paragraphs.html#paragraphs-boxes">Abschnitt 17.11</a>)
+      gibt die Linien einer Seitenbeschreibung aus; von denen des Merkblatts
+      sind es hier die waagerechten, die 1 Punkt dick sind, wie es die
+      Rahmenlinie der Tabelle verlangt:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o leaflet.json -d leaflet.dsl xml.dcl garden.xml &#38;&#38; sh ruled.sh leaflet.json | awk '$1 == "page" || ($3 == $6 &#38;&#38; $8 == 1000)' </kbd>
+page
+line 42 87 to 308 87 of 1000
+line 42 155 to 308 155 of 1000
+line 42 180 to 377 180 of 1000
+line 42 244 to 377 244 of 1000
+page
+line 42 42 to 377 42 of 1000
+line 42 238 to 377 238 of 1000
+page
+line 42 42 to 377 42 of 1000
+line 42 93 to 377 93 of 1000</pre>
+<p class="para">Auf der ersten Seite steht die erste Tabelle zwischen 87 und 155
+      Punkt und der Anfang der zweiten von 180 bis 244. Die zweite Seite
+      enthält ein Stück der zweiten Tabelle von 42 bis 238 und die dritte
+      deren Rest. Jedes Stück hat seine Linie darüber und seine Linie
+      darunter.</p>
+<p class="para"><span id="tables-pages-indexterm-3" class="indexterm"></span><em class="emphasis">Der Tabellenkopf und die erste Tabellenzeile.</em>
+      Der Kopf eines Tabellenteils ist nie das Letzte auf einer Seite: Er
+      bleibt bei der ersten Zeile des Tabellenkörpers, und beide kommen
+      zusammen auf die nächste Seite. Soll eine Tabelle als Ganzes auf einer
+      Seite bleiben, so gibt man <code class="literal">keep: 'page</code> an wie bei
+      jedem abgesetzten Flow-Objekt
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>).</p>
+<p class="para"><em class="emphasis">Eine Tabellenzeile, die auf keine Seite
+      passt.</em> Eine Tabellenzeile kommt als Ganzes auf die nächste
+      Seite, solange eine Seite sie fassen kann. Ist sie höher als eine
+      Seite, so wird sie in Teilen gesetzt: von jeder Zelle so viel, wie die
+      Seite fasst, bis zu einer Stelle, an der in der Zelle eine Zeile oder
+      ein Block beginnt, und der Rest unter dem Tabellenkopf auf der
+      nächsten Seite. Das Dokument <code class="filename">stores.xml</code> enthält
+      eine solche Tabellenzeile:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">stores</span>&#62;
+  &#60;<span class="t">head</span>&#62;&#60;<span class="t">name</span>&#62;Store&#60;/<span class="t">name</span>&#62;&#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;What to know of it&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Lamp oil&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Forty gallons, in the cellar of the tower.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">item</span>&#62;
+  &#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Wicks&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Trim one every evening before the lamp is lit.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Change it when it has burnt down to a finger's breadth.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;The spare ones hang dry in the lamp room, never in the
+        cellar.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Order new ones in March, with the oil.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;A wick that smokes is cut too long or stands too high.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Keep the scissors with the wicks and use them for nothing
+        else.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">item</span>&#62;
+  &#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Glass&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Ask for Lighthousekeeperslampglasscylinder at the
+      chandler's.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">item</span>&#62;
+&#60;/<span class="t">stores</span>&#62;</code></pre>
+<p class="para">Das Stylesheet <code class="filename">parts.dsl</code> setzt es auf Seiten,
+      die zehn Zeilen fassen, in einer Tabelle mit einem Rahmen von 1,5
+      Punkt und einem Tabellenkopf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> stores
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">90mm</span>
+    <span class="a">page-height:</span> <span class="n">55mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">8mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">8mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    (<span class="k">make</span> table
+      <span class="a">before-row-border:</span> thick
+      <span class="a">after-row-border:</span> thick
+      <span class="a">before-column-border:</span> thick
+      <span class="a">after-column-border:</span> thick
+      (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">1</span> <span class="a">width:</span> <span class="n">20mm</span>)
+      (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">50mm</span>)
+      (<span class="k">make</span> table-part
+        (process-children)))))
+
+(<span class="k">element</span> head
+  (<span class="k">make</span> table-row
+    <span class="a">label:</span> 'header
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o parts.json -d parts.dsl xml.dcl stores.xml &#38;&#38; sh lines.sh parts.json | grep -v "^line"</kbd>
+page
+  31   31  Store What to know of it
+  31   42  Lamp oil Forty gallons, in the cellar of the
+  88   53  tower.
+  31   64  Wicks Trim one every evening before
+  88   75  the lamp is lit.
+  88   86  Change it when it has burnt down
+  88   97  to a finger's breadth.
+  88  108  The spare ones hang dry in the
+  88  119  lamp room, never in the cellar.
+  88  130  Order new ones in March, with
+page
+  31   31  Store What to know of it
+  88   42  the oil.
+  88   53  A wick that smokes is cut too long
+  88   64  or stands too high.
+  88   75  Keep the scissors with the wicks
+  88   86  and use them for nothing else.
+  31   97  Glass Ask for
+  88  108  Lighthousekeeperslampglasscylin
+  88  119  der at the chandler's.</pre>
+<p class="para">Die Tabellenzeile mit den Dochten (Wicks) beginnt in der vierten
+      Zeile der ersten Seite und würde zwölf Zeilen brauchen. Sieben Zeilen
+      ihrer zweiten Zelle stehen auf der ersten Seite; die letzte davon ist
+      die erste Zeile eines Absatzes. Die übrigen fünf folgen auf der
+      zweiten Seite unter dem Tabellenkopf, und der Name in der ersten Zelle
+      wird nicht wiederholt. Der Rahmen der Tabelle wird unter dem ersten
+      Teil geschlossen und über dem Tabellenkopf neu begonnen wie bei jedem
+      anderen Seitenumbruch:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o ruled.json -d parts.dsl xml.dcl stores.xml &#38;&#38; sh ruled.sh ruled.json | awk '$1 == "page" || ($3 == $6 &#38;&#38; $8 == 1500)' </kbd>
+page
+line 28 22 to 226 22 of 1500
+line 28 132 to 226 132 of 1500
+page
+line 28 22 to 226 22 of 1500
+line 28 121 to 226 121 of 1500</pre>
+<p class="para"><span id="tables-pages-indexterm-4" class="indexterm"></span>Was mit dem Nächsten zusammengehalten wird
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>), bleibt bei einer Tabellenzeile
+      wie bei einem Absatz, gleich wie hoch die Tabellenzeile ist; wird sie
+      in Teilen gesetzt, so bleibt es beim ersten Teil. Die Dienstanweisung
+      <code class="filename">orders.xml</code> besteht aus vier Absätzen, einem Titel
+      und einer Tabelle mit einer einzigen Tabellenzeile, in deren zweiter
+      Zelle sieben Pflichten stehen:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;<span class="t">p</span>&#62;Nothing in them is changed without the board.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">title</span>&#62;Standing orders&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">watch</span>&#62;&#60;<span class="t">name</span>&#62;Night&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">duty</span>&#62;&#60;<span class="t">p</span>&#62;Light the lamp at sunset.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Wind the clockwork every four hours.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Note the weather at midnight.&#60;/<span class="t">p</span>&#62;
+      ...</code></pre>
+<p class="para">In <code class="filename">kept.dsl</code> gibt der Titel an, dass er bei
+      dem bleibt, was folgt. Wie viele Zeilen eine Seite fasst, steht in
+      einer Definition, damit es sich auf der Kommandozeile ändern lässt
+      (<a class="xref" href="organising.html#organising-command-line">Abschnitt 23.5</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> page-lines <span class="n">10</span>)
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    (process-children)))</code></pre>
+<p class="para">Auf Seiten mit zehn Zeilen wäre der Titel die sechste Zeile der
+      ersten Seite. Die Tabellenzeile braucht acht Zeilen. Vier sind noch
+      frei, aber auf eine ganze Seite passen acht; also kommt die
+      Tabellenzeile als Ganzes auf die nächste Seite, und der Titel geht
+      mit, obwohl die Tabellenzeile mehr als eine halbe Seite einnimmt:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o kept.json -d kept.dsl xml.dcl orders.xml &#38;&#38; sh lines.sh kept.json</kbd>
+page
+  28   31  The keeper reads these orders at the turn of the
+  28   42  year.
+  28   53  He signs the book when he has read them.
+  28   64  His assistant reads them after him.
+  28   75  Nothing in them is changed without the board.
+page
+  28   31  Standing orders
+  28   42  Night Light the lamp at sunset.
+  85   53  Wind the clockwork every four
+  85   64  hours.
+  85   75  Note the weather at midnight.
+  85   86  Sound the horn in fog.
+  85   97  Keep the gallery door shut.
+  85  108  Put the lamp out at sunrise.
+  85  119  Enter the hours in the log.</pre>
+<p class="para">Hat eine Seite nur sieben Zeilen, so passt die Tabellenzeile auf
+      keine und wird in Teilen gesetzt. Der Titel bleibt, wo er ist, denn
+      unter ihm hat auf der Seite noch eine Zeile der Tabellenzeile
+      Raum:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V '(define page-lines 7)' -o seven.json -d kept.dsl xml.dcl orders.xml &#38;&#38; sh lines.sh seven.json</kbd>
+page
+  28   31  The keeper reads these orders at the turn of the
+  28   42  year.
+  28   53  He signs the book when he has read them.
+  28   64  His assistant reads them after him.
+  28   75  Nothing in them is changed without the board.
+  28   86  Standing orders
+  28   97  Night Light the lamp at sunset.
+page
+  85   31  Wind the clockwork every four
+...</pre>
+<p class="para">Und auf Seiten mit sechs Zeilen wäre der Titel die letzte Zeile,
+      und nichts von der Tabellenzeile könnte darunter stehen. Deshalb kommt
+      er mit ihrem ersten Teil auf die nächste Seite:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V '(define page-lines 6)' -o six.json -d kept.dsl xml.dcl orders.xml &#38;&#38; sh lines.sh six.json</kbd>
+page
+  28   31  The keeper reads these orders at the turn of the
+  28   42  year.
+  28   53  He signs the book when he has read them.
+  28   64  His assistant reads them after him.
+  28   75  Nothing in them is changed without the board.
+page
+  28   31  Standing orders
+  28   42  Night Light the lamp at sunset.
+...</pre>
+<p class="para">Der Kopf eines Tabellenteils verhält sich vor einer solchen
+      Tabellenzeile genauso.</p>
+<p class="para">Eine Tabellenzeile wird nicht in Teilen gesetzt, wenn sich eine
+      ihrer Zellen über sie und weitere Tabellenzeilen erstreckt. Sie wird
+      dann als Ganzes gesetzt, auch über den Fuß der Seite hinaus, wenn sie
+      höher ist. Und in einer Tabellenzeile, die in Teilen gesetzt wird,
+      wirken die Ausrichtung einer Zelle innerhalb der Tabellenzeile, eine
+      für die Tabellenzeile angegebene Höhe und der Rahmen eines Kastens in
+      einer Zelle nicht so wie in einer ungeteilten.</p>
+<p class="para"><span id="tables-pages-indexterm-5" class="indexterm"></span>Die letzte Tabellenzeile der Vorräte zeigt ein viertes Ding, das mit
+      Zeilen und nicht mit Seiten zu tun hat: ein Wort, das breiter ist als
+      seine Spalte. Es hat keine Stelle, an der eine Zeile enden könnte, und
+      Trennmuster werden hier nicht verlangt. Ein solches Wort wird am Ende
+      der Zeile ohne Trennstrich umbrochen, und der Rest kommt in die
+      nächste Zeile; es läuft nicht über die Kante seiner Zelle in die
+      nächste hinein. Ein Stylesheet kann am Ende einer solchen Zeile ein
+      Zeichen setzen lassen, und es kann angeben, wo ein Name in einer Zelle
+      umbrochen werden darf, bevor es dazu kommt
+      (<a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a>).<span id="tables-pages-indexterm-6" class="indexterm"></span></p>
+</section>
+<section id="tables-model" class="section">
+<h2 class="title"><span class="label">20.8. </span>Vom Tabellenmodell zu Flow-Objekten</h2>
+<p class="para"><span id="tables-model-indexterm-1" class="indexterm"></span>Das Tabellenmodell des Merkblatts ist klein, und die Modelle der
+      großen Dokumenttypen sind es nicht. Die Zuordnung aber besteht bei
+      jedem Modell aus denselben wenigen Teilen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was im Dokument steht</th>
+<th class="entry" scope="col">Was das Stylesheet erzeugt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Tabelle</td>
+<td class="entry">eine <code class="literal">table</code> mit ihrer Rahmenlinie und
+              einen <code class="literal">table<span class="nb">-p</span>art</code>, wenn Tabellenzeilen
+              wiederholt werden sollen</td>
+</tr>
+<tr class="row"><td class="entry">die Breiten und Ausrichtungen der Spalten</td>
+<td class="entry">für jede eine <code class="literal">table-<wbr>column</code> mit
+              <code class="literal">width:</code> als Länge oder als
+              <code class="literal">table<span class="nb">-u</span>nit</code> und mit den geerbten Merkmalen,
+              die die Zellen der Spalte haben sollen</td>
+</tr>
+<tr class="row"><td class="entry">welche Tabellenzeilen Kopf und Fuß sind</td>
+<td class="entry"><code class="literal">label: 'header</code> und
+              <code class="literal">label: 'footer</code> an diesen
+              Tabellenzeilen</td>
+</tr>
+<tr class="row"><td class="entry">wie weit eine Zelle reicht</td>
+<td class="entry"><code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code>,
+              <code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code> und die
+              <code class="literal">column-<wbr>number:</code> der Zellen, die von
+              einer hineinreichenden Zelle verdrängt werden</td>
+</tr>
+<tr class="row"><td class="entry">wo Linien stehen</td>
+<td class="entry">die Merkmale der Tabelle und der Zellen für
+              Rahmenlinien</td>
+</tr>
+<tr class="row"><td class="entry">der Inhalt einer Zelle</td>
+<td class="entry">ein Absatz darum, wenn die Zelle Text enthält; ihre
+              Kinder, wie sie sind, wenn sie selbst Absätze und Listen
+              enthält</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Manche Modelle geben ihren Spalten Namen, und eine Zelle kann dort
+      <span class="quote">„von der Spalte <code class="literal">a</code> bis zur Spalte
+      <code class="literal">c</code>“</span> reichen. Ein solches Modell braucht eine
+      Prozedur, die aus einem Namen eine Nummer macht, und das ist eine
+      Suche unter den Spaltenelementen der Tabelle. Ein Modell, das die
+      Spalten unter einer nach unten reichenden Zelle auslässt, braucht eine
+      größere Fassung von <code class="literal">column<span class="nb">-o</span>f</code>, die auch die
+      Tabellenzeilen darüber betrachtet. Beides sind Übungen zu den
+      Knotenlisten aus
+      <a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a> und
+      nichts Neues über Tabellen.</p>
+<p class="para">Nicht jede Zelle des Ergebnisses muss eine Zelle des Dokuments
+      sein. Eine Regel für eine Tabellenzeile kann vor oder hinter den
+      Zellen ihrer Kinder eigene erzeugen; in der zweiten Übung geschieht
+      das.</p>
+</section>
+<section id="tables-exercises" class="section">
+<h2 class="title"><span class="label">20.9. </span>Übungen</h2>
+<p class="para">Beide gehen von <code class="filename">borders.dsl</code> aus, dem
+      Stylesheet, in dem sich noch keine Zelle über mehrere Spalten oder
+      Tabellenzeilen erstreckt.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Entfernen Sie die Linien zwischen den Zellen, und geben Sie
+          stattdessen jeder zweiten Zeile des Tabellenkörpers einen
+          Hintergrund. Die Nummer einer Tabellenzeile unter ihren
+          Geschwistern ist die <code class="literal">child-<wbr>number</code> des
+          Elternelements einer Zelle.</p>
+</li>
+<li class="listitem"><p class="para">Nummerieren Sie die Tabellenzeilen: Stellen Sie vor die Spalten
+          des Dokuments eine schmale Spalte, und lassen Sie jede Zeile des
+          Tabellenkörpers mit einer Zelle beginnen, die ihre Nummer und
+          einen Punkt enthält, rechtsbündig gesetzt. Die Tabellenzeilen im
+          Kopf und im Fuß brauchen an dieser Stelle eine leere
+          Zelle.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="tables-solutions" class="section">
+<h2 class="title"><span class="label">20.10. </span>Lösungen</h2>
+<p class="para">Das Stylesheet <code class="filename">exercises.dsl</code> löst beide
+      Aufgaben. Für die Streifen entscheidet die Regel für eine Zelle nach
+      der Tabellenzeile, in der die Zelle steht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> cell
+  (<span class="k">let</span> ((striped? (<span class="k">and</span> (have-ancestor? <span class="s">"table"</span>)
+                       (not (have-ancestor? <span class="s">"head"</span>))
+                       (even? (child-number (parent))))))
+    (<span class="k">make</span> table-cell
+      <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-background?:</span> striped?
+      <span class="a">background-color:</span> (<span class="k">if</span> striped? shade <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph
+        (process-children)))))</code></pre>
+<p class="para">Für die Nummern erzeugt die Regel für die Tabelle eine Spalte vor
+      denen des Dokuments, und die Regeln für die Tabellenzeilen erzeugen
+      die Zelle, die hineingehört:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+    (<span class="k">make</span> table-column
+      <span class="a">width:</span> <span class="n">8mm</span>
+      <span class="a">quadding:</span> 'end)
+    (process-children)))
+
+(<span class="k">define</span> (plain-cell content)
+  (<span class="k">make</span> table-cell
+    <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+    <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+    <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+    <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+    content))
+
+(<span class="k">element</span> row
+  (<span class="k">make</span> table-row
+    (plain-cell
+      (<span class="k">make</span> paragraph
+        (literal (number-&#62;string (child-number)) <span class="s">"."</span>)))
+    (process-children)))
+
+(<span class="k">element</span> (head row)
+  (<span class="k">make</span> table-row
+    <span class="a">font-weight:</span> 'bold
+    (plain-cell (empty-sosofo))
+    (process-children)))
+
+(<span class="k">element</span> (foot row)
+  (<span class="k">make</span> table-row
+    (plain-cell (empty-sosofo))
+    (process-children)))</code></pre>
+<p class="para">Die Zellen des Dokuments rücken um eine Spalte nach rechts, ohne
+      dass man es ihnen sagen muss: Eine Zelle steht hinter der vorigen, und
+      vor der ersten steht nun die Zelle, die die Regel für die
+      Tabellenzeile erzeugt hat. Die Spalte der Nummern vererbt ihr
+      <code class="literal">quadding:</code> an ihre Zellen wie jede andere. Auf der
+      Seite sind die Pflanzen von 1 bis 12 nummeriert, die Nummern stehen
+      rechtsbündig in ihrer schmalen Spalte, und die Tabellenzeilen mit
+      geraden Nummern stehen auf blassem Grün, vom Namen der Pflanze bis zur
+      rechten Kante der Tabelle. Unter die Nummern reichen die Streifen
+      nicht, denn die Zelle einer Nummer erzeugt eine andere Regel, und
+      diese verlangt keinen Hintergrund.<span id="tables-solutions-indexterm-1" class="indexterm"></span></p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="tables-parts-footnote-1" class="footnote" value="1"><p class="para">Nach der Norm steht auch der Fuß am Ende jedes solchen Stücks, wenn ein Merkmal nichts anderes bestimmt; dies ist eine der Stellen, an denen das PDF-Backend weniger tut, als die Norm beschreibt.</p>
+<a class="footnote-back" href="#tables-parts-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 19. Schriften und Zeichen</span></a><a rel="next" class="next" href="numbering.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

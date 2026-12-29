@@ -555,8 +555,11 @@
       (<code class="methodname">Document.edit</code>), the places are carried,
       the index of elements is marked stale, and what the step was to the
       text is recorded (<code class="methodname">Session<wbr>.changed_by</code>).
-      <a class="xref" href="dev-session.html#dev-session-changed">Section 7.9</a> says what the three records
-      are for. A step that is refused has been looked at all the same;
+      <a class="xref" href="dev-session.html#dev-session-changed">Section 7.9</a> says what is written down so,
+      and for whom: four records, because
+      <code class="methodname">Session<wbr>.changed_by</code> keeps two, one of the run
+      and one of its element.
+      A step that is refused has been looked at all the same;
       more is said then than happened, which costs a setting and nothing
       else.</p>
 <p class="para">The plain steps are thin wrappers that build what the step
@@ -1212,9 +1215,11 @@
       be such a name at all: no empty part, no part of dots alone, so no
       way out of the directory, and no character a declaration cannot
       say.</p>
-<p class="para">Four commands change which files a document is, and none of
-      them is a step: the tree stays the same and nothing is taken back
-      with them. <code class="methodname">Session<wbr>.file_<wbr>split</code> makes an
+<p class="para">Four commands change which files a document is, and none of them
+      is a step: the tree stays the same, nothing of them is in the history,
+      and taking the last step back undoes none of them. A split is ended by
+      a join, a renaming by another.
+      <code class="methodname">Session<wbr>.file_<wbr>split</code> makes an
       element a file of its own,
       <code class="methodname">Session<wbr>.file_join</code> ends a file's being one,
       <code class="methodname">Session<wbr>.file_<wbr>rename</code> names one anew, and
@@ -1245,8 +1250,9 @@
         Most of them are numbers and truth values. A field put into the
         middle of the definition moves every value behind it by one
         place, and where the types still fit the compiler says nothing:
-        the session opens, and a flag is true that should be a count of
-        zero. A new field is therefore the last of the definition, and
+        the session opens, and a count that should begin at zero begins with
+        the value meant for its neighbour.
+        A new field is therefore the last of the definition, and
         its first value the last of that call. Each field has its comment
         where it is defined; the comment is the only place that says what
         the field means.</p>

@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-lines.html" title="Chapter 12. Paragraphs and Lines">
 <link rel="next" href="dev-pages.html" title="Chapter 14. Writing the Page Description">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-layout.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 13. The Layout of Pages</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-lines.html" title="Chapter 12. Paragraphs and Lines"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-pages.html" title="Chapter 14. Writing the Page Description"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-layout.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-layout" class="chapter">
@@ -339,7 +341,7 @@
 <section id="dev-layout-passes" class="section">
 <h2 class="title"><span class="label">13.3. </span>The Passes</h2>
 <p class="para"><span id="dev-layout-passes-indexterm-1" class="indexterm"></span><span id="dev-layout-passes-indexterm-2" class="indexterm"></span>When the document is processed the command line calls
-      <code class="function">finish</code>, which is four lines:
+      <code class="function">finish</code>, which is short:
       <code class="function">set_pages</code> lays the tree out; the places of the
       elements with an ID are written where <code class="option"><span class="nb">--l</span>ocations</code>
       asked for them; then either <code class="function">write_<wbr>canvas</code> says
@@ -844,7 +846,8 @@
 </div>
 </div>
 <p class="para">Two things follow from <code class="property">at_top</code> being part of
-      every test. Nothing is ever sent on from the top of an area: what
+      every test. Nothing is sent on from the top of an area, but for
+      one case (<a class="xref" href="dev-layout.html#dev-layout-columns">Section 13.8</a>): what
       does not fit there would not fit in the next one either, so it is
       set where it stands and runs over the foot. A paragraph longer than
       a page breaks between its lines, since every line asks for room by
@@ -1138,7 +1141,8 @@
 <p class="para"><span id="dev-layout-columns-indexterm-4" class="indexterm"></span><code class="literal">break-<wbr>before: 'column</code> and its twin after a
       block go to <code class="function">column_<wbr>break</code>: the next column of
       the set, behind the last the next area, and outside a set the next
-      page. A break made in a set is remembered in
+      page. A break that led to the next column of a set is remembered
+      in
       <code class="property">cs_hard</code>.</p>
 <section id="dev-layout-columns-heading" class="section">
 <h3 class="title"><span class="label">13.8.1. </span>A Heading Before the Columns</h3>
@@ -1278,7 +1282,7 @@
         search goes upward
         from the mean by halves, so the height it takes is the first it
         meets at which the last column is not longer, which may leave
-        the first column a line shorter than the best height
+        the first column a line longer than the best height
         would.</p>
 <p class="para"><code class="function">set_pages</code> empties
         <code class="property">balance</code> before the measuring pass. A builder
@@ -1773,8 +1777,9 @@
           its place, by what the name says -- for a serif Times New
           Roman, Liberation Serif, DejaVu Serif; for a typewriter face
           Courier New, Liberation Mono, DejaVu Sans Mono; for a name
-          that ends in " Narrow" Arial Narrow, Liberation Sans Narrow;
-          for anything else Arial, Liberation Sans, DejaVu Sans.</p>
+          that ends in " Narrow" first Arial Narrow, Liberation Sans
+          Narrow; then, and for anything else, Arial, Liberation Sans,
+          DejaVu Sans.</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">load_font</code> reads the file and gives it
           to the document

@@ -855,10 +855,12 @@
         <code class="tag">var</code> gewollt, und für ein Listing gilt wieder
         <code class="literal">normal</code>. An einer Zelle selbst würde sie die
         Wörter der Prosa Buchstabe für Buchstabe umbrechen, sobald es in
-        einer Tabelle eng wird. Breiter als ein Telefon war eine Seite
-        wegen eines Namens auch vorher nie, denn für den Rumpf der Seite
-        gilt <code class="literal">break<span class="nb">-w</span>ord</code>; was die Regel für die Namen
-        geändert hat, sind die Tabellen.</p>
+        einer Tabelle eng wird. Im laufenden Text braucht es die Regel gar
+        nicht, damit eine Seite so schmal wie ein Telefon bleibt: Für den
+        Rumpf der Seite gilt <code class="literal">break<span class="nb">-w</span>ord</code>, das einen langen
+        Namen ebenfalls umbricht, die Spalte einer Tabelle aber so breit
+        lässt wie ihr längstes Wort. Was die Regel für die Namen darüber
+        hinaus leistet, betrifft die Tabellen.</p>
 <p class="para">Das sichert <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code>,
         das die Seiten eines Dokuments voller langer Namen in einem
         Chrome ohne Fenster öffnet, 390 Pixel breit, und jede Seite

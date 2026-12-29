@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 13. Ein Release herausgeben – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-keeping.html" title="Teil IV. Die Pflege">
+<link rel="prev" href="dev-change.html" title="Kapitel 12. Der Weg einer Änderung">
+<link rel="next" href="dev-books.html" title="Kapitel 14. Wie diese Bücher entstehen">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-release.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-keeping.html">Teil IV. Die Pflege</a></li><li><span aria-current="page">Kapitel 13. Ein Release herausgeben</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-change.html" title="Kapitel 12. Der Weg einer Änderung"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-keeping.html" title="Teil IV. Die Pflege"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-books.html" title="Kapitel 14. Wie diese Bücher entstehen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-release.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-release" class="chapter">
+<h1 class="title"><span class="label">Kapitel 13. </span>Ein Release herausgeben</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-release.html#dev-release-what"><span class="label">13.1. </span>Was ein Release ist und was es nicht gibt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-versions"><span class="label">13.2. </span>Die Versionen der drei Pakete</a></li>
+<li class="section"><a href="dev-release.html#dev-release-record"><span class="label">13.3. </span>Das Register</a></li>
+<li class="section"><a href="dev-release.html#dev-release-history"><span class="label">13.4. </span>Woraus die bisherigen Releases bestanden</a></li>
+<li class="section"><a href="dev-release.html#dev-release-next"><span class="label">13.5. </span>Die nächste Version beginnen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-publishing"><span class="label">13.6. </span>Veröffentlichen</a></li>
+<li class="section"><a href="dev-release.html#dev-release-user"><span class="label">13.7. </span>Was eine veröffentlichte Version für jemanden ist, der das Paket verwendet</a></li>
+<li class="section"><a href="dev-release.html#dev-release-must"><span class="label">13.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-line-stays"><span class="label">13.8.1. </span>Eine Zeile des Registers ändert sich nicht, und niemand schreibt eine von Hand</a></li>
+<li class="section"><a href="dev-release.html#dev-release-first-change"><span class="label">13.8.2. </span>Die erste Änderung nach einer Veröffentlichung beginnt eine neue Version</a></li>
+<li class="section"><a href="dev-release.html#dev-release-number"><span class="label">13.8.3. </span>Die Nummer sagt, was die Version geändert hat, und das Werkzeug entscheidet darüber</a></li>
+<li class="section"><a href="dev-release.html#dev-release-declared"><span class="label">13.8.4. </span>Geht ein Paket zu einer neuen Linie über, zieht jede Deklaration nach, die es nennt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-asked"><span class="label">13.8.5. </span>Ein Skript fragt nach dem Versionsverzeichnis, oder es gehört zu denen, die die Umbenennung umschreibt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-read-diff"><span class="label">13.8.6. </span>Der Diff einer Umbenennung wird gelesen, bevor der Commit angelegt wird</a></li>
+<li class="section"><a href="dev-release.html#dev-release-documents"><span class="label">13.8.7. </span>Die Dokumente nennen das Verzeichnis, das es gibt</a></li>
+<li class="section"><a href="dev-release.html#dev-release-together"><span class="label">13.8.8. </span>Die drei Pakete werden aus einem einzigen Commit veröffentlicht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">13.9. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span>Ein Release von tscaly ist eine veröffentlichte Version des Pakets
+    <code class="literal">tscaly</code>, und es besteht aus einer einzigen Zeile in
+    einer einzigen Datei. Dieses Kapitel sagt, was diese Zeile ist und
+    wer sie schreibt, welche Versionen die drei Pakete haben und wie die
+    nächste begonnen wird, woraus die bisherigen Releases bestanden und
+    was jemand bekommt, der das Paket verwendet. Es sagt auch, was es
+    nicht gibt, denn wer von einem anderen Projekt kommt, wird danach
+    suchen.</p>
+<section id="dev-release-what" class="section">
+<h2 class="title"><span class="label">13.1. </span>Was ein Release ist und was es nicht gibt</h2>
+<p class="para"><span id="dev-release-what-indexterm-1" class="indexterm"></span>Scaly hat kein zentrales Verzeichnis von Paketen und keine
+      Git-Tags, die eine Version bezeichnen. Die Version eines Pakets ist
+      der Name eines Verzeichnisses,
+      <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code>, und veröffentlicht ist
+      eine Version, wenn das Register des Pakets sie nennt: die Datei
+      <code class="filename">packages/<wbr>tscaly/<wbr>published</code>, mit einer Zeile je
+      Version. Das Werkzeug <b class="command">scal<span class="nb">y p</span>ublish</b> schreibt die
+      Zeile, legt dafür einen Commit an und lädt ihn hoch; von da an
+      ändert sich die Version nicht mehr, und jeder Build, der sie
+      deklariert, bekommt überall genau das Verzeichnis, das die Zeile
+      nennt. Die Regeln sind die des Scaly-Werkzeugs, und das Buch über
+      die Sprache Scaly enthält sie vollständig, in seinem Kapitel über
+      Module und Pakete unter „Versions, and what publishing means“
+      (Versionen, und was Veröffentlichen bedeutet). Dieses Kapitel hält
+      sich an das, was das Repository hat.</p>
+<p class="para"><span id="dev-release-what-indexterm-2" class="indexterm"></span>Was das Repository nicht hat:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Programm zum Herunterladen. Kein Release enthält ein
+          gebautes <code class="filename made">tscaly_exec</code>; wer den
+          Compiler haben will, baut ihn
+          (<a class="xref" href="install-building.html">Kapitel 2, „Den Compiler bauen“ im Buch <cite>Installation</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">Ein Installationsskript oder irgendetwas, das
+          <b class="command">scal<span class="nb">y i</span>nstall</b> bauen könnte: Dieser Befehl
+          baut die Programme, die ein Paket in einem Verzeichnis
+          <code class="filename made">programs/</code> anbietet, und ein
+          solches hat das Paket nicht
+          (<a class="xref" href="dev-overview.html#dev-overview-programs">Abschnitt 1.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">Einen Workflow. Im Quellbaum gibt es kein Verzeichnis
+          <code class="filename made">.github</code> und auch sonst nichts,
+          was ein Dienst nach dem Hochladen ausführt; die Suite führt
+          aus, wer die Portierung ändert, auf dem eigenen Rechner
+          (<a class="xref" href="dev-change.html">Kapitel 12</a>).</p>
+</li>
+<li class="listitem"><p class="para">Git-Tags oder eine Liste der Änderungen. Diese Liste ist
+          die Geschichte des Repositorys: Ein Commit sagt in einer Zeile,
+          was er getan hat, und die Commits, die eine Version beginnen
+          und veröffentlichen, sagen eben das.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-release-versions" class="section">
+<h2 class="title"><span class="label">13.2. </span>Die Versionen der drei Pakete</h2>
+<p class="para"><span id="dev-release-versions-indexterm-1" class="indexterm"></span><span id="dev-release-versions-indexterm-2" class="indexterm"></span>Die Version, an der bei einem Paket gearbeitet wird, ist sein
+      höchstes Versionsverzeichnis, und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> gibt sie aus
+      – die von <code class="literal">tscaly</code>, wenn kein Paket genannt
+      ist:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">for</span> p <span class="k">in</span> tsbase tscaly tsdriver; <span class="k">do</span> <span class="k">echo</span> <span class="s">"$p $(../../../packages/tscaly/tools/version.sh $p)"</span>; <span class="k">done</span></code></pre>
+<pre class="screen">
+tsbase 0.1.0
+tscaly 0.2.0
+tsdriver 0.1.0</pre>
+<p class="para">Die Skripte der Suite, die etwas bauen, fragen dieses Skript
+      nach dem Verzeichnis der Quellen, statt eine Nummer zu nennen
+      (<a class="xref" href="dev-release.html#dev-release-asked">Abschnitt 13.8.5</a>). Bei einem Namen, zu dem es
+      unter <code class="filename">packages/</code> kein Verzeichnis gibt,
+      antwortet es mit Status 2 und „no package“ (kein Paket).</p>
+<p class="para">Die Nummern sind verschieden, weil die Pakete verschieden alt
+      sind. In ihren ersten drei veröffentlichten Versionen war die
+      Portierung ein einziges Paket, <code class="literal">tscaly</code>. Dann
+      wurde sie in drei zerlegt
+      (<a class="xref" href="dev-overview.html#dev-overview-three">Abschnitt 1.2</a>): Die beiden neuen Pakete
+      begannen bei 0.1.0, und das alte konnte seine Versionslinie nicht
+      beibehalten. Gegenüber seiner letzten veröffentlichten Version
+      hatte es den Scanner, den Parser und den Treiber an die neuen
+      Pakete abgegeben, und es war mit ihnen zur nächsten Linie der
+      Standardbibliothek übergegangen; unterhalb von 1.0 verlangt jede
+      dieser beiden Änderungen eine neue zweite Zahl, und eine Version
+      mit einer anderen zweiten Zahl gehört zu einer anderen Linie, die
+      nie für die alte einspringt. Deshalb steht
+      <code class="literal">tscaly</code> bei 0.2.0 und seine Nachbarn bei 0.1.0,
+      und daran ist nichts falsch: Die Nummer eines Pakets sagt etwas
+      über die Geschichte dieses einen Pakets.</p>
+<p class="para">Nur <code class="literal">tscaly</code> hat ein Register:</p>
+<pre class="programlisting">
+<code class="language-sh">ls ../../../packages/*/published</code></pre>
+<pre class="screen">
+../../../packages/tscaly/published</pre>
+<p class="para"><code class="literal">tsbase</code> 0.1.0, <code class="literal">tsdriver</code>
+      0.1.0 und <code class="literal">tscaly</code> 0.2.0 sind Versionen, an denen
+      noch geschrieben wird: Sie dürfen sich mit jedem Commit
+      ändern.</p>
+</section>
+<section id="dev-release-record" class="section">
+<h2 class="title"><span class="label">13.3. </span>Das Register</h2>
+<p class="para"><span id="dev-release-record-indexterm-1" class="indexterm"></span>Die ganze Datei:</p>
+<pre class="programlisting">
+<code class="language-sh">cat ../../../packages/tscaly/published</code></pre>
+<pre class="screen">
+; The published versions of tscaly: version, commit, git tree of its directory.
+; Written by scaly publish. A line here does not change.
+0.1.0 aef7ac8ad9d4974a8fd05ce5fd5f54d56bba3880 83ec620326f8ee0d90e3042a0a17c4eaebf26361
+0.1.1 278f3f4275798d6960100b2ca2d8e4aacf2887b6 580339d38eb8d0969ee6c5895d9b73b4aa51f227
+0.1.2 6b0e3526f707df37d43e4a44464d181a2cacbf48 fe877c99ed0f74722c32963ddb722b8a1026a8c1</pre>
+<p class="para">Eine Zeile besteht aus drei Angaben: der Version, dem Commit,
+      in dem ihr Verzeichnis lag, als sie veröffentlicht wurde, und dem
+      Git-Tree dieses Verzeichnisses – das ist der Name, den git genau
+      diesen Dateien mit genau diesem Inhalt gibt. Durch die dritte
+      Angabe kann jeder die Zeile prüfen, der das Repository hat. An
+      seiner Wurzel:</p>
+<pre class="programlisting">
+<code class="language-sh">git rev-parse aef7ac8ad9d4974a8fd05ce5fd5f54d56bba3880:packages/tscaly/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span></code></pre>
+<pre class="screen">
+83ec620326f8ee0d90e3042a0a17c4eaebf26361</pre>
+<p class="para">Das ist das dritte Wort der ersten Zeile; die beiden anderen
+      Zeilen stimmen ebenso.</p>
+<p class="para">Keines der drei Verzeichnisse liegt noch im Quellbaum. Das ist
+      erlaubt, und so arbeitet dieses Repository: Eine veröffentlichte
+      Version darf den Quellbaum verlassen, weil ihre Zeile den Commit
+      nennt, der sie enthält, und ein Build, der sie deklariert, holt
+      diesen Commit. Der Quellbaum enthält je Paket ein Verzeichnis,
+      nämlich das, an dem gearbeitet wird.</p>
+</section>
+<section id="dev-release-history" class="section">
+<h2 class="title"><span class="label">13.4. </span>Woraus die bisherigen Releases bestanden</h2>
+<p class="para"><span id="dev-release-history-indexterm-1" class="indexterm"></span>In der öffentlichen Geschichte des Repositorys,
+      <b class="command">gi<span class="nb">t l</span>o<span class="nb">g --o</span>neline</b>, besteht ein Release aus zwei
+      Arten von Commits: einem, der eine Version beginnt, und einem, der
+      sie veröffentlicht. Vom ältesten an gelesen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Die Betreffzeile des Commits</th>
+<th class="entry" scope="col">Was er tat</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">tools: version.sh, next<span class="nb">-v</span>ersion.sh</code></td>
+<td class="entry">Brachte die beiden Skripte. Den Stand von <code class="filename made">packages/<wbr>tscaly<span class="nb">/0</span>.1.0/</code> in diesem Commit nennt die erste Zeile des Registers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Publish tscaly 0.1.0</code></td>
+<td class="entry">Legte das Register an, mit seinen beiden Kommentarzeilen und der Zeile für 0.1.0. Ein Commit, der veröffentlicht, ändert diese eine Datei und sonst nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0.1.1 begins; interfaces live in the cache</code></td>
+<td class="entry">Benannte das Verzeichnis in <code class="filename made">0.1.1</code> um und nahm die Schnittstelle des Pakets heraus, die bis dahin ein generierter Teil des Quellbaums war (<a class="xref" href="dev-building.html#dev-building-nothing-committed">Abschnitt 2.12.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Publish tscaly 0.1.1</code></td>
+<td class="entry">Die Zeile für 0.1.1; sie nennt den Commit davor</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Begin 0.1.2: JSX children's own predicate</code></td>
+<td class="entry">Benannte das Verzeichnis um und nahm die eine Änderung vor, für die es diese Version gibt, beides in einem Commit</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Publish tscaly 0.1.2</code></td>
+<td class="entry">Die Zeile für 0.1.2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Three packages: tsbase, tscaly, tsdriver</code></td>
+<td class="entry">Zerlegte die Portierung in drei Pakete. Das Verzeichnis von <code class="literal">tscaly</code> wurde zu <code class="filename made">0.1.3</code>, der nächsten Nummer nach der veröffentlichten 0.1.2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Declare the 0.2 line of the standard library</code></td>
+<td class="entry">Aus jedem <code class="literal">package scaly 0.1.0</code> wurde <code class="literal">package scaly 0.2.0</code>: Die Portierung folgt der Standardbibliothek auf deren nächste Linie</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Begin tscaly 0.2.0</code></td>
+<td class="entry">Benannte das Verzeichnis von <code class="filename made">0.1.3</code>, das nie veröffentlicht wurde, in <code class="filename made">0.2.0</code> um, samt jedem Skript und jedem Dokument, das den Pfad nannte; das ist die Nummer, die solche Änderungen verlangen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Declare the 0.2 line of tscaly</code></td>
+<td class="entry">Die Programme, die noch <code class="literal">package tscaly 0.1.1</code> deklarierten, und die Wurzeldatei von <code class="literal">tsdriver</code> bekamen <code class="literal">package tscaly 0.2.0</code> (<a class="xref" href="dev-release.html#dev-release-declared">Abschnitt 13.8.4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Release war also nie mehr als dies: die Arbeit, in Commits
+      festgehalten, und danach <b class="command">scal<span class="nb">y p</span>ublish</b>, dessen
+      eigener Commit die Zeile hinzufügt. Was dreimal veröffentlicht
+      wurde, ist die Portierung als ein Paket. Die Portierung in drei
+      Paketen ist noch nicht veröffentlicht.</p>
+</section>
+<section id="dev-release-next" class="section">
+<h2 class="title"><span class="label">13.5. </span>Die nächste Version beginnen</h2>
+<p class="para"><span id="dev-release-next-indexterm-1" class="indexterm"></span><span id="dev-release-next-indexterm-2" class="indexterm"></span>Eine veröffentlichte Version ändert sich nicht; die erste
+      Änderung nach einem Release beginnt deshalb eine neue: Das
+      Verzeichnis bekommt die neue Nummer, und alles, was die alte
+      nennt, zieht nach. Für das Paket <code class="literal">tscaly</code> hat das
+      Repository ein eigenes Skript, und das Scaly-Werkzeug hat einen
+      Befehl für jedes Paket. Beide verstehen unter „nachziehen“ nicht
+      dasselbe, und beide wurden für dieses Kapitel mit Kopien des
+      Repositorys ausgeführt, von 0.2.0 nach 0.2.1. Diese Kopien
+      enthielten das Verzeichnis <code class="filename">book/</code> nicht: Auch
+      die Kapitel dieser Bücher nennen das Verzeichnis, werden mit dem
+      Übrigen umgeschrieben und erhöhen die Anzahl, die jeder der beiden
+      Befehle ausgibt.</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tools/next-version.sh <span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span></code></pre>
+<pre class="screen">
+next-version: tscaly 0.2.0 -&#62; 0.2.1 (packages/tscaly/0.2.1; 47 files named the old one)
+  0.2.0 was not published: this is a renumbering.
+  Next: the yardsticks, commit.</pre>
+<p class="para">Das Skript verlangt eine Version aus drei Zahlen, die höher ist
+      als die jetzige, und einen Quellbaum ohne Änderungen, die noch in
+      keinem Commit stehen. Ist etwas davon nicht erfüllt, sagt es, was –
+      „0.2 is no version (three numbers)“ (0.2 ist keine Version, drei
+      Zahlen), „tscaly is at 0.2.0, 0.1.9 is not higher“ (tscaly steht
+      bei 0.2.0, 0.1.9 ist nicht höher), „the tree has uncommitted
+      changes -- commit them first“ (der Quellbaum hat Änderungen ohne
+      Commit, erst einen anlegen) – und ändert nichts. Dann benennt es
+      das Verzeichnis mit <b class="command">gi<span class="nb">t m</span>v</b> um und schreibt in
+      jeder Datei, die git verfolgt, außer im Register und im Submodul,
+      jede Nennung der alten NUMMER um. Ausgenommen sind nur die, die
+      offensichtlich zu einem anderen Paket gehören: die hinter
+      <code class="literal">package scaly</code> und die in einem Pfad der eigenen
+      Pakete des Compilers. Seine letzten Zeilen sagen, ob die alte
+      Version veröffentlicht war (dann „stays what it was, at its
+      commit“, sie bleibt also in ihrem Commit, was sie war) oder nicht
+      (dann war dies eine Umnummerierung). Einen Commit legt es nicht
+      an.</p>
+<pre class="programlisting">
+<code class="language-sh">scaly next tscaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span></code></pre>
+<pre class="screen">
+next: tscaly 0.2.0 -&#62; 0.2.1 (packages/tscaly/0.2.1; 32 files named the old directory)
+  0.2.0 was not published: this is a renumbering.
+  Next: look at the diff, run the tests, commit.</pre>
+<p class="para">Auch der Befehl des Werkzeugs benennt das Verzeichnis um, und
+      er schreibt um, was das alte VERZEICHNIS nennt: den Befehl zum
+      Bauen in <code class="filename">README.md</code>, die Skripte der Suite, die
+      den Pfad in einer Variablen haben,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code> und den
+      Generator <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code>.
+      Die Deklarationen lässt er unangetastet: In den dreizehn Programmen
+      und in <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver<wbr>.scaly</code>
+      steht weiterhin <code class="literal">package tscaly 0.2.0</code>, und das
+      neue Verzeichnis erfüllt diese Deklaration, denn eine deklarierte
+      Version ist innerhalb ihrer Linie eine Mindestversion. Das Skript schreibt
+      auch diese Zeilen um – und dazu eine Zeile seines eigenen Kopfs, in
+      der die alte Nummer in einem Beispiel stand: Es schreibt jeden Text
+      um, der die Nummer enthält
+      (<a class="xref" href="dev-release.html#dev-release-read-diff">Abschnitt 13.8.6</a>).</p>
+<p class="para">Das Skript kennt nur ein Paket, <code class="literal">tscaly</code>. Für
+      <code class="literal">tsbase</code> und <code class="literal">tsdriver</code> gibt es
+      den Befehl des Werkzeugs, dem der Name des Pakets mitgegeben
+      wird.</p>
+</section>
+<section id="dev-release-publishing" class="section">
+<h2 class="title"><span class="label">13.6. </span>Veröffentlichen</h2>
+<p class="para"><span id="dev-release-publishing-indexterm-1" class="indexterm"></span><span id="dev-release-publishing-indexterm-2" class="indexterm"></span>Ist die Suite in dem Commit grün, der das Release werden soll
+      (<a class="xref" href="dev-change.html">Kapitel 12</a>), folgen zwei Befehle, beide an der
+      Wurzel des Repositorys:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly publish --check
+scaly publish</code></pre>
+<p class="para">Der erste ändert nichts. Er stellt drei Fragen: ob jede
+      veröffentlichte Version noch der Stand ist, den ihre Zeile nennt;
+      ob das Register des Remote-Repositorys hier vollständig
+      vorhanden ist; und ob die Nummer jeder neuen Version das ausdrückt,
+      was die Version gegenüber der vorigen geändert hat – dafür
+      kompiliert er, was neu ist. Für dieses Kapitel lief er mit einer
+      Kopie des Repositorys, deren Remote-Repository auf demselben
+      Rechner lag, und begann so:</p>
+<pre class="screen">
+publish: 3 published version(s) unchanged
+publish: tsdriver 0.1.0 is new, the package's first version
+publish: tsbase 0.1.0 is new, the package's first version</pre>
+<p class="para">Danach ging er zu den neuen Versionen über. Das kostet so viel
+      Speicher wie ein Build
+      (<a class="xref" href="dev-building.html#dev-building-memory">Abschnitt 2.7</a>), und der Lauf wurde an
+      dieser Stelle beendet; was der Befehl am Ende über
+      <code class="literal">tscaly</code> 0.2.0 sagt, ist hier nicht gezeigt. Die
+      Zeilen sagen, womit eine Veröffentlichung des Quellbaums, wie er
+      dasteht, beginnen würde: mit der ersten Version jedes der beiden
+      neuen Pakete. Auch <code class="literal">tscaly</code> 0.2.0 hat keine Zeile
+      im Register und ist deshalb ebenfalls eine neue Version. Der Befehl
+      behandelt alle Pakete des Repositorys auf einmal, und nach den
+      Regeln des Werkzeugs liegt das Register eines Pakets neben seinen
+      Versionsverzeichnissen; jedes der beiden neuen Pakete bekommt also
+      ein eigenes.</p>
+<p class="para">Der zweite Befehl prüft dasselbe, schreibt für jede neue
+      Version eine Zeile mit dem gegenwärtigen Commit – die Version muss
+      also in einem Commit stehen –, legt einen Commit mit den Registern
+      an und lädt beide Commits hoch. Es ist der einzige Schritt eines
+      Release, der sich nicht zurücknehmen lässt: Eine hochgeladene Zeile
+      bleibt.</p>
+<p class="para">Das Buch über die Sprache Scaly sagt von der Prüfung, dass sie
+      mit 0 antwortet, wenn alles in Ordnung ist, mit 1, wenn eine Regel
+      verletzt ist, und mit 2, wenn sie nicht fragen konnte, und dass sie
+      in den eigenen Testlauf eines Pakets gehört. Die Suite dieses Repositorys
+      ruft sie nicht auf; sie wird vor einem Release von Hand
+      ausgeführt.</p>
+</section>
+<section id="dev-release-user" class="section">
+<h2 class="title"><span class="label">13.7. </span>Was eine veröffentlichte Version für jemanden ist, der das Paket verwendet</h2>
+<p class="para"><span id="dev-release-user-indexterm-1" class="indexterm"></span><span id="dev-release-user-indexterm-2" class="indexterm"></span>Die drei Pakete sind nicht nur der Stoff, aus dem ein
+      Compiler besteht, sondern auch Bibliotheken: Jedes Scaly-Programm
+      kann eines davon mit dem Repository als Quelle deklarieren,</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> tscaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/tscaly"</span></code></pre>
+<p class="para">und verwenden, was das Paket definiert – den Binder, den
+      Checker, den Printer; Scanner und Parser sind die von
+      <code class="literal">tsbase</code>, das auf dieselbe Weise deklariert wird.
+      Das Werkzeug holt dann vor dem Kompilieren das Paket und das, was
+      das Paket seinerseits deklariert. Welchen Commit es nimmt, hängt
+      vom Register ab. Eine Version, die das Register nennt, wird aus dem
+      Commit in ihrer Zeile genommen und ist auf jedem Rechner für immer
+      dieselbe. Jede andere Version wird von der Spitze des
+      Standardbranchs genommen, so wie sie an dem Tag ist, an dem geholt
+      wird.</p>
+<p class="para">Für dieses Repository bedeutet das heute zweierlei, und beides
+      wurde für dieses Kapitel mit einer Kopie des Repositorys auf dem
+      Rechner als Quelle ausprobiert.</p>
+<p class="para">Die Version, an der geschrieben wird, funktioniert. Für ein
+      Programm, das <code class="literal">tscaly</code> 0.2.0 deklarierte, wurde dieses
+      Paket geholt und danach aus derselben Quelle <code class="literal">tsbase</code>
+      0.1.0, weil die Wurzeldatei von <code class="literal">tscaly</code> es
+      deklariert; dann lief der Build weiter und wurde wegen des
+      Speichers, den er braucht, an dieser Stelle beendet. Ein solches
+      Programm bekommt die Spitze des Branchs, und eine neuere bekommt
+      es, wenn es danach verlangt (<b class="command">scal<span class="nb">y u</span>pdate</b>).</p>
+<p class="para">Die drei veröffentlichten Versionen lassen sich mit der
+      Toolchain, mit der diese Bücher geschrieben wurden, nicht bauen.
+      Sie sind die Portierung, wie sie war, als die Standardbibliothek
+      auf ihrer Linie 0.1 stand, und jede deklariert
+      <code class="literal">package scaly 0.1.0</code>; eine Installation, die nur
+      die Standardbibliothek 0.2 mitbringt, erfüllt das nicht, weil eine
+      andere Linie nie einspringt. Ein Programm, das
+      <code class="literal">tscaly</code> 0.1.2 deklarierte, kam bis hierher:</p>
+<pre class="screen">
+scaly: fetching tscaly 0.1.2 from <var class="replaceable">source</var>
+scaly: fetching scaly 0.1.0 from <var class="replaceable">source</var>
+Error: "<var class="replaceable">source</var>" has no package scaly 0.1.0 - no directory packages/scaly/0.1.0 at its commit f0924b598c3b839b4998eec28fd3c6d31eb34af1</pre>
+<p class="para">Das Werkzeug fand die Standardbibliothek dieser Linie nicht in
+      der Installation und suchte sie dort, woher das Paket kam. Die
+      veröffentlichten Versionen halten also fest, was die Portierung
+      war; holen lassen sie sich zum Lesen und für eine Toolchain ihrer
+      Zeit. Was ein heutiges Programm verwenden kann, ist 0.2.0, und das
+      ist unveröffentlicht. Solange die drei Pakete nicht veröffentlicht
+      sind, können zwei Rechner, die sie an verschiedenen Tagen holen,
+      unter derselben Nummer verschiedene Quellen bauen.</p>
+</section>
+<section id="dev-release-must" class="section">
+<h2 class="title"><span class="label">13.8. </span>Was gelten muss</h2>
+<section id="dev-release-line-stays" class="section">
+<h3 class="title"><span class="label">13.8.1. </span>Eine Zeile des Registers ändert sich nicht, und niemand schreibt eine von Hand</h3>
+<p class="para"><span id="dev-release-line-stays-indexterm-1" class="indexterm"></span>Die Datei sagt es in ihrer zweiten Zeile selbst: „Written by
+        scaly publish. A line here does not change.“ (Geschrieben von
+        scaly publish. Eine Zeile hier ändert sich nicht.) Programme
+        anderswo, die eine veröffentlichte Version deklariert haben,
+        haben den Commit geholt, den die Zeile nennt, und das Werkzeug
+        merkt sich, was es geholt hat: Eine Version, die noch einmal
+        geholt wird und nicht mehr ist, was sie war, wird abgelehnt. Eine
+        Zeile, die von Hand auf einen anderen Commit geändert wird, lässt
+        deshalb jeden Build scheitern, der den alten hatte, und eine
+        entfernte Zeile macht aus einer festen Version eine, die von der
+        Spitze des Branchs genommen wird. Eine noch so kleine Korrektur
+        an einer veröffentlichten Version ist eine neue Version. Dasselbe
+        gilt für das Verzeichnis, das eine Zeile nennt, solange es noch
+        im Quellbaum liegt: Es bleibt auf dem Stand, den die Zeile nennt.
+        <b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b> sichert beides und
+        meldet es als Erstes („3 published version(s) unchanged“,
+        3 veröffentlichte Versionen unverändert); die Skripte des
+        Repositorys rühren die Datei nicht an –
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code> nimmt
+        sie von dem aus, was es umschreibt.</p>
+</section>
+<section id="dev-release-first-change" class="section">
+<h3 class="title"><span class="label">13.8.2. </span>Die erste Änderung nach einer Veröffentlichung beginnt eine neue Version</h3>
+<p class="para"><span id="dev-release-first-change-indexterm-1" class="indexterm"></span>Sobald <code class="literal">tscaly</code> 0.2.0 eine Zeile hat, ist der
+        nächste Commit, der
+        <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> antastet, falsch, es
+        sei denn, er ist der, der das Verzeichnis umbenennt. Die
+        Geschichte des Repositorys zeigt die beiden richtigen Wege: ein
+        Commit, der die Version nur beginnt, und Commits, die in ihr
+        arbeiten, oder ein einziger Commit, der die Version beginnt und
+        die Änderung vornimmt. Was sonst schiefgeht, zeigt sich spät und
+        anderswo: Das veröffentlichte Verzeichnis ist nicht mehr auf dem
+        Stand, den seine Zeile nennt, das nächste
+        <b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b> lehnt die
+        Version ab, und inzwischen liegt die Änderung unter Commits, die auf ihr
+        aufbauen. Diese Prüfung ist der Test, und es kostet wenig, vor
+        der ersten Änderung zu fragen, ob die Version, die man
+        bearbeiten will, eine Zeile hat:
+        <b class="command">gre<span class="nb">p '</span>^0.2.<span class="nb">0 ' p</span>ackages/<wbr>tscaly/<wbr>published</b>.</p>
+</section>
+<section id="dev-release-number" class="section">
+<h3 class="title"><span class="label">13.8.3. </span>Die Nummer sagt, was die Version geändert hat, und das Werkzeug entscheidet darüber</h3>
+<p class="para"><span id="dev-release-number-indexterm-1" class="indexterm"></span>Unterhalb von 1.0, und dort stehen alle drei Pakete, steigt
+        die zweite Zahl, wenn eine Deklaration weggefallen ist oder
+        anders lautet, und die dritte, wenn nur Deklarationen
+        hinzugekommen sind oder sich nur Rümpfe geändert haben. Eine
+        Deklaration ist jede Routine mit ihren Parametern und ihrem
+        Ergebnis, jeder Record mit seinen Feldern, jede Union, jede
+        Konstante und jede globale Variable – und nichts in einem Paket
+        ist privat; ein umbenannter Parameter einer Routine tief im
+        Checker ändert also die zweite Zahl. Die Nummer wird nicht nach
+        Gefühl gewählt. <b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b>
+        vergleicht, was die neue Version deklariert, mit dem, was die
+        vorige deklarierte, und lehnt eine Nummer ab, die die Änderung
+        untertreibt; dabei nennt es die weggefallenen Deklarationen und
+        die Nummer, die mindestens nötig ist. Der Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code> nennt
+        dies als den Fall, in dem eine unveröffentlichte Version
+        umnummeriert wird. Eine Nummer, die übertreibt, ist erlaubt und
+        geht auf Kosten der Benutzer: Eine neue Linie ist für jeden
+        Build, der die alte hat, ein neues Paket.</p>
+</section>
+<section id="dev-release-declared" class="section">
+<h3 class="title"><span class="label">13.8.4. </span>Geht ein Paket zu einer neuen Linie über, zieht jede Deklaration nach, die es nennt</h3>
+<p class="para"><span id="dev-release-declared-indexterm-1" class="indexterm"></span>Eine deklarierte Version ist nur innerhalb ihrer Linie eine
+        Mindestversion. Während <code class="literal">tscaly</code> von 0.1.1 zu 0.1.3
+        ging, konnte in den Programmen weiter <code class="literal">package tscaly
+        0.1.1</code> stehen, und so war es auch. Seit das Verzeichnis
+        0.2.0 heißt, nennt diese Deklaration eine Linie, die der
+        Quellbaum nicht mehr hat. Die neue Nummer müssen dann die
+        Programme und das Paket darüber bekommen, und zwar alle: die
+        dreizehn Dateien
+        <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_*.scaly</code> und
+        <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver<wbr>.scaly</code>; in
+        der Geschichte des Repositorys ist das ein eigener Commit.
+        Dasselbe wird gelten, wenn <code class="literal">tsbase</code> die Linie
+        0.1 verlässt: Deklariert ist es in den Wurzeldateien der beiden
+        anderen Pakete und in jedem Programm. Mit einer
+        vergessenen Deklaration scheitert der Build („package not found“,
+        Paket nicht gefunden, mit der verlangten Version), der Build ist
+        also der Test; der Befehl aus
+        <a class="xref" href="dev-building.html#dev-building-packages">Abschnitt 2.2</a>, der auflistet, was die
+        Quellen deklarieren, zeigt auf einen Blick, ob ein Paket mit zwei
+        verschiedenen Nummern deklariert ist.</p>
+</section>
+<section id="dev-release-asked" class="section">
+<h3 class="title"><span class="label">13.8.5. </span>Ein Skript fragt nach dem Versionsverzeichnis, oder es gehört zu denen, die die Umbenennung umschreibt</h3>
+<p class="para"><span id="dev-release-asked-indexterm-1" class="indexterm"></span>Die Skripte der Suite bekommen das Verzeichnis von
+        <code class="literal">tscaly</code> von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code>, die
+        Python-Werkzeuge, die die Quellen durchsuchen, von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>portfiles.py</code>, das das
+        höchste Versionsverzeichnis jedes Pakets selbst findet. Die
+        Generatoren fragen nicht: Die meisten Dateien
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>gen*.py</code> nennen das
+        Verzeichnis, in das sie schreiben, ausdrücklich,
+        <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code>, und werden
+        nachziehen müssen, wenn <code class="literal">tsbase</code> seine nächste
+        Version bekommt. Bei <code class="literal">tscaly</code> nennen einige
+        Dateien die Nummer ausdrücklich:
+        <code class="filename">README.md</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>, das
+        README daneben,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>genfactory.py</code>, die
+        älteren der Skripte
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>controls-<wbr>slice*.sh</code>,
+        Kommentare in einigen der Prüfungen
+        (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>arithcheck.sh</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>ctl.sh</code>) und nun auch
+        die Kapitel dieser Bücher. Alle diese Stellen stimmen nur so
+        lange, wie die Umbenennung sie findet, und die findet eine Datei
+        nur, wenn git die Datei verfolgt und der Pfad ausgeschrieben
+        darin steht. Ein neues
+        Skript fragt deshalb; und ein Dokument, das den Pfad nennen muss,
+        nennt ihn ganz, <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code>, nie
+        die Nummer allein, damit beide Arten der Umbenennung ihn
+        umschreiben. Die Prüfung nach einer Umbenennung ist ein Befehl,
+        der nach der alten Nummer sucht,
+        <b class="command">gi<span class="nb">t g</span>re<span class="nb">p -n '</span>0\.2\.0'</b>, Zeile für Zeile
+        gelesen: Was übrig ist, muss zu einem anderen Paket gehören oder
+        eine Deklaration <code class="literal">package tscaly 0.2.0</code> sein,
+        die der Befehl des Werkzeugs stehen ließ und die das neue
+        Verzeichnis erfüllt.</p>
+</section>
+<section id="dev-release-read-diff" class="section">
+<h3 class="title"><span class="label">13.8.6. </span>Der Diff einer Umbenennung wird gelesen, bevor der Commit angelegt wird</h3>
+<p class="para"><span id="dev-release-read-diff-indexterm-1" class="indexterm"></span>Das Skript ersetzt eine Nummer überall, wo sie steht, und eine
+        Nummer bedeutet für sich allein nichts. Es schützt die Fälle, die
+        ein Kommentar darin nennt – die Deklaration der
+        Standardbibliothek und die Pfade der Pakete des Compilers –, und
+        keine anderen. Von 0.2.0 aus gestartet, schrieb es den Satz in
+        seinem eigenen Kopf um, der „0.1.1 to 0.2.0“ als Beispiel einer
+        Umnummerierung nennt. Es würde auch eine Messung umschreiben, die
+        „with Scaly 0.2.0“ (mit Scaly 0.2.0) gemacht wurde, und ebenso
+        eine Deklaration <code class="literal">package tsbase 0.2.0</code>, sobald
+        die beiden Pakete dieselbe Nummer haben. Und beide Arten der
+        Umbenennung schreiben den Pfad in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code> dort
+        um, wo er in der Aufzeichnung einer Messung steht, neben dem
+        Commit, der gemessen wurde – in diesem Commit aber hatte das
+        Verzeichnis einen anderen Namen. Die Regel ist deshalb das, was
+        die letzte Zeile des Werkzeugs selbst sagt: den Diff ansehen.
+        <b class="command">gi<span class="nb">t d</span>if<span class="nb">f --s</span>tat</b> zeigt, welche Dateien es sind,
+        <b class="command">gi<span class="nb">t d</span>iff</b> wird für alles gelesen, was keine
+        umbenannte Quelldatei ist, und was zu Unrecht geändert wurde,
+        wird vor dem Commit zurückgeändert.</p>
+</section>
+<section id="dev-release-documents" class="section">
+<h3 class="title"><span class="label">13.8.7. </span>Die Dokumente nennen das Verzeichnis, das es gibt</h3>
+<p class="para"><span id="dev-release-documents-indexterm-1" class="indexterm"></span>Der Kopf von
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>next-<wbr>version.sh</code> zählt
+        die Dokumente zu dem, was bei einer Umbenennung nachzieht, und
+        die Commits, die 0.1.1 und 0.1.2 begannen, änderten mit dem
+        Verzeichnis auch beide READMEs. Drei Dokumente zeigen den Aufbau
+        einem Leser, der das Repository gerade geklont hat:
+        <code class="filename">README.md</code>,
+        <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> und diese Bücher.
+        Die Umbenennung des Werkzeugs schreibt einen vollständigen Pfad
+        um, und keine spätere Umbenennung berichtigt, was eine frühere
+        stehen ließ: <code class="filename">packages/<wbr>tscaly/<wbr>README.md</code> zeigt
+        die Quellen unter einem Verzeichnis
+        <code class="filename made">0.1.3/</code>, das der Quellbaum ein
+        paar Commits lang hatte; es nennt die Nummer ohne den Pfad davor,
+        und der Commit, der das Verzeichnis in
+        <code class="filename made">0.2.0</code> umbenannte, änderte die
+        Datei nicht. Nach einer Umbenennung ist eine Suche nach
+        Versionsverzeichnissen in den Dokumenten der Test,
+        <b class="command">gi<span class="nb">t g</span>re<span class="nb">p -n -E '</span>0\.[0<span class="nb">-9</span>]+\.[0<span class="nb">-9</span>]+<span class="nb">/' -- '</span>*.md'</b>,
+        Zeile für Zeile gelesen: Ein Verzeichnis, das eine Zeile als
+        vorhanden zeigt, muss es im Quellbaum geben. Die Bücher werden
+        strenger geprüft: <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> sucht
+        jeden Pfad, den ein Kapitel dieses Handbuchs auszeichnet, und ein
+        Kapitel, das ein Verzeichnis nennt, das es nicht mehr gibt, lässt
+        die Prüfung der Bücher fehlschlagen
+        (<a class="xref" href="dev-books.html">Kapitel 14</a>).</p>
+</section>
+<section id="dev-release-together" class="section">
+<h3 class="title"><span class="label">13.8.8. </span>Die drei Pakete werden aus einem einzigen Commit veröffentlicht</h3>
+<p class="para"><span id="dev-release-together-indexterm-1" class="indexterm"></span>So arbeitet das Werkzeug, und die Regel ist die Folgerung, die
+        hier daraus gezogen wird; im Repository steht keine solche Regel, und als drei
+        Pakete ist die Portierung noch nicht veröffentlicht worden.
+        <b class="command">scal<span class="nb">y p</span>ublish</b> behandelt in einem Lauf jedes
+        Paket des Repositorys – die ersten Zeilen seiner Prüfung nennen
+        <code class="literal">tsdriver</code> und <code class="literal">tsbase</code>
+        (<a class="xref" href="dev-release.html#dev-release-publishing">Abschnitt 13.6</a>) – und gibt jeder
+        Version, die noch keine Zeile hat, eine mit dem gegenwärtigen
+        Commit. Eine Veröffentlichung betrifft also alle drei Pakete,
+        gleich für welches von ihnen das Release gedacht war, und in
+        diesem Commit müssen alle drei Versionsverzeichnisse so sein, wie
+        sie bleiben sollen, und die Suite muss in diesem Commit gelaufen
+        sein. Dieses Vorgehen des Werkzeugs sorgt auch dafür, dass eine
+        veröffentlichte Version fest bleibt: Ein veröffentlichtes
+        <code class="literal">tscaly</code> deklariert ein
+        <code class="literal">tsbase</code>, und ein <code class="literal">tsbase</code> ohne
+        Zeile würde von der Spitze des Branchs am jeweiligen Tag
+        genommen; die beiden passten dann nur so lange zusammen, wie
+        niemand das untere ändert.</p>
+</section>
+</section>
+<section id="dev-release-tests" class="section">
+<h2 class="title"><span class="label">13.9. </span>Die Tests, die es sichern</h2>
+<p class="para">Gesichert wird das Register von dem Werkzeug, das es schreibt:
+      <b class="command">scal<span class="nb">y p</span>ublis<span class="nb">h --c</span>heck</b> vergleicht jede Zeile mit
+      der Geschichte des Repositorys, und jeder kann eine Zeile von Hand
+      vergleichen (<a class="xref" href="dev-release.html#dev-release-record">Abschnitt 13.3</a>). Dass die
+      Skripte das Versionsverzeichnis finden, sichert jeder Lauf der
+      Suite, denn er beginnt damit, danach zu fragen. Die Beispiele
+      dieses Kapitels – die drei Versionen, das Register, welches Paket
+      eines hat – werden mit den Beispielen der Bücher noch einmal
+      ausgeführt (<a class="xref" href="dev-books.html">Kapitel 14</a>). Sie schlagen fehl, wenn
+      eine Version weitergezählt wurde oder eine Zeile hinzukam und ihre
+      erwartete Ausgabe nicht nachgezogen ist, und an diesem Tag ist
+      dieses Kapitel noch einmal zu lesen. Die Regeln über den Diff einer
+      Umbenennung und über die Dokumente werden durch nichts gesichert
+      als durch das Lesen, das sie verlangen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-change.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 12. Der Weg einer Änderung</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 14. Wie diese Bücher entstehen</span></a></nav>
+</footer>
+</body>
+</html>

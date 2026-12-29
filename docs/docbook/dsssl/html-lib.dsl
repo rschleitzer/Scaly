@@ -264,8 +264,15 @@
   (file-of (page-name nd) (or (top-element? nd) (book-dir? nd))))
 
 (define (file-of name first?)
+  (file-suffixed name first? %html-name-suffix%))
+
+;; The same with what stands before the ending given: the file of a page
+;; as a document of the same names says it whose pages have another
+;; %html-name-suffix% (the same book in another language, in the same
+;; directory).
+(define (file-suffixed name first? suffix)
   (string-append (file-name name)
-                 %html-name-suffix%
+                 suffix
                  (if (and first? %html-root-ext%) %html-root-ext% %html-ext%)))
 
 ;; A name as the name of a file or of a directory: in small letters

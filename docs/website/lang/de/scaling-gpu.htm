@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Die Grafikkarte – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling-connections.htm" title="Kapitel 7. Viele Verbindungen">
+<link rel="next" href="scaling-machines.htm" title="Kapitel 9. Mehr als ein Rechner">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-gpu.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 8. Die Grafikkarte</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-connections.htm" title="Kapitel 7. Viele Verbindungen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-machines.htm" title="Kapitel 9. Mehr als ein Rechner"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-gpu.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-gpu" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Die Grafikkarte</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-overview"><span class="label">8.1. </span>Tausende kleiner Kerne</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-kernel"><span class="label">8.2. </span>Was eine Karte ausführen kann</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-exact"><span class="label">8.3. </span>Dieselben Zahlen</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-where"><span class="label">8.4. </span>Wo eine Schleife läuft</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-numbers"><span class="label">8.5. </span>Die Zahlen, mit denen eine Karte rechnet</a></li>
+</ol>
+</nav>
+<section id="scaling-gpu-overview" class="section">
+<h2 class="title"><span class="label">8.1. </span>Tausende kleiner Kerne</h2>
+<p class="para"><span id="scaling-gpu-overview-indexterm-1" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-2" class="indexterm"></span>Eine Grafikkarte ist ein eigener Rechner neben dem Prozessor:
+      Tausende kleiner Kerne führen eine Routine für alle Elemente eines
+      großen Bereichs zugleich aus. Sie haben eigenen Speicher oder teilen
+      sich, wie bei vielen Laptops, den des Prozessors. Gut ausführen kann die
+      Karte genau das, was der Compiler in einem <code class="code">for</code> schon
+      erkennt (<a class="xref" href="scaling-loops.htm">Kapitel 4</a>): Runden, die lesen, was sie
+      bekommen, rechnen und ein Ergebnis auf einen eigenen Platz
+      schreiben.</p>
+<p class="para">Ein Programm sagt also nicht „führe das auf der Grafikkarte aus“. Es
+      schreibt die Schleife. <span id="scaling-gpu-overview-indexterm-3" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-4" class="indexterm"></span>Hier ist das Programm aus
+      <a class="xref" href="scaling-loops.htm#scaling-loops-overview">Abschnitt 4.1</a> noch einmal, mit einer
+      Änderung: Es rechnet in <code class="code">f32</code> und <code class="code">i32</code>, den
+      Zahlen, die jede Karte hat, während das ursprüngliche in
+      <code class="code">double</code> und <code class="code">int</code> gerechnet hat.</p>
+<pre class="programlisting">
+<code>function row_count(y: i32, n: i32) returns i32
+{
+    let ci (2.0 * (y as f32) / (n as f32)) - 1.0
+    var count: i32 0
+    var x: i32 0
+    while x &#60; n
+    {
+        let cr (2.0 * (x as f32) / (n as f32)) - 1.5
+        var zr: f32 0.0
+        var zi: f32 0.0
+        var i: i32 0
+        var inside true
+        while i &#60; 50 and inside
+        {
+            let tr zr * zr - zi * zi + cr
+            zi := 2.0 * zr * zi + ci
+            zr := tr
+            if zr * zr + zi * zi &#62; 4.0
+                inside := false
+            i := i + 1
+        }
+        if inside
+            count := count + 1
+        x := x + 1
+    }
+    count
+}
+
+let n: i32 2000
+var counts Vector[i32](n as size_t)
+for y in n
+    counts.put(y as size_t, row_count(y, n))
+
+var total 0
+for c in counts
+    total := total + c
+print "mandelbrot `n`: `total` points inside"</code></pre>
+<pre class="screen">
+$ scaly run mandelbrot.scaly
+mandelbrot 2000: 1588044 points inside
+$ scalyc --gpu-plan mandelbrot.scaly
+gpu-plan: 2 for-loops, 2 parallel, 1 kernels
+gpu-plan: mandelbrot.scaly:31:1: kernel (metal): out counts; in n; calls row_count; not webgpu: floating point, and the loop is not relaxed
+gpu-plan: mandelbrot.scaly:35:1: no kernel: iterates a collection
+$ scaly build --gpu mandelbrot.scaly -o mandelbrot
+$ ./mandelbrot
+mandelbrot 2000: 1588044 points inside
+$ SCALY_GPU=on ./mandelbrot
+mandelbrot 2000: 1588044 points inside
+$ SCALY_GPU=off ./mandelbrot
+mandelbrot 2000: 1588044 points inside</pre>
+<p class="para"><code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> <span id="scaling-gpu-overview-indexterm-5" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-6" class="indexterm"></span>gibt für jedes parallele
+      <code class="code">for</code> an, ob eine Karte es ausführen könnte: Die Schleife über
+      die Zeilen ist ein <dfn class="firstterm">Kernel</dfn> – eine Routine, die
+      eine Karte einmal je Runde ausführt –, und dazu stehen dort der Vektor,
+      in den er schreibt, die Werte, die er aus seiner Umgebung liest, und die
+      Funktionen, die er aufruft. Ein Programm, das mit
+      <code class="option"><span class="nb">--g</span>pu</code> <span id="scaling-gpu-overview-indexterm-7" class="indexterm"></span>gebaut ist, führt jeden seiner Kernel mit sich und
+      entscheidet, während es läuft, Schleife für Schleife, ob die Karte oder
+      die Kerne des Prozessors sie rechnen
+      (<a class="xref" href="scaling-gpu.htm#scaling-gpu-where">Abschnitt 8.4</a>). <code class="envar">SCALY_GPU</code> <span id="scaling-gpu-overview-indexterm-8" class="indexterm"></span>nimmt
+      dem Programm diese Entscheidung ab: <kbd class="userinput">on</kbd> schickt
+      jeden Kernel an die Karte, <kbd class="userinput">off</kbd> keinen.</p>
+<p class="para">Alle drei Läufe geben dieselbe Anzahl aus, und das ist ein
+      Versprechen und kein Zufall: Eine Schleife geht nur dann an die Karte,
+      wenn das Programm nicht feststellen kann, wo sie gelaufen ist
+      (<a class="xref" href="scaling-gpu.htm#scaling-gpu-exact">Abschnitt 8.3</a>). Die Anzahl ist nicht die 1588053
+      aus dem Kapitel über Schleifen – ein <code class="code">f32</code> rundet früher als
+      ein <code class="code">double</code>, und am Rand der Menge geraten dadurch neun
+      Punkte auf die andere Seite –, aber sie ist die Anzahl
+      <em class="emphasis">dieses</em> Programms, wo immer es läuft.</p>
+<p class="para">Mit <kbd class="userinput">scaly build <span class="nb">--r</span>elease <span class="nb">--g</span>pu</kbd> gebaut und mit
+      <code class="code">n</code> gleich 8000 brauchte das Programm 4,0 Sekunden auf einem
+      Kern, 0,52 auf allen zehn und 0,06, wenn die Karte die Zeilen auszählte –
+      davon 0,02 für die Zeilen selbst.</p>
+<p class="para"><span id="scaling-gpu-overview-indexterm-9" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-10" class="indexterm"></span>Angesprochen wird die Karte über Metal, auf einem Mac, und – bei den
+      Schleifen, die es zulassen – über WebGPU
+      (<a class="xref" href="scaling-gpu.htm#scaling-gpu-numbers">Abschnitt 8.5</a>). Auf einem System, das keines von
+      beiden hat, baut <code class="option"><span class="nb">--g</span>pu</code> das Programm ohne seine Kernel,
+      und es läuft wie eh und je auf den Kernen des Prozessors.</p>
+</section>
+<section id="scaling-gpu-kernel" class="section">
+<h2 class="title"><span class="label">8.2. </span>Was eine Karte ausführen kann</h2>
+<p class="para"><span id="scaling-gpu-kernel-indexterm-1" class="indexterm"></span>Eine Karte hat keine Speicherseiten, keine Zeichenketten und kaum
+      einen Stack. Sie hat Zahlen, Arrays von Zahlen und eine einzige Routine.
+      Ein paralleles <code class="code">for</code> ist dann ein Kernel, wenn seine Runden
+      damit auskommen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Sie rechnen mit <code class="code">bool</code>, <code class="code">i32</code>,
+        <code class="code">u32</code> und <code class="code">f32</code> – und mit ganzen Zahlen von
+        64 Bit auf einer Karte, die sie hat
+        (<a class="xref" href="scaling-gpu.htm#scaling-gpu-numbers">Abschnitt 8.5</a>) –, außerdem mit Records und
+        Tupeln, die aus solchen Zahlen oder aus solchen Records
+        bestehen.</p>
+</li>
+<li class="listitem"><p class="para">Sie lesen Zahlen und Records solcher Zahlen, die
+        außerhalb der Schleife gebunden sind, und Elemente eines
+        <code class="code">Vector</code>, <code class="code">Slice</code> oder <code class="code">Array</code> von
+        solchen Zahlen, an jedem beliebigen Index.</p>
+</li>
+<li class="listitem"><p class="para">Sie schreiben mit <code class="code">put</code>, genau an der Stelle
+        des Schleifenzählers, in einen <code class="code">Vector</code> solcher Zahlen,
+        tragen zu einer Summe, einem Produkt oder einem Maximum solcher Zahlen
+        bei (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Abschnitt 4.4</a>) und schreiben sonst
+        nichts.</p>
+</li>
+<li class="listitem"><p class="para">Die Funktionen, die sie aufrufen, nehmen solche Zahlen
+        oder Records und Tupel davon entgegen und geben solche zurück, rufen
+        sich nicht selbst auf und bestehen aus demselben
+        Stoff.</p>
+</li>
+<li class="listitem"><p class="para">Nichts in ihnen baut eine Zeichenkette oder einen Record
+        anderer Art, und nichts verlässt die Schleife
+        vorzeitig.</p>
+</li>
+</ul>
+</div>
+<p class="para">In einer Runde ist fast alles andere erlaubt: Bindungen,
+      <code class="code">if</code>, <code class="code">while</code> und <code class="code">for</code>, ein
+      <code class="code">break</code> aus einer inneren Schleife. Eine Schleife, die kein
+      Kernel ist, ist kein Fehler. Sie läuft auf den Kernen, und
+      <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> nennt, was sie von der Karte
+      fernhält:</p>
+<pre class="programlisting">
+<code>function scaled(v: i32, k: i32) returns i32
+    v * k + 1
+
+function caption(i: int) returns String
+    "row `i`"
+
+let n 1000
+let k: i32 3
+var src Vector[i32](n as size_t)
+for i in n
+    src.put(i as size_t, (i as i32) % 17)
+
+var out Vector[i32](n as size_t)
+for i in n
+    out.put(i as size_t, scaled(src[i as size_t], k))
+
+var wide Vector[int](n as size_t)
+for i in n
+    wide.put(i as size_t, i * i)
+
+var halves Vector[double](n as size_t)
+for i in n
+    halves.put(i as size_t, (i as double) * 0.5)
+
+var names Vector[String](n as size_t)
+for i in n
+    names.put(i as size_t, caption(i))
+
+var sum: i32 0
+for i in n
+    sum := sum + out[i as size_t]
+print "`out[999]` `wide[999]` `halves[999]` `names[999]` `sum`"</code></pre>
+<pre class="screen">
+$ scaly run kernels.scaly
+40 998001 499.5 row 999 24937
+$ scalyc --gpu-plan kernels.scaly
+gpu-plan: 6 for-loops, 6 parallel, 4 kernels
+gpu-plan: kernels.scaly:10:1: kernel (metal, webgpu): out src
+gpu-plan: kernels.scaly:14:1: kernel (metal, webgpu): out out; in k, src; calls scaled
+gpu-plan: kernels.scaly:18:1: kernel (metal): out wide; not webgpu: the counter i, used outside a cast, is a 64-bit integer
+gpu-plan: kernels.scaly:22:1: no kernel: halves is a Vector[double]
+gpu-plan: kernels.scaly:26:1: no kernel: names is a Vector[String]
+gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</pre>
+<p class="para">Alle sechs Schleifen laufen auf allen Kernen; vier von ihnen könnten
+      auf einer Karte laufen. Die ersten beiden rechnen in 32 Bit – der Zähler
+      <code class="code">i</code> ist zwar ein <code class="code">int</code>, wird aber an Ort und Stelle
+      umgewandelt oder als Index benutzt, und die Zahl der Runden passt in
+      32 Bit. Die dritte quadriert den Zähler selbst, in 64 Bit. Die vierte
+      verlangt <code class="code">double</code>, das keine Karte der heutigen Backends hat;
+      die fünfte baut in jeder Runde eine Zeichenkette. Die letzte ist eine
+      Summe und trotzdem ein Kernel: Die Karte berechnet, was jede Runde
+      beiträgt, und addiert wird dort, wo sich die Reihenfolge einhalten lässt
+      (<a class="xref" href="scaling-gpu.htm#scaling-gpu-exact">Abschnitt 8.3</a>).</p>
+</section>
+<section id="scaling-gpu-exact" class="section">
+<h2 class="title"><span class="label">8.3. </span>Dieselben Zahlen</h2>
+<p class="para"><span id="scaling-gpu-exact-indexterm-1" class="indexterm"></span><span id="scaling-gpu-exact-indexterm-2" class="indexterm"></span>Gäbe eine Schleife auf dem Prozessor ein Ergebnis aus und auf der
+      Karte ein anderes, hinge jeder Lauf davon ab, wo er zufällig
+      stattfindet. Es gilt deshalb dieselbe Regel, die schon zwischen
+      einem Kern und zehn gilt: Das Programm kann den Unterschied nicht
+      feststellen. Bei ganzen Zahlen hält jede Karte die Regel von selbst ein.
+      Gleitkomma verlangt auf beiden Seiten Sorgfalt, und der Compiler wendet
+      sie auf: Er schreibt den Kernel Operation für Operation, in der
+      Reihenfolge, in der der Prozessor sie rechnet, und weist die Karte an,
+      jede davon so zu runden, wie es der Prozessor tut. Keine Multiplikation
+      wird mit der Addition dahinter verschmolzen, keine Summe umgeordnet,
+      keine Division oder Quadratwurzel schneller und gröber berechnet. Was
+      zurückkommt, ist dem Ergebnis des Prozessors Bit für Bit gleich, nicht
+      nur ungefähr.</p>
+<p class="para">Die andere Hälfte des Versprechens betrifft Runden, in denen etwas
+      schiefgeht. <span id="scaling-gpu-exact-indexterm-3" class="indexterm"></span>Auf dem Prozessor beendet ein Index außerhalb seines
+      Vektors das Programm mit dem Exit-Status 15, und auch eine Division durch
+      null beendet es. Eine Karte kann kein Programm beenden. Stattdessen
+      setzt ihre Runde ein Flag und berechnet nichts. Ist die Karte fertig und
+      das Flag gesetzt, werden alle ihre Ergebnisse verworfen, und die
+      Schleife läuft auf dem Prozessor – der in derselben Runde anhält wie
+      immer, mit demselben Exit-Status wie immer. Von
+      einer Schleife, die der Prozessor nicht zu Ende gebracht hätte, wird nie
+      etwas behalten, was eine Karte berechnet hat.</p>
+<p class="para"><span id="scaling-gpu-exact-indexterm-4" class="indexterm"></span>Am ehesten würde eine Karte das Versprechen bei einer Summe
+      brechen. Tausende kleiner Kerne addieren Tausende von Zahlen als Baum, in
+      der Reihenfolge, in der ihre Arbeit gerade fertig wird, und eine
+      Gleitkommasumme hängt von ihrer Reihenfolge ab: Die letzten Stellen eines
+      Baums sind nicht die einer Schleife. Eine Karte bildet deshalb nie die
+      Summe einer Schleife. Sie berechnet für jede Runde, was diese Runde
+      beiträgt, und gibt eine Zahl je Runde zurück. Der Prozessor fasst
+      diese Zahlen dann eine nach der anderen in der Variablen zusammen, in der
+      Reihenfolge der Runden – dasselbe tut er mit den Runden, die er selbst
+      ausführt (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Abschnitt 4.4</a>). Dieses
+      Zusammenfassen ist ein einziger Durchlauf durch den Speicher und kostet
+      neben den Runden so gut wie nichts. Ein Produkt und ein Maximum gehen
+      denselben Weg, und ebenso die Summen ganzer Zahlen, an denen keine
+      Reihenfolge etwas ändern könnte.</p>
+<p class="para">Die Karte arbeitet mit Kopien. Die Vektoren, die eine Schleife liest,
+      bekommt sie so, wie sie zu Beginn der Schleife sind, und die Vektoren,
+      in die sie schreibt, kommen als Ganzes zurück, wenn die Karte fertig ist. Bei
+      einer Schleife, die der Compiler parallel nennt, ist das nichts anderes
+      als das, was ihre Runden auf den Kernen sehen: Keine Runde liest, was
+      eine andere schreibt.</p>
+</section>
+<section id="scaling-gpu-where" class="section">
+<h2 class="title"><span class="label">8.4. </span>Wo eine Schleife läuft</h2>
+<p class="para"><span id="scaling-gpu-where-indexterm-1" class="indexterm"></span><span id="scaling-gpu-where-indexterm-2" class="indexterm"></span>Eine Karte ist schnell und weit weg. Ihr eine Schleife zu übergeben
+      heißt, die Vektoren der Schleife hinüberzukopieren, die Karte zu wecken,
+      auf sie zu warten und die Ergebnisse zurückzukopieren: einige
+      Zehntelmillisekunden auf dem Laptop, auf dem hier gemessen wurde, ob die
+      Schleife nun acht Runden hat oder acht Millionen. Und wenn eine Schleife
+      zum ersten Mal dorthin geht, muss ihr Kernel für die Karte übersetzt
+      werden, was einige Hundertstelsekunden dauert. Bei den 8000 Zeilen von
+      oben ist das nichts. Bei einer kleinen Schleife ist es alles.</p>
+<p class="para">Also entscheidet das Programm, und zwar auf dieselbe Weise, auf die
+      es schon zwischen einem Kern und allen entscheidet
+      (<a class="xref" href="scaling-loops.htm#scaling-loops-when">Abschnitt 4.6</a>): Es beginnt jede Schleife auf
+      einem Kern, misst die ersten Runden und gibt nur eine Schleife weiter,
+      bei der noch genug Arbeit übrig ist. In diesem Augenblick weiß es, was
+      eine Runde kostet. Es vergleicht, was die Kerne für die übrigen Runden
+      brauchen würden, mit dem, was die Karte für die ganze Schleife braucht: Das
+      ist die Zeit, die beim letzten Lauf dieser Schleife dort gemessen wurde,
+      oder beim ersten Mal der Preis einer Übersetzung und eines Aufrufs. Die
+      Karte bekommt die Schleife, wenn sie mit klarem Abstand gewinnt. Bei
+      einer Schleife, die auf der Karte gelaufen ist, wird beim nächsten Mal
+      schon mit der ersten Runde entschieden. Und eine Schleife, die für eine
+      Übersetzung zu klein ist, aber immer wiederkommt, wird auf der Karte
+      ausprobiert, sobald die Arbeit, die sie mitgebracht hat, zusammen eine
+      Übersetzung aufwiegt. Von da an wird sie gemessen wie jede andere und
+      geht dorthin, wo sie schneller ist.</p>
+<p class="para">Mit <code class="envar">SCALY_<wbr>GPU_<wbr>REPORT</code> <span id="scaling-gpu-where-indexterm-3" class="indexterm"></span>meldet ein Programm an seinem
+      Ende, wohin jede Schleife gegangen ist. Das Programm dieses Kapitels mit
+      seinen 2000 Zeilen und dann mit 8000:</p>
+<pre class="screen sample">
+$ SCALY_GPU_REPORT=1 ./mandelbrot
+gpu: mandelbrot.scaly:31: 0 on the card, 1 on the processor
+mandelbrot 2000: 1588044 points inside
+$ SCALY_GPU_REPORT=1 ./mandelbrot8000
+gpu: mandelbrot.scaly:31: 1 on the card, 0 on the processor; the card 21.983 ms for 8000 rounds (0.030 in, 21.946 running, 0.007 out), its kernel compiled in 1.148 ms
+mandelbrot 8000: 25402925 points inside</pre>
+<p class="para">Zweitausend Zeilen dauern auf zehn Kernen drei Hundertstelsekunden:
+      weniger, als eine Übersetzung kostet, also bleiben sie, wo sie sind.
+      Achttausend Zeilen dauern eine halbe Sekunde, und die Karte übernimmt sie.
+      Bei einer Schleife, die an die Karte ging, nennt die Zeile, wofür dort
+      die Zeit verbraucht wurde – Hineinkopieren, Rechnen, Herauskopieren –,
+      und wie lange die Übersetzung ihres Kernels gedauert hat; hier hatte das
+      System sie noch von einem früheren Lauf. Die Zeiten in einer solchen
+      Zeile sind von Lauf zu Lauf und von Rechner zu Rechner verschieden.
+      Deshalb stehen sie in der Standardfehlerausgabe und nicht in dem, was
+      das Programm ausgibt. Eine Schleife, die nie genug Arbeit hatte, um
+      weitergegeben zu werden, steht gar nicht im Bericht: Nach ihr hat
+      niemand gefragt.</p>
+<p class="para">Wie viel sich verlieren lässt, zeigt eine Schleife von acht Runden,
+      die ein Programm dreitausendmal ausführt. Sich selbst überlassen,
+      verlässt sie ihren Kern nie. Mit
+      <kbd class="userinput">SCALY_<wbr>GPU=on</kbd> auf die Karte gezwungen, brauchte sie
+      0,57 Sekunden für das, was der Kern in einem Augenblick erledigt –
+      dreitausend Reisen von je zwei Zehntelmillisekunden.
+      <kbd class="userinput">on</kbd> ist dazu da, herauszufinden, was die Karte mit
+      einer Schleife macht, <kbd class="userinput">off</kbd> dazu, herauszufinden,
+      was es kostet, ohne sie auszukommen. Bei einem Programm, das schnell sein
+      soll, wird keines von beiden gesetzt.</p>
+<p class="para"><span id="scaling-gpu-where-indexterm-4" class="indexterm"></span>Im Scaly Playground können Sie all das in einem Browser verfolgen,
+      auf den Kernen und der Grafikkarte Ihres eigenen Rechners. Sein Kapitel
+      <span class="quote">„Viele Kerne, und die Grafikkarte“</span> lässt eine Schleife auf
+      einem, zwei, vier und allen Kernen und auf der Karte um die Wette laufen,
+      zeichnet, ab welcher Größe die Karte gewinnt
+      (<a href="https://scaly.io/play/playground.html#25"><code class="uri">scaly<wbr>.io/<wbr>play/<wbr>playground<wbr>.html#25</code></a>),
+      und zeigt, wohin die Zeit eines Laufs auf der Karte geht und was
+      <code class="code">f32</code> gegenüber <code class="code">f64</code> kostet.</p>
+</section>
+<section id="scaling-gpu-numbers" class="section">
+<h2 class="title"><span class="label">8.5. </span>Die Zahlen, mit denen eine Karte rechnet</h2>
+<p class="para"><span id="scaling-gpu-numbers-indexterm-1" class="indexterm"></span>Welche Schleifen eine Karte übernehmen kann, hängt davon ab,
+      welche Zahlen sie hat, und darin unterscheiden sich die Karten. Zwei
+      Regeln decken alle ab:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Eine Karte rechnet in 32 Bit.</em> <span id="scaling-gpu-numbers-indexterm-2" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-3" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-4" class="indexterm"></span>Keine
+        Karte, die heute angesprochen wird, hat Gleitkommazahlen von 64 Bit,
+        und die Karten, die ein Browser erreicht (WebGPU), haben auch keine
+        ganzen Zahlen von 64 Bit. Eine Schleife, die mit <code class="code">double</code>
+        rechnet, bleibt auf dem Prozessor, wo sie über dessen Kerne und
+        Spuren (Lanes) weiterhin skaliert. Eine, die mit <code class="code">int</code> rechnet, also
+        mit 64 Bit, geht nur an Karten, die solche Zahlen haben. Nie wird ein
+        <code class="code">double</code> stillschweigend als <code class="code">f32</code> gerechnet: Die
+        Stellen würden sich mit dem Ort ändern. Ein Programm, das überall auf
+        die Karte will, rechnet in <code class="code">f32</code> und <code class="code">i32</code>. Der
+        Zähler der Schleife selbst spielt dabei keine Rolle, solange der
+        Bereich, den er durchläuft, in 32 Bit passt.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Gleitkomma ist exakt oder
+        gelockert.</em> <span id="scaling-gpu-numbers-indexterm-5" class="indexterm"></span>Sagt das Programm nichts anderes, darf eine
+        Schleife mit Gleitkommazahlen nur dorthin, wo jede Operation genauso
+        gerundet wird wie auf dem Prozessor. Metal lässt sich dazu anweisen,
+        WebGPU nicht: Nach seiner Spezifikation darf eine Karte eine Summe
+        umordnen, eine Multiplikation mit einer Addition verschmelzen und bei
+        einer Division um einige letzte Bits danebenliegen. Eine Schleife, vor
+        der <code class="code">relaxed</code> steht, darf auch an eine solche Karte gehen:
+        Ihre Ergebnisse bleiben in den Toleranzen, die die Spezifikation der
+        Karte zusichert, und mehr verlangen Grafik und maschinelles Lernen
+        meistens nicht.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code>function half(x: f32) returns f32
+    x * 0.5
+
+let n 1000
+var exact Vector[f32](n as size_t)
+var loose Vector[f32](n as size_t)
+for i in n
+    exact.put(i as size_t, half(i as f32) / 3.0)
+relaxed for i in n
+    loose.put(i as size_t, half(i as f32) / 3.0)
+print "`exact[999] as f64` `loose[999] as f64`"</code></pre>
+<pre class="screen">
+$ scaly run relaxed.scaly
+166.5 166.5
+$ scalyc --gpu-plan relaxed.scaly
+gpu-plan: 2 for-loops, 2 parallel, 2 kernels
+gpu-plan: relaxed.scaly:7:1: kernel (metal): out exact; calls half; not webgpu: floating point, and the loop is not relaxed
+gpu-plan: relaxed.scaly:9:9: kernel (metal, webgpu): out loose; calls half</pre>
+<p class="para"><code class="code">relaxed</code> <span id="scaling-gpu-numbers-indexterm-6" class="indexterm"></span>steht vor einer Schleife oder vor einem Block,
+      und auf einer Karte gilt es für alles, was die Runden der Schleife
+      rechnen, auch in den Funktionen, die sie aufrufen. Es erlaubt, es
+      verlangt nicht. Auf dem Prozessor erlaubt es eines: Die Operationen, die
+      im Rumpf der Schleife stehen, dürfen umgruppiert werden. Dadurch läuft
+      eine Summe innerhalb einer Runde – eine Zeile einer Matrix mal ein
+      Vektor – auf den Vektoreinheiten des Prozessors, achtmal so schnell auf
+      einem Kern; die Funktionen, die der Rumpf aufruft, behalten ihre
+      Reihenfolge. Die letzten Bits einer solchen Summe können sich dann von
+      denen derselben Schleife ohne das Wort unterscheiden, wie es bei einer
+      umgruppierten Summe eben ist. Bei einer Summe, die die Schleife selbst
+      als Reduktion bildet, können sie sich sogar von einem Lauf zum nächsten
+      unterscheiden, wenn der Treiber die Schleife an anderer Stelle teilt.
+      Unter Metal rechnet eine gelockerte Schleife wie zuvor: Metal rundet wie
+      der Prozessor, ob es muss oder nicht. Rechnet dagegen eine Karte der
+      weniger strengen Art die Schleife, kann ein Punkt am Rand der Mandelbrot-Menge anders
+      ausfallen – einer, dessen Iteration höchstens einen Rundungsfehler von 4,0
+      entfernt endet. Das besagen die letzten Worte des Berichts am Anfang
+      dieses Kapitels: Die Zeilen sind so, wie sie dastehen, ein Kernel
+      für Metal und wären einer für WebGPU, wenn die Schleife gelockert wäre.
+      Dort gezählt, ergaben die 2000 Zeilen 1588048 Punkte, vier mehr als
+      überall sonst.</p>
+<p class="para">Ein Programm, das mit <code class="option"><span class="nb">--g</span>pu</code> <span id="scaling-gpu-numbers-indexterm-7" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-8" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-9" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-10" class="indexterm"></span>gebaut ist, führt einen
+      Kernel in beiden Sprachen mit sich, der von Metal und der von WebGPU,
+      sofern beide ihn ausführen dürfen, und benutzt Metal, wenn nichts anderes
+      angegeben ist. <kbd class="userinput">SCALY_<wbr>GPU_<wbr>BACKEND=webgpu</kbd> schickt
+      die Schleifen, die einen Kernel für WebGPU haben, stattdessen dorthin und
+      lässt die anderen auf dem Prozessor. Der Weg führt über wgpu-native, die
+      Bibliothek, auf der auch Browser aufsetzen; das Programm öffnet sie,
+      wenn es sie zum ersten Mal braucht, und kommt ohne sie aus, wenn sie
+      nicht installiert ist. Ganze Zahlen kommen von dieser Karte genauso
+      zurück wie von jeder anderen; ein Aufruf dauert zwei- bis dreimal so
+      lange wie einer über Metal. <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code> und
+      <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code> geben die Kernel aus, wie der Compiler sie
+      schreibt.</p>
+<p class="para"><span id="scaling-gpu-numbers-indexterm-11" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-12" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-13" class="indexterm"></span>Der andere Ort mit einer solchen Karte ist ein Browser. Mit
+      <kbd class="userinput">scaly build <span class="nb">--t</span>arget wasm32-<wbr>wasip1 <span class="nb">--g</span>pu</kbd> gebaut,
+      führt ein Programm seine Kernel nur für WebGPU mit sich und fragt die
+      Seite, in der es läuft, nach der Karte. Eine Seite, die keine zu geben
+      hat – oder die Kommandozeile –, verneint, und jede Schleife bleibt auf
+      dem Prozessor. Was die Seite dazu braucht, bringt die Standardbibliothek
+      mit (<code class="filename">web<span class="nb">/g</span>pu-<wbr>host.mjs</code> neben dem WASI-Host): Das
+      Programm läuft in einem Worker, die Karte gehört einem zweiten, und die
+      Schleife wartet auf ihre Runden genau so, wie sie es in einem nativen
+      Programm tut. Auch die Entscheidung ist dieselbe und fällt, sobald der
+      Prozessor eine Runde gemessen hat. Eine Schleife mit ganzen Zahlen, die
+      den einen Kern, den ein Programm in einer Seite hat, 0,44 Sekunden lang
+      beschäftigt, kam von der Karte nach 3 Millisekunden zurück, mit denselben
+      Zahlen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-connections.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Viele Verbindungen</span></a><a rel="next" class="next" href="scaling-machines.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Mehr als ein Rechner</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<appendix xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="tools">
+  <title>Die Werkzeuge</title>
+  <para>Scaly besteht aus drei Programmen: <command>scaly</command>, dem
+    Werkzeug, das Programme ausführt, baut und testet;
+    <command>scalyc</command>, dem Compiler für sich allein; und
+    <command>scalyls</command>, dem Sprachserver, mit dem ein Editor spricht.
+    Dieser Anhang sagt, woraus eine Installation besteht und welche Befehle
+    und Optionen jedes der Programme annimmt. Das Installieren selbst, Schritt
+    für Schritt und mit allem, was sich dabei wählen lässt, ist das Thema von
+    <xref linkend="book-install"/>.</para>
+
+  <section xml:id="tools-install">
+    <title>Installation</title>
+    <para><indexterm significance="preferred" class="startofrange" xml:id="ix.installing"><primary>Installieren</primary></indexterm><indexterm><primary><filename>install.sh</filename> und <filename>install.ps1</filename></primary></indexterm><indexterm><primary><filename>~/.scaly</filename></primary></indexterm>Das Installationsskript – <filename>install.sh</filename> unter macOS
+      und Linux, <filename>install.ps1</filename> unter Windows
+      (<xref linkend="tut-install"/>) – legt alles in
+      <filename>~/.scaly</filename> ab
+      (<filename>%USERPROFILE%\.scaly</filename> unter Windows) und nimmt die
+      drei Befehle in Ihren <envar>PATH</envar> auf. Administratorrechte
+      braucht es dafür nicht. Die Standardbibliothek und die Standardpakete –
+      <literal>http</literal>, <literal>https</literal>,
+      <literal>tls</literal>, <literal>json</literal>,
+      <literal>compress</literal>, <literal>pg</literal>,
+      <literal>redis</literal>, <literal>h3</literal>,
+      <literal>sqlite</literal> und <literal>tds</literal> – kommen als
+      Quellen mit; ein Paket wird kompiliert, wenn ein Programm es zum ersten
+      Mal verwendet, und dann in <filename>~/.scaly/cache</filename>
+      aufbewahrt.</para>
+    <para><indexterm><primary>Lizenz</primary></indexterm><indexterm><primary><envar>SCALY_ACCEPT_LICENSE</envar></primary></indexterm>Bevor das Installationsskript etwas holt, zeigt es die Lizenz von
+      Scaly (MIT, mit ihrem Gewährleistungsausschluss) und fragt, ob Sie ihr
+      zustimmen; ohne Ihre Zustimmung wird nichts installiert. Wenn niemand
+      antworten kann – in einem Dockerfile, in der CI –, gilt
+      <userinput>SCALY_ACCEPT_LICENSE=1</userinput> als Zustimmung:</para>
+    <programlisting>curl -fsSL https://scaly.io/install.sh | SCALY_ACCEPT_LICENSE=1 sh</programlisting>
+    <para>Was das Installationsskript in jedem Schritt tut, welche Variablen es
+      liest, wohin jede Datei kommt und wie ein Download geprüft wird, steht in
+      <xref linkend="book-install"/>. Die beiden Abschnitte hier enthalten,
+      was einem Leser dieses Buchs bei der Arbeit begegnet.</para>
+
+    <section xml:id="tools-install-ready">
+      <title>Fertig zum Ausführen, oder auf Ihrem Rechner gebaut</title>
+      <para>Für macOS auf Apple Silicon und auf Intel, für Linux auf arm64 und
+        x86-64 und für Windows auf x64 und arm64 lädt das Installationsskript
+        die Programme fertig zum Ausführen herunter;
+        <xref linkend="install-what"/> nennt die Versionen jedes Systems, auf
+        denen sie starten.</para>
+      <para><indexterm><primary><envar>SCALY_BUILD_TOOLS</envar></primary></indexterm>Zum Bauen eines Programms wird etwas gebraucht, das es linkt: ein
+        C-Compiler unter macOS und Linux – die Command Line Tools von Apple,
+        clang –, die Visual Studio Build Tools unter Windows. Fehlt ein solches
+        Werkzeug, holt das Installationsskript es – unter Linux, wenn das System
+        <command>apt-get</command> hat –, und das System fragt einmal nach
+        Ihrem Passwort (unter Windows nach Administratorrechten).
+        <userinput>SCALY_BUILD_TOOLS=skip</userinput> lässt diesen Schritt
+        aus. <command>scaly run</command>, <command>scaly test</command> und
+        die interaktive Sitzung brauchen keinen C-Compiler;
+        <command>scaly build</command> meldet es, wenn es keinen
+        findet.</para>
+      <para><indexterm><primary>Seed</primary></indexterm><indexterm><primary><envar>SCALY_FROM_SEED</envar></primary></indexterm><indexterm><primary>LLVM</primary></indexterm>Auf einem macOS oder einem Linux, für das es keine fertigen
+        Programme gibt oder auf dem sie nicht starten, baut das
+        Installationsskript Scaly stattdessen auf Ihrem Rechner. Scaly liefert
+        seinen Compiler in Form von LLVM IR aus, dem <emphasis>Seed</emphasis>
+        (<xref linkend="appendix-bootstrap"/>), und dieser Weg braucht LLVM 21.
+        Das Installationsskript meldet, welchen der beiden Wege es nimmt;
+        <userinput>SCALY_FROM_SEED=1</userinput> verlangt auf jedem macOS oder
+        Linux den zweiten. Unter Windows gibt es nur den ersten Weg.
+        <xref linkend="install-installer"/> beschreibt beide Wege
+        vollständig.</para>
+    </section>
+
+    <section xml:id="tools-install-versions">
+      <title>Versionen, Aktualisieren, Entfernen</title>
+      <para><indexterm class="endofrange" startref="ix.installing"/><indexterm><primary><envar>SCALY_VERSION</envar></primary></indexterm><indexterm><primary>Versionen von Scaly</primary></indexterm>Das Installationsskript nimmt die neueste Version der Toolchain. Eine
+        erschienene Version ändert sich nicht mehr; deshalb lässt sich eine
+        bestimmte Version mit ihrer Nummer verlangen und ist jedes Mal dieselbe
+        (Versionen vor 0.2.29 werden nicht mehr zum Herunterladen
+        angeboten):</para>
+      <programlisting>curl -fsSL https://scaly.io/install.sh | SCALY_VERSION=0.2.29 sh</programlisting>
+      <para>Die Toolchain hat ihre eigene Nummer. Die Pakete, die sie
+        mitbringt – auch die Standardbibliothek –, haben jeweils ihre, und
+        <code>package scaly 0.2.0</code> in einem Programm bedeutet weiterhin
+        die Standardbibliothek der jeweils installierten Toolchain, solange
+        diese Bibliothek zur selben Versionslinie gehört
+        (<xref linkend="mod-package-versions"/>).</para>
+      <para>Lassen Sie das Installationsskript noch einmal laufen, ersetzt es
+        die Toolchain durch die neueste. Um Scaly zu entfernen, löschen Sie
+        <filename>~/.scaly</filename> und die Zeile für den
+        <envar>PATH</envar>, die das Installationsskript in das Profil Ihrer
+        Shell eingetragen hat. <xref linkend="install-keeping"/> sagt, was bei
+        einer neueren Version erhalten bleibt und was beim Entfernen
+        verschwindet.</para>
+    </section>
+  </section>
+
+  <section xml:id="tools-scaly">
+    <title>scaly</title>
+    <para><indexterm significance="preferred"><primary><command>scaly</command></primary></indexterm><indexterm><primary>interaktive Sitzung</primary></indexterm>Dieses Werkzeug werden Sie am häufigsten benutzen. Ohne Argumente
+      gestartet, ist es die interaktive Sitzung (<xref linkend="tut-repl"/>);
+      mit einem Verb tut es eines von diesen Dingen:</para>
+    <variablelist>
+      <varlistentry>
+        <term><userinput>scaly run [--gpu] <replaceable>Datei</replaceable> [<replaceable>Argumente</replaceable>]</userinput></term>
+        <listitem><para><indexterm significance="preferred"><primary><command>scaly run</command></primary></indexterm><indexterm><primary><option>--gpu</option></primary></indexterm>Kompiliert das Programm im Speicher, führt es sofort
+          aus und übergibt ihm die Argumente; der Exit-Status des Programms ist
+          der des Befehls. Eine ausführbare Datei wird nicht geschrieben:
+          Alles, was ein Lauf hinterlässt, liegt im Cache
+          (<xref linkend="mod-package-cache"/>). In einer Datei, die nur
+          Definitionen enthält, gibt es nichts auszuführen, und der Befehl
+          meldet das. Mit <option>--gpu</option> dürfen die Schleifen des
+          Programms auf die Grafikkarte, wenn das Werkzeug ihnen eine geben
+          kann: in einer Webseite (<xref linkend="scaling-gpu"/>). Überall
+          sonst läuft das Programm wie ohne dieses Wort; eine Karte ist dort
+          einem Programm vorbehalten, das gebaut wird.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly build <replaceable>Datei</replaceable> [-o <replaceable>Ausgabe</replaceable>] [<replaceable>Optionen</replaceable>]</userinput></term>
+        <listitem><para><indexterm significance="preferred"><primary><command>scaly build</command></primary></indexterm><indexterm><primary><option>--release</option></primary></indexterm><indexterm><primary><option>-mcpu=</option></primary></indexterm><indexterm><primary><option>--pgo-train</option> und <option>--pgo</option></primary></indexterm><indexterm><primary><option>-g</option></primary></indexterm><indexterm><primary><option>--gpu</option></primary></indexterm><indexterm><primary><option>--target</option></primary></indexterm><indexterm><primary><option>-L</option> und <option>-l</option></primary></indexterm><indexterm><primary><option>--export</option></primary></indexterm><indexterm><primary><option>--library</option></primary></indexterm>Baut eine ausführbare Datei; ohne <option>-o</option>
+          heißt sie wie die Quelldatei ohne deren
+          <filename>.scaly</filename> und wird in das aktuelle Verzeichnis
+          geschrieben. <option>--release</option> optimiert sie,
+          <option>-mcpu=native</option> erzeugt Code für den Prozessor dieses
+          Rechners, <option>--pgo-train</option> und <option>--pgo</option>
+          bauen mit einem Profil (<xref linkend="tut-production"/>);
+          <option>-g</option> fügt Debug-Information hinzu,
+          <option>--gpu</option> lässt eine Schleife auf der Grafikkarte
+          laufen, wenn sich das lohnt (<xref linkend="scaling-gpu"/>), mit
+          <option>--cluster</option> darf eine Schleife ihre Runden mit
+          anderen Rechnern teilen (<xref linkend="scaling-machines"/>),
+          <option>--target</option> baut für ein anderes System
+          (<literal>wasm32-wasip1</literal> für WebAssembly:
+          <xref linkend="playground"/>), <option>-L</option> und
+          <option>-l</option> linken C-Bibliotheken, und
+          <option>--export</option> hält jede Definition sichtbar, für ein
+          Programm, das andere Programme in seinem eigenen Prozess ausführt.
+          <option>--library</option> baut statt eines Programms eine
+          Bibliothek: die Routinen, die die Datei exportiert, für einen Host,
+          der sie aufruft (<xref linkend="def-library"/>; für
+          <literal>wasm32-wasip1</literal>). Was auf
+          <userinput>build</userinput> folgt, wird so gelesen, wie
+          <command>scalyc</command> seine Kommandozeile liest; deshalb werden
+          auch die anderen Optionen aus <xref linkend="tools-scalyc"/>
+          angenommen. Das Linken übernimmt ein C-Compiler; wenn keiner da ist,
+          nennt <command>scaly build</command>, was fehlt.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly test <replaceable>Datei</replaceable> [--list] [<replaceable>Filter</replaceable>]</userinput></term>
+        <listitem><para><indexterm significance="preferred"><primary><command>scaly test</command></primary></indexterm><indexterm><primary>Tests</primary></indexterm>Führt die Tests der Datei aus: jede Funktion oder
+          Prozedur mit dem Namen <literal>test</literal> oder
+          <literal>test_</literal>…, die keine Parameter hat und einen
+          <code>int</code> liefert, wobei 0 „bestanden“ bedeutet; mit
+          einem Filter nur diejenigen, deren Name ihn enthält. Der Exit-Status
+          ist 0, wenn alle bestanden sind, und 1, wenn einer fehlgeschlagen
+          ist. <option>--list</option> nennt die Tests und führt keinen aus.
+          <xref linkend="testing"/> ist das Kapitel darüber.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly new <replaceable>Name</replaceable> [--lib]</userinput></term>
+        <listitem><para><indexterm significance="preferred"><primary><command>scaly new</command></primary></indexterm><indexterm><primary><option>--lib</option></primary></indexterm>Schreibt einen Anfang: ein
+          Verzeichnis mit einer Wurzeldatei, die eine Funktion, einen Test
+          dafür und eine Zeile enthält, die etwas ausgibt; mit
+          <option>--lib</option> ein Paket
+          (<xref linkend="mod-package-new"/>). Ein Name besteht aus
+          Buchstaben, Ziffern und <literal>_</literal> und beginnt mit einem
+          Buchstaben; ein Verzeichnis, das es schon gibt, bleibt
+          unangetastet, und der Befehl meldet das.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly install [<replaceable>Quelle</replaceable> <replaceable>Paket</replaceable> <replaceable>Version</replaceable> [<replaceable>Programm</replaceable>]]</userinput>, <userinput>scaly uninstall <replaceable>Programm</replaceable></userinput></term>
+        <listitem><para><indexterm><primary><command>scaly install</command></primary></indexterm><indexterm><primary><command>scaly uninstall</command></primary></indexterm>Installieren die Programme, die ein Paket in einem
+          git-Repository anbietet, listen sie auf oder entfernen eines
+          (<xref linkend="tut-install-program"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly update <replaceable>Datei</replaceable></userinput></term>
+        <listitem><para><indexterm><primary><command>scaly update</command></primary></indexterm>Holt die Pakete, die ein Programm verwendet und deren
+          Version noch nicht veröffentlicht ist, noch einmal von der Spitze
+          des Branches, von dem sie stammen, und meldet für jedes, von welchem
+          Commit zu welchem es weitergerückt ist
+          (<xref linkend="mod-package-source"/>). Verwendet ein Programm kein
+          aus git geholtes Paket, meldet der Befehl eben das.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly clean</userinput></term>
+        <listitem><para><indexterm><primary><command>scaly clean</command></primary></indexterm>Leert den Cache der kompilierten Pakete und meldet, wie
+          viele Dateien gelöscht wurden; die Pakete werden wieder kompiliert,
+          wenn ein Programm sie braucht
+          (<xref linkend="mod-package-cache"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly publish [--check] [<replaceable>Remote</replaceable>]</userinput>, <userinput>scaly next <replaceable>Paket</replaceable> <replaceable>Version</replaceable></userinput></term>
+        <listitem><para><indexterm><primary><command>scaly publish</command></primary></indexterm><indexterm><primary><command>scaly next</command></primary></indexterm>Für den Autor eines Pakets: Der erste Befehl trägt neue
+          Versionen als veröffentlicht ein – mit <option>--check</option>
+          meldet er nur, ob das möglich wäre –, der zweite beginnt die nächste
+          Version eines Pakets
+          (<xref linkend="mod-package-versions"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><userinput>scaly help</userinput></term>
+        <listitem><para><indexterm><primary><command>scaly help</command></primary></indexterm>Listet die Befehle auf; <option>--help</option> und
+          <option>-h</option> tun dasselbe. Auf ein Wort, das kein Befehl ist,
+          folgen diese Liste und der Exit-Status 1. Auch eine Datei oder eine
+          Option allein ist kein Befehl: Eine Datei für sich zu kompilieren
+          ist die Aufgabe von <command>scalyc</command>.</para></listitem>
+      </varlistentry>
+    </variablelist>
+
+      <section xml:id="tut-production">
+        <title>Für den Produktivbetrieb bauen</title>
+        <para><indexterm significance="preferred"><primary>Builds</primary></indexterm><indexterm><primary>Optimierung</primary></indexterm>Ein Programm für den Produktivbetrieb wird in bis zu drei Schritten
+          gebaut, von denen jeder entfallen kann; die fertigen Programme
+          <command>scaly</command> und <command>scalyc</command> sind mit dem
+          ersten und dem dritten gebaut.</para>
+        <para><option>--release</option> <indexterm significance="preferred"><primary><option>--release</option></primary></indexterm>optimiert das ganze Programm als ein
+          Stück: Ihr Code, die Standardbibliothek und jedes Paket werden
+          zusammen gelinkt und optimiert, und jede Definition, die das Programm
+          nicht exportiert, bleibt intern.</para>
+        <programlisting>scaly build server.scaly --release -o server</programlisting>
+        <para><option>-mcpu=native</option> <indexterm significance="preferred"><primary><option>-mcpu=</option></primary></indexterm>erzeugt Code für den Prozessor des
+          Rechners, der baut – die richtige Wahl, wenn das Programm auf dem
+          Rechner läuft, auf dem es gebaut wurde, oder auf baugleichen (ein
+          Container-Image, das auf seinem Host gebaut wird). Ohne diese Option
+          läuft der Code auf jedem Prozessor der Architektur.</para>
+        <para><indexterm significance="preferred"><primary><option>--pgo-train</option> und <option>--pgo</option></primary></indexterm><indexterm><primary>profilgesteuerte Optimierung</primary></indexterm>Mit einem Profil richtet sich der Optimierer nach dem, was das
+          Programm wirklich tut. Bauen Sie es instrumentiert, lassen Sie es
+          unter einer repräsentativen Last laufen, und bauen Sie es noch einmal
+          mit dem Profil, das es geschrieben hat:</para>
+        <programlisting>scaly build server.scaly --pgo-train -o server-train
+./server-train                 ; under a typical load; writes default.profraw
+scaly build server.scaly --pgo default.profraw -mcpu=native -o server</programlisting>
+        <para>Der instrumentierte Build braucht das Laufzeitsystem von clang für
+          Profile und <command>llvm-profdata</command> aus LLVM 21 (unter macOS
+          <literal>llvm@21</literal> von Homebrew; unter Ubuntu
+          <literal>llvm-21</literal> und
+          <literal>libclang-rt-21-dev</literal>). Ein Profil gehört zu den
+          Quellen, aus denen es entstanden ist: Erstellen Sie es neu, wenn sie
+          sich geändert haben – ein veraltetes kostet Geschwindigkeit, nie
+          Korrektheit.</para>
+      </section>
+
+      <section xml:id="tut-install-program">
+        <title>Ein Programm installieren</title>
+        <para><indexterm><primary>Installieren</primary><secondary>Programme eines Pakets</secondary></indexterm>Ein Programm, das jemand in Scaly geschrieben hat und in einem
+          git-Repository pflegt, ist nur einen Befehl entfernt.
+          <command>dazzle</command> zum Beispiel – ein DSSSL-Prozessor, der aus
+          einem DocBook-Buch HTML oder ein gesetztes PDF erzeugt, und das
+          Programm, mit dem diese Dokumentation gebaut wird:</para>
+        <programlisting>scaly install github.com/rschleitzer/dazzle dazzle 0.1.2</programlisting>
+        <para><indexterm><primary><command>scaly install</command></primary></indexterm>Die drei Argumente sind das Repository, das Paket darin und die
+          Version des Pakets. <command>scaly</command> holt das Paket und die
+          Pakete, die es verwendet, baut die Programme des Pakets optimiert
+          und legt sie in das Verzeichnis <filename>bin</filename> Ihrer
+          Scaly-Installation, das durch das Installationsskript in Ihrem
+          <envar>PATH</envar> steht (wenn nicht, meldet
+          <command>scaly install</command> das). Ein viertes Argument nennt ein
+          einzelnes Programm, wenn ein Paket mehrere anbietet. Zum Installieren
+          wird <command>git</command> gebraucht.</para>
+        <programlisting>scaly install               ; what has been installed so
+scaly uninstall dazzle      ; remove one of them</programlisting>
+        <para><xref linkend="mod-package-programs"/> beschreibt die andere
+          Seite: wie ein Paket Programme anbietet.</para>
+      </section>
+  </section>
+
+  <section xml:id="tools-scalyc">
+    <title>scalyc</title>
+    <para><indexterm significance="preferred"><primary><command>scalyc</command></primary></indexterm><indexterm><primary>Compiler</primary></indexterm>Der Compiler für sich allein, mit der Kommandozeile eines
+      C-Compilers: Was <userinput>scaly build</userinput> in einem Schritt
+      tut, tut <command>scalyc</command> in den Schritten, die ein Build-System
+      verlangt. Er nimmt eine Quelldatei und Optionen an und greift nie auf das
+      Netz zu: Ein Paket, das ein Programm mit einer Quelle deklariert, holt
+      <command>scaly</command> (<xref linkend="mod-package-source"/>). Bei
+      einem Fehler an einer Stelle der Quelle steht diese Stelle vor der
+      Meldung,
+      <computeroutput><replaceable>Datei</replaceable>:<replaceable>Zeile</replaceable>:<replaceable>Spalte</replaceable>: error: <replaceable>Meldung</replaceable></computeroutput>
+      (bei einem Syntaxfehler ohne das Wort
+      <computeroutput>error:</computeroutput>), und der Exit-Status ist dann
+      nicht 0.</para>
+    <variablelist>
+      <varlistentry>
+        <term><option>-o <replaceable>Datei</replaceable></option></term>
+        <listitem><para><indexterm><primary><option>-o</option></primary></indexterm>Die Ausgabe: eine ausführbare Datei, mit
+          <option>-c</option> eine Objektdatei, mit <option>-S</option> LLVM
+          IR. <command>scalyc</command> wählt selbst keinen Namen: Alle drei
+          verlangen <option>-o</option>.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-c</option>, <option>-S</option></term>
+        <listitem><para><indexterm><primary><option>-c</option> und <option>-S</option></primary></indexterm>Nur kompilieren, in eine Objektdatei; LLVM IR als Text
+          erzeugen.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-O0</option> … <option>-O3</option></term>
+        <listitem><para><indexterm><primary><option>-O0</option> bis <option>-O3</option></primary></indexterm>Die Optimierungsstufe; ohne Angabe wird der Code nicht
+          optimiert.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-g</option></term>
+        <listitem><para><indexterm significance="preferred"><primary><option>-g</option></primary></indexterm><indexterm><primary>Builds</primary></indexterm>Debug-Information für einen Debugger, der im Quelltext
+          arbeitet (<xref linkend="editors"/>; Schritt für Schritt in
+          <xref linkend="tut-vscode"/>, unter Windows in
+          <xref linkend="tut-windows"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-L<replaceable>Pfad</replaceable></option>, <option>-l<replaceable>Name</replaceable></option>, <replaceable>Datei</replaceable><literal>.a</literal>, <replaceable>Datei</replaceable><literal>.o</literal></term>
+        <listitem><para><indexterm><primary><option>-L</option> und <option>-l</option></primary></indexterm><indexterm><primary>C-Bibliotheken, linken</primary></indexterm>Bibliotheken und Objektdateien, die gelinkt werden, in
+          der Form, in der ein C-Compiler sie annimmt.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--target <replaceable>Tripel</replaceable></option>, <option>-mcpu=<replaceable>CPU</replaceable></option></term>
+        <listitem><para><indexterm significance="preferred"><primary><option>--target</option></primary></indexterm><indexterm><primary><option>-mcpu=</option></primary></indexterm>Das System, für das der Code bestimmt ist, und der
+          Prozessor (<literal>native</literal> für den dieses Rechners; ohne
+          Angabe läuft der Code auf jedem Prozessor der Architektur).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--jit</option>, <option>--run <replaceable>Funktion</replaceable></option></term>
+        <listitem><para><indexterm><primary><option>--jit</option> und <option>--run</option></primary></indexterm>Im Speicher kompilieren und das ganze Programm oder eine
+          einzelne Funktion daraus im Prozess des Compilers
+          ausführen.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--no-prelude</option></term>
+        <listitem><para><indexterm significance="preferred"><primary><option>--no-prelude</option></primary></indexterm>Ohne die Standardbibliothek kompilieren: Sichtbar ist nur,
+          was die Datei selbst deklariert.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--task-plan</option>, <option>--loop-census</option></term>
+        <listitem><para><indexterm><primary><option>--task-plan</option></primary></indexterm><indexterm><primary><option>--loop-census</option></primary></indexterm>Berichte für Neugierige: welche
+          <code>for</code>-Schleifen auf allen Kernen laufen und warum die
+          anderen es nicht tun, welche Paare rekursiver Aufrufe auf zwei Kernen
+          laufen dürfen (<xref linkend="scaling-loops"/>,
+          <xref linkend="scaling-forks"/>) und welche
+          <code>while</code>-Schleifen es könnten. Für einen Bericht allein
+          ist <option>-o</option> nicht nötig: Der Compiler gibt ihn aus und
+          schreibt nichts.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--gpu</option>, <option>--gpu-plan</option>, <option>--gpu-msl</option>, <option>--gpu-wgsl</option></term>
+        <listitem><para><indexterm><primary><option>--gpu</option></primary></indexterm><indexterm><primary><option>--gpu-plan</option></primary></indexterm>Die Grafikkarte: dem Programm erlauben, eine
+          parallele <code>for</code>-Schleife auf ihr auszuführen, wenn sich
+          das lohnt; berichten, welche Schleifen eine Karte ausführen könnte und
+          welche Art von Karte; den Code ausgeben, den eine Karte dafür bekäme
+          (<xref linkend="scaling-gpu"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--cluster</option></term>
+        <listitem><para><indexterm><primary><option>--cluster</option></primary></indexterm>Dem Programm erlauben, Runden einer parallelen
+          <code>for</code>-Schleife an Helfer aus demselben Build auf anderen
+          Rechnern abzugeben
+          (<xref linkend="scaling-machines"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--use-vis</option>, <option>--no-use-vis</option></term>
+        <listitem><para><indexterm><primary><option>--no-use-vis</option> und <option>--use-vis</option></primary></indexterm>Jeden Namen melden, den eine Datei verwendet, ohne ihn zu
+          importieren; kompilieren, ohne Importe zu verlangen
+          (<xref linkend="mod-use-diagnostic"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>--lex</option>, <option>--parse</option>, <option>--model</option>, <option>--plan</option></term>
+        <listitem><para><indexterm><primary>Stufen des Compilers</primary></indexterm>Nach einer Stufe des Compilers anhalten: nach dem Lexer,
+          dem Parser, dem Modell des Programms, dem Plan, in dem jeder Typ
+          aufgelöst ist. Die letzten drei melden, dass die Stufe gelungen ist,
+          oder die Fehler, die sie gefunden hat.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-v</option>, <option>--verbose</option></term>
+        <listitem><para><indexterm><primary><option>--verbose</option></primary></indexterm>Jede Stufe melden, sobald sie abgeschlossen
+          ist.</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><option>-h</option>, <option>--help</option></term>
+        <listitem><para><indexterm><primary><option>--help</option> (von <command>scalyc</command>)</primary></indexterm>Die Optionen auflisten. <command>scalyc</command> ohne
+          Argumente tut dasselbe und endet mit dem
+          Exit-Status 1.</para></listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Die Optionen <option>--release</option>,
+      <option>--pgo-train</option>, <option>--pgo</option>,
+      <option>--export</option> und <option>--library</option> werden von
+      derselben Kommandozeile gelesen und gehören zu
+      <userinput>scaly build</userinput>, das ein ganzes Programm mit seinen
+      Paketen baut (<xref linkend="tools-scaly"/>).
+      <userinput>scalyc --help</userinput> listet noch einige weitere Optionen
+      auf – Berichte über die Zeiger und die Schreibzugriffe eines Programms
+      (<option>--pointer-report</option>, <option>--write-report</option>,
+      <option>--purity-check</option>) und das, was der Build der Toolchain
+      selbst und <command>scaly publish</command> vom Compiler verlangen
+      (<option>--emit-interface</option>, <option>--emit-surface</option>,
+      <option>--no-tests</option>, <option>--portable-simd</option>). Ein
+      Programm schreibt man ohne sie; beschrieben sind sie in
+      <xref linkend="dev-cli"/>.</para>
+  </section>
+
+  <section xml:id="tools-environment">
+    <title>Die Umgebung</title>
+    <para><indexterm significance="preferred"><primary>Umgebungsvariablen</primary></indexterm>Einige Umgebungsvariablen sagen, wo die Werkzeuge Dinge aufbewahren
+      und finden. Keine davon muss gesetzt sein: Jede hat die Vorgabe, die hier
+      genannt ist.</para>
+    <variablelist>
+      <varlistentry>
+        <term><envar>SCALY_HOME</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>Die Installation, gegen deren Pakete ein Programm
+          kompiliert wird. Die installierten Programme finden ihre
+          Installation neben sich und brauchen keine Variable; ist sie
+          gesetzt, geht sie vor (<xref linkend="mod-package"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_CACHE</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm>Wo
+          kompilierte Pakete aufbewahrt werden, wenn nicht in
+          <filename>~/.scaly/cache</filename>
+          (<xref linkend="mod-package-cache"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_PACKAGES</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_PACKAGES</envar></primary></indexterm>Wo
+          aus git geholte Pakete aufbewahrt werden, wenn nicht in
+          <filename>~/.scaly/packages</filename>
+          (<xref linkend="mod-package-source"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_BIN</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_BIN</envar></primary></indexterm>Wohin <command>scaly install</command> Programme
+          legt, wenn nicht in das Verzeichnis <filename>bin</filename> der
+          Installation (<xref linkend="mod-package-programs"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_CC</envar>, <envar>CC</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_CC</envar></primary></indexterm><indexterm><primary>C-Compiler</primary></indexterm>Der C-Compiler, der ein Programm linkt und die C-Dateien
+          kompiliert, die ein Paket mitbringt: <envar>SCALY_CC</envar>, wenn
+          die Variable gesetzt ist, sonst <envar>CC</envar>, sonst
+          <command>clang</command>. Unter Windows linken die Visual Studio Build
+          Tools ein Programm, sofern nicht eine der beiden Variablen einen
+          Compiler nennt; die C-Dateien, die ein Paket mitbringt, kompiliert
+          auch dort ein C-Compiler. Ein Paket mit eigenen C-Dateien braucht
+          deshalb neben den Build Tools <command>clang</command> oder den hier
+          genannten Compiler. Ein Programm für WebAssembly bauen Sie, indem Sie
+          hier den C-Compiler eines WASI SDK nennen
+          (<xref linkend="playground"/>).</para></listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY_LIBRARY_PATH</envar></term>
+        <listitem><para><indexterm><primary><envar>SCALY_LIBRARY_PATH</envar></primary></indexterm><indexterm><primary>C-Bibliotheken, linken</primary></indexterm>Verzeichnisse, durch <literal>:</literal> oder
+          <literal>;</literal> getrennt, in denen eine C-Bibliothek zuerst
+          gesucht wird, die eine Datei hinter <code>extern</code> nennt
+          (<xref linkend="def-extern"/>). Danach kommen die Verzeichnisse von
+          Homebrew, wenn es welche gibt; eine Bibliothek, die weder hier noch
+          dort gefunden wird, bleibt der eigenen Suche des Linkers
+          überlassen.</para></listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Ein gebautes Programm liest eigene Variablen, wenn es läuft:
+      <envar>SCALY_WORKERS</envar> begrenzt die Zahl der Kerne, die seine
+      Schleifen benutzen (<xref linkend="scaling-why"/>),
+      <envar>SCALY_GPU</envar> entscheidet, ob die Schleifen auf die Grafikkarte
+      gehen (<xref linkend="scaling-gpu"/>), und
+      <envar>SCALY_CLUSTER</envar>, ob sie auf andere Rechner gehen
+      (<xref linkend="scaling-machines"/>). <envar>SCALY_WORKERS</envar> gilt
+      auch für ein Programm unter <command>scaly run</command>.</para>
+  </section>
+
+  <section xml:id="tools-scalyls">
+    <title>scalyls</title>
+    <para><indexterm significance="preferred"><primary><command>scalyls</command></primary></indexterm><indexterm significance="preferred"><primary>Sprachserver</primary></indexterm>Der Sprachserver: Ein Editor startet ihn und spricht mit ihm im
+      Language Server Protocol, über seine Standardeingabe und seine
+      Standardausgabe. Der Sprachserver antwortet mit dem, was der Compiler
+      selbst im Programm liest – den abgeleiteten Typen, der gewählten
+      Überladung, der Region, in der ein Wert liegt –, und bietet an:</para>
+    <itemizedlist>
+      <listitem><para>Fehler, während Sie tippen, mit den Meldungen des
+        Compilers</para></listitem>
+      <listitem><para>Hover-Anzeige: der Typ eines Namens, seine Deklaration
+        und wo ein Wert angelegt wird</para></listitem>
+      <listitem><para>zur Definition gehen, Referenzen suchen, die Verwendungen
+        eines Namens hervorheben, ihn umbenennen</para></listitem>
+      <listitem><para>Vervollständigung und die Parameter des Aufrufs, der
+        gerade geschrieben wird</para></listitem>
+      <listitem><para>eine Gliederung der Datei, die Symbole des ganzen
+        Arbeitsbereichs, Einklappen, semantische Hervorhebung,
+        Formatieren</para></listitem>
+      <listitem><para>Schnellkorrekturen für einige der Fehler, die der
+        Compiler meldet, und Notizen über dem Code – Code-Lenses –, die sagen,
+        was der Compiler entschieden hat: ob eine <code>for</code>-Schleife parallel läuft, wie
+        viele Definitionen einer generischen Routine er erzeugt
+        hat</para></listitem>
+    </itemizedlist>
+    <para>Die Scaly-Erweiterungen für Visual Studio Code und für Visual Studio
+      starten den Sprachserver (<xref linkend="tut-vscode"/>,
+      <xref linkend="tut-windows-vs"/>), und <xref linkend="editors"/> sagt,
+      was jede von ihnen ist und wo ihre Grenzen liegen. Jeder andere Editor,
+      der das Protokoll spricht, kann ihn benutzen: Starten Sie
+      <command>scalyls</command> für Dateien mit der Endung
+      <filename>.scaly</filename>.</para>
+  </section>
+
+</appendix>

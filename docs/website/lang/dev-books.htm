@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-portal.htm" title="Chapter 18. The Site, scaly.io">
 <link rel="next" href="dev-change.htm" title="Chapter 20. How a Change Is Made">
 <link rel="index" href="index-developer.htm" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-books.htm" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="words.js" defer="defer"></script>
 <script src="runnable.js" defer="defer"></script>
@@ -24,6 +25,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Book</a></li><li><a href="book-developer.htm">Developer's Guide</a></li><li><a href="part-dev-release.htm">Part V. Releases, the Site and the Books</a></li><li><span aria-current="page">Chapter 19. How These Books Are Made</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Search the index"><a href="index-developer.htm">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-portal.htm" title="Chapter 18. The Site, scaly.io"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.htm" title="Part V. Releases, the Site and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.htm" title="Chapter 20. How a Change Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-books.htm">Deutsch</a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-developer.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
 <a class="portal" href="../">scaly.io</a>
 </header>
@@ -47,7 +49,10 @@
 </li>
 <li class="section"><a href="dev-books.htm#dev-books-outfit"><span class="label">19.6. </span>The Copy of the Outfit</a></li>
 <li class="section"><a href="dev-books.htm#dev-books-adding"><span class="label">19.7. </span>Adding a Chapter, and a Book</a></li>
-<li class="section"><a href="dev-books.htm#dev-books-languages"><span class="label">19.8. </span>A Set in Another Language</a></li>
+<li class="section"><a href="dev-books.htm#dev-books-languages"><span class="label">19.8. </span>A Set in Another Language</a><ol>
+<li class="section"><a href="dev-books.htm#dev-books-units"><span class="label">19.8.1. </span>The Generated Chapters in Another Language</a></li>
+</ol>
+</li>
 <li class="section"><a href="dev-books.htm#dev-books-must"><span class="label">19.9. </span>What Must Hold</a><ol>
 <li class="section"><a href="dev-books.htm#dev-books-ids"><span class="label">19.9.1. </span>An ID Is Said Once in the Set, and One the Site Has Stays</a></li>
 <li class="section"><a href="dev-books.htm#dev-books-generated-rule"><span class="label">19.9.2. </span>A Generated Chapter Is Changed in Its Generator</a></li>
@@ -86,7 +91,9 @@
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code></td>
 <td class="entry">the document: a set of three books, every chapter an
-            entity</td>
+            entity; the same set in German is
+            <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book<wbr>.de.xml</code>
+            (<a class="xref" href="dev-books.htm#dev-books-languages">Section 19.8</a>)</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/</code></td>
 <td class="entry">a file for each chapter and appendix that is written
@@ -342,7 +349,7 @@
 <p class="para"><span id="dev-books-checks-indexterm-1" class="indexterm"></span><span id="dev-books-checks-indexterm-2" class="indexterm"></span>One command holds the set without an engine:</p>
 <pre class="programlisting">
 <code class="language-sh">python3 docs/tools/build.py --check</code></pre>
-<p class="para">It holds three things itself and then runs the two scripts
+<p class="para">It holds four things itself and then runs the two scripts
       beside it:</p>
 <div class="itemizedlist">
 <ul>
@@ -359,6 +366,10 @@
         a part, a chapter, an appendix or an index of the set has the
         ID the page is named after;</p>
 </li>
+<li class="listitem"><p class="para">the generated chapters of a set in another
+        language are what the English ones and the translations give
+        (<a class="xref" href="dev-books.htm#dev-books-units">Section 19.8.1</a>);</p>
+</li>
 <li class="listitem"><p class="para"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code>: what
         the Developer's Guide marks up as a name of the sources is one
         (<a class="xref" href="dev-books.htm#dev-books-names">Section 19.9.4</a>);</p>
@@ -369,13 +380,12 @@
 </li>
 </ul>
 </div>
-<p class="para">No chapter of this set is made from a template, so the script
-      has nothing to build; called without the option it says so. That
-      the document is valid is asked of <b class="command">xmllint</b>,
-      where the set lies beside
+<p class="para">Called without the option, the script writes those generated
+      chapters. That the document is valid is asked of
+      <b class="command">xmllint</b>, where the set lies beside
       <code class="filename">docs<span class="nb">/d</span>ocbook/</code>:</p>
 <pre class="programlisting">
-<code class="language-sh"><span class="k">cd</span> docs &#38;&#38; xmllint --noout --valid scaly-book.xml</code></pre>
+<code class="language-sh"><span class="k">cd</span> docs &#38;&#38; xmllint --noout --valid scaly-book.xml scaly-book.de.xml</code></pre>
 </section>
 <section id="dev-books-setting" class="section">
 <h2 class="title"><span class="label">19.5. </span>Setting the Books: One Command</h2>
@@ -403,7 +413,9 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
       listing has a Run button and a line says so. With
       <code class="envar">SET_PDFS</code> naming where the PDFs lie, the first page
       leads to all of them and every page of a book to the PDF of its
-      book. For
+      book. Every page has a switch to the same page in the other
+      language, unless <code class="envar">SET_ALTERNATES</code> says
+      <code class="literal">no</code>. For
       <code class="literal">pdf</code> it writes
       <code class="filename made">scaly-<wbr>install.pdf</code>,
       <code class="filename made">scaly-<wbr>user.pdf</code> and
@@ -463,7 +475,7 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
 </section>
 <section id="dev-books-adding" class="section">
 <h2 class="title"><span class="label">19.7. </span>Adding a Chapter, and a Book</h2>
-<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>A new chapter is four steps:</p>
+<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>A new chapter is five steps:</p>
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">the file,
@@ -473,6 +485,9 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
 <li class="listitem"><p class="para">an entity for it in the internal subset of
         <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book.xml</code>, and the reference to
         that entity where the chapter stands in its book;</p>
+</li>
+<li class="listitem"><p class="para">the same two for its German text
+        (<a class="xref" href="dev-books.htm#dev-books-languages">Section 19.8</a>);</p>
 </li>
 <li class="listitem"><p class="para"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y
         --c</span>heck</b>;</p>
@@ -492,35 +507,79 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
 </section>
 <section id="dev-books-languages" class="section">
 <h2 class="title"><span class="label">19.8. </span>A Set in Another Language</h2>
-<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The set is written in English. A set in another language is a
-      second document beside it,
-      <code class="filename made">docs<span class="nb">/s</span>caly-<wbr>book<wbr>.de.xml</code> for
-      German, whose root says the language
-      (<code class="tag">xml:lang</code>) and whose entities have
-      the names of the English ones and name the files of the same
-      names in a directory of the language:
-      <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>de/<wbr>tutorial.xml</code>
-      for <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code>.
-      <b class="command">docs<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h h</span>tml
-      <var class="replaceable">directory</var> de</b> sets it into
-      <code class="filename made"><var class="replaceable">directory</var><span class="nb">/d</span>e/</code>
-      under the same names, and the script of the site lays that
-      directory under the English pages and writes a second line into
-      every card. There is no such set yet: asked for one, the script
-      says so and fails, and
-      <code class="filename">docs<span class="nb">/t</span>ools/<wbr>languages.py</code> says there is
-      nothing to hold.</p>
-<p class="para">One thing a second language still needs: the ways out of a
-      page that <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> and
-      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> write (the fonts of the
-      site, the tour, the way back to scaly.io, the icon, the compiler
-      a Run button starts) are addresses
-      from the directory of the English pages, one directory above
-      where the pages of another language lie.</p>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The set is in English and in German. The English one is
+      written first, and the German one follows it chapter by chapter
+      (<a class="xref" href="dev-books.htm#dev-books-languages-step">Section 19.9.9</a>). A set in another
+      language is a second document beside the English one,
+      <code class="filename">docs<span class="nb">/s</span>caly-<wbr>book<wbr>.de.xml</code> for German, whose root
+      says the language (<code class="tag">xml:lang</code>) and
+      whose entities have the names of the English ones and name the
+      files of the same names in a directory of the language beside the
+      English file:
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>de/<wbr>tutorial.xml</code> for
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>chapters/<wbr>tutorial.xml</code>,
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>grammar.xml</code> for
+      <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code>. A third language
+      would be a third document; asked for a language there is no set
+      in, <code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code> says so and
+      fails.</p>
+<p class="para"><span id="dev-books-languages-indexterm-3" class="indexterm"></span><b class="command">docs<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h h</span>tml
+      <var class="replaceable">directory</var> de</b> writes the pages
+      into <code class="filename made"><var class="replaceable">directory</var><span class="nb">/d</span>e/</code>
+      under the names the English ones have, and the PDFs likewise. At
+      the head of every page stands a switch to the same page in the
+      other language. The script asks the engine first which pages the
+      other set has (<code class="varname">%html<span class="nb">-p</span>ages<span class="nb">-l</span>ist%</code>) and names them
+      for the run (<code class="varname">%html<span class="nb">-a</span>lternates%</code>), so no switch
+      leads to a page that is not there. The words the stylesheets write
+      are those of the language the set says; the few of
+      <code class="filename">docs<span class="nb">/d</span>sssl/<wbr>scaly-<wbr>html.dsl</code> and of
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> stand there in both.
+      <code class="filename">docs<span class="nb">/b</span>ooks.sh</code> lays the directory of the
+      language under the English pages and writes a second line into
+      every card.</p>
+<p class="para">The pages of another language lie one directory deeper. What a
+      page leads to outside the books, the fonts of the site, the tour,
+      scaly.io itself, is an address from the site's top, and the script
+      says for the run how a page gets there, as the parameter
+      <code class="varname">%site%</code>.
+      <code class="filename">docs<span class="nb">/b</span>ook/<wbr>book.js</code> reads the way off the link
+      to scaly.io at the head of the page, and finds the icon and the
+      compiler of a Run button by it.</p>
 <p class="para"><cite class="citetitle">Machine Learning with Scaly</cite> has its
       two languages another way, which stays as it is: both in one
       directory, the German pages with <code class="literal">.de</code> in their
       names (<code class="filename made">field<wbr>.de.htm</code>).</p>
+<section id="dev-books-units" class="section">
+<h3 class="title"><span class="label">19.8.1. </span>The Generated Chapters in Another Language</h3>
+<p class="para"><span id="dev-books-units-indexterm-1" class="indexterm"></span><span id="dev-books-units-indexterm-2" class="indexterm"></span>The five files <b class="command">.<span class="nb">/m</span>kp</b> writes are English, and
+        any build may change them. Their German is therefore not
+        written as chapters but as units:
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>units.txt</code> has every title,
+        every paragraph, every head of a column and every word behind an
+        entry of the index of those files, in English and in German.
+        <b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.py</b> writes
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>generated<span class="nb">-*</span>.xml</code> and
+        <code class="filename">docs<span class="nb">/s</span>caly/<wbr>de/<wbr>grammar.xml</code> from the English
+        files and the units; programs, results, productions and IDs are
+        taken as they are. A unit is found by its English text, so a
+        text that changed has no translation, and the chapter is not
+        written until it has one.</p>
+<p class="para">Whoever changes a text in <code class="filename">tests<span class="nb">/*</span>.sgm</code>,
+        or the grammar, does three things after
+        <b class="command">.<span class="nb">/m</span>kp</b>:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># lays the changed texts into docs/scaly/de/units.txt</span>
+python3 docs/tools/build.py --units de
+<span class="c"># there: translate what says ???, take out what stands under "no longer used"</span>
+<span class="e">$EDITOR</span> docs/scaly/de/units.txt
+<span class="c"># writes the German chapters</span>
+python3 docs/tools/build.py</code></pre>
+<p class="para">Where only a program or a production changed, the last
+        command is enough. <b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y
+        --c</span>heck</b> says which of them is owed, and names the
+        unit.</p>
+</section>
 </section>
 <section id="dev-books-must" class="section">
 <h2 class="title"><span class="label">19.9. </span>What Must Hold</h2>
@@ -561,7 +620,8 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
         <code class="filename">docs<span class="nb">/b</span>ook/<wbr>words.js</code> in a scratch directory
         and fails where a committed file is not what the generators
         give; <code class="filename">docs<span class="nb">/s</span>caly/<wbr>grammar.xml</code> is not among
-        the files it compares.</p>
+        the files it compares. A text changed there owes its German
+        unit (<a class="xref" href="dev-books.htm#dev-books-units">Section 19.8.1</a>).</p>
 </section>
 <section id="dev-books-listings" class="section">
 <h3 class="title"><span class="label">19.9.3. </span>A Listing of the User's Guide Is a Whole Program With What It Prints, or Says It Is a Fragment</h3>
@@ -690,8 +750,15 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
         holds a set in another language against the English one: the
         entities by name and in order, what the set is made of, and in
         every chapter the elements that have an ID, element by element,
-        and the listings and screens by number and language. A title is
-        translated; an ID is not.</p>
+        the listings and screens, character for character, the places
+        the references lead to, and the names marked up as a file, a
+        function or a variable: so the German Developer's Guide names
+        what <code class="filename">docs<span class="nb">/t</span>ools/<wbr>names.py</code> held in the
+        English one. A title is translated; an ID, a program and a name
+        are not. A change to an English chapter is made in the German
+        one in the same commit: the check sees an ID, a listing or a
+        name that only one of them has, and it cannot see a sentence
+        that says something else.</p>
 </section>
 </section>
 <section id="dev-books-tests" class="section">
@@ -706,8 +773,8 @@ DAZZLE=<var class="replaceable">engine</var> docs/tools/<span class="k">set</spa
 <tbody class="tbody">
 <tr class="row"><td class="entry"><b class="command">python<span class="nb">3 d</span>ocs<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b></td>
 <td class="entry">the set against its files, the IDs, the pages of the
-              site, the names of the Developer's Guide, a second
-              language</td>
+              site, the names of the Developer's Guide, the German
+              set</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docs<span class="nb">/t</span>ools/<wbr>set.sh</code></td>
 <td class="entry">that the set is set, to pages and to three PDFs,

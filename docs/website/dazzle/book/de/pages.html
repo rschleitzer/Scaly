@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 18. Seiten – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="paragraphs.html" title="Kapitel 17. Absätze und Zeilen">
+<link rel="next" href="fonts.html" title="Kapitel 19. Schriften und Zeichen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../pages.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 18. Seiten</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="paragraphs.html" title="Kapitel 17. Absätze und Zeilen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="fonts.html" title="Kapitel 19. Schriften und Zeichen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../pages.html">English</a></nav>
+</header>
+<main id="text">
+<section id="pages" class="chapter">
+<h1 class="title"><span class="label">Kapitel 18. </span>Seiten</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="pages.html#pages-simple"><span class="label">18.1. </span>Die einfache Seite</a></li>
+<li class="section"><a href="pages.html#pages-numbers"><span class="label">18.2. </span>Mehrere Seitenfolgen und ihre Seitenzahlen</a></li>
+<li class="section"><a href="pages.html#pages-models"><span class="label">18.3. </span>Seitenmodelle</a><ol>
+<li class="section"><a href="pages.html#pages-ports"><span class="label">18.3.1. </span>Was wohin fließt</a></li>
+<li class="section"><a href="pages.html#pages-generated"><span class="label">18.3.2. </span>Kopfzeilen, Fußzeilen und Dekoration</a></li>
+</ol>
+</li>
+<li class="section"><a href="pages.html#pages-columns"><span class="label">18.4. </span>Spalten</a></li>
+<li class="section"><a href="pages.html#pages-areas"><span class="label">18.5. </span>Flächen fester Größe</a></li>
+<li class="section"><a href="pages.html#pages-fit"><span class="label">18.6. </span>Was nicht passt</a></li>
+<li class="section"><a href="pages.html#pages-exercises"><span class="label">18.7. </span>Übungen</a></li>
+<li class="section"><a href="pages.html#pages-solutions"><span class="label">18.8. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="pages-indexterm-1" class="indexterm"></span>Was eine Seite ist und wie ein Stylesheet sie beschreibt. Die Sprache
+    hat zwei Flow-Objekt-Klassen für Seiten.
+    <code class="literal">simple-<wbr>page-<wbr>sequence</code> beschreibt eine Seite mit einer
+    Handvoll Längen und genügt für die meisten Dokumente.
+    <code class="literal">page<span class="nb">-s</span>equence</code> bezieht ihre Seiten aus
+    <dfn class="firstterm">Seitenmodellen</dfn>: Sie legen beliebig viele Regionen
+    auf eine Seite und bestimmen, was in jede fließt. Dieses Kapitel
+    behandelt beide Klassen, danach Spalten, Flächen fester Größe und die
+    Meldungen der Satzmaschine, wenn etwas nicht passt.</p>
+<p class="para">Alle Beispiele setzen dasselbe Dokument,
+    <code class="filename">almanac.xml</code>, den Almanach eines kleinen Hafens: ein
+    Titel, ein Vorwort aus zwei Absätzen und drei Kapitel mit Absätzen und
+    kurzen Anmerkungen. Es beginnt so:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> almanac [
+  <span class="d">&#60;!ELEMENT</span> almanac (title, preface, chapter+)&#62;
+  <span class="d">&#60;!ELEMENT</span> preface (p+)&#62;
+  <span class="d">&#60;!ELEMENT</span> chapter (title, (p | note)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> p       (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> note    (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">almanac</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Harbour Almanac&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">preface</span>&#62;
+    &#60;<span class="t">p</span>&#62;This almanac is kept in the harbour office and is written for
+      the people who work on the water: the crews of the fishing boats,
+      the pilots, and the men who look after the mole and the lights.
+      It says what they have to know about this harbour and nothing
+      that is true of every harbour.&#60;/<span class="t">p</span>&#62;</code></pre>
+<section id="pages-simple" class="section">
+<h2 class="title"><span class="label">18.1. </span>Die einfache Seite</h2>
+<p class="para"><span id="pages-simple-indexterm-1" class="indexterm"></span>Eine <span id="pages-simple-indexterm-2" class="indexterm"></span><code class="literal">simple-<wbr>page-<wbr>sequence</code> hat Seiten mit einer
+      Spalte, einer Zeile über dem Text und einer Zeile darunter. Das
+      Stylesheet <code class="filename">simple.dsl</code> verwendet alles, was sie
+      bietet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">18mm</span>
+    <span class="a">header-margin:</span> <span class="n">10mm</span>
+    <span class="a">footer-margin:</span> <span class="n">8mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">left-header:</span> (literal <span class="s">"The Harbour Almanac"</span>)
+    <span class="a">right-header:</span> (<span class="k">make</span> sequence
+                    <span class="a">font-posture:</span> 'italic
+                    (literal <span class="s">"Edition of this winter"</span>))
+    <span class="a">center-footer:</span> (<span class="k">make</span> sequence
+                     (literal <span class="s">"- "</span>)
+                     (page-number-sosofo)
+                     (literal <span class="s">" -"</span>))
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl almanac.xml</kbd></pre>
+<p class="para">Das PDF hat fünf Seiten von 105 mal 148 Millimetern. Auf jeder
+      stehen oben links der Name des Almanachs, oben rechts kursiv die Worte
+      <span class="quote">„Edition of this winter“</span> (Ausgabe dieses Winters) und
+      unten in der Mitte die Seitenzahl zwischen zwei Strichen. Der Text
+      füllt das Rechteck, das die vier Ränder frei lassen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="pages-simple-indexterm-3" class="indexterm"></span><code class="literal">page<span class="nb">-w</span>idth:</code>,
+          <span id="pages-simple-indexterm-4" class="indexterm"></span><code class="literal">page<span class="nb">-h</span>eight:</code></dt>
+<dd class="listitem"><p class="para"><span id="pages-simple-indexterm-5" class="indexterm"></span>das Papierformat. Gibt ein Stylesheet nichts an, ist die
+            Seite A4 groß, 210 mal 297 Millimeter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="pages-simple-indexterm-6" class="indexterm"></span><code class="literal">left<span class="nb">-m</span>argin:</code>,
+          <span id="pages-simple-indexterm-7" class="indexterm"></span><code class="literal">right-<wbr>margin:</code>,
+          <span id="pages-simple-indexterm-8" class="indexterm"></span><code class="literal">top<span class="nb">-m</span>argin:</code>,
+          <span id="pages-simple-indexterm-9" class="indexterm"></span><code class="literal">bottom-<wbr>margin:</code></dt>
+<dd class="listitem"><p class="para"><span id="pages-simple-indexterm-10" class="indexterm"></span>die Abstände des Texts von den vier Kanten der Seite; ohne
+            Angabe je ein Zoll. Bei einem Absatz zählt der Einzug am
+            Anfang vom linken Rand aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="pages-simple-indexterm-11" class="indexterm"></span><code class="literal">left<span class="nb">-h</span>eader:</code>,
+          <span id="pages-simple-indexterm-12" class="indexterm"></span><code class="literal">center-<wbr>header:</code>,
+          <span id="pages-simple-indexterm-13" class="indexterm"></span><code class="literal">right-<wbr>header:</code>,
+          <span id="pages-simple-indexterm-14" class="indexterm"></span><code class="literal">left<span class="nb">-f</span>ooter:</code>,
+          <span id="pages-simple-indexterm-15" class="indexterm"></span><code class="literal">center-<wbr>footer:</code>,
+          <span id="pages-simple-indexterm-16" class="indexterm"></span><code class="literal">right-<wbr>footer:</code></dt>
+<dd class="listitem"><p class="para"><span id="pages-simple-indexterm-17" class="indexterm"></span>sechs Stellen für ein Sosofo, das auf jeder Seite von Neuem
+            gesetzt wird: am linken Rand, in der Mitte und am rechten Rand,
+            jeweils über und unter dem Text. Der Wert ist meist ein
+            <code class="literal">literal</code> oder eine Sequenz; auch ein Absatz
+            aus mehreren Zeilen ist zugelassen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="pages-simple-indexterm-18" class="indexterm"></span><code class="literal">header-<wbr>margin:</code>,
+          <span id="pages-simple-indexterm-19" class="indexterm"></span><code class="literal">footer-<wbr>margin:</code></dt>
+<dd class="listitem"><p class="para">der Abstand der Kopfzeile von der oberen Kante der Seite,
+            gemessen bis zur Oberkante der Zeile, und der Abstand der
+            Fußzeile von der unteren Kante, gemessen bis zur Unterkante der
+            Zeile. Fehlen diese Angaben, stellt die Satzmaschine die
+            Kopfzeile in die Mitte des oberen und die Fußzeile in die Mitte
+            des unteren Randes.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Kopf- und Fußzeilen werden in der Schrift gesetzt, die die
+      Seitenfolge angibt, hier in 9 Punkt, sofern ihr Sosofo nichts anderes
+      bestimmt, wie es die rechte Kopfzeile tut.</p>
+<p class="para"><code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code> steht für die Nummer der
+      Seite, auf der es gesetzt wird. Es darf überall stehen, wo ein Sosofo
+      stehen darf, auch im Text; gedacht ist es aber für Kopf- und
+      Fußzeilen.</p>
+</section>
+<section id="pages-numbers" class="section">
+<h2 class="title"><span class="label">18.2. </span>Mehrere Seitenfolgen und ihre Seitenzahlen</h2>
+<p class="para"><span id="pages-numbers-indexterm-1" class="indexterm"></span><span id="pages-numbers-indexterm-2" class="indexterm"></span><span id="pages-numbers-indexterm-3" class="indexterm"></span>Ein Dokument darf beliebig viele Seitenfolgen haben, eine nach der
+      anderen. Jede beginnt eine neue Seite und hat ihre eigenen Maße und
+      ihre eigenen Kopfzeilen. Ein Buch nutzt das für seine Teile: Die
+      Seiten vor dem eigentlichen Text tragen römische Zahlen, und der Text
+      beginnt wieder bei 1.</p>
+<p class="para">Die Norm sieht weder für die Form einer Seitenzahl etwas vor noch
+      dafür, dass die Zählung neu beginnt. dazzle übernimmt beides aus Jade
+      von James Clark, und zwar als zwei Merkmale und zwei Prozeduren, die
+      ein Stylesheet deklariert, bevor es sie verwendet. So beginnt
+      <code class="filename">numbered.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> page-number-format
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-number-format"</span>
+  <span class="s">"1"</span>)
+
+(<span class="k">declare-characteristic</span> page-number-restart?
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-number-restart?"</span>
+  <span class="n">#f</span>)
+
+(<span class="k">define</span> if-first-page
+  (external-procedure
+    <span class="s">"UNREGISTERED::James Clark//Procedure::if-first-page"</span>))
+
+(<span class="k">define</span> if-front-page
+  (external-procedure
+    <span class="s">"UNREGISTERED::James Clark//Procedure::if-front-page"</span>))</code></pre>
+<p class="para">Die Merkmale gehören zu
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="pages-numbers-indexterm-4" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code></dt>
+<dd class="listitem"><p class="para"><span id="pages-numbers-indexterm-5" class="indexterm"></span>eine Zeichenkette aus einem Zeichen: <code class="literal">"1"</code>
+            für arabische Ziffern, <code class="literal">"i"</code> und
+            <code class="literal">"I"</code> für kleine und große römische Zahlen,
+            <code class="literal">"a"</code> und <code class="literal">"A"</code> für
+            Buchstaben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="pages-numbers-indexterm-6" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code></dt>
+<dd class="listitem"><p class="para"><span id="pages-numbers-indexterm-7" class="indexterm"></span>Mit <code class="literal">#t</code> hat die erste Seite der
+            Seitenfolge die Nummer 1. Eine Seitenfolge ohne diese Angabe
+            zählt dort weiter, wo die vorige geendet hat.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="pages-numbers-indexterm-8" class="indexterm"></span>Die beiden Prozeduren wählen zwischen zwei Sosofos, je nach der
+      Seite, auf der sie gesetzt werden, und sind für Kopf- und Fußzeilen
+      gedacht.
+      <code class="literal">(if<span class="nb">-f</span>irst<span class="nb">-p</span>age <var class="replaceable">erstes</var>
+      <var class="replaceable">anderes</var>)</code> ergibt auf der ersten
+      Seite einer Seitenfolge das erste Argument und auf allen anderen das
+      zweite.
+      <code class="literal">(if<span class="nb">-f</span>ront<span class="nb">-p</span>age <var class="replaceable">vorn</var>
+      <var class="replaceable">hinten</var>)</code> ergibt das erste Argument
+      auf einer Seite mit ungerader Nummer, der Vorderseite eines beidseitig
+      bedruckten Blattes, und das zweite auf einer Seite mit gerader
+      Nummer.</p>
+<p class="para">Der Rest des Stylesheets besteht aus einer Prozedur für eine
+      Seitenfolge, die zweimal aufgerufen wird:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (pages format content)
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">90mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">18mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">page-number-format:</span> format
+    <span class="a">page-number-restart?:</span> <span class="n">#t</span>
+    <span class="a">center-header:</span> (if-first-page
+                     (empty-sosofo)
+                     (literal <span class="s">"The Harbour Almanac"</span>))
+    <span class="a">left-footer:</span> (if-front-page
+                   (empty-sosofo)
+                   (page-number-sosofo))
+    <span class="a">right-footer:</span> (if-front-page
+                    (page-number-sosofo)
+                    (empty-sosofo))
+    content))
+
+(<span class="k">element</span> almanac
+  (sosofo-append
+    (pages <span class="s">"i"</span> (process-matching-children <span class="s">"title"</span> <span class="s">"preface"</span>))
+    (pages <span class="s">"1"</span> (process-matching-children <span class="s">"chapter"</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o numbered.pdf -d numbered.dsl xml.dcl almanac.xml</kbd></pre>
+<p class="para">Die Seiten sind klein, 105 mal 90 Millimeter, damit das Vorwort
+      zwei davon füllt. Die erste hat den Titel, keine Kopfzeile und rechts
+      in der Fußzeile <span class="quote">„i“</span>. Auf der zweiten stehen der Name des
+      Almanachs in der Mitte der Kopfzeile und <span class="quote">„ii“</span> links in
+      der Fußzeile. Mit der dritten Seite beginnt das erste Kapitel, wieder
+      ohne Kopfzeile und rechts mit der Seitenzahl 1; die vierte
+      hat die Kopfzeile und links eine 2. So geht es weiter bis zur Seite 8
+      der zweiten Seitenfolge, der zehnten Seite der Datei.</p>
+<p class="para">Ein Buch, in dem jedes Kapitel eine neue Seite beginnt, hat für
+      jedes Kapitel eine Seitenfolge, und die Seitenzahlen laufen durch alle
+      hindurch. Das Stylesheet <code class="filename">chapters.dsl</code> erzeugt die
+      Seitenfolgen auf diese Weise, und nur das erste Kapitel beginnt die
+      Zählung neu:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (sosofo-append
+    (pages <span class="s">"i"</span> <span class="n">#f</span> (process-matching-children <span class="s">"title"</span> <span class="s">"preface"</span>))
+    (process-matching-children <span class="s">"chapter"</span>)))
+
+(<span class="k">element</span> chapter
+  (pages <span class="s">"1"</span> (= (child-number) <span class="n">1</span>) (process-children)))</code></pre>
+<p class="para">Die Prozedur <code class="literal">pages</code> dieses Stylesheets nimmt das
+      Format, den Neubeginn der Zählung und den Inhalt entgegen und stellt
+      die Seitenzahl in die Mitte der Fußzeile. Das Skript
+      <code class="filename">lines.sh</code>
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>) gibt die Zeilen einer
+      Seitenbeschreibung mit ihren Positionen aus; die Fußzeile dieser
+      Seiten liegt bei 233 Punkt:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o chapters.json -d chapters.dsl xml.dcl almanac.xml &#38;&#38; sh lines.sh chapters.json | grep -E "^page| 233 "</kbd>
+page
+ 152  233  i
+page
+ 151  233  ii
+page
+ 150  233  1
+page
+ 150  233  2
+page
+ 150  233  3
+page
+ 150  233  4
+page
+ 150  233  5
+page
+ 150  233  6
+page
+ 150  233  7
+page
+ 150  233  8
+page
+ 150  233  9</pre>
+<p class="para">Zwei Seiten Vorwort, dann das erste Kapitel auf den Seiten 1 bis 4,
+      das zweite auf 5 bis 7, das dritte auf 8 und 9: Für die zweite und die
+      dritte Seitenfolge der Kapitel ist kein Neubeginn angegeben, also
+      zählen sie dort weiter, wo die jeweils vorige aufhört.</p>
+</section>
+<section id="pages-models" class="section">
+<h2 class="title"><span class="label">18.3. </span>Seitenmodelle</h2>
+<p class="para">Die einfache Seite hat ein einziges Rechteck für den Text. Hat eine
+      Seite mehrere Rechtecke oder unterscheidet sich die erste Seite von
+      den übrigen in mehr als einer Kopfzeile, so beschreibt man sie mit
+      einem <dfn class="firstterm">Seitenmodell</dfn><span id="pages-models-indexterm-1" class="indexterm"></span> und setzt sie mit der
+      Flow-Objekt-Klasse <span id="pages-models-indexterm-2" class="indexterm"></span><code class="literal">page<span class="nb">-s</span>equence</code>. Ein Seitenmodell
+      wird auf der obersten Ebene eines Stylesheets mit
+      <span id="pages-models-indexterm-3" class="indexterm"></span><code class="literal">define-<wbr>page-<wbr>model</code> definiert. Das Stylesheet
+      <code class="filename">model.dsl</code> hat zwei davon:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-page-model</span> opening
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">118mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">14mm</span>)
+    (flow heading))
+  (region
+    (x-origin <span class="n">67mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">26mm</span>) (height <span class="n">90mm</span>)
+    (flow about))
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">46mm</span>) (height <span class="n">90mm</span>)
+    (footer
+      (height <span class="n">6mm</span>)
+      (contents-alignment 'end)
+      (generate (<span class="k">make</span> paragraph
+                  <span class="a">font-size:</span> <span class="n">7pt</span>
+                  <span class="a">line-spacing:</span> <span class="n">9pt</span>
+                  (page-number-sosofo)))))
+  (decorate
+    (decoration-area
+      (<span class="k">make</span> rule
+        <span class="a">orientation:</span> 'escapement
+        <span class="a">length:</span> <span class="n">78mm</span>
+        <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+      <span class="a">placement-point-x:</span> <span class="n">15mm</span>
+      <span class="a">placement-point-y:</span> <span class="n">113mm</span>)))
+
+(<span class="k">define-page-model</span> following
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">115mm</span>)
+    (header
+      (height <span class="n">8mm</span>)
+      (generate (<span class="k">make</span> paragraph
+                  <span class="a">font-size:</span> <span class="n">7pt</span>
+                  <span class="a">line-spacing:</span> <span class="n">9pt</span>
+                  (literal <span class="s">"The Harbour Almanac"</span>)
+                  (<span class="k">make</span> leader (literal <span class="s">" "</span>))
+                  (page-of-pages))))))</code></pre>
+<p class="para">Ein Modell gibt mit <code class="literal">width</code> und
+      <code class="literal">height</code> die Breite und die Höhe seiner Seite an und
+      zählt ihre Regionen auf. Eine <span id="pages-models-indexterm-4" class="indexterm"></span><code class="literal">region</code> ist ein
+      Rechteck auf der Seite: <code class="literal">x<span class="nb">-o</span>rigin</code> und
+      <code class="literal">y<span class="nb">-o</span>rigin</code> sind die Abstände ihrer linken unteren
+      Ecke von der linken unteren Ecke der Seite, <code class="literal">width</code>
+      und <code class="literal">height</code> sind ihre Größe. Achten Sie auf die
+      Richtung: Die Norm misst eine Seite von unten nach oben. Eine Region
+      mit einem <code class="literal">y<span class="nb">-o</span>rigin</code> von 118 mm und einer Höhe von
+      14 mm liegt auf einer 148 mm hohen Seite also 16 mm unter der oberen
+      Kante.</p>
+<p class="para">Die Formen innerhalb eines Modells stehen in Klammern und ohne
+      Doppelpunkt: Ein Modell ist kein Flow-Objekt, und
+      <code class="literal">width</code> ist hier kein Merkmal.</p>
+<section id="pages-ports" class="section">
+<h3 class="title"><span class="label">18.3.1. </span>Was wohin fließt</h3>
+<p class="para"><span id="pages-ports-indexterm-1" class="indexterm"></span>Eine Seitenfolge dieser Art hat mehr als einen Strom von Inhalt.
+        Mit <span id="pages-ports-indexterm-2" class="indexterm"></span><code class="literal">flow</code> nennt eine Region den Strom, den sie
+        aufnimmt; eine Region ohne diese Angabe nimmt den Hauptstrom auf,
+        also alles, was das Stylesheet nicht anderswohin schickt. Die Norm
+        nennt einen solchen Strom einen <dfn class="firstterm">Port</dfn><span id="pages-ports-indexterm-3" class="indexterm"></span>, und
+        ebenso heißt er in den Meldungen der Satzmaschine. Ein Flow-Objekt
+        wird mit <span id="pages-ports-indexterm-4" class="indexterm"></span><code class="literal">label:</code> an einen benannten Port
+        geschickt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (<span class="k">make</span> page-sequence
+    <span class="a">initial-page-models:</span> (list opening)
+    <span class="a">repeat-page-models:</span> (list following)
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (process-children)))
+
+(<span class="k">element</span> (almanac title)
+  (<span class="k">make</span> paragraph
+    <span class="a">label:</span> 'heading
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    <span class="a">line-spacing:</span> <span class="n">20pt</span>
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> (preface p)
+  (<span class="k">make</span> paragraph
+    <span class="a">label:</span> 'about
+    <span class="a">font-size:</span> <span class="n">7pt</span>
+    <span class="a">line-spacing:</span> <span class="n">9pt</span>
+    <span class="a">space-after:</span> <span class="n">4pt</span>
+    (process-children)))</code></pre>
+<p class="para"><span id="pages-ports-indexterm-5" class="indexterm"></span><span id="pages-ports-indexterm-6" class="indexterm"></span><code class="literal">initial-<wbr>page-<wbr>models:</code> ist eine Liste von
+        Modellen für die ersten Seiten der Seitenfolge, eines je Seite.
+        <span id="pages-ports-indexterm-7" class="indexterm"></span><code class="literal">repeat-<wbr>page-<wbr>models:</code> ist eine Liste für alle
+        Seiten danach; ihre Modelle kommen der Reihe nach zum Zug, und ist
+        die Liste aufgebraucht, beginnt sie von vorn. Hier entsteht die
+        erste Seite nach <code class="literal">opening</code> und jede weitere nach
+        <code class="literal">following</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o model.pdf -d model.dsl xml.dcl almanac.xml</kbd></pre>
+<p class="para">Auf der ersten Seite des PDF steht oben der Titel in großer
+        fetter Schrift und darunter eine Linie über die ganze Satzbreite.
+        Unter der Linie stehen zwei ungleich breite Spalten. In der
+        breiteren, links, beginnt das erste Kapitel, und unter ihrer letzten
+        Zeile steht die Seitenzahl 1. Die schmale rechts enthält das Vorwort
+        in kleiner Schrift. Von der zweiten Seite an gibt es eine einzige
+        Spalte über die ganze Satzbreite und darüber eine Zeile, links mit
+        dem Namen des Almanachs und rechts mit <span class="quote">„2 of 5“</span> (2 von
+        5).</p>
+<p class="para">Titel und Vorwort kommen im Dokument zuerst, und doch steht das
+        Kapitel neben ihnen: Jeder Strom füllt seine Regionen unabhängig von
+        den anderen. Darin liegt auch die Grenze des Verfahrens. Ein Strom
+        weiß nicht, wie weit ein anderer gekommen ist. Eine Anmerkung, die
+        an eine Region am Rand geschickt wird, steht deshalb nicht neben dem
+        Absatz, zu dem sie gehört; alle Anmerkungen des Dokuments würden
+        sich auf der ersten Seite oben in dieser Region sammeln.</p>
+<p class="para">Ein Strom läuft von Seite zu Seite weiter, solange die Modelle
+        eine Region für ihn haben. Hat ein Modell mehrere Regionen für
+        denselben Strom, so werden sie in der Reihenfolge gefüllt, in der
+        sie geschrieben sind.</p>
+</section>
+<section id="pages-generated" class="section">
+<h3 class="title"><span class="label">18.3.2. </span>Kopfzeilen, Fußzeilen und Dekoration</h3>
+<p class="para"><span id="pages-generated-indexterm-1" class="indexterm"></span><span id="pages-generated-indexterm-2" class="indexterm"></span>Eine Region darf einen <code class="literal">header</code> und einen
+        <code class="literal">footer</code> haben, eine Kopf- und eine Fußzeile. Beide
+        haben eine Höhe, <code class="literal">height</code>, die oben oder unten von
+        der Höhe der Region abgeht, und ein Sosofo, das sie mit
+        <span id="pages-generated-indexterm-3" class="indexterm"></span><code class="literal">generate</code> auf jeder Seite erzeugen, die nach dem
+        Modell entsteht. Ein <code class="literal">contents-<wbr>alignment</code> von
+        <code class="literal">'start</code>, <code class="literal">'center</code> oder
+        <code class="literal">'end</code> bestimmt, wo innerhalb dieser Höhe der
+        Inhalt steht: Die Seitenzahl der ersten Seite hat
+        <code class="literal">'end</code> und steht ganz unten in ihrer
+        Region.</p>
+<p class="para">Was ein Modell erzeugt, entsteht vor den Seiten, und die Nummer
+        einer Seite ist dann noch nicht bekannt. Bei
+        <code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code> merkt man davon nichts. Eine
+        Kopfzeile aber, die mit der Nummer rechnen will oder die Anzahl der
+        Seiten des ganzen Dokuments braucht, verwendet ein
+        <dfn class="firstterm">indirektes Sosofo</dfn><span id="pages-generated-indexterm-4" class="indexterm"></span>. Das ist eine Prozedur, die
+        von der Satzmaschine aufgerufen wird, sobald die Seiten bekannt
+        sind:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (page-of-pages)
+  (general-indirect-sosofo
+    (<span class="k">lambda</span> (page pages)
+      (literal (number-&#62;string page)
+               <span class="s">" of "</span>
+               (number-&#62;string pages)))
+    (page-number)
+    (total-node-page-numbers (current-node))))</code></pre>
+<p class="para"><span id="pages-generated-indexterm-5" class="indexterm"></span><span id="pages-generated-indexterm-6" class="indexterm"></span><code class="literal">general-<wbr>indirect-<wbr>sosofo</code> nimmt eine Prozedur
+        und für jeden ihrer Parameter ein Argument entgegen.
+        <span id="pages-generated-indexterm-7" class="indexterm"></span><code class="literal">(page<span class="nb">-n</span>umber)</code> steht für die Nummer der Seite und
+        <code class="literal">(total-<wbr>node-<wbr>page-<wbr>numbers
+        <var class="replaceable">Knoten</var>)</code> für die Anzahl der
+        Seiten des Dokuments. Die Satzmaschine unterstützt diese Prozedur
+        nur für das Dokument und sein äußerstes Element, und indirekte
+        Sosofos unterstützt sie nur in dem, was ein Seitenmodell
+        erzeugt.</p>
+<p class="para"><span id="pages-generated-indexterm-8" class="indexterm"></span><span id="pages-generated-indexterm-9" class="indexterm"></span><code class="literal">decorate</code> bringt etwas auf die Seite, das zu
+        keinem Strom gehört: eine Linie, ein Wort, ein Bild. Eine
+        <span id="pages-generated-indexterm-10" class="indexterm"></span><code class="literal">decoration<span class="nb">-a</span>rea</code> besteht aus einem Sosofo, das
+        <em class="emphasis">ein einziges</em> Ding von der Art erzeugt, die in
+        einer Zeile stehen kann, und aus dem Punkt, an den es kommt:
+        <span id="pages-generated-indexterm-11" class="indexterm"></span><code class="literal">placement-<wbr>point<span class="nb">-x</span>:</code> und
+        <span id="pages-generated-indexterm-12" class="indexterm"></span><code class="literal">placement-<wbr>point<span class="nb">-y</span>:</code>, wieder von der linken unteren
+        Ecke aus gemessen. Bei Text ist dieser Punkt das linke Ende der
+        Grundlinie. Steht ein <code class="literal">decorate</code> in einer Region,
+        so wird von der Ecke dieser Region aus gemessen. In den beiden
+        Ausdrücken für den Punkt liefern
+        <span id="pages-generated-indexterm-13" class="indexterm"></span><code class="literal">(decorated-<wbr>area-<wbr>width)</code> und
+        <span id="pages-generated-indexterm-14" class="indexterm"></span><code class="literal">(decorated-<wbr>area-<wbr>height)</code> die Breite und die Höhe
+        der Seite oder Region, die dekoriert wird; so lässt sich ein Punkt
+        auch von der rechten oder der oberen Kante aus angeben.</p>
+</section>
+</section>
+<section id="pages-columns" class="section">
+<h2 class="title"><span class="label">18.4. </span>Spalten</h2>
+<p class="para"><span id="pages-columns-indexterm-1" class="indexterm"></span><span id="pages-columns-indexterm-2" class="indexterm"></span><span id="ix.pages-columns.1" class="indexterm"></span>Für Text in Spalten gibt es ein eigenes Flow-Objekt,
+      <span id="pages-columns-indexterm-4" class="indexterm"></span><code class="literal">column-<wbr>set-<wbr>sequence</code>. Es steht innerhalb einer
+      Seitenfolge der einen oder der anderen Art und bezieht seine Spalten
+      aus einem <dfn class="firstterm">Spaltensatzmodell</dfn><span id="pages-columns-indexterm-5" class="indexterm"></span>. Aus
+      <code class="filename">columns.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-column-set-model</span> two
+  (column-subset
+    (balance? <span class="n">#t</span>)
+    (column (x-origin <span class="n">0mm</span>) (width <span class="n">56mm</span>))
+    (column (x-origin <span class="n">62mm</span>) (width <span class="n">56mm</span>))))
+
+(<span class="k">element</span> chapter
+  (sosofo-append
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> column-set-sequence
+      <span class="a">column-set-model:</span> two
+      (process-matching-children <span class="s">"p"</span> <span class="s">"note"</span>))))</code></pre>
+<p class="para">Eine <code class="literal">column</code> hat einen
+      <code class="literal">x<span class="nb">-o</span>rigin</code>, von der linken Kante des Texts aus
+      gezählt, und eine Breite, <code class="literal">width</code>. Die Seitenfolge
+      dieses Stylesheets ist eine einfache mit Seiten von 148 mal 105
+      Millimetern und einer Satzbreite von 118; zwei Spalten von 56 lassen
+      einen Zwischenraum von 6. Die Regel für ein Kapitel setzt den Titel
+      über die ganze Satzbreite und alles andere in einen Spaltensatz.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl almanac.xml</kbd></pre>
+<p class="para"><span id="pages-columns-indexterm-6" class="indexterm"></span>Auf der ersten Seite steht der Titel <span class="quote">„The Entrance“</span>
+      (Die Einfahrt) über zwei Spalten; man liest zuerst die linke bis zum
+      Fuß der Seite und dann die rechte. Das Kapitel endet auf der zweiten
+      Seite. Dort verteilen sich seine letzten Zeilen auf beide Spalten,
+      fünf links und sechs rechts, sodass beide etwa auf gleicher Höhe
+      enden; dafür sorgt <code class="literal">(balance? #t)</code>. Darunter folgt
+      über die ganze Satzbreite der Titel des nächsten Kapitels, und unter
+      ihm beginnt ein neuer Spaltensatz.</p>
+<p class="para">Ein Absatz mit <code class="literal">break-<wbr>before: 'column</code> beginnt die
+      nächste Spalte. Ein Spaltensatz darf nicht in einem anderen stehen,
+      auch nicht in einer Tabellenzelle, einer Kopf- oder einer Fußzeile.
+      Und für Tabellen ist er nicht der richtige Ort: Ist eine Tabelle
+      länger als die Spalte, in der sie steht, so stehen ihre nächsten
+      Tabellenzeilen auf der nächsten Seite, wieder in der ersten Spalte,
+      und die Spalte daneben bleibt leer. Eine lange Tabelle setzt man
+      außerhalb der Spalten.</p>
+<p class="para">Zu Spalten führen auch zwei kürzere Wege, die beide nicht aus der
+      Norm stammen. Der erste besteht aus drei Merkmalen einer einfachen
+      Seitenfolge, die das RTF-Backend von Jade kannte und die auch das
+      PDF-Backend versteht. Wie die beiden für Seitenzahlen werden sie
+      deklariert, bevor man sie verwendet; aus
+      <code class="filename">two.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> page-n-columns
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-n-columns"</span>
+  <span class="n">1</span>)
+
+(<span class="k">declare-characteristic</span> page-column-sep
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-column-sep"</span>
+  <span class="n">36pt</span>)
+
+(<span class="k">declare-characteristic</span> page-balance-columns?
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-balance-columns?"</span>
+  <span class="n">#f</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="pages-columns-indexterm-7" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></dt>
+<dd class="listitem"><p class="para">die Anzahl der Spalten. Sie sind gleich breit und füllen
+            zusammen die Satzbreite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code></dt>
+<dd class="listitem"><p class="para">der Zwischenraum zwischen zwei Spalten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code></dt>
+<dd class="listitem"><p class="para">Mit <code class="literal">#t</code> enden die Spalten auf der letzten
+            Seite der Seitenfolge etwa auf gleicher Höhe.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">two.dsl</code> entspricht
+      <code class="filename">chapters.dsl</code>, hat aber breitere Seiten, eine
+      Kopfzeile und zusätzlich die Zeilen</p>
+<pre class="programlisting">
+<code class="language-dsssl">    <span class="a">page-n-columns:</span> <span class="n">2</span>
+    <span class="a">page-column-sep:</span> <span class="n">6mm</span>
+    <span class="a">page-balance-columns?:</span> <span class="n">#t</span></code></pre>
+<p class="para">in der Prozedur, die eine Seitenfolge erzeugt. Das letzte
+      Kapitel:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o two.json -d two.dsl xml.dcl almanac.xml &#38;&#38; sh lines.sh two.json | sed -n "/The Lights/,\$p"</kbd>
+  42   69  The Lights
+  42   85  There are five lights. The light at the
+  42   97  head of the mole is white and flashes
+  42  109  twice every ten seconds; it is seen from
+  42  121  eight miles in clear weather. The beacon
+  42  133  on the rocks shows a steady red light of
+  42  145  two miles.
+  42  161  The two leading lights on the quay are
+  42  173  white and steady. The lower one stands
+ 222   66  on the roof of the ice shed, the upper
+ 222   78  one on a mast behind the harbour office,
+ 222   90  and seen from the entrance they are one
+ 222  102  above the other.
+ 236  118  Leading lights in line: 186 degrees.
+ 222  134  The fifth light is a green lantern on the
+ 222  146  pier by the yard, which is lit only when a
+ 222  158  boat is expected at night and has said
+ 222  170  so.
+page
+ 211  216  8
+ 170   32  The Harbour Almanac
+  42   66  All lights are looked after by the keeper,
+  42   78  who lives in the first house on the mole.
+  42   90  A light that is out or that shows wrongly
+ 222   66  is told to him at any hour, and he has
+ 222   78  never yet complained of being woken.</pre>
+<p class="para">Die Zeilen beginnen bei 42 Punkt und bei 222: zwei Spalten von 163
+      Punkt mit 17 Punkt dazwischen, den verlangten 6 mm. Auf der ersten der
+      beiden Seiten wird die linke Spalte bis unten gefüllt, bevor die
+      rechte beginnt. Die zweite ist die letzte Seite ihrer Seitenfolge, und
+      dort verteilen sich fünf Zeilen auf drei und zwei. Kopf- und Fußzeile
+      gehen über die ganze Seite und stehen auf jeder Seite einmal; dasselbe
+      gilt für Fußnoten, die in den Spalten aufgerufen werden
+      (<a class="xref" href="extensions.html#extensions-footnotes">Abschnitt 37.6</a>).</p>
+<p class="para"><span id="pages-columns-indexterm-10" class="indexterm"></span>Was ein Stylesheet zusammenhält
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>), geht dem Spaltenausgleich vor.
+      Halbiert man, was übrig ist, so ergibt das nicht immer eine Höhe, auf
+      der die Spalten enden können: Eine Überschrift, die beim nächsten
+      Block bleiben soll, könnte allein am Kopf der ersten Spalte
+      zurückbleiben, während alles, womit sie zusammengehalten wird, in der
+      zweiten steht;
+      und ein Block, der ganz bleiben soll, könnte geteilt werden.
+      Ausgeglichene Spalten enden deshalb auf der nächsten Höhe, bei der
+      alles beisammenbleibt, was zusammengehört. Gibt es keine solche Höhe,
+      so enden sie wie ohne Ausgleich. Ein Fall ist nicht abgedeckt: Ein
+      Block, der ganz bleiben soll und vom Fuß der vorigen Seite an den Kopf
+      der letzten Seite mit Spalten geschoben wurde, kann dort durch den
+      Ausgleich geteilt werden.</p>
+<p class="para">In einer solchen Seitenfolge steht alles in den Spalten, auch der
+      Titel des Kapitels. Einen Titel über die ganze Satzbreite mit Spalten
+      darunter erhält man auf dem Weg der Norm, den der Anfang dieses
+      Abschnitts zeigt, oder auf dem zweiten kurzen Weg, der von dazzle
+      selbst stammt: Die Merkmale <code class="literal">column<span class="nb">-s</span>et</code> und
+      <code class="literal">balance-<wbr>columns?</code> machen aus einer abgesetzten
+      Gruppe einen Spaltensatz, ohne Modell und an jeder Stelle einer
+      einspaltigen Seitenfolge
+      (<a class="xref" href="extensions.html#extensions-own-columns">Abschnitt 37.5.1</a>).<span id="pages-columns-indexterm-11" class="indexterm"></span></p>
+</section>
+<section id="pages-areas" class="section">
+<h2 class="title"><span class="label">18.5. </span>Flächen fester Größe</h2>
+<p class="para"><span id="pages-areas-indexterm-1" class="indexterm"></span>Alles bisher Gezeigte ist so hoch wie sein Inhalt. Für eine
+      <span id="pages-areas-indexterm-2" class="indexterm"></span><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> gilt das nicht: Sie hat
+      eine Breite, <span id="pages-areas-indexterm-3" class="indexterm"></span><code class="literal">width:</code>, und eine Höhe,
+      <span id="pages-areas-indexterm-4" class="indexterm"></span><code class="literal">height:</code>, und ihr Inhalt wird in dieses Rechteck
+      gesetzt. Mit <code class="literal">display?: #t</code> steht sie zwischen
+      Absätzen, ohne diese Angabe in einer Zeile. Das Stylesheet
+      <code class="filename">areas.dsl</code> setzt die sechs Anmerkungen des
+      Almanachs in sechs Flächen, vor jeder eine dünne Linie, damit man die
+      Flächen sieht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (card alignment content)
+  (<span class="k">make</span> included-container-area
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">width:</span> <span class="n">50mm</span>
+    <span class="a">height:</span> <span class="n">15mm</span>
+    <span class="a">contents-alignment:</span> alignment
+    content))
+
+(<span class="k">element</span> note
+  (<span class="k">let</span> ((text (<span class="k">make</span> paragraph
+                (process-children))))
+    (sosofo-append
+      (thin-rule)
+      (<span class="k">case</span> (element-number)
+        ((<span class="n">1</span>) (card 'start text))
+        ((<span class="n">2</span>) (card 'center text))
+        ((<span class="n">3</span>) (card 'end text))
+        ((<span class="n">4</span>) (<span class="k">make</span> included-container-area
+               <span class="a">display?:</span> <span class="n">#t</span>
+               <span class="a">width:</span> <span class="n">12mm</span>
+               <span class="a">height:</span> <span class="n">35mm</span>
+               <span class="a">contents-rotation:</span> <span class="n">90</span>
+               text))
+        ((<span class="n">5</span>) (<span class="k">make</span> included-container-area
+               <span class="a">display?:</span> <span class="n">#t</span>
+               <span class="a">width:</span> <span class="n">50mm</span>
+               <span class="a">height:</span> <span class="n">15mm</span>
+               <span class="a">scale:</span> <span class="n">0.5</span>
+               text))
+        (<span class="k">else</span> (<span class="k">make</span> included-container-area
+                <span class="a">display?:</span> <span class="n">#t</span>
+                <span class="a">width:</span> <span class="n">25mm</span>
+                <span class="a">height:</span> <span class="n">24pt</span>
+                <span class="a">overflow-action:</span> 'truncate
+                text))))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o areas.pdf -d areas.dsl xml.dcl almanac.xml</kbd></pre>
+<p class="para"><span id="pages-areas-indexterm-5" class="indexterm"></span>Die Seite zeigt die ersten drei Anmerkungen in je einem 15 mm hohen
+      Streifen: die erste oben in ihrem Streifen, die zweite in der Mitte,
+      die dritte unten, dicht über der Linie, mit der der nächste beginnt.
+      Das bewirkt <span id="pages-areas-indexterm-6" class="indexterm"></span><code class="literal">contents-<wbr>alignment:</code>. Die vierte
+      Anmerkung ist gedreht: Ihre Zeile läuft am linken Rand die Seite
+      hinauf, vom unteren Ende einer 35 mm hohen Fläche aus.
+      <span id="pages-areas-indexterm-7" class="indexterm"></span><code class="literal">contents-<wbr>rotation:</code> nimmt 0, 90, 180 oder 270 Grad
+      an, gegen den Uhrzeigersinn gezählt. Die fünfte ist durch
+      <span id="pages-areas-indexterm-8" class="indexterm"></span><code class="literal">scale:</code> auf die halbe Größe verkleinert; dieses
+      Merkmal nimmt eine Zahl an oder eine Liste aus zwei Zahlen für die
+      Breite und die Höhe. Die sechste hat im Dokument drei Zeilen und eine
+      24 Punkt hohe Fläche; zwei Zeilen sind zu sehen, die dritte ist
+      abgeschnitten.</p>
+<p class="para">Was mit Inhalt geschieht, der höher ist als seine Fläche, bestimmt
+      <span id="pages-areas-indexterm-9" class="indexterm"></span><code class="literal">overflow-<wbr>action:</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'truncate</code></dt>
+<dd class="listitem"><p class="para">schneidet ihn an der Kante der Fläche ab, ohne jede
+            Meldung.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'repeat</code></dt>
+<dd class="listitem"><p class="para">setzt ihn in einer weiteren Fläche derselben Größe unter der
+            ersten fort, so oft wie nötig. Das ist der Anfangswert.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'error</code></dt>
+<dd class="listitem"><p class="para">setzt den Inhalt über die Fläche hinaus und meldet
+            es.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Aus einer solchen Fläche besteht auch eine Dekoration, die mehr als
+      eine Zeile sein soll: Das Sosofo einer
+      <span id="pages-areas-indexterm-10" class="indexterm"></span><code class="literal">decoration<span class="nb">-a</span>rea</code> darf eine
+      <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> ohne
+      <code class="literal">display?:</code> sein, mit Absätzen darin, bei Bedarf
+      gedreht oder skaliert. So entsteht eine klein gedruckte Zeile,
+      die auf jeder Seite an der Kante hinaufläuft.</p>
+</section>
+<section id="pages-fit" class="section">
+<h2 class="title"><span class="label">18.6. </span>Was nicht passt</h2>
+<p class="para"><span id="pages-fit-indexterm-1" class="indexterm"></span><span id="pages-fit-indexterm-2" class="indexterm"></span>Die Satzmaschine bricht nie ab, weil etwas nicht passt. Sie setzt
+      die Seiten, so gut sie kann, schreibt die Datei, meldet, was nicht
+      gestimmt hat, und endet mit dem Exit-Status 1. Im Stylesheet
+      <code class="filename">overflow.dsl</code> hat eine Fläche
+      <code class="literal">overflow-<wbr>action: 'error</code> und enthält drei Zeilen,
+      obwohl nur eine hineinpasst:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> included-container-area
+      <span class="a">display?:</span> <span class="n">#t</span>
+      <span class="a">width:</span> <span class="n">30mm</span>
+      <span class="a">height:</span> <span class="n">20pt</span>
+      <span class="a">overflow-action:</span> 'error
+      (<span class="k">make</span> paragraph (literal <span class="s">"one"</span>))
+      (<span class="k">make</span> paragraph (literal <span class="s">"two"</span>))
+      (<span class="k">make</span> paragraph (literal <span class="s">"three"</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o overflow.pdf -d overflow.dsl xml.dcl almanac.xml; echo "status $?"</kbd>
+dazzle:E: page 1: the content of an included-container-area is higher than the area: 36.0 pt in 20.0 pt, the area 85.0 pt wide, its top left corner 72.0 pt from the left and 72.0 pt from the top of the page
+status 1</pre>
+<p class="para">Die Meldung nennt die Seite und sagt, was wofür zu hoch war und wo
+      auf der Seite die Fläche liegt, in Punkt. Auf eine Zeile des
+      Stylesheets kann sie nicht zeigen, denn der Fehler liegt im Umbruch
+      und wurde erst gefunden, als die Regeln längst ausgewertet
+      waren.</p>
+<p class="para">Außerdem kann es vorkommen, dass ein Strom keinen Platz findet. In
+      <code class="filename">left<span class="nb">-o</span>ver.dsl</code> hat die erste Seite eine 20 mm hohe
+      Region für den Strom <code class="literal">about</code>, die folgenden Seiten
+      haben keine, und die beiden Absätze des Vorworts brauchen
+      mehr:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-page-model</span> opening
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">110mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">20mm</span>)
+    (flow about))
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">85mm</span>)))
+
+(<span class="k">define-page-model</span> following
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">112mm</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o left-over.pdf -d left-over.dsl xml.dcl almanac.xml; echo "status $?"</kbd>
+dazzle:E: the content of port about is not all set: after page 1 no region of the page models takes it
+status 1</pre>
+<p class="para">Das PDF wird geschrieben und enthält alle Seiten des Hauptstroms;
+      das Ende des Vorworts fehlt darin. Ebenso meldet die Satzmaschine eine
+      Zeile, die höher ist als die Region, in der sie stehen soll, und eine
+      Kopf- oder Fußzeile, die höher ist, als ihre Region es
+      vorsieht.</p>
+<p class="para"><span id="pages-fit-indexterm-3" class="indexterm"></span>Ein Programm, das dazzle aufruft, um ein PDF zu erzeugen, sollte
+      deshalb den Exit-Status prüfen und nicht, ob eine Datei entstanden
+      ist. Ein Lauf, der mit 0 endet, hat alles gesetzt, was ihm übergeben
+      wurde.</p>
+<p class="para">Zu <em class="emphasis">breiter</em> Inhalt wird nicht gemeldet: Ein
+      Wort, das länger ist als die Satzbreite, oder eine Zeile eines
+      Absatzes mit <code class="literal">lines: 'asis</code> läuft über den Rand
+      hinaus.</p>
+</section>
+<section id="pages-exercises" class="section">
+<h2 class="title"><span class="label">18.7. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Ein beidseitig gedrucktes Buch hat am Buchrücken einen
+          breiteren Rand. Setzen Sie den Almanach auf
+          Seiten von 105 mal 148 mm mit einer Satzbreite von 75 mm. Der Text
+          soll auf ungeraden Seiten 20 mm von der linken Kante entfernt
+          stehen und auf geraden 10 mm.</p>
+</li>
+<li class="listitem"><p class="para">Setzen Sie den Almanach zweispaltig im Querformat, ohne
+          Spaltensatz, allein mit Seitenmodellen.</p>
+</li>
+<li class="listitem"><p class="para">Ein Dokument hat drei einfache Seitenfolgen von je zwei Seiten.
+          Für die zweite ist
+          <code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?: #t</code> angegeben, für die
+          anderen nicht. Wie lauten die sechs Seitenzahlen?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="pages-solutions" class="section">
+<h2 class="title"><span class="label">18.8. </span>Lösungen</h2>
+<p class="para">1. Zwei Modelle, die sich abwechseln, aus
+      <code class="filename">exercise<span class="nb">-1</span>.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-page-model</span> right-hand
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
+  (region
+    (x-origin <span class="n">20mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">75mm</span>) (height <span class="n">112mm</span>)))
+
+(<span class="k">define-page-model</span> left-hand
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
+  (region
+    (x-origin <span class="n">10mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">75mm</span>) (height <span class="n">112mm</span>)))
+
+(<span class="k">element</span> almanac
+  (<span class="k">make</span> page-sequence
+    <span class="a">repeat-page-models:</span> (list right-hand left-hand)
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (process-children)))</code></pre>
+<p class="para"><span id="pages-solutions-indexterm-1" class="indexterm"></span>Eine Seitenfolge braucht kein
+      <span id="pages-solutions-indexterm-2" class="indexterm"></span><code class="literal">initial-<wbr>page-<wbr>models:</code>; fehlt es, entsteht die erste
+      Seite nach dem ersten der wiederholten Modelle. Im PDF beginnt der
+      Text auf der ersten, dritten und fünften Seite 20 mm von der linken
+      Kante entfernt, auf der zweiten und vierten 10 mm.</p>
+<p class="para">2. Ein Modell mit zwei Regionen für den Hauptstrom, aus
+      <code class="filename">exercise<span class="nb">-2</span>.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define-page-model</span> two-up
+  (width <span class="n">148mm</span>)
+  (height <span class="n">105mm</span>)
+  (region
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">15mm</span>)
+    (width <span class="n">56mm</span>) (height <span class="n">75mm</span>))
+  (region
+    (x-origin <span class="n">77mm</span>) (y-origin <span class="n">15mm</span>)
+    (width <span class="n">56mm</span>) (height <span class="n">75mm</span>)))</code></pre>
+<p class="para">Die Regionen werden in der Reihenfolge gefüllt, in der sie
+      geschrieben sind, die linke zuerst. Anders als bei einem Spaltensatz
+      gibt es hier keinen Ausgleich, und ein Titel kann nicht über beide
+      Spalten laufen; dafür müssen die beiden Regionen weder gleich groß
+      sein noch nebeneinanderliegen.</p>
+<p class="para">3. 1, 2, dann 1, 2, dann 3, 4. Für die dritte Seitenfolge ist
+      nichts angegeben, also zählt sie nach der zweiten weiter.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="paragraphs.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 17. Absätze und Zeilen</span></a><a rel="next" class="next" href="fonts.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 19. Schriften und Zeichen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Wie seine Antworten mit denen des Originals übereinstimmen – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="user-ported.html" title="Kapitel 5. Was portiert ist und was nicht">
+<link rel="next" href="user-performance.html" title="Kapitel 7. Leistung, und wie sie gemessen wird">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../user-conformance.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Kapitel 6. Wie seine Antworten mit denen des Originals übereinstimmen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="user-ported.html" title="Kapitel 5. Was portiert ist und was nicht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="user-performance.html" title="Kapitel 7. Leistung, und wie sie gemessen wird"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../user-conformance.html">English</a></nav>
+</header>
+<main id="text">
+<section id="user-conformance" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Wie seine Antworten mit denen des Originals übereinstimmen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="user-conformance.html#user-conformance-compared"><span class="label">6.1. </span>Was verglichen wird</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-outcomes"><span class="label">6.2. </span>Die Ausgänge</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-stages"><span class="label">6.3. </span>Das Korpus und seine Stufen</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-run"><span class="label">6.4. </span>Der Befehl, und was ein Lauf ergab</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-accepted"><span class="label">6.5. </span>Akzeptierte Abweichungen</a><ol>
+<li class="section"><a href="user-conformance.html#user-conformance-accepted-sites"><span class="label">6.5.1. </span>Zwei Listen, die keine Listen von Abweichungen sind</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-conformance.html#user-conformance-cases"><span class="label">6.6. </span>Ganze Fälle: JavaScript und Diagnosen</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-driver"><span class="label">6.7. </span>Die Kommandozeile</a></li>
+<li class="section"><a href="user-conformance.html#user-conformance-limits"><span class="label">6.8. </span>Was die Zahlen nicht sagen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-conformance-indexterm-1" class="indexterm"></span>Dass die Portierung so antwortet wie das Original, wird in
+    diesem Repository nirgends bloß behauptet; es wird gemessen, und zwar
+    von einer Suite, die beide auf dieselben Eingaben ansetzt und ihre
+    Ergebnisse vergleicht. Dieses Kapitel sagt, was man als Benutzer des
+    Compilers von dieser Suite wissen muss: was verglichen wird und wie
+    ein Unterschied aussähe, wie groß das Korpus ist, welcher Befehl die
+    Zahlen liefert und welche Zahlen ein Lauf ergeben hat, welche
+    Abweichungen akzeptiert sind und was die Zahlen nicht sagen. Wie die
+    Suite gebaut ist und wie dafür gesorgt wird, dass sie ehrlich bleibt,
+    behandelt <a class="xref" href="dev-testing.html">Kapitel 3, „Die Golden-Master-Suite“ im Buch <cite>Entwicklerhandbuch</cite></a>; wie man sie zum ersten Mal
+    ausführt, steht in <a class="xref" href="install-suite.html">Kapitel 4, „Die Suite ausführen“ im Buch <cite>Installation</cite></a>.</p>
+<p class="para">Mit der <dfn class="firstterm">Referenz</dfn> ist durchweg
+    microsoft/typescript-go gemeint, und zwar im Stand des Commits, dem die
+    Portierung folgt, also das Submodul dieses Repositorys. Nichts, womit die
+    Portierung verglichen wird, ist von Hand aufgeschrieben: Jede
+    erwartete Antwort kommt aus der Referenz, entweder aus einem Programm,
+    das eigens dafür aus ihren Quellen gebaut wird, oder aus den Baselines,
+    die ihre eigenen Tests aufbewahren.</p>
+<section id="user-conformance-compared" class="section">
+<h2 class="title"><span class="label">6.1. </span>Was verglichen wird</h2>
+<p class="para"><span id="user-conformance-compared-indexterm-1" class="indexterm"></span><span id="user-conformance-compared-indexterm-2" class="indexterm"></span>Das Laufskript der Suite,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>, vergleicht
+      Durchgang für Durchgang. Seine Eingabe ist ein Korpus von Testfällen.
+      Ein Fall ist eine TypeScript-Datei, wie das Testgerüst der Referenz
+      sie liest: Eine Kommentarzeile <code class="literal"><span class="nb">//</span> @Filename:</code> darin
+      beginnt eine neue Datei; ein Fall kann also mehrere Dateien enthalten,
+      und nicht alle davon sind TypeScript. Zerlegt wird jeder Fall vom
+      Zerleger der Referenz selbst, und verglichen wird die
+      <dfn class="firstterm">Einheit</dfn>, eine einzelne Datei eines Falls. Für
+      jede Einheit geben die Referenz und die Portierung aus, was sieben
+      Durchgänge aus ihr gemacht haben, und das Laufskript vergleicht die
+      beiden Ausgaben miteinander, mit einem
+      <dfn class="firstterm">Maßstab</dfn> je Durchgang:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 82%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Maßstab</th>
+<th class="entry" scope="col">Was beide Seiten für eine Einheit ausgeben</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Scanner</td>
+<td class="entry">die Token: Art, Anfang, Ende und Flags eines jeden</td>
+</tr>
+<tr class="row"><td class="entry">Parser</td>
+<td class="entry">den Baum, als Durchlauf, der Art, Position, Ende und
+              Flags jedes Knotens nennt, in der Reihenfolge, die die Kinder
+              in der Referenz haben; die Diagnosen der Syntax mit Code und
+              Textbereich; dazu die Diagnosen, die die Referenz bei einer
+              JavaScript-Datei gesondert führt</td>
+</tr>
+<tr class="row"><td class="entry">JSDoc</td>
+<td class="entry">die Bäume der JSDoc-Kommentare, die an den einzelnen
+              Knoten hängen</td>
+</tr>
+<tr class="row"><td class="entry">Binder</td>
+<td class="entry">zu jeder Deklaration das Symbol, das ihr gehört, die
+              Tabellen der lokalen Symbole, der Member und der Exporte mit
+              ihren Einträgen, welche Deklarationen zu einem Symbol
+              zusammengeführt wurden, die Diagnosen des Bindens</td>
+</tr>
+<tr class="row"><td class="entry">Flussgraph</td>
+<td class="entry">den Graphen des Kontrollflusses: zu jeder Anweisung den
+              Flussknoten, der zu ihr führt, von jedem Flussknoten die Flags,
+              seinen Knoten im Baum und was zu ihm hinführt</td>
+</tr>
+<tr class="row"><td class="entry">Checker</td>
+<td class="entry">die Diagnosen der Prüfung mit Position, Ende und Code
+              und für jeden Knoten, nach dem der Durchlauf der Referenz
+              fragt, den Typ, wie der Checker ihn benennt</td>
+</tr>
+<tr class="row"><td class="entry">Emit</td>
+<td class="entry">das JavaScript, das unter den Vorgabeoptionen für die
+              Einheit geschrieben wird</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">An einem Maßstab stimmt eine Einheit überein, wenn die beiden
+      Ausgaben Byte für Byte gleich sind. (Bei den Token, den Bäumen und den
+      JSDoc-Bäumen wird von der Ausgabe der Referenz vorher die letzte
+      Spalte abgeschnitten, die die Art in Worten nennt; verglichen
+      wird die Nummer der Art.) Es gibt keine Toleranz, und keine der beiden Seiten wird
+      normalisiert.</p>
+<p class="para"><span id="user-conformance-compared-indexterm-3" class="indexterm"></span>Zwei der Maßstäbe brauchen ein Programm um die Einheit herum,
+      und wie dieses Programm gebildet wird, entscheidet darüber, was sie
+      sehen können. Für den Maßstab des Checkers prüfen beide Seiten die
+      Einheit als Programm aus einer einzigen Datei mit einer einzigen
+      Bibliothek,
+      <code class="filename made">lib.es5.d.ts</code>: Ein
+      <code class="code">import</code> geht auf beiden Seiten ins Leere, und
+      die Zeilen eines Falls, die Optionen für das Testgerüst der Referenz
+      festlegen – <code class="literal"><span class="nb">//</span> @target</code>,
+      <code class="literal"><span class="nb">//</span> @lib</code>, <code class="literal"><span class="nb">//</span> @module</code> –, werden
+      nicht beachtet. Das Programm, das die Seite der Referenz ausgibt,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>types.go</code>, sagt in
+      seinem Kopf, was das kostet: In einer Stichprobe von vierhundert
+      Fällen ergab die eine Bibliothek bei zwölf andere Diagnosen als die
+      Vorgabebibliotheken der Referenz. Für den Emit-Maßstab ist die
+      Einheit die einzige Ausgangsdatei eines Programms unter den
+      Vorgabeoptionen. Diese beiden Maßstäbe vergleichen also vieles am
+      Checker und am Emitter, aber sie vergleichen einen Fall nicht so, wie
+      sein Autor ihn gemeint hat; dafür sind die Maßstäbe in <a class="xref" href="user-conformance.html#user-conformance-cases">Abschnitt 6.6</a> da.</p>
+</section>
+<section id="user-conformance-outcomes" class="section">
+<h2 class="title"><span class="label">6.2. </span>Die Ausgänge</h2>
+<p class="para"><span id="user-conformance-outcomes-indexterm-1" class="indexterm"></span><span id="user-conformance-outcomes-indexterm-2" class="indexterm"></span><span id="user-conformance-outcomes-indexterm-3" class="indexterm"></span>Eine Einheit hat an jedem Maßstab einen von drei
+      Ausgängen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">MATCH</code></dt>
+<dd class="listitem"><p class="para">Die beiden Ausgaben sind gleich. Die Zeile im Bericht heißt
+            <code class="literal">matched</code> (stimmt überein).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">UNPORTED</code></dt>
+<dd class="listitem"><p class="para">Die Portierung ist auf etwas gestoßen, wofür sie keinen Code
+            hat, und hat das gemeldet (ein Stopp, <a class="xref" href="user-ported.html#user-ported-stops">Abschnitt 5.3</a>). Über die Einheit wird nichts
+            behauptet. Als bestanden gilt sie damit nicht: Der Bericht zählt
+            sie in einer eigenen Zeile, <code class="literal">unported</code> (nicht
+            portiert).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">FAIL</code></dt>
+<dd class="listitem"><p class="para">Die Ausgaben unterscheiden sich, und nichts erklärt den
+            Unterschied; oder das Programm der Portierung ist abgestürzt
+            oder hat keinen Baum geliefert, ohne zu sagen, warum. Die Zeile
+            im Bericht heißt <code class="literal">UNEXPLAINED</code> (ungeklärt),
+            jede solche Einheit wird mit der ersten Zeile ihres Unterschieds
+            aufgeführt, und der Lauf endet mit Status 1.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Drei weitere Zeilen können in einem Bericht stehen, und jede sorgt
+      dafür, dass sich nichts in einem der drei Ausgänge versteckt.
+      <code class="literal">accepted deviation</code> (akzeptierte Abweichung) zählt
+      Einheiten, die abweichen und mit ihrer Begründung in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> aufgeführt sind
+      (<a class="xref" href="user-conformance.html#user-conformance-accepted">Abschnitt 6.5</a>). <code class="literal">no reference
+      answer</code> (keine Antwort der Referenz) zählt Einheiten, bei
+      denen die Referenz selbst scheitert, sodass es nichts zu vergleichen
+      gibt; der Bericht nennt sie mit Namen. <code class="literal">slow</code>
+      (langsam) zählt Einheiten, von denen
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> sagt, dass sie zwar
+      fertig werden, aber nicht innerhalb eines Zeitlimits, das für den Lauf
+      galt. Die sechs Zeilen ergeben zusammen die Einheiten des Maßstabs;
+      jede Einheit steht in genau einer.</p>
+</section>
+<section id="user-conformance-stages" class="section">
+<h2 class="title"><span class="label">6.3. </span>Das Korpus und seine Stufen</h2>
+<p class="para"><span id="user-conformance-stages-indexterm-1" class="indexterm"></span><span id="user-conformance-stages-indexterm-2" class="indexterm"></span>Eine Anzahl ohne ihr Korpus sagt nichts, und deshalb gibt das
+      Laufskript aus, welches Korpus es gemessen hat. Es gibt zwei Stufen;
+      gewählt werden sie mit der Umgebungsvariablen
+      <code class="envar">TSCALY_<wbr>STAGE</code>.</p>
+<p class="para">Stufe 1, die Vorgabe, umfasst die eigenen Testvorlagen der
+      Portierung und die Fälle, die die Referenz in ihrem eigenen Repository
+      hat. Die Testvorlagen sind kleine Dateien, von denen jede auf ein
+      bestimmtes Konstrukt zielt; sie liegen in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>fixtures/</code>:</p>
+<pre class="screen">
+<kbd class="userinput">find ../../../packages/tscaly/tests/fixtures/ -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.mts' | grep -c .</kbd></pre>
+<pre class="screen">
+1116</pre>
+<p class="para">Die Fälle der Referenz liegen im Submodul; das Laufskript nimmt die
+      aus zwei Verzeichnissen:</p>
+<pre class="screen">
+<kbd class="userinput">find ../../../packages/tscaly/_submodules/typescript-go/testdata/tests/cases/compiler ../../../packages/tscaly/_submodules/typescript-go/testdata/tests/cases/conformance -name '*.ts' -o -name '*.tsx' | grep -c .</kbd></pre>
+<pre class="screen">
+316</pre>
+<p class="para">Zusammen sind das die 1432 Fälle, die der Bericht der Stufe 1
+      weiter unten nennt.</p>
+<p class="para">Stufe 2 nimmt das Korpus des TypeScript-Projekts selbst hinzu: die
+      Fälle aus dessen Verzeichnissen
+      <code class="filename made">tests/<wbr>cases/<wbr>compiler</code> und
+      <code class="filename made">tests/<wbr>cases/<wbr>conformance</code>, auf die die
+      Referenz über ein eigenes Submodul zugreift und die auch ihre Tests
+      durchlaufen. Das sind etwa zehnmal so viele Fälle. (Das Laufskript
+      nennt noch eine dritte Stufe, die
+      <code class="filename made">fourslash</code>-Tests der Referenz, hat sie
+      aber nicht.)</p>
+</section>
+<section id="user-conformance-run" class="section">
+<h2 class="title"><span class="label">6.4. </span>Der Befehl, und was ein Lauf ergab</h2>
+<p class="para"><span id="user-conformance-run-indexterm-1" class="indexterm"></span>Von der Wurzel des Repositorys aus, wenn das Submodul vorhanden
+      ist und eine Go-Toolchain im Suchpfad liegt, baut</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tests/run.sh</kbd></pre>
+<p class="para">die Programme beider Seiten, lässt sie über Stufe 1 laufen und gibt
+      einen Bericht aus; steht <kbd class="userinput">TSCALY_<wbr>STAGE=2</kbd> davor,
+      über Stufe 2. Mit einem Wort als Argument laufen nur die Fälle, deren
+      Name dieses Wort enthält. Der Exit-Status ist 0, wenn nichts
+      ungeklärt bleibt und keine Liste veraltet ist, sonst 1, und 2, wenn
+      etwas fehlt, was der Lauf braucht – dann wurde nichts gemessen, und
+      das Laufskript sagt, was zu holen ist.</p>
+<p class="para"><span id="user-conformance-run-indexterm-2" class="indexterm"></span>Die Shell sollte das Verzeichnis, in dem das Repository liegt,
+      über seinen wirklichen Pfad betreten haben, ohne einen symbolischen
+      Link auf dem Weg dorthin. Der Maßstab des Binders gibt für eine Datei,
+      die ein Modul ist, ein Symbol aus, dessen Name der absolute Pfad der
+      Einheit ist, und die beiden Programme bilden diesen Pfad aus dem
+      aktuellen Verzeichnis, jedes auf seine Weise: In einem Verzeichnis
+      gestartet, das über einen symbolischen Link betreten worden war, gab
+      das Programm auf der Seite der Referenz
+      (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>symbols.go</code>) den Pfad
+      mit dem Link darin aus und das der Portierung
+      (<code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>symbols<wbr>.scaly</code>) den
+      Pfad des Verzeichnisses, zu dem der Link führt. Das ist ein Unterschied
+      zwischen den beiden Programmen des Maßstabs, nicht zwischen den
+      Bindern; ein Maßstab, der gleiche Bytes verlangt, scheitert daran aber
+      bei jeder solchen Einheit. (Ausprobiert wurde das für dieses Kapitel
+      mit diesen beiden Programmen an einer Datei, nicht mit einem Lauf der
+      Suite; die Programme, die das Laufskript startet, ermitteln das
+      aktuelle Verzeichnis auf dieselben zwei Arten.) Unter macOS ist
+      <code class="filename made"><span class="nb">/t</span>mp</code> ein solcher Link.</p>
+<p class="para">Der folgende Bericht stammt von einem Lauf der Quellen, die diese
+      Bücher beschreiben, auf einem einzelnen Rechner: Es war ein Notebook
+      mit zehn Kernen und 32 GB Speicher, unter macOS, mit Scaly 0.2.38 und
+      Go 1.27, und es hatte nebenher noch anderes zu tun. Die Erläuterungen, die
+      das Laufskript zwischen den Zahlen ausgibt, sind hier weggelassen.
+      Stufe 1, mit
+      <kbd class="userinput"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>ime <span class="nb">-l</span> packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</kbd>:</p>
+<pre class="screen">
+corpus stage 1 — our fixtures + typescript-go's repo-local cases, 1432 cases.
+
+scanner yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0
+
+parser yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  ...
+jsdoc yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  ...
+binder yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  ...
+flow yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  ...
+checker yardstick — 1685 units (from 1432 cases)
+  matched            1683
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 1
+  UNEXPLAINED        0
+  no reference answer 1   (the ORACLE could not answer the unit)
+
+emit yardstick — 1685 units (from 1432 cases)
+  matched            1685
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0
+
+OK
+      106.27 real       307.12 user        22.67 sys</pre>
+<p class="para">Die vier Maßstäbe, die hier gekürzt sind, haben dieselben vier
+      Zeilen wie der des Scanners, mit 0 in den letzten drei. In der Zeit ist
+      enthalten, dass die Programme beider Seiten gebaut werden; das tut ein
+      erster Lauf, und ein späterer wiederholt es für die der Referenz nicht.
+      Stufe 2, unmittelbar danach mit <kbd class="userinput">TSCALY_<wbr>STAGE=2 <span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>ime <span class="nb">-l</span>
+      packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</kbd>:</p>
+<pre class="screen">
+corpus stage 2 — our fixtures + typescript-go's repo-local cases + the
+  TypeScript submodule's own {compiler,conformance} corpus, 13876 cases in all.
+
+scanner yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0
+
+parser yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  ...
+jsdoc yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  ...
+binder yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  ...
+flow yardstick — 18455 units (from 13876 cases)
+  matched            18455
+  ...
+checker yardstick — 18455 units (from 13876 cases)
+  matched            18453
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 1
+  UNEXPLAINED        0
+  no reference answer 1   (the ORACLE could not answer the unit)
+
+emit yardstick — 18455 units (from 13876 cases)
+  matched            18453
+  unported           0   (this slice does not implement the construct)
+  accepted deviation 0
+  UNEXPLAINED        0
+  no reference answer 2   (the ORACLE could not answer the unit)
+
+OK
+      706.32 real      1784.47 user        69.14 sys</pre>
+<p class="para">In Sätzen gelesen: Bei jeder der 18 455 Einheiten aus 13 876 Fällen haben
+      Scanner, Parser, JSDoc-Parser, Binder und Flussgraph der Portierung
+      dasselbe geliefert wie die der Referenz. Für den Checker der Portierung
+      gilt das bei allen außer zweien; davon weicht eine in einer Zeile ab
+      und ist akzeptiert, und eine lässt sich nicht vergleichen, weil die
+      Referenz an ihr scheitert. Für den Emitter der Portierung gilt es bei
+      allen außer zweien, an denen die Referenz scheitert. Keine
+      Einheit endete in einem Stopp. Acht weitere Dateien der Fälle sind von einer Art, die keiner
+      dieser Durchgänge liest – Source-Maps, eine Stilvorlage und eine
+      Build-Info sind darunter –, und werden nicht verglichen; der Bericht
+      sagt das.</p>
+<p class="para">Das Laufskript gibt mehr als Summen aus, und der Grund dafür geht
+      jeden an, der sie liest: Eine Einheit kann auch deshalb übereinstimmen,
+      weil beide Seiten nichts ausgeben. Im Lauf oben enthalten 872 der
+      18 455 Einheiten überhaupt JSDoc, und 17 748 enthalten ein Symbol; der
+      Bericht nennt diese Zahlen, damit <span class="quote">„18455 matched“</span> am
+      JSDoc-Maßstab nicht als 18 455 Vergleiche von JSDoc gelesen
+      wird.</p>
+</section>
+<section id="user-conformance-accepted" class="section">
+<h2 class="title"><span class="label">6.5. </span>Akzeptierte Abweichungen</h2>
+<p class="para"><span id="user-conformance-accepted-indexterm-1" class="indexterm"></span><span id="user-conformance-accepted-indexterm-2" class="indexterm"></span>Eine akzeptierte Abweichung ist eine Zeile in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>: eine Einheit,
+      der Maßstab, an dem sie entschuldigt ist, und eine Begründung, die mit
+      einem von drei Wörtern beginnt. <code class="literal">DIVERGENCE</code>
+      (Abweichung) bezeichnet einen gewollten, dauerhaften Unterschied zur
+      Referenz; <code class="literal">UNPORTED</code> einen, der besteht, bis etwas portiert ist;
+      <code class="literal">UPSTREAM</code> (beim Original) sagt, dass die Antwort der
+      Referenz selbst falsch ist oder fehlt. Die Liste wird von Hand
+      geführt – das Laufskript hat keinen Schalter, der sie schreibt –, und
+      sie kann nicht unbemerkt veralten: Ein Eintrag, dessen Einheit
+      inzwischen übereinstimmt, wird gemeldet, und der Lauf schlägt fehl. Das
+      ist die ganze Liste:</p>
+<pre class="screen">
+<kbd class="userinput">grep -v '^#' ../../../packages/tscaly/tests/accepted.txt | grep . | cut -f 1,2</kbd></pre>
+<pre class="screen">
+fixtures_parser_jsdoc_reparse_full_signature_guard	types
+compiler_circularDestructuring	types
+submodule_compiler_defaultKeywordWithoutExport1	emit
+submodule_compiler_pathMappingBasedModuleResolution_rootImport_aliasWithRoot_differentRootTypes@root_a.ts	emit</pre>
+<p class="para">nach Begründungen gezählt:</p>
+<pre class="screen">
+<kbd class="userinput">grep -v '^#' ../../../packages/tscaly/tests/accepted.txt | grep . | cut -f 3 | cut -d : -f 1 | sort | uniq -c | sed 's/^ *//'</kbd></pre>
+<pre class="screen">
+1 UNPORTED
+3 UPSTREAM</pre>
+<p class="para">Vier Einträge, und keine gewollte Abweichung ist darunter. Drei
+      davon sind die Einheiten, für die es nach dem Bericht oben keine
+      Antwort der Referenz gibt: Der Checker der Referenz scheitert an einer
+      Testvorlage dieses Repositorys, und am Emit-Maßstab scheitert die
+      Referenz an zwei Fällen des TypeScript-Korpus, einmal in ihrem Emitter
+      und einmal im Dateisystem ihrer eigenen Tests. Jeder Eintrag sagt,
+      wo.</p>
+<p class="para">Der vierte ist die eine akzeptierte Abweichung am Maßstab des
+      Checkers, und sie lässt sich ansehen. Jeder Lauf bewahrt beide Ausgaben
+      jeder Einheit in einer Ablage auf, und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>harness.py</code>, nach einem Lauf
+      von der Wurzel des Repositorys aus gestartet, zeigt sie. Der Fall
+      besteht aus drei Zeilen aus dem Korpus der Referenz,
+      <code class="filename made">circularDestructuring.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="c">// @strict: true</span>
+<span class="c">// @noEmit: true</span>
+<span class="k">const</span> { c, f }: string | number = { c: <span class="n">0</span>, f };</code></pre>
+<p class="para">und dies ist der Unterschied der beiden Ausgaben, die der Referenz
+      zuerst:</p>
+<pre class="screen">
+<kbd class="userinput">python3 packages/tscaly/tests/harness.py show compiler_circularDestructuring types cut &#62; reference.txt</kbd>
+<kbd class="userinput">python3 packages/tscaly/tests/harness.py show compiler_circularDestructuring types ours &#62; port.txt</kbd>
+<kbd class="userinput">diff reference.txt port.txt</kbd>
+7d6
+&#60; C 11 12 2339</pre>
+<p class="para">Eine Zeile <code class="literal">C</code> ist eine Diagnose der Prüfung:
+      Anfang, Ende, Code. Die Referenz meldet den Fehler 2339 für das
+      <code class="code">f</code> beim Offset 11 fünfmal hintereinander, die Portierung
+      viermal; die übrigen vierundzwanzig Zeilen der Ausgabe sind gleich. Die
+      Begründung des Eintrags sagt, dass die Baseline der Referenz für diesen
+      Fall den Fehler nur einmal zeigt, denn doppelt gemeldete Diagnosen
+      werden vor der Ausgabe entfernt. Mehr akzeptiert die
+      Suite nicht als Unterschied in einer Antwort.</p>
+<section id="user-conformance-accepted-sites" class="section">
+<h3 class="title"><span class="label">6.5.1. </span>Zwei Listen, die keine Listen von Abweichungen sind</h3>
+<p class="para"><span id="user-conformance-accepted-sites-indexterm-1" class="indexterm"></span><span id="user-conformance-accepted-sites-indexterm-2" class="indexterm"></span>Zwei Dateien daneben haben Namen, die man missverstehen könnte.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>slow.txt</code> ist die Liste zum
+        Ausgang <code class="literal">slow</code>, und sie ist leer (der Status 1 kommt
+        von <b class="command">grep</b>, weil es nichts gezählt hat):</p>
+<pre class="screen">
+<kbd class="userinput">grep -v '^#' ../../../packages/tscaly/tests/slow.txt | grep -c .</kbd></pre>
+<pre class="screen">
+0</pre>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>errorsites-<wbr>accepted.txt</code>
+        entschuldigt keinen Unterschied. Die Datei gehört zu einem Werkzeug,
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>errorsites.py</code>, das für
+        jede Stelle im Checker und im Binder, die eine Diagnose meldet,
+        zählt, wie oft das Korpus sie dazu bringt, und die Stellen aufführt,
+        bei denen das nie geschieht. Eine Stelle kommt in diese Datei, wenn
+        feststeht, warum sie schweigt:</p>
+<pre class="screen">
+<kbd class="userinput">grep -v '^#' ../../../packages/tscaly/tests/errorsites-accepted.txt | grep . | cut -f 4 | cut -d ' ' -f 1 | sort | uniq -c | sed 's/^ *//'</kbd></pre>
+<pre class="screen">
+51 CORPUS
+2 OPTION</pre>
+<p class="para"><code class="literal">CORPUS</code> (Korpus) sagt, dass auch die Referenz
+        diese Diagnose bei keiner Einheit der Stufe 2 meldet, dass also
+        nichts im Korpus die Stelle erreichen kann;
+        <code class="literal">OPTION</code> sagt, dass die Stelle hinter einer Option
+        liegt, die der Maßstab festlegt. Benutzer sollten diese Datei kennen, weil
+        sie etwas einräumt: Sie hat dreiundfünfzig Zeilen, und
+        jede steht für einen Aufruf in der Portierung, der eine Diagnose
+        meldet und den keine Einheit der Suite dazu bringt. (Die Liste, die
+        das Werkzeug selbst von den schweigenden Stellen ohne Begründung
+        führt, wurde für dieses Kapitel nicht erstellt; sie braucht einen
+        eigenen Lauf.) Die Datei selbst sagt es so: Eine solche Zeile
+        <span class="quote">„says the corpus cannot test the site, not that the site is
+        right“</span> (sagt, dass das Korpus die Stelle nicht prüfen kann,
+        nicht, dass die Stelle richtig ist).</p>
+</section>
+</section>
+<section id="user-conformance-cases" class="section">
+<h2 class="title"><span class="label">6.6. </span>Ganze Fälle: JavaScript und Diagnosen</h2>
+<p class="para"><span id="user-conformance-cases-indexterm-1" class="indexterm"></span><span id="user-conformance-cases-indexterm-2" class="indexterm"></span><span id="user-conformance-cases-indexterm-3" class="indexterm"></span>Die sieben Maßstäbe nehmen eine Einheit für sich und unter
+      festen Optionen. Zwei weitere nehmen einen Fall als Ganzes – alle seine
+      Dateien als ein Programm, unter den Optionen, die seine eigenen Zeilen
+      <code class="literal"><span class="nb">//</span> @</code> festlegen, und wenn eine Zeile mehrere Werte
+      nennt, einmal für jede Kombination – und prüfen die Portierung an dem,
+      was die Tests der Referenz für diesen Fall als richtig anerkannt haben:
+      an ihren <dfn class="firstterm">Baselines</dfn>, Dateien, die die Referenz in
+      ihrem Repository aufbewahrt. Die Fälle, die sie nehmen, sind die aus dem
+      Korpus des TypeScript-Projekts, also die, die Stufe 2 hinzunimmt; die
+      Testvorlagen und die eigenen Fälle der Referenz gehören nicht dazu.
+      Diese beiden Maßstäbe sind kein Teil von
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>; jeder ist ein Skript,
+      das die Ablage liest, die ein Lauf der Stufe 2 hinterlassen hat, und
+      wird nach einem solchen Lauf von der Wurzel des Repositorys aus
+      gestartet.</p>
+<p class="para"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casejs.py</code> vergleicht das
+      JavaScript, das die Portierung für einen Fall erzeugt, mit der
+      <code class="filename made">.js</code>-Baseline der Referenz. Erst dieser
+      Maßstab erreicht die Transformer, die bei einer Zielversion unterhalb
+      der Vorgabe laufen, sowie die für Decorators, JSX und CommonJS (<a class="xref" href="user-ported.html#user-ported-transformers">Abschnitt 5.5</a>). Auf demselben Rechner
+      und nach dem Lauf, der oben gezeigt ist (hier mit einer Kopie der Ablage
+      dieses Laufs und seines Programms ausgeführt, die dem Skript mit seinen
+      Optionen <code class="option"><span class="nb">--s</span>tore</code>, <code class="option"><span class="nb">--b</span>inary</code> und
+      <code class="option"><span class="nb">--s</span>cratch</code> genannt wurden):</p>
+<pre class="screen">
+<kbd class="userinput">python3 packages/tscaly/tests/casejs.py</kbd>
+casejs yardstick — 11706 (case, configuration) pairs against the reference baselines
+  MATCH     11706
+  UNPORTED  0
+  FAIL      0
+  CRASH     0
+  skipped   3276
+    unsupported: target es5                            1357
+    no baseline                                        1108
+    unsupported: module amd                            281
+    unsupported: module system                         183
+    unsupported: outFile                               81
+    unsupported: moduleResolution classic              54
+    unsupported: alwaysStrict=false                    52
+    unsupported: module umd                            47
+    unsupported: baseUrl                               30
+    unsupported: esModuleInterop=false                 24
+    unsupported: moduleResolution node                 19
+    skipped by the reference                           18
+    (reference differs from Strada here; its own baseline is compared) 10
+    unsupported: paths                                 7
+    unsupported: moduleResolution node10               4
+    unsupported: rootdirs                              1</pre>
+<p class="para">Jedes Paar, das verglichen wurde, stimmt überein. Die Zeilen unter
+      <code class="literal">skipped</code> (übersprungen) gehören ebenso zur Antwort:
+      Mehr als ein Fünftel der Paare wurde nicht verglichen. (Die
+      eingeklammerte Zeile steht für nichts Übersprungenes: Das Skript zählt
+      dort zehn Paare, bei denen die Baseline der Referenz von der des in
+      TypeScript geschriebenen Compilers abweicht, und vergleicht sie
+      trotzdem; ausgelassen wurden also 3266 Paare, nicht 3276.) Bei den
+      meisten ausgelassenen Paaren folgt das Skript der Referenz: Seine
+      Regel für das Überspringen ist die, nach der das Testgerüst der Referenz Konfigurationen
+      überspringt, die es nicht unterstützt
+      (<code class="code">SkipUnsupportedCompilerOptions</code> dort, Zeile für Zeile mit
+      <code class="function">unsupported</code> im Skript verglichen), und für 1108
+      Paare hat die Referenz keine Baseline, mit der man vergleichen könnte.
+      Die acht Paare mit <code class="option">paths</code> oder
+      <code class="option">rootDirs</code> überspringt das Skript von sich aus; sein
+      Kommentar nennt sie optionale Einstellungen des Resolvers, die die
+      Portierung nicht liest. Wie die Portierung unter den übersprungenen
+      Optionen antwortet, darüber sagen diese Zeilen nichts aus, weder Gutes
+      noch Schlechtes; <a class="xref" href="user-ported.html#user-ported-stops-seen">Abschnitt 5.3.1</a> zeigt, was die
+      Kommandozeile der Portierung mit einigen davon macht. Und auch bei
+      einem Paar, das übereinstimmt, wurde nicht alles in der Baseline
+      geprüft: In einer Zeile vor den Summen, die oben weggelassen ist, sagt
+      das Skript, dass es bei 22 Paaren den Teil der Baseline nicht verglichen
+      hat, in dem das Testgerüst der Referenz die von ihm erzeugten
+      Deklarationsdateien prüft.</p>
+<p class="para"><span id="user-conformance-cases-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>caseerrors.py</code> tut
+      dasselbe für die Diagnosen; geprüft wird an der
+      <code class="filename made">.errors.txt</code>-Baseline, die die Referenz
+      für jeden Fall und jede Konfiguration hat. Ist der Test der Referenz
+      für eine Konfiguration gelaufen und hat keine solche Datei
+      hinterlassen, werden keine Diagnosen erwartet. Das Urteil gilt der
+      Menge der Diagnosen, jede als Datei, Zeile, Spalte und Code: Eine
+      Diagnose, die eine der beiden Seiten an derselben Stelle zweimal meldet,
+      zählt einmal. Zweierlei an diesem Vergleich leistet das Skript und nicht die
+      Portierung, und der Kopf des Skripts sagt beides. Das Programm, das es
+      startet, <b class="command">tscaly_dump</b>, gibt für jede Datei aus, was
+      jeder Durchgang gemeldet hat, und das Skript stellt daraus die Diagnosen
+      einer Datei so zusammen, wie es das Programm der Referenz tut: welche
+      Durchgänge bei einer JavaScript-Datei zählen, was
+      <code class="option">noCheck</code> und <code class="option">skipLibCheck</code> auslassen,
+      was ein Kommentar <code class="literal"><span class="nb">//</span> @ts<span class="nb">-i</span>gnore</code> oder
+      <code class="literal"><span class="nb">//</span> @ts<span class="nb">-e</span>xpect-<wbr>error</code> wegnimmt. Und das Programm gibt
+      von einer Diagnose den Code und die Argumente aus, nicht den Text: Das
+      Skript setzt die Argumente in den Wortlaut ein, den die Meldung in der
+      Referenz hat. Unter den Summen sagt es dann noch dreierlei über die
+      Paare, die so übereinstimmen, und an diesen Zeilen ist zu sehen, dass
+      die Portierung nicht fertig ist:</p>
+<pre class="screen">
+<kbd class="userinput">python3 packages/tscaly/tests/caseerrors.py</kbd>
+caseerrors yardstick — 12746 (case, configuration) pairs against the reference error baselines
+  MATCH     12746
+  UNPORTED  0
+  FAIL      0
+  CRASH     0
+  skipped   2227
+    unsupported: target es5                            1358
+    unsupported: module amd                            281
+    unsupported: module system                         183
+    unsupported: outFile                               81
+    no baseline                                        76
+    unsupported: moduleResolution classic              54
+    unsupported: alwaysStrict=false                    52
+    unsupported: module umd                            47
+    unsupported: baseUrl                               30
+    unsupported: esModuleInterop=false                 24
+    unsupported: moduleResolution node                 19
+    skipped by the reference                           10
+    unsupported: paths                                 7
+    unsupported: moduleResolution node10               4
+    unsupported: rootdirs                              1
+  codes missing (pairs): []
+  codes extra (pairs):   []
+  messages of the code MATCHes: MATCH 12734 FAIL 12
+  message codes differing (pairs): [(2322, 9), (2345, 3), (2306, 1), (2365, 1), (2367, 1), (2694, 1)]
+  chains of the code MATCHes (not pretty): MATCH 12175 FAIL 557
+  chain codes differing (pairs): [(2322, 568), (2345, 143), (2339, 97), (2349, 81), (2430, 80), ...
+  related information of the code MATCHes: MATCH 12696 FAIL 50
+  related codes missing: [(2208, 29), (2773, 17), (2728, 15), (2322, 6), (1007, 6), (1369, 6), ...
+  related codes extra:   [(2728, 2)]</pre>
+<p class="para">(Zwei der Zeilen sind hier abgeschnitten, und eine Zeile, die eine
+      Datei des Rechners nennt, ist weggelassen.) Bei jedem Paar, das
+      verglichen wurde, meldet die Portierung die Diagnosen der Referenz, an
+      denselben Stellen und mit denselben Codes, und keine anderen. Die erste
+      Zeile der Meldung, wie eben beschrieben aus den Argumenten der
+      Portierung gebildet, ist bei allen außer zwölf Paaren die der Baseline.
+      Was nicht überall übereinstimmt, ist das, was unter einer Meldung
+      steht: Bei 557 der 12 732 Paare, deren Baseline die einfache Form hat,
+      weicht die <dfn class="firstterm">Meldungskette</dfn> von der der Referenz
+      ab – die eingerückten Zeilen, mit denen die Referenz einen Fehler
+      Schritt für Schritt erklärt, meist, dass ein Typ einem anderen nicht
+      zugewiesen werden kann –, und bei fünfzig Paaren die Zusatzinformation,
+      also die weiteren Stellen, auf die eine Diagnose verweist. Damit hat
+      eines von dreiundzwanzig Paaren eine Kette, die nicht die der Referenz
+      ist, und das ist die Stelle, an der die Portierung messbar noch nicht
+      so weit ist wie die Referenz.</p>
+<p class="para">Wie ein solcher Unterschied aussieht, schreibt das Skript in eine
+      Datei, wenn es die Option <code class="option"><span class="nb">--c</span>hains</code> bekommt. Für die
+      Fälle aus dem Compiler-Verzeichnis, deren Namen mit
+      <code class="literal">a</code> beginnen, mit derselben Kopie der Ablage:</p>
+<pre class="screen">
+<kbd class="userinput">python3 packages/tscaly/tests/caseerrors.py --filter submodule_compiler_a --chains chains.txt</kbd>
+caseerrors yardstick — 383 (case, configuration) pairs against the reference error baselines
+  MATCH     383
+  ...
+  chains of the code MATCHes (not pretty): MATCH 363 FAIL 20
+  ...</pre>
+<p class="para">und der erste Eintrag in <code class="filename made">chains.txt</code>,
+      der zum Fall <code class="filename made">accessorAccidentalCallDiagnostic.ts</code>,
+      nennt als Meldung der Referenz mit ihrer Kette</p>
+<pre class="screen">
+This expression is not callable because it is a 'get' accessor. Did you mean to use it without '()'?
+  Type 'Number' has no call signatures.</pre>
+<p class="para">und als die der Portierung nur die erste der beiden Zeilen. Die
+      zwanzig Einträge der Datei wurden für dieses Kapitel gelesen. Bei
+      achtzehn von ihnen ist die Kette der Portierung die der Referenz, nur
+      dass die letzte Zeile oder die letzten Zeilen fehlen; bei zweien
+      (<code class="filename made">arrayOfSubtypeIsAssignableToReadonlyArray.ts</code>,
+      <code class="filename made">assignmentCompatWithOverloads.ts</code>)
+      erklärt die Portierung denselben Fehler mit anderen Schritten. Wer die
+      Portierung benutzt, bemerkt den Unterschied also meist daran, dass eine
+      Erklärung unter einem Fehler früher endet als beim Original, und der
+      Fehler selbst ist dabei der richtige. Die Stichprobe umfasst ein
+      Dreißigstel der Paare und sagt über die übrigen nichts Sicheres.</p>
+</section>
+<section id="user-conformance-driver" class="section">
+<h2 class="title"><span class="label">6.7. </span>Die Kommandozeile</h2>
+<p class="para"><span id="user-conformance-driver-indexterm-1" class="indexterm"></span><span id="user-conformance-driver-indexterm-2" class="indexterm"></span>Der dritte Vergleich ganzer Läufe kommt dem am nächsten, was
+      man als Benutzer von <b class="command">tscaly_exec</b> vor sich hat, denn
+      er läuft über genau dieses Programm. Die Referenz testet ihre
+      Kommandozeile – eine Kompilierung, einen Build mit
+      <code class="option"><span class="nb">-b</span></code> und bei beiden auch das Überwachen –, indem sie
+      Läufe an virtuellen Verzeichnisbäumen nachspielt und als Baseline alles
+      aufbewahrt, was dabei zu sehen war: den Baum vorher, die Kommandozeile,
+      den Exit-Status, den Text im Terminal, die geschriebenen Dateien und
+      nach jeder Änderung dasselbe noch einmal.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>casedriver.py</code> liest diese
+      Baselines, macht aus jeder ein Szenario, lässt
+      <b class="command">tscaly_exec</b> sie alle nachspielen und vergleicht für
+      jeden Schritt den ganzen Text. Das Skript braucht den Compiler und das
+      Submodul, aber keinen Lauf der Suite. Mit <code class="option"><span class="nb">--s</span>elftest</code>
+      weist es nach, dass es selbst richtig liest: Jede Baseline, zerlegt und
+      wieder geschrieben, muss den Text ergeben, aus dem sie gelesen
+      wurde.</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tests/casedriver.py --selftest</kbd></pre>
+<pre class="screen">
+selftest: 483 baselines, 0 failures</pre>
+<p class="para">Danach das Nachspielen, von der Wurzel des Repositorys aus:</p>
+<pre class="screen">
+<kbd class="userinput">(cd ../../.. &#38;&#38; python3 packages/tscaly/tests/casedriver.py --binary "$(command -v tscaly_exec)")</kbd></pre>
+<pre class="screen">
+driver yardstick — 483 scenarios
+  MATCH     483
+  UNPORTED  0
+  FAIL      0
+  CRASH     0
+  steps: {'MATCH': 1726}
+  input trees (the replayed Input/edit block): MATCH 1726 FAIL 0 []</pre>
+<p class="para">Alle 483 Szenarien mit ihren 1726 Schritten stimmen überein: Was
+      die Kommandozeile der Portierung ausgegeben, geschrieben und
+      hinterlassen hat, ist Schritt für Schritt das, was die Tests der
+      Referenz als richtig anerkannt haben. Die Szenarien laufen wie die Tests
+      der Referenz mit einer Bibliothek von wenigen Zeilen; deshalb ist das
+      ein Maß für die Kommandozeile – Optionen, Konfigurationsdateien,
+      Projektverweise, die Build-Info, Reihenfolge und Wortlaut dessen, was
+      gemeldet wird – und kein zweites Maß für den Checker.</p>
+<p class="para"><span id="user-conformance-driver-indexterm-3" class="indexterm"></span>Dass der Befehl in der Wurzel gestartet wird, ist keine
+      Formsache. Irgendwo sonst gestartet, meldet derselbe Befehl einen
+      Stopp, denn ein Szenario verlangt übersetzte Meldungen, und das Programm
+      sucht deren Dateien unterhalb des aktuellen Verzeichnisses (<a class="xref" href="user-ported.html#user-ported-program">Abschnitt 5.1</a>). Das Verzeichnis dieser Beispiele ist
+      ein solcher Ort:</p>
+<pre class="screen">
+<kbd class="userinput">python3 ../../../packages/tscaly/tests/casedriver.py --binary "$(command -v tscaly_exec)" --filter tsc/commandLine | sed -n 2,3p; python3 ../../../packages/tscaly/tests/casedriver.py --binary "$(command -v tscaly_exec)" --filter tsc/commandLine | grep stops</kbd></pre>
+<pre class="screen">
+  MATCH     30
+  UNPORTED  1
+  stops by tag: [('locale-messages', 1)]</pre>
+</section>
+<section id="user-conformance-limits" class="section">
+<h2 class="title"><span class="label">6.8. </span>Was die Zahlen nicht sagen</h2>
+<p class="para"><span id="user-conformance-limits-indexterm-1" class="indexterm"></span>Wer entscheiden will, wie weit der Portierung zu trauen ist,
+      sollte die Summen an dem messen, worüber sie gebildet wurden.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Korpus ist eine Stichprobe. Es ist die Stichprobe, mit der
+          die Autoren des Originals ihren eigenen Compiler testen, und sie ist
+          groß; ein Programm von einer Art, die darin nicht vorkommt, wird
+          von keiner Zahl hier erfasst. Der Kopf des Laufskripts sagt vom
+          Skript selbst dasselbe: Das Korpus ist eine Stichprobe, und
+          die Referenz ist die Spezifikation.</p>
+</li>
+<li class="listitem"><p class="para">Der Maßstab des Checkers prüft eine einzelne Datei mit einer
+          einzigen Bibliothek. Was zwei Dateien, eine andere Bibliothek oder
+          eine andere Option braucht, sehen nur die Vergleiche ganzer Fälle,
+          und die überspringen die oben aufgeführten
+          Konfigurationen.</p>
+</li>
+<li class="listitem"><p class="para">Die Maßstäbe für Einheiten vergleichen eine Diagnose nach
+          Position und Code. Der Text einer Meldung samt dem, was in ihn
+          eingesetzt wird, wird dort verglichen, wo ganze Ausgaben verglichen
+          werden: beim Vergleich der Kommandozeile mit seinen 483 Szenarien,
+          die mit einer Bibliothek von wenigen Zeilen laufen, und beim
+          Vergleich ganzer Fälle, bei dem das Skript den Text zusammensetzt
+          und für 557 Paare feststellt, dass die Erklärungen unter einer
+          Meldung nicht die der Referenz sind.</p>
+</li>
+<li class="listitem"><p class="para">Welche Diagnosen einer Datei ein Programm meldet – die Regeln
+          für JavaScript-Dateien, für <code class="option">skipLibCheck</code>, für die
+          Kommentare, die eine Zeile stummschalten –, bestimmt beim Vergleich
+          ganzer Fälle das Skript; an der Portierung selbst wird das also nur
+          durch die Szenarien der Kommandozeile gemessen.</p>
+</li>
+<li class="listitem"><p class="para">Mindestens dreiundfünfzig Aufrufe, die eine Diagnose melden,
+          werden von keiner Einheit des Korpus erreicht, und drei Einheiten
+          lassen sich nicht vergleichen, weil die Referenz an ihnen
+          scheitert.</p>
+</li>
+<li class="listitem"><p class="para">Nichts hier vergleicht die Portierung mit dem TypeScript-Compiler,
+          der in TypeScript geschrieben ist. Die Referenz ist der Compiler in
+          Go, und wo sich die beiden Originale unterscheiden, richtet sich die
+          Portierung nach dem in Go.</p>
+</li>
+<li class="listitem"><p class="para">Die Zahlen gelten für einen Commit der Portierung und einen
+          Commit der Referenz. Nach einer Änderung an einem der beiden liefert
+          der Befehl dieses Kapitels sie neu, und daraus – nicht aus einer
+          Zahl, die in einem Buch gedruckt steht – sollte man die Antwort auf
+          die Frage <span class="quote">„Stimmt sie überein?“</span> entnehmen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Vergleich anderer Art liegt außerhalb der Suite. Die Messung in
+      <a class="xref" href="user-performance.html">Kapitel 7</a> prüft ein großes Programm, das kein
+      Test ist, und das Dokument, das darüber berichtet, sagt, dass die
+      Portierung dort die Fehler meldete, die die Referenz meldet, gleich in
+      Datei, Zeile, Spalte, Code und Text.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="user-ported.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Was portiert ist und was nicht</span></a><a rel="next" class="next" href="user-performance.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Leistung, und wie sie gemessen wird</span></a></nav>
+</footer>
+</body>
+</html>

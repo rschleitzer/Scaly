@@ -131,7 +131,7 @@ print "a · b = `dot(a, b)`"</programlisting>
       through their iterations together; every eight iterations the
       program asks whether any lane is still inside, and stops when none is.
       A point that escaped keeps iterating with the others; after fifty
-      iterations its value is so large that it has become infinite or not a
+      iterations its value is above 4.0, or has become infinite or not a
       number, and the comparison with 4.0 sorts it out at the end:</para>
     <programlisting>function count8(x: int, y: int, n: int) returns int
 {

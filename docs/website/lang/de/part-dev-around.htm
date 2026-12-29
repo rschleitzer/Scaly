@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil IV. Rund um den Compiler – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="book-developer.htm" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-packages.htm" title="Kapitel 13. Pakete">
+<link rel="next" href="dev-lsp.htm" title="Kapitel 14. Der Sprachserver">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-around.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil IV. Rund um den Compiler</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-packages.htm" title="Kapitel 13. Pakete"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.htm" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-lsp.htm" title="Kapitel 14. Der Sprachserver"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-around.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="part-dev-around" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil IV. </span>Rund um den Compiler</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-lsp.htm"><span class="label">Kapitel 14. </span>Der Sprachserver</a><ol>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-processes"><span class="label">14.1. </span>Zwei Prozesse: der Server und sein Worker</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-exchange"><span class="label">14.2. </span>Ein Austausch</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-modules"><span class="label">14.3. </span>Die Module</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-requests"><span class="label">14.4. </span>Welche Anfrage woraus beantwortet wird</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-adding"><span class="label">14.5. </span>Der Weg einer Anfrage durch den Code</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-compiler"><span class="label">14.6. </span>Was er mit dem Compiler teilt und wo er selbst liest</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-limits"><span class="label">14.7. </span>Was er falsch oder gar nicht beantwortet</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must"><span class="label">14.8. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>Die Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-editors.htm"><span class="label">Kapitel 15. </span>Die Erweiterungen der Editoren und die Hilfen für den Debugger</a><ol>
+<li class="section"><a href="dev-editors.htm#dev-editors-vscode"><span class="label">15.1. </span>Die Erweiterung für VS Code</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-highlight"><span class="label">15.2. </span>Die erzeugte Grammatik</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-vs"><span class="label">15.3. </span>Die Erweiterung für Visual Studio</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-debugger"><span class="label">15.4. </span>Die Hilfen für den Debugger</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-must"><span class="label">15.5. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-editors.htm#dev-editors-tests"><span class="label">15.6. </span>Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-web.htm"><span class="label">Kapitel 16. </span>Scaly im Browser</a><ol>
+<li class="section"><a href="dev-web.htm#dev-web-target"><span class="label">16.1. </span>Die Zielplattform, in zwei Profilen</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-runtime"><span class="label">16.2. </span>Das Laufzeitsystem auf WebAssembly</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-host"><span class="label">16.3. </span>Der Host, den eine Seite einem Programm gibt</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-compiler"><span class="label">16.4. </span>Der Compiler, für WebAssembly gebaut</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-playground"><span class="label">16.5. </span>Der Playground und die Rundreise</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-pages"><span class="label">16.6. </span>Die anderen Seiten</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-deploy"><span class="label">16.7. </span>Wie die Seiten veröffentlicht werden</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must"><span class="label">16.8. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-tests"><span class="label">16.9. </span>Welche Tests es sichern</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-packages.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 13. Pakete</span></a><a rel="next" class="next" href="dev-lsp.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 14. Der Sprachserver</span></a></nav>
+</footer>
+</body>
+</html>

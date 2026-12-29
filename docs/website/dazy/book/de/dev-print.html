@@ -1291,13 +1291,14 @@
 <h3 class="title"><span class="label">21.10.2. </span>Was nur eine neuere Satzmaschine tut, steht unter „With an older engine“</h3>
 <p class="para"><span id="dev-print-older-indexterm-1" class="indexterm"></span>Eine Kopie der Ausstattung bleibt jahrelang in einem Buch und
         wird von der Satzmaschine gesetzt, die gerade auf dem Rechner
-        ist. Die Stylesheets verlangen von der Satzmaschine manches mit
-        Merkmalen, die sie deklariert haben – Zusammenhalt, einen
-        abgesetzten Kasten, Spalten, eine Seite, die nur einmal genannt
-        wird, eine Sprache, die Stellen eines Namens –, und eine ältere
-        Satzmaschine nimmt jedes davon ohne ein Wort an und tut nichts.
-        <em class="emphasis">Ein Stylesheet kann die ältere und die neuere nicht
-        unterscheiden.</em> Also:</p>
+        ist. Vieles verlangen die Stylesheets von ihr durch Merkmale: dass
+        Zeilen zusammenbleiben, einen abgesetzten Kasten, Spalten, eine
+        Seite, die nur einmal genannt wird, eine Sprache, die Stellen, an
+        denen in einem Namen eine Zeile enden darf. Eine ältere Satzmaschine
+        nimmt ein Merkmal, das sie nicht ausführen kann, ohne ein Wort an
+        und tut nichts damit, und <em class="emphasis">ein Stylesheet kann nicht
+        feststellen, ob die Satzmaschine, die es setzt, eine solche ältere
+        ist.</em> Also:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">Eine neue Vorgabe, die nur mit der neueren Satzmaschine
@@ -1313,9 +1314,9 @@
 <li class="listitem"><p class="para">Die Tests laufen auch mit dem älteren Programm.
             <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> darf damit nur in
             Prüfungen des Neuen fehlschlagen und muss weiterhin jedes
-            Dokument ohne Meldung setzen. Ein Fehlschlag an anderer
-            Stelle heißt, dass eine Regel jetzt braucht, was sie vorher
-            nur verlangt hat.</p>
+            Dokument ohne Meldung setzen. Ein Fehlschlag an anderer Stelle
+            heißt, dass eine Regel etwas Neues in der Satzmaschine nicht mehr
+            nur nutzt, sondern ohne es scheitert.</p>
 </li>
 </ul>
 </div>
@@ -1323,12 +1324,12 @@
         (<a class="xref" href="dev-print.html#dev-print-names-external">Abschnitt 21.4.7</a>), und die Tests
         überspringen dann namentlich, wovon die Satzmaschine sagt, dass
         sie es nicht kann. Noch etwas folgt daraus für jeden Test: Die
-        Seiten eines Dokuments unterscheiden sich von einer Satzmaschine
-        zur nächsten, sobald Überschriften bei ihrem Text bleiben und
-        Wörter getrennt werden; ein Test, der eine Seitenzahl
-        oder eine Stelle auf einer Seite an einer Konstanten prüft, wird
-        deshalb mit Blick auf die Satzmaschine angesehen, bevor man dem
-        Stylesheet die Schuld gibt.</p>
+        Seiten eines Dokuments unterscheiden sich von einer Satzmaschine zur
+        nächsten, weil eine neuere eine Überschrift bei ihrem Text hält oder
+        Wörter trennt, wo eine ältere es nicht tat. Schlägt ein Test fehl,
+        der eine Seitenzahl oder eine Stelle auf einer Seite an einer
+        Konstanten prüft, fragen Sie zuerst, ob die Satzmaschine eine andere
+        ist, und erst dann, was im Stylesheet falsch ist.</p>
 </section>
 <section id="dev-print-stamp" class="section">
 <h3 class="title"><span class="label">21.10.3. </span>Nach einer Änderung an einer dieser Dateien ist der Stempel der Ausstattung fällig</h3>

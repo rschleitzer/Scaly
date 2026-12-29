@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-pages.html" title="Chapter 14. Writing the Page Description">
 <link rel="next" href="dev-cli.html" title="Chapter 16. The Command Line, From the Arguments to the Status">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-session.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-backends.html">Part IV. The Backends</a></li><li><span aria-current="page">Chapter 15. The Engine That Keeps</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-pages.html" title="Chapter 14. Writing the Page Description"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-cli.html" title="Chapter 16. The Command Line, From the Arguments to the Status"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-session.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-session" class="chapter">
@@ -311,7 +313,7 @@
         forgotten in the one stroke, without a single thing being
         freed: the grove, the builder, the pages, the changed
         documents read since.</p>
-<p class="para">The interpreter says no to anything else.
+<p class="para">Anything else is refused.
         <code class="function">dazzle_set</code> sets
         <code class="property">used</code> of the <code class="classname">Kept</code>
         and answers -2 where it finds it set: the bytes that were put
@@ -518,7 +520,9 @@
 </li>
 </ol>
 </div>
-<p class="para">A later setting with the same arguments skips the first two
+<p class="para">A later setting with the same arguments, where the memory has
+      not grown since and the setting before kept within what was
+      reserved for it, skips the first two
       steps and writes the bytes back in their place. Its cost is the
       document parsed, processed and laid out; what it saves is the
       stylesheet and the instance.</p>
@@ -2235,7 +2239,7 @@ node --no-warnings tests/dazzle/resident.mjs ~/built tests/dazzle/pdf <span clas
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term">Two output types</dt>
+<dt class="term">Several output types</dt>
 <dd class="listitem"><p class="para">One instance asked seven times, for
               <code class="literal">sgml</code>, <code class="literal">canvas</code>,
               <code class="literal">fot</code> and <code class="literal">xml</code> by

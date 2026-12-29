@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 7. Viele Verbindungen – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="scaling.htm" title="Teil II. Skalieren">
+<link rel="prev" href="scaling-lanes.htm" title="Kapitel 6. Spuren">
+<link rel="next" href="scaling-gpu.htm" title="Kapitel 8. Die Grafikkarte">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../scaling-connections.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="scaling.htm">Teil II. Skalieren</a></li><li><span aria-current="page">Kapitel 7. Viele Verbindungen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-lanes.htm" title="Kapitel 6. Spuren"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="scaling.htm" title="Teil II. Skalieren"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="scaling-gpu.htm" title="Kapitel 8. Die Grafikkarte"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../scaling-connections.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="scaling-connections" class="chapter">
+<h1 class="title"><span class="label">Kapitel 7. </span>Viele Verbindungen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-overview"><span class="label">7.1. </span>Warten ist keine Arbeit</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-server"><span class="label">7.2. </span>Ein Server</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-colorless"><span class="label">7.3. </span>Überall dieselben Aufrufe</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-cores"><span class="label">7.4. </span>Ein Scheduler je Kern</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-memory"><span class="label">7.5. </span>Eine Region je Verbindung</a></li>
+</ol>
+</nav>
+<section id="scaling-connections-overview" class="section">
+<h2 class="title"><span class="label">7.1. </span>Warten ist keine Arbeit</h2>
+<p class="para">Die Programme der vorigen Kapitel lasten jeden Kern mit Rechenarbeit aus.
+      Ein Server ist auf andere Weise beschäftigt: Die meiste Zeit warten
+      seine Verbindungen – auf die nächste Anfrage eines Clients, auf eine
+      Datenbank, auf eine Datei. Von zehntausend offenen Verbindungen
+      brauchen in einem gegebenen Augenblick vielleicht ein paar hundert den
+      Prozessor. <span id="scaling-connections-overview-indexterm-1" class="indexterm"></span>Ein Server skaliert dadurch, dass eine wartende
+      Verbindung sehr wenig kostet.</p>
+<p class="para">Ein Thread je Verbindung kostet einen Stack von mehreren Megabyte
+      und einen Platz im Scheduler des Betriebssystems, und zehntausend
+      Threads sind zu viele. <span id="scaling-connections-overview-indexterm-2" class="indexterm"></span>Der übliche Ausweg ist, den Server mit Callbacks
+      oder mit <code class="code">async</code> und <code class="code">await</code> zu schreiben. Dann
+      muss auch jede Funktion, die vielleicht wartet, so geschrieben sein:
+      Das Warten wird Teil ihres Typs, und das Programm zerfällt in zwei
+      Arten von Code.</p>
+<p class="para"><span id="scaling-connections-overview-indexterm-3" class="indexterm"></span><span id="scaling-connections-overview-indexterm-4" class="indexterm"></span>Scaly tut weder das eine noch das andere. Eine Verbindung ist ein
+      <dfn class="firstterm">Task</dfn>: Er hat einen kleinen eigenen Stack (128 KB,
+      von denen nur das Speicher kostet, was berührt wird) und eine eigene
+      Region. Ausgeführt wird er von einem <dfn class="firstterm">Scheduler</dfn>,
+      der im Userspace zwischen den Tasks wechselt. Liest ein Task aus einem
+      Socket, in dem nichts zu lesen ist, wird er geparkt, und der Scheduler
+      führt einen anderen aus; treffen Daten ein, läuft der Task dort weiter,
+      wo er angehalten hat. Das Lesen ist ein gewöhnlicher Aufruf – derselbe,
+      der in einem Programm ohne Scheduler einfach blockiert.</p>
+</section>
+<section id="scaling-connections-server" class="section">
+<h2 class="title"><span class="label">7.2. </span>Ein Server</h2>
+<p class="para">Das Paket <code class="code">http</code> <span id="scaling-connections-server-indexterm-1" class="indexterm"></span><span id="scaling-connections-server-indexterm-2" class="indexterm"></span>der Standardbibliothek ist ein Server, der
+      so gebaut ist. Ein Handler bekommt die Anfrage und die Antwort
+      übergeben, ein Router ordnet Pfaden ihre Handler zu, und
+      <code class="code">serve</code> lässt den Server laufen:</p>
+<pre class="programlisting fragment">
+<code>package http 0.2.0
+
+use http.Request.Request
+use http.Response.Response
+use http.Router.Router
+
+procedure hello(req: ref[Request], mutable res: ref[Response])
+{
+    let name req.param("name")
+    res.send_text("hello, `name`")
+}
+
+var app Router.create(Page.allocate_page())
+app.get("/hello/{name}", &#38;hello)
+serve(app, 8080)</code></pre>
+<p class="para">Läuft das Programm, beantwortet es
+      <kbd class="userinput">curl localhost:<wbr>8080/<wbr>hello<span class="nb">/b</span>ook</kbd> mit
+      <samp class="computeroutput">hello, book</samp> und bedient weitere
+      Anfragen, bis es beendet wird. Geprüft wird mit diesem Buch ein
+      Programm, das von selbst endet: ein Server, der jede Anfrage nach einer
+      Pause beantwortet, und im selben Programm hundert Clients, die
+      gleichzeitig anfragen. <span id="scaling-connections-server-indexterm-3" class="indexterm"></span>Der Handler schläft mit
+      <code class="code">Scheduler<wbr>.sleep</code>, das seinen Task parkt und keinen
+      Thread. Auch jeder Client ist ein Task, in einem Scheduler, den das
+      Programm selbst anlegt, und zählt mit, wie viele Clients im selben
+      Augenblick auf eine Antwort warten:</p>
+<pre class="programlisting">
+<code>package http 0.2.0
+
+use http.Request.Request
+use http.Response.Response
+use http.Router.Router
+
+; waits ms milliseconds without holding a thread, then answers ms
+procedure delay(req: ref[Request], mutable res: ref[Response])
+{
+    let ms parse_int_prefix(req.param("ms"))
+    Scheduler.sleep(ms)
+    res.send_int(ms)
+}
+
+mutable port: int 0
+mutable waiting: int 0
+mutable most: int 0
+mutable answered: int 0
+
+; one client: a request, then the answer up to the end of the connection
+procedure client() mutable waiting, most, answered
+{
+    var s TcpStream.connect("127.0.0.1", port)
+    s.write("GET /delay/100 HTTP/1.1\r\nHost: here\r\nConnection: close\r\n\r\n")
+    waiting := waiting + 1
+    if waiting &#62; most
+        most := waiting
+    var buf u8[256]
+    let view Slice[u8](256, &#38;buf[0])
+    var got: size_t 0
+    repeat
+    {
+        let n s.read(view.slice_from(got))
+        if n &#60;= 0
+            break
+        got := got + (n as size_t)
+    }
+    waiting := waiting - 1
+    s.close()
+    if got &#62; 12 and buf[9] = 50 and buf[10] = 48 and buf[11] = 48
+        answered := answered + 1
+}
+
+var app Router.create(Page.allocate_page())
+app.get("/delay/{ms}", &#38;delay)
+var l TcpListener.listen(0)
+port := l.port()
+let server start(app, l)
+
+let clients Scheduler.create(Page.allocate_page())
+var k 0
+while k &#60; 100
+{
+    Scheduler.spawn(&#38;client)
+    k := k + 1
+}
+Scheduler.run()
+
+server.shutdown()
+server.wait()
+print "`answered` of 100 answered, at most `most` waiting at once"</code></pre>
+<pre class="screen">
+$ scaly run waits.scaly
+100 of 100 answered, at most 100 waiting at once
+$ SCALY_WORKERS=1 scaly run waits.scaly
+100 of 100 answered, at most 100 waiting at once</pre>
+<p class="para"><code class="code">TcpListener<wbr>.listen(0)</code> <span id="scaling-connections-server-indexterm-4" class="indexterm"></span><span id="scaling-connections-server-indexterm-5" class="indexterm"></span>nimmt einen freien Port auf dem
+      lokalen Rechner. <code class="code">start</code> bedient ihn in eigenen Threads und
+      kehrt sofort zurück, während <code class="code">serve</code> nicht zurückkehren
+      würde; <code class="code">shutdown</code> und <code class="code">wait</code> beenden den Server.
+      Der Router und der Scheduler der Clients bekommen je eine Speicherseite,
+      auf der sie leben. <code class="code">&#38;delay</code> und <code class="code">&#38;client</code> <span id="scaling-connections-server-indexterm-6" class="indexterm"></span>übergeben
+      dem Router und dem Scheduler die Prozeduren selbst.</p>
+<p class="para">Alle hundert Clients haben gleichzeitig gewartet, mit allen Kernen
+      wie mit einem: Hundert Anfragen, von denen jede eine Zehntelsekunde
+      dauert, waren nach 0,11 Sekunden beantwortet, wenn das Programm mit
+      <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> gebaut war. Tausend Clients
+      brauchten 0,15 Sekunden: Der Server hielt tausend geparkte Tasks, nicht
+      tausend Threads.</p>
+</section>
+<section id="scaling-connections-colorless" class="section">
+<h2 class="title"><span class="label">7.3. </span>Überall dieselben Aufrufe</h2>
+<p class="para">Sehen Sie sich <code class="code">client</code> noch einmal an: Die Prozedur stellt
+      eine Verbindung her, schreibt und liest mit den Aufrufen, die auch ein
+      Programm ganz ohne Scheduler benutzen würde, und nichts in ihrer
+      Deklaration sagt, dass sie vielleicht wartet. <span id="scaling-connections-colorless-indexterm-1" class="indexterm"></span><span id="scaling-connections-colorless-indexterm-2" class="indexterm"></span>Ob ein Aufruf blockiert
+      oder parkt, entscheidet sich, wenn er läuft, und steht nicht im
+      Programm:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Außerhalb eines Schedulers blockiert <code class="code">read</code>
+        den Thread, wie in jedem Programm.</p>
+</li>
+<li class="listitem"><p class="para">In einem Task parkt es den Task und lässt den Scheduler
+        die anderen ausführen, bis Daten eintreffen.</p>
+</li>
+<li class="listitem"><p class="para">Manche Aufrufe kann das Betriebssystem nur blockierend
+        ausführen: <code class="code">connect</code>, das einen Namen auflöst und den
+        Handshake ausführt, und das Lesen aus einer Datei. Ein solcher Aufruf
+        geht an einen Pool von Hilfsthreads, und der Task ist geparkt, bis der
+        Aufruf erledigt ist.</p>
+</li>
+</ul>
+</div>
+<p class="para">Es gibt also nur eine Art von Funktion. Eine Prozedur, die eine
+      Konfigurationsdatei liest, wird aus einem Handler, aus einem Test und
+      aus <code class="code">main</code> auf dieselbe Weise aufgerufen, und Code, der
+      geschrieben wurde, bevor jemand an einen Server dachte, läuft
+      unverändert in einem Server. <span id="scaling-connections-colorless-indexterm-3" class="indexterm"></span>Eine Grenze sei genannt: Aus einem
+      Socket liest und in ihn schreibt immer nur ein Task zur selben Zeit,
+      nicht ein lesender und ein schreibender nebeneinander.</p>
+</section>
+<section id="scaling-connections-cores" class="section">
+<h2 class="title"><span class="label">7.4. </span>Ein Scheduler je Kern</h2>
+<p class="para"><span id="scaling-connections-cores-indexterm-1" class="indexterm"></span><span id="scaling-connections-cores-indexterm-2" class="indexterm"></span><span id="scaling-connections-cores-indexterm-3" class="indexterm"></span>Ein Scheduler läuft in einem Thread, und ein Thread nutzt einen
+      Kern. <code class="code">serve</code> und <code class="code">start</code> starten deshalb einen
+      Scheduler je Kern – so viele, wie <code class="envar">SCALY_<wbr>WORKERS</code>
+      zulässt –, und die Verbindungen werden auf sie verteilt. Unter Linux
+      hat jeder Scheduler einen eigenen Listener am selben Port, und der
+      Kernel des Systems übergibt jede neue Verbindung einem von ihnen; unter
+      macOS und Windows nimmt ein Scheduler die Verbindungen an und reicht sie
+      reihum weiter. Eine Verbindung bleibt bei dem Scheduler, der sie
+      angenommen hat. Ihr Task wechselt deshalb nie den Kern, und ihr
+      Speicher bleibt in den Caches eines einzigen Kerns.</p>
+<p class="para"><span id="scaling-connections-cores-indexterm-4" class="indexterm"></span>Jeder Scheduler wartet auf seine Sockets mit dem, was das
+      Betriebssystem für viele auf einmal anbietet – <code class="code">io_uring</code>
+      oder <code class="code">epoll</code> unter Linux, <code class="code">kqueue</code> unter macOS,
+      I/O Completion Ports unter Windows –, und nichts davon ist im Programm
+      zu sehen. Das geprüfte Programm von oben hat seinen Server mit zehn
+      Schedulern und mit einem laufen lassen und beide Male dasselbe
+      ausgegeben.</p>
+</section>
+<section id="scaling-connections-memory" class="section">
+<h2 class="title"><span class="label">7.5. </span>Eine Region je Verbindung</h2>
+<p class="para"><span id="scaling-connections-memory-indexterm-1" class="indexterm"></span><span id="scaling-connections-memory-indexterm-2" class="indexterm"></span>Jeder Task legt seine Werte in seiner eigenen Region an
+      (<a class="xref" href="scaling-why.htm#scaling-why-regions">Abschnitt 3.4</a>). Für einen Server ist damit
+      beantwortet, was sonst seine schwierigste Frage wäre: Eine Anfrage baut
+      ihre Zeichenketten, ihre geparsten Header und ihre Antwort in der Region
+      auf, die zum Aufruf des Handlers gehört, und alles zusammen wird
+      freigegeben, sobald der Handler zurückkehrt – kein Garbage Collector
+      durchläuft den Heap, keine andere Verbindung merkt etwas davon. Endet
+      eine Verbindung, gibt sie ihren Stack und ihre Region zurück, und die
+      Records eines beendeten Tasks werden für die nächste Verbindung
+      wiederverwendet. Ein Server wächst deshalb nicht mit der Zahl der
+      Verbindungen, die er bedient hat.</p>
+<p class="para">Die Scheduler teilen sich weder Stacks noch Regionen. Deshalb stehen
+      sie nie an einem Allokator oder an einer Sperre für Speicher an. Eine
+      Verbindung kostet, was sie benutzt, nämlich ihren Stack, und je Anfrage
+      nichts, was die Anfrage überlebt.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="scaling-lanes.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Spuren</span></a><a rel="next" class="next" href="scaling-gpu.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 8. Die Grafikkarte</span></a></nav>
+</footer>
+</body>
+</html>

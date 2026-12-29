@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil III. Die Sprache – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-grove.html" title="Kapitel 6. Der Grove">
+<link rel="next" href="dev-interpreter.html" title="Kapitel 7. Die Ausdruckssprache: gelesen, kompiliert, ausgeführt">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-language.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil III. Die Sprache</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-grove.html" title="Kapitel 6. Der Grove"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-interpreter.html" title="Kapitel 7. Die Ausdruckssprache: gelesen, kompiliert, ausgeführt"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-language.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-language" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil III. </span>Die Sprache</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-interpreter.html"><span class="label">Kapitel 7. </span>Die Ausdruckssprache: gelesen, kompiliert, ausgeführt</a><ol>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-when"><span class="label">7.1. </span>Was wann geschieht</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-reader"><span class="label">7.2. </span>Der Leser</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-compiled"><span class="label">7.3. </span>Von der Form zu den Instruktionen</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-instructions"><span class="label">7.4. </span>Die Instruktionen</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-machine"><span class="label">7.5. </span>Die virtuelle Maschine</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-walk"><span class="label">7.6. </span>Eine Definition und eine Regel, Schritt für Schritt</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-messages"><span class="label">7.7. </span>Meldungen</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-hold"><span class="label">7.8. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-interpreter.html#dev-interpreter-tests"><span class="label">7.9. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-values.html"><span class="label">Kapitel 8. </span>Werte, ihr Speicher und die Primitive</a><ol>
+<li class="section"><a href="dev-values.html#dev-values-union"><span class="label">8.1. </span>Alle Werte sind Varianten einer einzigen Union</a></li>
+<li class="section"><a href="dev-values.html#dev-values-names"><span class="label">8.2. </span>Bezeichner, Symbole und Schlüsselwörter</a></li>
+<li class="section"><a href="dev-values.html#dev-values-strings"><span class="label">8.3. </span>Zeichenketten, auch noch nicht zusammengesetzte</a></li>
+<li class="section"><a href="dev-values.html#dev-values-numbers"><span class="label">8.4. </span>Zahlen, Längen und Größen</a></li>
+<li class="section"><a href="dev-values.html#dev-values-callable"><span class="label">8.5. </span>Was sich aufrufen lässt</a></li>
+<li class="section"><a href="dev-values.html#dev-values-nodelists"><span class="label">8.6. </span>Knotenlisten</a></li>
+<li class="section"><a href="dev-values.html#dev-values-sosofos"><span class="label">8.7. </span>Sosofos und Flow-Objekte als Werte</a></li>
+<li class="section"><a href="dev-values.html#dev-values-printing"><span class="label">8.8. </span>Gleichheit und die ausgegebene Form</a></li>
+<li class="section"><a href="dev-values.html#dev-values-memory"><span class="label">8.9. </span>Wo ein Wert liegt, und wann sein Speicher zurückgegeben wird</a></li>
+<li class="section"><a href="dev-values.html#dev-values-primitives"><span class="label">8.10. </span>Die Prozeduren, die die Satzmaschine mitbringt</a></li>
+<li class="section"><a href="dev-values.html#dev-values-numbers-cache"><span class="label">8.11. </span>Der Nummern-Cache</a></li>
+<li class="section"><a href="dev-values.html#dev-values-languages"><span class="label">8.12. </span>Sprachen</a></li>
+<li class="section"><a href="dev-values.html#dev-values-tables"><span class="label">8.13. </span>Namenstabellen und die Zeichentabellen</a></li>
+<li class="section"><a href="dev-values.html#dev-values-hold"><span class="label">8.14. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-values.html#dev-values-tests"><span class="label">8.15. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-rules.html"><span class="label">Kapitel 9. </span>Eine geladene Spezifikation: Definitionen, Regeln und Modi</a><ol>
+<li class="section"><a href="dev-rules.html#dev-rules-way"><span class="label">9.1. </span>Von <code class="option"><span class="nb">-d</span></code> zur geladenen Spezifikation</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-data"><span class="label">9.2. </span>Die DSSSL-Daten, die das Programm mitführt</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-document"><span class="label">9.3. </span>Eine Spezifikation, als Dokument gelesen</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-declarations"><span class="label">9.4. </span>Deklarationen vor jedem Rumpf</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-interpreter"><span class="label">9.5. </span>Die Tabellen des Interpreters</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-definitions"><span class="label">9.6. </span>Definitionen: beim Laden aufbewahrt, beim ersten Gebrauch kompiliert und ausgewertet</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-modes"><span class="label">9.7. </span>Regeln und Modi</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-patterns"><span class="label">9.8. </span>Muster</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-match"><span class="label">9.9. </span>Wie die Regel für einen Knoten gefunden wird</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-extension"><span class="label">9.10. </span>Ein neues Merkmal oder eine neue Flow-Objekt-Klasse eines Backends</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-hold"><span class="label">9.11. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-rules.html#dev-rules-tests"><span class="label">9.12. </span>Die Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-processing.html"><span class="label">Kapitel 10. </span>Verarbeitung: Stile, Sosofos und der Verarbeitungskontext</a><ol>
+<li class="section"><a href="dev-processing.html#dev-processing-context"><span class="label">10.1. </span>Ein Kontext für einen Lauf</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-node"><span class="label">10.2. </span>Wie ein Knoten verarbeitet wird</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-sosofo"><span class="label">10.3. </span>Was eine Regel ergibt und wie es ausgeführt wird</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-flow-object"><span class="label">10.4. </span>Wie ein Flow-Objekt ausgeführt wird</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-styles"><span class="label">10.5. </span>Merkmale und der Stil-Stack</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-ports"><span class="label">10.6. </span>Ports und Verbindungen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-tables"><span class="label">10.7. </span>Tabellen</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-pages"><span class="label">10.8. </span>Seitenfolgen, der Seitentyp und indirekte Sosofos</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-again"><span class="label">10.9. </span>Ein Element, für sich noch einmal verarbeitet</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-hold"><span class="label">10.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-processing.html#dev-processing-tests"><span class="label">10.11. </span>Die Tests</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-grove.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Der Grove</span></a><a rel="next" class="next" href="dev-interpreter.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Die Ausdruckssprache: gelesen, kompiliert, ausgeführt</span></a></nav>
+</footer>
+</body>
+</html>

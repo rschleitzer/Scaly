@@ -1,0 +1,1134 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-portal">
+  <title>Die Website scaly.io</title>
+  <para><indexterm significance="preferred"><primary>scaly.io</primary></indexterm><indexterm><primary>Portal</primary><see>scaly.io</see></indexterm>scaly.io ist die Website von Scaly und der Projekte, die darin
+    geschrieben sind: eine Startseite, eine Seite für jedes Projekt, die
+    Bücher als HTML-Seiten und als PDF, die Installationsskripte und die
+    Seiten, auf denen sich etwas im Browser ausprobieren lässt. Dieses
+    Kapitel beschreibt, wie der Teil der Website entsteht, der unter
+    <filename>docs/</filename> liegt: welche Datei von Hand geschrieben
+    ist und welche von einem Skript, wie die Bücher auf die Website
+    kommen, was das Bereitstellungsskript hochlädt und was es unangetastet
+    lässt, und was gelten muss, wenn etwas davon geändert wird. Die Seiten
+    unter <literal>play/</literal> entstehen an anderer Stelle im Quellbaum und sind das Thema von
+    <xref linkend="dev-web"/>; die Installationsskripte und die Archive,
+    die sie holen, sind das Thema von
+    <xref linkend="dev-release"/>.</para>
+
+  <section xml:id="dev-portal-site">
+    <title>Was im Verzeichnis der Website liegt, und wer es schreibt</title>
+    <para><indexterm significance="preferred"><primary><filename>docs/website/</filename></primary></indexterm><filename>docs/website/</filename> ist die Website, wie sie
+      hochgeladen wird: Eine Datei hat dort die Adresse, die ihr Pfad ihr
+      gibt, und auf dem Weg vom Verzeichnis zur Website wird nichts mehr
+      gebaut. Die Seiten sind einfaches HTML mit ihren Stilangaben in der
+      Seite oder in einer Stilvorlage daneben; einen Generator für die
+      Website oder eine Vorlage für ihre Seiten gibt es nicht. Was ein
+      Skript dort schreibt, wird ebenso eingecheckt wie das, was von Hand
+      geschrieben ist, mit einer Ausnahme: den PDFs der Bücher aus anderen
+      Repositorys (<xref linkend="dev-portal-pdfs"/>).</para>
+    <informaltable>
+      <tgroup cols="3">
+        <colspec colname="c1" colwidth="3*"/>
+        <colspec colname="c2" colwidth="4*"/>
+        <colspec colname="c3" colwidth="3*"/>
+        <thead>
+          <row>
+            <entry>Pfad unter <filename>docs/website/</filename></entry>
+            <entry>was es ist</entry>
+            <entry>geschrieben</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename>docs/website/index.html</filename></entry>
+            <entry>die Startseite: Scaly, die Kommandozeile zum
+              Installieren, die Projekte. Ein Skript in der Seite nennt
+              das System des Besuchers und zeigt den Befehl zum
+              Installieren für dieses System</entry>
+            <entry>von Hand</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/scaly/</filename></entry>
+            <entry>die Seite von Scaly selbst, mit den Karten seiner
+              Handbücher</entry>
+            <entry>von Hand; die Karten von
+              <filename>docs/handbooks.py</filename></entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/download/</filename>,
+              <filename>docs/website/trust/</filename>,
+              <filename>docs/website/http/</filename></entry>
+            <entry>Scaly installieren; warum man dem Compiler vertrauen
+              kann; der HTTP-Stack</entry>
+            <entry>von Hand</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/license/</filename></entry>
+            <entry>die Lizenz, mit dem Text von
+              <filename>LICENSE</filename> in der Seite</entry>
+            <entry>von Hand; geprüft an <filename>LICENSE</filename>
+              (<xref linkend="dev-portal-license"/>)</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/dazy/</filename>,
+              <filename>docs/website/pdf/</filename>,
+              <filename>docs/website/dazzle/</filename></entry>
+            <entry>die Seiten eines Projekts:
+              <filename role="made">index.html</filename> mit der Stelle
+              für die Karten seiner Handbücher und, wenn ein Projekt sie
+              hat, darunter je eine Seite für das Installieren und für
+              jedes größere Thema, Bilder in
+              <filename role="made">img/</filename> und die Dateien des
+              Beispiels, das gleich auf dem ersten Bildschirm läuft
+              (<filename role="made">live.mjs</filename>,
+              <filename>docs/website/dazy/letter/</filename>,
+              <filename>docs/website/dazzle/sample/</filename>)</entry>
+            <entry>von Hand; die Karten von
+              <filename>docs/handbooks.py</filename></entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/dazy/site.css</filename>,
+              <filename>docs/website/dazy/site.js</filename>,
+              <filename>docs/website/dazy/book-look.css</filename>,
+              <filename>docs/website/dazy/book-look.js</filename></entry>
+            <entry>das Aussehen und das Skript der Seite eines Projekts
+              und, für die Seiten seiner Bücher, das Aussehen des Portals
+              und der Rückweg dorthin: die Dateien des Portals, die von
+              den Seiten jedes Projekts aus einem anderen Repository
+              genannt werden, hier oder als Kopie</entry>
+            <entry>von Hand; bei einer Kopie im Verzeichnis eines anderen
+              Projekts wird geprüft, dass sie gleich ist
+              (<xref linkend="dev-portal-twice"/>)</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/dazy/book/</filename>,
+              <filename>docs/website/pdf/book/</filename>,
+              <filename>docs/website/dazzle/book/</filename></entry>
+            <entry>die Bücher eines Projekts aus einem anderen Repository:
+              die Seiten aller seiner Bücher in einem Verzeichnis, die
+              PDFs daneben</entry>
+            <entry>von <filename>docs/books.sh</filename>; die Seiten sind
+              eingecheckt, die PDFs nicht</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/lang/</filename></entry>
+            <entry>die Bücher von Scaly: die Seiten der Reihe und ihre
+              PDFs</entry>
+            <entry>von <filename>docs/books.sh</filename>;
+              eingecheckt</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/ml/</filename></entry>
+            <entry>Maschinelles Lernen mit Scaly, auf Englisch und auf
+              Deutsch in einem Verzeichnis, mit den Bildern in
+              <filename role="made">fig/</filename>, den Schriften und den
+              beiden PDFs</entry>
+            <entry>von <filename>docs/books.sh</filename>;
+              eingecheckt</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/fonts/</filename></entry>
+            <entry>die beiden Schriften der Website als Schriftdateien,
+              die Stilvorlage
+              <filename>docs/website/fonts/fonts.css</filename>, die sie
+              nennt, und ihre beiden Lizenzen</entry>
+            <entry>von Hand (<xref linkend="dev-portal-host"/>)</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/install.sh</filename>,
+              <filename>docs/website/install.ps1</filename></entry>
+            <entry>die Installationsskripte, die ein Benutzer von der
+              Wurzel der Website holt</entry>
+            <entry>von Hand; veröffentlicht von einem anderen Skript
+              (<xref linkend="dev-release"/>)</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/favicon.svg</filename>,
+              <filename>docs/website/favicon.ico</filename>,
+              <filename>docs/website/apple-touch-icon.png</filename>,
+              <filename>docs/website/scaly-lizard.svg</filename></entry>
+            <entry>das Symbol der Website in drei Formen und das Bild am
+              Kopf der Startseite</entry>
+            <entry>von Hand</entry>
+          </row>
+          <row>
+            <entry><filename>docs/website/AGENTS.md</filename></entry>
+            <entry>Scaly, einem Programmierassistenten an Beispielen
+              beigebracht; die Datei wird in ein Projekt gelegt oder von
+              der Website gelesen</entry>
+            <entry>von Hand; jedes Programm darin wird ausgeführt
+              (<xref linkend="dev-portal-agents"/>)</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Dreierlei kommt auf einem anderen Weg auf die Website. Die
+      Archive und die Erweiterungen für Editoren liegen unter
+      <literal>downloads/</literal>; dorthin gelegt werden sie von
+      <filename>tools/publish-install.sh</filename> und
+      <filename>tools/publish-dsssl-vscode.sh</filename>. Die Seiten unter
+      <literal>play/</literal>, darunter die Bausteine, die die Beispiele
+      auf den Seiten von dazy und dazzle laden, wenn ein Leser sie
+      verlangt, werden von den Skripten unter <filename>web/</filename>
+      gebaut und veröffentlicht. Und die beiden Installationsskripte
+      werden, obwohl sie hier liegen, von
+      <filename>tools/publish-install.sh</filename> hochgeladen, das jedem
+      seinen Inhaltstyp gibt. Das Skript, das dieses Verzeichnis
+      bereitstellt, lässt alle drei unangetastet
+      (<xref linkend="dev-portal-leaves"/>).</para>
+  </section>
+
+  <section xml:id="dev-portal-books">
+    <title>Die Bücher der Website</title>
+    <para><indexterm significance="preferred"><primary><filename>docs/books.sh</filename></primary></indexterm><indexterm><primary>Bücher der Website</primary><see><filename>docs/books.sh</filename></see></indexterm>Ein einziges Skript setzt jedes Buch, das die Website hat,
+      <filename>docs/books.sh</filename>: als HTML-Seiten, je eine für
+      jedes Buch, jeden Teil, jedes Kapitel und jeden Anhang, mit dem
+      Stichwortverzeichnis als Seite und einer Suche darin, und als PDF
+      neben den Seiten. Aufgerufen wird es mit einem Wort oder, wenn alles
+      gesetzt werden soll, ohne ein Wort:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colname="c1" colwidth="1*"/>
+        <colspec colname="c2" colwidth="5*"/>
+        <thead>
+          <row>
+            <entry>Wort</entry>
+            <entry>was gesetzt wird</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><literal>lang</literal></entry>
+            <entry>die Bücher von Scaly, die Reihe
+              <filename>docs/scaly-book.xml</filename>, nach
+              <filename>docs/website/lang/</filename>, die deutsche Reihe
+              nach <filename role="made">de/</filename> darunter, und ihre
+              Karten auf die Seite von Scaly</entry>
+          </row>
+          <row>
+            <entry><literal>ml</literal></entry>
+            <entry>Maschinelles Lernen mit Scaly auf Englisch und auf
+              Deutsch (<filename>docs/scaly-ml.xml</filename>,
+              <filename>docs/scaly-ml.de.xml</filename>) nach
+              <filename>docs/website/ml/</filename></entry>
+          </row>
+          <row>
+            <entry><literal>scaly</literal></entry>
+            <entry>diese beiden, die Bücher dieses Repositorys</entry>
+          </row>
+          <row>
+            <entry>der Name eines Projekts</entry>
+            <entry>die Bücher dieses Projekts, aus seiner Arbeitskopie, in
+              sein Verzeichnis der Website, und ihre Karten auf seine
+              Seite</entry>
+          </row>
+          <row>
+            <entry><literal>others</literal></entry>
+            <entry>die Bücher jedes Projekts, das ein eigenes Repository
+              hat</entry>
+          </row>
+          <row>
+            <entry><literal>all</literal> oder kein Wort</entry>
+            <entry>alle</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Was das Skript braucht, steht in Umgebungsvariablen:</para>
+    <variablelist>
+      <varlistentry>
+        <term><envar>DAZZLE</envar></term>
+        <listitem>
+          <para><indexterm><primary><envar>DAZZLE</envar></primary></indexterm>die Satzmaschine, die die Bücher setzt. Ohne diese
+            Variable nimmt das Skript
+            <filename role="made">scalyc/build/dazzle</filename>, das
+            <filename>mkp</filename> aus der Arbeitskopie von dazzle neben
+            dieser baut. Es muss eine Satzmaschine mit der Ausgabeoption
+            <option>-t sgml-html</option> sein, und das Skript fragt sie
+            danach, bevor es etwas setzt
+            (<xref linkend="dev-portal-engine"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>SCALY</envar></term>
+        <listitem>
+          <para>das Werkzeug dieses Quellbaums, für die Bücher dieses
+            Repositorys: Es führt die Listings aus und die Programme, die
+            die Bilder zeichnen. Ohne diese Variable nimmt das Skript
+            <filename role="made">scalyc/build/scaly</filename>, das
+            <filename>build.sh</filename> baut.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>DAZY_REPO</envar>, <envar>DAZZLE_REPO</envar></term>
+        <listitem>
+          <para>die Arbeitskopie eines Projekts, wenn es nicht die ist,
+            die die Tabelle des Skripts nennt; ebenso eine Variable aus
+            dem Namen des Projekts in Großbuchstaben mit
+            <literal>_REPO</literal> dahinter für jedes Projekt der
+            Tabelle, das ein eigenes Repository hat.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>BOOKS_PDF</envar></term>
+        <listitem>
+          <para>mit dem Wert <literal>no</literal>: nur die Seiten. Die
+            PDFs, die im Verzeichnis der Reihe eines Projekts liegen,
+            bleiben, und ebenso seine Karten, deren Zahlen die der PDFs
+            sind.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>BOOKS_TREE</envar></term>
+        <listitem>
+          <para>mit dem Wert <literal>working</literal>: Die Arbeitskopie
+            eines anderen Repositorys wird gesetzt, wie sie dasteht, nicht
+            so, wie sie eingecheckt ist
+            (<xref linkend="dev-portal-committed"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><envar>BOOKS_ADDRESSES</envar></term>
+        <listitem>
+          <para>mit dem Wert <literal>free</literal>: Eine Seite, die die
+            Website gehabt hat, darf wegfallen
+            (<xref linkend="dev-portal-addresses"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+
+    <section xml:id="dev-portal-books-projects">
+      <title>Ein Projekt ist eine Zeile einer Tabelle</title>
+      <para><indexterm><primary>Handbücher eines Projekts</primary></indexterm>Jedes Projekt hat eine Reihe aus drei Handbüchern oder soll
+        sie bekommen: Installation, ein Benutzerhandbuch und ein
+        Entwicklerhandbuch. Ein Projekt, das eine solche Reihe hat, setzt
+        seine Bücher selbst, mit einem Skript aus seinem eigenen
+        Repository, und <filename>docs/books.sh</filename> bestimmt nur,
+        wohin die Seiten kommen und welches Aussehen sie erhalten. Am Kopf
+        des Skripts steht eine Tabelle mit einer Zeile für jedes Projekt:
+        sein Name, der zugleich der Name seines Verzeichnisses unter
+        <filename>docs/website/</filename> ist; wo seine Arbeitskopie
+        erwartet wird; das Verzeichnis seiner Reihe in dieser
+        Arbeitskopie; das Verzeichnis der Website, in das seine Seiten und
+        PDFs gelegt werden; und das Aussehen. Scaly selbst ist eine Zeile
+        dieser Tabelle, mit diesem Repository als seiner
+        Arbeitskopie.</para>
+      <para>Worauf sich das Skript bei einem Projekt verlässt, ist wenig,
+        und es ist das, was das Skript von dazy tut:</para>
+      <itemizedlist>
+        <listitem>
+          <para>Die Reihe ist ein nach dem Projekt benanntes Dokument, bei
+            dazy <filename role="made">dazy-book.xml</filename>, in dem
+            Verzeichnis, das die Tabelle nennt; dieselbe Reihe in einer
+            anderen Sprache hat die Sprache vor der Endung,
+            <filename role="made">dazy-book.de.xml</filename>.</para>
+        </listitem>
+        <listitem>
+          <para>Daneben liegt
+            <filename role="made">tools/set.sh</filename>. Es nimmt
+            <literal>html</literal> oder <literal>pdf</literal> an, ein
+            Verzeichnis, in das es schreibt, eine Sprache und hinter
+            <option>-V</option> Definitionen für die Stylesheets; es
+            schreibt die Seiten aller Bücher ohne Unterverzeichnisse in
+            das Verzeichnis und die einer anderen Sprache in ein
+            Verzeichnis dieser Sprache darunter.</para>
+        </listitem>
+        <listitem>
+          <para>Die erste Seite der Reihe ist
+            <filename role="made">index.html</filename>; die erste Seite
+            eines Buchs ist nach der
+            <tag class="attribute">xml:id</tag> des Buchs benannt, die mit
+            <literal>book-</literal> beginnt, und das PDF des Buchs
+            <literal>book-user</literal> von dazy ist
+            <filename role="made">dazy-user.pdf</filename>.</para>
+        </listitem>
+        <listitem>
+          <para>Das Skript setzt mit der Satzmaschine, die
+            <envar>DAZZLE</envar> nennt, und mit <envar>SET_PDFS</envar>
+            führen seine Seiten zu den PDFs neben ihnen.</para>
+        </listitem>
+        <listitem>
+          <para>Das Skript setzt mit der Ausstattung für DocBook, die
+            <envar>OUTFIT</envar> nennt: dem Skript
+            <filename role="made">docbook/outfit.py</filename> aus der
+            Arbeitskopie von dazy mit der Ausstattung daneben. Ein Projekt
+            braucht in seinem Repository keine Kopie der Ausstattung zu
+            haben, und gesetzt wird ein Export seines Commits; deshalb
+            bekommt sein Skript mitgeteilt, wo die Ausstattung ist. Zwei
+            Projekte bekommen es nicht mitgeteilt: dazy, dem die
+            Ausstattung gehört, und dieses Repository, dessen Kopie
+            <filename>docs/docbook/</filename> ist.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Für Scaly ist dieses Skript
+        <filename>docs/tools/set.sh</filename>
+        (<xref linkend="dev-books"/>).</para>
+      <para>Die Funktion <function>handbooks</function> des Skripts tut
+        den Rest, und auf die Reihenfolge kommt es dabei an. Bevor etwas
+        gesetzt wird, prüft sie, ob die Seite des Projekts die Stelle für
+        die Karten hat (<xref linkend="dev-portal-cards"/>). Sie lässt die
+        Seiten und die PDFs jeder Sprache in ein eigenes Verzeichnis
+        schreiben und sieht nach, ob die erste Seite, die Stilvorlage, das
+        Skript der Suche und die Datei, in der es sucht, da sind. Sie
+        prüft die Seiten, die die Website hatte, an den eben geschriebenen
+        (<xref linkend="dev-portal-addresses"/>). Erst dann wird das
+        Verzeichnis der Website ersetzt; ein Lauf, der scheitert, lässt
+        die Website also, wie sie war. Zuletzt lässt die Funktion die
+        Karten schreiben, aus dem, was jetzt dort liegt.</para>
+      <para>Das Aussehen ist eines von zweien. Bringt die Reihe eines
+        Projekts das Aussehen ihrer Seiten selbst mit, wird sie genommen,
+        wie sie ist; so ist es bei Scaly, dessen Stylesheet
+        <filename>docs/book/book.css</filename> nennt. Für die anderen
+        definiert das Skript für den Lauf zwei Parameter der Stylesheets,
+        sodass jede Seite hinter der Stilvorlage und dem Skript der
+        Stylesheets drei Dateien des Portals nennt:
+        <filename>docs/website/fonts/fonts.css</filename> an der Wurzel
+        der Website sowie
+        <filename>docs/website/dazy/book-look.css</filename> und
+        <filename>docs/website/dazy/book-look.js</filename>, die die Farben
+        und Schriften der Website über die der Stylesheets legen und den
+        Rückweg von einem Buch zur Seite des Projekts hinzufügen. Diese
+        beiden gibt es nur einmal, in dem Verzeichnis, das
+        <literal>LOOK</literal> im Skript nennt; hat das eigene
+        Verzeichnis eines Projekts noch Kopien von ihnen aus früherer
+        Zeit, wie das von dazzle, so nennen seine Seiten diese
+        (<xref linkend="dev-portal-twice"/>). Danach sucht das Skript in
+        der ersten Seite der Reihe nach den drei Namen: Ein Projekt,
+        dessen Skript die beiden Definitionen nicht an die Satzmaschine
+        weiterreicht, käme sonst ohne jede Meldung mit einem anderen
+        Aussehen auf die Website.</para>
+      <para>Dreierlei bringt die Handbücher eines neuen Projekts auf die
+        Website: seine Zeile in der Tabelle; eine Seite
+        <filename role="made">index.html</filename> in einem Verzeichnis
+        seines Namens, die an der Stelle für die Karten die beiden
+        Kommentare hat und die Stilvorlage und das Skript des Portals dort
+        nennt, wo sie liegen
+        (<filename role="made">../dazy/site.css</filename>,
+        <filename role="made">../dazy/site.js</filename>; die Regeln für
+        die Karten stehen in der Stilvorlage); und ein Lauf des Skripts mit
+        dem Namen des Projekts. In das Verzeichnis des Projekts wird
+        nichts kopiert, und auch sonst wird dafür nichts geändert: Eine
+        Zeile in <filename>.gitignore</filename> hält die PDFs aus dem
+        Buchverzeichnis jedes Projekts aus dem Repository heraus
+        (<xref linkend="dev-portal-pdfs"/>). Die Seite des Projekts pdf,
+        <filename>docs/website/pdf/index.html</filename>, ist so
+        entstanden. Die Karte eines Projekts auf der Startseite,
+        <filename>docs/website/index.html</filename>, wird von Hand
+        geschrieben.</para>
+      <para>Ein Projekt der Tabelle, dessen Repository noch kein solches
+        Skript hat, hat ein einziges Buch. Es wird mit den Stylesheets für
+        HTML aus der Ausstattung in der Arbeitskopie von dazy gesetzt und
+        für sein PDF mit dem Stylesheet aus seinem eigenen Repository.
+        Diesen Weg lehnt das Skript für ein Projekt ab, dessen Seite
+        bereits Karten hat: Der Commit, der gesetzt werden soll, ist dann
+        älter als die Handbücher des Projekts, und ein Buch würde drei
+        ersetzen.</para>
+    </section>
+
+    <section xml:id="dev-portal-books-ml">
+      <title>Das Buch in zwei Sprachen</title>
+      <para>Maschinelles Lernen mit Scaly ist in jeder Sprache ein eigenes
+        Dokument und wird von <filename>docs/books.sh</filename> selbst
+        gesetzt, so, wie es in der Arbeitskopie steht. Beide Sprachen
+        kommen in ein Verzeichnis: Die deutschen Seiten haben
+        <literal>.de</literal> vor ihrer Endung,
+        <filename role="made">field.htm</filename> und
+        <filename role="made">field.de.htm</filename> liegen also
+        nebeneinander, und jede Sprache hat eine eigene erste Seite, eine
+        eigene Seite mit dem Stichwortverzeichnis und eine eigene Datei
+        für die Suche. Den Zusatz übergibt das Skript der Satzmaschine auf
+        der Kommandozeile, als Parameter
+        <literal>%html-name-suffix%</literal>.</para>
+      <para>Die Seiten dieses Buchs werden unmittelbar in das Verzeichnis
+        der Website geschrieben, nachdem die Seiten des letzten Laufs
+        entfernt sind; das Skript hält vorher fest, welche Seiten dort
+        lagen, und vergleicht sie mit den neuen. Danach werden das Aussehen
+        und die Skripte aus <filename>docs/book/</filename> neben die
+        Seiten gelegt, die Programme in
+        <filename>docs/ml/fig/</filename> zeichnen die Bilder
+        (<xref linkend="dev-portal-own-figures"/>), die Bilder, die eine
+        Seite zeigen, werden aus <filename>docs/ml/shot/</filename>
+        kopiert, und die
+        Listings werden ausgeführt
+        (<xref linkend="dev-portal-own-runnable"/>). Die beiden PDFs
+        werden zuletzt gesetzt, im Verzeichnis der Seiten, weil die
+        Bilder, die sie zeigen, eben erst dort gezeichnet wurden. Bei
+        jedem PDF prüft das Skript zweierlei: dass es ein PDF ist und dass
+        der Name der Textschrift aus
+        <filename>docs/book/fonts/</filename> darin vorkommt. Eine
+        Satzmaschine, der die Schriften nicht übergeben werden, setzt den
+        Text in einer Schrift des Rechners, und nur diese Prüfung meldet
+        das.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-portal-cards">
+    <title>Die Karten der Handbücher eines Projekts</title>
+    <para><indexterm significance="preferred"><primary><filename>docs/handbooks.py</filename></primary></indexterm><indexterm><primary>Karten der Handbücher</primary><see><filename>docs/handbooks.py</filename></see></indexterm>Auf der Seite eines Projekts hat jedes seiner Bücher eine
+      Karte: den Titel, eine Zeile darunter, einen Absatz, der sagt, wofür
+      das Buch da ist, und Links zu seinen Seiten, seinem
+      Stichwortverzeichnis und seinem PDF, mit der Anzahl der Seiten und
+      der Größe der Datei. <filename>docs/handbooks.py</filename> schreibt
+      die Karten in die Seite des Projekts, zwischen zwei Kommentare, die
+      die Stelle markieren:</para>
+    <programlisting language="xml">&lt;!-- handbooks: written by docs/books.sh --&gt;
+&lt;!-- /handbooks --&gt;</programlisting>
+    <para>Jeder der beiden steht genau einmal in der Seite, der erste vor
+      dem zweiten. Was zwischen ihnen steht, wird ersetzt; der Rest der
+      Seite, ihre Einrückung und ihre Zeilenenden bleiben, und eine Seite,
+      deren Karten so ausfallen, wie sie waren, wird gar nicht
+      geschrieben. Das Skript hat drei Befehle:</para>
+    <variablelist>
+      <varlistentry>
+        <term><literal>place</literal></term>
+        <listitem>
+          <para>meldet, ob eine Seite die Stelle hat, und sonst nichts. An
+            einer Seite ohne sie scheitert der Befehl mit einer Zeile, die
+            die beiden Kommentare zeigt.
+            <filename>docs/books.sh</filename> ruft ihn auf, bevor es die
+            Bücher eines Projekts setzt, damit die Minuten für das Setzen
+            nicht für eine Seite aufgewendet werden, die das Ergebnis
+            nicht aufnehmen kann.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>block</literal></term>
+        <listitem>
+          <para>schreibt die Karten. Der Titel, der Untertitel und der
+            erste Absatz der Zusammenfassung jedes Buchs werden aus dem
+            <tag>info</tag> dieses Buchs im Dokument der Reihe gelesen
+            (<function>books_of</function>); die Kapitel, die Entitäten
+            mit eigenen Dateien sind, werden übergangen. Die Seite mit dem
+            Stichwortverzeichnis wird von der ersten Seite des Buchs
+            gelesen, in deren Inhaltsverzeichnis sie steht
+            (<function>index_of</function>), weil sich ihr Name nicht
+            herleiten lässt: Er ist die
+            <tag class="attribute">xml:id</tag>, die das Buch seinem
+            Stichwortverzeichnis gegeben hat. Die Anzahl der Seiten wird
+            im PDF gezählt (<function>pages_of</function>), und die Größe
+            ist die der Datei. Jede Datei, zu der eine Karte führt, muss
+            dort liegen und darf nicht leer sein, sonst scheitert das
+            Skript und schreibt nichts.</para>
+          <para>Eine Reihe in einer anderen Sprache ergibt in jeder Karte
+            eine zweite Zeile, die mit ihrer Sprache gekennzeichnet ist
+            und nennt, was im Verzeichnis dieser Sprache liegt. Ihre
+            Bücher müssen die Bücher der ersten Reihe sein, mit deren IDs
+            und in deren Reihenfolge; die wenigen Wörter einer Karte, die
+            nicht aus den Büchern kommen, stehen in der Tabelle
+            <constant>WORDS</constant>, in der Sprache der Bücher, zu
+            denen die Zeile führt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>pdfs</literal></term>
+        <listitem>
+          <para>liest jede Seite unter einem Verzeichnis und meldet jedes
+            PDF, das ein Link nennt und das nicht da ist, zusammen mit
+            einer Seite, die zu ihm führt. Eine Adresse, die mit dem
+            eigenen Namen der Website beginnt, wird im Verzeichnis
+            nachgeschlagen; eine Adresse einer anderen Website wird
+            übergangen. Diese Prüfung ruft
+            <filename>docs/deploy.sh</filename> auf, bevor es etwas
+            hochlädt (<xref linkend="dev-portal-pdfs"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Der Status ist 0; er ist 1, wenn etwas nicht stimmt, was dann
+      auf der Standardfehlerausgabe steht; und er ist 2, zusammen mit den
+      drei Formen des Befehls, wenn das Skript anders aufgerufen
+      wurde.</para>
+    <para>Die Regeln der Stilvorlage für die Karten stehen in
+      <filename>docs/website/dazy/site.css</filename>, der Stilvorlage des
+      Portals für die Seite jedes Projekts; bei der Seite von Scaly, deren
+      Stilangaben in der Seite selbst stehen, stehen auch diese Regeln
+      dort, mit eigenen Farben.</para>
+  </section>
+
+  <section xml:id="dev-portal-own">
+    <title>Womit die Bücher dieses Repositorys gesetzt werden</title>
+    <para>Aus drei Verzeichnissen unter <filename>docs/</filename> und mit
+      zwei Skripten entstehen die Seiten und die PDFs von Scalys eigenen
+      Büchern. Wie die Reihe selbst zusammengesetzt ist und geprüft wird,
+      steht in <xref linkend="dev-books"/>; hier steht, was jeder Baustein
+      ist.</para>
+
+    <section xml:id="dev-portal-own-outfit">
+      <title>Die Kopie der Ausstattung für DocBook</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/docbook/</filename></primary></indexterm><indexterm><primary>Ausstattung für DocBook, ihre Kopie</primary><see><filename>docs/docbook/</filename></see></indexterm><filename>docs/docbook/</filename> ist eine Kopie der
+        Ausstattung für DocBook, die im Projekt dazy entsteht: DocBook als
+        Dokumenttyp (<filename>docs/docbook/dazy.dtd</filename>), die
+        SGML-Deklaration für XML
+        (<filename>docs/docbook/xml.dcl</filename>) und die
+        DSSSL-Stylesheets für den Druck und für HTML in
+        <filename>docs/docbook/dsssl/</filename>, deren Parameter
+        <filename>docs/docbook/dsssl/README.md</filename> nennt.
+        <filename>docs/docbook/dazy.outfit</filename> ist ihr Stempel: die
+        Version, das Datum und jede Datei mit der SHA-256 ihres Textes.
+        Das Skript aus der Arbeitskopie von dazy legt die Kopie an und
+        holt eine neuere Version:</para>
+      <programlisting language="sh">python3 ../dazy/docbook/outfit.py docs/docbook</programlisting>
+      <para>Die Bücher nennen den Dokumenttyp mit dem Pfad
+        <filename role="made">docbook/dazy.dtd</filename> von dort aus, wo
+        sie liegen, und <filename>docs/books.sh</filename> weigert sich,
+        die Bücher dieses Repositorys zu setzen, wenn die Kopie nicht da
+        ist; sonst meldet es, welche Version es vorgefunden hat.</para>
+    </section>
+
+    <section xml:id="dev-portal-own-sheets">
+      <title>Die Stylesheets</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/dsssl/scaly-html.dsl</filename></primary></indexterm><indexterm significance="preferred"><primary><filename>docs/dsssl/scaly-print.dsl</filename></primary></indexterm><filename>docs/dsssl/</filename> enthält vier Stylesheets, und
+        zwei davon gehören den Büchern.
+        <filename>docs/dsssl/scaly-html.dsl</filename> ist ein Stylesheet
+        über dem der Ausstattung für HTML und sagt nur, was diese Bücher
+        anders wollen, jedes davon mit einem Parameter oder an einer
+        Stelle, die die Ausstattung dafür hat. Erstens die Namen der
+        Dateien: Die Datei eines Kapitels heißt wie seine
+        <tag class="attribute">xml:id</tag>, mit
+        <filename role="made">.htm</filename> dahinter, und die erste
+        Seite ist <filename role="made">index.html</filename>
+        (<literal>%html-ext%</literal>,
+        <literal>%html-root-ext%</literal>), mit einem Zusatz für das
+        deutsche Buch über maschinelles Lernen
+        (<literal>%html-name-suffix%</literal>). Dann der Weg von einer
+        Seite zur Wurzel der Website (<literal>%site%</literal>), der für
+        die deutschen Seiten der Reihe länger ist
+        (<xref linkend="dev-books-languages"/>). Dann die Dateien, die
+        eine Seite hinter denen der Ausstattung nennt: die Schriften der
+        Website und die Stilvorlage der Bücher
+        (<literal>%html-css-more%</literal>), die Wörter der Sprache, die
+        Liste der Listings, die laufen, und das Skript der Bücher
+        (<literal>%html-script-more%</literal>). Und drei Stellen: die
+        Links am Kopf jeder Seite, die aus dem Buch hinausführen, zu
+        seinem PDF, zur Rundreise und zur Website und im Buch über
+        maschinelles Lernen auch zu seiner anderen Sprache – einen solchen
+        Link hat jede Seite der Reihe schon von der Ausstattung –
+        (<literal>$html-page-top$</literal>); die Schaltflächen unter dem
+        Titel der ersten Seite (<literal>$html-under-title$</literal>);
+        und ein Bild, bei dem aus einer Zeichnung in SVG ein
+        <tag>object</tag> wird, weil nur ein solches Element die Schrift
+        lädt, die die Buchstaben der Zeichnung verlangen
+        (<literal>$html-picture$</literal>).</para>
+      <para><filename>docs/dsssl/scaly-print.dsl</filename> ist dasselbe
+        für die PDFs, über dem Stylesheet der Ausstattung für den Druck:
+        fortlaufend gesetzte Kapitel statt einer neuen Seite für jedes, der
+        Text in der Latin Modern aus <filename>docs/book/fonts/</filename>,
+        Links im Grün der Seiten, eine Grenze für die Höhe eines Bilds,
+        der Kasten, der einen Leser auffordert, etwas auszuprobieren, und
+        ein Bild neben einer Formel.</para>
+      <para>Die beiden anderen,
+        <filename>docs/dsssl/scaly-tour.dsl</filename> und
+        <filename>docs/dsssl/scaly-playground.dsl</filename>, setzen kein
+        Buch. Sie schreiben die Schritte der Rundreise und des
+        Playgrounds, eine HTML-Datei für jedes Dokument, aus dem Abschnitt
+        <xref linkend="tut-tour"/> des Tutorials und aus den beiden
+        Dokumenten des Playgrounds,
+        <filename>docs/scaly-playground.xml</filename> und
+        <filename>docs/scaly-playground.de.xml</filename>
+        (<xref linkend="dev-web"/>). Alle diese Dokumente werden mit dem
+        Dokumenttyp und der Deklaration aus der Kopie der Ausstattung
+        gelesen.</para>
+    </section>
+
+    <section xml:id="dev-portal-own-look">
+      <title>Das Aussehen und das Skript der Seiten</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/book/book.js</filename></primary></indexterm><indexterm significance="preferred"><primary><filename>docs/book/book.css</filename></primary></indexterm><filename>docs/book/</filename> enthält, was die Seiten dieser
+        Bücher außer dem haben, was die Ausstattung für jedes Buch
+        schreibt. <filename>docs/book/book.css</filename> legt die Farben
+        und die beiden Schriften der Website über die der Stilvorlage der
+        Ausstattung und bestimmt dann, was diese Bücher Eigenes haben: die
+        Schaltflächen der ersten Seite, ein Listing mit seinen Werkzeugen,
+        den Kasten, der einen Leser zu einer Seite schickt, ein Bild neben
+        einer Formel, die Grammatik.
+        <filename>docs/book/book.js</filename> gibt einem Listing eine
+        Schaltfläche, die es kopiert, färbt ein Listing in Scaly ein und
+        gibt einem Listing, das läuft, eine Schaltfläche, die es in der
+        Seite ausführt, mit dem Compiler, den die Seiten unter
+        <literal>play/</literal> haben; es nennt das Symbol der Website,
+        lässt die Pfeiltasten umblättern und folgt einer Adresse, deren
+        Abschnitt inzwischen in einem anderen Kapitel steht
+        (<xref linkend="dev-portal-addresses"/>).</para>
+      <para>Die Listings des Benutzerhandbuchs und des Buchs über
+        maschinelles Lernen nennen keine Sprache. Die Ausstattung färbt
+        deshalb keines davon ein, und das Skript färbt Scaly mit den
+        Wörtern aus <filename>docs/book/words.js</filename> ein: den
+        Schlüsselwörtern, den Operatoren, die Wörter sind, und den Werten.
+        Diese Datei erzeugt <filename>mkp</filename> aus der Grammatik,
+        <filename>scaly.sgm</filename>, und sie wird nicht bearbeitet
+        (<xref linkend="dev-grammar"/>). Ein Listing, das eine Sprache
+        nennt, wie die Listings dieses Handbuchs, färben die Stylesheets
+        ein, und das Skript lässt es, wie sie es erzeugt haben.</para>
+      <para><filename>docs/book/fonts/</filename> enthält die Schriften,
+        in denen die PDFs gesetzt und mit denen die Formeln der Seiten
+        gezeichnet werden, Latin Modern Roman in vier Schriftschnitten und
+        Latin Modern Math, mit ihrer Lizenz daneben.
+        <filename>docs/books.sh</filename> und
+        <filename>docs/tools/set.sh</filename> stellen dieses Verzeichnis
+        vor die Schriften des Rechners, wenn sie ein PDF setzen
+        (<envar>DAZZLE_FONTS</envar>).</para>
+    </section>
+
+    <section xml:id="dev-portal-own-runnable">
+      <title>Welche Listings eine Schaltfläche „Ausführen“ bekommen</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/runnable.py</filename></primary></indexterm><filename>docs/runnable.py</filename> bekommt ein Verzeichnis
+        mit Seiten und das Werkzeug angegeben. Es liest jedes Listing aus
+        den Seiten, wie sie geschrieben wurden, also jedes
+        <tag>pre</tag> der Klasse <literal>programlisting</literal>, das
+        nicht als Bruchstück gekennzeichnet ist, und führt jedes als
+        Programm mit <command>scaly run</command> aus, in einem temporären
+        Verzeichnis, viele zugleich, wobei <envar>SCALY_HOME</envar> den
+        Quellbaum nennt, in dem das Skript liegt. Die Listings, die mit
+        Status 0 enden, kommen in
+        <filename role="made">runnable.js</filename> neben den Seiten:
+        nicht ihr Text, sondern ein Hash davon, und das Skript der Seiten
+        gibt einem Listing eine Schaltfläche „Ausführen“, wenn der Hash
+        seines Textes in dieser Liste steht
+        (<xref linkend="dev-portal-hash"/>). Ein Stück eines Programms,
+        eine Kommandozeile, ein Listing, das einen Fehler zeigt: Keines
+        davon läuft, also bekommt keines eine Schaltfläche. Die
+        Schaltfläche gibt es nur dort, wo sie funktioniert.</para>
+    </section>
+
+    <section xml:id="dev-portal-own-figures">
+      <title>Die Bilder werden von Programmen gezeichnet</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/figures.py</filename></primary></indexterm>Die meisten Bilder des Buchs über maschinelles Lernen sind
+        keine Dateien, die jemand pflegt: Jedes wird von einem Programm in
+        Scaly gezeichnet, einem von denen in
+        <filename>docs/ml/fig/</filename>.
+        <filename>docs/figures.py</filename> führt jedes mit
+        <command>scaly run</command> in einem eigenen Verzeichnis aus. Ein
+        Programm schreibt sein Bild als rohe Bildpunkte, vier Bytes je
+        Punkt, in eine Datei, deren Name die Breite und die Höhe nennt,
+        und das Skript legt es als PNG unter dem Namen des Programms in
+        <filename role="made">fig/</filename> neben den Seiten ab.
+        Oder das Programm zeichnet mit dem Zeichenmodul des Standardpakets;
+        dann wird das SVG, das es zeigt, genommen, wie es ist; eingetragen
+        wird darin nur, wo die Schrift der Formeln liegt. Endet ein Programm
+        mit einem anderen Status als 0 oder hinterlässt es weder genau ein
+        Bild der Größe, die der Name nennt, noch eine Zeichnung, ist das
+        ein Fehler, und das Skript endet mit Status 1. Die Bilder im Buch
+        sind deshalb immer das, was die Programme dieses Quellbaums
+        zeichnen.</para>
+      <para>Beide Skripte starten <command>scaly run</command> und füllen
+        damit den Build-Cache des Benutzers, der sie ausführt, das
+        Verzeichnis, das <envar>SCALY_CACHE</envar> nennt.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-portal-deploy">
+    <title>Die Website bereitstellen</title>
+    <para><indexterm significance="preferred"><primary><filename>docs/deploy.sh</filename></primary></indexterm><filename>docs/deploy.sh</filename> stellt
+      <filename>docs/website/</filename> bereit. Es tut vier Dinge
+      nacheinander.</para>
+    <orderedlist>
+      <listitem>
+        <para>Es lässt <filename>docs/handbooks.py</filename> prüfen, ob
+          jedes PDF da ist, zu dem eine Seite führt, und bricht ab, wenn
+          eines fehlt (<xref linkend="dev-portal-pdfs"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Es gleicht die Ablage der Website mit dem Verzeichnis ab und
+          löscht dort, was das Verzeichnis nicht mehr hat. Vier Dinge sind
+          auf beiden Seiten ausgenommen: <literal>downloads/</literal>,
+          <literal>play/</literal> und die beiden Installationsskripte
+          (<xref linkend="dev-portal-leaves"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Es setzt die Schritte der Rundreise neu aus dem Tutorial,
+          mit <filename>docs/dsssl/scaly-tour.dsl</filename>, vergleicht
+          sie mit dem, was unter <literal>play/</literal> veröffentlicht
+          ist, und lädt sie nur hoch, wenn sie davon abweichen. So
+          erreicht eine Änderung an der Rundreise im Buch mit dem nächsten
+          Lauf die Rundreise im Browser. Fehlt eine Satzmaschine oder
+          lassen sich die Schritte nicht setzen, meldet eine Zeile das, und
+          die Rundreise bleibt, wie sie war; der Rest des Laufs wird davon
+          nicht aufgehalten.</para>
+      </listitem>
+      <listitem>
+        <para>Es weist das Netz, das die Website ausliefert, an, für jeden
+          Pfad zu vergessen, was es aufbewahrt hat.</para>
+      </listitem>
+    </orderedlist>
+    <para>Mit <option>--build</option> und einem Verzeichnis, das neu oder
+      leer ist, lädt das Skript nichts hoch. Es legt in das Verzeichnis,
+      was der Abgleich hochladen würde, also die Website ohne das, was er
+      auslässt, und dazu die Schritte der Rundreise, wie sie gesetzt
+      würden, und meldet, wie viele Dateien das sind. So lässt sich eine
+      Änderung ansehen, bevor sie auf die Website kommt: Ein Server für
+      statische Dateien, der dieses Verzeichnis bedient, zeigt die Website,
+      wie sie wäre.</para>
+    <para>Das Skript nimmt die Satzmaschine aus <envar>DAZZLE</envar>, wie
+      <filename>docs/books.sh</filename> es tut, und braucht das
+      Kommandozeilenprogramm des Anbieters der Ablage mit einem Konto, das
+      dort schreiben darf. Wer die Website veröffentlicht, führt es aus,
+      nachdem die Bücher gesetzt und die Seiten eingecheckt sind
+      (<filename>RELEASING.md</filename>); nichts im
+      Repository führt es von selbst aus.</para>
+  </section>
+
+  <section xml:id="dev-portal-must">
+    <title>Was gelten muss</title>
+
+    <section xml:id="dev-portal-addresses">
+      <title>Eine Adresse, die die Website gehabt hat, wird wieder geschrieben</title>
+      <para><indexterm significance="preferred"><primary>Adressen der Website</primary></indexterm>Eine Seite eines Buchs ist eine Datei, die nach der
+        <tag class="attribute">xml:id</tag> ihres Kapitels benannt ist, und
+        dieser Name ist ihre Adresse. Andere Websites haben Links zu ihr,
+        eine Suchmaschine kennt sie, ein Leser hat sie als Lesezeichen.
+        Jede Seite, die vor einem Lauf im Verzeichnis eines Buchs lag, muss
+        deshalb unter den Seiten sein, die der Lauf schreibt.
+        <filename>docs/books.sh</filename> sichert das für die Reihe eines
+        Projekts und für das Buch über maschinelles Lernen: Es hält vorher
+        fest, welche Seiten es gibt; hat die Satzmaschine geschrieben,
+        meldet es jede, die fehlt, und endet mit einem anderen Status als
+        0. Bei der Reihe eines Projekts geschieht das, bevor das
+        Verzeichnis der Website angetastet wird; bei dem Buch, das das
+        Skript an Ort und Stelle setzt, sind die Seiten dann schon
+        geändert, und git zeigt, welche weggefallen sind. Für das einzelne
+        Buch eines Projekts ohne Reihe gilt diese Sicherung nicht: Sein
+        Verzeichnis wird mit jedem Lauf neu angelegt.</para>
+      <screen>books.sh: dazy/book/gone-chapter.html was a page of the site and is not written any more
+books.sh: an address that goes breaks links -- give the chapter its xml:id back, or set BOOKS_ADDRESSES=free and leave a page there that forwards</screen>
+      <para>Für alle, die ein Buch schreiben, folgt daraus: Ein Kapitel
+        behält seine ID, wenn sich sein Titel ändert und wenn es in einen
+        anderen Teil oder ein anderes Buch der Reihe umzieht, denn die
+        Seiten einer Reihe liegen ohne Unterverzeichnisse in einem
+        Verzeichnis. Soll ein Kapitel wirklich wegfallen, bekommt
+        <envar>BOOKS_ADDRESSES</envar> den Wert <literal>free</literal>:
+        Der Lauf geht dann weiter, obwohl eine Seite fehlt. Die Meldung
+        verlangt an der alten Adresse eine Seite, die weiterführt. Kein
+        Skript schreibt oder bewahrt eine solche Seite: Eine, die von Hand
+        dorthin gelegt wurde, meldet der nächste Lauf als Seite, die nicht
+        mehr geschrieben wird, und sie fällt mit diesem Lauf weg; sie wird
+        also nach jedem Lauf wieder hingelegt. Aus demselben Grund hat
+        jeder Abschnitt eine eigene ID: Einen Abschnitt ohne ID benennt
+        die Ausstattung nach seiner Stelle im Kapitel, und dieser Name
+        ändert sich, wenn davor ein Abschnitt hinzukommt.</para>
+      <para>Auch ein PDF hat eine Adresse. Das Benutzerhandbuch ist das
+        Buch, das auf der Website
+        <filename role="made">scaly-spec.pdf</filename> hieß, und wenn die
+        PDFs der Reihe geschrieben werden, legt das Skript das PDF dieses
+        Buchs ein zweites Mal unter dem alten Namen hin
+        (<function>laid_scaly</function>).</para>
+      <para>Ein Abschnitt, der in ein anderes Kapitel umzieht, behält
+        seine ID, aber nicht seine Seite, und eine alte Adresse nennt dann
+        eine Stelle, die die Seite nicht mehr hat. Das fängt das Skript von
+        Scalys Büchern im Browser ab: Hat eine Seite kein Element mit dem
+        Namen hinter dem <literal>#</literal>, schlägt es den Namen unter
+        den Titeln in der Datei der Suche nach und geht zu der Seite, die
+        ihn hat. Das gilt für die Bücher, die mit
+        <filename>docs/book/book.js</filename> gesetzt werden, nicht für
+        die der anderen Projekte.</para>
+      <para>Die Suite des Buchs über maschinelles Lernen sichert dasselbe
+        für dieses Buch ohne einen Lauf von
+        <filename>docs/books.sh</filename>:
+        <filename>tests/mlbook/run.sh</filename> setzt die Seiten beider
+        Sprachen in einem temporären Verzeichnis und verlangt, dass jede
+        Seite, die git unter <filename>docs/website/ml/</filename> hat,
+        unter ihnen ist.</para>
+    </section>
+
+    <section xml:id="dev-portal-committed">
+      <title>Die Bücher eines anderen Repositorys werden aus dem gesetzt, was dort eingecheckt ist</title>
+      <para><indexterm><primary>Arbeitskopie eines anderen Projekts</primary></indexterm>Die Bücher von dazy und dazzle werden in ihren eigenen
+        Repositorys geschrieben, und während die Website gesetzt wird,
+        schreibt vielleicht jemand an einem Kapitel.
+        <filename>docs/books.sh</filename> liest deshalb nicht die
+        Arbeitskopie eines Projekts. Es exportiert den Commit, auf dem die
+        Arbeitskopie steht, in ein temporäres Verzeichnis
+        (<function>checkout</function>), meldet, welcher Commit das ist,
+        und setzt die Bücher aus dem Export. Ein halb geschriebenes
+        Kapitel kommt nicht auf die Website, und die Zeile, die das Skript
+        ausgibt, sagt genau, welchen Stand des Projekts die Website jetzt
+        zeigt.</para>
+      <para>Daraus folgt zweierlei. Eine Änderung an einem Buch erreicht
+        die Website erst, wenn sie in seinem Repository eingecheckt ist;
+        und weil der Export nur enthält, was git hat, kann ein Buch nicht
+        von einer Datei abhängen, die sein Repository ignoriert.
+        <envar>BOOKS_TREE</envar> mit dem Wert <literal>working</literal>
+        setzt eine Arbeitskopie, wie sie dasteht, um eine Änderung
+        anzusehen, bevor sie eingecheckt wird, und das Skript meldet das
+        in einer Zeile; was ein solcher Lauf geschrieben hat, ist nicht
+        für die Website bestimmt.</para>
+      <para>Bei den Büchern dieses Repositorys ist es anders: Sie werden
+        gesetzt, wie sie in der Arbeitskopie stehen, weil der Lauf zu
+        derselben Änderung gehört wie die Kapitel und seine Seiten mit
+        ihnen eingecheckt werden.</para>
+    </section>
+
+    <section xml:id="dev-portal-typed">
+      <title>Nichts auf einer Karte ist getippt</title>
+      <para>Was zwischen den beiden Kommentaren in der Seite eines Projekts
+        steht, schreibt <filename>docs/handbooks.py</filename> und sonst
+        niemand. Ein Titel, ein Untertitel oder der Satz, der sagt, wofür
+        ein Buch da ist, wird im Dokument der Reihe geändert, im
+        <tag>info</tag> des Buchs, im Repository des Projekts; die Anzahl
+        der Seiten und die Größe eines PDF sind die der Datei, die eben
+        gesetzt wurde; eine zweite Sprache erscheint, wenn das Projekt
+        eine Reihe in ihr hat. Eine Karte, die in der Seite bearbeitet
+        wurde, wird mit dem nächsten Lauf überschrieben, und bis dahin
+        sagt sie über ein Buch etwas, was das Buch nicht von sich selbst
+        sagt.</para>
+      <para>Dasselbe gilt umgekehrt: Eine Anzahl von Seiten, die
+        irgendwo sonst auf einer Seite der Website getippt ist, hält kein
+        Skript auf dem neuesten Stand, und nach der nächsten Änderung am
+        Buch ist sie falsch. Muss eine Seite eine solche Zahl außerhalb
+        der Karten nennen, wird sie gemessen, wenn die Seite geändert
+        wird, und nicht aus einer älteren Seite abgeschrieben.</para>
+    </section>
+
+    <section xml:id="dev-portal-pdfs">
+      <title>Die Website wird nicht bereitgestellt, solange ein PDF fehlt, zu dem eine Seite führt</title>
+      <para><indexterm><primary>PDFs der Bücher</primary></indexterm>Die Seiten der Bücher aus anderen Repositorys sind hier
+        eingecheckt, ihre PDFs nicht. Die PDFs sind Megabytes groß und
+        kämen mit jeder Änderung an einem Buch noch einmal in die
+        Geschichte des Repositorys; <filename>.gitignore</filename> hält
+        sie heraus. Eine frische Arbeitskopie hat deshalb Seiten, die zu PDFs
+        führen, die sie nicht hat, und der Abgleich löscht auf der Website,
+        was dem Verzeichnis fehlt: Ein Lauf aus einer solchen Arbeitskopie
+        würde die PDFs von der Website nehmen.</para>
+      <para><filename>docs/deploy.sh</filename> führt keine Liste der
+        PDFs, die es erwartet. Es richtet sich nach den Seiten:
+        <filename>docs/handbooks.py</filename> mit
+        <literal>pdfs</literal> liest jeden Link jeder Seite und scheitert,
+        wenn ein PDF, das einer von ihnen nennt, nicht im Verzeichnis
+        liegt, und das Skript bricht ab, bevor etwas hochgeladen wird. Der
+        Ausweg ist immer derselbe: zuerst ein Lauf von
+        <filename>docs/books.sh</filename>. Die PDFs der eigenen Bücher
+        dieses Repositorys werden nicht herausgehalten: Sie sind mit ihren
+        Seiten eingecheckt und in jeder Arbeitskopie zu finden. Ausgenommen
+        sind die PDFs der deutschen Handbücher in
+        <filename role="made">website/lang/de</filename>; sie bleiben
+        draußen wie die der anderen Repositorys.</para>
+    </section>
+
+    <section xml:id="dev-portal-leaves">
+      <title>Der Abgleich lässt aus, was ein anderes Skript veröffentlicht</title>
+      <para>Der Abgleich in <filename>docs/deploy.sh</filename> löscht auf
+        der Website, was das Verzeichnis nicht hat. Zwei Teile der Website
+        liegen nicht im Verzeichnis und sind im Skript als ausgenommen
+        genannt: <literal>downloads/</literal>, das
+        <filename>tools/publish-install.sh</filename> und
+        <filename>tools/publish-dsssl-vscode.sh</filename> füllen, und
+        <literal>play/</literal>, das die Skripte unter
+        <filename>web/</filename> füllen. Ohne die beiden Ausnahmen würde
+        eine alltägliche Änderung an einer Seite jedes Archiv entfernen,
+        aus dem ein Benutzer installiert. Die Installationsskripte sind aus
+        einem anderen Grund ausgenommen: Sie liegen im Verzeichnis, aber
+        der Abgleich würde sie mit dem Inhaltstyp ihrer Endung hochladen;
+        <filename>tools/publish-install.sh</filename> dagegen lädt sie als
+        Text hoch, nach den Archiven, die sie holen.</para>
+      <para>Ein neuer Teil der Website, den ein anderes Skript
+        veröffentlicht, bekommt seine Zeile an beiden Stellen in
+        <filename>docs/deploy.sh</filename>, beim Abgleich und bei der
+        Kopie, die <option>--build</option> anlegt, und zwar in derselben
+        Änderung, mit der das Skript hinzukommt.</para>
+    </section>
+
+    <section xml:id="dev-portal-engine">
+      <title>Die Satzmaschine wird nach ihrer Ausgabeoption gefragt, bevor sie ein Buch setzt</title>
+      <para>Die Stylesheets für HTML sind für die Ausgabeoption
+        <option>-t sgml-html</option> geschrieben. Eine Satzmaschine, die
+        sie nicht kennt, hält sie für <option>-t sgml</option>, schreibt
+        trotzdem Seiten, nur andere, und meldet nichts.
+        <filename>docs/books.sh</filename> gibt der Satzmaschine deshalb
+        ein Stylesheet aus zwei Zeilen und ein Dokument aus einer und
+        fährt nur fort, wenn die Antwort die ist, die die Option ergibt.
+        <filename>tests/mlbook/run.sh</filename> stellt dieselbe Frage und
+        überspringt namentlich seinen Teil über die Seiten, wenn eine
+        Satzmaschine daran scheitert. Was sonst noch Seiten mit diesen
+        Stylesheets setzt, fragt ebenfalls zuerst.</para>
+    </section>
+
+    <section xml:id="dev-portal-outfit">
+      <title>Die Kopie der Ausstattung wird nicht hier bearbeitet</title>
+      <para>Keine Datei in <filename>docs/docbook/</filename> wird in
+        diesem Repository geändert. Was ein Buch von Scaly anders will,
+        steht in <filename>docs/dsssl/scaly-html.dsl</filename> oder
+        <filename>docs/dsssl/scaly-print.dsl</filename>, als neu
+        definierter Parameter oder an einer der Stellen, die die
+        Ausstattung für das Eigene eines Buchs hat; eine Regel der
+        Ausstattung wird dort nicht ein zweites Mal geschrieben. Ein Fehler
+        der Ausstattung wird im Repository von dazy behoben und kommt mit
+        der nächsten Version hierher. Der Grund ist der Stempel: Das
+        Skript, das eine neuere Version hinlegt, überschreibt keine Kopie,
+        deren Dateien nicht mehr mit dem Stempel übereinstimmen, eine
+        einzige bearbeitete Zeile hält also jede spätere Version fern; und
+        eine Regel, die in eines unserer Stylesheets kopiert ist, bleibt,
+        wie sie war, wenn die der Ausstattung berichtigt wird.</para>
+      <para>Liegt eine neuere Version da, werden die Bücher neu gesetzt und
+        die Suiten ausgeführt, die sie setzen
+        (<xref linkend="dev-portal-tests"/>); die Seiten, die sich geändert
+        haben, zeigt das Diff, da sie eingecheckt sind.</para>
+    </section>
+
+    <section xml:id="dev-portal-hash">
+      <title>Die beiden Leser eines Listings bilden den Hash desselben Textes</title>
+      <para>Eine Schaltfläche „Ausführen“ hängt davon ab, dass zwei
+        Programme sich einig sind, was der Text eines Listings ist.
+        <filename>docs/runnable.py</filename> liest das Listing aus der
+        Datei der Seite: den Inhalt des Elements <tag>code</tag>, aus dem
+        jedes Tag entfernt ist und in dem die Entitäten aufgelöst sind,
+        ohne Zeilenenden davor und ohne Leerraum dahinter
+        (<function>text_of</function>).
+        <filename>docs/book/book.js</filename> liest dasselbe Listing im
+        Browser. Beide bilden den Hash der Bytes dieses Textes in UTF-8 mit
+        derselben Funktion (<function>fnv1a</function>, in beiden Dateien),
+        und die Schaltfläche erscheint, wenn die beiden Hashes
+        übereinstimmen.</para>
+      <para>Eine Änderung daran, wie eines der beiden Programme ein Listing
+        liest, oder daran, was die Stylesheets in ein Listing schreiben,
+        wird auch im anderen vorgenommen. Was sonst schiefgeht, bleibt
+        still: Kein Listing schlägt fehl, die Schaltflächen sind einfach
+        von jedem Listing verschwunden, das die beiden verschieden lesen.
+        Zuerst zu sehen ist das an der Zeile, in der das Skript ausgibt,
+        wie viele von wie vielen Listings laufen, und danach an einer Seite
+        im Browser.</para>
+    </section>
+
+    <section xml:id="dev-portal-media">
+      <title>Die Satzmaschine kopiert kein Bild dieser Bücher</title>
+      <para>Die Ausstattung kopiert die Bilder, die ein Dokument nennt,
+        dorthin, wohin die Seiten geschrieben werden.
+        <filename>docs/dsssl/scaly-html.dsl</filename> schaltet das mit
+        Absicht aus (<literal>%html-copy-media%</literal>): Die Bilder
+        dieser Bücher liegen nicht neben dem Dokument, sie werden in das
+        Verzeichnis der Seiten gezeichnet, und eine Seite nennt ein Bild,
+        wie das Dokument es nennt. Bekommt ein Buch dieses Repositorys ein
+        Bild, das eine Datei ist, die jemand pflegt, so wird es von dem
+        Skript kopiert, das das Buch setzt, so wie
+        <filename>docs/books.sh</filename> die Bilder in
+        <filename>docs/ml/shot/</filename> kopiert, die eine Seite
+        zeigen.</para>
+    </section>
+
+    <section xml:id="dev-portal-host">
+      <title>Keine Seite fragt bei einem anderen Host an</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/website/fonts/</filename></primary></indexterm>Die Website liefert alles, was eine Seite braucht, selbst aus.
+        Die beiden Schriften, DM Sans für Text und JetBrains Mono für Code,
+        sind Dateien in <filename>docs/website/fonts/</filename>, in
+        Zeichenbereiche zerlegt, damit ein Browser nur die holt, die eine
+        Seite hat, jede Schrift aufrecht und kursiv. Jede Seite nennt
+        <filename>docs/website/fonts/fonts.css</filename> mit einer
+        relativen Adresse, und die Adressen in dieser Datei sind relativ zu
+        ihr, sodass sich die Website unter jedem Pfad lesen lässt. Keine
+        Seite lädt ein Skript, eine Stilvorlage oder eine Schrift von
+        anderswo; ein Link zu einer anderen Website ist ein Link und
+        nichts, was eine Seite holt.</para>
+      <para>Was schiefgeht, wenn die Regel verletzt wird, ist nur auf dem
+        Rechner eines anderen zu sehen. Einen Schriftschnitt, den keine Datei
+        hat, erfindet der Browser, indem er die Schrift schräg stellt, die
+        er hat; ein Zeichen außerhalb aller Bereiche wird mit dem
+        gezeichnet, was der Rechner des Lesers dafür hat, ein Pfeil also
+        auf jedem System anders; und Code ohne eine Regel, die die Schrift
+        nennt, erscheint in der eigenen Schreibmaschinenschrift des
+        Browsers. Welche Zeichen aus diesem Grund eine eigene Datei haben,
+        steht im Kommentar am Kopf von
+        <filename>docs/website/fonts/fonts.css</filename>. Keine Suite
+        sichert das; eine Seite, die geändert wird, wird in einem Browser
+        angesehen, und dabei wird auf die Anfragen geachtet, die sie stellt
+        (<xref linkend="dev-portal-tests"/>).</para>
+    </section>
+
+    <section xml:id="dev-portal-twice">
+      <title>Das Aussehen des Portals steht in einer einzigen Datei, und eine Kopie davon muss gleich sein</title>
+      <para><filename role="made">site.css</filename>,
+        <filename role="made">site.js</filename>,
+        <filename role="made">book-look.css</filename> und
+        <filename role="made">book-look.js</filename> gehören dem Portal
+        und sind je eine einzige Datei in
+        <filename>docs/website/dazy/</filename>, dem Verzeichnis, das
+        <literal>LOOK</literal> im Skript nennt. Die Seite eines Projekts
+        aus einem anderen Repository und die Seiten seiner Bücher nennen
+        sie dort, und ein neues Projekt kopiert keine davon. Das
+        Verzeichnis von dazzle enthält Kopien aus früherer Zeit, die seine
+        Seiten mit einer relativen Adresse nennen; eine solche Kopie ist
+        dieselbe Datei, zweimal aufbewahrt, und eine Änderung an der Datei
+        unter <filename>docs/website/dazy/</filename> wird in jeder Kopie
+        vorgenommen. <filename>docs/books.sh</filename> vergleicht sie,
+        bevor es die Bücher eines anderen Repositorys setzt
+        (<function>twice</function>); weicht eine Kopie ab, nennt es die
+        beiden Dateien und bricht ab.</para>
+    </section>
+
+    <section xml:id="dev-portal-license">
+      <title>Die Seite der Lizenz und die Installationsskripte zeigen den Text der Lizenz</title>
+      <para>Die Seite <filename>docs/website/license/index.html</filename>
+        zeigt den Text von <filename>LICENSE</filename>, und beide
+        Installationsskripte zeigen ihn, bevor sie einen Benutzer bitten,
+        der Lizenz zuzustimmen. Das sind drei Kopien eines Textes, der eine einzige
+        Quelle hat. <filename>tools/publish-install.sh</filename>
+        vergleicht jede mit der Datei an der Wurzel und weigert sich, ein
+        Release zu veröffentlichen, wenn eine abweicht. Eine Änderung an
+        <filename>LICENSE</filename>, auch an der Jahreszahl darin, wird an
+        allen vier Stellen in einem Commit vorgenommen.</para>
+    </section>
+
+    <section xml:id="dev-portal-agents">
+      <title>Jedes Programm der Datei für Programmierassistenten läuft</title>
+      <para><indexterm significance="preferred"><primary><filename>docs/website/AGENTS.md</filename></primary></indexterm><indexterm><primary><filename>tests/agents/run.sh</filename></primary></indexterm><filename>docs/website/AGENTS.md</filename> bringt einem
+        Programmierassistenten die Sprache an Beispielen bei; ein Beispiel,
+        das sich nicht mehr kompilieren lässt, bringt sie ihm also falsch
+        bei. Jeder Block der Datei, der als Scaly gekennzeichnet ist, ist
+        ein ganzes Programm. <filename>tests/agents/run.sh</filename> führt
+        jedes mit <command>scaly run</command> aus und verlangt Status 0
+        oder den Status, den eine Zeile im Programm nennt; folgt ein Block,
+        der als Ausgabe gekennzeichnet ist, muss das Programm genau das
+        ausgeben. Die Suite nimmt das Werkzeug als ihr Argument und ohne
+        ein Argument das <command>scaly</command> aus dem Suchpfad, weil
+        die Datei die Toolchain beschreibt, die ein Benutzer installiert
+        hat; welche Version das ist, steht im ersten Absatz der Datei. Die
+        Suite ist kein Schritt der Messlatte: Nach einer Änderung an der
+        Datei und bei einem Release, das ändert, was eines ihrer Programme
+        ausgibt, ist ein Lauf der Suite fällig.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-portal-tests">
+    <title>Was die Website sichert</title>
+    <para>Die Bücher werden von Suiten gesichert, die von Hand
+      geschriebenen Seiten nicht.</para>
+    <itemizedlist>
+      <listitem>
+        <para><filename>tests/tour/run.sh</filename> führt jedes Programm
+          der Rundreise und der Kapitel des Playgrounds aus und
+          <filename>tests/book/run.sh</filename> jedes Programm der
+          Kapitel, die ihm angegeben werden, geprüft an der Ausgabe, die
+          das Buch zeigt (<xref linkend="dev-testing"/>).</para>
+      </listitem>
+      <listitem>
+        <para><filename>tests/mlbook/run.sh</filename> sichert das Buch
+          über maschinelles Lernen: Das deutsche Buch ist die Übersetzung
+          des englischen, Abschnitt für Abschnitt und Programm für
+          Programm; die Seiten lassen sich setzen, ohne dass die
+          Satzmaschine etwas meldet, und jede Adresse der Website ist
+          unter ihnen; das Programm jedes Bilds zeichnet sein Bild; beide
+          PDFs lassen sich setzen, mit den Schriften aus
+          <filename>docs/book/fonts/</filename>. Die Teile der Suite, die
+          die Satzmaschine brauchen, werden ohne eine namentlich
+          übersprungen.</para>
+      </listitem>
+      <listitem>
+        <para><filename>docs/books.sh</filename> prüft sein eigenes
+          Ergebnis im Lauf, wie es dieses Kapitel beschreibt, und endet
+          beim Ersten, was nicht da ist, mit einem anderen Status als
+          0.</para>
+      </listitem>
+      <listitem>
+        <para><filename>tests/agents/run.sh</filename> sichert
+          <filename>docs/website/AGENTS.md</filename>, und
+          <filename>tests/install/run.sh</filename> und
+          <filename>tests/install/run-windows.sh</filename> sichern die
+          beiden Installationsskripte
+          (<xref linkend="dev-release"/>).</para>
+      </listitem>
+    </itemizedlist>
+    <para>Eine von Hand geschriebene Seite wird in einem Browser geprüft.
+      Ein Server für statische Dateien bedient das Verzeichnis, das
+      <option>--build</option> anlegt, und dort wird die Seite angesehen:
+      ob sie bei keinem anderen Host anfragt, ob ihr Text in den
+      Schriften der Website gezeichnet ist, ob ihre Links zu Seiten führen,
+      die es gibt. Ein Link nach
+      <literal>downloads/</literal> oder <literal>play/</literal> führt aus
+      diesem Verzeichnis hinaus und wird an der Website geprüft, wie sie
+      veröffentlicht ist.</para>
+  </section>
+</chapter>

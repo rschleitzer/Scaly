@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes">
 <link rel="next" href="part-dev-backends.html" title="Part IV. The Backends">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-processing.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-language.html">Part III. The Language</a></li><li><span aria-current="page">Chapter 10. Processing: Styles, Sosofos and the Process Context</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-rules.html" title="Chapter 9. A Specification Loaded: Definitions, Rules and Modes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-language.html" title="Part III. The Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-backends.html" title="Part IV. The Backends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-processing.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-processing" class="chapter">
@@ -443,7 +445,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="constant">SOSO_PROCESS_NODE</code></td>
 <td class="entry"><code class="literal">process-<wbr>first-<wbr>descendant</code>, <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code></td>
-<td class="entry"><code class="methodname">ProcessContext<wbr>.process_node</code> for the one node</td>
+<td class="entry"><code class="methodname">ProcessContext<wbr>.process_<wbr>node_safe</code> for the one node</td>
 </tr>
 <tr class="row"><td class="entry"><code class="constant">SOSO_NEXT_<wbr>MATCH</code></td>
 <td class="entry"><code class="literal">next<span class="nb">-m</span>atch</code></td>
@@ -581,8 +583,8 @@
       <code class="methodname">FotSink<wbr>.start_node</code> of
       <code class="tag">note</code>, which has no rule and made nothing, and of
       <code class="tag">p</code>: that backend holds an anchor until something is
-      written. The 24pt and the 18pt were worked out while the styles
-      were pushed, by the mechanism of
+      written. The 18pt were worked out while the style was pushed, the
+      24pt right after that, both by the mechanism of
       <a class="xref" href="dev-processing.html#dev-processing-asking">Section 10.5.3</a>.</p>
 <section id="dev-processing-nics" class="section">
 <h3 class="title"><span class="label">10.4.1. </span>The Characteristics of One Flow Object</h3>
@@ -1504,8 +1506,9 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
             the stylesheet's expression gave lies in the bracket.</p>
 </li>
 <li class="listitem"><p class="para">A new place that opens a bracket restores all three
-            regions and sets all three. There is one such place beside
-            <code class="methodname">ProcessContext<wbr>.process_node</code>: the
+            regions and sets all three. One place beside
+            <code class="methodname">ProcessContext<wbr>.process_node</code> does
+            all of that: the
             arm of <code class="literal">entity</code> gives the content of every
             file it writes a bracket of its own, so that a rule that
             writes a thousand files does not hold the garbage of all of
@@ -1577,9 +1580,9 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
         it is freed. The style of a row is used only while the row is
         open and needs none of this.</p>
 <p class="para">Without the field the cells push a style out of a freed
-        region: the engine ends in
+        region: the engine crashes in
         <code class="methodname">StyleStack<wbr>.push_<wbr>continue</code>, or, with
-        released pages overwritten, does not end at all and loses the
+        released pages overwritten, does not crash at all and loses the
         characteristics of the column without a word. Anything new that
         stores a value of a rule in a record of the context and uses it
         after the node is done has the same choice: make it on the
@@ -2305,8 +2308,8 @@ parent.deallocate_exclusive_page(scratch)</code></pre>
       its usual hundred and fifty keys, in a line that has</p>
 <pre class="screen">
 114 changes that are more than text -- ... --, each set with what was kept: 109 times the pages a whole run sets, 5 times but for the numbers of the notes behind a note that came or went, 0 set whole, 73 of the 73 in a part without a rule of what that part is in evaluated</pre>
-<p class="para">in it: the last two numbers are the changes that could be
-      resumed and those that were. And the knowledge test:</p>
+<p class="para">in it: the last two numbers are the changes that were
+      resumed and those that could be. And the knowledge test:</p>
 <pre class="screen">
 13 characteristics the engine keeps and hands to no backend, each set and not set under 6 backends: 1 that a backend reads all the same, as the server says</pre>
 <p class="para">A change to the dispatch, to a conversion or to the style

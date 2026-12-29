@@ -1,0 +1,21 @@
+<chapter xml:id="grammar">
+  <title>Grammatik</title>
+
+  <para><indexterm significance="preferred"><primary>Grammatik</primary></indexterm><indexterm><primary>Produktionen</primary></indexterm>Dieses Kapitel zeigt die vollständige Grammatik der Programmiersprache
+    Scaly in einer formalen Notation. Jede Produktion definiert ein
+    syntaktisches Konstrukt; die Nichtterminale führen als Links zu ihren
+    Definitionen.</para>
+
+  <para>Die Notation:</para>
+  <itemizedlist>
+    <listitem><para><emphasis>identifier</emphasis> (Bezeichner), <emphasis>literal</emphasis> (Literal) – Terminalsymbole, die der Lexer liefert</para></listitem>
+    <listitem><para><literal>'keyword'</literal> – Schlüsselwörter als Terminale</para></listitem>
+    <listitem><para><literal>X | Y</literal> – Alternativen</para></listitem>
+    <listitem><para><literal>X?</literal> – kann fehlen</para></listitem>
+    <listitem><para><literal>X+</literal> – einmal oder mehrmals</para></listitem>
+    <listitem><para><literal>X*</literal> – keinmal, einmal oder mehrmals</para></listitem>
+  </itemizedlist>
+
+  &grammar-productions;
+
+</chapter>

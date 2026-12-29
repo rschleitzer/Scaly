@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Was von selbst skaliert – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-compiler.htm" title="Teil II. Der Compiler">
+<link rel="prev" href="dev-memory.htm" title="Kapitel 8. Speicher in Regionen">
+<link rel="next" href="dev-emitter.htm" title="Kapitel 10. Vom Plan zum Programm">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-scaling.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-compiler.htm">Teil II. Der Compiler</a></li><li><span aria-current="page">Kapitel 9. Was von selbst skaliert</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-memory.htm" title="Kapitel 8. Speicher in Regionen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-compiler.htm" title="Teil II. Der Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-emitter.htm" title="Kapitel 10. Vom Plan zum Programm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-scaling.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-scaling" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Was von selbst skaliert</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-parts"><span class="label">9.1. </span>Die Teile, und wo sie zusammentreffen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-planner"><span class="label">9.2. </span>Das Urteil: <code class="classname">TaskPlanner</code></a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-reports"><span class="label">9.3. </span>Die Berichte des Compilers</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver"><span class="label">9.4. </span>Der Treiber, den der Compiler erzeugt</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-task"><span class="label">9.4.1. </span>Die Task-Funktion und ihre Zelle</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-gates"><span class="label">9.4.2. </span>Die Weichen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-sites"><span class="label">9.4.3. </span>Was sich eine Schleife merkt</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-driver-faults"><span class="label">9.4.4. </span>Reduktionen und Fehler</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-pool"><span class="label">9.5. </span>Der Pool der Worker</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-forks"><span class="label">9.6. </span>Rekursion, die sich gabelt</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-fibers"><span class="label">9.7. </span>Fibers, der Scheduler und Kanäle</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-card"><span class="label">9.8. </span>Eine Schleife als Kernel für die Karte</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines"><span class="label">9.9. </span>Runden auf anderen Rechnern</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines-nodes"><span class="label">9.9.1. </span>Knoten</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-machines-helpers"><span class="label">9.9.2. </span>Helfer</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-environment"><span class="label">9.10. </span>Die Variablen, die entscheiden</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must"><span class="label">9.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-unknown-blocks"><span class="label">9.11.1. </span>Was die Einstufung nicht kennt, blockiert die Schleife</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keyword"><span class="label">9.11.2. </span>Einer als <code class="code">function</code> deklarierten C-Funktion wird nur vertraut, wenn sie nichts außerhalb erreicht</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-foundation"><span class="label">9.11.3. </span>Der Mechanismus verteilt keine Schleife seines eigenen Fundaments</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-words"><span class="label">9.11.4. </span>Die Worte eines Urteils sind im Buch abgedruckt</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-two-windows"><span class="label">9.11.5. </span>Eine kalte Schleife gabelt sich erst, wenn zwei Fenster hintereinander über der Schwelle liegen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-remeasure"><span class="label">9.11.6. </span>Eine hochgestufte Schleife wird erneut gemessen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-poll"><span class="label">9.11.7. </span>Das Abbruchwort wird mit einem Ladebefehl gelesen, den LLVM nicht verschieben darf</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-guarded"><span class="label">9.11.8. </span>Für ein Programm, das nichts abfängt, ändert ein Fehler in einem Worker nichts</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-fp-order"><span class="label">9.11.9. </span>Eine Gleitkomma-Reduktion wird Runde für Runde zusammengefasst, in der Reihenfolge der Runden</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-ncpu"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> liefert in einem Worker 1</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-mangled"><span class="label">9.11.11. </span>Eine Routine, die der Emitter mit ihrem kodierten Namen nennt, behält ihre Signatur</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-tls-internal"><span class="label">9.11.12. </span>Die globalen Variablen einer Schleifenstelle, die zu einem Thread gehören, haben interne Linkage, nie private</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.13. </span>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.14. </span>Was der Karte oder Helfern angeboten wird, läuft vielleicht zweimal</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.15. </span>Was die Einstufung einer Schleife ergeben hat, wird übernommen, bevor eine andere Schleife eingestuft wird</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.16. </span>Der Grund einer blockierten Schleife kann vom Build-Cache abhängen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.17. </span>Ob sich die Karte lohnt, steht an zwei Stellen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.18. </span>Ein Kernel drückt genau das aus, was der Prozessor berechnet, oder er wird nicht geschrieben</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.19. </span>Der Host der Karte nennt beim Linken kein Framework</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.20. </span>Code, der im Compiler läuft, behält seine Schleifen auf dem Prozessor und auf dem eigenen Rechner</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.21. </span>Die ersten drei Wörter einer Verbindung ändern sich nie</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> nimmt keinen Parameter entgegen und wird im eigenen Code des Programms genannt</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.23. </span>Der Koordinator und ein Helfer bewahren dieselben Puffer auf, ohne zu fragen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.24. </span>Eine Nachricht ist das erste Objekt auf ihrer Speicherseite</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.25. </span>Eine Prüfung, die von gemessener Zeit abhängt, läuft allein</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>Die Suiten</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-scaling-indexterm-1" class="indexterm"></span>In einem Scaly-Programm steht ein einfaches <code class="code">for</code>, eine
+    Funktion, die sich zweimal selbst aufruft, ein Server, der eine
+    Verbindung in einer Routine bedient, und dasselbe Programm nutzt jeden
+    Kern, die Grafikkarte und andere Rechner, wenn sich das lohnt. Worauf sich
+    ein Programm verlassen kann, sagt das Benutzerhandbuch
+    (<a class="xref" href="scaling-why.htm">Kapitel 3, „Warum Scaly skalieren kann“ im Buch <cite>Benutzerhandbuch</cite></a> bis <a class="xref" href="scaling-machines.htm">Kapitel 9, „Mehr als ein Rechner“ im Buch <cite>Benutzerhandbuch</cite></a>).
+    Dieses Kapitel sagt, wie es gebaut ist: welcher Teil des Compilers
+    entscheidet, dass die Runden einer Schleife einander nicht sehen können,
+    was der Compiler für eine solche Schleife erzeugt, was das laufende
+    Programm entscheidet und wo, und welcher Teil des Standardpakets die
+    Arbeit zu den Kernen, zur Karte und zu Helfern auf anderen Rechnern
+    bringt. Die Spuren (Lanes) eines einzelnen Kerns
+    (<a class="xref" href="scaling-lanes.htm">Kapitel 6, „Spuren“ im Buch <cite>Benutzerhandbuch</cite></a>) gehören nicht in dieses Kapitel.</p>
+<section id="dev-scaling-parts" class="section">
+<h2 class="title"><span class="label">9.1. </span>Die Teile, und wo sie zusammentreffen</h2>
+<p class="para"><span id="dev-scaling-parts-indexterm-1" class="indexterm"></span>Fast nichts davon steckt in der Sprache. Für eine parallele
+      Schleife gibt es keine Syntax, also wissen der Parser und das Modell
+      nichts von einer solchen Schleife; das einzige Wort, das hierher gehört,
+      ist <code class="code">relaxed</code>, und der Planner reicht es als Kennzeichen
+      einer Schleife weiter (<code class="property">is_relaxed</code>). Alles andere beginnt
+      hinter dem Planner, am fertigen Plan, und besteht aus drei
+      Schichten.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Das Urteil</dt>
+<dd class="listitem"><p class="para"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>TaskPlanner<wbr>.scaly</code>
+            durchläuft den Rumpf jedes <code class="code">for</code> im Plan und stellt
+            fest, ob dessen Runden in beliebiger Reihenfolge und gleichzeitig
+            laufen dürfen, oder nennt das Erste, was im Weg steht
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-planner">Abschnitt 9.2</a>).
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuKernel<wbr>.scaly</code>
+            prüft eine Schleife, die bestanden hat, darauf, ob eine
+            Grafikkarte sie ausführen könnte, und
+            <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuMsl<wbr>.scaly</code>
+            schreibt eine solche Schleife als Quelltext eines Kernels
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-card">Abschnitt 9.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Treiber</dt>
+<dd class="listitem"><p class="para">Der Emitter
+            (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>)
+            fragt bei jedem <code class="code">for</code>, das er erzeugt, nach dem Urteil
+            (<code class="function">emit_for</code>,
+            <code class="function">promote_for</code>). Eine Schleife, die bestanden
+            hat, wird zweimal erzeugt: einmal an Ort und Stelle, mit dem Code,
+            der ihre Runden misst und entscheidet, und einmal als eigene
+            Funktion, die eine Portion Runden in einem anderen Thread ausführt
+            (<code class="function">emit_parallel_for</code>,
+            <a class="xref" href="dev-scaling.htm#dev-scaling-driver">Abschnitt 9.4</a>). Die Entscheidung ist Code
+            des Programms, erzeugt bei der Schleife, und keine Routine einer
+            Bibliothek; eben deshalb kostet eine Schleife, für die es sich
+            nicht lohnt, nichts. Eine Funktion, die sich zweimal selbst
+            aufruft, wird in derselben Datei mit mehreren Rümpfen erzeugt
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-forks">Abschnitt 9.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Laufzeitsystem</dt>
+<dd class="listitem"><p class="para">Das Übrige steht im Standardpaket:
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>
+            mit dem Pool der Worker, der Gruppe, über die auf eine Welle von
+            Arbeit gewartet wird, dem Fork-Join von Aufrufen und den Fibers,
+            dem Scheduler und den Kanälen, auf denen viele gleichzeitige
+            Verbindungen beruhen (<a class="xref" href="dev-scaling.htm#dev-scaling-pool">Abschnitt 9.5</a>,
+            <a class="xref" href="dev-scaling.htm#dev-scaling-fibers">Abschnitt 9.7</a>);
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly<span class="nb">/g</span>pu/</code> mit dem Host
+            eines Kernels; und
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code>
+            mit Knoten, Nachrichten und Helfern
+            (<a class="xref" href="dev-scaling.htm#dev-scaling-machines">Abschnitt 9.9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die drei Schichten treffen in Namen zusammen. Der erzeugte Treiber
+      ruft das Laufzeitsystem über die kodierten Namen (Name Mangling) seiner
+      Routinen auf, die als Zeichenketten im Emitter stehen
+      (<code class="function">get_parfor_<wbr>runtime_fn</code>); die Karte und die Helfer
+      werden an den Weichen des Treibers gefragt, vor den Kernen
+      (<code class="function">emit_gpu_<wbr>offer</code>,
+      <code class="function">emit_cluster_<wbr>offer</code>). Angeboten wird eine schwere
+      Schleife also in dieser Reihenfolge: der Karte, den Helfern, den
+      Kernen.</p>
+</section>
+<section id="dev-scaling-planner" class="section">
+<h2 class="title"><span class="label">9.2. </span>Das Urteil: <code class="classname">TaskPlanner</code></h2>
+<p class="para"><span id="dev-scaling-planner-indexterm-1" class="indexterm"></span><span id="dev-scaling-planner-indexterm-2" class="indexterm"></span><span id="dev-scaling-planner-indexterm-3" class="indexterm"></span>Der <code class="classname">TaskPlanner</code> ist ein Durchlauf durch den
+      Plan, zwischen dem Planner und dem Emitter. Was eine Runde tun darf,
+      steht für den Benutzer in <a class="xref" href="scaling-loops.htm#scaling-loops-round">Abschnitt 4.2, „Was eine Runde tun darf“ im Buch <cite>Benutzerhandbuch</cite></a> und
+      <a class="xref" href="scaling-loops.htm#scaling-loops-order">Abschnitt 4.3, „Was eine Schleife in ihrer Reihenfolge hält“ im Buch <cite>Benutzerhandbuch</cite></a>; hier geht es darum, wie der
+      Durchlauf zu seinem Ergebnis kommt.</p>
+<p class="para">Er hat zwei Zugänge und eine einzige Einstufung.
+      <code class="function">analyze</code> durchläuft jede geplante Funktion und die
+      Anweisungen auf oberster Ebene, stuft jedes <code class="code">for</code> ein, auf
+      das es trifft (<code class="function">classify_for</code>), und führt einen
+      Bericht: drei parallel geführte Listen mit der Datei, der Stelle und dem
+      Urteil jeder Schleife, in der Reihenfolge des Durchlaufs. Die Berichte
+      des Compilers rufen diese Routine auf
+      (<a class="xref" href="dev-scaling.htm#dev-scaling-reports">Abschnitt 9.3</a>), ebenso der Sprachserver, der
+      das Urteil über jedem <code class="code">for</code> anzeigt
+      (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>tasklens<wbr>.scaly</code>).
+      Der Emitter liest diesen Bericht nicht. Er hält einen eigenen
+      <code class="classname">TaskPlanner</code>
+      (<code class="property">parfor_<wbr>checker</code>) und ruft
+      <code class="function">loop_promotable</code> bei jedem <code class="code">for</code> auf, das
+      er gleich erzeugen wird. Beide Wege führen durch
+      <code class="function">classify_body</code>; der Bericht und das erzeugte
+      Programm können sich also nicht widersprechen.</p>
+<p class="para"><code class="function">classify_body</code> setzt den Zustand einer
+      Einstufung zurück (die Felder, deren Namen mit
+      <code class="literal">cls_</code> beginnen), durchläuft den Rumpf und stellt dann
+      drei Fragen, für die der ganze Rumpf bekannt sein muss:
+      <code class="function">check_<wbr>kept_<wbr>values</code>,
+      <code class="function">check_<wbr>reductions</code> und
+      <code class="function">check_puts</code>. Nach dem Ersten, was blockiert, ist dem
+      Durchlauf alles Weitere gleichgültig: <code class="function">block</code> und
+      <code class="function">block_<wbr>named</code> zeichnen einmal einen Grund auf, und
+      jeder spätere Aufruf bleibt ohne Wirkung. Das Urteil ist deshalb der Text
+      <code class="literal">parallel</code> oder <code class="literal">blocked: </code>
+      (blockiert) mit dem ersten gefundenen Grund dahinter, nie eine
+      Liste.</p>
+<p class="para">Der Durchlauf besteht aus vier Familien von Routinen, von denen jede
+      rekursiv über dieselben Formen des Plans geht:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">cls_statement</code>, <code class="function">cls_operand</code>, <code class="function">cls_call</code>, <code class="function">cls_write_<wbr>target</code></dt>
+<dd class="listitem"><p class="para">Der Rumpf selbst. Ein Name, der im Rumpf gebunden ist, gehört
+            der Runde (<code class="function">is_local</code>). Ein Name, dessen
+            Anfangswert ihm eine Referenz auf etwas außerhalb der Schleife
+            geben kann, gehört der Runde nicht, wie auch immer er heißt
+            (<code class="property">cls_aliased</code>,
+            <code class="function">value_<wbr>can_<wbr>alias</code>): Sonst würde
+            <code class="code">let r outer</code>, gefolgt von einem Schreibzugriff über
+            <code class="code">r</code>, bestehen. Ein <code class="code">return</code>, ein
+            <code class="code">throw</code>, ein <code class="code">break</code> aus der Schleife selbst
+            und ein Sprung über eine Marke aus dem Rumpf hinaus blockieren die
+            Schleife, jedes für sich (<code class="property">cls_depth</code>,
+            <code class="function">label_<wbr>leaves_body</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">effectively_pure</code> und die Routinen, deren Namen mit <code class="literal">pw_</code> beginnen</dt>
+<dd class="listitem"><p class="para">Was eine aufgerufene Routine tut, nachgewiesen durch alles
+            hindurch, was sie aufruft, und unter ihrem kodierten Namen gemerkt
+            (<code class="property">pure_memo_<wbr>names</code>). Einer Routine, die als
+            <code class="code">function</code> deklariert ist, wird ohne Durchlauf vertraut,
+            weil der Compiler dieses Schlüsselwort an anderer Stelle prüft
+            (<code class="function">keyword_<wbr>is_<wbr>trusted</code>); der Rumpf einer Prozedur
+            wird durchlaufen. Eine C-Funktion ist nur dann harmlos, wenn sie in
+            einer Liste steht (<code class="function">extern_<wbr>is_<wbr>benign</code>), eine
+            veränderliche globale Variable nur, wenn sie auf einer kurzen Liste
+            der Variablen steht, die dem Allokator und seiner Ablaufverfolgung
+            gehören (<code class="function">global_<wbr>is_<wbr>sanctioned</code>), und vier
+            Routinen des Standardpakets, die die Welt außerhalb nur lesen,
+            dürfen von mehreren Runden gleichzeitig aufgerufen werden
+            (<code class="function">is_read_<wbr>primitive</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">callee_<wbr>verdict</code>, <code class="function">declared_mask</code>, <code class="function">masked_<wbr>args_<wbr>local</code></dt>
+<dd class="listitem"><p class="para">Ein einzelner Aufruf, beurteilt. Die aufgerufene Routine muss
+            frei von Wirkungen sein, und jedes Argument an einer Position, die
+            sie schreiben darf, muss der Runde gehören; ein Argument, das nur
+            gelesen wird, darf von außerhalb der Schleife kommen. So kann eine
+            Runde einen Container lesen, der vor der Schleife angelegt wurde,
+            während eine Routine, die ihren Empfänger verändert, einen
+            Empfänger verlangt, den die Runde selbst angelegt hat. Welche
+            Positionen eine Routine schreibt, wird an ihrer Deklaration
+            abgelesen: die Parameter, die mit <code class="code">mutable</code>
+            gekennzeichnet sind, keine bei einer <code class="code">function</code>, und
+            jeder Parameter für eine Speicherseite – zwei Runden, die auf
+            derselben Seite Werte anlegen, lieferten sich einen Wettlauf. Der
+            Compiler vergleicht diese Kennzeichen an anderer Stelle mit dem
+            Rumpf, deshalb wird ihretwegen kein Rumpf durchlaufen, mit einer
+            Ausnahme: Ein Initialisierer, dessen erste Eingabe das neue Objekt
+            selbst ist, wird weiterhin durchlaufen
+            (<code class="function">written_mask</code> und die Routinen, deren Namen
+            mit <code class="literal">wr_</code> beginnen; sie berechnen aus einem Rumpf
+            die Menge der geschriebenen Positionen).</p>
+<p class="para">Eine aufgerufene Routine tritt in einer von drei Formen auf,
+            und von der Form hängt ab, welcher Grund für eine blockierte
+            Schleife genannt wird. Eine Routine mit einem Rumpf wird
+            durchlaufen (<code class="literal">transitively impure call</code>, ein über
+            weitere Aufrufe unreiner Aufruf). Eine Routine eines anderen Pakets
+            steht im Plan als Deklaration ohne Rumpf: Ist sie eine
+            <code class="code">function</code>, gilt ihr Schlüsselwort; ist sie eine
+            Prozedur, gilt, was die erzeugte Schnittstelle des Pakets über sie
+            sagt (<code class="property">contained</code>,
+            <code class="methodname">WriteCensus<wbr>.mark_<wbr>stub_<wbr>purity</code>). Alles
+            andere ohne Rumpf wird wie eine C-Funktion behandelt, ist also nur
+            dann harmlos, wenn es in der Liste steht
+            (<code class="literal">extern call</code>, externer Aufruf).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">put_is_<wbr>disjoint</code>, <code class="function">index_form</code>, <code class="function">forwarded_put</code>, <code class="function">check_puts</code></dt>
+<dd class="listitem"><p class="para">Der eine Schreibzugriff auf etwas, das die Runde nicht angelegt
+            hat, der erlaubt ist, ohne eine Reduktion zu sein: ein
+            <code class="code">put</code> in einen Vektor an einem Index, von dem der
+            Durchlauf zeigen kann, dass keine zwei Runden denselben berechnen.
+            Der Index wird in eine Form zerlegt – der Zähler; der Zähler und
+            ein Wert, der gleich bleibt; eine Zeile einer Tabelle mit einem
+            inneren Zähler, der unter der Breite der Zeile bleibt –, und danach
+            wird jede andere Verwendung desselben Vektors im Rumpf mit diesem
+            Platz verglichen (<code class="literal">reads beside the slot it puts
+            into</code>, liest neben dem Platz, auf den sie
+            schreibt).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-scaling-planner-indexterm-4" class="indexterm"></span>Eine Reduktion (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Abschnitt 4.4, „Summen, Produkte und das Maximum“ im Buch <cite>Benutzerhandbuch</cite></a>) finden
+      <code class="function">try_reduction_<wbr>action</code> und
+      <code class="function">try_reduction_if</code>; festgehalten wird sie als Name und
+      als Zahl in <code class="property">red_names</code> und
+      <code class="property">red_ops</code>. Die Zahl steht für die Operation, mit der
+      der Emitter die Teile zusammenfasst: bei ganzen Zahlen der Code des
+      atomaren Read-Modify-Write von LLVM (1 Addition, 3 und, 5 oder, 6 xor, 7
+      und 8 Maximum und Minimum mit Vorzeichen, 9 und 10 dasselbe ohne
+      Vorzeichen), bei Gleitkomma 20 für eine Summe und 21 für ein Produkt, die
+      der Emitter anders behandelt
+      (<a class="xref" href="dev-scaling.htm#dev-scaling-must-fp-order">Abschnitt 9.11.9</a>). Für ein Produkt ganzer
+      Zahlen gibt es keine Zahl: Eine solche Schleife wird blockiert wie eine,
+      die eine Variable schreibt, die sie nicht angelegt hat. Danach zählt
+      <code class="function">check_<wbr>reductions</code> jedes Vorkommen der Variablen im
+      Rumpf und blockiert die Schleife, wenn eines davon nicht zu ihrer
+      Aktualisierung gehört.</p>
+<p class="para">Eine Runde, die einen selbst aufgebauten Wert behält – eine
+      Zeichenkette, auf ihren Platz gelegt
+      (<a class="xref" href="scaling-loops.htm#scaling-loops-kept">Abschnitt 4.5, „Werte, die eine Runde behält“ im Buch <cite>Benutzerhandbuch</cite></a>) –, schaltet
+      <code class="property">cls_keeps</code> ein, und der Emitter lässt die Welle dann
+      auf Speicherseiten laufen, die der umgebende Code übernimmt. Bildet der
+      Rumpf außerdem mit <code class="code">&#38;</code> eine Adresse, wird er blockiert
+      (<code class="function">check_<wbr>kept_<wbr>values</code>): Der behaltene Wert könnte in
+      den Stackframe des Threads zeigen, der die Runde ausgeführt hat.</p>
+<p class="para">Der Durchlauf hat eine zweite, kleinere Aufgabe. Wird es verlangt
+      (<code class="property">census_<wbr>while</code>), sieht er sich auch jedes
+      <code class="code">while</code> an: Ist es eine gezählte Schleife – ein Vergleich
+      einer einfachen Variablen, ein Schritt dieser Variablen unter den
+      Anweisungen auf der obersten Ebene des Rumpfs –, und würde ihr Rumpf als
+      Rumpf eines <code class="code">for</code> bestehen
+      (<code class="function">classify_<wbr>while</code>,
+      <code class="function">find_counter</code>)? Die Antwort liest nur ein Bericht;
+      der Emitter verteilt ein <code class="code">while</code> nie.</p>
+</section>
+<section id="dev-scaling-reports" class="section">
+<h2 class="title"><span class="label">9.3. </span>Die Berichte des Compilers</h2>
+<p class="para"><span id="dev-scaling-reports-indexterm-1" class="indexterm"></span><span id="dev-scaling-reports-indexterm-2" class="indexterm"></span><span id="dev-scaling-reports-indexterm-3" class="indexterm"></span><span id="dev-scaling-reports-indexterm-4" class="indexterm"></span>Ob eine Schleife parallel läuft, zeigt sich nirgends in der Ausgabe
+      eines Programms. Fünf Optionen von <b class="command">scalyc</b> machen die
+      Urteile auf einer Kommandozeile lesbar, und die Suiten lesen sie dort; in
+      einem Editor zeigt der Sprachserver dieselben Urteile. Die Optionen
+      werden gemeinsam in
+      <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code> behandelt:
+      Ein <code class="classname">TaskPlanner</code> wird angelegt, und
+      <code class="function">analyze</code> läuft einmal, mit eingeschaltetem
+      <code class="property">census_<wbr>while</code> für <code class="option"><span class="nb">--l</span>oop<span class="nb">-c</span>ensus</code> und
+      eingeschaltetem <code class="property">keep_fors</code>, wenn ein späterer
+      Durchlauf die Schleifen selbst braucht. Ist keine Ausgabedatei verlangt,
+      endet der Compiler nach den Berichten mit Status 0.</p>
+<p class="para">Das Programm, das im Folgenden benutzt wird, hat eine Schleife von
+      jeder Art:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> half(x: f32) <span class="k">returns</span> f32
+    x * (<span class="n">0</span>.<span class="n">5</span> <span class="k">as</span> f32)
+
+<span class="k">let</span> n <span class="n">1000</span>
+<span class="k">var</span> out Vector[f32](n <span class="k">as</span> size_t)
+<span class="k">for</span> i <span class="k">in</span> n
+    out.put(i <span class="k">as</span> size_t, half(i <span class="k">as</span> f32))
+
+<span class="k">var</span> total <span class="n">0</span>
+<span class="k">for</span> i <span class="k">in</span> n
+    total := total + i
+
+<span class="k">var</span> seen Array[int]()
+<span class="k">for</span> i <span class="k">in</span> <span class="n">4</span>
+    seen.add(i)
+
+<span class="k">var</span> k <span class="n">0</span>
+<span class="k">while</span> k &#60; n
+{
+    out.put(k <span class="k">as</span> size_t, half(k <span class="k">as</span> f32))
+    k := k + <span class="n">1</span>
+}
+print <span class="s">"`total` `seen.length`"</span></code></pre>
+<p class="para"><code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> gibt eine Zeile mit den Anzahlen aus,
+      dann eine Zeile für jedes <code class="code">for</code>
+      (<code class="function">print_<wbr>task_plan</code>):</p>
+<pre class="screen">
+$ scalyc --task-plan rounds.scaly
+task-plan: 3 for-loops, 2 parallelizable
+task-plan: rounds.scaly:6:1: parallel
+task-plan: rounds.scaly:10:1: parallel
+task-plan: rounds.scaly:14:1: blocked: transitively impure call add</pre>
+<p class="para">Unterhalb der Schleifen führt der Bericht die Paare von Aufrufen
+      einer Rekursion auf, die sich gabeln darf
+      (<code class="function">print_<wbr>fork_plan</code>). Sie stammen nicht vom
+      <code class="classname">TaskPlanner</code>: Der Emitter findet sie, während er
+      erzeugt. Allein für diesen Bericht erzeugt der Compiler deshalb das Modul
+      im Speicher und wirft es weg.</p>
+<p class="para"><code class="option"><span class="nb">--l</span>oop<span class="nb">-c</span>ensus</code> zählt die
+      <code class="code">while</code>-Schleifen in allem, was das Programm benutzt, auch in
+      den Routinen des Standardpakets, und gibt für jede an, ob sie gezählt ist
+      und ob ihr Rumpf bestehen würde
+      (<code class="function">print_<wbr>loop_<wbr>census</code>). Hier sind die Zeilen über die
+      Schleifen des Pakets selbst herausgefiltert:</p>
+<pre class="screen">
+$ scalyc --loop-census rounds.scaly | grep -v /packages/
+loop-census: 5 while-loops, 1 counted, 1 parallelizable
+loop-census: rounds.scaly:18:1: parallel</pre>
+<p class="para">Zu einer Schleife, die nicht gezählt ist, steht der Grund dabei
+      (zum Beispiel <code class="literal">not counted: condition binds a name</code>,
+      „nicht gezählt: Bedingung bindet einen Namen“), zu einer gezählten, deren
+      Rumpf nicht besteht, <code class="literal">blocked: </code> und der Grund, den ein
+      <code class="code">for</code> bekäme. Die Zählung ist ein Maß dafür, wie viel von
+      einem mit <code class="code">while</code> geschriebenen Programm der Mechanismus
+      erreichen könnte; am Erzeugten ändert sie nichts.</p>
+<p class="para"><code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> übergibt jede Schleife des Berichts an
+      <code class="classname">GpuKernel</code>
+      (<code class="function">print_<wbr>gpu_plan</code>):</p>
+<pre class="screen">
+$ scalyc --gpu-plan rounds.scaly
+gpu-plan: 3 for-loops, 2 parallel, 2 kernels
+gpu-plan: rounds.scaly:6:1: kernel (metal): out out; calls half; not webgpu: floating point, and the loop is not relaxed
+gpu-plan: rounds.scaly:10:1: kernel (metal): reduces total; not webgpu: the counter i, used outside a cast, is a 64-bit integer
+gpu-plan: rounds.scaly:14:1: no kernel: blocked: transitively impure call add</pre>
+<p class="para">Eine Schleife, die der <code class="classname">TaskPlanner</code> blockiert
+      hat, ist aus dem Grund, den er genannt hat, kein Kernel. Zu einem Kernel
+      stehen zuerst die Backends da, die ihn ausführen dürfen, dann, was er
+      entgegennimmt, liefert und aufruft, und dann – wenn nur Metal ihn
+      ausführen darf – was ihn von WebGPU fernhält. <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code>
+      und <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code> geben den Quelltext aus, den
+      <code class="classname">GpuMsl</code> für jeden Kernel schreibt, in der Metal
+      Shading Language und in WGSL. Der erste Kernel des Programms:</p>
+<pre class="screen">
+$ scalyc --gpu-msl rounds.scaly | head -23
+gpu-msl: rounds.scaly:6:1: kernel
+#include &#60;metal_stdlib&#62;
+using namespace metal;
+#pragma METAL fp math_mode(safe)
+#pragma METAL fp contract(off)
+static float f0(float p0, thread uint&#38; F)
+{
+    const float t0 = p0 * 0.5f;
+    return t0;
+    return 0.0f;
+}
+kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1)]], device float* o0 [[buffer(2)]], uint gid [[thread_position_in_grid]])
+{
+    uint F = 0u;
+    const long v0 = (long)gid;
+    do
+    {
+        const float t0 = (float)v0;
+        const float t1 = f0(t0, F);
+        o0[gid] = t1;
+    } while (false);
+    if (F != 0u) atomic_store_explicit(FLT, 1u, memory_order_relaxed);
+}</pre>
+<p class="para">Alles, was <a class="xref" href="dev-scaling.htm#dev-scaling-card">Abschnitt 9.8</a> über einen Kernel
+      sagt, lässt sich daran ablesen: die erzeugten Namen, je Anweisung eine
+      Operation, die beiden Zeilen, die der Karte verbieten, anders zu runden
+      als der Prozessor, und das Fehler-Flag <code class="literal">F</code>, das jede
+      Funktion mitführt.</p>
+</section>
+<section id="dev-scaling-driver" class="section">
+<h2 class="title"><span class="label">9.4. </span>Der Treiber, den der Compiler erzeugt</h2>
+<p class="para"><span id="dev-scaling-driver-indexterm-1" class="indexterm"></span><span id="dev-scaling-driver-indexterm-2" class="indexterm"></span><a class="xref" href="scaling-loops.htm#scaling-loops-when">Abschnitt 4.6, „Wann sich die Kerne lohnen“ im Buch <cite>Benutzerhandbuch</cite></a> sagt, was ein Programm davon
+      merkt: Eine Schleife beginnt auf einem Kern, misst sich selbst und wird
+      an den Pool übergeben, wenn es sich für die restlichen Runden lohnt. All
+      das ist Code, den <code class="function">emit_parallel_for</code> an der Stelle
+      der Schleife schreibt.</p>
+<section id="dev-scaling-driver-task" class="section">
+<h3 class="title"><span class="label">9.4.1. </span>Die Task-Funktion und ihre Zelle</h3>
+<p class="para">Der Rumpf wird ein zweites Mal erzeugt, als eigene Funktion mit
+        privater Linkage, die <em class="emphasis">Task-Funktion</em>. Sie nimmt
+        eine Adresse entgegen, die einer <em class="emphasis">Zelle</em>, und führt
+        die Runden einer Portion aus. Die Zelle enthält die Grenzen der
+        Portion, dann, was der Rumpf von den Namen um die Schleife benutzt (die
+        eingefangenen Werte: ein Wert oder die Adresse eines Vektors, den die
+        Runden lesen oder in den sie schreiben), dann die Adresse des
+        Abbruchworts der Welle und schließlich – nur wenn sie gebraucht werden
+        – die Stelle, an der die behaltenen Speicherseiten übergeben werden,
+        und je eine Adresse für die Variable jeder Reduktion. Eine Schleife
+        über eine Sequenz wird in dem Augenblick, in dem sie sich gabelt, und
+        nicht früher, in ein flaches Array von Elementadressen ausgelesen; ihre
+        Zelle enthält dieses Array neben den Grenzen. Die Zellen einer Welle
+        liegen auf der Speicherseite der Gruppe, zu der die Welle gehört, und
+        verschwinden mit ihr.</p>
+<p class="para">Eine Portion hat eine eigene Region: Was ihre Runden aufbauen und
+        nicht behalten, wird freigegeben, wenn die Portion endet. Eine Welle,
+        die Werte behält, führt stattdessen jede Portion auf einer Seite vom
+        Heap aus, und nach der Welle werden diese Seiten zu Seiten der
+        Funktion, in der die Schleife steht. Sie gehen an die Seite über, auf
+        der die Werte gelegen hätten, wenn die Schleife der Reihe nach
+        gelaufen wäre: Eine Portion übergibt ihre Seite an eine Liste
+        (<code class="function">scaly_<wbr>region_<wbr>adopt_push</code>), und der Thread, der
+        gewartet hat, übernimmt die Liste
+        (<code class="function">scaly_<wbr>region_<wbr>adopt_<wbr>drain</code>).</p>
+<p class="para">Eine Schleife über einen Bereich, deren Rumpf ein statisches Gewicht
+        von höchstens <code class="constant">PARFOR_<wbr>LIGHT</code> hat, führt ihre Portion
+        in Blöcken von <code class="constant">PARFOR_<wbr>BLOCK</code> Runden aus. Das
+        Abbruchwort und die Grenze werden dann einmal je Block geprüft, und
+        eine innere Schleife enthält nichts als Runden, sodass LLVM sie
+        vektorisieren kann. Bei einem schwereren Rumpf wird in jeder Runde
+        geprüft.</p>
+</section>
+<section id="dev-scaling-driver-gates" class="section">
+<h3 class="title"><span class="label">9.4.2. </span>Die Weichen</h3>
+<p class="para"><span id="dev-scaling-driver-gates-indexterm-1" class="indexterm"></span>An Ort und Stelle führt die Schleife ihre Runden eine nach der
+        anderen aus und liest an Prüfpunkten die Uhr ab. Der erste Prüfpunkt
+        liegt bei 256, geteilt durch das statische Gewicht des Rumpfs
+        (<code class="function">parfor_<wbr>weight_<wbr>action</code>), mindestens aber bei Runde
+        1. So liest ein Rumpf, der bekanntermaßen winzig ist, eine Weile keine
+        Uhr ab, und ein Rumpf mit Aufrufen wird fast sofort gemessen; von da an
+        verdoppelt sich der Abstand der Prüfpunkte jedes Mal. Die Zahlen, nach
+        denen der Code entscheidet, sind Konstanten in
+        <code class="function">emit_parallel_for</code>; Zeiten werden in Nanosekunden
+        geführt und die Kosten einer Runde mit 1024 multipliziert, damit eine
+        Runde von weniger als einer Nanosekunde nicht null ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">was</th>
+<th class="entry" scope="col">die Schwelle</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Messung zählt</td>
+<td class="entry">seit ihrem Ausgangspunkt sind 4096 ns vergangen</td>
+</tr>
+<tr class="row"><td class="entry">eine Schleife über einen Bereich wird weitergegeben (die Weiche zur Gabelung)</td>
+<td class="entry">die restlichen Runden ergeben bei den gemessenen Kosten 131 072 ns oder mehr</td>
+</tr>
+<tr class="row"><td class="entry">eine Schleife über eine Sequenz wird weitergegeben</td>
+<td class="entry">65 536 ns sind vergangen (wie viele Runden übrig sind, ist nicht bekannt)</td>
+</tr>
+<tr class="row"><td class="entry">ein einziges Fenster genügt</td>
+<td class="entry">eine Runde, die mit 50 ms oder mehr gemessen wurde</td>
+</tr>
+<tr class="row"><td class="entry">eine Portion umfasst mindestens</td>
+<td class="entry">16 384 ns Arbeit und mindestens ein Viertel dessen, was jeder Worker von den restlichen Runden bekäme</td>
+</tr>
+<tr class="row"><td class="entry">die Kosten einer Schleifenstelle werden ohne Gabelung veröffentlicht</td>
+<td class="entry">16 384 ns, gemessen über 512 Runden oder mehr</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine kalte Schleife gabelt sich erst, wenn zwei Fenster
+        hintereinander über der Schwelle liegen
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-must-two-windows">Abschnitt 9.11.5</a>). Ist eine Gabelung
+        beschlossen, ruft der Treiber <code class="methodname">TaskPool.ncpu</code>
+        auf; bei einem einzigen Worker läuft er an Ort und Stelle weiter.
+        Andernfalls zerlegt er die restlichen Runden in Portionen, nimmt den
+        Pool des Threads (<code class="methodname">TaskPool<wbr>.default_pool</code>), legt
+        eine Gruppe an (<code class="methodname">TaskGroup<wbr>.create</code>), reicht für
+        jede Portion eine Zelle ein (<code class="methodname">TaskPool<wbr>.submit</code>)
+        und wartet (<code class="methodname">TaskGroup.wait</code>). Mindestens eine
+        Portion wird immer eingereicht, gewartet wird also nie auf eine leere
+        Gruppe.</p>
+</section>
+<section id="dev-scaling-driver-sites" class="section">
+<h3 class="title"><span class="label">9.4.3. </span>Was sich eine Schleife merkt</h3>
+<p class="para"><span id="dev-scaling-driver-sites-indexterm-1" class="indexterm"></span>Jede Schleife des Quelltexts – jede
+        <em class="emphasis">Schleifenstelle</em> – hat im Modul eigene globale
+        Variablen: je Thread eine Summe der Arbeit, die sie gesehen hat, zwei
+        Summen zum Kalibrieren und drei kleine Zähler für das erneute Messen,
+        und für den ganzen Prozess eine Speicherzelle mit den veröffentlichten
+        Kosten einer Runde, 0, solange die Schleifenstelle kalt ist. Eine
+        Gabelung veröffentlicht die gemessenen Kosten; ebenso eine
+        Schleifenstelle, die sich nie gabelt, aber oft genug gelaufen ist, um
+        vom Eintritt bis zum Austritt gemessen zu werden. Eine Schleifenstelle
+        mit veröffentlichten Kosten ist <em class="emphasis">hochgestuft</em>: Sie
+        entscheidet an ihrem Kopf mit einer Division und einem Vergleich, ob
+        der ganze Bereich weitergegeben oder an Ort und Stelle ausgeführt wird,
+        und liest überhaupt keine Uhr ab.</p>
+<p class="para">Trotzdem wird eine hochgestufte Schleifenstelle erneut gemessen
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-must-remeasure">Abschnitt 9.11.6</a>): Bei einem Lauf an Ort
+        und Stelle wird die Zeit vom Eintritt bis zum Austritt gemessen, und
+        zwar jedes Mal, wenn der Lauf so lang ist, dass zweimaliges Ablesen
+        der Uhr nur wenige Hundertstel davon kostet, sonst stichprobenweise;
+        und jeder 64. Lauf, der sich am Kopf gabeln würde, läuft stattdessen
+        wie der einer kalten Schleife, als Probe.</p>
+</section>
+<section id="dev-scaling-driver-faults" class="section">
+<h3 class="title"><span class="label">9.4.4. </span>Reduktionen und Fehler</h3>
+<p class="para">Bei einer Reduktion über ganze Zahlen fasst jede Portion ihre Runden
+        in einer Kopie zusammen, die mit dem neutralen Element der Operation
+        beginnt, und bringt ihren Teil an ihrem Ende mit einer einzigen
+        atomaren Operation in die Variable ein. Die Variable muss ein Platz auf
+        dem Stack der Funktion sein, sonst wird die Schleife so erzeugt, dass
+        sie der Reihe nach läuft. Eine Reduktion über Gleitkommazahlen geht
+        einen anderen Weg; er steht in
+        <a class="xref" href="dev-scaling.htm#dev-scaling-must-fp-order">Abschnitt 9.11.9</a>.</p>
+<p class="para"><span id="dev-scaling-driver-faults-indexterm-1" class="indexterm"></span>Eine Runde, die in einem Worker scheitert – etwa an einem Index
+        außerhalb der Grenzen –, kann nicht zu einem Auffangpunkt auf dem
+        Stack des Threads springen, der die Schleife begonnen hat.
+        <code class="methodname">TaskGroup<wbr>.create</code> vermerkt, ob dieser Thread
+        innerhalb eines <code class="code">try</code> stand (<code class="property">guarded</code>).
+        Wenn ja, führt ein Worker seinen Task unter einem eigenen Auffangpunkt
+        aus (<code class="function">task_worker</code>,
+        <code class="function">task_guarded_body</code>), der erste Fehler der Welle
+        wird in der Gruppe aufgezeichnet
+        (<code class="methodname">TaskGroup<wbr>.record_<wbr>fault</code>), die noch laufenden
+        Portionen halten an, wenn sie das Abbruchwort das nächste Mal prüfen,
+        und <code class="methodname">TaskGroup.wait</code> löst den Fehler in dem
+        Thread, der wartet, noch einmal aus, innerhalb des <code class="code">try</code>, aus
+        dem er kam. Wenn nicht, wird nichts eingerichtet, und der Fehler
+        beendet das Programm mit der Meldung und dem Status, die er immer
+        hatte.</p>
+</section>
+</section>
+<section id="dev-scaling-pool" class="section">
+<h2 class="title"><span class="label">9.5. </span>Der Pool der Worker</h2>
+<p class="para"><span id="dev-scaling-pool-indexterm-1" class="indexterm"></span><span id="dev-scaling-pool-indexterm-2" class="indexterm"></span><span id="dev-scaling-pool-indexterm-3" class="indexterm"></span><span id="dev-scaling-pool-indexterm-4" class="indexterm"></span>Ein <code class="classname">TaskPool</code> aus
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> besteht aus
+      einer Anzahl von Threads des Systems, von denen jeder eine eigene
+      Warteschlange hat (<code class="classname">TaskDeque</code>), geschützt durch
+      einen Spinlock. <code class="methodname">TaskPool<wbr>.submit</code> verteilt die
+      Einträge reihum auf die Warteschlangen; ein Worker nimmt zuerst aus
+      seiner eigenen und dann aus den anderen
+      (<code class="methodname">TaskPool<wbr>.try_take</code>): Das ist das Stehlen. Worker
+      schlafen, indem sie auf ein einzelnes Byte aus einer Pipe warten, und
+      für jeden Eintrag wird ein Byte geschrieben. Ein Worker führt einen Eintrag
+      als einfachen Aufruf auf seinem eigenen Stack aus: Mit Fibers hat der
+      Pool nichts zu tun.</p>
+<p class="para">Eine <code class="classname">TaskGroup</code> zählt die Einträge einer Welle,
+      die noch unterwegs sind, und hat eine eigene Pipe, über die der letzte,
+      der fertig wird, den wartenden Thread weckt. Die Gruppe liegt auf einer eigenen
+      Speicherseite, ebenso die Einträge und Zellen ihrer Wellen;
+      <code class="methodname">TaskGroup<wbr>.dispose</code> gibt alles auf einmal
+      frei.</p>
+<p class="para">Der Pool, den eine Schleife benutzt, ist der Standardpool ihres
+      Threads (<code class="methodname">TaskPool<wbr>.default_pool</code>). Er wird
+      angelegt, wenn sich eine Schleife zum ersten Mal gabelt oder wenn auf
+      einem Rechner mit mehr als einem Worker zum ersten Mal eine Funktion
+      betreten wird, die sich gabeln darf, und er bekommt so viele Worker, wie
+      <code class="methodname">TaskPool.ncpu</code> liefert. Das ist die Zahl, die
+      <code class="function">scaly_<wbr>eio_ncpu</code> angibt: der Wert von
+      <code class="envar">SCALY_<wbr>WORKERS</code>, wenn er eine Zahl von mindestens 1 ist,
+      sonst unter Linux die Prozessoren, auf denen der Prozess laufen darf, und
+      anderswo die Prozessoren, die in Betrieb sind. In einem Programm, das für
+      WebAssembly mit Threads gebaut ist, teilt der Host über
+      <code class="envar">SCALY_CPUS</code> mit, wie viele es sind, und ohne beide
+      Variablen ist die Antwort 1. Ein Programm, in dem sich keine Schleife
+      gabelt und keine solche Funktion läuft, legt nie einen Pool an.</p>
+</section>
+<section id="dev-scaling-forks" class="section">
+<h2 class="title"><span class="label">9.6. </span>Rekursion, die sich gabelt</h2>
+<p class="para"><span id="dev-scaling-forks-indexterm-1" class="indexterm"></span><span id="dev-scaling-forks-indexterm-2" class="indexterm"></span>Welche Formen sich gabeln und welche Regeln dafür gelten, steht in
+      <a class="xref" href="scaling-forks.htm#scaling-forks-shape">Abschnitt 5.2, „Was sich gabelt“ im Buch <cite>Benutzerhandbuch</cite></a>. Als Code stehen die Regeln in
+      <code class="function">fork_join_<wbr>eligible</code> im Emitter: eine Funktion, die
+      rein ist, keinen Fehler werfen kann, keine Speicherseite entgegennimmt,
+      keine Methode ist, einen Rumpf hat und deren Parameter und Ergebnis
+      Zahlen sind (ein Parameter darf auch ein Zeiger sein) – und ein Build
+      ohne Debug-Information. Ob eine solche Funktion ein Paar von Aufrufen
+      ihrer selbst enthält, stellt sich heraus, während sie erzeugt wird: Die
+      gewöhnliche Erzeugung vermerkt ein Paar, wenn sie auf eines trifft
+      (<code class="function">fj_pair</code>), und nur dann wird die Funktion noch
+      einmal erzeugt, in vier Stücken
+      (<code class="function">emit_fork_<wbr>join_<wbr>function</code>): der Einstieg unter dem
+      Namen der Funktion, ein einfacher Rumpf für die tiefen Ebenen, ein Rumpf,
+      der sich gabelt und seine Tiefe und einen Kontext mitführt, und eine
+      kleine Funktion, die einen Aufruf ausführt, den ein anderer Thread
+      übernommen hat. Von der zwölften Ebene der Gabelungspunkte an ruft der
+      Rumpf, der sich gabelt, den einfachen auf.</p>
+<p class="para">Bei einem Paar tut der Rumpf, der sich gabelt, was
+      <a class="xref" href="scaling-forks.htm#scaling-forks-when">Abschnitt 5.3, „Gabelungen, auf die niemand wartet“ im Buch <cite>Benutzerhandbuch</cite></a> beschreibt, und zwar über
+      <code class="classname">ForkJoin</code> aus
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code>:
+      <code class="methodname">ForkJoin.push</code> vermerkt den ersten Aufruf mit
+      einfachen Schreibzugriffen in einer Liste des Threads
+      (<code class="classname">ForkDeque</code>, mit <code class="constant">FJ_SLOTS</code>
+      Plätzen), der zweite Aufruf läuft,
+      <code class="methodname">ForkJoin.beat</code> sieht nach, ob die Uhr geschlagen
+      hat, und <code class="methodname">ForkJoin.pop</code> nimmt den ersten Aufruf
+      zurück, oder <code class="methodname">ForkJoin.join</code> wartet auf den, der
+      ihn übernommen hat, und arbeitet unterdessen. Die Uhr ist ein Thread
+      (<code class="function">fork_ticker</code>), der alle
+      <code class="constant">FJ_TICK_US</code> Mikrosekunden weiterzählt und sich nach
+      <code class="constant">FJ_QUIET_<wbr>TICKS</code> Schlägen ohne Gabelungspunkt selbst
+      beendet. Bei einem neuen Schlag, und nur solange ein Worker untätig ist,
+      wird der älteste in der Liste vermerkte Aufruf angeboten und über die
+      Pipe des Pools ein Worker geweckt.</p>
+<p class="para"><code class="methodname">ForkJoin<wbr>.begin</code> wird einmal beim Einstieg
+      aufgerufen und gibt an, ob sich dieser Lauf überhaupt gabeln darf: nicht
+      bei weniger als zwei Workern und nicht, solange ein Auffangpunkt
+      besteht, denn ein Fehler in einem Aufruf, den ein anderer Thread
+      übernommen hat, könnte diesen Punkt nicht erreichen.</p>
+</section>
+<section id="dev-scaling-fibers" class="section">
+<h2 class="title"><span class="label">9.7. </span>Fibers, der Scheduler und Kanäle</h2>
+<p class="para"><span id="dev-scaling-fibers-indexterm-1" class="indexterm"></span><span id="dev-scaling-fibers-indexterm-2" class="indexterm"></span><span id="dev-scaling-fibers-indexterm-3" class="indexterm"></span><span id="dev-scaling-fibers-indexterm-4" class="indexterm"></span>Viele gleichzeitige Verbindungen
+      (<a class="xref" href="scaling-connections.htm">Kapitel 7, „Viele Verbindungen“ im Buch <cite>Benutzerhandbuch</cite></a>) beruhen auf einem anderen
+      Mechanismus derselben Datei, der mit dem Pool nichts gemeinsam hat als
+      die Threads des Systems.</p>
+<p class="para">Ein <code class="classname">Fiber</code> besteht aus einem Stack und einem
+      gesicherten Kontext. Der Stack ist eingeblendeter Speicher von
+      <code class="constant">FIBER_<wbr>STACK_SIZE</code> Bytes mit einer Schutzseite an
+      seinem unteren Ende; endet ein Fiber, wird ein Stack dieser Größe für den
+      nächsten aufbewahrt. Den Wechsel besorgen zwei Routinen in Assembler,
+      <code class="function">scaly_<wbr>make_<wbr>context</code> und
+      <code class="function">scaly_<wbr>jump_<wbr>context</code>, in je einer Datei für jede
+      Aufrufkonvention unter
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/</code>
+      (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>arm64.S</code>,
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>x86_64.S</code>
+      und die beiden für Windows), assembliert von
+      <code class="filename">tools/<wbr>fcontext.sh</code>. Ein Fiber ist die Wurzel einer
+      eigenen Region: Bei jedem Wechsel tauscht
+      <code class="methodname">Fiber<wbr>.swap_<wbr>allocator</code> den Zustand, den der
+      Allokator des Threads für Seiten des Stacks führt, und die Kette der
+      Auffangpunkte gegen das aus, was der Record des Fibers enthält. Die
+      Speicherseiten, die ein Fiber anlegt, gehören deshalb ihm, und
+      <code class="methodname">Fiber<wbr>.dispose</code> gibt sie gemeinsam frei. Ein
+      Stack, der überläuft, trifft auf die Schutzseite, und ein Handler, der
+      mit dem ersten Fiber eingerichtet wird, beendet das Programm mit einer
+      Meldung und dem Status 108.</p>
+<p class="para">Ein <code class="classname">Scheduler</code> gehört zu einem Thread und führt
+      dessen Tasks reihum aus einer einzigen Warteschlange aus; ein Fiber
+      wechselt nie in einen anderen Thread. Ein Task, der auf einen Socket
+      warten müsste (<code class="methodname">Io.park</code>), meldet den Deskriptor
+      beim Poller des Threads an und gibt die Kontrolle ab; der Scheduler
+      wartet nur dann im Poller, wenn nichts zum Laufen bereit ist. Der Poller
+      ist in C geschrieben und steht in
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>: kqueue unter
+      macOS und unter Linux io_uring, wenn der Kernel des Systems eines
+      anbietet, das die Datei benutzen kann, sonst epoll (steht
+      <code class="envar">SCALY_<wbr>IO_<wbr>URING</code> auf <code class="literal">0</code>, wird epoll
+      verlangt).
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>windows.c</code> tut
+      dasselbe über einen Completion Port. <code class="filename">tools/<wbr>eio.sh</code>
+      kompiliert die Datei des jeweiligen Systems. Worauf sich nicht warten
+      lässt, bis es bereit ist – das Lesen aus einer Datei –, wird an einen
+      kleinen eigenen Pool von Threads übergeben
+      (<code class="methodname">Io.offload</code>, bis zu
+      <code class="constant">IO_POOL_<wbr>WORKERS</code>), während der Task geparkt
+      ist.</p>
+<p class="para">Ein <code class="classname">Channel</code> befördert Nachrichten zwischen
+      Tasks und zwischen Threads. Eine Nachricht ist die Wurzel einer eigenen
+      Speicherseite, und beim Senden wird diese Seite übergeben: Was gesendet
+      ist, gehört dem Empfänger. Die Sender werden gezählt; zieht sich der
+      letzte zurück, schließt sich der Kanal, und ein Empfangen liefert null,
+      sobald der Kanal leer ist. Ein Programm, dessen Tasks alle an Kanälen
+      warten, während nichts unterwegs ist, wird mit Status 106 beendet, statt
+      hängen zu bleiben. Über Threads hinweg wird das festgestellt, indem die
+      blockierten Threads gezählt werden, während sich nichts bewegt, in
+      Wartezeiten, die bei <code class="constant">CHAN_DEADLOCK_MS</code> Millisekunden
+      beginnen. Die Zählung irrt nur nach einer Seite: Jeder Thread des
+      Prozesses gilt als einer, der noch senden könnte. Ein Thread, der bloß
+      untätig ist – ein Worker eines Pools –, verdeckt deshalb einen Deadlock,
+      und ein solches Programm bleibt hängen; beendet wird keines, das nicht
+      wirklich festsaß.</p>
+<p class="para">WebAssembly hat keine Fibers.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>fcontext_<wbr>wasm.c</code>
+      definiert die beiden Routinen des Wechsels, damit sich das Standardpaket
+      linken lässt, und ein Programm, das eine von ihnen erreicht, meldet es
+      und endet;
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code> liefert
+      dort die Antworten, die
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code> anderswo
+      liefert, nur ohne Poller.</p>
+</section>
+<section id="dev-scaling-card" class="section">
+<h2 class="title"><span class="label">9.8. </span>Eine Schleife als Kernel für die Karte</h2>
+<p class="para"><span id="dev-scaling-card-indexterm-1" class="indexterm"></span><span id="dev-scaling-card-indexterm-2" class="indexterm"></span><span id="dev-scaling-card-indexterm-3" class="indexterm"></span><span id="dev-scaling-card-indexterm-4" class="indexterm"></span><span id="dev-scaling-card-indexterm-5" class="indexterm"></span>Was eine Karte ausführen kann und warum die Zahlen dieselben sind, steht
+      in <a class="xref" href="scaling-gpu.htm#scaling-gpu-kernel">Abschnitt 8.2, „Was eine Karte ausführen kann“ im Buch <cite>Benutzerhandbuch</cite></a> und
+      <a class="xref" href="scaling-gpu.htm#scaling-gpu-exact">Abschnitt 8.3, „Dieselben Zahlen“ im Buch <cite>Benutzerhandbuch</cite></a>. Gebaut wird ein Kernel von drei
+      Teilen.</p>
+<p class="para"><code class="classname">GpuKernel</code>
+      (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuKernel<wbr>.scaly</code>)
+      entscheidet. <code class="methodname">GpuKernel<wbr>.classify_loop</code> durchläuft
+      eine Schleife, die der <code class="classname">TaskPlanner</code> parallel
+      genannt hat, und bekommt die Reduktionen dieser Schleife übergeben
+      (<code class="methodname">GpuKernel<wbr>.set_<wbr>reductions</code>). Danach enthält das
+      Objekt entweder einen Grund (<code class="property">k_blocked</code>,
+      <code class="property">k_reason</code>) oder die Listen dessen, was der Kernel
+      entgegennimmt, liefert und aufruft: die Skalare aus der Umgebung der
+      Schleife (seine Uniforms), die Vektoren, die er liest (seine Puffer),
+      die Vektoren, in die er schreibt (seine Ausgaben), seine Reduktionen und
+      die Funktionen, die er aufruft, die aufgerufenen vor den aufrufenden.
+      Vermerkt ist auch, ob der Kernel einen 64-Bit-Wert enthält, den eine
+      Karte unter WebGPU nicht verkürzen könnte (<code class="property">k_wide</code>),
+      und ob er mit Gleitkomma rechnet (<code class="property">k_float</code>);
+      <code class="methodname">GpuKernel<wbr>.portable</code> ist die Antwort für WebGPU.
+      Ein Wert in einem Kernel ist eine der Zahlen der Karte oder ein Record
+      oder Tupel aus solchen Zahlen, die eine Shading-Sprache als Struct
+      ausdrücken kann: Eine Runde darf einen solchen Wert aufbauen, ihn einer
+      Funktion übergeben und seine Felder lesen
+      (<code class="filename">tests/<wbr>gpu/<wbr>records<wbr>.scaly</code>). Ein Wert, der eine
+      Speicherseite bräuchte, blockiert. Der Kernel ist eine Sicht
+      auf den Plan, keine Kopie davon: Es gibt keine zweite Darstellung des
+      Rumpfs.</p>
+<p class="para"><code class="classname">GpuMsl</code>
+      (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>GpuMsl<wbr>.scaly</code>)
+      schreibt. Es durchläuft denselben geplanten Rumpf noch einmal und gibt
+      ihn als Quelltext eines Compute-Kernels aus, in der Metal Shading
+      Language und mit demselben Durchlauf, bei eingeschaltetem
+      <code class="property">m_wgsl</code>, in WGSL; für die wenigen Stellen, an denen
+      sich die beiden Sprachen unterscheiden, gibt es eigene Routinen. Jeder
+      Wert behält den Typ, den der Plan ihm gibt, jede Operation steht in
+      einer eigenen Anweisung, in der Reihenfolge, in der der Prozessor sie
+      ausführt, und alles, wobei der Prozessor anhalten würde, setzt ein Flag.
+      Was sich nicht exakt ausdrücken lässt, wird abgelehnt
+      (<code class="property">m_refused</code>), und die Schleife gehört dann allein
+      dem Prozessor.</p>
+<p class="para">Der Emitter führt beide in <code class="function">emit_gpu_for</code> zusammen;
+      <code class="function">emit_for</code> ruft diese Routine für eine Schleife auf,
+      die bestanden hat, wenn das Programm mit <code class="option"><span class="nb">--g</span>pu</code> gebaut
+      wird. Gebraucht werden ein Host, gegen den gelinkt werden kann
+      (<code class="function">gpu_host</code>: eine Zielplattform von Apple oder wasm32,
+      sonst wird die Schleife wie ohne die Option erzeugt), eine einfache
+      Anzahl der Runden, ein Kernel, ein Quelltext, der nicht abgelehnt wurde,
+      und höchstens 29 Puffer. Dann werden die Quelltexte zu Konstanten des
+      Programms, und die Schleife wird wie immer von
+      <code class="function">emit_parallel_for</code> erzeugt, mit einem Angebot
+      (<code class="function">emit_gpu_<wbr>offer</code>) an drei Stellen: am Kopf der
+      Schleife, wenn der Host angibt, dass die Karte dort versucht werden soll,
+      und an den beiden Weichen, an denen der Treiber im Begriff ist, Runden an
+      die anderen Kerne zu übergeben.</p>
+<p class="para"><span id="dev-scaling-card-indexterm-6" class="indexterm"></span><span id="dev-scaling-card-indexterm-7" class="indexterm"></span><span id="dev-scaling-card-indexterm-8" class="indexterm"></span>Der Host auf einem Mac ist
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>. Ein
+      Build mit dem Werkzeug kompiliert ihn mit den übrigen C-Dateien des
+      Standardpakets, von denen jede nach ihrem Namen ausgewählt wird – hier
+      nach <code class="literal">_darwin</code> –, und <code class="filename">tools/<wbr>gpu.sh</code>
+      kompiliert ihn für das Archiv, das eine Arbeitskopie baut. Sein Vertrag
+      mit dem Compiler steht am Kopf der Datei:
+      <code class="function">scaly_<wbr>gpu_run</code> nimmt die beiden Quelltexte, die
+      Anzahl der Runden, die Skalare als 32-Bit-Wörter, die Puffer mit ihren
+      Größen, die Stelle der Schleife und das, was der Treiber gemessen hat,
+      entgegen. Die Routine liefert 1, wenn die Karte jede Runde ausgeführt hat
+      und die Ausgaben die Ergebnisse enthalten, und 0, wenn der Prozessor die
+      Schleife ausführen soll. <code class="function">scaly_<wbr>gpu_<wbr>forced</code> gibt an,
+      ob die Karte an jedem Kopf versucht wird, und
+      <code class="function">scaly_<wbr>gpu_kept</code> teilt dem Host mit, wie lange eine
+      Schleife, die an der Weiche behalten wurde, auf dem Prozessor gebraucht
+      hat. Ein Lauf findet in einem eigenen Thread mit einem Stack von vier
+      Megabyte statt, und der Aufrufer wartet darauf.</p>
+<p class="para">Die Entscheidung aus <a class="xref" href="scaling-gpu.htm#scaling-gpu-where">Abschnitt 8.4, „Wo eine Schleife läuft“ im Buch <cite>Benutzerhandbuch</cite></a> trifft
+      <code class="function">gpu_pays</code>. Der Host führt für jede Schleife einen
+      Record (<code class="literal">struct gpu_site</code>, zu finden über den Text des
+      Kernels und die Stelle der Schleife) mit den Kosten der Läufe auf der
+      Karte und derer auf dem Prozessor. Eine Schleife, die die Karte noch nie
+      ausgeführt hat, wird gegen <code class="constant">GPU_COMPILE_NS</code> und
+      <code class="constant">GPU_CALL_NS</code> abgewogen; die Karte muss mit dem Abstand
+      <code class="constant">GPU_MARGIN</code> gewinnen; eine Karte, die verloren hat,
+      wird nach einer Anzahl von Läufen wieder gefragt, die umso größer ist, je
+      weiter sie zurücklag (<code class="constant">GPU_AGAIN</code>).</p>
+<p class="para">In einem Browser ist die Seite der Host.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>wasm.c</code> reicht
+      dieselben drei Fragen als Importe eines Moduls namens
+      <code class="literal">scaly_gpu</code> weiter und legt die Anfrage dabei an festen
+      Stellen ab, damit JavaScript sie lesen kann.
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>host.mjs</code> mit
+      <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>worker.mjs</code> ist der Teil,
+      der in der Seite liegt: Das Programm läuft in einem Worker und schläft an
+      einem gemeinsamen Wort, während ein zweiter Worker, dem die Karte gehört,
+      den Kernel ausführt.</p>
+<p class="para">Zwei Dinge in der Nachbarschaft gehören nicht zu diesem Mechanismus.
+      Ein <code class="classname">CardVector</code>
+      (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>card<wbr>.scaly</code>) ist ein
+      Vektor, der auf der Karte zu Hause sein kann; eine Schleife über solche
+      Vektoren <em class="emphasis">muss</em> ein Kernel sein, und ist sie keiner,
+      meldet es der Compiler und endet mit Status 4. Und das Paket
+      <code class="filename">packages/<wbr>scalygpu/</code> hält das Band der
+      Tensorbibliothek auf einem Metal-Gerät; Schleifen spielen dabei keine
+      Rolle.</p>
+</section>
+<section id="dev-scaling-machines" class="section">
+<h2 class="title"><span class="label">9.9. </span>Runden auf anderen Rechnern</h2>
+<p class="para"><span id="dev-scaling-machines-indexterm-1" class="indexterm"></span><span id="dev-scaling-machines-indexterm-2" class="indexterm"></span><span id="dev-scaling-machines-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code> enthält
+      zweierlei in einer Datei: die Knoten und Kanäle, die ein Programm
+      ausdrücklich benutzt (<a class="xref" href="scaling-machines.htm#scaling-machines-nodes">Abschnitt 9.3, „Knoten und Kanäle“ im Buch <cite>Benutzerhandbuch</cite></a>), und,
+      darauf aufgebaut, die Helfer, die die Runden einer Schleife übernehmen
+      (<a class="xref" href="scaling-machines.htm#scaling-machines-for">Abschnitt 9.2, „Ein for über mehrere Rechner“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<section id="dev-scaling-machines-nodes" class="section">
+<h3 class="title"><span class="label">9.9.1. </span>Knoten</h3>
+<p class="para">Zwischen zwei Knoten besteht eine einzige TCP-Verbindung
+        (<code class="methodname">Cluster<wbr>.listen</code>,
+        <code class="methodname">Cluster<wbr>.accept</code>,
+        <code class="methodname">Cluster<wbr>.connect</code>). Jede Seite sendet zuerst
+        drei Wörter – eine magische Zahl, die Version des Protokolls
+        (<code class="constant">NODE_PROTO_<wbr>VERSION</code>) und den Stempel ihres Builds
+        – und dann ein viertes, die Eigenschaften des Builds, das die andere
+        Seite erst liest, wenn sie die drei geprüft hat. Der Stempel ist eine
+        Funktion, die der Emitter in jedes Programm schreibt,
+        <code class="function">scaly_<wbr>build_<wbr>stamp</code>: ein Hash über den Text des
+        Moduls, wie LLVM ihn ausgibt, genommen, bevor der Stempel selbst
+        hinzukommt, und ohne die Zeilen, die die Zielplattform nennen. So
+        ergibt ein Quelltext auf jedem 64-Bit-System denselben Stempel.
+        <code class="function">scaly_<wbr>build_<wbr>traits</code> daneben gibt an, wie breit ein
+        Zeiger ist, die Bytereihenfolge, ob der Prozessor des Builds eine
+        Multiplikation mit einer Addition verschmilzt und ob das Programm
+        <code class="code">mul_add</code> aufruft. Zwei Knoten passen zusammen, wenn
+        Zeigerbreite und Bytereihenfolge übereinstimmen
+        (<code class="function">cluster_<wbr>traits_fit</code>).</p>
+<p class="para"><span id="dev-scaling-machines-nodes-indexterm-1" class="indexterm"></span>Dann folgt der Schlüssel
+        (<code class="methodname">Cluster<wbr>.prove</code>). Jede Seite teilt mit, ob sie
+        einen hat (<code class="methodname">Cluster.key</code>: die Variable
+        <code class="envar">SCALY_<wbr>CLUSTER_KEY</code>, sonst eine Datei im
+        Benutzerverzeichnis). Hat keine Seite einen, muss sich die Gegenstelle
+        auf diesem Rechner befinden, und
+        <code class="methodname">Cluster<wbr>.listen</code> hat nur die
+        Loopback-Schnittstelle gebunden. Haben beide einen, sendet jede 32
+        zufällige Bytes und danach einen HMAC-SHA256 mit dem Schlüssel über
+        ihre Rolle, die Bytes beider Seiten und den Stempel. Die Rolle
+        verhindert, dass eine Seite der anderen deren eigenen Nachweis
+        zurückgibt, die zufälligen Bytes verhindern, dass sie einen alten noch
+        einmal verwendet, und der Vergleich dauert gleich lang, wo immer sich
+        die Nachweise unterscheiden.</p>
+<p class="para">Danach liest je Verbindung ein Thread Frames – eine Art, die Nummer
+        eines Kanals, eine Länge, einen Rumpf – und liefert den Rumpf eines
+        Daten-Frames, wieder zu Speicherseiten gemacht, über den lokalen
+        <code class="classname">Channel</code> dieser Nummer aus. Derselbe Thread sendet
+        einen Heartbeat, wenn die Leitung ruht
+        (<code class="constant">NODE_HEARTBEAT_MS</code>), und hält eine Gegenstelle, die
+        <code class="constant">NODE_SUSPECT_MS</code> lang geschwiegen hat, für
+        ausgefallen: Jeder Kanal von ihr schließt sich. Das Senden serialisiert
+        die Region der Nachricht und gibt sie frei, was immer aus dem Frame
+        wird.</p>
+</section>
+<section id="dev-scaling-machines-helpers" class="section">
+<h3 class="title"><span class="label">9.9.2. </span>Helfer</h3>
+<p class="para">Wird mit <code class="option"><span class="nb">--c</span>luster</code> gebaut, legt der Emitter für
+        eine Schleife, die bestanden hat und deren Runden reisen können, einen
+        <em class="emphasis">Deskriptor</em> an
+        (<code class="function">cluster_<wbr>descriptor</code>): für eine Schleife über
+        einen Bereich, die keinen Wert behält und nichts reduziert. Der
+        Deskriptor besteht aus Wörtern, die die Schleife durch einen Hash über
+        ihre Datei und ihre Stelle darin benennen und die Task-Funktion, den
+        Aufbau ihrer Zelle und für jeden eingefangenen Wert seine Stelle,
+        seine Größe und seine Art angeben – ein einfacher Wert, ein Puffer,
+        den die Runden lesen, oder einer, in den sie an der Stelle
+        des Zählers oder zeilenweise schreiben. Ein eingefangener Wert, der
+        eine Adresse enthält, führt dazu, dass die Schleife keinen Deskriptor
+        bekommt und damit auf diesem Rechner bleibt. Zwei Bits des Deskriptors sagen, dass vor der Schleife
+        <code class="code">relaxed</code> steht und dass ihre Runden <code class="code">mul_add</code>
+        aufrufen; das zweite wird am Ende des Moduls gesetzt, abgelesen am
+        fertigen Code (<code class="function">mark_cluster_<wbr>loops</code>). Ein
+        Konstruktor des Moduls übergibt alle Deskriptoren an
+        <code class="function">scaly_<wbr>cluster_<wbr>register</code>, bevor das Programm
+        beginnt (<code class="function">emit_cluster_ctor</code>).</p>
+<p class="para">Der Treiber ruft <code class="function">scaly_<wbr>cluster_<wbr>offer</code> dort auf,
+        wo er auch die Karte fragt: am Kopf und an seinen beiden Weichen, mit
+        der Zelle, der Anzahl der Runden und den Kosten einer Runde. Die
+        Antwort ist 1, wenn alle Runden gelaufen sind, hier und bei den
+        Helfern, und 0, wenn die Schleife des Prozessors sie ausführen soll.
+        Ist <code class="envar">SCALY_<wbr>CLUSTER</code> nicht gesetzt, entscheidet ein
+        Kostenmodell (<code class="function">cluster_<wbr>offer_<wbr>weighed</code>): Eine
+        Schleife, deren restliche Runden diesen Rechner weniger als
+        <code class="constant">CLUSTER_<wbr>FLOOR_NS</code> kosten würden, wird nie angeboten,
+        und nicht einmal eine Suche wird für sie begonnen. Die Helfer wirken
+        mit, wenn die Schleife mit ihnen um mindestens ein
+        Fünftel früher endet, die
+        Latenz eines Helfers und der Hin- und Rückweg der Bytes einer Portion
+        eingerechnet (<code class="constant">CLUSTER_<wbr>BYTE_NS</code> für ein Byte); und
+        was die Portionen wirklich gebraucht haben, korrigiert das nächste
+        Angebot derselben Schleife.
+        <code class="function">cluster_<wbr>offer_<wbr>forced</code> ist der Weg bei
+        <code class="literal">SCALY_<wbr>CLUSTER=on</code>.</p>
+<p class="para">Eine Portion reist als <code class="classname">ClusterJob</code> über einen
+        Kanal mit eigener Nummer: der Hash der Schleife, die Grenzen, die Zelle,
+        wie der Koordinator sie gefüllt hat, und die Puffer, die die Runden
+        lesen – ein Puffer aber nur, wenn der Helfer ihn noch nicht hat. Beide
+        Seiten führen ein <code class="classname">KeepSet</code> von Puffern unter
+        einem Schlüssel, der aus ihrem Inhalt berechnet wird
+        (<code class="function">content_key</code>), aufgebaut nach ein und derselben
+        Regel (<a class="xref" href="dev-scaling.htm#dev-scaling-must-keep-sets">Abschnitt 9.11.23</a>). Der Helfer findet
+        die Schleife anhand ihres Hashs, führt die Task-Funktion für die Portion
+        auf seinen eigenen Kernen aus
+        (<code class="methodname">Cluster<wbr>.run_job</code>) und antwortet mit einem
+        <code class="classname">ClusterResult</code>, das die Abschnitte enthält, die
+        die Runden geschrieben haben.
+        <code class="methodname">Cluster<wbr>.serves</code> hält eine Schleife, die
+        <code class="code">mul_add</code> aufruft und nicht gelockert ist, von einem Helfer
+        der anderen Prozessorklasse fern
+        (<a class="xref" href="scaling-machines.htm#scaling-machines-bits">Abschnitt 9.6, „Dieselben Bits auf jedem Prozessor“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para"><span id="dev-scaling-machines-helpers-indexterm-1" class="indexterm"></span>Zum Helfer wird ein Programm durch ein Argument,
+        <code class="option"><span class="nb">--s</span>caly-<wbr>helper</code>, und nicht durch eine Variable: Auch der
+        Compiler und das Werkzeug sind Scaly-Programme und lesen dieselbe
+        Umgebung. Die Funktion <code class="function">main</code>, die der Emitter für
+        ein Programm mit dem Standardpaket schreibt, übergibt
+        <code class="function">scaly_<wbr>helper_main</code> an
+        <code class="function">scaly_<wbr>helper_gate</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code>, unmittelbar
+        nachdem die Argumente abgelegt sind; mit der Option gestartet, dient das
+        Programm dort als Helfer und endet dort, und seine eigenen Anweisungen
+        laufen nie. Ein Helfer lauscht, meldet sich in einer Multicast-Gruppe
+        am Port <code class="constant">HELPER_<wbr>GROUP_PORT</code> alle zwei Sekunden und
+        auf eine Anfrage hin sofort und dient einem Koordinator nach dem
+        anderen. Ein Datagramm der Gruppe enthält den Stempel, die
+        Eigenschaften, den Port und die Anzahl der Kerne und einen HMAC mit dem
+        Schlüssel; ein Koordinator findet also nur Helfer mit demselben Build
+        und demselben Schlüssel (<code class="methodname">Helpers.find</code>).
+        Reicht die Gruppe nicht bis zu ihnen, nennt
+        <code class="envar">SCALY_<wbr>CLUSTER_<wbr>HELPERS</code> die Helfer
+        (<code class="methodname">Helpers<wbr>.named</code>), und
+        <code class="envar">SCALY_<wbr>CLUSTER_PORT</code> gibt einem Helfer den Port, unter dem
+        er genannt wird.</p>
+</section>
+</section>
+<section id="dev-scaling-environment" class="section">
+<h2 class="title"><span class="label">9.10. </span>Die Variablen, die entscheiden</h2>
+<p class="para"><span id="dev-scaling-environment-indexterm-1" class="indexterm"></span>Sie alle werden vom laufenden Programm gelesen, keine vom Compiler.
+      Diejenigen, von denen ein Benutzer erfährt, werden dort erklärt, wo das Benutzerhandbuch
+      sie nennt; hier steht die ganze Liste, jeweils mit der Stelle, die die
+      Variable liest.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">gelesen in</th>
+<th class="entry" scope="col">was sie entscheidet</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>WORKERS</code></td>
+<td class="entry"><code class="function">scaly_<wbr>eio_ncpu</code></td>
+<td class="entry">die Anzahl der Worker eines Pools; bei 1 gabelt sich nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_CPUS</code></td>
+<td class="entry"><code class="function">scaly_<wbr>eio_ncpu</code> in <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/<wbr>eio_<wbr>wasm.c</code></td>
+<td class="entry">die Prozessoren, die ein Host von WebAssembly mit Threads dem Programm gibt; <code class="envar">SCALY_<wbr>WORKERS</code> wird zuerst abgefragt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>IO_<wbr>URING</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<span class="nb">/e</span>io.c</code></td>
+<td class="entry"><code class="literal">0</code>: unter Linux epoll, auch wenn sich io_uring benutzen ließe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_GPU</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry"><code class="literal">on</code>: die Karte wird am Kopf jedes Kernels versucht und sonst nirgends; <code class="literal">off</code>: nie; sonst entscheidet die Weiche</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_<wbr>BACKEND</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry"><code class="literal">webgpu</code>: über wgpu-native, für die Schleifen, die einen Kernel in WGSL haben; sonst Metal</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_WGPU</code></td>
+<td class="entry"><code class="function">wg_start</code></td>
+<td class="entry">die Bibliothek von wgpu-native, die geöffnet wird, bevor die üblichen Orte versucht werden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_<wbr>REPORT</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry">am Ende des Programms eine Zeile je Schleife in der Standardfehlerausgabe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_<wbr>TRACE</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry">eine Zeile für jeden Lauf oder jede Ablehnung in der Standardfehlerausgabe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>GPU_DUMP</code></td>
+<td class="entry"><code class="function">gpu_read_<wbr>environment</code></td>
+<td class="entry">ein Verzeichnis, in dem jeder Lauf über WebGPU aufgezeichnet wird, damit ein anderes WebGPU ihn wiederholen kann</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER</code></td>
+<td class="entry"><code class="methodname">Cluster.mode</code></td>
+<td class="entry"><code class="literal">on</code>: jede Schleife mit einem Deskriptor geht von ihrem Kopf aus an die Helfer; <code class="literal">off</code>: keine; sonst entscheidet das Kostenmodell</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_KEY</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.read_key</code></td>
+<td class="entry">der Schlüssel des Clusters; ohne Schlüssel bleibt ein Cluster auf diesem Rechner</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_<wbr>HELPERS</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.named</code></td>
+<td class="entry">die Helfer mit Host und Port, anstelle einer Suche</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_PORT</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.helper_port</code></td>
+<td class="entry">der Port, auf dem ein Helfer lauscht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>CLUSTER_<wbr>TRACE</code></td>
+<td class="entry"><code class="methodname">Cluster<wbr>.tracing</code></td>
+<td class="entry">eine Zeile für jede Portion und jede Entscheidung in der Standardfehlerausgabe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-scaling-must" class="section">
+<h2 class="title"><span class="label">9.11. </span>Was gelten muss</h2>
+<section id="dev-scaling-must-unknown-blocks" class="section">
+<h3 class="title"><span class="label">9.11.1. </span>Was die Einstufung nicht kennt, blockiert die Schleife</h3>
+<p class="para">Eine neue Form im Plan, eine neue Art von Aufruf, eine neue Art, in
+        den Speicher zu schreiben: Der <code class="classname">TaskPlanner</code> muss
+        darauf mit einem <code class="function">block</code> antworten, bis jemand
+        gezeigt hat, dass Runden, die das tun, einander nicht sehen können. Der
+        Grund ist, was ein Irrtum kostet. Eine Schleife, die zu Unrecht der
+        Reihe nach läuft, ist ein wenig langsamer. Eine Schleife, die zu
+        Unrecht parallel genannt wird, berechnet ein Ergebnis, das vom
+        zeitlichen Ablauf abhängt, mit Status 0 und ohne Meldung, bei manchen
+        Läufen und auf manchen Rechnern. Dasselbe gilt für
+        <code class="classname">GpuKernel</code> und <code class="classname">GpuMsl</code>: Was
+        sie nicht kennen, ist kein Kernel oder wird abgelehnt.</p>
+<p class="para">Das sichert <code class="filename">tests/<wbr>task-<wbr>plan/<wbr>run.sh</code> für die
+        Plätze, auf die eine Runde schreiben darf, auf drei Wegen: Der ganze
+        Bericht über <code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.scaly</code> wird
+        mit <code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.expected</code> verglichen,
+        jede Entscheidung wird unabhängig vom Wortlaut anhand ihrer Zeile
+        geprüft, und die Ausgabe des Programms wird mit einem Worker und mit
+        allen geprüft. Die Aliase sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>alias<wbr>.scaly</code>: Jede Schleife
+        darin ist so schwer, dass sie sich gabeln würde, wenn sie zu Unrecht
+        bestanden hätte, und die Zahl der Einreichungen beim Pool muss null
+        bleiben.</p>
+</section>
+<section id="dev-scaling-must-keyword" class="section">
+<h3 class="title"><span class="label">9.11.2. </span>Einer als <code class="code">function</code> deklarierten C-Funktion wird nur vertraut, wenn sie nichts außerhalb erreicht</h3>
+<p class="para">Das Schlüsselwort <code class="code">function</code> an einer Routine mit einem
+        Rumpf prüft der Compiler, deshalb vertraut ihm der
+        <code class="classname">TaskPlanner</code>. Bei der Deklaration einer
+        C-Funktion gibt es keinen Rumpf, an dem es sich prüfen ließe.
+        <code class="function">keyword_<wbr>is_<wbr>trusted</code> fragt deshalb für eine solche
+        Funktion die Zählung der Ein- und Ausgabe ab
+        (<code class="methodname">WriteCensus<wbr>.extern_is_io</code>) und vertraut dem
+        Schlüsselwort nur, wenn die Antwort nein lautet. Ohne diese Abfrage
+        macht eine C-Funktion, die schreibt und als <code class="code">function</code>
+        deklariert ist, jede Schleife parallel, die über sie etwas ausgibt, und
+        deren Zeilen erscheinen in beliebiger Reihenfolge. Das sichert
+        <code class="filename">tests/<wbr>regress/<wbr>parallel_<wbr>for_<wbr>io_<wbr>order<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-foundation" class="section">
+<h3 class="title"><span class="label">9.11.3. </span>Der Mechanismus verteilt keine Schleife seines eigenen Fundaments</h3>
+<p class="para">Eine Gabelung legt die Speicherseiten einer Gruppe an und
+        möglicherweise den Pool. Eine Schleife im Allokator oder im Code des
+        Pools selbst, die sich gabelte, würde diese Maschinerie mitten in einer
+        ihrer eigenen Operationen noch einmal betreten – während ein Baum von
+        Speicherseiten abgebaut wird oder während ein Thread, der endet, seine
+        Seiten zurückgibt. <code class="function">file_is_<wbr>foundation</code> blockiert
+        deshalb jede Schleife einer Datei, deren Pfad
+        <code class="literal">scaly/<wbr>memory/</code> oder <code class="literal">scaly/<wbr>fiber/</code>
+        enthält, mit dem Grund <code class="literal">engine foundation module</code>
+        (Modul des Fundaments), und <code class="function">fork_join_<wbr>eligible</code>
+        lehnt die Funktionen einer Datei ab, deren Pfad
+        <code class="literal">scaly/<wbr>memory/</code> oder <code class="literal">scaly/<wbr>fiber</code>
+        enthält. Die beiden Prüfungen sind nicht gleich. Die zweite, ohne den
+        Schrägstrich am Ende, trifft auf
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> zu, die
+        erste nicht, und das Verzeichnis
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber/</code> enthält nur C und
+        Assembler. Vom Code des Pools selbst erfasst die Prüfung der Einstufung
+        heute also nichts:
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> enthält
+        überhaupt kein <code class="code">for</code>, und nur das hält den Treiber von
+        dieser Datei fern. Die Regel richtet sich nach dem Pfad der Datei und
+        nicht nach einem Urteil: Eine neue Datei des Laufzeitsystems, von der der Pool
+        oder der Allokator abhängt, bekommt einen Pfad, auf den beide
+        Prüfungen zutreffen, oder die Prüfungen bekommen ihren Pfad; und bevor
+        jemand ein <code class="code">for</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> schreibt,
+        muss die erste Prüfung erweitert werden. Kein Testprogramm sichert das
+        ausdrücklich.</p>
+</section>
+<section id="dev-scaling-must-words" class="section">
+<h3 class="title"><span class="label">9.11.4. </span>Die Worte eines Urteils sind im Buch abgedruckt</h3>
+<p class="para">Die Texte der Urteile sind die einzige Ausgabe der Einstufung, und
+        sie werden an vier Stellen gelesen: Die Suiten vergleichen ganze
+        Berichte (<code class="filename">tests/<wbr>task-<wbr>plan/<wbr>fixture<wbr>.expected</code>,
+        <code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>fixture<wbr>.expected</code>); die Kapitel des
+        Benutzerhandbuchs über das Skalieren zeigen die Texte in ihren
+        Mitschriften; <code class="filename">tests/<wbr>book/<wbr>run.sh</code> führt diese
+        Mitschriften Befehl für Befehl aus; und der Sprachserver übernimmt den
+        Grund einer blockierten Schleife Wort für Wort in die Zeile, die er
+        über der Schleife anzeigt
+        (<code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>tasklens<wbr>.scaly</code>;
+        eine solche Zeile sichert <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>). Wird
+        ein Grund neu formuliert, ändern sich im selben Commit die
+        Testprogramme und das Buch. Die beiden Suiten der Berichte sind so
+        gebaut, dass sich das leicht von einer wirklichen Änderung
+        unterscheiden lässt: Bei einem geänderten Wortlaut schlägt der
+        Vergleich des ganzen Berichts fehl, bei einer geänderten Entscheidung
+        außerdem die Prüfung der Zeile dieser Schleife.</p>
+</section>
+<section id="dev-scaling-must-two-windows" class="section">
+<h3 class="title"><span class="label">9.11.5. </span>Eine kalte Schleife gabelt sich erst, wenn zwei Fenster hintereinander über der Schwelle liegen</h3>
+<p class="para">Das erste Fenster einer Schleife ist eine Runde breit. Auf einem
+        Rechner unter Last sieht eine einzige Pause, die der Scheduler des
+        Systems innerhalb einer Runde von einer Viertelmikrosekunde einlegt,
+        wie eine Runde aus, die so viel kostet wie die ganze Pause. Damit ist
+        die Schwelle überschritten, die Schleife gabelt sich, und weil eine
+        Gabelung ihre Kosten veröffentlicht, ist die Schleifenstelle für den
+        Rest des Prozesses aufgrund einer Zahl hochgestuft, die nie gestimmt
+        hat. Deshalb beschließt der Treiber eine Gabelung nur, wenn das vorige
+        Fenster dasselbe ergeben hat, nimmt für das zweite einen neuen
+        Ausgangspunkt, damit es eine unabhängige Messung ist, und vergisst
+        das erste, wenn das nächste unter die Schwelle fällt. Die einzige Ausnahme ist eine Runde, die mit
+        50 ms oder mehr gemessen wurde, was keine Pause erklärt; eine solche
+        Gabelung veröffentlicht nichts. Das sichern
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>spike_<wbr>no_<wbr>fork<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>hotspot<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-remeasure" class="section">
+<h3 class="title"><span class="label">9.11.6. </span>Eine hochgestufte Schleife wird erneut gemessen</h3>
+<p class="para">Eine hochgestufte Schleifenstelle entscheidet nach
+        veröffentlichten Kosten, ohne eine Uhr abzulesen. Wären diese Kosten
+        endgültig, bliebe eine Schleife, die zuerst mit wenigen Daten gelaufen
+        ist, für immer auf einem Kern, auch wenn ihre Runden schwer werden,
+        und eine Schleife, die mit schweren Runden hochgestuft wurde, würde
+        sich jedes Mal gabeln, auch nachdem die Runden billig geworden sind.
+        Deshalb wird die Zeit eines Laufs an Ort und Stelle gemessen. Weichen
+        dessen Kosten zweimal hintereinander in derselben Richtung um mehr als
+        den Faktor zwei von den veröffentlichten ab, werden die gemessenen
+        Kosten veröffentlicht (höhere sofort, wenn schon der Lauf allein so
+        lange gedauert hat, wie die Weiche zur Gabelung verlangt:
+        <code class="function">emit_parfor_<wbr>drift</code>). Und jeder 64. Lauf, der sich
+        am Kopf gabeln würde, läuft kalt, weil die Zeit einer gegabelten Welle
+        die Kosten der Gabelung selbst enthält und nicht zeigen kann, dass die
+        Runden billig geworden sind. Wer ändert, wie eine Schleifenstelle
+        veröffentlicht, erhält beide Richtungen. Jede von ihnen sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>drift<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-poll" class="section">
+<h3 class="title"><span class="label">9.11.7. </span>Das Abbruchwort wird mit einem Ladebefehl gelesen, den LLVM nicht verschieben darf</h3>
+<p class="para">Eine Portion prüft das Abbruchwort der Welle, damit sie anhält,
+        sobald eine andere Portion einen Fehler aufgezeichnet hat. Die Adresse
+        des Worts ändert sich während der Portion nicht, und für LLVM liefert
+        ein einfacher Ladebefehl von einer gleichbleibenden Adresse in einer
+        Schleife jedes Mal denselben Wert: Er wird vor die Schleife gezogen und
+        einmal ausgeführt. Deshalb wird der Ladebefehl mit einer atomaren
+        Ordnung erzeugt. Bei einer Welle, die niemand schützt, ist die Adresse
+        null, und die Prüfung ist der Vergleich eines Registers, den LLVM
+        tatsächlich hinauszieht – und genau darum geht es: Ein Programm ohne
+        <code class="code">try</code> zahlt nichts. Dass die anderen Portionen anhalten,
+        sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>cancels<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-guarded" class="section">
+<h3 class="title"><span class="label">9.11.8. </span>Für ein Programm, das nichts abfängt, ändert ein Fehler in einem Worker nichts</h3>
+<p class="para">Ob eine Welle geschützt ist, wird in
+        <code class="methodname">TaskGroup<wbr>.create</code> gelesen, in dem Thread, der
+        einreicht, und nirgends sonst. Ein Worker richtet nur für eine
+        geschützte Welle einen Auffangpunkt ein. Würde das im Worker gelesen
+        oder der Auffangpunkt immer eingerichtet, endete ein Fehler in einer
+        parallelen Schleife eines Programms ohne <code class="code">try</code> mit einer
+        anderen Meldung oder einem anderen Status als dieselbe Schleife, wenn
+        sie der Reihe nach läuft.
+        <code class="methodname">TaskGroup<wbr>.cancel_word</code> gibt die Adresse des
+        Worts heraus, in dem der Fehler aufgezeichnet wird. So können „ein
+        Fehler wurde aufgezeichnet“ und „die Welle ist abgebrochen“ einander
+        nicht widersprechen, und im Compiler steht kein Offset in den Record
+        der Gruppe. Die ungeschützte Seite sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>fatal<wbr>.scaly</code> mit dem
+        Status 15, die geschützte
+        <code class="filename">tests/<wbr>fiber/<wbr>parfor_<wbr>fault_<wbr>caught<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-fp-order" class="section">
+<h3 class="title"><span class="label">9.11.9. </span>Eine Gleitkomma-Reduktion wird Runde für Runde zusammengefasst, in der Reihenfolge der Runden</h3>
+<p class="para"><span id="dev-scaling-must-fp-order-indexterm-1" class="indexterm"></span>Ganze Zahlen dürfen Portion für Portion zusammengefasst werden,
+        weil ihre Operationen in jeder Gruppierung dasselbe ergeben. Eine
+        Gleitkommasumme tut das nicht
+        (<a class="xref" href="scaling-loops.htm#scaling-loops-reductions">Abschnitt 4.4, „Summen, Produkte und das Maximum“ im Buch <cite>Benutzerhandbuch</cite></a>). Deshalb steht der Name
+        der Variablen im Rumpf für den Beitrag dieser Runde, der beim neutralen
+        Element beginnt (minus null bei einer Summe, dem einen Summanden, der jeden Wert
+        lässt, wie er ist; 1 bei einem Produkt). An Ort und Stelle wird der
+        Beitrag nach jeder Runde in die Variable eingerechnet. Nach einer
+        Gabelung schreibt jede Runde ihren Beitrag an ihrem eigenen Index in
+        einen Puffer auf der Speicherseite der Gruppe, und nach der Welle fasst
+        der Thread, der gewartet hat, den Puffer von der ersten Runde bis zur
+        letzten zusammen. Das Ergebnis ist Bit für Bit das der Schleife, die der
+        Reihe nach läuft, bei jeder Anzahl von Workern. Die Karte folgt
+        derselben Regel: Ein Kernel liefert eine Zahl für jede Runde und nie
+        eine Summe. Eine Schleife, von der noch mehr als 33 554 432 Runden übrig
+        sind, läuft an Ort und Stelle weiter, statt diesen Puffer anzulegen.
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>reduce_<wbr>fp<wbr>.scaly</code> prüft das an
+        einer <code class="code">while</code>-Schleife, mit Summanden, die über zwölf
+        Größenordnungen verteilt sind; die ganzen Zahlen sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>reduce<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-ncpu" class="section">
+<h3 class="title"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> liefert in einem Worker 1</h3>
+<p class="para">Bei jeder Entscheidung für eine Gabelung ruft der Treiber
+        <code class="methodname">TaskPool.ncpu</code> auf, und der Standardpool eines
+        Threads wird mit so vielen Workern angelegt. In einem Worker eines
+        Pools ist die Antwort 1; eine parallele Schleife innerhalb der Runde
+        einer anderen läuft also an Ort und Stelle: Die äußere Schleife belegt
+        die Kerne schon. Würde dort die Anzahl des Rechners geliefert, legte
+        jeder Worker für die innere Schleife einen eigenen Pool an und
+        behielte dessen Threads bis zu seinem Ende – ein Programm mit zwei
+        Ebenen paralleler Schleifen startete so viele Threads, wie das
+        Quadrat der Anzahl der Kerne ergibt, und in einer Seite ist jeder
+        davon ein Worker des Browsers.
+        Zählen Sie die Threads eines Programms, bevor Sie irgendetwas am Pool
+        abstimmen. Dass die Antwort in einem Worker 1 ist, sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>nested<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-mangled" class="section">
+<h3 class="title"><span class="label">9.11.11. </span>Eine Routine, die der Emitter mit ihrem kodierten Namen nennt, behält ihre Signatur</h3>
+<p class="para"><span id="dev-scaling-must-mangled-indexterm-1" class="indexterm"></span>Der Treiber ruft das Laufzeitsystem über Zeichenketten im
+        Emitter auf, darunter
+        <code class="methodname">TaskPool<wbr>.default_pool</code>,
+        <code class="methodname">TaskPool<wbr>.submit</code>,
+        <code class="methodname">TaskPool.ncpu</code>,
+        <code class="methodname">TaskGroup<wbr>.create</code>,
+        <code class="methodname">TaskGroup.wait</code>,
+        <code class="methodname">TaskGroup<wbr>.dispose</code>,
+        <code class="methodname">TaskGroup<wbr>.cancel_word</code>, acht Routinen von
+        <code class="classname">ForkJoin</code>
+        (<code class="function">begin</code>, <code class="function">begin_task</code>,
+        <code class="function">push</code>, <code class="function">beat</code>,
+        <code class="function">pop</code>, <code class="function">join</code>,
+        <code class="function">slot_cell</code>, <code class="function">slot_depth</code>),
+        <code class="function">scaly_<wbr>cluster_<wbr>register</code>,
+        <code class="function">scaly_<wbr>cluster_<wbr>offer</code>,
+        <code class="function">scaly_<wbr>cluster_kept</code>,
+        <code class="function">scaly_<wbr>helper_main</code> und
+        <code class="function">scaly_<wbr>region_<wbr>adopt_push</code>. Ein kodierter Name
+        enthält die Typen der Parameter. Kommt ein Parameter hinzu, fällt einer
+        weg oder bekommt einer einen anderen Typ, entsteht also ein anderer
+        Name, und jedes Programm mit einer parallelen Schleife scheitert beim
+        Linken an einem undefinierten Symbol. Bevor die Signatur einer Routine
+        in <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> oder
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>cluster<wbr>.scaly</code> geändert
+        wird, wird der Emitter nach dem Namen der Routine durchsucht. Das
+        sichert jedes Testprogramm, das sich gabelt.</p>
+</section>
+<section id="dev-scaling-must-tls-internal" class="section">
+<h3 class="title"><span class="label">9.11.12. </span>Die globalen Variablen einer Schleifenstelle, die zu einem Thread gehören, haben interne Linkage, nie private</h3>
+<p class="para">Eine globale Variable mit privater Linkage hat kein Symbol, also
+        wird eine Referenz auf sie als Abschnitt und Offset geschrieben. Bei
+        einer globalen Variablen, die zu einem Thread gehört, legt LLVM diesen
+        Offset unter Windows auf arm64 in diejenige Hälfte eines Befehlspaars,
+        die um zwölf Bits verschoben wird, und die Adresse ist um den Faktor
+        4096 falsch: eine Zugriffsverletzung bei der ersten parallelen
+        Schleife. Mit einem Symbol ist der Offset null. Die globalen Variablen
+        einer Schleifenstelle, die es je Thread gibt, sind deshalb intern; die
+        eine Speicherzelle für den ganzen Prozess darf privat bleiben. Das
+        gilt für jede globale Variable, die der Emitter für einen Thread
+        anlegt. Der Fehler zeigt sich nur auf diesem System, und dort sichert
+        die Regel jedes Testprogramm mit einer parallelen Schleife.</p>
+</section>
+<section id="dev-scaling-must-wake" class="section">
+<h3 class="title"><span class="label">9.11.13. </span>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</h3>
+<p class="para">Der Pool und die Gruppe wecken über Pipes, und richtig bleibt das
+        nur durch die Reihenfolge dreier Schritte.
+        <code class="methodname">TaskPool<wbr>.submit</code> zählt den Eintrag zuerst in
+        seiner Gruppe als unterwegs – er kann fertig sein, bevor das Einreichen
+        zurückkehrt –, stellt ihn dann in eine Warteschlange und schreibt erst
+        dann das Byte: Ein Worker, der ein Byte gelesen hat, muss einen Eintrag
+        finden. <code class="methodname">TaskGroup<wbr>.finish_one</code> zählt sich
+        hinein, bevor es den Eintrag vom Zähler abzieht, und wieder heraus,
+        nachdem es das weckende Byte geschrieben hat, und
+        <code class="methodname">TaskGroup<wbr>.dispose</code> wartet, bis niemand mehr
+        hineingezählt ist, bevor es die Pipe schließt. Andernfalls kann der
+        wartende Thread den Zähler auf null sehen und die Gruppe freigeben, und
+        das Byte des Letzten geht an einen Deskriptor, der geschlossen ist oder,
+        schlimmer noch, schon wieder vergeben wurde. Die zweite Hälfte sichert
+        <code class="filename">tests/<wbr>fiber/<wbr>taskgroup_<wbr>dispose<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-twice" class="section">
+<h3 class="title"><span class="label">9.11.14. </span>Was der Karte oder Helfern angeboten wird, läuft vielleicht zweimal</h3>
+<p class="para">Die Karte wird gefragt, nachdem der Prozessor die ersten Runden
+        ausgeführt hat, und sie führt diese Runden noch einmal aus. Eine
+        Portion, die ein Helfer übernommen und nicht zu Ende gebracht hat,
+        führt ein anderer Helfer aus oder dieser Rechner. Hat bei einem Lauf
+        auf der Karte eine Runde das Fehler-Flag gesetzt, werden die Ergebnisse
+        verworfen, und die ganze Schleife läuft auf dem Prozessor. All das ist
+        aus einem einzigen Grund richtig: Es sind die Runden einer Schleife, die
+        beim <code class="classname">TaskPlanner</code> bestanden hat; eine davon
+        zweimal auszuführen berechnet also dasselbe, und niemand außerhalb kann
+        es feststellen. Zu dem, was ein Kernel oder ein Deskriptor akzeptiert,
+        darf nichts hinzukommen, was sich nicht ebenso gefahrlos zweimal tun
+        lässt, und keiner von beiden darf für eine Schleife gebaut werden, die
+        beim <code class="classname">TaskPlanner</code> nicht bestanden hat. Die Seite
+        der Karte sichern <code class="filename">tests/<wbr>gpu/<wbr>fault_<wbr>oob<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>gpu/<wbr>fault_<wbr>soft<wbr>.scaly</code>; die der Helfer sichert
+        <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code> mit einem Helfer, der
+        abgebrochen wird, während er rechnet, und mit einer Runde, die bei einem
+        Helfer scheitert
+        (<code class="filename">tests/<wbr>cluster/<wbr>faults<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-scaling-must-last-verdict" class="section">
+<h3 class="title"><span class="label">9.11.15. </span>Was die Einstufung einer Schleife ergeben hat, wird übernommen, bevor eine andere Schleife eingestuft wird</h3>
+<p class="para">Der Emitter hat einen einzigen <code class="classname">TaskPlanner</code>,
+        und dessen Zustand ist der der zuletzt eingestuften Schleife. Nach
+        <code class="function">promote_for</code> braucht der Emitter mehr von diesem
+        Zustand als die Antwort: die Reduktionen der Schleife
+        (<code class="property">red_names</code>, <code class="property">red_ops</code>) und ob
+        die Welle Werte behält (<code class="property">cls_keeps</code>). Der Rumpf, den
+        er gleich zweimal erzeugen wird, kann aber eine weitere Schleife
+        enthalten, deren Einstufung all das überschreibt. Deshalb kopiert
+        <code class="function">emit_parallel_for</code> als Allererstes in lokale
+        Variablen, was es braucht, und <code class="function">emit_gpu_for</code>
+        übergibt die Reduktionen unmittelbar nach
+        <code class="function">promote_for</code> an seinen
+        <code class="classname">GpuKernel</code>. Das Angebot an die Karte folgt
+        derselben Regel: <code class="function">emit_gpu_for</code> hinterlässt es in
+        einem Feld des Emitters (<code class="property">gpu_pending</code>), und
+        <code class="function">emit_parallel_for</code> nimmt es dort heraus, bevor es
+        irgendetwas erzeugt. Und ein <code class="classname">GpuKernel</code> vergisst
+        die Reduktionen einer Schleife, wenn sie nicht unmittelbar vor der
+        Einstufung der Schleife übergeben wurden
+        (<code class="property">k_red_ready</code>). Code, der in einer der beiden
+        Routinen zwischen der Frage und der Verwendung hinzukommt und ein
+        <code class="code">for</code> erreichen kann, macht nur geschachtelte Schleifen
+        falsch. Schleifen in Schleifen sichern
+        <code class="filename">tests/<wbr>fiber/<wbr>parallel_<wbr>nested<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>gpu/<wbr>nested<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-reason-cache" class="section">
+<h3 class="title"><span class="label">9.11.16. </span>Der Grund einer blockierten Schleife kann vom Build-Cache abhängen</h3>
+<p class="para">Die Entscheidung hängt nicht von ihm ab, der Wortlaut schon. Eine
+        Prozedur eines anderen Pakets steht ohne ihren Rumpf im Plan, und dass
+        sie nichts außerhalb erreicht, sagt nur die erzeugte Schnittstelle des
+        Pakets, die im Build-Cache liegt, sobald das Paket einmal gebaut wurde.
+        Ohne die Schnittstelle blockiert der Aufruf einer solchen Prozedur wie
+        der Aufruf einer unbekannten C-Funktion; mit ihr besteht der Aufruf,
+        und der Durchlauf geht weiter zum Nächsten, was blockiert. Zu einer
+        Schleife, die nichts tut, als eine interpolierte Zeichenkette
+        auszugeben, meldet ein Compiler mit leerem Cache
+        <code class="literal">blocked: extern call append</code> und, nachdem ein Build
+        ihn gefüllt hat, <code class="literal">blocked: transitively impure call
+        print</code>. Ein Bericht, der Wort für Wort verglichen wird – die
+        erwartete Ausgabe eines Testprogramms, eine Mitschrift des Buchs –, wird
+        deshalb vor dem Einchecken auf beide Weisen erzeugt, und seine
+        blockierten Schleifen werden so gewählt, dass beide dieselbe Zeile
+        ergeben. <code class="filename">tests/<wbr>book/<wbr>run.sh</code> läuft mit einem eigenen
+        Cache, der leer beginnt.</p>
+</section>
+<section id="dev-scaling-must-pays-twice" class="section">
+<h3 class="title"><span class="label">9.11.17. </span>Ob sich die Karte lohnt, steht an zwei Stellen</h3>
+<p class="para">Der native Host entscheidet in <code class="function">gpu_pays</code> in
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>. Ein
+        Programm in einer Seite kann das nicht aufrufen; sein Host,
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>web/<wbr>gpu-<wbr>host.mjs</code>, enthält in
+        den Grundzügen dieselbe Rechnung in JavaScript (die Funktion
+        <code class="function">pays</code>): Eine Schleife, die die Karte noch nicht
+        ausgeführt hat, wird gegen eine Übersetzung und einen Aufruf abgewogen,
+        eine, die sie ausgeführt hat, gegen einen festen Anteil und einen Anteil
+        für jede Runde, die Karte muss mit demselben Abstand gewinnen, und eine
+        Karte, die verloren hat, wird nach einer Anzahl von Läufen wieder
+        gefragt, die umso größer ist, je deutlicher sie verloren hat. Zeile für
+        Zeile unterscheiden sich die beiden, obwohl es am Kopf der
+        JavaScript-Datei heißt, sie folge dem C-Code. Der C-Code merkt sich,
+        was eine Runde auf einem Kern wert ist und was der Prozessor und die
+        Karte im Verhältnis dazu brauchen, und gibt der Karte einen Versuch,
+        wenn die Arbeit einer Runde seit dem letzten Lauf auf der Karte um mehr
+        als die Hälfte gewachsen oder um mehr als ein Drittel geschrumpft ist.
+        Der Code der Seite merkt sich die Zeiten, wie sie gemessen wurden,
+        begrenzt, was aus einem ins Stocken geratenen Lauf gelernt wird, was
+        nur in einer Seite nötig ist, und hat einen eigenen Preis für einen
+        Aufruf der Karte (dort <code class="constant">CALL_NS</code>, im C-Code
+        <code class="constant">GPU_CALL_NS</code>). Eine Änderung daran, wie einer von
+        beiden abwägt, wird auch im anderen vorgenommen; sonst geht dasselbe
+        Programm in einem Browser bei anderen Größen an die Karte als nativ,
+        ohne dass jemand das so gewollt hätte. Kein Test vergleicht die beiden;
+        Teil 2 von <code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code> sichert, dass die
+        Weiche der Seite eine schwere Schleife überhaupt an die Karte
+        schickt.</p>
+</section>
+<section id="dev-scaling-must-exact" class="section">
+<h3 class="title"><span class="label">9.11.18. </span>Ein Kernel drückt genau das aus, was der Prozessor berechnet, oder er wird nicht geschrieben</h3>
+<p class="para"><code class="classname">GpuMsl</code> kennt keinen Fall, der nur ungefähr
+        stimmt. Ein Wert wird nur erweitert oder umgedeutet, wenn der Code des
+        Prozessors dasselbe tut; Arithmetik mit Vorzeichen wird ohne Vorzeichen
+        geschrieben, wo sie bei einem Überlauf so umläuft wie auf dem Prozessor;
+        der Quelltext für Metal beginnt mit den beiden Zeilen, die eine
+        verschmolzene Multiplikation und jedes Umordnen verbieten; und ein
+        Kernel mit Gleitkomma wird nur dann an WebGPU übergeben, dessen Karten
+        anders runden dürfen, wenn vor der Schleife <code class="code">relaxed</code> steht.
+        Eine Form, die sich beim Ausgeben nicht exakt ausdrücken lässt, schaltet
+        <code class="property">m_refused</code> ein, und der Emitter fragt die Karte dann
+        nie nach dieser Schleife. Eine neue Operation in einem Kernel kommt
+        zusammen mit einem Testprogramm hinzu, das ihre Ergebnisse mit der Karte
+        und ohne sie ausgibt. <code class="filename">tests/<wbr>gpu/<wbr>run.sh</code> sichert den
+        Quelltext als Text (<code class="filename">tests/<wbr>gpu/<wbr>fixture.msl</code>,
+        <code class="filename">tests/<wbr>gpu/<wbr>fixture.wgsl</code>), und auf einem Rechner mit
+        einer Karte gibt jedes Programm der Suite mit erzwungener Karte dasselbe
+        aus wie mit ausgeschalteter; das Runden sichert
+        <code class="filename">tests/<wbr>gpu/<wbr>exact_<wbr>float<wbr>.scaly</code>, eine Form, die
+        abgelehnt wird,
+        <code class="filename">tests/<wbr>gpu/<wbr>refused<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-host-links" class="section">
+<h3 class="title"><span class="label">9.11.19. </span>Der Host der Karte nennt beim Linken kein Framework</h3>
+<p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>
+        ist reines C und öffnet Metal und das Laufzeitsystem von Objective-C,
+        wenn der erste Kernel läuft. Seine Objektdatei liegt im
+        Laufzeitarchiv, also wird jedes Programm gegen ein Archiv gelinkt, das
+        sie enthält; würde sie ein Framework nennen, müsste es auch beim
+        Linken jedes Programms genannt werden. Aus demselben Grund ist die
+        Schnittstelle von wgpu-native in der Datei von Hand deklariert, für
+        eine einzige Version dieser Bibliothek, und zum Bauen von Scaly wird
+        keine Header-Datei von ihr gebraucht. Dass die Deklarationen mit der
+        Header-Datei übereinstimmen, sichert
+        <code class="filename">tests/<wbr>gpu/<wbr>wgpu_abi.c</code>, wenn eine installiert
+        ist.</p>
+</section>
+<section id="dev-scaling-must-in-compiler" class="section">
+<h3 class="title"><span class="label">9.11.20. </span>Code, der im Compiler läuft, behält seine Schleifen auf dem Prozessor und auf dem eigenen Rechner</h3>
+<p class="para">Der Host der Karte wird in ein Programm gelinkt, nicht in den
+        Compiler. Code, den der Compiler in seinem eigenen Prozess ausführt –
+        <code class="option"><span class="nb">--r</span>un</code>, <code class="option"><span class="nb">--j</span>it</code>, die Tests von
+        <b class="command">scal<span class="nb">y t</span>est</b> –, hat keinen Host. Deshalb schaltet
+        <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>cli<wbr>.scaly</code> für ihn
+        <code class="option"><span class="nb">--g</span>pu</code> aus und <code class="option"><span class="nb">--c</span>luster</code> gleich mit,
+        und der Emitter prüft anhand der Zielplattform, ob es einen Host der
+        Karte gibt, bevor er ein Angebot an ihn erzeugt. Der einzige Fall, in
+        dem Code, den das Werkzeug ausführt, eine Karte erreichen kann, ist der
+        für WebAssembly gebaute Compiler, bei dem die Seite der Host ist. An
+        welchen Stellen der Emitter die Karte überhaupt fragt, sichert
+        <code class="filename">tests/<wbr>gpu/<wbr>run.sh</code>.</p>
+</section>
+<section id="dev-scaling-must-preamble" class="section">
+<h3 class="title"><span class="label">9.11.21. </span>Die ersten drei Wörter einer Verbindung ändern sich nie</h3>
+<p class="para">Magische Zahl, Version des Protokolls, Stempel: Jeder Build, den es
+        je gab, muss diese drei von jedem anderen lesen können. Denn sie sind
+        dazu da, dass zwei Builds, die nicht zusammenpassen, einander sauber
+        ablehnen, mit beiden Stempeln in der Meldung, statt die Speicherseiten
+        des anderen als eigene zu lesen. Was immer zum Handshake hinzukommt,
+        steht dahinter und wird erst gelesen, wenn die drei geprüft sind, wie
+        die Eigenschaften. Die Ablehnung sichert
+        <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code> mit zwei Programmen, deren
+        Builds zwei Stempel haben
+        (<code class="filename">tests/<wbr>cluster/<wbr>stamp_<wbr>a<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>cluster/<wbr>stamp_<wbr>b<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-scaling-must-helper-main" class="section">
+<h3 class="title"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> nimmt keinen Parameter entgegen und wird im eigenen Code des Programms genannt</h3>
+<p class="para">Der Emitter nennt den Einstieg des Helfers mit dem kodierten Namen
+        einer Routine ohne Parameter, also darf sie keinen bekommen. Und die
+        Referenz darauf wird in der Funktion <code class="function">main</code> des
+        Programms erzeugt und der C-Seite als Argument übergeben, statt dass C
+        die Routine aufruft: Eine Referenz, die nur in C steht, bleibt der
+        Optimierung über das ganze Programm verborgen, und diese entfernt die
+        Routine dann.
+        Nur ein Programm mit dem Standardpaket bekommt die Referenz. Dass ein
+        mit der Option gestartetes Programm als Helfer dient und seine eigenen
+        Anweisungen nicht ausführt, sichert
+        <code class="filename">tests/<wbr>cluster/<wbr>helpers<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-scaling-must-keep-sets" class="section">
+<h3 class="title"><span class="label">9.11.23. </span>Der Koordinator und ein Helfer bewahren dieselben Puffer auf, ohne zu fragen</h3>
+<p class="para">Ein Puffer, den die Runden lesen, wird einmal gesendet und danach
+        nur noch genannt. Der Koordinator fragt einen Helfer nie, was dieser
+        hat; er führt für jeden Helfer eine eigene Menge, die aus denselben
+        Portionen in derselben Reihenfolge nach derselben Regel aufgebaut wird:
+        Ein Puffer kommt hinzu, wenn sein Schlüssel nicht in der Menge ist, und
+        nach jeder Portion fallen so lange die ältesten weg – nie einer, den
+        diese Portion genannt hat –, bis die Menge innerhalb von
+        <code class="constant">CLUSTER_<wbr>KEEP_<wbr>BYTES</code> und
+        <code class="constant">CLUSTER_<wbr>KEEP_<wbr>COUNT</code> liegt. Eine einzige Verbindung
+        befördert die Portionen in ihrer Reihenfolge, und deshalb sind die
+        beiden Mengen gleich. Wird die Regel nur auf einer Seite geändert oder
+        können Portionen für einen Helfer einander aus irgendeinem Grund
+        überholen, nennt der Koordinator einen Puffer, den der Helfer schon
+        aufgegeben hat. Das sichern
+        <code class="filename">tests/<wbr>cluster/<wbr>keep<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>cluster/<wbr>keepmany<wbr>.scaly</code>, das zweite über die
+        Grenze der Anzahl hinaus.</p>
+</section>
+<section id="dev-scaling-must-first-object" class="section">
+<h3 class="title"><span class="label">9.11.24. </span>Eine Nachricht ist das erste Objekt auf ihrer Speicherseite</h3>
+<p class="para"><code class="methodname">Cluster.send</code> sendet die Region der
+        Speicherseite, auf der die Nachricht liegt. Ein
+        <code class="classname">ClusterJob</code> oder ein
+        <code class="classname">ClusterResult</code> wird deshalb zuerst angelegt, auf
+        einer frischen Speicherseite, und bekommt seine Vektoren danach, auf
+        dieser Seite. Eine Nachricht, die nach ihren Teilen gebaut würde, ließe
+        diese auf einer anderen Seite zurück, die nicht mit verschickt wird. Bei
+        den Nachrichten, die ein Programm selbst sendet, setzt der Compiler
+        dasselbe durch, indem er einen Namen als Argument des Sendens ablehnt
+        (<a class="xref" href="scaling-machines.htm#scaling-machines-messages">Abschnitt 9.4, „Eine Nachricht ist eine Region“ im Buch <cite>Benutzerhandbuch</cite></a>); im Laufzeitsystem sorgt
+        nichts außer dieser Reihenfolge dafür.</p>
+</section>
+<section id="dev-scaling-must-alone" class="section">
+<h3 class="title"><span class="label">9.11.25. </span>Eine Prüfung, die von gemessener Zeit abhängt, läuft allein</h3>
+<p class="para">Ob sich eine Schleife gegabelt hat, wie oft der Pool Arbeit bekam,
+        ob ein Aufruf gestohlen wurde, ob eine schwere Schleife an die Helfer
+        ging: All das richtet sich nach der Uhr, und ein Kern, den ein anderer
+        Test mitbenutzt, verschiebt es. Ein Testprogramm in
+        <code class="filename">tests/<wbr>fiber/</code>, für dessen Ergebnis solche Dinge gezählt werden,
+        sagt das mit einer Zeile <code class="literal">; Isolated:</code> und wird nach
+        den anderen ausgeführt, eines nach dem anderen;
+        <code class="filename">tools/<wbr>bar.sh</code> geht weiter und führt diese
+        Testprogramme und <code class="filename">tests/<wbr>cluster/<wbr>run.sh</code> nach allem
+        aus, was es nebeneinander laufen lässt. Ein neues Testprogramm, das eine
+        Anzahl von Gabelungen, Einreichungen oder gestohlenen Aufrufen
+        zusichert, bekommt diese Zeile und lässt viel Abstand zwischen dem,
+        was es zusichert, und der Schwelle: Die Testprogramme für die Weiche
+        der Karte lassen nach beiden Seiten einen Faktor zehn.</p>
+</section>
+</section>
+<section id="dev-scaling-tests" class="section">
+<h2 class="title"><span class="label">9.12. </span>Die Suiten</h2>
+<p class="para">Jede nimmt den zu testenden Compiler als Argument; wie sie zusammen
+      ausgeführt werden, ist das Thema von
+      <a class="xref" href="dev-testing.htm">Kapitel 4</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>task-<wbr>plan/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Plätze, auf die eine Runde schreiben darf: der Bericht von
+            <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> über ein Testprogramm mit einer
+            Schleife für jede Form, jede Entscheidung anhand ihrer Zeile und die
+            Ausgabe des Programms mit einem Worker und mit allen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>fiber/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Alles aus
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>fiber<wbr>.scaly</code> und der
+            Treiber, ein Programm für jeden Fall, gesteuert von
+            <code class="filename">tests/<wbr>fiber/<wbr>run.py</code>: Jedes Testprogramm wird
+            gebaut, ausgeführt und an den Zeilen in seinem Kopf geprüft –
+            <code class="literal">; Expected:</code> für das, was es ausgibt,
+            <code class="literal">; ExpectedExit:</code>,
+            <code class="literal">; ExpectedErr:</code>,
+            <code class="literal">; Timeout:</code>,
+            <code class="literal">; Isolated:</code> und
+            <code class="literal">; NotOnWindows:</code>, womit ein Testprogramm dort
+            namentlich und mit seinem Grund übersprungen wird. Die
+            Testprogramme, deren Namen mit <code class="literal">parallel_</code> und
+            <code class="literal">parfor_</code> beginnen, gehören zum Treiber, die mit
+            <code class="literal">forkjoin_</code> zur Rekursion, die mit
+            <code class="literal">taskpool</code> und <code class="literal">taskgroup</code> zum
+            Pool; die übrigen betreffen Fibers, den Scheduler, Kanäle, Threads
+            und Sockets. <code class="filename">tests/<wbr>fiber/<wbr>bench/</code> ist ein Server
+            mit zehntausend Verbindungen, den ein eigenes Skript ausführt und
+            nicht die Suite.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-3" class="indexterm"></span><code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Der Bericht von <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> über
+            <code class="filename">tests/<wbr>gpu-<wbr>plan/<wbr>fixture<wbr>.scaly</code>, als Ganzes und
+            Urteil für Urteil.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>gpu/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Quelltexte der Kernel als Text; die Stellen, an denen der
+            Emitter die Karte fragt; und auf einem Rechner mit einem Metal-Gerät
+            jedes Programm mit erzwungener und mit ausgeschalteter Karte, wobei
+            das Ablaufprotokoll der Karte an den Anzahlen im Kopf des
+            Testprogramms geprüft wird (<code class="literal">; cards:</code>,
+            <code class="literal">; declines:</code>,
+            <code class="literal">; no<span class="nb">-r</span>ounds:</code>,
+            <code class="literal">; expect<span class="nb">-r</span>c:</code>), dann die sich selbst überlassene
+            Weiche (<code class="filename">tests/<wbr>gpu<span class="nb">/g</span>ate/</code>), dann dasselbe über
+            wgpu-native (<code class="filename">tests/<wbr>gpu/<wbr>webgpu/</code>). Die Teile, die
+            eine Karte brauchen, werden ohne Metal-Gerät namentlich
+            übersprungen, die über WebGPU ohne wgpu-native.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-5" class="indexterm"></span><code class="filename">tests/<wbr>gpu/<wbr>web/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Kernel und die Programme in einem Browser: jeder Lauf, den
+            die native Suite über wgpu-native gemacht hat, aufgezeichnet mit
+            <code class="envar">SCALY_<wbr>GPU_DUMP</code> und vom WebGPU des Browsers
+            wiederholt; die für wasm32 gebauten Programme in einer Seite, mit
+            ausgeschalteter, erzwungener und der Weiche überlassener Karte; der
+            Compiler in der Seite; die Kerne einer Seite; und die Selbsttests
+            der beiden Showcases (<code class="filename">web<span class="nb">/f</span>ractals/</code>,
+            <code class="filename">web<span class="nb">/c</span>luster/</code>). Die Suite gehört nicht zur
+            Messlatte: Sie braucht einen Chrome mit WebGPU, wgpu-native und node
+            und wird namentlich übersprungen, wenn eines davon fehlt.
+            Ausgeführt wird sie nach einer Änderung am WGSL, das der Compiler
+            ausgibt, an den Hosts der Seite oder an
+            <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>wasm.c</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-6" class="indexterm"></span><code class="filename">tests/<wbr>cluster/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Regionen über die Leitung, Knoten und Kanäle, ein Knoten, der
+            mittendrin abgebrochen wird, zwei Builds, die einander ablehnen, ein
+            Training auf mehreren Knoten, dessen Loss Bit für Bit der eines
+            einzelnen Knotens ist und das auch dann zu Ende läuft, wenn ein
+            Worker abgebrochen wird; dann die Helfer: mit demselben Schlüssel
+            gefunden, mit einem anderen nicht gefunden, Runden, die mit
+            <code class="literal">SCALY_<wbr>CLUSTER=on</code> hinausgeschickt werden, ein
+            Helfer, der abgebrochen wird, während er rechnet, das sich selbst
+            überlassene Kostenmodell, Helfer, die mit ihrem Port genannt werden,
+            Fehler, Zeilen, aufbewahrte Puffer. Alles läuft auf der
+            Loopback-Schnittstelle eines einzigen Rechners, mit einem eigenen
+            Benutzerverzeichnis, damit kein Schlüssel des Benutzers gelesen
+            wird. Der Teil mit zwei Arten von Prozessoren wird namentlich
+            übersprungen, wenn der Rechner kein arm64-Mac mit Rosetta 2
+            ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-7" class="indexterm"></span><code class="filename">tests/<wbr>selfscale/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Eine Messung, keine Kontrolle, und nicht Teil der Messlatte: kleine
+            Programme, die ohne jeden Gedanken an Kerne geschrieben sind, jedes
+            in abwechselnden Paaren mit <code class="literal">SCALY_<wbr>WORKERS=1</code> und
+            mit dem ganzen Pool ausgeführt. Die Suite berichtet Zeiten und den
+            Faktor dazwischen; ihr Status ist nur dann 1, wenn sich ein Programm
+            nicht bauen lässt oder die beiden Seiten verschiedene Zeilen
+            ausgeben. Das Laufzeitarchiv sollte dafür mit Optimierung gebaut
+            sein, sonst sind beide Seiten langsamer als ein Release.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="dev-scaling-tests-indexterm-8" class="indexterm"></span><code class="filename">tests/<wbr>book/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Die Programme aus dem Teil des Benutzerhandbuchs über das
+            Skalieren: Jedes wird zweimal ausgeführt, mit dem Pool und mit einem
+            Worker, und muss beide Male ausgeben, was das Buch zeigt; die
+            Mitschriften mit <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> und
+            <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> werden Befehl für Befehl
+            ausgeführt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-memory.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Speicher in Regionen</span></a><a rel="next" class="next" href="dev-emitter.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 10. Vom Plan zum Programm</span></a></nav>
+</footer>
+</body>
+</html>

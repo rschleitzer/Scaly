@@ -546,7 +546,9 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">Der Absatz der Schreibmarke wird die Überschrift eines neuen Abschnitts; der Abschnitt eine Ebene tiefer oder weniger tief; ob die Schreibmarke in einem Abschnitt steht; die Namen, die ein hier erzeugter Abschnitt haben könnte.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">entry()</code><span id="editor-api-blocks-indexterm-9" class="indexterm"></span>, <code class="code">leave_<wbr>entry()</code><span id="editor-api-blocks-indexterm-10" class="indexterm"></span>, <code class="code">in_entry()</code><span id="editor-api-blocks-indexterm-11" class="indexterm"></span></td>
-<td class="entry">Der Absatz der Schreibmarke wird ein Begriff mit einem leeren Absatz darunter, oder in einem Eintrag folgt ein neuer Eintrag; der Eintrag, in Absätze aufgelöst.</td>
+<td class="entry">Der Absatz der Schreibmarke wird ein Begriff mit einem leeren Absatz darunter, oder
+              in einem Eintrag folgt ein neuer Eintrag; der Eintrag, in
+              Absätze aufgelöst; ob die Schreibmarke in einem Eintrag steht.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">insert_<wbr>table(rows, columns)</code><span id="editor-api-blocks-indexterm-12" class="indexterm"></span></td>
 <td class="entry">Eine Tabelle aus leeren Zellen hinter dem Absatz der Schreibmarke, die Schreibmarke in ihrer ersten Zelle.</td>
@@ -555,7 +557,9 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">Eine Tabellenzeile darunter (1) oder darüber (−1), eine Spalte rechts oder links; die Tabellenzeile oder die Spalte der Schreibmarke verschwindet, die letzte mitsamt der Tabelle.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">tab(direction)</code><span id="editor-api-blocks-indexterm-17" class="indexterm"></span>, <code class="code">in_table()</code><span id="editor-api-blocks-indexterm-18" class="indexterm"></span></td>
-<td class="entry">In die nächste Zelle oder die davor, ihr Inhalt ausgewählt; hinter der letzten Zelle kommt eine Tabellenzeile herein.</td>
+<td class="entry">In die nächste Zelle oder die davor, ihr Inhalt ausgewählt; hinter
+              der letzten Zelle kommt eine Tabellenzeile herein; ob die
+              Schreibmarke in einer Zelle einer Tabelle steht.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">toggle_<wbr>border()</code><span id="editor-api-blocks-indexterm-19" class="indexterm"></span>, <code class="code">border_now()</code><span id="editor-api-blocks-indexterm-20" class="indexterm"></span></td>
 <td class="entry">Die Linien der Tabelle der Schreibmarke, umgeschaltet; ob sie welche hat.</td>

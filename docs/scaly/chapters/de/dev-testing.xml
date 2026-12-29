@@ -1,0 +1,1758 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-testing">
+  <title>Die Messlatte und die Suiten</title>
+  <para><indexterm><primary>Tests</primary><secondary>die Suiten</secondary></indexterm>Hier
+    wird nichts mit einem Framework getestet. Eine Suite ist ein Verzeichnis
+    unter <filename>tests/</filename> mit einem Skript
+    <filename role="made">run.sh</filename>, das einen Compiler
+    entgegennimmt, damit Programme baut, sie ausführt und eine
+    zusammenfassende Zeile ausgibt. Ein Test ist ein Programm – ein
+    Testprogramm –, in dessen eigenen Kommentaren steht, was es ausgeben oder
+    wie es enden muss. <filename>tools/bar.sh</filename>, die Messlatte, baut
+    den Compiler aus dem Quellbaum und lässt fast alle Suiten nebeneinander
+    laufen. Dieses Kapitel sagt Schritt für Schritt, was die Messlatte tut.
+    Es führt jeden Eintrag von <filename>tests/</filename> auf: was er
+    sichert, was er braucht und ob die Messlatte ihn ausführt. Es erklärt die
+    Arten von Testprogrammen und ihre Markierungen. Am Ende stehen die
+    Regeln, an die sich eine Suite hält, und wie man für etwas Neues einen
+    Test wählt. Wie man ein eigenes Programm mit
+    <command>scaly test</command> testet, steht in <xref linkend="testing"/>.</para>
+
+  <section xml:id="dev-testing-bar">
+    <title>Die Messlatte</title>
+    <para><indexterm significance="preferred"><primary>Messlatte</primary></indexterm><indexterm significance="preferred"><primary><filename>tools/bar.sh</filename></primary></indexterm>Die
+      Messlatte ist ein einziger Befehl, der in der Wurzel des Quellbaums
+      ausgeführt wird:</para>
+    <programlisting language="sh">tools/bar.sh            # all of it
+tools/bar.sh --quick    # the TypeScript port at its first stage only, without its case yardsticks</programlisting>
+    <para>Sie hat zwei Phasen. Die erste baut den Compiler und läuft
+      nacheinander ab, denn jeder Schritt liefert dem nächsten, was dieser
+      braucht. Die zweite führt die Suiten in Bahnen aus, die zugleich
+      starten; innerhalb einer Bahn laufen die Schritte nacheinander. Sind
+      die Bahnen zu Ende, folgen drei Schritte, die vom Zeitverhalten
+      abhängen. Der Exit-Status ist nur dann 0, wenn jeder Schritt bestanden
+      ist.</para>
+
+    <section xml:id="dev-testing-bar-step">
+      <title>Ein Schritt</title>
+      <para><indexterm><primary>Messlatte</primary><secondary>ein Schritt und sein Protokoll</secondary></indexterm><indexterm><primary><envar>BAR_LOG</envar></primary></indexterm>Alles,
+        was die Messlatte ausführt, geht durch ihre Funktion
+        <function>step</function>: ein Name und ein Befehl. Die Ausgabe des
+        Befehls wird samt der Standardfehlerausgabe in die Datei
+        <filename role="made"><replaceable>Name</replaceable>.log</filename>
+        im Verzeichnis der Protokolle dieses Laufs geschrieben. Das ist
+        <envar>BAR_LOG</envar>, sonst ein neues Verzeichnis, das die
+        Messlatte unter <filename role="made">/tmp</filename> anlegt und in
+        ihrer ersten Zeile nennt. Danach gibt der Schritt eine Zeile aus:
+        seinen Namen, <literal>ok</literal> oder
+        <literal>FAIL(</literal><replaceable>Status</replaceable><literal>)</literal>,
+        die Sekunden, die er gebraucht hat, und die letzte nicht leere Zeile
+        seines Protokolls, nach neunzig Zeichen abgeschnitten. Eine
+        bestandene Suite endet mit ihrer zusammenfassenden Zeile; die
+        Messlatte zeigt also diese Zeile. Zeigt die Zeile eines Schritts etwas anderes,
+        so hat die Suite ihre Fehlschläge unter der Zusammenfassung
+        aufgeführt, oder sie ist – bei einer Meldung eines Linkers, einer
+        Zeile eines Builds – vor ihrem Ende stehen geblieben. Das Übrige
+        steht im Protokoll.</para>
+      <para><indexterm><primary>Messlatte</primary><secondary>ihr Build-Cache</secondary></indexterm>Die
+        Messlatte exportiert <envar>SCALY_CACHE</envar> als das Verzeichnis
+        <filename role="made">cache</filename> neben den Protokollen: Alle
+        Suiten des Laufs teilen sich einen Build-Cache des Werkzeugs, und im
+        Cache dessen, der die Messlatte laufen lässt, sammelt sich nicht für
+        jeden Compiler, den eine Messlatte baut, ein Eintrag an. Unter Linux
+        hängt sie <literal>glibc.malloc.hugetlb=0</literal> an
+        <envar>GLIBC_TUNABLES</envar> an: Der Compiler belegt seine
+        Speicherseiten nur dünn, und mit Transparent Huge Pages kostet das
+        etwa doppelt so viel Speicher; die Bahnen aber laufen nebeneinander.</para>
+    </section>
+
+    <section xml:id="dev-testing-bar-phase1">
+      <title>Phase 1: Der Compiler</title>
+      <para><indexterm><primary>Messlatte</primary><secondary>Phase 1</secondary></indexterm>Fünf
+        Schritte in dieser Reihenfolge. Der erste, der fehlschlägt, beendet
+        die Messlatte mit <literal>bar: phase 1 FAILED</literal> (Phase 1
+        fehlgeschlagen), und keine Suite wird ausgeführt.</para>
+      <variablelist>
+        <varlistentry>
+          <term><literal>mkp</literal></term>
+          <listitem>
+            <para><filename>mkp</filename> erzeugt aus der Grammatik und den
+              Testdokumenten den Parser, den Syntaxbaum, die literaten Tests
+              und die erzeugten Abschnitte der Referenz
+              (<xref linkend="dev-grammar"/>).</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>bootstrap</literal></term>
+          <listitem>
+            <para><filename>tools/bootstrap.sh</filename> baut den Compiler
+              aus dem Quellbaum mit dem Compiler, der aus dem Seed gebaut
+              wurde, und der so entstandene Compiler baut sich selbst:
+              <filename role="made">/tmp/scalyc_stage2</filename>. Die
+              Messlatte verlässt sich nicht allein auf den Status: Das
+              Protokoll muss eine Zeile enthalten, die mit
+              <literal>bootstrap: OK</literal> beginnt, und es darf
+              <literal>Emitter:</literal> nicht enthalten, das Kennzeichen
+              eines Abbruchs im Emitter.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>seed</literal></term>
+          <listitem>
+            <para><filename>tools/seed.sh</filename> erzeugt mit diesem
+              Compiler den Seed in einem Verzeichnis neben den Protokollen
+              und prüft ihn: den Fixpunkt und die Programme von
+              <filename>tests/aot/</filename>
+              (<xref linkend="dev-testing-aot"/>). Dann vergleicht die
+              Messlatte die sieben Dateien des Seeds mit denen in
+              <filename>seed/</filename>; eine, die abweicht, wird dorthin
+              kopiert. <filename>trust/emit.sh</filename> schreibt den
+              Compiler auf dieselbe Weise als C++, und seine vier Dateien
+              werden nach <filename>trust/</filename> kopiert, soweit sie
+              abweichen. Wurde irgendeine Datei kopiert, so wird
+              <filename>seed/SHA256SUMS</filename> neu geschrieben. Das
+              Protokoll endet mit <literal>seed unchanged</literal> (Seed
+              unverändert) oder mit <literal>seed REFRESHED:</literal> (Seed
+              erneuert) und den Dateien. Das ist die Erneuerung des Seeds,
+              die fällig ist, wenn sich ändert, was der Compiler erzeugt
+              (<xref linkend="dev-seed"/>).</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>build</literal></term>
+          <listitem>
+            <para><filename>tools/build-from-seed.sh</filename> baut aus
+              diesem Seed
+              <filename role="made">scalyc/build/scalyc</filename> und
+              daneben das Werkzeug und den Sprachserver. Diesen Compiler
+              bekommt jede Suite der Phase 2 übergeben.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><literal>interfaces</literal></term>
+          <listitem>
+            <para><filename>tools/interfaces.sh</filename> schreibt mit
+              diesem Compiler die Schnittstellen der Pakete des Quellbaums in
+              den Cache; jede Bahn liest sie (<xref linkend="dev-modeler"/>).</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para><filename>tools/cycle.sh</filename> ist kein Schritt der
+        Messlatte: Der Fixpunkt, den <filename>tools/seed.sh</filename>
+        prüft, ist die strengere der beiden Prüfungen, und der Bootstrap ist
+        bei beiden derselbe.</para>
+      <para>Phase 1 ist der Teil der Messlatte, der in den Quellbaum
+        schreibt: die erzeugten Dateien, <filename>seed/</filename>,
+        <filename>trust/</filename> und
+        <filename role="made">scalyc/build/</filename>. Ist die Messlatte
+        nach einer Änderung am Emitter gelaufen, so gehört der erneuerte Seed
+        mit in den Commit.</para>
+    </section>
+
+    <section xml:id="dev-testing-bar-lanes">
+      <title>Phase 2: Die Bahnen</title>
+      <para><indexterm><primary>Messlatte</primary><secondary>die Bahnen</secondary></indexterm><indexterm><primary>Bahnen der Messlatte</primary></indexterm>Jede
+        Bahn ist eine Shell-Funktion, <function>lane_compiler</function>,
+        <function>lane_lsp</function>, <function>lane_dazzle</function>,
+        <function>lane_ports</function>, <function>lane_tscaly</function>,
+        die im Hintergrund gestartet wird und deren Ausgabe in eine eigene
+        Datei geht. In den Bahnen compiler, dazzle und ports beendet ein
+        Schritt, der fehlschlägt, seine Bahn nicht: Die folgenden Schritte
+        laufen, und die Bahn schlägt an ihrem Ende fehl.</para>
+      <variablelist>
+        <varlistentry>
+          <term>compiler</term>
+          <listitem>
+            <para>Die Schritte <literal>regress</literal>,
+              <literal>selfhosted</literal>, <literal>target</literal>,
+              <literal>wasm</literal>, <literal>fiber</literal>,
+              <literal>escape</literal>, <literal>pointer-report</literal>,
+              <literal>write-report</literal>, <literal>task-plan</literal>,
+              <literal>gpu-plan</literal>, <literal>gpu</literal>,
+              <literal>math</literal>, <literal>tensor</literal>,
+              <literal>abi</literal>, <literal>published</literal>,
+              <literal>debuginfo</literal> und <literal>trust</literal> in
+              dieser Reihenfolge. Bis auf drei führt jeder die Suite dieses
+              Namens unter <filename>tests/</filename> aus und übergibt ihr
+              <filename role="made">scalyc/build/scalyc</filename>.
+              <literal>abi</literal> nimmt keinen Compiler entgegen.
+              <literal>published</literal> ist
+              <filename>tools/published.sh</filename>: Eine Version eines
+              Pakets, die veröffentlicht wurde, ist in der Arbeitskopie noch
+              so, wie sie in dem Commit war, der für sie verzeichnet ist
+              (<xref linkend="dev-packages"/>). <literal>trust</literal> ist
+              <filename>trust/check.sh</filename>: Der Compiler, der aus dem
+              C++ in <filename>trust/</filename> gebaut ist, erzeugt den Seed
+              Byte für Byte (<xref linkend="dev-seed"/>); unter Windows
+              meldet die Bahn <literal>SKIP trust (a POSIX build)</literal>.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>lsp</term>
+          <listitem>
+            <para><filename>tests/lsp/run.sh</filename>, wobei zwei Variablen
+              gesetzt sind. <envar>SCALYLS_PREBUILT</envar> nennt den
+              Sprachserver, den Phase 1 gebaut hat, damit die Suite keinen
+              eigenen baut. <envar>SCALYLS_BUDGET_MS</envar> hebt die Zeit,
+              die der Server einer Anfrage gibt, auf 300 000 Millisekunden
+              an: Das Budget ist für einen Rechner bemessen, der nichts
+              anderes tut. Neben den anderen Bahnen überschreitet eine
+              Anfrage über den ganzen Quellbaum dieses Budget und wird leer
+              beantwortet.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>dazzle</term>
+          <listitem>
+            <para><indexterm><primary><envar>DAZZLE_REPO</envar></primary></indexterm>Die
+              DSSSL-Satzmaschine hat ein eigenes Repository; es wird neben
+              diesem erwartet oder dort, wohin <envar>DAZZLE_REPO</envar>
+              zeigt. Ist es da, so meldet die Bahn zuerst, auf welchem Commit
+              es steht und ob <filename>tools/dazzle.pin</filename> einen
+              anderen nennt. Der Schritt <literal>dazzle</literal> führt das
+              <filename role="made">tests/run.sh</filename> jenes Repositorys
+              selbst aus, mit dem Compiler dieses Quellbaums und unter
+              <envar>SCALY_POISON</envar>; der Schritt
+              <literal>dazzle-codegen</literal> ist
+              <filename>tests/dazzle/codegen/run.sh</filename>. Ohne die
+              Arbeitskopie gibt die Bahn eine Zeile aus, die mit
+              <literal>SKIP dazzle, dazzle-codegen</literal> beginnt und
+              sagt, wohin sie zu klonen ist.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>ports</term>
+          <listitem>
+            <para>Die Suiten der Pakete sowie die des Werkzeugs und der
+              Bücher: <literal>http</literal>, <literal>json</literal>,
+              <literal>compress</literal>, <literal>sqlite</literal>,
+              <literal>tds</literal>, <literal>tls</literal>,
+              <literal>h3</literal>, <literal>pg</literal>,
+              <literal>redis</literal>, <literal>tool</literal>,
+              <literal>tour</literal>, <literal>book</literal>,
+              <literal>mlbook</literal>.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>tscaly</term>
+          <listitem>
+            <para><indexterm><primary><envar>TSCALY_REPO</envar></primary></indexterm>Die
+              TypeScript-Portierung, ebenfalls ein eigenes Repository
+              (<envar>TSCALY_REPO</envar>, sonst neben diesem), getestet mit
+              dem Compiler dieses Quellbaums: ihre Suite auf der zweiten
+              Stufe – mit <option>--quick</option> auf der ersten – und, ohne
+              <option>--quick</option>, ihre beiden Maßstäbe über Testfälle
+              nebeneinander. Ist die Anzahl der Einheiten mit
+              <literal>UNEXPLAINED</literal> oder die Anzahl von
+              <literal>CRASH</literal> nicht null, so schlägt die Bahn fehl.
+              Ohne die Arbeitskopie: <literal>SKIP tscaly</literal>,
+              namentlich. <filename>tools/tscaly.pin</filename> nennt den
+              Commit, mit dem die Messlatte des Quellbaums zuletzt bestanden
+              war.</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Die Bahn tscaly beginnt mit dem größten Kompiliervorgang der
+        Messlatte, und auch die Bahnen lsp und dazzle beginnen mit ihrem
+        jeweils größten. Deshalb warten diese beiden, und mit ihnen die Bahn
+        ports (<function>await_tscaly_build</function>), bis die Suite der
+        Portierung ihr Paket kompiliert hat oder bis der erste Schritt der
+        Bahn tscaly vorbei ist oder übersprungen wurde. Die Bahnen dazzle, ports und
+        tscaly heben zuerst die Grenze des Stacks an
+        (<literal>ulimit -s 65520</literal>).</para>
+      <para><indexterm><primary><envar>BAR_VSCODE_SCENARIO</envar></primary></indexterm>Eine
+        sechste Bahn, <literal>vscode</literal>, läuft nur ohne
+        <option>--quick</option> und nur, wenn sowohl
+        <envar>BAR_VSCODE_SCENARIO</envar> als auch
+        <envar>BAR_VSCODE_BASELINE</envar> gesetzt sind: Sie baut das
+        Benchmark-Programm der Portierung und führt das Szenario einmal aus.
+        Die ersten Zeilen der Ausgabe – so viele, wie
+        <envar>BAR_VSCODE_LINES</envar> angibt, sonst so viele, wie die
+        Vergleichsausgabe hat – müssen die der Vergleichsausgabe sein.</para>
+    </section>
+
+    <section xml:id="dev-testing-bar-tail">
+      <title>Was am Ende allein läuft</title>
+      <para><indexterm><primary>Messlatte</primary><secondary>was allein läuft</secondary></indexterm>Sind
+        alle Bahnen zu Ende, so laufen drei Schritte nacheinander, ohne dass
+        etwas neben ihnen läuft: <literal>cluster</literal>
+        (<filename>tests/cluster/run.sh</filename>), dessen Programme eine
+        begrenzte Zeit aufeinander warten, sowie
+        <literal>fiber-alone</literal> und <literal>wasm-alone</literal>, die
+        jene Testprogramme der Suiten fiber und wasm ausführen, die mit
+        <literal>; Isolated:</literal> markiert sind. Die Bahn compiler hat
+        sie gebaut und in einem Verzeichnis abgelegt
+        (<envar>FIBER_DEFER</envar>, <envar>WASM_DEFER</envar>); den Grund
+        nennt <xref linkend="dev-testing-fiber"/>.</para>
+      <para>Dann gibt die Messlatte aus, was jede Bahn geschrieben hat, dazu
+        die Sekunden beider Phasen mit <literal>PASS</literal> oder
+        <literal>FAIL</literal> und die höchste Belegung des
+        Auslagerungsspeichers, die sie gesehen hat: Neben dem Lauf schreibt
+        eine Schleife alle zehn Sekunden eine Zeile über den Speicher des
+        Rechners in die Datei <filename role="made">memory.txt</filename> im
+        Verzeichnis der Protokolle. Ein Rechner, der unter den Bahnen Speicher auslagert,
+        misst nichts.</para>
+    </section>
+
+    <section xml:id="dev-testing-bar-smaller">
+      <title>Weniger als die Messlatte</title>
+      <para><indexterm><primary><command>./build.sh test</command></primary></indexterm>Jede
+        Suite lässt sich für sich ausführen, mit einem Compiler als Argument.
+        So geht man vor, während man an einem Stück arbeitet:</para>
+      <programlisting language="sh">tools/bootstrap.sh                        # the compiler from the tree: /tmp/scalyc_stage2
+tests/regress/run.sh                      # ... is what most suites take by default
+tests/selfhosted/run.sh /tmp/scalyc_stage2 choose</programlisting>
+      <para><filename>tools/bootstrap.sh</filename> mit
+        <option>--stage1</option> hört nach der ersten Stufe auf,
+        <filename role="made">/tmp/scalyc_stage1</filename>, die bereits der
+        neue Compiler ist. Diesen nennt man der Suite dann ausdrücklich, denn
+        in diesem Modus wird
+        <filename role="made">/tmp/scalyc_stage2</filename> entfernt.
+        <command>./build.sh test</command> baut aus dem Seed und führt die
+        Suiten regress, selfhosted, target und fiber mit
+        <filename role="made">scalyc/build/scalyc</filename> aus – dem
+        Compiler des eingecheckten Seeds, nicht dem des Quellbaums
+        (<xref linkend="dev-testing-must-compiler"/>).</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-testing-suites">
+    <title>Die Suiten</title>
+    <para><indexterm><primary>Suiten</primary><secondary>die Tabelle aller</secondary></indexterm>Jeder
+      Eintrag von <filename>tests/</filename> in der Reihenfolge des
+      Verzeichnisses. Die letzte Spalte nennt die Bahn und den Schritt der
+      Messlatte oder sagt, dass die Messlatte den Eintrag nicht ausführt.
+      „Braucht“ nennt, was die Suite außer einem gebauten Compiler, bash und dem
+      C-Compiler eines Builds (<xref linkend="dev-building"/>) braucht; was
+      eine Suite meldet, wenn etwas davon fehlt, steht in
+      <xref linkend="dev-testing-must-skip"/>.</para>
+    <informaltable xml:id="dev-testing-suites-table">
+      <tgroup cols="4">
+        <colspec colwidth="19*"/>
+        <colspec colwidth="41*"/>
+        <colspec colwidth="24*"/>
+        <colspec colwidth="16*"/>
+        <thead>
+          <row>
+            <entry>Eintrag</entry>
+            <entry>Was er sichert</entry>
+            <entry>Braucht</entry>
+            <entry>In der Messlatte</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename>tests/abi/</filename><indexterm><primary><filename>tests/abi/</filename></primary></indexterm></entry>
+            <entry>die <code>extern</code>-Deklarationen, geprüft an dem C, für das sie stehen: die Breite eines Ergebnisses, die Breiten der Parameter (festgelegt ist die Anzahl der Abweichungen), ein zweimal deklariertes Symbol, ein bloßes <code>long</code> in den eigenen C-Dateien des Quellbaums und dieselben Breiten für wasm32</entry>
+            <entry>python3; für die Breiten die Header von C und die von LLVM, für wasm32 ein wasi-sdk – fehlt etwas, wird der betreffende Teil namentlich übersprungen</entry>
+            <entry>compiler: <literal>abi</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/agents/</filename><indexterm><primary><filename>tests/agents/</filename></primary></indexterm></entry>
+            <entry>jedes Programm aus <filename>docs/website/AGENTS.md</filename> läuft unter <command>scaly run</command>, endet und gibt aus, wie es in der Datei steht</entry>
+            <entry>ein <command>scaly</command> – ohne Angabe das installierte im Suchpfad –, python3</entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/aot/</filename><indexterm><primary><filename>tests/aot/</filename></primary></indexterm></entry>
+            <entry>das AOT-Korpus: kleine Programme auf dem ganzen Weg bis zum gelinkten Binärprogramm; die Ausgabe, die jedes liefern muss, steht in seinen Kommentaren (<xref linkend="dev-testing-aot"/>)</entry>
+            <entry>nichts weiter</entry>
+            <entry>kein eigener Schritt: Der Schritt <literal>seed</literal> führt es aus</entry>
+          </row>
+          <row>
+            <entry><filename>tests/book/</filename><indexterm><primary><filename>tests/book/</filename></primary></indexterm></entry>
+            <entry>die Programme aus den Kapiteln des Benutzerhandbuchs über das Skalieren geben aus, was die Bildschirmausgabe unter jedem zeigt, mit dem Pool der Worker und mit einem einzigen Worker; eine Mitschrift wird Befehl für Befehl ausgeführt</entry>
+            <entry>python3</entry>
+            <entry>ports: <literal>book</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/card/</filename><indexterm><primary><filename>tests/card/</filename></primary></indexterm></entry>
+            <entry>Vektoren, die auf der Grafikkarte einer Seite liegen: jedes Programm für diesen Rechner und für den Browser gebaut, wobei die Seite ausgibt, was das native Programm ausgibt</entry>
+            <entry>ein Chrome mit WebGPU, ein wasi-sdk, node; fehlt eines davon, wird die Suite namentlich übersprungen</entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/choose.sgm</filename>, <filename>tests/controlflow.sgm</filename>, <filename>tests/definitions.sgm</filename>, <filename>tests/expressions.sgm</filename></entry>
+            <entry>die literaten Tests: Prosa und Tests in je einem Dokument, aus denen <filename>mkp</filename> <filename>tests/selfhosted/</filename> und vier Dateien mit Abschnitten für die Referenz erzeugt (<xref linkend="dev-testing-literate"/>)</entry>
+            <entry>eine DSSSL-Satzmaschine, für das Erzeugen</entry>
+            <entry>nein: Es sind Quellen; der Schritt <literal>mkp</literal> erzeugt daraus</entry>
+          </row>
+          <row>
+            <entry><filename>tests/cluster/</filename><indexterm><primary><filename>tests/cluster/</filename></primary></indexterm></entry>
+            <entry>Regionen, die zwischen Prozessen gesendet werden, und Runden einer Schleife, die Helfer ausführen: Hin- und Rückwege in einem Prozess und über TCP auf der Loopback-Schnittstelle, eine gewaltsam beendete Gegenstelle, zwei Builds, die einander ablehnen, verteiltes Training, geprüft an dem eines einzelnen Knotens (<xref linkend="dev-scaling"/>)</entry>
+            <entry>nichts weiter; der Fall mit zwei Prozessoren braucht einen arm64-Mac mit Rosetta 2 und wird anderswo namentlich übersprungen</entry>
+            <entry>am Ende, allein: <literal>cluster</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/compress/</filename><indexterm><primary><filename>tests/compress/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>compress</literal></entry>
+            <entry>libdeflate; fehlt es, wird die Suite namentlich übersprungen</entry>
+            <entry>ports: <literal>compress</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/cpp/</filename><indexterm><primary><filename>tests/cpp/</filename></primary></indexterm></entry>
+            <entry>den C++-Emitter, geprüft am LLVM-Emitter: Seine eigenen Programme, das AOT-Korpus und jene Teile des Regressionskorpus, die für sich laufen, werden auf beide Arten gebaut und müssen dasselbe ausgeben und gleich enden (<xref linkend="dev-emitter"/>)</entry>
+            <entry>ein C++-Compiler (<envar>CXX</envar>)</entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/dazzle/</filename><indexterm><primary><filename>tests/dazzle/codegen/</filename></primary></indexterm></entry>
+            <entry>eine Suite, <filename>tests/dazzle/codegen/</filename>: Die Satzmaschine führt jeden Generator, den <filename>mkp</filename> ausführt, in einem temporären Verzeichnis aus, und jede erzeugte Datei, die die Kontrolle aufführt, gleicht Byte für Byte der eingecheckten (<xref linkend="dev-grammar"/>)</entry>
+            <entry>die Arbeitskopie der Satzmaschine; fehlt sie, wird die Suite namentlich übersprungen</entry>
+            <entry>dazzle: <literal>dazzle-codegen</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/debuginfo/</filename><indexterm><primary><filename>tests/debuginfo/</filename></primary></indexterm></entry>
+            <entry><option>-g</option>: Bindungen, Parameter und Zeichenketten gelangen in die Debug-Information, ein Build ohne die Option enthält keine; im Debugger gelesene Werte, und der Debugger so gesteuert, wie ein Editor ihn steuert (<xref linkend="dev-emitter"/>)</entry>
+            <entry><command>llvm-dwarfdump</command> (unter Windows <command>llvm-pdbutil</command>); fehlt es, wird die Suite namentlich übersprungen. <command>lldb</command>, <command>lldb-dap</command> und python3 für die letzten beiden Teile</entry>
+            <entry>compiler: <literal>debuginfo</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/escape/</filename><indexterm><primary><filename>tests/escape/</filename></primary></indexterm></entry>
+            <entry>die Escape-Prüfung: Programme, die der Compiler ablehnen muss, und Programme, die er annehmen muss (<xref linkend="dev-testing-escape"/>)</entry>
+            <entry>python3</entry>
+            <entry>compiler: <literal>escape</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/fiber/</filename><indexterm><primary><filename>tests/fiber/</filename></primary></indexterm></entry>
+            <entry>die Fibers des Laufzeitsystems und was darauf aufbaut: Kanäle, den Scheduler, Sockets, Threads, den Pool, parallele Schleifen und ihre Fehler (<xref linkend="dev-testing-fiber"/>)</entry>
+            <entry>python3</entry>
+            <entry>compiler: <literal>fiber</literal>; am Ende: <literal>fiber-alone</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/gpu/</filename><indexterm><primary><filename>tests/gpu/</filename></primary></indexterm></entry>
+            <entry><option>--gpu</option>: der Quelltext des Kernels für beide Arten von Karten, als Text festgelegt; jedes Programm gibt mit der Karte aus, was es ohne sie ausgibt. Das Verzeichnis <filename>tests/gpu/web/</filename> darin ist eine eigene Suite, in einem Browser (<xref linkend="dev-testing-outside"/>)</entry>
+            <entry>ein Metal-Gerät für die Läufe auf der Karte, wgpu-native für die mit WebGPU; fehlt eines, werden seine Läufe namentlich übersprungen</entry>
+            <entry>compiler: <literal>gpu</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/gpu-plan/</filename><indexterm><primary><filename>tests/gpu-plan/</filename></primary></indexterm></entry>
+            <entry>den Bericht von <option>--gpu-plan</option>: welche parallele Schleife eine Karte ausführen könnte (<xref linkend="dev-testing-reports"/>)</entry>
+            <entry>nichts weiter</entry>
+            <entry>compiler: <literal>gpu-plan</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/h3/</filename><indexterm><primary><filename>tests/h3/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>h3</literal></entry>
+            <entry>ngtcp2 mit seinem Teil für OpenSSL, OpenSSL 3.5; fehlt eines, wird die Suite namentlich übersprungen. perl, für das Zeitlimit</entry>
+            <entry>ports: <literal>h3</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/http/</filename><indexterm><primary><filename>tests/http/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>http</literal>; außerdem müssen sich zwei Programme aus <filename>tools/bench/httparena/</filename> kompilieren lassen, die keine andere Suite baut</entry>
+            <entry>perl, für das Zeitlimit</entry>
+            <entry>ports: <literal>http</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/install/</filename><indexterm><primary><filename>tests/install/</filename></primary></indexterm></entry>
+            <entry>die öffentlichen Installationsskripte: die Archive, aus diesem Quellbaum hergestellt und unter einem temporären Präfix installiert, und was ein Neuling mit dem Ergebnis tut (<xref linkend="dev-release"/>)</entry>
+            <entry>was ein Release-Build braucht</entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/jit/</filename><indexterm><primary><filename>tests/jit/</filename></primary></indexterm></entry>
+            <entry>zwei Programme, die mit <option>--jit</option> im Prozess des Compilers laufen: eines, das dort Werte anlegt, und eines, das die Argumente seines <function>main</function> liest</entry>
+            <entry>perl</entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/json/</filename><indexterm><primary><filename>tests/json/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>json</literal></entry>
+            <entry>nichts weiter</entry>
+            <entry>ports: <literal>json</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/lsp/</filename><indexterm><primary><filename>tests/lsp/</filename></primary></indexterm></entry>
+            <entry>den Sprachserver: seinen Build, seine Unit-Tests und Anfragen, die ihm so geschickt werden, wie ein Editor sie schickt (<xref linkend="dev-lsp"/>)</entry>
+            <entry>die Bibliothek von LLVM zum Linken, python3</entry>
+            <entry>lsp: <literal>lsp</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/math/</filename><indexterm><primary><filename>tests/math/</filename></primary></indexterm></entry>
+            <entry>die Funktionen von <filename>packages/scaly/0.2.1/scaly/math.scaly</filename>, geprüft an exakten Werten, und dieselben Bits von einem Build für einen anderen Prozessor</entry>
+            <entry>python3; für den zweiten Teil ein arm64-Mac mit Rosetta 2, anderswo namentlich übersprungen</entry>
+            <entry>compiler: <literal>math</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/mlbook/</filename><indexterm><primary><filename>tests/mlbook/</filename></primary></indexterm></entry>
+            <entry>das Buch „Maschinelles Lernen mit Scaly“: Seine Programme geben aus, was die Bildschirmausgaben zeigen, das deutsche Buch entspricht Abschnitt für Abschnitt dem englischen, seine Seiten und Formeln werden gesetzt, die Programme daneben geben aus, was sie ausgeben müssen</entry>
+            <entry>python3; die Satzmaschine für die Seiten, numpy, eine Datensammlung und node für einzelne Programme – fehlt etwas, wird der betreffende Teil namentlich übersprungen</entry>
+            <entry>ports: <literal>mlbook</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/pg/</filename><indexterm><primary><filename>tests/pg/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>pg</literal></entry>
+            <entry>OpenSSL 3; fehlt es, wird die Suite namentlich übersprungen. Ein Server für die Tests, die einen nennen (<envar>PGTEST_URL</envar>); ohne ihn wird jeder von ihnen namentlich übersprungen. perl, für das Zeitlimit</entry>
+            <entry>ports: <literal>pg</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/platform.sh</filename></entry>
+            <entry>keine Suite: was die Testskripte unter Windows anders machen; sie binden die Datei ein (<xref linkend="dev-testing-platform"/>)</entry>
+            <entry>–</entry>
+            <entry>nein: Die Suiten binden sie ein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/pointer-report/</filename><indexterm><primary><filename>tests/pointer-report/</filename></primary></indexterm></entry>
+            <entry>den Bericht von <option>--pointer-report</option> (<xref linkend="dev-testing-reports"/>)</entry>
+            <entry>nichts weiter</entry>
+            <entry>compiler: <literal>pointer-report</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/redis/</filename><indexterm><primary><filename>tests/redis/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>redis</literal></entry>
+            <entry>ein Server für die Tests, die einen nennen (<envar>REDISTEST_URL</envar>); ohne ihn wird jeder von ihnen namentlich übersprungen. perl, für das Zeitlimit</entry>
+            <entry>ports: <literal>redis</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/regress/</filename><indexterm><primary><filename>tests/regress/</filename></primary></indexterm></entry>
+            <entry>das Regressionskorpus: je ein Programm für alles, was der Compiler oder das Laufzeitsystem einmal falsch gemacht hat (<xref linkend="dev-testing-regress"/>)</entry>
+            <entry>python3</entry>
+            <entry>compiler: <literal>regress</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/selfhosted/</filename><indexterm><primary><filename>tests/selfhosted/</filename></primary></indexterm></entry>
+            <entry>die erzeugten literaten Tests, im Prozess des Compilers ausgeführt (<xref linkend="dev-testing-literate"/>)</entry>
+            <entry>perl</entry>
+            <entry>compiler: <literal>selfhosted</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/selfscale/</filename><indexterm><primary><filename>tests/selfscale/</filename></primary></indexterm></entry>
+            <entry>ein Maßstab, keine Kontrolle: Programme, die ohne jede Annotation geschrieben sind; ihre Zeit mit einem Worker wird mit der des Pools verglichen</entry>
+            <entry>python3; ein optimiertes Laufzeitarchiv</entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/sqlite/</filename><indexterm><primary><filename>tests/sqlite/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>sqlite</literal></entry>
+            <entry>libsqlite3; fehlt es, wird die Suite namentlich übersprungen</entry>
+            <entry>ports: <literal>sqlite</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/target/</filename><indexterm><primary><filename>tests/target/</filename></primary></indexterm></entry>
+            <entry><option>--target</option>: Von den Objektdateien für vier 64-Bit-Zielplattformen, zwei für Windows und eine für WebAssembly gehört jede zu der verlangten Zielplattform; ein Tripel, das keines ist, wird abgelehnt. <filename>tests/target/rosetta.sh</filename>, von Hand ausgeführt, linkt eine davon und führt sie aus</entry>
+            <entry><command>llvm-objdump</command> für zwei Prüfungen; fehlt es, werden beide namentlich übersprungen</entry>
+            <entry>compiler: <literal>target</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/task-plan/</filename><indexterm><primary><filename>tests/task-plan/</filename></primary></indexterm></entry>
+            <entry>den Bericht von <option>--task-plan</option>: die Plätze, die eine parallele Schleife schreiben darf (<xref linkend="dev-testing-reports"/>)</entry>
+            <entry>nichts weiter</entry>
+            <entry>compiler: <literal>task-plan</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/tds/</filename><indexterm><primary><filename>tests/tds/</filename></primary></indexterm></entry>
+            <entry>das Paket <literal>tds</literal></entry>
+            <entry>ein SQL Server auf diesem Rechner (<envar>TDSTEST_PORT</envar>, <envar>TDSTEST_PASSWORD</envar>); ohne ihn wird die ganze Suite namentlich übersprungen</entry>
+            <entry>ports: <literal>tds</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/tensor/</filename><indexterm><primary><filename>tests/tensor/</filename></primary></indexterm></entry>
+            <entry>die Kernel des Tensor-Moduls, geprüft an Referenzwerten und mit <option>-O2</option> gebaut; jeder der einfachen Kernel muss parallel geplant sein; Gradienten, Training und das Ziehen von Stichproben</entry>
+            <entry>nichts weiter</entry>
+            <entry>compiler: <literal>tensor</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/tls/</filename><indexterm><primary><filename>tests/tls/</filename></primary></indexterm></entry>
+            <entry>die Pakete <literal>tls</literal> und <literal>https</literal>, mit einem Zertifikat, das für den Lauf erzeugt wird</entry>
+            <entry>OpenSSL 3; fehlt es, wird die Suite namentlich übersprungen. perl, für das Zeitlimit</entry>
+            <entry>ports: <literal>tls</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/tool/</filename><indexterm><primary><filename>tests/tool/</filename></primary></indexterm></entry>
+            <entry>das Werkzeug <command>scaly</command>: seine Befehle mit einem Build-Cache, der nur diesem Lauf gehört, vom ersten Build bis zum Holen und Veröffentlichen von Paketen mit lokalen Repositorys (<xref linkend="dev-cli"/>)</entry>
+            <entry>git für die Fälle, die holen und veröffentlichen, und python3 für die Sitzung an einem Terminal; fehlt eines, werden dessen Fälle namentlich übersprungen; Fälle eines einzelnen Systems werden auf den anderen namentlich übersprungen</entry>
+            <entry>ports: <literal>tool</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/tour/</filename><indexterm><primary><filename>tests/tour/</filename></primary></indexterm></entry>
+            <entry>jedes Programm der Rundreise des Tutorials und der Kapitel des Playgrounds läuft und gibt etwas aus oder zeichnet; der deutsche Playground hat die Abschnitte des englischen und ebenso viele Programme</entry>
+            <entry>python3</entry>
+            <entry>ports: <literal>tour</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/wasm/</filename><indexterm><primary><filename>tests/wasm/</filename></primary></indexterm></entry>
+            <entry>Programme, die für <literal>wasm32-wasip1</literal> gebaut sind, unter zwei Hosts, das Regressionskorpus noch einmal für diese Zielplattform, danach das Profil mit Threads und ein Cluster in einem Prozess (<xref linkend="dev-web"/>)</entry>
+            <entry>ein wasi-sdk und ein node, das startet; fehlt eines, wird die ganze Suite namentlich übersprungen</entry>
+            <entry>compiler: <literal>wasm</literal>; am Ende: <literal>wasm-alone</literal></entry>
+          </row>
+          <row>
+            <entry><filename>tests/win32/</filename><indexterm><primary><filename>tests/win32/</filename></primary></indexterm></entry>
+            <entry>nur für Windows: <filename>tests/win32/corpus.sh</filename> erzeugt das AOT-Korpus und das der Fibers auf einem Rechner als Windows-Objektdateien, linkt sie auf einem anderen und führt sie dort aus; <filename>tests/win32/static-llvm.sh</filename>, ein Versuch zum Linken; kleine Programme in C und Assembler für die Windows-Seite der untersten Schicht des Laufzeitsystems: den Kontextwechsel, die Schutzseite des Stacks eines Fibers, das Backend für Ereignisse, einen Auffangpunkt</entry>
+            <entry>ein Windows-Rechner, für alles außer der erzeugenden Hälfte von <filename>tests/win32/corpus.sh</filename></entry>
+            <entry>nein</entry>
+          </row>
+          <row>
+            <entry><filename>tests/write-report/</filename><indexterm><primary><filename>tests/write-report/</filename></primary></indexterm></entry>
+            <entry>den Bericht von <option>--write-report</option>, einfach und über Daten, die als eingefroren benannt sind, und die Verstöße, die <option>--purity-check</option> aufführt (<xref linkend="dev-testing-reports"/>)</entry>
+            <entry>nichts weiter</entry>
+            <entry>compiler: <literal>write-report</literal></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+
+  <section xml:id="dev-testing-shape">
+    <title>Wie eine Suite gebaut ist</title>
+    <para><indexterm><primary>Suiten</primary><secondary>wie eine gebaut ist</secondary></indexterm>Ein
+      Testskript wechselt in die Wurzel des Quellbaums, bindet
+      <filename>tests/platform.sh</filename> ein – die meisten tun das – und
+      nimmt den Compiler als erstes Argument entgegen. Braucht es auch das
+      Werkzeug, um ein Programm mit seinen Paketen aus dem Build-Cache zu
+      bauen, so fragt es <filename>tools/scaly-of.sh</filename> nach dem
+      <command>scaly</command>, das neben diesem <command>scalyc</command>
+      liegt: Jeder Build legt die beiden nebeneinander, und ihre Namen
+      unterscheiden sich nur durch das <literal>c</literal>. Dann geht es die
+      Testprogramme seines Verzeichnisses durch, zählt und endet mit einer
+      Zeile und einem Status:</para>
+    <programlisting language="sh">tests/selfhosted/run.sh scalyc choose</programlisting>
+    <screen>selfhosted: 14 PASS, 0 FAIL (scalyc)</screen>
+    <programlisting language="sh">tests/json/run.sh scalyc</programlisting>
+    <screen>json: 5 PASS, 0 FAIL</screen>
+    <para>(Der Compiler ist hier einer im Suchpfad, mit seinem bloßen Namen
+      genannt; das erste Testskript gibt diesen Namen wieder aus.) Ein
+      Fehlschlag fügt der Zeile den Namen des Testprogramms an und was es
+      getan hat, oder beides steht darunter; der Status ist dann 1. Der
+      Status und diese Zeile sind alles, was die Messlatte liest.</para>
+    <para><indexterm><primary><literal>; Expected:</literal></primary></indexterm>Das
+      einfachste Testprogramm ist ein Programm mit einem Kommentar, in dem
+      steht, was es ausgibt. Kommentare beginnen in Scaly mit einem
+      Semikolon, und eine Zeile
+      <literal>; Expected: </literal><replaceable>Text</replaceable> ist eine
+      Zeile der Standardausgabe des Programms. Die Suiten der Pakete, das
+      AOT-Korpus sowie die Suiten fiber und cluster lesen sie. Die größeren
+      Korpora haben mehr Markierungen; die folgenden Abschnitte führen sie
+      auf.</para>
+    <para>Für den Compiler sind zwei Vorgaben in Gebrauch, und es lohnt sich
+      zu wissen, welche eine Suite hat, wenn man sie ohne Argument ausführt.
+      Die Suiten des Compilers – regress, selfhosted, escape, fiber, target,
+      wasm, cluster, gpu, math, tensor, debuginfo, lsp, jit, cpp und die
+      Kontrollen der Berichte – nehmen
+      <filename role="made">/tmp/scalyc_stage2</filename>, den Compiler, den
+      <filename>tools/bootstrap.sh</filename> aus dem Quellbaum gebaut hat
+      (<varname>SCALY_STAGE_DEFAULT</varname> in
+      <filename>tests/platform.sh</filename>). Die Suiten der Pakete, des
+      Werkzeugs und der Bücher sowie card und selfscale nehmen
+      <filename role="made">scalyc/build/scalyc</filename>. Die Messlatte
+      übergibt jeder, die sie ausführt, den zweiten.</para>
+  </section>
+
+  <section xml:id="dev-testing-literate">
+    <title>Literate Tests</title>
+    <para><indexterm significance="preferred"><primary>literate Tests</primary></indexterm><indexterm><primary><filename>test.dtd</filename></primary></indexterm><indexterm><primary><filename>tests/*.sgm</filename></primary></indexterm>Vier
+      SGML-Dokumente – <filename>tests/expressions.sgm</filename>,
+      <filename>tests/definitions.sgm</filename>,
+      <filename>tests/choose.sgm</filename> und
+      <filename>tests/controlflow.sgm</filename> – enthalten, was die Sprache
+      mit kleinen Eingaben tut, als Prosa mit Tests darin. Ihr Dokumenttyp
+      ist <filename>test.dtd</filename>: eine <tag>suite</tag> aus Elementen
+      <tag>category</tag>, jedes mit Gruppen <tag>tests</tag>, jede davon mit
+      einem <tag>prose</tag> und dessen Elementen <tag>test</tag>. Ein Test besteht
+      aus einem <tag>input</tag> und einem <tag>expect</tag> und hat eine
+      <tag class="attribute">id</tag>; die End-Tags sind weggelassen, wie der
+      Dokumenttyp es erlaubt:</para>
+    <programlisting language="sgml">&lt;test id = choose-bind-value program = program&gt;&lt;input&gt;define Result union(Ok: int, Err: int)
+choose Result.Ok(42): when x: Ok: x + 1 else 0&lt;expect&gt;43</programlisting>
+    <para><filename>mkp</filename> wendet auf jedes Dokument ein Stylesheet
+      an (<filename>codegen/test-choose.dsl</filename> und seine drei
+      Geschwister) und schreibt zweierlei. Das eine ist eine Datei mit
+      Abschnitten für die Referenz des Benutzerhandbuchs,
+      <filename>docs/scaly/generated-choose.xml</filename> und so weiter; die
+      Kapitel über Ausdrücke, Definitionen und Kontrollfluss binden sie ein
+      (<xref linkend="expressions"/>, <xref linkend="definitions"/>,
+      <xref linkend="controlflow"/>): Dort sind die Tests die Beispiele. Das
+      andere ist ein Programm für jeden Test,
+      <filename role="made">tests/selfhosted/<replaceable>Suite</replaceable>__<replaceable>ID</replaceable>.scaly</filename>;
+      diese Programme schreibt <filename>codegen/testscaly.scm</filename>.
+      Die letzte Zeile der Eingabe gilt als der Ausdruck, dessen Wert
+      getestet wird, die Zeilen davor als das, was er braucht. Für den Test
+      oben:</para>
+    <programlisting language="scaly">; generated by ./mkp from tests/choose.sgm - DO NOT EDIT
+; test: choose-bind-value
+; mode: run
+; expect: 43
+define Result union(Ok: int, Err: int)
+let literate_result (choose Result.Ok(42): when x: Ok: x + 1 else 0)
+if literate_result = (43)
+    print("PASS")
+else
+    print("FAIL")</programlisting>
+    <para>Ist der erwartete Wert eine ganze Zahl oder ein Wahrheitswert, so
+      hat das Programm <literal>; mode: run</literal> und prüft sich selbst.
+      Bei jeder anderen Art von Wert schreibt der Generator die Eingabe, wie
+      sie ist, mit <literal>; mode: compile</literal>. Ein Test mit dem
+      Attribut <tag class="attribute">skip</tag> bekommt kein Programm. Das
+      Attribut <tag class="attribute">program</tag> ändert am erzeugten
+      Programm nichts: Es bewirkt, dass die Referenz die Eingabe als Listing
+      setzt, für eine Eingabe aus mehreren Zeilen.</para>
+    <para><indexterm><primary><filename>tests/selfhosted/run.sh</filename></primary></indexterm><indexterm><primary>literate Tests</primary><secondary>wie sie ausgeführt werden</secondary></indexterm><filename>tests/selfhosted/run.sh</filename>
+      nimmt einen Compiler entgegen und als zweites Argument einen Teil eines
+      Namens, um nur die Tests auszuführen, die ihn enthalten. Ein Test mit
+      dem Modus <literal>run</literal> läuft im eigenen Prozess des Compilers
+      (<option>--jit</option>), muss <literal>PASS</literal> ausgeben und mit
+      Status 0 enden; einer mit dem Modus <literal>compile</literal> muss sich nur
+      planen lassen (<option>--plan</option> <option>--no-prelude</option>).
+      Jeder hat dreißig Sekunden Zeit (<envar>TIMEOUT_SECS</envar>).</para>
+    <para><indexterm><primary><filename>mkt</filename></primary></indexterm><filename>mkt</filename>
+      in der Wurzel ist der alte Name für das Erzeugen der literaten Tests.
+      Es tut nichts weiter, als <filename>mkp</filename> aufzurufen, damit die
+      Generatoren an einer einzigen Stelle aufgeführt sind.</para>
+  </section>
+
+  <section xml:id="dev-testing-regress">
+    <title>Das Regressionskorpus und seine Markierungen</title>
+    <para><indexterm significance="preferred"><primary>Regressionskorpus</primary></indexterm><indexterm><primary><filename>tests/regress/run.py</filename></primary></indexterm><indexterm><primary>Markierungen eines Testprogramms</primary><secondary>in <filename>tests/regress/</filename></secondary></indexterm><filename>tests/regress/</filename>
+      ist das größte Korpus: mehrere hundert Programme, jedes geschrieben,
+      als sich etwas als falsch erwiesen hatte und behoben wurde.
+      <filename>tests/regress/run.sh</filename> bereitet alles vor – die
+      Plattform, den Compiler und sein Werkzeug, dazu vorab einen einzelnen
+      Build, damit der Cache das Laufzeitsystem enthält – und übergibt dann
+      an <filename>tests/regress/run.py</filename>. Dieses führt die
+      Testprogramme nebeneinander aus (<envar>REGRESS_JOBS</envar> zugleich,
+      ohne Angabe so viele, wie der Rechner Kerne hat) und nennt für jedes ein
+      Ergebnis. Was ein Testprogramm tun muss, sagen Markierungen in seinen
+      Kommentaren, jede am Anfang einer Zeile; nur ein Zweig richtet sich
+      nach dem Namen der Datei.</para>
+    <variablelist>
+      <varlistentry>
+        <term>keine Markierung</term>
+        <listitem>
+          <para>Das Programm wird mit dem Werkzeug gebaut und ausgeführt. Es
+            muss auf seiner Standardausgabe genau <literal>PASS</literal>
+            ausgeben. Das Programm prüft sich selbst; das ist das übliche
+            Testprogramm.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>ein Name, der mit <literal>xfail_</literal> beginnt</term>
+        <listitem>
+          <para>Der Build muss scheitern, und was der Compiler gemeldet hat,
+            muss den Text enthalten, der im Testprogramm in der Zeile
+            <literal>; xfail: </literal><replaceable>Text</replaceable>
+            steht. So wird eine Diagnose gesichert: durch
+            ihren Wortlaut, mit Datei, Zeile und Spalte, wenn die Markierung
+            sie angibt.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; expect-rc: </literal><replaceable>n</replaceable></term>
+        <listitem>
+          <para>Das Programm muss sich bauen lassen und dann mit diesem
+            Status enden; jede Zeile
+            <literal>; expect-out: </literal><replaceable>Text</replaceable>
+            muss in dem vorkommen, was es geschrieben hat, einschließlich der
+            Standardfehlerausgabe. Das ist der Zweig für alles, was ein
+            Programm zur Laufzeit anhält (<xref linkend="dev-runtime"/>): Ein
+            Programm, das angehalten wird, kann nicht <literal>PASS</literal>
+            ausgeben.</para>
+          <programlisting language="scaly">; Gate: Array.at -- the borrowed reference.
+; expect-rc: 15
+; expect-out: Array.at: index out of bounds</programlisting>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; expect-ir: </literal><replaceable>Text</replaceable></term>
+        <listitem>
+          <para>Der Compiler selbst kompiliert die Datei mit
+            <option>-S</option>; sie wird weder gebaut noch ausgeführt, und
+            die LLVM IR muss jede solche Zeile enthalten. Gedacht ist das für
+            einen Fehler, der sich im Erzeugten zeigt und nicht in der
+            Ausgabe eines Programms, und für ein Testprogramm, das sich nicht
+            linken lässt.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Vier weitere Markierungen ändern, wie ein Testprogramm kompiliert
+      oder ausgeführt wird. <literal>; args: </literal> gibt dem Compiler
+      Optionen; sie wird in jedem Zweig gelesen außer in dem von
+      <literal>; expect-rc:</literal>.
+      <literal>; env: </literal><replaceable>NAME</replaceable><literal>=</literal><replaceable>Wert</replaceable>
+      setzt eine Variable für das Kompilieren, und zwar in den Zweigen von
+      <literal>xfail_</literal> und <literal>; expect-ir:</literal>: Zu
+      diesen beiden Arten gehören die Testprogramme, die ein eigenes Home
+      mitbringen, ein Verzeichnis
+      <filename role="made">tests/regress/<replaceable>Name</replaceable>_home</filename>
+      mit Paketen, auf das <envar>SCALY_HOME</envar> zeigt.
+      <literal>; run-env: </literal> setzt eine Variable für das Programm, im
+      Zweig ohne Markierung. <literal>; link: llvm</literal> linkt zusätzlich
+      die Bibliothek von LLVM.</para>
+    <para><indexterm><primary><envar>REGRESS_TARGET</envar></primary></indexterm>Derselbe
+      Treiber führt das Korpus für eine andere Zielplattform aus.
+      <filename>tests/wasm/run.sh</filename> setzt
+      <envar>REGRESS_TARGET</envar> (jeder Build bekommt
+      <option>--target</option>), <envar>REGRESS_RUN</envar> (der Befehl, der
+      ein gebautes Programm ausführt, das dann auch ein Zeitlimit hat),
+      <envar>REGRESS_SKIP</envar> (eine Datei aus Zeilen, jede mit einem
+      Testprogramm und dem Grund, aus dem es ausgelassen wird:
+      <filename>tests/wasm/skip</filename>) und <envar>REGRESS_NAME</envar>.
+      Mit einer Zielplattform werden die Testprogramme mit
+      <literal>; expect-ir:</literal> und <literal>; link: llvm</literal>
+      übersprungen, und die zusammenfassende Zeile hat einen dritten
+      Zählwert, <literal>SKIP</literal>.</para>
+
+    <section xml:id="dev-testing-regress-hand">
+      <title>Ein einzelnes Testprogramm von Hand</title>
+      <para><indexterm><primary>Testprogramme</primary><secondary>eines von Hand ausführen</secondary></indexterm>Der
+        Treiber hat keinen Filter; er führt das ganze Korpus aus. Aber ein
+        Testprogramm ist ein gewöhnliches Programm, und was der Treiber mit
+        ihm tut, sind zwei Befehle mit dem Werkzeug, das neben dem getesteten
+        Compiler liegt. Das oben gezeigte Testprogramm, das zur Laufzeit
+        angehalten werden muss:</para>
+      <programlisting language="sh">scaly build tests/regress/trap_array_at.scaly -o "$TMPDIR/trap_array_at"
+"$TMPDIR/trap_array_at"; echo "status $?"</programlisting>
+      <screen>Array.at: index out of bounds (index 2, length 2)
+status 15</screen>
+      <para>Und eines, das abgelehnt werden muss. Seine Markierung ist
+        <literal>; xfail: not a single character</literal>, und sein Programm
+        beginnt mit der Zeile <code>let c: char "ab"</code>:</para>
+      <programlisting language="sh">scaly build tests/regress/xfail_char_multichar.scaly -o "$TMPDIR/x"; echo "status $?"</programlisting>
+      <screen>tests/regress/xfail_char_multichar.scaly:4:13: error: not a single character: "ab" has 2 bytes; a char literal must decode to exactly one
+tests/regress/xfail_char_multichar.scaly:4:1: error: the initializer does not conform to the declared type: String where char is declared
+status 4</screen>
+      <para>Die Markierung enthält den Teil der Diagnose, um den es in dem
+        Testprogramm geht. Eine Markierung, die mit Datei, Zeile und
+        Spalte beginnt, sichert auch die Stelle; eine, die nur aus wenigen
+        Wörtern besteht, übersteht es, wenn sich der Rest des Satzes ändert.
+        Die Diagnosen und die Status des Compilers stehen in
+        <xref linkend="dev-planner"/>.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-testing-aot">
+    <title>Das AOT-Korpus</title>
+    <para><indexterm significance="preferred"><primary>AOT-Korpus</primary></indexterm><indexterm><primary><filename>tools/aot_corpus.sh</filename></primary></indexterm>Die
+      Programme von <filename>tests/aot/</filename> gehen den ganzen Weg: von
+      <command>scalyc -o</command> kompiliert, mit dem Laufzeitarchiv
+      gelinkt, ausgeführt. <filename>tools/aot_corpus.sh</filename> ist ihr
+      Testskript, mit dem Compiler als Argument: Ein Programm mit Zeilen
+      <literal>; Expected:</literal> muss mit Status 0 enden und sie
+      ausgeben. Ein Programm ohne solche Zeilen wird ein zweites Mal gebaut,
+      von <filename role="made">scalyc/build/scalyc</filename>, und beide
+      Binärprogramme müssen dasselbe ausgeben und gleich enden. Ist dieser
+      Compiler nicht da oder baut er das Programm nicht, so wird ein solches
+      Programm übergangen.</para>
+    <para>Das Korpus hat kein Testskript in seinem Verzeichnis und keinen
+      Schritt in der Messlatte, weil es zur Prüfung eines Seeds gehört:
+      <filename>tools/seed.sh</filename> führt es mit dem Compiler aus, den
+      es gerade aus dem erzeugten Seed gelinkt hat.
+      <filename>tools/verify-seed.sh</filename>, das auf einem Rechner läuft,
+      der einen eingecheckten Seed prüft, geht dieselben Programme in einer
+      eigenen Schleife durch und lässt
+      <filename>tests/aot/scalyc_test_exit.scaly</filename> aus, das einzige
+      ohne Markierung: Jedes andere wird mit <command>scaly build</command> gebaut
+      und muss seine Zeile <literal>; Expected:</literal> ausgeben
+      (<xref linkend="dev-seed"/>). Drei weitere Suiten verwenden das Korpus
+      als Material: <filename>tests/cpp/run.sh</filename> baut jedes Programm
+      auf beide Arten, <filename>tests/target/rosetta.sh</filename> für einen
+      anderen Prozessor, <filename>tests/win32/corpus.sh</filename> für
+      Windows.</para>
+  </section>
+
+  <section xml:id="dev-testing-escape">
+    <title>Die Suite der Escape-Prüfung</title>
+    <para><indexterm><primary>Escape-Prüfung</primary><secondary>ihre Suite</secondary></indexterm><indexterm><primary>Escape-Prüfung</primary><secondary>die Namen ihrer Testprogramme</secondary></indexterm><indexterm><primary><filename>tests/escape/run.py</filename></primary></indexterm>Die
+      Escape-Prüfung lehnt ein Programm ab, in dem eine Referenz das
+      überlebt, worauf sie verweist (<xref linkend="dev-memory"/>). Ihre
+      Suite kompiliert nur (<option>-c</option>); der Name eines
+      Testprogramms sagt, was geschehen muss und wie es kompiliert wird:</para>
+    <informaltable>
+      <tgroup cols="3">
+        <colspec colwidth="16*"/>
+        <colspec colwidth="24*"/>
+        <colspec colwidth="60*"/>
+        <thead>
+          <row>
+            <entry>Name beginnt mit</entry>
+            <entry>Kompiliert</entry>
+            <entry>Muss</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><literal>neg_</literal></entry>
+            <entry>mit <option>--no-prelude</option></entry>
+            <entry>abgelehnt werden; die Ausgabe enthält <literal>escapes</literal></entry>
+          </row>
+          <row>
+            <entry><literal>pos_</literal></entry>
+            <entry>mit <option>--no-prelude</option></entry>
+            <entry>sich kompilieren lassen</entry>
+          </row>
+          <row>
+            <entry><literal>negp_</literal></entry>
+            <entry>mit dem Prelude</entry>
+            <entry>abgelehnt werden; die Ausgabe enthält <literal>escapes</literal></entry>
+          </row>
+          <row>
+            <entry><literal>posp_</literal></entry>
+            <entry>mit dem Prelude</entry>
+            <entry>sich kompilieren lassen</entry>
+          </row>
+          <row>
+            <entry><literal>negm_</literal></entry>
+            <entry>mit dem Prelude</entry>
+            <entry>abgelehnt werden; die Ausgabe enthält <literal>use after send</literal></entry>
+          </row>
+          <row>
+            <entry><literal>posm_</literal></entry>
+            <entry>mit dem Prelude</entry>
+            <entry>sich kompilieren lassen</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Hinzu kommen zwei Prüfungen einer Stelle: Programme aus je zwei
+      Dateien (<filename>tests/escape/mfloc_main.scaly</filename>,
+      <filename>tests/escape/mfloc_call_main.scaly</filename>), in denen die
+      Referenz in der zweiten Datei entkommt; die Diagnose muss diese Datei
+      und deren Zeile nennen. Die positiven Testprogramme gibt es, weil eine
+      Prüfung, die zu viel ablehnt, ebenso falsch ist wie eine, die zu wenig
+      ablehnt.</para>
+  </section>
+
+  <section xml:id="dev-testing-fiber">
+    <title>Testprogramme, die anders enden, und Testprogramme, die messen</title>
+    <para><indexterm><primary>Markierungen eines Testprogramms</primary><secondary>in <filename>tests/fiber/</filename></secondary></indexterm><indexterm><primary><filename>tests/fiber/run.py</filename></primary></indexterm>In
+      den Testprogrammen von <filename>tests/fiber/</filename> geht es darum,
+      was ein Programm zur Laufzeit tut, und dazu gehört, dass es mit Absicht
+      schlecht endet: ein gefundener Deadlock, ein Stack, der in seine
+      Schutzseite überläuft. Ihre Markierungen, die
+      <filename>tests/fiber/run.py</filename> liest, geben alles drei an,
+      Status, Ausgabe und Fehlertext:</para>
+    <variablelist>
+      <varlistentry>
+        <term><literal>; Expected: </literal><replaceable>Zeile</replaceable></term>
+        <listitem>
+          <para>eine Zeile der Standardausgabe; eine Markierung je Zeile, und
+            ganz ohne Markierung muss die Ausgabe leer sein</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; ExpectedExit: </literal><replaceable>n</replaceable></term>
+        <listitem>
+          <para>der Status; ohne die Markierung 0</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; ExpectedErr: </literal><replaceable>Text</replaceable></term>
+        <listitem>
+          <para>ein Text, den die Standardfehlerausgabe enthalten muss; von
+            mehreren genügt einer</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; Timeout: </literal><replaceable>Sekunden</replaceable></term>
+        <listitem>
+          <para>das Programm wird nach dieser Zeit beendet, für ein
+            Testprogramm, dessen Fehlschlag darin besteht, ewig zu warten;
+            der Status ist dann 142</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; NotOnWindows: </literal><replaceable>Grund</replaceable></term>
+        <listitem>
+          <para>unter Windows übersprungen, mit einer Zeile, die das
+            Testprogramm und den Grund nennt</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><literal>; Isolated: </literal><replaceable>Grund</replaceable></term>
+        <listitem>
+          <para><indexterm><primary><literal>; Isolated:</literal></primary></indexterm>läuft
+            allein, nach den anderen</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Alle Testprogramme werden nebeneinander gebaut
+      (<envar>FIBER_JOBS</envar>), und die nicht isolierten laufen auch
+      nebeneinander. Ein isoliertes Testprogramm ist eines, für dessen
+      Ergebnis gezählt wird, was das Laufzeitsystem nach gemessener Zeit entschieden hat: ob
+      eine Schleife gegabelt wurde, wie oft Arbeit übergeben oder gestohlen
+      wurde (<xref linkend="dev-scaling"/>). Ein Kern, den es sich mit einem
+      anderen Testprogramm teilt, verschiebt diese Zählwerte. Allein in der
+      Suite heißt allerdings nicht allein auf einem Rechner, auf dem die
+      Bahnen der Messlatte laufen: Nennt <envar>FIBER_DEFER</envar> ein
+      Verzeichnis, so baut die Suite die isolierten Testprogramme, legt die
+      Programme dort ab und zählt sie als aufgeschoben, und</para>
+    <programlisting language="sh">tests/fiber/run.sh --deferred <replaceable>directory</replaceable></programlisting>
+    <para>führt sie später aus. Die Messlatte tut das, wenn ihre Bahnen zu
+      Ende sind. <filename>tests/wasm/run.sh</filename> hat dasselbe Paar,
+      <envar>WASM_DEFER</envar> und <option>--deferred</option>, für die
+      Testprogramme der Suite fiber, die es für das Profil mit Threads baut.</para>
+  </section>
+
+  <section xml:id="dev-testing-reports">
+    <title>Die Kontrollen der Berichte</title>
+    <para><indexterm><primary>Tests</primary><secondary>der Berichte des Compilers</secondary></indexterm>Der
+      Compiler hat Optionen, mit denen er ausgibt, was er über ein Programm
+      herausgefunden hat, statt es zu kompilieren oder zusätzlich dazu:
+      <option>--pointer-report</option>, <option>--write-report</option>,
+      <option>--task-plan</option>, <option>--gpu-plan</option>
+      (<xref linkend="dev-memory"/>, <xref linkend="dev-scaling"/>). Ein
+      Bericht ist ein Messinstrument; einer, dem man keinen Fehler nachweisen
+      kann, ist nichts wert. Zu jedem gehört ein Verzeichnis mit einem
+      Testprogramm, das für jede Klasse, die der Bericht kennt, eine Stelle
+      oder eine Schleife enthält, und mit einem Testskript, das den Bericht
+      auf bis zu drei Arten prüft:</para>
+    <itemizedlist>
+      <listitem>
+        <para>bei drei der vier den ganzen Bericht über das Testprogramm,
+          verglichen mit einem Text im Repository –
+          <filename>tests/pointer-report/fixture.expected</filename>,
+          <filename>tests/task-plan/fixture.expected</filename>,
+          <filename>tests/gpu-plan/fixture.expected</filename>;</para>
+      </listitem>
+      <listitem>
+        <para>jede Entscheidung an ihrer eigenen Zeile, nach der einzeln
+          gesucht wird, damit sich ein geänderter Wortlaut als ein Fehlschlag
+          zeigt und eine geänderte Entscheidung als ein anderer;</para>
+      </listitem>
+      <listitem>
+        <para>durch Gegenproben: die Zeilen, die nicht da sein dürfen – eine
+          Stelle, die der Bericht nicht aufführen darf, eine Funktion, an der
+          er nichts finden darf.</para>
+      </listitem>
+    </itemizedlist>
+    <para><filename>tests/task-plan/run.sh</filename> führt sein Testprogramm
+      auch aus, mit einem Worker und mit allen, und beide Male muss es
+      dieselbe Zeile ausgeben: Eine Schleife, die zu Unrecht parallel genannt
+      wird, berechnet ein Ergebnis, das vom Zeitverhalten abhängt, und endet
+      mit Status 0.</para>
+  </section>
+
+  <section xml:id="dev-testing-poison">
+    <title><envar>SCALY_POISON</envar></title>
+    <para><indexterm><primary><envar>SCALY_POISON</envar></primary><secondary>in den Suiten</secondary></indexterm><indexterm><primary>Poison-Modus</primary></indexterm>Speicher
+      wird hier regionsweise zurückgegeben, und eine Referenz in eine
+      zurückgegebene Region liest, was immer dort steht – meist den alten
+      Wert, solange niemand die Speicherseite wieder genommen hat. Ein
+      solches Programm besteht seinen Test. Ist in seiner Umgebung
+      <envar>SCALY_POISON</envar> gesetzt, gleich auf welchen Wert, so läuft
+      ein Programm im Poison-Modus: Jede Speicherseite, die in ihren Bucket
+      zurückgeht, und jeder übergroße Block, der freigegeben wird, wird zuvor
+      mit dem Byte <literal>0xDD</literal> überschrieben, ebenso der Abschnitt,
+      den eine zurückgesetzte Marke aufgibt. Das Lesen über eine hängende
+      Referenz geht dann bei der ersten Benutzung schief, und zwar jedes Mal;
+      ohne den Poison-Modus geht es irgendwann einmal schief.</para>
+    <para>Das Laufzeitsystem liest die Variable selbst: Der erste Bucket, den
+      ein Prozess anlegt, ruft <function>poison_from_env</function>
+      (<filename>packages/scaly/0.2.1/scaly/memory/root_pages.scaly</filename>)
+      auf, das in
+      <filename>packages/scaly/0.2.1/scaly/memory/Page.scaly</filename> das
+      Flag <varname>page_poison</varname> setzt; ein Programm kann auch
+      <methodname>Page.enable_poison</methodname> aufrufen. Die
+      Speicherseiten und die Buckets beschreibt <xref linkend="dev-memory"/>.</para>
+    <para><indexterm><primary><envar>SCALY_POISON</envar></primary><secondary>der Compiler im Poison-Modus</secondary></indexterm>Der
+      Compiler ist ein Scaly-Programm, also wirkt die Variable auch auf ihn:
+      <filename>tests/math/run.sh</filename> kompiliert sein Programm mit dem
+      Compiler im Poison-Modus. Und die Suiten der Pakete führen jedes
+      Programm, das sie gebaut haben, in diesem Modus aus
+      (<xref linkend="dev-testing-must-poison"/>).</para>
+  </section>
+
+  <section xml:id="dev-testing-platform">
+    <title><filename>tests/platform.sh</filename></title>
+    <para><indexterm significance="preferred"><primary><filename>tests/platform.sh</filename></primary></indexterm><indexterm><primary>Suiten</primary><secondary>unter Windows</secondary></indexterm>Die
+      Suiten laufen auch unter Windows, in Git Bash. Was ein Testskript dort
+      anders macht, kommt aus einer einzigen Datei, die die Testskripte
+      einbinden. So liest sich ein Testskript hier wie dort gleich, und der
+      Unterschied lässt sich an einer Stelle nachlesen. Auf den anderen
+      Systemen ändert das Einbinden nichts an dem, was ein Testskript tut.</para>
+    <variablelist>
+      <varlistentry>
+        <term><varname>SCALY_COFF</varname></term>
+        <listitem>
+          <para>1 unter Windows, sonst 0</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><varname>SCALY_EXE</varname></term>
+        <listitem>
+          <para>dort <literal>.exe</literal>, sonst leer: Ein Testskript
+            hängt es an den Namen jedes Programms an, das es baut und
+            ausführt</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><varname>SCALY_STAGE_DEFAULT</varname></term>
+        <listitem>
+          <para>der Compiler, den ein Testskript nimmt, wenn keiner genannt
+            ist: <filename role="made">/tmp/scalyc_stage2</filename>, unter
+            Windows mit der Endung</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>scaly_need_archive</function></term>
+        <listitem>
+          <para>eine Suite, die mit <command>scalyc -o</command> linkt, ruft
+            es zuerst auf: Unter Windows baut nichts nebenbei ein fehlendes
+            Laufzeitarchiv, deshalb wird die Suite dort abgelehnt, und die
+            Meldung nennt den Befehl, der eines baut</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>scaly_lf</function></term>
+        <listitem>
+          <para>ein Filter, der unter Windows die Wagenrückläufe aus der
+            aufgefangenen Ausgabe eines Programms entfernt und sonst
+            <command>cat</command> ist; er wird immer auf eine Datei mit der
+            aufgefangenen Ausgabe angewandt, nie in einer Pipeline mit dem
+            Programm (<xref linkend="dev-testing-must-captured"/>)</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>scaly_path</function></term>
+        <listitem>
+          <para>ein Pfad so, wie ein Scaly-Programm ihn unter Windows wieder
+            ausgibt, wo die Shell einen Pfad auf dem Weg in ein Programm
+            umwandelt; damit lässt sich die Ausgabe eines Programms mit einem
+            Pfad vergleichen, den die Shell ihm übergeben hat</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>scaly_jit_available</function></term>
+        <listitem>
+          <para>ob ein Compiler auf diesem System ein Programm im eigenen
+            Prozess ausführen kann; heute überall wahr, und die Testskripte
+            fragen es noch immer ab</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Unter Windows bindet die Datei außerdem
+      <filename>tools/win-env.sh</filename> für die Umgebung des C-Compilers
+      ein. Sie nimmt der Variablen <varname>TMP</varname> das
+      Export-Attribut: Windows exportiert sie, ein Dutzend Testskripte weist
+      sein temporäres Verzeichnis einer Variablen dieses Namens zu, und jeder
+      Compiler, den sie starten, hielte das Verzeichnis des Testskripts für
+      sein eigenes. Und sie setzt <varname>__COMPAT_LAYER</varname> auf
+      <literal>RunAsInvoker</literal>: Windows beurteilt ein Programm ohne
+      Manifest nach seinem Namen, und einem Testprogramm, dessen Name
+      <literal>patch</literal> oder <literal>setup</literal> enthält, wird
+      der Start ohne erhöhte Rechte verweigert.</para>
+  </section>
+
+  <section xml:id="dev-testing-packages">
+    <title>Die Suiten der Pakete</title>
+    <para><indexterm><primary>Tests</primary><secondary>der Pakete</secondary></indexterm>Ein
+      Paket hat seine Tests im Verzeichnis seines Namens unter
+      <filename>tests/</filename>, und die neun Testskripte – http, json,
+      compress, sqlite, tds, tls, h3, pg, redis – folgen einem einzigen
+      Muster. Jede Datei <filename role="made">*.scaly</filename> dort wird
+      mit <command>scaly build</command> in ein temporäres Verzeichnis
+      gebaut, das das Testskript für den Lauf anlegt und an seinem Ende
+      entfernt. Das Paket, die Pakete, die es deklariert, die C-Dateien neben
+      ihnen und die C-Bibliotheken, die sie nennen, kommen alle über das
+      Werkzeug und seinen Build-Cache herein, wie bei jedem Benutzer; kein
+      Testskript übergibt einem Linker eine Bibliothek. Das Programm läuft
+      mit gesetztem <envar>SCALY_POISON</envar>, muss mit Status 0 enden, und
+      seine Standardausgabe muss die Zeile <literal>; Expected:</literal> des
+      Testprogramms sein. Was jedes Paket ist, steht in
+      <xref linkend="dev-packages"/>.</para>
+    <para>Verschieden ist, was ein Paket vom Rechner braucht:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Fehlt eine Bibliothek, so endet die Suite sofort mit einer
+          Zeile
+          <literal><replaceable>Suite</replaceable>: SKIP (</literal>…<literal>)</literal>,
+          in der steht, was fehlt und wie man es installiert, und mit Status
+          0: compress ohne libdeflate, sqlite ohne libsqlite3, tls und pg
+          ohne OpenSSL 3, h3 ohne ngtcp2 oder mit einem OpenSSL vor 3.5.</para>
+      </listitem>
+      <listitem>
+        <para><indexterm><primary><envar>PGTEST_URL</envar></primary></indexterm><indexterm><primary><envar>REDISTEST_URL</envar></primary></indexterm>Welcher
+          Server benutzt wird, sagt eine Variable des Laufs. In pg und redis braucht ein
+          Testprogramm, das <envar>DATABASE_URL</envar> oder
+          <envar>REDIS_URL</envar> liest, einen Server; das Testskript setzt
+          diese Variable aus <envar>PGTEST_URL</envar> oder
+          <envar>REDISTEST_URL</envar>. Fehlt diese Angabe, so überspringt es
+          das Testprogramm mit einer Zeile und zählt es – die Zusammenfassung hat
+          eine dritte Zahl, <literal>SKIP</literal>. Die Testprogramme, die
+          keinen Server brauchen, laufen auf jedem Rechner. tds hat nur
+          Testprogramme, die mit einem Server sprechen; deshalb wird die
+          Suite ohne <envar>TDSTEST_PORT</envar> und
+          <envar>TDSTEST_PASSWORD</envar> als Ganzes übersprungen. Der Befehl, der einen
+          Server in einem Container startet, steht im Kommentar ihres
+          Testskripts.</para>
+      </listitem>
+      <listitem>
+        <para>tls und h3 erzeugen mit <command>openssl</command> für den Lauf
+          ein selbst signiertes Zertifikat und übergeben jedem Programm
+          Zertifikat und Schlüssel als Argumente; bei h3 kommt ein zufällig
+          gewählter UDP-Port hinzu.</para>
+      </listitem>
+      <listitem>
+        <para>Die Suiten, deren Programme ein Protokoll sprechen – http, tls,
+          h3, pg, redis –, führen jedes unter einem Zeitlimit aus
+          (<xref linkend="dev-testing-must-limit"/>).</para>
+      </listitem>
+    </itemizedlist>
+    <para>Die Suite des Werkzeugs baut nebenbei jedes Programm von
+      <filename>tests/http/</filename> noch einmal und führt es aus, und den
+      Server unter ihnen ein weiteres Mal mit <option>--release</option>.</para>
+  </section>
+
+  <section xml:id="dev-testing-books">
+    <title>Die Programme der Bücher</title>
+    <para><indexterm><primary>Tests</primary><secondary>der Programme in den Büchern</secondary></indexterm>Ein
+      Programm, das in einem Buch abgedruckt ist, ist ein Test: Ein Buch, das
+      ein Programm zeigt, das sich nicht mehr kompilieren lässt, lehrt
+      Falsches. Vier Suiten führen diese Programme aus und dazu ein Skript,
+      das keine Suite von <filename>tests/</filename> ist.</para>
+    <para><filename>tests/book/run.sh</filename> nimmt einen Compiler und
+      dahinter Kapitel entgegen; ohne Kapitel nimmt es die Kapitel des
+      Benutzerhandbuchs über das Skalieren,
+      <filename role="made">docs/scaly/chapters/scaling-*.xml</filename>.
+      <filename>tests/book/listings.py</filename> liest sie: Jedes
+      <tag>programlisting</tag> ohne Attribut ist ein ganzes Programm, und
+      die Elemente <tag>screen</tag> dahinter sagen, was es tut; ein Listing
+      mit <literal>role="fragment"</literal> wird nicht ausgeführt, und
+      eines, das eine <tag class="attribute">language</tag> angibt, wird
+      nicht betrachtet. Eine Bildschirmausgabe aus einfachen Zeilen ist das,
+      was <command>scaly run</command> ausgibt, und die Suite führt das
+      Programm dafür zweimal aus, mit dem Pool und mit
+      <envar>SCALY_WORKERS</envar> gleich 1: Was ein Programm ausgibt, darf
+      nicht davon abhängen, wie viele Kerne es hatte. Eine Bildschirmausgabe,
+      deren erste Zeile mit <literal>$ </literal> beginnt, ist eine
+      Mitschrift: Jede solche Zeile ist ein Befehl, ausgeführt in einem
+      Verzeichnis, in dem das Programm unter dem Namen liegt, den der Befehl
+      ihm gibt, und die Zeilen bis zum nächsten Befehl sind seine Ausgabe.
+      Ein Listing ohne Bildschirmausgabe ist ein Fehler. Die Messlatte nennt
+      keine Kapitel, also umfasst ihr Schritt <literal>book</literal> die
+      Kapitel über das Skalieren. Die anderen Kapitel des Benutzerhandbuchs,
+      deren Listings ganze Programme mit ihrer Ausgabe sind, übergibt
+      <filename>docs/examples/run.sh</filename> dieser Suite namentlich;
+      dieses Skript führt auch die Beispiele aus, die neben den Büchern
+      liegen. Es ist kein Schritt der Messlatte, und was es sichert, steht in
+      <xref linkend="dev-books"/>.</para>
+    <para><filename>tests/tour/run.sh</filename> führt die Programme der
+      Rundreise des Tutorials aus – des Abschnitts
+      <literal>tut-tour</literal> in
+      <filename>docs/scaly/chapters/tutorial.xml</filename> – und die der
+      Kapitel des Playgrounds unter <filename>docs/playground/</filename>:
+      Jedes muss mit Status 0 enden und etwas ausgeben oder eine Datei
+      zeichnen. Sie sind die Schritte der Rundreise im Web
+      (<xref linkend="dev-web"/>). Der deutsche Playground muss die
+      Abschnitte des englischen haben und in jedem ebenso viele Programme,
+      und die Lösung einer Aufgabe muss ausgeben, was die Aufgabe erwartet.</para>
+    <para><filename>tests/mlbook/run.sh</filename> tut für „Maschinelles
+      Lernen mit Scaly“, was die beiden zusammen tun – für die Programme ruft
+      es <filename>tests/book/run.sh</filename> auf –, und prüft das deutsche
+      Buch am englischen, dazu die Formeln, die Bilder und die Seiten
+      (<xref linkend="dev-portal"/>).
+      <filename>tests/agents/run.sh</filename> führt die Programme aus
+      <filename>docs/website/AGENTS.md</filename> aus, der Seite, die einem
+      Programmierassistenten die Sprache beibringt: Jeder Block, der mit
+      <literal>scaly</literal> bezeichnet ist, ist ein ganzes Programm; eine
+      Zeile <literal>; exits </literal><replaceable>n</replaceable> darin
+      nennt einen anderen Status als 0, und ein Block dahinter, der mit
+      <literal>output</literal> bezeichnet ist, ist seine genaue Ausgabe.
+      Diese Datei beschreibt die veröffentlichte Toolchain; deshalb nimmt die
+      Suite ohne Angabe das installierte <command>scaly</command> und gehört
+      nicht zur Messlatte.</para>
+  </section>
+
+  <section xml:id="dev-testing-outside">
+    <title>Die Suiten, die die Messlatte nicht ausführt</title>
+    <para><indexterm><primary>Suiten</primary><secondary>nicht in der Messlatte</secondary></indexterm>Eine
+      Suite gehört aus einem von drei Gründen nicht zur Messlatte: Sie
+      braucht etwas, was ein Rechner vielleicht nicht hat, und eine Zeile mit
+      <literal>SKIP</literal> wäre alles, was sie je meldet; sie kostet neben
+      den Bahnen zu viel; oder sie misst und urteilt nicht. Jede wird von
+      Hand ausgeführt, wenn das geändert wurde, was sie sichert.</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>tests/install/run.sh</filename>, <filename>tests/install/run-windows.sh</filename></term>
+        <listitem>
+          <para>Die Installationsskripte der Website
+            (<filename>docs/website/install.sh</filename>,
+            <filename>docs/website/install.ps1</filename>) mit Archiven aus
+            diesem Quellbaum, unter einem temporären Präfix; danach die
+            ersten Befehle eines Neulings, aus einem Verzeichnis außerhalb
+            des Quellbaums und ohne gesetztes <envar>SCALY_HOME</envar>. Die
+            Suite baut die Programme des Release, und das macht sie
+            aufwendig. Sie schreibt nichts in den Quellbaum und lässt eine
+            Installation, die der Rechner hat, unangetastet. Auszuführen,
+            bevor Installationsskripte oder Archive veröffentlicht werden
+            (<xref linkend="dev-release"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/gpu/web/run.sh</filename></term>
+        <listitem>
+          <para>Die Karte in einem Browser: die Läufe der Programme von
+            <filename>tests/gpu/</filename> noch einmal in einer Seite, die
+            für den Browser gebauten Programme, der Compiler in der Seite,
+            die Kerne einer Seite und die Showcases unter
+            <filename>web/</filename>. Braucht ein Chrome mit WebGPU,
+            wgpu-native und node, für die späteren Teile ein wasi-sdk und ein
+            für WebAssembly gebautes LLVM; fehlt eines davon, so wird die
+            Suite, oder was von diesem Teil an noch übrig ist, namentlich
+            übersprungen. Auszuführen nach einer Änderung am Quelltext der
+            Kernel, den der Compiler für WebGPU ausgibt, an den Hosts der
+            Seite oder an deren Gegenstück im Laufzeitsystem
+            (<xref linkend="dev-web"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/card/run.sh</filename></term>
+        <listitem>
+          <para>Vektoren, deren Zuhause die Karte einer Seite ist; braucht
+            denselben Browser und meldet, auf welcher Karte sie gelaufen ist.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/cpp/run.sh</filename></term>
+        <listitem>
+          <para>Der C++-Emitter, geprüft am LLVM-Emitter, mit drei Korpora.
+            Ein zweites Argument ist ein Teil eines Namens, um weniger
+            auszuführen. Die Messlatte sichert den C++-Emitter auf andere
+            Weise: Ihr Schritt <literal>trust</literal> baut den ganzen
+            Compiler aus erzeugtem C++.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/jit/run.sh</filename></term>
+        <listitem>
+          <para>Programme, die unter <option>--jit</option> Werte anlegen,
+            was die erzeugten literaten Tests nicht tun.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/target/rosetta.sh</filename></term>
+        <listitem>
+          <para>Erzeugt und linkt das AOT-Korpus für
+            <literal>x86_64-apple-darwin</literal> auf einem arm64-Mac und
+            führt es dort aus. Kann der Rechner ein solches Programm nicht
+            linken oder ausführen, so überspringt das Skript die Prüfung und
+            meldet das.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/selfscale/run.sh</filename> und die Verzeichnisse <filename>tests/fiber/bench/</filename>, <filename>tests/tensor/bench/</filename>, <filename>tests/cluster/spike/</filename></term>
+        <listitem>
+          <para>Messungen. Sie geben Zeiten aus; der Status von selfscale ist
+            nur dann 1, wenn sich ein Programm nicht bauen lässt oder mit
+            einem Worker eine andere Zeile ausgibt als mit allen.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/agents/run.sh</filename></term>
+        <listitem>
+          <para>Siehe <xref linkend="dev-testing-books"/>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/win32/</filename></term>
+        <listitem>
+          <para>Für einen Windows-Rechner. Kein Workflow des Quellbaums ruft
+            <filename>tests/win32/corpus.sh</filename> auf; von den Skripten
+            des Quellbaums tut es allein
+            <filename>tools/win-undef.sh</filename>, wegen der Objektdateien,
+            die die erzeugende Hälfte schreibt.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="dev-testing-choosing">
+    <title>Einen Test für etwas Neues wählen</title>
+    <para><indexterm><primary>Tests</primary><secondary>einen für etwas Neues wählen</secondary></indexterm>Die
+      Frage ist, worin die Wahrheit der Sache besteht – in einem Wert, einer
+      Ablehnung, einem Status, einem Text –, und die Arten von Testprogrammen
+      beantworten sie in dieser Reihenfolge.</para>
+    <itemizedlist>
+      <listitem>
+        <para>Welchen Wert ein Ausdruck oder eine kleine Definition ergibt,
+          wenn das in die Referenz gehört: ein <tag>test</tag> im Dokument
+          seines Kapitels unter <filename>tests/</filename>; danach
+          <filename>mkp</filename>
+          (<xref linkend="dev-testing-must-generated"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Etwas, was der Compiler oder das Laufzeitsystem falsch gemacht
+          hat: ein Programm in <filename>tests/regress/</filename>, das vor
+          der Korrektur fehlschlägt und nach ihr bestanden ist. Eines, das sich
+          selbst prüft und <literal>PASS</literal> ausgibt; ist die richtige
+          Antwort eine Ablehnung, ein <literal>xfail_</literal> mit dem Text
+          der Diagnose; ist sie ein Anhalten zur Laufzeit,
+          <literal>; expect-rc:</literal>; zeigt sie sich nur im erzeugten
+          Code, <literal>; expect-ir:</literal>.</para>
+      </listitem>
+      <listitem>
+        <para>Etwas, was die Escape-Prüfung ablehnen oder annehmen muss: ein
+          Paar in <filename>tests/escape/</filename>, dessen Namen sagen,
+          welches Programm abgelehnt und welches angenommen werden muss.</para>
+      </listitem>
+      <listitem>
+        <para>Etwas, was ein Programm zur Laufzeit mit Fibers, Threads,
+          Sockets oder dem Pool tut, wenn der Status oder der Fehlertext Teil
+          der Wahrheit ist: <filename>tests/fiber/</filename>.</para>
+      </listitem>
+      <listitem>
+        <para>Etwas an einem Paket: ein Programm mit
+          <literal>; Expected:</literal> im Verzeichnis des Pakets.</para>
+      </listitem>
+      <listitem>
+        <para>Etwas am Werkzeug: ein Fall in
+          <filename>tests/tool/run.sh</filename>, in einem temporären
+          Verzeichnis und mit einem Cache des Laufs. Am Sprachserver: ein
+          Block in <filename>tests/lsp/run.sh</filename>.</para>
+      </listitem>
+      <listitem>
+        <para>Ein neues Urteil eines Berichts: eine Stelle oder eine Schleife
+          im Testprogramm dieses Berichts, ihre Zeile im erwarteten Text und
+          eine eigene Prüfung im Testskript.</para>
+      </listitem>
+      <listitem>
+        <para>Etwas, was ein Buch zeigt: das Programm im Kapitel, mit seiner
+          Bildschirmausgabe; die Suiten der Bücher führen es aus.</para>
+      </listitem>
+    </itemizedlist>
+    <para>Eine neue Suite ist ein Verzeichnis mit einem
+      <filename role="made">run.sh</filename> in der oben beschriebenen
+      Gestalt und eine Zeile <function>step</function> in der Bahn von
+      <filename>tools/bar.sh</filename>, in die sie gehört. Von selbst findet
+      die Messlatte keine Suite: Eine ohne Schritt wird nicht ausgeführt.</para>
+  </section>
+
+  <section xml:id="dev-testing-must">
+    <title>Was gelten muss</title>
+
+    <section xml:id="dev-testing-must-compiler">
+      <title>Eine Suite testet den Compiler, der ihr übergeben wird, und eine Änderung am Compiler erreicht sie nur über den Bootstrap</title>
+      <para><indexterm><primary>Suiten</primary><secondary>welchen Compiler eine testet</secondary></indexterm>Ein
+        Testskript nimmt den Compiler als erstes Argument entgegen und
+        benutzt diesen für alles, einschließlich des Werkzeugs neben ihm.
+        Ohne Argument nehmen die meisten
+        <filename role="made">/tmp/scalyc_stage2</filename>. Diese Datei ist
+        das, was das letzte <filename>tools/bootstrap.sh</filename> dort
+        hinterlassen hat: Nach einer Änderung an den Quellen des Compilers
+        und vor einem neuen Bootstrap testet eine Suite ohne Argument wortlos
+        den alten Compiler. Auch <filename>build.sh</filename> kompiliert den
+        Compiler nicht aus dem Quellbaum; es linkt den eingecheckten Seed.
+        Deshalb weiß auch
+        <filename role="made">scalyc/build/scalyc</filename> nach einem
+        <command>./build.sh</command> nichts von der Änderung. Die
+        Reihenfolge ist: erst der Bootstrap, dann die Suite.</para>
+      <para>Was es sichert: <filename>tools/bootstrap.sh</filename> mit
+        <option>--stage1</option> entfernt
+        <filename role="made">/tmp/scalyc_stage2</filename>, sodass eine
+        Suite ohne Argument fehlschlägt, statt den alten Compiler zu testen; und die
+        Messlatte führt immer zuerst den Bootstrap aus und übergibt jeder
+        Suite den Compiler, den sie in diesem Lauf gebaut hat.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-runtime">
+      <title>Wie ein Testprogramm gebaut wird, entscheidet, mit welchem Laufzeitsystem es läuft</title>
+      <para><indexterm><primary>Testprogramme</primary><secondary>welches Laufzeitsystem eines linkt</secondary></indexterm>Ein
+        Testprogramm, das mit dem Werkzeug gebaut wird
+        (<command>scaly build</command>: die Suiten regress, fiber und
+        cluster und die der Pakete), bekommt das Standardpaket über den
+        Build-Cache, kompiliert aus den Quellen des Quellbaums
+        (<xref linkend="dev-cli"/>). Ein Programm, das der Compiler selbst
+        linkt (<command>scalyc -o</command>: das AOT-Korpus, die Suite
+        tensor, die Programme der Suite gpu, der Maßstab von
+        <filename>tests/selfscale/</filename>), linkt das Laufzeitarchiv:
+        <filename role="made">lib/libscaly.a</filename> unter
+        <envar>SCALY_HOME</envar>, wenn das gesetzt ist, sonst
+        <filename role="made">/tmp/libscaly.a</filename>, das
+        <filename>tools/bootstrap.sh</filename> und
+        <filename>tools/build-from-seed.sh</filename> schreiben.</para>
+      <para>Eine Änderung an <filename>packages/scaly/</filename> steckt also
+        in einem Testprogramm der ersten Art ab dessen nächstem Build und in
+        einem der zweiten Art erst, nachdem das Archiv neu gebaut wurde. Ein
+        mit dem alten Archiv gelinkter Test einer solchen Änderung ist
+        bestanden, ob die Änderung nun richtig ist oder nicht – und seine
+        Gegenprobe ebenso. Nichts prüft das; die Messlatte baut das Archiv in
+        Phase 1, vor jeder Suite.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-tree">
+      <title>Eine Suite schreibt nicht in den Quellbaum</title>
+      <para><indexterm><primary>Suiten</primary><secondary>schreiben nichts in den Quellbaum</secondary></indexterm>Was
+        eine Suite baut oder erzeugt, kommt in ein temporäres Verzeichnis.
+        Die Bahnen laufen nebeneinander: Schreibt eine Suite eine Datei des
+        Quellbaums, so liest eine andere sie halb geschrieben. Genau dazu
+        käme es bei einer Kontrolle, die die erzeugten Dateien an Ort und
+        Stelle erzeugte, um sie zu vergleichen, und danach die eingecheckten
+        zurückkopierte: Die literate Suite in der Bahn daneben läse eine
+        Datei, die die Satzmaschine gerade geleert hat, und ein Lauf, der in
+        dieser Zeitspanne abgebrochen würde, hinterließe einen geänderten
+        Quellbaum. Deshalb führt
+        <filename>tests/dazzle/codegen/run.sh</filename> jeden Fall in einem
+        eigenen temporären Verzeichnis aus und liest den Quellbaum nur. Eine
+        Suite darf den Quellbaum auch nicht mit git wiederherstellen: Das
+        macht alles rückgängig, was noch in keinem Commit steht.</para>
+      <para>Nichts prüft das für alle Suiten; <command>git status</command>
+        nach einer allein ausgeführten Suite zeigt es. Phase 1 der Messlatte
+        ist die gewollte Ausnahme (<xref linkend="dev-testing-bar-phase1"/>).</para>
+    </section>
+
+    <section xml:id="dev-testing-must-skip">
+      <title>Was nicht laufen kann, wird namentlich übersprungen und nie stillschweigend als bestanden gewertet</title>
+      <para><indexterm significance="preferred"><primary><literal>SKIP</literal></primary></indexterm><indexterm><primary>Suiten</primary><secondary>was eine überspringt</secondary></indexterm>Fehlt
+        einer Suite oder einem Teil von ihr, was sie braucht – eine
+        Bibliothek, ein Server, ein Browser, eine Arbeitskopie, ein Prozessor
+        –, so gibt sie eine Zeile mit <literal>SKIP</literal> oder
+        <literal>SKIPPED</literal> aus, die die Suite oder den Teil nennt und
+        was fehlt, und läuft weiter oder endet mit Status 0. Nie zählt sie
+        als bestanden, was sie nicht ausgeführt hat, und nie schlägt sie
+        deswegen fehl. Eine Kontrolle, die nicht laufen kann, darf nicht
+        aussehen wie eine, die gelaufen ist: Die Zeile sagt allen, die die
+        Ausgabe der Messlatte lesen, dass ein bestandener Schritt auf diesem
+        Rechner weniger gesichert hat als auf einem anderen.</para>
+      <para>Ob ein Werkzeug da ist, wird festgestellt, indem man es ausführt.
+        <filename>tools/node.sh</filename> gibt ein node aus, das startet,
+        oder nichts: Ein node, das im Suchpfad steht und in seinem Lader
+        abbricht, ließe jeden Lauf einer Suite fehlschlagen, die nur gefragt
+        hat, ob es da ist.</para>
+      <para>Eine Suite hält die Regel nicht ganz ein:
+        <filename>tests/debuginfo/run.sh</filename> meldet es, wenn
+        <command>lldb</command> oder <command>lldb-dap</command> nicht
+        startet, lässt aber die Prüfungen eines Debuggers ohne eine Zeile
+        aus, wenn dieser Debugger gar nicht gefunden wird. Die
+        Zusammenfassung zählt dann weniger Prüfungen, und nichts sagt, warum.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-truth">
+      <title>Ein Testprogramm trägt seine Wahrheit in sich</title>
+      <para><indexterm><primary>Testprogramme</primary><secondary>enthalten, was sie erwarten</secondary></indexterm>Was
+        ein Testprogramm ausgeben muss, wie es enden muss oder was der
+        Compiler melden muss, steht im Testprogramm, als Markierung oder als
+        die Prüfung, die das Programm an sich selbst vornimmt. Es steht nicht
+        in einer zweiten Datei, die aus dem Gleichschritt geraten kann, und
+        es stammt nicht aus der Ausgabe eines anderen Compilers: Ein Fehler,
+        den zwei Compiler gemeinsam haben, wäre dann kein Unterschied. Die
+        Erwartung in der Datei entdeckt ein falsches Ergebnis auch dann, wenn
+        jeder verfügbare Compiler es liefert.
+        <filename>tests/win32/corpus.sh</filename> zeigt den Nutzen: Es liest
+        die Erwartungen auf beiden Rechnern aus den Quellen und braucht
+        zwischen ihnen keine Liste – und es lässt jedes Testprogramm aus, das
+        keine Erwartung enthält, und zählt es.</para>
+      <para>Die Ausnahmen sind Texte, die für einen Kommentar zu lang sind –
+        die Berichte (<xref linkend="dev-testing-reports"/>), der Quelltext
+        der Kernel in <filename>tests/gpu/fixture.msl</filename> und
+        <filename>tests/gpu/fixture.wgsl</filename>, die Sitzung mit der REPL
+        in <filename>tests/tool/repl.expected</filename> –, und ein Programm
+        des AOT-Korpus ohne Markierung.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-status">
+      <title>Der Status eines Testskripts ist sein Ergebnis</title>
+      <para><indexterm><primary>Exit-Status</primary><secondary>eines Testskripts</secondary></indexterm><indexterm><primary>Exit-Status</primary><secondary>durch eine Pipeline gelesen</secondary></indexterm>Ein
+        Testskript endet genau dann mit Status 0, wenn nichts fehlgeschlagen
+        ist: Nach der Zusammenfassung bestimmt es seinen Status aus der
+        Anzahl seiner Fehlschläge und überlässt ihn nicht dem
+        <command>echo</command> der Zusammenfassung. Und wer ein Testskript
+        durch eine Pipeline aufruft, liest den Status des Testskripts, nicht
+        den der Pipeline. Ein Testskript, das mit dem <command>echo</command>
+        seiner Zusammenfassung aufhört, endet immer mit 0, und ein Aufrufer,
+        der ein Testskript durch <command>tail</command> leitet, um die
+        zusammenfassende Zeile zu behalten, liest den Status von
+        <command>tail</command>: In beiden Fällen bleiben Programme, die sich
+        nicht linken lassen, unbemerkt, und der Seed wird als gut gemeldet.
+        Deshalb endet <filename>tools/aot_corpus.sh</filename> mit einem Test
+        der Anzahl seiner Fehlschläge, <filename>tools/seed.sh</filename>,
+        das jenes Skript durch eine Pipeline leitet, liest
+        <varname>PIPESTATUS</varname>, und die Funktion
+        <function>step</function> der Messlatte nimmt den Status des Befehls
+        selbst.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-captured">
+      <title>Die Ausgabe eines Programms wird erst aufgefangen, dann gefiltert</title>
+      <para>Muss ein Testskript vor dem Vergleich ändern, was ein Programm
+        geschrieben hat – die Wagenrückläufe unter Windows –, so schreibt es
+        die Ausgabe in eine Datei, bewahrt den Status des Programms auf und
+        filtert die Datei (<function>scaly_lf</function>). In
+        <literal>program | filter</literal> ist der Status der des Filters,
+        und ein Programm, das abgestürzt ist, nachdem es die richtige Zeile
+        ausgegeben hat, gilt als bestanden.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-own">
+      <title>Jedes Testprogramm hat eigene Dateien</title>
+      <para><indexterm><primary>Testprogramme</primary><secondary>teilen sich keine Datei</secondary></indexterm>Testprogramme
+        laufen nebeneinander; deshalb dürfen zwei von ihnen nichts unter
+        demselben Namen schreiben. Das gebaute Programm heißt nach seinem
+        Testprogramm
+        (<filename role="made">rt_<replaceable>Name</replaceable></filename>
+        in der Suite regress,
+        <filename role="made">fiber_<replaceable>Name</replaceable></filename>
+        in der Suite fiber); ein Kompiliervorgang benennt seine temporäre
+        Objektdatei nach seinem Prozess; ein Fall der Suite des Werkzeugs,
+        der zweimal baut, linkt in zwei Dateien, weil unter Windows das
+        Image eines Programms, das gerade gelaufen ist, noch festgehalten
+        sein kann, wenn es erneut gelinkt wird; und ein Block von
+        <filename>tests/lsp/run.sh</filename>, der dem Server Anfragen zu
+        einem Arbeitsbereich stellt, legt dafür ein eigenes Verzeichnis an. Ein
+        gemeinsames Verzeichnis ist eine Kopplung, die sich als falsche
+        Anzahl zeigt und nicht als Fehler: Der Sprachserver antwortet für
+        einen ganzen Arbeitsbereich, und die Datei eines Nachbarn, die
+        dasselbe nennt, macht aus einer richtigen Antwort einen
+        fehlgeschlagenen Test.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-warm">
+      <title>Ein Build läuft allein, bevor die Builds nebeneinander laufen</title>
+      <para>Das Werkzeug kompiliert das Laufzeitsystem bei seinem ersten
+        Build in den Build-Cache. Startete ein Testskript seine Testprogramme
+        mit einem leeren Cache parallel, so würde jedes von ihnen zugleich
+        das Laufzeitsystem kompilieren.
+        <filename>tests/regress/run.sh</filename> und
+        <filename>tests/fiber/run.sh</filename> bauen deshalb zuerst
+        <filename>tests/tool/hello.scaly</filename>, allein, und werfen das
+        Programm weg.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-limit">
+      <title>Ein Programm, das ewig warten kann, läuft unter einem Zeitlimit</title>
+      <para><indexterm><primary>Testprogramme</primary><secondary>ein Zeitlimit</secondary></indexterm>Ein
+        Test eines Protokolls, bei dem ein Frame verloren geht, schlägt nicht
+        fehl; beide Seiten warten. Deshalb starten die Testskripte der
+        Pakete, die ein Protokoll sprechen, die literate Suite und die Suiten
+        des JIT und des C++-Emitters jedes Programm über
+        <command>perl</command> mit einem Alarm – macOS hat kein
+        <command>timeout</command> –, und die Python-Treiber geben ein
+        Zeitlimit mit, wenn ein Testprogramm oder die Zielplattform eines
+        verlangt. Ein Programm, das der Alarm beendet, hat den Status 142,
+        den des Signals – der Treiber der Suite regress meldet 124 und die
+        Wörter <literal>timed out</literal> (Zeit abgelaufen) –, und das
+        liest sich als Zeitlimit und nicht als Absturz. Ein Limit muss einem
+        langsamen Rechner Spielraum lassen: Eines, das für den schnellsten
+        bemessen ist, macht aus einer späten Antwort eine fehlende, und das
+        liest sich wie ein Fehler der getesteten Sache.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-alone">
+      <title>Ein Ergebnis, das von gemessener Zeit abhängt, wird allein ermittelt</title>
+      <para>Das Laufzeitsystem entscheidet nach gemessener Zeit, ob es sich
+        lohnt, Arbeit an einen anderen Kern zu übergeben, und manche
+        Testprogramme zählen diese Entscheidungen; die Programme der Suite
+        cluster warten eine begrenzte Zeit auf eine Gegenstelle. Neben
+        anderen Suiten misst ein solches Testprogramm eine kalte Schleife als
+        schwere, oder es verpasst seine Gegenstelle. Solche Testprogramme
+        sind markiert (<literal>; Isolated:</literal>), werden in ihrer Bahn
+        gebaut und laufen, wenn die Bahnen zu Ende sind;
+        <filename>tests/cluster/run.sh</filename> läuft dort als Ganzes
+        (<xref linkend="dev-testing-bar-tail"/>). Ein neues Testprogramm, das
+        Gabelungen, Übergaben oder gestohlene Aufrufe zählt, bekommt die
+        Markierung; ohne sie ist es bestanden, wenn es allein läuft, und
+        schlägt in der Messlatte hin und wieder fehl.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-retry">
+      <title>Was fehlschlägt, wird nicht noch einmal ausgeführt</title>
+      <para><indexterm><primary>Testprogramme</primary><secondary>kein zweiter Versuch</secondary></indexterm>Kein
+        Testskript führt ein fehlgeschlagenes Testprogramm ein zweites Mal
+        aus, und keines führt eine Liste von Fehlschlägen, die zu übergehen
+        sind. Schlägt ein Testprogramm hin und wieder fehl, so ist entweder
+        die getestete Sache fehlerhaft, oder das Testprogramm teilt sich
+        etwas mit einem anderen – einen Kern, eine Datei, einen Port –, und
+        beides soll die Suite gerade zeigen; ein zweiter Versuch und eine
+        Liste bekannter Fehlschläge verbergen genau das. Die einzige Liste,
+        die es gibt, <filename>tests/wasm/skip</filename>, nennt
+        Testprogramme, die für diese Zielplattform nicht gelten können,
+        jedes mit seinem Grund, und sie werden als übersprungen gezählt.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-pin">
+      <title>Eine Anzahl, die an den Headern des Rechners gemessen wird, ist für jedes System festgelegt</title>
+      <para><indexterm><primary><varname>EXPECTED_PARAM_FINDINGS</varname></primary></indexterm>Die
+        ABI-Kontrolle vergleicht die <code>extern</code>-Deklarationen des
+        Quellbaums mit den C-Headern des Rechners, auf dem sie läuft, und
+        diese unterscheiden sich von System zu System. Ein Ergebnis, das
+        breiter oder schmaler ist als das der C-Funktion, lässt sie überall
+        fehlschlagen. Für die Parameter legt die Kontrolle eine Anzahl fest –
+        <varname>EXPECTED_PARAM_FINDINGS</varname>, ein Wert für jedes
+        System, das das Skript kennt – und schlägt bei mehr und bei weniger
+        fehl: Mehr bedeutet eine neue Abweichung, weniger, dass eine behoben
+        wurde, und dann wird der festgelegte Wert angepasst. Auf einem System
+        ohne festgelegten Wert schlägt sie fehl und nennt die Anzahl, die sie
+        gemessen hat, damit ein neues System sofort untersucht und nicht als
+        bestanden gewertet wird. Unter Windows, wo es keine solchen Header zu
+        lesen gibt, wird der Vergleich der Breiten namentlich übersprungen.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-poison">
+      <title>Die Programme eines Pakets laufen im Poison-Modus</title>
+      <para><indexterm><primary><envar>SCALY_POISON</envar></primary><secondary>in den Suiten</secondary></indexterm>Ein
+        Programm, das eine Speicherseite liest, die es zurückgegeben hat,
+        gibt fast jedes Mal die richtige Zeile aus. Ein bestandener Lauf ohne
+        den Poison-Modus beweist darüber nichts, und ein
+        gelegentlicher Absturz ist ein Zeuge, den niemand aufrufen kann.
+        Deshalb setzt jedes Testskript eines Pakets
+        <envar>SCALY_POISON</envar> für die Programme, die es gebaut hat; die
+        Suite des Werkzeugs tut es für die http-Programme, die sie baut, und
+        für ihre Sitzungen mit der REPL; die Läufe auf der Karte in
+        <filename>tests/gpu/run.sh</filename> tun es ebenfalls, und die Messlatte führt
+        die Suiten der beiden anderen Repositorys damit aus. Ein neues
+        Testskript nach dem Muster in <xref linkend="dev-testing-packages"/>
+        behält die Variable in der Zeile, die das Programm startet.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-report">
+      <title>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</title>
+      <para>Eine Kontrolle, die nur den ganzen Bericht vergleicht, meldet
+        „weicht ab“ bei einem geänderten Wort ebenso wie bei einer geänderten
+        Entscheidung, und eine Kontrolle, die nur positive Prüfungen hat, ist
+        bestanden, wenn der Bericht alles aufführt. Die drei Arten von
+        Prüfungen aus <xref linkend="dev-testing-reports"/> gehören zusammen;
+        eine neue Klasse in einem Bericht bekommt alle drei in derselben
+        Änderung.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-generated">
+      <title>Ein literater Test wird in seinem Dokument geändert</title>
+      <para><indexterm><primary>literate Tests</primary><secondary>werden erzeugt</secondary></indexterm>Die
+        Programme von <filename>tests/selfhosted/</filename> und die Dateien
+        <filename role="made">docs/scaly/generated-*.xml</filename> schreibt
+        <filename>mkp</filename>, und sie sind eingecheckt; an ihrem Kopf
+        steht, dass sie erzeugt sind. Eine Änderung kommt in das
+        <filename role="made">.sgm</filename>-Dokument und geht dann durch
+        <filename>mkp</filename>. Was jemand in einer erzeugten Datei ändert,
+        wird vom nächsten Lauf überschrieben, und schon vorher wird es
+        gefunden: <filename>tests/dazzle/codegen/run.sh</filename> erzeugt
+        jede dieser Dateien noch einmal und schlägt fehl, wenn eine auch nur
+        um ein Byte von der eingecheckten abweicht. Ein Test, der aus einem
+        Dokument herausgenommen wurde, lässt sein erzeugtes Programm zurück,
+        und dieselbe Kontrolle schlägt deswegen fehl
+        (<literal>was not generated</literal>, wurde nicht erzeugt), bis die
+        Datei von Hand entfernt ist.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-phase1">
+      <title>Solange Phase 1 läuft, führt nichts anderes einen Bootstrap aus</title>
+      <para><indexterm><primary>Messlatte</primary><secondary>immer nur eine</secondary></indexterm>Der
+        Bootstrap, der Seed und der Build schreiben Dateien mit festen Namen
+        unter <filename role="made">/tmp</filename>: die Stufen
+        <filename role="made">/tmp/scalyc_stage1</filename> und
+        <filename role="made">/tmp/scalyc_stage2</filename>, ihre
+        Objektdateien und das Laufzeitarchiv
+        <filename role="made">/tmp/libscaly.a</filename>. Laufen zwei
+        zugleich, aus zwei Arbeitskopien oder zwei Shells, so überschreibt
+        jeder den Compiler des anderen, und die Suiten testen dann ein
+        Gemisch. Phase 2 liest diese Dateien nur, aber ihre Suiten schreiben
+        dort eigene Dateien mit festen Namen: die Programme der Suite
+        regress, den Sprachserver, den die Suite lsp testet. Auf einem
+        Rechner darf immer nur eine Messlatte oder ein Bootstrap laufen;
+        nichts erzwingt das.</para>
+    </section>
+
+    <section xml:id="dev-testing-must-stack">
+      <title>Ein großer Kompiliervorgang bekommt einen großen Stack</title>
+      <para>Der Planner ruft sich für jede Verschachtelungsebene im Quelltext
+        einmal selbst auf, und der Compiler, den der Bootstrap hinterlässt,
+        ist ohne Optimierung gebaut; seine Stackframes sind also groß. Die
+        Testskripte, die mit ihm viel kompilieren, heben die Grenze selbst an
+        (<literal>ulimit -s 65520</literal> in der literaten Suite, in der
+        der Escape-Prüfung, in denen des JIT und des Sprachservers und in
+        drei Bahnen der Messlatte). Wer ein großes Paket von Hand mit
+        <filename role="made">/tmp/scalyc_stage2</filename> kompiliert,
+        braucht dieselbe Zeile davor oder den Compiler aus
+        <filename role="made">scalyc/build/</filename>. Was der Planner tut,
+        wenn der Stack nicht reicht, steht in <xref linkend="dev-planner"/>;
+        dass dann eine Meldung kommt, sichert das Testprogramm
+        <filename>tests/regress/xfail_nesting_too_deep.scaly</filename>.</para>
+    </section>
+  </section>
+</chapter>

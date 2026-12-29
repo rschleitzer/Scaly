@@ -62,8 +62,9 @@
       <em class="emphasis">Not here</em>, what somebody might expect of it and
       will not find.</p>
 <p class="para">The third part is the unusual one and the most useful. A list
-      of features says nothing of the edges. "Tables: one comes in, rows
-      and columns come and go" leaves a reader to find out by trying
+      of features says nothing of the edges. The README says of a table that
+      "a row comes in over or under the row of the caret, a column left or
+      right of its column"; that alone leaves a reader to find out by trying
       whether a cell can span two columns; "Not here: cells that span
       rows or columns" says it. The appendix of the user's book on what
       the editor does not do (<a class="xref" href="not-here.html">Appendix D, “What Is Not Here” in <cite>User's Guide</cite></a>) is gathered
@@ -105,9 +106,10 @@
 <p class="para">The part of the user's book on a page of one's own is the
         list: <a class="xref" href="pieces.html">Chapter 22, “The Pieces” in <cite>User's Guide</cite></a>, <a class="xref" href="editor-api.html">Chapter 23, “The Editor Without a Screen” in <cite>User's Guide</cite></a>,
         <a class="xref" href="view-api.html">Chapter 24, “The View and Its Panels” in <cite>User's Guide</cite></a> and <a class="xref" href="host.html">Chapter 25, “Documents, Rules and Files of a Host” in <cite>User's Guide</cite></a>, whose last
-        section sorts every piece into what a change is not to break,
-        what was added for the application, and what is no interface at
-        all (<a class="xref" href="host.html#host-stable">Section 25.8, “What a Host Can Rely On” in <cite>User's Guide</cite></a>). In short, a host has:</p>
+        section sorts every piece into what a change is not to break, what
+        was added for the application and is off unless asked for, what of
+        that is still moving, and what is no interface at all
+        (<a class="xref" href="host.html#host-stable">Section 25.8, “What a Host Can Rely On” in <cite>User's Guide</cite></a>). In short, a host has:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">the core as a library: <code class="classname">Core</code> with
@@ -226,10 +228,11 @@
         element that takes no text, a walker that took one mark for
         another. The line is what a page that embeds can observe in its
         own data. If the mend changes what is copied, what is written to
-        a file, or what a command answers, it is a behaviour, and a host
-        may have built on the old one: then it is a switch after all, and
-        the README says of the old behaviour "Not here" for a host. The
-        clipboard that copies a paragraph as the page sets it, without
+        a file, or what a command answers, it is a behaviour, and a host may
+        have built on the old one. Then it is a switch after all: off unless
+        it is given, so that a host keeps what it had, and the README says
+        both, what the switch does and what an editor without it still does.
+        The clipboard that copies a paragraph as the page sets it, without
         the line ends and the indentation of the file
         (<code class="property">flowed</code>), is the example: plainly better,
         and a switch, because it changes what a host copies.</p>

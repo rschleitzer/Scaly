@@ -574,6 +574,24 @@ told apart by what stands before the ending of every name
 they share the style sheet and the script. Each is set by a run of its
 own into the same directory.
 
+**The same page in another language.** Where a document is there in
+several languages -- the same IDs, so a page has the same name in each
+--, every page can lead to the same page in each other one
+(`%html-alternates%`: for each language what a page says it by, what
+stands before the file of a page there, and the pages that are there).
+The switch stands at the head of the page, behind the way to the pages
+around it (`nav.languages`), a link for each language by the name the
+language has in itself -- `Deutsch` on an English page, `English` on a
+German one --, with `hreflang`; the head of the page names the same
+address as a `link` of the kind `alternate`. A page the other language
+has NOT has no switch to it: the parameter names the pages that are
+there, and a document says its own with `%html-pages-list%` -- a run
+that writes nothing but the file of every page, a line each --, so the
+list is made by the rules the pages are made by. The languages lie in
+directories of their own (`"de/"` from the English pages, `"../"` back)
+or, with `%html-name-suffix%`, in one (`(list "de" "" #t ".de")`).
+Without the parameter no page says anything of another language.
+
 **Links.** A `link`, an `xref` and whatever names a `linkend` lead to the
 element, on whatever page and in whatever directory it lies; a
 `nonterminal` leads to the production its `def` names (the ID, with a
@@ -589,8 +607,10 @@ the book, as on the printed pages (`%xref-other-book%`).
 
 **Around the text.** Every page has, over its text, the pages it stands
 in from the first one down (`%html-trail%`), the box of the search, and
-the way to the page before it, above it, the first one and the next one;
-the same four as `link` elements in its head; the contents of its own
+the way to the page before it, above it, the first one and the next one
+-- and behind that the switch to the same page in another language,
+where the document says it is there in one (`%html-alternates%`,
+above); the same four as `link` elements in its head; the contents of its own
 sections (`%html-page-toc-depth%`); at its foot the page before and
 behind by their titles (`%html-foot-steps%`). A link at the very top
 skips all of it. The way to the pages around a page is `nav.page-steps`
@@ -761,7 +781,15 @@ stylesheets); another language is another such file, a list of pairs, and a
 line in `words-of`. The language of an element is the nearest `xml:lang`
 above it, its first two letters; one that has no file is set in
 `%default-language%`. A template says how a label or a reference reads:
-`("label-chapter" "Chapter %n")`, `("xref-section" "Section %n")`.
+`("label-chapter" "Chapter %n")`, `("xref-section" "Section %n")`. The
+first word of a language is its own name (`"language-name"`: `Deutsch`),
+which the switch between the languages of a document says in HTML.
+
+The index is filed for both alike (`filing.dsl`): a letter with a mark as
+its plain letter and under that letter's heading, the plain one first
+where nothing else tells two entries apart, and the German sharp s as two
+s (`%index-doubled%`) -- which is the order of a German dictionary, and
+changes nothing in a text without such letters.
 
 ## Parameters
 
@@ -916,6 +944,8 @@ with a colon stays with what it announces (`%lead-in-colon%`).
 - *pictures:* `%html-copy-media%` `%html-media-dir%` `%html-media-base%`
 - *around the text:* `%html-page-toc-depth%` `%html-trail%`
   `%html-foot-steps%` `%html-foot-text%`
+- *the same pages in other languages:* `%html-alternates%`
+  `%html-pages-list%`
 - *places for what is one's own:* `($html-under-title$)`
   `($html-page-top$)` `($html-picture$)`
 - *the look:* `%html-css-file%` `%html-css-more%` `%html-script-more%`

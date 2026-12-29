@@ -13,6 +13,7 @@
 <link rel="prev" href="models.html" title="Chapter 30. Models in XML">
 <link rel="next" href="patterns.html" title="Chapter 32. Patterns and Limits">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/generators.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 31. Writing a Generator</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="models.html" title="Chapter 30. Models in XML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="patterns.html" title="Chapter 32. Patterns and Limits"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/generators.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="generators" class="chapter">
@@ -248,9 +250,6 @@ dazzle:E: no current language</pre>
 (<span class="k">define</span> (upper string)
   (list-&#62;string (map char-upcase (string-&#62;list string))))
 
-(<span class="k">define</span> (upper-snake name)
-  (upper name))
-
 (<span class="k">define</span> (capitalized word)
   (string-append (upper (substring word <span class="n">0</span> <span class="n">1</span>))
                  (substring word <span class="n">1</span> (string-length word))))
@@ -276,7 +275,8 @@ dazzle:E: no current language</pre>
       there is one, so that a doubled underscore makes no empty word. All
       the others are one line of <code class="literal">map</code>,
       <code class="literal">apply</code> and <code class="literal">string-<wbr>append</code> each.
-      On the workbench:</p>
+      On the workbench, where the last two lines are about reserved words
+      (<a class="xref" href="generators.html#generators-reserved">Section 31.5</a>):</p>
 <pre class="programlisting">
 <code class="language-dsssl">(words <span class="s">"unit_price_cents"</span>)     ==&#62; (<span class="s">"unit"</span> <span class="s">"price"</span> <span class="s">"cents"</span>)
 (words <span class="s">"email"</span>)                ==&#62; (<span class="s">"email"</span>)
@@ -513,9 +513,10 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
 <section id="generators-typescript" class="section">
 <h2 class="title"><span class="label">31.8. </span>The generator: TypeScript</h2>
 <p class="para"><span id="generators-typescript-indexterm-1" class="indexterm"></span>The pieces are there. The TypeScript half of the stylesheet
-      <code class="filename">shop.dsl</code> has two more procedures that give
-      strings, for the default of a field, and two that give lines, for
-      the comment of a node and for the defaults of a record:</p>
+      <code class="filename">shop.dsl</code> has one more procedure that gives a
+      string, for the default of a field, two that give a truth value, and
+      two that give lines, for the comment of a node and for the defaults of
+      a record:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(<span class="k">define</span> (ts-value field)
   (<span class="k">case</span> (type-of field)
@@ -648,15 +649,14 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
                         (map sql-column (fields (current-node))))
                   (string-append <span class="s">","</span> newline)))
       (line <span class="s">");"</span>))))</code></pre>
-<p class="para">A column is a string put together of five parts, each from a
-      procedure that gives the empty string when it has nothing to add.
-      It is the same idea as the empty sosofo of the last section, one
-      level down. <code class="literal">sql<span class="nb">-c</span>onstraint</code> follows the reference
-      of a field into the model, to the name of the table referred to or
-      to the values of the enumeration, which it quotes and joins. The
-      separator of the columns is a comma and a line end, so the one
-      <code class="literal">line</code> of the rule writes as many lines as the
-      table has columns.</p>
+<p class="para">A column is a string put together of five parts, of which the last
+      three are the empty string when there is nothing to add. It is the
+      same idea as the empty sosofo of the last section, one level down.
+      <code class="literal">sql<span class="nb">-c</span>onstraint</code> follows the reference of a field
+      into the model, to the name of the table referred to or to the values
+      of the enumeration, which it quotes and joins. The separator of the
+      columns is a comma and a line end, so the one <code class="literal">line</code>
+      of the rule writes as many lines as the table has columns.</p>
 </section>
 <section id="generators-whole" class="section">
 <h2 class="title"><span class="label">31.10. </span>The generator: the files</h2>
@@ -895,11 +895,11 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
       }
     },
     {</code></pre>
-<p class="para">The record sits four levels deep and
-      <code class="literal">json<span class="nb">-r</span>ecord</code> has no number in it. The price of
-      the technique is that the whole file exists as a list in memory
-      before the first line is written; for the sizes of generated source
-      files that is no concern.</p>
+<p class="para">The fields of a record sit four levels deep and
+      <code class="literal">json<span class="nb">-r</span>ecord</code> has no number in it. The price of the
+      technique is that the whole file exists as a list in memory before the
+      first line is written; for the sizes of generated source files that is
+      no concern.</p>
 </section>
 <section id="generators-sorted" class="section">
 <h2 class="title"><span class="label">31.12. </span>A sorted list</h2>

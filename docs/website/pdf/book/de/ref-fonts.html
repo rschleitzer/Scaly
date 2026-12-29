@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 12. Schriften in der Datei – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-reference.html" title="Teil II. Referenz">
+<link rel="prev" href="ref-fontfiles.html" title="Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses">
+<link rel="next" href="ref-images.html" title="Kapitel 13. Bilder in der Datei">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-fonts.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-reference.html">Teil II. Referenz</a></li><li><span aria-current="page">Kapitel 12. Schriften in der Datei</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-fontfiles.html" title="Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-reference.html" title="Teil II. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-images.html" title="Kapitel 13. Bilder in der Datei"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-fonts.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-fonts" class="chapter">
+<h1 class="title"><span class="label">Kapitel 12. </span>Schriften in der Datei</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-fonts.html#ref-fonts-standard"><span class="label">12.1. </span>Eine Standardschrift wird nur genannt</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-given"><span class="label">12.2. </span>Eine übergebene Schrift wird eingebettet</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-refused"><span class="label">12.3. </span>Was <code class="function">add_font</code> annimmt</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-text"><span class="label">12.4. </span>Ein Zeichen ist seine Glyphe</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-kerning"><span class="label">12.5. </span>Unterschneidung</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-line"><span class="label">12.6. </span>Die Zeilenmaße einer Schrift</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-scores"><span class="label">12.7. </span>Unterstreichung, Durchstreichung, Versalhöhe</a></li>
+<li class="section"><a href="ref-fonts.html#ref-fonts-math"><span class="label">12.8. </span>Schriften für Formeln</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel beschreibt, was ein Dokument mit einer Schrift tut:
+    was von ihr in das PDF kommt, welche Schriftdateien angenommen werden,
+    wie Text in ihr gesetzt wird und wiedergefunden werden kann, und woher
+    die Zahlen kommen, die die messenden Funktionen liefern. Wie das innen
+    geschieht, ist das Thema von <a class="xref" href="dev-fonts.html">Kapitel 3, „Schriften“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+<section id="ref-fonts-standard" class="section">
+<h2 class="title"><span class="label">12.1. </span>Eine Standardschrift wird nur genannt</h2>
+<p class="para"><span id="ref-fonts-standard-indexterm-1" class="indexterm"></span>Für eine Standardschrift enthält die Datei etwa hundert Bytes: ihren
+      Namen und die Angabe, dass ihre Codes die der Codepage 1252 sind. Die
+      Umrisse sind Sache des Readers. Das hält eine Datei klein und macht
+      sie vom Reader abhängig: Der eine zeigt Helvetica, der andere eine
+      Schrift, die er stattdessen hat. Die Breiten, mit denen das Paket
+      misst, sind Adobes Metriken dieser Schriften, und die Schriften, die
+      Reader an ihre Stelle setzen, sind meist so gemacht, dass sie dazu
+      passen.</p>
+<p class="para">Genannt werden nur die Standardschriften, in denen auf einer Seite
+      Text gesetzt wird. Was eine solche Schrift nicht zeigen kann, steht in
+      <a class="xref" href="ref-font.html#ref-font-characters">Abschnitt 10.3</a>.</p>
+</section>
+<section id="ref-fonts-given" class="section">
+<h2 class="title"><span class="label">12.2. </span>Eine übergebene Schrift wird eingebettet</h2>
+<p class="para"><span id="ref-fonts-given-indexterm-1" class="indexterm"></span><span id="ref-fonts-given-indexterm-2" class="indexterm"></span>Eine Schrift, die an <code class="function">add_font</code> übergeben wurde,
+      kommt in die Datei, wenn auf einer Seite Text in ihr gesetzt wird,
+      und nur dann. Wie viel von ihr hineinkommt, hängt von ihren
+      Umrissen ab:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">TrueType-Umrisse</dt>
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-3" class="indexterm"></span>Die Schrift wird als Teilschrift eingebettet: mit den Umrissen
+            der Glyphen, die die Seiten benutzen, der Glyphen, aus denen
+            diese zusammengesetzt sind – ein Buchstabe mit Akzent ist oft
+            aus dem Buchstaben und dem Akzent gebaut –, und der Glyphe der
+            Schrift für fehlende Zeichen. Jede Glyphe behält die
+            Nummer, die sie in der Schrift hat, und die übrigen sind leer.
+            Tabellen, die ein Reader von einer eingebetteten Schrift nicht
+            braucht, werden weggelassen. In der Datei stehen vor dem Namen
+            der Schrift sechs Buchstaben und ein Pluszeichen,
+            <code class="literal">AAAAAA+</code> bei der ersten übergebenen Schrift,
+            <code class="literal">BAAAAA+</code> bei der zweiten; so kennzeichnet ein
+            PDF eine Teilschrift.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PostScript-Umrisse</dt>
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-4" class="indexterm"></span>Eine OpenType-Schrift mit PostScript-Umrissen (ihre Datei beginnt
+            mit <code class="literal">OTTO</code> und hat eine Tabelle namens CFF)
+            wird vollständig eingebettet, als unveränderte Datei und unter
+            ihrem bloßen Namen. Eine Datei, die eine solche
+            Schriftdatei enthält, ist ein PDF der Version 1.6, und das
+            Paket schreibt das in ihre erste Zeile – sobald eine solche
+            Schrift übergeben wurde, auch wenn keine Seite sie benutzt.
+            Sonst hat die Datei die Version 1.4.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Schriftsammlung</dt>
+<dd class="listitem"><p class="para"><span id="ref-fonts-given-indexterm-5" class="indexterm"></span>Aus einer Datei, die mehrere Schriften enthält
+            (<code class="filename made">.ttc</code>), wird die erste
+            genommen. Hat sie TrueType-Umrisse, wird eine Teilschrift von
+            ihr eingebettet wie von jeder solchen Schrift; hat sie
+            PostScript-Umrisse, wird sie vollständig eingebettet, als
+            eigene Schriftdatei, die aus ihren Tabellen gebildet wird, und
+            nicht die Sammlung. Eine andere Schrift der Datei lässt sich
+            nicht verlangen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Daten der Schrift stehen in der Datei, wie sie sind, nicht
+      komprimiert. Eingebettet wird immer die Schrift selbst: Umrisse werden
+      nicht umgewandelt, und um eine Lizenz, die das Einbetten der Schrift
+      vielleicht verbietet, kümmert sich das Paket nicht. Das zu wissen ist
+      Sache des Programms.</p>
+</section>
+<section id="ref-fonts-refused" class="section">
+<h2 class="title"><span class="label">12.3. </span>Was <code class="function">add_font</code> annimmt</h2>
+<p class="para"><span id="ref-fonts-refused-indexterm-1" class="indexterm"></span>Eine Schriftdatei wird angenommen, wenn alles Folgende gilt; sonst
+      ist die Antwort -1:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Sie ist eine TrueType- oder eine OpenType-Schriftdatei oder
+          eine Sammlung solcher Schriften, von denen die erste zählt. Eine
+          Type-1-Schrift, eine WOFF-Datei und eine anders verpackte Schrift
+          für das Web gehören nicht dazu.</p>
+</li>
+<li class="listitem"><p class="para">Sie hat die Tabellen, die jede solche Schrift hat – den
+          Kopf, die horizontalen Metriken mit ihrem Kopf, die Anzahl der
+          Glyphen, eine Zeichentabelle –, und ihre Umrisse: bei einer
+          TrueType-Schrift die Tabelle der Glyphen und die ihrer Stellen,
+          bei einer Schrift mit PostScript-Umrissen die Tabelle CFF. Eine
+          Schrift, deren Umrisse in einer Tabelle namens CFF2 stehen, wie
+          bei variablen Schriften dieser Art, wird nicht angenommen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="ref-fonts-refused-indexterm-2" class="indexterm"></span>Diese Tabellen sind in der Datei vollständig: Jede liegt von ihrem
+          Anfang bis zu ihrem Ende darin und ist lang genug für das, was an
+          festen Stellen aus ihr gelesen wird. Von einer Schrift mit
+          PostScript-Umrissen, die als ganze Datei eingebettet wird, wird
+          mehr verlangt: Ihr Tabellenverzeichnis ist in der Datei
+          vollständig und ebenso jede nicht leere Tabelle, die es nennt; und
+          ist die Schrift die erste einer Sammlung, sind ihre Tabellen
+          zusammen nicht länger als die Sammlung. Eine abgeschnittene
+          Schriftdatei wird also abgelehnt, es sei denn, es ist eine
+          TrueType-Schrift, der nur Teile solcher Tabellen fehlen, auf die
+          das Paket verzichten kann, etwa der Namen oder der
+          Unterschneidung.</p>
+</li>
+<li class="listitem"><p class="para">Sie zählt mindestens eine Glyphe und gibt an, wie viele ihrer
+          eigenen Einheiten ihre Größe ausmachen.</p>
+</li>
+<li class="listitem"><p class="para">Sie hat eine Zeichentabelle für Unicode. Von mehreren wird die
+          umfassendste genommen: eine, die ganz Unicode abdeckt, vor einer,
+          die nur die Basisebene mit sechzehn Bit abdeckt, und eine für
+          Windows angelegte vor einer, die für kein bestimmtes System
+          angelegt ist. Eine Schrift, deren einzige Zeichentabelle von
+          anderer Art ist – eine alte für den Macintosh oder die einer
+          Symbolschrift –, wird nicht angenommen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine variable Schrift mit TrueType-Umrissen wird mit der einen
+      Gestaltung angenommen, die in ihren gewöhnlichen Tabellen steht; ihre
+      Achsen werden nicht gelesen.</p>
+<p class="para">Die Umrisse selbst werden nicht untersucht: Eine Schrift, deren
+      Tabellen vollständig sind und in der die Zeichnung eines Buchstabens
+      beschädigt ist, wird angenommen, und erst der Reader findet den
+      Schaden. Auf eines wird geachtet, wenn die Schrift geschrieben wird:
+      Die Umrisse der benutzten Glyphen sind zusammen nicht länger als alle
+      Umrisse, die die Schrift hat. In einer einwandfreien Schrift kann das
+      nicht anders sein, denn keine zwei Glyphen teilen sich ihre Bytes; in
+      einer beschädigten, die für viele Glyphen denselben langen Umriss
+      angibt, werden die Glyphen, die darüber hinausgingen, leer
+      geschrieben. So kann eine kleine Schriftdatei kein großes Dokument
+      erzwingen: Eingebettet wird von ihr höchstens ein paarmal so viel, wie
+      sie lang ist, und dazu vier Bytes für jede Glyphe, die sie
+      zählt.</p>
+</section>
+<section id="ref-fonts-text" class="section">
+<h2 class="title"><span class="label">12.4. </span>Ein Zeichen ist seine Glyphe</h2>
+<p class="para"><span id="ref-fonts-text-indexterm-1" class="indexterm"></span><span id="ref-fonts-text-indexterm-2" class="indexterm"></span>Text in einer übergebenen Schrift wird Zeichen für Zeichen gesetzt:
+      Jedes Zeichen wird in der Zeichentabelle der Schrift nachgeschlagen,
+      und seine Glyphe wird platziert, von links nach rechts, jede dort, wo
+      die vorige endet. Ein Shaping gibt es nicht. Das heißt: keine
+      Ligaturen, keine Buchstaben, die sich wie die arabischen mit ihrer
+      Stelle im Wort ändern, keine diakritischen Zeichen, die mit den
+      Buchstaben vor ihnen verbunden werden, und nichts, was von rechts
+      nach links gesetzt wird. Ein Buchstabe mit Akzent, den Unicode als
+      ein einziges Zeichen hat, wird so gesetzt, wie die Schrift ihn
+      zeichnet; wird derselbe Buchstabe als Buchstabe und kombinierender
+      Akzent übergeben, stehen zwei Glyphen nebeneinander. Außer Glyphen
+      und Breiten übernimmt das Paket aus der Schrift nur die
+      Unterschneidung von Paaren.</p>
+<p class="para"><span id="ref-fonts-text-indexterm-3" class="indexterm"></span>Ein Zeichen, für das die Schrift keine Glyphe hat, wird als Glyphe 0
+      gesetzt; jede Schrift hat sie für diesen Fall, und meist zeigt sie
+      ein leeres Kästchen. <code class="function">has_character</code> antwortet
+      für ein solches Zeichen mit falsch. Dasselbe gilt für ein Zeichen, dessen
+      Glyphe nach der Zeichentabelle jenseits der Glyphen liegt, die die
+      Schrift zählt.</p>
+<p class="para"><span id="ref-fonts-text-indexterm-4" class="indexterm"></span>Eine Art von Schriften wird nicht so geschrieben, wie es nötig wäre.
+      Eine Schrift mit PostScript-Umrissen kann ihre Glyphen ein zweites
+      Mal nummerieren, mit CIDs; große Schriften für Chinesisch, Japanisch
+      und Koreanisch tun das. Das Paket schreibt auch bei einer solchen
+      Schrift die Nummern der Glyphen, und ein Reader hält sie dort für die
+      CIDs. Stimmen die CIDs der Schrift mit ihren Glyphennummern überein,
+      wie bei vielen dieser Schriften, zeigt die Seite, was gesetzt wurde.
+      Stimmen sie nicht überein, zeigt ein Reader andere Glyphen oder
+      keine, jede so breit wie die gemeinte Glyphe; gesucht und kopiert
+      wird trotzdem der Text, der gesetzt wurde.</p>
+<p class="para"><span id="ref-fonts-text-indexterm-5" class="indexterm"></span>Die Seite enthält Nummern von Glyphen, keine Zeichen. Damit ein
+      Reader den Text trotzdem durchsuchen und kopieren kann, hat die Datei
+      für jede Schrift eine Tabelle, die zu jeder benutzten Glyphe das
+      Zeichen angibt, für das sie stand. Eine Glyphe hat darin einen
+      einzigen Eintrag: Teilen sich zwei Zeichen eine Glyphe, enthält
+      kopierter Text für beide dasjenige, das zuerst gesetzt wurde. Das
+      gilt auch für Glyphe 0: Alle Zeichen, die einer Schrift fehlen,
+      werden als das erste von ihnen kopiert.</p>
+</section>
+<section id="ref-fonts-kerning" class="section">
+<h2 class="title"><span class="label">12.5. </span>Unterschneidung</h2>
+<p class="para"><span id="ref-fonts-kerning-indexterm-1" class="indexterm"></span>Eine Schriftdatei kann angeben, dass bestimmte Paare von Glyphen
+      enger zusammen oder weiter auseinander stehen, als ihre Breiten es
+      ergeben. Diese Angaben stehen in einer Schrift an einer von zwei
+      Stellen, und das Paket liest beide:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">in ihrer Tabelle für die Positionierung von Glyphen, genannt
+          GPOS, wenn diese ein Feature namens <code class="literal">kern</code> hat:
+          Genommen wird das Feature, das die Standardsprache des
+          lateinischen Schriftsystems nennt oder, wenn die Schrift kein
+          solches Schriftsystem hat, die des Standard-Schriftsystems; sonst
+          das erste solche Feature, das die Tabelle aufführt. Von dem, was
+          das Feature tut, werden die Anpassungen von Paaren gelesen,
+          angegeben nach einzelnen Paaren oder nach Klassen von
+          Glyphen;</p>
+</li>
+<li class="listitem"><p class="para">sonst in ihrer älteren Tabelle namens <code class="literal">kern</code>,
+          in der Form, die Schriften für Windows verwenden.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Schrift mit dem Feature wird allein nach ihm
+      unterschnitten, auch wenn sie zusätzlich die ältere Tabelle hat.
+      Übernommen wird nur, um wie viel ein Paar entlang der Zeile verschoben
+      wird. Eine Schrift, die weder das eine noch das andere hat,
+      unterschneidet nichts, ebenso wenig eine Standardschrift.</p>
+<p class="para"><code class="function">text</code>, <code class="function">spaced_text</code> und
+      <code class="function">text_width</code> berücksichtigen die Unterschneidung,
+      <code class="function">unkerned_text</code> und
+      <code class="function">unkerned_<wbr>width</code> nicht;
+      <code class="function">kern</code> liefert, was die Schrift für ein einzelnes
+      Paar angibt. Eine mit Unterschneidung gemessene Breite ist die Breite
+      des Textlaufs, wie <code class="function">text</code> ihn setzt.</p>
+</section>
+<section id="ref-fonts-line" class="section">
+<h2 class="title"><span class="label">12.6. </span>Die Zeilenmaße einer Schrift</h2>
+<p class="para"><span id="ref-fonts-line-indexterm-1" class="indexterm"></span><span id="ref-fonts-line-indexterm-2" class="indexterm"></span><code class="function">line_height</code> liefert die Summe dreier Werte einer
+      Schrift – wie weit ihre Zeile über die Grundlinie hinaufreicht, wie
+      weit darunter hinab, und der Zwischenraum zwischen zwei Zeilen –,
+      <code class="function">descent</code> den zweiten davon. Eine Schriftdatei
+      gibt solche Werte bis zu dreimal an, und oft weichen sie voneinander
+      ab. Das Paket liest sie so, wie Anwendungen unter Windows es tun,
+      damit eine hier gesetzte Zeile so hoch ist wie in einer
+      Textverarbeitung dort:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Gibt die Tabelle OS/2 einer Schrift an, dass die
+          typografischen Werte zu verwenden sind, gelten diese: die
+          typografische Oberlänge, die typografische Unterlänge und der
+          typografische Zeilenzwischenraum.</p>
+</li>
+<li class="listitem"><p class="para">Bei jeder anderen Schrift mit dieser Tabelle gelten die
+          Windows-Oberlänge und die Windows-Unterlänge. Der Zwischenraum ist
+          der Betrag, um den die Zeile der horizontalen Kopftabelle – deren
+          Oberlänge, Unterlänge und Zeilenzwischenraum zusammen – höher ist
+          als diese beiden, falls sie höher ist.</p>
+</li>
+<li class="listitem"><p class="para">Bei einer Schrift ohne diese Tabelle oder mit einer, die für
+          diese Werte zu kurz ist oder überhaupt keinen typografischen Wert
+          nennt, gelten Oberlänge, Unterlänge und Zeilenzwischenraum der
+          horizontalen Kopftabelle.</p>
+</li>
+</ol>
+</div>
+<p class="para">Für eine Standardschrift gibt es keine Datei, die zu lesen wäre.
+      Ihre Zeile ist bei jeder Familie das 1,15-Fache ihrer Größe hoch, und
+      ihre Unterlänge stammt aus den Metriken der Schrift
+      (<a class="xref" href="ref-font.html#ref-font-measuring">Abschnitt 10.4</a>).</p>
+</section>
+<section id="ref-fonts-scores" class="section">
+<h2 class="title"><span class="label">12.7. </span>Unterstreichung, Durchstreichung, Versalhöhe</h2>
+<p class="para"><span id="ref-fonts-scores-indexterm-1" class="indexterm"></span>Eine übergebene Schrift gibt an, wo eine Unterstreichung liegt und
+      wie stark sie ist, wo eine Linie durch den Text verläuft und wie hoch
+      die Großbuchstaben sind; die beiden letzten Werte nur, wenn sie die
+      Tabelle OS/2 hat, und die Höhe der Großbuchstaben nur in einer
+      neueren Form dieser Tabelle. <code class="function">underline</code>,
+      <code class="function">score_<wbr>thickness</code>, <code class="function">strike</code> und
+      <code class="function">cap_height</code> liefern diese Werte für eine
+      Schriftgröße. Für einen Wert, den eine Schrift nicht angibt, und bei
+      jeder Standardschrift liefern sie, was eine Textverarbeitung dann
+      annimmt: für die Unterstreichung ein Zehntel der Größe unter der Grundlinie,
+      für die Stärke ein Zwanzigstel, für die Durchstreichung drei Zehntel
+      über der Grundlinie, für die Großbuchstaben sieben Zehntel.</p>
+</section>
+<section id="ref-fonts-math" class="section">
+<h2 class="title"><span class="label">12.8. </span>Schriften für Formeln</h2>
+<p class="para"><span id="ref-fonts-math-indexterm-1" class="indexterm"></span><span id="ref-fonts-math-indexterm-2" class="indexterm"></span>Eine Schrift, die für den Formelsatz gemacht ist, hat eine Tabelle
+      namens MATH mit den Maßen, nach denen eine Formel aufgebaut wird: wie
+      hoch die Achse liegt, auf der ein Bruchstrich steht, wie weit ein
+      Exponent hochgestellt wird, und rund fünfzig weitere. Das Paket setzt
+      keine Formeln, liest diese Konstanten aber für ein Programm, das es
+      tut. <code class="function">has_math</code> liefert, ob eine Schrift die
+      Tabelle hat, und <code class="function">math_value</code> liefert eine
+      einzelne Konstante in den eigenen Einheiten der Schrift, nach ihrer
+      Nummer <code class="literal">k</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><code class="literal">k</code></th>
+<th class="entry" scope="col">die Konstante</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0 bis 50</td>
+<td class="entry">die 51 Maße in der Reihenfolge, in der die
+              OpenType-Spezifikation sie in der Tabelle der Konstanten
+              aufführt, von MathLeading (0) und AxisHeight (1) bis
+              RadicalKernAfterDegree (50)</td>
+</tr>
+<tr class="row"><td class="entry">51</td>
+<td class="entry">RadicalDegreeBottomRaisePercent: wie weit der
+              Wurzelexponent hochgestellt wird, in Prozent</td>
+</tr>
+<tr class="row"><td class="entry">-2</td>
+<td class="entry">ScriptPercentScaleDown: die Größe eines Exponenten oder
+              eines Index der ersten Stufe in Prozent der
+              Schriftgröße</td>
+</tr>
+<tr class="row"><td class="entry">-1</td>
+<td class="entry">ScriptScriptPercentScaleDown: dasselbe für die zweite
+              Stufe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Für eine Nummer über 51 oder unter -2 ist die Antwort 0, ebenso
+      für jede Nummer bei einer Schrift ohne die Tabelle, bei einer
+      Standardschrift und bei einer Schriftnummer, zu der es keine Schrift
+      gibt. Die beiden Mindesthöhen, die in dieser Tabelle zwischen den
+      Prozentwerten und den Maßen stehen, sind nicht zugänglich.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-fontfiles.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 11. PdfFontFiles: die Schriftdateien eines Verzeichnisses</span></a><a rel="next" class="next" href="ref-images.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 13. Bilder in der Datei</span></a></nav>
+</footer>
+</body>
+</html>

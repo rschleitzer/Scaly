@@ -13,6 +13,7 @@
 <link rel="prev" href="book-developer.html" title="Developer's Guide">
 <link rel="next" href="dev-file.html" title="Chapter 2. How the File Is Written">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-overview.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../../dazy/book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The pdf Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 1. What the Package Is Made Of</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The pdf Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-file.html" title="Chapter 2. How the File Is Written"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-overview.html">Deutsch</a></nav>
 </header>
 <main id="text-">
 <section id="dev-overview" class="chapter">
@@ -166,10 +168,10 @@
 </div>
 </div>
 <p class="para">The document is the largest by far, some 2700 lines of the
-      8000 the repository has in Scaly and Python, tests and tools
-      included and the books' own scripts aside; the font module
-      is about 1150, the module that reads PDF objects and the decoder about
-      700 and 440, and the rest are small.</p>
+      8400 the repository has in Scaly and Python, tests and tools
+      included and the books' own scripts aside; the module that reads
+      font files is about 1270, the module that reads PDF objects and
+      the decoder about 700 and 440, and the rest are small.</p>
 <p class="para"><span id="dev-overview-modules-indexterm-3" class="indexterm"></span>The six types are of two kinds.
       <code class="classname">PdfDocument</code>,
       <code class="classname">PdfFontFiles</code> and
@@ -180,8 +182,8 @@
       <code class="classname">PdfObjects</code> are only names under which
       functions are gathered; their one field, where they have one,
       is never used, and everything they work on is handed to them.
-      That is how the font module can answer every question about
-      a font without a font object: the font is a record in a list of
+      That is how the module that reads font files can answer every
+      question about a font without a font object: the font is a record in a list of
       its caller.</p>
 </section>
 <section id="dev-overview-data" class="section">

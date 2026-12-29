@@ -1226,8 +1226,8 @@ test test_greeting ... ok
         <function>tool.is_frozen_file</function> names both. A path
         the command cannot follow — one made of a variable — is listed
         and left to whoever ran it. Leg <literal>next</literal> holds
-        the rename, both exceptions, the list, and the three
-        refusals.</para>
+        the rename, both exceptions, the list, and three of
+        the refusals.</para>
     </section>
 
     <section xml:id="dev-cli-test-names">

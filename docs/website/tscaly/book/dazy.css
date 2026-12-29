@@ -215,6 +215,21 @@ span.indexterm:target::before, span.anchor:target::before {
 .page-steps a:hover { background: var(--soft); }
 .page-steps .arrow { color: var(--muted); }
 
+/* The way to the same page in another language: a link for each, by
+   the name the language has in itself. */
+.languages { display: flex; gap: 0.25rem; flex: 0 0 auto; }
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.languages a:hover { background: var(--soft); color: var(--fg); }
+
 /* --------------------------------------------------------- the search */
 
 .search { position: relative; flex: 0 1 17rem; min-width: 7rem; }
@@ -764,6 +779,9 @@ p.foot-text { margin: 1.5rem 0 0; color: var(--muted); text-align: center; }
   .page-top { gap: 0.4rem; padding: 0.35rem 0.6rem; flex-wrap: wrap; }
   .trail { order: 3; flex: 1 1 100%; }
   .search { position: static; flex: 1 1 auto; }
+  /* (with the switch between languages in the row, the box gives way) */
+  .page-top:has(.languages) .search { flex: 1 1 6rem; }
+  .languages a { padding: 0.25rem 0.4rem; }
   .search .found { left: 0.5rem; right: 0.5rem; top: calc(100% + 0.3rem); width: auto; }
   .search .key { display: none; }
   .page-steps a .way { font-size: 0; }

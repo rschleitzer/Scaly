@@ -846,10 +846,11 @@
 </section>
 <section id="dev-app-page-panels" class="section">
 <h2 class="title"><span class="label">19.12. </span>Das Bedienfeld des Stylesheets, das Stichwortverzeichnis, das PDF</h2>
-<p class="para">Die drei sind Module aus <code class="filename">web/</code>
-      (<a class="xref" href="dev-sheet.html">Kapitel 17</a>, <a class="xref" href="dev-index.html">Kapitel 16</a>); die
-      Seite gibt jedem, was es vom Verzeichnis und von der Leiste
-      braucht.</p>
+<p class="para">Das Bedienfeld des Stylesheets und das des Stichwortverzeichnisses
+      sind Module aus <code class="filename">web/</code> (<a class="xref" href="dev-sheet.html">Kapitel 17</a>, <a class="xref" href="dev-index.html">Kapitel 16</a>); die Seite gibt
+      jedem, was es vom Verzeichnis und von der Leiste braucht. Das PDF hat
+      kein eigenes Modul: Die Seite hat eine Schaltfläche dafür, und die
+      Satzmaschine schreibt es.</p>
 <p class="para"><span id="dev-app-page-panels-indexterm-1" class="indexterm"></span>Die Schaltfläche des Stylesheets wird nur gezeigt, wenn die
       Seite <code class="filename made">dssslls.wasm</code> hat; das klärt
       eine Anfrage, die nur den Kopf der Antwort verlangt. Der
@@ -952,13 +953,15 @@
       angehalten, wo sie entgegengenommen wird, damit sie nicht auch
       eine Taste für das Bedienfeld oder die Ansicht darunter ist; die
       Taste, die nur vermerkt wird, wird es nicht.</p>
-<p class="para">Drei weitere Listener hängen an <code class="literal">document</code>.
+<p class="para">Weitere Listener für Tasten und für die Maus hängen an
+      <code class="literal">document</code>.
       Zwei in der Capture-Phase, für <code class="literal">keydown</code> und
       <code class="literal">mousedown</code>, tun nichts, als
       <code class="varname">said_now</code> zu löschen
-      (<a class="xref" href="dev-app-page.html#dev-app-page-said">Abschnitt 19.17.3</a>). Einer schließt bei der
-      <kbd class="keycap">Esc</kbd>-Taste die Liste der Verzeichnisse, in jedem
-      Zustand, der ein Verzeichnis hat. Und einer, nicht in der
+      (<a class="xref" href="dev-app-page.html#dev-app-page-said">Abschnitt 19.17.3</a>). Zwei schließen die Liste der
+      Verzeichnisse, bei der <kbd class="keycap">Esc</kbd>-Taste und bei einem Klick
+      neben die Liste, in jedem Zustand, der ein Verzeichnis hat.
+      Und einer, nicht in der
       Capture-Phase, nimmt <kbd class="keycap">Strg</kbd>+<kbd class="keycap">F</kbd>
       entgegen, wenn niemand die Taste unterbunden hat, und ruft
       <code class="literal">view.on_find</code> auf: Im Text nimmt die Ansicht

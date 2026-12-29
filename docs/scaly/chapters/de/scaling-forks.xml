@@ -1,0 +1,256 @@
+<chapter xml:id="scaling-forks">
+  <title>Rekursion, die sich gabelt</title>
+
+  <section xml:id="scaling-forks-overview">
+    <title>Zwei Aufrufe gleichzeitig</title>
+    <para><indexterm significance="preferred"><primary>Gabelungen</primary></indexterm><indexterm><primary>Rekursion</primary><see>Gabelungen</see></indexterm>Eine Rekursion, die ihre Aufgabe in zwei Hälften teilt und sich für
+      jede Hälfte selbst aufruft, ist ebenso unabhängig wie die Runden einer
+      Schleife: Die beiden Aufrufe lesen ihre Argumente und nichts, was der
+      jeweils andere schreibt. Ist die Funktion als <code>function</code>
+      deklariert, weiß der Compiler das, und die beiden Aufrufe dürfen auf zwei
+      Kernen laufen. Das klassische Beispiel tut nichts als aufrufen und
+      addieren:</para>
+    <programlisting>function fib(n: int) returns int
+{
+    if n &lt; 2
+        return n
+    fib(n - 1) + fib(n - 2)
+}
+
+print "fib(35) is `fib(35)`"</programlisting>
+    <screen>$ scaly run fib.scaly
+fib(35) is 9227465
+$ scalyc --task-plan fib.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: fib.scaly:5:5: fib + fib
+$ SCALY_WORKERS=1 scaly run fib.scaly
+fib(35) is 9227465</screen>
+    <para>Auch hier gibt es keine Annotation. <option>--task-plan</option>, <indexterm><primary><option>--task-plan</option></primary></indexterm>das
+      über die Schleifen einer Datei berichtet, berichtet auch über ihre
+      Rekursion: unter den Schleifen, mit einer Zeile für jedes Paar von
+      Aufrufen, das auf zwei Kernen laufen darf. Mit
+      <userinput>scaly build --release</userinput> gebaut, brauchte das
+      Programm für <code>fib(42)</code> 0,83 Sekunden auf einem Kern und 0,14 Sekunden auf den zehn Kernen des Laptops aus dem
+      vorigen Kapitel. Das ist sechsmal so schnell, und zwar bei einer
+      Funktion, die für das Gabeln der ungünstigste Fall ist, weil jeder Aufruf
+      fast nichts anderes tut, als wieder aufzurufen.</para>
+  </section>
+
+  <section xml:id="scaling-forks-shape">
+    <title>Was sich gabelt</title>
+    <para><indexterm><primary>Gabelungen</primary></indexterm>Der Compiler sucht in einer Funktion, die sich selbst aufruft, nach
+      zwei Formen: nach zwei Aufrufen auf beiden Seiten eines Operators wie in
+      <code>fib</code> und nach zwei aufeinanderfolgenden Bindungen, die beide
+      ein Aufruf sind und von denen die zweite die erste nicht benutzt:</para>
+    <programlisting>function count_multiples(lo: int, hi: int) returns int
+{
+    if hi - lo &lt; 4096
+    {
+        var count 0
+        var i lo
+        while i &lt; hi
+        {
+            if i % 7 = 0 or i % 11 = 0
+                count := count + 1
+            i := i + 1
+        }
+        return count
+    }
+    let mid (lo + hi) / 2
+    let left count_multiples(lo, mid)
+    let right count_multiples(mid, hi)
+    left + right
+}
+
+let n 200000000
+print "below `n`, `count_multiples(0, n)` numbers are multiples of 7 or 11"</programlisting>
+    <screen>$ scaly run multiples.scaly
+below 200000000, 44155845 numbers are multiples of 7 or 11
+$ scalyc --task-plan multiples.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: multiples.scaly:16:5: let left count_multiples, let right count_multiples
+$ SCALY_WORKERS=1 scaly run multiples.scaly
+below 200000000, 44155845 numbers are multiples of 7 or 11</screen>
+    <para>Mit <userinput>scaly run</userinput> brauchte auf diesem Laptop ein
+      Kern 0,33 Sekunden, und alle zusammen brauchten 0,09. Die Regeln sind
+      eng, und jede hat ihren Grund:</para>
+    <itemizedlist>
+      <listitem><para>Die Funktion ist eine <code>function</code>, damit die
+        beiden Aufrufe einander nicht sehen können.</para></listitem>
+      <listitem><para>Sie ruft <emphasis>sich selbst</emphasis> auf, zweimal,
+        in einem Ausdruck oder in zwei <code>let</code>-Bindungen, die
+        unmittelbar aufeinander folgen. Zwei verschiedene Funktionen
+        nebeneinander gabeln sich nicht, ebenso wenig eine Funktion, die sich
+        selbst über eine andere erreicht; von drei Aufrufen,
+        <code>f(a) + f(b) + f(c)</code>, bilden nur die ersten beiden ein
+        Paar.</para></listitem>
+      <listitem><para>Der Operator zwischen den Aufrufen ist weder
+        <code>and</code> noch <code>or</code>: Deren rechte Seite läuft nur,
+        wenn nicht schon die linke entscheidet. Liefe sie schon vorher, liefe
+        sie auch dann, wenn das Programm sie gar nicht
+        ausführt.</para></listitem>
+      <listitem><para>Ihre Parameter sind Zahlen oder Zeiger, ihr Ergebnis ist
+        eine Zahl. Eine Funktion, die eine Zeichenkette oder einen Record
+        entgegennimmt oder zurückgibt, läuft, wie sie geschrieben ist: Der
+        Wert, den ein Aufruf auf einem anderen Kern aufbaut, müsste übergeben
+        werden. Schleifen tun das (<xref linkend="scaling-loops-kept"/>),
+        Rekursion noch nicht.</para></listitem>
+      <listitem><para>Sie ist eine freie Funktion, keine Methode, und sie kann
+        keinen Fehler werfen.</para></listitem>
+    </itemizedlist>
+    <para>Eine Funktion, für die diese Regeln nicht gelten, läuft, wie sie
+      geschrieben ist, und mit ihr ist alles in Ordnung;
+      <option>--task-plan</option> führt für sie nur kein Paar auf:</para>
+    <programlisting>function both(n: int) returns bool
+{
+    if n &lt; 2
+        return n = 1
+    both(n - 1) and both(n - 2)
+}
+
+function three(n: int) returns int
+{
+    if n &lt; 2
+        return n
+    three(n - 1) + three(n - 2) + three(n - 3)
+}
+
+function even(n: int) returns int
+{
+    if n &lt; 2
+        return n
+    odd(n - 1) + odd(n - 2)
+}
+
+function odd(n: int) returns int
+{
+    if n &lt; 2
+        return n
+    even(n - 1) + 1
+}
+
+function name(n: int) returns String
+{
+    if n &lt; 1
+        return String("x")
+    let a name(n - 1)
+    let b name(n - 2)
+    a
+}
+
+print "`both(10)` `three(10)` `even(10)` `name(3)`"</programlisting>
+    <screen>$ scaly run others.scaly
+false 68 31 x
+$ scalyc --task-plan others.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: others.scaly:12:5: three + three</screen>
+    <para><code>both</code> verbindet seine Aufrufe mit <code>and</code>,
+      <code>even</code> und <code>odd</code> rufen einander auf, und
+      <code>name</code> gibt eine Zeichenkette zurück; von den drei Aufrufen in
+      <code>three</code> bilden die ersten beiden ein Paar.</para>
+  </section>
+
+  <section xml:id="scaling-forks-when">
+    <title>Gabelungen, auf die niemand wartet</title>
+    <para><indexterm><primary>Gabelungen</primary></indexterm>Eine Rekursion hat viel mehr Paare von Aufrufen, als ein Rechner
+      Kerne hat: <code>fib(35)</code> führt zu etwa dreißig Millionen Aufrufen.
+      Jedes Paar an den Pool zu übergeben, würde weit mehr kosten als die
+      Additionen, die das erspart. Und bei jedem Paar zu entscheiden, ob es
+      sich lohnt, kostet ebenfalls zu viel – die Frames, die in den ersten
+      Mikrosekunden betreten werden, würden entscheiden, bevor irgendeine Uhr
+      etwas sagen könnte. Scaly tut keines von beiden.</para>
+    <para>Bei jedem Paar nahe dem Anfang der Rekursion vermerkt der laufende
+      Aufruf seinen ersten Aufruf als einen, den ein anderer Kern übernehmen
+      <emphasis>könnte</emphasis> – das sind ein paar Schreibzugriffe auf eine
+      Liste des eigenen Threads, ohne Sperre. Den zweiten Aufruf führt er selbst
+      aus, dann nimmt er den ersten zurück und führt auch ihn aus, wenn ihn
+      nicht inzwischen jemand übernommen hat. <indexterm><primary>Heartbeat</primary><secondary>der Gabelungen</secondary></indexterm><indexterm><primary>Worker, Pool der</primary></indexterm>Während eine solche Rekursion
+      läuft, schlägt jede Zehntelmillisekunde eine Uhr. Hat bei einem Schlag ein
+      Worker des Pools nichts zu tun, wird der älteste vermerkte Aufruf eines
+      Threads angeboten, und der untätige Worker übernimmt ihn: Der älteste
+      liegt dem Anfang der Rekursion am nächsten und ist das größte Stück
+      Arbeit, das noch wartet. Ein Aufruf, dessen erste Hälfte übernommen wurde,
+      wartet nicht untätig auf sie; er hilft dem Kern, der sie übernommen
+      hat.</para>
+    <para>Eine Gabelung entsteht also nur, wenn ein Kern frei ist, sie zu
+      übernehmen, und das Vermerken kostet ein paar Schreibzugriffe je Aufruf.
+      Unterhalb der zwölften Ebene läuft die Funktion als einfache Kopie, die
+      auch ohne diese Schreibzugriffe auskommt. Was an Kosten übrig bleibt,
+      zeigt sich, wenn die Aufrufe selbst keine Arbeit tun: Als dieser Mechanismus gebaut wurde,
+      dauerten 200 000 einzelne Läufe von <code>fib(15)</code> etwa dreimal so
+      lange wie die einfache Funktion. Eine Rekursion, deren Aufrufe etwas
+      berechnen, zahlt nichts Messbares.</para>
+    <para><indexterm><primary>Gabelungen</primary></indexterm>Drei Dinge halten eine Rekursion auf einem Kern: ein Pool mit nur
+      einem Worker (<userinput>SCALY_WORKERS=1</userinput>), ein Aufruf
+      innerhalb eines <code>try</code> – ein Laufzeitfehler auf einem anderen
+      Kern könnte die Stelle nicht erreichen, die ihn abfängt – und ein Build mit
+      <option>-g</option>, dessen Debugger einen einzigen Rumpf je Funktion
+      erwartet. Das Letzte weiß der Compiler schon beim Kompilieren, deshalb
+      führt <userinput>scalyc --task-plan -g</userinput> kein Paar auf; über
+      die ersten beiden wird entschieden, wenn das Programm läuft.</para>
+  </section>
+
+  <section xml:id="scaling-forks-uneven">
+    <title>Ein ungleichmäßiger Baum</title>
+    <para><indexterm><primary>Gabelungen</primary></indexterm>Eine Schleife teilt ihren Bereich in gleich große Teile; eine
+      Rekursion teilt dort, wo die Aufgabe es vorgibt, und die Hälften können
+      sich um Größenordnungen unterscheiden. Die adaptive Integration ist eine
+      solche Aufgabe: Sie halbiert ein Intervall, bis zwei Schätzungen der
+      Fläche übereinstimmen. Sie geht also tief, wo sich die Funktion krümmt,
+      und hört früh auf, wo diese flach ist. Hier hat die Funktion vierzig
+      schmale Spitzen auf einer sanft ansteigenden Rampe:</para>
+    <programlisting>; forty narrow peaks on a slow ramp
+function g(x: double) returns double
+{
+    var y x * 0.1
+    var k 0
+    while k &lt; 40
+    {
+        let d x - ((k as double) * 0.0731 + 0.05)
+        y := y + 1.0 / (d * d + 0.00001 * ((k % 7 + 1) as double))
+        k := k + 1
+    }
+    y
+}
+
+function simpson(a: double, b: double) returns double
+    (b - a) / 6.0 * (g(a) + 4.0 * g((a + b) * 0.5) + g(b))
+
+function area(a: double, b: double, whole: double, eps: double, depth: int) returns double
+{
+    let m (a + b) * 0.5
+    let l simpson(a, m)
+    let r simpson(m, b)
+    let diff l + r - whole
+    if depth = 0 or (diff &lt; 15.0 * eps and diff &gt; 0.0 - 15.0 * eps)
+        return l + r + diff / 15.0
+    area(a, m, l, eps * 0.5, depth - 1) + area(m, b, r, eps * 0.5, depth - 1)
+}
+
+let total area(0.0, 3.0, simpson(0.0, 3.0), 0.0000000001, 60)
+print "the area under g from 0 to 3: `total`"</programlisting>
+    <screen>$ scaly run area.scaly
+the area under g from 0 to 3: 23048.968067792208
+$ scalyc --task-plan area.scaly
+task-plan: 0 for-loops, 0 parallelizable
+fork-plan: 1 fork pairs
+fork-plan: area.scaly:26:5: area + area
+$ SCALY_WORKERS=1 scaly run area.scaly
+the area under g from 0 to 3: 23048.968067792208</screen>
+    <para>Niemand muss dem Mechanismus sagen, wo die Arbeit liegt. Ein Aufruf,
+      der sich als groß herausstellt, bleibt vermerkt, während er läuft. Er
+      wird also beim nächsten Schlag angeboten, bei dem ein Kern frei ist, wie
+      tief die Rekursion unter ihm auch reicht. Mit
+      <userinput>scaly run</userinput> brauchte ein Kern 0,35 Sekunden, und
+      alle zusammen brauchten 0,09.</para>
+    <para><indexterm><primary>Gleitkomma</primary><secondary>Summen, Reihenfolge der</secondary></indexterm>Das Ergebnis stimmt in jeder Ziffer mit dem sequentiellen überein.
+      Die beiden Hälften eines Intervalls werden vielleicht auf zwei Kernen
+      berechnet, aber ihre Summe wird dort gebildet, wo sie geschrieben steht,
+      linke Hälfte plus rechte Hälfte. Die Gleitkomma-Additionen geschehen
+      deshalb in beiden Fällen in derselben Reihenfolge.</para>
+  </section>
+
+</chapter>

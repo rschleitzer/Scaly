@@ -1,0 +1,1673 @@
+<chapter xml:id="dev-planner">
+  <title>Der Planner</title>
+  <para><indexterm significance="preferred"><primary>Planner</primary></indexterm><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename></primary></indexterm>Der Planner ist der Durchlauf zwischen dem Modell und der
+    Code-Erzeugung. Er bekommt ein Programm, wie der Modeler es gebaut hat:
+    Namen, Typen in der Form, in der sie geschrieben wurden, Operationen als
+    flache Folgen von Operanden. Er liefert einen Plan: Jeder Typ ist
+    konkret, jede Routine und jeder Typ trägt das Symbol, unter dem gelinkt
+    wird, jede Operation ist in Aufrufe zerlegt, jeder Aufruf an die eine
+    Routine gebunden, die er meint. Was der Planner nicht auflösen kann,
+    meldet er mit der Stelle, und das Kompilieren endet dort. Er steht in
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly</filename>,
+    der mit Abstand größten Datei des Compilers; was er liefert, ist in
+    <filename>packages/scalyc/0.2.1/scalyc/compiler/Plan.scaly</filename>
+    deklariert.</para>
+  <para>Dieselbe Datei entscheidet, wo ein Wert lebt – Regionen,
+    Lebensdauern, die Escape-Prüfung, der Wohnort eines zurückgegebenen
+    Werts –, und davon handelt <xref linkend="dev-memory"/>. Die Urteile
+    über ein paralleles <code>for</code>, die Karte und andere Rechner sind
+    eigene Durchläufe über den fertigen Plan,
+    <xref linkend="dev-scaling"/>. Dieses Kapitel handelt vom Rest: was
+    hineingeht und was herauskommt, wie ein Typ gefunden wird, wie Generics
+    instanziiert werden, wie ein Symbol benannt wird, wie eine Operation
+    gelesen wird, wie ein Aufruf seine Routine findet und was der Durchlauf
+    meldet, wenn er ablehnt.</para>
+
+  <section xml:id="dev-planner-place">
+    <title>Wo der Durchlauf steht und wie er ausgeführt wird</title>
+    <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename></primary></indexterm>Der Treiber des Compilers,
+      <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>, führt die
+      Stufen nacheinander aus. Wenn der Modeler das
+      <classname>Program</classname> gebaut hat
+      (<xref linkend="dev-modeler"/>), legt der Treiber einen
+      <classname>Planner</classname> für die Eingabedatei an, übergibt ihm
+      die Pakete des Programms (<function>register_packages</function>: für
+      jedes einzelne <function>register_loaded_package</function> und
+      <function>register_module_concepts</function>) und ruft
+      <function>plan_program</function> auf. Dann fragt er
+      <function>has_diagnostics</function> ab; hat der Planner Diagnosen,
+      werden sie ausgegeben, und der Compiler endet mit Status 4
+      (<xref linkend="dev-planner-diagnostics"/>). Nur ein Plan ohne
+      Diagnose erreicht den Emitter
+      (<xref linkend="dev-emitter"/>).</para>
+    <para><indexterm><primary><option>--plan</option></primary></indexterm>Mit der Option <option>--plan</option> hält
+      <command>scalyc</command> hinter dieser Stufe an. Der Plan wird
+      nicht ausgegeben: Das Programm meldet, dass das Planen gelungen ist,
+      oder gibt die Diagnosen aus.</para>
+    <programlisting language="sh">scalyc --plan names.scaly</programlisting>
+    <screen>Planning completed successfully</screen>
+    <para>Was der Durchlauf erzeugt hat, sieht man eine Stufe später, in der
+      LLVM IR, die <option>-S</option> schreibt: Die Symbole darin stammen
+      vom Planner (<xref linkend="dev-planner-names"/>). Der Sprachserver
+      führt dieselben drei Stufen aus, Parser, Modeler und Planner, ohne
+      Emitter, und zeigt dieselben Diagnosen im Editor
+      (<xref linkend="dev-lsp"/>).</para>
+    <para>Die Datei hat vier Schichten, und wer sie kennt, sucht schneller.
+      Ganz oben stehen kleine Records, darunter
+      <classname>LocalBinding</classname> (ein lokaler Name in einem
+      Gültigkeitsbereich) und <classname>PlannerDiagnostic</classname>, den
+      der Treiber, der Sprachserver und die REPL lesen. Dann kommt
+      <code>define Planner</code>, ein Namensraum. Darin stehen, hinter den
+      beiden Prozeduren, die das Kompilieren beenden, wenn ein nie
+      geschriebener Weg erreicht wird (<xref linkend="dev-planner-diagnostics"/>), die Records
+      der Operation und des Aufrufs
+      (<classname>OperationProtocol</classname>,
+      <classname>ProtocolRun</classname>,
+      <classname>CallArm</classname>,
+      <classname>ApplicationTarget</classname> und andere), dann der Record
+      <classname>Planner</classname> selbst: seine Felder, ein
+      Initialisierer und die Methoden, die den größten Teil der Datei
+      ausmachen. Hinter dem Record stehen die Routinen, die keinen Zustand
+      brauchen – die Namenskodierung, die Prädikate über Typen, der Löser –
+      und die von überall als <code>Planner.encode_type(...)</code>
+      aufgerufen werden, und ganz am Ende <function>test</function>, der
+      eigene Unit-Test des Durchlaufs. Ein Kommentar, der eine Routine
+      nennt, setzt ein Nummernzeichen hinter den Namen
+      (<code>operation#</code>), was kein Aufruf tut; eine Suche nach dieser
+      Schreibweise findet, was über eine Routine gesagt wird, ohne ihre
+      Aufrufe.</para>
+  </section>
+
+  <section xml:id="dev-planner-given">
+    <title>Was der Planner bekommt</title>
+    <para><indexterm><primary><classname>Program</classname></primary></indexterm>Ein <classname>Program</classname>
+      (<filename>packages/scalyc/0.2.1/scalyc/compiler/Model.scaly</filename>)
+      hat vier Felder: <property>packages</property>, die Module der Pakete,
+      die das Programm deklariert; <property>module_</property>, das eigene
+      Modul des Programms mit seinen Untermodulen;
+      <property>statements</property>, die Anweisungen auf oberster Ebene;
+      und <property>declared</property>, welche Datei welches Paket in
+      welcher Version deklariert hat. Im Modell ist ein Typ ein Name mit
+      seinen geschriebenen generischen Argumenten, und eine Operation ist
+      ein Vektor von Operanden in der Reihenfolge, in der sie geschrieben
+      wurden; der Parser baut daraus keinen Baum
+      (<xref linkend="expressions"/>).</para>
+    <para><indexterm><primary>Register des Planners</primary></indexterm>Bevor irgendetwas geplant wird, wird alles registriert, was sich
+      benennen lässt. <function>register_module_concepts</function>
+      durchläuft ein Modul und seine Untermodule und trägt jede Definition
+      in eines von drei Registern ein: <property>concepts</property>
+      (Strukturen, Unions, Namensräume, globale Variablen, Typaliase,
+      Delegaten und die Intrinsic-Typen, mit
+      <property>concept_index</property> für die Suche nach dem Namen),
+      <property>model_functions</property> mit
+      <property>model_function_index</property> und
+      <property>model_operators</property> mit
+      <property>model_operator_index</property>. Die Register enthalten die
+      Records <emphasis>des Modells</emphasis>, keine geplanten: Eine
+      Routine wird geplant, wenn der Gang durch das Modell sie erreicht oder
+      wenn ein generischer Aufruf eine Instanz von ihr braucht. Weil das
+      Registrieren ein eigener Durchlauf ist, darf ein Name oberhalb seiner
+      Definition verwendet werden und in einem anderen Modul als dem, das
+      ihn definiert. Der Treiber registriert die Pakete auf diese Weise;
+      <function>plan_module</function> registriert den Baum seines Moduls,
+      bevor es einen Member davon plant, und
+      <function>plan_program</function> registriert zuerst die
+      Schwesterprogramme der Eingabe
+      (<function>register_sibling_programs</function>). Ein Baum wird also
+      mehr als einmal durchlaufen, und was das Registrieren prüft, prüft es
+      nur bei der ersten Registrierung eines Konzepts oder einer Routine
+      (<xref linkend="dev-planner-must-members"/>).</para>
+  </section>
+
+  <section xml:id="dev-planner-gives">
+    <title>Was der Planner liefert: der Plan</title>
+    <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Plan.scaly</filename></primary></indexterm><indexterm><primary><classname>Plan</classname> (Record)</primary></indexterm>Das Ergebnis von <function>plan_program</function> ist ein
+      <classname>Plan</classname>. Seine Listen sind die des Planners, am
+      Ende übergeben: <property>structures</property> und
+      <property>unions</property> enthalten jeden Typ mit festgelegtem
+      Layout, auch jede Instanz eines generischen
+      (<property>instantiated_structures</property>,
+      <property>instantiated_unions</property>);
+      <property>functions</property> enthält jede geplante Routine
+      (<property>instantiated_functions</property>);
+      <property>globals</property> die geplanten globalen Variablen;
+      <property>main_module</property> enthält den geplanten Baum für das
+      Modul des Programms und <property>statements</property> die oberste
+      Ebene des Programms.</para>
+    <para>Vier Records tragen fast alles:</para>
+    <variablelist>
+      <varlistentry>
+        <term><indexterm><primary><classname>PlannedType</classname></primary></indexterm><classname>PlannedType</classname></term>
+        <listitem>
+          <para>Ein aufgelöster Typ: <property>name</property>, der lesbare
+            Name; <property>mangled_name</property>, sein Symbol;
+            <property>generics</property>, die aufgelösten Argumente;
+            <property>life</property>, wo ein Wert des Typs lebt
+            (<xref linkend="dev-memory"/>); und
+            <property>variable</property>: Dieses Feld ist nicht null, wenn
+            der Typ nicht bekannt ist und für eine Typvariable steht. Zwei
+            Typen mit demselben <property>mangled_name</property> sind ein
+            und derselbe Typ (<function>types_equal</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><indexterm><primary><classname>PlannedOperand</classname></primary></indexterm><classname>PlannedOperand</classname></term>
+        <listitem>
+          <para>Ein geplantes Ding einer Operation und am Ende die ganze
+            Operation: <property>expr</property>, ein
+            <classname>PlannedExpression</classname> (eine Konstante, eine
+            Variable, ein Aufruf, ein Tupel, ein <code>if</code>, ein
+            <code>for</code>, ein Lambda und so weiter; ein Name, der noch
+            nicht aufgelöst ist, bleibt ein
+            <classname>PlannedType</classname>);
+            <property>member_access</property>, die Kette der dahinter
+            geschriebenen Member, jeder ein
+            <classname>PlannedMemberAccess</classname>, der sagt, ob er ein
+            Feld oder eine Methode ist; und
+            <property>result_type</property>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><indexterm><primary><classname>PlannedCall</classname></primary></indexterm><classname>PlannedCall</classname></term>
+        <listitem>
+          <para>Ein Aufruf: der <property>name</property> der Routine und
+            ihr <property>mangled_name</property>, die geplanten
+            <property>args</property>, der
+            <property>result_type</property> und was der Emitter wissen
+            muss, um den Aufruf zu erzeugen:
+            <property>is_intrinsic</property> (die Operation der Maschine,
+            keine Routine), <property>is_operator</property>,
+            <property>can_throw</property>,
+            <property>requires_page_param</property>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><indexterm><primary><classname>PlannedFunction</classname></primary></indexterm><classname>PlannedFunction</classname></term>
+        <listitem>
+          <para>Eine Routine: ihr <property>mangled_name</property>, die
+            geplanten Parameter (<property>input</property>), der
+            Rückgabetyp und der geworfene Typ, der geplante Rumpf
+            (<property>impl</property>, ein
+            <classname>PlannedImplementation</classname>: eine Aktion oder
+            eine der drei Arten ohne Rumpf) und die Datei, in der sie
+            geschrieben wurde.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para><classname>MethodMatch</classname> und
+      <classname>OperatorMatch</classname>, gegen Ende von
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/Plan.scaly</filename>,
+      gehören nicht zu einem Plan: Sie sind das, was eine Suche des Planners
+      liefert (<xref linkend="dev-planner-calls"/>).</para>
+    <para>Drei Dinge in
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/Plan.scaly</filename>
+      sehen nach mehr Verwendung aus, als sie haben, und das sollte wissen,
+      wer sich auf sie verlassen will. <classname>InstantiationInfo</classname>,
+      der <property>origin</property> einer Struktur oder Funktion, wird
+      nirgends im Planner angelegt. <property>constraints</property> und
+      <property>next_type_var_id</property> des <classname>Plan</classname>
+      werden so übergeben, wie der Planner sie hat; was sie sind, steht in
+      <xref linkend="dev-planner-types"/>.</para>
+  </section>
+
+  <section xml:id="dev-planner-walk">
+    <title>Der Gang durch das Modell</title>
+    <para><indexterm><primary><function>plan_program</function></primary></indexterm><function>plan_program</function> tut Folgendes, in dieser
+      Reihenfolge: Es merkt sich die <code>use</code>-Klauseln des Programms
+      und die Pakete, die es deklariert, registriert die Schwesterprogramme,
+      plant das Modul des Programms (<function>plan_module</function>),
+      plant die Anweisungen auf oberster Ebene
+      (<function>plan_statements</function>) und führt dann die Prüfungen
+      aus, die das ganze Programm brauchen:
+      <function>check_glob_ambiguities</function>,
+      <function>check_symbol_collisions</function>, die Escape-Prüfung über
+      Aufrufe hinweg und die Prüfung der Werte, die durch einen Kanal
+      gesendet werden (<xref linkend="dev-memory"/>), sowie
+      <function>check_use_paths</function>. Zuletzt legt es den
+      <classname>Plan</classname> an.</para>
+    <para>Der Gang folgt dem Modell. <function>plan_module</function> plant
+      die Untermodule und die Member eines Moduls;
+      <function>plan_concept</function> geht weiter zu
+      <function>plan_structure</function>, <function>plan_union</function>,
+      <function>plan_namespace</function> oder
+      <function>plan_global</function>; für eine Routine ist es
+      <function>plan_function</function>, <function>plan_operator</function>
+      oder <function>plan_initializer</function>. Ein Rumpf besteht aus
+      Anweisungen: <function>plan_statements</function>,
+      <function>plan_statement</function> und je nach Art
+      <function>plan_binding</function>, <function>plan_action</function>,
+      <function>plan_break</function>, <function>plan_return</function>,
+      <function>plan_throw</function>
+      (<function>plan_statement_kind</function>). Jede Operation in einer
+      Anweisung geht durch <function>plan_operands</function>, das die
+      Operanden einzeln mit <function>plan_operand</function> plant. Ein
+      <code>if</code>, ein <code>choose</code>, ein <code>for</code>, ein
+      Block oder ein Lambda ist dabei ein Operand wie ein Name oder eine
+      Konstante und hat seine eigene Routine (<function>plan_if</function>,
+      <function>plan_choose</function>, <function>plan_for</function> und so
+      weiter). Wer die Operanden hat planen lassen, übergibt sie danach an
+      <function>collapse_operand_sequence</function>, das sie als eine
+      Operation liest (<xref linkend="dev-planner-operation"/>).</para>
+    <para><indexterm><primary>Gültigkeitsbereiche des Planners</primary></indexterm>Lokale Namen bilden einen Stack. <function>push_scope</function>
+      und <function>pop_scope</function> klammern einen Rumpf oder einen
+      Block ein; <function>define_local</function> und
+      <function>define_parameter</function> legen ein
+      <classname>LocalBinding</classname> mit dem Typ des Namens auf
+      <property>scope_bindings</property>;
+      <function>lookup_local</function> sucht von oben nach unten, sodass
+      ein innerer Name einen äußeren verdeckt. Der Planner ruft sich so tief
+      rekursiv auf, wie der Rumpf verschachtelt ist, den er plant: Jeder
+      verschachtelte Operand ist ein weiteres
+      <function>plan_operand</function> auf dem Stack, und eine tiefe
+      Verschachtelung in einer einzigen Routine kann ihn erschöpfen
+      (<xref linkend="dev-planner-must-nesting"/>).</para>
+  </section>
+
+  <section xml:id="dev-planner-types">
+    <title>Typen, und was abgeleitet wird</title>
+    <para><indexterm><primary><function>plan_type</function></primary></indexterm><function>plan_type</function> erzeugt aus einem Typ, wie er geschrieben
+      wurde, einen <classname>PlannedType</classname>.
+      <function>resolve_type_base</function> erledigt den Teil, der keinen
+      Zustand braucht: Es setzt den mit Punkten geschriebenen Namen
+      zusammen, löst die generischen Argumente einzeln auf und liest das
+      Wort <code>void</code> als das leere Tupel.
+      <function>plan_type</function> setzt dann anstelle der Namen der
+      gerade geltenden Typparameter die Typen ein, für die sie stehen
+      (<function>apply_name_substitution</function>), sucht zum Namen das
+      Konzept, um das Symbol zu bilden, und ruft für einen generischen Typ
+      mit Argumenten <function>instantiate_generic</function> auf
+      (<xref linkend="dev-planner-generics"/>). Einen Namen, zu dem sich
+      nichts findet, meldet, wer nach dem Typ gefragt hat: das Planen eines
+      Parameters, eines Felds, eines Rückgabetyps, einer globalen Variablen
+      (<function>report_unknown_type</function>).</para>
+    <para><indexterm><primary>Typinferenz</primary></indexterm>Die Typinferenz ist lokal und läuft von innen nach außen. Eine
+      Konstante hat ihren Typ; ein Name hat den Typ, mit dem er gebunden
+      wurde; ein Aufruf hat den Rückgabetyp der Routine, die bei der
+      Auflösung der Überladungen gewählt wurde; eine Operation hat den Typ,
+      den ihr letzter Schritt ergeben hat. Eine Bindung ohne Typangabe
+      übernimmt den Typ, der sich für ihren Initialisierer ergeben hat: In
+      <function>plan_binding</function> <emphasis>ist</emphasis> der Typ der
+      Bindung der <property>result_type</property> der zusammengefassten
+      Operation, sofern zu der Bindung kein Typ geschrieben steht. Nichts
+      fließt rückwärts von einer späteren Verwendung zu einer früheren
+      Bindung, und die Parameter- und Rückgabetypen einer Funktion, eines
+      Operators oder einer Methode werden geschrieben, nicht abgeleitet.
+      Die Ausnahme ist das Lambda: Es wird als Routine für die
+      Argumenttypen der Stelle geplant, die es aufruft
+      (<function>monomorphize_lambda</function>).</para>
+    <para>An drei Stellen wird ein Wert dem Typ angepasst, auf den er
+      trifft, und jede hat ihre eigene Routine:</para>
+    <itemizedlist>
+      <listitem>
+        <para><indexterm><primary><function>settle_constant</function></primary></indexterm>Eine ganzzahlige Konstante hat keine Breite, bis sie auf eine
+          trifft. <function>settle_constant</function> gibt einem Literal
+          oder einem Ausdruck aus Literalen und ganzzahligen Konstanten den
+          ganzzahligen Typ seines Ziels – einer Bindung mit Typangabe, eines
+          Parameters, einer Zuweisung, einer Rückgabe, des anderen Operanden
+          eines Operators – mit seinem exakten Wert und meldet einen Wert,
+          der nicht hineinpasst.</para>
+      </listitem>
+      <listitem>
+        <para>Die Zweige eines Werts, also die Zweige eines
+          <code>if</code> oder eines <code>choose</code>, dessen Ergebnis
+          verwendet wird, müssen denselben Typ ergeben. Sind die Zweige
+          sämtlich ganze Zahlen oder sämtlich Gleitkommazahlen, gibt
+          <function>settle_value_arms</function> einem konstanten Zweig den
+          Typ der anderen und erweitert eine schmalere ganze Zahl;
+          <function>report_value_arms</function> meldet Zweige, die sich
+          dann noch unterscheiden, wie es eine ganze Zahl neben einer
+          Gleitkommazahl tut.</para>
+      </listitem>
+      <listitem>
+        <para>Ein Argument wird mit einem Parameter durch
+          <function>types_equal</function> verglichen oder durch
+          <function>types_compatible</function>. In dieser zweiten Routine
+          sind die impliziten Umwandlungen der Sprache niedergeschrieben:
+          jeder ganzzahlige Typ für jeden anderen, jeder Gleitkommatyp für
+          jeden anderen, ein <code>String</code>, wo ein Zeiger auf Zeichen
+          genommen wird, ein Zeiger oder eine Referenz, wo der Typ genommen
+          wird, auf den sie zeigen, und die beiden füreinander, jeder
+          Zeiger, wo ein Zeiger auf nichts genommen wird, Zeiger auf die
+          Zeichentypen füreinander, <code>null</code> und ein Zeiger oder
+          eine Referenz für einen optionalen Wert davon. Die Umwandlung
+          selbst geschieht dort, wo der Aufruf gebaut wird, oder im
+          Emitter.</para>
+      </listitem>
+    </itemizedlist>
+    <para><indexterm><primary>Typvariablen</primary></indexterm><indexterm><primary><function>unify</function></primary></indexterm>Der Kopf der Datei nennt die Hindley-Milner-Inferenz, und die
+      Mechanik dafür ist da: <function>fresh_type_var</function> erzeugt
+      einen <classname>PlannedType</classname>, dessen
+      <property>variable</property> eine neue
+      <classname>TypeVariable</classname> ist,
+      <function>add_equality_constraint</function> reiht einen
+      <classname>TypeConstraint</classname> ein, und
+      <function>unify</function>,
+      <function>solve_constraints</function> und
+      <function>apply_substitution</function> sind ein Löser mit einer
+      Prüfung auf Selbstbezug (Occurs-Check). Daraus darf niemand schließen,
+      dass beim Kompilieren Constraints gelöst werden. Die Constraints
+      werden eingereiht – eine Bedingung gegen <code>bool</code>, die Zweige
+      eines <code>if</code> gegeneinander, eine Typangabe gegen ihren
+      Initialisierer –, aber <function>solve_and_apply</function>, die
+      einzige Routine, die die Warteschlange leert, wird allein von
+      <function>test</function> aufgerufen. Beim Kompilieren ist eine neue
+      Typvariable ein Stellvertreter. Sie ist der Typ dessen, was noch
+      keinen Typ hat oder sich nicht auflösen ließ, damit das Planen mit der
+      nächsten Anweisung weitergeht; und an sie wird ein Typparameter
+      gebunden, solange eine generische Routine als Vorlage geplant wird.
+      Die Prüfungen, die ein Programm wirklich ablehnen
+      (<function>report_type_mismatch</function> und seine Verwandten),
+      vergleichen geplante Typen unmittelbar: Ein Wert wird bei einer
+      Bindung mit Typangabe, einer Zuweisung und einer Rückgabe an seinem
+      deklarierten Typ geprüft
+      (<function>type_conformance_accepted</function>).</para>
+  </section>
+
+  <section xml:id="dev-planner-generics">
+    <title>Generics, instanziiert</title>
+    <para><indexterm><primary>Monomorphisierung</primary></indexterm><indexterm><primary>Generics</primary></indexterm>Generische Typen und Routinen werden für jede Liste von Typargumenten, mit
+      der sie verwendet werden, einmal geplant, als wären sie eigens dafür
+      geschrieben (<xref linkend="types-generics-mono"/>). Das Mittel ist
+      ein einziger Stack, <property>type_substitutions</property>: Paare aus
+      dem Namen eines Typparameters und dem
+      <classname>PlannedType</classname>, für den er steht.
+      <function>define_type_substitution</function> legt ein Paar darauf,
+      <function>plan_type</function> nimmt nach diesem Stack in jedem Typ,
+      den es plant, die Ersetzungen vor, und wer etwas daraufgelegt hat, stellt am Ende die alte
+      Länge wieder her. Einen Rumpf unter einer Ersetzung zu planen – mehr
+      ist das Instanziieren nicht.</para>
+    <section xml:id="dev-planner-generics-types">
+      <title>Ein generischer Typ</title>
+      <para><indexterm><primary><function>instantiate_generic</function></primary></indexterm><function>instantiate_generic</function> bekommt den Namen eines
+        Konzepts und die geplanten Argumente. Es bildet zuerst das Symbol
+        der Instanz und fragt ab, ob eine Struktur oder Union mit diesem
+        Symbol schon geplant ist
+        (<function>has_instantiated_structure</function>,
+        <function>has_instantiated_union</function>): Das Symbol ist der
+        Schlüssel des Caches, und so wird <code>Pair[int]</code>, an hundert
+        Stellen verwendet, nur einmal geplant. Ist die Instanz noch
+        nicht geplant, vermerkt es das Symbol in <property>instantiating_structures</property>, bindet
+        jeden Parameter an sein Argument, plant die Definition mit
+        <function>plan_structure</function> oder
+        <function>plan_union</function> – samt ihren Membern – und nimmt
+        die Bindungen und den Vermerk zurück. Eine Instanziierung, die noch
+        im Gange ist und sich selbst erreicht, wie bei einer Liste, deren
+        Knoten die Liste nennt, findet ihr Symbol in
+        <property>instantiating_structures</property> und bekommt den Typ,
+        ohne dass er ein zweites Mal geplant wird; der äußere Aufruf bringt
+        die Arbeit zu Ende.</para>
+      <para>Solange der Rumpf einer Instanz geplant wird, sind zwei Dinge
+        der Stelle, die sie verlangt hat, beiseitegelegt und werden danach
+        wiederhergestellt: der Stack der Gültigkeitsbereiche
+        (<property>scope_isolation_base</property>), damit ein bloßer Name
+        in einer generischen Methode keinen lokalen Namen der Routine
+        findet, die den Typ zufällig verwendet hat, und die aktuelle Datei
+        (<xref linkend="dev-planner-must-file"/>).</para>
+      <para>Ein generischer Typ wird auch ohne Argumente geplant, als seine
+        Vorlage: Das sagt <property>is_generic_placeholder</property> der
+        <classname>PlannedStructure</classname> oder der
+        <classname>PlannedUnion</classname>, und der Emitter erzeugt aus
+        jeder Routine eines solchen Typs einen Stub, der nur zurückkehrt.
+        Eine Konstruktion, die einen generischen Record ohne seine Argumente
+        nennt, wird abgelehnt
+        (<function>report_generic_without_arguments</function>): Die
+        Argumente eines Typs werden geschrieben, niemals aus den Werten
+        abgeleitet.</para>
+      <para>Ein Record oder eine Union, die innerhalb eines generischen
+        Records deklariert sind, gehören zur Instanz, nicht zur Vorlage:
+        <code>Tally</code> in <code>Shell[T]</code> ist
+        <code>Tally[T]</code>. <function>with_outer_parameters</function>
+        registriert den inneren Typ mit den Parametern des äußeren vor
+        seinen eigenen, und <function>outer_arguments</function> ergänzt
+        sie, wo der innere Name ohne sie geschrieben steht. Sonst teilten
+        sich alle Instanzen des äußeren Typs einen einzigen inneren, dessen
+        Layout für gar kein Argument festgelegt wäre. Die Tests sind
+        <filename>tests/regress/nested_generic_record.scaly</filename>
+        und
+        <filename>tests/regress/nested_generic_outside.scaly</filename>.</para>
+    </section>
+    <section xml:id="dev-planner-generics-functions">
+      <title>Eine generische Funktion</title>
+      <para><indexterm><primary><function>instantiate_generic_function</function></primary></indexterm>Die Typargumente einer generischen
+        <emphasis>Funktion</emphasis> werden aus dem Aufruf abgeleitet. Im
+        letzten Durchlauf der Auflösung von Überladungen
+        (<xref linkend="dev-planner-calls-free"/>) werden die deklarierten
+        Parametertypen geplant, wie sie dastehen; ein Typparameter, den
+        nichts bindet, bleibt dabei sein Name. Dann gleicht
+        <function>infer_type_arguments</function> sie Position für Position
+        mit den Argumenttypen ab. Eine einzelne Position übernimmt
+        <function>match_type_pattern</function>: Ein Parametertyp, dessen
+        Name ein einzelner Großbuchstabe ist, bindet diesen Namen an den Typ
+        des Arguments. Daran erkennt der Durchlauf einen Typparameter
+        (<function>is_generic_type_param_name</function>); in die eigene
+        Liste der Funktion sieht er nicht. Andernfalls müssen die beiden
+        Namen gleich sein, und dann werden die generischen Argumente
+        paarweise abgeglichen: <code>Vector[T]</code> gegen
+        <code>Vector[int]</code> bindet also <code>T</code>, und gegen
+        <code>Array[int]</code> bindet es nichts. Der Durchlauf nimmt den
+        Kandidaten, wenn mindestens so viele Bindungen gefunden sind, wie
+        die Funktion Typparameter hat. Das ist eine bloße Anzahl: Er fragt
+        weder, ob jeder Parameter gebunden ist, noch, ob zwei Positionen,
+        die denselben Parameter binden, ihn gleich binden. Dann legt
+        <function>instantiate_generic_function</function> die Bindungen auf
+        den Stack und ruft <function>plan_function</function> auf, das die
+        Instanz unter den geplanten Routinen einträgt.</para>
+      <para>Für einen Typparameter, der nur im Rückgabetyp steht, gibt es
+        nichts, woraus er abzuleiten wäre. Der Aufrufer schreibt die Liste,
+        <code>f[u64](n)</code>, und die Auflösung der Überladungen bindet
+        sie nach der Position, vor jedem anderen Durchlauf
+        (<function>instantiate_explicit_generic_call</function>).</para>
+      <para><indexterm><primary>Vorlagen generischer Routinen</primary></indexterm>Eine generische Funktion wird noch ein weiteres Mal geplant, so
+        wie sie geschrieben ist: <function>plan_function</function> (in
+        <function>plan_function_planned</function>, das es umhüllt) bindet
+        jeden Typparameter, der keine Bindung hat, an eine neue Typvariable
+        und setzt <property>planning_template</property>. In dieser Vorlage
+        wird ein Fehler, der nicht von den Typargumenten abhängt, auch dann
+        gefunden, wenn nichts die Routine instanziiert; ein Aufruf darin,
+        der einen Wert eines Typparameters nimmt, lässt sich nicht
+        beurteilen und wartet auf die Instanzen
+        (<xref linkend="dev-planner-must-template"/>).</para>
+      <para><classname>GenericWork</classname> hält fest, welche
+        Instanziierungen von Funktionen im Gange sind, jede als Name der
+        Funktion mit den Symbolen ihrer Argumente
+        (<function>generic_instance_key</function>), damit eine generische
+        Funktion, die sich selbst aufruft, nicht endlos neu geplant
+        wird.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-planner-names">
+    <title>Wie ein Symbol benannt wird</title>
+    <para><indexterm><primary>kodierte Namen</primary></indexterm><indexterm><primary>Symbole</primary></indexterm>Jeder Typ und jede Routine bekommt ein Symbol, den kodierten Namen (Name
+      Mangling) im Feld <property>mangled_name</property>, und genau diese
+      Zeichenkette ist in der Objektdatei definiert und wird vom Linker
+      gebunden. Das Schema folgt der Itanium-C++-ABI so eng, dass ein
+      Demangler die Namen liest (<xref linkend="types-generics-mangling"/>),
+      und weicht dort von ihr ab, wo Scaly etwas hat, was C++ nicht hat. Die
+      Routinen stehen beisammen hinter dem Record
+      <classname>Planner</classname>:</para>
+    <variablelist>
+      <varlistentry>
+        <term><function>encode_name</function></term>
+        <listitem>
+          <para>Ein Name mit seiner Länge davor: <code>twice</code> wird zu
+            <code>5twice</code>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>encode_type</function></term>
+        <listitem>
+          <para>Die Kodierung eines Typs. Eine Handvoll eingebauter Typen
+            hat einen Buchstaben (<code>int</code> ist <code>i</code>,
+            <code>bool</code> <code>b</code>, <code>char</code>
+            <code>c</code>, <code>double</code> <code>d</code>,
+            <code>float</code> <code>f</code>, <code>size_t</code>
+            <code>m</code>, das leere Tupel <code>v</code>);
+            <code>pointer[T]</code> ist <code>P</code> und
+            <code>ref[T]</code> <code>R</code> vor der Kodierung von
+            <code>T</code>. Bei einem Typ, der ein Symbol trägt,
+            <emphasis>ist</emphasis> die Kodierung dieses Symbol ohne sein
+            <code>_Z</code>. Jeder andere Name bekommt seine Länge
+            vorangestellt, auch eine ganze Zahl fester Breite:
+            <code>u8</code> ist <code>2u8</code>, nicht der Buchstabe der
+            ABI.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>mangle_structure</function>, <function>mangle_structure_in</function></term>
+        <listitem>
+          <para>Ein Typ: <code>_Z</code>, der Name und bei einer Instanz
+            eines generischen Typs <code>I</code>, die Kodierungen der
+            Argumente, <code>E</code>. Ein Typ, der innerhalb einer anderen
+            Definition definiert ist, bekommt die verschachtelte Form
+            (<function>nested_structure_symbol</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>mangle_function</function>, <function>mangle_function_in</function></term>
+        <listitem>
+          <para>Eine Routine: bei einer freien Funktion <code>_Z</code>, der
+            Name, die Kodierungen der Parameter; bei einem Member
+            <code>_ZN</code>, die Kodierung seines Typs, der Name,
+            <code>E</code>, die Parameter. <code>this</code> wird nicht
+            kodiert. Eine Routine, die die Speicherseite des Aufrufers
+            bekommt, hat vor ihren Parametern die Kodierung eines Zeigers
+            auf eine Speicherseite; eine ohne Parameter endet mit
+            <code>v</code>. Ein Initialisierer hat <code>C1</code> anstelle
+            seines Namens.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>mangle_operator</function>, <function>operator_code</function></term>
+        <listitem>
+          <para>Ein Operator: wie eine Routine, mit den zwei Buchstaben der
+            ABI für den Operator anstelle des Namens (<code>pl</code> für
+            <code>+</code>, <code>ix</code> für <code>[]</code>), und mit
+            <code>v0</code> und dem Namen samt vorangestellter Länge für
+            einen Operator, für den die ABI keine Buchstaben hat.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>package_tag</function></term>
+        <listitem>
+          <para>Ein Name aus einem anderen Paket als dem des Programms und
+            der Standardbibliothek trägt das Paket und dessen Versionslinie
+            als ABI-Tags hinter sich (<code>B5alpha</code>): Zwei Pakete
+            dürfen jeweils einen Record oder eine Funktion desselben Namens
+            definieren, und zwei Versionslinien eines Pakets dürfen in einem
+            Programm stehen.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Eine Instanz einer generischen <emphasis>Funktion</emphasis> hat
+      kein <code>I</code>…<code>E</code>: Die Kodierungen ihrer Typargumente
+      werden an ihren Namen angehängt, bevor dem Namen die Länge
+      vorangestellt wird (<function>generic_instance_symbol</function>, und
+      <function>plan_function</function> auf dieselbe Weise). Das folgende
+      Programm hat einen generischen Record, zwei Überladungen und eine
+      generische Funktion:</para>
+    <programlisting language="scaly">define Pair[T] (first: T, second: T)
+{
+    function sum(this) returns T
+        first + second
+}
+
+function twice(x: int) returns int
+    x * 2
+
+function twice(x: double) returns double
+    x * 2.0
+
+function pick[T](a: T, b: T) returns T
+    a
+
+let p Pair[int](3, 4)
+let r twice(p.sum()) + pick(1, 2)
+let d twice(1.5)
+print "`r` `d`\n"</programlisting>
+    <para>Als IR geschrieben, mit <command>scalyc</command>
+      <option>-S</option>, definiert es für seine eigenen Routinen diese
+      Symbole:</para>
+    <screen>_ZN4Pair3sumEv
+_Z5twicei
+_Z5twiced
+_Z4pick1T1T
+_ZN4PairIiE3sumEv
+_Z5pickiii</screen>
+    <para>Die beiden <code>twice</code> unterscheiden sich in der Kodierung
+      ihres Parameters. <code>_ZN4PairIiE3sumEv</code> ist <code>sum</code>
+      von <code>Pair[int]</code>, und <code>_Z5pickiii</code> ist
+      <code>pick</code> für <code>int</code>: der Name <code>picki</code>,
+      fünf Zeichen, und zwei Parameter vom Typ <code>int</code>. Die erste
+      und die vierte Zeile sind die Vorlagen, <code>sum</code> von
+      <code>Pair</code> ohne Argumente und <code>pick</code> mit Parametern
+      eines Typs namens <code>T</code>; in der IR ist jede davon ein Stub, der
+      sofort zurückkehrt.</para>
+    <para>Am Symbol erkennt der Planner ein Ding auch wieder: Es ist der
+      Schlüssel im Cache der instanziierten Typen, zwei Typen sind gleich,
+      wenn ihre Symbole es sind, und die Routinen, die ein Symbol zerlegen
+      (<function>ns_path_in</function>,
+      <function>package_tag_in</function>), lesen den Namensraum und das
+      Paket eines Typs wieder daraus ab. Eine Änderung am Schema ändert
+      deshalb mehr als die Namen in einer Objektdatei.</para>
+  </section>
+
+  <section xml:id="dev-planner-operation">
+    <title>Wie eine Operation gelesen wird</title>
+    <para><indexterm><primary>Operationen</primary></indexterm><indexterm><primary>Treiber der Operationen</primary></indexterm>Eine Operation kommt als Folge geplanter Operanden an, in der
+      Reihenfolge, in der sie geschrieben wurden:
+      <code>a + twice(3) * 4</code> besteht aus sechs Dingen, einem Namen,
+      einem Operatornamen, einem Namen, einem Tupel, einem Operatornamen,
+      einer Konstante. Nichts in der Folge sagt schon, was worauf
+      angewandt wird. Die Regeln der Sprache dafür sind wenige
+      (<xref linkend="expressions"/>): Eine Folge wird von links gelesen;
+      das Ding hinter einem Wert wird auf ihn angewandt; Operatoren binden
+      nach den Stufen der Grammatik; ein Präfix nimmt den Term hinter sich;
+      ein Postfix, <code>as</code> oder <code>is</code>, nimmt die ganze
+      Operation vor sich. Die Routine, die nach diesen Regeln liest, ist
+      <function>operation</function>, in den Kommentaren der Treiber
+      genannt. <function>collapse_operand_sequence</function> ist ihr
+      Eingang: Eine leere Folge und einen einzelnen Operanden erledigt es
+      selbst, und jede längere Folge übergibt es dem Treiber. Eines wird
+      vorher weggenommen: Ein <code>=</code> ganz am Anfang einer Operation
+      ist ein Präfix, das nichts tut, und
+      <function>plan_operands</function> lässt es weg
+      (<code>let a = 42</code>); überall sonst vergleicht
+      <code>=</code>.</para>
+
+    <section xml:id="dev-planner-operation-things">
+      <title>Die sieben Dinge</title>
+      <para><indexterm><primary><function>operation_thing</function></primary></indexterm>Der Treiber betrachtet jeden geplanten Operanden nur als eine
+        von sieben Arten, die <function>operation_thing</function> liefert:
+        1 ein Operatorname; 2 ein anderer Name – eine Funktion, ein Typ, ein
+        lokaler Name: Ein Name bleibt ein
+        <classname>PlannedType</classname>, bis ein Schritt ihn auflöst; 3
+        eine Lebensdauer-Marke; 4 ein Tupel; 5 ein Vektorliteral, die
+        eckigen Klammern; 6 ein Postfix, das noch keinen Wert hat; 7 ein
+        Wert. Ob ein Name ein Operator ist, entscheidet sich am Namen und an
+        dem, was deklariert ist: Ein Operator ist ein Name, der mit einem
+        Operatorzeichen beginnt, ebenso <code>abs</code> und
+        <code>not</code> (<function>is_operator_name</function>), ferner ein
+        Name, den ein registrierter Operator hat, oder ein Name, den die
+        Stufen des Protokolls nennen. Ein Name der ersten Sorte, den nur eine
+        <emphasis>Funktion</emphasis> deklariert, ist ein Name, also
+        Art 2.</para>
+    </section>
+
+    <section xml:id="dev-planner-operation-read">
+      <title>Erst gelesen, dann geplant</title>
+      <para><indexterm><primary><function>operation_read</function></primary></indexterm><function>operation_read</function> geht einmal über die Arten,
+        ohne etwas zu planen, und liefert 0, wenn der Treiber jeden Schritt
+        kennt, sonst eine Zahl für den Grund. Ein Term darf mit
+        Operatornamen beginnen, die dann Präfixe sind (nur ein Name, den
+        <function>is_operator_name</function> bejaht, kann eines sein);
+        darauf folgt ein Wert; hinter einem Wert darf ein Tupel, ein
+        Vektorliteral oder eine Lebensdauer-Marke stehen; ein zweiter Wert
+        darf nur dann auf einen ersten folgen, wenn die beiden die ganze
+        Folge sind: der Aufruf ohne runde Klammern; Postfixe folgen auf
+        einen Term; dann muss ein Operatorname kommen und etwas dahinter.
+        Eine Folge, die daran scheitert, meldet
+        <function>report_unread_operation</function>, und weiter geplant
+        wird sie nicht: Der Treiber liefert ihr erstes Ding, damit der
+        Aufrufer einen Operanden hat, mit dem er weitermachen kann
+        (<xref linkend="dev-planner-must-refusal"/>). Die Gründe und was
+        gemeldet wird:</para>
+      <variablelist>
+        <varlistentry>
+          <term>Am Ende der Folge steht ein Operator, oder hinter einem Präfix steht nichts</term>
+          <listitem>
+            <para><computeroutput>an operand is missing after '+'</computeroutput>
+              (hinter '+' fehlt ein Operand), am Operator.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Ein Wert folgt auf den Kopf eines Terms, und es sind mehr als diese beiden da</term>
+          <listitem>
+            <para>Ist der Kopf ein Wert, mit dem sich nichts verbinden kann
+              – ein lokaler Name, eine Konstante, ein Feld –, lautet die
+              Meldung
+              <computeroutput>unexpected operand - missing operator, or
+              a ':'/newline separator before this statement</computeroutput>
+              (unerwarteter Operand: Es fehlt ein Operator, oder vor dieser
+              Anweisung fehlt ein ':' oder ein Zeilenumbruch als
+              Trennzeichen). Die übliche Ursache ist eine Bedingung, die die
+              Anweisung dahinter verschluckt hat. Sonst lautet sie
+              <computeroutput>a call without parentheses takes exactly
+              one thing, and more follows here</computeroutput> (ein Aufruf
+              ohne runde Klammern nimmt genau ein Ding, und hier folgt
+              mehr), und die Lesart ist ausgeschrieben
+              (<function>report_parenless_more</function>). Eine Folge aus
+              genau zwei Dingen lässt sich lesen, und wenn ihr Kopf ein
+              solcher Wert ist, gibt der Schritt selbst die erste der beiden
+              Meldungen aus
+              (<function>report_orphan_operand</function>).</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Eine Lebensdauer-Marke steht, wo keine stehen kann</term>
+          <listitem>
+            <para>Bei <code>!</code> vor einem Wert nennt die Meldung sie
+              beim Namen: Es ist die Marke der geworfenen Lebensdauer, keine
+              Verneinung.</para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>Alles andere</term>
+          <listitem>
+            <para><computeroutput>this sequence is not one an operation
+              reads: a prefix, a postfix or a sigil stands where no
+              value is expected, or an operator ends it</computeroutput>
+              (diese Folge lässt sich nicht als Operation lesen: Ein Präfix,
+              ein Postfix oder eine Lebensdauer-Marke steht, wo kein Wert
+              erwartet wird, oder an ihrem Ende steht ein Operator).</para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Zwei davon, wie der Compiler sie meldet:</para>
+      <programlisting language="scaly">function f(x: int) returns int
+    x
+
+function g(x: int) returns int
+    x
+
+let v 3
+let r f g(v)
+let s v +</programlisting>
+      <screen>refused.scaly:8:7: error: a call without parentheses takes exactly one thing, and more follows here - an operation reads left to right, so 'f x.m()' is '(f x.m)()' and 'f v[i]' is '(f v)[i]': an argument that is a call, an indexing or a construction takes its parentheses, 'f(x.m())', 'f(v[i])'
+refused.scaly:9:9: error: an operand is missing after '+'</screen>
+    </section>
+
+    <section xml:id="dev-planner-operation-terms">
+      <title>Terme, Präfixe, Postfixe</title>
+      <para>Eine Folge, die sich lesen lässt, wird an den Operatornamen und
+        den Postfixen in Terme zerlegt, und jeder Term wird zu einem
+        einzigen Operanden zusammengefasst, bevor irgendein Operator
+        betrachtet wird. Das tut <function>operation_term</function>: Das
+        erste Ding ist der aktuelle Wert, und jedes Ding dahinter wird auf
+        diesen angewandt. Ein Tupel ist ein Aufruf, eine Konstruktion oder
+        eine Variante (<function>operation_call</function>, das an
+        <function>collapse_application</function> weitergibt,
+        <xref linkend="dev-planner-calls"/>); ein Name oder ein Wert ist das
+        Argument eines Aufrufs ohne runde Klammern
+        (<function>operation_parenless</function>,
+        <function>collapse_parenless</function>); ein Vektorliteral steht
+        für generische Argumente oder einen Index, und eine Lebensdauer-Marke
+        sagt, wo eine Konstruktion angelegt wird
+        (<function>operation_merge</function>, das
+        <function>collapse_generics</function>,
+        <function>collapse_sigils</function> und
+        <function>collapse_subscripts</function> in dieser Reihenfolge
+        versucht). Ein Tupel oder Vektorliteral, das einen Member hinter
+        sich trägt, wie das <code>(1)</code> in <code>a.b(1).c(2)</code> das
+        <code>.c</code> trägt, geht zusammen mit allem, was daran gekettet
+        ist, in einen einzigen Schritt ein, denn der Member lässt sich nur
+        auflösen, wenn vorliegt, was darauf folgt.</para>
+      <para>Operatornamen am Anfang eines Terms sind Präfixe.
+        <function>operation_prefixes</function> fasst den Term zusammen und
+        wendet dann die Präfixe vom innersten nach außen an
+        (<function>collapse_prefix</function>); so lesen sich
+        <code>not not a</code> und <code>- -2</code>, wie sie dastehen. Ein
+        Präfix nimmt seinen Term, nicht die Operation:
+        <code>- a + b</code> ist <code>(-a) + b</code>. Hinter einer
+        Funktion wird ein Wert erwartet; deshalb ist auch ein Operator, der
+        unmittelbar auf den Namen einer Funktion folgt, ein Präfix, und sein
+        Term ist das Argument der Funktion: <code>twice -5</code> ist
+        <code>twice(-5)</code>, niemals eine Subtraktion von einer
+        Funktion.</para>
+      <para>Ein Postfix nimmt alles, was vor ihm steht. Trifft der Treiber
+        auf eines, während noch Operatoren ausstehen, fasst er zuerst die
+        bisherige Operation zusammen (<function>operation_table</function>)
+        und wendet das Postfix auf das Ergebnis an
+        (<function>operation_postfix</function>):
+        <code>a + b as i8</code> ist <code>(a + b) as i8</code>. Von dort
+        geht die Operation mit dem umgewandelten Wert als ihrem ersten Term
+        weiter.</para>
+      <programlisting language="scaly">function twice(x: int) returns int
+    x * 2
+
+let a 2
+let b 3
+let c a + b * 4
+let d twice -5 + 1
+let e a + b as i8
+let f - a + b
+print "`c` `d` `e` `f`\n"</programlisting>
+      <screen>14 -9 5 1</screen>
+    </section>
+
+    <section xml:id="dev-planner-operation-protocol">
+      <title>Operatoren: das Protokoll, keine Tabelle</title>
+      <para><indexterm><primary>Operatoren</primary><secondary>Bindungsstärke</secondary></indexterm><indexterm><primary>offene Typen</primary></indexterm><indexterm><primary><filename>packages/scaly/0.2.1/scaly/operation.scaly</filename></primary></indexterm>Sind die Terme zusammengefasst, bleiben abwechselnd Terme und
+        Operatornamen übrig. Welcher Operator welche Operanden nimmt,
+        entscheidet keine Tabelle im Compiler. Es steht im Standardpaket, in
+        Form von Typen,
+        <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>:
+        <code>pending</code>-Typen (offene Typen), die nie ein Layout
+        bekommen und deren Member nie Routinen werden. Eine Operation
+        beginnt in dem Typ, der mit <code>@start</code> gekennzeichnet ist;
+        ein Wert, auf einen Zustand angewandt, ergibt einen Zustand, ein
+        Operator, auf den ein Zustand trifft, ergibt einen Zustand, der auf
+        seinen rechten Operanden wartet, und was jeder Zustand tut, wenn der
+        nächste Operator kommt – erst zusammenfassen, was er enthält, oder
+        warten –, das ist die Bindungsstärke. Die Datei ist erzeugt: Die
+        Elemente <tag>level</tag> von <filename>scaly.sgm</filename> nennen
+        die Operatoren von der stärksten Stufe bis zur schwächsten, und
+        <filename>codegen/operation.scm</filename> schreibt daraus die
+        Typen, wenn <filename>mkp</filename> läuft
+        (<xref linkend="dev-grammar"/>). Die letzte Stufe ist mit
+        <code>others</code> gekennzeichnet und nimmt jeden Operator, den ein
+        Typ deklariert und den keine Stufe nennt.</para>
+      <para><function>read_operation_protocol</function> liest die Attribute
+        der registrierten offenen Typen einmal in ein
+        <classname>OperationProtocol</classname> ein: die Operatoren und
+        ihre Stufen, den Stellvertreter für die übrigen, den Starttyp.
+        <function>operation_table</function> übergibt dann die Terme und die
+        Operatornamen an <function>operation_by_protocol</function>. Die
+        Reihenfolge der rohen Operationen hängt allein von den
+        <emphasis>Namen</emphasis> der Operatoren ab, niemals von den
+        Termen; deshalb wird sie für jede Folge von Namen einmal ermittelt
+        und aufbewahrt (<function>protocol_order_cached</function>).
+        <function>protocol_order</function> wertet das Protokoll am Modell
+        der offenen Typen aus: <code>apply</code> am Starttyp mit dem ersten
+        Term, für jeden Operator der Member dieses Namens
+        (<function>proto_meet</function>; für einen Namen, den keine Stufe
+        nennt, der Stellvertreter) und <code>apply</code> mit dem nächsten
+        Term, und am Ende <code>finish</code>. Der Wert, der herauskommt,
+        ist ein Baum roher Operationen, jede mit einer linken Seite, einem
+        Operator und einer rechten Seite.
+        <function>operation_by_protocol</function> plant sie in dieser
+        Reihenfolge, eine nach der anderen, mit
+        <function>raw_operation</function>.</para>
+      <para><indexterm><primary><function>raw_operation</function></primary></indexterm><indexterm><primary>Operatoren</primary><secondary>wie einer seine Routine findet</secondary></indexterm>In <function>raw_operation</function> findet ein Operator seine Routine.
+        Eine Konstante auf der einen Seite wird auf den Typ der anderen
+        festgelegt. Dann sucht die Routine einen unter dem Namen
+        registrierten Operator, dessen Parameter die beiden Typen nehmen
+        (<function>resolve_operator_call</function>), einen Operator, den
+        der Typ der linken Seite als Member deklariert
+        (<function>find_member_operator</function>), und für <code>=</code>
+        und <code>&lt;&gt;</code> eine Methode <code>equals</code> am Typ
+        der linken Seite. Findet sich nichts davon, bleibt die eingebaute
+        Operation, auf Zahlen, Zeigern und SIMD-Vektoren: ein
+        <classname>PlannedCall</classname>, dessen
+        <property>is_intrinsic</property> gesetzt ist. Die eingebaute
+        Operation ist keine Zuflucht für alles, was nichts gefunden hat:
+        Trifft ein Record auf sie, wird das von
+        <function>report_undeclared_operator</function> und den Prüfungen
+        daneben gemeldet
+        (<xref linkend="dev-planner-must-operator"/>).</para>
+      <para>Gibt das Protokoll keine Antwort, meldet der Schritt
+        <computeroutput>the protocol of an operation
+        (scaly/operation.scaly) does not answer this sequence of
+        operators</computeroutput> (das Protokoll einer Operation hat auf
+        diese Folge von Operatoren keine Antwort). Eine zweite Lesart, auf
+        die man ausweichen könnte, gibt es nicht.</para>
+    </section>
+
+    <section xml:id="dev-planner-operation-lazy">
+      <title>Operatoren mit einem verzögerten Operanden</title>
+      <para><indexterm><primary>verzögerte Parameter</primary></indexterm>Auch <code>and</code> und <code>or</code> stammen nicht aus dem
+        Compiler.
+        <filename>packages/scaly/0.2.1/scaly/logic.scaly</filename>
+        deklariert sie mit einem rechten Parameter, der mit
+        <code>lazy</code> gekennzeichnet ist, und einem Rumpf, der aus einem
+        <code>if</code> über den linken besteht.
+        <function>read_lazy_operators</function> findet solche Operatoren,
+        wenn das Protokoll gelesen wird. Eine Operation, die einen davon
+        enthält, wird am <emphasis>Modell</emphasis> behandelt, bevor ihre
+        Terme geplant werden (<function>holds_lazy_operator</function>,
+        <function>lazy_operation</function>): Das Protokoll liefert aus den
+        Operatornamen den Baum, die linke Seite des verzögerten Operators
+        wird geplant, und wenn ihr Typ der ist, den der Operator nimmt, wird
+        an der Stelle des Operators sein Rumpf eingesetzt, wobei die rechte
+        Seite innerhalb des Zweigs des <code>if</code> geplant wird. So
+        läuft die rechte Seite nur, wenn die linke nicht entscheidet, und
+        bei ihrem Planen ist bekannt, was die linke bewiesen hat: Eine
+        Prüfung gegen <code>null</code> schränkt den Typ ihres Namens für
+        die rechte Seite ein, wie ein <code>if</code> ihn für seinen Zweig
+        einschränkt. Eine Routine mit einem verzögerten Parameter wird bei
+        jedem Aufruf eingesetzt und nie als eigene Routine geplant (für eine
+        Funktion: <function>put_in_lazy_call</function>).</para>
+    </section>
+
+    <section xml:id="dev-planner-operation-census">
+      <title>Zählen, was gelesen wird</title>
+      <para><indexterm><primary><envar>SCALYC_OPERATION_CENSUS</envar></primary></indexterm>Der Treiber zählt jede Folge, jeden Schritt nach seiner Art und
+        jede Ablehnung nach ihrem Grund in
+        <property>operation_counts</property>. Ist
+        <envar>SCALYC_OPERATION_CENSUS</envar> gesetzt, schreibt der
+        Compiler am Ende des Planens die Zählwerte auf die
+        Standardfehlerausgabe
+        (<function>operation_census_report</function>), dazu eine Zeile für
+        jede Stelle der Arten, bei denen es sich lohnt, sie einzeln zu
+        lesen. Eine Änderung daran, wie eine Operation gelesen wird, lässt
+        sich damit vorher und nachher messen: Ein Schritt, der von einer Art
+        zu einer anderen wandert, ist dort zu sehen, während eine nach wie
+        vor bestandene Suite nichts zeigt.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-planner-calls">
+    <title>Aufrufe und die Wahl zwischen Überladungen</title>
+    <para><indexterm><primary>Überladungen</primary></indexterm><indexterm><primary><function>collapse_application</function></primary></indexterm>Ein Name vor einem Tupel ist noch kein Aufruf.
+      <function>collapse_application</function> entscheidet mit zwei Fragen,
+      was er ist. <function>application_target</function> fragt, ob der Name
+      etwas konstruiert: Der Name eines Typs ist eine Konstruktion
+      (<function>collapse_construction</function>, über das
+      <code>init</code>, auf das die Argumente passen –
+      <function>find_initializer</function> –, oder nach der Position), die
+      Variante einer Union die Konstruktion einer Variante
+      (<function>collapse_variant</function>). Alles andere ist ein Aufruf,
+      und <function>operation_name</function> sagt allein anhand der
+      Deklarationen, von welcher Art der Kopf ist. Jede Art hat eine Routine,
+      die sie auflöst:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Eine Methode an einer Kette, <code>x.m(...)</code></term>
+        <listitem>
+          <para><function>call_arm_chain</function>: Die Methode wird im Typ
+            der Kette ohne deren letzten Member gesucht
+            (<function>lookup_method</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Der Name einer Funktion</term>
+        <listitem>
+          <para><function>resolve_free_call</function>; innerhalb eines
+            Typs, wenn die Argumente auf keine freie Funktion passen, eine
+            Schwestermethode (<function>call_arm_sibling</function>) und
+            dann eine statische Schwesterroutine
+            (<function>resolve_static_method_on</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Ein qualifizierter Name, <code>Owner.member(...)</code></term>
+        <listitem>
+          <para><function>call_arm_static</function>, wenn das Konzept, das
+            der Qualifizierer nennt, den Member ohne <code>this</code>
+            deklariert (<function>concept_has_static</function>), sonst
+            <function>call_arm_namespace</function>, die Funktion eines
+            Namensraums unter ihrem Namen mit Punkten.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Ein bloßer Name, den nur der umgebende Typ deklariert</term>
+        <listitem>
+          <para><function>call_arm_sibling</function> für eine Methode von
+            <code>this</code>, <function>resolve_static_method_on</function>
+            für eine statische Routine der umgebenden Struktur
+            (<function>operation_sibling</function> hält die beiden
+            auseinander).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Ein Aufruf, für den sich nichts findet, ist eine Diagnose. Ihren
+      Kopf baut <function>call_not_found_head</function>: Sind Routinen des
+      Namens in Reichweite und nimmt keine die Argumente, nennt er die
+      Argumenttypen und die deklarierten Signaturen; sonst sagt er, dass die
+      Funktion nicht gefunden wurde.
+      <function>collapse_application</function> fügt hinter dem Kopf einen
+      Hinweis an, wenn der Name existiert, hier aber nicht sichtbar
+      ist.</para>
+    <programlisting language="scaly">function show(text: String) returns int
+    text.length() as int
+
+let n show(3)
+let m shwo("three")</programlisting>
+    <screen>missing.scaly:4:7: error: no 'show' takes (int) - declared: show(text: String) - a value becomes text in an interpolated string: show "`x`"
+missing.scaly:5:7: error: function not found: shwo</screen>
+
+    <section xml:id="dev-planner-calls-free">
+      <title>Eine freie Funktion</title>
+      <para><indexterm><primary><function>resolve_function_call_generic</function></primary></indexterm><function>resolve_free_call</function> geht zu
+        <function>resolve_function_call_generic</function>. Die Kandidaten
+        sind die registrierten Funktionen des Namens
+        (<function>lookup_functions_preferring</function>, eingeengt durch
+        <function>functions_in_reach</function>). Sie werden in Durchläufen
+        versucht, und in jedem Durchlauf in der Reihenfolge der Liste; der
+        erste Kandidat, den ein Durchlauf annimmt, ist die Antwort. Eine
+        Rangfolge zwischen den Kandidaten eines Durchlaufs gibt es nicht,
+        und eine Mehrdeutigkeit wird nicht gemeldet: Die Durchläufe sind die
+        Rangfolge.</para>
+      <orderedlist>
+        <listitem>
+          <para>Eine geschriebene Liste von Typargumenten instanziiert einen
+            generischen Kandidaten mit ebenso vielen Typparametern.</para>
+        </listitem>
+        <listitem>
+          <para>Jedes Argument hat genau den Typ des Parameters
+            (<function>candidate_matches</function> mit
+            <function>types_equal</function>).</para>
+        </listitem>
+        <listitem>
+          <para>Ein Argument vom Typ <code>String</code> trifft auf einen
+            Parameter, der ein Zeiger auf <code>i8</code> ist, alle anderen
+            sind exakt
+            (<function>candidate_matches_string_i8</function>).</para>
+        </listitem>
+        <listitem>
+          <para>Jedes ganzzahlige Argument passt ohne Verengung in seinen
+            Parameter, alle anderen sind exakt – zuerst mit der
+            Vorzeichenbehaftung des Arguments, dann mit einer beliebigen
+            (<function>widening_method_candidate</function>).</para>
+        </listitem>
+        <listitem>
+          <para>Jedes Argument ist mit seinem Parameter verträglich
+            (<function>types_compatible</function>).</para>
+        </listitem>
+        <listitem>
+          <para>Ein Zeichenkettenliteral wird zu einem Zeichen, wenn der
+            Parameter eines ist – zuerst nur ein Literal aus einem einzigen
+            Zeichen, dann ein beliebiges
+            (<function>candidate_matches_char_fold</function>).</para>
+        </listitem>
+        <listitem>
+          <para>Ein generischer Kandidat, dessen Typparameter sich alle aus
+            den Argumenten binden lassen, wird instanziiert
+            (<xref linkend="dev-planner-generics-functions"/>).</para>
+        </listitem>
+      </orderedlist>
+      <para>Die vergleichenden Durchläufe planen die Parametertypen jedes
+        Kandidaten nur, um sie zu vergleichen, in einer Routine, die nichts
+        behält (<function>candidate_matches</function>);
+        <function>check_function_match</function> baut den
+        <classname>MethodMatch</classname> allein für den Gewinner.</para>
+    </section>
+
+    <section xml:id="dev-planner-calls-methods">
+      <title>Methoden, Operatoren, Initialisierer</title>
+      <para><indexterm><primary><function>lookup_method</function></primary></indexterm>Die übrigen Suchen wiederholen das Schema mit weniger
+        Durchläufen. <function>lookup_method</function> nimmt, über
+        <function>lookup_method_in</function>, die Methoden des Namens im
+        Typ des Empfängers (<function>lookup_methods</function>) und
+        versucht es exakt, dann ohne Verengung, dann verträglich, dann mit
+        der Umwandlung in ein Zeichen
+        (<function>method_params_match</function>,
+        <function>widening_method_candidate</function>).
+        <function>resolve_operator_call</function> versucht es exakt,
+        verträglich, mit der Umwandlung in ein Zeichen und mit einem
+        generischen Operator. <function>find_initializer</function> versucht
+        es exakt, verträglich und mit generischer Inferenz, zuletzt mit
+        einem optionalen Wert um eine Referenz. Zwei statische Routinen mit
+        demselben Namen und derselben Anzahl von Parametern hält
+        <function>refine_static_overload</function> auseinander.</para>
+      <para>Ein Member, der hinter einem Wert steht, <code>a.b.c</code>,
+        wird von <function>resolve_member_access</function> Glied für Glied
+        aufgelöst: Ein Feld liefert seinen Typ, und die Kette geht von dort
+        weiter; eine Methode liefert ihren Rückgabetyp und kennzeichnet das
+        Glied als Methode. Ein Name, der keines von beiden ist, ist ein
+        Platzhalterglied ohne Typ; folgt ein Tupel darauf, meldet
+        <function>report_unresolved_method_call</function> eine Methode, die
+        nicht gefunden wurde. Eine Methode, die zuletzt und ohne ihr Tupel
+        genannt wird, ist kein Aufruf
+        (<xref linkend="dev-planner-must-tuple"/>).</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-planner-diagnostics">
+    <title>Diagnosen und Exit-Status</title>
+    <para><indexterm><primary>Diagnosen</primary><secondary>des Planners</secondary></indexterm><indexterm><primary><classname>PlannerDiagnostic</classname></primary></indexterm><indexterm><primary><function>add_diagnostic</function></primary></indexterm>Der Planner hat zwei Listen, und nur eine davon erreicht den
+      Benutzer. <property>diagnostics</property> enthält Records vom Typ
+      <classname>PlannerDiagnostic</classname> – einen Byte-Offset, eine
+      Meldung und die Datei, in der der Offset zählt –, und
+      <function>add_diagnostic</function> ist der Zugang für eine Prüfung an
+      der Stelle, die gerade geplant wird. Es bekommt die Stelle als
+      Spanne und die Meldung, trägt die aktuelle Datei des Planners ein
+      und lässt eine Diagnose weg, die mit derselben Stelle, Meldung und
+      Datei schon da ist: Zwei Prüfungen können auf denselben Fehler stoßen.
+      Vier Prüfungen, die eine Deklaration von anderswo aus beurteilen,
+      fügen ihren Record selbst an, mit der Datei, die sie meinen:
+      <function>check_symbol_collisions</function>,
+      <function>check_layout_collision</function>,
+      <function>check_use_paths</function> und
+      <function>report_member_collision</function>, über das die Prüfungen
+      einer Registrierung melden. <property>errors</property>, gefüllt von
+      <function>add_error</function>, ist eine Liste bloßer Zeichenketten,
+      die eine Suche schreibt, wenn sie nichts findet. Eine Suche wird oft
+      versucht, wo es in Ordnung ist, nichts zu finden; deshalb füllt sich
+      diese Liste auch bei einem fehlerlosen Kompilieren. Weder der Treiber
+      des Compilers noch der Sprachserver noch die REPL gibt sie aus; alle
+      drei lesen <property>diagnostics</property>. Eine neue Prüfung, die
+      das Kompilieren anhalten muss, ruft
+      <function>add_diagnostic</function> auf
+      (<xref linkend="dev-planner-must-diagnostic"/>).</para>
+    <para>Die Meldungen sind einfache Zeichenketten, gebaut an der Stelle
+      der Prüfung; es gibt keine Tabelle dafür und keine Nummerierung. Viele
+      Prüfungen sind eine Routine, deren Name aus <code>report_</code> und
+      dem besteht, was sie meldet
+      (<function>report_unknown_identifier</function>,
+      <function>report_type_mismatch</function>,
+      <function>report_undeclared_operator</function>), und der Text einer
+      Meldung ist der sicherste Weg, ihre Prüfung zu finden. Eine Meldung
+      ist eine Scaly-Zeichenkette wie jede andere; ein Backtick darin
+      beginnt also eine Interpolation: Eine Prüfung, die den Wert eines
+      Namens in ihrem Text haben will, schreibt ihn so, und eine, die einen
+      Backtick zeigen will, maskiert ihn.</para>
+    <para><indexterm><primary>Exit-Status</primary><secondary>des Compilers, vom Planen</secondary></indexterm>Nach <function>plan_program</function> gibt der Treiber des
+      Compilers jede Diagnose als Datei, Zeile, Spalte, das Wort
+      <computeroutput>error</computeroutput> und die Meldung aus
+      (<function>print_diagnostics</function>, das die Datei liest, die in
+      der Diagnose steht, um aus dem Offset eine Zeile zu machen), und der
+      Compiler endet:</para>
+    <variablelist>
+      <varlistentry>
+        <term>Status 4</term>
+        <listitem>
+          <para>Der Planner hat Diagnosen. Das ist der Status fast jedes
+            abgelehnten Programms: ein unbekannter Name, ein Aufruf, der auf
+            keine Routine passt, eine Operation, die sich nicht lesen lässt,
+            ein Typ, der nicht passt, ein Wert, der entkommt. Die Prüfung,
+            die auf den Planner folgt – eine Funktion schreibt nichts, was
+            über ihre Parameter erreichbar ist, eine Prozedur nur, was sie
+            deklariert –, endet ebenfalls mit 4, und ebenso die Schutzprüfung
+            des Treibers auf einen Plan, der null ist; sie gibt
+            <computeroutput>Planner error</computeroutput> (Fehler des
+            Planners) aus.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Status 17</term>
+        <listitem>
+          <para>Ein Konstrukt ist tiefer verschachtelt, als der Stack des
+            Planners es erlaubt. Das ist keine Diagnose: Der Planner
+            schreibt eine lange Meldung auf die Standardfehlerausgabe und
+            beendet den Prozess selbst
+            (<function>nesting_too_deep</function>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Status 111</term>
+        <listitem>
+          <para><function>not_implemented</function>: Ein Weg des Planners
+            wurde erreicht, der nie geschrieben worden ist. Die Meldung
+            nennt die Routine.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Die Status der Stufen davor (ein Parserfehler in der Datei oder in
+      einem Untermodul) und dahinter (der Emitter, das Linken) stehen in
+      <xref linkend="dev-cli"/>.</para>
+  </section>
+
+  <section xml:id="dev-planner-must">
+    <title>Was gelten muss</title>
+    <para>Die meisten dieser Regeln haben denselben Grund. Der Emitter
+      erzeugt, was der Plan enthält, und sonst nichts. Ein Operand, dem der
+      Planner keinen Typ geben konnte, ein Aufruf, den er nicht binden
+      konnte, eine Anweisung, die er zu nichts zusammengefasst hat, fehlt
+      einfach in der IR – und das Programm lässt sich kompilieren und linken, es
+      läuft und liefert etwas anderes, mit Status 0. Ein Fehler in diesem
+      Durchlauf ist selten ein Absturz; er ist ein Programm, das
+      stillschweigend ein anderes Programm ist. In den folgenden Regeln geht
+      es deshalb darum, dass so etwas gemeldet wird.</para>
+
+    <section xml:id="dev-planner-must-diagnostic">
+      <title>Was wegfiele, ist eine Diagnose mit ihrer Stelle</title>
+      <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>ein weggefallenes Konstrukt ist eine Diagnose</secondary></indexterm>Überall, wo eine Routine des Planners bei einem Konstrukt
+        aufgibt, das der Benutzer geschrieben hat – der Name ist unbekannt,
+        nichts passt, die Gestalt ist keine, die sie kennt –, ruft sie
+        <function>add_diagnostic</function> mit der Spanne des
+        Konstrukts auf. <function>add_error</function> genügt nicht: Dessen
+        Liste wird nie ausgegeben, und das Kompilieren geht weiter bis zu
+        einer Objektdatei, in der das Konstrukt fehlt. Eine Suche, die nur
+        auf Verdacht versucht wird, darf schweigen; die Routine, die das
+        Scheitern der Suche als ihr letztes Wort <emphasis>nimmt</emphasis>,
+        darf es nicht.</para>
+      <para>Der Test ist jedes Testprogramm in
+        <filename>tests/regress/</filename>, dessen Name mit
+        <code>xfail_</code> beginnt: Sein Kompilieren muss scheitern, und
+        seine Ausgabe muss den Text seiner Zeile <code>; xfail:</code>
+        enthalten (<filename>tests/regress/run.py</filename>). Zu einer
+        neuen Prüfung gehört ein solches Testprogramm und ein zweites ohne
+        das Präfix, das zeigt, was daneben erlaubt bleibt.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-unknown">
+      <title>Ein Name, der sich nicht auflösen lässt, wird überall gemeldet, wo er steht</title>
+      <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>ein unbekannter Name an jeder Position</secondary></indexterm>Ein Name, den der Planner nicht auflösen kann, bleibt ein
+        <classname>PlannedType</classname>, ein Name und kein Wert, und
+        nichts, was danach kommt, nimmt daran Anstoß: Der Aufruf, dessen
+        Argument er war, oder die Anweisung, deren Wert er war, wird
+        ausgelassen. Deshalb wird die Prüfung dafür,
+        <function>report_unknown_identifier</function>, dort aufgerufen, wo
+        eine Operation als Wert endet: bei einem Argument eines Aufrufs, bei
+        einem Wert in runden Klammern, bei der Quelle einer Zuweisung, bei
+        einem zurückgegebenen Wert; der Initialisierer einer Bindung und die
+        beiden Seiten eines Operators melden dasselbe in ihren eigenen
+        Routinen. Eine neue Position, an der eine zusammengefasste Operation
+        als Wert verwendet wird, ruft sie ebenfalls auf. Was als unbekannt
+        zählt, entscheidet
+        <function>unknown_identifier_name</function>.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_unknown_argument.scaly</filename>,
+        <filename>tests/regress/xfail_unknown_return.scaly</filename>
+        und
+        <filename>tests/regress/xfail_unknown_receiver.scaly</filename>; was
+        nicht gemeldet werden darf, steht in
+        <filename>tests/regress/unknown_name_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-tuple">
+      <title>Eine Methode, ohne ihr Tupel genannt, ist kein Aufruf</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>was nicht geschrieben ist, ist nicht da</secondary></indexterm><code>x.m</code> ist die Methode und <code>x.m()</code> der Aufruf. Endet
+        eine Kette mit einer Methode, ohne dass ein Tupel folgt – für sich
+        allein, vor einem Operator, vor einem Postfix –, wird die Methode
+        von <function>report_method_without_tuple</function> gemeldet. Der
+        Aufruf wird trotzdem geplant, damit der Rest der Routine so
+        beurteilt wird, als stünde das Tupel da; und eine bloße Methode, die
+        ein Delegat als gebundene Methode nimmt, ist kein Fehler
+        (<classname>BareMethod</classname>: Ein solcher Name wird vermerkt
+        und am Ende seiner Anweisung nur dann gemeldet, wenn nichts ihn
+        genommen hat). Den Grund gibt die Sprache: Was nicht geschrieben
+        ist, ist nicht da.</para>
+      <para>Das sichert
+        <filename>tests/regress/xfail_method_without_tuple.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-narrowing">
+      <title>Lesen erweitert von selbst; Schreiben in eine schmalere ganze Zahl verlangt eine Typumwandlung</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>Breiten ganzer Zahlen</secondary></indexterm>Weil jeder ganzzahlige Typ mit jedem anderen verträglich ist,
+        ließe die Verträglichkeit allein einen breiten Wert an eine schmale
+        Stelle, und seine obere Hälfte ginge ohne ein Wort verloren. Wo ein
+        Wert geschrieben wird – bei einer Bindung mit Typangabe, einer
+        Zuweisung, einem Argument, einem zurückgegebenen Wert –, lehnen
+        <function>report_integer_narrowing</function> und
+        <function>report_return_narrowing</function> eine Quelle ab, die
+        breiter ist als ihr Ziel, es sei denn, sie ist eine Konstante, die
+        hineinpasst (sie bekommt den Typ des Ziels), oder im Quelltext steht
+        die Typumwandlung. In der anderen Richtung braucht der Quelltext
+        nichts; der Wert wird nach der Vorzeichenbehaftung seines eigenen
+        Typs erweitert. Eine neue Stelle, an der ein Wert unter einem
+        deklarierten Typ abgelegt wird, ruft die Prüfung mit dem Namen der
+        Position auf; mit ihm beginnt die Meldung.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_integer_narrowing_binding.scaly</filename>,
+        <filename>tests/regress/xfail_integer_narrowing_set.scaly</filename>
+        und
+        <filename>tests/regress/xfail_return_narrows.scaly</filename>; was
+        erlaubt bleibt, sichern
+        <filename>tests/regress/integer_width_mixing.scaly</filename>
+        und
+        <filename>tests/regress/return_narrowing_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-refusal">
+      <title>Eine Folge, die der Treiber ablehnt, wird gemeldet und von nichts anderem gelesen</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>eine einzige Lesart einer Operation</secondary></indexterm>Nur <function>operation</function> liest eine Operation. Lehnt
+        <function>operation_read</function> eine Folge ab, meldet
+        <function>report_unread_operation</function> sie, und kein Schritt
+        läuft; die Routinen, aus denen die Schritte bestehen
+        (<function>operation_machinery</function> und die Routinen mit
+        <code>collapse_</code> im Namen), sind kein zweiter Leser, der aus
+        der Folge doch noch etwas machen darf. Soll die Sprache eine neue
+        Gestalt lesen, kommt sie in <function>operation_read</function> und
+        in die Schleife des Treibers zugleich, als eine Änderung. Der Grund
+        ist, dass ein zweiter Leser anders liest: Eine Folge, die der eine
+        ablehnt und der andere zusammenfasst, kommt als Aufruf unter dem
+        falschen Namen heraus oder als nichts.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_operand_missing.scaly</filename>,
+        <filename>tests/regress/xfail_parenless_call_last.scaly</filename>,
+        <filename>tests/regress/xfail_orphan_operand.scaly</filename>
+        und
+        <filename>tests/regress/xfail_bang_is_not_negation.scaly</filename>,
+        jedes für eine der vier Meldungen, die ihre Ursache nennen (für die
+        allgemeine Meldung gibt es kein Testprogramm); was sich lesen lässt,
+        sichern <filename>tests/regress/prefix_chain.scaly</filename>,
+        <filename>tests/regress/prefix_after_function.scaly</filename>
+        und <filename>tests/regress/precedence_call.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-levels">
+      <title>Die Bindungsstärke eines Operators steht nur einmal geschrieben, in der Grammatik</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>keine Tabelle der Operatoren</secondary></indexterm>Der Planner enthält keine Tabelle der Operatoren und keine
+        Ordnung zwischen ihnen. Wer ändert, wie stark ein Operator bindet,
+        oder einen neuen Operator mit einer Stufe einführt, ändert die
+        Elemente <tag>level</tag> von <filename>scaly.sgm</filename>, und
+        <filename>mkp</filename> schreibt daraus
+        <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>;
+        diese Datei wird nie bearbeitet. Eine Tabelle im Compiler neben dem
+        Protokoll wäre eine zweite Antwort auf dieselbe Frage. Ein Operator,
+        den ein Typ deklariert und keine Stufe nennt, braucht nichts: Er
+        bindet auf der Stufe, die mit <code>others</code> gekennzeichnet
+        ist.</para>
+      <para>Das sichern
+        <filename>tests/regress/precedence_call.scaly</filename> und die
+        literaten Tests der Ausdrücke,
+        <filename>tests/expressions.sgm</filename>
+        (<xref linkend="dev-testing"/>).</para>
+    </section>
+
+    <section xml:id="dev-planner-must-operator">
+      <title>Ein Operator, den ein Record nicht deklariert, wird gemeldet und nicht auf dessen Adresse ausgeführt</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>die eingebaute Operation ist für Zahlen</secondary></indexterm>Das letzte Mittel von <function>raw_operation</function> ist die Operation
+        der Maschine. Ein Record wird über seine Adresse gehandhabt; das
+        <code>=</code> der Maschine vergleicht bei zwei Records also zwei
+        Adressen, und ihr <code>+</code> rückt eine Adresse weiter. Überall,
+        wo der Aufruf eines Operators als Intrinsic herauskommt und eine
+        seiner Seiten ein Record ist, meldet
+        <function>report_undeclared_operator</function>, dass der Typ keinen
+        solchen Operator deklariert. Nur <code>=</code> und
+        <code>&lt;&gt;</code> bleiben erlaubt, wenn eine Seite die Gestalt
+        einer Referenz hat: Das ist die Prüfung auf Identität. Ein neuer
+        Zweig von <function>raw_operation</function>, der einen
+        Intrinsic-Aufruf liefert, muss dieser Prüfung den Fall
+        überlassen, für den sie da ist.</para>
+      <para>Dasselbe gilt zwischen Zahlen zweier Arten. Eine ganze Zahl und
+        eine Gleitkommazahl in einem Operator oder zwei Gleitkommazahlen
+        zweier Breiten wandelt niemand um: Die Operation der Maschine
+        arbeitete auf den Bits der einen, als wären es die der anderen.
+        <function>report_mixed_number_operator</function> lehnt den Operator
+        ab, und die Umwandlung wird im Quelltext geschrieben.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_undeclared_operator.scaly</filename>,
+        <filename>tests/regress/xfail_int_plus_float.scaly</filename>
+        und
+        <filename>tests/regress/xfail_float_widths.scaly</filename>; was
+        erlaubt bleibt, steht in
+        <filename>tests/regress/undeclared_operator_ok.scaly</filename>,
+        <filename>tests/regress/mixed_number_written.scaly</filename>
+        und
+        <filename>tests/regress/float_widths_written.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-method">
+      <title>Eine Methode eines Werts wird nicht unter den freien Funktionen gesucht</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>eine Methode vor einer freien Funktion</secondary></indexterm>Bei <code>b.tag(5)</code> erreicht der Aufruf die Auflösung als Name
+        <code>tag</code> mit dem Empfänger daneben. Eine freie Funktion
+        <code>tag</code>, die eine ganze Zahl nimmt, passt auf diese
+        Argumente. Entschiede hier die Suche nach freien Funktionen, würde
+        die Methode nie aufgerufen, und der Empfänger ginge verloren.
+        <function>resolve_free_call</function> liefert deshalb nichts, wenn
+        eine Methode an einem Wert aufgerufen wird; diesen Aufruf lösen die
+        Suchen nach Methoden auf. Ein
+        Qualifizierer, der einen Namensraum nennt, ist ein Typ, kein Wert,
+        und erreicht seinen freien Member weiterhin.</para>
+      <para>Das sichert
+        <filename>tests/regress/method_beats_free_function.scaly</filename>.
+        Der Nachbar dieses Tests ist
+        <filename>tests/regress/free_name_beats_namespace_member.scaly</filename>:
+        Ein bloßer Name meint die eigene freie Funktion des Programms eher
+        als den Member eines Namensraums, der nicht sichtbar ist
+        (<function>lookup_functions_preferring</function>).</para>
+    </section>
+
+    <section xml:id="dev-planner-must-arguments">
+      <title>Die Argumente werden auch dann an der Routine geprüft, wenn nichts zu wählen war</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>Argumente werden auch ohne Überladungen verglichen</secondary></indexterm>Der Vergleich der Argumenttypen mit den Parametertypen steckt in
+        den Durchläufen, die zwischen Überladungen wählen, und eine Suche,
+        die eine einzige Routine des Namens findet, hat nichts zu wählen.
+        Nähme sie diese Routine allein nach dem Namen, ließe sich ein Aufruf
+        mit einem falschen Typ oder einem Argument zu viel kompilieren, und
+        auch der Emitter, der den Typ eines Aufrufs aus dessen Argumenten
+        bildet, bemerkte es nicht. Deshalb wird auch eine Methode, die als
+        einzige gefunden wird, mit ihren Argumenten verglichen
+        (<function>report_method_arg_types</function>); eine qualifizierte
+        statische Routine, die nach der Anzahl ihrer Parameter gefunden
+        wird, wird nach dem Typ verglichen
+        (<function>refine_static_overload</function>,
+        <function>report_static_arg_types</function>) und gemeldet, wenn die
+        Anzahl falsch ist; und ein Aufruf an einem Empfänger zählt den
+        Empfänger zu seinen Argumenten. Eine neue Art, einen Aufruf
+        aufzulösen, die nicht durch die Durchläufe geht, muss denselben
+        Vergleich anstellen.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_method_arg_type.scaly</filename>,
+        <filename>tests/regress/xfail_static_arg_type.scaly</filename>,
+        <filename>tests/regress/xfail_static_call_arity.scaly</filename>
+        und
+        <filename>tests/regress/xfail_receiver_arity.scaly</filename>; was
+        eine solche Prüfung nicht ablehnen darf – sie lehnt leicht auch
+        richtige Aufrufe ab –, sichert
+        <filename>tests/regress/method_arg_type_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-widening">
+      <title>Ein ganzzahliges Argument nimmt die Überladung, die es nicht verengt</title>
+      <para><indexterm><primary>Regeln des Planners für Aufrufe und Werte</primary><secondary>keine verengende Überladung durch die Reihenfolge der Deklaration</secondary></indexterm>Jeder ganzzahlige Typ ist mit jedem anderen verträglich; der
+        Durchlauf der verträglichen Kandidaten allein gäbe ein
+        <code>i32</code>-Argument also der ganzzahligen Überladung, die in
+        der Liste zuerst kommt, welche es auch sei – einem
+        <code>append</code>, das ein <code>char</code> nimmt, vor einem, das
+        ein <code>int</code> nimmt: ein falsches Byte angehängt und keine
+        Meldung. Zwischen dem exakten und dem verträglichen Durchlauf sucht
+        <function>widening_method_candidate</function> nach einer
+        Überladung, die jedes ganzzahlige Argument ohne Verengung nimmt,
+        zuerst nach einer mit derselben Vorzeichenbehaftung. Die Wahl einer
+        freien Funktion und die einer Methode haben beide diesen Durchlauf
+        vor dem verträglichen; eine neue Suche mit Überladungen braucht ihn
+        ebenfalls.</para>
+      <para>Das sichert
+        <filename>tests/regress/integer_widen_positions.scaly</filename>;
+        für zwei statische Routinen eines Namens sichert es
+        <filename>tests/regress/static_overload_by_type.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-explicit">
+      <title>Ein Typparameter, den nichts ableitet, wird aus der geschriebenen Liste gebunden und bleibt nie ungebunden</title>
+      <para><indexterm><primary>Regeln des Planners für Generics</primary><secondary>kein Aufruf einer Vorlage</secondary></indexterm>Eine generische Funktion, deren Parameter alle konkret sind, passt auf einen
+        Aufruf, wie sie dasteht, im exakten Durchlauf, und der Treffer würde
+        die Vorlage nennen: ein Symbol ohne Typargumente, ein Rückgabetyp,
+        der noch <code>Slice[T]</code> ist, ein <code>sizeof T</code>, das
+        die Größe eines Zeigers ist. Deshalb wird die geschriebene Liste
+        zuerst gebunden, vor jedem vergleichenden Durchlauf
+        (<function>instantiate_explicit_generic_call</function>). Dasselbe
+        gilt für einen Record:
+        <function>report_generic_without_arguments</function> lehnt die
+        Konstruktion eines generischen Records ohne seine Argumente ab,
+        statt die Vorlage zu konstruieren. Nie darf ein Aufruf oder eine
+        Konstruktion am Ende an eine Vorlage gebunden sein. Der Durchlauf
+        der Inferenz sichert das nicht von sich aus: Er zählt Bindungen
+        (<xref linkend="dev-planner-generics-functions"/>); wird also ein
+        Typparameter an zwei Positionen gebunden, bleibt ein anderer, den
+        keine Position nennt, nach wie vor ungebunden, und sein
+        <code>sizeof</code> ist das des Platzhalters.</para>
+      <para>Das sichern
+        <filename>tests/regress/generic_free_function.scaly</filename>,
+        <filename>tests/regress/generic_free_function_widths.scaly</filename>
+        und
+        <filename>tests/regress/xfail_generic_without_arguments.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-instance">
+      <title>Eine Instanz, die ein Treffer nennt, wird geplant</title>
+      <para><indexterm><primary>Regeln des Planners für Generics</primary><secondary>jede genannte Instanz wird geplant</secondary></indexterm>Innerhalb einer Instanz einer generischen Funktion sind deren
+        Typparameter gebunden. Ein Aufruf von dort an eine andere generische
+        Funktion mit denselben Parameternamen passt im exakten Durchlauf, da
+        die Typen schon ersetzt sind, und nennt eine Instanz bei ihrem
+        Symbol – eine Instanz, die von keinem Durchlauf der Inferenz
+        verlangt wurde. <function>ensure_generic_instance</function> plant
+        sie, es sei denn, sie ist im Gange (eine generische Funktion, die
+        sich selbst aufruft; <classname>GenericWork</classname>), oder ein
+        Typparameter ist an eine Typvariable oder an nichts gebunden (der
+        eigene Rumpf der Vorlage). Ohne diese Routine würde das Symbol
+        aufgerufen und nie definiert, und das Linken scheiterte. Der exakte
+        Durchlauf übergibt ihr seinen Treffer, und er ist der einzige, der
+        das tut; eine neue Art, auf die ein generischer Kandidat mit bereits
+        gebundenen Parametern passen kann, braucht denselben Aufruf.</para>
+      <para>Das sichert
+        <filename>tests/regress/generic_nested_instance.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-template">
+      <title>Eine Vorlage beurteilt, was sie kann, und lässt offen, was an einem Typparameter hängt</title>
+      <para><indexterm><primary>Regeln des Planners für Generics</primary><secondary>Prüfungen in einer Vorlage</secondary></indexterm>Solange <property>planning_template</property> gesetzt ist, hat ein Wert
+        eines Typparameters keinen Typ: Ein Member von ihm ist ein
+        Platzhalter, ein daran gebundener Name hat den leeren Typ. Eine
+        Prüfung, die einen solchen Wert beurteilte, lehnte eine richtige
+        Routine ab: Ein Aufruf <code>f(c.descriptor())</code> in einem Rumpf
+        über einem Typparameter würde als Funktion gemeldet, die nicht
+        gefunden wurde. <function>template_dependent_call</function> fragt,
+        ob der Typ eines Arguments erst bei einer Instanziierung feststeht,
+        und die Meldung über die nicht gefundene Funktion bleibt dann den
+        Instanzen überlassen. Die andere Hälfte ist ebenso wichtig: Ein
+        Aufruf in einer Vorlage, dessen Argumente alle aufgelöst sind,
+        <emphasis>wird</emphasis> dort beurteilt, und so wird ein falsch
+        geschriebener Name auch in einer generischen Routine gefunden, die
+        nichts instanziiert. Eine neue Prüfung stellt dieselbe Frage, bevor
+        sie aus einer Vorlage heraus meldet.</para>
+      <para>Das sichern
+        <filename>tests/regress/generic_receiver_call_arg.scaly</filename>
+        und
+        <filename>tests/regress/xfail_template_misspelt_callee.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-file">
+      <title>Eine Diagnose trägt die Datei, in der ihr Offset zählt</title>
+      <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>die Datei einer Diagnose</secondary></indexterm><indexterm><primary>Diagnosen</primary><secondary>die Datei einer Diagnose</secondary></indexterm>Eine Spanne besteht aus zwei Offsets und nennt keine Datei.
+        <function>add_diagnostic</function> trägt <property>file</property>
+        des Planners ein, und <function>plan_module</function> sorgt dafür,
+        dass es beim Gang durch die Module stimmt. Wird ein Rumpf außerhalb
+        dieses Gangs geplant – eine Instanz eines generischen Typs oder
+        einer generischen Funktion, erreicht von einer Aufrufstelle in einer
+        anderen Datei –, muss <property>file</property> auf die Datei
+        gestellt werden, in der der Rumpf geschrieben wurde, und danach
+        wieder zurück, wie <function>instantiate_generic</function> und
+        <function>instantiate_generic_function</function> es tun
+        (<function>concept_origin_file</function>,
+        <function>function_origin_file</function>). Sonst nennt die Meldung
+        die Datei des Aufrufers mit den Offsets der aufgerufenen Routine:
+        nicht eine Zeile, die ein wenig danebenliegt, sondern eine Stelle in
+        der falschen Datei. Eine neue Art, einen Rumpf außer der Reihe zu
+        planen, tut dasselbe.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_diagnostic_file.scaly</filename>
+        und
+        <filename>tests/regress/xfail_diagnostic_file_fn.scaly</filename>,
+        deren erwarteter Text ein Pfad und eine Position ist.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-symbol">
+      <title>Ein Symbol hat eine einzige Deklaration</title>
+      <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>ein Symbol, eine Deklaration</secondary></indexterm>Routinen werden so erzeugt, dass der Linker für ein Symbol einen einzigen
+        Rumpf behält. Zwei Deklarationen, deren Namen gleich kodiert werden
+        – zwei Records eines Namens in zwei Modulen, jeder mit einer Methode
+        desselben Namens und derselben Parameterliste –, lassen sich deshalb
+        linken, und jeder Aufruf der einen wie der anderen führt den Rumpf
+        aus, der behalten wurde.
+        <function>check_symbol_collisions</function> geht am Ende von
+        <function>plan_program</function> die geplanten Routinen durch und
+        meldet zwei Routinen mit Rumpf, die sich ein Symbol teilen und von
+        verschiedenen Stellen stammen; eine Routine, die aus einer einzigen
+        Deklaration zweimal geplant wurde, zählt nicht dazu.
+        <function>check_layout_collision</function> tut Entsprechendes für
+        zwei Records eines Namens, deren Felder sich unterscheiden. Wer das
+        Schema der Namen ändert oder einen neuen Weg schafft, eine
+        Definition zu verschachteln oder zu qualifizieren, sorgt dafür, dass
+        der Unterschied bis ins Symbol gelangt; kommt er dort nicht an,
+        zeigen diese Prüfungen es.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_symbol_collision.scaly</filename>
+        und
+        <filename>tests/regress/xfail_record_layout_collision.scaly</filename>;
+        dass zwei Pakete ihre Namen auseinanderhalten, sichert der Teil von
+        <filename>tests/tool/run.sh</filename>, der zwei Pakete mit einer
+        Funktion und einem Record desselben Namens baut.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-members">
+      <title>Was das Registrieren beurteilt, beurteilt es einmal, bei der ersten Registrierung</title>
+      <para><indexterm><primary>Regeln des Planners für Namen</primary><secondary>Namen der Member eines Konzepts</secondary></indexterm>Manche Fehler liegen in einer Deklaration und nicht in ihrer
+        Verwendung: ein zweimal deklariertes Feld, eine Methode, die wie ein
+        Feld heißt (das Feld verdeckt sie bei jedem Aufruf), eine Methode
+        mit <code>this</code> neben einer statischen Routine desselben
+        Namens und derselben Parameterliste (der Empfänger steht nicht im
+        Symbol, also sind die beiden ein und dasselbe Symbol), eine Routine,
+        die mit derselben Parameterliste zweimal geschrieben ist.
+        <function>check_concept_member_names</function> mit
+        <function>check_method_static_collisions</function> und
+        <function>check_duplicate_methods</function> sowie
+        <function>check_duplicate_function</function> beurteilen sie dort,
+        wo die Deklaration registriert wird, und nur bei ihrer ersten
+        Registrierung: Der Baum eines Moduls wird mehr als einmal
+        durchlaufen, und das Planen einer Struktur, die andere Stelle, an
+        der man eine solche Prüfung unterbringen könnte, läuft bei einer
+        generischen einmal für jede Instanziierung. Auch eine neue Prüfung
+        einer Deklaration gehört hierher.</para>
+      <para>Das sichern
+        <filename>tests/regress/xfail_duplicate_field.scaly</filename>,
+        <filename>tests/regress/xfail_field_shadows_method.scaly</filename>,
+        <filename>tests/regress/xfail_method_static_collision.scaly</filename>,
+        <filename>tests/regress/xfail_duplicate_method.scaly</filename>
+        und
+        <filename>tests/regress/xfail_duplicate_function.scaly</filename>;
+        was erlaubt bleibt, sichert
+        <filename>tests/regress/member_names_ok.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-lazy">
+      <title>Eine Routine mit einem verzögerten Parameter wird nie für sich geplant</title>
+      <para><indexterm><primary>Regeln des Planners für Operationen</primary><secondary>verzögerte Routinen werden eingesetzt</secondary></indexterm>Ein verzögertes Argument ist kein Wert, der sich übergeben ließe:
+        Es ist eine Operation, geplant an der Stelle, an der der Rumpf es
+        nennt, in den Gültigkeitsbereichen des Aufrufers. Es gibt nichts
+        aufzurufen; der Gang durch das Modell überspringt eine solche
+        Routine deshalb, und <function>plan_function</function> meldet eine,
+        die ihm trotzdem übergeben wird – der Gang, der sie hätte
+        überspringen sollen, hat sie übersehen. Ein Operator mit einem
+        verzögerten Parameter muss die Gestalt haben, die
+        <function>read_lazy_operators</function> einsetzen kann: zwei
+        Parameter, der verzögerte rechts, der Rumpf ein <code>if</code> über
+        den linken; eine andere Gestalt wird gemeldet.</para>
+      <para>Das sichern
+        <filename>tests/regress/lazy_and_or.scaly</filename>,
+        <filename>tests/regress/lazy_function.scaly</filename> und
+        <filename>tests/regress/lazy_method.scaly</filename>.</para>
+    </section>
+
+    <section xml:id="dev-planner-must-nesting">
+      <title>Tiefe Verschachtelung endet mit einer Meldung, nicht mit einem Absturz</title>
+      <para><indexterm><primary>Regeln des Planners für Diagnosen</primary><secondary>der Schutz des Stacks</secondary></indexterm><indexterm><primary><envar>SCALYC_STACK_BUDGET</envar></primary></indexterm><indexterm><primary>Exit-Status</primary><secondary>17, der Schutz des Stacks im Planner</secondary></indexterm>Der Planner ruft sich für jede Ebene, die ein Konstrukt
+        verschachtelt ist, einmal rekursiv auf, und eine lange Kette von
+        <code>else if</code> ist mit jedem Zweig eine Ebene tiefer
+        verschachtelt. <function>check_nesting_stack</function>, am Anfang
+        von <function>plan_operand</function>, misst, wie viel Stack der
+        Abstieg verbraucht hat, und vergleicht das mit einem Budget – vier
+        Fünftel des Stacks, den der Prozess hat, oder eine feste Größe, wenn
+        sich das nicht ermitteln lässt. Ist das Budget überschritten, meldet
+        <function>nesting_too_deep</function>, was geschehen ist und was zu
+        tun ist – mehr Stack für den Lauf oder weniger Verschachtelung –,
+        und endet mit Status 17. Dass es den Prozess beendet und keine
+        Diagnose anfügt, ist Absicht: Ist der Stack fast aufgebraucht, gibt
+        es keinen sicheren Weg, weiterzuplanen. Jede neue Rekursion des
+        Planners über verschachtelten Quelltext geht entweder durch
+        <function>plan_operand</function> oder hat den Schutz selbst.
+        <envar>SCALYC_STACK_BUDGET</envar> legt das Budget in Bytes fest;
+        damit löst der Test den Schutz in einer festen Tiefe aus.</para>
+      <para>Das sichert
+        <filename>tests/regress/xfail_nesting_too_deep.scaly</filename>.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-planner-tests">
+    <title>Die Tests, die den Durchlauf sichern</title>
+    <para><indexterm><primary>Tests des Planners</primary></indexterm>Keine Suite gehört dem Planner allein; jedes Programm, das eine
+      Suite kompiliert, geht durch ihn. Drei Arten zielen auf ihn (wie jede
+      ausgeführt wird, steht in <xref linkend="dev-testing"/>):</para>
+    <variablelist>
+      <varlistentry>
+        <term><filename>tests/regress/</filename></term>
+        <listitem>
+          <para>Je ein kleines Programm für einen Fehler, der behoben wurde.
+            Ein Testprogramm muss sich kompilieren lassen und
+            <code>PASS</code> ausgeben; eines mit <code>xfail_</code> im
+            Namen muss beim Kompilieren mit einem vorgegebenen Text
+            scheitern; eines mit Zeilen <code>; expect-ir:</code> muss eine
+            IR ergeben, die diese Zeilen enthält. Der Kommentar am Kopf eines
+            Testprogramms sagt, was schiefging, und nennt oft die Routine
+            des Planners, die es jetzt sichert, mit dem Nummernzeichen
+            hinter dem Namen – wer in diesem Verzeichnis mit
+            <command>grep</command> nach dem Namen einer Routine sucht,
+            findet also ihre Tests.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>Die literaten Tests, <filename>tests/*.sgm</filename></term>
+        <listitem>
+          <para>Die Sprache als Programme mit ihren erwarteten Ergebnissen;
+            für Operationen ist es
+            <filename>tests/expressions.sgm</filename>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><function>test</function> des Planners</term>
+        <listitem>
+          <para>Die Routine am Ende der Datei, mit den Tests der anderen
+            Durchläufe ausgeführt von <code>test</code> in
+            <filename>packages/scalyc/0.2.1/scalyc/compiler.scaly</filename>.
+            Sie sichert die Routinen ohne Zustand – die Namenskodierung, die
+            Prädikate über Typen, den Löser – und, an einem eigenen Planner,
+            kleine Stücke des Gangs: die Gültigkeitsbereiche, einen Typ
+            unter einer Ersetzung, das Planen eines konstanten Operanden,
+            einer Rückgabe, eines Felds, eines Initialisierers und eines
+            Operators.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Eine Änderung daran, wie eine Operation gelesen oder ein Aufruf
+      aufgelöst wird, wird durch mehr als diese Tests nachgewiesen: Der
+      Compiler kompiliert sich selbst, und der Bootstrap muss mit der
+      Änderung seinen Fixpunkt erreichen
+      (<xref linkend="dev-seed"/>).</para>
+  </section>
+
+  <section xml:id="dev-planner-parts">
+    <title>Die Datei, die nach Teilen benannt ist, handelt nicht vom Plan</title>
+    <para><indexterm><primary><filename>packages/scalyc/0.2.1/scalyc/compiler/Parts.scaly</filename></primary></indexterm>Die dritte Datei, deren Name an diesen Durchlauf denken lässt,
+      gehört ans andere Ende des Compilers.
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/Parts.scaly</filename>
+      zerlegt ein optimiertes LLVM-Modul in Teile und lässt jeden davon in
+      einem eigenen Prozess zu Maschinencode kompilieren, weil dieser
+      Schritt in einem einzigen Thread läuft.
+      <function>part_count</function> entscheidet anhand des Moduls – nach der
+      Zahl seiner Befehle, gemessen an
+      <constant>PART_INSTRUCTIONS</constant> oder an der Größe, die
+      <envar>SCALYC_PART_INSTRUCTIONS</envar> nennt,
+      höchstens <constant>MAX_PARTS</constant> – und fragt nichts vom
+      Rechner ab; die Zahl der Teile ist also auf jedem Rechner gleich, wie
+      viele Kerne er auch hat. <function>write_parts</function> wird vom
+      Emitter mit dem Modul aufgerufen, und in
+      <function>run_if_worker</function> erkennt ein Compiler, der für einen
+      Teil noch einmal gestartet wurde, was er ist. Die Datei liest
+      keinen Plan, und der Planner weiß nichts von ihr; sie gehört zu
+      <xref linkend="dev-emitter"/>.</para>
+  </section>
+</chapter>

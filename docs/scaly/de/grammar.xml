@@ -1,0 +1,775 @@
+<!-- Written by docs/tools/build.py from docs/scaly/grammar.xml and docs/scaly/de/units.txt: do not edit -->
+<indexterm zone="prod.AlignOf"><primary><code>alignof</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.As"><primary><code>as</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Atomic"><primary><code>atomic</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Break"><primary><code>break</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Case"><primary><code>case</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Choose"><primary><code>choose</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Continue"><primary><code>continue</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Definition"><primary><code>define</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Delegate"><primary><code>delegate</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Else"><primary><code>else</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Extern prod.Libraries"><primary><code>extern</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.For"><primary><code>for</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Function"><primary><code>function</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.If"><primary><code>if</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.For"><primary><code>in</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Init"><primary><code>init</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Instruction"><primary><code>instruction</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Intrinsic"><primary><code>intrinsic</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Io"><primary><code>io</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Is"><primary><code>is</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Label"><primary><code>label</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Lazy"><primary><code>lazy</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Let prod.Immutable"><primary><code>let</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Linked"><primary><code>linked</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Loop"><primary><code>loop</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Match"><primary><code>match</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Module"><primary><code>module</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Writable prod.GlobalWrites prod.Mutable"><primary><code>mutable</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Operator"><primary><code>operator</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Private prod.Field"><primary><code>private</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Procedure"><primary><code>procedure</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.GlobalReads"><primary><code>reads</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Relaxed"><primary><code>relaxed</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Repeat"><primary><code>repeat</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Return"><primary><code>return</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Returns"><primary><code>returns</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.SizeOf"><primary><code>sizeof</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Throw"><primary><code>throw</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Throws"><primary><code>throws</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Try"><primary><code>try</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Union"><primary><code>union</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Use"><primary><code>use</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Var prod.Variable"><primary><code>var</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.When"><primary><code>when</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.While"><primary><code>while</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Package"><primary><code>package</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Pending"><primary><code>pending</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Shared"><primary><code>shared</code> (Schlüsselwort)</primary></indexterm>
+<indexterm zone="prod.Program"><primary><code>Program</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.File"><primary><code>File</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Declaration"><primary><code>Declaration</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Export"><primary><code>Export</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Member"><primary><code>Member</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Definition"><primary><code>Definition</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.GenericParameters"><primary><code>GenericParameters</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.GenericParameter"><primary><code>GenericParameter</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Concept"><primary><code>Concept</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Class"><primary><code>Class</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Body"><primary><code>Body</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Namespace"><primary><code>Namespace</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Variant"><primary><code>Variant</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Constant"><primary><code>Constant</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.GenericArguments"><primary><code>GenericArguments</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.GenericArgument"><primary><code>GenericArgument</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Optional"><primary><code>Optional</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.ParameterSet"><primary><code>ParameterSet</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Parameters"><primary><code>Parameters</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Item"><primary><code>Item</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Writable"><primary><code>Writable</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.GlobalWrites"><primary><code>GlobalWrites</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.WrittenGlobal"><primary><code>WrittenGlobal</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.GlobalReads"><primary><code>GlobalReads</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.ReadGlobal"><primary><code>ReadGlobal</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Method"><primary><code>Method</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Target"><primary><code>Target</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Named"><primary><code>Named</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Routine"><primary><code>Routine</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Implementation"><primary><code>Implementation</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Attribute"><primary><code>Attribute</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Model"><primary><code>Model</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Source"><primary><code>Source</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Libraries"><primary><code>Libraries</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Library"><primary><code>Library</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Version"><primary><code>Version</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Initializer"><primary><code>Initializer</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Operand"><primary><code>Operand</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.MemberAccess"><primary><code>MemberAccess</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Expression"><primary><code>Expression</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Literal"><primary><code>Literal</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Object"><primary><code>Object</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Component"><primary><code>Component</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Value"><primary><code>Value</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Vector"><primary><code>Vector</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Element"><primary><code>Element</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Then"><primary><code>Then</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Branch"><primary><code>Branch</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Condition"><primary><code>Condition</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Statement"><primary><code>Statement</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.LetBinding"><primary><code>LetBinding</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Decomposition"><primary><code>Decomposition</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.DecomposedName"><primary><code>DecomposedName</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Binding"><primary><code>Binding</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.BindingAnnotation"><primary><code>BindingAnnotation</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.BindingSpec"><primary><code>BindingSpec</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Array"><primary><code>Array</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Structure"><primary><code>Structure</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Part"><primary><code>Part</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Field"><primary><code>Field</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Property"><primary><code>Property</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.TypeAnnotation"><primary><code>TypeAnnotation</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.ParameterAnnotation"><primary><code>ParameterAnnotation</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Mutability"><primary><code>Mutability</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Immutable"><primary><code>Immutable</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Variable"><primary><code>Variable</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Lambda"><primary><code>Lambda</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Action"><primary><code>Action</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Operation"><primary><code>Operation</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Becomes"><primary><code>Becomes</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Block"><primary><code>Block</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Type"><primary><code>Type</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.InnerType"><primary><code>InnerType</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.TypeName"><primary><code>TypeName</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.TupleType"><primary><code>TupleType</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.TupleTypeComponent"><primary><code>TupleTypeComponent</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Name"><primary><code>Name</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Extension"><primary><code>Extension</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Lifetime"><primary><code>Lifetime</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Call"><primary><code>Call</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Reference"><primary><code>Reference</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Thrown"><primary><code>Thrown</code> (Produktion)</primary></indexterm>
+<indexterm zone="prod.Empty"><primary><code>Empty</code> (Produktion)</primary></indexterm>
+<productionset xmlns="http://docbook.org/ns/docbook">
+
+  <production xml:id="prod.Program">
+    <lhs>Program</lhs>
+    <rhs><nonterminal def="prod.File">File</nonterminal> <nonterminal def="prod.Statement">Statement</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.File">
+    <lhs>File</lhs>
+    <rhs><nonterminal def="prod.Declaration">Declaration</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Declaration">
+    <lhs>Declaration</lhs>
+    <rhs><nonterminal def="prod.Empty">Empty</nonterminal> | <nonterminal def="prod.Package">Package</nonterminal> | <nonterminal def="prod.Libraries">Libraries</nonterminal> | <nonterminal def="prod.Use">Use</nonterminal> | <nonterminal def="prod.Private">Private</nonterminal> | <nonterminal def="prod.Definition">Definition</nonterminal> | <nonterminal def="prod.Function">Function</nonterminal> | <nonterminal def="prod.Procedure">Procedure</nonterminal> | <nonterminal def="prod.Operator">Operator</nonterminal> | <nonterminal def="prod.Module">Module</nonterminal> | <nonterminal def="prod.Mutable">Mutable</nonterminal> | <nonterminal def="prod.Shared">Shared</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Private">
+    <lhs>Private</lhs>
+    <rhs>'private' <nonterminal def="prod.Export">Export</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Export">
+    <lhs>Export</lhs>
+    <rhs><nonterminal def="prod.Definition">Definition</nonterminal> | <nonterminal def="prod.Function">Function</nonterminal> | <nonterminal def="prod.Procedure">Procedure</nonterminal> | <nonterminal def="prod.Operator">Operator</nonterminal> | <nonterminal def="prod.Module">Module</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Member">
+    <lhs>Member</lhs>
+    <rhs><nonterminal def="prod.Empty">Empty</nonterminal> | <nonterminal def="prod.Init">Init</nonterminal> | <nonterminal def="prod.Definition">Definition</nonterminal> | <nonterminal def="prod.Function">Function</nonterminal> | <nonterminal def="prod.Procedure">Procedure</nonterminal> | <nonterminal def="prod.Operator">Operator</nonterminal> | <nonterminal def="prod.Module">Module</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Definition">
+    <lhs>Definition</lhs>
+    <rhs>'define' IDENTIFIER <nonterminal def="prod.GenericParameters">GenericParameters</nonterminal>? <nonterminal def="prod.Pending">Pending</nonterminal>? ':'? <nonterminal def="prod.Attribute">Attribute</nonterminal>* <nonterminal def="prod.Concept">Concept</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.GenericParameters">
+    <lhs>GenericParameters</lhs>
+    <rhs>'[' <nonterminal def="prod.GenericParameter">GenericParameter</nonterminal>+ ']' </rhs>
+  </production>
+
+  <production xml:id="prod.GenericParameter">
+    <lhs>GenericParameter</lhs>
+    <rhs>IDENTIFIER <nonterminal def="prod.Attribute">Attribute</nonterminal>* ',' </rhs>
+  </production>
+
+  <production xml:id="prod.Pending">
+    <lhs>Pending</lhs>
+    <rhs>'pending' </rhs>
+  </production>
+
+  <production xml:id="prod.Concept">
+    <lhs>Concept</lhs>
+    <rhs><nonterminal def="prod.Class">Class</nonterminal> | <nonterminal def="prod.Namespace">Namespace</nonterminal> | <nonterminal def="prod.Union">Union</nonterminal> | <nonterminal def="prod.Constant">Constant</nonterminal> | <nonterminal def="prod.Delegate">Delegate</nonterminal> | <nonterminal def="prod.Intrinsic">Intrinsic</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Class">
+    <lhs>Class</lhs>
+    <rhs><nonterminal def="prod.Structure">Structure</nonterminal> ':'? <nonterminal def="prod.Body">Body</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Body">
+    <lhs>Body</lhs>
+    <rhs>'{' <nonterminal def="prod.Use">Use</nonterminal>* <nonterminal def="prod.Member">Member</nonterminal>* '}' </rhs>
+  </production>
+
+  <production xml:id="prod.Namespace">
+    <lhs>Namespace</lhs>
+    <rhs>'{' <nonterminal def="prod.Use">Use</nonterminal>* <nonterminal def="prod.Declaration">Declaration</nonterminal>* '}' </rhs>
+  </production>
+
+  <production xml:id="prod.Union">
+    <lhs>Union</lhs>
+    <rhs>'union' ':'? '(' <nonterminal def="prod.Variant">Variant</nonterminal>+ ')' ':'? <nonterminal def="prod.Body">Body</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Variant">
+    <lhs>Variant</lhs>
+    <rhs>IDENTIFIER <nonterminal def="prod.Attribute">Attribute</nonterminal>* <nonterminal def="prod.TypeAnnotation">TypeAnnotation</nonterminal>? ',' ':'? </rhs>
+  </production>
+
+  <production xml:id="prod.Constant">
+    <lhs>Constant</lhs>
+    <rhs><nonterminal def="prod.Type">Type</nonterminal> <nonterminal def="prod.Operand">Operand</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Delegate">
+    <lhs>Delegate</lhs>
+    <rhs>'delegate' <nonterminal def="prod.ParameterSet">ParameterSet</nonterminal>? <nonterminal def="prod.Attribute">Attribute</nonterminal>* <nonterminal def="prod.Returns">Returns</nonterminal>? <nonterminal def="prod.Throws">Throws</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.GenericArguments">
+    <lhs>GenericArguments</lhs>
+    <rhs>'[' <nonterminal def="prod.GenericArgument">GenericArgument</nonterminal>* ']' </rhs>
+  </production>
+
+  <production xml:id="prod.GenericArgument">
+    <lhs>GenericArgument</lhs>
+    <rhs><nonterminal def="prod.Type">Type</nonterminal> ',' </rhs>
+  </production>
+
+  <production xml:id="prod.Optional">
+    <lhs>Optional</lhs>
+    <rhs>'?' </rhs>
+  </production>
+
+  <production xml:id="prod.ParameterSet">
+    <lhs>ParameterSet</lhs>
+    <rhs><nonterminal def="prod.Parameters">Parameters</nonterminal> | <nonterminal def="prod.Type">Type</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Parameters">
+    <lhs>Parameters</lhs>
+    <rhs>'(' <nonterminal def="prod.Item">Item</nonterminal>* ')' </rhs>
+  </production>
+
+  <production xml:id="prod.Item">
+    <lhs>Item</lhs>
+    <rhs><nonterminal def="prod.Writable">Writable</nonterminal>? IDENTIFIER <nonterminal def="prod.ParameterAnnotation">ParameterAnnotation</nonterminal>? ',' ':'? <nonterminal def="prod.Attribute">Attribute</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Writable">
+    <lhs>Writable</lhs>
+    <rhs>'mutable' </rhs>
+  </production>
+
+  <production xml:id="prod.Io">
+    <lhs>Io</lhs>
+    <rhs>'io' </rhs>
+  </production>
+
+  <production xml:id="prod.GlobalWrites">
+    <lhs>GlobalWrites</lhs>
+    <rhs>'mutable' IDENTIFIER <nonterminal def="prod.WrittenGlobal">WrittenGlobal</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.WrittenGlobal">
+    <lhs>WrittenGlobal</lhs>
+    <rhs>',' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.GlobalReads">
+    <lhs>GlobalReads</lhs>
+    <rhs>'reads' IDENTIFIER <nonterminal def="prod.ReadGlobal">ReadGlobal</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.ReadGlobal">
+    <lhs>ReadGlobal</lhs>
+    <rhs>',' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Returns">
+    <lhs>Returns</lhs>
+    <rhs>'returns' <nonterminal def="prod.Type">Type</nonterminal> <nonterminal def="prod.Attribute">Attribute</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Throws">
+    <lhs>Throws</lhs>
+    <rhs>'throws' <nonterminal def="prod.Type">Type</nonterminal> <nonterminal def="prod.Attribute">Attribute</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Use">
+    <lhs>Use</lhs>
+    <rhs>'use' <nonterminal def="prod.Name">Name</nonterminal> ':'? </rhs>
+  </production>
+
+  <production xml:id="prod.Method">
+    <lhs>Method</lhs>
+    <rhs><nonterminal def="prod.Function">Function</nonterminal> | <nonterminal def="prod.Procedure">Procedure</nonterminal> | <nonterminal def="prod.Operator">Operator</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Init">
+    <lhs>Init</lhs>
+    <rhs>'init' <nonterminal def="prod.Lifetime">Lifetime</nonterminal>? <nonterminal def="prod.ParameterSet">ParameterSet</nonterminal>? ':'? <nonterminal def="prod.Implementation">Implementation</nonterminal> ':'? </rhs>
+  </production>
+
+  <production xml:id="prod.Function">
+    <lhs>Function</lhs>
+    <rhs>'function' <nonterminal def="prod.Target">Target</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Procedure">
+    <lhs>Procedure</lhs>
+    <rhs>'procedure' <nonterminal def="prod.Target">Target</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Operator">
+    <lhs>Operator</lhs>
+    <rhs>'operator' <nonterminal def="prod.Target">Target</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Target">
+    <lhs>Target</lhs>
+    <rhs><nonterminal def="prod.Named">Named</nonterminal> | <nonterminal def="prod.Routine">Routine</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Named">
+    <lhs>Named</lhs>
+    <rhs>IDENTIFIER <nonterminal def="prod.Routine">Routine</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Routine">
+    <lhs>Routine</lhs>
+    <rhs><nonterminal def="prod.GenericArguments">GenericArguments</nonterminal>? <nonterminal def="prod.Lifetime">Lifetime</nonterminal>? <nonterminal def="prod.ParameterSet">ParameterSet</nonterminal>? <nonterminal def="prod.Attribute">Attribute</nonterminal>* <nonterminal def="prod.Returns">Returns</nonterminal>? ':'? <nonterminal def="prod.Throws">Throws</nonterminal>? ':'? <nonterminal def="prod.Io">Io</nonterminal>? <nonterminal def="prod.GlobalWrites">GlobalWrites</nonterminal>? ':'? <nonterminal def="prod.GlobalReads">GlobalReads</nonterminal>? ':'? <nonterminal def="prod.Implementation">Implementation</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Implementation">
+    <lhs>Implementation</lhs>
+    <rhs><nonterminal def="prod.Action">Action</nonterminal> | <nonterminal def="prod.Extern">Extern</nonterminal> | <nonterminal def="prod.Instruction">Instruction</nonterminal> | <nonterminal def="prod.Intrinsic">Intrinsic</nonterminal> | <nonterminal def="prod.Linked">Linked</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Extern">
+    <lhs>Extern</lhs>
+    <rhs>'extern' <nonterminal def="prod.Action">Action</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Instruction">
+    <lhs>Instruction</lhs>
+    <rhs>'instruction' </rhs>
+  </production>
+
+  <production xml:id="prod.Intrinsic">
+    <lhs>Intrinsic</lhs>
+    <rhs>'intrinsic' </rhs>
+  </production>
+
+  <production xml:id="prod.Linked">
+    <lhs>Linked</lhs>
+    <rhs>'linked' </rhs>
+  </production>
+
+  <production xml:id="prod.Attribute">
+    <lhs>Attribute</lhs>
+    <rhs>ATTRIBUTE <nonterminal def="prod.Model">Model</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Model">
+    <lhs>Model</lhs>
+    <rhs><nonterminal def="prod.Literal">Literal</nonterminal> | <nonterminal def="prod.Name">Name</nonterminal> | <nonterminal def="prod.Object">Object</nonterminal> | <nonterminal def="prod.Vector">Vector</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Module">
+    <lhs>Module</lhs>
+    <rhs>'module' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Package">
+    <lhs>Package</lhs>
+    <rhs>'package' <nonterminal def="prod.Name">Name</nonterminal> <nonterminal def="prod.Version">Version</nonterminal>? <nonterminal def="prod.Source">Source</nonterminal>? ':'? </rhs>
+  </production>
+
+  <production xml:id="prod.Source">
+    <lhs>Source</lhs>
+    <rhs>LITERAL </rhs>
+  </production>
+
+  <production xml:id="prod.Libraries">
+    <lhs>Libraries</lhs>
+    <rhs>'extern' IDENTIFIER <nonterminal def="prod.Library">Library</nonterminal>* ':'? </rhs>
+  </production>
+
+  <production xml:id="prod.Library">
+    <lhs>Library</lhs>
+    <rhs>',' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Version">
+    <lhs>Version</lhs>
+    <rhs>LITERAL '.' LITERAL </rhs>
+  </production>
+
+  <production xml:id="prod.Initializer">
+    <lhs>Initializer</lhs>
+    <rhs>'(' <nonterminal def="prod.Operand">Operand</nonterminal>+ ')' </rhs>
+  </production>
+
+  <production xml:id="prod.Operand">
+    <lhs>Operand</lhs>
+    <rhs><nonterminal def="prod.Expression">Expression</nonterminal> <nonterminal def="prod.MemberAccess">MemberAccess</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.MemberAccess">
+    <lhs>MemberAccess</lhs>
+    <rhs>'.' <nonterminal def="prod.Name">Name</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Expression">
+    <lhs>Expression</lhs>
+    <rhs><nonterminal def="prod.Literal">Literal</nonterminal> | <nonterminal def="prod.Name">Name</nonterminal> | <nonterminal def="prod.Object">Object</nonterminal> | <nonterminal def="prod.Vector">Vector</nonterminal> | <nonterminal def="prod.Block">Block</nonterminal> | <nonterminal def="prod.If">If</nonterminal> | <nonterminal def="prod.Match">Match</nonterminal> | <nonterminal def="prod.Lambda">Lambda</nonterminal> | <nonterminal def="prod.For">For</nonterminal> | <nonterminal def="prod.While">While</nonterminal> | <nonterminal def="prod.Choose">Choose</nonterminal> | <nonterminal def="prod.Try">Try</nonterminal> | <nonterminal def="prod.Repeat">Repeat</nonterminal> | <nonterminal def="prod.Relaxed">Relaxed</nonterminal> | <nonterminal def="prod.SizeOf">SizeOf</nonterminal> | <nonterminal def="prod.AlignOf">AlignOf</nonterminal> | <nonterminal def="prod.Is">Is</nonterminal> | <nonterminal def="prod.As">As</nonterminal> | <nonterminal def="prod.Lifetime">Lifetime</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Literal">
+    <lhs>Literal</lhs>
+    <rhs>LITERAL </rhs>
+  </production>
+
+  <production xml:id="prod.Object">
+    <lhs>Object</lhs>
+    <rhs>'(' <nonterminal def="prod.Component">Component</nonterminal>* ')' </rhs>
+  </production>
+
+  <production xml:id="prod.Component">
+    <lhs>Component</lhs>
+    <rhs><nonterminal def="prod.Operand">Operand</nonterminal>+ <nonterminal def="prod.Attribute">Attribute</nonterminal>* <nonterminal def="prod.Value">Value</nonterminal>? ',' </rhs>
+  </production>
+
+  <production xml:id="prod.Value">
+    <lhs>Value</lhs>
+    <rhs>':' <nonterminal def="prod.Operand">Operand</nonterminal>+ <nonterminal def="prod.Attribute">Attribute</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Vector">
+    <lhs>Vector</lhs>
+    <rhs>'[' <nonterminal def="prod.Element">Element</nonterminal>+ ']' <nonterminal def="prod.Lifetime">Lifetime</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Element">
+    <lhs>Element</lhs>
+    <rhs><nonterminal def="prod.Operand">Operand</nonterminal>+ <nonterminal def="prod.Optional">Optional</nonterminal>? <nonterminal def="prod.Attribute">Attribute</nonterminal>* ',' </rhs>
+  </production>
+
+  <production xml:id="prod.If">
+    <lhs>If</lhs>
+    <rhs>'if' <nonterminal def="prod.Operand">Operand</nonterminal>+ ':' <nonterminal def="prod.Then">Then</nonterminal> <nonterminal def="prod.Else">Else</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Then">
+    <lhs>Then</lhs>
+    <rhs><nonterminal def="prod.Statement">Statement</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Else">
+    <lhs>Else</lhs>
+    <rhs>'else' ':'? <nonterminal def="prod.Statement">Statement</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Match">
+    <lhs>Match</lhs>
+    <rhs>'match' <nonterminal def="prod.Operand">Operand</nonterminal>+ ':' <nonterminal def="prod.Branch">Branch</nonterminal>+ <nonterminal def="prod.Else">Else</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Branch">
+    <lhs>Branch</lhs>
+    <rhs><nonterminal def="prod.Case">Case</nonterminal>+ ':' <nonterminal def="prod.Statement">Statement</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Case">
+    <lhs>Case</lhs>
+    <rhs>'case' <nonterminal def="prod.Operand">Operand</nonterminal>+ </rhs>
+  </production>
+
+  <production xml:id="prod.While">
+    <lhs>While</lhs>
+    <rhs>'while' <nonterminal def="prod.Condition">Condition</nonterminal> ':' <nonterminal def="prod.Label">Label</nonterminal>? ':'? <nonterminal def="prod.Action">Action</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Choose">
+    <lhs>Choose</lhs>
+    <rhs>'choose' <nonterminal def="prod.Operand">Operand</nonterminal>+ ':' <nonterminal def="prod.When">When</nonterminal>* <nonterminal def="prod.Else">Else</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Try">
+    <lhs>Try</lhs>
+    <rhs>'try' <nonterminal def="prod.Lifetime">Lifetime</nonterminal>? <nonterminal def="prod.Condition">Condition</nonterminal> ':' <nonterminal def="prod.When">When</nonterminal>* <nonterminal def="prod.Else">Else</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Condition">
+    <lhs>Condition</lhs>
+    <rhs><nonterminal def="prod.Operation">Operation</nonterminal> | <nonterminal def="prod.Let">Let</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.When">
+    <lhs>When</lhs>
+    <rhs>'when' IDENTIFIER ':' <nonterminal def="prod.Name">Name</nonterminal> ':'? <nonterminal def="prod.Statement">Statement</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Statement">
+    <lhs>Statement</lhs>
+    <rhs><nonterminal def="prod.Empty">Empty</nonterminal> | <nonterminal def="prod.Operation">Operation</nonterminal> | <nonterminal def="prod.Let">Let</nonterminal> | <nonterminal def="prod.Var">Var</nonterminal> | <nonterminal def="prod.Mutable">Mutable</nonterminal> | <nonterminal def="prod.Continue">Continue</nonterminal> | <nonterminal def="prod.Break">Break</nonterminal> | <nonterminal def="prod.Return">Return</nonterminal> | <nonterminal def="prod.Throw">Throw</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Let">
+    <lhs>Let</lhs>
+    <rhs>'let' <nonterminal def="prod.LetBinding">LetBinding</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Var">
+    <lhs>Var</lhs>
+    <rhs>'var' <nonterminal def="prod.LetBinding">LetBinding</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.LetBinding">
+    <lhs>LetBinding</lhs>
+    <rhs><nonterminal def="prod.Binding">Binding</nonterminal> | <nonterminal def="prod.Decomposition">Decomposition</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Decomposition">
+    <lhs>Decomposition</lhs>
+    <rhs>'(' <nonterminal def="prod.DecomposedName">DecomposedName</nonterminal>* ')' <nonterminal def="prod.Operand">Operand</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.DecomposedName">
+    <lhs>DecomposedName</lhs>
+    <rhs>IDENTIFIER ',' </rhs>
+  </production>
+
+  <production xml:id="prod.Mutable">
+    <lhs>Mutable</lhs>
+    <rhs>'mutable' <nonterminal def="prod.Binding">Binding</nonterminal> <nonterminal def="prod.Linked">Linked</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Shared">
+    <lhs>Shared</lhs>
+    <rhs>'shared' <nonterminal def="prod.Atomic">Atomic</nonterminal>? <nonterminal def="prod.Binding">Binding</nonterminal> <nonterminal def="prod.Linked">Linked</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Atomic">
+    <lhs>Atomic</lhs>
+    <rhs>'atomic' </rhs>
+  </production>
+
+  <production xml:id="prod.Binding">
+    <lhs>Binding</lhs>
+    <rhs>IDENTIFIER <nonterminal def="prod.BindingAnnotation">BindingAnnotation</nonterminal>? <nonterminal def="prod.Operand">Operand</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.BindingAnnotation">
+    <lhs>BindingAnnotation</lhs>
+    <rhs>':' <nonterminal def="prod.BindingSpec">BindingSpec</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.BindingSpec">
+    <lhs>BindingSpec</lhs>
+    <rhs><nonterminal def="prod.Type">Type</nonterminal> | <nonterminal def="prod.Array">Array</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Array">
+    <lhs>Array</lhs>
+    <rhs>'[' <nonterminal def="prod.Type">Type</nonterminal>* ']' </rhs>
+  </production>
+
+  <production xml:id="prod.Structure">
+    <lhs>Structure</lhs>
+    <rhs>'(' <nonterminal def="prod.Part">Part</nonterminal>* ')' </rhs>
+  </production>
+
+  <production xml:id="prod.Part">
+    <lhs>Part</lhs>
+    <rhs><nonterminal def="prod.Field">Field</nonterminal> | <nonterminal def="prod.Property">Property</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Field">
+    <lhs>Field</lhs>
+    <rhs>'private' <nonterminal def="prod.Property">Property</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Property">
+    <lhs>Property</lhs>
+    <rhs><nonterminal def="prod.Mutability">Mutability</nonterminal>? IDENTIFIER <nonterminal def="prod.TypeAnnotation">TypeAnnotation</nonterminal> <nonterminal def="prod.Initializer">Initializer</nonterminal>? ',' ':'? <nonterminal def="prod.Attribute">Attribute</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.TypeAnnotation">
+    <lhs>TypeAnnotation</lhs>
+    <rhs>':' <nonterminal def="prod.Type">Type</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.ParameterAnnotation">
+    <lhs>ParameterAnnotation</lhs>
+    <rhs>':' <nonterminal def="prod.Lazy">Lazy</nonterminal>? <nonterminal def="prod.Type">Type</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Lazy">
+    <lhs>Lazy</lhs>
+    <rhs>'lazy' </rhs>
+  </production>
+
+  <production xml:id="prod.Mutability">
+    <lhs>Mutability</lhs>
+    <rhs><nonterminal def="prod.Immutable">Immutable</nonterminal> | <nonterminal def="prod.Variable">Variable</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Immutable">
+    <lhs>Immutable</lhs>
+    <rhs>'let' </rhs>
+  </production>
+
+  <production xml:id="prod.Variable">
+    <lhs>Variable</lhs>
+    <rhs>'var' </rhs>
+  </production>
+
+  <production xml:id="prod.Continue">
+    <lhs>Continue</lhs>
+    <rhs>'continue' <nonterminal def="prod.Loop">Loop</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Break">
+    <lhs>Break</lhs>
+    <rhs>'break' <nonterminal def="prod.Loop">Loop</nonterminal>? <nonterminal def="prod.Operand">Operand</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Loop">
+    <lhs>Loop</lhs>
+    <rhs>'loop' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Return">
+    <lhs>Return</lhs>
+    <rhs>'return' <nonterminal def="prod.Operand">Operand</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Throw">
+    <lhs>Throw</lhs>
+    <rhs>'throw' <nonterminal def="prod.Operand">Operand</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Lambda">
+    <lhs>Lambda</lhs>
+    <rhs>'\\' <nonterminal def="prod.Operand">Operand</nonterminal>* ':' <nonterminal def="prod.Action">Action</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.For">
+    <lhs>For</lhs>
+    <rhs>'for' IDENTIFIER <nonterminal def="prod.TypeAnnotation">TypeAnnotation</nonterminal>? 'in' <nonterminal def="prod.Operand">Operand</nonterminal>+ ':' <nonterminal def="prod.Label">Label</nonterminal>? ':'? <nonterminal def="prod.Action">Action</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Label">
+    <lhs>Label</lhs>
+    <rhs>'label' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Repeat">
+    <lhs>Repeat</lhs>
+    <rhs>'repeat' <nonterminal def="prod.Label">Label</nonterminal>? ':'? <nonterminal def="prod.Action">Action</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Relaxed">
+    <lhs>Relaxed</lhs>
+    <rhs>'relaxed' ':'? <nonterminal def="prod.Action">Action</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Action">
+    <lhs>Action</lhs>
+    <rhs><nonterminal def="prod.Operation">Operation</nonterminal> | <nonterminal def="prod.Block">Block</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Operation">
+    <lhs>Operation</lhs>
+    <rhs><nonterminal def="prod.Operand">Operand</nonterminal>+ <nonterminal def="prod.Becomes">Becomes</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.Becomes">
+    <lhs>Becomes</lhs>
+    <rhs>'=' <nonterminal def="prod.Operand">Operand</nonterminal>+ </rhs>
+  </production>
+
+  <production xml:id="prod.Block">
+    <lhs>Block</lhs>
+    <rhs>'{' <nonterminal def="prod.Use">Use</nonterminal>* <nonterminal def="prod.Statement">Statement</nonterminal>* '}' </rhs>
+  </production>
+
+  <production xml:id="prod.SizeOf">
+    <lhs>SizeOf</lhs>
+    <rhs>'sizeof' <nonterminal def="prod.Type">Type</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.AlignOf">
+    <lhs>AlignOf</lhs>
+    <rhs>'alignof' <nonterminal def="prod.Type">Type</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Is">
+    <lhs>Is</lhs>
+    <rhs>'is' <nonterminal def="prod.Name">Name</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.As">
+    <lhs>As</lhs>
+    <rhs>'as' <nonterminal def="prod.Type">Type</nonterminal> </rhs>
+  </production>
+
+  <production xml:id="prod.Type">
+    <lhs>Type</lhs>
+    <rhs><nonterminal def="prod.TypeName">TypeName</nonterminal> <nonterminal def="prod.GenericArguments">GenericArguments</nonterminal>? <nonterminal def="prod.InnerType">InnerType</nonterminal>* <nonterminal def="prod.Optional">Optional</nonterminal>? <nonterminal def="prod.Lifetime">Lifetime</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.InnerType">
+    <lhs>InnerType</lhs>
+    <rhs>'.' IDENTIFIER <nonterminal def="prod.GenericArguments">GenericArguments</nonterminal>? </rhs>
+  </production>
+
+  <production xml:id="prod.TypeName">
+    <lhs>TypeName</lhs>
+    <rhs><nonterminal def="prod.Name">Name</nonterminal> | <nonterminal def="prod.TupleType">TupleType</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.TupleType">
+    <lhs>TupleType</lhs>
+    <rhs>'(' <nonterminal def="prod.TupleTypeComponent">TupleTypeComponent</nonterminal>* ')' </rhs>
+  </production>
+
+  <production xml:id="prod.TupleTypeComponent">
+    <lhs>TupleTypeComponent</lhs>
+    <rhs><nonterminal def="prod.Type">Type</nonterminal> <nonterminal def="prod.TypeAnnotation">TypeAnnotation</nonterminal>? ',' </rhs>
+  </production>
+
+  <production xml:id="prod.Name">
+    <lhs>Name</lhs>
+    <rhs>IDENTIFIER <nonterminal def="prod.Extension">Extension</nonterminal>* </rhs>
+  </production>
+
+  <production xml:id="prod.Extension">
+    <lhs>Extension</lhs>
+    <rhs>'.' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Lifetime">
+    <lhs>Lifetime</lhs>
+    <rhs><nonterminal def="prod.Call">Call</nonterminal> | <nonterminal def="prod.Reference">Reference</nonterminal> | <nonterminal def="prod.Thrown">Thrown</nonterminal></rhs>
+  </production>
+
+  <production xml:id="prod.Call">
+    <lhs>Call</lhs>
+    <rhs>'#' </rhs>
+  </production>
+
+  <production xml:id="prod.Reference">
+    <lhs>Reference</lhs>
+    <rhs>'^' IDENTIFIER </rhs>
+  </production>
+
+  <production xml:id="prod.Thrown">
+    <lhs>Thrown</lhs>
+    <rhs>'!' </rhs>
+  </production>
+
+  <production xml:id="prod.Empty">
+    <lhs>Empty</lhs>
+    <rhs>':' </rhs>
+  </production>
+
+</productionset>

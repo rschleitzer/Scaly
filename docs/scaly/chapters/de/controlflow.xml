@@ -1,0 +1,71 @@
+<chapter xml:id="controlflow">
+  <title>Kontrollfluss</title>
+
+  <section xml:id="cf-overview">
+    <title>Überblick</title>
+    <para><indexterm significance="preferred"><primary>Bedingungen</primary></indexterm><indexterm significance="preferred"><primary><code>if</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-IF-EXPRESSIONS"><primary>Bedingungen</primary></indexterm><indexterm zone="category-IF-EXPRESSIONS"><primary><code>if</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred" zone="tests-IF-ELSE-IF-STATEMENT"><primary><code>else</code> (Schlüsselwort)</primary></indexterm>Bedingungen und Schleifen sind Ausdrücke wie jedes andere Konstrukt:
+      Ein <literal>if</literal> mit beiden Zweigen hat einen Wert, und eine
+      <literal>repeat</literal>-Schleife liefert den Operanden des
+      <literal>break</literal>, das sie beendet. Eine Bedingung braucht keine
+      runden Klammern. Ein Rumpf aus einer einzigen Anweisung braucht keine
+      geschweiften Klammern; ein längerer ist ein Block in geschweiften
+      Klammern, der in einer eigenen Zeile beginnt.
+      <literal>if cond stmt</literal> ohne ein <literal>else</literal> führt
+      die Anweisung aus, wenn die Bedingung <emphasis>true</emphasis> ist,
+      und der Ablauf geht hinter ihr weiter.</para>
+    <para>Bedingungen werden als Ketten aus
+      <literal>and</literal>/<literal>or</literal> geschrieben. <indexterm><primary>optionale Werte</primary><secondary>Nulltests</secondary></indexterm><indexterm><primary><code>null</code></primary></indexterm>Ein Nulltest
+      beweist für alles, was in der Kette auf ihn folgt, dass der getestete
+      Name nicht null ist: In <literal>p &lt;&gt; null and p.x = 7</literal>
+      liest die rechte Seite <literal>p.x</literal> nur, wenn es
+      <literal>p</literal> gibt.</para>
+    <para><indexterm><primary>optionale Werte</primary><secondary>Methoden</secondary></indexterm><indexterm><primary><code>unwrap</code> und <code>unwrap_or</code></primary></indexterm><indexterm><primary><code>is_some</code> und <code>is_none</code></primary></indexterm>Vier Methodennamen gehören bei einem Wert, der fehlen kann, der
+      Option selbst: <literal>unwrap</literal>, <literal>unwrap_or</literal>,
+      <literal>is_some</literal> und <literal>is_none</literal>. Deklariert der
+      Typ hinter einem <literal>ref[T]?</literal> selbst eine Methode mit einem
+      dieser Namen, dann entscheidet ein Nulltest, welche gemeint ist: Hinter
+      einem Test, der den Namen als nicht null erwiesen hat, ist es die Methode
+      von <literal>T</literal>, wie bei jeder anderen Methode von
+      <literal>T</literal>; ohne einen solchen Test ist es die der
+      Option.<indexterm significance="preferred" zone="category-WHILE-LOOPS"><primary><code>while</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-FOR-LOOPS"><primary><code>for</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred" zone="tests-BREAK-STATEMENTS"><primary><code>break</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred" zone="tests-CONTINUE-STATEMENTS"><primary><code>continue</code> (Schlüsselwort)</primary></indexterm><indexterm zone="tests-LABELED-LOOPS"><primary>Schleifen</primary><secondary>mit einer Marke</secondary></indexterm><indexterm significance="preferred" zone="tests-LABELED-LOOPS"><primary><code>label</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred" zone="tests-LABELED-LOOPS"><primary><code>loop</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred" zone="category-REPEAT-LOOPS"><primary><code>repeat</code> (Schlüsselwort)</primary></indexterm><indexterm zone="category-VAR-SET"><primary>Bindungen</primary></indexterm><indexterm significance="preferred" zone="category-VAR-SET"><primary><code>var</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred" zone="category-VAR-SET"><primary sortas=":="><code>:=</code> (Zuweisung)</primary></indexterm><indexterm significance="preferred" zone="category-VAR-SET"><primary>Zuweisung</primary></indexterm></para>
+    <programlisting>if kept = null
+    return 0
+kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
+
+let b other.unwrap()   ; the option's: the Box, without a test</programlisting>
+    <para>Das <literal>unwrap</literal> der Option testet nichts. Auch bei
+      einem Wert, der fehlt, liefert es etwas, und was das Programm daraus
+      liest, ist ohne Bedeutung oder beendet das Programm ohne eine Meldung
+      (<xref linkend="failures-unnoticed"/>,
+      <xref linkend="failures-not-caught"/>).</para>
+  </section>
+
+  &generated-controlflow;
+
+  <section xml:id="cf-match">
+    <title>Match</title>
+    <para><literal>match</literal> <indexterm significance="preferred"><primary><code>match</code> (Schlüsselwort)</primary></indexterm><indexterm significance="preferred"><primary><code>case</code> (Schlüsselwort)</primary></indexterm>vergleicht einen Wert mit einer Liste
+      von <literal>case</literal>-Alternativen und nimmt die erste, die
+      gleich ist; eine Alternative darf mehrere Werte nennen,
+      und <literal>else</literal> nimmt den Rest. Es funktioniert mit Zahlen,
+      Zeichen und Zeichenketten; Zeichenketten vergleicht es nach ihrem
+      Inhalt:</para>
+    <programlisting>
+function kind(n: int) returns int
+    match n
+        case 1: 10
+        case 2 case 3: 20
+        else 0
+
+let word "b"
+match word
+    case "a": print "A"
+    case "b": print "B"
+    else print "?"
+</programlisting>
+    <para>Eine Union wird mit <literal>choose</literal> nach ihren Varianten
+      unterschieden; das steht unter
+      <xref linkend="types-unions"/>.</para>
+  </section>
+
+</chapter>

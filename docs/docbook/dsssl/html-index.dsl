@@ -476,6 +476,13 @@
     (hb "h2" '(("class" "title")) (literal (gentext "index" top)))
     (index-made top 3)))
 
+;; The same page in the other languages (%html-alternates%): the page
+;; has no element, so it is named by hand, as its links are.
+(define (generated-index-alternates top)
+  (if (null? %html-alternates%)
+      '()
+      (alternates-there "" %html-generated-index% #f top)))
+
 ;; ... and else as a page of its own behind the last one, in the
 ;; directory of the pages: with what stands around the text of every
 ;; page, the way back to the last page and up to the first.
@@ -501,6 +508,7 @@
           (line-end)
           (void "link" (list (list "rel" "prev") (list "href" (address-of last top)) (list "title" (title-text last))))
           (line-end)
+          (alternate-links (generated-index-alternates top))
           (page-scripts top top))
         (hb "body" '(("class" "page index"))
           (line-end)
@@ -519,6 +527,7 @@
               (step "prev" last top #f "\U-2190;" "html-previous")
               (step "up" top top #f "\U-2191;" "html-up")
               (step "next" (empty-node-list) top #f "\U-2192;" "html-next"))
+            (language-switch (generated-index-alternates top) top)
             ($html-page-top$ top))
           (hb "main" (list (list "id" (main-id top)))
             (line-end)

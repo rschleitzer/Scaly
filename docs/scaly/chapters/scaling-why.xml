@@ -22,8 +22,8 @@
       its rounds run in parallel is the compiler's decision.</para>
     <para>This part of the book shows what that gives a program, a chapter
       for each way to scale: loops over every core, recursion that forks,
-      the lanes of one core, many connections at once, and more than one
-      machine. Each chapter is built around a program you can run. This
+      the lanes of one core, many
+      connections at once, the graphics card, and more than one machine. Each chapter is built around a program you can run. This
       chapter is about the three facts.</para>
   </section>
 

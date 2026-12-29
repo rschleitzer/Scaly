@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Binder, Programm und Checker – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="part-dev-compiler.html" title="Teil III. Der Compiler">
+<link rel="prev" href="dev-base.html" title="Kapitel 7. Das Paket tsbase: Scanner, Baum und Parser">
+<link rel="next" href="dev-emit.html" title="Kapitel 9. Transformer, Printer und Emitter">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-checker.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-compiler.html">Teil III. Der Compiler</a></li><li><span aria-current="page">Kapitel 8. Binder, Programm und Checker</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-base.html" title="Kapitel 7. Das Paket tsbase: Scanner, Baum und Parser"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-compiler.html" title="Teil III. Der Compiler"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-emit.html" title="Kapitel 9. Transformer, Printer und Emitter"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-checker.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-checker" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Binder, Programm und Checker</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-checker.html#dev-checker-binder"><span class="label">8.1. </span>Der Binder: Symbole und Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-flow"><span class="label">8.2. </span>Der Flussgraph</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-program"><span class="label">8.3. </span>Das Programm: eine Tabelle von Dateien und ein Resolver</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-map"><span class="label">8.4. </span>Der Checker: eine Karte der Datei</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-records"><span class="label">8.5. </span>Die zentralen Records und wie sie abgelegt sind</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-diagnostics"><span class="label">8.6. </span>Wie eine Diagnose entsteht</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unported"><span class="label">8.7. </span>Wie sich ein noch nicht portiertes Konstrukt meldet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-options"><span class="label">8.8. </span>Die Optionen des Checkers</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-pool"><span class="label">8.9. </span>Mehrere Checker zugleich</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-must"><span class="label">8.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-checker.html#dev-checker-said"><span class="label">8.10.1. </span>Was nicht portiert ist, hält an und sagt es; es antwortet nie</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-binder-stops"><span class="label">8.10.2. </span>Der Binder beendet seinen Durchlauf beim ersten Stopp</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-goes-on"><span class="label">8.10.3. </span>Der Checker macht nach einem Stopp weiter, und ein Aufrufer fragt die Marke</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.4. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.5. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.6. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.7. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.8. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.9. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.10. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.11. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.12. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.13. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.14. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.15. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-checker.html#dev-checker-tests"><span class="label">8.11. </span>Die Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-checker-indexterm-1" class="indexterm"></span><span id="dev-checker-indexterm-2" class="indexterm"></span><span id="dev-checker-indexterm-3" class="indexterm"></span>Drei
+    Dateien des Pakets <code class="literal">tscaly</code> machen aus einem geparsten
+    Baum eine Antwort über ein Programm.
+    <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>binder<wbr>.scaly</code>
+    durchläuft einen Baum, legt für jede Deklaration ein Symbol an, ordnet
+    die Symbole in Tabellen ein und baut den Flussgraphen; die Datei
+    portiert <code class="filename made">internal/<wbr>binder/<wbr>binder.go</code> der
+    Referenz. <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
+    hält die Dateien einer Kompilierung in einer Tabelle und löst einen
+    Modulnamen zu einer von ihnen auf, wie es
+    <code class="filename made">internal/<wbr>module/<wbr>resolver.go</code> tut.
+    <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>
+    berechnet Typen und meldet die semantischen Diagnosen; die Datei
+    portiert das Verzeichnis <code class="filename made">internal/<wbr>checker/</code>
+    der Referenz in eine einzige Datei. Ihre Größen zeigen, wo die Arbeit
+    steckt:</p>
+<pre class="programlisting">
+<code class="language-sh">wc -l packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/binder.scaly \
+      packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/program.scaly \
+      packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/checker.scaly</code></pre>
+<pre class="screen">
+    9330 packages/tscaly/0.2.0/tscaly/binder.scaly
+    4887 packages/tscaly/0.2.0/tscaly/program.scaly
+  154260 packages/tscaly/0.2.0/tscaly/checker.scaly
+  168477 total</pre>
+<p class="para">Niemand liest die dritte Datei von der ersten bis zur letzten Zeile.
+    Dieses Kapitel sagt, was der Binder am Baum hinterlässt, was der
+    Flussgraph ist und welche Fragen die Tabelle des Programms beantwortet.
+    Dann gibt es eine Karte des Checkers: wie die Datei geordnet ist, welche
+    Records der Checker führt und wie diese abgelegt sind, wie eine Diagnose
+    entsteht und wie sich ein Konstrukt meldet, das nicht portiert ist. Der
+    Baum selbst, seine Knoten und der Durchlauf durch die Kinder eines
+    Knotens sind das Thema von <a class="xref" href="dev-base.html">Kapitel 7</a>; wie aus den Interfaces,
+    Maps und Closures von Go das wurde, was hier steht, ist das Thema von
+    <a class="xref" href="dev-port.html">Kapitel 4</a>.</p>
+<section id="dev-checker-binder" class="section">
+<h2 class="title"><span class="label">8.1. </span>Der Binder: Symbole und Tabellen</h2>
+<p class="para"><span id="dev-checker-binder-indexterm-1" class="indexterm"></span><span id="dev-checker-binder-indexterm-2" class="indexterm"></span><span id="dev-checker-binder-indexterm-3" class="indexterm"></span>Der
+      Binder entscheidet, welche Knoten Deklarationen sind, legt für jede
+      ein <code class="classname">Symbol</code> an und ordnet es in eine
+      <code class="classname">SymbolTable</code> ein: in die
+      <code class="property">locals</code> des Containers, in dem die Deklaration
+      steht, oder in die <code class="property">members</code> oder
+      <code class="property">exports</code> des Symbols, das der Container selbst
+      hat. Deklarationen gleichen Namens, die zusammengeführt werden dürfen,
+      werden zu einem Symbol mit mehreren Deklarationen; dürfen sie es nicht,
+      wird eine Diagnose gemeldet. Beide Typen sind in
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code> definiert
+      und nicht in der Datei des Binders, aus demselben Grund, aus dem die
+      Referenz sie in ihrem Paket <code class="code">ast</code> hat: Ein Symbol zeigt auf
+      die Knoten, die es deklariert haben, und ein Knoten zeigt auf sein
+      Symbol, und das Paket des Baums kann sich nicht auf das Paket
+      beziehen, das auf ihm aufbaut.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Symbol</dt>
+<dd class="listitem"><p class="para">Sein <code class="property">name</code> ist ein
+            <code class="code">Slice[char]</code>, also Bytes und keine Zeichenkette: Ein
+            Name, den der Binder erfindet (<code class="literal">__type</code>, der
+            Name eines privaten Members), beginnt mit dem Byte 0xFE, das
+            kein gültiges UTF-8 ist, sodass kein Quelltext ihn schreiben
+            kann. Die Bytes sind geborgt: Sie liegen im Quelltext oder in
+            einem Puffer, den der Binder auf seiner eigenen Speicherseite
+            gebaut hat. Die erste Deklaration ist das Feld
+            <code class="property">declaration</code>;
+            <code class="property">declaration_list</code> ist null, bis es eine
+            zweite gibt, und enthält dann alle. Wer sie liest, fragt
+            <code class="function">declaration_<wbr>count</code> und
+            <code class="function">declaration_at</code>. Daneben stehen
+            <code class="property">value_<wbr>declaration</code>,
+            <code class="property">members</code>, <code class="property">exports</code>,
+            <code class="property">parent</code>, <code class="property">export_<wbr>symbol</code>
+            und <code class="property">flags</code>. Drei Felder sind Zahlen:
+            <code class="property">id</code>, die bei der ersten Frage gezogen wird
+            (<a class="xref" href="dev-checker.html#dev-checker-symbol-id">Abschnitt 8.10.6</a>),
+            <code class="property">check_<wbr>flags</code>, das nur der Checker schreibt,
+            und <code class="property">link_ordinal</code>, über die ein Checker
+            findet, was er über das Symbol weiß
+            (<a class="xref" href="dev-checker.html#dev-checker-records">Abschnitt 8.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Tabelle</dt>
+<dd class="listitem"><p class="para">Sie ist die <code class="code">map[string]*Symbol</code> der Referenz.
+            Ihre Einträge (<code class="classname">SymbolTableEntry</code>, ein Name
+            und ein Symbol) stehen in der Reihenfolge, in der sie
+            hinzugekommen sind; eine Tabelle mit bis zu
+            <code class="constant">SymbolTableSmallMax</code> Einträgen wird in
+            dieser Reihenfolge durchsucht, eine größere über einen Index mit
+            offener Adressierung über den Hashes der Namen
+            (<code class="function">hash_name</code>). Eine Tabelle wächst in Blöcken
+            (<code class="classname">SymbolChunk</code>); sobald ein Eintrag in der
+            Tabelle steht, wird er daher nie mehr verschoben. Wer eine
+            Tabelle aufbaut und weiß, wie viele Einträge kommen, sagt es mit
+            <code class="function">create_<wbr>sized</code>. Die Reihenfolge der Einträge
+            wird nicht mit der der Referenz verglichen – eine Map von Go hat
+            keine –, deshalb sortiert der Dump jede Tabelle nach
+            Namen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-checker-binder-indexterm-4" class="indexterm"></span>Ein
+      <code class="classname">Binder</code> bindet eine Datei und wird danach nur
+      noch gelesen, abgesehen von einem Stopp, den eine spätere Frage an ihn
+      noch vermerken kann (<a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>).
+      <code class="methodname">Binder<wbr>.bind_<wbr>source_file</code> bekommt die
+      Speicherseite, auf der angelegt wird, den Knoten der Datei, ihren
+      Text, ihren Namen und die Angabe, ob sie ein externes Modul ist, und
+      antwortet mit dem Binder; er wird auf der Speicherseite des Aufrufers
+      angelegt und lebt so lange wie der Baum. Der Record enthält, was der
+      Binder der Referenz während des Durchlaufs in Feldern hält: vier
+      Register für Container (<code class="property">container</code>,
+      <code class="property">this_container</code>,
+      <code class="property">block_<wbr>scope_<wbr>container</code>,
+      <code class="property">last_container</code>), die Register des Flussgraphen
+      (<a class="xref" href="dev-checker.html#dev-checker-flow">Abschnitt 8.2</a>),
+      <code class="property">symbol_<wbr>count</code>,
+      <code class="property">classifiable_<wbr>names</code> und
+      <code class="property">bind_diagnostics</code> – eine eigene Liste, die dritte
+      neben den beiden des Parsers. Außerdem enthält er einen
+      <code class="classname">Scanner</code> über demselben Text
+      (<code class="property">trivia</code>), denn die Stelle einer Diagnose findet
+      man, indem man den Leerraum und die Kommentare vor einem Knoten
+      überspringt.</p>
+<p class="para"><span id="dev-checker-binder-indexterm-5" class="indexterm"></span>Der
+      Durchlauf ist Sache von <code class="methodname">Binder.bind</code>. Für einen Knoten
+      tut die Methode zuerst, was seine Art verlangt – der
+      <code class="code">switch</code> der Referenz ist hier eine Reihe unabhängiger
+      Abfragen, und jede ruft die Prozedur auf, die den Zweig portiert
+      (<code class="function">bind_function_<wbr>declaration</code>,
+      <code class="function">bind_class_<wbr>like_<wbr>declaration</code>,
+      <code class="function">bind_module_<wbr>declaration</code> und so weiter). Dann
+      fragt sie <code class="function">get_container_<wbr>flags</code>, ob der Knoten ein
+      Container ist, und geht über <code class="function">bind_container</code> oder
+      <code class="function">bind_children</code> in seine Kinder. Bei einem
+      Container werden die Register gesichert, er wird zum aktuellen
+      Container, seine Kinder werden gebunden und die Register
+      wiederhergestellt. Die Kinder werden mit
+      <code class="methodname">AstNode<wbr>.child_at</code> eines nach dem anderen
+      genommen (<a class="xref" href="dev-base.html#dev-base-walk">Abschnitt 7.4.1</a>), sofern die Referenz sie
+      nicht in einer anderen Reihenfolge bindet
+      (<a class="xref" href="dev-checker.html#dev-checker-bind-order">Abschnitt 8.10.4</a>).</p>
+<p class="para"><span id="dev-checker-binder-indexterm-6" class="indexterm"></span>Eine
+      Deklaration geht durch
+      <code class="function">declare_<wbr>symbol_<wbr>and_<wbr>add_<wbr>to_<wbr>symbol_<wbr>table</code>. Diese
+      Prozedur wählt die Tabelle nach der Art des aktuellen Containers: Die
+      Member eines Moduls oder einer Quelldatei gehen durch
+      <code class="function">declare_<wbr>module_<wbr>member</code> und
+      <code class="function">declare_<wbr>source_<wbr>file_<wbr>member</code>, die einer Klasse
+      durch <code class="function">declare_<wbr>class_<wbr>member</code>, die eines Enums
+      kommen in die Exporte des Enum-Symbols, die eines Interface, eines
+      Typliterals oder eines Objektliterals in die Member des
+      Containersymbols, und alles, was in einem funktionsartigen Container,
+      einem Typalias oder einem Mapped Type steht, kommt in dessen lokale
+      Symbole. <code class="function">declare_<wbr>symbol</code> schlägt dann den Namen in
+      dieser Tabelle nach und legt das Symbol an oder nimmt das vorhandene.
+      Entweder fügt die Prozedur ihm die Deklaration hinzu, oder sie meldet
+      den Konflikt über <code class="function">report_<wbr>duplicate</code>, wenn die
+      Flags der beiden einander ausschließen. Die Tabelle der lokalen
+      Symbole eines Containers wird mit dem ersten Eintrag angelegt
+      (<code class="function">get_locals</code>); ein Container ohne lokale Symbole
+      hat also keine Tabelle, und der Dump zeigt den Unterschied.</p>
+<p class="para">Eine Art von Deklaration macht einen zweiten Durchgang nötig, in
+      einer TypeScript-Datei ebenso wie in einer JavaScript-Datei. Eine
+      Zuweisung wie <code class="literal">f.a = 1</code> deklariert eine Eigenschaft
+      von <code class="literal">f</code>, und dafür muss die Deklaration von
+      <code class="literal">f</code> selbst schon gebunden sein. Der Durchlauf merkt
+      sich die Zuweisung deshalb nur, zusammen mit den beiden
+      Container-Registern dieses Augenblicks
+      (<code class="classname">ExpandoAssignmentInfo</code>), und
+      <code class="function">bind_deferred_<wbr>expando_<wbr>assignments</code> bindet die
+      Liste nach dem Durchlauf.</p>
+<p class="para">Was der Binder hinterlässt, steht am Baum: das
+      <code class="property">symbol</code> eines Knotens, seine Tabelle der lokalen
+      Symbole und sein lokales Symbol im Zusatz-Record des Knotens, der
+      Flussknoten des Knotens und Flags wie
+      <code class="constant">NodeFlagsUnreachable</code>,
+      <code class="constant">NodeFlagsHasImplicitReturn</code> und
+      <code class="constant">NodeFlagsHasExplicitReturn</code>. Das Übrige
+      beantwortet der Binder selbst durch statische Funktionen
+      (<code class="function">symbol_<wbr>count_of</code>,
+      <code class="function">diagnostic_<wbr>count</code>,
+      <code class="function">diagnostic_at</code>); so liest ihn ein
+      Dump-Programm.</p>
+<p class="para"><span id="dev-checker-binder-indexterm-7" class="indexterm"></span><span id="dev-checker-binder-indexterm-8" class="indexterm"></span>Der
+      Maßstab des Binders vergleicht die Identität der Symbole, nicht ihre
+      Gestalt: Zwei <code class="literal">var x</code> sind ein Symbol mit zwei
+      Deklarationen, und eine Portierung, die zwei Symbole daraus machte,
+      böte an jedem Knoten dasselbe Bild. Das Programm
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>symbols<wbr>.scaly</code> parst
+      und bindet eine Datei und gibt aus, was
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>SymbolDump<wbr>.scaly</code>
+      schreibt. Für die folgende Datei,
+      <code class="filename made">narrow.ts</code>, die auch die nächsten
+      Abschnitte verwenden,</p>
+<pre class="programlisting">
+<code class="language-typescript"><span class="k">function</span> f(x: string | number) {
+    <span class="k">if</span> (<span class="k">typeof</span> x === <span class="s">"string"</span>) {
+        <span class="k">return</span> x.length;
+    }
+    <span class="k">return</span> x;
+}
+<span class="k">let</span> n: number = f(<span class="s">"a"</span>) + <span class="s">"b"</span>;</code></pre>
+<p class="para">lautet der Dump</p>
+<pre class="screen">
+n 307 0 143 - 0
+n 263 0 112 0 1
+n 170 11 29 1 -
+n 261 116 141 2 -
+s 0 16 - 0 112 - - f
+d 0 263 0 112
+s 1 1 - 11 29 - - x
+d 1 170 11 29
+s 2 2 - 116 141 - - n
+d 2 261 116 141
+t 0 2
+e 0 f
+e 2 n
+t 1 1
+e 1 x
+f 3 0</pre>
+<p class="para">Eine Zeile <code class="literal">n</code> steht für einen Knoten, der ein
+      Symbol oder eine Tabelle lokaler Symbole hat: Sie nennt seine Art,
+      seine Position und sein Ende, die Nummer seines Symbols und die Nummer
+      seiner Tabelle. Die Quelldatei (Art 307) hat die Tabelle 0, die Funktionsdeklaration
+      (263) das Symbol 0 und die Tabelle 1, der Parameter (170) das Symbol
+      1, die Variablendeklaration (261) das Symbol 2. Eine Zeile
+      <code class="literal">s</code> steht für ein Symbol mit seinen Flags, seinem
+      Elternsymbol, der Spanne seiner Wertdeklaration, seinen Tabellen der
+      Member und der Exporte und seinem Namen; eine Zeile
+      <code class="literal">d</code> für eine seiner Deklarationen; eine Zeile
+      <code class="literal">t</code> für eine Tabelle mit der Anzahl ihrer Einträge,
+      und jeder Eintrag hat eine Zeile <code class="literal">e</code>. Die letzte
+      Zeile nennt, wie viele Symbole und wie viele klassifizierbare Namen
+      der Binder gezählt hat. Ein Symbol bekommt seine Nummer, wenn es zum
+      ersten Mal angetroffen wird – beim Durchlauf, danach in den Tabellen.
+      Die beiden Seiten stimmen in einer Nummer also nur überein, wenn sie
+      dieselben Symbole in derselben Reihenfolge angelegt haben.</p>
+</section>
+<section id="dev-checker-flow" class="section">
+<h2 class="title"><span class="label">8.2. </span>Der Flussgraph</h2>
+<p class="para"><span id="dev-checker-flow-indexterm-1" class="indexterm"></span><span id="dev-checker-flow-indexterm-2" class="indexterm"></span>Während
+      des Durchlaufs baut der Binder den Graphen, den der Checker später
+      liest, um einen Typ einzuengen und um zu wissen, welcher Code
+      erreichbar ist. Ein <code class="classname">FlowNode</code> (in
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>ast<wbr>.scaly</code>) hat vier
+      Felder: <code class="property">flags</code>, den Knoten des Baums, um den es
+      geht (<code class="property">node</code>), einen Vorgänger
+      (<code class="property">antecedent</code>) und für ein Label eine Liste von
+      Vorgängern (<code class="property">antecedents</code>), eine
+      <code class="classname">FlowList</code>. Die Flags sagen, was für ein Punkt es
+      ist – <code class="constant">FlowFlagsStart</code>,
+      <code class="constant">FlowFlagsBranchLabel</code>,
+      <code class="constant">FlowFlagsLoopLabel</code>,
+      <code class="constant">FlowFlagsAssignment</code>,
+      <code class="constant">FlowFlagsTrueCondition</code>,
+      <code class="constant">FlowFlagsFalseCondition</code>,
+      <code class="constant">FlowFlagsSwitchClause</code>,
+      <code class="constant">FlowFlagsArrayMutation</code>,
+      <code class="constant">FlowFlagsCall</code>,
+      <code class="constant">FlowFlagsReduceLabel</code> –, und zwei von ihnen
+      zählen: Wird ein Knoten zum ersten Mal Vorgänger eines anderen,
+      bekommt er <code class="constant">FlowFlagsReferenced</code>, jedes weitere Mal
+      <code class="constant">FlowFlagsShared</code>
+      (<code class="function">set_flow_<wbr>node_<wbr>referenced</code>). Die Liste eines
+      Labels ist mit Absicht eine verkettete Liste: Zwei Labels können sich
+      ihr Ende teilen (<code class="function">combine_<wbr>flow_<wbr>lists</code>), ein Array
+      müsste es kopieren. Flussknoten werden auf der Speicherseite des
+      Binders angelegt und leben so lange wie der Binder.</p>
+<p class="para">Den Punkt, den er erreicht hat, hält der Binder in
+      <code class="property">current_flow</code>; die Punkte, zu denen ein
+      <code class="literal">break</code>, ein <code class="literal">continue</code>, ein
+      <code class="literal">return</code> oder eine Ausnahme führt, hält er in
+      <code class="property">current_<wbr>break_<wbr>target</code>,
+      <code class="property">current_<wbr>continue_<wbr>target</code>,
+      <code class="property">current_<wbr>return_<wbr>target</code> und
+      <code class="property">current_<wbr>exception_<wbr>target</code>. Hat ein Container das
+      Flag <code class="constant">ContainerFlagsIsControlFlowContainer</code>, so
+      sichert <code class="function">bind_container</code> sie alle, beginnt mit
+      einem Startknoten einen eigenen Graphen, bindet den Rumpf, liest ab,
+      ob das Ende des Rumpfs erreichbar ist, und stellt die gesicherten
+      Punkte wieder her. Ein Funktionsausdruck, der an Ort und Stelle
+      aufgerufen wird und weder <code class="literal">async</code> noch ein Generator
+      ist, bekommt keinen Startknoten: Er gehört zum Fluss um ihn herum.
+      Dasselbe gilt für den statischen Block einer Klasse.</p>
+<p class="para">Jede Anweisung und jeder Ausdruck, der den Ablauf steuert, hat
+      eine eigene Prozedur (<code class="function">bind_if_<wbr>statement</code>,
+      <code class="function">bind_while_<wbr>statement</code>,
+      <code class="function">bind_try_<wbr>statement</code>,
+      <code class="function">bind_switch_<wbr>statement</code>,
+      <code class="function">bind_binary_<wbr>expression_flow</code>,
+      <code class="function">bind_optional_<wbr>chain_flow</code> und ihre Verwandten),
+      und diese Prozeduren legen Knoten nur über eine Handvoll Konstruktoren
+      an. Zweierlei hält den Graphen klein.
+      <code class="function">create_<wbr>flow_<wbr>condition</code> antwortet mit dem Vorgänger
+      selbst, wenn eine Bedingung nichts einengt, und mit dem unerreichbaren
+      Knoten, wenn das Literal <code class="literal">true</code> oder
+      <code class="literal">false</code> den Zweig ausschließt.
+      <code class="function">add_antecedent</code> fügt einem Label einen Knoten nur
+      einmal hinzu, und <code class="function">finish_<wbr>flow_<wbr>label</code> antwortet für
+      ein Label, das nur einen Vorgänger hat, mit diesem Vorgänger und für
+      ein Label, das keinen hat, mit dem unerreichbaren Knoten.</p>
+<p class="para">Welcher Flussknoten zu einem Knoten des Baums gehört, steht in
+      einem von vier Fächern. Das Feld <code class="property">flow_node</code> wird für die Knoten
+      geschrieben, nach denen der Checker später fragt: für einen
+      Bezeichner, für <code class="literal">this</code> und
+      <code class="literal">super</code>, für einen Eigenschafts- oder Elementzugriff,
+      der eingeengt werden kann, für ein Bindungselement, für einen
+      Funktionsausdruck oder eine Pfeilfunktion, für jede Anweisung aus dem
+      Bereich der Anweisungsarten der Referenz und für einige weitere. Die
+      drei anderen – <code class="property">end_flow_node</code>,
+      <code class="property">return_<wbr>flow_node</code>,
+      <code class="property">fallthrough_<wbr>flow_node</code> – stehen im Zusatz-Record
+      des Knotens. Eine Switch-Klausel und das Label, das von einem
+      <code class="literal">finally</code>-Block reduziert wird, brauchen mehr, als
+      ein Flussknoten fasst; wie in der Referenz hängen sie einen eigenen
+      Knoten an den Flussknoten, den <code class="function">new_synthetic_node</code>
+      anlegt und den kein Durchlauf des Baums je erreicht.</p>
+<p class="para"><span id="dev-checker-flow-indexterm-3" class="indexterm"></span><span id="dev-checker-flow-indexterm-4" class="indexterm"></span><span id="dev-checker-flow-indexterm-5" class="indexterm"></span>Der
+      Maßstab des Flussgraphen vergleicht genau diese Fächer und die Knoten,
+      zu denen sie führen.
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>flow<wbr>.scaly</code> bindet
+      eine Datei und gibt aus, was
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FlowDump<wbr>.scaly</code>
+      schreibt: eine Zeile <code class="literal">f</code> für jeden Knoten des Baums,
+      bei dem eines der vier Fächer belegt ist (Art, Position, Ende, dann
+      die vier Fächer als Nummern von Flussknoten, -1 für keinen), eine
+      Zeile <code class="literal">r</code> für einen Knoten mit Flags zur
+      Erreichbarkeit, eine Zeile <code class="literal">N</code> für jeden Flussknoten
+      (seine Nummer, seine Flags, Art, Position und Ende seines Knotens,
+      sein Vorgänger sowie Anzahl und Nummern der Vorgänger eines Labels)
+      und eine Zeile <code class="literal">w</code> oder <code class="literal">l</code> für die
+      Nutzdaten einer Switch-Klausel oder eines Reduce-Labels. Für
+      <code class="filename made">narrow.ts</code> sind die Flussknoten</p>
+<pre class="screen">
+N 0 16 261 116 141 4 0
+N 1 6146 -1 -1 -1 -1 0
+N 2 2080 227 41 62 1 0
+N 3 6208 227 41 62 1 0
+N 4 2050 -1 -1 -1 -1 0</pre>
+<p class="para">und unter den Zeilen <code class="literal">f</code> stehen</p>
+<pre class="screen">
+f 79 80 82 2 -1 -1 -1
+f 79 107 109 3 -1 -1 -1</pre>
+<p class="para">Knoten 1 ist der Start der Funktion (die Flags sind
+      <code class="constant">FlowFlagsStart</code>,
+      <code class="constant">FlowFlagsReferenced</code> und
+      <code class="constant">FlowFlagsShared</code>), Knoten 4 der Start der Datei.
+      Die Knoten 2 und 3 sind die Bedingung
+      <code class="literal">typeof x === "string"</code> (Art 227, ein binärer
+      Ausdruck, von 41 bis 62), einmal als wahr und einmal als falsch
+      genommen, beide hinter Knoten 1. Das <code class="literal">x</code> von
+      <code class="literal">x.length</code> wird über Knoten 2 erreicht und das
+      <code class="literal">x</code> des letzten <code class="literal">return</code> über Knoten
+      3: Mehr braucht der Checker nicht, um für das eine
+      <code class="literal">string</code> und für das andere
+      <code class="literal">number</code> zu sagen. Knoten 0 ist die Zuweisung an
+      <code class="literal">n</code>, der letzte Punkt im eigenen Fluss der
+      Datei.</p>
+<p class="para">Ein Flussknoten bekommt seine Nummer, wenn er zum ersten Mal
+      genannt wird, beim Durchlauf des Baums und danach als Vorgänger eines
+      schon nummerierten Knotens. Keine der beiden Seiten braucht einen
+      Zeiger oder einen Hash, damit sie übereinstimmen, und eine
+      Portierung, die den richtigen Graphen in einer anderen Reihenfolge
+      baut, gibt andere Nummern aus. Einen Flussknoten, auf den nichts
+      verweist, gibt keine der beiden Seiten aus.</p>
+</section>
+<section id="dev-checker-program" class="section">
+<h2 class="title"><span class="label">8.3. </span>Das Programm: eine Tabelle von Dateien und ein Resolver</h2>
+<p class="para"><span id="dev-checker-program-indexterm-1" class="indexterm"></span><span id="dev-checker-program-indexterm-2" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>program<wbr>.scaly</code>
+      enthält zwei Records und was diese brauchen.</p>
+<p class="para"><code class="classname">ProgramFiles</code> ist die Tabelle der Dateien
+      einer Kompilierung und zugleich das Dateisystem, das der Resolver
+      fragt: <code class="methodname">ProgramFiles<wbr>.file_<wbr>exists</code> schlägt einen
+      Pfad in der Tabelle nach, und
+      <code class="methodname">ProgramFiles<wbr>.directory_<wbr>exists</code> beantwortet, ob
+      irgendein Pfad der Tabelle unter einem Verzeichnis liegt. Die Tabelle
+      besteht aus Arrays, die nebeneinander stehen und je Datei einen
+      Eintrag haben: <code class="property">paths</code>,
+      <code class="property">texts</code>, <code class="property">files</code> (die Knoten der
+      Quelldateien), <code class="property">binders</code>,
+      <code class="property">parsers</code>, dazu die Angaben, ob für die Datei
+      Ausgabe erzeugt wird, welches Modulformat sie hat und ob sie ein
+      externes Modul ist. Eine Datei erkennt man an ihrem Index in diesen
+      Arrays. <code class="methodname">ProgramFiles.add</code> fügt eine mit ihrem
+      Text hinzu; <code class="methodname">ProgramFiles<wbr>.add_<wbr>on_disk</code> fügt
+      eine nur mit ihrem Namen hinzu, und ihr Text wird erst von der Platte
+      gelesen, wenn zum ersten Mal nach ihm gefragt wird. So lässt sich ein
+      ganzes Verzeichnis eintragen, und gelesen wird nur, was gebraucht
+      wird. Um die Arrays herum stehen die Indizes, die es ersparen, beim
+      Nachschlagen die ganze Tabelle zu durchsuchen – einer für die Pfade, einer für die
+      Verzeichnisse darüber, einer für die Dateiknoten nach ihrer Adresse –,
+      und was der Resolver unterwegs aufzeichnet: die symbolischen Links,
+      jede <code class="filename made">package.json</code>, die er gelesen hat
+      (<code class="classname">PackageJsonInfo</code>, vom
+      <code class="classname">JsonParser</code> dieser Datei in einen
+      <code class="classname">JsonValue</code> geparst), die Auflösungen, zu denen
+      er gekommen ist, und was Projektverweise zur Tabelle beitragen.</p>
+<p class="para"><code class="classname">ModuleResolver</code> portiert den Zustand einer
+      Auflösung. <code class="methodname">ModuleResolver<wbr>.create</code> nimmt die
+      Tabelle, die Art der Modulauflösung, den Modus der importierenden
+      Stelle und die Optionen, die die Suche steuern;
+      <code class="methodname">ModuleResolver<wbr>.resolve</code> nimmt einen Modulnamen
+      und die Datei, die ihn nennt, und antwortet mit dem Index der Datei in
+      der Tabelle oder mit -1. Die Arbeit geschieht in
+      <code class="function">resolve_<wbr>node_like</code> und darunter: relative Namen
+      mit den Endungen, die in der Reihenfolge der Referenz versucht werden
+      (<code class="function">try_adding_<wbr>extensions</code>), Namen von Paketen über
+      die Verzeichnisse <code class="filename made">node_modules</code>
+      oberhalb der importierenden Datei
+      (<code class="function">load_module_<wbr>from_<wbr>nearest_<wbr>node_<wbr>modules_<wbr>directory</code>),
+      die Zuordnungen <code class="literal">exports</code> und
+      <code class="literal">imports</code> einer
+      <code class="filename made">package.json</code>
+      (<code class="function">load_module_<wbr>from_<wbr>exports</code>,
+      <code class="function">load_module_<wbr>from_<wbr>imports</code>), der Verweis eines
+      Pakets auf sich selbst
+      (<code class="function">load_module_<wbr>from_<wbr>self_<wbr>name_<wbr>reference</code>), die
+      Option <code class="option">paths</code>
+      (<code class="function">try_load_<wbr>module_<wbr>using_<wbr>paths</code>) und die
+      Versionspfade von <code class="literal">typesVersions</code>
+      (<code class="function">version_<wbr>paths_for</code>).
+      <code class="methodname">ModuleResolver<wbr>.resolve_<wbr>type_<wbr>reference_<wbr>directive</code>
+      tut dasselbe für ein <code class="literal"><span class="nb">///</span> &#60;reference types&#62;</code>.
+      Ist die Option <code class="option">traceResolution</code> eingeschaltet, sammelt
+      der Resolver die Trace-Zeilen der Referenz in
+      <code class="property">traces</code>; die Nummern ihrer Meldungen sind die
+      Konstanten am Kopf der Datei.</p>
+<p class="para">Der Checker fragt den Resolver dort, wo der Checker der Referenz
+      sein Programm nach einem aufgelösten Modul fragt, und bewahrt jede
+      Antwort in einem <code class="classname">ResolutionMemo</code> auf, dessen
+      Schlüssel die importierende Datei, der Name und der Modus sind; so
+      wird ein Name nur einmal aufgelöst.</p>
+<p class="para"><span id="dev-checker-program-indexterm-3" class="indexterm"></span>Was
+      diese Datei nicht enthält, ist das Programm, wie es ein
+      <b class="command">tsc</b> kennt. Welche Dateien zu einer Kompilierung
+      gehören – die Ausgangsdateien, was sie importieren, die
+      Vorgabebibliotheken –, die Optionen, die Diagnosen des Programms als
+      Ganzes und der Emit sind Sache des Treibers:
+      <code class="classname">ProgramLoader</code> in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>compiler<wbr>.scaly</code>
+      geht den Importen nach und füllt die Tabelle.
+      <code class="classname">DriverProgram</code> in
+      <code class="filename">packages/<wbr>tsdriver/<wbr>0.1.0/<wbr>tsdriver/<wbr>programhost<wbr>.scaly</code>
+      lädt die Bibliotheken, legt zu der Tabelle die Checker an, übergibt
+      ihnen die Optionen, prüft die Dateien, stellt die Diagnosen jeder
+      Datei zusammen, wie es die Referenz tut, und erzeugt die Ausgabe
+      (<a class="xref" href="dev-driver.html">Kapitel 10</a>). Das Paket <code class="literal">tscaly</code>
+      lässt sich daher kompilieren, ohne dass es eine Kommandozeile kennt,
+      und ein Dump-Programm kann eine einzelne Datei ganz ohne Tabelle
+      prüfen.</p>
+<p class="para"><span id="dev-checker-program-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>modulespecifiers<wbr>.scaly</code>
+      geht den umgekehrten Weg: von einer Datei zu dem Namen, unter dem eine
+      andere Datei sie importieren würde. Portiert ist das Paket
+      <code class="code">modulespecifiers</code> der Referenz, soweit ein einziger
+      Aufrufer es braucht: <code class="classname">NodeBuilder</code> in
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>emitter<wbr>.scaly</code>, wenn
+      eine Deklarationsdatei <code class="literal">import(".<span class="nb">/x</span>")</code> schreiben
+      muss. Der <code class="classname">SpecifierHost</code> beantwortet die Fragen,
+      die jenes Paket einem Programm stellt, aus der Tabelle.</p>
+</section>
+<section id="dev-checker-map" class="section">
+<h2 class="title"><span class="label">8.4. </span>Der Checker: eine Karte der Datei</h2>
+<p class="para"><span id="dev-checker-map-indexterm-1" class="indexterm"></span>Der
+      Checker der Referenz besteht aus rund zwanzig Dateien, die sich einen
+      Typ teilen, <code class="code">Checker</code>, und eine Methode dieses Typs kann in
+      jeder von ihnen stehen. Die Portierung ist eine Datei mit einem
+      Record, <code class="classname">Checker</code>, und sie folgt den Dateien der
+      Referenz nicht der Reihe nach. Sie ist nach Themen geordnet und
+      innerhalb eines Themas weitgehend in der Reihenfolge, in der es
+      portiert wurde. Wer sie liest, findet sich an drei Dingen zurecht: an
+      der Reihenfolge der Teile, an den Überschriften und an der Regel, nach
+      der eine Funktion benannt ist.</p>
+<p class="para">Die Datei hat fünf Teile.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Konstanten: die Flags und kleinen Aufzählungen aus dem Checker
+          der Referenz, als <code class="code">define</code>s mit den Zahlen der Referenz
+          (<code class="constant">ObjectFlagsClass</code>,
+          <code class="constant">CheckModeContextual</code>,
+          <code class="constant">TypeFactsTruthy</code>,
+          <code class="constant">UnionReductionLiteral</code>). Die Flags eines Typs
+          selbst sind generiert und liegen in
+          <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>TypeFlags<wbr>.scaly</code>
+          (<a class="xref" href="dev-base.html">Kapitel 7</a>).</p>
+</li>
+<li class="listitem"><p class="para">Records: die Nutzdaten eines Typs und
+          <code class="classname">Type</code> selbst, die Zeilen der Link-Tabellen,
+          <code class="classname">Signature</code>,
+          <code class="classname">TypeMapper</code>, die Records der Inferenz und
+          des Durchlaufs durch den Flussgraphen sowie die Records, die an
+          der Stelle einer Closure der Referenz stehen
+          (<a class="xref" href="dev-checker.html#dev-checker-records">Abschnitt 8.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Optionen: ein Block von Speicherzellen, die als
+          <code class="code">shared</code> deklariert sind und
+          <code class="literal">checker_...</code> heißen
+          (<a class="xref" href="dev-checker.html#dev-checker-options">Abschnitt 8.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Felder von <code class="classname">Checker</code>: die Datei, die
+          geprüft wird, mit ihrem Binder und ihrem Parser, die Bibliotheken,
+          die Tabelle des Programms, die Optionen, die ein Checker für sich
+          selbst hält, die Liste der Diagnosen, die Typen, die es nur einmal
+          gibt (<code class="property">any_type</code>,
+          <code class="property">string_type</code>,
+          <code class="property">never_type</code> und die anderen), die globalen
+          Typen aus den Bibliotheken und jede Tabelle und jeder Stack, die
+          die Methoden verwenden. Viele Felder haben einen Kommentar, und
+          oft nennt er das Feld der Referenz, dem sie entsprechen.</p>
+</li>
+<li class="listitem"><p class="para">Die Methoden, bei Weitem der größte Teil.</p>
+</li>
+</ol>
+</div>
+<p class="para">Die Methoden stehen nach Themen in der folgenden Reihenfolge. Es
+      ist der Weg, den man beim Lesen geht, wenn man einer Prüfung von außen
+      nach innen folgt, mit zwei Ausnahmen: Der Einstiegspunkt einer Prüfung
+      steht in der Mitte und die Relation nahe dem Ende.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Einen Checker anlegen</dt>
+<dd class="listitem"><p class="para">Das Lesen der Bibliotheken (<code class="function">load_lib</code>,
+            <code class="function">load_lib_<wbr>chain</code>),
+            <code class="methodname">Checker<wbr>.create</code> und
+            <code class="methodname">Checker<wbr>.create_ex</code>, das Melden eines
+            Stopps und die statischen Funktionen, über die ein Dump-Programm
+            den Checker liest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Typen und was über ein Symbol bekannt ist</dt>
+<dd class="listitem"><p class="para">Die Konstruktoren der Typen und die Tabellen der
+            Literaltypen; die Zugriffsfunktionen der Link-Tabellen; der
+            deklarierte Typ eines Symbols
+            (<code class="function">get_declared_<wbr>type_<wbr>of_<wbr>symbol</code>),
+            Typreferenzen, der Stack, der einen Zyklus findet
+            (<code class="function">push_type_<wbr>resolution</code>); der Typ eines
+            Symbols (<code class="function">get_type_<wbr>of_<wbr>symbol</code>), einer
+            Variablen, eines Initialisierers, die Erweiterung von Typen; der
+            Typ, für den ein Typknoten steht
+            (<code class="function">get_type_<wbr>from_<wbr>type_node</code>), Tupel, anonyme
+            Objekttypen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Namen, Aliasse und Module</dt>
+<dd class="listitem"><p class="para">Entitätsnamen, die Ziele von Import- und Export-Aliassen,
+            die Exporte eines Moduls, das Markieren dessen, was referenziert
+            wird; Basistypen und die Constraints von Typparametern.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Algebra der Typen</dt>
+<dd class="listitem"><p class="para">Union (<code class="function">get_union_type</code>), Intersection
+            (<code class="function">get_intersection_type</code>),
+            <code class="literal">keyof</code>, Template-Literal-Typen, bedingte
+            Typen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Typ-Printer</dt>
+<dd class="listitem"><p class="para"><code class="function">type_to_<wbr>string</code> und die Zweige dieser
+            Funktion, die den Text eines Typs in einen String-Builder
+            schreiben; die Zweige, die einen Typknoten des Quelltexts
+            noch einmal schreiben, wenn die Referenz den Knoten
+            wiederverwendet; die Kette von Symbolen, die ein Symbol von der
+            Stelle aus benennt, an der es verwendet wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Einstieg in eine Prüfung</dt>
+<dd class="listitem"><p class="para">Das Symbol an einer Stelle, der Typ an einer Stelle
+            (<code class="function">get_type_<wbr>of_node</code>),
+            <code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code> und
+            <code class="function">check_<wbr>source_file</code>; dann
+            <code class="function">check_<wbr>source_<wbr>element_<wbr>worker</code>, das eine
+            Anweisung oder Deklaration an ihre Prüfung weitergibt, und
+            <code class="function">check_<wbr>expression</code>, das dasselbe für einen
+            Ausdruck tut.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Flussanalyse</dt>
+<dd class="listitem"><p class="para">Das Lesen des Graphen, den der Binder gebaut hat
+            (<code class="function">get_type_<wbr>at_<wbr>flow_node</code>), und das Einengen
+            (<code class="function">narrow_type</code>) durch
+            <code class="literal">typeof</code>, durch eine Diskriminante, durch
+            <code class="literal">instanceof</code>, durch ein Typprädikat, über ein
+            <code class="literal">switch</code>; in der Referenz steht das in
+            <code class="filename made">flow.go</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ausdrücke</dt>
+<dd class="listitem"><p class="para">Binäre und unäre Ausdrücke, Destrukturierung, Aufrufe und
+            die Wahl unter Überladungen
+            (<code class="function">resolve_call</code>), Eigenschafts- und
+            Elementzugriff
+            (<code class="function">check_<wbr>property_<wbr>access_<wbr>expression</code>),
+            Typzusicherungen, kontextuelle Typen, Objekt- und
+            Arrayliterale.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Anweisungen, Namen und Deklarationen</dt>
+<dd class="listitem"><p class="para">Schleifen, <code class="literal">return</code> und
+            <code class="literal">switch</code>; Variablendeklarationen; der
+            Namens-Resolver (<code class="function">resolve_name</code>, in der
+            Referenz <code class="filename made">internal/<wbr>binder/<wbr>nameresolver.go</code>)
+            mit <code class="function">initialize_<wbr>checker</code>, das die Tabelle der
+            globalen Symbole aufbaut; Parameter; Enums und die Auswertung
+            konstanter Ausdrücke; Importe, Exporte und die Fragen an die
+            Tabelle des Programms; Klassen, Dekoratoren, Überschreibungen;
+            Funktionsdeklarationen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Signaturen, Member und Instanziierung</dt>
+<dd class="listitem"><p class="para">Die Signatur einer Deklaration; die Member eines
+            strukturierten Typs
+            (<code class="function">resolve_<wbr>structured_<wbr>type_<wbr>members</code>), spät
+            gebundene Namen, das Zusammenführen von Symbolen;
+            <code class="function">instantiate_type</code> und die Mapper; Mapped
+            Types; die Member einer Union oder Intersection.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Grammatikprüfungen</dt>
+<dd class="listitem"><p class="para">Was der Parser annimmt und die Sprache nicht erlaubt
+            (<code class="function">check_<wbr>grammar_<wbr>source_file</code>,
+            <code class="function">check_<wbr>grammar_<wbr>modifiers</code>); in der Referenz
+            <code class="filename made">grammarchecks.go</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Relation</dt>
+<dd class="listitem"><p class="para">Ob ein Typ einem anderen zuweisbar, mit ihm vergleichbar
+            oder ein Untertyp von ihm ist
+            (<code class="function">is_type_<wbr>related_to</code>,
+            <code class="function">check_<wbr>type_<wbr>related_to</code>), mit dem Cache der
+            Relation, ihrer Meldungskette und der näheren Erläuterung eines
+            Fehlers; in der Referenz
+            <code class="filename made">relater.go</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">JSX, Inferenz, Iteration</dt>
+<dd class="listitem"><p class="para">Die drei letzten Themen: JSX-Elemente und ihre Attribute;
+            die Inferenz von Typargumenten
+            (<code class="function">infer_<wbr>types</code>); die Protokolle für Iteration
+            und Promises mit dem Awaited-Typ. Die Datei endet mit den
+            Funktionen, die die Diagnosen herausgeben.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Jedes Thema beginnt mit einem Kommentar, dessen erste Zeile eine
+      Überschrift zwischen zwei Folgen eines waagerechten
+      Rahmenzeichens ist. Eine Liste der Überschriften ist das
+      Inhaltsverzeichnis der Datei; es sind mehrere hundert:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -n <span class="s">'^    ; ── '</span> packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/checker.scaly</code></pre>
+<p class="para"><span id="dev-checker-map-indexterm-2" class="indexterm"></span>Eine
+      Funktion findet man über ihren Namen. Zu einer Methode des
+      <code class="code">Checker</code> der Referenz gibt es hier in der Regel eine
+      Methode, deren Name aus denselben Wörtern besteht, kleingeschrieben
+      und mit Unterstrichen: <code class="code">getTypeOfSymbol</code> ist
+      <code class="function">get_type_<wbr>of_<wbr>symbol</code>,
+      <code class="code">checkSourceElementWorker</code> ist
+      <code class="function">check_<wbr>source_<wbr>element_<wbr>worker</code>, und eine Funktion,
+      deren Name in der Referenz mit <code class="code">Ex</code> endet, endet hier mit
+      <code class="literal">_ex</code>. Die Frage „Wo ist
+      <code class="code">getUnionType</code>?“ ist also eine einzige Suche:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -n <span class="s">'procedure get_union_type'</span> packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/checker.scaly</code></pre>
+<p class="para">Dasselbe gilt für die freien Funktionen anderer Pakete der
+      Referenz, die der Checker und der Binder brauchten und die zu
+      statischen Funktionen von <code class="classname">Checker</code> oder
+      <code class="classname">Binder</code> wurden (<code class="code">ast.IsOptionalChain</code>
+      ist <code class="methodname">Binder<wbr>.is_<wbr>optional_<wbr>chain</code>). Wenn aus einer
+      Funktion der Referenz mehrere wurden – aus einer Closure ein Record
+      und eine Methode, aus einem Funktionswert eine Kennung und ein
+      Verteiler –, nennt der Kommentar über den Stücken die Funktion der
+      Referenz; eine Suche nach dem Go-Namen in den Kommentaren findet sie
+      also. Die meisten Methoden sind <code class="code">procedure</code>s, weil sie den
+      Checker ändern, an dem sie aufgerufen werden; bei einer, die als
+      <code class="code">function</code> deklariert ist, hat der Compiler geprüft, dass
+      sie rein ist (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+<p class="para">Die Kommentare sind lang, und viele beziehen sich auf einen
+      früheren Stand der Datei: Ein Kommentar kann sagen, was ein Stück
+      nicht tat, als es portiert wurde, und einen Absatz weiter unten, dass
+      es das jetzt tut. Was heute gilt, sagen der letzte Absatz eines
+      Kommentars und der Code darunter.</p>
+</section>
+<section id="dev-checker-records" class="section">
+<h2 class="title"><span class="label">8.5. </span>Die zentralen Records und wie sie abgelegt sind</h2>
+<p class="para">Was ein Checker aufbewahrt, wird auf einer einzigen Speicherseite
+      angelegt, dem <code class="property">host</code>, mit dem er erzeugt wurde, und
+      verschwindet mit dieser Seite (<a class="xref" href="dev-memory.html">Kapitel 5</a>). Vorher
+      wird so gut wie nichts zurückgegeben: nur die Buckets eines Index, der
+      ihnen entwachsen ist, wie es am Ende dieses Abschnitts steht, und eine
+      Speicherseite, die sich eine Funktion für ihre eigene Arbeit genommen
+      hat. Innerhalb dieses Rahmens kehren drei Arten der Ablage wieder: ein
+      flaches Array, dessen Index eine Zahl ist, die das Objekt trägt; ein
+      Array von Zeilen, die über einen Index nach Adressen gefunden werden;
+      und eine Intern-Tabelle, deren Werte über einen Hash gefunden
+      werden.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Typ</dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-1" class="indexterm"></span><span id="dev-checker-records-indexterm-2" class="indexterm"></span><code class="classname">Type</code>
+            hat eine <code class="property">id</code>, für die beim Anlegen jedes
+            Typs <code class="property">type_count</code> um eins hochgezählt wird,
+            dazu <code class="property">flags</code> und
+            <code class="property">object_<wbr>flags</code>, ein
+            <code class="property">symbol</code>, die beiden Hälften eines Alias
+            (<code class="property">alias_<wbr>symbol</code>,
+            <code class="property">alias_<wbr>type_<wbr>arguments</code>) und seine Nutzdaten
+            <code class="property">data</code>. In der Referenz sind die Nutzdaten
+            ein Interface mit einem Struct für jede Art von Typ; hier sind
+            sie die Union <code class="classname">TypeData</code> mit einem Zweig je
+            Art: <code class="literal">None</code> für einen intrinsischen Typ, der
+            nur seinen Namen trägt, dann <code class="literal">Interface</code>,
+            <code class="literal">Reference</code>, <code class="literal">TypeParameter</code>,
+            <code class="literal">Anonymous</code>, <code class="literal">Mapped</code>,
+            <code class="literal">Literal</code>, <code class="literal">Union</code>,
+            <code class="literal">Intersection</code>, <code class="literal">Index</code>,
+            <code class="literal">IndexedAccess</code>,
+            <code class="literal">Conditional</code> und die übrigen. Eine Union ist
+            so breit wie ihr breitester Zweig; deshalb werden die großen
+            Nutzdaten (<code class="classname">InterfaceTypeData</code>,
+            <code class="classname">UnionTypeData</code>,
+            <code class="classname">ConditionalTypeData</code> und drei weitere) als
+            Referenz gehalten und liegen neben dem Typ. Einen Typ legt
+            <code class="function">new_type</code> an, einen intrinsischen
+            <code class="function">new_intrinsic_type</code>, und verglichen werden
+            Typen überall nach ihrer Adresse
+            (<a class="xref" href="dev-checker.html#dev-checker-interned">Abschnitt 8.10.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Intern-Tabellen der Typen</dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-3" class="indexterm"></span>Einen
+            Literaltyp gibt es für seinen Wert nur einmal: Die
+            String-Literaltypen stehen im Array
+            <code class="property">string_<wbr>literal_<wbr>types</code>, zu dem ein Index mit
+            offener Adressierung über dem Hash des Textes gehört
+            (<code class="function">get_string_<wbr>literal_type</code>), die
+            Zahl-Literaltypen ebenso über den Bits der Zahl. Eine Union gibt
+            es für ihre Bestandteile nur einmal:
+            <code class="property">union_<wbr>types</code> mit
+            <code class="property">union_<wbr>type_<wbr>buckets</code>, deren Hash den Fällen
+            des Schlüssels der Referenz folgt. Eine Intersection wird über
+            Zeilen <code class="classname">IntersectionEntry</code> gefunden, die
+            den Schlüssel neben der Antwort halten, weil er sich an dem Typ,
+            der herauskommt, nicht ablesen lässt. Die Instanziierungen eines
+            generischen Typs hängen am Typ selbst: eine Liste von Zeilen
+            <code class="classname">TypeInstantiation</code>, jede mit den
+            Argumenten und dem daraus entstandenen Typ, und dazu ein
+            <code class="classname">InstantiationIndex</code>, sobald die Liste lang
+            ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was über ein Symbol bekannt ist</dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-4" class="indexterm"></span><span id="dev-checker-records-indexterm-5" class="indexterm"></span>Die
+            Referenz führt für jede Familie von Fragen eine Map von einem
+            Symbol auf einen Record mit Links. Die meistgebrauchte davon,
+            der Typ des Symbols als Wert, ist hier ein flaches Array:
+            <code class="function">value_<wbr>symbol_<wbr>link_of</code> nimmt die
+            <code class="property">link_ordinal</code> des Symbols als Index in
+            <code class="property">value_<wbr>symbol_<wbr>links</code> und legt die Zeile
+            (<code class="classname">ValueSymbolLink</code>) an, wenn es keine gibt.
+            Ein Aufrufer liest und schreibt also eine Zeile und fragt nie,
+            ob sie da ist. Ein Symbol, das der Binder angelegt hat, hat eine
+            Ordnungszahl aus einem Zähler des ganzen Prozesses; ein Symbol,
+            das ein Checker für sich selbst anlegt
+            (<code class="methodname">Checker<wbr>.new_<wbr>symbol</code>), wird ab
+            <code class="constant">SymbolOrdinalPrivate</code> aufwärts nummeriert
+            und hat seine Zeile in einem zweiten Array,
+            <code class="property">own_value_<wbr>symbol_<wbr>links</code>, damit die Arrays
+            mehrerer Checker dicht bleiben. Die anderen Familien – der
+            deklarierte Typ (<code class="classname">DeclaredTypeLink</code>), ein
+            Typalias, das Ziel eines Alias, die Exporte eines Moduls – sind
+            Arrays von Zeilen, die über einen
+            <code class="classname">AddressIndex</code> gefunden werden, eine
+            Zuordnung von der Adresse des Symbols zur Nummer seiner Zeile
+            (<code class="function">declared_<wbr>type_<wbr>link_of</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was über einen Knoten bekannt ist</dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-6" class="indexterm"></span>Vier
+            Tabellen haben einen Knoten als Schlüssel:
+            <code class="property">type_node_<wbr>links</code> (der Typ, zu dem ein
+            Typknoten aufgelöst wurde), <code class="property">node_links</code> (die
+            Flags einer Prüfung, die nur einmal gemacht wird),
+            <code class="property">symbol_<wbr>node_<wbr>links</code> (das Symbol, zu dem ein
+            Name aufgelöst wurde) und
+            <code class="property">signature_<wbr>links</code>. Alle vier sind flache
+            Arrays unter demselben Index, den
+            <code class="function">node_local_of</code> nennt: Es ist die
+            <code class="property">link_ordinal</code> des Knotens, die
+            bei der ersten Frage vergeben wird
+            (<code class="methodname">AstNode<wbr>.link_<wbr>ordinal_of</code>,
+            <a class="xref" href="dev-base.html#dev-base-identity">Abschnitt 7.4.2</a>), oder, bei einem Checker,
+            der einer von mehreren ist, eine dichte eigene Nummer des
+            Checkers, auf die die Ordnungszahl abgebildet wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was über einen Typ bekannt ist</dt>
+<dd class="listitem"><p class="para">Aus <code class="code">cachedTypes</code> der Referenz, einer einzigen
+            Map mit einer Art und einem Typ als Schlüssel, ist hier je Art
+            eine Tabelle von Zeilen geworden – für den erweiterten Typ, den
+            Apparent-Typ, den Awaited-Typ und so weiter –, jede mit einem
+            <code class="classname">AddressIndex</code> über der Adresse des Typs
+            (<code class="function">widened_<wbr>type_<wbr>link_of</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Signatur</dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-7" class="indexterm"></span><code class="classname">Signature</code>
+            enthält die <code class="property">declaration</code>, die
+            <code class="property">type_parameters</code> und
+            <code class="property">parameters</code>, den
+            <code class="property">this_parameter</code>, den
+            <code class="property">resolved_<wbr>return_type</code> und bei einer
+            instanziierten Signatur das <code class="property">target</code>, aus dem
+            sie entstanden ist, und den <code class="property">mapper</code>. Die
+            Signatur einer Deklaration merkt sich der
+            <code class="classname">SignatureLink</code> der Deklaration.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Mapper</dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-8" class="indexterm"></span>Der
+            <code class="code">TypeMapper</code> der Referenz ist ein Interface mit einer
+            Implementierung für jede Art, Typparameter auf Typen abzubilden.
+            Hier ist er die Union <code class="classname">TypeMapperData</code> mit
+            einem Zweig für jede davon (<code class="literal">Simple</code>,
+            <code class="literal">Array</code>, <code class="literal">Deferred</code>,
+            <code class="literal">Merged</code>, <code class="literal">Composite</code>,
+            <code class="literal">Inference</code> und drei weitere), eingehüllt in
+            den Record <code class="classname">TypeMapper</code>, damit man ihn als
+            Referenz halten kann; einen Mapper anzuwenden ist ein
+            <code class="code">choose</code> über die Zweige.
+            <code class="function">instantiate_type</code> nimmt einen Typ und einen
+            Mapper.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Auflösungsstack</dt>
+<dd class="listitem"><p class="para"><code class="property">type_resolutions</code> ist der Stack der
+            Fragen, die gerade beantwortet werden – der Typ dieses Symbols,
+            der Basis-Constraint jenes Typs –, jede eine
+            <code class="classname">TypeResolution</code>.
+            <code class="function">push_type_<wbr>resolution</code> sucht weiter unten
+            nach derselben Frage. Steht sie dort, wird jede Frage von dieser
+            an aufwärts als gescheitert markiert, damit jede auf ihrem
+            Rückweg erfährt, dass ihre Antwort nicht aufbewahrt werden darf.
+            So wird eine Deklaration, die auf sich selbst verweist, einmal
+            gemeldet und führt nicht in eine endlose Rekursion.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wenn ein Index seinen Buckets entwächst, gibt er sie zurück:
+      <code class="methodname">AddressIndex<wbr>.fresh_<wbr>buckets</code> legt die Buckets
+      auf eine eigene Speicherseite, und
+      <code class="methodname">AddressIndex<wbr>.release_<wbr>buckets</code> gibt diese Seite
+      zurück, wenn die Tabelle sich verdoppelt hat. Die Zeilen selbst
+      bleiben, wo sie angelegt wurden.</p>
+</section>
+<section id="dev-checker-diagnostics" class="section">
+<h2 class="title"><span class="label">8.6. </span>Wie eine Diagnose entsteht</h2>
+<p class="para"><span id="dev-checker-diagnostics-indexterm-1" class="indexterm"></span><span id="dev-checker-diagnostics-indexterm-2" class="indexterm"></span>Eine
+      Diagnose besteht aus einer Position, einem Ende und einem Code, und
+      einiges Weitere kann an ihr hängen. Der Record ist <code class="classname">Diagnostic</code>
+      in <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>Diagnostics<wbr>.scaly</code>:
+      <code class="property">pos</code>, <code class="property">end</code>,
+      <code class="property">code</code>, der Index der Datei, in der sie liegt
+      (<code class="property">file_tag</code>), und drei Referenzen, die bei den
+      meisten null sind: die Argumente der Meldung, die Meldungskette
+      darunter und die Zusatzinformation. Der Code ist eine der generierten
+      Konstanten aus
+      <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>DiagnosticCodes<wbr>.scaly</code>.
+      Diese tragen hinter dem Präfix <code class="literal">Diag</code> die Namen, die
+      die Referenz selbst verwendet; die Stelle in der Portierung, die eine
+      Meldung auslöst, und die Stelle in der Referenz findet man daher mit
+      demselben Wort. Der Text einer Meldung wird nicht mit der Diagnose
+      aufbewahrt; er wird anhand des Codes nachgeschlagen, wenn etwas
+      ausgegeben wird.</p>
+<p class="para">Der Checker meldet über eine kleine Familie von Prozeduren, von
+      denen jede für null bis vier Argumente je eine Form hat:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.error_on_node(node, DiagX_super_can_only_be_referenced_in_a_derived_class)</code></pre>
+<p class="para"><code class="function">error_<wbr>on_node</code> findet die Spanne, an der die
+      Referenz melden würde – nicht die des Knotens selbst, sondern die, mit
+      der <code class="methodname">Binder<wbr>.error_<wbr>range_<wbr>for_<wbr>node_on</code> antwortet,
+      bei vielen Deklarationen der Name –, und hängt die Diagnose an die
+      Liste <code class="property">diagnostics</code> des Checkers an.
+      <code class="function">grammar_<wbr>error_<wbr>on_node</code> tut dasselbe für eine
+      Grammatikprüfung und antwortet, ob etwas gemeldet wurde;
+      <code class="function">grammar_<wbr>error_<wbr>on_<wbr>first_<wbr>token</code> meldet am ersten
+      Token eines Knotens und <code class="function">grammar_<wbr>error_<wbr>at_pos</code> an
+      einer Position; die Formen, die auf
+      <code class="literal">_skipped_<wbr>on_<wbr>no_emit</code> enden, erzeugen eine Diagnose,
+      die unter der Option <code class="option">noEmit</code> wegfällt. Ein Argument
+      ist eine Zeichenkette, die an Ort und Stelle gebildet wird:
+      <code class="function">type_arg</code> gibt einen Typ aus,
+      <code class="function">symbol_arg</code> den Namen eines Symbols, und
+      <code class="function">arg_text</code> macht ein Argument aus einem Stück
+      Text.</p>
+<p class="para">Bei einem Knoten einer Bibliothek
+      (<code class="function">node_is_<wbr>in_lib</code>) meldet
+      <code class="function">error_<wbr>on_node</code> nichts: Die Referenz ordnet eine
+      solche Diagnose der Datei der Bibliothek zu, nach der die Maßstäbe
+      nicht fragen. Während eine Meldung gebildet wird und dabei der
+      Typ-Printer arbeitet, wird eine Diagnose verworfen, die auf der
+      zweiten Ebene dieser Verschachtelung entsteht
+      (<a class="xref" href="dev-checker.html#dev-checker-append">Abschnitt 8.10.14</a>).</p>
+<p class="para"><code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code> prüft die
+      ausgewählte Datei mit <code class="function">check_<wbr>source_file</code> und
+      sortiert dann die Liste (<a class="xref" href="dev-checker.html#dev-checker-sorted">Abschnitt 8.10.13</a>). Der
+      Dump gibt jede Diagnose als eine Zeile <code class="literal">C</code> mit
+      Position, Ende und Code aus; der Treiber nimmt die Liste und schreibt
+      die Meldungen (<a class="xref" href="dev-driver.html">Kapitel 10</a>).</p>
+</section>
+<section id="dev-checker-unported" class="section">
+<h2 class="title"><span class="label">8.7. </span>Wie sich ein noch nicht portiertes Konstrukt meldet</h2>
+<p class="para"><span id="dev-checker-unported-indexterm-1" class="indexterm"></span><span id="dev-checker-unported-indexterm-2" class="indexterm"></span><span id="dev-checker-unported-indexterm-3" class="indexterm"></span>Die
+      Portierung wurde Zweig für Zweig geschrieben, und ein Zweig, der nicht
+      geschrieben ist, darf nicht antworten. Wo immer die Referenz etwas
+      tut, was die Portierung noch nicht tut, ruft die Portierung
+      <code class="function">record_<wbr>unported</code> auf, mit einer Kennung, die die
+      Stelle nennt, und einer Zahl als Detail, meist der Art des
+      Knotens:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="n">this</span>.record_unported(<span class="s">"error-range"</span>, AstNode.kind_of(n))</code></pre>
+<p class="para">Der Binder und der Checker haben je eine solche Prozedur mit den
+      drei Feldern <code class="property">unported_pos</code>,
+      <code class="property">unported_tag</code> und
+      <code class="property">unported_<wbr>detail</code> dahinter, und aufbewahrt wird der
+      erste Stopp einer Datei. Die Antwort einer Datei, die angehalten hat,
+      ist der Stopp und sonst nichts: Ein Dump-Programm gibt an der Stelle
+      des Dumps eine einzige Zeile aus, <code class="literal">UNPORTED</code> mit
+      Position, Kennung und Detail, und das Laufskript zählt die Einheit als
+      nicht portiert, was weder eine Übereinstimmung noch ein Fehlschlag ist
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Die folgende Zeile gibt
+      <code class="filename made">tscaly_<wbr>types</code> aus, wenn es die
+      Bibliothek nicht findet, gegen die es prüfen soll:</p>
+<pre class="screen">
+UNPORTED 0 lib 0</pre>
+<p class="para">Im Treiber beendet ein Stopp die Kompilierung:
+      <code class="methodname">DriverProgram<wbr>.checker_<wbr>stopped</code> nimmt die
+      Kennung, die Funktion der Kommandozeile antwortet mit dem Exit-Status
+      <code class="constant">ExitStatusNotImplemented</code> (nicht implementiert), und
+      <code class="filename made">tscaly_exec</code> gibt dort, wo sonst der
+      Exit-Status stünde, <code class="literal">==== UNPORTED</code> mit der Kennung
+      aus.</p>
+<p class="para">Die beiden Durchgänge unterscheiden sich darin, was nach einem
+      Stopp geschieht. Der Binder beendet seinen Durchlauf: Jede Schleife
+      über Kinder fragt <code class="function">is_unported</code> und kehrt zurück
+      (<a class="xref" href="dev-checker.html#dev-checker-binder-stops">Abschnitt 8.10.2</a>). Der Checker macht weiter
+      (<a class="xref" href="dev-checker.html#dev-checker-goes-on">Abschnitt 8.10.3</a>): Er zählt jeden Stopp in
+      <code class="property">unported_<wbr>count</code> und hängt jeden als
+      <code class="classname">StopEvent</code> an <code class="property">stop_log</code> an,
+      und ein Aufrufer, der wissen muss, ob unter seinem eigenen Aufruf
+      etwas angehalten hat, vergleicht <code class="function">unported_mark</code>
+      vorher und nachher.</p>
+<p class="para">An wie vielen Stellen angehalten werden kann, zählt man in den
+      Quellen, ohne die Kommentare:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/binder.scaly | grep -c <span class="s">'record_unported("'</span>
+grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>/tscaly/checker.scaly | grep -c <span class="s">'record_unported("'</span></code></pre>
+<pre class="screen">
+16
+275</pre>
+<p class="para">Nicht jede davon ist ein Konstrukt, das auf seine Portierung
+      wartet. Einige stehen dort, wo die Referenz selbst in Panik gerät –
+      der letzte Zweig eines Switch, der nicht erreicht werden kann, ein
+      Symbol, dessen Elternsymbol nicht passt –, und ein Stopp ist das, was
+      eine Portierung an dieser Stelle sagen kann. Eine weitere Stelle im
+      Checker reicht einen Stopp weiter, den sie bekommen hat: die Kennung,
+      mit der eine Modulauflösung geantwortet hat.</p>
+<p class="para"><span id="dev-checker-unported-indexterm-4" class="indexterm"></span>Zwei
+      Instrumente lesen das Protokoll. Ist die Umgebungsvariable
+      <code class="envar">TSCALY_<wbr>DEBUG_<wbr>STOPS</code> gesetzt, gibt ein Programm jeden
+      Stopp einer Prüfung als eine Zeile <code class="literal">stop</code> mit Kennung
+      und Detail aus (<code class="function">print_<wbr>new_<wbr>stops</code>); der Checker
+      selbst gibt nichts aus. Und
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code> zählt die Stopps
+      eines ganzen Korpus nach Kennung, und zwar alle, nicht nur den ersten
+      jeder Einheit: Eine Stelle, die viele Einheiten erst erreichen,
+      nachdem sie anderswo angehalten haben, taucht in keiner Zählung der
+      ersten Stopps auf.</p>
+</section>
+<section id="dev-checker-options" class="section">
+<h2 class="title"><span class="label">8.8. </span>Die Optionen des Checkers</h2>
+<p class="para"><span id="dev-checker-options-indexterm-1" class="indexterm"></span><span id="dev-checker-options-indexterm-2" class="indexterm"></span>Der
+      Checker der Referenz hält die Compiler-Optionen und liest sie, wo er
+      sie braucht. Hier stehen sie an zwei Stellen.</p>
+<p class="para">Die Optionen, die der prüfende Code überall liest, sind
+      Speicherzellen des Moduls, die vor dem Record deklariert sind:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">shared</span> checker_strict_null_checks: bool <span class="n">true</span>
+<span class="k">shared</span> checker_exact_optional_property_types: bool <span class="n">false</span>
+<span class="k">shared</span> checker_no_implicit_any: bool <span class="n">true</span></code></pre>
+<p class="para">Es sind 28 (<code class="literal">grep <span class="nb">-c</span> '^shared checker_'</code> über die
+      Datei), und ihre Anfangswerte sind die Konfiguration, unter der das
+      Orakel der Maßstäbe prüft. Gelesen wird eine Speicherzelle durch eine
+      statische Prozedur, die nach ihrer Bedeutung heißt
+      (<code class="methodname">Checker<wbr>.strict_<wbr>null_<wbr>checks</code>,
+      <code class="methodname">Checker<wbr>.no_<wbr>implicit_any</code>), und geschrieben
+      durch einen Setter, entweder für eine einzelne Speicherzelle
+      (<code class="methodname">Checker<wbr>.set_<wbr>strict_<wbr>null_<wbr>checks</code>) oder für
+      eine Familie davon (<code class="methodname">Checker<wbr>.set_<wbr>options</code>,
+      <code class="methodname">Checker<wbr>.set_<wbr>resolution_<wbr>options</code>,
+      <code class="methodname">Checker<wbr>.set_<wbr>report_<wbr>options</code>). Eine Prozedur,
+      die eine solche Speicherzelle schreibt, sagt das hinter ihrem
+      Ergebnistyp, und ebenso jede Prozedur, die sie aufruft, bis hinauf zu
+      <code class="function">main</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> set_strict_null_checks(v: bool) <span class="k">mutable</span> checker_strict_null_checks
+    checker_strict_null_checks := v</code></pre>
+<p class="para">Deshalb tragen <code class="methodname">DriverProgram.load</code>, das
+      die Speicherzellen nach den Optionen einer Kompilierung belegt, und
+      alles, was zwischen dieser Methode und dem Einstieg des Programms
+      liegt, eine Liste von <code class="code">mutable</code>-Namen, die so lang ist wie
+      ein Absatz (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+<p class="para">Die Optionen, die mehr sind als ein Schalter – das Modulformat,
+      die Sprachversion, die Modulauflösung, die Einstellungen für JSX und
+      was darüber entscheidet, wie ein Klassenfeld erzeugt wird –, sind
+      Felder des Checkers (<code class="property">module_kind</code>,
+      <code class="property">language_<wbr>version</code>,
+      <code class="property">module_<wbr>resolution_kind</code>,
+      <code class="property">legacy_<wbr>decorators</code>,
+      <code class="property">isolated_<wbr>modules</code> und ihresgleichen).
+      <code class="methodname">Checker<wbr>.create_ex</code> gibt ihnen die Werte einer
+      Konfiguration, in der nichts angegeben ist, und
+      <code class="methodname">DriverProgram<wbr>.apply_<wbr>checker_<wbr>options</code>
+      überschreibt sie für jeden Checker, der angelegt wird.</p>
+</section>
+<section id="dev-checker-pool" class="section">
+<h2 class="title"><span class="label">8.9. </span>Mehrere Checker zugleich</h2>
+<p class="para"><span id="dev-checker-pool-indexterm-1" class="indexterm"></span><span id="dev-checker-pool-indexterm-2" class="indexterm"></span>Ein
+      Checker prüft zu jeder Zeit nur eine Datei: Der Treiber wählt eine Datei aus
+      (<code class="function">select_<wbr>program_file</code>) und fragt nach ihren
+      Diagnosen, Datei für Datei. Wie die Referenz kann der Treiber mehrere
+      Checker an einem Programm arbeiten lassen; die Datei Nummer
+      <var class="replaceable">i</var> geht dann an den Checker
+      <var class="replaceable">i</var> modulo der Anzahl der Checker
+      (<code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code>). Alle lesen
+      dieselben Bäume, Symbole und Flussgraphen, die nicht mehr geschrieben
+      werden, sobald die Dateien gebunden sind, abgesehen von dem Wenigen,
+      das bei der ersten Frage angelegt wird
+      (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.10</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>); jeder hat seine eigene
+      Speicherseite, seine eigenen Typen und seine eigenen Link-Tabellen.
+      Der Pool ist in jedem Programm der Maßstäbe ausgeschaltet und dort
+      eingeschaltet, wo ein Treiber ihn einschaltet
+      (<code class="function">enable_<wbr>checker_pool</code>, wie es
+      <code class="filename made">tscaly_exec</code> unter
+      <code class="option"><span class="nb">--b</span>ench-<wbr>batch</code> tut); dann gibt es vier Checker, unter
+      der Option <code class="option">singleThreaded</code> nur einen. Die Routine
+      fragt auch nach der Option <code class="option">checkers</code>, aber so, wie das
+      Programm läuft, ändert diese Option die Anzahl nicht
+      (<a class="xref" href="user-command-line.html#user-command-line-environment">Abschnitt 2.9, „Die Umgebung“ im Buch <cite>Benutzerhandbuch</cite></a>). Die
+      Umgebungsvariable <code class="envar">TSCALY_<wbr>CHECKERS</code> legt die Anzahl fest,
+      ob der Pool eingeschaltet ist oder nicht, und es gibt nie mehr Checker
+      als Dateien (<code class="methodname">DriverProgram<wbr>.pool_size</code>). Wie
+      der Speicher unter ihnen aufgeteilt ist und was das Ganze sicher
+      macht, steht in <a class="xref" href="dev-memory.html">Kapitel 5</a>; die Regeln, die der Code
+      des Checkers selbst dafür einhält, sind
+      <a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.10</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Abschnitt 8.10.11</a> und
+      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>.</p>
+</section>
+<section id="dev-checker-must" class="section">
+<h2 class="title"><span class="label">8.10. </span>Was gelten muss</h2>
+<section id="dev-checker-said" class="section">
+<h3 class="title"><span class="label">8.10.1. </span>Was nicht portiert ist, hält an und sagt es; es antwortet nie</h3>
+<p class="para"><span id="dev-checker-said-indexterm-1" class="indexterm"></span>Ein
+        Zweig der Referenz, den die Portierung nicht hat, ruft
+        <code class="function">record_<wbr>unported</code> mit einer eigenen Kennung auf.
+        Er fällt nicht in den allgemeinen Fall durch, und er antwortet auch
+        nicht mit einer Vorgabe. Der Grund liegt in dem, was die Suite
+        misst: Ein Dump, der wohlgeformt und in einer Zeile falsch ist,
+        sieht nach einem Mangel an anderer Stelle aus, und eine Einheit, der
+        stillschweigend ein Symbol oder eine Diagnose fehlt, kann sogar
+        übereinstimmen, wenn auch die Referenz dort keine hat. Durch einen
+        Stopp zählt die Einheit als nicht portiert, was das Laufskript als
+        eigene Zahl neben den Übereinstimmungen ausgibt
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>), und die Kennung sagt, welcher Zweig
+        zu schreiben ist. Eine Kennung ist ein kurzer Name der Stelle, so
+        eindeutig, dass eine Suche ihn findet; das Detail ist die Art des
+        Knotens, wenn das hilft.</p>
+<p class="para">Das sichern die drei Spalten jedes Maßstabs: Eine Einheit ist
+        eine Übereinstimmung, nicht portiert oder ein Fehlschlag, und nur
+        ein Eintrag in
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code> entschuldigt
+        einen Fehlschlag.</p>
+</section>
+<section id="dev-checker-binder-stops" class="section">
+<h3 class="title"><span class="label">8.10.2. </span>Der Binder beendet seinen Durchlauf beim ersten Stopp</h3>
+<p class="para"><code class="methodname">Binder<wbr>.record_<wbr>unported</code> bewahrt den
+        ersten Stopp auf, und <code class="methodname">Binder.bind</code>,
+        <code class="function">bind_each_<wbr>child</code> und
+        <code class="function">bind_each</code> kehren zurück, sobald
+        <code class="function">is_unported</code> mit wahr antwortet. Wird ein Baum
+        über ein Konstrukt hinaus gebunden, das niemand implementiert hat,
+        sagen seine Tabellen dahinter nichts mehr; ein zweiter Stopp wäre
+        also ein Bericht über einen Zustand, den die Referenz nie erreicht.
+        Aus demselben Grund führt
+        <code class="function">bind_source_<wbr>file_ex</code> nach einem Stopp den
+        aufgeschobenen Durchgang nicht aus: Der Stopp hat die
+        Container-Register so hinterlassen, wie sie gerade standen. Wer den
+        Binder um eine Schleife über Kinder ergänzt, fragt darin
+        <code class="function">is_unported</code>.</p>
+<p class="para">Die beiden Funktionen
+        <code class="function">kind_has_<wbr>unported_<wbr>bind_arm</code> und
+        <code class="function">kind_has_<wbr>unported_<wbr>bind_<wbr>children_arm</code> bleiben,
+        obwohl sie bei keiner Art von Knoten mehr zu einem Stopp führen. Sie
+        sind die
+        Stelle, an der die Zweige der beiden Switches der Referenz einzeln
+        durchgegangen wurden, und sie werden erneut mit der Referenz
+        verglichen, wenn ein neuerer Commit übernommen wird
+        (<a class="xref" href="dev-upstream.html">Kapitel 11</a>): Einen Zweig, der in der Referenz
+        hinzukommt, bemerkt kein Test, weil eine Art, die niemand bindet,
+        nichts hervorbringt.</p>
+</section>
+<section id="dev-checker-goes-on" class="section">
+<h3 class="title"><span class="label">8.10.3. </span>Der Checker macht nach einem Stopp weiter, und ein Aufrufer fragt die Marke</h3>
+<p class="para"><span id="dev-checker-goes-on-indexterm-1" class="indexterm"></span><code class="methodname">Checker<wbr>.record_<wbr>unported</code>
+        beendet nie einen Durchlauf.
+        <code class="function">check_<wbr>source_<wbr>elements</code> prüft jede Anweisung der
+        Datei, was immer die Anweisungen davor getan haben, und
+        <code class="function">check_<wbr>source_file</code> führt danach die
+        aufgeschobenen Prüfungen aus. Auch die Referenz prüft jede
+        Anweisung, und die Diagnosen, die nach einem Stopp gefunden werden,
+        werden weiterhin verglichen:
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> prüft,
+        dass die Diagnosen, die die Portierung für eine Einheit ausgibt, ob
+        angehalten oder nicht, in der Liste der Referenz in derselben
+        Reihenfolge vorkommen. Was ein Stopp aber ungültig macht, ist der
+        Wert, den eine Funktion gerade zurückgeben wollte. Eine Funktion, die etwas
+        aufruft, was anhalten kann, nimmt deshalb vor dem Aufruf
+        <code class="function">unported_mark</code> und vergleicht danach. Hat sich
+        die Marke bewegt, kehrt die Funktion zurück, ohne das Ergebnis zu
+        verwenden:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> um24 <span class="n">this</span>.unported_mark()
+<span class="k">let</span> f file
+<span class="k">if</span> f &#60;&#62; <span class="n">null</span>
+{
+    <span class="n">this</span>.check_external_module_exports(f <span class="k">as</span> ref[AstNode])
+    <span class="n">this</span>.register_for_unused_identifiers_check(f <span class="k">as</span> ref[AstNode])
+}
+<span class="k">if</span> <span class="n">this</span>.unported_mark() &#60;&#62; um24
+    <span class="k">return</span></code></pre>
+<p class="para">Die Marke ist die Anzahl aller Stopps und nicht das Flag des
+        ersten, denn die Frage lautet „Hat dieser Aufruf angehalten?“ und
+        nicht „Hat diese Datei angehalten?“. Eine Antwort, die als
+        unvollständig im Memo steht, muss die Marke wieder bewegen, wenn sie
+        aus dem Memo gelesen wird, ohne dass ein zweiter Stopp vermerkt
+        wird; dafür gibt es <code class="function">replay_<wbr>stop_mark</code>. Eine
+        Funktion, die die Marke nicht beachtet, behandelt ein null, das
+        „nicht portiert“ bedeutet, als bedeutete es „es gibt keines“,
+        arbeitet damit weiter und meldet dann womöglich etwas, was die
+        Referenz nicht meldet.</p>
+</section>
+<section id="dev-checker-bind-order" class="section">
+<h3 class="title"><span class="label">8.10.4. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</h3>
+<p class="para"><span id="dev-checker-bind-order-indexterm-1" class="indexterm"></span>Die
+        Reihenfolge, in der der Binder die Knoten besucht, entscheidet über
+        die Reihenfolge, in der Symbole angelegt und Diagnosen gemeldet
+        werden, und beide werden verglichen. Für die meisten Arten ist es
+        die Reihenfolge von <code class="methodname">AstNode<wbr>.child_at</code>. Wenn
+        die Referenz anders bindet, hat
+        <code class="function">bind_children_<wbr>dispatch</code> einen Zweig, der es
+        macht wie die Referenz: Bei den Anweisungen einer Quelldatei, eines
+        Blocks und eines Modulblocks werden die Funktionsdeklarationen
+        zuerst gebunden
+        (<code class="function">bind_each_<wbr>statement_<wbr>functions_<wbr>first</code>); der Name
+        eines Parameters wird nach seinem Typ und seinem Initialisierer
+        gebunden (<code class="function">bind_parameter_flow</code>) und ebenso der
+        eines Bindungselements; bei einer destrukturierenden Zuweisung, die
+        in einem anderen Zuweisungsmuster steht, wird der rechte Operand vor
+        dem linken gebunden
+        (<code class="function">bind_destructuring_<wbr>assignment_flow</code>). Ein
+        Zweig, der hinzukommt oder geändert wird, wird zuerst auf die
+        Reihenfolge seiner Kinder hin mit dem Zweig der Referenz
+        verglichen.</p>
+<p class="para">Das sichern der Maßstab des Binders, der die Deklarationen eines
+        Symbols und die Diagnosen des Bindens in der Reihenfolge ausgibt, in
+        der der Binder sie hinzugefügt hat, und der Maßstab des
+        Flussgraphen, der für jeden Knoten den Fluss ausgibt, in dem er
+        gebunden wurde, und für jeden Flussknoten dessen Vorgänger in ihrer
+        Reihenfolge. Keiner der beiden nummeriert Symbole oder Flussknoten
+        danach, wann sie angelegt wurden: Beide nummerieren sie danach, wo
+        der eigene Durchlauf des Dumps auf sie trifft.</p>
+</section>
+<section id="dev-checker-unreachable" class="section">
+<h3 class="title"><span class="label">8.10.5. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</h3>
+<p class="para"><span id="dev-checker-unreachable-indexterm-1" class="indexterm"></span>Ein
+        Binder legt genau einen Knoten mit
+        <code class="constant">FlowFlagsUnreachable</code> an, sein
+        <code class="property">unreachable_flow</code>, und zwar dann, wenn er selbst
+        erzeugt wird; nirgendwo sonst wird dieses Bit gesetzt. Die Frage
+        „Ist dieser Code erreichbar?“ geht über
+        <code class="function">flow_is_<wbr>unreachable</code>, und diese Funktion prüft
+        das Flag. Die Referenz fragt manchmal das Flag und manchmal, ob der
+        aktuelle Fluss dieser eine Knoten ist, und beides stimmt nur
+        überein, weil es einen einzigen Träger gibt. Ein zweiter Knoten mit
+        dem Bit oder ein Vergleich nach der Identität mit einem Fluss, der
+        null sein kann, ließe den Graphen hinter einem <code class="literal">return</code>
+        weiterwachsen.</p>
+<p class="para">Zur selben Regel gehören zwei Reihenfolgen.
+        <code class="methodname">Binder.bind</code> schreibt den aktuellen Fluss in
+        das Fach eines Bezeichners, bevor die Kinder gebunden werden, und
+        <code class="function">bind_children</code> leert das Fach bei einem Knoten
+        in unerreichbarem Code wieder und setzt an ihm
+        <code class="constant">NodeFlagsUnreachable</code>, wenn er von einer Art
+        ist, die ausgeführt werden könnte. Nimmt man das Leeren heraus, weil
+        es „keine Rolle spielen kann“, steht in der Ausgabe ein Fach, das
+        die Referenz nicht hat. Das sichert der Maßstab des Flussgraphen, dessen Zeilen
+        <code class="literal">f</code> und <code class="literal">r</code> diese Fächer und Flags
+        sind.</p>
+</section>
+<section id="dev-checker-symbol-id" class="section">
+<h3 class="title"><span class="label">8.10.6. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</h3>
+<p class="para"><span id="dev-checker-symbol-id-indexterm-1" class="indexterm"></span>Die
+        Referenz nummeriert ein Symbol erst, wenn zum ersten Mal jemand nach
+        seiner ID fragt. Die Nummer kommt aus einem einzigen Zähler des
+        Prozesses, und ein Symbol, nach dem niemand fragt, hat keine.
+        <code class="methodname">Symbol.id_of</code> macht es ebenso: Die Methode
+        antwortet mit der <code class="property">id</code>, wenn sie vergeben ist,
+        und nimmt sonst unter einer Sperre die nächste Nummer. Dass die
+        Nummer erst so spät vergeben wird, ist zu sehen, denn die ID einer
+        Klasse geht in den Namen jedes ihrer privaten Member ein
+        (<code class="function">private_<wbr>identifier_name</code>): Eine Nummerierung
+        beim Anlegen verschöbe die Namen in jeder Klasse nach der ersten,
+        und eine doppelte Nummerierung gäbe einer Klasse zwei Namen. Ein
+        Programm, das mehrere Einheiten in einem Prozess als Dump ausgibt,
+        stellt den Zähler vor jeder zurück
+        (<code class="function">reset_<wbr>symbol_ids</code>), wie es auch die Seite der
+        Referenz tut, damit die Namen einer Einheit nicht von den Einheiten
+        davor abhängen.</p>
+<p class="para">Die <code class="property">link_ordinal</code> ist eine andere Nummer und
+        darf nicht anstelle der ID verwendet werden: Sie wird beim Anlegen
+        vergeben, wird nie ausgegeben und dient nur als Index
+        (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.10</a>). Das sichert der Maßstab
+        des Binders, der die Namen der Symbole vergleicht.</p>
+</section>
+<section id="dev-checker-interned" class="section">
+<h3 class="title"><span class="label">8.10.7. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</h3>
+<p class="para"><span id="dev-checker-interned-indexterm-1" class="indexterm"></span>Zwei
+        Typen sind derselbe Typ, wenn sie dasselbe Objekt sind. Ob eine
+        Union einen Typ schon enthält, ob ein Literaltyp die frische Form
+        eines anderen ist, ob der statische Typ einer Klasse der ihrer Basis
+        ist: All das sind Vergleiche von Referenzen. Den Literaltyp einer
+        Zeichenkette, einer Zahl und einer großen Ganzzahl legen deshalb nur
+        <code class="function">get_string_<wbr>literal_type</code>,
+        <code class="function">get_number_<wbr>literal_type</code> und
+        <code class="function">get_bigint_<wbr>literal_type</code> an. Ebenso entsteht der
+        Literaltyp eines Enum-Members nur in
+        <code class="function">get_enum_<wbr>literal_type</code>, eine Union, die als
+        Antwort dient, nur in
+        <code class="function">get_union_<wbr>type_<wbr>from_<wbr>sorted_list</code>, wohin
+        <code class="function">get_union_type</code> und deren Form mit
+        <code class="literal">_ex</code> am Ende führen, und eine Intersection nur in
+        <code class="function">get_intersection_<wbr>type_ex</code>. Jede dieser
+        Prozeduren sieht in ihrer Tabelle nach, bevor sie einen Typ anlegt.
+        Die frische Form eines Literaltyps wird einmal angelegt und am
+        regulären Typ vermerkt
+        (<code class="function">get_fresh_<wbr>type_<wbr>of_<wbr>literal_type</code>). Eine Art von
+        Union entsteht an der Tabelle vorbei, hier wie in der Referenz: der
+        Ursprung, der nur festhält, woraus eine andere Union entstanden ist.
+        Wird ein Typ einer der genannten Arten an seiner Tabelle vorbei
+        angelegt, ist er ein zweites Objekt für denselben Wert, und jede Prüfung, die fragt,
+        ob eine Union einen Typ enthält oder ob zwei Typen derselbe sind,
+        antwortet dann mit Nein, ohne einen Stopp und ohne jedes andere
+        Zeichen.</p>
+<p class="para">Dasselbe gilt für das Memo eines Links: Nach dem Typ, für den
+        ein Typknoten steht, und nach dem statischen Typ einer Klasse wird
+        mehr als einmal gefragt, und es muss jedes Mal dasselbe Objekt sein;
+        die erste Antwort wird deshalb in die Zeile geschrieben, und spätere
+        Fragen lesen sie dort.</p>
+<p class="para">Das sichert der Maßstab des Checkers durch die Namen der Typen
+        und durch die Diagnosen, die entstehen, wenn die Identität zweier
+        Typen verfehlt wird.</p>
+</section>
+<section id="dev-checker-fresh-flags" class="section">
+<h3 class="title"><span class="label">8.10.8. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</h3>
+<p class="para"><code class="function">new_type</code> löscht aus dem, was der Aufrufer
+        übergibt, drei Objekt-Flags:
+        <code class="constant">ObjectFlagsMembersResolved</code>,
+        <code class="constant">ObjectFlagsCouldContainTypeVariables</code> und
+        <code class="constant">ObjectFlagsCouldContainTypeVariablesComputed</code>.
+        Sie sagen, was über einen Typ schon berechnet ist, und über einen
+        neuen ist noch nichts berechnet. Ein Erzeuger, der die Flags des
+        Typs kopiert, den er instanziiert, legte sonst einen Typ an, der
+        aufgelöste Member behauptet und dort, wo sie stehen müssten, eine
+        Nullreferenz hat. Was daraus folgt, sagt der Kommentar an der
+        Maske: In der Referenz liest sich das als leerer Objekttyp; hier
+        findet der Typ-Printer keine Member, und der Dump verliert eine
+        Zeile, ohne einen Stopp und ohne eine Diagnose. Wer eine neue Art
+        einführt, einen Typ anzulegen, geht über
+        <code class="function">new_type</code> und baut den Record nicht
+        selbst.</p>
+</section>
+<section id="dev-checker-write-back" class="section">
+<h3 class="title"><span class="label">8.10.9. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</h3>
+<p class="para"><span id="dev-checker-write-back-indexterm-1" class="indexterm"></span>Die
+        Referenz hält einen Zeiger auf die Nutzdaten eines Typs und weist
+        einem Feld darin etwas zu. Hier bindet ein <code class="code">when</code>, das
+        einen Zweig von <code class="classname">TypeData</code> bindet, eine Kopie.
+        Ein Fach der Nutzdaten wird deshalb in drei Schritten geschrieben –
+        den Zweig kopieren, die Kopie ändern, den ganzen Zweig
+        zurückschreiben:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">choose</span> t.data
+    <span class="k">when</span> l: Literal
+    {
+        <span class="k">var</span> d l
+        d.regular_type := rt
+        t.data := TypeData.Literal(d)
+    }</code></pre>
+<p class="para">Eine Zuweisung an ein Feld des gebundenen Namens leistet das
+        nicht, und der Compiler lehnt sie ab
+        (<a class="xref" href="dev-port.html#dev-port-payload">Abschnitt 4.3.2</a>). Die Kommentare an den Settern
+        sind älter und sagen, was eine solche Zuweisung vorher bewirkte:
+        Sie schrieb dorthin, wohin die ersten acht Bytes der Nutzdaten
+        zeigten. Für jedes Fach, das erst später gefüllt wird, gibt es einen
+        Setter dieser Gestalt
+        (<code class="function">set_literal_<wbr>regular_type</code>,
+        <code class="function">set_literal_<wbr>fresh_type</code>), und ein neues Fach
+        bekommt ebenfalls einen. Die Zweige, die als Referenz gehalten
+        werden, sind die Ausnahme, die aus derselben Tatsache folgt: Wird
+        eine solche Referenz kopiert, so wird nicht kopiert, worauf sie
+        zeigt; ein Feld von <code class="classname">InterfaceTypeData</code> oder
+        <code class="classname">UnionTypeData</code> wird daher unmittelbar über sie
+        geschrieben.</p>
+</section>
+<section id="dev-checker-own-tables" class="section">
+<h3 class="title"><span class="label">8.10.10. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</h3>
+<p class="para"><span id="dev-checker-own-tables-indexterm-1" class="indexterm"></span>Die Bäume
+        und die Symbole des Binders sind allen Checkern eines Programms
+        gemeinsam. Ein Checker schreibt nichts von dem, was er findet, an
+        diese Bäume und Symbole: Der Typ eines Symbols, das Symbol, zu dem
+        ein Name aufgelöst wurde, ob ein Knoten geprüft ist, welche
+        Bedeutungen eines Symbols referenziert wurden
+        (<code class="property">symbol_<wbr>reference_<wbr>kinds</code>) – das sind Zeilen in
+        den eigenen Tabellen des Checkers, gefunden über die
+        <code class="property">link_ordinal</code> des Knotens oder des Symbols oder,
+        in den meisten Tabellen, über dessen Adresse
+        (<a class="xref" href="dev-port.html#dev-port-links">Abschnitt 4.3.25</a>). Ein Feld am gemeinsamen Objekt
+        wäre billiger und falsch: Die Prüfung eines Checkers auf unbenutzte
+        Bezeichner sähe die Verwendungen, die ein anderer Checker gefunden
+        hat, und das Ergebnis hinge davon ab, welcher zuerst lief. Die
+        beiden Zahlen, die doch an ein gemeinsames Objekt geschrieben
+        werden, die Link-Ordnungszahl eines Knotens und die ID eines
+        Symbols, werden jeweils einmal unter einer Sperre vergeben und
+        danach nur noch gelesen.</p>
+<p class="para">Eine neue Tatsache über einen Knoten oder ein Symbol bekommt ein
+        Fach in einer vorhandenen Zeile oder eine neue Tabelle des Checkers
+        mit einer Zugriffsfunktion, die die Zeile bei der ersten Frage
+        anlegt; sie wird kein Feld von <code class="classname">AstNode</code> oder
+        <code class="classname">Symbol</code>. Kein Maßstab lässt mehr als einen
+        Checker laufen, also sichert keiner diese Regel. Sichern kann sie
+        ein Szenario, das <code class="filename made">tscaly_exec</code>
+        zweimal nachspielt, einmal mit <code class="envar">TSCALY_<wbr>CHECKERS</code> auf 1
+        und einmal mit einer größeren Zahl: Solange die Regel eingehalten
+        ist, bestehen die beiden Antworten aus denselben Bytes
+        (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
+</section>
+<section id="dev-checker-shared-cells" class="section">
+<h3 class="title"><span class="label">8.10.11. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</h3>
+<p class="para">Die Speicherzellen <code class="literal">checker_...</code> sind als
+        <code class="code">shared</code> deklariert. Eine Speicherzelle eines Moduls, die
+        <code class="code">mutable</code> ist, gehört dem Thread: Ein Checker in einem
+        zweiten Thread läse den Anfangswert und nicht die Option des
+        Programms und prüfte unter einer anderen Konfiguration als sein
+        Nachbar, ohne jedes Zeichen dafür. Geschrieben werden die
+        Speicherzellen im Hauptthread, in
+        <code class="methodname">DriverProgram.load</code> und in den
+        Dump-Programmen, bevor ein Checker prüft; von da an werden sie nur
+        noch gelesen. Eine neue Option, die der prüfende Code liest, ist
+        eine neue Speicherzelle mit <code class="code">shared</code>, einer lesenden
+        Prozedur und einem Setter, und sie wird an denselben Stellen belegt
+        wie die anderen; eine Option, die eine Eigenschaft eines einzelnen
+        Checkers ist, ist ein Feld und wird in
+        <code class="methodname">DriverProgram<wbr>.apply_<wbr>checker_<wbr>options</code>
+        belegt.</p>
+</section>
+<section id="dev-checker-enter-shared" class="section">
+<h3 class="title"><span class="label">8.10.12. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</h3>
+<p class="para"><span id="dev-checker-enter-shared-indexterm-1" class="indexterm"></span>An
+        einigen wenigen Stellen schreibt das Prüfen doch in den gemeinsamen
+        Zustand: Eine Modulauflösung füllt die Caches von
+        <code class="classname">ProgramFiles</code>, die erst bei Bedarf entstehen;
+        für den Vorschlag in einer Fehlermeldung wird geprüft, ob Dateien
+        vorhanden sind; das JSDoc einer Datei wird bei der ersten Frage
+        geparst; ein Binder, der allen Checkern gemeinsam ist, vermerkt
+        einen Stopp. All das geschieht zwischen <code class="function">enter_<wbr>shared</code> und
+        <code class="function">leave_<wbr>shared</code>, mit einem einzigen Spinlock für
+        alle diese Stellen. Nichts, was unter der Sperre läuft, darf sie
+        noch einmal nehmen: Eine Prozedur, die die Sperre nimmt und aus
+        einer anderen aufgerufen wird, die sie schon hält, wartet ewig. Was
+        oft gelesen und erst bei Bedarf aufgebaut wird – der Index der
+        Knotenlisten einer Datei, ihre Zeilenanfänge –, kommt nicht unter
+        die Sperre; der Treiber baut es für jede Datei auf, bevor die
+        Checker anlaufen
+        (<code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code>). Eine neue
+        Tabelle an einem Baum oder einem Binder, die erst bei Bedarf
+        entsteht, kommt entweder zu dieser Vorbereitung hinzu oder unter die
+        Sperre.</p>
+</section>
+<section id="dev-checker-sorted" class="section">
+<h3 class="title"><span class="label">8.10.13. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</h3>
+<p class="para"><span id="dev-checker-sorted-indexterm-1" class="indexterm"></span><code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code>
+        ruft am Ende <code class="function">sort_by_<wbr>position</code> für die Liste
+        auf. Der Checker findet Diagnosen in der Reihenfolge seines
+        Durchlaufs, die der aufgeschobenen Prüfungen am Ende; die Antwort
+        der Referenz ist nach Position, Ende und Code sortiert, und die der
+        Portierung muss es ebenso sein, sonst weicht jede Einheit mit zwei
+        Diagnosen von der Referenz ab, und zwar so, dass es nach einer
+        falschen Spanne aussieht. Holt ein Aufrufer Diagnosen auf anderem
+        Weg als über <code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code> aus
+        der Liste, muss er sie selbst sortieren.</p>
+<p class="para">Das ist zweifach gesichert:
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checktypes.py</code> prüft auf
+        der Seite der Referenz, dass die Zeilen <code class="literal">C</code> eines
+        Dumps nicht rückwärts laufen, und
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> prüft, dass
+        sich die Zeilen der Portierung in denen der Referenz in derselben
+        Reihenfolge wiederfinden, woran eine Liste in der Reihenfolge des
+        Entdeckens scheitert.</p>
+</section>
+<section id="dev-checker-append" class="section">
+<h3 class="title"><span class="label">8.10.14. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</h3>
+<p class="para">Alle Prozeduren, die etwas melden, enden in
+        <code class="function">add_diagnostic_<wbr>direct_with</code> oder
+        <code class="function">add_diagnostic_<wbr>at_<wbr>node_with</code>, und nichts sonst
+        hängt etwas an <code class="property">diagnostics</code> an. Die beiden tun,
+        was in der Referenz die eine Stelle tut, an der angehängt wird: Sie
+        verwerfen eine Diagnose, die entsteht, während der Typ-Printer in
+        sich selbst verschachtelt ist
+        (<code class="property">serialization_<wbr>level</code> bei zwei oder mehr), denn
+        wird ein Typ für eine Meldung ausgegeben, können dabei Fragen
+        gestellt werden, die ihrerseits etwas melden; und sie versehen die Diagnose mit dem Index
+        der Datei, in der ihr Knoten liegt, woran der Treiber erkennt, zu
+        welcher Datei sie gehört. Wer unmittelbar anhängt, behält Diagnosen,
+        die die Referenz fallen lässt, und ordnet eine Diagnose einer
+        anderen Datei bei der ein, die gerade geprüft wird.</p>
+</section>
+<section id="dev-checker-owned-text" class="section">
+<h3 class="title"><span class="label">8.10.15. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</h3>
+<p class="para">Der Name eines Symbols und der Text eines Literaltyps sind
+        Slices: ein Zeiger und eine Länge, die nichts darüber sagen, wie
+        lange die Bytes leben. Der Binder darf sie borgen, weil der
+        Quelltext so lange lebt wie der Baum. Auch der Checker bildet Namen
+        – den einer Zahl, die als Name einer Eigenschaft dient, den eines
+        spät gebundenen Members –, und einige seiner Aufrufer schreiben
+        einen solchen Namen in einen Puffer auf ihrem eigenen Stack.
+        <code class="function">get_string_<wbr>literal_type</code> kopiert deshalb den
+        Text jedes String-Literaltyps, den die Prozedur anlegt
+        (<code class="function">copy_name_<wbr>to_page</code>), und nur beim Anlegen,
+        einmal für jedes verschiedene Literal. Eine Tabelle, die das Slice
+        des Aufrufers behielte, enthielte einen Namen, der sich ändert,
+        sobald der Stack wieder benutzt wird. Der Kommentar an der Funktion
+        beschreibt den Fehler: Ein Typ wird bei einer ganzen Einheit mit
+        anderen Zeichen ausgegeben, bei den wenigen Zeilen rund um die
+        Stelle dagegen richtig.</p>
+<p class="para">Dieselbe Sorgfalt braucht eine
+        <code class="classname">SymbolTable</code>: Ihre Blöcke von Einträgen werden
+        auf der Speicherseite der Tabelle angelegt und nicht auf der
+        Speicherseite dessen, der einen Eintrag hinzufügt. Liegt ein Block
+        nämlich auf einer Speicherseite, die kürzer lebt als die Tabelle, so
+        zeigt die Tabelle danach ins Nichts.</p>
+</section>
+</section>
+<section id="dev-checker-tests" class="section">
+<h2 class="title"><span class="label">8.11. </span>Die Tests</h2>
+<p class="para"><span id="dev-checker-tests-indexterm-1" class="indexterm"></span><span id="dev-checker-tests-indexterm-2" class="indexterm"></span><span id="dev-checker-tests-indexterm-3" class="indexterm"></span>Drei
+      der Maßstäbe von <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>run.sh</code>
+      sichern, was dieses Kapitel beschreibt; das Laufskript nennt ihre
+      Artefakte <code class="literal">symbols</code>, <code class="literal">flow</code> und
+      <code class="literal">types</code>. Die Seite der Referenz ist bei jedem ein
+      kleines Go-Programm, das innerhalb des Moduls der Referenz gebaut wird
+      – <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>symbols.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>flow.go</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>types.go</code> –, und die
+      Seite der Portierung ist eines der Dump-Module; jedes Format wird also
+      von zwei Programmen geschrieben, die füreinander gemacht sind. Der
+      Maßstab des Binders und der des Flussgraphen sind oben beschrieben.
+      Der Dump zum Maßstab des Checkers, aus
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>TypeDump<wbr>.scaly</code>, hat
+      zwei Arten von Zeilen: eine Zeile <code class="literal">C</code> für jede
+      Diagnose der Datei und eine Zeile <code class="literal">T</code> für jeden
+      Knoten, nach dessen Typ der Durchlauf fragt, mit dem die Referenz ihre
+      eigenen Baselines schreibt; dahinter steht der Typ, wie ihn der
+      Typ-Printer schreibt. Für <code class="filename made">narrow.ts</code>
+      beginnt er mit</p>
+<pre class="screen">
+C 117 118 2322
+T 263 0 112 (x: string | number) =&#62; number
+T 79 8 10 (x: string | number) =&#62; number
+T 170 11 29 string | number
+T 79 11 12 string | number</pre>
+<p class="para">und enthält für die beiden Verwendungen von <code class="literal">x</code>,
+      die der Flussgraph unterschieden hat,</p>
+<pre class="screen">
+T 79 80 82 string
+T 79 107 109 number</pre>
+<p class="para">Die einzige Diagnose steht am Namen <code class="literal">n</code>: Die
+      Summe aus einer Zahl und einer Zeichenkette ist eine Zeichenkette und
+      wird einer Variablen zugewiesen, die als Zahl deklariert ist. Eine
+      Einheit stimmt nur überein, wenn beide Arten von Zeilen
+      übereinstimmen; ein Typ, der anders ausgegeben wird, lässt sie also
+      ebenso scheitern wie eine Diagnose, die um ein Zeichen verschoben
+      ist.</p>
+<p class="para">Das Laufskript erstellt diese Dumps für jede Einheit des Korpus
+      mit einem einzigen Programm für alle Artefakte,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>dump<wbr>.scaly</code>; die drei
+      Programme
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>symbols<wbr>.scaly</code>,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>flow<wbr>.scaly</code> und
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>types<wbr>.scaly</code> geben
+      ein einzelnes Artefakt einer einzelnen Datei aus und sind das, was man
+      beim Entwickeln von Hand ausführt. Das Laufskript baut sie nach
+      <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>.
+      <code class="filename made">tscaly_<wbr>types</code> liest die Bibliothek,
+      gegen die es prüft, aus den mitgelieferten Bibliotheken der Referenz
+      unterhalb des Verzeichnisses, in dem es gestartet wird, oder aus der
+      Datei, die die Umgebungsvariable <code class="envar">TSCALY_LIB</code>
+      nennt:</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/out/tscaly_symbols narrow.ts
+packages/tscaly/tests/out/tscaly_flow narrow.ts
+packages/tscaly/tests/out/tscaly_types narrow.ts</code></pre>
+<p class="para">Die Ausgaben in diesem Kapitel sind das, was diese drei Programme
+      für <code class="filename made">narrow.ts</code> ausgeben. Den ganzen
+      Vergleich führt man für einen Teil des Korpus aus, indem man dem
+      Laufskript ein Wort mitgibt; es nimmt dann die Fälle, deren Name
+      dieses Wort enthält (<a class="xref" href="dev-testing.html">Kapitel 3</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">packages/tscaly/tests/run.sh switchExhaustiveNarrowing</code></pre>
+<p class="para">Neben den Maßstäben stehen die Instrumente, die etwas sichern, was
+      kein Dump erreicht, oder die prüfen, dass ein Dump seinen eigenen
+      Vertrag einhält:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkdump.py</code>,
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checkflow.py</code>,
+          <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>checktypes.py</code></dt>
+<dd class="listitem"><p class="para">Jedes dieser Skripte prüft den Dump der Referenz zu seinem
+            Maßstab an den Regeln des Formats selbst – jede Nummer, auf die
+            verwiesen wird, ist definiert, die Nummern sind lückenlos, die
+            Anzahlen stimmen, jede Spanne liegt in der Datei, die Diagnosen
+            sind geordnet – und außerdem, dass zwei Läufe dieselben Bytes
+            ausgeben. Zwei Programme, die einen Dump schreiben und dasselbe
+            Missverständnis teilen, stimmen miteinander überein; diese
+            Skripte sind die dritte Meinung.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code></dt>
+<dd class="listitem"><p class="para">Prüft, dass die Diagnosen jeder Einheit, ob angehalten oder
+            nicht, eine Teilfolge der Diagnosen der Referenz sind
+            (<a class="xref" href="dev-checker.html#dev-checker-goes-on">Abschnitt 8.10.3</a>). Es findet eine
+            Diagnose, die die Portierung erfindet, eine an einer falschen
+            Spanne oder mit einem falschen Code und zwei in der falschen
+            Reihenfolge; eine fehlende kann es nicht finden, das ist Sache
+            des Maßstabs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>stops.sh</code></dt>
+<dd class="listitem"><p class="para">Das Histogramm aller Stopps
+            (<a class="xref" href="dev-checker.html#dev-checker-unported">Abschnitt 8.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>litcheck.sh</code> mit
+          <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>LitCheck<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-checker-tests-indexterm-4" class="indexterm"></span>Prüft
+            an den Funktionen der Referenz selbst
+            (<code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>oracle/<wbr>lits.go</code>), wie
+            der Name eines Literaltyps gebildet wird – ein String-Literal in
+            Anführungszeichen und maskiert, das Literal einer großen
+            Ganzzahl auf seine Dezimalziffern gebracht –, und zwar mit einem
+            eigenen, generierten Korpus. Das Modul ruft die statischen
+            Funktionen des Checkers selbst auf
+            (<code class="function">write_<wbr>string_<wbr>literal_name</code>,
+            <code class="function">pseudo_<wbr>big_<wbr>int_<wbr>digits</code>,
+            <code class="function">write_<wbr>pseudo_<wbr>big_<wbr>int_<wbr>value</code>) und keine Kopie
+            davon, damit es nicht mit sich selbst übereinstimmen
+            kann.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Auf der ersten Stufe des Korpus verglich ein Lauf der drei
+      Maßstäbe dieses Kapitels 1685 Einheiten: Beim Binder und beim
+      Flussgraphen stimmten alle überein, beim Checker 1683; dazu kamen dort
+      eine akzeptierte Abweichung und eine Einheit, zu der die Seite der
+      Referenz keine Antwort geben konnte, und nicht portiert war keine
+      Einheit. Für einen Quellbaum gelten die Zahlen, die das Laufskript für ihn ausgibt
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-base.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Das Paket tsbase: Scanner, Baum und Parser</span></a><a rel="next" class="next" href="dev-emit.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Transformer, Printer und Emitter</span></a></nav>
+</footer>
+</body>
+</html>

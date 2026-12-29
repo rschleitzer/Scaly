@@ -57,9 +57,11 @@
 <li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.11. </span>Die Tests, die es sichern</a></li>
 </ol>
 </nav>
-<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>Vier Shell-Skripte bauen dazy: den Kern für eine Seite, die
-    Beispielseite, die Anwendung, ein Release. Jedes ruft das
-    darunterliegende auf. Keines von ihnen hat eine Konfiguration; was
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>Vier
+    Shell-Skripte bauen dazy. Das erste baut den Kern für eine Seite; das
+    zweite, für die Beispielseite, und das dritte, für die Anwendung, rufen
+    das erste auf und fügen hinzu, was zu ihnen gehört; das vierte, für ein
+    Release, ruft das dritte auf. Keines von ihnen hat eine Konfiguration; was
     sie brauchen, finden sie an festen Stellen oder erfahren es aus der
     Umgebung. Dieses Kapitel sagt, was auf dem Rechner vorhanden sein
     muss, was jedes Skript tut und schreibt und was ein Build, der
@@ -192,7 +194,7 @@ ln -s ../../dazzle/packages/opensp dazy/packages/opensp</code></pre>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>release.sh</code></td>
 <td class="entry">was ein Release enthält, aus den festgelegten Commits gebaut, gepackt und im ausgepackten Zustand getestet</td>
-<td class="entry">alle obigen und die Suiten (<a class="xref" href="dev-release.html">Kapitel 24</a>)</td>
+<td class="entry"><code class="filename">app<span class="nb">/b</span>uild.sh</code>, <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> und die Suiten (<a class="xref" href="dev-release.html">Kapitel 24</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -457,7 +459,8 @@ app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en
       und die HTML-Seiten enthalten nichts, was vom Rechner stammt.
       Auf dem Rechner, auf
       dem dieses Kapitel durchgespielt wurde, setzte das Programm die
-      77 Seiten der drei Bücher in dreieinhalb Sekunden und das Modul
+      77 Seiten der drei englischen Bücher
+      in dreieinhalb Sekunden und das Modul
       unter node in fünf; der Rest eines Builds, dessen Teile das
       Werkzeug in seinem Cache hat, dauert eine Sekunde. Mit den Büchern in zwei
       Sprachen läuft die Satzmaschine viermal statt einmal: Jede Reihe

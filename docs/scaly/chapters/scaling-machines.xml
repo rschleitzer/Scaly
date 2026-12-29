@@ -98,7 +98,7 @@ $ SCALY_CLUSTER=on ./primes
       <xref linkend="scaling-gpu-where"/>): a loop that would take this
       machine less than 20 milliseconds is never offered; the helpers take
       part where, with what their stretches cost there and back, they end
-      it a quarter sooner, and what their stretches took teaches the next
+      it at least a fifth sooner, and what their stretches took teaches the next
       offer. Here the helpers share the cores of one machine and gain
       nothing — the runtime would find that out and keep the loop at home —,
       so the transcript sends it anyway: <code>SCALY_CLUSTER=on</code>
@@ -317,7 +317,7 @@ counts.send(c)      ; error: send builds the message on a page of its own</progr
       <code>acos</code>, <code>pow</code>, <code>hypot</code>,
       <code>cbrt</code>, <code>sinh</code>, <code>cosh</code> and
       <code>tanh</code>, for <code>f64</code> and <code>f32</code>. Their
-      result is the double nearest to the exact value for nearly every
+      result is the floating-point number nearest to the exact value for nearly every
       argument, and never more than about 0.52 units in the last place
       from it. They are generic, so each is made in the program that
       calls it: put in line, and a loop over it can use the processor's

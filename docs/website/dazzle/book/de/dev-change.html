@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 21. Wie eine Änderung entsteht – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="prev" href="dev-books.html" title="Kapitel 20. Wie diese Bücher entstehen">
+<link rel="next" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-change.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-release.html">Teil VI. Releases und die Bücher</a></li><li><span aria-current="page">Kapitel 21. Wie eine Änderung entsteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-books.html" title="Kapitel 20. Wie diese Bücher entstehen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-developer.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-change.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Kapitel 21. </span>Wie eine Änderung entsteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">21.1. </span>Das README ist die Aufstellung dessen, was enthalten ist und was nicht</a></li>
+<li class="section"><a href="dev-change.html#dev-change-standard"><span class="label">21.2. </span>dazzle und die Norm</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-standard-reference"><span class="label">21.2.1. </span>Was ein Dokument und ein Stylesheet bedeuten, entscheidet nicht dazzle</a></li>
+<li class="section"><a href="dev-change.html#dev-change-standard-extension"><span class="label">21.2.2. </span>Was über die Norm hinausgeht, ist eine Erweiterung und wird unter seinem Namen angefordert</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-readers"><span class="label">21.3. </span>Worauf andere sich stützen, wird nicht ohne ein Wort unbrauchbar gemacht</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-readers-what"><span class="label">21.3.1. </span>Die fünf Schnittstellen</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readers-probe"><span class="label">21.3.2. </span>Ein Leser fragt, indem er ausprobiert, also muss sich alles Neue ausprobieren lassen</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readers-first"><span class="label">21.3.3. </span>Was ein Leser braucht, entsteht zuerst hier, und jeden Commit des Hauptbranchs kann jemand bauen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">21.4. </span>Der Quellbaum ist öffentlich</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">21.5. </span>Was ein Commit sagt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-suites"><span class="label">21.6. </span>Welche Suiten nach einer Änderung fällig sind</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>Die Kapitel vor diesem sagen, wie jeder Baustein von dazzle
+    gebaut ist und was in ihm gelten muss. Dieses handelt von dem, was
+    für alle gemeinsam gilt: von den Regeln, nach denen in diesem
+    Repository eine Änderung gleich welcher Art entsteht. Es sind sechs.
+    Das README sagt, was dazzle tut, und eine Änderung wird dort
+    festgehalten. Was ein Dokument und ein Stylesheet bedeuten, bestimmt
+    die Norm, und was dazzle darüber hinaus hat, wird unter seinem Namen
+    angefordert. Andere haben auf der Satzmaschine aufgebaut, und worauf
+    sie sich stützen, das wird nicht ohne ein Wort unbrauchbar gemacht.
+    Der Quellbaum ist öffentlich, und manches gehört nicht hinein. Ein
+    Commit sagt, was jetzt wahr ist. Und nach einer Änderung sind, je
+    nach ihrer Art, bestimmte Suiten fällig.</p>
+<section id="dev-change-readme" class="section">
+<h2 class="title"><span class="label">21.1. </span>Das README ist die Aufstellung dessen, was enthalten ist und was nicht</h2>
+<p class="para"><span id="dev-change-readme-indexterm-1" class="indexterm"></span><span id="dev-change-readme-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> auf der obersten Ebene des
+      Repositorys ist keine Einführung mit einem Link zur Dokumentation.
+      Es ist die Aufstellung zur Satzmaschine, rund siebzehnhundert
+      Zeilen: was jedes Backend tut, was das PDF-Backend setzt und wie,
+      die Kommandozeile, die Programme in einer Seite, der Sprachserver,
+      ein Release, alles in ganzen Sätzen und in den Worten, die ein
+      Benutzer gebrauchen würde. Wurde etwas gemessen, so steht die Zahl
+      dort und dabei, woran sie gemessen wurde. Und wenn jemand etwas
+      erwarten könnte und es nicht finden wird, sagt die Aufstellung
+      auch das, hinter den Wörtern <em class="emphasis">Not here</em> (nicht
+      enthalten) oder mit einem schlichten „is not acted on“ (bleibt
+      ohne Wirkung).</p>
+<p class="para">Dieser letzte Teil ist der ungewöhnliche und der nützlichste.
+      Eine Liste von Leistungsmerkmalen sagt nichts über die Grenzen.
+      „Footnotes at the foot of the page“ (Fußnoten am Fuß der Seite)
+      überlässt es dem Leser, durch Ausprobieren herauszufinden, was bei
+      zwei Spalten geschieht; „Not here: a foot for each column of a
+      column set“ (Nicht enthalten: ein eigener Fuß für jede Spalte eines
+      Spaltensatzes) sagt es.</p>
+<p class="para">Daraus folgt die Regel: <em class="emphasis">Eine Änderung, die eine
+      Fähigkeit hinzufügt, eine wegnimmt oder eine Grenze verschiebt,
+      wird im README festgehalten, im selben Commit.</em> Nicht in
+      einem späteren. Die Aufstellung ist nur lesenswert, wenn sie bei
+      jedem Commit stimmt, und der Commit ist der eine Augenblick, in dem
+      derjenige die Änderung vor Augen hat, der genau weiß, was sich
+      geändert hat. Eine Änderung, die keine Grenze verschiebt – sie
+      behebt einen Fehler in etwas, das die Satzmaschine laut README
+      schon tut –, ändert dort keinen Satz.</p>
+<p class="para">Drei kleinere Aufstellungen folgen eine Ebene tiefer derselben
+      Regel: der Kopf jedes Skripts unter <code class="filename">tools/</code> und
+      <code class="filename">tests/</code>, in dem steht, was das Skript tut, was
+      es braucht und was es überspringt;
+      <code class="filename">editors/<wbr>vscode/<wbr>README.md</code> für die Erweiterung;
+      und <code class="filename">tests/<wbr>sgml/<wbr>README.md</code> für das Korpus des
+      Parsers. Das Benutzerhandbuch folgt dem README, Kapitel für
+      Kapitel, in eigenen Commits
+      (<a class="xref" href="dev-books.html">Kapitel 20</a>).</p>
+</section>
+<section id="dev-change-standard" class="section">
+<h2 class="title"><span class="label">21.2. </span>dazzle und die Norm</h2>
+<p class="para"><span id="dev-change-standard-indexterm-1" class="indexterm"></span>dazzle ist die Implementierung einer Norm, ISO/IEC 10179, und
+      die Portierung einer Implementierung, die zwanzig Jahre lang die
+      Referenz dafür war. Deshalb gibt es auf jede Frage danach, was ein
+      Stylesheet bedeutet, eine Antwort, die keine Meinung ist, und
+      deshalb steht am Anfang jeder Änderung die Frage: Sagt das die
+      Norm, oder ist es etwas, das dazzle eigen ist?</p>
+<section id="dev-change-standard-reference" class="section">
+<h3 class="title"><span class="label">21.2.1. </span>Was ein Dokument und ein Stylesheet bedeuten, entscheidet nicht dazzle</h3>
+<p class="para">Wenn die Norm sagt, was ein Ausdruck ergibt, worauf eine
+        Regel passt oder was ein Merkmal bewirkt, dann tut die
+        Satzmaschine das. Wenn die Norm Spielraum lässt oder ein
+        vorhandenes Stylesheet davon abhängt, wie Jade die Norm gelesen hat,
+        entscheidet das Original: Die C++-Quellen von OpenSP und OpenJade
+        liegen in <code class="filename">upstream/</code>, lassen sich noch bauen
+        und sind die Referenz. Sind sich Portierung und Original nicht
+        einig, was ein Lauf <em class="emphasis">schreibt</em>, dann ist die
+        Portierung im Unrecht, und die Suiten setzen das durch, mit
+        Ausgaben, die das Original erzeugt hat
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>,
+        <a class="xref" href="dev-port.html">Kapitel 4</a>).</p>
+<p class="para">Zweierlei steht mit Absicht außerhalb dieser Regel, und das
+        README nennt beides. Das Backend, das Seiten setzt und PDF
+        schreibt, ist dazzle eigen; das Original hat keines, und die
+        aufgezeichneten Ausgaben dieses Backends stammen von dazzle und
+        wurden angesehen, als sie aufgezeichnet wurden. Und was bei einem
+        <em class="emphasis">falschen</em> Befehl geschieht, bestimmt dazzle:
+        Das Original meldet die meisten Fehler einer Kommandozeile, läuft
+        weiter und endet nach einem Fehler in einem Stylesheet mit
+        Status 0; dazzle lehnt ab, was es nicht verstehen kann, und endet
+        nach jedem Fehler mit 1 (<a class="xref" href="dev-cli.html">Kapitel 16</a>). Hält eine
+        aufgezeichnete Ausgabe dort „Status 0 neben einem Fehler“ fest,
+        so ist diese Ausgabe falsch, nicht die Satzmaschine.</p>
+<p class="para">Was der Satzmaschine von der Norm fehlt, wird gesagt und
+        nicht versteckt: Das Benutzerhandbuch hat ein Kapitel, das die
+        Norm Leistungsmerkmal für Leistungsmerkmal durchgeht
+        (<a class="xref" href="conformance.html">Kapitel 36, „dazzle und die Norm“ im Buch <cite>Benutzerhandbuch</cite></a>), und eine Änderung, die eine
+        Lücke schließt oder eine öffnet, ändert in der folgenden Runde
+        die Quelle dieses Kapitels.</p>
+</section>
+<section id="dev-change-standard-extension" class="section">
+<h3 class="title"><span class="label">21.2.2. </span>Was über die Norm hinausgeht, ist eine Erweiterung und wird unter seinem Namen angefordert</h3>
+<p class="para"><span id="dev-change-standard-extension-indexterm-1" class="indexterm"></span>Die Norm hat eine Tür für das, was sie nicht definiert, und
+        alles, was dazzle der Sprache hinzufügt, geht durch diese Tür.
+        Eine Flow-Objekt-Klasse, ein Merkmal oder eine Prozedur, die
+        nicht aus der Norm stammt, hat einen öffentlichen Bezeichner,
+        und ein Stylesheet fordert sie mit diesem Bezeichner an
+        (<a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1, „Eine Erweiterung anfordern“ im Buch <cite>Benutzerhandbuch</cite></a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> file-copy
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::file-copy"</span>)
+(<span class="k">declare-characteristic</span> page-number-once?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::page-number-once?"</span> <span class="n">#f</span>)
+(<span class="k">define</span> class-known?
+  (<span class="k">or</span> (external-procedure
+        <span class="s">"UNREGISTERED::Dazzle//Procedure::flow-object-class?"</span>)
+      (<span class="k">lambda</span> (identifier) <span class="n">#f</span>)))</code></pre>
+<p class="para">Nichts, was dazzle eigen ist, trägt einen Namen, den die
+        Satzmaschine einfach so kennt. Der Grund sind die anderen
+        Satzmaschinen. Ein Stylesheet, das nur die Norm und solche
+        Deklarationen verwendet, ist ein Stylesheet für jede
+        Satzmaschine, die der Norm entspricht: Kennt eine den Bezeichner
+        nicht, so nimmt sie die Deklaration an und macht so wenig daraus
+        wie möglich. Ein Name, den dazzle von sich aus kennen würde, wäre
+        überall sonst ein Fehler.</p>
+<p class="para">Für eine Erweiterung gelten die folgenden Regeln; nach jeder
+        von ihnen ist eine der vorhandenen Erweiterungen entstanden:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Der Eigentümer im Bezeichner sagt, wem sie
+            gehört.</em> Was dazzle hinzufügt, ist
+            <code class="literal">UNREGISTERED::<wbr>Dazzle</code>. Was Jade, OpenJade
+            oder der Autor eines Backends schon hatte, behält den
+            Bezeichner, den es dort hatte, damit ein dafür geschriebenes
+            Stylesheet hier dasselbe bedeutet. Eine Erweiterung, die eine
+            andere Satzmaschine schon unter einem Namen hat, wird unter
+            diesem Namen übernommen und nicht ein zweites Mal
+            erfunden.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Ein Stylesheet, das sie nicht anfordert, setzt,
+            was es vorher setzte.</em> Eine Erweiterung ändert
+            nichts dadurch, dass es sie gibt. Der Anfangswert eines neuen
+            Merkmals ist das Verhalten der Satzmaschine, bevor es das
+            Merkmal gab. (Tut die Satzmaschine nun, was die Norm sagt,
+            und tat sie es vorher nicht, so ist das etwas anderes: Das
+            darf die Seiten vorhandener Stylesheets verschieben, und das
+            README sagt es in diesem Commit.)</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Sie ist mit den Backends verfügbar, die sie
+            umsetzen.</em> Mit den anderen wird die Deklaration
+            angenommen und bedeutet so wenig wie möglich: Ein Merkmal
+            wird zugelassen und bleibt ohne Wirkung, eine Klasse erzeugt
+            selbst nichts und bringt nur ihren Inhalt hervor. Eine
+            Klasse, die <em class="emphasis">keinen</em> Inhalt aufnimmt, darf
+            man dem nicht überlassen: Wäre sie unbekannt, so würden an ihrer
+            Stelle die Kinder des aktuellen Knotens verarbeitet.
+            Eine solche Klasse ist mit jedem Backend verfügbar und tut
+            nichts, wenn sie dort keine Bedeutung hat; so ist es bei
+            <code class="literal">file<span class="nb">-c</span>opy</code>
+            (<a class="xref" href="dev-fot.html">Kapitel 11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Ein Stylesheet kann fragen, ob es sie
+            gibt</em>, und ohne sie auskommen. Nach einer Prozedur
+            fragt es mit <code class="literal">external-<wbr>procedure</code>; für einen
+            Bezeichner, den die Satzmaschine nicht kennt, lautet die
+            Antwort <code class="literal">#f</code>. Nach einer Klasse lässt sich
+            nicht fragen, indem man sie deklariert, denn eine Deklaration
+            misslingt nie; die Prozedur
+            <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> sagt, ob das laufende
+            Backend die Klasse hat. Nach dieser Prozedur selbst wird
+            gefragt wie in der dritten Form oben: Fehlt sie, so tritt
+            eine Prozedur an ihre Stelle, die Nein sagt. So läuft
+            dasselbe Stylesheet auch in einer Satzmaschine, die beides
+            nicht hat
+            (<a class="xref" href="conformance.html#conformance-expressions-asking">Abschnitt 36.3.2, „Die Satzmaschine fragen“ im Buch <cite>Benutzerhandbuch</cite></a>). Schreibt
+            man es andersherum, mit <code class="literal">and</code> vor dem
+            Aufruf, so meldet eine Satzmaschine ohne die Prozedur, dass
+            etwas aufgerufen wird, das keine Funktion ist.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Sie ist aufgeführt, beschrieben und
+            festgehalten</em>: in <code class="classname">Extensions</code>
+            der Satzmaschine, in den Anmerkungen des Sprachservers, im
+            README und im Benutzerhandbuch
+            (<a class="xref" href="dev-lsp.html#dev-lsp-extensions-list">Abschnitt 18.8.2</a> enthält die Liste
+            und den Test, der sie sichert).</p>
+</li>
+</ul>
+</div>
+<p class="para">Dreierlei wird nicht mit einem öffentlichen Bezeichner
+        angefordert und folgt doch demselben Gedanken. Bei einer neuen
+        Option der Kommandozeile, <code class="option"><span class="nb">--o</span>rigins</code> oder
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>, bleibt bis aufs Byte gleich, was
+        ein Befehl ohne sie schreibt, und die Suiten prüfen neben den
+        neuen Ausgaben auch die alten. Die Option <code class="option"><span class="nb">-2</span></code> ist
+        der Schalter des Originals für seine experimentellen Formen, und
+        was sie einschaltet, ist ohne sie nicht eingeschaltet. Und eine
+        Umgebungsvariable, die die Satzmaschine über die des Originals
+        hinaus liest (<code class="envar">DAZZLE_<wbr>FONTS</code>,
+        <code class="envar">DAZZLE_<wbr>HYPHENATION</code>), ändert nichts, solange sie
+        nicht gesetzt ist.</p>
+</section>
+</section>
+<section id="dev-change-readers" class="section">
+<h2 class="title"><span class="label">21.3. </span>Worauf andere sich stützen, wird nicht ohne ein Wort unbrauchbar gemacht</h2>
+<p class="para"><span id="dev-change-readers-indexterm-1" class="indexterm"></span><span id="dev-change-readers-indexterm-2" class="indexterm"></span>dazzle ist ein Programm, das man ausführt, und zugleich ein Teil
+      anderer Programme. Das öffentliche Beispiel ist dazy, ein Editor
+      für Dokumente, die dazzle setzt: Er zeigt die Seiten, die die
+      Satzmaschine umbrochen hat, hält eine Satzmaschine in seiner
+      Seite bereit, bearbeitet ein Stylesheet mit dem Sprachserver
+      daneben und baut alle drei aus einem Commit dieses Repositorys,
+      den er nennt. Hier führt nichts die Tests von dazy aus. Andere
+      Leser sind überhaupt nicht zu sehen: ein Skript, das <b class="command">dazzle</b> aufruft
+      und den Status auswertet, eine Seite, für die jemand das Web-Archiv
+      irgendeines Release ausgepackt hat, ein Editor, der den
+      Sprachserver startet.</p>
+<p class="para">Die Regel, die es diesen Lesern erlaubt, mit einer Satzmaschine
+      zu leben, die sich weiterentwickelt, hat zwei Hälften. <em class="emphasis">Was da ist,
+      bleibt, wie es ist</em>: Worauf ein Leser gebaut haben kann,
+      das behält seinen Namen, seine Stelle und seine Bedeutung. Und
+      <em class="emphasis">was neu ist, kommt daneben</em>: eine neue Option,
+      ein neues Feld am Ende, ein neuer Schlüssel, ein neuer Export, eine
+      neue Datei. So stößt ein älterer Leser nicht darauf, und ein
+      neuerer kann fragen, ob es da ist. Muss sich etwas Vorhandenes doch
+      ändern, so sagen der Commit und das README, was ein Leser tun muss,
+      und zwar in diesem Commit.</p>
+<section id="dev-change-readers-what" class="section">
+<h3 class="title"><span class="label">21.3.1. </span>Die fünf Schnittstellen</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Kommandozeile</dt>
+<dd class="listitem"><p class="para">Dazu gehören ihre Optionen und was jede bedeutet; der
+              Status (0, wenn nur Warnungen gemeldet wurden, 1 nach
+              jedem Fehler); dass ein abgelehnter Befehl nichts liest und
+              nichts schreibt; und die Form einer Meldung: der Name des
+              Programms, die Datei, die Zeile, die Spalte und ein
+              Buchstabe für ihre Art, jeweils mit einem Doppelpunkt
+              dahinter. Der Sprachserver, der Problem-Matcher der
+              Erweiterung und jeder Editor, der zu einer Meldung springt,
+              zerlegen die Meldungen nach dieser Form. Auch die erste Zeile von
+              <b class="command">dazzl<span class="nb">e -v</span></b> wird gelesen: Die
+              Installationsskripte starten damit die Satzmaschine, bevor
+              sie etwas an seinen Platz legen, und ein Release vergleicht
+              sie mit seinem Stempel. Die Regeln stehen in
+              <a class="xref" href="dev-cli.html">Kapitel 16</a>; was einem Benutzer gesagt wurde,
+              steht in <a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Seitenbeschreibung</dt>
+<dd class="listitem"><p class="para">Das ist, was <code class="option"><span class="nb">-t c</span>anvas</code> schreibt, auch
+              mit <code class="option"><span class="nb">--o</span>rigins</code> und
+              <code class="option"><span class="nb">--a</span>part</code>: die Operationen einer Seite und
+              die Zahlen jeder Operation in ihrer Reihenfolge; was eine
+              Zeile, eine Marke und ein Textlauf über das Dokument sagen.
+              Vieles davon sind Arrays, die nach der Position gelesen
+              werden. Etwas Neues ist deshalb eine Zahl
+              <em class="emphasis">hinter</em> den vorhandenen oder ein neuer
+              Schlüssel einer Seite, nie eine Zahl, die dazwischen
+              eingeschoben wird. Eine Marke hatte erst sechs Zahlen, dann
+              zehn, dann elf, und ein Leser, der für sechs geschrieben
+              wurde, liest noch immer die ersten sechs. Siehe
+              <a class="xref" href="dev-pages.html">Kapitel 14</a> und
+              <a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Dateien für eine Webseite</dt>
+<dd class="listitem"><p class="para">Das sind ihre Namen, was die JavaScript-Module
+              exportieren, die Felder dessen, was ein Lauf und eine
+              Sitzung antworten, und die Routinen, die die Bibliotheken
+              exportieren (<a class="xref" href="dev-web.html#dev-web-names">Abschnitt 17.7.2</a>,
+              <a class="xref" href="dev-session.html">Kapitel 15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Sprachserver</dt>
+<dd class="listitem"><p class="para">Das Protokoll zu ändern, steht dazzle nicht zu. Eigen
+              sind dazzle die Namen der Einstellungen, die Codes
+              der Probleme, an denen ein Client ein Problem erkennen
+              kann, die beiden Anfragen, die der Server selbst eingeführt
+              hat, und das, was <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> ausgibt
+              (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge-shape">Abschnitt 18.8.15</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Release</dt>
+<dd class="listitem"><p class="para">Hierher gehören die Namen seiner Dateien, das
+              Verzeichnis, das beim Auspacken eines Archivs entsteht, und
+              die Stelle darin, an der die Programme liegen,
+              die Form der Prüfsumme neben einer Datei und die Optionen
+              der beiden Installationsskripte. Jeder Benutzer bekommt die
+              Installationsskripte vom Hauptbranch, und sie müssen jedes
+              erschienene Release installieren, auch die älteren: Sucht
+              ein Installationsskript in einem Archiv eine Datei, die es
+              dort erst seit voriger Woche gibt, so meldet es „this
+              release has no“ mit dem Namen des Programms (dieses Release
+              enthält es nicht) und läuft weiter
+              (<a class="xref" href="dev-release.html#dev-release-installers">Abschnitt 19.10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-change-readers-probe" class="section">
+<h3 class="title"><span class="label">21.3.2. </span>Ein Leser fragt, indem er ausprobiert, also muss sich alles Neue ausprobieren lassen</h3>
+<p class="para">Kein Leser der Satzmaschine fragt nach ihrer Version, um zu
+        entscheiden, was sie kann. Eine Version sagt, wann ein Programm
+        gebaut wurde, und ein Leser mit einer Tabelle von Versionen
+        urteilt falsch über jede Satzmaschine, die aus einem Commit
+        zwischen zweien davon gebaut wurde. Ein Leser fragt nach der Sache
+        selbst: Ein Stylesheet fragt mit
+        <code class="literal">external-<wbr>procedure</code> nach einer Prozedur und mit
+        <code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code> nach einer Klasse; eine
+        Webseite sieht nach, ob eine Beschreibung die Fußnoten einer
+        Seite nennt, ob eine Marke ihre siebte Zahl hat, ob eine Antwort
+        das gewünschte Feld hat; ein Skript probiert die Option mit einem
+        Dokument von zwei Zeilen aus und sieht sich an, was
+        herauskommt.</p>
+<p class="para">Der Beitrag der Satzmaschine dazu besteht darin, das Neue so zu
+        gestalten, dass der Versuch eine Antwort gibt. Es darf nicht
+        stillschweigend für etwas Älteres gehalten werden. Eine Option
+        eines Backends, die die Satzmaschine nicht kennt, wird mit
+        Status 1 abgelehnt; eine ältere Satzmaschine nahm den Anfang des
+        Namens für das Backend und schrieb ohne ein Wort die einfache
+        Ausgabe. Ein neues Feld fehlt in einer älteren Antwort; es steht
+        dort nicht mit einer anderen Bedeutung. Und was eine ältere
+        Satzmaschine mit der neuen Eingabe tut, ob sie die Eingabe annimmt
+        und nichts tut oder ob sie die Eingabe ablehnt, das steht im README neben dem
+        Neuen, denn genau mit diesem Fall muss ein Leser
+        umgehen.</p>
+</section>
+<section id="dev-change-readers-first" class="section">
+<h3 class="title"><span class="label">21.3.3. </span>Was ein Leser braucht, entsteht zuerst hier, und jeden Commit des Hauptbranchs kann jemand bauen</h3>
+<p class="para">Ein Leser, der einen Commit dieses Repositorys nennt, wie dazy
+        es tut, kann jeden Commit des Hauptbranchs nennen, nicht nur
+        einen, aus dem ein Release entstanden ist. Deshalb lässt sich der
+        Hauptbranch bei jedem Commit bauen, und seine Suiten laufen ohne
+        Fehlschlag durch; für eine halbe Änderung wird dort kein Commit angelegt.</p>
+<p class="para">Und die Reihenfolge steht fest. Was ein Leser von der
+        Satzmaschine braucht – ein weiteres Feld in der
+        Seitenbeschreibung, ein Merkmal, einen korrigierten Umbruch –,
+        entsteht hier, mit den Tests von hier, und es ist hier auf dem
+        Hauptbranch, bevor die Änderung des Lesers, die es nennt, irgendwo
+        hochgeladen wird. Bis dahin arbeitet der Code des Lesers auch mit
+        der älteren Satzmaschine, und seine Tests überspringen namentlich,
+        was diese Satzmaschine nicht kann. Bei der umgekehrten Reihenfolge
+        nennt der Leser am Ende einen Commit, den niemand holen
+        kann.</p>
+</section>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">21.4. </span>Der Quellbaum ist öffentlich</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Alles im Repository wird von Fremden gelesen und ist für sie
+      geschrieben.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Seine Sprache ist Englisch</em>: Code,
+          Kommentare, die Aufstellungen, die Meldungen der Tests, die
+          Commits.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Ein Kommentar erklärt den Code dem, der die
+          Datei liest</em>: wozu eine Prozedur da ist, warum sie
+          so eigenartig geschrieben ist, was sonst kaputtgeht. Ist der
+          Grund eine Messung oder ein Fehlschlag, so nennt der Kommentar
+          die Zahl oder den Fehlschlag, und er darf das Datum nennen,
+          damit ein Leser beurteilen kann, wie alt die Angabe ist. Er ist
+          kein Bericht über die Arbeit: keine Aufzeichnung einer
+          Arbeitssitzung, kein Verweis auf ein Gespräch.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Keine Arbeitsnotizen.</em> Pläne, Listen
+          dessen, was als Nächstes zu tun ist, Befunde, die für später
+          aufgehoben werden: Nichts davon steht im Quellbaum. Was gelernt
+          wurde und gilt, kommt in einen Kommentar, einen Test, eine
+          Aufstellung oder dieses Buch; der Rest ist jemandes
+          Notizbuch.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nichts von anderen.</em> Kein Name eines
+          Arbeitgebers, eines Kunden oder eines Projekts, das die
+          Satzmaschine verwendet, kein Dokument und kein Stylesheet von
+          ihnen als Testvorlage, kein Pfad eines privaten Rechners, keine
+          Adresse einer Person. Was an einem fremden Stylesheet gelernt
+          wurde, wird als Aussage darüber geschrieben, was die
+          Satzmaschine tut oder was ihr fehlt; ein Dokument, das einen
+          Fehler zeigte, wird neu angelegt, klein, mit eigenen Wörtern.
+          Die Suiten des Parsers und der Satzmaschine können weitere
+          Dokumente aus Verzeichnissen nehmen, die nie in einen Commit
+          kommen (wie, steht in
+          <code class="filename">tests/<wbr>sgml/<wbr>README.md</code>); ein solches
+          Verzeichnis wird nach dem benannt, was es ist, nie nach der
+          Herkunft seiner Dokumente.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nichts, dessen Lizenz es nicht
+          erlaubt.</em> Das Original unter
+          <code class="filename">upstream/</code> liegt dort mit seinen Lizenzen,
+          von denen die Lizenz dieses Repositorys abstammt
+          (<a class="xref" href="appendix-heritage.html">Anhang E, „Von Jade zu dazzle“ im Buch <cite>Benutzerhandbuch</cite></a>). Die
+          DocBook-Stylesheets, an denen der Sprachserver gemessen wird,
+          liegen nicht im Repository; eine Suite nennt, wo sie sie
+          erwartet, und wird ohne sie namentlich übersprungen. Keine
+          Schrift eines Herstellers und keine Trennmuster einer
+          wirklichen Sprache liegen im Quellbaum: Die Schriften der
+          Testvorlagen sind synthetisch, und die Muster, mit denen die
+          Beispiele Wörter trennen, sind einige Zeilen für eine eigens
+          erfundene Sprache.</p>
+</li>
+</ul>
+</div>
+<p class="para">Lesen Sie den Diff vor einem Commit einmal so, wie ein Fremder
+      ihn lesen würde, und achten Sie dabei auf diese Punkte.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">21.5. </span>Was ein Commit sagt</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Die Betreffzeile eines Commits in diesem Repository ist nicht
+      auf fünfzig Zeichen beschränkt. Sie sagt in ganzen Sätzen und in
+      den Worten des README, <em class="emphasis">was jetzt wahr ist</em>: ein
+      Thema, wenn es eines gibt, ein Doppelpunkt oder ein Gedankenstrich
+      und das, was seit diesem Commit davon gilt. Sie ist so lang, wie es
+      dafür nötig ist, und einen Rumpf gibt es dann nicht. Drei Beispiele
+      aus der Geschichte des Repositorys:</p>
+<pre class="screen">
+The dazzle Book has file-copy and flow-object-class? in its two appendices of reference, each with a line of its own
+
+keep-with-previous? under a paragraph holds on to its last lines, not to all of it -- the paragraph before is parted like any other and the lines widow-count keeps together go along, the whole of it only where it has too few lines to be parted; a block that says keep-with-next? itself goes along whole as before
+
+The transformation writes what is read as HTML: -t sgml-html is -t sgml-raw with a line end right behind a start tag or before an end tag written as the line end it is -- the two others write a character reference there, which an SGML parser needs and which HTML keeps as a carriage return at the head of every paragraph --, and what -t sgml and -t sgml-raw write is the bytes it was</pre>
+<p class="para">Was sie gemeinsam haben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Thema ist etwas, das mit dem Namen genannt wird, unter dem
+          ein Benutzer es kennt: ein Merkmal, eine Option, ein Backend, das Buch.
+          Es ist keine Datei und kein Verb. „The transformation writes“ (Die
+          Transformation schreibt), nicht „add set_html to the builder“
+          (set_html zum Builder hinzufügen).</p>
+</li>
+<li class="listitem"><p class="para">Der Satz steht im Präsens und nennt eine Tatsache über
+          dazzle, die ein Benutzer nachprüfen könnte. Was vorher falsch
+          war, erscheint, wenn es hilft, als Einschub zwischen
+          Gedankenstrichen.</p>
+</li>
+<li class="listitem"><p class="para">Was ein Leser braucht, der sich auf die Satzmaschine
+          stützt, steht darin: Das dritte Beispiel sagt in seinem letzten
+          Teilsatz, dass sich an den bisherigen Ausgaben nichts ändert.
+          Dieser Teilsatz ist das „Wort“, von dem der Abschnitt oben
+          spricht.</p>
+</li>
+<li class="listitem"><p class="para">Wie es gemacht wurde, steht nicht darin. Das steht im Diff
+          und, wenn es nicht offensichtlich ist, in einem
+          Kommentar.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Betreffzeile dieser Art ist genau dann leicht zu
+      schreiben, wenn der Commit aus einer Sache besteht, und schwer,
+      wenn er aus dreien besteht; das ist ihr zweiter Nutzen. Und weil
+      sie in den Worten des README steht, sind der Satz, den der Commit
+      dem README hinzufügt, und die Betreffzeile meist derselbe Satz –
+      eine schnelle Probe auf <a class="xref" href="dev-change.html#dev-change-readme">Abschnitt 21.1</a>. Ein
+      Commit des Buchs beginnt mit „The dazzle Book“ und endet mit der
+      Anzahl der Befehle, Stylesheets und Seiten des Buchs, wenn der
+      Commit sie geändert hat. Die Geschichte des Repositorys liest sich dann wie die
+      Aufstellung, der Reihe nach:
+      <b class="command">gi<span class="nb">t l</span>o<span class="nb">g --f</span>ormat=%s</b> ist ein
+      Änderungsprotokoll, das niemand schreiben muss. Der frühere Teil
+      der Geschichte, die Portierung selbst, besteht aus kurzen
+      Betreffzeilen mit einem Rumpf; die Regel gilt für alles seit dem
+      ersten Release der Satzmaschine.</p>
+</section>
+<section id="dev-change-suites" class="section">
+<h2 class="title"><span class="label">21.6. </span>Welche Suiten nach einer Änderung fällig sind</h2>
+<p class="para"><span id="dev-change-suites-indexterm-1" class="indexterm"></span>Die Suiten selbst, was jede braucht und wie lange sie dauert,
+      stehen in <a class="xref" href="dev-testing.html">Kapitel 3</a>.
+      <code class="filename">tests/<wbr>run.sh</code> führt alles aus, was auf einem
+      Rechner laufen kann, und ist im Zweifel das, was vor einem Commit
+      fällig ist. Die folgende Tabelle sagt, welcher Teil davon je nach
+      Art der Änderung aussagekräftig ist, und was außerdem fällig ist
+      und keine Suite ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 38%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">was geändert wurde</th>
+<th class="entry" scope="col">Suiten</th>
+<th class="entry" scope="col">und außerdem</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">der Parser, <code class="filename">packages/<wbr>opensp/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>sgml/<wbr>run.sh</code>, das Korpus;
+              <code class="filename">tests/<wbr>opensp/<wbr>run.sh</code>; danach alles aus
+              <code class="filename">tests/<wbr>run.sh</code>, weil die Satzmaschine und
+              der Sprachserver auf ihm aufgebaut sind</td>
+<td class="entry">das Korpus schlägt bei mehr Dokumenten ebenso fehl wie
+              bei weniger: Ein hinzugefügtes Dokument wird mit der
+              Referenz aufgezeichnet (<a class="xref" href="dev-parser.html">Kapitel 5</a>), und
+              der Treiber lehnt das eigene Programm der Portierung zum
+              Aufzeichnen ab
+              (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">eine Tabelle, die ein Skript geschrieben hat, oder das
+              Skript: eine Tabelle von Meldungen, die Zeichennamen, die
+              Dateien, die das Programm mitführt</td>
+<td class="entry"><code class="filename">tests/<wbr>generated.sh</code>, das jede
+              solche Tabelle noch einmal erzeugt und vergleicht</td>
+<td class="entry">die Änderung wird im Skript vorgenommen oder in dem,
+              was es liest, nie in der Tabelle; der Text einer Meldung,
+              der nicht vom Original stammt, ist eine Zeile in
+              <code class="filename">tools/<wbr>msggen.own</code>
+              (<a class="xref" href="dev-port.html#dev-port-tables">Abschnitt 4.7.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Skript der Tests, das erwartete Ergebnisse
+              aufzeichnet</td>
+<td class="entry"><code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code></td>
+<td class="entry">was mit dem Original vergleicht, wird mit dem Original
+              aufgezeichnet
+              (<a class="xref" href="dev-change.html#dev-change-recorded">Eine aufgezeichnete Ausgabe ändert man durch eine
+          Entscheidung, nicht durch einen Befehl</a>)</td>
+</tr>
+<tr class="row"><td class="entry">die Sprache oder die Verarbeitung, in
+              <code class="filename">packages/<wbr>dazzle/</code></td>
+<td class="entry">die Suiten der Satzmaschine aus
+              <code class="filename">tests/<wbr>run.sh</code>;
+              <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, das an der
+              Satzmaschine prüft, was der Server über die Sprache sagt;
+              die Beispiele des Buchs,
+              <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">ein Name der Sprache, der hinzukam oder wegfiel: Die
+              Referenz im Benutzerhandbuch entsteht aus dem, was der
+              Server ausgibt (<a class="xref" href="dev-books.html">Kapitel 20</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Backend des Originals</td>
+<td class="entry">seine Suite unter <code class="filename">tests/<wbr>dazzle/</code>,
+              nativ und mit
+              <code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code></td>
+<td class="entry">seine aufgezeichneten Ausgaben stammen vom Original und
+              werden nicht neu aufgezeichnet, nur damit ein Test gelingt
+              (<a class="xref" href="dev-change.html#dev-change-standard-reference">Abschnitt 21.2.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry">der Umbruch oder das PDF-Backend</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>pdf/<wbr>run.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>origins.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>;
+              <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code></td>
+<td class="entry">eine aufgezeichnete Seitenbeschreibung, die sich
+              geändert hat, wird als Seiten angesehen, bevor sie
+              aufgezeichnet wird; die Satzmaschine, die aufbewahrt, führt
+              denselben Umbruch aus
+              (<a class="xref" href="dev-layout.html">Kapitel 13</a>,
+              <a class="xref" href="dev-session.html">Kapitel 15</a>); das README</td>
+</tr>
+<tr class="row"><td class="entry">die Seitenbeschreibung</td>
+<td class="entry">dieselben und
+              <code class="filename">tests/<wbr>dazzle/<wbr>page.sh</code> für das Modul,
+              das sie zeichnet</td>
+<td class="entry">Neues kommt hinter das, was da ist
+              (<a class="xref" href="dev-change.html#dev-change-readers-what">Abschnitt 21.3.1</a>); das
+              Referenzkapitel des Benutzerhandbuchs</td>
+</tr>
+<tr class="row"><td class="entry">die Kommandozeile</td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>cli/<wbr>run.sh</code> und jede
+              Suite der Satzmaschine wegen des Status, den jede aus den
+              Meldungen ableitet
+              (<code class="filename">tests/<wbr>dazzle/<wbr>status.sh</code>);
+              <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>, das jeden
+              abgelehnten Befehl ausführt, den das Buch zeigt</td>
+<td class="entry">der Abschnitt des README über die Kommandozeile; die
+              Installationsskripte und das Release lesen die erste Zeile
+              von <code class="option"><span class="nb">-v</span></code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>dazzle/<wbr>wasm.sh</code>,
+              <code class="filename">tests/<wbr>sgml/<wbr>wasm.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>resident.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>session.sh</code>,
+              <code class="filename">tests/<wbr>dazzle/<wbr>long.sh</code>,
+              <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, die beiden Seiten
+              in einem Browser (<a class="xref" href="dev-web.html#dev-web-tests">Abschnitt 17.8</a>)</td>
+<td class="entry">Namen und Exporte bleiben
+              (<a class="xref" href="dev-web.html#dev-web-names">Abschnitt 17.7.2</a>); das README, das im
+              Web-Archiv liegt, wird in
+              <code class="filename">tools/<wbr>release-<wbr>web.sh</code>
+              geschrieben</td>
+</tr>
+<tr class="row"><td class="entry">der Sprachserver,
+              <code class="filename">packages/<wbr>dssslls/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> und
+              <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>, einmal mit den
+              großen Stylesheets, wenn der Rechner sie hat</td>
+<td class="entry">was <code class="option"><span class="nb">--k</span>nowledge</code> ausgibt: die
+              aufgezeichnete Fassung im Buch
+              (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge-shape">Abschnitt 18.8.15</a>)</td>
+</tr>
+<tr class="row"><td class="entry">die Erweiterung,
+              <code class="filename">editors/<wbr>vscode/</code></td>
+<td class="entry"><code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>, in
+              <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>;
+              <code class="filename">tests/<wbr>lsp/<wbr>vscode.sh</code> von Hand, unter
+              Angabe eines Editors</td>
+<td class="entry">die Version im Manifest
+              (<a class="xref" href="dev-lsp.html#dev-lsp-entry-thin">Abschnitt 18.8.18</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ein Skript des Release, der Workflow, ein
+              Installationsskript</td>
+<td class="entry"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code>;
+              <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> für
+              <code class="filename">tools/<wbr>next-<wbr>version.sh</code> und die Zeile,
+              die die Release-Skripte einstempeln
+              (<a class="xref" href="dev-release.html#dev-release-versions">Abschnitt 19.7</a>); ein Lauf des
+              Workflows ohne <code class="literal">publish</code>;
+              <code class="filename">tests/<wbr>release/<wbr>proof.mjs</code> von Hand mit
+              einem Archiv</td>
+<td class="entry">jeder Benutzer holt die Installationsskripte vom
+              Hauptbranch, und zwar von dem Augenblick an, in dem sie
+              dorthin hochgeladen sind; das Buch Installation zeigt
+              ihre Hilfe und ihre Ausgabe in aufgezeichneten Beispielen
+              (<a class="xref" href="dev-release.html#dev-release-installer-prefix">Abschnitt 19.12.13</a>)</td>
+</tr>
+<tr class="row"><td class="entry">das Buch, <code class="filename">book/</code></td>
+<td class="entry">die Prüfungen des Buchs
+              (<a class="xref" href="dev-books.html">Kapitel 20</a>)</td>
+<td class="entry">ein eigener Commit, dessen Betreffzeile mit „The dazzle
+              Book“ beginnt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zwei Regeln stehen über der ganzen Tabelle.</p>
+<div class="variablelist">
+<dl>
+<div id="dev-change-skipped" class="varlistentry">
+<dt class="term">Eine Suite, die etwas übersprungen hat, ist keine Suite,
+          die gelungen ist</dt>
+<dd class="listitem"><p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Jedes Skript der Tests meldet namentlich, was es auf diesem
+            Rechner nicht ausführen konnte: kein wasi-sdk, kein node, das
+            startet, kein Chrome, keine großen Stylesheets, kein Editor.
+            Diese Zeile muss man lesen. Ein grüner Lauf sichert keine
+            Änderung an dem, was übersprungen wurde: Auf einem Rechner
+            ohne wasi-sdk besteht jede Suite für
+            <code class="filename">web/</code> aus einer einzigen Zeile, die das
+            meldet, und <code class="filename">tests/<wbr>run.sh</code> endet mit
+            „tests: all suites PASS“ (alle Suiten gelungen).</p>
+</dd>
+</div>
+<div id="dev-change-recorded" class="varlistentry">
+<dt class="term">Eine aufgezeichnete Ausgabe ändert man durch eine
+          Entscheidung, nicht durch einen Befehl</dt>
+<dd class="listitem"><p class="para">Die meisten Suiten vergleichen mit aufgezeichneten Dateien,
+            und die meisten haben einen Schalter, der diese Dateien neu
+            aufzeichnet. Benutzt man ihn, damit ein fehlschlagender Test
+            gelingt, so macht er aus der Suite eine Aufzeichnung dessen,
+            was die Satzmaschine eben tut. Eine Ausgabe der Backends des
+            Originals wird mit dem Original aufgezeichnet, und was der
+            Parser für ein Dokument des Korpus schreibt, mit dem
+            <b class="command">onsgmls</b> des Originals: Der Treiber des
+            Korpus und die beiden Suiten mit einer Matrix von Kodierungen
+            enden mit Status 2 und schreiben nichts, wenn sie mit
+            <code class="option"><span class="nb">--b</span>less</code> das eigene Programm der Portierung
+            bekommen. In den Manifesten der vier Einträge des
+            Korpus, die sichern, was die Portierung bei einem falschen
+            Befehl mit Absicht tut, steht <code class="literal">OWN=1</code>;
+            <code class="option"><span class="nb">--b</span>less</code> lässt diese Einträge unangetastet, und
+            aufgezeichnet werden sie mit <code class="option"><span class="nb">--b</span>less<span class="nb">-o</span>wn</code>,
+            das nur das Programm der Portierung annimmt
+            (<a class="xref" href="dev-testing.html#dev-testing-recorded">Abschnitt 3.11.1</a>;
+            <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code> sichert es).
+            Eine Ausgabe, die dazzle eigen ist, wird angesehen, als Seiten
+            oder als Text, und aufgezeichnet, wenn sie so ist, wie sie
+            gemeint war; und der Commit sagt in seiner Betreffzeile, was
+            sich an dem geändert hat, was die Satzmaschine
+            schreibt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-books.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 20. Wie diese Bücher entstehen</span></a><a rel="next" class="next" href="index-developer.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 35. Die Backends – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="reference.html" title="Teil IV. Referenz">
+<link rel="prev" href="specifications.html" title="Kapitel 34. Stylesheets als Dokumente">
+<link rel="next" href="conformance.html" title="Kapitel 36. dazzle und die Norm">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../backends.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="reference.html">Teil IV. Referenz</a></li><li><span aria-current="page">Kapitel 35. Die Backends</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="specifications.html" title="Kapitel 34. Stylesheets als Dokumente"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="conformance.html" title="Kapitel 36. dazzle und die Norm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../backends.html">English</a></nav>
+</header>
+<main id="text">
+<section id="backends" class="chapter">
+<h1 class="title"><span class="label">Kapitel 35. </span>Die Backends</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="backends.html#backends-choosing"><span class="label">35.1. </span>Ein Backend wählen</a></li>
+<li class="section"><a href="backends.html#backends-example"><span class="label">35.2. </span>Ein Stylesheet für alle</a></li>
+<li class="section"><a href="backends.html#backends-fot"><span class="label">35.3. </span>Der Flow-Objekt-Baum</a></li>
+<li class="section"><a href="backends.html#backends-pdf"><span class="label">35.4. </span>PDF</a><ol>
+<li class="section"><a href="backends.html#backends-pdf-works"><span class="label">35.4.1. </span>Wie es arbeitet</a></li>
+<li class="section"><a href="backends.html#backends-pdf-classes"><span class="label">35.4.2. </span>Was es aus jeder Klasse macht</a></li>
+<li class="section"><a href="backends.html#backends-pdf-missing"><span class="label">35.4.3. </span>Was es noch nicht setzt</a></li>
+</ol>
+</li>
+<li class="section"><a href="backends.html#backends-canvas"><span class="label">35.5. </span>Die Seitenbeschreibung</a></li>
+<li class="section"><a href="backends.html#backends-rtf"><span class="label">35.6. </span>RTF</a></li>
+<li class="section"><a href="backends.html#backends-tex"><span class="label">35.7. </span>TeX</a></li>
+<li class="section"><a href="backends.html#backends-mif"><span class="label">35.8. </span>MIF</a></li>
+<li class="section"><a href="backends.html#backends-html"><span class="label">35.9. </span>HTML</a></li>
+<li class="section"><a href="backends.html#backends-sgml"><span class="label">35.10. </span>SGML und XML</a></li>
+<li class="section"><a href="backends.html#backends-which"><span class="label">35.11. </span>Welches Backend wofür</a></li>
+</ol>
+</nav>
+<p class="para">Ein Stylesheet beschreibt ein Ergebnis in Flow-Objekten, und ein
+    Backend macht aus den Flow-Objekten eine Datei. dazzle kennt für
+    <code class="option"><span class="nb">-t</span></code> neun Namen, hinter denen sieben Backends stehen: der
+    Flow-Objekt-Baum, RTF, HTML, TeX, MIF, das Transformations-Backend mit
+    seinen zwei Namen und das Backend, das Seiten setzt und ebenfalls zwei
+    Namen hat. Sechs davon hat dazzle unverändert von OpenJade übernommen,
+    und es schreibt damit, was OpenJade geschrieben hat. Das siebte, das PDF
+    erzeugt, ist dazzles eigenes. Dieses Kapitel beschreibt für jedes, wie
+    es gewählt wird, was es schreibt und wohin und was es aus den
+    Flow-Objekten macht. Als Beispiel dient bei allen dasselbe kleine
+    Stylesheet.</p>
+<section id="backends-choosing" class="section">
+<h2 class="title"><span class="label">35.1. </span>Ein Backend wählen</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><span id="backends-choosing-indexterm-1" class="indexterm"></span>Option</th>
+<th class="entry" scope="col">Schreibt</th>
+<th class="entry" scope="col">Wohin</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="backends-choosing-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-t f</span>ot</code></td>
+<td class="entry">den Flow-Objekt-Baum, als XML</td>
+<td class="entry">in eine Datei <code class="filename">.fot</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t r</span>tf</code></td>
+<td class="entry">Rich Text Format, für eine Textverarbeitung</td>
+<td class="entry">in eine Datei <code class="filename">.rtf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t h</span>tml</code></td>
+<td class="entry">HTML mit einer Stilvorlage in CSS</td>
+<td class="entry">in eine Datei <code class="filename">.html</code> für jedes
+              Scroll-Objekt und eine Datei
+              <code class="filename">.css</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t t</span>ex</code></td>
+<td class="entry">Aufrufe von TeX-Makros</td>
+<td class="entry">in eine Datei <code class="filename">.tex</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t m</span>if</code></td>
+<td class="entry">Maker Interchange Format, für FrameMaker</td>
+<td class="entry">in eine Datei <code class="filename">.mif</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t s</span>gml</code>,
+              <code class="option"><span class="nb">-t x</span>ml</code></td>
+<td class="entry">Markup und Text</td>
+<td class="entry">auf die Standardausgabe und in die Dateien, die ein
+              Stylesheet nennt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t p</span>df</code></td>
+<td class="entry">Seiten</td>
+<td class="entry">in eine Datei <code class="filename">.pdf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t c</span>anvas</code></td>
+<td class="entry">dieselben Seiten, als Beschreibung für ein
+              Programm</td>
+<td class="entry">in eine Datei <code class="filename">.json</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ohne <code class="option"><span class="nb">-t</span></code> ist das Backend
+      <code class="literal">fot</code>. Ein Name darf auf seinen Anfang verkürzt
+      werden. Beginnen mehrere Namen gleich, so gilt der, der in der
+      Reihenfolge <code class="literal">fot</code>, <code class="literal">rtf</code>,
+      <code class="literal">html</code>, <code class="literal">tex</code>,
+      <code class="literal">mif</code>, <code class="literal">sgml</code>,
+      <code class="literal">xml</code>, <code class="literal">pdf</code>,
+      <code class="literal">canvas</code> zuerst steht; <code class="option"><span class="nb">-t p</span></code>
+      steht also für PDF und <code class="option"><span class="nb">-t t</span></code> für TeX. Ein Name, der
+      nicht dazugehört, wird gemeldet, und geschrieben wird nichts:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t postscript -o notice.ps -d notice.dsl xml.dcl notice.xml; echo "status $?"; test -f notice.ps || echo "no notice.ps"</kbd>
+dazzle:E: unknown output type "postscript"
+status 1
+no notice.ps</pre>
+<p class="para">Ein Backend, das eine Datei schreibt, benennt sie nach dem
+      Dokument: Es nimmt den Namen der letzten Datei auf der Kommandozeile
+      und ersetzt, was hinter dem letzten Punkt steht. Die Datei wird
+      dorthin geschrieben, wo das Dokument liegt, nicht in das Verzeichnis,
+      in dem das Programm läuft. Mit <code class="option"><span class="nb">-o</span></code> geben Sie eine
+      andere Datei an:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -o tree.xml -d notice.dsl xml.dcl notice.xml &#38;&#38; head -2 tree.xml</kbd>
+&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;</pre>
+<p class="para">Ein Dokument, das aus der Standardeingabe kommt, hat keinen Namen,
+      nach dem sich die Datei benennen ließe. Sie heißt dann
+      <code class="filename">jade<span class="nb">-o</span>ut</code>, mit der Endung des Backends, wie schon
+      bei Jade:</p>
+<pre class="screen">
+$ <kbd class="userinput">cat xml.dcl notice.xml | dazzle -t tex -d notice.dsl &#38;&#38; ls jade-out.*</kbd>
+jade-out.tex</pre>
+<p class="para">Hinter einem Bindestrich kann der Name eines Backends eine eigene
+      Option tragen. Es gibt drei. <code class="literal">raw</code> hält das
+      Transformations-Backend davon ab, innerhalb von Tags Zeilen
+      umzubrechen (<a class="xref" href="transform-backend.html#transform-backend-names">Abschnitt 28.1</a>), und
+      <code class="literal">html</code> lässt es schreiben, was als HTML gelesen wird
+      (<a class="xref" href="transform-backend.html#transform-backend-html">Abschnitt 28.5.1</a>). Mit
+      <code class="literal">95</code> schrieb Jade sein RTF so, dass eine alte
+      Textverarbeitung damit zurechtkam; dazzle lehnt diese Option
+      ab:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t rtf-95 -o old.rtf -d notice.dsl xml.dcl notice.xml; echo "status $?"</kbd>
+dazzle:E: rtf option 95 not ported (dazzle port)
+status 17</pre>
+</section>
+<section id="backends-example" class="section">
+<h2 class="title"><span class="label">35.2. </span>Ein Stylesheet für alle</h2>
+<p class="para"><span id="backends-example-indexterm-1" class="indexterm"></span>Das Dokument dieses Kapitels ist ein Aushang,
+      <code class="filename">notice.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> notice [
+  <span class="d">&#60;!ELEMENT</span> notice (title, p+, hours)&#62;
+  <span class="d">&#60;!ELEMENT</span> title  (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> p      (<span class="k">#PCDATA</span> | em)*&#62;
+  <span class="d">&#60;!ELEMENT</span> em     (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> hours  (day+)&#62;
+  <span class="d">&#60;!ELEMENT</span> day    (name, open)&#62;
+  <span class="d">&#60;!ELEMENT</span> name   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> open   (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">notice</span>&#62;
+  &#60;<span class="t">title</span>&#62;Opening hours&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">p</span>&#62;The reading room is open to &#60;<span class="t">em</span>&#62;everyone&#60;/<span class="t">em</span>&#62; who signs the book
+    at the door.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;Bags stay in the lockers.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">hours</span>&#62;
+    &#60;<span class="t">day</span>&#62;&#60;<span class="t">name</span>&#62;Monday&#60;/<span class="t">name</span>&#62;&#60;<span class="t">open</span>&#62;9 to 17&#60;/<span class="t">open</span>&#62;&#60;/<span class="t">day</span>&#62;
+    &#60;<span class="t">day</span>&#62;&#60;<span class="t">name</span>&#62;Saturday&#60;/<span class="t">name</span>&#62;&#60;<span class="t">open</span>&#62;9 to 12&#60;/<span class="t">open</span>&#62;&#60;/<span class="t">day</span>&#62;
+  &#60;/<span class="t">hours</span>&#62;
+&#60;/<span class="t">notice</span>&#62;</code></pre>
+<p class="para">Sein Stylesheet, <code class="filename">notice.dsl</code>, verwendet, was
+      jedes Backend für den Druck versteht: eine einfache Seitenfolge,
+      Absätze, eine Sequenz für die Hervorhebung und eine Tabelle. Es hat
+      zwei Spezifikationen. Die erste, <code class="literal">print</code>, ist das
+      eigentliche Stylesheet. Die zweite ist für das eine Backend da, das
+      ganz oben etwas anderes braucht; um sie geht es in
+      <a class="xref" href="backends.html#backends-html">Abschnitt 35.9</a>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> heading-level
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::heading-level"</span> <span class="n">0</span>)
+
+(<span class="k">element</span> notice
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">20mm</span>
+    <span class="a">right-margin:</span> <span class="n">20mm</span>
+    <span class="a">top-margin:</span> <span class="n">15mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">15mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    <span class="a">line-spacing:</span> <span class="n">20pt</span>
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">heading-level:</span> <span class="n">1</span>
+    <span class="a">space-after:</span> <span class="n">7pt</span>
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">7pt</span>
+    <span class="a">quadding:</span> 'justify
+    (process-children)))
+
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))
+
+(<span class="k">element</span> hours
+  (<span class="k">make</span> table
+    (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">1</span> <span class="a">width:</span> <span class="n">40mm</span>)
+    (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">30mm</span>)
+    (process-children)))
+
+(<span class="k">element</span> day
+  (<span class="k">make</span> table-row
+    (process-children)))
+
+(<span class="k">element</span> name
+  (<span class="k">make</span> table-cell
+    (<span class="k">make</span> paragraph (process-children))))
+
+(<span class="k">element</span> open
+  (<span class="k">make</span> table-cell
+    (<span class="k">make</span> paragraph <span class="a">quadding:</span> 'end (process-children))))</code></pre>
+<p class="para"><code class="literal">heading-<wbr>level:</code> ist ein Merkmal, das ein Backend
+      hinzugefügt hat und das andere übernommen haben
+      (<a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>). Es steht in diesem Stylesheet, weil
+      sich an ihm gut zeigt, wie verschieden die Backends dieselben
+      Flow-Objekte lesen.</p>
+</section>
+<section id="backends-fot" class="section">
+<h2 class="title"><span class="label">35.3. </span>Der Flow-Objekt-Baum</h2>
+<p class="para"><span id="backends-fot-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t f</span>ot</code> formatiert überhaupt nichts. Dieses
+      Backend schreibt die Flow-Objekte, die das Stylesheet erzeugt hat, als
+      XML-Dokument auf: für jedes Flow-Objekt ein Element, das wie seine
+      Klasse heißt, für jedes angegebene Merkmal ein Attribut, und den Text
+      in Elementen <code class="literal">text</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d notice.dsl xml.dcl notice.xml</kbd></pre>
+<p class="para">Der Anfang von <code class="filename">notice.fot</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">simple-page-sequence</span> <span class="a">page-width</span>=<span class="s">"419.527pt"</span> <span class="a">page-height</span>=<span class="s">"297.637pt"</span> <span class="a">left-margin</span>=<span class="s">"56.692pt"</span> <span class="a">right-margin</span>=<span class="s">"56.692pt"</span> <span class="a">top-margin</span>=<span class="s">"42.519pt"</span> <span class="a">bottom-margin</span>=<span class="s">"42.519pt"</span> <span class="a">font-family-name</span>=<span class="s">"Times New Roman"</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-after</span>=<span class="s">"7pt"</span> <span class="a">font-size</span>=<span class="s">"16pt"</span> <span class="a">line-spacing</span>=<span class="s">"20pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Opening hours&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-after</span>=<span class="s">"7pt"</span> <span class="a">quadding</span>=<span class="s">"justify"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;The reading room is open to &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;everyone&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; who signs the book
+    at the door.&#60;/<span class="t">text</span>&#62;</code></pre>
+<p class="para">Dreierlei sollte man wissen, wenn man eine solche Datei
+      liest.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Längen stehen in Punkt, gleich welche Maßeinheit das
+          Stylesheet verwendet hat, und ein geerbtes Merkmal steht dort, wo
+          es angegeben wurde, nicht an jedem Flow-Objekt, für das es
+          gilt.</p>
+</li>
+<li class="listitem"><p class="para">Die leeren Elemente <code class="literal">a</code> markieren, wo die
+          Verarbeitung eines Elements des Dokuments begonnen hat. Ihre Namen
+          zählen die Elemente des Dokuments von 0 an; Links verweisen auf
+          sie.</p>
+</li>
+<li class="listitem"><p class="para">Was dieses Backend nicht kennt, steht nicht da. Am Absatz des
+          Titels fehlt <span id="backends-fot-indexterm-2" class="indexterm"></span><code class="literal">heading-<wbr>level</code>: Das Merkmal gehört
+          zu anderen Backends, und mit diesem erzeugt seine Deklaration nur
+          einen Namen, der angenommen wird und nichts bedeutet.</p>
+</li>
+</ul>
+</div>
+<p class="para">Mit dem Backend für den Flow-Objekt-Baum findet man heraus, was ein
+      Stylesheet tut, unabhängig davon, was ein Satzprogramm daraus macht.
+      Der Lehrgang hat es ab <a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“</a> dafür verwendet.
+      In dieser Form lässt sich das Ergebnis eines Stylesheets außerdem an
+      ein eigenes Satzprogramm übergeben: Die Datei ist XML, und ihr
+      Dokumenttyp wird mit der Satzmaschine ausgeliefert.</p>
+</section>
+<section id="backends-pdf" class="section">
+<h2 class="title"><span class="label">35.4. </span>PDF</h2>
+<p class="para"><span id="backends-pdf-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t p</span>df</code> setzt die Seiten selbst und schreibt sie
+      als PDF-Datei. Kein weiteres Programm muss danach laufen, und keines
+      muss daneben installiert sein: kein TeX, keine Textverarbeitung. Der
+      ganze <a class="xref" href="typesetting.html">Teil II, „Satz“</a> handelt von diesem Backend; dieser
+      Abschnitt fasst ihn zusammen.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -d notice.dsl xml.dcl notice.xml</kbd></pre>
+<p class="para">Der Lauf gibt nichts aus und hinterlässt
+      <code class="filename">notice.pdf</code>, eine Seite von 148 mal 105
+      Millimetern. Der Titel steht oben, fett, in 16 Punkt. Der erste Absatz
+      ist im Blocksatz gesetzt und reicht bis in eine zweite Zeile; das Wort
+      <span class="quote">„everyone“</span> (jeder) darin ist kursiv. Der zweite Absatz
+      ist eine Zeile lang. Darunter stehen die beiden Tabellenzeilen: die
+      Tage am linken Rand, die Uhrzeiten rechtsbündig in einer zweiten
+      Spalte, die 70 Millimeter vom Rand entfernt endet. Um die Zellen sind
+      keine Linien gezeichnet, denn das Stylesheet hat keine verlangt. Das
+      Leseprogramm zeigt neben der Seite ein Lesezeichen, <span class="quote">„Opening
+      hours“</span> (Öffnungszeiten): Das macht dieses Backend aus
+      <code class="literal">heading-<wbr>level:</code>
+      (<a class="xref" href="numbering.html#numbering-outline">Abschnitt 21.7</a>).</p>
+<section id="backends-pdf-works" class="section">
+<h3 class="title"><span class="label">35.4.1. </span>Wie es arbeitet</h3>
+<p class="para"><span id="backends-pdf-works-indexterm-1" class="indexterm"></span>Das Backend schreibt nicht, während das Stylesheet läuft. Es
+        baut zuerst den ganzen Baum der Flow-Objekte auf, jedes mit den
+        Merkmalen, die es geerbt hat. Dann bricht es den Baum zweimal um:
+        beim ersten Mal, um zu erfahren, auf welcher Seite jedes Element
+        beginnt; beim zweiten Mal sind die Seitenzahlen eingesetzt, die
+        Verweise verlangt haben (<a class="xref" href="numbering.html#numbering-references">Abschnitt 21.4</a>). Erst
+        danach wird die Datei geschrieben. Ein Absatz wird Zeile für Zeile
+        umbrochen, jede so voll wie möglich, ohne Blick auf die folgenden.
+        Zeilen werden an Leerzeichen umbrochen, hinter Bindestrichen, an
+        weichen Trennzeichen und auch innerhalb eines Worts, wenn die
+        Trennmuster seiner Sprache es erlauben und das Stylesheet es
+        verlangt
+        (<a class="xref" href="paragraphs.html">Kapitel 17, „Absätze und Zeilen“</a>).</p>
+<p class="para">Schriften sind Dateien des Rechners: Eine Schriftfamilie wird
+        unter den Schriftdateien des Systems gesucht oder unter denen der
+        Verzeichnisse, die <code class="literal">DAZZLE_<wbr>FONTS</code> nennt, und mit den
+        Glyphen eingebettet, die das Dokument verwendet
+        (<a class="xref" href="fonts.html">Kapitel 19, „Schriften und Zeichen“</a>). Findet sich keine Datei, wird der Text
+        in einer der Standardschriften von PDF gesetzt. Ist
+        <code class="literal">DAZZLE_<wbr>FONTS</code> leer gesetzt, werden nur diese
+        verwendet, und ein Lauf liefert auf jedem Rechner dasselbe Ergebnis.
+        So laufen die Beispiele dieses Buchs, die Stellen auf einer Seite
+        aufzeichnen.</p>
+<p class="para">Der Status eines Laufs ist 1 nach jeder Art von Fehler, auch
+        nach einem Fehler des Stylesheets, und das gilt für jedes Backend
+        (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13</a>). Das Stylesheet
+        <code class="filename">broken.dsl</code> ruft eine Prozedur auf, die niemand
+        definiert hat:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o broken.fot -d broken.dsl xml.dcl notice.xml; echo "status $?"</kbd>
+dazzle:broken.dsl:9:16:E: reference to undefined variable "heading-size"
+status 1
+$ <kbd class="userinput">dazzle -t pdf -o broken.pdf -d broken.dsl xml.dcl notice.xml; echo "status $?"</kbd>
+dazzle:broken.dsl:9:16:E: reference to undefined variable "heading-size"
+status 1</pre>
+</section>
+<section id="backends-pdf-classes" class="section">
+<h3 class="title"><span class="label">35.4.2. </span>Was es aus jeder Klasse macht</h3>
+<p class="para"><span id="ix.backends-pdf-classes.1" class="indexterm"></span>Die Satzmaschine kennt sechsundvierzig Flow-Objekt-Klassen der
+        Norm. Diese Tabelle gibt für jede an, was das PDF-Backend heute damit
+        tut, und am Ende dasselbe für die beiden Klassen einer Erweiterung,
+        die für Seiten gemacht sind. Vier Angaben kommen vor.
+        <em class="emphasis">Gesetzt</em> heißt: wie die Norm es beschreibt oder
+        nahe genug daran. <em class="emphasis">Eingeschränkt</em> heißt: gesetzt,
+        aber mit einer Einschränkung, über die das genannte Kapitel mehr
+        sagt. <em class="emphasis">Nur der Inhalt</em> heißt: ohne Meldung
+        angenommen, und der Inhalt wird gesetzt, als wäre das Flow-Objekt
+        nicht da. <em class="emphasis">Nichts</em> heißt: angenommen, aber weder
+        das Flow-Objekt noch sein Inhalt erscheint.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Heute</th>
+<th class="entry" scope="col">Bemerkungen</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">Ränder, Kopf- und Fußzeilen, Seitenzahlen
+                (<a class="xref" href="pages.html#pages-simple">Abschnitt 18.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-s</span>equence</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">Seitenmodelle mit Regionen, Ports und
+                Dekorationsflächen (<a class="xref" href="pages.html#pages-models">Abschnitt 18.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>set-<wbr>sequence</code></td>
+<td class="entry">eingeschränkt</td>
+<td class="entry">Textspalten; keine der Zonen, die die Norm für
+                Gleitobjekte und Fußnoten vorsieht, und keine Fußnoten am
+                Fuß einer einzelnen Spalte
+                (<a class="xref" href="pages.html#pages-columns">Abschnitt 18.4</a>,
+                <a class="xref" href="extensions.html#extensions-footnotes-zone">Abschnitt 37.6.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code>,
+                <code class="literal">paragraph-<wbr>break</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">Silbentrennung nur mit Trennmustern, die neben die
+                Satzmaschine gelegt wurden
+                (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8</a>);
+                <code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding:</code> bleibt ohne
+                Wirkung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>group</code>,
+                <code class="literal">sequence</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">character</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">das Zeichen aus <code class="literal">char:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-f</span>ield</code>,
+                <code class="literal">leader</code>,
+                <code class="literal">score</code>,
+                <code class="literal">rule</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">(<a class="xref" href="flow-objects.html#flow-objects-inline">Abschnitt 16.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code></td>
+<td class="entry">eingeschränkt</td>
+<td class="entry">zu Knoten des Dokuments und zu Adressen außerhalb;
+                nicht jede Art von Adresse
+                (<a class="xref" href="numbering.html#numbering-addresses">Abschnitt 21.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">PNG, JPEG und, in Grenzen, SVG
+                (<a class="xref" href="graphics.html#graphics-external">Abschnitt 22.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">(<a class="xref" href="pages.html#pages-areas">Abschnitt 18.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code>,
+                <code class="literal">table<span class="nb">-p</span>art</code>,
+                <code class="literal">table-<wbr>column</code>,
+                <code class="literal">table<span class="nb">-r</span>ow</code>,
+                <code class="literal">table<span class="nb">-c</span>ell</code>,
+                <code class="literal">table-<wbr>border</code></td>
+<td class="entry">eingeschränkt</td>
+<td class="entry">ein Tabellenfuß wird einmal gesetzt, nicht auf jeder
+                Seite; steht eine Zelle unter einer, die sich über mehrere
+                Tabellenzeilen erstreckt, muss ihre Spalte angegeben werden
+                (<a class="xref" href="tables.html#tables-parts">Abschnitt 20.6</a>,
+                <a class="xref" href="tables.html#tables-spans">Abschnitt 20.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-s</span>equence</code>,
+                <code class="literal">fraction</code>,
+                <code class="literal">unmath</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">(<a class="xref" href="graphics.html#graphics-math">Abschnitt 22.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script</code>,
+                <code class="literal">fence</code>,
+                <code class="literal">radical</code>,
+                <code class="literal">math<span class="nb">-o</span>perator</code>,
+                <code class="literal">mark</code></td>
+<td class="entry">eingeschränkt</td>
+<td class="entry">(<a class="xref" href="graphics.html#graphics-math-limits">Abschnitt 22.4.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid</code>,
+                <code class="literal">grid<span class="nb">-c</span>ell</code>,
+                <span id="backends-pdf-classes-indexterm-2" class="indexterm"></span><code class="literal">superscript</code>,
+                <span id="backends-pdf-classes-indexterm-3" class="indexterm"></span><code class="literal">subscript</code></td>
+<td class="entry">nur der Inhalt</td>
+<td class="entry">die Zellen in einer Reihe; nichts wird hoch- oder
+                tiefgestellt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-4" class="indexterm"></span><code class="literal">box</code></td>
+<td class="entry">gesetzt, wenn abgesetzt</td>
+<td class="entry">Rahmen und Hintergrund eines abgesetzten Kastens, auch
+                über mehrere Seiten (<a class="xref" href="paragraphs.html#paragraphs-boxes">Abschnitt 17.11</a>);
+                von einem Kasten in der Zeile nur der Inhalt</td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-5" class="indexterm"></span><code class="literal">sideline</code>,
+                <code class="literal">marginalia</code></td>
+<td class="entry">nur der Inhalt</td>
+<td class="entry">keine Linie neben dem Text; der Text einer Marginalie
+                bleibt in seiner Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>,
+                <code class="literal">side<span class="nb">-b</span>y-<wbr>side<span class="nb">-i</span>tem</code>,
+                <code class="literal">aligned-<wbr>column</code></td>
+<td class="entry">nur der Inhalt</td>
+<td class="entry">die Teile untereinander</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>annotation</code>,
+                <code class="literal">emphasizing<span class="nb">-m</span>ark</code>,
+                <code class="literal">embedded<span class="nb">-t</span>ext</code>,
+                <code class="literal">multi<span class="nb">-m</span>ode</code></td>
+<td class="entry">nur der Inhalt</td>
+<td class="entry"></td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-6" class="indexterm"></span><code class="literal">anchor</code>,
+                <code class="literal">alignment-<wbr>point</code></td>
+<td class="entry">nichts</td>
+<td class="entry">auch der Inhalt eines
+                <code class="literal">anchor</code> fällt weg</td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-7" class="indexterm"></span><code class="literal">scroll</code></td>
+<td class="entry">nur der Inhalt</td>
+<td class="entry">auf Seiten gesetzt, wie eine abgesetzte Gruppe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-f</span>ootnote</code> (eine
+                Erweiterung)</td>
+<td class="entry">gesetzt</td>
+<td class="entry">am Fuß der Seite, auf der die Fußnote aufgerufen wird,
+                unter einer Linie; geteilt, wenn die Seite sie nicht fassen
+                kann; an der Stelle des Aufrufs in einer anderen Fußnote, in
+                dem, was jede Seite wiederholt, und in Flächen, die nicht
+                zum Satzspiegel gehören
+                (<a class="xref" href="extensions.html#extensions-footnotes">Abschnitt 37.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-f</span>loat</code> (eine
+                Erweiterung)</td>
+<td class="entry">nur der Inhalt</td>
+<td class="entry">nichts gleitet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="backends-pdf-classes-indexterm-8" class="indexterm"></span>Merken sollten Sie sich die Tabellenzeilen mit <span class="quote">„nur der
+        Inhalt“</span>, denn nichts kündigt diese Fälle an. Das Stylesheet
+        <code class="filename">plain.dsl</code> schreibt in mehrere solcher Klassen
+        je ein Wort oder einige wenige, und jedes Mal steht ein anderes Wort
+        davor und eines dahinter:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (line name sosofo)
+  (<span class="k">make</span> paragraph
+    (literal name <span class="s">": before "</span>)
+    sosofo
+    (literal <span class="s">" after"</span>)))
+
+(<span class="k">element</span> notice
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">20mm</span>
+    <span class="a">top-margin:</span> <span class="n">15mm</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (line <span class="s">"box"</span> (<span class="k">make</span> box (literal <span class="s">"boxed"</span>)))
+    (line <span class="s">"sideline"</span> (<span class="k">make</span> sideline (literal <span class="s">"marked"</span>)))
+    (line <span class="s">"glyph-annotation"</span> (<span class="k">make</span> glyph-annotation (literal <span class="s">"annotated"</span>)))
+    (line <span class="s">"emphasizing-mark"</span> (<span class="k">make</span> emphasizing-mark (literal <span class="s">"emphasized"</span>)))
+    (line <span class="s">"embedded-text"</span> (<span class="k">make</span> embedded-text (literal <span class="s">"embedded"</span>)))
+    (line <span class="s">"multi-mode"</span> (<span class="k">make</span> multi-mode
+                         <span class="a">multi-modes:</span> '(first second)
+                         (literal <span class="s">"in modes"</span>)))
+    (line <span class="s">"marginalia"</span> (<span class="k">make</span> marginalia (literal <span class="s">"in the margin"</span>)))
+    (line <span class="s">"anchor"</span> (<span class="k">make</span> anchor (literal <span class="s">"anchored"</span>)))
+    (line <span class="s">"alignment-point"</span> (<span class="k">make</span> alignment-point))))</code></pre>
+<p class="para">Das Skript <code class="filename">drawn.sh</code> gibt aus, was eine
+        Seitenbeschreibung zeichnet, eine Operation je Zeile: ihre Art, ihre
+        Stelle in Punkt von links und von oben und bei Text die Schriftgröße
+        und die Zeichen.</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># drawn.sh FILE: what a page description draws, an operation a line --</span>
+<span class="c"># its kind, where it stands in whole points from the left and from the</span>
+<span class="c"># top, and for text the size and the characters.</span>
+sed -E <span class="s">'s/\{"width":/[&#38;/g'</span> <span class="s">"$1"</span> | tr <span class="s">'['</span> <span class="s">'\n'</span> | sed -E -n \
+  -e <span class="s">'s/.*\{"width":[0-9]+,"height":[0-9]+,"ops":$/page/p'</span> \
+  -e <span class="s">'s/^"text",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3},[0-9]+,([0-9]+)[0-9]{3},"[^"]*","([^"]*)".*/text \1 \2 \3pt \4/p'</span> \
+  -e <span class="s">'s/^"(line|rect|link|image)",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3}.*/\1 \2 \3/p'</span></code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o plain.json -d plain.dsl xml.dcl notice.xml &#38;&#38; sh drawn.sh plain.json</kbd>
+page
+text 56 54 10pt box:
+text 78 54 10pt before
+text 109 54 10pt boxed
+text 139 54 10pt after
+text 56 68 10pt sideline:
+text 96 68 10pt before
+text 127 68 10pt marked
+text 163 68 10pt after
+...
+text 56 138 10pt marginalia:
+text 108 138 10pt before
+text 139 138 10pt in
+text 150 138 10pt the
+text 166 138 10pt margin
+text 200 138 10pt after
+text 56 152 10pt anchor:
+text 92 152 10pt before
+text 123 152 10pt after
+text 56 166 10pt alignment-
+text 103 166 10pt point:
+text 130 166 10pt before
+text 161 166 10pt after</pre>
+<p class="para">Jede Operation der Seite ist Text. Neben dem Wort des
+        <code class="literal">sideline</code> wurde keine Linie gezeichnet, ebenso
+        wenig um das Wort des <code class="literal">box</code>, das hier in einer Zeile
+        steht. Die Wörter der Marginalie stehen in ihrer Zeile, und in den
+        letzten beiden Absätzen folgt auf <span class="quote">„before“</span> (davor)
+        gleich <span class="quote">„after“</span> (danach): Der Inhalt des
+        <code class="literal">anchor</code> ist verschwunden.</p>
+<p class="para">Ein <code class="literal">scroll</code>, das Flow-Objekt für ein Dokument
+        ohne Seiten, gehört ebenfalls hierher. Mit diesem Backend wird es zur
+        abgesetzten Gruppe seines Inhalts und wie alles andere auf Seiten
+        gesetzt:<span id="backends-pdf-classes-indexterm-9" class="indexterm"></span></p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o online.pdf -d "notice.dsl#online" xml.dcl notice.xml; echo "status $?"</kbd>
+status 0</pre>
+</section>
+<section id="backends-pdf-missing" class="section">
+<h3 class="title"><span class="label">35.4.3. </span>Was es noch nicht setzt</h3>
+<p class="para"><span id="backends-pdf-missing-indexterm-1" class="indexterm"></span><span id="backends-pdf-missing-indexterm-2" class="indexterm"></span>Das README der Satzmaschine nennt ihr PDF-Backend rudimentär, und
+        das ist ernst gemeint. Was ein Stylesheet vergeblich verlangen kann,
+        steht in der folgenden Liste, zusammengetragen aus den Kapiteln von
+        <a class="xref" href="typesetting.html">Teil II, „Satz“</a>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Silbentrennung ohne Trennmuster.</em> Die
+            Satzmaschine bringt für keine Sprache Trennmuster mit. Ein Wort
+            wird an einem weichen Trennzeichen getrennt, und nach
+            Trennmustern nur, wenn jemand die Datei für die Sprache des
+            Texts bereitgelegt hat
+            (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Abschnitt 17.8</a>). Ein Wort, das sich
+            über zwei Elemente erstreckt, wird nicht getrennt. Ein Name wird
+            an den Zeichen umbrochen, die ein Stylesheet angibt, aber nicht
+            vor einem Großbuchstaben in seinem Inneren
+            (<a class="xref" href="paragraphs.html#paragraphs-names">Abschnitt 17.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Zusammenhalten, was groß ist.</em> Was
+            mit dem nächsten Block zusammengehalten wird, geht nur mit,
+            solange es selbst weniger als eine halbe Seite einnimmt; in Spalten bedeutet
+            <code class="literal">keep: 'page</code> die nächste Spalte
+            (<a class="xref" href="paragraphs.html#paragraphs-keeps">Abschnitt 17.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Rahmen und Linien, die zu Text in einer Zeile
+            gehören:</em> die Rahmenlinie eines
+            <code class="literal">box</code>, das nicht abgesetzt ist, und das
+            <code class="literal">sideline</code>. Ein abgesetzter Kasten hat seinen
+            Rahmen (<a class="xref" href="paragraphs.html#paragraphs-boxes">Abschnitt 17.11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Eine Tabellenzeile in Teilen, wenn sich Zellen über
+            mehrere Tabellenzeilen erstrecken.</em> Eine solche
+            Tabellenzeile wird als Ganzes gesetzt, auch über den Fuß der
+            Seite hinaus, wenn sie höher als eine Seite ist
+            (<a class="xref" href="tables.html#tables-pages">Abschnitt 20.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Dinge neben dem Text:</em>
+            <span id="backends-pdf-missing-indexterm-3" class="indexterm"></span><code class="literal">marginalia</code>,
+            <span id="backends-pdf-missing-indexterm-4" class="indexterm"></span><code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>. Den Zweck des Zweiten erfüllt
+            eine Tabelle. Für das Erste gibt es ein Seitenmodell mit einer
+            eigenen Region, allerdings mit der Einschränkung, dass die Region
+            vom Anfang der Seitenfolge an gefüllt wird
+            (<a class="xref" href="pages.html#pages-ports">Abschnitt 18.3.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="backends-pdf-missing-indexterm-5" class="indexterm"></span><em class="emphasis">Gleitobjekte und die Zonen, die die Norm für
+            Spalten vorsieht.</em> Fußnoten am Fuß der Seite werden
+            gesetzt, mit der Erweiterungsklasse
+            <code class="literal">page<span class="nb">-f</span>ootnote</code>
+            (<a class="xref" href="extensions.html#extensions-footnotes">Abschnitt 37.6</a>). Was an den Kopf einer
+            Seite wandern soll, wird dort nicht gesetzt, und die Fußnotenzone
+            eines Spaltensatzmodells wird mit einer Meldung abgelehnt.
+            Fußnoten, die in Spalten aufgerufen werden, nehmen die ganze
+            Breite des Satzspiegels ein.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die Seitenzahl als Wert.</em> Ein Stylesheet
+            kann die Zahl einer Seite setzen lassen, aber nicht mit ihr
+            rechnen
+            (<a class="xref" href="extensions.html#extensions-own-once">Abschnitt 37.5.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Die letzte Zeile eines Absatzes im
+            Blocksatz</em>, anders ausgerichtet als am Anfang der Zeile
+            (<span id="backends-pdf-missing-indexterm-6" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding:</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Schnitte, die eine Schriftfamilie nicht
+            hat.</em> Die Schriftstärke ist fett oder nicht, die
+            Schriftlage kursiv oder nicht, und keine von beiden wird
+            nachgeahmt, wenn die Datei fehlt
+            (<a class="xref" href="fonts.html#fonts-fallback">Abschnitt 19.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Ligaturen.</em> Jeder Buchstabe wird für sich
+            gesetzt und, wenn es verlangt ist, durch Unterschneidung
+            verschoben (<a class="xref" href="fonts.html#fonts-embedding">Abschnitt 19.7</a>);
+            <code class="literal">ligature?:</code> wird angenommen und ändert auf der
+            Seite nichts.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Matrizen sowie Zeichen, die mitwachsen</em>
+            mit dem, was sie einschließen
+            (<a class="xref" href="graphics.html#graphics-math-limits">Abschnitt 22.4.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Text, der anders läuft als von links nach
+            rechts</em> in Zeilen, die von oben nach unten
+            aufeinanderfolgen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Nichts davon wird gemeldet außer der Fußnotenzone. Das Backend
+        meldet aber Inhalt, der für die Fläche, in die er gehört, zu hoch
+        ist (<a class="xref" href="pages.html#pages-fit">Abschnitt 18.6</a>), und dazu kommt, was der Parser
+        und die Ausdruckssprache mit jedem Backend melden.</p>
+</section>
+</section>
+<section id="backends-canvas" class="section">
+<h2 class="title"><span class="label">35.5. </span>Die Seitenbeschreibung</h2>
+<p class="para"><code class="option"><span class="nb">-t c</span>anvas</code> ist das PDF-Backend mit einem anderen
+      letzten Schritt. Der Umbruch ist derselbe, auf den tausendstel Punkt
+      genau. Geschrieben wird aber kein PDF, sondern eine Beschreibung der
+      Seiten in JSON: für jede Seite ihre Größe und eine Liste von
+      Operationen, jede ein Stück Text, eine Linie, ein Rechteck, ein Bild
+      oder ein Link mit seiner Stelle. Ein Programm liest sie, um die Seiten
+      selbst zu zeichnen, auf die Zeichenfläche (Canvas) einer Webseite
+      (<a class="xref" href="browser.html">Kapitel 39, „Die Satzmaschine in einer Webseite“</a>), oder um zu erfahren, wo auf der Seite
+      etwas gelandet ist; das hat der Filter des vorigen Abschnitts getan.
+      Mit dem Aushang liefert er:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -d notice.dsl xml.dcl notice.xml &#38;&#38; sh drawn.sh notice.json</kbd>
+page
+text 56 59 16pt Opening
+text 119 59 16pt hours
+text 56 81 11pt The
+text 78 81 11pt reading
+text 116 81 11pt room
+text 144 81 11pt is
+text 156 81 11pt open
+...</pre>
+<p class="para">Drei Optionen gehören zu diesem Backend:
+      <code class="option"><span class="nb">--o</span>rigins</code> gibt zu jeder Textzeile an, welche Zeichen
+      des Dokuments sie zeigt; <code class="option"><span class="nb">--a</span>part</code> schreibt jede Seite
+      in eine eigene Zeile; und die dritte ist
+      <code class="option"><span class="nb">--l</span>ocations</code>.
+      <a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a> beschreibt das Format und alle
+      drei.</p>
+</section>
+<section id="backends-rtf" class="section">
+<h2 class="title"><span class="label">35.6. </span>RTF</h2>
+<p class="para"><span id="backends-rtf-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t r</span>tf</code> schreibt Rich Text Format, das
+      Austauschformat der Textverarbeitungen. Das Backend stammt von James
+      Clark und ist das älteste von Jade. Es setzt nichts: Es beschreibt
+      Absätze, Tabellen und Abschnitte mit den Befehlen von RTF, und die
+      Zeilen und Seiten bricht die Textverarbeitung um, die die Datei öffnet.
+      Zwei Leute mit verschiedenen Programmen oder verschiedenen Schriften
+      sehen verschiedene Seiten.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t rtf -d notice.dsl xml.dcl notice.xml &#38;&#38; fold -w 64 notice.rtf | tail -9</kbd>
+\s1\sl-400 \b\fs32 Opening hours\hyphpar0\par\pard\sb140\sl-280\
+qj \b0\fs22 The reading room is open to \i everyone\i0  who sign
+s the book     at the door.\hyphpar0\par\pard\sb140\sl-280\qj Ba
+gs stay in the lockers.\sa140\par\trowd\trql \clvertalt\cellx226
+8\clvertalt\cellx3969 \plain \pard\intbl\sl-280 \fs22 Monday\cel
+l \plain \pard\intbl\sl-280\qr \fs22 9 to 17\cell \row \trowd\tr
+ql \clvertalt\cellx2268\clvertalt\cellx3969 \plain \pard\intbl\s
+l-280 \fs22 Saturday\cell \plain \pard\intbl\sl-280\qr \fs22 9 t
+o 12\cell \row \pard\plain\sl-1\hyphpar0\par}</pre>
+<p class="para">Der Befehl gibt das Ende der Datei aus, in kurze Zeilen
+      umbrochen, denn in RTF spielen Zeilen keine Rolle, und das Backend
+      schreibt nur wenige. Wer RTF liest, findet darin den ganzen Aushang:
+      <code class="literal">\s1</code> gibt dem Absatz des Titels die Formatvorlage
+      <span class="quote">„Heading 1“</span> (Überschrift 1). Das macht dieses Backend aus
+      <span id="backends-rtf-indexterm-2" class="indexterm"></span><code class="literal">heading-<wbr>level:</code>, damit die Gliederung und das
+      Inhaltsverzeichnis der Textverarbeitung den Titel finden.
+      <code class="literal">\b\fs32</code> heißt fett in 16 Punkt, denn Schriftgrößen
+      werden in halben Punkten gezählt; <code class="literal">\qj</code> heißt
+      Blocksatz;
+      <code class="literal">\i</code> und <code class="literal">\i0</code> schalten die kursive
+      Schrift ein und aus; <code class="literal">\trowd</code> beginnt eine
+      Tabellenzeile, und <code class="literal">\cellx</code> gibt die rechte Kante einer
+      Zelle in zwanzigstel Punkt an.</p>
+<p class="para">Das Backend deckt die Flow-Objekte ab, die ein Buch braucht:
+      einfache Seitenfolgen mit Kopf- und Fußzeilen, Absätze, abgesetzte
+      Gruppen, Sequenzen, Zeichen, Linien, Linien am Text, Zeilenfelder am
+      Anfang eines Absatzes, Füllzeichen in dessen letzter Zeile (immer
+      Punkte, immer bis zum Ende der Zeile), Links innerhalb der Datei,
+      externe Grafiken, Kästen und Tabellen mit ihren Rahmenlinien. Es fügt
+      eigene Merkmale hinzu, für das Format der Seitenzahlen, für Spalten und
+      für die Ebene einer Überschrift
+      (<a class="xref" href="extensions.html#extensions-backends">Abschnitt 37.4</a>). Eine Seitenzahl ist in einer
+      Datei, die gerade aus dem Backend kommt, ein Feld, das die
+      Textverarbeitung noch nicht berechnet hat. Die Felder müssen dort erst
+      aktualisiert werden, bevor die Zahlen stimmen.</p>
+</section>
+<section id="backends-tex" class="section">
+<h2 class="title"><span class="label">35.7. </span>TeX</h2>
+<p class="para"><span id="backends-tex-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t t</span>ex</code> schreibt kein TeX-Dokument. Es schreibt den
+      Flow-Objekt-Baum als Aufrufe von TeX-Makros: um den Inhalt eines
+      Absatzes ein Paar aus <code class="literal">\Par</code> und
+      <code class="literal">\endPar</code>, und die Merkmale als Definitionen im
+      Argument des ersten.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t tex -d notice.dsl xml.dcl notice.xml</kbd></pre>
+<p class="para">Aus <code class="filename">notice.tex</code>, der Titel:</p>
+<pre class="programlisting">
+<code class="language-tex">{}\Node<span class="c">%</span>
+{\def\Element<span class="c">%</span>
+{<span class="n">1</span>}}\HeadPar<span class="c">%</span>
+{\def\fSize<span class="c">%</span>
+{<span class="n">16</span>\p@}\def\LineSpacing<span class="c">%</span>
+{<span class="n">20</span>\p@}\def\LineSpacingFactor<span class="c">%</span>
+{<span class="n">0</span>}\def\fWeight<span class="c">%</span>
+{bold}\def\HeadingLevel<span class="c">%</span>
+{<span class="n">1</span>}\def\saNom<span class="c">%</span>
+{<span class="n">7</span>\p@}\def\saMin<span class="c">%</span>
+{<span class="n">7</span>\p@}\def\saMax<span class="c">%</span>
+{<span class="n">7</span>\p@}\def\saConditional<span class="c">%</span>
+{<span class="n">1</span>}}Opening hours\def\HeadingText{<span class="c">%</span>
+Opening hours}<span class="c">%</span>
+\endHeadPar{}\endNode{}\Node<span class="c">%</span></code></pre>
+<p class="para">Ein Absatz mit der Ebene einer Überschrift wird zu einem
+      <code class="literal">\HeadPar</code>, und sein Text wird ein zweites Mal
+      angegeben, als <code class="literal">\HeadingText</code>, für ein
+      Inhaltsverzeichnis oder für Lesezeichen. Das
+      <code class="literal">\Node</code> darum herum trägt die Nummer des Elements, wie
+      im Flow-Objekt-Baum die Elemente <code class="literal">a</code>.</p>
+<p class="para"><span id="backends-tex-indexterm-2" class="indexterm"></span>Irgendetwas muss diese Makros definieren. Das ist die andere Hälfte
+      dieses Backends, und dazzle enthält sie nicht: ein Makropaket für LaTeX
+      mit dem Namen JadeTeX. Geschrieben hat es Sebastian Rahtz, der auch das
+      von David Megginson begonnene Backend gepflegt hat. Man lädt
+      dieses Paket in TeX und lässt TeX die Datei verarbeiten, und zwar mehr
+      als einmal, wie bei Dokumenten mit Verweisen üblich. Die erste
+      Zeile der Datei gibt an, welche Version der Makroaufrufe sie enthält
+      (hier <code class="literal">\FOT{3}</code>), damit das Paket das prüfen kann. Alles, was
+      die Seiten angeht, vom Zeilenumbruch bis zu den Fußnoten, ist dann
+      Sache von TeX, und die Erweiterungsklassen dieses Backends für
+      Gleitobjekte und Fußnoten (<a class="xref" href="extensions.html#extensions-backends">Abschnitt 37.4</a>)
+      werden einfach an TeX weitergereicht.</p>
+<p class="para">Für dieses Buch wurde TeX nicht ausgeführt. Die gezeigte Datei ist
+      das, was die Satzmaschine schreibt, und die eigenen Tests der
+      Satzmaschine prüfen Byte für Byte, was dieses Backend schreibt, an den
+      Dateien, die OpenJade geschrieben hat. Was JadeTeX aus dem Aushang
+      macht, wurde nicht geprüft.</p>
+</section>
+<section id="backends-mif" class="section">
+<h2 class="title"><span class="label">35.8. </span>MIF</h2>
+<p class="para"><span id="backends-mif-indexterm-1" class="indexterm"></span><span id="backends-mif-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-t m</span>if</code> schreibt das Maker Interchange Format, die
+      Textform der Dokumente des Programms FrameMaker. Das Backend stammt von
+      Kathleen Marszalek und Paul Prescod. Es deckt dieselben Flow-Objekte ab
+      wie das RTF-Backend und überlässt wie dieses die Zeilen und Seiten dem
+      Programm, das die Datei öffnet.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t mif -d notice.dsl xml.dcl notice.xml &#38;&#38; grep -c "" notice.mif</kbd>
+571</pre>
+<p class="para">Für einen Aushang von zehn Zeilen ist die Datei lang, weil das
+      Format alles ausschreibt: Kataloge der Absatz- und Zeichenformate, die
+      Masterseiten, die Textrahmen darauf und erst dann den Text. Der Titel,
+      aus der Mitte der Datei:</p>
+<pre class="programlisting">
+<code>  &#60;Para 
+    &#60;Pgf 
+      &#60;PgfTag `Default Pgf Format'&#62;
+      &#60;PgfFont 
+        &#60;FWeight `Bold'&#62;
+        &#60;FSize 20pt&#62;
+      &#62;
+    &#62;
+    &#60;ParaLine 
+      &#60;TextRectID 4&#62;
+      &#60;Font 
+        &#60;FSize 16pt&#62;
+      &#62;
+      &#60;String `Opening hours'&#62;
+    &#62;
+  &#62;</code></pre>
+<p class="para">Aus Merkmalen werden die Eigenschaften eines Absatzformats
+      (<code class="literal">Pgf</code>) und einer Schrift; jeder Absatz nennt, worin er
+      von einer Vorgabe abweicht. Das Backend fügt eine eigene
+      Flow-Objekt-Klasse hinzu, <code class="literal">index-<wbr>entry</code>, aus der in
+      FrameMaker eine Marke für das Stichwortverzeichnis wird
+      (<a class="xref" href="extensions.html#extensions-backends">Abschnitt 37.4</a>). Die Dokumentation des Backends
+      nennt, was es nicht konnte: Die Höhe einer externen Grafik muss
+      angegeben werden, ein abgesetztes Flow-Objekt, das kein Absatz ist, braucht etwas Abstand
+      davor, und <code class="literal">box</code> gibt es nicht.</p>
+<p class="para">Ein Dokument mit mehr als einer Seitenfolge wird als
+      FrameMaker-Buch geschrieben: Die Datei, die der Befehl nennt, ist das Buch,
+      und jede Seitenfolge ist eine eigene Datei daneben,
+      <code class="filename">1.mif</code>, <code class="filename">2.mif</code> und so weiter.
+      Kann eine davon nicht geschrieben werden, so ist das ein Fehler wie bei
+      jeder anderen Datei: eine Meldung und der Status 1
+      (<a class="xref" href="command-line.html#command-line-status">Abschnitt 33.13</a>).</p>
+</section>
+<section id="backends-html" class="section">
+<h2 class="title"><span class="label">35.9. </span>HTML</h2>
+<p class="para"><span id="backends-html-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t h</span>tml</code> ist für das Lesen am Bildschirm da und
+      erwartet das Flow-Objekt, das dafür gemacht ist:
+      <span id="backends-html-indexterm-2" class="indexterm"></span><code class="literal">scroll</code>, ein Dokument ohne Seiten. Es schreibt für
+      jedes Scroll-Objekt eine HTML-Datei und für alle zusammen eine
+      Stilvorlage in CSS. Alles, was ein Stylesheet außerhalb eines
+      Scroll-Objekts erzeugt, wird verworfen: Mit der Spezifikation, die
+      Seiten erzeugt, schreibt dieses Backend nur die CSS-Datei und kein
+      HTML, und es sagt kein Wort dazu.</p>
+<p class="para">Dafür ist die zweite Spezifikation von
+      <code class="filename">notice.dsl</code> da. Sie verwendet die erste und ersetzt
+      eine einzige Regel, nämlich die, die das äußerste Flow-Objekt erzeugt
+      (<a class="xref" href="organising.html#organising-use">Abschnitt 23.3</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> scroll-title
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::scroll-title"</span> <span class="s">""</span>)
+
+<span class="c">;; The notice as one scroll: this rule takes the place of the one that</span>
+<span class="c">;; makes pages.</span>
+(<span class="k">element</span> notice
+  (<span class="k">make</span> scroll
+    <span class="a">scroll-title:</span> (data (select-elements (children (current-node)) <span class="s">"title"</span>))
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t html -d "notice.dsl#online" xml.dcl notice.xml</kbd></pre>
+<p class="para">Die Datei <code class="filename">notice.html</code>:</p>
+<pre class="programlisting">
+<code class="language-html">&#60;<span class="t">HTML</span>&#62;
+&#60;<span class="t">LINK</span> <span class="a">REL</span>=<span class="a">STYLESHEET</span> <span class="a">TYPE</span>=<span class="s">"text/css"</span> <span class="a">HREF</span>=<span class="s">"notice.css"</span>&#62;
+&#60;<span class="t">TITLE</span>&#62;Opening hours&#60;/<span class="t">TITLE</span>&#62;&#60;<span class="t">BODY</span>&#62;
+&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">title</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">title</span>&#62;Opening hours&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">p</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">p</span>&#62;The reading room is open to &#60;/<span class="t">SPAN</span>&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">em</span>&#62;everyone&#60;/<span class="t">SPAN</span>&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">p</span>&#62; who signs the book
+    at the door.&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">p</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">p</span>&#62;Bags stay in the lockers.&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">name1</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">name2</span>&#62;Monday&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">open</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">open</span>&#62;9 to 17&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">name3</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">name2</span>&#62;Saturday&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;<span class="t">DIV</span> <span class="a">CLASS</span>=<span class="a">open</span>
+&#62;&#60;<span class="t">SPAN</span> <span class="a">CLASS</span>=<span class="a">open</span>&#62;9 to 12&#60;/<span class="t">SPAN</span>&#62;&#60;/<span class="t">DIV</span>&#62;&#60;/<span class="t">BODY</span>&#62;
+&#60;/<span class="t">HTML</span>&#62;</code></pre>
+<p class="para">Jeder Absatz ist ein <code class="literal">DIV</code>, jedes
+      zusammenhängende Stück Text mit denselben Merkmalen ein
+      <code class="literal">SPAN</code>, und beide haben eine Klasse, die nach dem
+      Element des Dokuments benannt ist, aus dem sie stammen. Die Merkmale
+      stehen in <code class="filename">notice.css</code>, in Regeln für die
+      Klassen:</p>
+<pre class="programlisting">
+<code class="language-css">SPAN.open, SPAN.name2, SPAN.p {
+  font-family: Times New Roman;
+  font-weight: <span class="n">500</span>;
+  font-style: normal;
+  font-size: <span class="n">11pt</span>;
+  color: #<span class="n">000000</span>;
+}
+SPAN.title {
+  font-family: Times New Roman;
+  font-weight: <span class="n">700</span>;
+  font-style: normal;
+  font-size: <span class="n">16pt</span>;
+  color: #<span class="n">000000</span>;
+}
+SPAN.em {
+  font-family: Times New Roman;
+  font-weight: <span class="n">500</span>;
+  font-style: italic;
+  font-size: <span class="n">11pt</span>;
+  color: #<span class="n">000000</span>;
+}</code></pre>
+<p class="para">Den Titel der Seite liefert das einzige eigene Merkmal dieses
+      Backends, <span id="backends-html-indexterm-3" class="indexterm"></span><code class="literal">scroll-<wbr>title:</code>. Aus der Tabelle sind vier
+      Absätze geworden, einer nach dem anderen: Tabellen schreibt dieses
+      Backend nicht. Es ist das unvollständigste der Backends aus Jade, wo es
+      ein Experiment war, und es schreibt das HTML seiner Zeit. Soll aus einem
+      Dokument eine Webseite werden, ist das Transformations-Backend mit
+      Regeln, die die gewünschten Elemente erzeugen
+      (<a class="xref" href="first-transformation.html#first-transformation-html">Abschnitt 13.2</a>), das bessere
+      Werkzeug.</p>
+</section>
+<section id="backends-sgml" class="section">
+<h2 class="title"><span class="label">35.10. </span>SGML und XML</h2>
+<p class="para"><code class="option"><span class="nb">-t s</span>gml</code> und <code class="option"><span class="nb">-t x</span>ml</code> wählen beide
+      das Transformations-Backend. Es kennt neun eigene Flow-Objekt-Klassen, die
+      Elemente, Text und Dateien erzeugen, und behandelt die Klassen der
+      anderen Backends, als wären sie nicht da. Das Stylesheet dieses
+      Kapitels erzeugt nur Flow-Objekte solcher anderen Klassen und liefert
+      deshalb den Text des Aushangs und sonst nichts:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d notice.dsl xml.dcl notice.xml</kbd>
+Opening hoursThe reading room is open to everyone who signs the book
+    at the door.Bags stay in the lockers.Monday9 to 17Saturday9 to 12</pre>
+<p class="para">Das Backend schreibt auf die Standardausgabe oder in die Datei, die
+      <code class="option"><span class="nb">-o</span></code> nennt.
+      <a class="xref" href="transformation.html">Teil III, „Transformation und Codegenerierung“</a>
+      handelt von diesem Backend, und
+      <a class="xref" href="transform-backend.html">Kapitel 28, „Das Transformations-Backend“</a>
+      ist seine Referenz.</p>
+</section>
+<section id="backends-which" class="section">
+<h2 class="title"><span class="label">35.11. </span>Welches Backend wofür</h2>
+<p class="para"><span id="backends-which-indexterm-1" class="indexterm"></span>Für Seiten: PDF, es sei denn, in der Liste in
+      <a class="xref" href="backends.html#backends-pdf-missing">Abschnitt 35.4.3</a> steht etwas, worauf das Dokument
+      nicht verzichten kann. Dann TeX, wenn Sie JadeTeX haben und TeX gut
+      genug kennen, um nachzuhelfen, oder RTF, wenn das Dokument ohnehin von
+      Hand in einer Textverarbeitung fertiggestellt wird. Für eine Datei, die
+      in FrameMaker weiter bearbeitet wird: MIF. Für Text, Markup und Code:
+      das Transformations-Backend. Und um zu verstehen, was ein Stylesheet
+      tut, vor allen anderen: der Flow-Objekt-Baum.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="specifications.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 34. Stylesheets als Dokumente</span></a><a rel="next" class="next" href="conformance.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 36. dazzle und die Norm</span></a></nav>
+</footer>
+</body>
+</html>

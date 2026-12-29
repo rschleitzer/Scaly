@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 38. Stylesheets in einem Editor schreiben – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="reference.html" title="Teil IV. Referenz">
+<link rel="prev" href="extensions.html" title="Kapitel 37. Erweiterungen">
+<link rel="next" href="browser.html" title="Kapitel 39. Die Satzmaschine in einer Webseite">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../language-server.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="reference.html">Teil IV. Referenz</a></li><li><span aria-current="page">Kapitel 38. Stylesheets in einem Editor schreiben</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="extensions.html" title="Kapitel 37. Erweiterungen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="browser.html" title="Kapitel 39. Die Satzmaschine in einer Webseite"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../language-server.html">English</a></nav>
+</header>
+<main id="text">
+<section id="language-server" class="chapter">
+<h1 class="title"><span class="label">Kapitel 38. </span>Stylesheets in einem Editor schreiben</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="language-server.html#language-server-what"><span class="label">38.1. </span>Ein Programm, mit dem ein Editor spricht</a></li>
+<li class="section"><a href="language-server.html#language-server-problems"><span class="label">38.2. </span>Probleme, schon beim Tippen</a></li>
+<li class="section"><a href="language-server.html#language-server-traps"><span class="label">38.3. </span>Fallen</a><ol>
+<li class="section"><a href="language-server.html#language-server-traps-markup"><span class="label">38.3.1. </span>Markup, wo keines gemeint war</a></li>
+<li class="section"><a href="language-server.html#language-server-traps-late"><span class="label">38.3.2. </span>Fehler, die sich anderswo zeigen</a></li>
+<li class="section"><a href="language-server.html#language-server-traps-beyond"><span class="label">38.3.3. </span>Jenseits der Norm</a></li>
+</ol>
+</li>
+<li class="section"><a href="language-server.html#language-server-fixes"><span class="label">38.4. </span>Korrekturen</a></li>
+<li class="section"><a href="language-server.html#language-server-completion"><span class="label">38.5. </span>Was hier geschrieben werden kann</a></li>
+<li class="section"><a href="language-server.html#language-server-hover"><span class="label">38.6. </span>Was ein Name bedeutet</a></li>
+<li class="section"><a href="language-server.html#language-server-navigation"><span class="label">38.7. </span>Von einem Namen zu seinen Stellen</a></li>
+<li class="section"><a href="language-server.html#language-server-rename"><span class="label">38.8. </span>Umbenennen</a></li>
+<li class="section"><a href="language-server.html#language-server-indent"><span class="label">38.9. </span>Einrückung</a></li>
+<li class="section"><a href="language-server.html#language-server-document"><span class="label">38.10. </span>Dem Server das Dokument nennen</a></li>
+<li class="section"><a href="language-server.html#language-server-editors"><span class="label">38.11. </span>Einen Editor einrichten</a></li>
+<li class="section"><a href="language-server.html#language-server-limits"><span class="label">38.12. </span>Was der Server nicht tut</a></li>
+</ol>
+</nav>
+<p class="para">Alles in diesem Buch ist bis hierher so entstanden, wie
+    Stylesheets schon immer entstanden sind: tippen, die Satzmaschine
+    starten, ihre Meldungen lesen, weitertippen. Zu dazzle gehört ein
+    zweites Programm, das diesen Kreislauf verkürzt. Es ist ein
+    Sprachserver für DSSSL, <b class="command">dssslls</b>: ein Programm, das
+    ein Editor startet, neben sich laufen lässt und befragt, während ein
+    Stylesheet geschrieben wird. Was stimmt an dieser Datei nicht, was
+    kann hier geschrieben werden, was bedeutet dieser Name, wo ist er
+    definiert? Dieses Kapitel beschreibt, was der Server auf jede dieser
+    Fragen antwortet, wie er erfährt, für welches Dokument ein Stylesheet
+    gedacht ist, und wie ein Editor dafür eingerichtet wird.</p>
+<section id="language-server-what" class="section">
+<h2 class="title"><span class="label">38.1. </span>Ein Programm, mit dem ein Editor spricht</h2>
+<p class="para"><span id="language-server-what-indexterm-1" class="indexterm"></span>Ein Sprachserver kennt eine Sprache und keinen Editor; ein
+      Editor, der das Language Server Protocol beherrscht, kennt keine
+      Sprache und kann mit jedem solchen Server sprechen. Die beiden
+      tauschen Nachrichten über die Standardeingabe und die
+      Standardausgabe des Servers aus. Der Editor meldet jede Datei, die
+      geöffnet wird, und jeden Tastendruck, der sie ändert. Der Server
+      beantwortet Fragen zu Stellen in diesen Dateien und teilt von sich
+      aus mit, welche Probleme jede Datei hat.</p>
+<p class="para"><span id="language-server-what-indexterm-2" class="indexterm"></span><b class="command">dssslls</b> ist ein solcher Server, ein Programm
+      aus demselben Repository wie die Satzmaschine. Er wird mit ihr
+      ausgeliefert: Die Zeilen aus <a class="xref" href="first-run.html#first-run-setup">Abschnitt 1.2</a> haben
+      ihn neben <b class="command">dazzle</b> installiert, und er wird auf
+      dieselbe Weise gebaut (<a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>). Zwei
+      Eigenschaften unterscheiden ihn von einer Syntaxtabelle für einen
+      Editor.</p>
+<p class="para">Erstens bringt er keine eigene Beschreibung der Sprache mit. Die
+      Satzmaschine ist in ihn eingebunden, und beim Start fragt er ihren
+      Interpreter nach den Formen, nach den Prozeduren mit der Anzahl
+      ihrer Argumente, nach den Flow-Objekt-Klassen und nach den Merkmalen
+      jeder Klasse. Kommt in der Satzmaschine eine Prozedur hinzu, dann
+      kennt der Server sie, sobald er aus denselben Quellen gebaut ist,
+      und was er für einen Fehler hält, würde genau diese Satzmaschine
+      auch ablehnen (<a class="xref" href="appendix-procedures.html#appendix-procedures-made">Abschnitt A.6</a> zeigt die
+      Antwort, die er bekommt).</p>
+<p class="para">Zweitens liest er ein Stylesheet, wie die Satzmaschine es liest:
+      als SGML-Dokument, mit den Deklarationen seiner Entitäten, seinen
+      markierten Abschnitten und Kommentaren, mehreren Spezifikationen in
+      einer Datei, den Dateien, die eine Entität hereinholt, und den
+      Spezifikationen anderer Dateien, die <code class="literal">use</code> nennt
+      (<a class="xref" href="specifications.html">Kapitel 34, „Stylesheets als Dokumente“</a>).
+      Er liest nur geduldiger. Auch eine halb getippte Datei wird gelesen,
+      und auch zu ihr gibt er Auskunft.</p>
+<p class="para">Ein Editor zeigt die Antworten des Servers auf seine eigene
+      Weise, als Unterstreichungen, Listen und kleine Fenster, und die
+      kann ein Buch nicht zeigen. Dieses Kapitel befragt den Server
+      deshalb unmittelbar. Das Skript <code class="filename">ask.py</code>, das bei
+      den Beispielen dieses Kapitels liegt, startet den Server, öffnet
+      darin eine Datei, wie ein Editor es täte, stellt eine Frage und gibt
+      die Antwort als einfache Zeilen aus. Eine Stelle in einer Datei wird
+      ihm als Zeile und Spalte angegeben oder als ein Stück aus dem Text
+      der Datei; gemeint ist dann die Stelle unmittelbar hinter diesem
+      Text. <a class="xref" href="language-server.html#language-server-editors">Abschnitt 38.11</a> geht auf das Skript
+      näher ein; bis dahin vertritt es den Editor.</p>
+<p class="para">In den Beispielen geht es um ein Stylesheet für das Memo aus
+      <a class="xref" href="transform-backend.html">Kapitel 28, „Das Transformations-Backend“</a>.
+      Es besteht aus zwei Dateien. Die Hauptdatei
+      <code class="filename">memo.dsl</code> deklariert eine Entität und holt sie
+      herein:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+ 29 
+ 30 
+ 31 
+ 32 
+ 33 
+ 34 
+ 35 
+ 36 
+ 37 
+ 38 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  &#60;!ENTITY sizes SYSTEM <span class="s">"sizes.scm"</span>&#62;
+]&#62;
+
+&#38;sizes<span class="c">;</span>
+
+<span class="c">;; The space above a block, by how much it matters.</span>
+(<span class="k">define</span> (space-above level)
+  (* level half-line))
+
+(<span class="k">define</span> (block level)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> (space-above level)
+    <span class="a">quadding:</span> 'start
+    (process-children)))
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> body-size
+    <span class="a">line-spacing:</span> (* <span class="n">2</span> half-line)
+    <span class="a">left-margin:</span> <span class="n">25mm</span>
+    <span class="a">right-margin:</span> <span class="n">25mm</span>
+    (process-children)))
+
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (heading-size <span class="n">1</span>)
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-after:</span> (space-above <span class="n">2</span>)
+    (process-children)))
+
+(<span class="k">element</span> p
+  (block <span class="n">1</span>))
+
+(<span class="k">element</span> b
+  (<span class="k">make</span> sequence
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))</code></pre></div>
+<p class="para">Diese Entität ist <code class="filename">sizes.scm</code>, ein Stück
+      eines Stylesheets und für sich allein kein Stylesheet:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+</pre><pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; The sizes of the memo, in one place.</span>
+
+(<span class="k">define</span> body-size <span class="n">11pt</span>)
+
+(<span class="k">define</span> half-line <span class="n">7pt</span>)
+
+<span class="c">;; The size of a heading: level 1 is the largest.</span>
+(<span class="k">define</span> (heading-size level)
+  (<span class="k">case</span> level
+    ((<span class="n">1</span>) (* body-size <span class="n">1.5</span>))
+    ((<span class="n">2</span>) (* body-size <span class="n">1.2</span>))
+    (<span class="k">else</span> body-size)))</code></pre></div>
+</section>
+<section id="language-server-problems" class="section">
+<h2 class="title"><span class="label">38.2. </span>Probleme, schon beim Tippen</h2>
+<p class="para"><span id="language-server-problems-indexterm-1" class="indexterm"></span>Am Stylesheet <code class="filename">flawed.dsl</code> sind elf Dinge zu
+      beanstanden:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+ 29 
+ 30 
+ 31 
+ 32 
+ 33 
+ 34 
+ 35 
+ 36 
+ 37 
+ 38 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">define</span> body-size <span class="n">11pt</span>)
+
+(<span class="k">define</span> small-size <span class="n">9pt</span>)
+
+(<span class="k">define</span> (block level)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> (* level half-line)
+    <span class="a">quading:</span> 'start
+    (process-children)))
+
+(<span class="k">define</span> (twice size)
+  (<span class="k">define</span> factor <span class="n">2</span>)
+  (* size factor))
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> body-size
+    (process-children)))
+
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraf
+    <span class="a">font-weight:</span> 'fat
+    (process-children)))
+
+(<span class="k">element</span> p
+  (block))
+
+(<span class="k">element</span> note
+  (<span class="k">with-mode</span> margin
+    (process-children)))
+
+(<span class="k">element</span> b
+  (<span class="k">make</span> rule
+    (literal <span class="s">"bold"</span>)))
+
+(<span class="k">define</span> body-size <span class="n">12pt</span>)</code></pre></div>
+<p class="para">Der Server meldet sie alle, jedes an seiner Stelle, sobald die
+      Datei geöffnet ist und nach jedem Tastendruck von Neuem:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems flawed.dsl</kbd>
+flawed.dsl:5:9: hint: nothing in this specification uses this definition
+flawed.dsl:9:28: warning: "half-line" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+flawed.dsl:10:5: warning: "quading:" is no characteristic of the flow object class "paragraph"
+flawed.dsl:13:10: hint: nothing in this specification uses this definition
+flawed.dsl:14:3: error: a definition inside a body: the engine reads definitions only at the top of a specification -- bind the name with let or letrec
+flawed.dsl:23:9: error: "paragraf" is not the name of a flow object class
+flawed.dsl:24:19: error: 'fat is no value of a characteristic: the engine does not know this symbol
+flawed.dsl:28:4: error: "block" takes 1 argument, here are 0
+flawed.dsl:31:14: error: mode "margin" is not defined
+flawed.dsl:36:5: error: the flow object class "rule" takes no content
+flawed.dsl:38:9: error: "body-size" is already defined in this specification</pre>
+<p class="para">Die Satzmaschine meldet zu derselben Datei Folgendes:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o /dev/null -d flawed.dsl xml.dcl memo.xml</kbd>
+dazzle:flawed.dsl:15:2:E: missing closing parenthesis
+dazzle:flawed.dsl:15:3:E: unknown top level form "*"
+dazzle:flawed.dsl:38:22:E: identifier "body-size" already defined in same part
+dazzle:flawed.dsl:3:1: first definition was here
+dazzle:flawed.dsl:35:3:E: content expression cannot be specified in make expression for atomic flow object class "rule"
+dazzle:flawed.dsl:31:3:E: mode "margin" not defined
+dazzle:flawed.dsl:8:3:E: "quading:" is not a valid keyword in a make expression for flow object class "paragraph"
+dazzle:flawed.dsl:9:27:E: reference to undefined variable "half-line"
+dazzle:flawed.dsl:28:2:E: missing argument for function call
+dazzle:flawed.dsl:23:3:E: "paragraf" is not the name of any flow object class
+dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
+<p class="para">Es lohnt sich, die beiden Listen zu vergleichen, denn sie
+      zeigen, wozu der Server da ist.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Wo beide etwas melden, melden sie dasselbe an derselben
+          Stelle, der Server mit mehr Worten. Aus <span class="quote">„missing argument
+          for function call“</span> (beim Aufruf einer Prozedur fehlt ein
+          Argument) bei der Satzmaschine wird beim Server <span class="quote">„"block"
+          takes 1 argument, here are 0“</span> (verlangt ist 1 Argument,
+          hier sind es 0).</p>
+</li>
+<li class="listitem"><p class="para">Die Definition im Rumpf von <code class="literal">twice</code> kann
+          diese Satzmaschine nicht lesen
+          (<a class="xref" href="definitions.html#definitions-names">Abschnitt 3.1</a>). Sie meldet dazu zweierlei,
+          eine fehlende Klammer und eine unbekannte Form
+          <code class="literal">*</code>; beides ist wahr und hilft nicht weiter.
+          Der Server erkennt, worin der Fehler besteht, und sagt, was
+          stattdessen zu schreiben ist.</p>
+</li>
+<li class="listitem"><p class="para">Der Server kennt vier Stufen, die Satzmaschine nur eine. Ein
+          <em class="emphasis">Fehler</em> (error) ist, was die Satzmaschine beim
+          Laden des Stylesheets meldet, gleich für welches Dokument: Der
+          Lauf bliebe nicht ohne Meldung. Eine <em class="emphasis">Warnung</em>
+          (warning) steht für etwas, was die Satzmaschine erst melden würde,
+          wenn die betreffende Definition verwendet wird:
+          <code class="literal">half<span class="nb">-l</span>ine</code> und das falsch geschriebene
+          <code class="literal">quading:</code> stehen in <code class="literal">block</code>,
+          und die Satzmaschine meldet sie hier nur, weil eine Regel diese
+          Prozedur aufruft. Ein <em class="emphasis">Hinweis</em> (hint) ist gar
+          kein Fehler: Nichts verwendet <code class="literal">small<span class="nb">-s</span>ize</code> und
+          <code class="literal">twice</code>, und die Satzmaschine erwähnt das nie.
+          Die vierte Stufe, <em class="emphasis">Information</em> (information),
+          kommt hier nicht vor: Sie ist eine Bemerkung zu etwas, das nur
+          unter einer Bedingung richtig ist.</p>
+</li>
+<li class="listitem"><p class="para">Die Satzmaschine brauchte ein Dokument, um überhaupt etwas
+          davon zu melden, und fand die Probleme der Regeln nur, weil das
+          Memo die Elemente hat, für die sie geschrieben sind. Der Server
+          braucht kein Dokument.</p>
+</li>
+</ul>
+</div>
+<p class="para">Der Server sucht, vollständig aufgezählt, nach Folgendem: einer
+      Klammer, die nie geschlossen wird, und einer zu viel; einer offen
+      gebliebenen Zeichenkette; einem Namen, der nirgends definiert
+      ist; zu wenigen oder zu vielen Argumenten, bei den Prozeduren der
+      Satzmaschine wie bei denen des Stylesheets; einem
+      Schlüsselwortargument, das eine Prozedur des Stylesheets nicht hat;
+      einer Flow-Objekt-Klasse, die die Satzmaschine nicht hat; einem
+      Schlüsselwort, das kein Merkmal der Klasse ist, und einem, das die
+      Satzmaschine liest und das ohne Wirkung bleibt; einem Symbol, das
+      die Satzmaschine nicht als Wert kennt; Inhalt im
+      <code class="literal">make</code> einer Klasse, die keinen aufnimmt; einem
+      Modus, der nirgends definiert ist; einer Entität, die nirgends
+      deklariert ist, einer Datei, die es nicht gibt, einem
+      <code class="literal">use</code>, das keine Spezifikation nennt; einem Namen,
+      der in einer Spezifikation zweimal definiert ist; einer Definition
+      in einem Rumpf; einem ersten Wort, das auf der obersten Ebene einer
+      Spezifikation keine Form ist; einer Form, einer Prozedur oder einer
+      Maßeinheit, die es nur mit der Option <code class="option"><span class="nb">-2</span></code> gibt; zwei
+      Regeln mit demselben Muster; und einer Definition, die nirgends
+      verwendet wird. Außerdem kennt er eine Reihe von Fallen, die einen
+      eigenen Abschnitt haben
+      (<a class="xref" href="language-server.html#language-server-traps">Abschnitt 38.3</a>).</p>
+<p class="para">Eine Art von Problem verhält sich anders als die übrigen, und
+      beim Tippen ist sie die häufigste. In
+      <code class="filename">open.dsl</code> fehlt der Regel für
+      <code class="literal">memo</code> die letzte Klammer:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    (process-children))
+
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems open.dsl</kbd>
+open.dsl:3:1: error: this parenthesis is never closed
+open.dsl:7:2: error: "element" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+open.dsl:7:10: error: "subject" is not defined: no file of this specification defines it, and the engine has no procedure of this name</pre>
+<p class="para">Die erste Zeile nennt den Fehler, und zwar bei der öffnenden
+      Klammer. Die Satzmaschine meldet ihn dort, wo sie ihn bemerkt hat,
+      am Anfang der nächsten Regel:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o /dev/null -d open.dsl xml.dcl memo.xml</kbd>
+dazzle:open.dsl:7:0:E: missing closing parenthesis</pre>
+<p class="para">Die beiden anderen Zeilen des Servers folgen aus dem Fehler: Was
+      als nächste Regel gemeint war, ist, so wie die Datei dasteht, ein
+      Ausdruck innerhalb der ersten Regel, und dort ist
+      <code class="literal">element</code> keine Form, sondern müsste eine Prozedur
+      sein. Solange eine Klammer offen ist, lesen Sie die erste Meldung
+      und übergehen die folgenden.</p>
+<p class="para">Was der Server <em class="emphasis">nicht</em> sieht, ist der Typ
+      eines Werts. Bekommt ein Merkmal eine Zeichenkette statt der Länge,
+      die es verlangt, oder eine Prozedur eine Zahl statt eines Knotens,
+      so stellt die Satzmaschine das erst im Lauf fest, und erst dann
+      erfährt es auch, wer das Stylesheet schreibt.
+      <a class="xref" href="language-server.html#language-server-document">Abschnitt 38.10</a> zeigt, wie der Server die
+      Befunde der Satzmaschine in den Editor bringt.</p>
+</section>
+<section id="language-server-traps" class="section">
+<h2 class="title"><span class="label">38.3. </span>Fallen</h2>
+<p class="para"><span id="ix.language-server-traps.1" class="indexterm"></span>Auf manche Fehler reagiert die Satzmaschine spät, an einer
+      anderen Stelle oder gar nicht. Sie kosten die meiste Zeit, denn die
+      Meldung, wenn es eine gibt, lenkt von der Ursache ab. Der Server
+      kennt die häufigen und meldet jeden dort, wo er gemacht wird.</p>
+<section id="language-server-traps-markup" class="section">
+<h3 class="title"><span class="label">38.3.1. </span>Markup, wo keines gemeint war</h3>
+<p class="para"><span id="language-server-traps-markup-indexterm-1" class="indexterm"></span><span id="language-server-traps-markup-indexterm-2" class="indexterm"></span><span id="language-server-traps-markup-indexterm-3" class="indexterm"></span>Ein Stylesheet ist ein SGML-Dokument, und der Parser liest es,
+        bevor irgendein Ausdruck gelesen wird
+        (<a class="xref" href="expressions.html#expressions-markup">Abschnitt 2.7</a>). Was für den Parser wie
+        Markup aussieht, ist Markup, auch in einer Zeichenkette und hinter
+        einem Semikolon. Das Stylesheet <code class="filename">markup.dsl</code>
+        soll das Memo als HTML schreiben, mit einem Kommentar am
+        Anfang:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+<span class="c">;; The memo as a page of HTML, with a comment at its head.</span>
+
+(<span class="k">define</span> comment-open <span class="s">"&#60;!-- "</span>)
+
+(<span class="k">define</span> (heading text)
+  (string-append <span class="s">"&#60;h1&#62;"</span> text <span class="s">"&#60;/h1&#62;"</span>))
+
+(<span class="k">define</span> comment-close <span class="s">" --&#62;"</span>)
+
+(<span class="k">define</span> (comment text)
+  (string-append comment-open text comment-close))
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> sequence
+    (literal (comment <span class="s">"made from a memo"</span>))
+    (process-children)))
+
+(<span class="k">element</span> subject
+  (literal (heading (data (current-node)))))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d markup.dsl xml.dcl memo.xml</kbd>
+dazzle:markup.dsl:21:12:E: reference to undefined variable "heading"
+dazzle:markup.dsl:13:35:E: reference to undefined variable "comment-close"
+Fish and chipsFriday is fish and chips day. Come early.That is all.</pre>
+<p class="para">Zwei Namen sollen nicht definiert sein, deren Definitionen
+        doch vor aller Augen stehen, und die Meldungen nennen die Stellen,
+        an denen die Namen verwendet werden, die Zeilen 21 und 13. Die
+        Ursache liegt in Zeile 5. Mit der Zeichenkette dort beginnt ein
+        SGML-Kommentar, und der Parser hat alles bis zum nächsten
+        <code class="literal"><span class="nb">--&#62;</span></code>, das in Zeile 10 steht, für diesen
+        Kommentar gehalten. Die Zeilen dazwischen und mit ihnen die
+        Definitionen von <code class="literal">heading</code> und
+        <code class="literal">comment-<wbr>close</code> sind nie bei der Satzmaschine
+        angekommen. Gemeldet wurde davon nichts, denn an einem Kommentar
+        gibt es nichts zu melden. Der Server meldet es:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems markup.dsl</kbd>
+markup.dsl:5:23: error: the file is read as SGML before it is read as expressions: this is the beginning of a comment, which swallows everything up to the next --&#62; though it stands in a string -- write the character by its number, \U-003C;
+markup.dsl:8:19: error: the file is read as SGML before it is read as expressions: this is the beginning of a tag though it stands in a string -- write the character by its number, \U-003C;
+markup.dsl:8:31: error: the file is read as SGML before it is read as expressions: this is the beginning of a tag though it stands in a string -- write the character by its number, \U-003C;</pre>
+<p class="para">Die erste Meldung nennt die Ursache. Die beiden anderen
+        betreffen die Tags in Zeile 8. Die Satzmaschine hat sie nur
+        deshalb nicht beanstandet, weil der Kommentar sie verschluckt
+        hatte. Die Abhilfe ist für alle drei dieselbe, und der Server
+        bietet an, sie einzutragen:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py fixes markup.dsl</kbd>
+markup.dsl:5:23: Write the character by its number: \U-003C;
+markup.dsl:8:19: Write the character by its number: \U-003C;
+markup.dsl:8:31: Write the character by its number: \U-003C;</pre>
+<p class="para">In einer Zeichenkette kann ein Zeichen mit seiner Nummer
+        geschrieben werden, und ein so geschriebenes Kleiner-als-Zeichen
+        ist kein Markup. Stehen <code class="literal">"\U<span class="nb">-0</span>03C;!<span class="nb">--</span> "</code>,
+        <code class="literal">"\U<span class="nb">-0</span>03C;h1&#62;"</code> und
+        <code class="literal">"\U<span class="nb">-0</span>03C;<span class="nb">/h</span>1&#62;"</code> an den drei Stellen, dann hat
+        der Server nichts mehr zu melden, und der Lauf liefert den
+        Kommentar und die Überschrift:<sup class="footnote-call"><a id="language-server-traps-markup-footnote-1-call" href="language-server.html#language-server-traps-markup-footnote-1" role="doc-noteref">1</a></sup></p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems markup-right.dsl &#38;&#38; dazzle -t sgml -d markup-right.dsl xml.dcl memo.xml</kbd>
+&#38;#60;!-- made from a memo --&#38;#62;&#38;#60;h1&#38;#62;Fish and chips&#38;#60;/h1&#38;#62;Friday is fish and chips day. Come early.That is all.</pre>
+<p class="para">Dasselbe geschieht auch an anderen Stellen, und in
+        <code class="filename">signs.dsl</code> gibt es drei davon:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;!-- The memo, a second try. --&#62;
+
+<span class="c">;; Paragraphs come out as &#60;p&#62; ... &#60;/p&#62;; the subject is skipped.</span>
+
+(<span class="k">define</span> (earlier? a b)
+  (string&#60;? a b))
+
+(<span class="k">define</span> label <span class="s">"Für Freitag: "</span>)
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> sequence
+    (literal label)
+    (process-children)))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems signs.dsl</kbd>
+signs.dsl:4:27: error: the file is read as SGML before it is read as expressions: this is the beginning of a tag though it stands behind a semicolon -- a comment of the expression language is nothing to the parser; put a space into it, or write it otherwise
+signs.dsl:4:35: error: the file is read as SGML before it is read as expressions: this is the beginning of a tag though it stands behind a semicolon -- a comment of the expression language is nothing to the parser; put a space into it, or write it otherwise
+signs.dsl:6:10: hint: nothing in this specification uses this definition
+signs.dsl:7:10: error: the file is read as SGML before it is read as expressions: this is the beginning of a processing instruction though it stands in a name -- a name with &#60;? in it can be written only in a marked section of character data, &#60;![CDATA[ ... ]]&#62;; or the comparison is turned round
+signs.dsl:9:17: information: a character beyond ASCII: the engine reads it as it is meant only when it is told the encoding (SP_ENCODING=utf-8 in its environment) -- in a string a character can be written by its number, as in \U-00E9;</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="language-server-traps-markup-indexterm-4" class="indexterm"></span>Ein Kommentar der Ausdruckssprache, hinter einem
+            Semikolon, ist für den Parser kein Kommentar. Die Tags in
+            Zeile 4 sind Tags.</p>
+</li>
+<li class="listitem"><p class="para">Ein Name kann die beiden Zeichen enthalten, mit denen eine
+            Verarbeitungsanweisung beginnt. Das gilt für jede Prozedur,
+            die mit <span class="quote">„kleiner als“</span> vergleicht und deren Name
+            auf ein Fragezeichen endet: <code class="literal">string&#60;?</code>,
+            <code class="literal">char&#60;?</code> und ihresgleichen. In Zeile 7
+            beginnt auf diese Weise eine Verarbeitungsanweisung, die nie
+            endet.</p>
+</li>
+<li class="listitem"><p class="para">Ein Zeichen jenseits von ASCII wird nur dann so gelesen,
+            wie es gemeint ist, wenn die Satzmaschine die Kodierung der
+            Datei kennt (<a class="xref" href="command-line.html#command-line-encoding">Abschnitt 33.11</a>). Das ist
+            eine Information, kein Fehler: Mit
+            <code class="literal">SP_ENCODING=utf<span class="nb">-8</span></code> ist die Datei richtig,
+            wie sie dasteht.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Satzmaschine zu derselben Datei:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d signs.dsl xml.dcl memo.xml</kbd>
+dazzle:signs.dsl:4:28:E: element "P" undefined
+dazzle:signs.dsl:14:25:E: entity end not allowed in processing instruction
+dazzle:signs.dsl:7:9:E: unexpected end of file
+Fish and chipsFriday is fish and chips day. Come early.That is all.</pre>
+<p class="para">Sie meldet das erste Tag des Kommentars. Die
+        Verarbeitungsanweisung reicht bis zum Ende der Datei, also bis
+        Zeile 14, und die Definition, die in Zeile 7 begonnen hat, wird
+        deshalb nie geschlossen. Die Regel für <code class="literal">p</code> ist
+        mit verloren gegangen, und die Absätze erscheinen ohne ihre
+        Beschriftung.</p>
+<p class="para">Eine weitere Falle dieser Art liegt außerhalb der Ausdrücke.
+        In einem SGML-Kommentar beenden zwei Bindestriche den Kommentar.
+        Ein Gedankenstrich, der mitten darin als zwei Bindestriche getippt
+        wird, macht den Kommentar also ungültig:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;!-- The memo -- a second try. --&#62;
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> sequence
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems dashes.dsl; dazzle -t sgml -d dashes.dsl xml.dcl memo.xml</kbd>
+dazzle:dashes.dsl:2:17:E: invalid comment declaration: found name start character outside comment but inside comment declaration
+dazzle:dashes.dsl:2:0: comment declaration started here
+dashes.dsl:2:15: error: two hyphens end a comment of SGML: behind them only white space and the end of the declaration may follow, or another comment</pre>
+</section>
+<section id="language-server-traps-late" class="section">
+<h3 class="title"><span class="label">38.3.2. </span>Fehler, die sich anderswo zeigen</h3>
+<p class="para">Das Stylesheet <code class="filename">traps.dsl</code> enthält fünf
+        Fehler anderer Art. Die Sprache erlaubt es, jeden von ihnen zu
+        schreiben. Erst wenn die Satzmaschine an die Stelle kommt, lehnt
+        sie ab, was dort steht, oder liest es stillschweigend
+        anders:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+<span class="c">;; A paragraph with room above it.</span>
+(<span class="k">define</span> (paragraph content)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">6pt</span>
+    content))
+
+(<span class="k">define</span> tight
+  (<span class="k">style</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">space-before:</span> <span class="n">2pt</span>))
+
+(<span class="k">define</span> text-size (inherited-font-size))
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">left-margin:</span> <span class="n">6pi</span>
+    (process-node-list (children (current-node)))))
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> display-group
+    (process-children)))
+
+(<span class="k">element</span> p
+  (paragraph (process-children)))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems traps.dsl</kbd>
+traps.dsl:4:10: warning: this definition hides the flow object class "paragraph": the engine refuses every (make paragraph ...) of the stylesheet
+traps.dsl:5:9: warning: "paragraph" is not the name of a flow object class here: the definition in traps.dsl, line 4, hides the class
+traps.dsl:9:9: hint: nothing in this specification uses this definition
+traps.dsl:12:5: warning: "space-before:" is a characteristic of the flow object itself and not inherited: a style takes inherited characteristics only -- write it in the make
+traps.dsl:14:9: hint: nothing in this specification uses this definition
+traps.dsl:14:20: warning: this asks for the value of a characteristic, and that there is only while the value of a characteristic is worked out: in a make or a style behind a keyword, or in a procedure called from there -- here the engine stops with "procedure can only be used in evaluation of characteristic value"
+traps.dsl:18:19: error: the engine knows no unit "pi": its own are m cm mm in pt pica, and a define-unit of the specification adds one
+traps.dsl:19:24: warning: in the rule of the root this is the empty node list: the root has no children for the engine -- the element of the document is (node-property 'document-element (current-node))</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="language-server-traps-late-indexterm-1" class="indexterm"></span>Eine Prozedur, die wie eine Flow-Objekt-Klasse heißt,
+            verdeckt die Klasse. Ab Zeile 4 ist
+            <code class="literal">paragraph</code> eine Prozedur, und zwar im ganzen
+            Stylesheet, und das <code class="literal">make</code> in der nächsten
+            Zeile ist das erste, das misslingt.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stil enthält nur geerbte Merkmale
+            (<a class="xref" href="characteristics.html#characteristics-style">Abschnitt 9.4</a>).
+            <code class="literal">space-<wbr>before:</code> gehört dem Absatz
+            selbst.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">inherited-<wbr>font<span class="nb">-s</span>ize</code> hat nur dann einen
+            Wert, wenn gerade der Wert eines Merkmals berechnet wird
+            (<a class="xref" href="characteristics.html#characteristics-relative">Abschnitt 9.3</a>), nicht auf der
+            obersten Ebene eines Stylesheets.</p>
+</li>
+<li class="listitem"><p class="para">Die Maßeinheit Pica heißt <code class="literal">pica</code>;
+            <code class="literal">pi</code> gibt es nicht.</p>
+</li>
+<li class="listitem"><p class="para"><span id="language-server-traps-late-indexterm-2" class="indexterm"></span>Für diese Satzmaschine hat die Wurzel keine Kindknoten. Die
+            Regel in Zeile 16 verarbeitet eine leere Knotenliste, und die
+            Seitenfolge bleibt leer, ohne dass etwas gemeldet wird.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Satzmaschine kommt bis zum ersten Fehler, der sie
+        aufhält:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o traps.pdf -d traps.dsl xml.dcl memo.xml; echo "status $?"</kbd>
+dazzle:traps.dsl:18:17:E: quantity "pi" undefined
+dazzle:traps.dsl:18:17:E: invalid value for "left-margin" characteristic
+dazzle:traps.dsl:5:3:E: "paragraph" is not the name of any flow object class
+status 1</pre>
+<p class="para">Für zwei der fünf bietet der Server die Änderung an, und dazu
+        bietet er an, unbenutzte Definitionen zu entfernen:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py fixes traps.dsl</kbd>
+traps.dsl:9:9: Remove the definition nothing uses
+traps.dsl:14:9: Remove the definition nothing uses
+traps.dsl:18:19: Write pica
+traps.dsl:19:24: Ask for the element of the document: (node-property 'document-element (current-node))</pre>
+</section>
+<section id="language-server-traps-beyond" class="section">
+<h3 class="title"><span class="label">38.3.3. </span>Jenseits der Norm</h3>
+<p class="para">Der Server kennt die Erweiterungen, die die Satzmaschine
+        bereitstellt (<a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>):
+        In einem <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>, einem
+        <code class="literal">declare-<wbr>characteristic</code> und einem
+        <code class="literal">external-<wbr>procedure</code> bietet er ihre öffentlichen
+        Bezeichner an, jeden als den ganzen Text der Zeichenkette. In
+        einem <code class="literal">make</code> einer deklarierten Klasse prüft er,
+        ob die Klasse die Schlüsselwörter kennt. Das Stylesheet
+        <code class="filename">beyond.dsl</code> deklariert eine Klasse, die die
+        Satzmaschine hat, eine, die sie nicht hat, und ein Merkmal:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 19 
+ 20 
+ 21 
+ 22 
+ 23 
+ 24 
+ 25 
+ 26 
+ 27 
+ 28 
+ 29 
+ 30 
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">declare-flow-object-class</span> page-footnote
+  <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote"</span>)
+
+(<span class="k">declare-flow-object-class</span> side-note
+  <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::side-note"</span>)
+
+(<span class="k">declare-characteristic</span> heading-level
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::heading-level"</span> <span class="n">0</span>)
+
+(<span class="k">define</span> counts (vector <span class="n">0</span> <span class="n">0</span> <span class="n">0</span>))
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    (process-children)))
+
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">heading-level:</span> <span class="n">1</span>
+    (process-children)
+    (<span class="k">make</span> page-footnote
+      <span class="a">placement:</span> 'bottom
+      (literal <span class="s">"A memo."</span>))))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    (process-children)
+    (<span class="k">make</span> side-note
+      (literal <span class="s">"Read me."</span>))))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems beyond.dsl</kbd>
+beyond.dsl:7:3: information: the engine binds no flow object class to this public identifier, under any backend: the class is a sequence under -t sgml and -t xml, and elsewhere one the engine does not know -- any keyword, the content passed on
+beyond.dsl:12:9: hint: nothing in this specification uses this definition
+beyond.dsl:12:17: warning: the engine has this procedure only when it is started with the option -2
+beyond.dsl:23:7: warning: "placement:" is no characteristic of the flow object class "page-footnote"</pre>
+<p class="para">Den Bezeichner in Zeile 7 kennt niemand. Das ist kein Fehler
+        (<a class="xref" href="extensions.html#extensions-door">Abschnitt 37.1</a>), und der Server vermerkt es
+        nur, weil ein falsch geschriebener Bezeichner genauso aussieht.
+        <code class="literal">vector</code> ist eine Prozedur der vollen Sprache und
+        nur mit der Option <code class="option"><span class="nb">-2</span></code> vorhanden. Und
+        <span id="language-server-traps-beyond-indexterm-1" class="indexterm"></span><code class="literal">placement:</code> ist ein Schlüsselwort der anderen
+        Klasse dieses Eigentümers, <code class="literal">page<span class="nb">-f</span>loat</code>; die
+        Satzmaschine lehnt es ab, wenn sie das Stylesheet liest:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o beyond.pdf -d beyond.dsl xml.dcl memo.xml; echo "status $?"</kbd>
+dazzle:beyond.dsl:22:5:E: "placement:" is not a valid keyword in a make expression for flow object class "page-footnote"
+status 1</pre>
+<p class="para">Die Hover-Anzeige zu einem deklarierten Namen sagt, was die
+        Satzmaschine damit anfängt und mit welchem Backend. Bei
+        <code class="literal">heading-<wbr>level:</code> in Zeile 20:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py hover beyond.dsl 20:8</kbd>
+```dsssl
+(declare-characteristic heading-level
+  "UNREGISTERED::James Clark//Characteristic::heading-level" 0)
+```
+
+
+beyond.dsl, line 9
+
+characteristic of an extension, an integer, read under -t rtf, -t tex, -t pdf. It is inherited. Under another backend the engine takes it and makes nothing of it.
+
+The level of a paragraph as a heading, for the outline; 0: none.</pre>
+<p class="para">Der Server weiß nicht, für welches Backend ein Stylesheet
+        geschrieben ist. Was mit einem Backend eine Erweiterung ist und
+        mit einem anderen nichts bewirkt, beschreibt er in Worten, wie
+        hier, und überlässt das Urteil dem Autor des Stylesheets.<span id="language-server-traps-beyond-indexterm-2" class="indexterm"></span></p>
+</section>
+</section>
+<section id="language-server-fixes" class="section">
+<h2 class="title"><span class="label">38.4. </span>Korrekturen</h2>
+<p class="para"><span id="language-server-fixes-indexterm-1" class="indexterm"></span>Bei manchen Problemen bietet der Server an, die Änderung selbst
+      vorzunehmen. Ein Editor zeigt das Angebot an der Stelle des
+      Problems, meist hinter einer kleinen Lampe:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py fixes flawed.dsl</kbd>
+flawed.dsl:5:9: Remove the definition nothing uses
+flawed.dsl:9:28: Define "half-line" before this form
+flawed.dsl:13:10: Remove the definition nothing uses
+flawed.dsl:14:3: Bind the name with a let around the rest of the body</pre>
+<p class="para">Der Server definiert einen fehlenden Namen, entfernt eine
+      Definition, die nirgends verwendet wird, nimmt eine überzählige
+      Klammer weg und macht aus einer Definition in einem Rumpf ein
+      <code class="literal">let</code> um den Rest des Rumpfs. Bei den Fallen aus
+      dem vorigen Abschnitt schreibt er zwei Arten von Zeichen einer
+      Zeichenkette mit ihrer Nummer: das Zeichen, mit dem Markup beginnt,
+      und die Zeichen jenseits von ASCII. Außerdem fragt er in der
+      Wurzelregel nach dem Dokumentelement, schreibt <code class="literal">pica</code>
+      statt <code class="literal">pi</code> und gibt einem Schlüsselwort das
+      Fragezeichen, das es ohne die Option <code class="option"><span class="nb">-2</span></code> hat. Die
+      Korrekturen sind mit Absicht klein: Bei jeder ist auf einen Blick zu
+      sehen, was herauskommt.</p>
+</section>
+<section id="language-server-completion" class="section">
+<h2 class="title"><span class="label">38.5. </span>Was hier geschrieben werden kann</h2>
+<p class="para"><span id="language-server-completion-indexterm-1" class="indexterm"></span>Mit der Vervollständigung beantwortet der Server die Frage
+      <span class="quote">„Was kann an dieser Stelle stehen?“</span>, und weil er weiß,
+      was für eine Stelle es ist, fällt die Antwort kurz aus, wenn die
+      Sprache wenig zulässt. Die Datei <code class="filename">half.dsl</code> ist
+      ein Stylesheet, an dem gerade jemand schreibt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> subject
+    (<span class="k">make</span> paragraph
+      (process-children))))
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> body-size
+    <span class="a">quadding:</span> '
+    (<span class="k">with-mode</span> 
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> (h</code></pre>
+<p class="para">Die Satzmaschine hat zu einer solchen Datei nur eines zu melden
+      und hält an:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o /dev/null -d half.dsl xml.dcl memo.xml</kbd>
+dazzle:half.dsl:18:19:E: unexpected end of file</pre>
+<p class="para">Der Server liest, was da ist. Hinter <code class="literal">make</code>
+      kann nur eine Flow-Objekt-Klasse stehen, und angeboten werden die
+      Klassen (das Skript gibt die ersten zwölf Einträge einer Liste aus
+      und dazu, wie viele es insgesamt sind):</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py complete half.dsl "(make "</kbd>
+script mark radical sequence paragraph paragraph-break display-group line-field simple-page-sequence table table-part table-column
+... 46 in all</pre>
+<p class="para">In einem <code class="literal">make</code>, wo ein Schlüsselwort stehen
+      kann, hier am Anfang von Zeile 15, beginnt die Liste mit den drei
+      Schlüsselwörtern von <code class="literal">make</code> selbst. Es folgen die
+      Merkmale der jeweiligen Klasse, bei einer einfachen Seitenfolge die
+      sechs Kopf- und Fußzeilen, und danach die geerbten Merkmale:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py complete half.dsl 15:5</kbd>
+use: label: content-map: left-header: center-header: right-header: left-footer: center-footer: right-footer: table-border: font-size: font-family-name:
+... 400 in all</pre>
+<p class="para">Hinter einem Merkmal, dessen Wert ein Symbol ist, kommen zuerst
+      die Symbole, die es gewöhnlich annimmt, und danach alles andere,
+      womit sich ein Wert berechnen ließe:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py complete half.dsl "quadding: '"</kbd>
+'start 'end 'center 'justify body-size half-line heading-size attributes children parent id min
+... 400 in all</pre>
+<p class="para">Hinter <code class="literal">with<span class="nb">-m</span>ode</code> kommen die Modi, die die
+      Spezifikation definiert; hier gibt es nur einen:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py complete half.dsl "(with-mode "</kbd>
+contents</pre>
+<p class="para">Und wo ein Name angefangen ist, kommen die Namen, die so
+      beginnen: zuerst die des Stylesheets, aus jeder Datei der
+      Spezifikation (<code class="literal">half<span class="nb">-l</span>ine</code> und
+      <code class="literal">heading<span class="nb">-s</span>ize</code> sind in
+      <code class="filename">sizes.scm</code> definiert), dann die der
+      Satzmaschine:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py complete half.dsl "font-size: (h"</kbd>
+half-line heading-size have-ancestor? hierarchical-number-recursive hytime-linkend hierarchical-number</pre>
+<p class="para">Der Server vervollständigt außerdem die Formen, wo eine Form
+      stehen kann, Regeln und Definitionen samt den Teilen, die noch
+      auszufüllen sind, die Namen, die ein Ausdruck um die Stelle herum
+      bindet, Maßeinheiten hinter einer Zahl, die Namen von Zeichen hinter
+      <code class="literal">#\</code> und Entitäten hinter
+      <code class="literal">&#38;</code>.</p>
+</section>
+<section id="language-server-hover" class="section">
+<h2 class="title"><span class="label">38.6. </span>Was ein Name bedeutet</h2>
+<p class="para"><span id="language-server-hover-indexterm-1" class="indexterm"></span>Diese Frage stellt ein Editor, wenn der Zeiger auf einem Namen
+      ruht. Die Antwort ist Text in der Schreibweise, die Markdown heißt,
+      und der Editor formatiert ihn; das Skript gibt ihn aus, wie er
+      kommt. Bei einem Namen des Stylesheets zeigt die Antwort, wie die
+      Definition geschrieben ist, welcher Kommentar darüber steht und wo
+      sie zu finden ist:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py hover memo.dsl "(heading-siz"</kbd>
+```dsssl
+(define (heading-size level) ...)
+```
+
+The size of a heading: level 1 is the largest.
+
+sizes.scm, line 8</pre>
+<p class="para">Das ist ein Grund, den Kommentar über einer Definition als Satz
+      darüber zu schreiben, was die Prozedur liefert: Diesen Satz sieht,
+      wer das Stylesheet liest, an jeder Stelle, an der die Prozedur
+      aufgerufen wird. Bei einem Namen der Satzmaschine sagt der Server,
+      worum es sich handelt, und fügt eine eigene Zeile hinzu:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py hover memo.dsl "quaddi"</kbd>
+`quadding:` — inherited characteristic, a symbol, initially `'start`
+
+Where the lines of a paragraph stand: at the start, at the end, in the middle, justified.</pre>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py hover memo.dsl "(process-chil"</kbd>
+`process-children` — procedure of the engine, 0 arguments
+
+The flow objects the rules make of the children of the current node.</pre>
+<p class="para">Bei einer Klasse zählt er die Merkmale auf, die ihr selbst
+      gehören:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py hover memo.dsl "(make paragr"</kbd>
+`paragraph` — flow object class
+
+Lines of text, broken to the width there is.
+
+Its own characteristics: `position-preference:` `keep-with-previous?:` `keep-with-next?:` `keep:` `break-before:` `break-after:` `may-violate-keep-before?:` `may-violate-keep-after?:` `space-before:` `space-after:`. It takes every inherited characteristic as well.</pre>
+<p class="para">Die Art, die Anzahl der Argumente und der Anfangswert kommen von
+      der Satzmaschine. Die beschreibenden Zeilen sind die eigenen Worte
+      des Servers, und es gibt sie für die Namen, die am meisten gebraucht
+      werden.
+      <a class="xref" href="appendix-procedures.html">Anhang A, „Die Prozeduren der Ausdruckssprache“</a> und
+      <a class="xref" href="appendix-flow-objects.html">Anhang B, „Flow-Objekt-Klassen und Merkmale“</a> sind aus
+      denselben Antworten entstanden.</p>
+<p class="para">Während die Argumente eines Aufrufs getippt werden, fragt ein
+      Editor, was der Aufruf verlangt, und zeigt es über der Zeile:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py signature memo.dsl "(heading-size "</kbd>
+(heading-size level)</pre>
+</section>
+<section id="language-server-navigation" class="section">
+<h2 class="title"><span class="label">38.7. </span>Von einem Namen zu seinen Stellen</h2>
+<p class="para"><span id="language-server-navigation-indexterm-1" class="indexterm"></span>Ein Stylesheet von einiger Größe besteht aus mehreren Dateien,
+      und wer eines liest, verbringt die meiste Zeit mit Suchen. Der
+      Server weiß, welche Dateien zu einer Spezifikation gehören, und
+      antwortet über alle hinweg.</p>
+<p class="para">Wo ist ein Name definiert? Gefragt wird an einer Stelle, an der
+      er verwendet wird:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py definition memo.dsl "(heading-siz"</kbd>
+sizes.scm:8:10</pre>
+<p class="para">Wo wird ein Name verwendet? Gefragt wird an seiner
+      Definition:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py references sizes.scm "(define half-li"</kbd>
+memo.dsl:9:12
+memo.dsl:20:24</pre>
+<p class="para">Welche Regeln sind für ein Element geschrieben? Diese Frage geht
+      über das Protokoll hinaus und ist eine eigene des Servers, denn
+      <span class="quote">„die Regel für <code class="literal">p</code>“</span> ist nicht die
+      Definition eines Namens. Der Server findet die Regeln in jedem Modus
+      und in jeder Datei:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py rules memo.dsl p</kbd>
+memo.dsl:32:1</pre>
+<p class="para">Das ist der Weg von einem Element zu seinen Regeln, allein über
+      den Text des Stylesheets. Den umgekehrten Weg, von einer Zeile auf
+      einer gesetzten Seite zu genau der Regel, die sie erzeugt hat, samt
+      den Regeln, über die diese erreicht wurde, kann nur die Satzmaschine
+      angeben: Die Seitenbeschreibung nennt diese Regeln mit Datei, Zeile
+      und Zeichen, so gezählt, wie dieses Protokoll zählt
+      (<a class="xref" href="page-description.html#page-description-rules">Abschnitt 24.3.5</a>). Ein Editor, der die
+      Seiten neben dem Stylesheet zeigt, springt damit von der Seite zur
+      Regel.</p>
+<p class="para">Aus welchen Dateien besteht die Spezifikation, zu der eine Datei
+      gehört? Die Antwort nennt die Hauptdatei zuerst. Gefragt wird hier
+      für das Stück <code class="filename">sizes.scm</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py files sizes.scm</kbd>
+memo.dsl
+sizes.scm</pre>
+<p class="para">Diese Antwort erklärt etwas, was oben unerwähnt blieb.
+      <code class="filename">sizes.scm</code> ist kein Stylesheet. Die Datei
+      verwendet zwar nichts, was sie nicht selbst definiert, aber ein
+      solches Stück könnte Namen der Hauptdatei verwenden, und
+      <code class="filename">memo.dsl</code> verwendet Namen des Stücks. Der Server
+      beurteilt jede Datei innerhalb der Spezifikation, zu der sie gehört.
+      Wird eine Datei von einer anderen hereingeholt, so sucht er diese
+      andere unter den Stylesheets im selben Verzeichnis und in den
+      Verzeichnissen darüber. Findet die Suche die Hauptdatei nicht, dann
+      nennt eine Einstellung sie.</p>
+<p class="para">Was definiert eine Datei? Die Antwort ist die Gliederung, die
+      ein Editor neben der Datei zeigt:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py outline memo.dsl</kbd>
+space-above
+block
+element memo
+element subject
+element p
+element b</pre>
+<p class="para">Darüber hinaus gibt der Server Auskunft, wer eine Prozedur
+      aufruft und welche sie selbst aufruft, findet eine Definition in
+      allen Dateien anhand eines Teils ihres Namens, klappt Ausdrücke ein
+      und teilt dem Editor mit, was jeder Name ist (eine Form, eine
+      Prozedur der Satzmaschine, eine Definition, eine Klasse, ein
+      Merkmal), damit dieser die Namen nach ihrer Bedeutung einfärben
+      kann.</p>
+</section>
+<section id="language-server-rename" class="section">
+<h2 class="title"><span class="label">38.8. </span>Umbenennen</h2>
+<p class="para"><span id="language-server-rename-indexterm-1" class="indexterm"></span>Wer einer Definition einen anderen Namen gibt, muss jede Stelle
+      ändern, die sie verwendet, in jeder Datei, und sonst nichts. Der
+      Server antwortet mit der Liste der Änderungen, und der Editor führt
+      sie aus:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py rename sizes.scm "(define half-li" half-leading</kbd>
+memo.dsl:9:12: half-leading
+memo.dsl:20:24: half-leading
+sizes.scm:5:9: half-leading</pre>
+<p class="para">Der Server lehnt ab, wenn die Änderung die Bedeutung eines
+      Namens verändern würde. Ein Name, den die Spezifikation schon
+      hat:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py rename sizes.scm "(define half-li" body-size</kbd>
+refused: the specification defines this name already</pre>
+<p class="para">Ein Name, der nicht dem Stylesheet gehört:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py rename memo.dsl "(process-chil" walk</kbd>
+refused: the stylesheet does not define this name: it is the engine's, or it is not defined at all</pre>
+<p class="para">Er lehnt einen neuen Namen auch dann ab, wenn ein Ausdruck, der
+      den alten verwendet, den neuen selbst bindet, mit
+      <code class="literal">let</code> oder als Argument: Der umbenannte Name
+      würde dort stillschweigend den inneren meinen. In
+      Zeichenketten sieht das Umbenennen nicht nach.</p>
+</section>
+<section id="language-server-indent" class="section">
+<h2 class="title"><span class="label">38.9. </span>Einrückung</h2>
+<p class="para"><span id="language-server-indent-indexterm-1" class="indexterm"></span>Der Server rückt ein, wie man Lisp einrückt, und so sind auch
+      die Listings dieses Buchs eingerückt: die Argumente eines Aufrufs
+      untereinander, der Rumpf einer Form um zwei Leerzeichen. Die Datei
+      <code class="filename">ragged.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> memo
+(<span class="k">make</span> simple-page-sequence
+<span class="a">font-size:</span> <span class="n">11pt</span>
+      (process-children)))
+
+(<span class="k">define</span> (heading-size level)
+(<span class="k">case</span> level
+((<span class="n">1</span>) <span class="n">18pt</span>)
+(<span class="k">else</span> <span class="n">11pt</span>)))</code></pre>
+<p class="para">und wie der Server sie haben möchte:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py indent ragged.dsl</kbd>
+(element memo
+  (make simple-page-sequence
+    font-size: 11pt
+    (process-children)))
+
+(define (heading-size level)
+  (case level
+    ((1) 18pt)
+    (else 11pt)))</pre>
+<p class="para">Der Server kann eine ganze Datei einrücken, einen Bereich oder
+      die eben begonnene Zeile, sodass ein Editor die Schreibmarke nach
+      einem Druck auf die Eingabetaste dorthin stellt, wo das nächste Wort
+      hingehört. Er ändert nur den Leerraum am Anfang einer Zeile, nie
+      eine Zeile, die in einer Zeichenkette oder in Markup beginnt, und
+      nie die Stelle, an der eine Zeile endet: Was in einer Zeile steht,
+      bleibt darin.</p>
+</section>
+<section id="language-server-document" class="section">
+<h2 class="title"><span class="label">38.10. </span>Dem Server das Dokument nennen</h2>
+<p class="para"><span id="language-server-document-indexterm-1" class="indexterm"></span>Bis hierher hat der Server mit dem Stylesheet allein gearbeitet.
+      Für zweierlei braucht er das Dokument, für das ein Stylesheet
+      gedacht ist: um die Namen der Elemente und Attribute zu kennen und
+      um die Satzmaschine auszuführen. Der Server hat dafür
+      Einstellungen, die ein Editor aus seinen eigenen weitergibt. Für das
+      Skript stehen sie in einer Datei,
+      <code class="filename">settings.json</code>:</p>
+<pre class="programlisting">
+<code class="language-json">{ <span class="s">"document"</span>: <span class="s">"memo.xml"</span>, <span class="s">"declaration"</span>: <span class="s">"xml.dcl"</span> }</code></pre>
+<p class="para"><code class="literal">document</code> nennt das Dokument,
+      <code class="literal">declaration</code> die SGML-Deklaration, die die
+      Satzmaschine davor liest. Beide Angaben gelten von dem Verzeichnis
+      aus, das der Editor geöffnet hat. Das Stylesheet
+      <code class="filename">runtime.dsl</code> enthält zwei Fehler einer Art, die
+      der Server bisher nicht sehen konnte:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+</pre><pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    (process-children)))
+
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (string-append <span class="s">"12"</span> <span class="s">"pt"</span>)
+    (process-children)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">start-indent:</span> (attribute-string <span class="s">"indent"</span>)
+    (process-children)))</code></pre></div>
+<p class="para">Mit den Einstellungen liest der Server die Namen aus dem
+      Dokumenttyp des Memos, und eine Regel für ein Element, das der
+      Dokumenttyp nicht hat, ist ein Problem:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py -s settings.json problems runtime.dsl</kbd>
+runtime.dsl:12:10: warning: the document type of the configured document has no element "para"</pre>
+<p class="para">Die Namen werden auch angeboten: die Elemente, wo das Muster
+      einer Regel geschrieben wird, die Attribute in der Zeichenkette
+      eines <code class="literal">attribute-<wbr>string</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py -s settings.json complete runtime.dsl "(element "</kbd>
+memo subject p b</pre>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py -s settings.json complete runtime.dsl "(attribute-string \""</kbd>
+date status id</pre>
+<p class="para">Der andere Fehler, eine Zeichenkette als Schriftgröße, ist von
+      der Art, die nur ein Lauf findet. Ist ein Dokument eingestellt, dann
+      führt der Server die Satzmaschine damit aus, sobald eine Datei des
+      Stylesheets gespeichert wird oder ein Befehl es verlangt, und stellt
+      die Meldungen der Satzmaschine zu seinen eigenen:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py -s settings.json check runtime.dsl</kbd>
+runtime.dsl:9:16: error: invalid value for "font-size" characteristic [dazzle]
+runtime.dsl:12:10: warning: the document type of the configured document has no element "para" [dsssl]</pre>
+<p class="para">Das Skript gibt in eckigen Klammern an, woher ein Problem
+      stammt: <code class="literal">dazzle</code> für das, was die Satzmaschine im
+      Lauf gemeldet hat, <code class="literal">dsssl</code> für das, was der Server
+      beim Lesen gefunden hat. Zwei weitere Befehle des Servers schreiben
+      mit denselben Einstellungen das PDF und den Flow-Objekt-Baum neben
+      die Hauptdatei.</p>
+<p class="para">Die Einstellungen, alle miteinander:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Einstellung</th>
+<th class="entry" scope="col">Was sie angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">document</code></td>
+<td class="entry">Das Dokument, für das das Stylesheet gedacht ist. Die
+              Satzmaschine wird damit ausgeführt, und die Namen seines
+              Dokumenttyps werden angeboten und geprüft.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">declaration</code></td>
+<td class="entry">Die SGML-Deklaration, die vor dem Dokument gelesen
+              wird; für XML <code class="filename">xml.dcl</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">stylesheet</code></td>
+<td class="entry">Die Hauptdatei, für eine Datei, die von einer anderen
+              hereingeholt wird und diese nicht von selbst findet.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">catalogs</code></td>
+<td class="entry">Kataloge, in denen steht, welche Datei ein öffentlicher
+              Bezeichner nennt. Sie werden vor den Dateien namens
+              <code class="filename">catalog</code> gelesen, die im Verzeichnis des
+              Stylesheets und darüber liegen
+              (<a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">engine</code></td>
+<td class="entry">Das Programm, das als Satzmaschine ausgeführt wird;
+              ohne Angabe <b class="command">dazzle</b>, wie es gefunden
+              wird.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">checkOnSave</code></td>
+<td class="entry">Ob die Satzmaschine ausgeführt wird, wenn eine Datei
+              gespeichert wird; ohne Angabe ja.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="language-server-editors" class="section">
+<h2 class="title"><span class="label">38.11. </span>Einen Editor einrichten</h2>
+<p class="para"><span id="language-server-editors-indexterm-1" class="indexterm"></span>Für Visual Studio Code hat dazzle eine Erweiterung. Sie ist
+      nicht im Marketplace dieses Editors, sondern besteht für jedes
+      System aus einer Datei, die von scaly.io geholt und über die
+      Kommandozeile des Editors installiert wird:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fLO https://scaly.io/downloads/dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+$ <kbd class="userinput">code --install-extension dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">Das Zielsystem (in den Zeilen „target“) hat den Namen, unter dem
+      der Editor ein System kennt: <code class="literal">darwin-<wbr>arm64</code>,
+      <code class="literal">darwin<span class="nb">-x</span>64</code>, <code class="literal">linux<span class="nb">-x</span>64</code>,
+      <code class="literal">linux-<wbr>arm64</code>, <code class="literal">win32<span class="nb">-x</span>64</code> oder
+      <code class="literal">win32-<wbr>arm64</code>. In der PowerShell besteht die erste
+      Zeile aus <b class="command">iwr</b> mit derselben Adresse und
+      <code class="option"><span class="nb">-O</span>utFile</code> mit dem Namen der Datei. Auf scaly.io
+      liegen immer die Dateien des neuesten Release von dazzle, unter
+      Namen, die von Release zu Release gleich bleiben. Weil kein Marketplace dazwischen
+      ist, kommt eine neuere Erweiterung nicht von selbst: Sie bekommen
+      sie, indem Sie dieselben beiden Zeilen noch einmal
+      ausführen.</p>
+<p class="para">Die Datei für ein System enthält <b class="command">dssslls</b> und
+      <b class="command">dazzle</b> für dieses System, und die Erweiterung
+      startet diese beiden. Kein Programm muss dafür installiert sein,
+      auch nicht die aus dem ersten Kapitel, und beim ersten Gebrauch holt
+      die Erweiterung nichts aus dem Netz. Auch
+      <code class="filename">xml.dcl</code> bringt sie mit und liest die Datei vor
+      einem XML-Dokument, wenn im
+      Verzeichnis des Arbeitsbereichs keine liegt: zum einen, wenn die
+      Einstellung <code class="literal">declaration</code> aus dem vorigen Abschnitt
+      leer ist und der Name des Dokuments auf <code class="filename">.xml</code>
+      endet, zum anderen, wenn die Einstellung eine
+      <code class="filename">xml.dcl</code> nennt, die nicht in diesem Verzeichnis
+      liegt. Liegt dort eine Deklaration, so geht sie vor.
+      <a class="xref" href="install-editor.html#appendix-building-editor">Abschnitt 4.1, „Die Erweiterung für einen Editor“ im Buch <cite>Installation</cite></a> nennt die Namen der
+      Dateien, und <a class="xref" href="dev-lsp.html">Kapitel 18, „Der Sprachserver“ im Buch <cite>Entwicklerhandbuch</cite></a> beschreibt, wie die
+      Erweiterung gebaut wird.</p>
+<p class="para">Die Erweiterung ist klein. Sie erklärt Dateien mit der Endung
+      <code class="filename">.dsl</code> oder <code class="filename">.dsssl</code> und
+      Dateien, die mit der Dokumenttypdeklaration eines Stylesheets
+      beginnen, zu DSSSL. Dazu kommen eine Grammatik, die eine Datei
+      einfärbt, noch bevor der Server geantwortet hat, und etwa dreißig
+      Zeilen, die den Server starten. Andere Programme als die
+      mitgebrachten nennen Sie in den Einstellungen
+      <code class="literal">dsssl<wbr>.server</code> und
+      <code class="literal">dsssl<wbr>.engine</code> der Erweiterung. Hat eine
+      Erweiterung keine Programme mitgebracht, etwa die aus den Quellen
+      gestartete, so nimmt sie die aus dem Suchpfad. Die Einstellungen
+      aus dem vorigen Abschnitt finden sich in den Einstellungen des Editors unter denselben Namen mit
+      <code class="literal">dsssl.</code> davor, für ein Verzeichnis oder für den
+      ganzen Arbeitsbereich. Die Befehle erscheinen in der Befehlsliste
+      des Editors als <span class="quote">„DSSSL: Check with the Engine“</span> (mit der
+      Satzmaschine prüfen), <span class="quote">„DSSSL: Build the PDF“</span> (das PDF
+      erzeugen), <span class="quote">„DSSSL: Build the Flow Object Tree“</span> (den
+      Flow-Objekt-Baum erzeugen) und <span class="quote">„DSSSL: Restart the Language
+      Server“</span> (den Sprachserver neu starten). Die Erweiterung
+      bringt dem Editor auch bei, die Meldungen der Satzmaschine zu lesen.
+      Führt eine Aufgabe <b class="command">dazzle</b> im Terminal des Editors
+      aus, dann werden die Fehler mit ihren Stellen aufgelistet.</p>
+<p class="para"><span id="language-server-editors-indexterm-2" class="indexterm"></span>Jeder andere Editor, der das Protokoll beherrscht, kann den
+      Server verwenden, und wie ein Server eingetragen wird, steht in
+      seinem Handbuch. Die Angaben, die er braucht, sind immer
+      dieselben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Programm ist <b class="command">dssslls</b>, gestartet ohne
+          Argumente. Es liest seine Standardeingabe und schreibt auf seine
+          Standardausgabe. Ein installiertes Release hat es in
+          <code class="filename">.dazzle<span class="nb">/b</span>in</code> im Benutzerverzeichnis, neben
+          der Satzmaschine.</p>
+</li>
+<li class="listitem"><p class="para">Die Dateien sind die der Stylesheets; die Sprache heißt
+          <code class="literal">dsssl</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Einstellungen bekommt der Server beim Start als seine
+          Initialisierungsoptionen, ein Objekt mit den Namen aus der
+          Tabelle oben, und nach jeder Änderung noch einmal, als den
+          Abschnitt <code class="literal">dsssl</code> der Konfiguration des
+          Editors.</p>
+</li>
+</ul>
+</div>
+<p class="para">Das Skript <code class="filename">ask.py</code> ist der kleinste Editor
+      dieser Art, und die vierzig Zeilen daraus, die hier stehen, sind schon
+      die ganze äußere Form des Protokolls. Eine Nachricht ist ein
+      JSON-Objekt, und davor steht eine Zeile, die angibt, wie viele Bytes
+      es hat. Eine Anfrage trägt eine Nummer, und die Antwort trägt dieselbe
+      Nummer. Was ungefragt kommt, darunter die Probleme einer Datei, wird
+      beim Eintreffen aufbewahrt.</p>
+<pre class="programlisting">
+<code class="language-python"><span class="k">class</span> Server:
+    <span class="s">""</span><span class="s">"The server as a process, and the framing of the protocol."</span><span class="s">""</span>
+    <span class="k">def</span> __init__(self):
+        self.process = subprocess.Popen([<span class="s">'dssslls'</span>], stdin=subprocess.PIPE,
+                                        stdout=subprocess.PIPE)
+        self.last = <span class="n">0</span>
+        self.problems = {}
+
+    <span class="k">def</span> send(self, message):
+        message[<span class="s">'jsonrpc'</span>] = <span class="s">'2.0'</span>
+        body = json.dumps(message).encode()
+        self.process.stdin.write(b<span class="s">'Content-Length: %d\r\n\r\n'</span> % len(body) + body)
+        self.process.stdin.flush()
+
+    <span class="k">def</span> read(self):
+        length = <span class="n">0</span>
+        <span class="k">while</span> <span class="n">True</span>:
+            line = self.process.stdout.readline().strip()
+            <span class="k">if</span> <span class="k">not</span> line: <span class="k">break</span>
+            <span class="k">if</span> line.lower().startswith(b<span class="s">'content-length:'</span>):
+                length = int(line.split(b<span class="s">':'</span>)[<span class="n">1</span>])
+        <span class="k">return</span> json.loads(self.process.stdout.read(length))
+
+    <span class="k">def</span> notify(self, method, params):
+        self.send({<span class="s">'method'</span>: method, <span class="s">'params'</span>: params})
+
+    <span class="k">def</span> request(self, method, params):
+        self.last += <span class="n">1</span>
+        self.send({<span class="s">'id'</span>: self.last, <span class="s">'method'</span>: method, <span class="s">'params'</span>: params})
+        <span class="k">while</span> <span class="n">True</span>:
+            message = self.read()
+            <span class="k">if</span> <span class="s">'method'</span> <span class="k">not</span> <span class="k">in</span> message <span class="k">and</span> message.get(<span class="s">'id'</span>) == self.last:
+                <span class="k">if</span> <span class="s">'error'</span> <span class="k">in</span> message:
+                    <span class="k">return</span> {<span class="s">'refused'</span>: message[<span class="s">'error'</span>][<span class="s">'message'</span>]}
+                <span class="k">return</span> message.get(<span class="s">'result'</span>)
+            <span class="k">if</span> <span class="s">'id'</span> <span class="k">in</span> message:                 <span class="c"># the server asks the editor</span>
+                self.send({<span class="s">'id'</span>: message[<span class="s">'id'</span>], <span class="s">'result'</span>: <span class="n">None</span>})
+            <span class="k">elif</span> message[<span class="s">'method'</span>] == <span class="s">'textDocument/publishDiagnostics'</span>:
+                self.problems[message[<span class="s">'params'</span>][<span class="s">'uri'</span>]] = message[<span class="s">'params'</span>][<span class="s">'diagnostics'</span>]</code></pre>
+<p class="para">Damit genügen ein paar Zeilen, um anzufangen, eine Datei zu
+      öffnen, eine Stelle darin anzugeben und zu fragen, wo ein Name
+      definiert ist oder verwendet wird:</p>
+<pre class="programlisting">
+<code class="language-python">server = Server()
+server.request(<span class="s">'initialize'</span>, {<span class="s">'processId'</span>: <span class="n">None</span>, <span class="s">'rootUri'</span>: here.as_uri(), <span class="s">'capabilities'</span>: {},
+                              <span class="s">'initializationOptions'</span>: settings})
+server.notify(<span class="s">'initialized'</span>, {})
+document = {<span class="s">'uri'</span>: uri(name)}
+server.notify(<span class="s">'textDocument/didOpen'</span>,
+              {<span class="s">'textDocument'</span>: dict(document, languageId=<span class="s">'dsssl'</span>, version=<span class="n">1</span>, text=text)})
+at = {<span class="s">'textDocument'</span>: document}
+<span class="k">if</span> more <span class="k">and</span> question <span class="k">not</span> <span class="k">in</span> (<span class="s">'rules'</span>,):
+    at[<span class="s">'position'</span>] = place(text, more[<span class="n">0</span>])
+  ...
+<span class="k">elif</span> question <span class="k">in</span> (<span class="s">'definition'</span>, <span class="s">'references'</span>):
+    <span class="k">if</span> question == <span class="s">'references'</span>: at[<span class="s">'context'</span>] = {<span class="s">'includeDeclaration'</span>: <span class="n">False</span>}
+    answer = server.request(<span class="s">'textDocument/'</span> + question, at) <span class="k">or</span> []
+    <span class="k">for</span> l <span class="k">in</span> ([answer] <span class="k">if</span> isinstance(answer, dict) <span class="k">else</span> answer):
+        print(spot(l[<span class="s">'uri'</span>], l[<span class="s">'range'</span>][<span class="s">'start'</span>]))</code></pre>
+<p class="para">Mit dem Skript lässt sich der Server von einem Terminal aus
+      ausprobieren und von einem Programm aus befragen: Soll ein Build
+      scheitern, wenn ein Stylesheet Probleme hat, so genügen
+      <code class="literal">ask.py problems</code> und die Prüfung, ob es etwas
+      ausgegeben hat.</p>
+<p class="para">Der Server läuft auch in einer Webseite, für einen Editor, der
+      selbst eine ist; diese Form beschreibt
+      <a class="xref" href="browser.html">Kapitel 39, „Die Satzmaschine in einer Webseite“</a>.</p>
+</section>
+<section id="language-server-limits" class="section">
+<h2 class="title"><span class="label">38.12. </span>Was der Server nicht tut</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="language-server-limits-indexterm-1" class="indexterm"></span>Der Server kennt die Typen der Werte nicht. Argumente und
+          Werte von Merkmalen, die von der falschen Art sind, findet erst
+          die Satzmaschine, in einem Lauf.</p>
+</li>
+<li class="listitem"><p class="para">Er prüft die Zusätze eines Musters nicht
+          (<a class="xref" href="processing.html#processing-patterns-qualifiers">Abschnitt 15.2.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Symbole, die er hinter einem Merkmal anbietet, sind die
+          üblichen, ein Vorschlag. Die Satzmaschine nimmt jedes Symbol,
+          das sie kennt, und urteilt erst beim Setzen.</p>
+</li>
+<li class="listitem"><p class="para">Dass die Satzmaschine ein Merkmal übergeht, weiß er nur,
+          wenn sie es selbst so kennzeichnet. Was ein bestimmtes Backend
+          mit einem Merkmal anfängt, weiß er nicht
+          (<a class="xref" href="backends.html">Kapitel 35, „Die Backends“</a>).</p>
+</li>
+<li class="listitem"><p class="para">Den Dokumenttyp liest er nur wegen der Namen: nicht, um zu
+          erfahren, was wo stehen darf, und ohne zu beachten, was ein
+          markierter Abschnitt weglässt.</p>
+</li>
+<li class="listitem"><p class="para">Er weiß nicht, für welches Backend ein Stylesheet
+          geschrieben ist. Was die Satzmaschine mit einem Backend
+          bereitstellt und mit einem anderen nicht, beschreibt er in
+          Worten und beurteilt es nicht.</p>
+</li>
+<li class="listitem"><p class="para">Über die Einrückung hinaus formatiert er nichts: Nie bricht
+          er Zeilen um, nie verbindet er sie.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="language-server-traps-markup-footnote-1" class="footnote" value="1"><p class="para">Als
+        Zeichenreferenzen, denn das Transformations-Backend maskiert, was
+        ein <code class="literal">literal</code> schreibt
+        (<a class="xref" href="transform-backend.html#transform-backend-escaping">Abschnitt 28.4</a>); ein Generator für
+        HTML schreibt seine Tags mit den Flow-Objekt-Klassen, die dafür
+        gemacht sind.</p>
+<a class="footnote-back" href="#language-server-traps-markup-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="extensions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 37. Erweiterungen</span></a><a rel="next" class="next" href="browser.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 39. Die Satzmaschine in einer Webseite</span></a></nav>
+</footer>
+</body>
+</html>

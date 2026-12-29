@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="tables.html" title="Kapitel 20. Tabellen">
+<link rel="next" href="graphics.html" title="Kapitel 22. Grafik und Mathematik">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../numbering.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 21. Nummerierung, Querverweise und Inhaltsverzeichnis</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="tables.html" title="Kapitel 20. Tabellen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="graphics.html" title="Kapitel 22. Grafik und Mathematik"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../numbering.html">English</a></nav>
+</header>
+<main id="text">
+<section id="numbering" class="chapter">
+<h1 class="title"><span class="label">Kapitel 21. </span>Nummerierung, Querverweise und Inhaltsverzeichnis</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="numbering.html#numbering-count"><span class="label">21.1. </span>Elemente zählen</a></li>
+<li class="section"><a href="numbering.html#numbering-format"><span class="label">21.2. </span>Zahlen als Text</a></li>
+<li class="section"><a href="numbering.html#numbering-sections"><span class="label">21.3. </span>Abschnitte nummerieren</a></li>
+<li class="section"><a href="numbering.html#numbering-references"><span class="label">21.4. </span>Verweise</a></li>
+<li class="section"><a href="numbering.html#numbering-addresses"><span class="label">21.5. </span>Wohin ein Link führt</a></li>
+<li class="section"><a href="numbering.html#numbering-contents"><span class="label">21.6. </span>Ein Inhaltsverzeichnis</a></li>
+<li class="section"><a href="numbering.html#numbering-outline"><span class="label">21.7. </span>Die Gliederung und benannte Ziele</a></li>
+<li class="section"><a href="numbering.html#numbering-exercises"><span class="label">21.8. </span>Übungen</a></li>
+<li class="section"><a href="numbering.html#numbering-solutions"><span class="label">21.9. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">In einem Dokument steht, dass ein Abschnitt in einem anderen liegt.
+    Es steht nicht darin, dass der Abschnitt die Nummer 2.1.3 hat, dass er
+    auf Seite 3 beginnt oder dass ein Verweis auf ihn <span class="quote">„Abschnitt
+    2.1.3“</span> lauten soll: All das muss das Stylesheet ermitteln. Dieses
+    Kapitel handelt von den Prozeduren, die die Elemente eines Dokuments
+    zählen und Zahlen als Text schreiben, von Verweisen einer Stelle eines
+    Dokuments auf eine andere, mit Nummer, Titel, Seite und Link, von einem
+    Inhaltsverzeichnis über verschachtelte Abschnitte und von den beiden
+    Dingen, die ein PDF außer seinen Seiten enthält, damit man sich darin
+    zurechtfindet: der Gliederung und den Zielen mit Namen.</p>
+<section id="numbering-count" class="section">
+<h2 class="title"><span class="label">21.1. </span>Elemente zählen</h2>
+<p class="para"><span id="numbering-count-indexterm-1" class="indexterm"></span>Das Dokument dieses Kapitels ist ein kleines Handbuch,
+      <code class="filename">handbook.xml</code>, dessen Abschnitte beliebig tief
+      ineinander liegen. Ein Abschnitt kann eine ID haben, und das Element
+      <code class="literal">see</code> verweist auf einen solchen Abschnitt:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> handbook [
+  <span class="d">&#60;!ELEMENT</span> handbook (title, section+)&#62;
+  <span class="d">&#60;!ELEMENT</span> section  (title, (para | section)*)&#62;
+  <span class="d">&#60;!ATTLIST</span> section
+            id       ID     <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> title    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para     (<span class="k">#PCDATA</span> | see)*&#62;
+  <span class="d">&#60;!ELEMENT</span> see      EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> see
+            section  IDREF  <span class="k">#REQUIRED</span>&#62;
+]&#62;
+&#60;<span class="t">handbook</span>&#62;
+  ...
+    &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"puncture"</span>&#62;
+      &#60;<span class="t">title</span>&#62;A Puncture&#60;/<span class="t">title</span>&#62;
+      &#60;<span class="t">para</span>&#62;The commonest repair of all.&#60;/<span class="t">para</span>&#62;
+      &#60;<span class="t">section</span>&#62;
+        &#60;<span class="t">title</span>&#62;Taking the Wheel Out&#60;/<span class="t">title</span>&#62;
+        &#60;<span class="t">para</span>&#62;Open the brake first, as in &#60;<span class="t">see</span> <span class="a">section</span>=<span class="s">"brakes"</span>/&#62;, then
+          the lever of the axle.&#60;/<span class="t">para</span>&#62;
+      &#60;/<span class="t">section</span>&#62;
+      &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"patch"</span>&#62;
+        &#60;<span class="t">title</span>&#62;Patching the Tube&#60;/<span class="t">title</span>&#62;
+        &#60;<span class="t">para</span>&#62;Find the hole, roughen the rubber around it, spread the
+          glue thin and wait until it is dry before pressing the patch
+          on.&#60;/<span class="t">para</span>&#62;
+      &#60;/<span class="t">section</span>&#62;
+      &#60;<span class="t">section</span>&#62;
+        &#60;<span class="t">title</span>&#62;Putting It Back&#60;/<span class="t">title</span>&#62;
+        &#60;<span class="t">para</span>&#62;Look for what made the hole before the tube goes in again,
+          or &#60;<span class="t">see</span> <span class="a">section</span>=<span class="s">"patch"</span>/&#62; is to do twice.&#60;/<span class="t">para</span>&#62;
+      &#60;/<span class="t">section</span>&#62;
+    &#60;/<span class="t">section</span>&#62;
+  ...</code></pre>
+<p class="para">Die Prozeduren, die zählen, kennen Sie aus <a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a>,
+      zumindest zwei davon. Hier sind sie alle, angewendet auf einen
+      Abschnitt des Handbuchs und auf dessen Titel. Die Datei
+      <code class="filename">count.dsl</code> gibt den beiden Knoten Namen</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; The section "Patching the Tube" and its title.</span>
+(<span class="k">define</span> (patch)
+  (element-with-id <span class="s">"patch"</span>))
+(<span class="k">define</span> (heading)
+  (select-elements (children (patch)) <span class="s">"title"</span>))</code></pre>
+<p class="para">und fragt:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(data (heading))               ==&#62; <span class="s">"Patching the Tube"</span>
+(child-number (patch))         ==&#62; <span class="n">2</span>
+(element-number (patch))       ==&#62; <span class="n">7</span>
+(child-number (heading))       ==&#62; <span class="n">1</span>
+(element-number (heading))     ==&#62; <span class="n">8</span>
+(ancestor-child-number <span class="s">"section"</span> (patch)) ==&#62; <span class="n">1</span>
+(ancestor-child-number <span class="s">"section"</span> (heading)) ==&#62; <span class="n">2</span>
+(ancestor-child-number <span class="s">"chapter"</span> (heading)) ==&#62; <span class="n">#f</span>
+(hierarchical-number-recursive <span class="s">"section"</span> (patch)) ==&#62; (<span class="n">2</span> <span class="n">1</span>)
+(hierarchical-number-recursive <span class="s">"section"</span> (heading)) ==&#62; (<span class="n">2</span> <span class="n">1</span> <span class="n">2</span>)
+(hierarchical-number '(<span class="s">"section"</span> <span class="s">"section"</span>) (heading)) ==&#62; (<span class="n">1</span> <span class="n">2</span>)
+(hierarchical-number '(<span class="s">"handbook"</span> <span class="s">"section"</span>) (heading)) ==&#62; (<span class="n">1</span> <span class="n">2</span>)
+(element-number-list '(<span class="s">"section"</span> <span class="s">"para"</span>) (heading)) ==&#62; (<span class="n">7</span> <span class="n">0</span>)
+(element-number-list '(<span class="s">"handbook"</span> <span class="s">"title"</span>) (heading)) ==&#62; (<span class="n">1</span> <span class="n">8</span>)
+(first-sibling? (patch))       ==&#62; <span class="n">#f</span>
+(first-sibling? (heading))     ==&#62; <span class="n">#t</span>
+(last-sibling? (patch))        ==&#62; <span class="n">#f</span>
+(absolute-first-sibling? (patch)) ==&#62; <span class="n">#f</span>
+(absolute-first-sibling? (heading)) ==&#62; <span class="n">#t</span>
+(absolute-last-sibling? (heading)) ==&#62; <span class="n">#f</span></code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-2" class="indexterm"></span><code class="literal">child-<wbr>number</code></dt>
+<dd class="listitem"><p class="para">Die Position eines Elements unter denjenigen seiner
+            Geschwister, die denselben Namen haben. <span class="quote">„Patching the
+            Tube“</span> (Den Schlauch flicken) ist der zweite Abschnitt in
+            seinem Elternelement; sein Titel ist dort das erste und einzige
+            <code class="literal">title</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-3" class="indexterm"></span><code class="literal">element-<wbr>number</code></dt>
+<dd class="listitem"><p class="para">Die Position unter allen Elementen dieses Namens, vom Anfang
+            des Dokuments an gezählt, gleich, worin sie liegen: der siebte
+            Abschnitt, der achte Titel (auch das Handbuch hat einen
+            Titel).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-4" class="indexterm"></span><code class="literal">ancestor-<wbr>child-<wbr>number</code></dt>
+<dd class="listitem"><p class="para">Die <code class="literal">child-<wbr>number</code> des nächstgelegenen
+            Elements mit einem bestimmten Namen <em class="emphasis">um</em> den
+            Knoten herum oder <code class="literal">#f</code>, wenn es keines gibt. Bei einem
+            Abschnitt gilt die Antwort dem Abschnitt, der ihn umgibt; beim
+            Titel gilt sie dem Abschnitt, zu dem der Titel gehört.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-5" class="indexterm"></span><code class="literal">hierarchical-<wbr>number-<wbr>recursive</code></dt>
+<dd class="listitem"><p class="para">Dasselbe für <em class="emphasis">jedes</em> Element dieses
+            Namens um den Knoten herum, von außen nach innen, als Liste. Das
+            ist die Prozedur für Elemente, die in ihresgleichen liegen
+            können. Beachten Sie auch hier, dass der Knoten selbst nicht
+            mitgezählt wird: Für den Abschnitt ist die Liste
+            <code class="literal">(2 1)</code>, und erst für seinen Titel ist sie
+            vollständig: <code class="literal">(2 1 2)</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-6" class="indexterm"></span><code class="literal">hierarchical-<wbr>number</code></dt>
+<dd class="listitem"><p class="para">Für Dokumenttypen, deren Ebenen eigene Namen haben: ein
+            Kapitel, darin ein Abschnitt, darin ein Unterabschnitt. Die
+            Prozedur nimmt die Liste der Namen, den äußersten zuerst, und
+            liefert zu jedem die Kindnummer; gesucht wird vom Knoten aus nach
+            außen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-7" class="indexterm"></span><code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code></dt>
+<dd class="listitem"><p class="para">Zählt durch das Dokument hindurch statt den Baum hinauf. Die
+            erste Zahl zählt die Elemente des ersten Namens bis zum Knoten;
+            jede weitere Zahl zählt die Elemente ihres Namens seit dem
+            letzten Element des Namens davor.
+            <code class="literal">'("section" "para")</code> fragt also: Der wievielte
+            Abschnitt ist das, vom Anfang des Dokuments an gezählt, und wie
+            viele Absätze gab es, seit dieser Abschnitt begonnen
+            hat? Mit dieser Prozedur nummeriert man die Abbildungen eines
+            Kapitels <span class="quote">„3-1“</span>, <span class="quote">„3-2“</span>, gleich, wo im
+            Kapitel sie liegen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-count-indexterm-8" class="indexterm"></span><code class="literal">first-<wbr>sibling?</code>,
+          <span id="numbering-count-indexterm-9" class="indexterm"></span><code class="literal">last<span class="nb">-s</span>ibling?</code></dt>
+<dd class="listitem"><p class="para">Ob vor dem Knoten oder hinter ihm kein Geschwister desselben
+            Namens steht. Mit <code class="literal">absolute-</code> vor dem Namen: ob
+            dort überhaupt kein Element steht. Für den Titel eines
+            Abschnitts ist <span id="numbering-count-indexterm-10" class="indexterm"></span><code class="literal">absolute-<wbr>first-<wbr>sibling?</code>
+            wahr.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Alle diese Prozeduren nehmen den Knoten als letztes Argument;
+      fehlt er, gilt die Frage dem aktuellen Knoten.</p>
+<p class="para"><span id="numbering-count-indexterm-11" class="indexterm"></span>Eine weitere Prozedur steht nicht in der Norm. dazzle hat sie von
+      der Satzmaschine, von der es abstammt, und zwar als externe Prozedur,
+      die ein Stylesheet deklarieren muss, bevor es sie verwendet
+      (<a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> all-element-number
+  (external-procedure
+    <span class="s">"UNREGISTERED::James Clark//Procedure::all-element-number"</span>))
+
+(<span class="k">define</span> (patch)
+  (element-with-id <span class="s">"patch"</span>))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(all-element-number (patch))   ==&#62; <span class="n">22</span>
+(all-element-number (element-with-id <span class="s">"before"</span>)) ==&#62; <span class="n">3</span>
+(all-element-number (parent (element-with-id <span class="s">"before"</span>))) ==&#62; <span class="n">1</span>
+(all-element-number (select-elements (children (patch)) <span class="s">"title"</span>)) ==&#62; <span class="n">23</span>
+(all-element-number)           ==&#62; <span class="n">#f</span></code></pre>
+<p class="para"><span id="numbering-count-indexterm-12" class="indexterm"></span><code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code> ist die Position eines
+      Elements unter <em class="emphasis">allen</em> Elementen des Dokuments,
+      gleich, wie sie heißen: Das Handbuch ist das erste, der Abschnitt über
+      das Flicken das zweiundzwanzigste, sein Titel das nächste. Für einen
+      Knoten, der kein Element ist, ergibt sich <code class="literal">#f</code>, so in
+      der letzten Zeile für die Wurzel des Groves. Auf einer Seite nützt eine
+      solche Zahl nichts. Sie nützt, wenn zwei Elemente zu vergleichen
+      sind: Das Element mit der kleineren Zahl kommt im Dokument zuerst. Und weil
+      keine zwei Elemente dieselbe Zahl haben, dient sie als Name, wenn ein
+      Name gebraucht wird und das Dokument keinen hergibt.</p>
+</section>
+<section id="numbering-format" class="section">
+<h2 class="title"><span class="label">21.2. </span>Zahlen als Text</h2>
+<p class="para"><span id="numbering-format-indexterm-1" class="indexterm"></span>Auf eine Seite kommt eine Zahl als Zeichenkette.
+      <code class="literal">number<span class="nb">-&#62;</span>string</code> schreibt sie in Ziffern;
+      <span id="numbering-format-indexterm-2" class="indexterm"></span><code class="literal">format-<wbr>number</code> schreibt sie so, wie das zweite
+      Argument es angibt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(format-number <span class="n">4</span> <span class="s">"1"</span>)          ==&#62; <span class="s">"4"</span>
+(format-number <span class="n">4</span> <span class="s">"01"</span>)         ==&#62; <span class="s">"04"</span>
+(format-number <span class="n">4</span> <span class="s">"001"</span>)        ==&#62; <span class="s">"004"</span>
+(format-number <span class="n">123</span> <span class="s">"01"</span>)       ==&#62; <span class="s">"123"</span>
+(format-number <span class="n">4</span> <span class="s">"a"</span>)          ==&#62; <span class="s">"d"</span>
+(format-number <span class="n">4</span> <span class="s">"A"</span>)          ==&#62; <span class="s">"D"</span>
+(format-number <span class="n">27</span> <span class="s">"a"</span>)         ==&#62; <span class="s">"aa"</span>
+(format-number <span class="n">4</span> <span class="s">"i"</span>)          ==&#62; <span class="s">"iv"</span>
+(format-number <span class="n">4</span> <span class="s">"I"</span>)          ==&#62; <span class="s">"IV"</span>
+(format-number <span class="n">1999</span> <span class="s">"I"</span>)       ==&#62; <span class="s">"MCMXCIX"</span>
+(format-number <span class="n">0</span> <span class="s">"1"</span>)          ==&#62; <span class="s">"0"</span>
+(format-number <span class="n">0</span> <span class="s">"a"</span>)          ==&#62; <span class="s">"0"</span>
+(format-number <span class="n">0</span> <span class="s">"i"</span>)          ==&#62; <span class="s">"0"</span>
+(format-number-list '(<span class="n">2</span> <span class="n">1</span> <span class="n">3</span>) <span class="s">"1"</span> <span class="s">"."</span>) ==&#62; <span class="s">"2.1.3"</span>
+(format-number-list '(<span class="n">2</span> <span class="n">1</span> <span class="n">3</span>) '(<span class="s">"A"</span> <span class="s">"1"</span> <span class="s">"a"</span>) <span class="s">"."</span>) ==&#62; <span class="s">"B.1.c"</span>
+(format-number-list '(<span class="n">2</span> <span class="n">1</span> <span class="n">3</span>) '(<span class="s">"I"</span> <span class="s">"1"</span> <span class="s">"a"</span>) '(<span class="s">"-"</span> <span class="s">")"</span>)) ==&#62; <span class="s">"II-1)c"</span>
+(format-number-list '() <span class="s">"1"</span> <span class="s">"."</span>) ==&#62; <span class="s">""</span>
+(format-number-list '(<span class="n">7</span>) <span class="s">"1"</span> <span class="s">"."</span>) ==&#62; <span class="s">"7"</span></code></pre>
+<p class="para">Die Formate sind die der Norm, und andere gibt es nicht:
+      <code class="literal">"1"</code> für Ziffern; <code class="literal">"01"</code>,
+      <code class="literal">"001"</code> und so weiter für Ziffern, die bis zu dieser
+      Breite mit Nullen aufgefüllt werden; <code class="literal">"a"</code> und
+      <code class="literal">"A"</code> für Buchstaben, bei denen es nach
+      <code class="literal">z</code> mit <code class="literal">aa</code> weitergeht;
+      <code class="literal">"i"</code> und <code class="literal">"I"</code> für römische Zahlen.
+      Null ist in allen Formaten <code class="literal">0</code>. Jede andere
+      Zeichenkette ist ein Fehler, nach dem die Zahl in Ziffern geschrieben
+      wird:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d bad.dsl xml.dcl empty.xml</kbd>
+<samp class="computeroutput">dazzle:bad.dsl:15:4:E: invalid number format "one"
+dazzle:bad.dsl:10:21:I: debug ""4""</samp></pre>
+<p class="para"><span id="numbering-format-indexterm-3" class="indexterm"></span><code class="literal">format-<wbr>number<span class="nb">-l</span>ist</code> nimmt eine Liste von Zahlen,
+      dazu ein Format für alle oder eine Liste mit einem Format für jede und
+      einen Trenner für alle oder eine Liste mit einem für jede Lücke. Die
+      Ergebnisse sehen aus wie die Nummern von Abschnitten, und dafür ist die
+      Prozedur da.</p>
+</section>
+<section id="numbering-sections" class="section">
+<h2 class="title"><span class="label">21.3. </span>Abschnitte nummerieren</h2>
+<p class="para"><span id="numbering-sections-indexterm-1" class="indexterm"></span>Damit genügen für die Nummer eines Abschnitts zwei Aufrufe. Das
+      Stylesheet <code class="filename">numbers.dsl</code> definiert sie für jeden
+      beliebigen Abschnitt, nicht nur für den aktuellen Knoten, denn ein
+      Verweis wird die Nummer eines Abschnitts brauchen, der anderswo
+      steht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (level section)
+  (+ <span class="n">1</span> (length (hierarchical-number-recursive <span class="s">"section"</span> section))))
+
+(<span class="k">define</span> (section-number section)
+  (format-number-list
+    (append (hierarchical-number-recursive <span class="s">"section"</span> section)
+            (list (child-number section)))
+    <span class="s">"1"</span> <span class="s">"."</span>))</code></pre>
+<p class="para"><code class="literal">section-<wbr>number</code> hängt die
+      <code class="literal">child-<wbr>number</code> des Abschnitts selbst an die Nummern
+      der Abschnitte um ihn herum an und schreibt die Liste mit Punkten.
+      <code class="literal">level</code> ist die Länge der Liste mit den Nummern
+      der Abschnitte um ihn herum plus eins, also
+      die Ebene, auf der der Abschnitt liegt. Die Regel für einen Titel
+      verwendet beides; nach der Ebene wählt sie die Schriftgröße der
+      Überschrift:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> (section title)
+  (<span class="k">let</span> ((level (level (parent))))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">font-size:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">14pt</span>) ((<span class="n">2</span>) <span class="n">11pt</span>) (<span class="k">else</span> <span class="n">9pt</span>))
+      <span class="a">line-spacing:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">18pt</span>) ((<span class="n">2</span>) <span class="n">14pt</span>) (<span class="k">else</span> <span class="n">12pt</span>))
+      <span class="a">space-before:</span> <span class="n">10pt</span>
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal (section-number (parent)) <span class="s">" "</span>)
+      (process-children))))
+
+(<span class="k">element</span> see
+  (literal <span class="s">"section "</span>
+           (section-number (element-with-id (attribute-string <span class="s">"section"</span>)))))</code></pre>
+<p class="para">Ein <code class="literal">let</code> darf einem Wert den Namen der Prozedur
+      geben, die ihn berechnet; innerhalb dieser Form ist
+      <code class="literal">level</code> die Zahl. Die Regel für
+      <code class="literal">see</code> findet den Abschnitt, den ein IDREF nennt, mit
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> und schreibt seine Nummer. Im
+      Flow-Objekt-Baum stehen die Nummern als Text, und
+      <b class="command">grep</b> sucht sie heraus:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d numbers.dsl xml.dcl handbook.xml; grep '^&#60;text&#62;[0-9]' handbook.fot</kbd>
+<samp class="computeroutput">&#60;text&#62;1 &#60;/text&#62;
+&#60;text&#62;1.1 &#60;/text&#62;
+&#60;text&#62;1.2 &#60;/text&#62;
+&#60;text&#62;2 &#60;/text&#62;
+&#60;text&#62;2.1 &#60;/text&#62;
+&#60;text&#62;2.1.1 &#60;/text&#62;
+&#60;text&#62;2.1.2 &#60;/text&#62;
+&#60;text&#62;2.1.3 &#60;/text&#62;
+&#60;text&#62;2.2 &#60;/text&#62;
+&#60;text&#62;3 &#60;/text&#62;
+&#60;text&#62;3.1 &#60;/text&#62;
+&#60;text&#62;3.2 &#60;/text&#62;</samp></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o numbers.pdf -d numbers.dsl xml.dcl handbook.xml</kbd></pre>
+<p class="para">Als PDF gesetzt hat das Handbuch vier kleine Seiten. Auf der ersten
+      steht nur sein Titel; jeder der drei obersten Abschnitte beginnt eine
+      Seite. Überschriften wie <span class="quote">„2 Repairs on the Road“</span>
+      (Reparaturen unterwegs) sind groß und fett, Überschriften wie
+      <span class="quote">„2.1 A Puncture“</span> (Eine Reifenpanne) eine Stufe kleiner,
+      und <span class="quote">„2.1.2 Patching the Tube“</span> hat die Größe des Texts.
+      Die Verweise lauten <span class="quote">„as in section 1.2, then the lever of the
+      axle“</span> (wie in Abschnitt 1.2, dann den Hebel der Achse).</p>
+<p class="para">Die Nummern werden dort berechnet, wo sie verwendet werden, und
+      zwar jedes Mal. Es gibt keinen Zähler, den eine Regel weiterstellt: Ein
+      Stylesheet hat keine Variablen, in denen es ihn führen könnte, und es
+      braucht auch keinen, denn die Position jedes Elements steht im Dokument
+      selbst fest.</p>
+</section>
+<section id="numbering-references" class="section">
+<h2 class="title"><span class="label">21.4. </span>Verweise</h2>
+<p class="para"><span id="numbering-references-indexterm-1" class="indexterm"></span>Ein Verweis, der nur <span class="quote">„section 1.2“</span> lautet, lässt den
+      Leser suchen. Das Stylesheet <code class="filename">references.dsl</code> fügt
+      den Titel des Abschnitts und die Seite hinzu, auf der er beginnt, und
+      macht das Ganze zu einem Link. Der Lehrgang hat dasselbe mit den
+      Rezepten seines Kochbuchs getan (<a class="xref" href="modes.html#modes-pages">Abschnitt 11.4</a>); hier
+      noch einmal in Kürze, mit zwei Modi:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (title-of section)
+  (select-elements (children section) <span class="s">"title"</span>))
+
+(<span class="k">mode</span> plain
+  (<span class="k">element</span> title
+    (process-children)))
+
+(<span class="k">mode</span> page
+  (<span class="k">element</span> section
+    (current-node-page-number-sosofo)))
+
+(<span class="k">element</span> see
+  (<span class="k">let</span> ((target (element-with-id (attribute-string <span class="s">"section"</span>))))
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> (node-list-address target)
+      (literal <span class="s">"section "</span> (section-number target) <span class="s">" ("</span>)
+      (<span class="k">with-mode</span> plain
+        (process-node-list (title-of target)))
+      (literal <span class="s">", page "</span>)
+      (<span class="k">with-mode</span> page
+        (process-node-list target))
+      (literal <span class="s">")"</span>))))</code></pre>
+<p class="para"><span id="numbering-references-indexterm-2" class="indexterm"></span>Ein Titel, der im Modus <code class="literal">plain</code> verarbeitet wird,
+      ergibt nur seinen Text und keinen Absatz, kann also in einer Zeile
+      stehen. Ein Abschnitt, der im Modus <code class="literal">page</code> verarbeitet
+      wird, ergibt nichts als
+      <code class="literal">(current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo)</code>: die Nummer der
+      Seite, auf der der aktuelle Knoten beginnt. Darum ist ein Modus nötig.
+      Das Sosofo bezieht sich auf den aktuellen Knoten; gesucht ist aber
+      nicht die Seite des <code class="literal">see</code>, sondern die seines Ziels.
+      Wird das Ziel verarbeitet, so ist es der aktuelle Knoten. (Ein
+      Stichwortverzeichnis, dessen Einträge die Seiten mehrerer Stellen
+      nennen, entsteht auf dieselbe Weise; zu zwei Stellen auf einer Seite
+      siehe <a class="xref" href="extensions.html#extensions-own-once">Abschnitt 37.5.5</a>.) Der Flow-Objekt-Baum
+      zeigt, was noch offen ist:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o references.fot -d references.dsl xml.dcl handbook.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">text</span>&#62;Open the brake first, as in &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">link</span> <span class="a">destination</span>=<span class="s">"brakes"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"20"</span>/&#62;
+&#60;<span class="t">text</span>&#62;section 1.2 (&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Brakes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;, page &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">page-number</span> <span class="a">ref</span>=<span class="s">"brakes"</span>/&#62;
+&#60;<span class="t">text</span>&#62;)&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">link</span>&#62;
+&#60;<span class="t">text</span>&#62;, then
+          the lever of the axle.&#60;/<span class="t">text</span>&#62;</code></pre>
+<p class="para">Die Nummer des Abschnitts ist schon Text; sie hängt allein vom
+      Dokument ab. Bei der Seite ist das anders. Sie steht erst fest, wenn
+      die Seiten entstehen. Der Baum enthält deshalb ein
+      <code class="literal">page<span class="nb">-n</span>umber</code>, das das Element nennt, und das Backend
+      trägt die Zahl ein. Das tut es für Verweise nach vorn ebenso wie für
+      Verweise zurück:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o references.pdf -d references.dsl xml.dcl handbook.xml</kbd></pre>
+<p class="para">Auf Seite 3 des PDF lautet ein Verweis <span class="quote">„see section 3 (Care
+      at Home, page 4)“</span> (siehe Abschnitt 3 (Pflege zu Hause, Seite
+      4)). Dafür bricht das Backend das Dokument zweimal um: einmal, um zu
+      jedem Element die Seite zu finden, auf der es beginnt, und ein zweites
+      Mal mit den eingetragenen Zahlen.</p>
+<p class="para">Das Stylesheet schreibt außerdem die Nummer jeder Seite in deren
+      Fußzeile, mit <code class="literal">center-<wbr>footer: (page<span class="nb">-n</span>umber-<wbr>sosofo)</code> in
+      der Seitenfolge, damit ein Leser <span class="quote">„page 4“</span> auch findet.
+      Um Kopf- und Fußzeilen geht es in <a class="xref" href="pages.html">Kapitel 18, „Seiten“</a>.</p>
+</section>
+<section id="numbering-addresses" class="section">
+<h2 class="title"><span class="label">21.5. </span>Wohin ein Link führt</h2>
+<p class="para"><span id="numbering-addresses-indexterm-1" class="indexterm"></span><span id="numbering-addresses-indexterm-2" class="indexterm"></span><span id="numbering-addresses-indexterm-3" class="indexterm"></span>Das <span id="numbering-addresses-indexterm-4" class="indexterm"></span><code class="literal">destination:</code> eines <code class="literal">link</code>
+      ist eine Adresse, und die Norm kennt mehrere Prozeduren, die eine
+      liefern. Nicht alle diese Adressen führen in einem PDF irgendwohin. Das
+      Stylesheet <code class="filename">addresses.dsl</code> erzeugt auf der ersten
+      Seite des Handbuchs je einen Link von vier Arten:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (line address text)
+  (<span class="k">make</span> paragraph
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> address
+      (literal text))))
+
+(<span class="k">element</span> handbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>   <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">12mm</span>   <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>    <span class="a">bottom-margin:</span> <span class="n">14mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>      <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (line (node-list-address (element-with-id <span class="s">"patch"</span>))
+          <span class="s">"To a node"</span>)
+    (line (current-node-address)
+          <span class="s">"To the current node"</span>)
+    (line (idref-address <span class="s">"patch"</span>)
+          <span class="s">"To an ID"</span>)
+    (line (sgml-document-address <span class="s">"https://www.example.org/"</span> <span class="s">""</span>)
+          <span class="s">"To another document"</span>)
+    (process-matching-children <span class="s">"section"</span>)))</code></pre>
+<p class="para">Der Befehl setzt das PDF und sucht darin, worauf die Links
+      zeigen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handbook.xml; grep -aoE '/Dest /[^ ]*|/URI \([^)]*\)' a.pdf</kbd>
+<samp class="computeroutput">/Dest /patch
+/Dest /e#3A0
+/URI (https://www.example.org/)</samp></pre>
+<p class="para">Vier Links wurden verlangt, und die Datei enthält drei.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(node<span class="nb">-l</span>ist-<wbr>address <var class="replaceable">Knoten</var>)</code></dt>
+<dd class="listitem"><p class="para"><span id="numbering-addresses-indexterm-5" class="indexterm"></span>Die Adresse eines Knotens; diese sollten Sie verwenden. Der
+            Link führt an die Stelle, an der der Knoten auf seiner Seite
+            beginnt. In der Datei hat das Ziel einen Namen: die ID des
+            Elements, hier <code class="literal">patch</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="numbering-addresses-indexterm-6" class="indexterm"></span><code class="literal">(current-<wbr>node-<wbr>address)</code></dt>
+<dd class="listitem"><p class="para">Dasselbe für den aktuellen Knoten, hier das Handbuch selbst.
+            Das Handbuch hat keine ID, deshalb benennt die Satzmaschine das
+            Ziel selbst: <code class="literal">e:0</code>, in der Schreibweise eines
+            PDF <code class="literal">e#3A0</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(idref-<wbr>address <var class="replaceable">Zeichenkette</var>)</code></dt>
+<dd class="listitem"><p class="para">Eine Adresse über eine ID. Im Flow-Objekt-Baum, den
+            <code class="option"><span class="nb">-t f</span>ot</code> schreibt, steht dieser Link mit seinem
+            Ziel, und ein Programm, das den Baum liest, kann ihm folgen. Das
+            PDF-Backend erzeugt daraus keinen Link, und die Wörter <span class="quote">„To
+            an ID“</span> (Zu einer ID) sind auf der Seite einfacher Text.
+            Suchen Sie für ein PDF zuerst das Element:
+            <code class="literal">(node<span class="nb">-l</span>ist-<wbr>address (element-<wbr>with<span class="nb">-i</span>d
+            <var class="replaceable">Zeichenkette</var>))</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(sgml<span class="nb">-d</span>ocument-<wbr>address <var class="replaceable">Systembezeichner</var>
+          <var class="replaceable">ID</var>)</code></dt>
+<dd class="listitem"><p class="para"><span id="numbering-addresses-indexterm-7" class="indexterm"></span>In der Norm ein Element eines anderen SGML-Dokuments. Das
+            PDF-Backend nimmt die erste Zeichenkette als Adresse eines Links,
+            der aus der Datei hinausführt, als URI also, und beachtet die
+            zweite nicht. So erzeugt ein Stylesheet einen Link auf eine
+            Webseite.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die übrigen Prozeduren der Norm, <span id="numbering-addresses-indexterm-8" class="indexterm"></span><code class="literal">entity-<wbr>address</code>
+      und <span id="numbering-addresses-indexterm-9" class="indexterm"></span><code class="literal">hytime-<wbr>linkend</code>, liefern Adressen, die das
+      PDF-Backend ebenso übergeht wie eine
+      <span id="numbering-addresses-indexterm-10" class="indexterm"></span><code class="literal">idref-<wbr>address</code>. Und während die Norm als
+      <code class="literal">destination:</code> auch eine Liste von Adressen erlaubt,
+      nimmt dazzle eine einzelne Adresse oder <code class="literal">#f</code>; eine
+      Liste wird als ungültiger Wert abgelehnt.</p>
+<p class="para">Auf der Seite ist ein Link durch nichts gekennzeichnet. Sollen
+      Links wie Links aussehen, so muss das Stylesheet es angeben: mit einem
+      <code class="literal">color:</code> am <code class="literal">link</code> oder mit einem
+      <code class="literal">score</code> um seinen Inhalt, das ihn
+      unterstreicht.</p>
+</section>
+<section id="numbering-contents" class="section">
+<h2 class="title"><span class="label">21.6. </span>Ein Inhaltsverzeichnis</h2>
+<p class="para"><span id="numbering-contents-indexterm-1" class="indexterm"></span>Für ein Inhaltsverzeichnis wird das Dokument ein zweites Mal
+      verarbeitet, in einem Modus, in dem ein Abschnitt eine einzige Zeile
+      ist: seine Nummer, sein Titel, eine Reihe von Punkten, seine Seite. Das
+      letzte Stylesheet des Kapitels, <code class="filename">handbook.dsl</code>, hat
+      diesen Modus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> section
+    (sosofo-append
+      (<span class="k">make</span> paragraph
+        <span class="a">start-indent:</span> (* (- (level (current-node)) <span class="n">1</span>) <span class="n">5mm</span>)
+        (<span class="k">make</span> link
+          <span class="a">destination:</span> (node-list-address (current-node))
+          (literal (section-number (current-node)) <span class="s">" "</span>)
+          (<span class="k">with-mode</span> plain
+            (process-node-list (title-of (current-node)))))
+        (<span class="k">make</span> leader
+          (literal <span class="s">" ."</span>))
+        (current-node-page-number-sosofo))
+      (process-matching-children <span class="s">"section"</span>))))</code></pre>
+<p class="para">Alles darin kennen Sie schon. Die Zeile ist ein Absatz, für jede
+      Ebene unter der ersten um 5 mm eingezogen. Nummer und Titel sind ein
+      Link auf den Abschnitt. Das <code class="literal">leader</code> füllt den Rest der
+      Zeile mit Kopien seines Inhalts, sodass die Seitenzahl am rechten Rand
+      steht. Und nach seiner eigenen Zeile verarbeitet ein Abschnitt die
+      Abschnitte, die er enthält.
+      <code class="literal">process-<wbr>matching-<wbr>children</code> bleibt in dem Modus, in
+      dem es aufgerufen wird; auch diese Abschnitte werden also Zeilen des
+      Inhaltsverzeichnisses, eine Ebene tiefer. Die Rekursion des Modus folgt
+      der Verschachtelung des Dokuments, und keine Regel muss wissen, wie tief
+      sie reicht.</p>
+<p class="para">Die Regel für das Handbuch legt nun fest, in welcher Reihenfolge
+      alles kommt: der Titel, eine Überschrift, das Inhaltsverzeichnis und
+      dann wie zuvor die Abschnitte.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> handbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>   <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">12mm</span>   <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>    <span class="a">bottom-margin:</span> <span class="n">14mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>      <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">footer-margin:</span> <span class="n">7mm</span>
+    <span class="a">center-footer:</span> (page-number-sosofo)
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">heading-level:</span> <span class="n">1</span>
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">space-before:</span> <span class="n">12pt</span>
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      (literal <span class="s">"Contents"</span>))
+    (<span class="k">with-mode</span> contents
+      (process-matching-children <span class="s">"section"</span>))
+    (process-matching-children <span class="s">"section"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o handbook.pdf -d handbook.dsl xml.dcl handbook.xml</kbd></pre>
+<p class="para">Auf der ersten Seite des PDF stehen der Titel und unter einem fetten
+      <span class="quote">„Contents“</span> (Inhalt) zwölf Zeilen. <span class="quote">„1 Before You
+      Ride“</span> (Vor der Fahrt) beginnt am Rand, <span class="quote">„1.1 Tyres“</span>
+      (Reifen) eine Stufe weiter rechts, <span class="quote">„2.1.1 Taking the Wheel
+      Out“</span> (Das Rad ausbauen) zwei Stufen. Jede Zeile läuft in Punkten
+      auf eine Seitenzahl am rechten Rand zu: 2 bei den ersten drei, 3 bei den
+      sechs des zweiten Abschnitts, 4 bei den letzten drei. Die Seiten selbst
+      tragen ihre Nummer in der Fußzeile.</p>
+</section>
+<section id="numbering-outline" class="section">
+<h2 class="title"><span class="label">21.7. </span>Die Gliederung und benannte Ziele</h2>
+<p class="para"><span id="numbering-outline-indexterm-1" class="indexterm"></span><span id="numbering-outline-indexterm-2" class="indexterm"></span>Ein PDF kann ein eigenes Inhaltsverzeichnis mitführen, das ein
+      Leseprogramm neben den Seiten zeigt: die Gliederung, auch Lesezeichen
+      genannt. dazzle schreibt eine solche Gliederung, und sie entsteht aus
+      Absätzen: Jeder Absatz mit einem <span id="numbering-outline-indexterm-3" class="indexterm"></span><code class="literal">heading-<wbr>level:</code>
+      größer als 0 ist ein Eintrag, der Text des Absatzes ist dessen Titel,
+      und ein Klick darauf führt zu dem Absatz.</p>
+<p class="para"><code class="literal">heading-<wbr>level:</code> ist kein Merkmal der Norm. Es
+      stammt aus dem RTF-Backend der Satzmaschine, von der dazzle abstammt,
+      und wie jedes Merkmal dieser Art muss es mit seinem öffentlichen
+      Bezeichner und seinem Anfangswert deklariert werden, bevor ein
+      Stylesheet es verwenden kann (<a class="xref" href="extensions.html">Kapitel 37, „Erweiterungen“</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> heading-level
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::heading-level"</span> <span class="n">0</span>)</code></pre>
+<p class="para">Ohne die Deklaration ist <code class="literal">heading-<wbr>level:</code> in einem
+      <code class="literal">make</code> ein Fehler. Mit ihr gibt
+      <code class="filename">handbook.dsl</code> die Ebene an drei Stellen an: Der
+      Titel des Handbuchs und die Überschrift <span class="quote">„Contents“</span>, die
+      weiter oben in der Regel für das Handbuch stand, bekommen 1, und der
+      Titel eines Abschnitts bekommt die Ebene seines Abschnitts.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> (handbook title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">18pt</span> <span class="a">line-spacing:</span> <span class="n">22pt</span> <span class="a">font-weight:</span> 'bold
+    <span class="a">heading-level:</span> <span class="n">1</span>
+    (process-children)))
+
+(<span class="k">element</span> (section title)
+  (<span class="k">let</span> ((level (level (parent))))
+    (<span class="k">make</span> paragraph
+      <span class="a">heading-level:</span> level
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">font-size:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">14pt</span>) ((<span class="n">2</span>) <span class="n">11pt</span>) (<span class="k">else</span> <span class="n">9pt</span>))
+      <span class="a">line-spacing:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">18pt</span>) ((<span class="n">2</span>) <span class="n">14pt</span>) (<span class="k">else</span> <span class="n">12pt</span>))
+      <span class="a">space-before:</span> <span class="n">10pt</span>
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal (section-number (parent)) <span class="s">" "</span>)
+      (process-children))))</code></pre>
+<p class="para">Die Einträge der Gliederung stehen in der Datei als Text;
+      <b class="command">grep</b> kann sie also zeigen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook.xml; grep -ao '/Title ([^)]*)' h.pdf</kbd>
+<samp class="computeroutput">/Title (The Bicycle Handbook)
+/Title (Contents)
+/Title (1 Before You Ride)
+/Title (1.1 Tyres)
+/Title (1.2 Brakes)
+/Title (2 Repairs on the Road)
+/Title (2.1 A Puncture)
+/Title (2.1.1 Taking the Wheel Out)
+/Title (2.1.2 Patching the Tube)
+/Title (2.1.3 Putting It Back)
+/Title (2.2 A Chain That Came Off)
+/Title (3 Care at Home)
+/Title (3.1 Cleaning)
+/Title (3.2 Oiling the Chain)</samp></pre>
+<p class="para">Wie die Einträge verschachtelt sind, entscheiden nicht die Zahlen
+      der Ebenen. Maßgebend ist das Dokument: Ein Eintrag, der unter einem
+      Element entsteht, kommt unter den Eintrag des nächstgelegenen
+      umgebenden Elements, das einen Eintrag hat. In dieser Datei ist
+      <span class="quote">„The Bicycle Handbook“</span> (Das Fahrradhandbuch) der einzige Eintrag ganz oben.
+      Darunter liegen <span class="quote">„Contents“</span> und die drei Abschnitte des
+      Handbuchs; unter <span class="quote">„2 Repairs on the Road“</span> liegen 2.1 und
+      2.2 und unter <span class="quote">„2.1 A Puncture“</span> dessen drei Abschnitte. Die
+      Ebene muss nur größer als 0 sein; hätte jeder Titel die Ebene 1, wäre
+      die Gliederung dieselbe.<sup class="footnote-call"><a id="numbering-outline-footnote-1-call" href="numbering.html#numbering-outline-footnote-1" role="doc-noteref">1</a></sup> Die Datei ist so geschrieben, dass
+      ein Leseprogramm sie mit ausgeklapptem oberstem Eintrag öffnet und die
+      drei Abschnitte eingeklappt sind.</p>
+<p class="para"><span id="numbering-outline-indexterm-4" class="indexterm"></span>Das Zweite, die benannten Ziele, betrifft Links von außen.
+      Jede Stelle, zu der ein Link des Dokuments führt, ist in der Datei ein Ziel, und ein Ziel hat einen
+      Namen: die ID des Elements, falls es eine hat.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook.xml; grep -ao '/Dest /[a-z]* ' h.pdf | sort -u</kbd>
+<samp class="computeroutput">/Dest /before 
+/Dest /brakes 
+/Dest /care 
+/Dest /chain 
+/Dest /patch 
+/Dest /puncture 
+/Dest /repairs </samp></pre>
+<p class="para">Das sind die sieben Abschnitte des Handbuchs, die eine ID haben;
+      das Inhaltsverzeichnis enthält zu jedem einen Link. Ein Link von
+      anderswo kann daher <code class="uri">handbook<wbr>.pdf#patch</code> lauten und bei
+      <span class="quote">„Patching the Tube“</span> ankommen. Dort kommt er auch dann noch
+      an, wenn das Handbuch mit anderen Seitenumbrüchen oder von einem anderen
+      Stylesheet neu gesetzt wird, solange die ID bleibt. Ein Element, zu dem
+      kein Link führt, hat kein Ziel. Ein Dokument, auf das von außen
+      verwiesen werden soll, braucht deshalb ein Inhaltsverzeichnis oder ein
+      Stichwortverzeichnis, das alles Wichtige erfasst.</p>
+</section>
+<section id="numbering-exercises" class="section">
+<h2 class="title"><span class="label">21.8. </span>Übungen</h2>
+<p class="para">Alle drei ändern <code class="filename">handbook.dsl</code>.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Nummerieren Sie die Abschnitte der ersten Ebene mit
+          Großbuchstaben: <span class="quote">„B.1.2 Patching the Tube“</span>.
+          <code class="literal">format-<wbr>number<span class="nb">-l</span>ist</code> nimmt eine Liste von
+          Formaten, die so lang sein muss wie die Liste der Zahlen.</p>
+</li>
+<li class="listitem"><p class="para">Lassen Sie das Inhaltsverzeichnis auf der zweiten Ebene
+          enden.</p>
+</li>
+<li class="listitem"><p class="para">Lassen Sie einen Verweis mit <span class="quote">„above“</span> (oben) oder
+          <span class="quote">„below“</span> (unten) enden, je nachdem, wo sein Ziel
+          liegt.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="numbering-solutions" class="section">
+<h2 class="title"><span class="label">21.9. </span>Lösungen</h2>
+<p class="para">Das Stylesheet <code class="filename">exercises.dsl</code> enthält alle
+      drei. Für die Buchstaben ändert sich nur
+      <code class="literal">section-<wbr>number</code>; die Liste der Formate wird aus der
+      Liste der Zahlen gebildet: ein <code class="literal">"A"</code> und danach ein
+      <code class="literal">"1"</code> für jede Zahl nach der ersten:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (section-number section)
+  (<span class="k">let</span> ((numbers (append (hierarchical-number-recursive <span class="s">"section"</span> section)
+                         (list (child-number section)))))
+    (format-number-list
+      numbers
+      (cons <span class="s">"A"</span> (map (<span class="k">lambda</span> (number) <span class="s">"1"</span>) (cdr numbers)))
+      <span class="s">"."</span>)))</code></pre>
+<p class="para">Da die Überschriften, das Inhaltsverzeichnis, die Verweise und die
+      Gliederung alle diese eine Prozedur aufrufen, ändern sie sich alle
+      zusammen.</p>
+<p class="para">Das Inhaltsverzeichnis endet, wenn ein Abschnitt der zweiten Ebene
+      die Abschnitte, die er enthält, nicht verarbeitet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> section
+    (sosofo-append
+      (<span class="k">make</span> paragraph
+        <span class="a">start-indent:</span> (* (- (level (current-node)) <span class="n">1</span>) <span class="n">5mm</span>)
+        (<span class="k">make</span> link
+          <span class="a">destination:</span> (node-list-address (current-node))
+          (literal (section-number (current-node)) <span class="s">" "</span>)
+          (<span class="k">with-mode</span> plain
+            (process-node-list (title-of (current-node)))))
+        (<span class="k">make</span> leader
+          (literal <span class="s">" ."</span>))
+        (current-node-page-number-sosofo))
+      (<span class="k">if</span> (&#60; (level (current-node)) <span class="n">2</span>)
+          (process-matching-children <span class="s">"section"</span>)
+          (empty-sosofo)))))</code></pre>
+<p class="para">Und für <span class="quote">„above“</span> oder <span class="quote">„below“</span> werden zwei
+      Positionen im Dokument verglichen; dafür ist
+      <code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code> gemacht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> all-element-number
+  (external-procedure
+    <span class="s">"UNREGISTERED::James Clark//Procedure::all-element-number"</span>))
+
+(<span class="k">define</span> (before? node other)
+  (&#60; (all-element-number node) (all-element-number other)))
+
+(<span class="k">element</span> see
+  (<span class="k">let</span> ((target (element-with-id (attribute-string <span class="s">"section"</span>))))
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> (node-list-address target)
+      (literal <span class="s">"section "</span> (section-number target) <span class="s">" ("</span>)
+      (<span class="k">with-mode</span> plain
+        (process-node-list (title-of target)))
+      (literal <span class="s">", page "</span>)
+      (<span class="k">with-mode</span> page
+        (process-node-list target))
+      (literal <span class="s">")"</span>
+               (<span class="k">if</span> (before? target (current-node)) <span class="s">" above"</span> <span class="s">" below"</span>)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl handbook.xml</kbd></pre>
+<p class="para">Das Inhaltsverzeichnis dieses PDF hat neun Zeilen, von <span class="quote">„A
+      Before You Ride“</span> bis <span class="quote">„C.2 Oiling the Chain“</span> (Die
+      Kette ölen), und keine für die drei Abschnitte unter B.1, die im Text
+      und in der Gliederung wie zuvor stehen. Auf Seite 3 lautet ein Verweis
+      <span class="quote">„section A.2 (Brakes, page 2) above“</span>, ein anderer
+      <span class="quote">„section C (Care at Home, page 4) below“</span>.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Anmerkungen">
+<ol>
+<li id="numbering-outline-footnote-1" class="footnote" value="1"><p class="para">Deshalb ergeben auch Stylesheets, die für das RTF-Backend geschrieben sind, bei dem es auf die Ebene ankommt, eine sinnvolle Gliederung.</p>
+<a class="footnote-back" href="#numbering-outline-footnote-1-call" role="doc-backlink" aria-label="Zurück zum Text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="tables.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 20. Tabellen</span></a><a rel="next" class="next" href="graphics.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 22. Grafik und Mathematik</span></a></nav>
+</footer>
+</body>
+</html>

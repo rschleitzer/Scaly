@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Den Compiler bauen – Das tscaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das tscaly-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Kapitel 1. Was gebraucht wird">
+<link rel="next" href="install-first-run.html" title="Kapitel 3. Ein erster Lauf">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-building.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das tscaly-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 2. Den Compiler bauen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html" title="Kapitel 1. Was gebraucht wird"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das tscaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-first-run.html" title="Kapitel 3. Ein erster Lauf"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-building.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-building" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Den Compiler bauen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-building.html#install-building-command"><span class="label">2.1. </span>Der Klon und der Befehl</a></li>
+<li class="section"><a href="install-building.html#install-building-cost"><span class="label">2.2. </span>Was ein Build kostet</a></li>
+<li class="section"><a href="install-building.html#install-building-stack"><span class="label">2.3. </span>Der Stack</a></li>
+<li class="section"><a href="install-building.html#install-building-cache"><span class="label">2.4. </span>Der Cache und ein zweiter Build</a></li>
+<li class="section"><a href="install-building.html#install-building-programs"><span class="label">2.5. </span>Die anderen Programme</a></li>
+<li class="section"><a href="install-building.html#install-building-newer"><span class="label">2.6. </span>Ein neuerer Stand</a></li>
+<li class="section"><a href="install-building.html#install-building-away"><span class="label">2.7. </span>Alles wieder entfernen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-building-indexterm-1" class="indexterm"></span>Der Compiler wird aus einem Klon des Repositorys mit einem
+    einzigen Befehl des Scaly-Werkzeugs gebaut. Dieses Kapitel nennt den
+    Befehl, sagt, was er an Zeit und Speicher kostet, wo Scaly aufbewahrt,
+    was es kompiliert hat, und was ein zweiter Build deshalb kostet; es
+    nennt die anderen Programme der Quellen und beschreibt am Ende, wie
+    man einen neueren Stand baut und wie man alles wieder entfernt.</p>
+<section id="install-building-command" class="section">
+<h2 class="title"><span class="label">2.1. </span>Der Klon und der Befehl</h2>
+<p class="para"><span id="install-building-command-indexterm-1" class="indexterm"></span>Klonen Sie das Repository (<a class="xref" href="install-what.html#install-what-sources">Abschnitt 1.2</a>) mit git und wechseln Sie in die
+      oberste Ebene des Klons. Für einen Build wird das Submodul nicht
+      gebraucht; ein einfacher Klon lässt es weg, und es wird erst
+      nötig, wenn Sie die Suite ausführen (<a class="xref" href="install-suite.html#install-suite-reference">Abschnitt 4.1</a>).</p>
+<p class="para"><span id="install-building-command-indexterm-2" class="indexterm"></span><span id="install-building-command-indexterm-3" class="indexterm"></span>Sind die Befehle von Scaly im <code class="envar">PATH</code> (<a class="xref" href="install-what.html#install-what-scaly">Abschnitt 1.3</a>), baut der Befehl aus
+      <code class="filename">README.md</code> den Compiler:</p>
+<pre class="screen">
+<kbd class="userinput">scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec</kbd></pre>
+<p class="para">Er gibt nichts aus, wenn er gelingt, und das Programm liegt danach als
+      <code class="filename made">tscaly_exec</code> in dem Verzeichnis, in
+      dem er gestartet wurde, eine Datei von sechs Megabyte. Ohne
+      Argumente gestartet, meldet das Programm, was es erwartet, und endet
+      mit Status 2:</p>
+<pre class="screen">
+<kbd class="userinput">./tscaly_exec</kbd></pre>
+<pre class="screen">
+usage: tscaly_exec --batch|--bench-batch &#60;scenarios file&#62;</pre>
+<p class="para">Mehr als diese Zeile ist nicht zu sehen, bevor eine
+      Szenariendatei geschrieben ist; das geschieht in <a class="xref" href="install-first-run.html">Kapitel 3</a>.</p>
+<p class="para"><span id="install-building-command-indexterm-4" class="indexterm"></span>Die Datei, die der Befehl nennt,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code>, ist
+      die Wurzeldatei eines Programms. Hinter dem Kommentar in ihrem Kopf
+      deklariert sie, woraus es gebaut wird: aus der Standardbibliothek
+      und den drei Paketen der Portierung.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> tsbase <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> tsdriver <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> tscaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span></code></pre>
+<p class="para">Die drei Pakete findet der Compiler im Verzeichnis
+      <code class="filename">packages/</code> des Verzeichnisses, in dem er
+      gestartet wird, jedes unter seinem Namen und seiner Version –
+      <code class="filename">packages/<wbr>tsbase<span class="nb">/0</span>.1.0/</code>,
+      <code class="filename">packages/<wbr>tsdriver<span class="nb">/0</span>.1.0/</code>,
+      <code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> –, die
+      Standardbibliothek dagegen in der Installation. Deshalb wird der
+      Befehl auf der obersten Ebene des Klons eingegeben.</p>
+<p class="para">Mit <code class="option"><span class="nb">--r</span>elease</code> entsteht das Programm optimiert,
+      als eine Einheit aus Programm, Paketen und Laufzeit; ohne diese
+      Option ist der Build ein Debug-Build, der denen nützt, die die
+      Portierung ändern (<a class="xref" href="dev-building.html">Kapitel 2, „tscaly bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).
+      <code class="option"><span class="nb">-o</span></code> benennt das Programm;
+      <code class="filename made">tscaly_exec</code> ist der Name, den
+      <code class="filename">README.md</code> ihm gibt und unter dem es in diesem
+      Buch vorkommt.</p>
+</section>
+<section id="install-building-cost" class="section">
+<h2 class="title"><span class="label">2.2. </span>Was ein Build kostet</h2>
+<p class="para"><span id="install-building-cost-indexterm-1" class="indexterm"></span><span id="install-building-cost-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> gibt für den Build etwa 40
+      Sekunden und 5,5 GB Speicher an. Die Messung dahinter steht in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code>, mit
+      ihrem Datum, ihrem Rechner und der Version von Scaly, mit der sie
+      entstand (0.2.15): 38,0 s für einen Release-Build und 30,7 s für
+      einen Debug-Build, mit 5,5 und 5,7 GB.</p>
+<p class="para">Die Builds dieses Buchs wurden mit
+      <kbd class="userinput"><span class="nb">/u</span>sr<span class="nb">/b</span>in<span class="nb">/t</span>ime <span class="nb">-l</span></kbd> vor dem Befehl gemessen, auf
+      einem einzelnen Rechner (<a class="xref" href="install-what.html#install-what-systems">Abschnitt 1.4</a>),
+      mit Scaly 0.2.38, jeder einmal und während der Rechner noch anderes
+      tat: Die verstrichenen Zeiten sagen über diese andere Arbeit ebenso
+      viel aus wie über den Build, die Benutzerzeiten nicht.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 38%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Build</th>
+<th class="entry" scope="col">Verstrichene Zeit</th>
+<th class="entry" scope="col">Benutzerzeit</th>
+<th class="entry" scope="col">Größter residenter Speicher</th>
+<th class="entry" scope="col">Spitzenwert des Speicherbedarfs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Release, Scalys Cache leer</td>
+<td class="entry">133 s</td>
+<td class="entry">66,7 s</td>
+<td class="entry">6,6 GB</td>
+<td class="entry">6,9 GB</td>
+</tr>
+<tr class="row"><td class="entry">Release, nach einem Debug-Build eines einzeiligen Programms</td>
+<td class="entry">76 s</td>
+<td class="entry">65,2 s</td>
+<td class="entry">7,0 GB</td>
+<td class="entry">6,8 GB</td>
+</tr>
+<tr class="row"><td class="entry">dasselbe, die Grenze des Stacks bei den 8 MB des Systems belassen</td>
+<td class="entry">303 s</td>
+<td class="entry">68,8 s</td>
+<td class="entry">5,8 GB</td>
+<td class="entry">6,8 GB</td>
+</tr>
+<tr class="row"><td class="entry">Debug (ohne <code class="option"><span class="nb">--r</span>elease</code>), nach einem Debug-Build eines einzeiligen Programms</td>
+<td class="entry">111 s</td>
+<td class="entry">71,0 s</td>
+<td class="entry">7,4 GB</td>
+<td class="entry">7,3 GB</td>
+</tr>
+<tr class="row"><td class="entry">noch einmal Release, nichts geändert</td>
+<td class="entry">2,7 s</td>
+<td class="entry">0,8 s</td>
+<td class="entry">0,4 GB</td>
+<td class="entry">0,4 GB</td>
+</tr>
+<tr class="row"><td class="entry">noch einmal Release, eine Kommentarzeile an die Datei des Checkers angehängt</td>
+<td class="entry">64 s</td>
+<td class="entry">61,8 s</td>
+<td class="entry">7,9 GB</td>
+<td class="entry">6,7 GB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Gigabyte ist in dieser Tabelle eine Milliarde Byte. Die
+      erste Zeile gilt für einen Rechner, auf dem Scaly noch nichts
+      kompiliert hat: Die Standardbibliothek wird zusammen mit der
+      Portierung kompiliert. Für die nächsten drei Zeilen hatte Scaly zuvor ein
+      einzeiliges Programm gebaut, ohne <code class="option"><span class="nb">--r</span>elease</code>, und
+      der Cache enthielt, was dieser Build von der Standardbibliothek
+      hinterlassen hatte: ihre Schnittstelle und ihre Objektdateien. Der
+      Debug-Build der vierten Zeile verwendet sie. Ein Release-Build
+      verwendet ein Paket in einer anderen Form, die der Cache nicht
+      hatte; bei der zweiten und der dritten Zeile wurde die
+      Standardbibliothek deshalb neu kompiliert wie bei der ersten.
+      Diese beiden Builds sind also nicht ganz die, von denen die Zahlen
+      des Repositorys sprechen, denn dort ist die Standardbibliothek zu
+      Beginn schon kompiliert. Die Bibliothek ist in jedem Fall der kleine
+      Teil: Der Build des einzeiligen Programms, die Bibliothek
+      eingeschlossen, brauchte 4,0 s Benutzerzeit. Die verstrichenen
+      Zeiten unterscheiden sich danach, was der Rechner sonst noch tat,
+      der residente Speicher danach, wie viel Speicher das System dem
+      Compiler ließ. Beständig sind von einem vollständigen Build zum
+      nächsten zwei Werte: die Benutzerzeit, etwas mehr als eine Minute, und
+      der Speicherbedarf, 6,7 bis 6,9 GB für einen Release-Build. Das ist mehr,
+      als <code class="filename">README.md</code> angibt, an Zeit wie an Speicher:
+      Für einen Build sollte ein Rechner acht Gigabyte frei haben.</p>
+<p class="para">Zum Messen wird dem Befehl für den Build der Befehl
+      vorangestellt, der die Zeit misst:</p>
+<pre class="screen">
+<kbd class="userinput">/usr/bin/time -l scaly build packages/tscaly/0.2.0/tscaly_exec.scaly --release -o tscaly_exec</kbd></pre>
+<p class="para">Von dem, was er auf die Standardfehlerausgabe schreibt, stehen
+      die folgenden Werte in der Tabelle – hier die der zweiten Zeile:</p>
+<pre class="screen">
+       76.14 real        65.19 user         1.79 sys
+          6978650112  maximum resident set size
+          6783309320  peak memory footprint</pre>
+</section>
+<section id="install-building-stack" class="section">
+<h2 class="title"><span class="label">2.3. </span>Der Stack</h2>
+<p class="para"><span id="install-building-stack-indexterm-1" class="indexterm"></span><span id="install-building-stack-indexterm-2" class="indexterm"></span>Die Skripte des Repositorys verlangen von der Shell einen
+      größeren Stack, bevor sie etwas bauen oder ausführen:</p>
+<pre class="screen">
+<kbd class="userinput">ulimit -s 65520</kbd></pre>
+<p class="para">Das sind 64 MB, das Höchste, was macOS gewährt. Für die Suite
+      und für den Compiler bei der Arbeit ist der Grund dort genannt, wo
+      es geschieht: Die Portierung arbeitet rekursiv, wo der Stack des
+      Originals wächst, und ein tief verschachtelter Quelltext passt nicht
+      in die üblichen acht Megabyte (<a class="xref" href="install-suite.html#install-suite-order">Abschnitt 4.2</a>). Für den Build selbst setzt das
+      Skript, das für eine Messung baut,
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>build.sh</code>, die
+      Grenze ebenfalls, <code class="filename">README.md</code> nicht. Auf dem
+      Rechner dieses Buchs brauchte der Build sie nicht: Die dritte Zeile
+      der Tabelle ist ein Build in einer Shell, in der die Grenze des
+      Systems von 8 MB galt; er gelang, und das Programm daraus antwortet
+      wie die anderen. Der Befehl kostet nichts, und eine Shell, in
+      der er ausgeführt wurde, baut und startet Programme unter denselben
+      Bedingungen wie die Skripte.</p>
+</section>
+<section id="install-building-cache" class="section">
+<h2 class="title"><span class="label">2.4. </span>Der Cache und ein zweiter Build</h2>
+<p class="para"><span id="install-building-cache-indexterm-1" class="indexterm"></span><span id="install-building-cache-indexterm-2" class="indexterm"></span>Ein Build schreibt eine einzige Datei in den Quellbaum: das
+      Programm. Was er unterwegs kompiliert hat – jedes Paket, seine
+      Schnittstelle, die Objektdatei des Programms –, bewahrt Scaly in
+      seinem eigenen Cache auf, im Verzeichnis
+      <code class="filename made">.scaly/<wbr>cache</code> des
+      Benutzerverzeichnisses oder in dem Verzeichnis, das
+      <code class="envar">SCALY_<wbr>CACHE</code> nennt. Die Namen der Dateien dort
+      bestehen aus einem Paket, seiner Version und einem Schlüssel:</p>
+<pre class="screen">
+tsbase-0.1.0-61c63deaecf4438d.iface
+tsbase-0.1.0-8a8f630ea47cb1ab.bc
+tsbase-0.1.0-8a8f630ea47cb1ab.defs
+tscaly-0.2.0-dd74ba5f76a4c582.bc
+tscaly-0.2.0-dd74ba5f76a4c582.defs
+tscaly-0.2.0-ee8955c60e87ba7f.iface
+tscaly_exec-program-c41527d3c827de3f.o
+tsdriver-0.1.0-6989157727008f39.bc
+tsdriver-0.1.0-6989157727008f39.defs
+tsdriver-0.1.0-a8295ba30ed39620.iface</pre>
+<p class="para">Diese zehn hat der Release-Build der zweiten Zeile
+      hinterlassen, 37 MB auf der Platte; die Schlüssel gehören zu einem
+      bestimmten Stand der Quellen und einem bestimmten Scaly, ein anderer
+      Stand hat andere. Die Einträge der Standardbibliothek liegen
+      daneben, unter dem Namen <code class="literal">scaly</code>. Ein Debug-Build
+      hinterlässt die Pakete dort als Objektdateien mit der Endung
+      <code class="literal">.o</code>, ein Release-Build stattdessen die Dateien mit
+      der Endung <code class="literal">.bc</code>.</p>
+<p class="para">Dem Cache ist es zu verdanken, dass ein Build, für den sich
+      nichts geändert hat, nur kurz dauert: Derselbe Befehl war auf dem Rechner
+      der Tabelle nach 2,7 Sekunden fertig. Sobald sich eine Datei der
+      Portierung geändert hat, spart der Cache wenig. Die letzte Zeile der
+      Tabelle ist der Release-Build, nachdem an die Datei des Checkers,
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly/<wbr>checker<wbr>.scaly</code>,
+      eine Kommentarzeile angehängt worden war: Er dauerte fast so lange
+      wie der vollständige, und danach hatte der Cache neue Einträge für
+      die Pakete <code class="literal">tscaly</code> und
+      <code class="literal">tsdriver</code> – nur <code class="literal">tsbase</code>, das
+      unter dem geänderten Paket liegt, kam aus dem Cache.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>bench/<wbr>README.md</code> enthält
+      denselben Versuch mit Scaly 0.2.15, 35,6 s gegenüber 38,0 s für den
+      vollständigen Build, und sagt dazu, dass ein Release-Build den Code
+      des ganzen Programms neu generiert.</p>
+<p class="para">Der Cache gehört Scaly und enthält, was jedes auf dem Rechner
+      gebaute Programm dort hinterlassen hat. Das Werkzeug hat dafür den
+      Befehl <kbd class="userinput">scaly clean</kbd>. Nach seiner eigenen
+      Kurzbeschreibung leert er den Cache der kompilierten Pakete und
+      Schnittstellen, die bei Bedarf neu angelegt werden.</p>
+</section>
+<section id="install-building-programs" class="section">
+<h2 class="title"><span class="label">2.5. </span>Die anderen Programme</h2>
+<p class="para"><span id="install-building-programs-indexterm-1" class="indexterm"></span><code class="filename">packages/<wbr>tscaly<span class="nb">/0</span>.2.0/</code> enthält neben
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly_<wbr>exec<wbr>.scaly</code> zwölf
+      weitere Wurzeldateien von Programmen (und
+      <code class="filename">packages/<wbr>tscaly/<wbr>0.2.0/<wbr>tscaly<wbr>.scaly</code>, die
+      Wurzeldatei des Pakets und kein Programm). In den Vergleichen der
+      Suite sind diese Programme die Seite der Portierung: Jedes gibt aus, was
+      ein Teil des Compilers aus einer Datei gemacht hat – die Token, den
+      Baum, das JSDoc, die Symbole, den Kontrollfluss, die Typen oder all
+      das zugleich –, oder beantwortet eine kleine Frage zu Zahlen, zu den
+      Namen von Literaltypen, zu Hashwerten oder zu Pfaden, damit die
+      Suite die Ausgabe an der Antwort des Originals prüfen kann. Die
+      Programme, die die Suite ausführt, baut sie selbst (<a class="xref" href="install-suite.html#install-suite-order">Abschnitt 4.2</a>); wer TypeScript kompilieren will,
+      braucht keines davon. Die Suite, zu der sie gehören, beschreibt
+      <a class="xref" href="dev-testing.html">Kapitel 3, „Die Golden-Master-Suite“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+<section id="install-building-newer" class="section">
+<h2 class="title"><span class="label">2.6. </span>Ein neuerer Stand</h2>
+<p class="para"><span id="install-building-newer-indexterm-1" class="indexterm"></span>Zu aktualisieren ist nur der Klon:
+      <kbd class="userinput">git pull</kbd> auf seiner obersten Ebene und noch
+      einmal der Befehl für den Build. Das kostet Sekunden, wenn sich
+      dadurch keine Quelle der Portierung geändert hat, und sonst etwa
+      einen vollständigen Build (<a class="xref" href="install-building.html#install-building-cache">Abschnitt 2.4</a>).</p>
+<p class="para"><span id="install-building-newer-indexterm-2" class="indexterm"></span>Zwei Dinge, die der Befehl selbst nennt, können sich
+      ändern. Die Version des Pakets steht im Pfad der Wurzeldatei, und
+      wenn die Portierung eine neue Version beginnt, wird ihr Verzeichnis
+      umbenannt; der Befehl nennt dann die neue Nummer.
+      <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>version.sh</code> gibt die
+      Nummer aus, bei der der Klon steht:</p>
+<pre class="screen">
+<kbd class="userinput">packages/tscaly/tools/version.sh</kbd></pre>
+<pre class="screen">
+0.2.0</pre>
+<p class="para">Den Befehl mit dieser Nummer enthält
+      <code class="filename">README.md</code>. Das andere ist Scaly: Ein neuerer
+      Stand der Portierung kann ein neueres Scaly brauchen, und die Zeile,
+      die Scaly installiert, installiert das neueste (<a class="xref" href="install-what.html#install-what-scaly">Abschnitt 1.3</a>).</p>
+<p class="para">Das Programm hat keine Option, die eine Version ausgibt, und das
+      <code class="option"><span class="nb">--v</span>ersion</code> der Kommandozeile in seinem Inneren gibt
+      einen Text aus, der in den Quellen feststeht und nichts über den
+      Stand der Portierung sagt (<a class="xref" href="user-command-line.html#user-command-line-help">Abschnitt 2.7.1, „Hilfe, alle Optionen, die Version“ im Buch <cite>Benutzerhandbuch</cite></a>). Aus welchem Stand ein Programm
+      gebaut wurde, erkennt man am Commit des Klons,
+      <kbd class="userinput">git log <span class="nb">-1</span></kbd>.</p>
+</section>
+<section id="install-building-away" class="section">
+<h2 class="title"><span class="label">2.7. </span>Alles wieder entfernen</h2>
+<p class="para"><span id="install-building-away-indexterm-1" class="indexterm"></span>Es wurde nichts installiert, also ist auch keine Installation
+      rückgängig zu machen. Was Bauen und Ausführen hinterlassen haben,
+      liegt an drei Stellen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">der Klon, mit dem Programm an der Stelle, die
+          <code class="option"><span class="nb">-o</span></code> nennt, den beiden Submodulen, falls sie geholt wurden,
+          und dem, was die Suite unter
+          <code class="filename made">packages/<wbr>tscaly/<wbr>tests<span class="nb">/o</span>ut/</code>
+          geschrieben hat: Wer das Verzeichnis des Klons löscht, entfernt
+          all das;</p>
+</li>
+<li class="listitem"><p class="para">Scalys Cache, in dem die kompilierten Pakete der Portierung
+          zwischen denen von allem anderen liegen, was Scaly gebaut hat:
+          <kbd class="userinput">scaly clean</kbd> leert den ganzen Cache (<a class="xref" href="install-building.html#install-building-cache">Abschnitt 2.4</a>); die Einträge der Portierung
+          allein sind die, deren Namen mit <code class="literal">tsbase-</code>,
+          <code class="literal">tscaly-</code>, <code class="literal">tsdriver-</code> und
+          <code class="literal">tscaly_</code> beginnen;</p>
+</li>
+<li class="listitem"><p class="para">bei der Suite das, was Go aufbewahrt hat: die Module, mit
+          denen die Referenz gebaut wird, in Gos Modul-Cache, und Gos
+          eigener Cache kompilierter Pakete. Sie aufzuräumen ist Sache von
+          Go; <kbd class="userinput">go env GOMODCACHE GOCACHE</kbd> meldet, wo
+          die beiden liegen.</p>
+</li>
+</ul>
+</div>
+<p class="para">Wie Scaly selbst entfernt wird, sagen seine eigenen
+      Bücher.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Was gebraucht wird</span></a><a rel="next" class="next" href="install-first-run.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Ein erster Lauf</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,7 +1,8 @@
 ;; html-pages.dsl -- a page of HTML: its file, its head, what stands
 ;; around its text -- the pages it stands in, the search, the way to the
 ;; page before it and behind it --, the footnotes at its end; and the
-;; files the stylesheets write beside the pages.
+;; files the stylesheets write beside the pages; and the way from a page
+;; to the same page in another language.
 ;;
 ;; The element of the document is the first page, whatever it is. In a
 ;; set or a book the parts, the chapters and what stands beside them are
@@ -99,6 +100,7 @@
                                          (list "title" (string-append (bare-title-text (book-of index)) ": "
                                                                       (title-text index)))))
                       (line-end))))))
+      (alternate-links (alternates-of nd))
       (page-scripts nd top))))
 
 ;; The style sheets a page names: the one the stylesheets write, in the
@@ -156,7 +158,84 @@
       (if %html-trail% (trail nd) (empty-sosofo))
       (if (search? top) (search-box nd top) (empty-sosofo))
       (steps nd #f)
+      (language-switch (alternates-of nd) nd)
       ($html-page-top$ nd))))
+
+;; ---------------------------------- the same page in another language
+
+;; The file of a page as it is named from the directory of the pages:
+;; with the directory of its book before it where the book has one. So
+;; the pages are named in %html-alternates% and in the list of them
+;; (%html-pages-list%).
+(define (page-path nd)
+  (string-append (way "" (dir-of nd)) (page-file nd)))
+
+;; The same pages in other languages (%html-alternates%), for a page that
+;; lies in a directory under that of the pages ("" for that itself) and
+;; has a name: a list of (language address), one for each language that
+;; HAS the page -- one that has it not is left out, so no page leads to a
+;; page that is not there. The address is said from the page of `from`.
+(define (alternates-there dir name first? from)
+  (let loop ((rest %html-alternates%) (out '()))
+    (if (null? rest)
+        (reverse out)
+        (let* ((entry (car rest))
+               (pages (caddr entry))
+               (suffix (if (> (length entry) 3) (list-ref entry 3) %html-name-suffix%))
+               (path (string-append (way "" dir) (file-suffixed name first? suffix))))
+          (loop (cdr rest)
+                (if (or (equal? pages #t) (member path pages))
+                    (cons (list (car entry) (shared-address (string-append (cadr entry) path) from)) out)
+                    out))))))
+
+(define (alternates-of nd)
+  (if (null? %html-alternates%)
+      '()
+      (alternates-there (dir-of nd) (page-name nd) (or (top-element? nd) (book-dir? nd)) nd)))
+
+;; In the head of a page: a link for each.
+(define (alternate-links alternates)
+  (let loop ((rest alternates) (out (empty-sosofo)))
+    (if (null? rest)
+        out
+        (loop (cdr rest)
+              (sosofo-append out
+                (void "link" (list (list "rel" "alternate")
+                                   (list "hreflang" (language-tag (car (car rest))))
+                                   (list "href" (cadr (car rest)))
+                                   (list "title" (language-own-name (car (car rest))))))
+                (line-end))))))
+
+;; Over its text: the switch, a link for each language by the name the
+;; language has in itself. Nothing where no other language has the page.
+(define (language-switch alternates nd)
+  (if (null? alternates)
+      (empty-sosofo)
+      (hb "nav" (list (list "class" "languages") (list "aria-label" (gentext "html-languages" nd)))
+        (let loop ((rest alternates) (out (empty-sosofo)))
+          (if (null? rest)
+              out
+              (loop (cdr rest)
+                    (sosofo-append out
+                      (h "a" (list (list "rel" "alternate")
+                                   (list "hreflang" (language-tag (car (car rest))))
+                                   (list "lang" (language-tag (car (car rest))))
+                                   (list "href" (cadr (car rest))))
+                        (literal (language-own-name (car (car rest))))))))))))
+
+;; The files of all pages of a document, as page-path names them, a line
+;; each, in the order a reader goes through them: what %html-pages-list%
+;; asks for.
+(define (pages-listed top)
+  (sosofo-append
+    (let loop ((page top) (out (empty-sosofo)))
+      (if (node-list-empty? page)
+          out
+          (loop (next-page page)
+                (sosofo-append out (make formatting-instruction data: (page-path page)) (line-end)))))
+    (if (and (index-generated? top) (not (one-page? top)))
+        (sosofo-append (make formatting-instruction data: (file-of %html-generated-index% #f)) (line-end))
+        (empty-sosofo))))
 
 ;; The pages a page stands in, from the first down to itself.
 (define (trail nd)
@@ -368,8 +447,15 @@
 ;; the pictures the document shows (html-media.dsl).
 (root
   (let ((top (node-property 'document-element (current-node) default: (empty-node-list))))
-    (if (node-list-empty? top)
-        (empty-sosofo)
+    (cond
+      ((node-list-empty? top) (empty-sosofo))
+      ;; (only the list of the pages is asked for)
+      (%html-pages-list%
+       (in-directory %html-dir%
+         (make entity
+           system-id: %html-pages-list%
+           (pages-listed top))))
+      (else
         (in-directory %html-dir%
           (sosofo-append
             (html-page top
@@ -395,4 +481,4 @@
                     system-id: (suffixed %html-search-data%)
                     (search-data top)))
                 (empty-sosofo))
-            (media-copies top))))))
+            (media-copies top)))))))

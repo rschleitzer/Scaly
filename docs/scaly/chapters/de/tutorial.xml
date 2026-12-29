@@ -1,0 +1,1694 @@
+<chapter xml:id="tutorial">
+  <title>Tutorial</title>
+
+  <para>Dieses Kapitel ist eine praktische Einführung in Scaly. Es bringt Sie
+    von einer leeren Datei zu einem laufenden Programm und führt Sie dann auf
+    einer kurzen Rundreise durch die Sprache. Spätere Kapitel behandeln alles,
+    was hier vorkommt, ausführlich; jetzt geht es darum, so schnell wie möglich
+    richtigen Code zu schreiben und auszuführen.</para>
+
+  <section xml:id="tut-getting-started">
+    <title>Der Einstieg</title>
+    <para><indexterm><primary>Browser, Scaly im</primary></indexterm>Um Scaly auszuprobieren, bevor Sie etwas installieren, genügt ein
+      Browser. Die Rundreise unter <uri xlink:href="https://scaly.io/play/tour.html">scaly.io/play/tour.html</uri>
+      führt die Programme aus <xref linkend="tut-tour"/> Schritt für Schritt
+      aus, und Sie können sie ändern; die REPL unter
+      <uri xlink:href="https://scaly.io/play/">scaly.io/play</uri> ist die
+      interaktive Sitzung aus <xref linkend="tut-repl"/>. Der Compiler läuft im
+      Browser-Tab selbst: Gesendet wird nichts, nirgendwohin.</para>
+
+    <section xml:id="tut-install">
+      <title>Scaly installieren</title>
+      <para><indexterm><primary>Installieren</primary><secondary>mit einem Befehl</secondary></indexterm>Ein einziger Befehl installiert Scaly. Unter macOS und Linux geben
+        Sie in einem Terminal ein:</para>
+      <programlisting>curl -fsSL https://scaly.io/install.sh | sh</programlisting>
+      <para>Ab macOS 26.4 hält das Programm Terminal einen eingefügten Befehl,
+        der etwas herunterlädt, mit einer Warnung an, <quote>Possible Malware,
+        Paste Blocked</quote> (mögliche Schadsoftware, Einfügen blockiert) –
+        auch diesen. Wählen Sie <guibutton>Paste Anyway</guibutton> (trotzdem
+        einfügen); das Skript, das der Befehl ausführt, können Sie vorher unter
+        <uri xlink:href="https://scaly.io/install.sh">scaly.io/install.sh</uri>
+        lesen.</para>
+      <para><indexterm><primary>Installieren</primary><secondary>unter Windows</secondary></indexterm>Unter Windows geben Sie in PowerShell den folgenden Befehl ein
+        (<xref linkend="tut-windows"/> geht die Installation dort Schritt für
+        Schritt durch, ebenso die Arbeit mit VS Code und Visual Studio):</para>
+      <programlisting>irm https://scaly.io/install.ps1 | iex</programlisting>
+      <para>Öffnen Sie danach ein neues Terminal. <indexterm><primary><command>scaly</command></primary></indexterm><indexterm><primary><command>scalyc</command></primary></indexterm><indexterm><primary><command>scalyls</command></primary></indexterm><indexterm><primary><filename>~/.scaly</filename></primary></indexterm>Das Installationsskript hat
+        drei Befehle in Ihren <envar>PATH</envar> aufgenommen:
+        <command>scaly</command>, das Werkzeug, das Sie am häufigsten benutzen
+        werden, <command>scalyc</command>, den Compiler für sich allein, und
+        <command>scalyls</command>, den Sprachserver, mit dem Ihr Editor
+        spricht. Alles andere, was das Skript installiert hat, liegt in
+        <filename>~/.scaly</filename>. Die Einzelheiten stehen in
+        <xref linkend="tools-install"/>: welche Systeme Scaly fertig zum
+        Ausführen bekommen, was die übrigen brauchen, wie Sie eine bestimmte
+        Version verlangen und wie Sie Scaly wieder entfernen.</para>
+    </section>
+
+    <section xml:id="tut-hello">
+      <title>Hello, World!</title>
+      <para><indexterm><primary>Programme</primary><secondary>Anweisungen auf oberster Ebene</secondary></indexterm><indexterm><primary>Anweisungen auf oberster Ebene</primary><see>Programme</see></indexterm>Ein Scaly-Programm ist einfach eine Datei mit Anweisungen – Sie
+        müssen keine Funktion <code>main</code> deklarieren und nichts
+        importieren. Schreiben Sie diese eine Zeile in eine Datei namens
+        <filename>hello.scaly</filename>:</para>
+      <programlisting>print "Hello, World!"</programlisting>
+      <para>Führen Sie die Datei aus:</para>
+      <programlisting>scaly run hello.scaly</programlisting>
+      <para>Das Programm gibt aus:</para>
+      <screen>Hello, World!</screen>
+      <para><userinput>scaly run</userinput> <indexterm><primary><command>scaly run</command></primary></indexterm>kompiliert die Datei im Speicher und führt sie sofort
+        aus; es wird kein Programm auf die Platte geschrieben. <indexterm><primary><command>scaly build</command></primary></indexterm>Ein Programm, das Sie
+        behalten und weitergeben können, erhalten Sie, indem Sie es
+        bauen:</para>
+      <programlisting>scaly build hello.scaly -o hello
+./hello</programlisting>
+      <para>Mit <option>--release</option> <indexterm><primary><option>--release</option></primary></indexterm>erhalten Sie den optimierten Build: Das ganze Programm
+        – Ihr Code, die Standardbibliothek und jedes Paket, das es benutzt –
+        wird in einem Stück optimiert.</para>
+      <para><userinput>scaly new hello</userinput> <indexterm><primary><command>scaly new</command></primary></indexterm><indexterm><primary>Tests</primary></indexterm><indexterm><primary><command>scaly test</command></primary></indexterm>schreibt Ihnen einen solchen Anfang: ein
+        Verzeichnis <filename>hello</filename> und darin
+        <filename>hello.scaly</filename> mit einer Funktion, einem Test für sie
+        und der Zeile, die etwas ausgibt.
+        <userinput>scaly test hello.scaly</userinput> führt die Tests der
+        Datei aus: jede Funktion oder Prozedur, deren Name
+        <literal>test</literal> ist oder mit <literal>test_</literal> beginnt
+        und die keine Argumente nimmt und einen <code>int</code> liefert, 0 für
+        bestanden (<xref linkend="testing"/>).</para>
+      <para>Das ist der ganze Kreislauf aus Bearbeiten, Kompilieren und
+        Ausführen. Von hier an kommen nur noch interessantere Dinge zwischen
+        die geschweiften Klammern.</para>
+    </section>
+
+    <section xml:id="tut-repl">
+      <title>Etwas ausprobieren</title>
+      <para><command>scaly</command> <indexterm significance="preferred"><primary>interaktive Sitzung</primary></indexterm><indexterm><primary>REPL</primary></indexterm>ohne Argumente startet eine interaktive Sitzung. Ein
+        Ausdruck zeigt seinen Wert und seinen Typ; ein <code>let</code> oder
+        <code>var</code> bewahrt einen Wert für die folgenden Eingaben
+        auf:</para>
+      <screen>$ scaly
+scaly> 6 * 7
+it: int = 42
+scaly> let name "Scaly"
+name: String = "Scaly"
+scaly> :where name
+  name: String
+    the value   8 bytes, on the session page of its entry
+    its text    5 bytes, on a page of its own
+scaly> :quit</screen>
+      <para><userinput>:where</userinput> <indexterm><primary><code>:where</code> (in der interaktiven Sitzung)</primary></indexterm>zeigt, wo ein Wert liegt – Scaly verwaltet den
+        Speicher in Regionen, und hier können Sie dabei zusehen.
+        <userinput>:help</userinput> <indexterm><primary><code>:help</code> (in der interaktiven Sitzung)</primary></indexterm>listet die übrigen Befehle auf.</para>
+    </section>
+  </section>
+
+  <section xml:id="tut-vscode">
+    <title>Scaly mit Visual Studio Code unter macOS und Linux</title>
+    <para>Unter Windows folgen Sie stattdessen <xref linkend="tut-windows"/>:
+      Die Installation ist dort anders.</para>
+    <para><indexterm significance="preferred"><primary>Visual Studio Code</primary></indexterm><indexterm><primary>VS Code</primary><see>Visual Studio Code</see></indexterm>Den ganzen Kreislauf aus Bearbeiten, Kompilieren, Ausführen und
+      Debuggen können Sie von <application>Visual Studio Code</application> aus
+      steuern. Die Erweiterung <emphasis>Scaly</emphasis> bringt die
+      Syntaxhervorhebung mit und verbindet den Editor mit dem Sprachserver
+      <command>scalyls</command>, den Sie in <xref linkend="tut-install"/>
+      installiert haben. Damit bekommen Sie Wellenlinien unter Fehlern, während
+      Sie tippen, Hover-Anzeige, Sprung zur Definition, Vervollständigung,
+      Umbenennen und mehr.</para>
+    <para>Wenn Sie VS Code noch nicht haben, laden Sie es von
+      <literal>code.visualstudio.com</literal> herunter (dort gibt es
+      Installationsprogramme für macOS und Linux; unter Ubuntu geht auch
+      <userinput>sudo snap install code --classic</userinput>).</para>
+
+    <section xml:id="tut-vscode-extension">
+      <title>Die Scaly-Erweiterung installieren</title>
+      <para><indexterm><primary>Visual Studio Code</primary><secondary>Erweiterung und Einstellungen</secondary></indexterm>Die Scaly-Erweiterung gibt es als <filename>.vsix</filename>-Paket
+        auf scaly.io. Laden Sie
+        <uri xlink:href="https://scaly.io/downloads/scaly-vscode.vsix">scaly.io/downloads/scaly-vscode.vsix</uri>
+        herunter und installieren Sie das Paket dann in VS Code: Öffnen Sie die
+        Ansicht <guilabel>Extensions</guilabel> (Erweiterungen), klicken Sie in
+        ihrer Titelleiste auf das Menü <guibutton>···</guibutton>, wählen Sie
+        <guimenuitem>Install from VSIX…</guimenuitem> (aus VSIX installieren …)
+        und dann die heruntergeladene Datei.</para>
+      <para>Die Erweiterung startet <command>scalyls</command> über Ihren
+        <envar>PATH</envar>; installieren Sie deshalb zuerst die Toolchain
+        (<xref linkend="tut-install"/>). Lief VS Code schon, als Sie die
+        Toolchain installiert haben, dann starten Sie es neu (nicht nur das
+        Fenster), damit sein Prozess den geänderten <envar>PATH</envar>
+        übernimmt. <indexterm><primary>Visual Studio Code</primary><secondary>Erweiterung und Einstellungen</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (Einstellung)</primary></indexterm>Liegt das Programm des Sprachservers an einem
+        ungewöhnlichen Ort, dann tragen Sie diesen in der Einstellung
+        <code>scaly.server.path</code> ein.</para>
+    </section>
+
+    <section xml:id="tut-vscode-lsp">
+      <title>Was Ihnen der Sprachserver bietet</title>
+      <para>Öffnen Sie ein beliebiges Verzeichnis, legen Sie eine Datei
+        <filename>double.scaly</filename> an und tippen Sie ein kleines
+        Programm ein:</para>
+      <programlisting>function double(n: int) returns int
+    n * 2
+
+let d double(21)
+if d = 42
+    print "doubled!"</programlisting>
+      <para><indexterm><primary>Sprachserver</primary><secondary>in Visual Studio Code</secondary></indexterm>Während Sie tippen, arbeitet der Sprachserver. Das können Sie
+        ausprobieren:</para>
+      <itemizedlist>
+        <listitem>
+          <para><emphasis>Diagnosen</emphasis> – schreiben Sie einen Aufruf
+            falsch (ändern Sie zum Beispiel <code>double(21)</code> in
+            <code>doubel(21)</code>): Eine rote Wellenlinie erscheint, und das
+            Bedienfeld Problems (Probleme) zeigt <computeroutput>function not
+            found: doubel</computeroutput> (Funktion nicht gefunden).
+            Berichtigen Sie den Namen, und die Wellenlinie
+            verschwindet.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis>Hover-Anzeige</emphasis> – lassen Sie den Zeiger auf
+            <code>double</code> oder auf einer Bindung ruhen, um die Signatur
+            oder den Typ zu sehen.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis>Zur Definition gehen</emphasis>
+            (<keycap>F12</keycap>) und <emphasis>alle Referenzen
+            suchen</emphasis> (<keycap>Umschalt</keycap>+<keycap>F12</keycap>)
+            – beides funktioniert über Dateigrenzen hinweg und bis in die
+            Standardbibliothek hinein.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis>Vervollständigung</emphasis> – Namen des
+            Gültigkeitsbereichs und Member erscheinen, während Sie
+            tippen.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis>Umbenennen</emphasis> (<keycap>F2</keycap>) – benennt
+            ein Symbol überall um, wo es benutzt wird, und berücksichtigt dabei
+            verdeckte Namen.</para>
+        </listitem>
+        <listitem>
+          <para><emphasis>Gliederung und Symbole</emphasis> – die Ansicht
+            Outline (Gliederung) und
+            <keycap>Befehl</keycap>+<keycap>Umschalt</keycap>+<keycap>O</keycap>
+            listen die Funktionen und Typen der Datei auf;
+            <keycap>Befehl</keycap>+<keycap>T</keycap> sucht Symbole im ganzen
+            Arbeitsbereich. (Unter Linux nehmen Sie <keycap>Strg</keycap> statt
+            <keycap>Befehl</keycap>.)</para>
+        </listitem>
+        <listitem>
+          <para><emphasis>Signaturhilfe</emphasis> – Hinweise zu den
+            Parametern, während Sie einen Aufruf tippen. Die Hover-Anzeige über
+            einer Konstruktion sagt außerdem, wo der Wert angelegt wird: auf
+            dem Stack oder in welcher Region. <emphasis>Semantische
+            Hervorhebung</emphasis> und <emphasis>Einklappen</emphasis>
+            bekommen Sie ohne weiteres Zutun dazu.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Braucht der Server einmal einen Anstoß – etwa, nachdem Sie ihn neu
+        gebaut haben –, dann rufen Sie in der Befehlspalette
+        <guimenuitem>Scaly: Restart Language Server</guimenuitem> (Sprachserver
+        neu starten) auf.</para>
+    </section>
+
+    <section xml:id="tut-vscode-ai">
+      <title>Scaly mit GitHub Copilot schreiben</title>
+      <para><indexterm><primary>KI-Assistenten, Scaly schreiben mit</primary></indexterm>Ein KI-Assistent hat wenig Scaly gesehen. Sich selbst überlassen,
+        schreibt er etwas, das wie Rust oder Swift aussieht, und genau dort ist
+        Scaly anders: <code>=</code> vergleicht und <code>:=</code> weist zu,
+        <code>not</code> verneint, eine Funktion kann nichts ausgeben. Zwei
+        Dinge bringen ihn dazu, Scaly zu schreiben: eine Datei, die ihm die
+        Sprache beibringt, und der Compiler, dessen Meldungen er liest.</para>
+      <para>Legen Sie die Sprachreferenz für Assistenten in Ihr Verzeichnis;
+        geben Sie dazu in einem Terminal auf der obersten Ebene des
+        Verzeichnisses ein:</para>
+      <programlisting>mkdir -p .github
+curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</programlisting>
+      <para><indexterm><primary>GitHub Copilot</primary></indexterm>GitHub Copilot liest
+        <filename>.github/copilot-instructions.md</filename> bei jeder
+        Chat-Anfrage in diesem Verzeichnis. Andere Assistenten lesen denselben
+        Text unter dem Namen <filename>AGENTS.md</filename> auf der obersten
+        Ebene des Verzeichnisses.</para>
+      <para>Öffnen Sie die Ansicht <guimenu>Chat</guimenu>, stellen Sie ihren
+        Modus auf <guilabel>Agent</guilabel> und sagen Sie, was Sie wollen,
+        zum Beispiel: <quote>Schreib ein Scaly-Programm, das die Wörter der
+        Dateien zählt, die auf seiner Kommandozeile stehen, mit einem Test für
+        die Funktion, die zählt.</quote> Im Agent-Modus schreibt Copilot die
+        Dateien, führt <command>scaly run</command> und
+        <command>scaly test</command> im Terminal aus und liest die Fehler, die
+        der Sprachserver im Bedienfeld <guilabel>Problems</guilabel> meldet.
+        Scalys Meldungen nennen die Zeile und meistens auch die Korrektur, und
+        Copilot berichtigt sich danach selbst. Lassen Sie ihn das Programm und
+        die Tests ausführen, bevor Sie annehmen, was er geschrieben
+        hat.</para>
+    </section>
+
+    <section xml:id="tut-vscode-tasks">
+      <title>Ausführen, bauen und testen</title>
+      <para><indexterm><primary>Visual Studio Code</primary><secondary>Tasks</secondary></indexterm>Die Erweiterung bietet drei Tasks für die Datei im aktiven Editor
+        an, ohne dass Sie eine <filename>tasks.json</filename> schreiben
+        müssen. <guimenu>Terminal</guimenu> &gt; <guimenuitem>Run
+        Task…</guimenuitem> (Task ausführen …) listet sie unter
+        <guilabel>scaly</guilabel> auf:</para>
+      <variablelist>
+        <varlistentry>
+          <term><guimenuitem>scaly: run</guimenuitem></term>
+          <listitem><para><userinput>scaly run</userinput>: Das Programm wird
+            im Speicher kompiliert und läuft im Bedienfeld des
+            Terminals.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><guimenuitem>scaly: build</guimenuitem></term>
+          <listitem><para><userinput>scaly build -g</userinput>: das Programm
+            mit Debug-Information, neben der Datei. Auch
+            <keycap>⇧</keycap><keycap>⌘</keycap><keycap>B</keycap>
+            (<keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>B</keycap>)
+            bietet diesen Task an.</para></listitem>
+        </varlistentry>
+        <varlistentry>
+          <term><guimenuitem>scaly: test</guimenuitem></term>
+          <listitem><para><userinput>scaly test</userinput>: die Tests der
+            Datei.</para></listitem>
+        </varlistentry>
+      </variablelist>
+      <para>Ein Fehler, den der Compiler meldet, landet im Bedienfeld
+        <guilabel>Problems</guilabel>, einen Klick von seiner Zeile entfernt.
+        Um einen Task zu ändern – eine andere Ausgabedatei, ein Argument –,
+        wählen Sie <guimenu>Terminal</guimenu> &gt; <guimenuitem>Configure
+        Tasks…</guimenuitem> (Tasks konfigurieren …) und dann den Task:
+        VS Code schreibt ihn in <filename>.vscode/tasks.json</filename>, wo Sie
+        ihn bearbeiten können.</para>
+    </section>
+
+    <section xml:id="tut-vscode-launch">
+      <title>Den Debugger starten</title>
+      <para><indexterm><primary>Debugger</primary><secondary>Starten</secondary></indexterm>Zum Debuggen brauchen Sie nichts weiter. Die Erweiterung steuert
+        <command>lldb-dap</command>, den Debugger, der mit Apples Command Line
+        Tools (das Installationsskript holt sie, wenn sie fehlen), mit Xcode
+        und mit LLVM kommt – unter Ubuntu mit
+        <userinput>sudo apt install lldb-21</userinput>. Öffnen Sie eine
+        <filename>.scaly</filename>-Datei und drücken Sie
+        <keycap>F5</keycap>: Die Erweiterung baut sie mit Debug-Information und
+        startet das Programm im Debugger. <indexterm><primary><code>scaly.debugAdapter.path</code> (Einstellung)</primary></indexterm>Liegt <command>lldb-dap</command> an
+        einem ungewöhnlichen Ort, dann tragen Sie diesen in der Einstellung
+        <code>scaly.debugAdapter.path</code> ein.</para>
+      <para><indexterm><primary><filename>launch.json</filename></primary></indexterm>Für eine eigene Konfiguration – Argumente, eine Umgebung, ein
+        anderes Programm – schreiben Sie eine
+        <filename>.vscode/launch.json</filename>, und dafür muss ein
+        Verzeichnis geöffnet sein (<guimenu>File</guimenu> (Datei) &gt;
+        <guimenuitem>Open Folder…</guimenuitem> (Verzeichnis öffnen …)), nicht
+        nur eine Datei. Öffnen Sie die Ansicht
+        <guilabel>Run and Debug</guilabel> (Ausführen und Debuggen): über
+        das Symbol mit dem Startdreieck und dem Käfer in der Aktivitätsleiste
+        am linken Rand oder mit
+        <keycap>⇧</keycap><keycap>⌘</keycap><keycap>D</keycap>
+        (<keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>D</keycap>).
+        Solange das Verzeichnis keine <filename>launch.json</filename> hat,
+        zeigt die Ansicht eine Schaltfläche
+        <guibutton>Run and Debug</guibutton> – sie bewirkt dasselbe wie
+        <keycap>F5</keycap> – und darunter den Link
+        <guimenuitem>create a launch.json file</guimenuitem> (eine Datei
+        launch.json anlegen). Klicken Sie auf den Link, während eine
+        <filename>.scaly</filename>-Datei im Editor steht; fragt VS Code,
+        welchen Debugger es nehmen soll, dann wählen Sie
+        <guimenuitem>Scaly</guimenuitem>. VS Code schreibt die Datei und öffnet
+        sie; die Konfiguration darin debuggt die geöffnete Datei:</para>
+      <programlisting>{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "scaly",
+            "request": "launch",
+            "name": "Debug the open Scaly file",
+            "source": "${file}"
+        }
+    ]
+}</programlisting>
+      <para>Was <code>source</code> nennt, wird vor dem Start gebaut;
+        <code>program</code> nennt ein ausführbares Programm, das so debuggt
+        wird, wie es ist, und <code>args</code>, <code>env</code> und
+        <code>cwd</code> gehen an das Programm.</para>
+      <para><xref linkend="tut-vscode-args"/> zeigt eine Konfiguration mit
+        Argumenten und einer Umgebung.</para>
+    </section>
+
+    <section xml:id="tut-vscode-breakpoints-setting">
+      <title>Haltepunkte in Scaly-Dateien</title>
+      <para><indexterm><primary>Debugger</primary><secondary>Haltepunkte und schrittweises Ausführen</secondary></indexterm><indexterm><primary>Haltepunkte</primary><see>Debugger</see></indexterm>In VS Code können Sie Haltepunkte nur in Dateien setzen, deren
+        Sprache eine installierte Erweiterung als debugfähig deklariert hat.
+        Genau das tut die Scaly-Erweiterung aus
+        <xref linkend="tut-vscode-extension"/> für
+        <filename>.scaly</filename>-Dateien. Ist sie installiert, dann setzt
+        ein Klick in die Randspalte des Editors einen Haltepunkt (ein roter
+        Punkt erscheint) – zu konfigurieren ist nichts.</para>
+    </section>
+
+    <section xml:id="tut-vscode-debug">
+      <title>Einen Haltepunkt setzen und schrittweise ausführen</title>
+      <para>Schreiben Sie dieses Programm in <filename>area.scaly</filename> in
+        dem Verzeichnis, das Ihr Arbeitsbereich ist. Es berechnet die Fläche
+        eines Rechtecks aus zwei veränderlichen Bindungen – klein, aber genug,
+        um anzuhalten und sich einige Werte anzusehen:</para>
+      <programlisting>var width 8
+var height 5
+var area width * height
+if area = 40
+    print "the area is 40"
+else
+    print "unexpected area"</programlisting>
+      <para>Klicken Sie in die Randspalte links von der Zeile
+        <code>var area width * height</code>, um einen Haltepunkt zu setzen
+        (ein roter Punkt erscheint), und drücken Sie dann
+        <keycap>F5</keycap>. Das Programm wird gebaut, läuft und hält an dieser
+        Zeile an, bevor sie ausgeführt wird. Zu diesem Zeitpunkt haben
+        <code>width</code> und <code>height</code> schon Werte,
+        <code>area</code> aber noch nicht.</para>
+      <para>Während das Programm angehalten ist, können Sie:</para>
+      <itemizedlist>
+        <listitem>
+          <para><code>width</code> und <code>height</code> im Bereich
+            <guilabel>Variables</guilabel> (Variablen) lesen oder den Zeiger im
+            Editor auf ihnen ruhen lassen, um ihre Werte zu sehen.</para>
+        </listitem>
+        <listitem>
+          <para>Mit <keycap>F10</keycap> (<guimenuitem>Step Over</guimenuitem>,
+            Prozedurschritt) das Programm Zeile für Zeile ausführen – sobald
+            die Zeile mit dem Haltepunkt ausgeführt ist, erscheint
+            <code>area</code> mit dem Wert <computeroutput>40</computeroutput>. In eine aufgerufene
+            Funktion gehen Sie mit <keycap>F11</keycap> hinein.</para>
+        </listitem>
+        <listitem>
+          <para>Noch einmal <keycap>F5</keycap> drücken, damit das Programm bis
+            zum Ende weiterläuft.</para>
+        </listitem>
+      </itemizedlist>
+      <para>Haltepunkte, schrittweises Ausführen und das Ansehen von Variablen
+        <indexterm><primary><option>-g</option></primary></indexterm><indexterm><primary>Debug-Information</primary><see><option>-g</option></see></indexterm>beruhen alle auf der Debug-Information von <option>-g</option>; ohne sie
+        läuft das Programm zwar, aber der Debugger hat keine Quellzeilen, an
+        denen er anhalten könnte.</para>
+    </section>
+
+    <section xml:id="tut-vscode-callstack">
+      <title>In Funktionen hineingehen, und der Aufrufstack</title>
+      <para><indexterm><primary>Debugger</primary><secondary>Aufrufstack</secondary></indexterm>Das schrittweise Ausführen wird interessanter, sobald eine Funktion
+        beteiligt ist. <keycap>F10</keycap> (<guimenuitem>Step
+        Over</guimenuitem>) führt einen Aufruf als einen einzigen Schritt aus;
+        <keycap>F11</keycap> (<guimenuitem>Step Into</guimenuitem>,
+        Einzelschritt) geht in die aufgerufene Funktion hinein, sodass Sie ihr
+        beim Laufen zusehen können. Schreiben Sie dieses Programm in
+        <filename>rectangle.scaly</filename> im Verzeichnis Ihres
+        Arbeitsbereichs – es verlegt die Berechnung der Fläche in eine
+        Funktion:</para>
+      <programlisting>function area(w: int, h: int) returns int
+{
+    var result w * h
+    result
+}
+
+var width 8
+var height 5
+var a area(width, height)
+if a = 40
+    print "the area is 40"
+else
+    print "unexpected area"</programlisting>
+      <para>Setzen Sie einen Haltepunkt auf die Zeile
+        <code>var a area(width, height)</code> und drücken Sie
+        <keycap>F5</keycap>. Wenn das Programm dort anhält, stehen
+        <code>width</code> und <code>height</code> im Bereich
+        <guilabel>Variables</guilabel>. Drücken Sie jetzt
+        <keycap>F11</keycap> statt <keycap>F10</keycap>: Der Editor springt in
+        den Rumpf von <code>area</code> und hält bei <code>var result w *
+        h</code> an.</para>
+      <para>Der Bereich <guilabel>Call Stack</guilabel> (Aufrufstack; unten
+        links in der Ansicht Run and Debug) führt jetzt zwei Frames auf – oben
+        <code>area</code> und darunter <code>main</code> – und zeigt damit
+        genau, wie Sie hierhergekommen sind. Klicken Sie auf einen Frame, um
+        den Bereich <guilabel>Variables</guilabel> und den Editor auf den
+        Kontext dieses Frames umzuschalten: Wählen Sie <code>main</code> aus,
+        dann sehen Sie wieder <code>width</code> und <code>height</code>; bei
+        <code>area</code> sehen Sie dessen lokale Bindung <code>result</code>
+        (ihr ist hier noch kein Wert zugewiesen, so wie es im vorigen Beispiel
+        bei <code>area</code> war, bevor die Zeile ausgeführt wurde).</para>
+      <para>Innerhalb der Funktion können Sie das Programm weiter schrittweise
+        ausführen, mit <keycap>Umschalt</keycap>+<keycap>F11</keycap>
+        (<guimenuitem>Step Out</guimenuitem>, Ausführen bis Rücksprung) zum
+        Aufrufer zurückkehren oder es mit <keycap>F5</keycap> bis zum Ende
+        weiterlaufen lassen. Um das Modell der Funktionen und Prozeduren geht
+        es in <xref linkend="tut-functions"/> und
+        <xref linkend="tut-procedures"/>.</para>
+    </section>
+
+    <section xml:id="tut-vscode-args">
+      <title>Argumente und die Umgebung</title>
+      <para>Schreiben Sie dieses Programm in <filename>greet.scaly</filename> im
+        Verzeichnis Ihres Arbeitsbereichs. Es begrüßt alle, deren Namen auf
+        seiner Kommandozeile stehen, mit dem Gruß aus der Umgebungsvariablen
+        <envar>GREETING</envar> oder mit <quote>Hello</quote>, wenn dort keiner
+        steht:</para>
+      <programlisting>var greeting os.environment_variable("GREETING")
+if greeting.length = 0
+    greeting := "Hello"
+for name in os.arguments()
+    print "`greeting`, `name`!"</programlisting>
+      <para><code>os.arguments()</code> <indexterm><primary><code>os.arguments</code></primary></indexterm><indexterm><primary><code>os.environment_variable</code></primary></indexterm><indexterm><primary>Programme</primary><secondary>Argumente und Umgebung</secondary></indexterm>liefert die Argumente, mit denen das Programm
+        gestartet wurde, ohne seinen eigenen Namen;
+        <code>os.environment_variable</code> liest eine Variable der Umgebung
+        und liefert eine leere Zeichenkette, wenn die Variable nicht gesetzt
+        ist. In einem Terminal:</para>
+      <screen>$ GREETING=Hi scaly run greet.scaly Ada Grace
+Hi, Ada!
+Hi, Grace!</screen>
+      <para><indexterm><primary>Debugger</primary><secondary>Argumente und Umgebung</secondary></indexterm><indexterm><primary><filename>launch.json</filename></primary></indexterm>Im Debugger kommen die Argumente und die Umgebung aus
+        <filename>.vscode/launch.json</filename> (wie Sie diese Datei anlegen,
+        steht in <xref linkend="tut-vscode-launch"/>). Eine
+        <filename>launch.json</filename> kann mehrere Konfigurationen
+        enthalten; in der Auswahlliste oben in der Ansicht
+        <guilabel>Run and Debug</guilabel> wählen Sie diejenige, die
+        <keycap>F5</keycap> startet. Hier baut die erste
+        <filename>greet.scaly</filename> und führt das Programm mit zwei
+        Argumenten, einer Variablen in seiner Umgebung und dem Verzeichnis des
+        Arbeitsbereichs als Arbeitsverzeichnis aus. Die zweite debuggt ein
+        Programm, das schon gebaut ist – mit
+        <userinput>scaly build -g</userinput>, denn sonst fehlen die
+        Zeilentabellen, an die sich ein Haltepunkt binden kann:</para>
+      <programlisting>{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "scaly",
+            "request": "launch",
+            "name": "Debug greet with arguments",
+            "source": "${workspaceFolder}/greet.scaly",
+            "args": ["Ada", "Grace"],
+            "env": { "GREETING": "Hello" },
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "scaly",
+            "request": "launch",
+            "name": "Debug the built server",
+            "program": "${workspaceFolder}/build/server",
+            "args": ["--port", "8080"]
+        }
+    ]
+}</programlisting>
+      <para>Wählen Sie in der Auswahlliste <guimenuitem>Debug greet with
+        arguments</guimenuitem>, setzen Sie einen Haltepunkt auf die Zeile mit
+        <code>print</code> und drücken Sie <keycap>F5</keycap>. Das Programm
+        hält dort an, und im Bereich <guilabel>Variables</guilabel> hat
+        <code>name</code> den Wert <computeroutput>"Ada"</computeroutput>;
+        <keycap>F5</keycap> führt die nächste Runde aus, mit
+        <computeroutput>"Grace"</computeroutput>. Was das Programm ausgibt,
+        erscheint in der <guilabel>Debug Console</guilabel>
+        (Debugging-Konsole).</para>
+    </section>
+
+    <section xml:id="tut-vscode-limits">
+      <title>Was der Debugger zeigt</title>
+      <para>Für den Stackframe, der gerade ausgewählt ist, gilt:</para>
+      <itemizedlist>
+        <listitem>
+          <para><indexterm><primary>Debugger</primary><secondary>was er zeigt</secondary></indexterm>Haltepunkte greifen bei Anweisungen auf oberster Ebene, bei
+            Bindungen und in Funktionsrümpfen, und in den Rümpfen von Schleifen
+            und Verzweigungen Zeile für Zeile – bei einer einzelnen Anweisung
+            in einem <code>while</code>, <code>for</code>, <code>if</code> oder
+            <code>choose</code>, nicht nur bei der Anweisung, die sie
+            umgibt.</para>
+        </listitem>
+        <listitem>
+          <para>Der Bereich <guilabel>Variables</guilabel> zeigt die Argumente
+            einer Funktion und ihre Bindungen mit <code>let</code> und
+            <code>var</code>: Zahlen und boolesche Werte; Strukturen, Unions
+            und Zeiger mit ihren Feldern zum Ausklappen, die Variante einer
+            Union mit ihrem Namen; einen <code>String</code> als seinen Text;
+            einen <code>Vector</code>, ein <code>Array</code> oder eine
+            <code>List</code> mit den Elementen.</para>
+        </listitem>
+        <listitem>
+          <para>Die Ansicht <guilabel>Watch</guilabel> (Überwachen) und die
+            <guilabel>Debug Console</guilabel> werten Ausdrücke als C/C++ aus
+            und verstehen Scalys Namen nicht. Um einen Wert zu lesen, nehmen
+            Sie den Bereich <guilabel>Variables</guilabel> oder lassen den
+            Zeiger im Editor auf dem Namen ruhen.</para>
+        </listitem>
+      </itemizedlist>
+    </section>
+  </section>
+
+  <section xml:id="tut-windows">
+    <title>Scaly unter Windows</title>
+    <para><indexterm significance="preferred"><primary>Windows</primary></indexterm>Alles in diesem Kapitel funktioniert unter Windows 10 und 11, auf x64
+      und auf Arm. Wählen Sie, wie Sie arbeiten möchten: in Visual Studio Code
+      (<xref linkend="tut-windows-vscode"/>) oder in Visual Studio
+      (<xref linkend="tut-windows-vs"/>).</para>
+
+    <section xml:id="tut-windows-vscode">
+      <title>Scaly mit Visual Studio Code unter Windows</title>
+      <para>Die folgenden Abschnitte beschreiben, wie Sie mit Visual Studio Code
+        Scaly-Programme entwickeln.</para>
+
+      <section xml:id="tut-windows-vscode-extension">
+        <title>Scaly, VS Code und die Erweiterungen installieren</title>
+        <orderedlist>
+          <listitem>
+            <para>Installieren Sie Scaly. Klicken Sie auf
+              <guilabel>Start</guilabel>, tippen Sie
+              <userinput>PowerShell</userinput> und drücken Sie
+              <keycap>Eingabe</keycap>. Fügen Sie in dem Fenster, das sich
+              öffnet, diese Zeile ein (ein Rechtsklick fügt ein) und drücken Sie
+              <keycap>Eingabe</keycap>:</para>
+            <programlisting>irm https://scaly.io/install.ps1 | iex</programlisting>
+            <para><indexterm><primary>Installieren</primary><secondary>unter Windows</secondary></indexterm><indexterm><primary>Windows</primary></indexterm><indexterm><primary>Visual Studio Code</primary><secondary>unter Windows</secondary></indexterm>Zusammen mit Scaly richtet das Installationsskript Microsofts
+              C++-Build-Werkzeuge ein, die Scaly braucht, um Programme zu bauen.
+              Dabei werden mehrere Gigabyte heruntergeladen, was einige
+              Minuten dauert. Wenn Windows fragt, ob die Installation zugelassen werden
+              soll, antworten Sie mit <guibutton>Yes</guibutton> (ja). Wenn das
+              Installationsskript von Scaly mit
+              <computeroutput>scaly build: ok</computeroutput> endet, ist alles
+              an seinem Platz. Schließen Sie PowerShell.</para>
+          </listitem>
+          <listitem>
+            <para>Installieren Sie VS Code: Laden Sie das Installationsprogramm
+              von
+              <uri xlink:href="https://code.visualstudio.com">code.visualstudio.com</uri>
+              herunter und führen Sie es aus. War VS Code schon installiert und
+              gestartet, dann schließen Sie jetzt alle seine Fenster, damit es
+              neu startet und Scaly findet.</para>
+          </listitem>
+          <listitem>
+            <para>Laden Sie die Scaly-Erweiterung herunter,
+              <uri xlink:href="https://scaly.io/downloads/scaly-vscode.vsix">scaly.io/downloads/scaly-vscode.vsix</uri>.</para>
+          </listitem>
+          <listitem>
+            <para>Starten Sie VS Code und öffnen Sie die Ansicht
+              <guilabel>Extensions</guilabel>: über das Symbol mit den vier
+              Quadraten in der Aktivitätsleiste am linken Rand oder mit
+              <keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>X</keycap>.
+              Klicken Sie in der Titelleiste der Ansicht auf das Menü
+              <guibutton>···</guibutton>, wählen Sie
+              <guimenuitem>Install from VSIX…</guimenuitem> und dann
+              <filename>scaly-vscode.vsix</filename> aus Ihrem Verzeichnis
+              <filename>Downloads</filename>.</para>
+          </listitem>
+          <listitem>
+            <para>Tippen Sie in derselben Ansicht <userinput>C/C++</userinput>
+              in das Suchfeld oben. Wählen Sie die Erweiterung mit dem Namen
+              <guilabel>C/C++</guilabel>, deren Herausgeber
+              <guilabel>Microsoft</guilabel> ist (ihr Bezeichner ist
+              <literal>ms-vscode.cpptools</literal>), und klicken Sie auf
+              <guibutton>Install</guibutton> (installieren); sie bringt den
+              Debugger mit. Wenn Sie diesen Schritt überspringen, verlangt das
+              erste <keycap>F5</keycap> die Erweiterung mit einer Schaltfläche
+              <guibutton>Install C/C++</guibutton>.</para>
+          </listitem>
+        </orderedlist>
+        <para><indexterm><primary>Visual Studio Code</primary><secondary>Erweiterung und Einstellungen</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (Einstellung)</primary></indexterm><indexterm><primary><code>scaly.tool.path</code> (Einstellung)</primary></indexterm>Die Scaly-Erweiterung startet <command>scalyls</command> und
+          <command>scaly</command> über Ihren <envar>PATH</envar>; liegen die
+          beiden an einem ungewöhnlichen Ort, dann tragen Sie diesen in den
+          Einstellungen <code>scaly.server.path</code> und
+          <code>scaly.tool.path</code> ein.</para>
+      </section>
+
+      <section xml:id="tut-windows-vscode-lsp">
+        <title>Den Sprachserver prüfen</title>
+        <orderedlist>
+          <listitem>
+            <para>Legen Sie ein Verzeichnis für dieses Tutorial an: Wählen Sie
+              <guimenu>File</guimenu> &gt; <guimenuitem>Open
+              Folder…</guimenuitem>, gehen Sie zu
+              <filename>Documents</filename>, klicken Sie auf
+              <guibutton>New folder</guibutton> (neues Verzeichnis), geben Sie
+              als Namen <userinput>scaly-tutorial</userinput> ein, doppelklicken
+              Sie auf das Verzeichnis, sodass der Dialog seinen (noch leeren)
+              Inhalt zeigt, und klicken Sie auf
+              <guibutton>Select Folder</guibutton> (Verzeichnis
+              auswählen).</para>
+          </listitem>
+          <listitem>
+            <para>Vertrauen Sie dem Verzeichnis. VS Code öffnet ein neues
+              Verzeichnis im <guilabel>Restricted Mode</guilabel>
+              (eingeschränkter Modus), in dem es keinen Sprachserver und keinen
+              Debugger startet; eine Leiste oben im Fenster weist darauf hin.
+              Klicken Sie in dieser Leiste auf <guibutton>Manage</guibutton>
+              (verwalten) und dann auf <guibutton>Trust</guibutton>
+              (vertrauen). (Fragt VS Code stattdessen in einem Dialog, dann
+              antworten Sie mit <guibutton>Yes, I trust the authors</guibutton>
+              (ja, ich vertraue den Autoren).)</para>
+          </listitem>
+          <listitem>
+            <para>Wählen Sie <guimenu>File</guimenu> &gt;
+              <guimenuitem>New File…</guimenuitem> (neue Datei …), speichern Sie
+              die Datei gleich
+              (<keycap>Strg</keycap>+<keycap>S</keycap>) als
+              <filename>double.scaly</filename> in diesem Verzeichnis und tippen
+              Sie:</para>
+            <programlisting>function double(n: int) returns int
+    n * 2
+
+let d double(21)
+if d = 42
+    print "doubled!"</programlisting>
+            <para>Die Wörter <code>function</code>, <code>returns</code> und
+              <code>let</code> sind farbig: Die Erweiterung erkennt die
+              Datei.</para>
+          </listitem>
+          <listitem>
+            <para>Ändern Sie <code>double(21)</code> in
+              <code>doubel(21)</code>. <indexterm><primary>Sprachserver</primary><secondary>in Visual Studio Code</secondary></indexterm>Eine rote Wellenlinie erscheint darunter, und
+              das Bedienfeld <guilabel>Problems</guilabel>
+              (<keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>M</keycap>)
+              zeigt <computeroutput>function not found: doubel</computeroutput>:
+              Der Sprachserver läuft. Machen Sie die Änderung wieder rückgängig;
+              die Wellenlinie verschwindet.</para>
+          </listitem>
+          <listitem>
+            <para>Lassen Sie den Zeiger auf <code>double</code> ruhen, um die
+              Signatur zu sehen. Drücken Sie dort <keycap>F12</keycap>, um zur
+              Definition zu gehen,
+              <keycap>Umschalt</keycap>+<keycap>F12</keycap>, um die Stellen
+              aufzulisten, an denen der Name benutzt wird, und
+              <keycap>F2</keycap>, um ihn überall umzubenennen.
+              <keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>O</keycap>
+              listet die Funktionen und Typen der Datei auf,
+              <keycap>Strg</keycap>+<keycap>T</keycap> sucht Symbole im ganzen
+              Verzeichnis.</para>
+          </listitem>
+        </orderedlist>
+        <para>Was der Sprachserver sonst noch kann, führt
+          <xref linkend="tut-vscode-lsp"/> auf. Erscheint die Wellenlinie nie,
+          dann hat VS Code den Sprachserver nicht gefunden: Schließen Sie alle
+          Fenster von VS Code und starten Sie es neu.</para>
+        <para><indexterm><primary>GitHub Copilot</primary></indexterm>Wenn Sie Scaly mit GitHub Copilot schreiben wollen, folgen Sie
+          <xref linkend="tut-vscode-ai"/>; in PowerShell holen Sie die Referenz
+          für Assistenten so:</para>
+        <programlisting>mkdir -Force .github
+irm https://scaly.io/AGENTS.md -OutFile .github\copilot-instructions.md</programlisting>
+      </section>
+
+      <section xml:id="tut-windows-vscode-tasks">
+        <title>Ausführen, bauen und testen</title>
+        <para><indexterm><primary>Visual Studio Code</primary><secondary>Tasks</secondary></indexterm>Wählen Sie, während <filename>double.scaly</filename> im Editor
+          steht, <guimenu>Terminal</guimenu> &gt;
+          <guimenuitem>Run Task…</guimenuitem> und dann
+          <guilabel>scaly</guilabel>. Drei Tasks werden angeboten:</para>
+        <variablelist>
+          <varlistentry>
+            <term><guimenuitem>scaly: run</guimenuitem></term>
+            <listitem><para><userinput>scaly run</userinput>: Das Programm läuft
+              unten im Bedienfeld des Terminals und gibt
+              <computeroutput>doubled!</computeroutput> aus.</para></listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guimenuitem>scaly: build</guimenuitem></term>
+            <listitem><para><userinput>scaly build -g</userinput>: schreibt
+              <filename>double.exe</filename>, das Programm, und
+              <filename>double.pdb</filename>, seine Debug-Information, neben
+              die Datei. Auch
+              <keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>B</keycap>
+              bietet diesen Task an.</para></listitem>
+          </varlistentry>
+          <varlistentry>
+            <term><guimenuitem>scaly: test</guimenuitem></term>
+            <listitem><para><userinput>scaly test</userinput>: die Tests der
+              Datei.</para></listitem>
+          </varlistentry>
+        </variablelist>
+        <para>Ein Fehler, den der Compiler meldet, landet im Bedienfeld
+          <guilabel>Problems</guilabel>, einen Klick von seiner Zeile entfernt.
+          Meldet <guimenuitem>scaly: build</guimenuitem>, dass es nichts zum
+          Linken hat, dann fehlen die C++-Build-Werkzeuge: Führen Sie das
+          Installationsskript von Scaly noch einmal aus
+          (<xref linkend="tut-windows-vscode-extension"/>) und antworten Sie mit
+          <guibutton>Yes</guibutton>, wenn Windows fragt. Um einen Task zu
+          ändern, wählen Sie <guimenu>Terminal</guimenu> &gt;
+          <guimenuitem>Configure Tasks…</guimenuitem> und dann den Task:
+          VS Code schreibt ihn in <filename>.vscode\tasks.json</filename>, wo
+          Sie ihn bearbeiten können.</para>
+      </section>
+
+      <section xml:id="tut-windows-vscode-debug">
+        <title>Einen Haltepunkt setzen und schrittweise ausführen</title>
+        <orderedlist>
+          <listitem>
+            <para>Legen Sie in dem Verzeichnis die Datei
+              <filename>area.scaly</filename> an, wie oben <filename>double.scaly</filename>, mit diesem
+              Programm:</para>
+            <programlisting>var width 8
+var height 5
+var area width * height
+if area = 40
+    print "the area is 40"
+else
+    print "unexpected area"</programlisting>
+          </listitem>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>Haltepunkte und schrittweises Ausführen</secondary></indexterm>Klicken Sie in die Randspalte links von der Zeilennummer von
+              <code>var area width * height</code>. Ein roter Punkt erscheint:
+              ein Haltepunkt. (<keycap>F9</keycap> setzt einen auf die Zeile, in
+              der die Schreibmarke steht.)</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F5</keycap>. Fragt VS Code, welchen
+              Debugger es nehmen soll, dann wählen Sie
+              <guimenuitem>Scaly</guimenuitem>. Die Erweiterung baut
+              <filename>area.exe</filename> und <filename>area.pdb</filename>
+              und startet das Programm dann im Debugger von Visual Studio.
+              Meldet VS Code, dass die Erweiterung C/C++ fehlt, dann klicken Sie
+              auf <guibutton>Install C/C++</guibutton>, warten, bis sie
+              installiert ist, und drücken noch einmal
+              <keycap>F5</keycap>.</para>
+          </listitem>
+          <listitem>
+            <para>Das Programm hält am Haltepunkt an, bevor die Zeile ausgeführt
+              wird; die Zeile ist gelb unterlegt. Die Ansicht
+              <guilabel>Run and Debug</guilabel> auf der linken Seite zeigt den
+              Bereich <guilabel>Variables</guilabel>: <code>width</code> ist
+              <computeroutput>8</computeroutput>, <code>height</code> ist
+              <computeroutput>5</computeroutput>, <code>area</code> hat noch
+              keinen Wert. Auch wenn Sie den Zeiger im Editor auf einem Namen
+              ruhen lassen, sehen Sie seinen Wert.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F10</keycap> (<guimenuitem>Step
+              Over</guimenuitem>): Die Zeile wird ausgeführt, und
+              <code>area</code> zeigt
+              <computeroutput>40</computeroutput>.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie noch einmal <keycap>F5</keycap>: Das Programm
+              läuft bis zum Ende. Was es ausgibt, <computeroutput>the area is
+              40</computeroutput>, erscheint in der <guilabel>Debug
+              Console</guilabel>
+              (<keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>Y</keycap>).</para>
+          </listitem>
+        </orderedlist>
+        <para>Jedes <keycap>F5</keycap> baut die Datei neu; eine Änderung am
+          Quelltext ist also immer in dem Programm enthalten, das Sie
+          debuggen.</para>
+      </section>
+
+      <section xml:id="tut-windows-vscode-callstack">
+        <title>In Funktionen hineingehen, und der Aufrufstack</title>
+        <orderedlist>
+          <listitem>
+            <para>Legen Sie in dem Verzeichnis die Datei
+              <filename>rectangle.scaly</filename> an, mit der Berechnung der
+              Fläche in einer Funktion:</para>
+            <programlisting>function area(w: int, h: int) returns int
+{
+    var result w * h
+    result
+}
+
+var width 8
+var height 5
+var a area(width, height)
+if a = 40
+    print "the area is 40"
+else
+    print "unexpected area"</programlisting>
+          </listitem>
+          <listitem>
+            <para>Setzen Sie einen Haltepunkt auf
+              <code>var a area(width, height)</code> und drücken Sie
+              <keycap>F5</keycap>. Das Programm hält dort an.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F11</keycap> (<guimenuitem>Step
+              Into</guimenuitem>): Der Editor springt in den Rumpf von
+              <code>area</code> und hält bei <code>var result w * h</code>
+              an.</para>
+          </listitem>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>Aufrufstack</secondary></indexterm>Der Bereich <guilabel>Call Stack</guilabel>, in der Ansicht
+              <guilabel>Run and Debug</guilabel> unter
+              <guilabel>Variables</guilabel>, führt zwei Frames auf: oben
+              <code>area</code>, darunter <code>main</code>, beide mit dem Namen
+              des Programms davor
+              (<computeroutput>rectangle.exe!</computeroutput>). Klicken Sie auf
+              <code>main</code>: Der Bereich <guilabel>Variables</guilabel>
+              zeigt <code>width</code> und <code>height</code>. Klicken Sie auf
+              <code>area</code>: Er zeigt <code>w</code>, <code>h</code> und
+              <code>result</code>, das noch keinen Wert hat.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>Umschalt</keycap>+<keycap>F11</keycap>
+              (<guimenuitem>Step Out</guimenuitem>), um zum Aufrufer
+              zurückzukehren, und dann <keycap>F5</keycap>, um das Programm bis
+              zum Ende laufen zu lassen.</para>
+          </listitem>
+        </orderedlist>
+      </section>
+
+      <section xml:id="tut-windows-vscode-args">
+        <title>Argumente und die Umgebung</title>
+        <para><indexterm><primary>Debugger</primary><secondary>Argumente und Umgebung</secondary></indexterm><indexterm><primary><filename>launch.json</filename></primary></indexterm>Ein Programm, das mit Argumenten und einer Umgebung gestartet
+          wird, bekommt sie im Debugger aus einer
+          <filename>.vscode\launch.json</filename>.</para>
+        <orderedlist>
+          <listitem>
+            <para>Legen Sie in dem Verzeichnis die Datei
+              <filename>greet.scaly</filename> an, wie oben
+              <filename>double.scaly</filename>, mit diesem Programm. Es begrüßt
+              alle, deren Namen auf seiner Kommandozeile stehen, mit dem Gruß
+              aus der Umgebungsvariablen <envar>GREETING</envar> oder mit
+              <quote>Hello</quote>, wenn dort keiner steht:</para>
+            <programlisting>var greeting os.environment_variable("GREETING")
+if greeting.length = 0
+    greeting := "Hello"
+for name in os.arguments()
+    print "`greeting`, `name`!"</programlisting>
+            <para><code>os.arguments()</code> liefert die Argumente, mit denen
+              das Programm gestartet wurde, ohne seinen eigenen Namen;
+              <code>os.environment_variable</code> liest eine Variable der
+              Umgebung und liefert eine leere Zeichenkette, wenn die Variable
+              nicht gesetzt ist.</para>
+          </listitem>
+          <listitem>
+            <para>Öffnen Sie die Ansicht <guilabel>Run and Debug</guilabel>:
+              über das Symbol mit dem Startdreieck und dem Käfer in der
+              Aktivitätsleiste oder mit
+              <keycap>Strg</keycap>+<keycap>Umschalt</keycap>+<keycap>D</keycap>.</para>
+          </listitem>
+          <listitem>
+            <para>Klicken Sie auf den Link <guimenuitem>create a launch.json
+              file</guimenuitem> unter der Schaltfläche <guibutton>Run and
+              Debug</guibutton>. Fragt VS Code, welchen Debugger es nehmen soll,
+              dann wählen Sie <guimenuitem>Scaly</guimenuitem>. VS Code schreibt
+              <filename>.vscode\launch.json</filename> und öffnet die
+              Datei.</para>
+          </listitem>
+          <listitem>
+            <para>Ersetzen Sie ihren Inhalt durch den folgenden und speichern Sie sie
+              (<keycap>Strg</keycap>+<keycap>S</keycap>):</para>
+            <programlisting>{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "scaly",
+            "request": "launch",
+            "name": "Debug greet with arguments",
+            "source": "${workspaceFolder}/greet.scaly",
+            "args": ["Ada", "Grace"],
+            "env": { "GREETING": "Hello" },
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "scaly",
+            "request": "launch",
+            "name": "Debug the open Scaly file",
+            "source": "${file}"
+        }
+    ]
+}</programlisting>
+            <para>Die erste Konfiguration baut <filename>greet.scaly</filename>
+              und führt das Programm mit zwei Argumenten, einer Variablen in
+              seiner Umgebung und dem Verzeichnis als Arbeitsverzeichnis aus.
+              Die zweite tut, was <keycap>F5</keycap> bisher getan hat: Sie baut
+              und debuggt die Datei im Editor.</para>
+          </listitem>
+          <listitem>
+            <para>Wählen Sie <guimenuitem>Debug greet with
+              arguments</guimenuitem> in der Auswahlliste oben in der Ansicht
+              <guilabel>Run and Debug</guilabel>.</para>
+          </listitem>
+          <listitem>
+            <para>Öffnen Sie <filename>greet.scaly</filename>, setzen Sie einen
+              Haltepunkt auf die Zeile mit <code>print</code> und drücken Sie
+              <keycap>F5</keycap>. Das Programm hält dort an; der Bereich
+              <guilabel>Variables</guilabel> zeigt für <code>name</code> den
+              Wert <computeroutput>"Ada"</computeroutput>.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F5</keycap>: Die nächste Runde hält mit
+              <computeroutput>"Grace"</computeroutput> an. Drücken Sie noch
+              einmal <keycap>F5</keycap>, um das Programm bis zum Ende laufen zu
+              lassen. Die <guilabel>Debug Console</guilabel> zeigt
+              <computeroutput>Hello, Ada!</computeroutput> und
+              <computeroutput>Hello, Grace!</computeroutput>.</para>
+          </listitem>
+        </orderedlist>
+        <para>Eine Konfiguration kann auch ein Programm debuggen, das vorher
+          gebaut wurde: <code>"program": "${workspaceFolder}/greet.exe"</code>
+          anstelle von <code>source</code> führt es so aus, wie es ist (gebaut
+          mit <option>-g</option>, denn sonst gibt es nichts, woran sich ein
+          Haltepunkt binden kann).</para>
+      </section>
+
+      <section xml:id="tut-windows-vscode-limits">
+        <title>Was der Debugger zeigt</title>
+        <itemizedlist>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>was er zeigt</secondary></indexterm>Haltepunkte greifen bei Anweisungen auf oberster Ebene, bei
+              Bindungen und in Funktionsrümpfen, und in den Rümpfen von
+              Schleifen und Verzweigungen Zeile für Zeile.</para>
+          </listitem>
+          <listitem>
+            <para>Der Bereich <guilabel>Variables</guilabel> zeigt die Argumente
+              einer Funktion und ihre Bindungen mit <code>let</code> und
+              <code>var</code>: Zahlen und boolesche Werte; Strukturen, Unions
+              und Zeiger mit ihren Feldern zum Ausklappen; einen
+              <code>String</code> als seinen Text; einen <code>Vector</code>,
+              ein <code>Array</code> oder eine <code>List</code> mit den
+              Elementen. Ein generischer Typ wird wie in C++ geschrieben:
+              <computeroutput>Vector&lt;int&gt;</computeroutput>.</para>
+          </listitem>
+          <listitem>
+            <para>Die Ansicht <guilabel>Watch</guilabel> und die
+              <guilabel>Debug Console</guilabel> werten Ausdrücke als C++ aus
+              und verstehen Scaly nicht. Um einen Wert zu lesen, nehmen Sie den
+              Bereich <guilabel>Variables</guilabel> oder lassen den Zeiger im
+              Editor auf dem Namen ruhen.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+    </section>
+
+    <section xml:id="tut-windows-vs">
+      <title>Scaly mit Visual Studio</title>
+      <para><indexterm significance="preferred"><primary>Visual Studio</primary></indexterm>Visual Studio arbeitet mit einem Verzeichnis voller
+        <filename>.scaly</filename>-Dateien, ohne Projektdatei. Die
+        Scaly-Erweiterung färbt den Quelltext ein, startet den Sprachserver,
+        baut und debuggt eine Datei mit <keycap>F5</keycap> und führt ihre Tests
+        im <guilabel>Test Explorer</guilabel> auf. In VS Code
+        (<xref linkend="tut-windows-vscode"/>) kann dasselbe Verzeichnis
+        gleichzeitig geöffnet sein.</para>
+
+      <section xml:id="tut-windows-vs-install">
+        <title>Visual Studio, Scaly und die Erweiterung installieren</title>
+        <para><indexterm><primary>Visual Studio</primary></indexterm><indexterm><primary>Installieren</primary><secondary>unter Windows</secondary></indexterm><indexterm><primary>Windows</primary></indexterm>Installieren Sie zuerst Visual Studio. Scaly baut Programme mit
+          dessen C++-Werkzeugen, und wenn es sie findet, installiert es keine
+          eigenen.</para>
+        <orderedlist>
+          <listitem>
+            <para>Laden Sie Visual Studio 2026 von
+              <uri xlink:href="https://visualstudio.microsoft.com">visualstudio.microsoft.com</uri>
+              herunter; die kostenlose Community-Ausgabe genügt. Führen Sie das
+              Installationsprogramm aus. Ist Visual Studio 2026 schon
+              installiert, dann starten Sie stattdessen den
+              <application>Visual Studio Installer</application> aus dem
+              Startmenü und klicken auf <guibutton>Modify</guibutton>
+              (ändern).</para>
+          </listitem>
+          <listitem>
+            <para>Setzen Sie auf der Registerkarte
+              <guilabel>Workloads</guilabel> ein Häkchen bei <guilabel>Desktop
+              development with C++</guilabel> (Desktopentwicklung mit C++). Das
+              bringt den C++-Debugger und die C++-Werkzeuge mit, mit denen Scaly
+              baut.</para>
+          </listitem>
+          <listitem>
+            <para>Auf einem PC mit Arm-Prozessor (zum Beispiel einem Snapdragon;
+              <guimenu>Settings</guimenu> (Einstellungen) &gt;
+              <guimenuitem>System</guimenuitem> &gt;
+              <guimenuitem>About</guimenuitem> (Info) zeigt dann
+              <quote>ARM-based processor</quote>, ARM-basierter Prozessor)
+              setzen Sie auch ein Häkchen bei den Werkzeugen für Arm: in den
+              <guilabel>Installation details</guilabel> (Installationsdetails)
+              auf der rechten Seite, unter <guilabel>Desktop development with
+              C++</guilabel>, bei <guilabel>C++ ARM64/ARM64EC build
+              tools</guilabel> (Build-Werkzeuge). Auf jedem anderen PC
+              überspringen Sie diesen Schritt.</para>
+          </listitem>
+          <listitem>
+            <para>Klicken Sie auf <guibutton>Install</guibutton> (oder auf
+              <guibutton>Modify</guibutton>) und warten Sie, bis das
+              Installationsprogramm fertig ist. Wenn es Sie auffordert, Ihren PC
+              neu zu starten, dann tun Sie das.</para>
+          </listitem>
+          <listitem>
+            <para>Installieren Sie Scaly. Klicken Sie auf
+              <guilabel>Start</guilabel>, tippen Sie
+              <userinput>PowerShell</userinput> und drücken Sie <keycap>Eingabe</keycap>. Fügen Sie in dem Fenster, das sich
+              öffnet, diese Zeile ein (ein Rechtsklick fügt ein) und drücken Sie
+              <keycap>Eingabe</keycap>:</para>
+            <programlisting>irm https://scaly.io/install.ps1 | iex</programlisting>
+            <para>Das Installationsskript findet die C++-Werkzeuge von Visual
+              Studio und holt nichts weiter. Wenn es mit
+              <computeroutput>scaly build: ok</computeroutput> endet, ist alles
+              an seinem Platz. Schließen Sie PowerShell.</para>
+          </listitem>
+          <listitem>
+            <para>Laden Sie die Scaly-Erweiterung herunter,
+              <uri xlink:href="https://scaly.io/downloads/scaly-visualstudio.vsix">scaly.io/downloads/scaly-visualstudio.vsix</uri>.
+              Warnt der Browser, dass die Datei nicht häufig heruntergeladen
+              wird, dann entscheiden Sie sich dafür, sie zu behalten.</para>
+          </listitem>
+          <listitem>
+            <para>Schließen Sie alle Fenster von Visual Studio. Öffnen Sie dann
+              Ihr Verzeichnis <filename>Downloads</filename> und doppelklicken
+              Sie auf <filename>scaly-visualstudio.vsix</filename>. Der
+              <application>VSIX Installer</application> öffnet sich und nennt
+              Ihr Visual Studio. Klicken Sie auf
+              <guibutton>Install</guibutton>. Der VSIX Installer weist darauf
+              hin, dass die Erweiterung keine digitale Signatur trägt; das ist
+              zu erwarten. Wenn er meldet, dass die Installation abgeschlossen
+              ist, klicken Sie auf <guibutton>Close</guibutton>
+              (schließen).</para>
+          </listitem>
+        </orderedlist>
+        <para>Die Erweiterung findet <command>scaly</command> und
+          <command>scalyls</command> über Ihren <envar>PATH</envar>, sonst dort,
+          wohin das Installationsskript sie gelegt hat. Liegen sie woanders,
+          dann tragen Sie ihre Pfade unter <guimenu>Tools</guimenu> (Werkzeuge)
+          &gt; <guimenuitem>Options</guimenuitem> (Optionen) &gt;
+          <guimenuitem>Scaly</guimenuitem> ein.</para>
+      </section>
+
+      <section xml:id="tut-windows-vs-folder">
+        <title>Das Verzeichnis öffnen und den Sprachserver prüfen</title>
+        <orderedlist>
+          <listitem>
+            <para>Starten Sie Visual Studio. Wählen Sie im Startfenster
+              <guibutton>Open a local folder</guibutton> (ein lokales
+              Verzeichnis öffnen). Ist Visual Studio schon geöffnet, dann wählen
+              Sie stattdessen <guimenu>File</guimenu> &gt;
+              <guimenuitem>Open</guimenuitem> (öffnen) &gt;
+              <guimenuitem>Folder…</guimenuitem> (Verzeichnis …). Gehen Sie zu
+              <filename>Documents</filename>. Haben Sie dort noch
+              kein <filename>scaly-tutorial</filename> aus
+              <xref linkend="tut-windows-vscode"/>, dann klicken Sie auf
+              <guibutton>New folder</guibutton> und geben als Namen
+              <userinput>scaly-tutorial</userinput> ein. Doppelklicken Sie auf
+              <filename>scaly-tutorial</filename>, sodass der Dialog den Inhalt
+              dieses Verzeichnisses zeigt, und klicken Sie auf
+              <guibutton>Select Folder</guibutton>.</para>
+          </listitem>
+          <listitem>
+            <para>Der <guilabel>Solution Explorer</guilabel>
+              (Projektmappen-Explorer) führt die Dateien des Verzeichnisses auf.
+              Ist er nicht zu sehen, dann wählen Sie <guimenu>View</guimenu>
+              (Ansicht) &gt; <guimenuitem>Solution Explorer</guimenuitem> oder
+              drücken
+              <keycap>Strg</keycap>+<keycap>Alt</keycap>+<keycap>L</keycap>.</para>
+          </listitem>
+          <listitem>
+            <para>Haben Sie <filename>double.scaly</filename> schon in
+              <xref linkend="tut-windows-vscode-lsp"/> angelegt, dann doppelklicken Sie
+              auf die Datei. Andernfalls klicken Sie mit der rechten Maustaste
+              auf das Verzeichnis oben im <guilabel>Solution
+              Explorer</guilabel>, wählen <guimenuitem>Add</guimenuitem>
+              (hinzufügen) &gt; <guimenuitem>New File…</guimenuitem>, geben als
+              Namen <userinput>double.scaly</userinput> ein, tippen dieses
+              Programm und speichern es mit
+              <keycap>Strg</keycap>+<keycap>S</keycap>:</para>
+            <programlisting>function double(n: int) returns int
+    n * 2
+
+let d double(21)
+if d = 42
+    print "doubled!"</programlisting>
+            <para>Die Wörter <code>function</code>, <code>returns</code> und
+              <code>let</code> sind farbig. Die Scaly-Datei hat im
+              <guilabel>Solution Explorer</guilabel> die Scaly-Echse als
+              Symbol.</para>
+          </listitem>
+          <listitem>
+            <para>Ändern Sie <code>double(21)</code> in
+              <code>doubel(21)</code>. <indexterm><primary>Sprachserver</primary><secondary>in Visual Studio</secondary></indexterm>Eine rote Wellenlinie erscheint darunter, und
+              die <guilabel>Error List</guilabel> (Fehlerliste;
+              <guimenu>View</guimenu> &gt; <guimenuitem>Error
+              List</guimenuitem>) zeigt <computeroutput>function not found:
+              doubel</computeroutput>: Der Sprachserver läuft. Machen Sie die
+              Änderung wieder rückgängig, und die Wellenlinie
+              verschwindet.</para>
+          </listitem>
+          <listitem>
+            <para>Lassen Sie den Zeiger in der Definition auf
+              <code>double</code> ruhen, um die Signatur zu sehen. Drücken Sie
+              <keycap>F12</keycap> an einer Stelle, an der der Name benutzt
+              wird, um zur Definition zu gehen, und
+              <keycap>Umschalt</keycap>+<keycap>F12</keycap>, um alle diese
+              Stellen aufzulisten. Um den Namen überall zu ändern, drücken Sie
+              <keycap>Strg</keycap>+<keycap>R</keycap> und dann noch einmal
+              <keycap>Strg</keycap>+<keycap>R</keycap>.
+              <keycap>Strg</keycap>+<keycap>T</keycap> sucht Symbole im ganzen
+              Verzeichnis, und während Sie tippen, bietet Visual Studio
+              Vervollständigungen an.</para>
+          </listitem>
+        </orderedlist>
+        <para>Erscheint die Wellenlinie nie, dann hat Visual Studio den
+          Sprachserver nicht gefunden: Prüfen Sie, ob Scaly installiert ist
+          (<xref linkend="tut-windows-vs-install"/>), schließen Sie dann Visual
+          Studio und starten Sie es neu.</para>
+      </section>
+
+      <section xml:id="tut-windows-vs-build">
+        <title>Bauen und ausführen</title>
+        <orderedlist>
+          <listitem>
+            <para><indexterm><primary>Visual Studio</primary></indexterm>Klicken Sie im <guilabel>Solution Explorer</guilabel> mit der
+              rechten Maustaste auf <filename>double.scaly</filename> und wählen
+              Sie <guimenuitem>Build</guimenuitem> (bauen). Das Fenster
+              <guilabel>Output</guilabel> (Ausgabe; <guimenu>View</guimenu> &gt;
+              <guimenuitem>Output</guimenuitem>) zeigt die Kommandozeile und
+              <computeroutput>Build succeeded.</computeroutput> (Build
+              erfolgreich), und neben dem Quelltext erscheinen
+              <filename>double.exe</filename>, das Programm, und
+              <filename>double.pdb</filename>, seine Debug-Information.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie, während <filename>double.scaly</filename> im
+              Editor steht, <keycap>Strg</keycap>+<keycap>F5</keycap>. Visual
+              Studio baut die Datei und führt das Programm ohne den Debugger in
+              einem eigenen Konsolenfenster aus, in dem es
+              <computeroutput>doubled!</computeroutput> ausgibt.</para>
+          </listitem>
+        </orderedlist>
+        <para>Ein Fehler, den der Compiler meldet, kommt in die <guilabel>Error
+          List</guilabel>; doppelklicken Sie auf ihn, um zu seiner Zeile zu
+          gehen. Meldet der Build, dass er nichts zum Linken hat, dann fehlen
+          die C++-Werkzeuge von Visual Studio: Gehen Sie zurück zu
+          <xref linkend="tut-windows-vs-install"/>.</para>
+      </section>
+
+      <section xml:id="tut-windows-vs-debug">
+        <title>Einen Haltepunkt setzen und schrittweise ausführen</title>
+        <orderedlist>
+          <listitem>
+            <para>Haben Sie <filename>area.scaly</filename> schon in
+              <xref linkend="tut-windows-vscode-debug"/> angelegt, dann doppelklicken Sie
+              auf die Datei. Andernfalls fügen Sie sie dem Verzeichnis so hinzu,
+              wie Sie <filename>double.scaly</filename> hinzugefügt haben, mit
+              diesem Programm:</para>
+            <programlisting>var width 8
+var height 5
+var area width * height
+if area = 40
+    print "the area is 40"
+else
+    print "unexpected area"</programlisting>
+          </listitem>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>Haltepunkte und schrittweises Ausführen</secondary></indexterm>Klicken Sie in die graue Randspalte links von <code>var area
+              width * height</code>, oder stellen Sie die Schreibmarke in diese
+              Zeile und drücken Sie <keycap>F9</keycap>. Ein roter Punkt
+              erscheint: ein Haltepunkt.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie, während <filename>area.scaly</filename> im Editor
+              steht, <keycap>F5</keycap>. Visual Studio baut die Datei, startet
+              das Programm in einem Konsolenfenster und hält am Haltepunkt an,
+              bevor die Zeile ausgeführt wird; ein gelber Pfeil markiert die
+              Zeile.</para>
+          </listitem>
+          <listitem>
+            <para>Das Fenster <guilabel>Locals</guilabel> (Lokal) unten zeigt
+              die Bindungen: <code>width</code> ist
+              <computeroutput>8</computeroutput>, <code>height</code> ist
+              <computeroutput>5</computeroutput>. Ist das Fenster nicht zu
+              sehen, dann wählen Sie <guimenu>Debug</guimenu> (Debuggen) &gt;
+              <guimenuitem>Windows</guimenuitem> (Fenster) &gt;
+              <guimenuitem>Locals</guimenuitem>. Auch wenn Sie den Zeiger im
+              Editor auf einem Namen ruhen lassen, sehen Sie seinen Wert.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F10</keycap> (<guimenuitem>Step
+              Over</guimenuitem>): Die Zeile wird ausgeführt, und
+              <code>area</code> zeigt
+              <computeroutput>40</computeroutput>.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie noch einmal <keycap>F5</keycap>: Das Programm
+              läuft bis zum Ende und gibt in seinem Konsolenfenster
+              <computeroutput>the area is 40</computeroutput> aus.</para>
+          </listitem>
+        </orderedlist>
+        <para><keycap>F5</keycap> baut die Datei jedes Mal; eine Änderung am
+          Quelltext ist also in dem Programm enthalten, das Sie debuggen. Das
+          Konsolenfenster schließt sich, wenn das Programm endet. Um die Ausgabe
+          danach noch lesen zu können, entfernen Sie das Häkchen bei
+          <guimenu>Tools</guimenu> &gt; <guimenuitem>Options</guimenuitem> &gt;
+          <guimenuitem>Debugging</guimenuitem> (Debuggen) &gt;
+          <guilabel>Automatically close the console when debugging
+          stops</guilabel> (Konsole beim Ende des Debuggens automatisch
+          schließen).</para>
+      </section>
+
+      <section xml:id="tut-windows-vs-callstack">
+        <title>In Funktionen hineingehen, und der Aufrufstack</title>
+        <orderedlist>
+          <listitem>
+            <para>Fügen Sie dem Verzeichnis die Datei
+              <filename>rectangle.scaly</filename> hinzu, mit der Berechnung der Fläche in einer Funktion:</para>
+            <programlisting>function area(w: int, h: int) returns int
+{
+    var result w * h
+    result
+}
+
+var width 8
+var height 5
+var a area(width, height)
+if a = 40
+    print "the area is 40"
+else
+    print "unexpected area"</programlisting>
+          </listitem>
+          <listitem>
+            <para>Setzen Sie einen Haltepunkt auf
+              <code>var a area(width, height)</code> und drücken Sie
+              <keycap>F5</keycap>.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F11</keycap> (<guimenuitem>Step
+              Into</guimenuitem>): Der Editor springt in den Rumpf von
+              <code>area</code> und hält bei <code>var result w * h</code>
+              an.</para>
+          </listitem>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>Aufrufstack</secondary></indexterm>Das Fenster <guilabel>Call Stack</guilabel>
+              (<guimenu>Debug</guimenu> &gt; <guimenuitem>Windows</guimenuitem>
+              &gt; <guimenuitem>Call Stack</guimenuitem> oder
+              <keycap>Strg</keycap>+<keycap>Alt</keycap>+<keycap>C</keycap>)
+              führt oben <computeroutput>rectangle.exe!area</computeroutput> auf
+              und darunter <computeroutput>rectangle.exe!main</computeroutput>.
+              Doppelklicken Sie auf <code>main</code>:
+              <guilabel>Locals</guilabel> zeigt <code>width</code> und
+              <code>height</code>. Doppelklicken Sie auf <code>area</code>: Das
+              Fenster zeigt <code>w</code>, <code>h</code> und
+              <code>result</code>.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>Umschalt</keycap>+<keycap>F11</keycap>
+              (<guimenuitem>Step Out</guimenuitem>), um zum Aufrufer
+              zurückzukehren, und dann <keycap>F5</keycap>, um das Programm bis
+              zum Ende laufen zu lassen.</para>
+          </listitem>
+        </orderedlist>
+      </section>
+
+      <section xml:id="tut-windows-vs-args">
+        <title>Argumente und die Umgebung</title>
+        <orderedlist>
+          <listitem>
+            <para>Fügen Sie dem Verzeichnis die Datei
+              <filename>greet.scaly</filename> hinzu. Das Programm
+              begrüßt alle, deren Namen auf seiner Kommandozeile stehen, mit dem
+              Gruß aus der Umgebungsvariablen
+              <envar>GREETING</envar> oder mit <quote>Hello</quote>, wenn sie
+              nicht gesetzt ist:</para>
+            <programlisting>var greeting os.environment_variable("GREETING")
+if greeting.length = 0
+    greeting := "Hello"
+for name in os.arguments()
+    print "`greeting`, `name`!"</programlisting>
+            <para><code>os.arguments()</code> liefert die Argumente, mit denen
+              das Programm gestartet wurde, ohne seinen eigenen Namen.
+              <code>os.environment_variable</code> liest eine Variable der
+              Umgebung und liefert eine leere Zeichenkette, wenn die Variable
+              nicht gesetzt ist.</para>
+          </listitem>
+          <listitem>
+            <para>Klicken Sie mit der rechten Maustaste auf
+              <filename>greet.scaly</filename>, <indexterm><primary>Debugger</primary><secondary>Argumente und Umgebung</secondary></indexterm>im
+              <guilabel>Solution Explorer</guilabel> oder im Editor, und wählen
+              Sie <guimenuitem>Scaly Launch Settings…</guimenuitem>
+              (Starteinstellungen für Scaly …). Tippen Sie in dem Dialog
+              <userinput>Ada Grace</userinput> unter
+              <guilabel>Arguments</guilabel> (Argumente) und
+              <userinput>GREETING=Hi</userinput> unter
+              <guilabel>Environment</guilabel> (Umgebung) und klicken Sie auf
+              <guibutton>OK</guibutton>. <guilabel>Working directory</guilabel>
+              (Arbeitsverzeichnis) kann leer bleiben: Das Programm startet dann
+              im Verzeichnis seiner Datei.</para>
+          </listitem>
+          <listitem>
+            <para>Setzen Sie einen Haltepunkt auf die Zeile mit
+              <code>print</code> und drücken Sie <keycap>F5</keycap>. Das
+              Programm hält dort an, und <guilabel>Locals</guilabel> zeigt für
+              <code>greeting</code> den Wert
+              <computeroutput>"Hi"</computeroutput> und für <code>name</code>
+              den Wert <computeroutput>"Ada"</computeroutput>.</para>
+          </listitem>
+          <listitem>
+            <para>Drücken Sie <keycap>F5</keycap>: Die nächste Runde hält mit
+              <computeroutput>"Grace"</computeroutput> an. Drücken Sie noch
+              einmal <keycap>F5</keycap>, um das Programm bis zum Ende laufen zu
+              lassen; das Konsolenfenster zeigt
+              <computeroutput>Hi, Ada!</computeroutput> und
+              <computeroutput>Hi, Grace!</computeroutput>.</para>
+          </listitem>
+        </orderedlist>
+        <para>Die Einstellungen gehören zu der Datei und gelten auch für
+          <keycap>Strg</keycap>+<keycap>F5</keycap>. Visual Studio bewahrt sie
+          im verborgenen Unterverzeichnis <filename>.vs</filename> des
+          Verzeichnisses auf.</para>
+      </section>
+
+      <section xml:id="tut-windows-vs-test">
+        <title>Tests im Test Explorer</title>
+        <orderedlist>
+          <listitem>
+            <para>Fügen Sie dem Verzeichnis die Datei
+              <filename>sums.scaly</filename> hinzu. <indexterm significance="preferred"><primary>Tests</primary></indexterm><indexterm><primary>Visual Studio</primary></indexterm>Ein Test ist eine Funktion, deren Name <code>test</code>
+              ist oder mit <code>test_</code> beginnt und die keine Argumente
+              nimmt und einen <code>int</code> liefert: 0, wenn der Test
+              bestanden ist, jeden anderen Wert, wenn er fehlschlägt. Der dritte
+              Test schlägt mit Absicht fehl:</para>
+            <programlisting>function add(a: int, b: int) returns int
+    a + b
+
+function test_add() returns int
+    if add(1, 2) = 3: 0 else 1
+
+function test_zero() returns int
+    if add(0, 0) = 0: 0 else 1
+
+function test_wrong() returns int
+    if add(1, 1) = 3: 0 else 1</programlisting>
+          </listitem>
+          <listitem>
+            <para>Wählen Sie <guimenu>Test</guimenu> &gt; <guimenuitem>Test
+              Explorer</guimenuitem>. Er führt die drei Tests unter
+              <filename>sums.scaly</filename> auf.</para>
+          </listitem>
+          <listitem>
+            <para>Klicken Sie auf <guibutton>Run All Tests</guibutton> (alle
+              Tests ausführen), das doppelte Dreieck in der Leiste des Test
+              Explorers. <code>test_add</code> und <code>test_zero</code>
+              sind bestanden und werden grün; <code>test_wrong</code> schlägt
+              fehl und wird rot. Klicken Sie auf diesen Test: Im Bereich darunter steht
+              <computeroutput>(answered 1)</computeroutput> (hat 1
+              geliefert).</para>
+          </listitem>
+          <listitem>
+            <para>Doppelklicken Sie auf <code>test_wrong</code>, um im Editor zu
+              dem Test zu gehen. Ändern Sie die <code>3</code> in
+              <code>2</code>, speichern Sie und führen Sie den Test noch einmal
+              aus: Jetzt ist er bestanden.</para>
+          </listitem>
+        </orderedlist>
+        <para>Ein Test, der das Programm abbricht, zum Beispiel mit einem Index
+          außerhalb der Grenzen, schlägt mit der Meldung fehl, die das Programm
+          ausgegeben hat. Die Tests seiner Datei, die nach ihm gelaufen wären,
+          werden als nicht ausgeführt angezeigt.</para>
+      </section>
+
+      <section xml:id="tut-windows-vs-limits">
+        <title>Was Visual Studio zeigt</title>
+        <itemizedlist>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>was er zeigt</secondary></indexterm>Die Fenster <guilabel>Locals</guilabel> und
+              <guilabel>Autos</guilabel> (Auto) zeigen die Argumente einer
+              Funktion und ihre Bindungen: Zahlen und boolesche Werte;
+              Strukturen, Unions und Zeiger mit ihren Feldern zum Ausklappen;
+              einen <code>String</code> als seinen Text; einen
+              <code>Vector</code>, ein <code>Array</code> oder eine
+              <code>List</code> mit den Elementen. Ein generischer Typ wird wie
+              in C++ geschrieben:
+              <computeroutput>Vector&lt;int&gt;</computeroutput>.</para>
+          </listitem>
+          <listitem>
+            <para>Die Fenster <guilabel>Watch</guilabel> und
+              <guilabel>Immediate</guilabel> (Direkt) werten C++ aus, nicht
+              Scaly.</para>
+          </listitem>
+          <listitem>
+            <para><indexterm><primary>Debugger</primary><secondary>was er zeigt</secondary></indexterm>Visual Studio zeigt für Scaly weder Code-Lenses noch die
+              Aufrufhierarchie, obwohl der Sprachserver beides anbietet; VS Code
+              zeigt sie.</para>
+          </listitem>
+          <listitem>
+            <para>Auf einem PC mit Arm-Prozessor können Sie mit der Einstellung
+              <guilabel>Target</guilabel> (Zielplattform) unter
+              <guimenu>Tools</guimenu> &gt; <guimenuitem>Options</guimenuitem>
+              &gt; <guimenuitem>Scaly</guimenuitem> stattdessen für x64 bauen:
+              <userinput>x86_64-pc-windows-msvc</userinput>. Windows führt ein
+              solches Programm in der Emulation aus, und Visual Studio debuggt
+              es dort.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+    </section>
+  </section>
+
+  <section xml:id="tut-tour">
+    <title>Eine Rundreise durch Scaly</title>
+    <para>Dieser Abschnitt führt mit kleinen, vollständigen Programmen schnell
+      durch die Sprache. Wenn hier etwas nicht ganz erklärt wird, keine Sorge –
+      der Rest dieser Spezifikation behandelt jede Möglichkeit der Sprache
+      ausführlich, und jeder Teil der Rundreise verweist auf das passende
+      Kapitel. Jedes Programm gibt aus, was es berechnet; <code>print</code> <indexterm><primary><code>print</code> (Routine)</primary></indexterm>schreibt
+      eine Zeile:</para>
+      <programlisting>print "Hello from Scaly"</programlisting>
+    <para role="spec-only"><indexterm><primary>Browser, Scaly im</primary></indexterm>Dieselbe Rundreise läuft Schritt für Schritt auch im Browser:
+      <uri xlink:href="https://scaly.io/play/tour.html">scaly.io/play/tour.html</uri>.
+      Dort steht jedes Programm dieses Abschnitts in einem Editor mit einer
+      Schaltfläche <guibutton>Ausführen</guibutton> – ändern Sie es, führen Sie
+      es noch einmal aus, probieren Sie, was geschieht, wenn Sie etwas kaputt
+      machen; <guibutton>Zurücksetzen</guibutton> holt das Original zurück. Zu
+      installieren ist nichts: Der Compiler läuft im Browser-Tab.</para>
+
+    <section xml:id="tut-values">
+      <title>Werte und Bindungen</title>
+      <para><indexterm><primary>Bindungen</primary></indexterm><indexterm><primary>Variablen</primary><see>Bindungen</see></indexterm><indexterm><primary><code>let</code> (Schlüsselwort)</primary></indexterm>Mit <code>let</code> binden Sie einen Wert an einen Namen. Es gibt
+        kein Gleichheitszeichen – auf den Namen folgt direkt sein Wert. Nehmen
+        Sie <code>var</code> <indexterm><primary><code>var</code> (Schlüsselwort)</primary></indexterm><indexterm><primary sortas=":="><code>:=</code> (Zuweisung)</primary></indexterm><indexterm><primary>Zuweisung</primary></indexterm>für eine Bindung, die Sie ändern wollen, und
+        <code>:=</code>, um sie zu ändern. Ein Semikolon beginnt einen
+        Kommentar, und Backticks in einer Zeichenkette setzen einen Wert in den
+        Text ein.</para>
+      <programlisting>let answer 42        ; immutable binding
+var count 0          ; mutable binding
+count := count + 1   ; assignment is :=
+print "answer is `answer`, count is `count`"</programlisting>
+      <para>Das Gleichheitszeichen <code>=</code> <indexterm><primary sortas="="><code>=</code> (Gleichheit)</primary></indexterm>ist dem Vergleich vorbehalten und
+        wird deshalb nie mit der Zuweisung verwechselt. Alle lexikalischen
+        Regeln stehen in <xref linkend="lexical"/>.</para>
+    </section>
+
+    <section xml:id="tut-operators">
+      <title>Operatoren und Operationen</title>
+      <para><indexterm><primary>Operatoren</primary><secondary>als Bezeichner</secondary></indexterm>Operatoren sind gewöhnliche Bezeichner, keine Schlüsselwörter, die
+        fest in die Grammatik eingebaut sind. Eine Operation wird von links nach
+        rechts gelesen; <indexterm><primary>Operatoren</primary><secondary>Bindungsstärke</secondary></indexterm>stehen mehrere Operatoren hintereinander, dann
+        verbinden sie sich nach der Bindungsstärke, die ihnen die
+        Standardbibliothek gibt – die Multiplikation bindet stärker als die
+        Addition, ein Vergleich schwächer als beide:</para>
+      <programlisting>; 3 + 4 * 5 is 3 + 20, which is 23 — not 35
+let result 3 + 4 * 5
+if result = 23
+    print "got 23"
+else
+    print "unexpected"</programlisting>
+      <para>Runde Klammern gruppieren ausdrücklich, und <indexterm><primary>Operatoren</primary><secondary>als Präfix</secondary></indexterm>ein Operator, der dort steht,
+        wo ein Wert erwartet wird, wirkt als Präfix (<code>-x</code>,
+        <code>not done</code>, <code>a - -2</code>). <indexterm><primary>Aufrufe</primary><secondary>ohne runde Klammern</secondary></indexterm>Ein Aufruf nimmt seine
+        Argumente, bevor sich die Operatoren um ihn herum verbinden, und ein
+        Aufruf ohne runde Klammern nimmt genau ein Argument:
+        <code>print "hi"</code> ist <code>print("hi")</code>, aber ein Argument,
+        das selbst ein Aufruf ist, braucht seine Klammern,
+        <code>print(describe(x))</code>. Das vollständige Modell, einschließlich
+        Tupeln und Funktionen als Werten, steht in
+        <xref linkend="expressions"/>.</para>
+    </section>
+
+    <section xml:id="tut-control-flow">
+      <title>Kontrollfluss</title>
+      <para><code>if</code> <indexterm><primary><code>if</code> (Schlüsselwort)</primary></indexterm>wählt zwischen Zweigen. Ein Zweig aus einer einzigen
+        Anweisung braucht keine geschweiften Klammern; die Bedingung braucht
+        keine runden:</para>
+      <programlisting>let n 7
+if n &lt; 0
+    print "negative"
+else if n = 0
+    print "zero"
+else
+    print "positive"</programlisting>
+      <para><code>while</code> <indexterm><primary><code>while</code> (Schlüsselwort)</primary></indexterm>wiederholt, solange seine Bedingung gilt. Ein Rumpf
+        aus mehreren Anweisungen steht in geschweiften Klammern:</para>
+      <programlisting>var sum 0
+var i 1
+while i &lt;= 10
+{
+    sum := sum + i
+    i := i + 1
+}
+print "the sum is `sum`"</programlisting>
+      <para><code>for</code> <indexterm><primary><code>for</code> (Schlüsselwort)</primary></indexterm>iteriert. <code>for i in 4</code> lässt
+        <code>i</code> von 0 bis 4 laufen – aber ohne die 4:</para>
+      <programlisting>var total 0
+for i in 4
+    total := total + i
+print "0 + 1 + 2 + 3 is `total`"</programlisting>
+    </section>
+
+    <section xml:id="tut-functions">
+      <title>Funktionen</title>
+      <para><indexterm><primary><code>function</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>returns</code> (Schlüsselwort)</primary></indexterm>Eine Funktion deklariert die Typen ihrer Parameter und ihres
+        Ergebnisses. <indexterm><primary>Ergebnisse</primary><secondary>letzter Ausdruck eines Rumpfs</secondary></indexterm><indexterm><primary><code>return</code> (Schlüsselwort)</primary></indexterm>Der Wert des letzten Ausdrucks wird automatisch
+        zurückgegeben – für das Endergebnis braucht es kein Schlüsselwort
+        <code>return</code>. Ein Rumpf aus einem einzigen Ausdruck braucht keine
+        geschweiften Klammern:</para>
+      <programlisting>function add(a: int, b: int) returns int
+    a + b
+
+print "3 + 4 is `add(3, 4)`"</programlisting>
+      <para>Funktionen können sich selbst aufrufen. Hier die klassische
+        Fakultät:</para>
+      <programlisting>function factorial(n: int) returns int
+    if n &lt;= 1
+        1
+    else
+        n * factorial(n - 1)
+
+print "5! is `factorial(5)`"</programlisting>
+      <para>Funktionen sind rein: Sie lesen ihre Argumente und geben einen Wert
+        zurück, ohne Nebenwirkungen. Um etwas zu verändern, nehmen Sie eine
+        Prozedur.</para>
+    </section>
+
+    <section xml:id="tut-procedures">
+      <title>Prozeduren und Veränderung</title>
+      <para>Eine <code>procedure</code> <indexterm><primary>Prozeduren</primary></indexterm><indexterm><primary><code>procedure</code> (Schlüsselwort)</primary></indexterm>ist wie eine Funktion, darf aber ihre Eingaben
+        verändern und Nebenwirkungen haben. Sie sagt, welche Eingaben sie
+        verändert: <indexterm><primary><code>mutable</code> (Schlüsselwort)</primary></indexterm>Ein Parameter, in den sie schreibt, ist mit
+        <code>mutable</code> gekennzeichnet, auch der Empfänger <code>this</code>,
+        <indexterm><primary>Felder</primary></indexterm>und ein Feld, das sich nach dem Bau des Objekts noch ändern darf, ist
+        mit <code>var</code> deklariert. So weiß jeder Leser immer, welche
+        Aufrufe einen Zustand verändern können, und der Compiler prüft es. Die
+        Einzelheiten stehen in <xref linkend="types-params-mutation"/>.</para>
+      <programlisting>define Counter(var value: int)
+{
+    procedure increment(mutable this)
+        value := value + 1
+
+    function get(this) returns int
+        value
+}
+
+var c Counter(0)
+c.increment()
+c.increment()
+print "the counter is at `c.get()`"</programlisting>
+    </section>
+
+    <section xml:id="tut-structs">
+      <title>Strukturen und Methoden</title>
+      <para><indexterm significance="preferred"><primary>Strukturen</primary></indexterm><indexterm><primary><code>define</code> (Schlüsselwort)</primary></indexterm>Eine Struktur definieren Sie, indem Sie ihre Felder aufzählen. Eine
+        Struktur mit öffentlichen Feldern bekommt einen Konstruktor, der diese
+        Felder der Reihe nach nimmt. <indexterm><primary>Methoden</primary></indexterm><indexterm><primary><code>this</code> (Empfänger)</primary></indexterm>Methoden sind Funktionen oder Prozeduren, deren
+        erster Parameter <code>this</code> ist:</para>
+      <programlisting>define Point(x: int, y: int)
+{
+    function distance_squared(this) returns int
+        this.x * this.x + this.y * this.y
+}
+
+let p Point(3, 4)
+print "the distance squared is `p.distance_squared()`"</programlisting>
+      <para><xref linkend="types-constructors"/> behandelt Konstruktoren, auch
+        ausdrückliche <code>init</code>-Formen mit eigenen Signaturen.</para>
+    </section>
+
+    <section xml:id="tut-unions">
+      <title>Unions, optionale Werte und choose</title>
+      <para>Eine <code>union</code> <indexterm><primary><code>union</code> (Schlüsselwort)</primary></indexterm>enthält eine von mehreren Varianten. Jede Variante
+        kann eine Nutzlast tragen. <indexterm><primary><code>Option[T]</code></primary></indexterm>Die häufigste Union ist <code>Option</code>; sie
+        stellt einen Wert dar, der auch fehlen kann:</para>
+      <programlisting role="fragment">define Option union(Some: int, None)
+
+let present Option.Some(42)
+let absent  Option.None</programlisting>
+      <para><indexterm><primary><code>choose</code> (Schlüsselwort)</primary></indexterm><indexterm><primary><code>when</code> (Schlüsselwort)</primary></indexterm>Die Varianten einer Union unterscheiden Sie mit
+        <code>choose</code>. Jede <code>when</code>-Klausel nennt eine Bindung,
+        dann die Variante, dann das Ergebnis; die Bindung wird an die Nutzlast
+        der Variante gebunden. Eine <code>else</code>-Klausel behandelt die
+        übrigen Varianten:</para>
+      <programlisting>define Option union(Some: int, None)
+
+function or_zero(o: Option) returns int
+    choose o
+        when v: Some
+            v
+        else
+            0
+
+print "`or_zero(Option.Some(7))` and `or_zero(Option.None)`"</programlisting>
+      <para>Wie eine Union im Speicher liegt, die Kurzform <code>T?</code> und
+        der ganze Mustervergleich stehen in
+        <xref linkend="types-unions"/>.</para>
+    </section>
+
+    <section xml:id="tut-modules">
+      <title>Module und Importe</title>
+      <para><indexterm><primary>Module</primary></indexterm><indexterm><primary><code>module</code> (Schlüsselwort)</primary></indexterm>Mit <code>module</code> verteilen Sie ein Programm auf mehrere
+        Dateien: Die Anweisung <code>module shapes</code> lädt die Datei
+        <filename>shapes.scaly</filename>, die daneben liegt. <indexterm><primary><code>use</code> (Schlüsselwort)</primary></indexterm>Ein Typ, der dort
+        definiert ist, bleibt verborgen, bis die Datei, die ihn benutzt, ihn mit
+        <code>use</code> importiert:</para>
+      <programlisting role="fragment">; shapes.scaly
+define Box(width: int, height: int)
+{
+    function area(this) returns int
+        width * height
+}
+
+; myprog.scaly
+module shapes
+use myprog.shapes.Box        ; or: use myprog.shapes.*
+
+let b Box(3, 4)
+if b.area() = 12
+    print "area is 12"</programlisting>
+      <para>Ein vergessener Import fällt schon beim Kompilieren auf, und die
+        Fehlermeldung nennt genau die <code>use</code>-Zeile, die Sie hinzufügen
+        müssen. Die Standardbibliothek braucht keine Importe – sie ist immer
+        sichtbar.</para>
+      <para>Code, den sich mehrere Programme teilen, ist ein
+        <emphasis>Paket</emphasis>, und ein Paket, das jemand anderes
+        geschrieben hat, ist nur eine Zeile entfernt:</para>
+      <programlisting role="fragment">package json 0.1.3 "github.com/someone/json"</programlisting>
+      <para><command>scaly</command> <indexterm><primary><code>package</code> (Schlüsselwort)</primary></indexterm>holt es aus diesem git-Repository, wenn das
+        Programm zum ersten Mal ausgeführt, getestet oder gebaut wird; und
+        <userinput>scaly install</userinput> baut die Programme, die ein solches
+        Paket anbietet, und nimmt sie in Ihren <envar>PATH</envar> auf. Um
+        Pakete und ihre Quellen, die Regeln der Sichtbarkeit und Importe mit
+        einem Glob geht es in <xref linkend="modules"/>.</para>
+    </section>
+  </section>
+
+  <section xml:id="tut-together">
+    <title>Alles zusammen</title>
+    <para>Fügen wir die Teile zu einem kleinen, vollständigen Programm zusammen:
+      einer sicheren Division, die eine <code>Option</code> zurückgibt, statt
+      abzustürzen, wenn der Divisor null ist; der Aufrufer entscheidet, was
+      ausgegeben wird.</para>
+    <para>Beginnen Sie mit der Funktion. Sie gibt <code>None</code> zurück, wenn
+      der Divisor null ist, und sonst <code>Some</code> mit dem
+      Quotienten:</para>
+    <programlisting>define Option union(Some: int, None)
+
+function safe_divide(a: int, b: int) returns Option
+    if b = 0
+        Option.None
+    else
+        Option.Some(a / b)</programlisting>
+    <para>Rufen Sie sie nun auf, und reagieren Sie mit <code>choose</code> auf
+      das Ergebnis. Der Zweig für <code>Some</code> bekommt den Quotienten; der
+      Zweig <code>else</code> behandelt die Division durch null:</para>
+    <programlisting>let result safe_divide(20, 4)
+choose result
+    when q: Some
+        if q = 5
+            print "20 / 4 = 5"
+        else
+            print "unexpected quotient"
+    else
+        print "cannot divide by zero"</programlisting>
+    <para>Schreiben Sie beide Teile in <filename>divide.scaly</filename>, bauen
+      Sie dann das Programm und führen Sie es aus:</para>
+    <programlisting>scaly build divide.scaly -o divide
+./divide</programlisting>
+    <para>Es gibt aus:</para>
+    <screen>20 / 4 = 5</screen>
+    <para>Ändern Sie den Aufruf in <code>safe_divide(7, 0)</code>, und dasselbe
+      Programm gibt <computeroutput>cannot divide by zero</computeroutput>
+      (Division durch null nicht möglich) aus – die Union macht aus dem
+      Fehlschlag einen Wert, den Sie behandeln müssen, und keinen Absturz, den
+      Sie vergessen können.</para>
+    <para>Die Einzelheiten liefert von hier an der Rest dieser Spezifikation:
+      die lexikalischen Regeln (<xref linkend="lexical"/>), das vollständige
+      Modell der Ausdrücke (<xref linkend="expressions"/>) und das Typsystem
+      (<xref linkend="types"/>) mit Generics und der Speicherverwaltung in
+      Regionen, die der Compiler ableitet.</para>
+  </section>
+
+</chapter>

@@ -43,16 +43,17 @@
 <li class="section"><a href="dev-source.html#dev-source-must"><span class="label">6.10. </span>What Must Hold</a><ol>
 <li class="section"><a href="dev-source.html#dev-source-no-hole"><span class="label">6.10.1. </span>The fragments of a file have no hole, and the reader gives up where it cannot say what a byte is</a></li>
 <li class="section"><a href="dev-source.html#dev-source-number"><span class="label">6.10.2. </span>A node that was read is known by its number, and whatever gives numbers out again tells the source</a></li>
-<li class="section"><a href="dev-source.html#dev-source-three"><span class="label">6.10.3. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</a></li>
-<li class="section"><a href="dev-source.html#dev-source-read"><span class="label">6.10.4. </span>Where a node ended and which file it was is asked of what was read, not of the tree</a></li>
-<li class="section"><a href="dev-source.html#dev-source-target"><span class="label">6.10.5. </span>Nothing is appended that did not ask which file is being written</a></li>
-<li class="section"><a href="dev-source.html#dev-source-whole"><span class="label">6.10.6. </span>What was written as one thing is kept whole or not at all</a></li>
-<li class="section"><a href="dev-source.html#dev-source-single"><span class="label">6.10.7. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</a></li>
-<li class="section"><a href="dev-source.html#dev-source-again-read"><span class="label">6.10.8. </span>A file more or a file less is the files written and read again, never a source changed in place</a></li>
-<li class="section"><a href="dev-source.html#dev-source-not-steps"><span class="label">6.10.9. </span>A file that comes or goes is no step of the document</a></li>
-<li class="section"><a href="dev-source.html#dev-source-names"><span class="label">6.10.10. </span>Whether a path is a file of the document is asked by the name from where the document lies</a></li>
-<li class="section"><a href="dev-source.html#dev-source-file-names"><span class="label">6.10.11. </span>The name of a file is held against names_file before anything is made of it</a></li>
-<li class="section"><a href="dev-source.html#dev-source-live"><span class="label">6.10.12. </span>A file whose element went with the reference to it is not written</a></li>
+<li class="section"><a href="dev-source.html#dev-source-pieces"><span class="label">6.10.3. </span>Characters that were read are known wherever they stand, and whatever cuts a text or puts two together says so</a></li>
+<li class="section"><a href="dev-source.html#dev-source-three"><span class="label">6.10.4. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</a></li>
+<li class="section"><a href="dev-source.html#dev-source-read"><span class="label">6.10.5. </span>Where a node ended and which file it was is asked of what was read, not of the tree</a></li>
+<li class="section"><a href="dev-source.html#dev-source-target"><span class="label">6.10.6. </span>Nothing is appended that did not ask which file is being written</a></li>
+<li class="section"><a href="dev-source.html#dev-source-whole"><span class="label">6.10.7. </span>What was written as one thing is kept whole or not at all</a></li>
+<li class="section"><a href="dev-source.html#dev-source-single"><span class="label">6.10.8. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again-read"><span class="label">6.10.9. </span>A file more or a file less is the files written and read again, never a source changed in place</a></li>
+<li class="section"><a href="dev-source.html#dev-source-not-steps"><span class="label">6.10.10. </span>A file that comes or goes is no step of the document</a></li>
+<li class="section"><a href="dev-source.html#dev-source-names"><span class="label">6.10.11. </span>Whether a path is a file of the document is asked by the name from where the document lies</a></li>
+<li class="section"><a href="dev-source.html#dev-source-file-names"><span class="label">6.10.12. </span>The name of a file is held against names_file before anything is made of it</a></li>
+<li class="section"><a href="dev-source.html#dev-source-live"><span class="label">6.10.13. </span>A file whose element went with the reference to it is not written</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-source.html#dev-source-tests"><span class="label">6.11. </span>The Tests That Hold It</a></li>
@@ -356,6 +357,34 @@
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term">A text in pieces, or put together of several</dt>
+<dd class="listitem"><p class="para"><span id="dev-source-writing-indexterm-3" class="indexterm"></span><span id="dev-source-writing-indexterm-4" class="indexterm"></span>A step cuts a text in two where an element comes into
+            it, where words are laid into one, where a paragraph is
+            split; it puts texts together where a paragraph is joined
+            to the one before it or tags go. Which node has the characters
+            then says nothing of what was read, and so the tree says it of
+            the characters themselves:
+            <code class="property">origin</code> of a text is runs of them, each
+            with the text it was read in and its place there.
+            <code class="methodname">Source<wbr>.whereabouts</code> looks up, once
+            for a state of the document, which text of the document
+            has the characters of every text that was read. Where that
+            is one, and it has none of another, it is that text
+            changed, as above. Otherwise
+            <code class="methodname">Source<wbr>.characters_out</code> writes run
+            by run: <code class="methodname">Source<wbr>.piece_out</code> the
+            fragments of the characters of a run, a reference or a
+            marked section where the run has all of it, and
+            <code class="methodname">Source<wbr>.fresh</code> what was not
+            read.</p>
+<p class="para">A comment in such a text is written once. It stands
+            behind the character it stood behind, in whichever piece
+            that is; if that character is gone, before the next one
+            that still stands in the document, and if none does, behind
+            the last.</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term">An element that was read</dt>
 <dd class="listitem"><p class="para">Its start tag is its fragment if
             <code class="methodname">Source<wbr>.tag_of</code> still says what
@@ -617,8 +646,10 @@
       character beyond ASCII as its UTF-8. That happens to</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">every node that was not read: what was typed, laid in or
-          pasted;</p>
+<li class="listitem"><p class="para">every element, and every character, that was not read: what
+          was typed, laid in or pasted -- also where it is pasted from the
+          document itself, for the clipboard has the characters and not how
+          they were written;</p>
 </li>
 <li class="listitem"><p class="para">what is new in a text that was read, and the whole middle
           of a text whose old and new form are more than 200 steps of
@@ -630,8 +661,9 @@
 <li class="listitem"><p class="para">a start tag one of whose values refers to an entity, once
           any of its attributes is another;</p>
 </li>
-<li class="listitem"><p class="para">an element that was read through more than one file and
-          stands elsewhere now;</p>
+<li class="listitem"><p class="para">an element that was read through more than one file and stands
+          elsewhere now, and what a cut takes off a text that was read through
+          more than one;</p>
 </li>
 <li class="listitem"><p class="para">after a file came or went: whatever was not in the
           document then.</p>
@@ -738,8 +770,47 @@
         against what it must be, then takes the split back and holds it
         against the file read.</p>
 </section>
+<section id="dev-source-pieces" class="section">
+<h3 class="title"><span class="label">6.10.3. </span>Characters that were read are known wherever they stand, and whatever cuts a text or puts two together says so</h3>
+<p class="para"><span id="dev-source-pieces-indexterm-1" class="indexterm"></span>An element is known by its number, but a text is not: a step
+        that changes something in the middle of a text leaves its
+        characters in two nodes, and one that types a character before
+        the first leaves all of them in another node than the one that
+        was read. So the number of a text says nothing of its
+        characters, and nothing may be written "as the tree writes it"
+        because the node is a new one. What is asked is
+        <code class="property">origin</code> of the tree, and every procedure
+        that moves characters from one text to another carries it along
+        (<code class="methodname">Tree.runs_of</code>): today
+        <code class="methodname">Tree.cut</code>,
+        <code class="methodname">Tree.seam</code> and
+        <code class="methodname">Tree.copy_to</code>. A new one that does not
+        breaks nothing one sees on the page: the document is the same.
+        But the references, marked sections and comments behind the
+        place that was changed are lost from the file, written as the
+        characters they stand for, and a step taken back does not bring
+        them back, because the tree it brings back is the right
+        one.</p>
+<p class="para">A child of an element is held against the children the
+        element had by what it <em class="emphasis">stands for</em>
+        (<code class="methodname">Source<wbr>.stands_for</code>): a text that has
+        the characters of one that is no longer in the document stands
+        in its place, with what stood before it. The runs name the texts
+        of ONE reading. <code class="methodname">Source.hold</code> takes them
+        from every text of the tree before it says anew what was read;
+        a second reading that left the old ones would write the bytes of
+        another place.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>files.mjs</code> holds fifteen
+        changes that cut a text or put texts together, each against the
+        file it must be and against the file read once it is taken back;
+        then steps drawn by chance, one upon the other: what is written
+        is read as the same document, every character that was read as a
+        reference is one still, no comment is there twice.
+        <code class="function">test_source</code> makes two such changes, with
+        <code class="methodname">Session<wbr>.compact</code> between.</p>
+</section>
 <section id="dev-source-three" class="section">
-<h3 class="title"><span class="label">6.10.3. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</h3>
+<h3 class="title"><span class="label">6.10.4. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</h3>
 <p class="para"><span id="dev-source-three-indexterm-1" class="indexterm"></span><span id="dev-source-three-indexterm-2" class="indexterm"></span>Before files could be one element, the fragments from
         <code class="property">n_lead</code> to <code class="property">n_open</code> were
         simply what stood before a node. Since then they may be three
@@ -784,7 +855,7 @@
         were.</p>
 </section>
 <section id="dev-source-read" class="section">
-<h3 class="title"><span class="label">6.10.4. </span>Where a node ended and which file it was is asked of what was read, not of the tree</h3>
+<h3 class="title"><span class="label">6.10.5. </span>Where a node ended and which file it was is asked of what was read, not of the tree</h3>
 <p class="para"><span id="dev-source-read-indexterm-1" class="indexterm"></span><span id="dev-source-read-indexterm-2" class="indexterm"></span><code class="methodname">Source<wbr>.end_of</code>,
         <code class="methodname">Source<wbr>.module_at</code> and
         <code class="methodname">Source<wbr>.past_tail</code> are asked about nodes
@@ -815,7 +886,7 @@
         longer live.</p>
 </section>
 <section id="dev-source-target" class="section">
-<h3 class="title"><span class="label">6.10.5. </span>Nothing is appended that did not ask which file is being written</h3>
+<h3 class="title"><span class="label">6.10.6. </span>Nothing is appended that did not ask which file is being written</h3>
 <p class="para">One walk over the tree serves every file, so every place
         that appends to the output asks <code class="property">target</code>
         against <code class="property">want</code> first:
@@ -839,12 +910,13 @@
         a hundred texts ("one line of one file").</p>
 </section>
 <section id="dev-source-whole" class="section">
-<h3 class="title"><span class="label">6.10.6. </span>What was written as one thing is kept whole or not at all</h3>
+<h3 class="title"><span class="label">6.10.7. </span>What was written as one thing is kept whole or not at all</h3>
 <p class="para">A reference, a marked section and the end of a line are
         each several bytes for characters that cannot be cut out of
-        them. <code class="methodname">Source<wbr>.text_out</code> therefore looks
-        at every fragment <code class="constant">SF_WHOLE</code> before it
-        writes: if not all of its characters are kept, one behind the
+        them. <code class="methodname">Source<wbr>.text_out</code> and
+        <code class="methodname">Source<wbr>.piece_out</code> therefore look at every
+        fragment <code class="constant">SF_WHOLE</code> before they write:
+        if not all of its characters are kept, one behind the
         other, none of them is, and they are written as the tree writes
         them. A marked section in which one character was changed
         becomes plain text with references; an entity whose text was
@@ -855,7 +927,7 @@
         files.</p>
 </section>
 <section id="dev-source-single" class="section">
-<h3 class="title"><span class="label">6.10.7. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</h3>
+<h3 class="title"><span class="label">6.10.8. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</h3>
 <p class="para">A paragraph that is moved is written at its new place as
         the bytes it was read from -- that is what keeps a tag over two
         lines and a reference in it. It holds only if those bytes are
@@ -871,7 +943,7 @@
         (<a class="xref" href="dev-source.html#dev-source-modules">Section 6.5</a>).</p>
 </section>
 <section id="dev-source-again-read" class="section">
-<h3 class="title"><span class="label">6.10.8. </span>A file more or a file less is the files written and read again, never a source changed in place</h3>
+<h3 class="title"><span class="label">6.10.9. </span>A file more or a file less is the files written and read again, never a source changed in place</h3>
 <p class="para"><span id="dev-source-again-read-indexterm-1" class="indexterm"></span><span id="dev-source-again-read-indexterm-2" class="indexterm"></span>The tree is the same before and after, and the reader decides
         whether the files as they were written for the new state are
         that tree. This turns every fault of the writer in these
@@ -924,7 +996,7 @@
         join through the library a page has.</p>
 </section>
 <section id="dev-source-not-steps" class="section">
-<h3 class="title"><span class="label">6.10.9. </span>A file that comes or goes is no step of the document</h3>
+<h3 class="title"><span class="label">6.10.10. </span>A file that comes or goes is no step of the document</h3>
 <p class="para">Splitting, joining and naming anew leave the tree alone, so
         nothing of them is in the history: a step back does not take
         them back, the other command does. Two things must be told all
@@ -940,7 +1012,7 @@
         it.</p>
 </section>
 <section id="dev-source-names" class="section">
-<h3 class="title"><span class="label">6.10.10. </span>Whether a path is a file of the document is asked by the name from where the document lies</h3>
+<h3 class="title"><span class="label">6.10.11. </span>Whether a path is a file of the document is asked by the name from where the document lies</h3>
 <p class="para"><span id="dev-source-names-indexterm-1" class="indexterm"></span><span id="dev-source-names-indexterm-2" class="indexterm"></span>The path of a file is said two ways. The source has it as the
         parser resolved the entity (<code class="property">paths</code>): with
         or without the directory the document was opened from, with a
@@ -961,7 +1033,7 @@
         file of the document that it is none.</p>
 </section>
 <section id="dev-source-file-names" class="section">
-<h3 class="title"><span class="label">6.10.11. </span>The name of a file is held against names_file before anything is made of it</h3>
+<h3 class="title"><span class="label">6.10.12. </span>The name of a file is held against names_file before anything is made of it</h3>
 <p class="para"><span id="dev-source-file-names-indexterm-1" class="indexterm"></span>The name of a new file comes from a page, and it goes two
         ways: between the quotes of a declaration in the document's own
         file, and to whoever writes the file into the directory. So
@@ -980,7 +1052,7 @@
         are refused, each with <code class="constant">FS_NAME</code>.</p>
 </section>
 <section id="dev-source-live" class="section">
-<h3 class="title"><span class="label">6.10.12. </span>A file whose element went with the reference to it is not written</h3>
+<h3 class="title"><span class="label">6.10.13. </span>A file whose element went with the reference to it is not written</h3>
 <p class="para">Erasing a chapter that is a file must not empty the file on
         the disk: the step may be taken back, and until then the file
         is simply not a part of the document. So
@@ -1008,8 +1080,9 @@
             read; a character typed, a word beside a reference, two
             words in one text, a character in a marked section, markup
             characters typed, an attribute in a tag with blanks around
-            its sign, an element taken out with its line, a paragraph
-            split, the session compacted -- each the file it must be,
+            its sign, an element taken out with its line, a paragraph split,
+            an element laid into a text before a reference, the session
+            compacted -- each the file it must be,
             and taken back the file read.</p>
 </dd>
 </div>
@@ -1048,8 +1121,10 @@
       fixtures and a letter of three files are written as read; a
       character typed into texts all through each is one line of one
       file one byte longer, and taken back every file is as read; eleven
-      changes are each what they must be in the files; an element
-      becomes a file and is none again. Given a directory and a document
+      changes are each what they must be in the files; an element becomes a
+      file and is none again; a text cut in pieces and put together keeps
+      its references (<a class="xref" href="dev-source.html#dev-source-pieces">Section 6.10.3</a>).
+      Given a directory and a document
       of one's own, the same file says whether that document is held --
       with the reason, the file and the line where it is not -- and what
       opening and writing it cost:</p>

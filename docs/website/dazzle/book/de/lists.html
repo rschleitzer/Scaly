@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Listen und Rekursion – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="decisions.html" title="Kapitel 4. Entscheidungen">
+<link rel="next" href="quantities.html" title="Kapitel 6. Größen, Symbole und Schlüsselwörter">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../lists.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 5. Listen und Rekursion</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="decisions.html" title="Kapitel 4. Entscheidungen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="quantities.html" title="Kapitel 6. Größen, Symbole und Schlüsselwörter"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../lists.html">English</a></nav>
+</header>
+<main id="text">
+<section id="lists" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Listen und Rekursion</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="lists.html#lists-lists"><span class="label">5.1. </span>Listen</a></li>
+<li class="section"><a href="lists.html#lists-quote"><span class="label">5.2. </span>Eine Liste hinschreiben</a></li>
+<li class="section"><a href="lists.html#lists-parts"><span class="label">5.3. </span>Das erste Glied und der Rest</a></li>
+<li class="section"><a href="lists.html#lists-recursion"><span class="label">5.4. </span>Wiederholung ohne Schleifen</a></li>
+<li class="section"><a href="lists.html#lists-map"><span class="label">5.5. </span>Eine Prozedur für jedes Glied</a></li>
+<li class="section"><a href="lists.html#lists-loop"><span class="label">5.6. </span>Doch eine Schleife: das benannte <code class="literal">let</code></a></li>
+<li class="section"><a href="lists.html#lists-tables"><span class="label">5.7. </span>Listen als Tabellen</a></li>
+<li class="section"><a href="lists.html#lists-exercises"><span class="label">5.8. </span>Übungen</a></li>
+<li class="section"><a href="lists.html#lists-solutions"><span class="label">5.9. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para">Ein Dokument ist voll von Dingen, die zu mehreren auftreten: die
+    Punkte einer Liste, die Zeilen einer Tabelle, die Kapitel eines Buchs.
+    Für <span class="quote">„mehrere Dinge in einer Reihenfolge“</span> hat die
+    Ausdruckssprache eine einzige Struktur, die Liste, und eine einzige Art,
+    sie durchzugehen, und das ist keine Schleife. Dieses Kapitel führt beide
+    ein. Die Denkweise, die dafür nötig ist, ist das Einzige an DSSSL, was
+    Übung verlangt, und alles nach diesem Kapitel macht von dieser
+    Denkweise Gebrauch.</p>
+<section id="lists-lists" class="section">
+<h2 class="title"><span class="label">5.1. </span>Listen</h2>
+<p class="para">Eine <dfn class="firstterm">Liste</dfn><span id="lists-lists-indexterm-1" class="indexterm"></span> ist eine Folge von Werten. Die
+      Prozedur <span id="lists-lists-indexterm-2" class="indexterm"></span><code class="literal">list</code> bildet eine Liste aus ihren
+      Argumenten. Die Datei <code class="filename">lists.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                   ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(list <span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)  ==&#62; (<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)
+(list <span class="n">1</span> <span class="s">"two"</span> <span class="n">#t</span>)              ==&#62; (<span class="n">1</span> <span class="s">"two"</span> <span class="n">#t</span>)
+(list)                         ==&#62; ()
+(list (list <span class="n">1</span> <span class="n">2</span>) (list <span class="n">3</span> <span class="n">4</span>))   ==&#62; ((<span class="n">1</span> <span class="n">2</span>) (<span class="n">3</span> <span class="n">4</span>))
+(length (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))          ==&#62; <span class="n">3</span>
+(list-ref (list <span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span>) <span class="n">1</span>) ==&#62; <span class="s">"b"</span>
+(append (list <span class="n">1</span> <span class="n">2</span>) (list <span class="n">3</span>) (list <span class="n">4</span> <span class="n">5</span>)) ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span>)
+(reverse (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))         ==&#62; (<span class="n">3</span> <span class="n">2</span> <span class="n">1</span>)
+(member <span class="n">2</span> (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))        ==&#62; (<span class="n">2</span> <span class="n">3</span>)
+(member <span class="n">9</span> (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))        ==&#62; <span class="n">#f</span></code></pre>
+<p class="para">Die Satzmaschine zeigt eine Liste, indem sie ihre Glieder
+      zwischen Klammern schreibt, durch Leerzeichen getrennt. Die Glieder
+      dürfen von beliebiger und auch von verschiedener Art sein, und ein
+      Glied darf selbst eine Liste sein. Eine Liste ohne Glieder ist die
+      <dfn class="firstterm">leere Liste</dfn>; gezeigt wird sie als
+      <code class="literal">()</code>.</p>
+<p class="para"><span id="lists-lists-indexterm-3" class="indexterm"></span><code class="literal">length</code> zählt die Glieder,
+      <span id="lists-lists-indexterm-4" class="indexterm"></span><code class="literal">list<span class="nb">-r</span>ef</code> greift das Glied an einer Position heraus
+      (von 0 an gezählt, wie bei Zeichenketten), <span id="lists-lists-indexterm-5" class="indexterm"></span><code class="literal">append</code>
+      hängt Listen aneinander, <span id="lists-lists-indexterm-6" class="indexterm"></span><code class="literal">reverse</code> dreht eine Liste
+      um. <span id="lists-lists-indexterm-7" class="indexterm"></span><code class="literal">member</code> sucht einen Wert. Wird er gefunden,
+      so liefert es den Rest der Liste von dieser Stelle an, und das gilt
+      als wahr; sonst liefert es <code class="literal">#f</code>.</p>
+<p class="para">Keine dieser Prozeduren ändert eine Liste. <code class="literal">append</code>
+      und <code class="literal">reverse</code> liefern neue Listen und lassen ihre
+      Argumente, wie sie waren. Nichts kann eine Liste ändern, wenn sie
+      einmal gebildet ist, so wie nichts den Wert eines Namens ändern
+      kann.</p>
+</section>
+<section id="lists-quote" class="section">
+<h2 class="title"><span class="label">5.2. </span>Eine Liste hinschreiben</h2>
+<p class="para"><span id="lists-quote-indexterm-1" class="indexterm"></span><span id="lists-quote-indexterm-2" class="indexterm"></span>Eine Liste aus Konstanten lässt sich unmittelbar hinschreiben,
+      mit einem Apostroph davor. Die Datei
+      <code class="filename">quote.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">'(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                       ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+'(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)      ==&#62; (<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)
+'()                            ==&#62; ()
+(list <span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>)             ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+'(<span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>)                 ==&#62; (<span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>)
+(length '(<span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>))        ==&#62; <span class="n">3</span>
+(equal? '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>) (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)) ==&#62; <span class="n">#t</span></code></pre>
+<p class="para">Was der Apostroph bewirkt, heißt
+      <dfn class="firstterm">Quotierung</dfn>. Sie ist nötig, weil eine
+      hingeschriebene Liste genauso aussieht wie der Aufruf einer Prozedur:
+      Ohne den Apostroph wäre <code class="literal">(1 2 3)</code> der Versuch, die 1
+      aufzurufen. Die Quotierung weist die Satzmaschine an, das Folgende zu
+      nehmen, wie es dasteht, und es nicht auszuwerten.</p>
+<p class="para">Die vierte und die fünfte Zeile zeigen, was das heißt. In
+      <code class="literal">(list 1 (+ 1 1) 3)</code> werden die Argumente
+      ausgewertet, und das zweite Glied ist 2. In
+      <code class="literal">'(1 (+ 1 1) 3)</code> wird nichts ausgewertet: Das zweite
+      Glied ist selbst eine Liste mit den drei Gliedern
+      <code class="literal">+</code>, <code class="literal">1</code> und <code class="literal">1</code>.
+      Verwenden Sie die Quotierung für Listen aus Konstanten und
+      <code class="literal">list</code>, wenn die Glieder erst berechnet werden
+      sollen. Die leere Liste schreibt man gewöhnlich als
+      <code class="literal">'()</code>.</p>
+<p class="para">Der Quotierung sind Sie schon begegnet:
+      <code class="literal">'italic</code> und <code class="literal">'bold</code> in
+      <a class="xref" href="first-run.html">Kapitel 1, „Ein erster Lauf“</a> waren quotierte
+      Namen. Erklärt werden sie in <a class="xref" href="quantities.html">Kapitel 6, „Größen, Symbole und Schlüsselwörter“</a>.</p>
+</section>
+<section id="lists-parts" class="section">
+<h2 class="title"><span class="label">5.3. </span>Das erste Glied und der Rest</h2>
+<p class="para"><span id="lists-parts-indexterm-1" class="indexterm"></span>Alle Arbeit mit Listen beruht auf drei Prozeduren mit seltsamen
+      Namen. Die Datei <code class="filename">parts.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(car '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))                 ==&#62; <span class="n">1</span>
+(cdr '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))                 ==&#62; (<span class="n">2</span> <span class="n">3</span>)
+(car (cdr '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)))           ==&#62; <span class="n">2</span>
+(cdr '(<span class="n">3</span>))                     ==&#62; ()
+(null? '())                    ==&#62; <span class="n">#t</span>
+(null? '(<span class="n">3</span>))                   ==&#62; <span class="n">#f</span>
+(cons <span class="n">1</span> '(<span class="n">2</span> <span class="n">3</span>))                ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(cons <span class="n">3</span> '())                   ==&#62; (<span class="n">3</span>)
+(cons <span class="n">1</span> (cons <span class="n">2</span> (cons <span class="n">3</span> '()))) ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(cons '(<span class="n">1</span> <span class="n">2</span>) '(<span class="n">3</span> <span class="n">4</span>))           ==&#62; ((<span class="n">1</span> <span class="n">2</span>) <span class="n">3</span> <span class="n">4</span>)
+(cons <span class="n">1</span> <span class="n">2</span>)                     ==&#62; (<span class="n">1</span> . <span class="n">2</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="lists-parts-indexterm-2" class="indexterm"></span><code class="literal">car</code></dt>
+<dd class="listitem"><p class="para">liefert das erste Glied einer Liste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="lists-parts-indexterm-3" class="indexterm"></span><code class="literal">cdr</code></dt>
+<dd class="listitem"><p class="para">(gesprochen <span class="quote">„kudder“</span>) liefert den Rest: die
+            Liste ohne ihr erstes Glied. Der Rest einer Liste mit einem
+            einzigen Glied ist die leere Liste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="lists-parts-indexterm-4" class="indexterm"></span><code class="literal">cons</code></dt>
+<dd class="listitem"><p class="para">ist das Gegenstück zu den beiden: Es liefert die Liste,
+            deren erstes Glied sein erstes Argument ist und deren Rest sein
+            zweites.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Namen sind sechzig Jahre alt; <code class="literal">car</code> und
+      <code class="literal">cdr</code> waren Teile eines Maschinenworts auf dem
+      Rechner, für den Lisp zuerst geschrieben wurde. Lesen Sie sie als
+      <span class="quote">„erstes Glied“</span> und <span class="quote">„Rest“</span>.
+      <span id="lists-parts-indexterm-5" class="indexterm"></span><code class="literal">null?</code> ist das Prädikat, das fragt, ob eine Liste
+      leer ist. Weder <code class="literal">car</code> noch <code class="literal">cdr</code>
+      lässt sich auf die leere Liste anwenden; das ist ein Fehler.</p>
+<p class="para">Die neunte Zeile zeigt, was eine Liste im Grunde ist: eine Kette
+      von <code class="literal">cons</code>. Jedes davon enthält ein Glied und den
+      Rest, und am Ende steht die leere Liste. Der Wert, den ein
+      <code class="literal">cons</code> liefert, heißt <dfn class="firstterm">Paar</dfn><span id="lists-parts-indexterm-6" class="indexterm"></span>,
+      und die letzte Zeile zeigt ein Paar, dessen zweiter Teil keine Liste
+      ist. Die Satzmaschine schreibt es mit einem Punkt. Solche Paare haben
+      ihren Nutzen. Wenn Sie aber einen Punkt sehen, wo Sie eine Liste
+      erwartet haben, dann haben Sie <code class="literal">cons</code> als zweites
+      Argument etwas gegeben, was keine Liste ist; meistens sind die beiden
+      Argumente vertauscht.</p>
+</section>
+<section id="lists-recursion" class="section">
+<h2 class="title"><span class="label">5.4. </span>Wiederholung ohne Schleifen</h2>
+<p class="para"><span id="lists-recursion-indexterm-1" class="indexterm"></span>Wie addiert man die Zahlen einer Liste? In den meisten Sprachen
+      lautet die Antwort: mit einer Schleife. Man setzt eine Variable auf 0,
+      geht die Liste durch und addiert jedes Glied zu der Variablen. Diese
+      Antwort steht uns nicht offen. DSSSL hat keine Anweisung für
+      Schleifen, und es kann auch keine geben. Eine Schleife lebt nämlich
+      davon, dass sich von einer Runde zur nächsten etwas ändert, hier die
+      Variable mit der Summe, und in dieser Sprache lässt sich nichts ändern
+      (<a class="xref" href="definitions.html#definitions-once">Abschnitt 3.2</a>).</p>
+<p class="para">Der Ausweg besteht darin, nicht mehr zu überlegen, was mit der
+      Liste zu <em class="emphasis">tun</em> ist, sondern zu sagen, was ihre
+      Summe <em class="emphasis">ist</em>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Summe der leeren Liste ist 0.</p>
+</li>
+<li class="listitem"><p class="para">Die Summe jeder anderen Liste ist ihr erstes Glied plus die
+          Summe des Rests.</p>
+</li>
+</ul>
+</div>
+<p class="para">Diese beiden Sätze sind vollständig; mehr ist über Summen nicht
+      zu sagen. Sie sind zugleich ein Programm:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (sum numbers)
+  (<span class="k">if</span> (null? numbers)
+      <span class="n">0</span>
+      (+ (car numbers) (sum (cdr numbers)))))</code></pre>
+<p class="para">Die Definition von <code class="literal">sum</code> verwendet
+      <code class="literal">sum</code>. So etwas heißt
+      <dfn class="firstterm">Rekursion</dfn><span id="lists-recursion-indexterm-2" class="indexterm"></span>, und es ist kein Zirkelschluss, denn
+      das <code class="literal">sum</code> im Innern wird nach einer kürzeren Liste
+      gefragt. Verfolgen Sie <code class="literal">(sum '(1 2 3))</code>. Die Liste
+      ist nicht leer, also ist ihre Summe 1 plus
+      <code class="literal">(sum '(2 3))</code>. Das wiederum ist 2 plus
+      <code class="literal">(sum '(3))</code>; dieser Aufruf ergibt 3 plus
+      <code class="literal">(sum '())</code>, und der letzte ergibt 0. Das Ganze
+      ist also 1 + (2 + (3 + 0)), und das ist 6. Jeder Aufruf
+      wartet auf den, den er selbst ausgelöst hat, und der letzte, der mit
+      der leeren Liste, braucht keinen weiteren.</p>
+<p class="para">Jede Rekursion über eine Liste hat diese Gestalt, und Sie können
+      sie hinschreiben, noch bevor Sie wissen, was die Prozedur berechnen
+      soll:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (<var class="replaceable">name</var> items)
+  (<span class="k">if</span> (null? items)
+      <var class="replaceable">the answer for the empty list</var>
+      ... (car items) ... (<var class="replaceable">name</var> (cdr items)) ...))</code></pre>
+<p class="para">Um sie auszufüllen, genügen zwei Fragen. Wie lautet die
+      Antwort für die leere Liste? Und wenn Ihnen jemand die Antwort für den
+      Rest gäbe, wie kämen Sie von ihr und dem ersten Glied zur Antwort für
+      das Ganze? Die Datei
+      <code class="filename">recursion.dsl</code> enthält vier weitere Prozeduren,
+      die so entstanden sind:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (count items)
+  (<span class="k">if</span> (null? items)
+      <span class="n">0</span>
+      (+ <span class="n">1</span> (count (cdr items)))))
+
+(<span class="k">define</span> (squares numbers)
+  (<span class="k">if</span> (null? numbers)
+      '()
+      (cons (* (car numbers) (car numbers))
+            (squares (cdr numbers)))))
+
+(<span class="k">define</span> (join strings separator)
+  (<span class="k">cond</span> ((null? strings) <span class="s">""</span>)
+        ((null? (cdr strings)) (car strings))
+        (<span class="k">else</span> (string-append (car strings)
+                             separator
+                             (join (cdr strings) separator)))))</code></pre>
+<p class="para"><span id="lists-recursion-indexterm-3" class="indexterm"></span><code class="literal">count</code> ist <code class="literal">length</code>, von Hand
+      geschrieben. <code class="literal">squares</code> fasst eine Liste nicht zu
+      einem einzigen Wert zusammen, sondern bildet eine neue: Die Quadrate
+      der leeren Liste sind die leere Liste, und bei jeder anderen Liste
+      stellt <code class="literal">cons</code> das Quadrat des ersten Glieds vor die
+      Quadrate des Rests. <code class="literal">join</code> macht aus vielen
+      Zeichenketten eine einzige, mit einem Trenner dazwischen. Es hat zwei
+      einfache Fälle und nicht nur einen, weil ein Trenner zwischen zwei
+      Zeichenketten gehört und nicht hinter die letzte. Ein Stylesheet, das
+      Text erzeugt, kommt ohne diese Prozedur nicht aus;
+      <a class="xref" href="first-transformation.html">Kapitel 13, „Eine erste Transformation“</a> verwendet sie.</p>
+<p class="para">Eine Rekursion muss nicht über eine Liste laufen.
+      <code class="literal">count<span class="nb">-u</span>p</code> bildet eine Liste, indem es zählt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (count-up from to)
+  (<span class="k">if</span> (&#62; from to)
+      '()
+      (cons from (count-up (+ from <span class="n">1</span>) to))))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(sum '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))                 ==&#62; <span class="n">6</span>
+(sum '())                      ==&#62; <span class="n">0</span>
+(count '(<span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span> <span class="s">"d"</span>))     ==&#62; <span class="n">4</span>
+(squares '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>))           ==&#62; (<span class="n">1</span> <span class="n">4</span> <span class="n">9</span> <span class="n">16</span>)
+(join '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>) <span class="s">", "</span>) ==&#62; <span class="s">"flour, water, salt"</span>
+(join '(<span class="s">"flour"</span>) <span class="s">", "</span>)         ==&#62; <span class="s">"flour"</span>
+(join '() <span class="s">", "</span>)                ==&#62; <span class="s">""</span>
+(count-up <span class="n">1</span> <span class="n">10</span>)                ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span> <span class="n">6</span> <span class="n">7</span> <span class="n">8</span> <span class="n">9</span> <span class="n">10</span>)
+(sum (count-up <span class="n">1</span> <span class="n">100</span>))         ==&#62; <span class="n">5050</span>
+(sum (count-up <span class="n">1</span> <span class="n">100000</span>))      ==&#62; <span class="n">5000050000</span></code></pre>
+<p class="para">Die letzte Zeile soll zeigen, dass die Tiefe einer Rekursion
+      keine Sorge ist: Hunderttausend Aufrufe, die aufeinander warten,
+      machen der Satzmaschine nichts aus.</p>
+</section>
+<section id="lists-map" class="section">
+<h2 class="title"><span class="label">5.5. </span>Eine Prozedur für jedes Glied</h2>
+<p class="para"><span id="lists-map-indexterm-1" class="indexterm"></span>Was <code class="literal">squares</code> tut, wird ständig gebraucht: Es
+      bildet eine neue Liste, indem es mit jedem Glied einer alten dasselbe
+      tut. Die Sprache hat dafür eine Prozedur, <span id="lists-map-indexterm-2" class="indexterm"></span><code class="literal">map</code>. Sie
+      nimmt eine Prozedur und eine Liste und liefert die Liste der
+      Ergebnisse. Hier zahlt es sich aus, dass Prozeduren Werte sind
+      (<a class="xref" href="definitions.html#definitions-lambda">Abschnitt 3.4</a>). Die Datei
+      <code class="filename">map.dsl</code> definiert</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (square x) (* x x))
+
+(<span class="k">define</span> (shout s) (string-append s <span class="s">"!"</span>))</code></pre>
+<p class="para">und probiert aus:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(map square '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>))        ==&#62; (<span class="n">1</span> <span class="n">4</span> <span class="n">9</span> <span class="n">16</span>)
+(map shout '(<span class="s">"stir"</span> <span class="s">"bake"</span> <span class="s">"eat"</span>)) ==&#62; (<span class="s">"stir!"</span> <span class="s">"bake!"</span> <span class="s">"eat!"</span>)
+(map string-length '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)) ==&#62; (<span class="n">5</span> <span class="n">5</span> <span class="n">4</span>)
+(map (<span class="k">lambda</span> (n) (* n <span class="n">1.5</span>)) '(<span class="n">2</span> <span class="n">4</span> <span class="n">6</span>)) ==&#62; (<span class="n">3</span> <span class="n">6</span> <span class="n">9</span>)
+(map + '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>) '(<span class="n">10</span> <span class="n">20</span> <span class="n">30</span>))   ==&#62; (<span class="n">11</span> <span class="n">22</span> <span class="n">33</span>)
+(apply + '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))             ==&#62; <span class="n">6</span>
+(apply max '(<span class="n">3</span> <span class="n">9</span> <span class="n">4</span>))           ==&#62; <span class="n">9</span>
+(apply string-append '(<span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span>)) ==&#62; <span class="s">"abc"</span>
+(apply string-append (map shout '(<span class="s">"stir"</span> <span class="s">"bake"</span>))) ==&#62; <span class="s">"stir!bake!"</span></code></pre>
+<p class="para">Mit <code class="literal">map</code> ist <code class="literal">squares</code> nur noch
+      <code class="literal">(map square numbers)</code>. Bekommt
+      <code class="literal">map</code> mehrere Listen, so ruft es die Prozedur jeweils
+      mit einem Glied aus jeder Liste auf.</p>
+<p class="para"><span id="lists-map-indexterm-3" class="indexterm"></span><code class="literal">apply</code> ist die Brücke zwischen einer Liste und
+      den Argumenten eines Aufrufs: <code class="literal">(apply + '(1 2 3))</code>
+      ist dasselbe wie <code class="literal">(+ 1 2 3)</code>. So werden die Glieder
+      einer Liste addiert, verglichen oder aneinandergehängt, wenn die Liste
+      nicht im Voraus bekannt ist; <code class="literal">sum</code> wird damit zu
+      <code class="literal">(apply + numbers)</code>. Die letzte Zeile der
+      Datei zeigt ein Muster, das Sie sich merken sollten: aus jedem Glied
+      eine Zeichenkette bilden und dann alle aneinanderhängen.</p>
+<p class="para">Meistens werden Sie Rekursionen wie <code class="literal">squares</code>
+      nicht von Hand schreiben. Sie werden <code class="literal">map</code> und
+      <code class="literal">apply</code> verwenden und für die Teile eines Dokuments
+      die verwandten Prozeduren aus
+      <a class="xref" href="tree.html">Kapitel 7, „Das Dokument als Baum“</a>. Aber alle diese Prozeduren
+      sind so gebaut wie <code class="literal">squares</code>, und wenn keine von
+      ihnen passt, dann passen immer noch die zwei Fragen.</p>
+</section>
+<section id="lists-loop" class="section">
+<h2 class="title"><span class="label">5.6. </span>Doch eine Schleife: das benannte <code class="literal">let</code></h2>
+<p class="para"><span id="lists-loop-indexterm-1" class="indexterm"></span>Manchmal liegt es nahe, etwas mitzuführen, während man eine Liste
+      durchgeht oder zählt: eine laufende Summe, eine Position, das bisherige
+      Ergebnis. Das verlangt eine Hilfsprozedur mit einem Parameter mehr,
+      und die Sprache hat eine Kurzform, mit der sich eine solche Prozedur
+      dort schreiben lässt, wo sie gebraucht wird. Es ist ein
+      <span id="lists-loop-indexterm-2" class="indexterm"></span><code class="literal">let</code> mit einem Namen vor der Liste der lokalen
+      Namen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (sum-to n)
+  (<span class="k">let</span> loop ((i <span class="n">1</span>) (total <span class="n">0</span>))
+    (<span class="k">if</span> (&#62; i n)
+        total
+        (loop (+ i <span class="n">1</span>) (+ total i)))))</code></pre>
+<p class="para">Lesen Sie es so: Das <code class="literal">let</code> definiert eine lokale
+      Prozedur mit den Parametern <code class="literal">i</code> und
+      <code class="literal">total</code> und ruft sie sofort mit 1 und 0 auf. Hier
+      heißt sie <code class="literal">loop</code> (Schleife); den Namen dürfen Sie
+      wählen, dieser ist der übliche. Der Rumpf darf
+      <code class="literal">loop</code> mit neuen Werten wieder aufrufen. So läuft
+      <code class="literal">i</code> von 1 an aufwärts, <code class="literal">total</code>
+      sammelt die Summe, und sobald <code class="literal">i</code> über
+      <code class="literal">n</code> hinaus ist, ist die gesammelte Summe der Wert des
+      Ganzen.</p>
+<p class="para">Das sieht aus wie eine Schleife mit zwei Variablen, und Sie dürfen
+      es sich so vorstellen. Trotzdem wird nichts geändert: Jeder Aufruf von
+      <code class="literal">loop</code> hat sein eigenes <code class="literal">i</code> und sein
+      eigenes <code class="literal">total</code>. Die zweite Prozedur aus
+      <code class="filename">loop.dsl</code> geht auf diese Weise eine Liste durch
+      und baut dabei eine andere auf:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (backwards items)
+  (<span class="k">let</span> loop ((rest items) (done '()))
+    (<span class="k">if</span> (null? rest)
+        done
+        (loop (cdr rest) (cons (car rest) done)))))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(sum-to <span class="n">10</span>)                    ==&#62; <span class="n">55</span>
+(sum-to <span class="n">100</span>)                   ==&#62; <span class="n">5050</span>
+(backwards '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))           ==&#62; (<span class="n">3</span> <span class="n">2</span> <span class="n">1</span>)</code></pre>
+<p class="para">Sehen Sie sich jetzt noch einmal die Werkbank am Anfang einer
+      beliebigen Beispieldatei an. <code class="literal">try</code> nimmt seine
+      Argumente als eine einzige Liste entgegen
+      (<code class="literal">#!rest</code>) und geht sie mit einem benannten
+      <code class="literal">let</code> durch: Ist nichts mehr übrig, so endet es;
+      sonst meldet es den ersten Wert und macht mit dem Rest weiter.
+      <em class="emphasis">Womit</em> es endet, das
+      <code class="literal">(empty-<wbr>sosofo)</code>, erklärt
+      <a class="xref" href="rules.html">Kapitel 8, „Konstruktionsregeln“</a>.</p>
+</section>
+<section id="lists-tables" class="section">
+<h2 class="title"><span class="label">5.7. </span>Listen als Tabellen</h2>
+<p class="para"><span id="lists-tables-indexterm-1" class="indexterm"></span>Eine Liste von Listen ergibt eine kleine Tabelle, in der man
+      nachschlagen kann. Die Prozedur <span id="lists-tables-indexterm-2" class="indexterm"></span><code class="literal">assoc</code> durchsucht
+      eine solche Tabelle: Sie liefert das erste Glied, dessen eigenes
+      erstes Glied gleich dem gesuchten Wert ist, oder
+      <code class="literal">#f</code>. Die Datei <code class="filename">table.dsl</code> löst
+      mit einer Tabelle, was in <a class="xref" href="decisions.html#decisions-cond">Abschnitt 4.3</a> ein
+      <code class="literal">case</code> gelöst hat:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> unit-names
+  '((<span class="s">"g"</span>  <span class="s">"gram"</span>)
+    (<span class="s">"kg"</span> <span class="s">"kilogram"</span>)
+    (<span class="s">"ml"</span> <span class="s">"millilitre"</span>)))
+
+(<span class="k">define</span> (unit-name abbreviation)
+  (<span class="k">let</span> ((entry (assoc abbreviation unit-names)))
+    (<span class="k">if</span> entry
+        (car (cdr entry))
+        abbreviation)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(assoc <span class="s">"kg"</span> unit-names)        ==&#62; (<span class="s">"kg"</span> <span class="s">"kilogram"</span>)
+(assoc <span class="s">"cup"</span> unit-names)       ==&#62; <span class="n">#f</span>
+(unit-name <span class="s">"kg"</span>)               ==&#62; <span class="s">"kilogram"</span>
+(unit-name <span class="s">"cup"</span>)              ==&#62; <span class="s">"cup"</span>
+(map unit-name '(<span class="s">"g"</span> <span class="s">"ml"</span> <span class="s">"pinch"</span>)) ==&#62; (<span class="s">"gram"</span> <span class="s">"millilitre"</span> <span class="s">"pinch"</span>)</code></pre>
+<p class="para"><code class="literal">unit<span class="nb">-n</span>ame</code> zeigt, wie zwei Dinge aus den letzten
+      Kapiteln zusammenwirken: der lokale Name <code class="literal">entry</code>,
+      durch den die Tabelle nur einmal durchsucht wird, und das Ergebnis von
+      <code class="literal">assoc</code>, das als Bedingung dient. Eine Tabelle hat
+      gegenüber einem <code class="literal">case</code> einen Vorteil: Sie ist ein
+      Wert mit einem Namen. Man kann sie getrennt von der Prozedur
+      aufbewahren, die sie verwendet, oder sie dieser Prozedur
+      übergeben.</p>
+</section>
+<section id="lists-exercises" class="section">
+<h2 class="title"><span class="label">5.8. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">product</code>, das die Zahlen
+          einer Liste miteinander multipliziert. Was ist das Produkt der
+          leeren Liste?</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">longest</code>, das die Länge der
+          längsten Zeichenkette einer Liste liefert. Eine Rekursion ist
+          nicht nötig.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">keep</code>, das ein Prädikat und
+          eine Liste nimmt und die Liste derjenigen Glieder liefert, für die
+          das Prädikat wahr ist:
+          <code class="literal">(keep even? '(1 2 3 4 5 6))</code> soll
+          <code class="literal">(2 4 6)</code> ergeben. Diesmal gibt es drei
+          Fälle.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">repeat</code>, das eine
+          Zeichenkette so oft wiederholt, wie eine Zahl angibt, und daraus
+          eine einzige Zeichenkette bildet.</p>
+</li>
+<li class="listitem"><p class="para">Definieren Sie <code class="literal">numbered</code>, das den
+          Zeichenketten einer Liste <span class="quote">„1. “</span>,
+          <span class="quote">„2. “</span> und so weiter voranstellt. Ein benanntes
+          <code class="literal">let</code> kann die Nummer mitführen.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="lists-solutions" class="section">
+<h2 class="title"><span class="label">5.9. </span>Lösungen</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (product numbers)
+  (<span class="k">if</span> (null? numbers)
+      <span class="n">1</span>
+      (* (car numbers) (product (cdr numbers)))))
+
+(<span class="k">define</span> (longest strings)
+  (apply max (map string-length strings)))
+
+(<span class="k">define</span> (keep wanted? items)
+  (<span class="k">cond</span> ((null? items) '())
+        ((wanted? (car items))
+         (cons (car items) (keep wanted? (cdr items))))
+        (<span class="k">else</span> (keep wanted? (cdr items)))))
+
+(<span class="k">define</span> (repeat s times)
+  (<span class="k">if</span> (= times <span class="n">0</span>)
+      <span class="s">""</span>
+      (string-append s (repeat s (- times <span class="n">1</span>)))))
+
+(<span class="k">define</span> (numbered strings)
+  (<span class="k">let</span> loop ((rest strings) (n <span class="n">1</span>))
+    (<span class="k">if</span> (null? rest)
+        '()
+        (cons (string-append (number-&#62;string n) <span class="s">". "</span> (car rest))
+              (loop (cdr rest) (+ n <span class="n">1</span>))))))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(product '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span>))         ==&#62; <span class="n">120</span>
+(longest '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)) ==&#62; <span class="n">5</span>
+(keep even? '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span> <span class="n">6</span>))    ==&#62; (<span class="n">2</span> <span class="n">4</span> <span class="n">6</span>)
+(keep (<span class="k">lambda</span> (s) (&#62; (string-length s) <span class="n">4</span>)) '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>))
+  ==&#62; (<span class="s">"flour"</span> <span class="s">"water"</span>)
+(repeat <span class="s">"ab"</span> <span class="n">3</span>)                ==&#62; <span class="s">"ababab"</span>
+(numbered '(<span class="s">"Chop"</span> <span class="s">"Fry"</span> <span class="s">"Serve"</span>)) ==&#62; (<span class="s">"1. Chop"</span> <span class="s">"2. Fry"</span> <span class="s">"3. Serve"</span>)</code></pre>
+<p class="para">Das Produkt der leeren Liste ist 1, die Zahl, die beim
+      Multiplizieren nichts ändert, so wie 0 beim Addieren nichts ändert.
+      <code class="literal">numbered</code> verwendet sein <code class="literal">loop</code>
+      nach der ersten Art dieses Kapitels: Jeder Aufruf wartet auf den
+      nächsten und stellt seine Zeichenkette vor das, was zurückkommt.
+      Mitgeführt wird nur die Nummer.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="decisions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Entscheidungen</span></a><a rel="next" class="next" href="quantities.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Größen, Symbole und Schlüsselwörter</span></a></nav>
+</footer>
+</body>
+</html>

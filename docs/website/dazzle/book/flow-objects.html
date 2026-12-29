@@ -13,6 +13,7 @@
 <link rel="prev" href="processing.html" title="Chapter 15. Rules and the Processing Model">
 <link rel="next" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/flow-objects.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 16. Flow Objects</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/flow-objects.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="flow-objects" class="chapter">
@@ -255,18 +257,6 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
     <span class="a">type:</span> 'after
     (process-children)))
 
-(<span class="k">element</span> specimen
-  (<span class="k">make</span> simple-page-sequence
-    <span class="a">page-width:</span> <span class="n">148mm</span>
-    <span class="a">page-height:</span> <span class="n">105mm</span>
-    <span class="a">left-margin:</span> <span class="n">15mm</span>
-    <span class="a">right-margin:</span> <span class="n">15mm</span>
-    <span class="a">top-margin:</span> <span class="n">12mm</span>
-    <span class="a">bottom-margin:</span> <span class="n">12mm</span>
-    <span class="a">font-size:</span> <span class="n">11pt</span>
-    <span class="a">line-spacing:</span> <span class="n">14pt</span>
-    (process-children)))
-
 (<span class="k">element</span> s
   (<span class="k">make</span> score
     <span class="a">type:</span> 'through
@@ -278,13 +268,7 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
                    (element-with-id (attribute-string <span class="s">"to"</span>)))
     (<span class="k">make</span> sequence
       <span class="a">color:</span> (color rgb <span class="n">0</span> <span class="n">0</span> <span class="n">0.7</span>)
-      (process-children))))
-
-(<span class="k">element</span> address
-  (<span class="k">make</span> paragraph
-    <span class="a">space-after:</span> <span class="n">6pt</span>
-    <span class="a">start-indent:</span> <span class="n">10mm</span>
-    (process-children)))</code></pre>
+      (process-children))))</code></pre>
 <p class="para"><span id="flow-objects-specimen-inlined-indexterm-1" class="indexterm"></span>A <code class="literal">sequence</code> changes inherited
         characteristics for its content and nothing else. It is the flow
         object for everything in a line that differs only in font, size or
@@ -593,7 +577,7 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.x
 </ul>
 </div>
 <p class="para">What these classes are wanted for can mostly be had from the
-      classes that are drawn. A ground behind words in a line is
+      classes that are drawn. A ground behind the lines of a paragraph is
       <code class="literal">background-<wbr>color:</code>, as in the warning of the
       specimen; a line above and below is a pair of rules; and two things
       side by side are two cells of a row

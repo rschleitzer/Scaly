@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 7. Die Datei schreiben, und Seiten zweimal setzen – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="part-tour.html" title="Teil I. Ein Rundgang">
+<link rel="prev" href="navigation.html" title="Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen">
+<link rel="next" href="part-reference.html" title="Teil II. Referenz">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../twice.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-tour.html">Teil I. Ein Rundgang</a></li><li><span aria-current="page">Kapitel 7. Die Datei schreiben, und Seiten zweimal setzen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="navigation.html" title="Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-tour.html" title="Teil I. Ein Rundgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-reference.html" title="Teil II. Referenz"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../twice.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="twice" class="chapter">
+<h1 class="title"><span class="label">Kapitel 7. </span>Die Datei schreiben, und Seiten zweimal setzen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="twice.html#twice-clear"><span class="label">7.1. </span>Die Seiten noch einmal setzen</a></li>
+<li class="section"><a href="twice.html#twice-finish"><span class="label">7.2. </span>Die Datei als Bytes oder auf der Platte</a></li>
+<li class="section"><a href="twice.html#twice-on"><span class="label">7.3. </span>Wie es weitergeht</a></li>
+</ol>
+</nav>
+<p class="para">Bis zu seinem Ende teilt ein Programm dem Dokument nur mit, was auf
+    dessen Seiten steht. Dieses Kapitel handelt von diesem Ende – von der
+    Datei, als Bytes oder auf der Platte – und von einem Dokument, das
+    zweimal gesetzt werden muss, weil auf seinen Seiten etwas steht, das
+    erst bekannt ist, wenn alle gesetzt sind.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pdf <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span> <span class="s">"github.com/rschleitzer/pdf"</span>
+
+<span class="k">use</span> pdf.Font.PdfFont
+<span class="k">use</span> pdf.Document.PdfDocument
+
+<span class="c">; Three pages, each saying which of how many it is. How many there are is</span>
+<span class="c">; known when all are set: so they are set once to count, and once more.</span>
+<span class="k">procedure</span> pages(<span class="k">mutable</span> doc: ref[PdfDocument], total: int)
+{
+    <span class="k">let</span> font PdfFont.select(<span class="s">"Times"</span>, <span class="n">false</span>, <span class="n">false</span>)
+    <span class="k">var</span> n <span class="n">1</span>
+    <span class="k">while</span> n &#60;= <span class="n">3</span>
+    {
+        doc.begin_page(<span class="n">200000</span>, <span class="n">100000</span>)
+        doc.text(font, <span class="n">12000</span>, <span class="n">20000</span>, <span class="n">40000</span>, <span class="s">"A page of the tide table"</span>)
+        doc.text(font, <span class="n">9000</span>, <span class="n">20000</span>, <span class="n">85000</span>, <span class="s">"Page `n` of `total`"</span>)
+        doc.end_page()
+        n := n + <span class="n">1</span>
+    }
+}
+
+<span class="k">var</span> doc PdfDocument()
+doc.set_title(<span class="s">"Tide Table"</span>)
+pages(&#38;doc, <span class="n">0</span>)
+<span class="k">let</span> total doc.page_count()
+doc.clear()
+pages(&#38;doc, total)
+
+<span class="c">; the bytes of the file; a second finish answers the same bytes</span>
+<span class="k">let</span> bytes doc.finish()
+<span class="k">let</span> again doc.finish()
+print <span class="s">"`total` pages, `bytes.length` bytes, `again.length` when asked again"</span>
+<span class="k">if</span> doc.write(String(<span class="s">"twice.pdf"</span>))
+    print <span class="s">"written"</span></code></pre>
+<pre class="screen">
+3 pages, 1548 bytes, 1548 when asked again
+written</pre>
+<p class="para">Die Datei hat drei Seiten, jede mit einer Textzeile und darunter
+    <span class="quote">„Page 1 of 3“</span> (Seite 1 von 3), <span class="quote">„Page 2 of
+    3“</span>, <span class="quote">„Page 3 of 3“</span>.</p>
+<section id="twice-clear" class="section">
+<h2 class="title"><span class="label">7.1. </span>Die Seiten noch einmal setzen</h2>
+<p class="para"><span id="twice-clear-indexterm-1" class="indexterm"></span><span id="twice-clear-indexterm-2" class="indexterm"></span>Wie viele Seiten ein Dokument hat, ist erst bekannt, wenn die
+      letzte gesetzt ist, und schon auf der ersten soll das stehen. Einem
+      Programm, das ein Buch umbricht, geht es mit jedem Verweis auf eine
+      spätere Seite ebenso. Der Ausweg besteht darin, die Seiten zweimal
+      zu setzen: einmal, um zu sehen, wo alles zu stehen kommt, und noch
+      einmal mit diesem Wissen. <code class="function">page_count</code> liefert die
+      Zahl der bisherigen Seiten, und <code class="function">clear</code> vergisst
+      diese, sodass der zweite Durchgang mit einem leeren Dokument
+      beginnt.</p>
+<p class="para"><code class="function">clear</code> vergisst die Seiten mit allen ihren
+      Seitenelementen, die angenommenen Bilder, die Sprungziele, die Links,
+      die Seitenbezeichnungen und die Einträge der Gliederung. All das wird
+      im zweiten Durchgang mit denselben Aufrufen noch einmal angegeben.
+      Was für das Dokument als Ganzes gesagt wurde, bleibt: die übergebenen
+      Schriften – eine Schrift wird nur einmal gelesen, und ihre Nummer
+      bleibt gültig –, der Titel und wie viel von der Gliederung
+      aufgeklappt ist.</p>
+</section>
+<section id="twice-finish" class="section">
+<h2 class="title"><span class="label">7.2. </span>Die Datei als Bytes oder auf der Platte</h2>
+<p class="para"><span id="twice-finish-indexterm-1" class="indexterm"></span><span id="twice-finish-indexterm-2" class="indexterm"></span><code class="function">finish</code> erzeugt die Datei und liefert ihre
+      Bytes, für ein Programm, das sie selbst irgendwohin sendet.
+      <code class="function">write</code> tut dasselbe wie
+      <code class="function">finish</code> und schreibt die Bytes unter einem Pfad
+      in eine Datei; es antwortet mit falsch, wenn sich die Datei nicht
+      anlegen lässt. Ein Dokument ohne Seite ergibt keine Datei, die ein
+      PDF-Reader öffnet: <code class="function">finish</code> liefert dafür keine
+      Bytes, und <code class="function">write</code> antwortet mit falsch und legt
+      keine Datei an.</p>
+<p class="para">Die Datei wird nur einmal erzeugt. Ein zweites
+      <code class="function">finish</code> liefert wieder dieselben Bytes, wie das
+      Programm zeigt, und auch ein <code class="function">write</code> nach einem
+      <code class="function">finish</code> schreibt dieselben. Was ein Programm
+      danach noch setzt, ist nicht darin enthalten: Ein fertiges Dokument
+      nimmt nichts mehr an, bis <code class="function">clear</code> es für einen
+      weiteren Durchgang leert.</p>
+<p class="para"><span id="twice-finish-indexterm-3" class="indexterm"></span><span id="twice-finish-indexterm-4" class="indexterm"></span><code class="function">set_title</code> gibt dem Dokument seinen Titel.
+      Er steht in den Angaben der Datei über sich selbst, und ein Reader
+      zeigt ihn unter den Eigenschaften der Datei. Er kann jederzeit
+      angegeben werden, bevor die Datei erzeugt wird.</p>
+<pre class="screen">
+version 1.4
+bytes 1548 sum 40762
+pages 3
+page 1: 200 x 100 points, 96 bytes of content, 0 links
+page 2: 200 x 100 points, 96 bytes of content, 0 links
+page 3: 200 x 100 points, 96 bytes of content, 0 links
+font Times-Roman (standard)
+title "Tide Table"</pre>
+<p class="para">Neben dem Titel sagt die Datei nur eines über sich selbst: dass
+      das Paket sie erzeugt hat. Sie enthält kein Datum und keinen
+      Autor.</p>
+</section>
+<section id="twice-on" class="section">
+<h2 class="title"><span class="label">7.3. </span>Wie es weitergeht</h2>
+<p class="para">Der Rundgang hat das meiste von dem benutzt, was das Paket kann.
+      Die folgenden Kapitel sind die Referenz: <a class="xref" href="ref-units.html">Kapitel 8</a>
+      für die Zahlen; <a class="xref" href="ref-document.html">Kapitel 9</a> für jede Prozedur
+      eines Dokuments mit allen ihren Argumenten und ihrem Verhalten in
+      Grenzfällen; <a class="xref" href="ref-font.html">Kapitel 10</a> und
+      <a class="xref" href="ref-fontfiles.html">Kapitel 11</a> für die beiden Typen daneben;
+      <a class="xref" href="ref-fonts.html">Kapitel 12</a> und <a class="xref" href="ref-images.html">Kapitel 13</a> für das,
+      was von einer Schrift und von einem Bild in die Datei kommt; und
+      <a class="xref" href="not-here.html">Anhang A</a> für das, was das Paket nicht tut – vor
+      allem umbricht es Text nicht in Zeilen und Seiten. Ein Programm, das
+      dies braucht, baut es auf dem hier gezeigten Messen auf. So hält es
+      auch die Satzmaschine dazzle, deren PDF-Dateien mit diesem Paket
+      geschrieben werden.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="navigation.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Sprungziele, Links, Gliederung und Seitenbezeichnungen</span></a><a rel="next" class="next" href="part-reference.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. Referenz</span></a></nav>
+</footer>
+</body>
+</html>

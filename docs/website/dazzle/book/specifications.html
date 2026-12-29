@@ -13,6 +13,7 @@
 <link rel="prev" href="command-line.html" title="Chapter 33. The Command Line">
 <link rel="next" href="backends.html" title="Chapter 35. The Backends">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/specifications.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 34. Stylesheets as Documents</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="command-line.html" title="Chapter 33. The Command Line"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="backends.html" title="Chapter 35. The Backends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/specifications.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="specifications" class="chapter">
@@ -121,10 +123,10 @@ $ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
 <p class="para">Read as a description of a stylesheet: a
       <code class="literal">style-<wbr>sheet</code> holds one or more
       <code class="literal">style-<wbr>specification</code>s and, between and behind
-      them, <code class="literal">external-<wbr>specification</code>s. A specification
-      has an ID, may name others in <code class="literal">use</code>, and holds
-      one <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, whose content is
-      text: the expressions.</p>
+      them, <code class="literal">external-<wbr>specification</code>s. A specification may
+      have an ID, may name others in <code class="literal">use</code>, and holds one
+      <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, whose content is text:
+      the expressions.</p>
 <p class="para">The two letters <code class="literal">o o</code> behind the names of the
       first three elements say that their start tags and end tags may be
       left out where the parser can work them out. That is all there is
@@ -221,10 +223,7 @@ $ <kbd class="userinput">dazzle -t sgml -d raw.dsl xml.dcl note.xml</kbd>
 <p class="para">Such a file is handy for a quick trial and for a body that is
       full of angle brackets. It has none of what this chapter is about,
       no second specification, no <code class="literal">use</code>, no entities,
-      and no other DSSSL engine reads it. It also explains a trap of the
-      command line: a stylesheet file that does not exist is read as an
-      empty file of this kind, without a message
-      (<a class="xref" href="command-line.html#command-line-stylesheet">Section 33.3</a>).</p>
+      and no other DSSSL engine reads it.</p>
 </section>
 <section id="specifications-elements" class="section">
 <h2 class="title"><span class="label">34.2. </span>The elements and their attributes</h2>
@@ -847,19 +846,17 @@ that.&#60;/<span class="t">about</span>&#62;
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d literate.dsl xml.dcl note.xml</kbd>
 a note, &#38; nothing escaped</pre>
-<p class="para">The first six declarations are the same in every such
-      document type: a processing instruction that names the
-      architecture, its notation, the attributes that say where its
-      document type is and what its document element is called, and the
-      entity for that document type, which the engine's catalog
-      resolves. The rest is the document type itself.
-      <code class="literal">sheet</code> is the
-      <code class="literal">dsssl-<wbr>specification</code>, a
-      <code class="literal">part</code> a <code class="literal">style-<wbr>specification</code>,
-      and <code class="literal">code</code> a
-      <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>;
-      <code class="literal">about</code> is nothing to the engine. The bodies of
-      a part are put together in their order.</p>
+<p class="para">The first four declarations are the same in every such document
+      type: a processing instruction that names the architecture, its
+      notation, the attributes that say where its document type is and what
+      its document element is called, and the entity for that document type,
+      which the engine's catalog resolves. The rest is the document type
+      itself. <code class="literal">sheet</code> is the
+      <code class="literal">dsssl-<wbr>specification</code>, a <code class="literal">part</code> a
+      <code class="literal">style-<wbr>specification</code>, and <code class="literal">code</code> a
+      <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>; <code class="literal">about</code>
+      is nothing to the engine. The bodies of a part are put together in
+      their order.</p>
 <p class="para">The example makes use of a second freedom.
       <code class="literal">code</code> is declared with the content
       <code class="literal">CDATA</code>, in which nothing is markup but the end

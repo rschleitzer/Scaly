@@ -404,8 +404,8 @@
           a generic definition becomes one definition for every set of
           types it is used with, and every function gets the name the
           linker will see. What the program says wrongly is collected
-          as diagnostics; they are printed after this step, and the
-          compilation ends there
+          as diagnostics; they are printed after this step, and where
+          there are any the compilation ends there
           (<xref linkend="dev-planner-diagnostics"/>).</para>
       </listitem>
       <listitem>

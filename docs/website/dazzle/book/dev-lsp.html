@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-web.html" title="Chapter 17. The Programs for a Web Page">
 <link rel="next" href="part-dev-release.html" title="Part VI. Releases and the Books">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-lsp.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-around.html">Part V. Around the Engine</a></li><li><span aria-current="page">Chapter 18. The Language Server</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-web.html" title="Chapter 17. The Programs for a Web Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-around.html" title="Part V. Around the Engine"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-lsp.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-lsp" class="chapter">
@@ -120,9 +122,10 @@
       with the status 1. A server that sits and waits for an editor is
       no answer to a mistyped option.</p>
 <p class="para">In every case <code class="function">main</code> first makes the
-      <code class="classname">Knowledge</code>, then a
-      <code class="classname">Workspace</code> around it, and for the server
-      calls <code class="methodname">server.run</code>, which answers
+      <code class="classname">Knowledge</code>. Where there are files to read it
+      then makes a <code class="classname">Workspace</code> around it, and for
+      the server calls <code class="methodname">server.run</code>, which
+      answers
       messages until the one that ends it.</p>
 <p class="para">The server's own version, which it answers an editor's first
       request with beside its name, is one line of its own in the
@@ -287,7 +290,8 @@
       them on the machine this chapter was written on.</p>
 <p class="para">What a problem is, and how grave, follows the engine
       (<a class="xref" href="dev-lsp.html#dev-lsp-no-false-error">Section 18.8.6</a>). The severities are
-      the protocol's: 1 an error, 2 a warning, 3 a note. Each has a
+      the protocol's: 1 an error, 2 a warning, 3 a note, 4 a hint. Each
+      has a
       <code class="literal">code</code>, a short name such as
       <code class="literal">unknown-<wbr>class</code> or
       <code class="literal">markup-<wbr>in-<wbr>string</code>, by which the fixes and the
@@ -361,8 +365,8 @@
       <code class="literal">symbols</code>, <code class="literal">characters</code>,
       <code class="literal">external-<wbr>procedures</code> and
       <code class="literal">extensions</code>. An entry of
-      <code class="literal">names</code> has a <code class="literal">name</code> and one
-      of <code class="literal">form</code>, <code class="literal">procedure</code>,
+      <code class="literal">names</code> has a <code class="literal">name</code> and one or
+      more of <code class="literal">form</code>, <code class="literal">procedure</code>,
       <code class="literal">class</code>, <code class="literal">inherited</code>:</p>
 <pre class="programlisting">
 <code class="language-json">{<span class="s">"name"</span>: <span class="s">"paragraph"</span>, <span class="s">"class"</span>: {<span class="s">"characteristics"</span>:
@@ -631,7 +635,7 @@ code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode direc
         a characteristic from a table of its own,
         <code class="methodname">Knowledge<wbr>.set_<wbr>under</code>.</p>
 <p class="para">Without the entry there, every line of a stylesheet that
-        sets such a characteristic carries a note saying it does
+        sets such a characteristic carries a hint saying it does
         nothing, which is false and which an editor shows at each of
         them. <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> holds the
         table against the engine: each characteristic of that kind is

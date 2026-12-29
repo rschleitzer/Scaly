@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil III. Transformation und Codegenerierung – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="page-description.html" title="Kapitel 24. Die Seitenbeschreibung">
+<link rel="next" href="prototype.html" title="Kapitel 25. Ein Prototyp, ein Modell und ein Metamodell">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../transformation.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Teil III. Transformation und Codegenerierung</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="page-description.html" title="Kapitel 24. Die Seitenbeschreibung"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="prototype.html" title="Kapitel 25. Ein Prototyp, ein Modell und ein Metamodell"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../transformation.html">English</a></nav>
+</header>
+<main id="text">
+<section id="transformation" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil III. </span>Transformation und Codegenerierung</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="prototype.html"><span class="label">Kapitel 25. </span>Ein Prototyp, ein Modell und ein Metamodell</a><ol>
+<li class="section"><a href="prototype.html#prototype-task"><span class="label">25.1. </span>Die Aufgabe</a></li>
+<li class="section"><a href="prototype.html#prototype-reference"><span class="label">25.2. </span>Zuerst kommt der Prototyp</a></li>
+<li class="section"><a href="prototype.html#prototype-varies"><span class="label">25.3. </span>Was variiert</a></li>
+<li class="section"><a href="prototype.html#prototype-model"><span class="label">25.4. </span>Das Modell vor dem Metamodell</a></li>
+<li class="section"><a href="prototype.html#prototype-metamodel"><span class="label">25.5. </span>Das Metamodell, Deklaration für Deklaration</a></li>
+<li class="section"><a href="prototype.html#prototype-checked"><span class="label">25.6. </span>Wozu das Metamodell gut ist</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="template.html"><span class="label">Kapitel 26. </span>Von der Vorlage zum Generator</a><ol>
+<li class="section"><a href="template.html#template-nothing"><span class="label">26.1. </span>Ein Generator, der nichts tut</a></li>
+<li class="section"><a href="template.html#template-file"><span class="label">26.2. </span>Eine leere Datei</a></li>
+<li class="section"><a href="template.html#template-procedures"><span class="label">26.3. </span>Der umständliche Teil bekommt einen Namen</a></li>
+<li class="section"><a href="template.html#template-modules"><span class="label">26.4. </span>Module</a></li>
+<li class="section"><a href="template.html#template-paste"><span class="label">26.5. </span>Die Vorlage: eine Datei als eine Zeichenkette</a></li>
+<li class="section"><a href="template.html#template-cut"><span class="label">26.6. </span>Die Zeichenkette aufschneiden</a></li>
+<li class="section"><a href="template.html#template-repeated"><span class="label">26.7. </span>Ein Teil, der sich wiederholt</a></li>
+<li class="section"><a href="template.html#template-inline"><span class="label">26.8. </span>Zurück an seinen Platz</a></li>
+<li class="section"><a href="template.html#template-names"><span class="label">26.9. </span>Feste Namen aus dem Modell</a></li>
+<li class="section"><a href="template.html#template-quotes"><span class="label">26.10. </span>Anführungszeichen und umgekehrte Schrägstriche</a></li>
+<li class="section"><a href="template.html#template-markup"><span class="label">26.11. </span>Eine Vorlage, die Markup ist</a></li>
+<li class="section"><a href="template.html#template-exercise"><span class="label">26.12. </span>Eine Übung</a></li>
+<li class="section"><a href="template.html#template-switch"><span class="label">26.13. </span>Neben der Referenz und dann an ihrer Stelle</a></li>
+<li class="section"><a href="template.html#template-directory"><span class="label">26.14. </span>Was die Satzmaschine dafür hat</a></li>
+<li class="section"><a href="template.html#template-method"><span class="label">26.15. </span>Die Methode im Rückblick</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="extending.html"><span class="label">Kapitel 27. </span>Das Modell erweitern</a><ol>
+<li class="section"><a href="extending.html#extending-model"><span class="label">27.1. </span>Ein neuer Datensatz und neue Typen</a></li>
+<li class="section"><a href="extending.html#extending-types"><span class="label">27.2. </span>Das Metamodell lernt die Typen</a></li>
+<li class="section"><a href="extending.html#extending-breaks"><span class="label">27.3. </span>Das Erzeugte läuft nicht</a></li>
+<li class="section"><a href="extending.html#extending-taken"><span class="label">27.4. </span>Das Erzeugte wird zur Referenz</a></li>
+<li class="section"><a href="extending.html#extending-hand"><span class="label">27.5. </span>Eine Beziehung, zuerst von Hand</a></li>
+<li class="section"><a href="extending.html#extending-ids"><span class="label">27.6. </span>Das Metamodell: etwas, worauf man verweisen kann</a></li>
+<li class="section"><a href="extending.html#extending-loop"><span class="label">27.7. </span>Eine Schleife, die zu viel durchläuft</a></li>
+<li class="section"><a href="extending.html#extending-swallowed"><span class="label">27.8. </span>Ein Filter, der etwas verschluckt</a></li>
+<li class="section"><a href="extending.html#extending-case"><span class="label">27.9. </span>Der Typ eines Verweises</a></li>
+<li class="section"><a href="extending.html#extending-apply-to"><span class="label">27.10. </span>Vor der dritten Kopie</a></li>
+<li class="section"><a href="extending.html#extending-lists"><span class="label">27.11. </span>Die Listen</a></li>
+<li class="section"><a href="extending.html#extending-whole"><span class="label">27.12. </span>Der Generator, wie er jetzt dasteht</a></li>
+<li class="section"><a href="extending.html#extending-on"><span class="label">27.13. </span>Wie es weitergeht</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="transform-backend.html"><span class="label">Kapitel 28. </span>Das Transformations-Backend</a><ol>
+<li class="section"><a href="transform-backend.html#transform-backend-names"><span class="label">28.1. </span>Ein Backend, fünf Namen</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-classes"><span class="label">28.2. </span>Die Flow-Objekt-Klassen</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-copy"><span class="label">28.3. </span>Ein Dokument kopieren</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-escaping"><span class="label">28.4. </span>Wie Text geschrieben wird</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-lines"><span class="label">28.5. </span>Zeilenenden</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-encoding"><span class="label">28.6. </span>Zeichen und Kodierungen</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-limits"><span class="label">28.7. </span>Was das Backend nicht tut</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="files.html"><span class="label">Kapitel 29. </span>Dateien schreiben</a><ol>
+<li class="section"><a href="files.html#files-model"><span class="label">29.1. </span>Das Modell dieses Teils</a></li>
+<li class="section"><a href="files.html#files-entity"><span class="label">29.2. </span>Eine Datei, und was nicht in ihr steht</a></li>
+<li class="section"><a href="files.html#files-names"><span class="label">29.3. </span>Namen aus dem Modell</a></li>
+<li class="section"><a href="files.html#files-directory"><span class="label">29.4. </span>Verzeichnisse</a></li>
+<li class="section"><a href="files.html#files-beside"><span class="label">29.5. </span>Eine Datei neben der Ausgabe</a></li>
+<li class="section"><a href="files.html#files-stale"><span class="label">29.6. </span>Dateien, die nicht mehr erzeugt werden</a></li>
+<li class="section"><a href="files.html#files-apart"><span class="label">29.7. </span>Erzeugter Code und von Hand geschriebener Code</a></li>
+<li class="section"><a href="files.html#files-bytes"><span class="label">29.8. </span>Zeilenenden und Kodierung</a></li>
+<li class="section"><a href="files.html#files-exercises"><span class="label">29.9. </span>Übungen</a></li>
+<li class="section"><a href="files.html#files-solutions"><span class="label">29.10. </span>Lösungen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="models.html"><span class="label">Kapitel 30. </span>Modelle in XML</a><ol>
+<li class="section"><a href="models.html#models-what"><span class="label">30.1. </span>Was in ein Modell gehört</a></li>
+<li class="section"><a href="models.html#models-dtd"><span class="label">30.2. </span>Der Dokumenttyp übernimmt die erste Prüfung</a></li>
+<li class="section"><a href="models.html#models-layer"><span class="label">30.3. </span>Das Modell durch eine Schicht lesen</a></li>
+<li class="section"><a href="models.html#models-files"><span class="label">30.4. </span>Ein Modell in mehreren Dateien</a></li>
+<li class="section"><a href="models.html#models-check"><span class="label">30.5. </span>Prüfen, was der Dokumenttyp nicht ausdrücken kann</a></li>
+<li class="section"><a href="models.html#models-exercises"><span class="label">30.6. </span>Übungen</a></li>
+<li class="section"><a href="models.html#models-solutions"><span class="label">30.7. </span>Lösungen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="generators.html"><span class="label">Kapitel 31. </span>Einen Generator schreiben</a><ol>
+<li class="section"><a href="generators.html#generators-lines"><span class="label">31.1. </span>In der Zeile Zeichenketten, außerhalb Sosofos</a></li>
+<li class="section"><a href="generators.html#generators-types"><span class="label">31.2. </span>Von den Wörtern des Modells zu denen der Zielsprache</a></li>
+<li class="section"><a href="generators.html#generators-language"><span class="label">31.3. </span>Großbuchstaben brauchen eine Sprache</a></li>
+<li class="section"><a href="generators.html#generators-names"><span class="label">31.4. </span>Namen nach der Konvention der Zielsprache</a></li>
+<li class="section"><a href="generators.html#generators-reserved"><span class="label">31.5. </span>Reservierte Wörter</a></li>
+<li class="section"><a href="generators.html#generators-escaping"><span class="label">31.6. </span>Maskieren für die Zielsprache</a></li>
+<li class="section"><a href="generators.html#generators-separators"><span class="label">31.7. </span>Trenner</a></li>
+<li class="section"><a href="generators.html#generators-typescript"><span class="label">31.8. </span>Der Generator: TypeScript</a></li>
+<li class="section"><a href="generators.html#generators-sql"><span class="label">31.9. </span>Der Generator: SQL</a></li>
+<li class="section"><a href="generators.html#generators-whole"><span class="label">31.10. </span>Der Generator: die Dateien</a></li>
+<li class="section"><a href="generators.html#generators-blocks"><span class="label">31.11. </span>Blöcke als Listen von Zeilen</a></li>
+<li class="section"><a href="generators.html#generators-sorted"><span class="label">31.12. </span>Eine sortierte Liste</a></li>
+<li class="section"><a href="generators.html#generators-exercises"><span class="label">31.13. </span>Übungen</a></li>
+<li class="section"><a href="generators.html#generators-solutions"><span class="label">31.14. </span>Lösungen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="patterns.html"><span class="label">Kapitel 32. </span>Muster und Grenzen</a><ol>
+<li class="section"><a href="patterns.html#patterns-parts"><span class="label">32.1. </span>Die vier Teile eines Generators</a></li>
+<li class="section"><a href="patterns.html#patterns-specifications"><span class="label">32.2. </span>Spezifikationen, die Spezifikationen verwenden</a></li>
+<li class="section"><a href="patterns.html#patterns-choosing"><span class="label">32.3. </span>Einem Lauf mitteilen, was er schreiben soll</a></li>
+<li class="section"><a href="patterns.html#patterns-fixed"><span class="label">32.4. </span>Fester Text aus einer Datei</a></li>
+<li class="section"><a href="patterns.html#patterns-once"><span class="label">32.5. </span>Einmal berechnen, dann weiterreichen</a></li>
+<li class="section"><a href="patterns.html#patterns-size"><span class="label">32.6. </span>Große Modelle</a></li>
+<li class="section"><a href="patterns.html#patterns-testing"><span class="label">32.7. </span>Einen Generator testen</a></li>
+<li class="section"><a href="patterns.html#patterns-build"><span class="label">32.8. </span>Ein Generator in einem Build</a></li>
+<li class="section"><a href="patterns.html#patterns-document"><span class="label">32.9. </span>Dasselbe Modell als Dokument</a></li>
+<li class="section"><a href="patterns.html#patterns-wrong"><span class="label">32.10. </span>Wann DSSSL das falsche Werkzeug ist</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="page-description.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 24. Die Seitenbeschreibung</span></a><a rel="next" class="next" href="prototype.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 25. Ein Prototyp, ein Modell und ein Metamodell</span></a></nav>
+</footer>
+</body>
+</html>

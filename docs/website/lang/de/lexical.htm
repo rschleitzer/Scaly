@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 15. Lexikalische Struktur – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="reference.htm" title="Teil IV. Sprachreferenz">
+<link rel="prev" href="reference.htm" title="Teil IV. Sprachreferenz">
+<link rel="next" href="types.htm" title="Kapitel 16. Das Typsystem">
+<link rel="index" href="index-index.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../lexical.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-user.htm">Benutzerhandbuch</a></li><li><a href="reference.htm">Teil IV. Sprachreferenz</a></li><li><span aria-current="page">Kapitel 15. Lexikalische Struktur</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.htm" data-book="1" data-label="Stichwort suchen"><a href="index-index.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="reference.htm" title="Teil IV. Sprachreferenz"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.htm" title="Teil IV. Sprachreferenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="types.htm" title="Kapitel 16. Das Typsystem"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../lexical.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-user.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="lexical" class="chapter">
+<h1 class="title"><span class="label">Kapitel 15. </span>Lexikalische Struktur</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="lexical.htm#lex-overview"><span class="label">15.1. </span>Überblick</a></li>
+<li class="section"><a href="lexical.htm#lex-whitespace"><span class="label">15.2. </span>Leerraum und Zeilenumbrüche</a></li>
+<li class="section"><a href="lexical.htm#lex-comments"><span class="label">15.3. </span>Kommentare</a></li>
+<li class="section"><a href="lexical.htm#lex-literals"><span class="label">15.4. </span>Literale</a><ol>
+<li class="section"><a href="lexical.htm#lex-integers"><span class="label">15.4.1. </span>Ganzzahlige Literale</a></li>
+<li class="section"><a href="lexical.htm#lex-floats"><span class="label">15.4.2. </span>Gleitkommaliterale</a></li>
+<li class="section"><a href="lexical.htm#lex-strings"><span class="label">15.4.3. </span>Zeichenkettenliterale</a></li>
+<li class="section"><a href="lexical.htm#lex-characters"><span class="label">15.4.4. </span>Zeichenliterale</a></li>
+<li class="section"><a href="lexical.htm#lex-booleans"><span class="label">15.4.5. </span>Boolesche Literale</a></li>
+</ol>
+</li>
+<li class="section"><a href="lexical.htm#lex-operators"><span class="label">15.5. </span>Operatoren und besondere Symbole</a><ol>
+<li class="section"><a href="lexical.htm#lex-equals"><span class="label">15.5.1. </span>Das Gleichheitszeichen</a></li>
+</ol>
+</li>
+<li class="section"><a href="lexical.htm#lex-identifiers"><span class="label">15.6. </span>Bezeichner</a></li>
+</ol>
+</nav>
+<section id="lex-overview" class="section">
+<h2 class="title"><span class="label">15.1. </span>Überblick</h2>
+<p class="para">Dieses Kapitel beschreibt die lexikalische Struktur von Scaly: wie
+      Quelltext in Tokens zerlegt wird. Der Lexer macht aus einer Folge von
+      Zeichen eine Folge von Tokens, die dann der Parser verarbeitet.</p>
+</section>
+<section id="lex-whitespace" class="section">
+<h2 class="title"><span class="label">15.2. </span>Leerraum und Zeilenumbrüche</h2>
+<p class="para">Leerraum (Leerzeichen, Tabulator) trennt Tokens und hat sonst keine
+      Bedeutung. <span id="lex-whitespace-indexterm-1" class="indexterm"></span>Zeilenumbrüche dagegen gehören in Scaly zur Syntax – sie
+      können Anweisungen und Deklarationen beenden.</p>
+<p class="para">Sollen mehrere Anweisungen in einer Zeile stehen, kann ein
+      Doppelpunkt (<code class="literal">:</code>) <span id="lex-whitespace-indexterm-2" class="indexterm"></span>den Zeilenumbruch ersetzen.</p>
+</section>
+<section id="lex-comments" class="section">
+<h2 class="title"><span class="label">15.3. </span>Kommentare</h2>
+<p class="para"><span id="lex-comments-indexterm-1" class="indexterm"></span><span id="lex-comments-indexterm-2" class="indexterm"></span>Scaly kennt zwei Formen von Kommentaren:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Einzeilige Kommentare</em> beginnen mit einem
+        Semikolon (<code class="literal">;</code>) und reichen bis zum Ende der
+        Zeile.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Mehrzeilige Kommentare</em> beginnen mit
+        <code class="literal">;*</code> und enden mit <code class="literal">*;</code>.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code>
+; This is a single-line comment
+
+;* This is a
+   multi-line comment *;
+    </code></pre>
+</section>
+<section id="lex-literals" class="section">
+<h2 class="title"><span class="label">15.4. </span>Literale</h2>
+<section id="lex-integers" class="section">
+<h3 class="title"><span class="label">15.4.1. </span>Ganzzahlige Literale</h3>
+<p class="para"><span id="ix.literals" class="indexterm"></span>Ganzzahlige Literale stehen für ganze Zahlen. Sie können dezimal
+        oder hexadezimal geschrieben werden.</p>
+<pre class="programlisting">
+<code>
+42        ; decimal
+0x2A      ; hexadecimal (same value)
+      </code></pre>
+</section>
+<section id="lex-floats" class="section">
+<h3 class="title"><span class="label">15.4.2. </span>Gleitkommaliterale</h3>
+<p class="para">Gleitkommaliterale stehen für Dezimalzahlen mit
+        Nachkommastellen oder einem Exponenten.</p>
+<pre class="programlisting">
+<code>
+3.14159       ; pi
+2.5e10        ; scientific notation
+1.0e-5        ; small number
+      </code></pre>
+</section>
+<section id="lex-strings" class="section">
+<h3 class="title"><span class="label">15.4.3. </span>Zeichenkettenliterale</h3>
+<p class="para"><span id="lex-strings-indexterm-1" class="indexterm"></span><span id="lex-strings-indexterm-2" class="indexterm"></span>Zeichenkettenliterale stehen in doppelten Anführungszeichen.
+        Diese Escape-Sequenzen gibt es: <code class="literal">\"</code>,
+        <code class="literal">\\</code>, <code class="literal">\'</code>, <code class="literal">\n</code>,
+        <code class="literal">\r</code>, <code class="literal">\t</code>, <code class="literal">\0</code>
+        und <code class="literal">\uXXXX</code> (vier hexadezimale Ziffern, kodiert als
+        UTF-8).</p>
+<pre class="programlisting">
+<code>
+"Hello, World!"
+"Line 1\nLine 2"      ; with newline escape
+"Tab:\tValue"         ; with tab
+"Quote: \"nested\""   ; escaped quotes
+"\u0041"            ; Unicode escape - the letter A
+      </code></pre>
+<p class="para">Eine Zeichenkette kann ohne besondere Syntax über mehrere Zeilen
+        gehen – die Zeilenumbrüche gehören dann einfach zu ihrem
+        Inhalt:</p>
+<pre class="programlisting">
+<code>
+"This is a string
+that spans multiple
+lines."
+      </code></pre>
+<p class="para"><span id="lex-strings-indexterm-3" class="indexterm"></span><span id="lex-strings-indexterm-4" class="indexterm"></span>Backticks in einer Zeichenkette betten einen Ausdruck ein: Die
+        Zeichenkette wird aus ihren Teilen zusammengesetzt, und jeder
+        eingebettete Wert wird in der Textform seines Typs geschrieben – ein
+        <code class="literal">String</code>, ein <code class="literal">char</code>, die Bytes
+        eines <code class="literal">Slice[u8]</code>, eine ganze Zahl, ein
+        <code class="literal">bool</code> oder eine Gleitkommazahl, letztere als
+        kürzester Text, der beim Einlesen wieder dieselbe Zahl ergibt. Ein
+        Wert eines anderen Typs muss innerhalb der Backticks umgewandelt
+        werden, und <code class="literal">\`</code> schreibt den Backtick
+        selbst.</p>
+<pre class="programlisting">
+<code>
+let n 42
+let x 0.1
+"The answer is `n`, not `n + 1`, and x is `x`"
+                      ; The answer is 42, not 43, and x is 0.1
+      </code></pre>
+<p class="para">Innerhalb der Backticks werden die Anführungszeichen einer
+        Zeichenkette maskiert, denn ein unmaskiertes würde die umgebende
+        Zeichenkette beenden:
+        <code class="literal">"a `twice(\"ab\")` b"</code>.</p>
+<p class="para"><span id="lex-strings-indexterm-5" class="indexterm"></span><span id="lex-strings-indexterm-6" class="indexterm"></span>Ein Parameter, der die Bytes eines Textes aufnimmt, ist ein
+        <code class="literal">Slice[u8]</code>, eine Sicht, die nichts besitzt. Eine
+        Zeichenkette wird ihm als ihre Sicht übergeben: Ein Literal ist von
+        Anfang an diese Sicht, und ein <code class="literal">String</code> – eine
+        Variable, ein Feld, eine mit Backticks zusammengesetzte Zeichenkette
+        – wird so übergeben, wie <code class="literal">s.as_slice()</code> ihn
+        übergäbe, und zwar für die Dauer des Aufrufs. Bei einer Bindung oder
+        einem Feld vom Typ <code class="literal">Slice[u8]</code> muss die Umwandlung
+        ausgeschrieben werden.</p>
+<pre class="programlisting">
+<code>
+function vowels(text: Slice[u8]) returns int
+    ...
+let name String("Ada")
+vowels(name)                    ; the view of name
+vowels("hello, `name`")         ; the view of the string built here
+let v: Slice[u8] name.as_slice()
+      </code></pre>
+</section>
+<section id="lex-characters" class="section">
+<h3 class="title"><span class="label">15.4.4. </span>Zeichenliterale</h3>
+<p class="para"><span id="lex-characters-indexterm-1" class="indexterm"></span>Ein Zeichen wird überall dort, wo ein <code class="literal">char</code>
+        erwartet wird, als Zeichenkettenliteral mit einem einzigen
+        Zeichen geschrieben – bei einem Parameter vom Typ
+        <code class="literal">char</code>, einer Bindung mit Typangabe oder der
+        Typumwandlung <code class="literal">as char</code>. Eine Escape-Sequenz zählt
+        als ein Zeichen.</p>
+<pre class="programlisting">
+<code>
+let a: char "a"        ; lowercase a
+let nl "\n" as char    ; newline character
+      </code></pre>
+</section>
+<section id="lex-booleans" class="section">
+<h3 class="title"><span class="label">15.4.5. </span>Boolesche Literale</h3>
+<p class="para"><span id="lex-booleans-indexterm-1" class="indexterm"></span><span id="lex-booleans-indexterm-2" class="indexterm"></span><span id="lex-booleans-indexterm-3" class="indexterm"></span>Die booleschen Literale sind <code class="literal">true</code> und
+        <code class="literal">false</code>.</p>
+<pre class="programlisting">
+<code>
+true
+false
+      </code></pre>
+</section>
+</section>
+<section id="lex-operators" class="section">
+<h2 class="title"><span class="label">15.5. </span>Operatoren und besondere Symbole</h2>
+<section id="lex-equals" class="section">
+<h3 class="title"><span class="label">15.5.1. </span>Das Gleichheitszeichen</h3>
+<p class="para"><span id="lex-equals-indexterm-1" class="indexterm"></span><span id="lex-equals-indexterm-2" class="indexterm"></span>Anders als viele Programmiersprachen behält Scaly das
+        Gleichheitszeichen (<code class="literal">=</code>) allein dem Vergleich auf
+        Gleichheit vor. Für die Deklaration von Variablen und für Zuweisungen
+        wird es <em class="emphasis">nicht</em> verwendet.</p>
+<pre class="programlisting">
+<code>
+; Variable declaration (NO equals sign)
+var x 42                  ; declares x with value 42
+let y: i32 100            ; with type annotation
+
+; Assignment (its own sign)
+x := 43                   ; assigns 43 to x
+
+; Equality comparison
+if x = 43                 ; tests if x equals 43
+    print "x is 43"
+      </code></pre>
+<p class="para">Damit entfällt die klassische Verwechslung von Zuweisung und
+        Vergleich, die in Sprachen nach dem Vorbild von C zu Fehlern führt
+        (<code class="literal">if (x = 42)</code> gegenüber
+        <code class="literal">if (x == 42)</code>).</p>
+<aside class="note" role="note">
+<p class="title">Anmerkung</p>
+<p class="para">Weil <code class="literal">=</code> ein Operator wie jeder andere ist,
+          könnte die Standardbibliothek einen unären Operator
+          <code class="literal">=</code> definieren, der sein Argument unverändert
+          zurückgibt. Dann ließe sich <code class="literal">let x = 42</code> als
+          <code class="literal">let x (= 42)</code> parsen – für alle, denen die
+          herkömmliche Schreibweise von Deklarationen lieber ist.</p>
+</aside>
+</section>
+</section>
+<section id="lex-identifiers" class="section">
+<h2 class="title"><span class="label">15.6. </span>Bezeichner</h2>
+<p class="para"><span id="lex-identifiers-indexterm-1" class="indexterm"></span>Bezeichner benennen Variablen, Funktionen, Typen und anderes. Scaly
+      kennt drei Formen von Bezeichnern:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Alphanumerische Bezeichner</em> beginnen mit
+        einem Buchstaben, auf den Buchstaben, Ziffern oder Unterstriche
+        folgen.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Operatorbezeichner</em> bestehen aus
+        Operatorzeichen wie <code class="literal">+</code>, <code class="literal">-</code>,
+        <code class="literal">*</code>, <code class="literal">/</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Zeichenkettenbezeichner</em> <span id="lex-identifiers-indexterm-2" class="indexterm"></span>stehen in einfachen
+        Anführungszeichen und können beliebige Zeichen enthalten.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code>
+myVariable        ; alphanumeric
+calculate_total   ; with underscore
+++                ; operator identifier
+'my identifier'   ; string identifier (with spaces)
+    </code></pre>
+<p class="para">Die Form eines Bezeichners entscheidet für sich allein nicht, was er
+      benennt. Der Name einer Variablen, einer Funktion oder eines Operators
+      kann jede der drei Formen haben; ein Name aus Operatorzeichen wie
+      <code class="literal">++</code> kann eine gewöhnliche Funktion benennen, und ein
+      Zeichenkettenbezeichner wie <code class="literal">'divided by'</code> einen
+      Operator. Was ein Name bezeichnet, legt seine Deklaration fest und nicht
+      seine Schreibweise (siehe das Kapitel über Definitionen).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="reference.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil IV. Sprachreferenz</span></a><a rel="next" class="next" href="types.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 16. Das Typsystem</span></a></nav>
+</footer>
+</body>
+</html>

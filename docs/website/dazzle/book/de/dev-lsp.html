@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 18. Der Sprachserver – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine">
+<link rel="prev" href="dev-web.html" title="Kapitel 17. Die Programme für eine Webseite">
+<link rel="next" href="part-dev-release.html" title="Teil VI. Releases und die Bücher">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-lsp.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-around.html">Teil V. Rund um die Satzmaschine</a></li><li><span aria-current="page">Kapitel 18. Der Sprachserver</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-web.html" title="Kapitel 17. Die Programme für eine Webseite"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-around.html" title="Teil V. Rund um die Satzmaschine"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-release.html" title="Teil VI. Releases und die Bücher"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-lsp.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-lsp" class="chapter">
+<h1 class="title"><span class="label">Kapitel 18. </span>Der Sprachserver</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-lsp.html#dev-lsp-program"><span class="label">18.1. </span>Das Programm</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-modules"><span class="label">18.2. </span>Die Module</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-message"><span class="label">18.3. </span>Wie eine Nachricht beantwortet wird</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-knowledge"><span class="label">18.4. </span>Was er von der Sprache weiß</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-engine"><span class="label">18.5. </span>Wie die Satzmaschine gestartet wird</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-page"><span class="label">18.6. </span>Der Server in einer Webseite</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-extension"><span class="label">18.7. </span>Die Erweiterung für Visual Studio Code</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-rules"><span class="label">18.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-lsp.html#dev-lsp-asks-engine"><span class="label">18.8.1. </span>Was der Server von der Sprache weiß, erfragt er bei der Satzmaschine</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-extensions-list"><span class="label">18.8.2. </span>Ein Name, den die Satzmaschine bindet, steht in <code class="classname">Extensions</code></a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-set-under"><span class="label">18.8.3. </span>„Die Satzmaschine macht nichts daraus“ meldet der Server nur, wenn kein Backend das Merkmal liest</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-extension-entries"><span class="label">18.8.4. </span>Eine Klasse einer Erweiterung wird an ihrem öffentlichen Bezeichner erkannt, nicht an einem Namen</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-sgml-first"><span class="label">18.8.5. </span>Ein Stylesheet wird als SGML gelesen, bevor es als Ausdrücke gelesen wird</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-no-false-error"><span class="label">18.8.6. </span>Kein Fehler, wo die Satzmaschine keinen findet</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-never-stops"><span class="label">18.8.7. </span>Der Leser bleibt nie stehen, und der Server auch nicht</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-file-page"><span class="label">18.8.8. </span>Was von einer Datei aufbewahrt wird, liegt auf der Speicherseite dieser Datei</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-one-spelling"><span class="label">18.8.9. </span>Ein Pfad wird in einer einzigen Schreibweise aufbewahrt</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-one-protocol"><span class="label">18.8.10. </span>Es gibt nur ein Protokoll: Programm und Bibliothek antworten mit derselben Prozedur</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-starts"><span class="label">18.8.11. </span>Wer ein Programm startet, fragt <code class="property">starts</code></a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-system"><span class="label">18.8.12. </span>Ein Quelltext dient jedem System, und die Satzmaschine wird über eine Datei gestartet</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-behind"><span class="label">18.8.13. </span>Was die Satzmaschine gefunden hat, wird erst nach der Antwort gemeldet</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-kept-messages"><span class="label">18.8.14. </span><code class="classname">Server</code> merkt sich aus den Nachrichten, was ihm mitgeteilt wurde</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-knowledge-shape"><span class="label">18.8.15. </span>Was <code class="option"><span class="nb">--k</span>nowledge</code> ausgibt, behält seine Gestalt</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-markup-args"><span class="label">18.8.16. </span>Markup zwischen den Datenwerten einer Liste ist selbst kein Datenwert</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-indent"><span class="label">18.8.17. </span>Das Einrücken ändert nur den Leerraum, mit dem eine Zeile beginnt</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-entry-thin"><span class="label">18.8.18. </span>Der Einstieg der Erweiterung startet den Server und entscheidet nichts über DSSSL</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-left"><span class="label">18.9. </span>Was noch offen ist</a></li>
+<li class="section"><a href="dev-lsp.html#dev-lsp-tests"><span class="label">18.10. </span>Die Tests, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-lsp-indexterm-1" class="indexterm"></span><span id="dev-lsp-indexterm-2" class="indexterm"></span><b class="command">dssslls</b> ist das dritte Programm dieses
+    Repositorys: ein Sprachserver für DSSSL-Stylesheets, wie die
+    Satzmaschine sie liest. Ein Editor startet ihn und übergibt ihm den
+    Text eines Stylesheets, während er getippt wird. Dafür erfährt der
+    Editor, welche Probleme dieser Text hat, wo ein Name definiert ist und
+    was an der Schreibmarke stehen kann. Was der Server für alle leistet,
+    die ein Stylesheet schreiben, steht in einem Kapitel des
+    Benutzerhandbuchs (<a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“ im Buch <cite>Benutzerhandbuch</cite></a>). Dieses Kapitel
+    beschreibt, wie er gebaut ist: ein Paket aus 13 Modulen in
+    <code class="filename">packages/<wbr>dssslls/</code>, in das die Satzmaschine
+    gelinkt ist; derselbe Server als Bibliothek für eine Webseite
+    (<code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>,
+    <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>); die Erweiterung, die ihn in
+    Visual Studio Code startet (<code class="filename">editors/<wbr>vscode/</code>);
+    und die Suiten, die über das Protokoll mit ihm sprechen
+    (<code class="filename">tests<span class="nb">/l</span>sp/</code>).</p>
+<p class="para">Eine Entscheidung prägt das alles: Der Server beschreibt DSSSL
+    nicht ein zweites Mal. Wie eine Prozedur heißt und wie viele Argumente
+    sie annimmt, welche Flow-Objekt-Klassen es gibt und welche Merkmale
+    jede hat, was eine Erweiterung mit welchem Backend ist: Nach all dem
+    fragt er beim Start die Satzmaschine, indem er einen Interpreter
+    erzeugt und dessen Tabellen liest. Deshalb kann der Server über die
+    Sprache nicht anderer Meinung sein als die Satzmaschine, und eine neue
+    Prozedur kennt er mit seinem nächsten Build.</p>
+<section id="dev-lsp-program" class="section">
+<h2 class="title"><span class="label">18.1. </span>Das Programm</h2>
+<p class="para"><span id="dev-lsp-program-indexterm-1" class="indexterm"></span>Das Programm ist die Funktion <code class="function">main</code> in der
+      einzigen Programmdatei des Pakets; der Server ist das Paket. Es gibt
+      vier Arten, das Programm zu starten:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 70%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><b class="command">dssslls</b></td>
+<td class="entry">der Server, über Standardeingabe und Standardausgabe;
+              <code class="option"><span class="nb">--s</span>tdio</code>, das manche Editoren hinzufügen,
+              bedeutet dasselbe</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dsssll<span class="nb">s --k</span>nowledge</b></td>
+<td class="entry">gibt als JSON aus, was der Server von der Satzmaschine
+              über die Sprache erfahren hat, und endet
+              (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge">Abschnitt 18.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dsssll<span class="nb">s --s</span>tudy <var class="replaceable">Datei</var></b></td>
+<td class="entry">liest die Spezifikation, zu der die Datei gehört, und
+              gibt drei Zeilen aus: ihre Hauptdatei; wie viele Dateien,
+              Bytes, Tokens, Definitionen, Namen und Mängel sie hat; und
+              wie viele Millisekunden das Lesen gedauert hat. Ein
+              Messinstrument für ein Stylesheet, das langsam
+              erscheint</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">dsssll<span class="nb">s --h</span>elp</b></td>
+<td class="entry">zeigt diese vier Aufrufe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Bei allem anderen gibt das Programm eine Meldung auf der
+      Standardfehlerausgabe aus und endet mit Status 1. Ein Server, der
+      dasitzt und auf einen Editor wartet, ist keine Antwort auf eine
+      vertippte Option.</p>
+<p class="para">In jedem Fall erzeugt <code class="function">main</code> zuerst das
+      <code class="classname">Knowledge</code>. Wenn Dateien zu lesen sind,
+      erzeugt die Funktion damit einen <code class="classname">Workspace</code>.
+      Für den Server ruft sie <code class="methodname">server.run</code> auf, und
+      diese Prozedur beantwortet Nachrichten bis zu der, die den Server
+      beendet.</p>
+<p class="para">Seine eigene Version nennt der Server neben seinem Namen, wenn
+      er die erste Anfrage eines Editors beantwortet. Sie steht in einer
+      eigenen Zeile im Modul <code class="literal">server</code>
+      (<code class="function">dssslls_<wbr>version</code>).
+      <code class="filename">tools/<wbr>next-<wbr>version.sh</code> schreibt diese Zeile neu,
+      wenn das Paket seine nächste Version bekommt, und
+      <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> sichert, dass dort
+      dieselbe Version steht wie im Namen des Verzeichnisses, in dem das
+      Paket liegt (<a class="xref" href="dev-release.html#dev-release-versions">Abschnitt 19.7</a>).</p>
+</section>
+<section id="dev-lsp-modules" class="section">
+<h2 class="title"><span class="label">18.2. </span>Die Module</h2>
+<p class="para"><span id="dev-lsp-modules-indexterm-1" class="indexterm"></span>Das Paket deklariert die Pakete <code class="literal">scaly</code>,
+      <code class="literal">json</code>, <code class="literal">opensp</code> und
+      <code class="literal">dazzle</code>. Es hat die folgenden Module, hier in der
+      Reihenfolge, in der eine Nachricht sie durchläuft:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">rpc</code></dt>
+<dd class="listitem"><p class="para">eine Nachricht hinter einem Kopf
+            <code class="literal">Content-<wbr>Length</code>, von der Standardeingabe
+            gelesen (<code class="methodname">rpc.read_<wbr>message</code>) und auf
+            die Standardausgabe geschrieben
+            (<code class="methodname">rpc.write_<wbr>message</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">server</code></dt>
+<dd class="listitem"><p class="para">die Nachrichten des Protokolls und die Antwort auf jede:
+            was der Editor mitteilt
+            (<code class="methodname">server<wbr>.notified</code>), was er fragt
+            (<code class="methodname">server<wbr>.asked</code>), die Probleme einer
+            Datei, die der Server ungefragt meldet
+            (<code class="methodname">server<wbr>.publish</code>), die Einstellungen
+            und die Satzmaschine, als Programm gestartet
+            (<code class="methodname">server<wbr>.engine</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">tx</code></dt>
+<dd class="listitem"><p class="para">Bytes, Namen, Zeilen und Positionen. Ein Text wird als
+            Folge seiner UTF-8-Bytes gehalten, und eine Stelle darin ist
+            ein Offset. Das Protokoll gibt eine Stelle dagegen als Zeile
+            an und als Anzahl von UTF-16-Codeeinheiten in dieser Zeile;
+            dieses Modul rechnet zwischen beidem um. Es sorgt auch dafür,
+            dass ein Pfad nur eine Schreibweise hat
+            (<a class="xref" href="dev-lsp.html#dev-lsp-one-spelling">Abschnitt 18.8.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">reader</code></dt>
+<dd class="listitem"><p class="para">ein Stylesheet, gelesen, wie es dasteht. Eine
+            Spezifikation ist ein SGML-Dokument, dessen Rumpf in der
+            Ausdruckssprache geschrieben ist, und der Leser liest beides
+            in einem Durchgang: die Dokumenttypdeklaration mit ihren
+            Entitäten, die Tags und die Tokens der Ausdrücke. Das Ergebnis
+            ist eine einzige flache Liste von <code class="classname">Tok</code>,
+            in der jede öffnende Klammer die Klammer kennt, die sie
+            schließt. Was der Leser nicht lesen kann, wird ein
+            <code class="classname">Flaw</code> mit seiner Stelle, und dahinter
+            liest er weiter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">study</code></dt>
+<dd class="listitem"><p class="para">was eine Datei definiert und welche Namen sie nennt. Ein
+            einziger Durchgang durch die Tokens notiert jede Definition
+            der obersten Ebene (<code class="classname">Def</code>) und jeden
+            Namen mit der Rolle, die er spielt
+            (<code class="classname">Use</code>: eine Variable, die um ihn herum
+            gebunden ist, ein Name, der der Spezifikation überlassen
+            bleibt, die Klasse eines <code class="literal">make</code>, ein
+            Schlüsselwort, ein Modus, ein Element eines Musters). Das
+            Ergebnis ist eine <code class="classname">FileInfo</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">sheet</code></dt>
+<dd class="listitem"><p class="para">die Dateien einer Spezifikation zusammengenommen. Ein
+            <code class="classname">Workspace</code> bewahrt jede gelesene Datei
+            und jede Spezifikation (<code class="classname">Sheet</code>) auf: die
+            Hauptdatei und was sie über Entitäten hereinholt,
+            Parameterentitäten, die weitere deklarieren, externe
+            Spezifikationen, die über Kataloge gefunden werden, und einen
+            gemeinsamen Index dessen, was sie alle definieren.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">names</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">NameIndex</code>, der vom Hash eines
+            Namens zu einer Nummer führt. Er enthält keine Namen; wer ihn
+            fragt, vergleicht die Kandidaten selbst.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">knowledge</code></dt>
+<dd class="listitem"><p class="para">was die Satzmaschine von der Sprache weiß, von ihr selbst
+            erfragt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">answers</code></dt>
+<dd class="listitem"><p class="para">was über eine Datei gesagt wird: ihre Probleme
+            (<code class="methodname">answers<wbr>.problems</code>), Definitionen und
+            Verwendungen, das Umbenennen, die Gliederung, das Einklappen,
+            die Tokens nach ihrer Bedeutung.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">assist</code></dt>
+<dd class="listitem"><p class="para">was beim Schreiben angeboten wird: Vervollständigung,
+            Hover-Anzeige, die Argumente eines Aufrufs, Einrückung
+            (<code class="methodname">assist<wbr>.format</code>), Korrekturen
+            (<code class="methodname">assist<wbr>.actions</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">notes</code></dt>
+<dd class="listitem"><p class="para">jeweils eine Zeile dazu, wofür ein Name der Sprache da
+            ist. Das sind die eigenen Worte des Servers, und nur an dieser
+            Stelle ist in ihm etwas über die Sprache von Hand
+            aufgeschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">dtd</code></dt>
+<dd class="listitem"><p class="para">die Namen der Elemente und Attribute aus dem Dokumenttyp
+            des eingestellten Dokuments. Die Deklarationen werden nur für
+            diese Namen gelesen. Das Modul liest, es ist kein Parser: Was
+            ein markierter Abschnitt weglässt, nimmt es trotzdem
+            auf.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">calls</code></dt>
+<dd class="listitem"><p class="para">von wem eine Prozedur aufgerufen wird und wen sie selbst
+            aufruft.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-lsp-message" class="section">
+<h2 class="title"><span class="label">18.3. </span>Wie eine Nachricht beantwortet wird</h2>
+<p class="para"><span id="dev-lsp-message-indexterm-1" class="indexterm"></span><code class="methodname">server<wbr>.process_one</code> liest eine Nachricht
+      und übergibt, was hinter ihrem Kopf stand, an
+      <code class="methodname">server<wbr>.answer</code>. Diese Prozedur ist für eine
+      Nachricht der ganze Server, und auch eine Webseite ruft sie auf
+      (<a class="xref" href="dev-lsp.html#dev-lsp-one-protocol">Abschnitt 18.8.10</a>). Eine Nachricht ohne
+      <code class="literal">id</code> teilt etwas mit: dass ein Text geöffnet,
+      geändert, gespeichert oder geschlossen wurde, dass sich Dateien auf
+      der Platte geändert haben, neue Einstellungen, das Ende. Eine
+      Nachricht mit <code class="literal">id</code> ist eine Anfrage. Die Antwort ist
+      ein Ergebnis oder, wenn die Anfrage nicht erfüllt werden kann, ein
+      Fehler, der den Grund nennt.</p>
+<p class="para">Ein Tastendruck kostet Folgendes. Der geänderte Text tritt an die
+      Stelle des bisherigen Texts der Datei
+      (<code class="methodname">Workspace.put</code>): Diese eine Datei wird neu
+      gelesen und untersucht. Die Spezifikation, zu der sie gehört
+      (<code class="methodname">Workspace<wbr>.sheet_of</code>), wird auf den neuesten
+      Stand gebracht (<code class="methodname">Workspace<wbr>.fresh</code>). Hat der
+      Tastendruck geändert, was die Datei hereinholt, dann wird die
+      Spezifikation neu aufgebaut. Andernfalls entsteht nur der Index der
+      Definitionen neu, aus dem, was für jede Datei an Definitionen
+      notiert ist. Danach werden die Probleme aller offenen Dateien der
+      Spezifikation ermittelt und gemeldet, denn eine Definition, die in
+      einer Datei wegfällt, ist in einer anderen ein unbekannter Name. Als
+      die 75 Dateien der DocBook-Stylesheets für den Druck offen waren,
+      dauerte das bei einem Tastendruck in der größten von ihnen zwölf
+      Millisekunden, auf dem Rechner, auf dem dieses Kapitel geschrieben
+      wurde.</p>
+<p class="para">Was ein Problem ist und wie schwer es wiegt, richtet sich nach
+      der Satzmaschine (<a class="xref" href="dev-lsp.html#dev-lsp-no-false-error">Abschnitt 18.8.6</a>). Die
+      Schweregrade sind die des Protokolls: 1 ein Fehler, 2 eine Warnung,
+      3 eine Information, 4 ein Hinweis. Jedes Problem hat einen
+      <code class="literal">code</code>, einen kurzen Namen wie
+      <code class="literal">unknown-<wbr>class</code> oder
+      <code class="literal">markup-<wbr>in-<wbr>string</code>, an dem die Korrekturen und die
+      Tests es erkennen.</p>
+<p class="para">Zwei Anfragen sind dem Server eigen, im Programm wie im
+      Modul. <code class="literal">dsssl/<wbr>files</code> liefert die Dateien der
+      Spezifikation, zu der eine Datei gehört, die Hauptdatei zuerst.
+      <code class="literal">dsssl/<wbr>rules</code> liefert die Stellen der Regeln, die
+      für ein Element mit einem bestimmten Namen geschrieben sind, in
+      allen Dateien der Spezifikation.</p>
+</section>
+<section id="dev-lsp-knowledge" class="section">
+<h2 class="title"><span class="label">18.4. </span>Was er von der Sprache weiß</h2>
+<p class="para"><span id="dev-lsp-knowledge-indexterm-1" class="indexterm"></span><span id="dev-lsp-knowledge-indexterm-2" class="indexterm"></span><code class="methodname">Knowledge.make</code> erzeugt einen Interpreter,
+      wie die Satzmaschine ihn für ein Stylesheet erzeugt, und geht die
+      Tabelle der Bezeichner dieses Interpreters einmal durch. Zu jedem
+      Namen wird notiert, was die Satzmaschine an ihn bindet
+      (<code class="classname">Known</code>): eine Spezialform, eine Prozedur mit ihren erforderlichen und optionalen
+      Argumenten, eine Flow-Objekt-Klasse mit den Merkmalen, die ihr selbst
+      gehören, ein geerbtes Merkmal mit seiner Art und seinem Anfangswert.
+      Einige Prozeduren definiert die Satzmaschine in der Sprache selbst,
+      in dem Prolog, den sie vor jedem Stylesheet liest. Diese Prozeduren
+      liest der Server mit seinem eigenen Leser aus dem Prolog
+      (<code class="methodname">Knowledge<wbr>.prolog</code>). Die Maßeinheiten, die
+      benannten Zeichen, die Symbole und die öffentlichen Bezeichner der
+      Prozeduren werden wie die Namen aus dem Interpreter gelesen.</p>
+<p class="para">Ein Name ist ein einziger Eintrag der Tabelle, was immer er auch
+      bedeutet: Der Eintrag gibt als Menge von Arten an, was der Name ist.
+      Darauf kommt es an, wenn als Letztes der Prolog gelesen wird. Ein
+      Schlüsselwort, das von einer Klasse einer Erweiterung angenommen
+      wird, steht dann schon als Name in der Tabelle, und
+      <code class="literal">source</code> ist ein
+      solches Schlüsselwort und zugleich eine Prozedur des Prologs. Bei
+      einer Prozedur, die der Prolog mit ihren Argumenten definiert, fragt
+      <code class="methodname">Knowledge<wbr>.prolog</code> deshalb zuerst, ob die
+      Tabelle den Namen schon hat
+      (<code class="methodname">Knowledge<wbr>.position</code>). Hat sie ihn, dann gilt
+      dieser Eintrag außerdem als Prozedur und bekommt die gelesenen
+      Argumente; nur ein Name, der in der Tabelle fehlt, bekommt einen
+      neuen Eintrag. Gäbe es zwei Einträge mit demselben Namen, so würde
+      <code class="methodname">Knowledge.find</code> immer den einen liefern und
+      nie den anderen, und <code class="literal">source</code> wäre ein
+      Schlüsselwort und keine Prozedur oder eine Prozedur und kein
+      Schlüsselwort. Eine Prozedur, die der Prolog mit Hilfe einer anderen
+      erzeugt (<code class="literal">char<span class="nb">-c</span>i=?</code> und ihresgleichen), und die
+      sechs Formen von <code class="option"><span class="nb">-2</span></code>
+      (<code class="methodname">Knowledge<wbr>.extended</code>) werden ohne diese Frage
+      hinzugefügt, und keiner ihrer Namen steht schon in der Tabelle. Was
+      sonst nach dem ersten Durchgang Namen in die Tabelle einträgt, fragt
+      <code class="methodname">Knowledge<wbr>.position</code>.
+      <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> sichert das
+      Schlüsselwort bei seiner Klasse, und das mit jedem Backend; nach der
+      Prozedur dieses Namens fragt keine Suite.</p>
+<p class="para">Ein zweiter Interpreter wird mit der Option <code class="option"><span class="nb">-2</span></code>
+      erzeugt, für alles, was es nur mit dieser Option gibt. Ihn fragt der
+      Server auch nach den Erweiterungen
+      (<code class="methodname">Knowledge<wbr>.extended_by</code>). Die Satzmaschine
+      bindet eine Erweiterung, indem sie mitten in einer Deklaration einen
+      öffentlichen Bezeichner vergleicht; eine Tabelle der Erweiterungen,
+      die sich durchgehen ließe, gibt es nicht. Deshalb hat die
+      Satzmaschine eine Liste, die nichts entscheidet:
+      <code class="classname">Extensions</code> im Paket
+      <code class="filename">packages/<wbr>dazzle/</code>. Darin stehen die Bezeichner
+      der Klassen und Merkmale, die eine Deklaration nennen kann, und die
+      Schlüsselwörter, die den Klassen der Transformation dem Namen nach
+      bekannt sind. Von dort nimmt der Server die Bezeichner und fragt dann
+      den Interpreter, was dieser aus jedem macht: Der Server schaltet den
+      Interpreter nacheinander auf jedes Backend um, wie es die
+      Kommandozeile bei jedem <code class="option"><span class="nb">-t</span></code> tut, deklariert für den
+      Bezeichner einen vorübergehenden Namen und sieht nach, woran dieser
+      Name gebunden ist. Daher weiß der Server, dass eine Klasse
+      mit <code class="option"><span class="nb">-t p</span>df</code> eine
+      Klasse ist und mit den anderen Backends eine einfache
+      Sequenz.</p>
+<p class="para"><b class="command">dsssll<span class="nb">s --k</span>nowledge</b> gibt das Ergebnis aus
+      (<code class="methodname">Knowledge<wbr>.print</code>): ein Objekt mit den
+      Schlüsseln <code class="literal">names</code>, <code class="literal">units</code>,
+      <code class="literal">symbols</code>, <code class="literal">characters</code>,
+      <code class="literal">external-<wbr>procedures</code> und
+      <code class="literal">extensions</code>. Ein Eintrag unter
+      <code class="literal">names</code> hat einen <code class="literal">name</code> und
+      mindestens eines von <code class="literal">form</code>,
+      <code class="literal">procedure</code>,
+      <code class="literal">class</code>, <code class="literal">inherited</code>:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"name"</span>: <span class="s">"paragraph"</span>, <span class="s">"class"</span>: {<span class="s">"characteristics"</span>:
+   [<span class="s">"position-preference"</span>, <span class="s">"keep-with-previous?"</span>, <span class="s">"keep-with-next?"</span>, ...]}}
+{<span class="s">"name"</span>: <span class="s">"asis-wrap-char"</span>, <span class="s">"inherited"</span>: {<span class="s">"kind"</span>: <span class="n">9</span>, <span class="s">"initial"</span>: <span class="s">""</span>,
+   <span class="s">"set-under"</span>: [<span class="s">"pdf"</span>]}}
+{<span class="s">"name"</span>: <span class="s">"node-list-filter"</span>, <span class="s">"procedure"</span>: {<span class="s">"required"</span>: <span class="n">2</span>, <span class="s">"optional"</span>: <span class="n">0</span>,
+   <span class="s">"rest"</span>: <span class="n">false</span>, <span class="s">"prolog"</span>: <span class="n">true</span>}}</code></pre>
+<p class="para">So wird das Wissen des Servers zu einer Datei, und auch andere
+      lesen sie (<a class="xref" href="dev-lsp.html#dev-lsp-knowledge-shape">Abschnitt 18.8.15</a>).</p>
+</section>
+<section id="dev-lsp-engine" class="section">
+<h2 class="title"><span class="label">18.5. </span>Wie die Satzmaschine gestartet wird</h2>
+<p class="para"><span id="dev-lsp-engine-indexterm-1" class="indexterm"></span>Was der Server von sich aus meldet, weiß er vom Lesen. Das Urteil der
+      Satzmaschine selbst bekommt nur, wer sie ausführt. Der Server tut das
+      bei drei Befehlen und, wenn die Einstellungen es verlangen, bei jedem
+      Speichern einer Datei des Stylesheets.
+      <code class="literal">dsssl<wbr>.check</code> führt
+      <b class="command">dazzl<span class="nb">e -t f</span>ot</b> aus und verwirft die Ausgabe.
+      <code class="literal">dsssl<wbr>.buildPdf</code> und
+      <code class="literal">dsssl<wbr>.buildFot</code> behalten die Ausgabe: Sie liegt
+      dann neben der Hauptdatei, unter deren Namen, an den der Name des
+      Backends angehängt ist.
+      <code class="methodname">server<wbr>.engine</code> schreibt eine einzige
+      Kommandozeile: Sie wechselt in das Verzeichnis der Hauptdatei, gibt
+      die Kodierung an, startet die Satzmaschine, die in den Einstellungen
+      steht, mit der Hauptdatei der Spezifikation, der Deklaration und dem
+      Dokument, und schickt alles, was die Satzmaschine meldet, in eine
+      temporäre Datei (<code class="methodname">server<wbr>.scratch_file</code>). Diese
+      Datei liest der Server, entfernt sie und macht aus jeder Zeile, die
+      eine Datei, eine Zeile und eine Spalte nennt, ein
+      <code class="classname">Finding</code>. Die Befunde werden dann zusammen mit
+      den Problemen ihrer Dateien gemeldet, mit der Quelle
+      <code class="literal">dazzle</code>, und bleiben bis zum nächsten Lauf
+      stehen.</p>
+<p class="para">Das Dokument, die Deklaration und die Satzmaschine kommen aus den
+      Einstellungen (<code class="methodname">server<wbr>.settings</code>):
+      <code class="literal">engine</code>, <code class="literal">document</code>,
+      <code class="literal">declaration</code>, <code class="literal">stylesheet</code>,
+      <code class="literal">catalogs</code>, <code class="literal">checkOnSave</code> und
+      <code class="literal">lexical</code>. Der Server bekommt sie beim Start als
+      Optionen der Initialisierung oder später als geänderte Konfiguration
+      unter dem Schlüssel <code class="literal">dsssl</code>. Ohne ein Dokument gibt
+      es nichts, was die Satzmaschine verarbeiten könnte, und der Befehl
+      meldet das.</p>
+</section>
+<section id="dev-lsp-page" class="section">
+<h2 class="title"><span class="label">18.6. </span>Der Server in einer Webseite</h2>
+<p class="para"><span id="dev-lsp-page-indexterm-1" class="indexterm"></span><span id="dev-lsp-page-indexterm-2" class="indexterm"></span><span id="dev-lsp-page-indexterm-3" class="indexterm"></span><span id="dev-lsp-page-indexterm-4" class="indexterm"></span>Ein Editor, der selbst eine Webseite ist, kann keinen Prozess
+      starten. Für ihn wird der Server als Bibliothek gebaut
+      (<a class="xref" href="dev-web.html#dev-web-library">Abschnitt 17.4</a>), und diese Bibliothek besteht aus
+      einer einzigen exportierten Prozedur in
+      <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> dssslls_message(message: pointer[u8], length: i32) <span class="k">returns</span> i32
+    <span class="k">mutable</span> workspace, xt_extensions_on <span class="k">extern</span> {
+    <span class="k">if</span> workspace = <span class="n">null</span>
+    {
+        ...
+        made.starts := <span class="n">false</span>
+        workspace := made
+    }
+    <span class="k">let</span> ws workspace <span class="k">as</span> ref[Workspace]
+    <span class="k">if</span> server.answer(ws, Slice[u8](length <span class="k">as</span> size_t, message))
+        <span class="k">return</span> <span class="n">1</span>
+    <span class="n">0</span>
+}</code></pre>
+<p class="para">Beim ersten Aufruf erzeugt diese Prozedur das Wissen und den
+      Workspace. Sie bewahrt den Workspace in einer globalen Variablen auf
+      und übergibt jede Nachricht an
+      <code class="methodname">server<wbr>.answer</code>. Was der
+      Server schreibt, schreibt er auf die Standardausgabe, mit demselben
+      Kopf wie für einen Editor, und dort liest es der Host, wenn der
+      Aufruf zurückkehrt.</p>
+<p class="para">Dieser Host ist <code class="classname">Server</code> in
+      <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>. Seine Methode
+      <code class="methodname">tell</code> nimmt eine Nachricht des Protokolls als
+      Objekt entgegen, legt sie in das Modul, ruft
+      <code class="function">dssslls_<wbr>message</code> auf und liefert die Nachrichten,
+      die der Server geschrieben hat; <code class="function">framed</code> schneidet
+      sie aus den Bytes heraus. Die Nachrichten werden eine nach der
+      anderen mitgeteilt: Ein zweites <code class="methodname">tell</code> wartet
+      auf das erste. Darauf bauen bequemere Methoden auf, die für die
+      Nachrichten des Protokolls stehen:
+      <code class="methodname">request</code> und
+      <code class="methodname">notify</code>,
+      <code class="methodname">start</code>,
+      <code class="methodname">configure</code>,
+      <code class="methodname">open</code>, <code class="methodname">change</code>,
+      <code class="methodname">close</code> und
+      <code class="methodname">files_<wbr>changed</code> für Dateien im Dateisystem des
+      Moduls, die hinzugekommen sind, sich geändert haben oder weggefallen
+      sind. Was der Server ungefragt meldet, geht an die Funktion, mit der
+      die Webseite <code class="property">said</code> belegt hat, und die Probleme,
+      die er zuletzt zu jeder Datei gemeldet hat, bleiben in
+      <code class="property">problems</code>.</p>
+<p class="para">Die Dateien einer Spezifikation liest der Server aus denen, die
+      ihm die Webseite gegeben hat: aus denselben
+      <code class="classname">MemoryFiles</code>, aus denen auch ihre Satzmaschine
+      liest.</p>
+<p class="para">Einem solchen Server fehlt, was nur ein Prozess kann. Er nennt
+      unter dem, was er kann, keinen Befehl, führt beim Speichern einer
+      Datei nichts aus und lehnt einen Befehl, der trotzdem verlangt wird,
+      mit einer Begründung ab. Die Webseite hat eine Satzmaschine und setzt
+      das Dokument selbst. Für einen Editor ohne eigene Grammatik gibt es
+      außerdem die Option <code class="literal">lexical</code>. Mit ihr bezeichnen
+      die Tokens nach ihrer Bedeutung auch die Zeichenketten, die Zahlen,
+      die Kommentare und das Markup um die Ausdrücke, mit einem Token je
+      Zeile. Visual Studio Code färbt das alles nach seiner Grammatik ein;
+      eine Webseite, die ihren Text selbst zeichnet, kann das nicht. Aus
+      einem Kommentar der Ausdruckssprache macht der Leser kein Token.
+      Deshalb findet <code class="methodname">answers<wbr>.meanings</code> die
+      Kommentare in den Lücken zwischen den Tokens
+      (<code class="methodname">answers<wbr>.comments</code>). Was diese Prozedur
+      anzugeben hat, sammelt sie zunächst als Markierungen und schreibt es
+      erst dann. Denn das Protokoll verlangt die Tokens in der
+      Reihenfolge des Texts, jedes
+      relativ zum vorigen angegeben, und ein Token, das über mehrere Zeilen
+      reicht, Zeile für Zeile.</p>
+</section>
+<section id="dev-lsp-extension" class="section">
+<h2 class="title"><span class="label">18.7. </span>Die Erweiterung für Visual Studio Code</h2>
+<p class="para"><span id="dev-lsp-extension-indexterm-1" class="indexterm"></span><span id="dev-lsp-extension-indexterm-2" class="indexterm"></span>Die Erweiterung ist mit Absicht klein. In ihrem Verzeichnis
+      liegen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>package.json</code></dt>
+<dd class="listitem"><p class="para">das Manifest. Darin stehen: die Sprache
+            <code class="literal">dsssl</code> für Dateien, die auf
+            <code class="filename made">.dsl</code> oder
+            <code class="filename made">.dsssl</code> enden oder mit der
+            Dokumenttypdeklaration eines Stylesheets beginnen; vier
+            Befehle; die Einstellungen, jede mit dem Satz, den der Editor
+            dazu zeigt; ein Problem-Matcher <code class="literal">$dazzle</code>,
+            der in einer Aufgabe die Meldungen der Satzmaschine liest; und
+            die Angabe, dass die beiden Einstellungen, die Programme
+            nennen, nicht aus einem Verzeichnis übernommen werden, dem
+            nicht vertraut wird.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>extension.js</code></dt>
+<dd class="listitem"><p class="para">der Einstieg, etwa siebzig Zeilen samt ihren Kommentaren.
+            Er startet den Server und verbindet ihn mit dem Client des
+            Editors.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>syntaxes/<wbr>dsssl<wbr>.tmLanguage.json</code>,
+          <code class="filename">editors/<wbr>vscode/<wbr>language-<wbr>configuration.json</code></dt>
+<dd class="listitem"><p class="para">eine Grammatik, die ein Stylesheet einfärbt, noch bevor der
+            Server geantwortet hat, und was der Editor über Klammern und
+            Kommentare wissen muss.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">editors/<wbr>vscode/<wbr>package-<wbr>lock.json</code></dt>
+<dd class="listitem"><p class="para">die acht Pakete, die der Einstieg neben sich braucht: die
+            Client-Bibliothek und was diese ihrerseits braucht, jedes auf
+            eine Version festgelegt. <b class="command">np<span class="nb">m c</span>i</b> in diesem
+            Verzeichnis holt sie; im Repository liegen sie nicht.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Einstieg entscheidet drei Dinge und sonst nichts. Das erste
+      ist, welches Programm der Server ist und welches die Satzmaschine
+      (<code class="function">program</code>): Eine Einstellung, die eines nennt,
+      geht vor. Steht sie noch auf ihrer Vorgabe, dem bloßen Namen, dann
+      ist das Programm gemeint, das das Paket in
+      <code class="filename made">bin/</code> mitgebracht hat, und wenn dort
+      keines liegt, das aus dem Suchpfad. Das zweite ist, welche
+      Deklaration vor dem Dokument gelesen wird
+      (<code class="function">declaration</code>): Ein Paket, das für ein System
+      gemacht ist, bringt <code class="filename made">bin<span class="nb">/x</span>ml.dcl</code> mit.
+      Diese Datei wird vor einem Dokument gelesen, dessen Name auf
+      <code class="filename made">.xml</code> endet, wenn keine Deklaration
+      genannt ist, und auch dann, wenn eine
+      <code class="filename made">xml.dcl</code> genannt ist, die es im
+      Verzeichnis des Arbeitsbereichs nicht gibt. Das dritte ist, was der
+      Server von den Einstellungen erfährt
+      (<code class="function">settings</code>): Er bekommt sie beim Start als
+      Optionen der Initialisierung und bei jeder Änderung einer
+      Einstellung noch einmal. Die Benachrichtigung dafür sendet der
+      Einstieg selbst, damit der Server beide Male auch erfährt, welche
+      Satzmaschine der Einstieg ermittelt hat.</p>
+<p class="para">Wenn Sie an der Erweiterung arbeiten wollen, bauen Sie den
+      Server, holen Sie die Pakete und starten Sie den Editor mit der
+      Erweiterung aus der Arbeitskopie:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly \
+      --release -o ~/bin/dssslls
+(<span class="k">cd</span> editors/vscode &#38;&#38; npm ci)
+code --extensionDevelopmentPath=<span class="e">$PWD</span>/editors/vscode directory</code></pre>
+<p class="para">Die Pakete eines Release, eines für jedes System und mit den
+      Programmen dieses Systems darin, erzeugt
+      <code class="filename">tools/<wbr>release-<wbr>vsix.sh</code>
+      (<a class="xref" href="dev-release.html#dev-release-vsix">Abschnitt 19.5</a>).</p>
+</section>
+<section id="dev-lsp-rules" class="section">
+<h2 class="title"><span class="label">18.8. </span>Was gelten muss</h2>
+<section id="dev-lsp-asks-engine" class="section">
+<h3 class="title"><span class="label">18.8.1. </span>Was der Server von der Sprache weiß, erfragt er bei der Satzmaschine</h3>
+<p class="para"><span id="dev-lsp-asks-engine-indexterm-1" class="indexterm"></span>Nichts, was in den Tabellen der Satzmaschine steht, wird im
+        Server ein zweites Mal niedergeschrieben. Eine Liste der
+        Prozeduren im Server wäre an dem Tag richtig, an dem sie
+        geschrieben wird, und nach der nächsten Änderung an der
+        Satzmaschine falsch, und niemand würde es bemerken: Die Tests der
+        Satzmaschine gelingen, die des Servers auch, und ein
+        Editor unterstreicht einen Namen, den die Satzmaschine
+        kennt.</p>
+<p class="para">Dreierlei entscheidet die Satzmaschine mitten in ihrer Arbeit
+        und bewahrt es in keiner Tabelle auf. Das ermittelt der Server
+        selbst, mit den Prädikaten der Satzmaschine und in deren
+        Reihenfolge:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">welche Klasse in einem <code class="literal">make</code> welches
+            Schlüsselwort annimmt
+            (<code class="methodname">Knowledge<wbr>.admits</code>; die Methode
+            wiederholt die Schritte, in denen die Satzmaschine einen
+            <code class="literal">make</code>-Ausdruck kompiliert);</p>
+</li>
+<li class="listitem"><p class="para">welche Klasse keinen Inhalt aufnimmt
+            (<code class="methodname">FlowObj<wbr>.is_<wbr>atomic_<wbr>class</code>, eine
+            Methode der Satzmaschine);</p>
+</li>
+<li class="listitem"><p class="para">welche ersten Wörter auf der obersten Ebene einer
+            Spezifikation Formen sind
+            (<code class="methodname">Knowledge<wbr>.is_<wbr>form_name</code> und
+            <code class="methodname">Study<wbr>.top_form</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">In jedem der drei Fälle steht dasselbe an einer zweiten
+        Stelle, und deshalb prüft
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> jeden am Programm der
+        Satzmaschine. Der Test schreibt ein Stylesheet mit einer Regel für
+        jedes Paar aus einer Klasse und einem Schlüsselwort, 2990 an der
+        Zahl, führt die Satzmaschine damit aus und vergleicht die Paare,
+        die sie ablehnt, mit dem, was der Server angibt. Dasselbe tut er
+        für ein <code class="literal">make</code> jeder Klasse, das Inhalt hat, für
+        jedes erste Wort auf der obersten Ebene, für jede Klasse und jedes
+        Merkmal der Erweiterungen mit jedem Backend und für das, was die
+        Option <code class="option"><span class="nb">-2</span></code> hinzufügt. Wer ändert, wie die
+        Satzmaschine ein <code class="literal">make</code> kompiliert, muss deshalb
+        auch hier etwas ändern, und dieser Test meldet es und nennt das
+        Paar.</p>
+</section>
+<section id="dev-lsp-extensions-list" class="section">
+<h3 class="title"><span class="label">18.8.2. </span>Ein Name, den die Satzmaschine bindet, steht in <code class="classname">Extensions</code></h3>
+<p class="para"><span id="dev-lsp-extensions-list-indexterm-1" class="indexterm"></span>Den öffentlichen Bezeichner einer Erweiterung vergleicht die
+        Satzmaschine in einigen Prozeduren ihres Interpreters
+        (<code class="function">install_<wbr>extension_<wbr>inherited_c</code> mit den
+        Tabellen <code class="function">match_<wbr>rtf_<wbr>extension</code>,
+        <code class="function">match_<wbr>tex_<wbr>extension</code> und
+        <code class="function">match_<wbr>pdf_<wbr>extension</code>;
+        <code class="function">install_<wbr>extension_<wbr>flow_<wbr>object_<wbr>class</code>). Die
+        Schlüsselwörter der Klassen der Transformation vergleicht sie nach
+        ihren Namen
+        (<code class="methodname">Convert<wbr>.is_<wbr>transform_<wbr>nic_name</code>). Kommt in
+        einer dieser Prozeduren ein Name hinzu, dann kommt er auch in die
+        Liste in <code class="classname">Extensions</code>. Sonst weiß der Server
+        nicht, dass es die Erweiterung gibt, meldet zu ihrer Deklaration,
+        dass die Satzmaschine nichts daran bindet, und bietet keines ihrer
+        Schlüsselwörter an.</p>
+<p class="para">Die Liste entscheidet nichts, und deshalb misslingt in der
+        Satzmaschine auch nichts, wenn die Zeile fehlt. Was dann
+        fehlschlägt, ist <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>: Der
+        Test sucht im Quelltext dieser Prozeduren mit einem Muster nach
+        den Bezeichnern, die sie vergleichen, und meldet jeden, der
+        gebunden wird und nicht in der Liste steht. Er schlägt auch fehl,
+        wenn eine dieser Prozeduren umbenannt oder aufgeteilt wurde, mit
+        „compares nothing any more“ (vergleicht nichts mehr); dann wird
+        mit der Prozedur auch das Muster berichtigt.</p>
+<p class="para">Nach einer neuen Klasse, einem neuen Merkmal oder einer neuen
+        externen Prozedur der Satzmaschine ist neben deren eigenem Code
+        viererlei fällig: die Zeile in <code class="classname">Extensions</code>;
+        ein Satz in <code class="methodname">notes<wbr>.extension</code>, ohne den
+        dieser Test fehlschlägt und den Namen nennt; die Zählwerte, die
+        die Suiten prüfen (<code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>);
+        und das Benutzerhandbuch, dessen zwei Anhänge zum Nachschlagen aus
+        den Angaben des Servers erzeugt werden
+        (<a class="xref" href="dev-books.html">Kapitel 20</a>).</p>
+</section>
+<section id="dev-lsp-set-under" class="section">
+<h3 class="title"><span class="label">18.8.3. </span>„Die Satzmaschine macht nichts daraus“ meldet der Server nur, wenn kein Backend das Merkmal liest</h3>
+<p class="para">Die Satzmaschine hat eine Art von Merkmalen, die sie annimmt,
+        aufbewahrt und an kein Backend weitergibt
+        (<code class="constant">IC_IGNORED</code>), und der Server meldet zu einem
+        solchen Merkmal, dass die Satzmaschine nichts daraus macht. Ein
+        Backend kann einen aufbewahrten Wert aber trotzdem lesen, in
+        seinem eigenen Code und nach der Nummer des Merkmals: So liest das
+        PDF-Backend <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har</code>. Aus der Tabelle der
+        Satzmaschine lässt sich das nicht erfragen, und es ist die einzige
+        Angabe zu einem Merkmal, die der Server einer eigenen Tabelle
+        entnimmt, <code class="methodname">Knowledge<wbr>.set_<wbr>under</code>.</p>
+<p class="para">Fehlt dort der Eintrag, dann steht an jeder Zeile eines
+        Stylesheets, die ein solches Merkmal angibt, der Hinweis, es
+        bewirke nichts. Das ist falsch, und ein Editor zeigt es an jeder
+        dieser Zeilen. <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code> prüft
+        die Tabelle an der Satzmaschine: Jedes Merkmal dieser Art wird mit
+        sechs Backends einmal angegeben und einmal nicht, und die Ausgabe
+        muss sich genau dort unterscheiden, wo die Tabelle es sagt. Liest
+        ein Backend künftig ein weiteres Merkmal, so schlägt dieser Test
+        fehl, bis der Name in der Tabelle steht. Ein neues Merkmal dieser
+        Art braucht einen Wert in <code class="constant">TRIED</code>, der eigenen
+        Liste des Tests; fehlt er, dann verlangt der Test ihn und nennt
+        das Merkmal. Beide Fassungen, mit und ohne Angabe, schreibt der
+        Test unter demselben Ausgabenamen: Ein Backend schreibt den Namen
+        seiner Datei in die Datei, und zwei Namen wären selbst schon ein
+        Unterschied.</p>
+</section>
+<section id="dev-lsp-extension-entries" class="section">
+<h3 class="title"><span class="label">18.8.4. </span>Eine Klasse einer Erweiterung wird an ihrem öffentlichen Bezeichner erkannt, nicht an einem Namen</h3>
+<p class="para">Ein Stylesheet gibt der Klasse einer Erweiterung einen eigenen
+        Namen, wenn es sie deklariert. Der Server kann eine solche Klasse
+        deshalb nicht unter einem Namen führen. Sie ist ein Eintrag der
+        Tabelle <code class="property">known</code> wie die Klassen der Norm,
+        gekennzeichnet mit <code class="constant">K_EXTENSION</code>, und als Name
+        steht dort ihr öffentlicher Bezeichner. Daraus folgt zweierlei
+        für alle, die einen Durchgang durch diese Tabelle schreiben. Ein
+        Durchgang, der Klassen sucht, um sie anzubieten oder unter den
+        Namen auszugeben, übergeht einen solchen Eintrag, denn niemand
+        kann einen öffentlichen Bezeichner schreiben, wo eine Klasse
+        erwartet wird. Und die Frage, welche Klasse dieses
+        <code class="literal">make</code> nennt, lässt sich nie dadurch beantworten,
+        dass man nur den Namen nachschlägt. Dafür gibt es
+        <code class="methodname">answers<wbr>.class_of</code>: Diese Prozedur versucht es
+        zuerst mit den Klassen der Norm und dann mit den eigenen
+        Deklarationen des Stylesheets, nach dem Bezeichner, mit dem jede
+        Klasse deklariert wurde.</p>
+<p class="para">Mit einem Backend, das sie nicht bindet, ist eine solche
+        Klasse das, was die Satzmaschine dort aus ihr macht, und das gibt
+        der Server an, nicht das, was man sich wünschen würde: mit den
+        Backends der Transformation eine einfache Sequenz, sonst eine
+        Klasse, die die Satzmaschine nicht kennt, die jedes Schlüsselwort
+        annimmt und ihren Inhalt weiterreicht. Mit der Option
+        <code class="option"><span class="nb">-2</span></code> wird außerdem ein Schlüsselwort, das auf ein
+        Fragezeichen endet, auch ohne dieses angenommen. Die
+        Schlüsselwörter der Erweiterungsklassen werden aus dem zweiten
+        Interpreter gelesen, und von einem solchen Paar behält der Server
+        das mit dem Fragezeichen. Das sichert
+        <code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code>; das Modell der
+        Satzmaschine in diesem Test sagt für jede Klasse mit jedem Backend
+        dasselbe.</p>
+</section>
+<section id="dev-lsp-sgml-first" class="section">
+<h3 class="title"><span class="label">18.8.5. </span>Ein Stylesheet wird als SGML gelesen, bevor es als Ausdrücke gelesen wird</h3>
+<p class="para"><span id="dev-lsp-sgml-first-indexterm-1" class="indexterm"></span>Die Satzmaschine übergibt ein Stylesheet zuerst dem
+        SGML-Parser, und nur was der Parser daraus macht, wird als
+        Ausdruckssprache gelesen. Ein <code class="literal">&#60;</code> oder ein
+        Et-Zeichen ist deshalb Markup, wo immer es steht: in einer
+        Zeichenkette, hinter dem Semikolon eines Kommentars, mitten in
+        einem Namen. Das Benutzerhandbuch beschreibt die Fallen
+        (<a class="xref" href="language-server.html#language-server-traps">Abschnitt 38.3, „Fallen“ im Buch <cite>Benutzerhandbuch</cite></a>). Der Leser des Servers
+        findet sie als Mängel eigener Arten, von
+        <code class="constant">F_MARKUP_<wbr>IN_<wbr>STRING</code> an, und eine einzige
+        Prozedur, <code class="methodname">answers<wbr>.reading_<wbr>problem</code>,
+        entscheidet, was jeder davon ist. Ihre Entscheidungen bilden Fall
+        für Fall das Verhalten der Satzmaschine nach, und man irrt sich
+        dabei leicht in die eine wie in die andere Richtung:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">In einer Datei ohne Dokumenttypdeklaration, die keine
+            andere Datei hereinholt, ist nichts Markup: Die Satzmaschine
+            liest eine solche Datei nur als Ausdrücke.</p>
+</li>
+<li class="listitem"><p class="para">Eine Referenz auf eine deklarierte Entität ist in einer
+            Zeichenkette kein Problem. Hinter einem Semikolon ist sie eine
+            Warnung, denn die Entität wird dort hereingeholt, und nur ihre
+            erste Zeile steht im Kommentar. Eine Referenz auf eine nicht
+            deklarierte Entität ist ein Fehler.</p>
+</li>
+<li class="listitem"><p class="para">Markup, das dort endet, wo es steht, etwa ein ganzer
+            markierter Abschnitt mit Zeichendaten in einer Zeichenkette,
+            nimmt der Parser heraus, und mehr geschieht nicht: In einer
+            Zeichenkette ist das eine Warnung, in einem Kommentar
+            nichts.</p>
+</li>
+<li class="listitem"><p class="para">Beginnt ein Tag, eine Deklaration, ein Kommentar oder eine
+            Verarbeitungsanweisung und endet nicht an dieser Stelle, dann
+            ist das ein Fehler: Der Parser liest von dort aus weiter, und
+            der Rest der Datei ist nicht das, wonach er aussieht.</p>
+</li>
+<li class="listitem"><p class="para">Zwei Namen der Norm enthalten den Anfang einer
+            Verarbeitungsanweisung, <code class="literal">char&#60;?</code> und
+            <code class="literal">string&#60;?</code>. In einer Datei, die als SGML
+            gelesen wird, lassen sie sich nur innerhalb eines markierten
+            Abschnitts mit Zeichendaten schreiben, und das meldet der
+            Server. Eine Korrektur durch eine Zeichenreferenz bietet er
+            nicht an, denn der Leser der Satzmaschine liest in einem Namen
+            keine.</p>
+</li>
+<li class="listitem"><p class="para">Zwei Bindestriche in einem SGML-Kommentar beenden ihn. Ein
+            Zeichen jenseits von ASCII ist eine Warnung, wenn der Parser
+            ohne Angabe der Kodierung daran anhalten würde, und sonst eine
+            Information.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein neuer Fall kommt in dieser Prozedur hinzu. Sein Schweregrad richtet sich
+        danach, was die Satzmaschine mit einer Datei tut, in der er
+        vorkommt, und er bekommt eine Zeile in dem Stylesheet der Fallen,
+        das <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code> schreibt und
+        öffnet.</p>
+</section>
+<section id="dev-lsp-no-false-error" class="section">
+<h3 class="title"><span class="label">18.8.6. </span>Kein Fehler, wo die Satzmaschine keinen findet</h3>
+<p class="para"><span id="dev-lsp-no-false-error-indexterm-1" class="indexterm"></span><span id="dev-lsp-no-false-error-indexterm-2" class="indexterm"></span>Ein Fehler in einem Editor ist die Behauptung, dass die
+        Satzmaschine das Stylesheet nicht annehmen wird. Ein Server, der
+        das von einem Stylesheet behauptet, das die Satzmaschine ohne ein
+        Wort setzt, bringt alle, die ihn verwenden, dazu, die roten
+        Markierungen nicht mehr zu lesen. Der Schweregrad folgt deshalb
+        dem Verhalten der Satzmaschine: Was sie meldet, wenn sie ein
+        Stylesheet <em class="emphasis">lädt</em>, ist ein Fehler. Was sie erst meldet,
+        wenn eine Definition verwendet oder eine Regel ausgeführt wird,
+        ist eine Warnung, ebenso, was mit manchen Backends gilt und mit
+        anderen nicht. Was lediglich nichts bindet, ist eine
+        Information.</p>
+<p class="para">Lernt der Server, ein neues Problem zu finden, so geht es
+        durch <code class="filename">tests/<wbr>lsp/<wbr>corpus.mjs</code>, bevor es ein
+        Fehler wird. Diese Suite öffnet die 373 Stylesheets der Beispiele
+        des Buchs, jedes Verzeichnis mit dem, was die Satzmaschine beim
+        Aufzeichnen der Beispiele gemeldet hat, und schlägt fehl, wenn der
+        Server in einem Stylesheet einen Fehler findet, das die
+        Satzmaschine ohne Fehler gesetzt hat. Die Suite öffnet auch die
+        DocBook-Stylesheets für den Druck, wenn sie auf dem Rechner liegen
+        (<code class="envar">DSSSL_<wbr>STYLESHEETS</code> nennt ihr Verzeichnis, sonst
+        gilt <code class="filename made">book<span class="nb">/d</span>sssl-<wbr>stylesheets</code>; sie
+        gehören nicht zum Repository, und ohne sie wird dieser Teil
+        namentlich übersprungen). Bei diesen Stylesheets lässt die Suite
+        keinen Fehler und überhaupt keine Warnung zu, außer den
+        Warnungen in ihrer Liste <code class="constant">TRUE</code>, die auf sie
+        wirklich zutreffen. Außerdem prüft sie zwei Zeiten:
+        zwei Sekunden für das Öffnen der Spezifikation, eine
+        Viertelsekunde für einen Tastendruck.</p>
+</section>
+<section id="dev-lsp-never-stops" class="section">
+<h3 class="title"><span class="label">18.8.7. </span>Der Leser bleibt nie stehen, und der Server auch nicht</h3>
+<p class="para"><span id="dev-lsp-never-stops-indexterm-1" class="indexterm"></span>Meistens ist der Text, den ein Server bekommt, kein
+        Stylesheet: Eine Klammer ist offen, eine Zeichenkette hat
+        begonnen, an der Schreibmarke steht ein halbes Tag. Der Leser
+        nimmt, was immer da steht, in einem einzigen Durchgang und meldet,
+        was er nicht lesen kann. Der Code, der danach damit arbeitet, darf
+        sich nicht darauf verlassen, dass ein Token da ist, dass eine
+        Klammer ein Gegenstück oder eine Definition einen Namen hat. Endet
+        ein Server an einem solchen Text, dann bleiben alle Antworten
+        aus, bis der Editor ihn wieder startet.</p>
+<p class="para">Das sichert <code class="filename">tests/<wbr>lsp/<wbr>typing.mjs</code> mit
+        dreihundert Anschlägen je Datei: An zufällig gezogenen Stellen
+        werden Textstücke eingesetzt und herausgenommen, darunter
+        Klammern, Anführungszeichen, Anfänge von Markup und Zeichen aus
+        mehreren Bytes, und nach jedem Anschlag wird jede Art von Frage an
+        einer zufällig gezogenen Stelle gestellt. Jede Frage muss
+        beantwortet werden, der Server muss noch da sein, und der
+        wiederhergestellte Text muss die Probleme haben, die er vorher
+        hatte. Mit <code class="envar">TYPING_SEED</code> werden andere Stellen
+        gezogen. Eine neue Anfrage oder ein neuer Durchgang durch die
+        Tokens kommt zu den Fragen hinzu, die dieser Test stellt.</p>
+</section>
+<section id="dev-lsp-file-page" class="section">
+<h3 class="title"><span class="label">18.8.8. </span>Was von einer Datei aufbewahrt wird, liegt auf der Speicherseite dieser Datei</h3>
+<p class="para"><span id="dev-lsp-file-page-indexterm-1" class="indexterm"></span>Der Server läuft so lange wie der Editor, und bei jedem
+        Tastendruck wird eine Datei neu gelesen. In Scaly wird Speicher
+        regionsweise freigegeben, und darauf sind die Regionen des
+        Servers angelegt: <code class="methodname">study.file</code> legt jedes
+        Mal, wenn eine Datei gelesen wird, eine eigene Speicherseite an,
+        und alles, was dabei entsteht, liegt darauf: der Text, die Tokens,
+        die Definitionen, die Verwendungen.
+        <code class="methodname">Workspace.put</code> stellt das neu Gelesene an
+        die Stelle des alten und gibt die alte Speicherseite als Ganzes
+        frei. Eine Spezifikation hat eine Speicherseite für die Liste
+        ihrer Dateien und eine für ihren Index; eine weitere gibt es für
+        das, was die Satzmaschine zuletzt gemeldet hat, und eine für die
+        Namen des Dokumenttyps. Was eine einzelne Nachricht braucht, liegt
+        auf der Speicherseite der Routine, die sie beantwortet, und
+        verschwindet mit dieser.</p>
+<p class="para">Daraus folgt die Regel: Nichts, was eine Nachricht überdauert,
+        darf von außen in die Speicherseite einer Datei zeigen. Eine
+        Definition wird als Nummer einer Datei und als Nummer in der Liste
+        dieser Datei aufbewahrt, nie als Referenz. Ein Text, der bleiben
+        muss, wird auf die Speicherseite kopiert, auf der er bleiben soll.
+        Die meisten Versehen dieser Art lehnt der Compiler ab. Die übrigen
+        zeigen sich daran, dass ein Server wächst oder etwas liest, was es
+        nicht mehr gibt. Auf beides würde die Suite
+        <code class="filename">tests/<wbr>lsp/<wbr>typing.mjs</code> stoßen.</p>
+</section>
+<section id="dev-lsp-one-spelling" class="section">
+<h3 class="title"><span class="label">18.8.9. </span>Ein Pfad wird in einer einzigen Schreibweise aufbewahrt</h3>
+<p class="para"><span id="dev-lsp-one-spelling-indexterm-1" class="indexterm"></span><span id="dev-lsp-one-spelling-indexterm-2" class="indexterm"></span>Der Workspace erkennt eine Datei an ihrem Pfad, der Byte für
+        Byte verglichen wird. Eine Datei, die in zwei Schreibweisen
+        hereinkäme, wäre zwei Dateien: eine, die der Editor hält, mit dem
+        Text, wie er getippt ist, und eine, die so von der Platte gelesen
+        wird, wie sie gespeichert ist, jede mit eigenen Problemen. Deshalb
+        geht jeder Name, der hereinkommt, ob aus einem URI, einer
+        Einstellung, einem Argument oder einer Zeile der Satzmaschine,
+        zuerst durch <code class="methodname">tx.canonical</code> oder
+        <code class="methodname">tx.path_<wbr>of_uri</code>, und aus zwei Namen setzt
+        <code class="methodname">tx.resolve</code> einen zusammen. Die
+        Schreibweise ist diese: normale Schrägstriche, und der
+        Laufwerksbuchstabe klein. So schreibt auch Visual Studio Code
+        einen URI, und die URIs, die der Server schreibt, stimmen deshalb
+        Byte für Byte mit denen dieses Editors überein.</p>
+<p class="para">Ein Pfad, der mit einem Buchstaben und einem Doppelpunkt
+        beginnt, gilt auf jedem System als Pfad mit einem Laufwerk. Ein
+        umgekehrter Schrägstrich ist nur dann ein Trenner, wenn
+        Dateinamen für den Parser die von MS-DOS sind: unter Windows, oder
+        wenn <code class="envar">SP_FILENAMES</code> auf <code class="literal">msdos</code>
+        gesetzt ist. Dank dieses Schalters kann
+        <code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code> die Regel auf jedem
+        Rechner sichern. Der Test startet den Server damit in einem
+        Verzeichnis, in dem ein weiteres namens
+        <code class="filename made">c:</code> liegt, sodass
+        <code class="filename made">c:<span class="nb">/w</span>ork/<wbr>main.dsl</code> ein relativer
+        Name ist, den es auf der Platte gibt. Er fragt mit einem URI in
+        den beiden Schreibweisen, die Editoren verwenden, mit umgekehrten
+        Schrägstrichen in den Einstellungen, mit einem Servernamen vor
+        einem Pfad und mit Zeilenenden aus zwei Zeichen. Unter Windows
+        läuft derselbe Test mit den eigenen Namen dieses Systems und
+        startet die Satzmaschine.</p>
+</section>
+<section id="dev-lsp-one-protocol" class="section">
+<h3 class="title"><span class="label">18.8.10. </span>Es gibt nur ein Protokoll: Programm und Bibliothek antworten mit derselben Prozedur</h3>
+<p class="para">Die Bibliothek hat keine eigene Schnittstelle. Ihr einziger
+        Export übergibt den Rumpf einer Nachricht an
+        <code class="methodname">server<wbr>.answer</code>, und
+        <code class="methodname">server<wbr>.process_one</code> ruft dieselbe Prozedur
+        auf, sobald der Kopf der Nachricht gelesen ist. Kommt im Server
+        ein Leistungsmerkmal hinzu, dann hat es deshalb mit dem nächsten
+        Build auch die Webseite, und nichts muss im Gleichschritt gehalten
+        werden. Der Preis dafür wird einmal bezahlt, in
+        <code class="filename">web<span class="nb">/d</span>ssslls.mjs</code>: Dieses Modul stellt den
+        Nachrichten ihren Kopf voran und nimmt ihn wieder ab.</p>
+<p class="para">Was nicht geschehen darf, ist eine zweite Einsprungstelle: ein
+        Export, der einer Webseite „nur diese eine Frage“ mit weniger Aufwand
+        beantwortet. Das wäre ein zweites Protokoll, das nur einer
+        verwendet und das kein Editor erprobt. Braucht eine Webseite eine
+        Frage, die das Protokoll nicht hat, so wird daraus eine eigene
+        Anfrage des Servers, wie es mit <code class="literal">dsssl/<wbr>files</code> und
+        <code class="literal">dsssl/<wbr>rules</code> geschehen ist, und das Programm
+        beantwortet sie ebenfalls. Das sichert
+        <code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code>: Das Skript führt die
+        Suiten des Programms mit dem Modul aus, und zwar mit demselben
+        Client, denn <code class="filename">tests/<wbr>lsp/<wbr>client.mjs</code> spricht mit
+        einem Programm, dessen Name auf
+        <code class="filename made">.wasm</code> endet, über
+        <code class="classname">Server</code>. Eines geht in diesem Client leicht
+        kaputt: das Promise <code class="property">exited</code>, an dem eine Suite
+        erkennt, dass ein Server nicht mehr da ist. Bei einem Programm
+        steht es für das Ende des Prozesses; bei einem Server, der
+        behalten wird, muss es offen bleiben, bis der Server beendet
+        wird. Wird es sofort erfüllt, dann hält jede Suite einen
+        behaltenen Server für einen, der geendet hat.</p>
+</section>
+<section id="dev-lsp-starts" class="section">
+<h3 class="title"><span class="label">18.8.11. </span>Wer ein Programm startet, fragt <code class="property">starts</code></h3>
+<p class="para"><span id="dev-lsp-starts-indexterm-1" class="indexterm"></span>Eine Webseite kann nichts starten. Der Server startet die
+        Satzmaschine mit <code class="function">system</code> aus der C-Bibliothek,
+        deklariert im Modul <code class="literal">server</code>. Auch ein Modul für
+        eine Webseite muss sich aber linken lassen, und deshalb definiert
+        <code class="filename">web<span class="nb">/d</span>ssslls<wbr>.scaly</code> eine Prozedur dieses
+        Namens, die antwortet, es sei nichts gestartet worden. Damit sie
+        nie aufgerufen wird, hat der Workspace einen Schalter,
+        <code class="property">starts</code>. Beim Programm ist er wahr, und die
+        Einsprungstelle der Bibliothek schaltet ihn aus. Drei Stellen fragen ihn
+        heute ab: die Befehle, die dann mit einer Begründung abgelehnt
+        werden; die Angaben zu den Fähigkeiten des Servers, die dann
+        keinen Befehl nennen; und das Speichern, das dann nichts
+        ausführt.</p>
+<p class="para">Eine neue Stelle, die einen Prozess startet, fragt ihn
+        ebenfalls ab. Sonst ist das Programm in Ordnung, jeder native Test
+        gelingt, und in einer Webseite antwortet das
+        Leistungsmerkmal, die Satzmaschine habe sich nicht starten lassen,
+        oder mit dem, was der Stellvertreter gerade liefert. Das sichert
+        <code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code>, mit dem Modul ausgeführt:
+        Kein Befehl wird genannt, und einer, der trotzdem verlangt wird,
+        wird abgelehnt.</p>
+</section>
+<section id="dev-lsp-system" class="section">
+<h3 class="title"><span class="label">18.8.12. </span>Ein Quelltext dient jedem System, und die Satzmaschine wird über eine Datei gestartet</h3>
+<p class="para"><span id="dev-lsp-system-indexterm-1" class="indexterm"></span>Der Server hat einen einzigen Quelltext für macOS, Linux,
+        Windows und eine Webseite, und nichts wird beim Kompilieren
+        entschieden. Das schließt den naheliegenden Weg aus, ein Programm
+        zu starten und seine Meldungen zu lesen, nämlich eine Pipe: Die Routine
+        dafür heißt unter POSIX anders als unter Windows, und jede der
+        beiden Deklarationen lässt das Linken auf dem jeweils anderen
+        System scheitern. <code class="function">system</code> heißt überall
+        gleich. Deshalb startet eine Kommandozeile die Satzmaschine und
+        leitet deren Ausgabe in eine Datei, und die Datei wird gelesen.
+        Die Kommandozeile wird für die Shell des Systems maskiert, auf dem
+        sie läuft (<code class="methodname">server<wbr>.quoted</code>); welches das
+        ist, sagt <code class="methodname">tx.msdos</code>. Um die eigenen
+        Standardströme muss sich der Server nicht kümmern: Bei einem
+        Programm, das in Scaly geschrieben ist, sind sie auch unter
+        Windows binär, und darauf ist das Protokoll angewiesen, denn die
+        Länge einer Nachricht wird in Bytes gezählt.</p>
+<p class="para">Dieselbe Sorgfalt verlangt jede Routine der C-Bibliothek, die
+        ein Paket für sich deklariert. Was es auf drei Systemen unter
+        einem Namen gibt, kann auf einem davon eine Inline-Funktion einer
+        Header-Datei sein und gar kein Symbol. Aus diesem Grund nimmt der
+        Server die Zeit von der Laufzeitbibliothek
+        (<code class="function">scaly_<wbr>eio_<wbr>now_ns</code>). Was ein Paket unter
+        Windows von der C-Bibliothek verlangt, lässt sich auch ohne einen
+        Windows-Rechner ablesen: Ein Build für dieses Zielsystem auf einem
+        anderen System kompiliert jedes Paket zu Objektdateien, bevor er
+        an den C-Quellen der Laufzeitbibliothek abbricht, und die
+        undefinierten Namen dieser Objektdateien, abzüglich derer der
+        Sprache selbst, sind die Liste.</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_CACHE=scratch scaly build --target x86_64-pc-windows-msvc \
+    packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly
+llvm-nm -u scratch/dssslls-*.o</code></pre>
+<p class="para">Gesichert ist die Regel, wo es möglich ist: durch
+        <code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code>, was die Namen und das
+        Maskieren betrifft, unter Windows mit gestarteter Satzmaschine,
+        und durch den Nachweis eines Release auf jedem der sechs Systeme,
+        der den Server startet, wie ein Editor es tut, und ihn die
+        Satzmaschine ausführen lässt
+        (<a class="xref" href="dev-release.html#dev-release-proof">Abschnitt 19.11</a>).</p>
+</section>
+<section id="dev-lsp-behind" class="section">
+<h3 class="title"><span class="label">18.8.13. </span>Was die Satzmaschine gefunden hat, wird erst nach der Antwort gemeldet</h3>
+<p class="para">Ein Befehl, der die Satzmaschine ausführt, wird mit einem Satz
+        beantwortet, „the engine said 3 things; they stand at their
+        places“ (die Satzmaschine hat 3 Dinge gemeldet; sie stehen an
+        ihren Stellen), und die Befunde selbst werden
+        <em class="emphasis">nach</em> dieser Antwort als Probleme ihrer
+        Dateien gemeldet (<code class="methodname">server<wbr>.publish_all</code>, am
+        Ende von <code class="methodname">server<wbr>.answer</code>). Ein Client,
+        der die Probleme liest, sobald er die Antwort hat, liest womöglich
+        die alten: Der Antwort ist nicht anzusehen, ob die Probleme schon
+        angekommen sind. Wer auf sie wartet, stellt zuerst noch eine Frage
+        und liest dann. Der Server antwortet der Reihe nach, und die
+        Antwort auf diese Frage kommt deshalb nach den Problemen. Ein
+        Test, der sie ohne diese Frage liest, gelingt in einem Lauf
+        und schlägt in einem anderen fehl.
+        <code class="methodname">problemsOf</code> im Client der Tests stellt
+        sie, und der Nachweis eines Release tut es auch.</p>
+</section>
+<section id="dev-lsp-kept-messages" class="section">
+<h3 class="title"><span class="label">18.8.14. </span><code class="classname">Server</code> merkt sich aus den Nachrichten, was ihm mitgeteilt wurde</h3>
+<p class="para">Ein Aufruf, der das Modul beendet, lässt vom Server nichts
+        übrig (<a class="xref" href="dev-web.html#dev-web-ended">Abschnitt 17.7.6</a>). Die nächste Nachricht
+        bekommt eine neue Instanz, und <code class="classname">Server</code> teilt
+        dieser zuerst mit, was der vorigen mitgeteilt wurde: wie sie
+        gestartet wurde, ihre Einstellungen und jeden offenen Text samt
+        seiner Version. Das ist möglich, weil darüber Aufzeichnungen
+        geführt werden.</p>
+<p class="para">Diese Aufzeichnungen werden aus den
+        <em class="emphasis">Nachrichten</em> gelesen, während sie durch
+        <code class="methodname">tell</code> gehen
+        (<code class="methodname">#keep</code>), und nicht von den bequemeren
+        Methoden geschrieben, die darauf aufbauen. Eine Webseite, die den
+        Server in einem Worker hält, gibt rohe Nachrichten des
+        Protokolls durch <code class="methodname">tell</code> und ruft nie
+        <code class="methodname">open</code> auf. Führte
+        <code class="methodname">open</code> die Aufzeichnungen, dann wären sie
+        für diese Webseite leer, und die neue Instanz würde keinen Text
+        kennen. Soll sich <code class="classname">Server</code> nach einer
+        Änderung etwas Weiteres merken, dann wird es ebenfalls dort aus
+        der Nachricht gelesen. <code class="property">lost</code> zählt die
+        Instanzen, die geendet haben.</p>
+</section>
+<section id="dev-lsp-knowledge-shape" class="section">
+<h3 class="title"><span class="label">18.8.15. </span>Was <code class="option"><span class="nb">--k</span>nowledge</code> ausgibt, behält seine Gestalt</h3>
+<p class="para">Die Ausgabe von <b class="command">dsssll<span class="nb">s --k</span>nowledge</b> wird
+        von Programmen gelesen: von dem Werkzeug, das die zwei Anhänge zum
+        Nachschlagen im Benutzerhandbuch erzeugt, und von dem, das dessen
+        Stichwortverzeichnis erzeugt, beide aus einem Exemplar, das mit
+        den Beispielen aufgezeichnet wurde
+        (<a class="xref" href="dev-books.html">Kapitel 20</a>); von
+        <code class="filename">tools/<wbr>release.sh</code> und dem Nachweis eines
+        Release, die darin nach den Namen der drei Arten und nach den
+        Erweiterungen der Satzmaschine suchen; und von allen, die mit der
+        Liste der Sprache ein Werkzeug bauen, denn dafür wird sie
+        ausgegeben. Sie ist eine Schnittstelle wie die Kommandozeile
+        (<a class="xref" href="dev-change.html#dev-change-readers">Abschnitt 21.3</a>).</p>
+<p class="para">Deshalb kommen Schlüssel hinzu, und nie ändert sich einer.
+        Eine neue Angabe zu einem Namen ist ein neuer Schlüssel in seinem
+        Eintrag (so kamen <code class="literal">set<span class="nb">-u</span>nder</code>,
+        <code class="literal">option2</code> und <code class="literal">prolog</code> hinzu),
+        eine neue Art von Dingen ein neuer Schlüssel auf der obersten
+        Ebene oder unter <code class="literal">extensions</code>. Die vorhandenen
+        Schlüssel behalten ihre Namen und das, was sie enthalten. Und
+        ändert sich, was ausgegeben wird, dann muss mit derselben Änderung
+        auch das aufgezeichnete Exemplar des Buchs erneuert werden: Ist
+        die Liste gewachsen und die aufgezeichnete nicht, so fehlt in der
+        Referenz etwas, was die Satzmaschine hat.</p>
+</section>
+<section id="dev-lsp-markup-args" class="section">
+<h3 class="title"><span class="label">18.8.16. </span>Markup zwischen den Datenwerten einer Liste ist selbst kein Datenwert</h3>
+<p class="para"><span id="dev-lsp-markup-args-indexterm-1" class="indexterm"></span>Ein Stylesheet ist SGML, und überall, wo Leerraum stehen darf,
+        darf auch ein markierter Abschnitt oder ein Kommentar stehen:
+        zwischen zwei Argumenten, hinter dem Kopf einer Form, zwischen
+        einem Schlüsselwort und seinem Wert, als Erstes in einer Liste von
+        Bindungen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(two <span class="n">1</span> &#60;![CDATA[ <span class="s">"&#60;b&#62;"</span> ]]&#62;)
+(<span class="k">define</span> &#60;!-- what it is --&#62; (twice n) (* <span class="n">2</span> n))</code></pre>
+<p class="para">Der Leser bildet aus dem Kommentar und aus den Begrenzern des
+        markierten Abschnitts Tokens. Ein Durchgang, der das nächste Token
+        für den nächsten Datenwert hält, zählt deshalb in der ersten Zeile
+        vier Argumente, wo die Satzmaschine zwei sieht, und findet in der
+        zweiten keine Definition: <code class="literal">twice</code> ist dann
+        überall, wo es aufgerufen wird, ein nirgends definierter Name. Die
+        Untersuchung einer Datei kennt deshalb zwei Schritte und keinen
+        anderen: <code class="methodname">Study<wbr>.after</code> führt zum Datenwert
+        hinter einem Datenwert, <code class="methodname">Study.into</code> zum
+        ersten Datenwert einer Liste. Beide übergehen Markup, und die
+        Durchgänge der Untersuchung bewegen sich mit ihnen – durch die
+        Formen, die Bindungen, die formalen Argumente, die Zweige, die
+        Schlüsselwörter eines <code class="literal">make</code> mit ihren Werten.
+        Die Stelle in einem Aufruf, an der die Schreibmarke steht
+        (<code class="methodname">assist<wbr>.place_in</code>), und der Text einer
+        Signatur werden in eigenen Durchgängen ermittelt, die Markup
+        selbst übergehen, der Text der Signatur mit
+        <code class="methodname">answers<wbr>.past_<wbr>markup</code>.</p>
+<p class="para">Dasselbe gilt, wenn keine Liste durchlaufen, sondern nur nach
+        ihrem Kopf gefragt wird. Auch vor dem Kopf kann ein Kommentar
+        stehen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(&#60;!-- what it is --&#62; <span class="k">define</span> (twice n) (* <span class="n">2</span> n))</code></pre>
+<p class="para">Was eine Form ist – eine Definition, eine Regel, ein
+        <code class="literal">make</code>, ein <code class="literal">lambda</code> –, erfährt
+        man von <code class="methodname">answers<wbr>.head_of</code>, das den ersten
+        Datenwert hinter der Klammer liefert. Den Datenwert hinter einem
+        Namen oder einem Schlüsselwort erfährt man von
+        <code class="methodname">answers<wbr>.behind</code>. Beide Prozeduren
+        übergehen Markup. Wer stattdessen das Token hinter der Klammer
+        nimmt, hält den Kommentar für den Kopf. Eine Form mit einem
+        Kommentar vor dem Kopf ist dann keine, die die Satzmaschine kennt,
+        und das wird am Kommentar gemeldet; die Gliederung nennt eine
+        Regel „element element“; ein Aufruf zeigt keine Argumente, ein
+        <code class="literal">make</code> bietet keine Merkmale an, und die Datei
+        wird um eine Spalte eingerückt.</p>
+<p class="para">Ein neuer Durchgang durch die Datenwerte einer Liste verwendet
+        diese beiden Schritte, eine neue Frage zu einer Form diese beiden
+        Prozeduren, nie die Nummer eines Tokens plus eins. Das sichern
+        zwei Runden von <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>. Die
+        eine gilt einem Stylesheet mit Markup zwischen den Datenwerten:
+        Kein Problem wird gemeldet, die Definitionen stehen in der
+        Gliederung, der Aufruf einer davon zeigt ihre formalen Argumente,
+        und eine Variable, die hinter einem Kommentar gebunden wird, wird
+        dort gefunden, wo sie verwendet wird. Die andere gilt einem
+        Stylesheet mit einem Kommentar vor dem Kopf jeder Form und
+        demselben Stylesheet ohne die Kommentare: Die Probleme, die
+        Gliederung, die Argumente eines Aufrufs, das Angebot eines
+        <code class="literal">make</code> und die Einrückung sind bei beiden
+        gleich.</p>
+<p class="para">Ein Durchgang der Untersuchung hält sich nicht an diese
+        Schritte. <code class="methodname">Study<wbr>.inner</code> erkennt eine
+        Definition innerhalb eines Rumpfs, die die Satzmaschine nicht
+        liest, an dem Token hinter ihrer Klammer. Steht
+        <code class="literal">(define m 2)</code> im Rumpf einer Prozedur, dann ist
+        das ein einziges Problem, ein Fehler mit dem Code
+        <code class="literal">inner-<wbr>define</code>. Steht ein Kommentar vor
+        <code class="literal">define</code>, so meldet der Server stattdessen als
+        Warnungen, dass <code class="literal">define</code> und
+        <code class="literal">m</code> nirgends definierte Namen sind. Die
+        Satzmaschine liest die Form in keinem der beiden Fälle als
+        Definition, ob mit dem Kommentar oder ohne ihn. Folgt im Rumpf
+        noch ein Ausdruck, wie überall, wo wirklich eine innere Definition
+        gemeint ist, dann meldet die Satzmaschine beim Laden, dass eine
+        schließende Klammer fehlt, denn ein Rumpf ist ein einziger
+        Ausdruck. Ist die Form der ganze Rumpf, dann meldet sie nichts,
+        bis der Rumpf ausgewertet wird, und dann, dass
+        <code class="literal">define</code> und <code class="literal">m</code> nirgends
+        definierte Variablen sind. Das Stylesheet mit einem Kommentar vor
+        jedem Kopf enthält keine Definition innerhalb eines Rumpfs, und
+        deshalb sichert kein Test diesen Fall.</p>
+</section>
+<section id="dev-lsp-indent" class="section">
+<h3 class="title"><span class="label">18.8.17. </span>Das Einrücken ändert nur den Leerraum, mit dem eine Zeile beginnt</h3>
+<p class="para"><span id="dev-lsp-indent-indexterm-1" class="indexterm"></span>Der Server rückt eine Datei ein, einen Bereich oder die eben
+        begonnene Zeile, alles mit <code class="methodname">assist<wbr>.format</code>.
+        Was immer von ihm verlangt wird, er antwortet mit Bearbeitungen,
+        die den Leerraum am Anfang von Zeilen betreffen und nichts
+        anderes, und nie eine Zeile, die in einer Zeichenkette oder in
+        Markup beginnt: Eine Einrückung, die ein Token änderte, würde das
+        Stylesheet ändern. Eine leere Zeile bleibt leer, mit einer
+        Ausnahme. Die Zeile, die mit der Eingabetaste eben begonnen wurde,
+        ist ebenfalls leer und muss die Einrückung dessen bekommen, was
+        darin geschrieben werden soll, sonst steht die Schreibmarke ganz
+        links. Das Argument <var class="parameter">begun</var> der Prozedur
+        nennt diese Zeile. Genannt wird sie nur bei der Anfrage, die ein
+        Editor nach einem getippten Zeilenende schickt; ein Aufrufer, der
+        eine Datei oder einen Bereich formatiert, übergibt -1.</p>
+<p class="para">Das sichern <code class="filename">tests/<wbr>lsp/<wbr>corpus.mjs</code>, das
+        jede Datei des großen Stylesheets formatiert und fehlschlägt, wenn
+        sich mehr als der Leerraum an den Zeilenanfängen geändert hat, und
+        für die eben begonnene Zeile
+        <code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code>.</p>
+</section>
+<section id="dev-lsp-entry-thin" class="section">
+<h3 class="title"><span class="label">18.8.18. </span>Der Einstieg der Erweiterung startet den Server und entscheidet nichts über DSSSL</h3>
+<p class="para"><span id="dev-lsp-entry-thin-indexterm-1" class="indexterm"></span><span id="dev-lsp-entry-thin-indexterm-2" class="indexterm"></span>Alles, was die Erweiterung über die Sprache weiß, steckt im
+        Server. Der Einstieg ist nicht der Ort für ein Leistungsmerkmal:
+        Was er selbst täte, würde in jedem anderen Editor fehlen, der den
+        Server startet, und in einer Webseite. Er findet zwei Programme
+        und eine Deklaration und gibt die Einstellungen weiter.</p>
+<p class="para">Diese drei Entscheidungen sichert ohne einen Editor
+        <code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>. Der Test lädt das
+        Modul des Einstiegs mit Stellvertretern für den Editor und für die
+        Client-Bibliothek und sieht nach, was es dem Client übergibt: die
+        Programme aus <code class="filename made">bin/</code>, wenn ein
+        Paket sie mitgebracht hat, die aus dem Suchpfad, wenn es keine
+        mitgebracht hat, vor beiden das, was die Einstellungen nennen, und
+        dasselbe noch einmal in der Benachrichtigung, nachdem sich eine
+        Einstellung geändert hat.
+        <code class="filename">tests/<wbr>lsp/<wbr>vscode.sh</code> führt die Erweiterung in
+        einem wirklichen Visual Studio Code aus, das
+        <code class="envar">VSCODE</code> nennt, mit einem eigenen Profil in einem
+        temporären Verzeichnis. Das Skript öffnet ein Fenster und steht
+        deshalb nicht in <code class="filename">tests/<wbr>run.sh</code>.</p>
+<p class="para">Zweierlei am Manifest vergisst man leicht. Die Einstellungen
+        sind dreimal aufgezählt: im Manifest, in der Liste, die der
+        Einstieg liest, und in
+        <code class="methodname">server<wbr>.settings</code>. Eine neue kommt an allen
+        drei Stellen hinzu. Und nach der Version im Manifest sind die
+        Pakete eines Release benannt
+        (<code class="filename made">dsssl-<wbr><var class="replaceable">Version</var>-<wbr><var class="replaceable">Zielsystem</var>.vsix</code>).
+        Ein Editor hält ein Paket in einer Version, die er schon hat, für
+        das schon installierte. Die Nummer wird deshalb jedes Mal
+        angehoben, wenn eine geänderte Erweiterung diejenigen erreichen
+        soll, die die vorige installiert haben.</p>
+</section>
+</section>
+<section id="dev-lsp-left" class="section">
+<h2 class="title"><span class="label">18.9. </span>Was noch offen ist</h2>
+<p class="para">Was der Server nicht tut, steht im README unter „In an editor“
+      (In einem Editor), und diese Liste ist maßgeblich. Fünf Punkte,
+      teils daraus, teils darüber hinaus, begegnen einem Entwickler
+      zuerst. Der Server weiß nicht, für welches Backend ein Stylesheet
+      geschrieben ist: Was mit einem Backend eine Erweiterung ist und mit
+      einem anderen nicht, sagt er in Worten, als Warnung. Er weiß nichts
+      über die Typen der Werte. Prozeduren, die eine deklarierte Sprache
+      brauchen, <code class="literal">string<span class="nb">-c</span>i=?</code> und ihresgleichen, halten
+      die Satzmaschine mit „no current language“ (keine aktuelle Sprache)
+      an, wenn keine deklariert ist, und der Server meldet das nicht. Eine
+      Datei, die von einer anderen hereingeholt wird, beurteilt er als
+      eigene Spezifikation, wenn sie allein geöffnet ist, keine Hauptdatei
+      offen ist und daneben oder darüber keine gefunden wird; für einen
+      solchen Fall nennt die Einstellung <code class="literal">stylesheet</code> die
+      Hauptdatei. Und eine Definition innerhalb eines Rumpfs erkennt er
+      nicht als solche, wenn vor ihrem <code class="literal">define</code> ein
+      Kommentar steht (<a class="xref" href="dev-lsp.html#dev-lsp-markup-args">Abschnitt 18.8.16</a>).</p>
+</section>
+<section id="dev-lsp-tests" class="section">
+<h2 class="title"><span class="label">18.10. </span>Die Tests, die es sichern</h2>
+<p class="para"><span id="dev-lsp-tests-indexterm-1" class="indexterm"></span><span id="dev-lsp-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>lsp/<wbr>run.sh</code> baut den Server und die
+      Satzmaschine (<code class="envar">DAZZLE_<wbr>PREBUILT</code> nennt eine
+      Satzmaschine, die stattdessen genommen wird) und führt unter node
+      sieben Suiten aus. Jede ist ein Client, der den Server startet und
+      mit ihm über dessen Standardeingabe und Standardausgabe das
+      Protokoll spricht (<code class="filename">tests/<wbr>lsp/<wbr>client.mjs</code>). Ohne
+      ein node, das startet, wird das Skript namentlich übersprungen. In
+      den Quellbaum schreibt es nichts: Die Testvorlage, drei Dateien
+      unter <code class="filename">tests/<wbr>lsp<span class="nb">/d</span>ata/</code>, die zusammen ein
+      Stylesheet sind, wird zuerst in ein temporäres Verzeichnis kopiert.
+      Für dieses Kapitel ausgeführt, gab es Folgendes aus:</p>
+<pre class="screen">
+dssslls-knowledge: PASS (46 forms, 658 procedures, 46 flow object classes, 170 inherited characteristics, 118 symbols, 894 named characters read from the engine; 2990 pairs of a class and a keyword asked of the engine, 204 taken, as the server says; ...)
+dssslls-features: PASS (159 checks: ...)
+dssslls-page: PASS (18 checks: ...)
+dssslls-names: PASS (12 checks: ...)
+dssslls-extension: PASS (22 checks: ...)
+dssslls-typing: PASS (900 strokes at places drawn by chance in 3 files, 5400 questions between them: ...)
+dssslls-corpus: PASS (373 stylesheets of the book's examples: 295 without an error for the engine and for the server, 41 with one for both, 37 with one only the engine finds when it runs, none with one only the server finds; ...)</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>knowledge.mjs</code></dt>
+<dd class="listitem"><p class="para">was der Server weiß, am Programm der Satzmaschine geprüft
+            (<a class="xref" href="dev-lsp.html#dev-lsp-asks-engine">Abschnitt 18.8.1</a>,
+            <a class="xref" href="dev-lsp.html#dev-lsp-extensions-list">Abschnitt 18.8.2</a>,
+            <a class="xref" href="dev-lsp.html#dev-lsp-set-under">Abschnitt 18.8.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>features.mjs</code></dt>
+<dd class="listitem"><p class="para">jedes Leistungsmerkmal, an der Testvorlage erprobt: einer
+            Hauptdatei, einer Datei, die ihr Rumpf über eine Entität
+            hereinholt, und einer externen Spezifikation, die über einen
+            Katalog gefunden wird. Mit einer Satzmaschine auch die drei
+            Befehle.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>page.mjs</code></dt>
+<dd class="listitem"><p class="para">was ein Editor ohne Grammatik und ohne Prozess verlangt:
+            die Option <code class="literal">lexical</code>, die zwei eigenen
+            Anfragen des Servers und, beim Modul, dass es nichts
+            startet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>lsp/<wbr>names.mjs</code>,
+          <code class="filename">tests/<wbr>lsp/<wbr>extension.mjs</code>,
+          <code class="filename">tests/<wbr>lsp/<wbr>typing.mjs</code>,
+          <code class="filename">tests/<wbr>lsp/<wbr>corpus.mjs</code></dt>
+<dd class="listitem"><p class="para">wie bei den Regeln beschrieben, die sie sichern.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename">tests/<wbr>lsp/<wbr>wasm.sh</code> baut die Bibliothek mit
+      <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls</b> in ein temporäres
+      Verzeichnis und führt vier dieser Suiten mit dem Modul aus,
+      features, page, typing und corpus, mit demselben Client. Das Skript
+      braucht ein wasi-sdk und node und wird namentlich übersprungen, wenn
+      eines davon fehlt. Die Suite features hat dort weniger Prüfungen:
+      Die Befehle, die die Satzmaschine starten, fallen weg.</p>
+<p class="para">Die Suite corpus lässt sich auch einzeln ausführen, mit jedem
+      Server, ob gebaut oder installiert, und mit dem Modul:</p>
+<pre class="programlisting">
+<code class="language-sh">node tests/lsp/corpus.mjs dssslls book/examples
+node tests/lsp/corpus.mjs dssslls book/examples \
+     stylesheets/print/docbook.dsl</code></pre>
+<p class="para">Ist als drittes Argument die Hauptdatei eines großen Stylesheets
+      angegeben, dann liest die Suite jede Stylesheet-Datei unterhalb des
+      Verzeichnisses, das über dem dieser Datei liegt, und gibt die Zeiten
+      aus. Der Server liest auch, was neben den Dateien liegt, die er
+      bekommt; die Suiten übergeben ihm deshalb eine Kopie.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-web.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 17. Die Programme für eine Webseite</span></a><a rel="next" class="next" href="part-dev-release.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil VI. Releases und die Bücher</span></a></nav>
+</footer>
+</body>
+</html>

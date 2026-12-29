@@ -13,6 +13,7 @@
 <link rel="prev" href="dev-building.html" title="Chapter 2. Building dazzle">
 <link rel="next" href="dev-port.html" title="Chapter 4. A Port, and How It Is Kept One">
 <link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-testing.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 3. The Tests</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html" title="Chapter 2. Building dazzle"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-port.html" title="Chapter 4. A Port, and How It Is Kept One"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-testing.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="dev-testing" class="chapter">
@@ -89,7 +91,7 @@ dazzle-pdf: dazzle-pdf: PASS
 dazzle-unit: dazzle: PASS
 dazzle-wasm: dazzle (wasm): 13 of 13 suites PASS
 generated: generated: PASS (19 tables are what their scripts write)
-release-layout: release-layout: PASS (88 checks)
+release-layout: release-layout: PASS (99 checks)
 release-versions: release-versions: PASS (26 checks)
 dazzle-page: page: all 19 checks PASS
 sgml: 386 of 386 models ESIS-identical
@@ -179,8 +181,9 @@ tests/sgml/run.sh <span class="e">$PWD</span>/onsgmls</code></pre>
       hold every byte of the original's output and its messages and
       still ask for dazzle's status.</p>
 <p class="para">A result is recorded anew only when a test is added or
-      when what the original does was misread. The suites with a
-      matrix do it themselves when asked, from the original's
+      when what the original does was misread. The driver of the
+      parser's corpus and the suites with a matrix do it themselves when
+      asked, from the original's
       program on the <code class="envar">PATH</code> or in
       <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal<span class="nb">/b</span>in</code>:</p>
 <pre class="programlisting">
@@ -458,7 +461,7 @@ opensp: PASS (42 passed)</pre>
       (<a class="xref" href="dev-lsp.html">Chapter 18</a>).</p>
 <p class="para"><code class="filename">tests/<wbr>release/<wbr>layout.sh</code> holds the
       scripts that plan a release and lay it out, against a
-      stand-in for the hub that keeps a release as a directory: 88
+      stand-in for the hub that keeps a release as a directory: 99
       checks of what is built, what goes out, and what happens
       where one system failed. It builds nothing.
       <code class="filename">tests/<wbr>release/<wbr>versions.sh</code> tries
@@ -536,7 +539,8 @@ opensp: PASS (42 passed)</pre>
 <p class="para">So on a machine with Scaly, <b class="command">git</b> and
       python and nothing else the run ends with "all suites PASS" and
       has tested the two programs as they run on a desk, and nothing
-      of a page (<a class="xref" href="dev-testing.html#dev-testing-skip-read">Section 3.11.5</a>). Python is what the run does not skip for: the driver of the
+      of a page (<a class="xref" href="dev-testing.html#dev-testing-skip-read">Section 3.11.5</a>). Without python,
+      though, not everything is skipped: the driver of the
       parser's corpus is written in python, and without one
       <code class="filename">tests/<wbr>sgml/<wbr>run.sh</code> ends with the status 2;
       <code class="filename">tests/<wbr>sgml/<wbr>recorded/<wbr>run.sh</code> and
@@ -665,10 +669,12 @@ opensp: PASS (42 passed)</pre>
 </li>
 </ul>
 </div>
-<p class="para">The first two do more than compare with a file. Where
-        the original's program is on the machine, they run it too
-        and fail if its output has become the same as the port's:
-        then the difference is gone, by a change on either side,
+<p class="para">The first two do more than compare with a file. They also
+        hold the port's output against the original's: the first runs
+        the original's program where it is on the machine, the second
+        has what it wrote in a file. If the two have become the same,
+        the first says so and the second fails: then the difference is
+        gone, by a change on either side,
         and the test with its file is to be taken out, not kept.
         A new difference that is meant gets such a test, a
         paragraph in the file <code class="filename">README.md</code>, and

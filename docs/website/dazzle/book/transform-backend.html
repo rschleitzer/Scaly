@@ -13,6 +13,7 @@
 <link rel="prev" href="extending.html" title="Chapter 27. Extending the Model">
 <link rel="next" href="files.html" title="Chapter 29. Writing Files">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/transform-backend.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 28. The Transformation Backend</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="extending.html" title="Chapter 27. Extending the Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 29. Writing Files"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/transform-backend.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="transform-backend" class="chapter">
@@ -91,13 +93,13 @@
 </table>
 </div>
 </div>
-<p class="para">The first four are Jade's. The fifth is dazzle's, for a
-      result that is read as HTML. All five write to the standard
-      output. The option
-      <span id="transform-backend-names-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-o</span></code> has no effect on them; a result goes into a file
-      by the shell's <code class="literal">&#62;</code>, or by the flow object
-      <code class="literal">entity</code>, which <a class="xref" href="files.html">Chapter 29, “Writing Files”</a> is about.
-      Messages go to the standard error output as always.</p>
+<p class="para">Four of them are Jade's. The third is dazzle's, for a result that
+      is read as HTML. All five write to the standard output; a result goes
+      into a file by the option <span id="transform-backend-names-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-o</span></code>, by the shell's
+      <code class="literal">&#62;</code>, or by the flow object
+      <code class="literal">entity</code>, which
+      <a class="xref" href="files.html">Chapter 29, “Writing Files”</a> is
+      about. Messages go to the standard error output as always.</p>
 <p class="para">The examples of this chapter work on a small memo,
       <code class="filename">memo.xml</code>:</p>
 <pre class="programlisting">
@@ -418,9 +420,6 @@ $ <kbd class="userinput">dazzle -t xml-raw -d copy.dsl xml.dcl memo.xml</kbd>
     (process-children)))
 
 (<span class="k">element</span> br
-  (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"break"</span>))
-
-(<span class="k">element</span> br
   (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"break"</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t xml-raw -d rename.dsl xml.dcl memo.xml</kbd>
@@ -671,11 +670,11 @@ white  over red
         what <code class="option"><span class="nb">-t s</span>gml</code> and
         <code class="option"><span class="nb">-t s</span>gml<span class="nb">-r</span>aw</code> write is what Jade wrote: a
         stylesheet written for them writes the same bytes as ever. The
-        option is taken behind <code class="literal">xml</code> as well,
-        <code class="option"><span class="nb">-t x</span>ml<span class="nb">-h</span>tml</code>, for a page written as XML. An
-        engine older than the option does not know it and says
-        nothing; it writes as <code class="option"><span class="nb">-t s</span>gml</code> does, and the
-        line ends inside the tags tell.</p>
+        suffix is taken behind <code class="literal">xml</code> as well, <code class="option"><span class="nb">-t
+        x</span>ml<span class="nb">-h</span>tml</code>, for a page written as XML. An engine older than
+        the option does not know it and says nothing; it writes as
+        <code class="option"><span class="nb">-t s</span>gml</code> does, and the line ends inside the tags
+        tell.</p>
 </section>
 </section>
 <section id="transform-backend-encoding" class="section">

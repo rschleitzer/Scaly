@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 19. Schriften und Zeichen – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="typesetting.html" title="Teil II. Satz">
+<link rel="prev" href="pages.html" title="Kapitel 18. Seiten">
+<link rel="next" href="tables.html" title="Kapitel 20. Tabellen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../fonts.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="typesetting.html">Teil II. Satz</a></li><li><span aria-current="page">Kapitel 19. Schriften und Zeichen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="pages.html" title="Kapitel 18. Seiten"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="typesetting.html" title="Teil II. Satz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="tables.html" title="Kapitel 20. Tabellen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../fonts.html">English</a></nav>
+</header>
+<main id="text">
+<section id="fonts" class="chapter">
+<h1 class="title"><span class="label">Kapitel 19. </span>Schriften und Zeichen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="fonts.html#fonts-asking"><span class="label">19.1. </span>Eine Schrift verlangen</a></li>
+<li class="section"><a href="fonts.html#fonts-finding"><span class="label">19.2. </span>Wie eine Schriftfamilie gefunden wird</a><ol>
+<li class="section"><a href="fonts.html#fonts-directories"><span class="label">19.2.1. </span>Eigene Schriften</a></li>
+</ol>
+</li>
+<li class="section"><a href="fonts.html#fonts-fallback"><span class="label">19.3. </span>Wenn die Familie fehlt</a></li>
+<li class="section"><a href="fonts.html#fonts-initial"><span class="label">19.4. </span>Die Schrift, die niemand genannt hat</a></li>
+<li class="section"><a href="fonts.html#fonts-standard"><span class="label">19.5. </span>Die Standardschriften</a></li>
+<li class="section"><a href="fonts.html#fonts-characters"><span class="label">19.6. </span>Zeichen</a><ol>
+<li class="section"><a href="fonts.html#fonts-missing"><span class="label">19.6.1. </span>Ein Zeichen, das die Schrift nicht hat</a></li>
+</ol>
+</li>
+<li class="section"><a href="fonts.html#fonts-embedding"><span class="label">19.7. </span>Einbettung und Unterschneidung</a></li>
+<li class="section"><a href="fonts.html#fonts-exercises"><span class="label">19.8. </span>Übungen</a></li>
+<li class="section"><a href="fonts.html#fonts-solutions"><span class="label">19.9. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.fonts.1" class="indexterm"></span>Ein Stylesheet nennt eine Schrift mit dem Namen ihrer Familie, und die
+    Satzmaschine muss zu diesem Namen eine Datei auf dem Rechner finden, auf
+    dem sie läuft. Dieses Kapitel beschreibt, wie sie sucht, was sie nimmt,
+    wenn die Familie fehlt, was aus einem Zeichen wird, das die Schrift nicht
+    hat, und wie ein Dokument gelesen werden muss, damit seine Zeichen als die
+    Zeichen ankommen, die sie sind. All das betrifft die Backends, die Seiten
+    setzen; die anderen reichen die Namen der Schriften weiter und öffnen nie
+    eine Schrift.</p>
+<section id="fonts-asking" class="section">
+<h2 class="title"><span class="label">19.1. </span>Eine Schrift verlangen</h2>
+<p class="para"><span id="fonts-asking-indexterm-1" class="indexterm"></span>Vier geerbte Merkmale bestimmen die Schrift eines
+      Textstücks.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="fonts-asking-indexterm-2" class="indexterm"></span><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code></dt>
+<dd class="listitem"><p class="para">eine Zeichenkette, der Name der Familie, wie ihn die Schrift
+            selbst angibt: <code class="literal">"Times New Roman"</code>,
+            <code class="literal">"Noto Sans"</code>. Groß- und Kleinbuchstaben werden
+            nicht unterschieden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="fonts-asking-indexterm-3" class="indexterm"></span><code class="literal">font<span class="nb">-w</span>eight:</code></dt>
+<dd class="listitem"><p class="para">ein Symbol. Die Norm hat neun Schriftstärken, von
+            <code class="literal">'ultra-<wbr>light</code> bis
+            <code class="literal">'ultra<span class="nb">-b</span>old</code>; eine Familie auf der Platte hat
+            zwei. <code class="literal">'semi<span class="nb">-b</span>old</code> und alles, was kräftiger ist,
+            ergibt die fette Schrift, alles andere die normale.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="fonts-asking-indexterm-4" class="indexterm"></span><code class="literal">font<span class="nb">-p</span>osture:</code></dt>
+<dd class="listitem"><p class="para">ein Symbol. <code class="literal">'italic</code> und
+            <code class="literal">'oblique</code> ergeben die kursive Schrift,
+            <code class="literal">'upright</code> und jeder andere Wert die
+            aufrechte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">font<span class="nb">-s</span>ize:</code></dt>
+<dd class="listitem"><p class="para">eine Länge.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine Familie besteht also aus vier Schriften: normal, fett, kursiv
+      und fett kursiv. Manche Beispiele dieses Kapitels sollen auf jedem
+      Rechner dasselbe ergeben; sie laufen deshalb ganz ohne Schriftdateien –
+      das bewirkt ein leeres <code class="literal">DAZZLE_<wbr>FONTS</code>
+      (<a class="xref" href="fonts.html#fonts-standard">Abschnitt 19.5</a>) – und werden als Seitenbeschreibung
+      geschrieben, in der jedes Wort seine Schrift mit einer Nummer nennt
+      (<a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a>). Ein Skript von einer Zeile,
+      <code class="filename">used.sh</code>, zerschneidet diese Beschreibung an ihren
+      eckigen Klammern und gibt die Nummer und das Wort aus:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># used.sh FILE: the number of the font and the text of every text</span>
+<span class="c"># operation of a page description</span>
+tr <span class="s">'['</span> <span class="s">'\n'</span> &#60; <span class="s">"$1"</span> | grep <span class="s">'^"text"'</span> | cut -d, -f4,<span class="n">7</span></code></pre>
+<p class="para">Die Nummern 0 bis 3 sind Helvetica, 4 bis 7 Times und 8 bis 11
+      Courier, jeweils in der Reihenfolge normal, fett, kursiv, fett kursiv.
+      Das Stylesheet <code class="filename">styles.dsl</code> setzt acht Wörter in
+      acht Kombinationen aus Schriftstärke und Schriftlage:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (sample weight posture word)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> <span class="s">"Times"</span>
+    <span class="a">font-weight:</span> weight
+    <span class="a">font-posture:</span> posture
+    (literal word)))
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (sample 'light 'upright <span class="s">"light"</span>)
+    (sample 'medium 'upright <span class="s">"medium"</span>)
+    (sample 'semi-bold 'upright <span class="s">"semibold"</span>)
+    (sample 'bold 'upright <span class="s">"bold"</span>)
+    (sample 'ultra-bold 'upright <span class="s">"ultrabold"</span>)
+    (sample 'medium 'oblique <span class="s">"oblique"</span>)
+    (sample 'medium 'italic <span class="s">"italic"</span>)
+    (sample 'bold 'italic <span class="s">"bolditalic"</span>)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles.dsl xml.dcl families.xml &#38;&#38; sh used.sh styles.json</kbd>
+4,"light"
+4,"medium"
+5,"semibold"
+5,"bold"
+5,"ultrabold"
+6,"oblique"
+6,"italic"
+7,"bolditalic"</pre>
+</section>
+<section id="fonts-finding" class="section">
+<h2 class="title"><span class="label">19.2. </span>Wie eine Schriftfamilie gefunden wird</h2>
+<p class="para"><span id="fonts-finding-indexterm-1" class="indexterm"></span>Wenn ein Dokument zum ersten Mal eine Schrift verlangt, stellt die
+      Satzmaschine fest, welche Schriftdateien es auf dem Rechner gibt. Sie
+      sieht in den Verzeichnissen nach, in denen die Systeme ihre Schriften
+      aufbewahren, und in den Verzeichnissen darunter, auf die ein System sie
+      verteilt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code>,
+          <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code> und
+          <code class="filename">Library/<wbr>Fonts</code> im Benutzerverzeichnis;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+          <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code> sowie
+          <code class="filename">.fonts</code> und
+          <code class="filename">.local/<wbr>share/<wbr>fonts</code> im
+          Benutzerverzeichnis;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">Fonts</code> in dem Verzeichnis, das die
+          Umgebungsvariable <code class="literal">WINDIR</code> nennt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Sie nimmt die Dateien, deren Name auf <code class="filename">.ttf</code> oder
+      <code class="filename">.otf</code> endet. Der Dateiname selbst bedeutet ihr
+      nichts. Aus jeder Datei liest sie den Namen der Familie und den Schnitt,
+      den die Schrift über sich selbst angibt; das sind wenige hundert Bytes.
+      Wird eine Familie in einem Schnitt verlangt, nimmt sie die Datei, die
+      beides angibt. Ganz gelesen wird eine Schrift erst, wenn ein Dokument sie
+      verwendet.</p>
+<p class="para">Zwei Folgen sollten Sie kennen. Geht eine Schrift über die vier
+      Schnitte ihrer Familie hinaus, etwa als leichter oder schmaler Schnitt,
+      bildet sie eine eigene Familie unter dem Namen, den sie sich selbst gibt,
+      zum Beispiel <code class="literal">"Arial Narrow"</code>. Und Schriftsammlungen,
+      also Dateien, die mehrere Schriften enthalten und auf
+      <code class="filename">.ttc</code> enden, werden nicht gelesen: Eine Familie, die
+      ein System nur in einer Sammlung hat, ist für dazzle nicht
+      vorhanden.</p>
+<section id="fonts-directories" class="section">
+<h3 class="title"><span class="label">19.2.1. </span>Eigene Schriften</h3>
+<p class="para"><span id="fonts-directories-indexterm-1" class="indexterm"></span>Die Umgebungsvariable <span id="fonts-directories-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code> ersetzt die
+        Verzeichnisse des Systems durch eine Liste anderer Verzeichnisse, die
+        durch Doppelpunkte getrennt sind, etwa
+        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/s</span>rv/<wbr>fonts:<wbr>fonts</code>. Die Satzmaschine
+        sieht dann die Schriften in diesen Verzeichnissen und darunter und
+        keine anderen. So sorgen Sie dafür, dass ein Build von den Schriften
+        eines Projekts abhängt und nicht von denen des Rechners, auf dem er
+        gerade läuft.</p>
+</section>
+</section>
+<section id="fonts-fallback" class="section">
+<h2 class="title"><span class="label">19.3. </span>Wenn die Familie fehlt</h2>
+<p class="para"><span id="fonts-fallback-indexterm-1" class="indexterm"></span>Ein Stylesheet wird auf einem Rechner geschrieben und läuft auf einem
+      anderen, und dort kann die Familie fehlen, die es nennt. Die Satzmaschine
+      bricht dann nicht ab und meldet es auch nicht. Sie setzt den Text in
+      einer Schrift derselben Art, und über die Art entscheidet sie allein nach
+      dem Namen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Der Name enthält</th>
+<th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Versuchte Familien, in dieser Reihenfolge</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">courier</code>, <code class="literal">mono</code>,
+              <code class="literal">typewriter</code></td>
+<td class="entry">Schreibmaschinenschrift</td>
+<td class="entry">Courier New, Liberation Mono, DejaVu Sans Mono</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sans</code>, <code class="literal">helvetica</code>,
+              <code class="literal">arial</code></td>
+<td class="entry">serifenlose Schrift</td>
+<td class="entry">Arial, Liberation Sans, DejaVu Sans</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">times</code>, <code class="literal">serif</code>,
+              <code class="literal">roman</code>, <code class="literal">palatino</code>,
+              <code class="literal">georgia</code>, <code class="literal">schoolbook</code>,
+              <code class="literal">bookman</code>,
+              <code class="literal">garamond</code></td>
+<td class="entry">Serifenschrift</td>
+<td class="entry">Times New Roman, Liberation Serif, DejaVu Serif</td>
+</tr>
+<tr class="row"><td class="entry">nichts davon</td>
+<td class="entry">serifenlose Schrift</td>
+<td class="entry">wie oben</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Zeilen der Tabelle werden von oben nach unten versucht. Eine
+      Schrift, in deren Namen <code class="literal">sans</code> und
+      <code class="literal">mono</code> vorkommen, gilt deshalb als
+      Schreibmaschinenschrift. Endet der Name einer serifenlosen
+      Familie auf <code class="literal">Narrow</code>, werden Arial Narrow und Liberation
+      Sans Narrow vor den anderen versucht. Fehlen auch alle Familien der
+      jeweiligen Art, wird der Text in einer der
+      <dfn class="firstterm">Standardschriften</dfn> gesetzt: Courier, Helvetica oder
+      Times.</p>
+<p class="para">Dasselbe geschieht bei einem einzelnen Schnitt. Hat eine Familie eine
+      normale und eine fette Datei, aber keine kursive, so wird kursiver Text
+      dieser Familie im kursiven Schnitt der Ausweichschrift gesetzt. Die
+      Satzmaschine stellt eine Schrift nie von sich aus schräg und macht sie
+      nie von sich aus fetter.</p>
+<p class="para">Das Dokument <code class="filename">families.xml</code> ist eine Liste von
+      Familiennamen, und das Stylesheet <code class="filename">families.dsl</code>
+      setzt jeden Namen in der Familie, die er nennt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> family
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> (data (current-node))
+    (process-children)))</code></pre>
+<p class="para">Ohne Schriftdateien landet jeder von ihnen bei einer
+      Standardschrift, und die Nummern zeigen, welcher Art die Satzmaschine
+      ihn zugeordnet hat:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o families.json -d families.dsl xml.dcl families.xml &#38;&#38; sh used.sh families.json</kbd>
+4,"Palatino"
+4,"Garamond"
+0,"Bodoni"
+0,"Verdana"
+0,"Futura"
+8,"Courier"
+0,"Consolas"
+8,"Typewriter"
+8,"Monospace"</pre>
+<p class="para">Palatino und Garamond sind als Serifenschriften bekannt. Bodoni ist
+      auch eine, aber der Name verrät es nicht und steht nicht in der Liste, und
+      so wird er in Helvetica gesetzt. Consolas ist eine
+      Schreibmaschinenschrift, und ihr ergeht es ebenso. Ein Stylesheet, das auf
+      andere Rechner gelangen soll, nennt am besten Familien, deren Namen die
+      Regel versteht, oder solche, von denen bekannt ist, dass sie dort
+      vorhanden sind.</p>
+</section>
+<section id="fonts-initial" class="section">
+<h2 class="title"><span class="label">19.4. </span>Die Schrift, die niemand genannt hat</h2>
+<p class="para"><span id="fonts-initial-indexterm-1" class="indexterm"></span>Der Anfangswert von <span id="fonts-initial-indexterm-2" class="indexterm"></span><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code> ist
+      <code class="literal">"iso<span class="nb">-s</span>erif"</code>
+      (<a class="xref" href="characteristics.html#characteristics-initial">Abschnitt 9.5</a>), in der Norm ein Name für
+      <span class="quote">„irgendeine Serifenschrift“</span>. Man würde erwarten, dass ein
+      Dokument, dessen Stylesheet keine Familie nennt, in Times gesetzt wird.
+      Das wird es nicht, und der Grund ist eine Unstimmigkeit in der
+      Satzmaschine, die man besser vorher kennt, als dass man sie selbst entdeckt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"unnamed"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> (inherited-font-family-name)
+      (literal <span class="s">"inherited"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> <span class="s">"iso-serif"</span>
+      (literal <span class="s">"named"</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o initial.json -d initial.dsl xml.dcl families.xml &#38;&#38; sh used.sh initial.json</kbd>
+0,"unnamed"
+4,"inherited"
+4,"named"</pre>
+<p class="para">Der erste Absatz gibt keine Familie an und wird in Schrift 0 gesetzt,
+      in Helvetica. Der zweite gibt als Familie den Wert an, den er geerbt hat.
+      Das ändert in der Sprache nichts, und doch wird er in Schrift 4 gesetzt,
+      in Times, ebenso wie der dritte, der den Namen ausschreibt. Die
+      Ausdruckssprache kennt den Anfangswert; das PDF-Backend aber setzt Text,
+      für den kein Flow-Objekt eine Familie genannt hat, in Helvetica. Auf einem
+      Rechner mit Schriften bedeutet das nach der Tabelle oben Arial oder eine
+      ihrer Ausweichschriften.</p>
+<p class="para">Die Regel für die Praxis ist kurz: Nennen Sie die Familie an der
+      Seitenfolge. Einem Stylesheet, das dies tut, stellt sich die Frage
+      nie.</p>
+</section>
+<section id="fonts-standard" class="section">
+<h2 class="title"><span class="label">19.5. </span>Die Standardschriften</h2>
+<p class="para"><span id="fonts-standard-indexterm-1" class="indexterm"></span>Jedes Programm, das ein PDF anzeigt, bringt zwölf Schriften mit:
+      Helvetica, Times und Courier, jede normal, fett, kursiv und fett kursiv.
+      Ein PDF darf sie verwenden, ohne sie zu enthalten, und dazzle kennt ihre
+      Breiten ohne eine Datei. Sie bleiben übrig, wenn sich nichts anderes
+      findet, und sie haben zwei Eigenschaften, die den Schriften eines Systems
+      fehlen.</p>
+<p class="para">Mit ihnen entstehen kleine Dateien, die auf jedem Rechner gleich
+      sind. Das PDF einiger Zeilen in einer Standardschrift hat keine
+      zweitausend Bytes; eingebettet wird nichts. Ist
+      <span id="fonts-standard-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code> leer, sieht die Satzmaschine überhaupt
+      keine Schriftdateien und setzt alles in den Standardschriften. So laufen
+      die Tests der Satzmaschine, und so laufen auch die Beispiele dieses Buchs
+      überall dort, wo die Ausgabe aufbewahrt wird.</p>
+<p class="para"><span id="fonts-standard-indexterm-3" class="indexterm"></span>Und sie haben nur die Zeichen der Codepage 1252 von Windows: das
+      lateinische Alphabet mit den Akzentbuchstaben der westeuropäischen
+      Sprachen, die typographischen Anführungszeichen und Striche und das
+      Eurozeichen. Jedes andere Zeichen wird als Fragezeichen gesetzt. Außerdem
+      zeichnet ein Leseprogramm die Standardschriften mit dem, was es unter
+      ihren Namen hat.
+      Die Formen der Buchstaben sind daher nicht überall ganz gleich, ihre
+      Stellen auf der Seite dagegen schon.</p>
+</section>
+<section id="fonts-characters" class="section">
+<h2 class="title"><span class="label">19.6. </span>Zeichen</h2>
+<p class="para">Bevor ein Zeichen gesetzt werden kann, muss es gelesen werden. Das
+      Dokument <code class="filename">signs.xml</code> ist in UTF-8 geschrieben. Es
+      enthält einen Akzentbuchstaben, ein Eurozeichen, einen Gedankenstrich,
+      typographische Anführungszeichen, ein griechisches und ein kyrillisches
+      Wort und zwei Zeichen, die mit ihrer Nummer angegeben sind:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">signs</span>&#62;
+  &#60;<span class="t">sign</span>&#62;Café, 5 € — “all day”&#60;/<span class="t">sign</span>&#62;
+  &#60;<span class="t">sign</span>&#62;Καφενείο&#60;/<span class="t">sign</span>&#62;
+  &#60;<span class="t">sign</span>&#62;Кафе&#60;/<span class="t">sign</span>&#62;
+  &#60;<span class="t">sign</span>&#62;By number: <span class="e">&#38;#8364;</span> <span class="e">&#38;#x3A9;</span>&#60;/<span class="t">sign</span>&#62;
+&#60;/<span class="t">signs</span>&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> signs
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">60mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">10mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> <span class="n">12pt</span>
+    <span class="a">line-spacing:</span> <span class="n">16pt</span>
+    (process-children)
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"From the stylesheet: "</span>
+               (string <span class="n">#\U-20AC</span>)
+               <span class="s">" &#38;#8364; "</span>
+               (string <span class="n">#\U-03A9</span>)))))
+
+(<span class="k">element</span> sign
+  (<span class="k">make</span> paragraph
+    (process-children)))</code></pre>
+<p class="para"><span id="fonts-characters-indexterm-1" class="indexterm"></span>Das Stylesheet fügt eine eigene Zeile hinzu. Ein Zeichen, das die
+      Tastatur nicht hat, wird in einem Stylesheet mit seiner Nummer in Unicode
+      geschrieben: in einem Ausdruck als <code class="literal">#\U<span class="nb">-2</span>0AC</code> oder, da
+      das Stylesheet ein SGML-Dokument ist, an beliebiger Stelle als Referenz
+      <code class="literal">&#38;#8364;</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf -o signs-bytes.pdf -d signs.dsl xml.dcl signs.xml; echo "status $?"</kbd>
+dazzle:signs.xml:7:18:E: non SGML character number 130
+dazzle:signs.xml:7:22:E: non SGML character number 128
+dazzle:signs.xml:7:23:E: non SGML character number 148
+dazzle:signs.xml:7:26:E: non SGML character number 128
+dazzle:signs.xml:7:27:E: non SGML character number 156
+dazzle:signs.xml:7:36:E: non SGML character number 128
+dazzle:signs.xml:7:37:E: non SGML character number 157
+dazzle:signs.xml:8:9:E: non SGML character number 154
+dazzle:signs.xml:8:13:E: non SGML character number 134
+dazzle:signs.xml:9:9:E: non SGML character number 154
+dazzle:signs.xml:9:13:E: non SGML character number 132
+status 1</pre>
+<p class="para"><span id="fonts-characters-indexterm-2" class="indexterm"></span>Wenn ihm nichts anderes gesagt wird, liest der Parser eine Datei als
+      Folge einzelner Bytes. Jedes Zeichen jenseits von ASCII besteht in UTF-8
+      aus zwei oder drei Bytes. Manche dieser Bytes sind für den Parser
+      überhaupt keine Zeichen, was er auch meldet, und die übrigen werden als
+      falsche Zeichen gesetzt. Die Umgebungsvariable
+      <span id="fonts-characters-indexterm-3" class="indexterm"></span><code class="literal">SP_ENCODING</code> nennt die Kodierung der Dateien; mit dem
+      Wert <code class="literal">XML</code> wird jede Datei in der Kodierung gelesen, die
+      in ihrer XML-Deklaration steht (mehr dazu in
+      <a class="xref" href="transform-backend.html#transform-backend-encoding">Abschnitt 28.6</a>).</p>
+<p class="para">Mit Angabe der Kodierung:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 DAZZLE_FONTS= dazzle -t pdf -o signs-standard.pdf -d signs.dsl xml.dcl signs.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para">Jetzt stimmen die Zeichen, und was die Seite zeigt, hängt von den
+      Schriften ab. Dieser Lauf hatte keine Schriftdateien. In seinem PDF ist
+      die erste Zeile vollständig, denn alle ihre Zeichen gehören zur
+      Codepage 1252. Das griechische Wort besteht aus acht Fragezeichen, das
+      kyrillische aus vier, und das große Omega ist in beiden Zeilen, in denen
+      es vorkommt, ein Fragezeichen. Dasselbe mit den Schriften eines
+      Rechners:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o signs.pdf -d signs.dsl xml.dcl signs.xml</kbd></pre>
+<p class="para">Auf einem Rechner, der Times New Roman hat, steht jede Zeile so da,
+      wie sie geschrieben wurde, auch die griechische und die kyrillische, denn
+      diese Schrift enthält beide Alphabete.</p>
+<section id="fonts-missing" class="section">
+<h3 class="title"><span class="label">19.6.1. </span>Ein Zeichen, das die Schrift nicht hat</h3>
+<p class="para"><span id="fonts-missing-indexterm-1" class="indexterm"></span>Keine Schrift hat alle Zeichen. Fehlt der Schrift eines Texts
+        ein Zeichen, setzt die Satzmaschine dieses eine in einer anderen
+        Schrift und fährt danach in der ersten fort. Sie versucht die folgenden
+        Familien in dieser Reihenfolge und nimmt die erste, die das Zeichen hat:
+        Times New Roman, Arial, Courier New, Liberation Serif, DejaVu Sans,
+        DejaVu Sans Mono, Noto Sans, Noto Sans Symbols, Apple Symbols, Arial
+        Unicode MS. Ein chinesisches Zeichen oder das Bild eines Ankers in einer
+        Zeile aus Times New Roman kommt also aus einer der letzten Familien, je
+        nachdem, welche der Rechner hat, und seine Form muss nicht zu den
+        Nachbarn passen. Hat keine Familie das Zeichen, wird es in der
+        verlangten Schrift gesetzt. Diese zeigt dann ihr Zeichen für ein
+        fehlendes Zeichen, in der Regel ein leeres Kästchen.</p>
+<p class="para">Nichts davon wird gemeldet. Für Text in einem anderen Schriftsystem
+        als dem lateinischen, griechischen oder kyrillischen sollten Sie eine
+        Familie nennen, die dafür gemacht ist, und ein Stylesheet für viele
+        Sprachen sollten Sie mit Text in jeder von ihnen ausprobieren.</p>
+</section>
+</section>
+<section id="fonts-embedding" class="section">
+<h2 class="title"><span class="label">19.7. </span>Einbettung und Unterschneidung</h2>
+<p class="para"><span id="fonts-embedding-indexterm-1" class="indexterm"></span>Eine Schrift, die aus einer Datei kommt, wird in das PDF eingebettet,
+      damit das Dokument überall gleich aussieht, wo es geöffnet wird. Von einer
+      TrueType-Schrift bettet die Satzmaschine nur die Glyphen ein, die das
+      Dokument verwendet: Auf dem Rechner, auf dem dies geschrieben wurde, hat
+      das PDF mit den fünf Zeilen von oben ein Vierzehntel der Größe der
+      Schriftdatei, mit der es gesetzt wurde. Eine Schrift mit
+      PostScript-Umrissen wird ganz eingebettet; viele Dateien mit der Endung
+      <code class="filename">.otf</code> sind solche Schriften. Der Text des PDF lässt
+      sich in jedem Fall durchsuchen und kopieren.</p>
+<p class="para">Viele Schriften geben für bestimmte Buchstabenpaare an, dass sie enger
+      zusammenstehen sollen, als es ihren Breiten entspricht: ein großes A nach
+      einem großen V, ein kleines o nach einem großen T. Das heißt
+      <dfn class="firstterm">Unterschneidung</dfn><span id="fonts-embedding-indexterm-2" class="indexterm"></span>, und das Merkmal
+      <span id="fonts-embedding-indexterm-3" class="indexterm"></span><code class="literal">kern?:</code> schaltet sie ein. Es wird geerbt, und sein
+      Anfangswert ist <code class="literal">#f</code>. Aus
+      <code class="filename">kern.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    <span class="a">line-spacing:</span> <span class="n">24pt</span>
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"AVATAR To Ty"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">kern?:</span> <span class="n">#t</span>
+      (literal <span class="s">"AVATAR To Ty"</span>))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o kern.pdf -d kern.dsl xml.dcl families.xml</kbd></pre>
+<p class="para">Auf der Seite ist die zweite Zeile sichtbar kürzer als die erste, und
+      die Lücken in <span class="quote">„AVATAR“</span> haben sich geschlossen: Mit der Arial
+      des Rechners, auf dem dies geschrieben wurde, sind es 127 Punkt gegenüber
+      137. Unterschnittener Text braucht mitunter weniger Zeilen; ein Dokument
+      sollte sich deshalb für das eine oder das andere entscheiden und dabei
+      bleiben. Die Standardschriften haben hier keine Unterschneidung; mit ihnen
+      sind beide Zeilen gleich.</p>
+</section>
+<section id="fonts-exercises" class="section">
+<h2 class="title"><span class="label">19.8. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">In welcher Standardschrift wird Text der folgenden Familien auf
+          einem Rechner ganz ohne Schriftdateien gesetzt: Gill Sans, Century
+          Schoolbook, Lucida Console, DejaVu Sans Mono, Book Antiqua,
+          Monaco?</p>
+</li>
+<li class="listitem"><p class="para">Ein Stylesheet soll seine Zeilen auf einem Mac, unter Windows und
+          unter Linux an denselben Stellen umbrechen. Welche Familien sollte es
+          für den Text, für die Überschriften und für die Programmlistings
+          nennen?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="fonts-solutions" class="section">
+<h2 class="title"><span class="label">19.9. </span>Lösungen</h2>
+<p class="para">1. Das Dokument <code class="filename">guess.xml</code> enthält die sechs
+      Namen, und <code class="filename">families.dsl</code> setzt sie; ein Name aus
+      mehreren Wörtern ergibt mehrere Zeilen der Ausgabe:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o guess.json -d families.dsl xml.dcl guess.xml &#38;&#38; sh used.sh guess.json</kbd>
+0,"Gill"
+0,"Sans"
+4,"Century"
+4,"Schoolbook"
+0,"Lucida"
+0,"Console"
+8,"DejaVu"
+8,"Sans"
+8,"Mono"
+0,"Book"
+0,"Antiqua"
+0,"Monaco"</pre>
+<p class="para">Gill Sans wird wegen des Namens in Helvetica gesetzt, Century
+      Schoolbook in Times. DejaVu Sans Mono wird in Courier gesetzt, weil
+      zuerst nach den Namen der Schreibmaschinenschriften gefragt wird. Lucida
+      Console und Monaco sind Schreibmaschinenschriften, und Book Antiqua ist
+      eine Serifenschrift, aber keiner der drei Namen verrät es, und alle drei
+      werden in Helvetica gesetzt.</p>
+<p class="para"><span id="fonts-solutions-indexterm-1" class="indexterm"></span>2. Times New Roman, Arial und Courier New. Auf einem Mac und unter
+      Windows sind sie vorhanden. Ein Linux-System hat sie meistens nicht, und
+      dann nimmt die Satzmaschine Liberation Serif, Liberation Sans und
+      Liberation Mono. Diese wurden Buchstabe für Buchstabe mit denselben
+      Breiten gezeichnet, sodass jede Zeile dieselben Wörter enthält. Die
+      DejaVu-Schriften, die dritte Wahl, sind breiter, und mit ihnen werden die
+      Zeilen an anderen Stellen umbrochen. Wenn selbst das zu unsicher ist,
+      legen Sie die Schriften in das Projekt und nennen ihr Verzeichnis in
+      <code class="literal">DAZZLE_<wbr>FONTS</code>.<span id="fonts-solutions-indexterm-2" class="indexterm"></span></p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 18. Seiten</span></a><a rel="next" class="next" href="tables.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 20. Tabellen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 39. Die Satzmaschine in einer Webseite – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="reference.html" title="Teil IV. Referenz">
+<link rel="prev" href="language-server.html" title="Kapitel 38. Stylesheets in einem Editor schreiben">
+<link rel="next" href="appendix-procedures.html" title="Anhang A. Die Prozeduren der Ausdruckssprache">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../browser.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="reference.html">Teil IV. Referenz</a></li><li><span aria-current="page">Kapitel 39. Die Satzmaschine in einer Webseite</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="language-server.html" title="Kapitel 38. Stylesheets in einem Editor schreiben"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="reference.html" title="Teil IV. Referenz"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="appendix-procedures.html" title="Anhang A. Die Prozeduren der Ausdruckssprache"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../browser.html">English</a></nav>
+</header>
+<main id="text">
+<section id="browser" class="chapter">
+<h1 class="title"><span class="label">Kapitel 39. </span>Die Satzmaschine in einer Webseite</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="browser.html#browser-how"><span class="label">39.1. </span>Wie ein Programm in eine Webseite kommt</a></li>
+<li class="section"><a href="browser.html#browser-pages"><span class="label">39.2. </span>Die beiden Seiten</a><ol>
+<li class="section"><a href="browser.html#browser-pages-parser"><span class="label">39.2.1. </span>Die Seite des Parsers</a></li>
+<li class="section"><a href="browser.html#browser-pages-engine"><span class="label">39.2.2. </span>Die Seite der Satzmaschine</a></li>
+<li class="section"><a href="browser.html#browser-pages-serving"><span class="label">39.2.3. </span>Die Seiten bauen und ausliefern</a></li>
+</ol>
+</li>
+<li class="section"><a href="browser.html#browser-program"><span class="label">39.3. </span>Ein Programm, einmal ausgeführt</a></li>
+<li class="section"><a href="browser.html#browser-engine"><span class="label">39.4. </span>Eine Bibliothek, immer wieder ausgeführt</a></li>
+<li class="section"><a href="browser.html#browser-session"><span class="label">39.5. </span>Eine Sitzung: ein Dokument, das bearbeitet wird</a><ol>
+<li class="section"><a href="browser.html#browser-session-pages"><span class="label">39.5.1. </span>Die Seiten einzeln</a></li>
+<li class="section"><a href="browser.html#browser-session-key"><span class="label">39.5.2. </span>Ein Tastendruck</a></li>
+<li class="section"><a href="browser.html#browser-session-provisional"><span class="label">39.5.3. </span>Was vorläufig ist</a></li>
+<li class="section"><a href="browser.html#browser-session-change"><span class="label">39.5.4. </span>Mehr als Text</a></li>
+</ol>
+</li>
+<li class="section"><a href="browser.html#browser-drawing"><span class="label">39.6. </span>Die Seiten zeichnen</a></li>
+<li class="section"><a href="browser.html#browser-server"><span class="label">39.7. </span>Der Sprachserver in einer Webseite</a></li>
+<li class="section"><a href="browser.html#browser-limits"><span class="label">39.8. </span>Was man wissen sollte, bevor man darauf aufbaut</a></li>
+</ol>
+</nav>
+<p class="para"><span id="browser-indexterm-1" class="indexterm"></span>dazzle und sein Parser sind Programme für die Kommandozeile, und es
+    gibt sie auch als Module für einen Webbrowser: dieselben Quellen, nach
+    WebAssembly kompiliert. In einer Webseite lesen und schreiben sie
+    Dateien, die die Seite in ihrem Speicher hält, und nichts verlässt die
+    Seite. Dieses Kapitel beschreibt zuerst die beiden Seiten, die zu dazzle
+    gehören, und dann die drei Arten, wie eine eigene Seite die Satzmaschine
+    benutzen kann: als Programm, das einmal ausgeführt wird, als Bibliothek,
+    die für einen Lauf nach dem anderen aufgerufen wird, und als Sitzung,
+    die ein gesetztes Dokument aufbewahrt und eine Änderung daran in einem
+    Bruchteil der Zeit setzt. Am Ende steht der Sprachserver aus
+    <a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“</a>, der
+    ebenfalls in einer Webseite läuft.</p>
+<section id="browser-how" class="section">
+<h2 class="title"><span class="label">39.1. </span>Wie ein Programm in eine Webseite kommt</h2>
+<p class="para"><span id="browser-how-indexterm-1" class="indexterm"></span>Ein Programm, das für WebAssembly gebaut ist, verlangt von seiner
+      Umgebung alles, was ein Programm sonst vom Betriebssystem verlangt:
+      seine Argumente, seine Umgebungsvariablen, Dateien, die Uhrzeit. Die
+      Schnittstelle, über die es das tut, heißt WASI. Ein Browser hat keine
+      solche Schnittstelle. Eine Seite, die das Programm ausführt,
+      beantwortet diese Aufrufe deshalb selbst, in JavaScript. Das Modul,
+      das dies übernimmt, gehört zu den Scaly-Werkzeugen und heißt
+      <code class="filename">wasi.mjs</code>. Sein Dateisystem ist ein Objekt im
+      Speicher der Seite: eine Tabelle, die jedem Pfadnamen einen Inhalt
+      zuordnet. Die Seite füllt sie vor einem Lauf und liest sie
+      danach.</p>
+<p class="para"><span id="browser-how-indexterm-2" class="indexterm"></span>Aus den Quellen von dazzle werden vier Module gebaut. Für eine
+      eigene Seite müssen Sie sie nicht selbst bauen: Jedes Release von
+      dazzle enthält sie in einem Archiv, das für alle Systeme dasselbe ist,
+      zusammen mit den JavaScript-Modulen, die sie steuern, und einigen
+      Zeilen, die zeigen, wie eine Seite sie einbindet. (Was das Archiv
+      enthält, steht in <a class="xref" href="install-web.html#appendix-building-web">Abschnitt 5.1, „Die Module für eine Webseite“ im Buch <cite>Installation</cite></a>, und wie die
+      Module gebaut werden, in <a class="xref" href="dev-web.html">Kapitel 17, „Die Programme für eine Webseite“ im Buch <cite>Entwicklerhandbuch</cite></a>.) Die Module
+      sind:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Modul</th>
+<th class="entry" scope="col">Was es ist</th>
+<th class="entry" scope="col">Gesteuert von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">onsgmls.wasm</code></td>
+<td class="entry">der Parser, ein Programm</td>
+<td class="entry"><code class="filename">wasi.mjs</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dazzle.wasm</code></td>
+<td class="entry">die Satzmaschine, ein Programm</td>
+<td class="entry"><code class="filename">wasi.mjs</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">engine.wasm</code></td>
+<td class="entry">die Satzmaschine, eine Bibliothek, die bestehen
+              bleibt</td>
+<td class="entry"><code class="filename">engine.mjs</code>, aufbauend auf
+              <code class="filename">library.mjs</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dssslls.wasm</code></td>
+<td class="entry">der Sprachserver, eine Bibliothek, die bestehen
+              bleibt</td>
+<td class="entry"><code class="filename">dssslls.mjs</code>, aufbauend auf
+              <code class="filename">library.mjs</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Listings dieses Kapitels werden mit node ausgeführt, das
+      WebAssembly ebenso beherrscht wie ein Browser. So ließ sich ihre
+      Ausgabe aufzeichnen wie jede andere in diesem Buch. Die Listings
+      nehmen die Module aus dem Verzeichnis, das die Umgebungsvariable
+      <span id="browser-how-indexterm-3" class="indexterm"></span><code class="literal">DAZZLE_WEB</code> nennt. Das ist das Verzeichnis, in das
+      das Archiv eines Release ausgepackt wurde, oder das, in das ein Build
+      geschrieben hat. Die Dateien der Beispiele werden von der Platte
+      gelesen. Eine Webseite nimmt dafür <code class="literal">fetch</code>: Sie kompiliert ein
+      Modul mit
+      <code class="literal">WebAssembly<wbr>.compileStreaming(fetch('engine.wasm'))</code>
+      und holt ihre Dateien dort, wo eine Seite sie eben hat. Alles
+      dazwischen ist derselbe Code.</p>
+</section>
+<section id="browser-pages" class="section">
+<h2 class="title"><span class="label">39.2. </span>Die beiden Seiten</h2>
+<p class="para"><span id="browser-pages-indexterm-1" class="indexterm"></span>Zu jedem der beiden Programme gehört bei dazzle eine Webseite. Die
+      beiden Seiten liegen in den Verzeichnissen
+      <code class="filename">web<span class="nb">/o</span>nsgmls</code> und <code class="filename">web<span class="nb">/d</span>azzle</code>
+      der Quellen. Beide bestehen aus einer
+      einzigen HTML-Datei, die ihr Skript enthält, und beide sind ebenso zum
+      Lesen gedacht wie zum Benutzen: Es sind die kürzesten vollständigen
+      Programme, die die Module steuern.</p>
+<section id="browser-pages-parser" class="section">
+<h3 class="title"><span class="label">39.2.1. </span>Die Seite des Parsers</h3>
+<p class="para">Die Seite trägt die Überschrift <span class="quote">„onsgmls in the
+        page“</span> (onsgmls in der Seite). Darunter liegt ein Bedienfeld
+        <span class="quote">„Files“</span> (Dateien): eine Reihe von Tabs, einer für jede
+        Datei, und unter ihnen ein Feld mit dem Namen der gewählten Datei
+        und ein großes Feld mit ihrem Text. Am Anfang enthält die Seite zwei
+        Dateien: ein Memo in SGML mit ausgelassenen Tags und seinen
+        Dokumenttyp. Der erste Tab ist als das Dokument gekennzeichnet.
+        Schaltflächen fügen eine leere Datei hinzu, öffnen Dateien von der
+        Platte des Lesers und entfernen die gezeigte Datei.</p>
+<p class="para">Das Bedienfeld <span class="quote">„Run“</span> (Lauf) hat ein Feld für
+        Optionen wie <code class="option"><span class="nb">-w</span>all</code>, ein Feld für
+        Umgebungsvariablen und die Schaltfläche <span class="quote">„Parse“</span>
+        (parsen). Neben der Schaltfläche meldet die Seite, was sie gerade
+        tut, und darunter zeigt sie den Befehl, den sie ausführen wird, so
+        wie man ihn tippen würde:
+        <code class="literal">cd <span class="nb">/w</span>ork &#38;&#38; onsgmls memo.sgm</code>. Nach einem
+        Lauf stehen neben der Schaltfläche <span class="quote">„exit 0“</span>
+        (Exit-Status 0) und die Zeit, die der Lauf gedauert hat.</p>
+<p class="para">Zwei Bedienfelder nebeneinander zeigen die Ergebnisse. In
+        <span class="quote">„ESIS“</span> stehen die Ereignisse des Dokuments, wie der
+        Parser sie auf seine Standardausgabe schreibt: der Anfang eines
+        Elements als öffnende Klammer mit seinem Namen, Daten hinter einem
+        Bindestrich. In <span class="quote">„Messages“</span> (Meldungen) steht seine
+        Standardfehlerausgabe. Hat ein Lauf Dateien geschrieben, so
+        erscheint ein drittes Bedienfeld mit dem Namen und dem Inhalt jeder
+        dieser Dateien.</p>
+</section>
+<section id="browser-pages-engine" class="section">
+<h3 class="title"><span class="label">39.2.2. </span>Die Seite der Satzmaschine</h3>
+<p class="para">Die Seite <span class="quote">„dazzle in the page“</span> (dazzle in der
+        Seite) hat links dieselben Bedienfelder für die Dateien und für den
+        Lauf und rechts die Seiten, die die Satzmaschine gesetzt hat. Am
+        Anfang enthält sie vier Dateien: das Dokument, einen Rundbrief in
+        XML; sein Stylesheet; die SGML-Deklaration für XML; und ein kleines
+        Bild, das im Rundbrief zu sehen ist. Der Rundbrief ist dann auch
+        schon gesetzt: Als Status steht <span class="quote">„exit 0, 2 pages set“</span>
+        (Exit-Status 0, 2 Seiten gesetzt) da, mit den Zeiten für das Setzen
+        und das Zeichnen, und rechts steht die erste Seite.</p>
+<p class="para">Der Befehl unter der Schaltfläche ist
+        <code class="literal">dazzle <span class="nb">-t</span> canvas <span class="nb">-o</span> pages.json <span class="nb">-d</span> newsletter.dsl
+        xml.dcl newsletter.xml</code>. Davor stehen
+        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/f</span>onts</code> und die beiden Variablen, die
+        die Seite dem Parser mitgibt, damit ein Dokument in der Kodierung
+        gelesen wird, die seine XML-Deklaration nennt. Die Satzmaschine
+        schreibt die Seitenbeschreibung aus
+        <a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a> in den
+        Speicher der Webseite, und die Webseite zeichnet sie.</p>
+<p class="para">Neben der Schaltfläche <span class="quote">„Set the pages“</span> (die Seiten
+        setzen) ist ein Kästchen <span class="quote">„Live“</span> angekreuzt. Solange das
+        so ist, werden die Seiten bei jedem Zeichen, das im Dokument oder
+        im Stylesheet getippt wird, neu gesetzt und ändern sich vor den
+        Augen dessen, der tippt. Was die Satzmaschine gemeldet hat, steht im
+        Bedienfeld <span class="quote">„Messages“</span>. Hat ein Lauf keine Seiten
+        ergeben, so bleiben die letzten stehen. In zwei Listen wählt man den
+        Maßstab, von 75 bis 200 Prozent, und ob eine einzelne Seite gezeigt
+        wird, mit Schaltflächen und einem Feld zum Blättern, oder alle
+        untereinander.</p>
+<p class="para">Wird eine Schriftdatei oder ein Bild von der Platte geöffnet, so
+        wird daraus eine Datei der Webseite wie jede andere. Eine Schrift kommt in
+        das Verzeichnis <code class="filename"><span class="nb">/f</span>onts</code>, in dem die Satzmaschine
+        nach Schriftfamilien sucht (<a class="xref" href="fonts.html#fonts-directories">Abschnitt 19.2.1</a>).
+        Das Canvas zeichnet dann mit derselben Datei, nach der die
+        Satzmaschine gemessen hat. Ohne Schriftdateien setzt die
+        Satzmaschine in den Standardschriften, und der Browser zeichnet sie
+        mit dem, was er unter diesen Namen hat: Die Buchstaben sehen
+        vielleicht etwas anders aus als die eines PDF, stehen aber an
+        denselben Stellen. Ein Link, den das Stylesheet zu einer Adresse im
+        Netz erzeugt hat, lässt sich auf der Seite anklicken.</p>
+</section>
+<section id="browser-pages-serving" class="section">
+<h3 class="title"><span class="label">39.2.3. </span>Die Seiten bauen und ausliefern</h3>
+<p class="para">Zu jeder der beiden Webseiten gehört ein Skript, das ihr Modul
+        in das Verzeichnis der Seite baut und die Dateien des Hosts
+        danebenlegt. Danach muss die Seite über HTTP kommen, denn aus einer
+        Datei, die direkt geöffnet wurde, lädt ein Browser kein Modul. Mit
+        einem Webserver, den jede Installation von Python mitbringt, genügt
+        eine dieser Zeilen:</p>
+<pre class="screen">
+$ <kbd class="userinput">web/onsgmls/build.sh &#38;&#38; python3 -m http.server -d web/onsgmls</kbd>
+$ <kbd class="userinput">web/dazzle/build.sh  &#38;&#38; python3 -m http.server -d web/dazzle</kbd></pre>
+<p class="para">Die Seite hat dann die Adresse
+        <code class="uri">http:<span class="nb">//l</span>ocalhost:8000/</code>. Diese beiden Zeilen gehören nicht
+        zu den aufgezeichneten Befehlen dieses Buchs: Das Bauen braucht
+        seine Zeit, und danach läuft der Server, bis er beendet wird. Was
+        die beiden Zeilen voraussetzen, steht in <a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>. Die
+        beiden Webseiten selbst sind nur in den Quellen enthalten. Das
+        Archiv eines Release enthält die Module, aus denen sie bestehen, für
+        eine eigene Seite.</p>
+</section>
+</section>
+<section id="browser-program" class="section">
+<h2 class="title"><span class="label">39.3. </span>Ein Programm, einmal ausgeführt</h2>
+<p class="para"><span id="browser-program-indexterm-1" class="indexterm"></span>Am einfachsten ist das, was beide Seiten tun: Eine Instanz des
+      Moduls wird erzeugt, das Programm läuft vom Anfang bis zum Ende, und
+      die Instanz wird weggeworfen. Die Datei
+      <code class="filename">parse.mjs</code> tut das mit einem eigenen
+      Memo:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="c">// The parser as a page runs it: one instance, one run.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
+
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles, Wasi } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'onsgmls.wasm'</span>)));
+
+<span class="c">// The files of the page: a document and its document type.</span>
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({
+  <span class="s">'/work/memo.sgm'</span>: readFileSync(<span class="s">'memo.sgm'</span>),
+  <span class="s">'/work/memo.dtd'</span>: readFileSync(<span class="s">'memo.dtd'</span>),
+});
+
+<span class="k">const</span> wasi = <span class="k">new</span> Wasi({ args: [<span class="s">'onsgmls'</span>, <span class="s">'memo.sgm'</span>], cwd: <span class="s">'/work'</span>, files });
+<span class="k">const</span> instance = <span class="k">await</span> WebAssembly.instantiate(module, wasi.imports());
+<span class="k">const</span> status = wasi.start(instance);
+
+console.log(<span class="s">'exit'</span>, status);
+console.log(wasi.stdout_text() + wasi.stderr_text());</code></pre>
+<p class="para"><span id="browser-program-indexterm-2" class="indexterm"></span><code class="literal">MemoryFiles</code> ist das Dateisystem: ein Objekt,
+      das jedem Pfad einen Inhalt zuordnet, eine Zeichenkette oder Bytes.
+      <span id="browser-program-indexterm-3" class="indexterm"></span><code class="literal">Wasi</code> ist ein einzelner Lauf: die Argumente, die mit
+      dem Namen des Programms beginnen, die Umgebungsvariablen, das
+      Arbeitsverzeichnis und die Dateien. <code class="literal">start</code> führt das
+      Programm aus und liefert seinen Exit-Status. Was es geschrieben hat,
+      wird danach abgefragt.</p>
+<pre class="screen">
+$ <kbd class="userinput">node parse.mjs</kbd>
+exit 0
+(MEMO
+(TO
+-The harbour master
+)TO
+(FROM
+-The keeper of the south beacon
+)FROM
+(BODY
+(P
+-The lamp was changed on Friday.
+)P
+(P
+-It burns again.
+)P
+)BODY
+)MEMO
+C</pre>
+<p class="para">Das Modul wird einmal kompiliert und kann beliebig oft
+      instanziiert werden. Eine Instanz kann nicht zweimal ausgeführt
+      werden: Ein beendetes Programm lässt seinen Speicher so zurück, wie er
+      am Ende war. Für <code class="filename">dazzle.wasm</code> sind die Zeilen
+      dieselben, nur mit den Argumenten von dazzle.</p>
+</section>
+<section id="browser-engine" class="section">
+<h2 class="title"><span class="label">39.4. </span>Eine Bibliothek, immer wieder ausgeführt</h2>
+<p class="para"><span id="browser-engine-indexterm-1" class="indexterm"></span>Eine Webseite, die ein Dokument bei jeder Änderung setzt, müsste
+      jedes Mal eine neue Instanz erzeugen und mit ihr alles, was das
+      Programm aufbaut, bevor es an die Arbeit geht. Deshalb wird die
+      Satzmaschine ein zweites Mal gebaut, als Bibliothek:
+      <code class="filename">engine.wasm</code> hat keinen Anfang und kein Ende,
+      sondern nur Routinen, die man aufruft, und <span id="browser-engine-indexterm-2" class="indexterm"></span><code class="literal">Engine</code>
+      aus <code class="filename">engine.mjs</code> behält eine Instanz davon. Die
+      Datei <code class="filename">set.mjs</code>:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="c">// The engine as a library: one instance, one run after another.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
+
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> { Engine } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'engine.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'engine.wasm'</span>)));
+
+<span class="c">// The files of the page. The engine lays its prolog and its catalog under</span>
+<span class="c">// the home directory the first time, so there has to be one.</span>
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({
+  <span class="s">'/work/xml.dcl'</span>: readFileSync(<span class="s">'xml.dcl'</span>),
+  <span class="s">'/work/note.xml'</span>: readFileSync(<span class="s">'note.xml'</span>),
+  <span class="s">'/work/note.dsl'</span>: readFileSync(<span class="s">'note.dsl'</span>),
+});
+files.dirs.add(<span class="s">'/home'</span>);
+
+<span class="k">const</span> engine = <span class="k">new</span> Engine(module, {
+  env: { HOME: <span class="s">'/home'</span>, DAZZLE_FONTS: <span class="s">'/fonts'</span> },
+  cwd: <span class="s">'/work'</span>,
+  files,
+});
+
+<span class="c">// The words of a page, in the order they are drawn.</span>
+<span class="k">const</span> words = page =&#62; page.ops.filter(op =&#62; op[<span class="n">0</span>] === <span class="s">'text'</span>).map(op =&#62; op[<span class="n">6</span>]).join(<span class="s">' '</span>);
+
+<span class="c">// 1. A run: the arguments of the program, without its name.</span>
+<span class="k">const</span> args = [<span class="s">'-t'</span>, <span class="s">'canvas'</span>, <span class="s">'-o'</span>, <span class="s">'pages.json'</span>, <span class="s">'-d'</span>, <span class="s">'note.dsl'</span>, <span class="s">'xml.dcl'</span>, <span class="s">'note.xml'</span>];
+<span class="k">let</span> run = <span class="k">await</span> engine.run(args);
+<span class="k">let</span> description = JSON.parse(files.text(<span class="s">'/work/pages.json'</span>));
+console.log(<span class="s">'status'</span>, run.status, <span class="s">'-'</span>, description.pages.length, <span class="s">'page'</span>);
+console.log(words(description.pages[<span class="n">0</span>]));
+
+<span class="c">// 2. The document changes, and the same instance sets it again.</span>
+files.write(<span class="s">'/work/note.xml'</span>, files.text(<span class="s">'/work/note.xml'</span>).replace(<span class="s">'Nothing of it'</span>, <span class="s">'No byte of it'</span>));
+run = <span class="k">await</span> engine.run(args);
+description = JSON.parse(files.text(<span class="s">'/work/pages.json'</span>));
+console.log(<span class="s">'status'</span>, run.status, <span class="s">'-'</span>, words(description.pages[<span class="n">0</span>]).split(<span class="s">'. '</span>).pop());
+
+<span class="c">// 3. A mistake in the stylesheet: the messages are the run's.</span>
+<span class="k">const</span> sheet = files.text(<span class="s">'/work/note.dsl'</span>);
+files.write(<span class="s">'/work/note.dsl'</span>, sheet.replace(<span class="s">"'italic"</span>, <span class="s">"'slanted"</span>));
+run = <span class="k">await</span> engine.run(args);
+console.log(<span class="s">'status'</span>, run.status);
+console.log(run.stderr.trim());
+
+<span class="c">// 4. Another backend, the same instance: a PDF in the memory of the page.</span>
+files.write(<span class="s">'/work/note.dsl'</span>, sheet);
+run = <span class="k">await</span> engine.run([<span class="s">'-t'</span>, <span class="s">'pdf'</span>, <span class="s">'-o'</span>, <span class="s">'note.pdf'</span>, <span class="s">'-d'</span>, <span class="s">'note.dsl'</span>, <span class="s">'xml.dcl'</span>, <span class="s">'note.xml'</span>]);
+<span class="k">const</span> pdf = files.read(<span class="s">'/work/note.pdf'</span>);
+console.log(<span class="s">'status'</span>, run.status, <span class="s">'-'</span>, <span class="k">new</span> TextDecoder().decode(pdf.subarray(<span class="n">0</span>, <span class="n">5</span>)));
+console.log(<span class="s">'instances:'</span>, engine.instances);</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">node set.mjs</kbd>
+status 0 - 1 page
+A page in a page This note is set by an engine that runs in the memory of a web page. Nothing of it leaves the page.
+status 0 - No byte of it leaves the page.
+status 1
+dazzle:note.dsl:31:19:E: invalid value for "font-posture" characteristic
+status 0 - %PDF-
+instances: 1</pre>
+<p class="para">Daran ist Folgendes wichtig:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">run</code> nimmt die Argumente des Programms
+          dazzle (<a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“</a>) ohne
+          dessen Namen. Die Antwort enthält <code class="literal">status</code>, den
+          Exit-Status, mit dem das Programm geendet hätte, und die Texte
+          <code class="literal">stdout</code> und <code class="literal">stderr</code> dieses
+          einen Laufs.</p>
+</li>
+<li class="listitem"><p class="para">Die Dateien bleiben bei der Satzmaschine. Ein Lauf liest, was
+          in diesem Augenblick in ihnen steht, und legt seine Ausgabe
+          dazu. Die Webseite ändert eine Datei mit
+          <code class="literal">write</code> und liest eine mit
+          <code class="literal">read</code>, wenn sie Bytes will, oder mit
+          <code class="literal">text</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Umgebungsvariablen und das Arbeitsverzeichnis werden
+          einmal angegeben, wenn die Satzmaschine erzeugt wird, nicht für
+          jeden Lauf.</p>
+</li>
+<li class="listitem"><p class="para">Jedes Backend läuft auf diese Weise, auch eines nach dem
+          anderen in derselben Instanz: Ein Lauf bekommt, was zu seinem
+          eigenen Ausgabetyp gehört, gleich welchen Ausgabetyp der Lauf davor
+          hatte. Eine Webseite kann also von einer einzigen Satzmaschine
+          abwechselnd Seiten und eine Transformation verlangen. Das PDF des
+          vierten Schritts liegt als Folge von Bytes im Speicher der
+          Webseite, die es zum Herunterladen anbieten würde.</p>
+</li>
+<li class="listitem"><p class="para">Alle vier Läufe hat eine einzige Instanz ausgeführt. Den
+          Speicher, den ein Lauf belegt, gibt er zurück, bevor er endet;
+          viele Läufe brauchen deshalb nur so viel Speicher wie der größte
+          von ihnen. Ein Lauf, der das Programm durch einen Fehler der
+          Satzmaschine abrupt beendet, macht die Instanz unbrauchbar: Sein
+          <code class="literal">status</code> ist dann eine Zeichenkette, die mit
+          <code class="literal">trap:</code> beginnt, und der nächste Lauf bekommt
+          eine neue Instanz, ohne dass die Webseite etwas tun muss.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="browser-engine-indexterm-3" class="indexterm"></span>Gewonnen wird Zeit. In der Beschreibung, die zu dazzle selbst
+      gehört, stehen die Zeiten, die auf einem Rechner mit node gemessen
+      wurden: 7 Millisekunden, um auf diese Weise ein Buch von neun Seiten
+      zu setzen, und 3 für ein Dokument von einer bis drei Seiten. Das ist
+      schnell genug, um ein Dokument von einiger Länge bei jedem Tastendruck
+      neu zu setzen. (Die Seite der Satzmaschine setzt ihre zwei Seiten bei
+      jedem Tastendruck mit einer neuen Instanz, wie im vorigen Abschnitt.
+      Für einen Rundbrief ist auch das schnell genug.)</p>
+</section>
+<section id="browser-session" class="section">
+<h2 class="title"><span class="label">39.5. </span>Eine Sitzung: ein Dokument, das bearbeitet wird</h2>
+<p class="para"><span id="ix.browser-session.1" class="indexterm"></span>Für ein langes Dokument ist das nicht schnell genug. Ein Buch von
+      dreihundert Seiten zu setzen, dauert fast eine Sekunde, wenn jedes Mal
+      ein großes Stylesheet gelesen wird, und ein Tastendruck sollte auf der
+      Seite zu sehen sein, bevor der nächste kommt.
+      <span id="browser-session-indexterm-2" class="indexterm"></span><code class="literal">Session</code> aus demselben Modul bewahrt auf, was nicht
+      noch einmal getan werden muss. Zum Setzen hat sie drei Methoden, je nach
+      der Größe der Änderung.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">set(args)</code></dt>
+<dd class="listitem"><p class="para">Das ganze Dokument, wie ein Lauf es setzen würde. Das
+            Stylesheet wird nur beim ersten Mal gelesen: Die Sitzung bewahrt
+            den Speicher der Satzmaschine in dem Zustand auf, in dem er nach
+            dem Laden des Stylesheets ist, und jedes spätere Setzen mit
+            denselben Argumenten beginnt dort.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">type(element, from, count, text)</code></dt>
+<dd class="listitem"><p class="para">Ein Tastendruck: Die Zeichen eines einzigen Elements haben
+            sich geändert. Kein Dokument wird geparst und keine Regel
+            ausgewertet. Die Flow-Objekte, die beim letzten Setzen entstanden
+            sind, bekommen den neuen Text und werden neu umbrochen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">change(args, {parent, at, was, now})</code></dt>
+<dd class="listitem"><p class="para">Mehr als Text: In einem Element sind Elemente hinzugekommen
+            oder weggefallen. Das Dokument wird neu geparst, und das
+            Stylesheet verarbeitet nur den Teil, der sich geändert
+            hat.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Beispiele verwenden ein Logbuch mit vierzehn Einträgen auf
+      kleinen Seiten, <code class="filename">log.xml</code>. Es beginnt so:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">log</span>&#62;
+  &#60;<span class="t">title</span>&#62;Harbour log&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">day</span>&#62;Monday&#60;/<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;The tide gauge was read at six and at noon.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">day</span>&#62;Tuesday&#60;/<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Fog until ten, then a light wind from the west.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">entry</span>&#62;</code></pre>
+<p class="para">Dazu gehört ein Stylesheet, das es auf drei Seiten setzt, mit dem
+      Titel des Logbuchs in der Fußzeile jeder Seite. Dorthin kommt der
+      Titel als Zeichenkette, die das Stylesheet erzeugt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (log-title)
+  (data (select-elements (children (current-node)) <span class="s">"title"</span>)))
+
+(<span class="k">element</span> log
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">74mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">12mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Helvetica"</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">left-footer:</span> (literal (log-title))
+    <span class="a">right-footer:</span> (page-number-sosofo)
+    (process-children)))</code></pre>
+<p class="para">Die Datei <code class="filename">edit.mjs</code> setzt das Logbuch und
+      bearbeitet es:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="c">// A session: a document that is edited, set again after every change.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
+
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> { Session } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'engine.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'engine.wasm'</span>)));
+
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({
+  <span class="s">'/work/xml.dcl'</span>: readFileSync(<span class="s">'xml.dcl'</span>),
+  <span class="s">'/work/log.xml'</span>: readFileSync(<span class="s">'log.xml'</span>),
+  <span class="s">'/work/log.dsl'</span>: readFileSync(<span class="s">'log.dsl'</span>),
+});
+files.dirs.add(<span class="s">'/home'</span>);
+
+<span class="k">const</span> session = <span class="k">new</span> Session(module, {
+  env: { HOME: <span class="s">'/home'</span>, DAZZLE_FONTS: <span class="s">'/fonts'</span> },
+  cwd: <span class="s">'/work'</span>,
+  files,
+});
+<span class="k">const</span> args = [<span class="s">'-t'</span>, <span class="s">'canvas'</span>, <span class="s">'--origins'</span>, <span class="s">'--apart'</span>, <span class="s">'-o'</span>, <span class="s">'pages.json'</span>,
+              <span class="s">'-d'</span>, <span class="s">'log.dsl'</span>, <span class="s">'xml.dcl'</span>, <span class="s">'log.xml'</span>];
+
+<span class="c">// which pages an answer says, by their numbers (the first is 0)</span>
+<span class="k">const</span> said = answer =&#62; <span class="s">'['</span> + answer.changed.map(([number]) =&#62; number).join(<span class="s">' '</span>) + <span class="s">']'</span>;
+<span class="c">// does the page of a number show a word, as the session holds it?</span>
+<span class="k">const</span> shows = (number, word) =&#62; <span class="k">new</span> TextDecoder().decode(session.pages[number]).includes(<span class="s">`"${word}"`</span>);
+<span class="c">// the document, with one text put in the place of another</span>
+<span class="k">const</span> write = (was, now) =&#62; files.write(<span class="s">'/work/log.xml'</span>, files.text(<span class="s">'/work/log.xml'</span>).replace(was, now));
+
+<span class="c">// 0. Nothing is kept yet: a key cannot be set from it.</span>
+<span class="k">let</span> answer = <span class="k">await</span> session.<span class="k">type</span>(<span class="n">4</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="s">'x'</span>);
+console.log(<span class="s">'a key before the first setting:'</span>, answer.status);
+
+<span class="c">// 1. The first setting says every page; the second, of the same document, none.</span>
+answer = <span class="k">await</span> session.set(args);
+console.log(<span class="s">'set:'</span>, answer.status, <span class="s">'-'</span>, answer.count, <span class="s">'pages, said'</span>, said(answer));
+answer = <span class="k">await</span> session.set(args);
+console.log(<span class="s">'set again: said'</span>, said(answer), <span class="s">'- stylesheet read'</span>, session.prepared, <span class="s">'time'</span>);
+
+<span class="c">// 2. A key. The elements are counted from 0 as they begin: log, title,</span>
+<span class="c">//    entry, day, p ... The paragraph of the first entry is element 4.</span>
+<span class="k">let</span> was = <span class="s">'The tide gauge was read at six and at noon.'</span>;
+<span class="k">let</span> now = <span class="s">'The tide gauge was read at six and at noon, by lamp.'</span>;
+write(was, now);
+answer = <span class="k">await</span> session.<span class="k">type</span>(<span class="n">4</span>, <span class="n">0</span>, was.length, now);
+console.log(<span class="s">'a key in a paragraph:'</span>, answer.status, <span class="s">'- said'</span>, said(answer));
+
+<span class="c">// 3. A key in the title, element 1. The stylesheet shows the title at the</span>
+<span class="c">//    foot of every page as well, as a string it makes itself.</span>
+was = <span class="s">'Harbour log'</span>;
+now = <span class="s">'Harbour log, week 12'</span>;
+write(was, now);
+answer = <span class="k">await</span> session.<span class="k">type</span>(<span class="n">1</span>, <span class="n">0</span>, was.length, now);
+console.log(<span class="s">'a key in the title:'</span>, answer.status, <span class="s">'- said'</span>, said(answer));
+console.log(<span class="s">'the foot of the second page says the week:'</span>, shows(<span class="n">1</span>, <span class="s">'week'</span>));
+
+<span class="c">// 4. More than text: the paragraph of the second entry, element 7 in the</span>
+<span class="c">//    entry that is element 5, becomes two paragraphs.</span>
+write(<span class="s">'Fog until ten, then'</span>, <span class="s">'Fog until ten.&#60;/p&#62;\n    &#60;p&#62;Then'</span>);
+answer = <span class="k">await</span> session.change(args, { parent: <span class="n">5</span>, at: <span class="n">7</span>, was: <span class="n">1</span>, now: <span class="n">2</span> });
+console.log(<span class="s">'a paragraph split:'</span>, answer.status, <span class="s">'- said'</span>, said(answer),
+            <span class="s">'- shift'</span>, JSON.stringify(answer.shift));
+console.log(<span class="s">'the changes left something behind:'</span>, session.left_behind() &#62; <span class="n">0</span>);
+
+<span class="c">// 5. The whole document again: what the pages are.</span>
+answer = <span class="k">await</span> session.set(args);
+console.log(<span class="s">'set:'</span>, answer.status, <span class="s">'-'</span>, answer.count, <span class="s">'pages, said'</span>, said(answer));
+console.log(<span class="s">'the foot of the second page says the week:'</span>, shows(<span class="n">1</span>, <span class="s">'week'</span>));
+console.log(<span class="s">'left behind:'</span>, session.left_behind(), <span class="s">'- stylesheet read'</span>, session.prepared, <span class="s">'time'</span>);</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">node edit.mjs</kbd>
+a key before the first setting: whole
+set: 0 - 3 pages, said [0 1 2]
+set again: said [] - stylesheet read 1 time
+a key in a paragraph: 0 - said [0]
+a key in the title: 0 - said [0]
+the foot of the second page says the week: false
+a paragraph split: 0 - said [0] - shift {"at":7,"was":1,"now":2}
+the changes left something behind: true
+set: 0 - 3 pages, said [0 1 2]
+the foot of the second page says the week: true
+left behind: 0 - stylesheet read 1 time</pre>
+<section id="browser-session-pages" class="section">
+<h3 class="title"><span class="label">39.5.1. </span>Die Seiten einzeln</h3>
+<p class="para"><span id="browser-session-pages-indexterm-1" class="indexterm"></span><span id="browser-session-pages-indexterm-2" class="indexterm"></span>Einer Sitzung gibt man für die Seitenbeschreibung zwei Optionen
+        mehr an, als in
+        <a class="xref" href="page-description.html">Kapitel 24, „Die Seitenbeschreibung“</a> zum
+        Ansehen nötig waren. Mit <code class="option"><span class="nb">--o</span>rigins</code> gibt eine Seite
+        an, aus welchen Zeichen des Dokuments ihr Text besteht und welche
+        Regel des Stylesheets jede ihrer Zeilen erzeugt hat
+        (<a class="xref" href="page-description.html#page-description-rules">Abschnitt 24.3.5</a>). Mit
+        <span id="browser-session-pages-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--a</span>part</code> besteht die Beschreibung aus einer Zeile
+        für das, was die Seiten gemeinsam haben, und je einer Zeile für jede
+        Seite (<a class="xref" href="page-description.html#page-description-apart">Abschnitt 24.5</a>). Die Antwort jeder
+        Methode, die setzt, enthält <code class="literal">head</code>, jene erste
+        Zeile; <code class="literal">count</code>, die Anzahl der Seiten; und
+        <code class="literal">changed</code>, die Seiten, die anders sind, als die
+        Sitzung sie zuletzt gemeldet hat, jede als Paar aus ihrer Nummer und
+        den Bytes ihrer Zeile. Eine Seite, die nicht gemeldet wird, ist
+        dieselbe geblieben. Beim ersten Setzen wurden alle drei Seiten des
+        Logbuchs gemeldet, beim zweiten, mit demselben Dokument,
+        keine.</p>
+<p class="para">Eine Webseite, die zeichnet, behält die Seiten, die sie hat, und
+        zeichnet nur die gemeldeten neu. Auch die Sitzung behält die Seiten:
+        <code class="literal">pages</code> enthält die Seiten, wie sie jetzt
+        sind.</p>
+</section>
+<section id="browser-session-key" class="section">
+<h3 class="title"><span class="label">39.5.2. </span>Ein Tastendruck</h3>
+<p class="para"><span id="browser-session-key-indexterm-1" class="indexterm"></span><code class="literal">type</code> spricht vom Dokument, wie die
+        Seitenbeschreibung es tut. Ein Element wird mit seiner Nummer
+        genannt, von 0 an gezählt in der Reihenfolge, in der die Elemente
+        beginnen. Eine Stelle in seinem Text ist ein Offset in die eigenen
+        Zeichen des Elements, also die, die nicht in einem Kindelement
+        stehen. Der Aufruf besagt, dass anstelle der
+        <code class="literal">count</code> Zeichen ab dem Offset
+        <code class="literal">from</code> jetzt <code class="literal">text</code> steht. Das
+        Stück, das er nennt, muss ein ganzes sein: der gesamte Text des
+        Elements zwischen zweien seiner Kindelemente oder zwischen einem
+        Kindelement und dem Anfang oder Ende des Elements. Bei einem Absatz,
+        der keine Elemente enthält, ist das sein ganzer Text. Eine Webseite
+        zum Bearbeiten findet diese Zahlen für die Stelle, auf die gezeigt
+        wurde, in den Zeilen und Textläufen der Beschreibung
+        (<a class="xref" href="page-description.html#page-description-lines">Abschnitt 24.3.1</a>).</p>
+<p class="para">Der Tastendruck im Absatz des ersten Eintrags hat die erste Seite
+        geändert und keine andere. Die Sitzung hat das Dokument dafür nicht
+        gelesen. Das Beispiel schreibt die Datei trotzdem, denn beim nächsten
+        Setzen des ganzen Dokuments wird sie gelesen.</p>
+<p class="para">Lässt sich ein Tastendruck nicht aus dem Aufbewahrten setzen, so
+        hat die Antwort den Status <code class="literal">'whole'</code>, und nichts
+        hat sich geändert. Drei Fälle gibt es: vor dem ersten Setzen, wie im
+        Beispiel; wenn das Stück Text neben einem Kindelement leer war; und
+        wenn das Stylesheet es in mehreren Teilen zeigt. Die Webseite
+        ruft dann <code class="literal">set</code> auf. (Der erste Text eines
+        Elements, das keinen hatte, etwa eines eben erzeugten Absatzes, ist
+        ein Tastendruck wie jeder andere, ab 0 und mit der Anzahl 0.) Ein
+        Tastendruck wird also mit 0 oder mit <code class="literal">'whole'</code>
+        beantwortet. Jeder andere Status bedeutet, dass der Lauf selbst
+        gescheitert ist, und danach taugt die Sitzung nur noch dazu, das
+        ganze Dokument zu setzen.</p>
+</section>
+<section id="browser-session-provisional" class="section">
+<h3 class="title"><span class="label">39.5.3. </span>Was vorläufig ist</h3>
+<p class="para"><span id="browser-session-provisional-indexterm-1" class="indexterm"></span>Der Tastendruck im Titel zeigt den Preis. Der Titel steht oben
+        auf der ersten Seite, und diese Seite wurde gemeldet. Er steht auch
+        in der Fußzeile aller drei Seiten, aber dorthin hat ihn das
+        Stylesheet als Zeichenkette gebracht, die eine Regel aus dem Text des
+        Titels berechnet. <code class="literal">type</code> wertet keine Regel aus.
+        Deshalb steht in den Fußzeilen noch <span class="quote">„Harbour log“</span>
+        (Hafenlogbuch), und das Beispiel gibt aus, dass die zweite Seite das
+        Wort <span class="quote">„week“</span> (Woche) nicht zeigt. Beim Setzen am Ende
+        werden alle drei Seiten gemeldet, und dann zeigt auch die zweite das
+        Wort.</p>
+<p class="para"><code class="literal">type</code> und <code class="literal">change</code> sind also
+        für die Zeit zwischen einem Tastendruck und dem nächsten
+        <code class="literal">set</code> da. Ihre Seiten sind überall dort richtig, wo
+        das Stylesheet aus dem neuen Dokument dasselbe macht wie aus dem
+        alten: beim geänderten Text selbst, wo immer er als Text gezeigt
+        wird, und bei den Zeilen und Seiten, die sich seinetwegen
+        verschieben. Sie sind nicht richtig, wo etwas anderes von der
+        Änderung abhängt: eine Zeichenkette, die eine Regel aus einem Text
+        erzeugt, die Nummer einer Anmerkung hinter einer neu
+        hinzugekommenen, ein Verweis auf eine Überschrift, eine Zeile eines
+        Inhaltsverzeichnisses. Eine Webseite zum Bearbeiten setzt das ganze
+        Dokument, wenn die Hand ruht, und erfährt aus
+        <code class="literal">changed</code>, was dabei berichtigt wurde.</p>
+</section>
+<section id="browser-session-change" class="section">
+<h3 class="title"><span class="label">39.5.4. </span>Mehr als Text</h3>
+<p class="para"><span id="browser-session-change-indexterm-1" class="indexterm"></span>Kommen Elemente hinzu oder fallen welche weg, so schreibt die
+        Webseite das geänderte Dokument und teilt <code class="literal">change</code>
+        mit, wo der Unterschied liegt: Im Element <code class="literal">parent</code>
+        stehen vom Element <code class="literal">at</code> an jetzt
+        <code class="literal">now</code> Elemente, wo vorher <code class="literal">was</code>
+        standen. <code class="literal">parent</code> und <code class="literal">at</code> sind
+        Nummern von Elementen wie oben; die beiden anderen Angaben sind
+        Anzahlen, und sie schließen die Elemente ein, die in den
+        hinzugekommenen oder weggefallenen stehen. Wird in dem Eintrag, der
+        die Nummer 5 hat, der Absatz mit der Nummer 7 geteilt, so stehen zwei
+        Elemente dort, wo eines war. Jedes andere Element muss geblieben sein,
+        was es war.</p>
+<p class="para">Kann die Sitzung das nicht leisten, so ist der Status
+        <code class="literal">'whole'</code> wie bei einem Tastendruck, und die
+        Webseite ruft <code class="literal">set</code> auf. Sonst ist die Antwort die
+        von <code class="literal">set</code> mit drei Mitgliedern mehr.
+        <code class="literal">resumed</code> gibt an, ob die Satzmaschine mit dem
+        weitermachen konnte, was sie für ein Element um die Änderung herum
+        aufbewahrt hatte, oder ob sie das Dokument von der Wurzel an
+        verarbeiten musste. <code class="literal">declared</code> gibt an, ob der
+        Dokumenttyp neu gelesen wurde. Stimmt seine Deklaration Zeichen für
+        Zeichen mit der des vorigen Laufs überein, so wird er nicht gelesen;
+        bei einem großen Dokumenttyp würde das Lesen den größten Teil der
+        Zeit einer solchen Änderung kosten. Und <code class="literal">shift</code>
+        wiederholt die drei Zahlen, wenn Elemente hinzugekommen oder
+        weggefallen sind. Das hat einen besonderen Grund.</p>
+<p class="para">Der Grund ist dieser: Nach dem Teilen hat jedes Element hinter
+        dem neuen Absatz eine um eins höhere Nummer als vorher, und die
+        Zeilen und Marken aller späteren Seiten nennen Elemente mit ihrer
+        Nummer. Davon abgesehen haben sich diese Seiten nicht geändert. Die
+        Satzmaschine meldet sie nicht noch einmal. Sie meldet
+        <code class="literal">shift</code>, und wer eine Seite aufbewahrt, verschiebt
+        die Nummern darin. Die Funktion <span id="browser-session-change-indexterm-2" class="indexterm"></span><code class="literal">shift_page</code> des
+        Moduls tut das für eine gelesene Seite, und die Sitzung tut es für
+        die Seiten, die sie selbst aufbewahrt. Im Beispiel wurde beim Teilen
+        nur die erste Seite gemeldet, obwohl das Logbuch drei hat.</p>
+<p class="para">Ein geändertes Dokument, das gelesen wurde, bleibt im Speicher
+        der Satzmaschine bis zum nächsten <code class="literal">set</code>, das alles
+        zurückgibt. <code class="literal">left_behind</code> gibt an, wie viel das im
+        Augenblick ist. Eine Sitzung reserviert dafür Platz, wenn sie erzeugt
+        wird (<code class="literal">room</code>, ohne Angabe ein halbes Gigabyte). Ist
+        der Platz verbraucht, so setzt <code class="literal">change</code> von sich
+        aus das ganze Dokument und gibt das auch an:
+        <code class="literal">whole</code> in seiner Antwort ist wahr, und gemeldet
+        werden wie nach jeder Änderung die Seiten, die anders sind als die,
+        die die Sitzung aufbewahrt hat. Will eine Webseite den Zeitpunkt
+        dafür lieber selbst wählen, statt ihn der Änderung zu überlassen, die
+        den Platz verbraucht vorfindet, so fragt sie ab und zu
+        <code class="literal">left_behind</code> ab.</p>
+<p class="para"><span id="browser-session-change-indexterm-3" class="indexterm"></span>Die Messwerte, die dazzle selbst angibt, wurden mit dem Text der
+        Norm gewonnen, um die es in diesem Buch geht, 314 Seiten mit einem
+        großen Stylesheet: ein Lauf nach Art des Programms 960
+        Millisekunden, das Setzen in einer Sitzung 750, ein Tastendruck 42,
+        wenn die Zeilen auf ihren Seiten bleiben, und eine
+        Änderung, die mehr ist als Text, zwischen 115 und 300.<span id="browser-session-change-indexterm-4" class="indexterm"></span></p>
+</section>
+</section>
+<section id="browser-drawing" class="section">
+<h2 class="title"><span class="label">39.6. </span>Die Seiten zeichnen</h2>
+<p class="para"><span id="browser-drawing-indexterm-1" class="indexterm"></span><span id="browser-drawing-indexterm-2" class="indexterm"></span>Die Seite der Satzmaschine zeichnet mit einem eigenen Modul,
+      <code class="filename">pages.mjs</code> in <code class="filename">web<span class="nb">/d</span>azzle</code>, das
+      jede Webseite übernehmen kann. Es braucht einen Browser und wird hier
+      deshalb nur beschrieben, nicht ausgeführt.
+      <code class="literal">load_fonts</code> nimmt eine Beschreibung und eine
+      Funktion, die die Bytes einer Datei liefert, und macht aus jeder
+      Schriftdatei, die die Beschreibung nennt, eine Schrift des Browsers.
+      <code class="literal">load_images</code> tut dasselbe für die Bilder.
+      <code class="literal">page_size</code> liefert die Größe einer Seite in Pixeln
+      der Webseite für einen bestimmten Maßstab.
+      <code class="literal">draw_page</code> zeichnet eine Seite auf ein Canvas, mit
+      den geladenen Schriften und Bildern. Und
+      <code class="literal">page_links</code> liefert für jeden Link einer Seite
+      dessen Rechteck und Ziel, damit die Webseite etwas Anklickbares
+      über das Canvas legen kann.</p>
+<p class="para">Dass das Canvas die Seite des PDF zeigt, beruht auf einer einzigen
+      Entscheidung: Jedes Zeichen wird einzeln an der Stelle gezeichnet, die
+      die Satzmaschine dafür berechnet hat. Vom Browser wird nie verlangt,
+      ein Wort zu setzen, denn er würde die Buchstaben nach eigenen Regeln
+      unterschneiden und verbinden und an einer anderen Stelle
+      ankommen.</p>
+</section>
+<section id="browser-server" class="section">
+<h2 class="title"><span class="label">39.7. </span>Der Sprachserver in einer Webseite</h2>
+<p class="para"><span id="browser-server-indexterm-1" class="indexterm"></span>Ein Editor, der selbst eine Webseite ist, will, was
+      <a class="xref" href="language-server.html">Kapitel 38, „Stylesheets in einem Editor schreiben“</a>
+      beschreibt: Probleme schon beim Tippen, Vervollständigung, die Stellen
+      von Definitionen. Dafür wird der Server als Bibliothek gebaut,
+      <code class="filename">dssslls.wasm</code>, und <span id="browser-server-indexterm-2" class="indexterm"></span><code class="literal">Server</code> aus
+      <code class="filename">dssslls.mjs</code> behält eine Instanz davon. Ein zweites
+      Protokoll gibt es nicht. Die Webseite übergibt dem Server die
+      Nachrichten des Language Server Protocol eine nach der anderen, so wie
+      ein Editor sie auf die Standardeingabe des Programms schreibt, und
+      bekommt zurück, was der Server zu jeder geschrieben hat. Die Datei
+      <code class="filename">server.mjs</code> öffnet ein Stylesheet mit zwei
+      Fehlern, <code class="filename">draft.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">element</span> note
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> <span class="n">10pt</span>
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraf
+    <span class="a">font-weight:</span> 'bold
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> (half <span class="n">12pt</span>)
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-javascript"><span class="c">// The language server as a page keeps it: one message at a time.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
+
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> { Server } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'dssslls.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'dssslls.wasm'</span>)));
+
+<span class="k">let</span> text = readFileSync(<span class="s">'draft.dsl'</span>, <span class="s">'utf8'</span>);
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({ <span class="s">'/work/draft.dsl'</span>: text });
+files.dirs.add(<span class="s">'/home'</span>);
+<span class="k">const</span> server = <span class="k">new</span> Server(module, { files, cwd: <span class="s">'/work'</span>, env: { HOME: <span class="s">'/home'</span> } });
+<span class="k">const</span> uri = <span class="s">'file:///work/draft.dsl'</span>;
+
+<span class="c">// What the server says without being asked: the problems of a file.</span>
+server.said = message =&#62; {
+  <span class="k">if</span> (message.method !== <span class="s">'textDocument/publishDiagnostics'</span>) <span class="k">return</span>;
+  console.log(<span class="s">'problems:'</span>, message.params.diagnostics.length);
+  <span class="k">for</span> (<span class="k">const</span> problem <span class="k">of</span> message.params.diagnostics)
+    console.log(<span class="s">`  line ${problem.range.start.line + 1}: ${problem.message}`</span>);
+};
+
+<span class="c">// 1. Begun for a folder, and a text opened: the page holds it, not a disk.</span>
+<span class="k">const</span> begun = <span class="k">await</span> server.start(<span class="s">'file:///work'</span>);
+console.log(<span class="s">'commands it names:'</span>, (begun.capabilities.executeCommandProvider?.commands ?? []).length);
+<span class="k">await</span> server.open(uri, text);
+
+<span class="c">// 2. A question: what may stand behind "(make par"?</span>
+<span class="k">const</span> line = text.split(<span class="s">'\n'</span>).findIndex(l =&#62; l.includes(<span class="s">'(make paragraf'</span>));
+<span class="k">const</span> asked = <span class="k">await</span> server.request(<span class="s">'textDocument/completion'</span>, {
+  textDocument: { uri },
+  position: { line, character: <span class="s">'  (make par'</span>.length },
+});
+console.log(<span class="s">'completions:'</span>, asked.items.map(item =&#62; item.label).join(<span class="s">', '</span>));
+
+<span class="c">// 3. The text changes: the page says so, and the server judges it again.</span>
+text = text.replace(<span class="s">'paragraf'</span>, <span class="s">'paragraph'</span>);
+<span class="k">await</span> server.change(uri, text, <span class="n">2</span>);
+
+<span class="c">// 4. The places of the rules for an element, a question of this server's own.</span>
+<span class="k">const</span> rules = <span class="k">await</span> server.request(<span class="s">'dsssl/rules'</span>, { textDocument: { uri }, name: <span class="s">'p'</span> });
+console.log(<span class="s">'rules for p: line'</span>, rules.map(place =&#62; place.range.start.line + <span class="n">1</span>).join(<span class="s">', '</span>));
+
+<span class="c">// 5. What a process does, a page's server refuses.</span>
+<span class="k">try</span> {
+  <span class="k">await</span> server.request(<span class="s">'workspace/executeCommand'</span>, { command: <span class="s">'dsssl.check'</span>, arguments: [] });
+} <span class="k">catch</span> (refusal) {
+  console.log(<span class="s">'dsssl.check:'</span>, refusal.message);
+}</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">node server.mjs</kbd>
+commands it names: 0
+problems: 2
+  line 9: "paragraf" is not the name of a flow object class
+  line 15: "half" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+completions: paragraph, paragraph-break
+problems: 1
+  line 15: "half" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+rules for p: line 13
+problems: 1
+  line 15: "half" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+dsssl.check: this server starts no engine; its host sets the document itself</pre>
+<p class="para"><code class="literal">request</code> sendet eine Anfrage des Protokolls und
+      liefert ihr Ergebnis; <code class="literal">notify</code> sendet eine
+      Benachrichtigung. <code class="literal">start</code>, <code class="literal">open</code>,
+      <code class="literal">change</code> und <code class="literal">close</code> stehen für die
+      üblichen Nachrichten dieser Namen. Was der Server ungefragt meldet, vor
+      allem die Probleme einer Datei, geht an die Funktion
+      <code class="literal">said</code>. Das Beispiel gibt sie aus: zwei für den
+      Entwurf, eines, nachdem die Klasse berichtigt war, und dieses noch
+      einmal bei der letzten Anfrage.</p>
+<p class="para">Drei Dinge sind in einer Webseite besonders.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Der Server liest auch andere Dateien: solche, die eine Entität
+          des Stylesheets nennt, eine andere Spezifikation, einen Katalog,
+          einen Dokumenttyp. Er findet sie alle in den
+          <code class="literal">MemoryFiles</code> der Webseite. Den Text, der gerade
+          bearbeitet wird, bekommt der Server mit <code class="literal">open</code>
+          und <code class="literal">change</code> mitgeteilt, wie von einem Editor.
+          Von einer Datei, die sich im Speicher geändert hat, erfährt er mit
+          <code class="literal">files_<wbr>changed</code>.</p>
+</li>
+<li class="listitem"><p class="para">In einer Webseite gibt es keine Satzmaschine, die der Server
+          starten könnte. Er nennt unter dem, was er kann, keinen Befehl,
+          wie die erste Zeile der Ausgabe zeigt, und lehnt einen Befehl, der
+          trotzdem kommt, mit einer Begründung ab. Die Webseite setzt das
+          Dokument selbst, mit der Satzmaschine, die sie hat, und zeigt deren
+          Meldungen neben denen des Servers.</p>
+</li>
+<li class="listitem"><p class="para">Ein Editor in einer Webseite hat selten eine Grammatik, um
+          DSSSL farbig darzustellen. Wird der Server mit der Option
+          <code class="literal">lexical</code> gestartet, so bezeichnen seine Tokens
+          außer den Namen auch die Zeichenketten, die Zahlen, die Kommentare
+          und das Markup um die Ausdrücke.</p>
+</li>
+</ul>
+</div>
+<p class="para">Neben <code class="literal">dsssl/<wbr>rules</code>, der Anfrage aus dem Beispiel,
+      beantwortet der Server auch <code class="literal">dsssl/<wbr>files</code>, und zwar
+      mit den Dateien der Spezifikation, zu der eine Datei gehört, die
+      Hauptdatei zuerst. Sollte das Modul durch einen Fehler enden, so
+      erzeugt die nächste Nachricht eine neue Instanz, und
+      <code class="literal">Server</code> teilt ihr zuerst mit, was die vorige erfahren
+      hatte: wie sie gestartet wurde, ihre Einstellungen und jeden offenen
+      Text, wie er gerade dasteht.</p>
+</section>
+<section id="browser-limits" class="section">
+<h2 class="title"><span class="label">39.8. </span>Was man wissen sollte, bevor man darauf aufbaut</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="browser-limits-indexterm-1" class="indexterm"></span><span id="browser-limits-indexterm-2" class="indexterm"></span>Ein Lauf blockiert den Thread, in dem er aufgerufen wird. Die
+          beiden Seiten laufen im Haupt-Thread und lassen den Browser
+          zeichnen, bevor sie beginnen. Eine Webseite, die während eines
+          langen Setzens bedienbar bleiben soll, hält die Satzmaschine und
+          den Server in einem Worker.</p>
+</li>
+<li class="listitem"><p class="para">Jede Datei, die das Programm öffnet, muss vor dem Lauf im
+          Speicher sein: Die Aufrufe des Programms werden sofort
+          beantwortet, und mitten in einem Aufruf kann eine Webseite nichts
+          holen. Das gilt auch für die SGML-Deklaration, die Dateien eines
+          Stylesheets, Schriften und Bilder.</p>
+</li>
+<li class="listitem"><p class="para">Beim ersten Lauf schreibt die Satzmaschine ihren Prolog und
+          ihren Katalog in das Benutzerverzeichnis. Dieses Verzeichnis muss
+          es unter den Dateien der Webseite geben, und
+          <code class="literal">HOME</code> muss es nennen, wie in den
+          Listings.</p>
+</li>
+<li class="listitem"><p class="para">Der Speicher einer Instanz wächst, schrumpft aber nicht wieder.
+          Eine <code class="literal">Engine</code>, die mit
+          <code class="literal">recycle_<wbr>above</code>, einer Anzahl von Bytes, erzeugt
+          wurde, verwirft eine Instanz, die darüber hinausgewachsen ist, nach
+          deren Lauf. So belegt ein einzelnes großes Dokument den Speicher der
+          Webseite nicht auf Dauer.</p>
+</li>
+<li class="listitem"><p class="para">Die Module sind nicht klein: die Satzmaschine fast vier
+          Megabyte, der Parser anderthalb, der Sprachserver knapp drei. Ein
+          Browser bewahrt ein kompiliertes Modul auf, und kompiliert wird
+          für eine Seite nur einmal.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="language-server.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 38. Stylesheets in einem Editor schreiben</span></a><a rel="next" class="next" href="appendix-procedures.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang A. Die Prozeduren der Ausdruckssprache</span></a></nav>
+</footer>
+</body>
+</html>

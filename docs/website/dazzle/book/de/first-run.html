@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Ein erster Lauf – Das dazzle-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-Buch">
+<link rel="up" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="prev" href="tutorial.html" title="Teil I. Ein Lehrgang">
+<link rel="next" href="expressions.html" title="Kapitel 2. Ausdrücke">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../first-run.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="tutorial.html">Teil I. Ein Lehrgang</a></li><li><span aria-current="page">Kapitel 1. Ein erster Lauf</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="tutorial.html" title="Teil I. Ein Lehrgang"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="expressions.html" title="Kapitel 2. Ausdrücke"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../first-run.html">English</a></nav>
+</header>
+<main id="text">
+<section id="first-run" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Ein erster Lauf</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="first-run.html#first-run-what"><span class="label">1.1. </span>Was dazzle tut</a></li>
+<li class="section"><a href="first-run.html#first-run-setup"><span class="label">1.2. </span>Was Sie brauchen</a></li>
+<li class="section"><a href="first-run.html#first-run-document"><span class="label">1.3. </span>Ein Dokument</a></li>
+<li class="section"><a href="first-run.html#first-run-stylesheet"><span class="label">1.4. </span>Ein Stylesheet</a></li>
+<li class="section"><a href="first-run.html#first-run-fot"><span class="label">1.5. </span>Der Lauf: der Flow-Objekt-Baum</a></li>
+<li class="section"><a href="first-run.html#first-run-pdf"><span class="label">1.6. </span>Noch ein Lauf: eine Seite</a></li>
+<li class="section"><a href="first-run.html#first-run-errors"><span class="label">1.7. </span>Wenn etwas nicht stimmt</a><ol>
+<li class="section"><a href="first-run.html#first-run-errors-dcl"><span class="label">1.7.1. </span>Die Deklaration fehlt</a></li>
+<li class="section"><a href="first-run.html#first-run-errors-dtd"><span class="label">1.7.2. </span>Ein Dokument ohne DTD</a></li>
+<li class="section"><a href="first-run.html#first-run-errors-typo"><span class="label">1.7.3. </span>Ein Fehler im Stylesheet</a></li>
+</ol>
+</li>
+<li class="section"><a href="first-run.html#first-run-exercises"><span class="label">1.8. </span>Übungen</a></li>
+<li class="section"><a href="first-run.html#first-run-solutions"><span class="label">1.9. </span>Lösungen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="first-run-indexterm-1" class="indexterm"></span><span id="first-run-indexterm-2" class="indexterm"></span><span id="first-run-indexterm-3" class="indexterm"></span><span id="first-run-indexterm-4" class="indexterm"></span><span id="first-run-indexterm-5" class="indexterm"></span><span id="first-run-indexterm-6" class="indexterm"></span><span id="first-run-indexterm-7" class="indexterm"></span><span id="first-run-indexterm-8" class="indexterm"></span><span id="first-run-indexterm-9" class="indexterm"></span><span id="first-run-indexterm-10" class="indexterm"></span><span id="first-run-indexterm-11" class="indexterm"></span><span id="first-run-indexterm-12" class="indexterm"></span><span id="first-run-indexterm-13" class="indexterm"></span><span id="first-run-indexterm-14" class="indexterm"></span><span id="first-run-indexterm-15" class="indexterm"></span><span id="first-run-indexterm-16" class="indexterm"></span><span id="first-run-indexterm-17" class="indexterm"></span><span id="first-run-indexterm-18" class="indexterm"></span><span id="first-run-indexterm-19" class="indexterm"></span><span id="first-run-indexterm-20" class="indexterm"></span><span id="first-run-indexterm-21" class="indexterm"></span><span id="first-run-indexterm-22" class="indexterm"></span><span id="first-run-indexterm-23" class="indexterm"></span><span id="first-run-indexterm-24" class="indexterm"></span><span id="first-run-indexterm-25" class="indexterm"></span><span id="first-run-indexterm-26" class="indexterm"></span><span id="first-run-indexterm-27" class="indexterm"></span><span id="first-run-indexterm-28" class="indexterm"></span><span id="first-run-indexterm-29" class="indexterm"></span><span id="first-run-indexterm-30" class="indexterm"></span><span id="first-run-indexterm-31" class="indexterm"></span><span id="first-run-indexterm-32" class="indexterm"></span><span id="first-run-indexterm-33" class="indexterm"></span><span id="first-run-indexterm-34" class="indexterm"></span><span id="first-run-indexterm-35" class="indexterm"></span><span id="first-run-indexterm-36" class="indexterm"></span><span id="first-run-indexterm-37" class="indexterm"></span><span id="first-run-indexterm-38" class="indexterm"></span><span id="first-run-indexterm-39" class="indexterm"></span><span id="first-run-indexterm-40" class="indexterm"></span><span id="first-run-indexterm-41" class="indexterm"></span><span id="first-run-indexterm-42" class="indexterm"></span><span id="first-run-indexterm-43" class="indexterm"></span><span id="first-run-indexterm-44" class="indexterm"></span><span id="first-run-indexterm-45" class="indexterm"></span><span id="first-run-indexterm-46" class="indexterm"></span><span id="first-run-indexterm-47" class="indexterm"></span><span id="first-run-indexterm-48" class="indexterm"></span><span id="first-run-indexterm-49" class="indexterm"></span><span id="first-run-indexterm-50" class="indexterm"></span><span id="first-run-indexterm-51" class="indexterm"></span><span id="first-run-indexterm-52" class="indexterm"></span><span id="first-run-indexterm-53" class="indexterm"></span><span id="first-run-indexterm-54" class="indexterm"></span><span id="first-run-indexterm-55" class="indexterm"></span><span id="first-run-indexterm-56" class="indexterm"></span><span id="first-run-indexterm-57" class="indexterm"></span><span id="first-run-indexterm-58" class="indexterm"></span><span id="first-run-indexterm-59" class="indexterm"></span><span id="first-run-indexterm-60" class="indexterm"></span><span id="first-run-indexterm-61" class="indexterm"></span><span id="first-run-indexterm-62" class="indexterm"></span>In diesem Kapitel läuft dazzle ein einziges Mal, mit dem kleinsten
+    Dokument, das zu setzen sich lohnt. Danach sehen wir uns alles an, was
+    daran beteiligt war: das Dokument, das Stylesheet, den Befehl und das
+    Ergebnis. Nichts davon müssen Sie jetzt schon gründlich verstehen. Die
+    folgenden Kapitel nehmen sich die Teile einzeln vor; hier geht es darum,
+    einmal gesehen zu haben, wie das Ganze arbeitet.</p>
+<section id="first-run-what" class="section">
+<h2 class="title"><span class="label">1.1. </span>Was dazzle tut</h2>
+<p class="para">dazzle liest ein Dokument, das in XML oder SGML geschrieben ist,
+      und ein <dfn class="firstterm">Stylesheet</dfn><span id="first-run-what-indexterm-1" class="indexterm"></span>, und es schreibt ein
+      Ergebnis. Im Dokument steht, was es gibt: einen Titel, zwei Absätze,
+      ein hervorgehobenes Wort. Im Stylesheet steht, was aus jedem dieser
+      Dinge werden soll. Stylesheets werden in der Sprache DSSSL
+      geschrieben, der Document Style Semantics and Specification Language,
+      einer internationalen Norm (ISO/IEC 10179).</p>
+<p class="para">Es gibt zwei Arten von Ergebnissen und deshalb auch zwei Arten von
+      Stylesheets.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Stylesheet kann das Dokument <em class="emphasis">setzen</em>.
+          Dann legt es für jedes Element fest, welche Absätze, Seiten,
+          Tabellen und Linien daraus werden und in welchen Schriften und
+          Schriftgrößen. dazzle bricht die Seiten um und schreibt sie als
+          PDF-Datei. Davon handelt
+          <a class="xref" href="typesetting.html">Teil II, „Satz“</a>.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stylesheet kann das Dokument in anderen Text
+          <em class="emphasis">transformieren</em>: in ein anderes XML-Dokument,
+          in eine HTML-Seite oder in den Quelltext eines Programms. Davon
+          handelt
+          <a class="xref" href="transformation.html">Teil III, „Transformation und Codegenerierung“</a>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Beide Arten sind in derselben Sprache geschrieben und lesen das
+      Dokument auf dieselbe Weise. Sie unterscheiden sich nur darin, was die
+      Regeln des Stylesheets erzeugen.</p>
+</section>
+<section id="first-run-setup" class="section">
+<h2 class="title"><span class="label">1.2. </span>Was Sie brauchen</h2>
+<p class="para"><span id="first-run-setup-indexterm-1" class="indexterm"></span><span id="first-run-setup-indexterm-2" class="indexterm"></span><span id="first-run-setup-indexterm-3" class="indexterm"></span>Sie brauchen das Programm <b class="command">dazzle</b> an einer
+      Stelle, an der Ihre Shell es findet, und eine Datei, die Sie auf
+      seiner Kommandozeile nennen. Bauen müssen Sie keines von beiden. Im
+      Repository von dazzle gibt es fertige
+      <dfn class="firstterm">Releases</dfn>: die Satzmaschine, ihren Parser und
+      ihren Sprachserver als lauffähige Programme für macOS, für Linux und
+      für Windows, jeweils für die beiden Arten von Prozessoren, auf denen
+      diese Systeme laufen, x86-64 und arm64. Eine einzige Zeile holt das
+      neueste Release für den Rechner, auf dem sie eingegeben wird, und legt
+      es in ein einziges Verzeichnis, das Ihnen gehört:
+      <code class="filename">.dazzle</code> in Ihrem Benutzerverzeichnis. Die
+      Zeile fragt nach keinem Passwort, verlangt keine Administratorrechte
+      und schreibt nirgendwo sonst etwas hin.</p>
+<p class="para">Unter macOS und Linux geben Sie die Zeile in einem Terminal ein;
+      eine zweite teilt der Shell mit, wo die Programme liegen:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</kbd>
+$ <kbd class="userinput">export PATH="$HOME/.dazzle/bin:$PATH"</kbd></pre>
+<p class="para"><span id="first-run-setup-indexterm-4" class="indexterm"></span>Die erste der beiden Zeilen ist länger, als diese Seite breit ist,
+      und sie ist die erste von vielen in diesem Buch. Wenn eine Zeile eines
+      Listings oder eines Befehls umbrochen werden musste, steht das Zeichen
+      ¬ am Ende jedes Teils außer dem letzten, und die Teile nach dem
+      ersten sind um zwei Zeichen eingerückt. Dieses Zeichen geben Sie nicht
+      ein, und auch nichts an seiner Stelle: Die Teile sind eine einzige
+      Zeile. Eine Zeile, an deren Ende kein solches Zeichen steht, endet
+      dort auch in der Datei.</p>
+<p class="para">Am Ende gibt das Skript die zweite der beiden Zeilen selbst aus.
+      Es nennt dazu die Datei Ihrer Shell, in die sie gehört, wenn auch das
+      nächste Terminal die Programme finden soll. Von sich aus ändert das
+      Skript keine Ihrer Dateien.</p>
+<p class="para"><span id="first-run-setup-indexterm-5" class="indexterm"></span>Unter Windows geben Sie die Zeile in der PowerShell ein:</p>
+<pre class="screen">
+PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">Dort nimmt das Skript das Verzeichnis der Programme selbst in
+      Ihren Suchpfad auf, und zwar für das Terminal, in dem es gelaufen ist,
+      und für jedes, das Sie danach öffnen.</p>
+<p class="para">Beide Skripte melden, was sie installiert haben und in welcher
+      Version. Ob die Shell das Programm findet, sehen Sie, wenn Sie es nach
+      seinen Optionen fragen, wie die Skripte es in ihren letzten Zeilen
+      vorschlagen:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle --help</kbd>
+Usage: dazzle [OPTION] SYSID...
+Short options need the same arguments as their long forms.
+...</pre>
+<p class="para">(Die Option <span id="first-run-setup-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-v</span></code> gibt die Version aus, und wenn
+      keine Datei genannt ist, sonst nichts. Bei einem Lauf
+      gibt sie zuerst die Version aus und danach, was der Lauf
+      meldet.)</p>
+<p class="para"><span id="first-run-setup-indexterm-7" class="indexterm"></span><span id="first-run-setup-indexterm-8" class="indexterm"></span>Sie brauchen außerdem eine Datei, die Sie nicht selbst schreiben
+      müssen: <code class="filename">xml.dcl</code>. Der Parser von dazzle ist ein
+      SGML-Parser. XML ist eine eingeschränkte Form von SGML, und dem Parser
+      muss gesagt werden, dass diese Einschränkungen gelten: dass bei Namen
+      zwischen Groß- und Kleinschreibung unterschieden wird, dass ein leeres
+      Element <code class="literal">&#60;br<span class="nb">/&#62;</span></code> geschrieben wird, dass ein
+      End-Tag niemals fehlen darf. Die Datei, die ihm das mitteilt, heißt
+      <dfn class="firstterm">SGML-Deklaration</dfn><span id="first-run-setup-indexterm-9" class="indexterm"></span>. Die Deklaration für XML ist
+      mit dem Release gekommen: Sie liegt neben dem Verzeichnis der
+      Programme. Legen Sie ein Verzeichnis an, in dem Sie arbeiten wollen,
+      und kopieren Sie die Datei dorthin,</p>
+<pre class="screen">
+$ <kbd class="userinput">cp ~/.dazzle/xml.dcl .</kbd></pre>
+<p class="para">oder in der PowerShell:</p>
+<pre class="screen">
+PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd></pre>
+<p class="para">Jeder Befehl dieses Lehrgangs nennt diese Datei unmittelbar vor
+      dem Dokument.</p>
+<p class="para">Das ist alles: Drei oder vier Zeilen führen von einem Rechner, auf
+      dem es von dazzle noch nichts gibt, zum ersten Lauf dieses Kapitels.
+      Einiges ist darüber hinaus wissenswert.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Systeme</dt>
+<dd class="listitem"><p class="para">Es sind sechs;
+            <a class="xref" href="install-what.html#appendix-building-install-release">Abschnitt 1.2, „Was ein Release enthält“ im Buch <cite>Installation</cite></a> nennt sie
+            genau, bis hin zur ältesten Version, die jeweils genügt. Wenn
+            kein Release passt oder wenn Sie lieber selbst bauen, was Sie
+            ausführen, führen noch zwei weitere Wege zum selben Programm.
+            Der erste setzt voraus, dass die Werkzeuge von Scaly installiert
+            sind, der Sprache, in der dazzle geschrieben ist: <b class="command">scal<span class="nb">y
+            i</span>nstal<span class="nb">l g</span>ithub<wbr>.com/<wbr>rschleitzer/<wbr>dazzl<span class="nb">e d</span>azzle
+            <var class="replaceable">Version</var></b> holt die Quellen,
+            baut das Programm und installiert es. Der zweite ist der Build
+            aus einer Arbeitskopie des Repositorys; er dauert wenige
+            Minuten. Auf beiden Wegen nehmen Sie
+            <code class="filename">xml.dcl</code> aus dem Repository, wo die Datei
+            <code class="filename">upstream/<wbr>pubtext/<wbr>xml.dcl</code> heißt. Das Buch
+            <cite class="citetitle">Installation</cite> beschreibt ein Release und
+            die Werkzeuge von Scaly (<a class="xref" href="install-programs.html">Kapitel 2, „Die Programme installieren“ im Buch <cite>Installation</cite></a>).
+            Dort steht auch, was sich von den Installationsskripten
+            verlangen lässt: ein anderes Verzeichnis, ein älteres Release,
+            ein von Hand geholtes Archiv, und dass sie alles wieder
+            entfernen. Wie Sie dazzle aus einer Arbeitskopie bauen, steht im
+            <cite class="citetitle">Entwicklerhandbuch</cite>
+            (<a class="xref" href="dev-building.html">Kapitel 2, „dazzle bauen“ im Buch <cite>Entwicklerhandbuch</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Programme sind nicht signiert</dt>
+<dd class="listitem"><p class="para">Kein Zertifikat, das Apple oder Microsoft kennt, bürgt für
+            sie, sondern nur das Repository, aus dem sie kommen. Wenn Sie
+            sie mit den Zeilen von oben installiert haben, starten sie ohne
+            Rückfrage. Ein Archiv, das Sie mit einem Browser holen, wird
+            dagegen vom System als Datei aus dem Netz gekennzeichnet. macOS
+            verweigert dann den Start der Programme, die daraus ausgepackt
+            wurden, und Windows fragt nach, bevor es eines startet. Was dann
+            zu tun ist, steht in
+            <a class="xref" href="install-programs.html#appendix-building-install-unsigned">Abschnitt 2.5, „Programme, die niemand signiert hat“ im Buch <cite>Installation</cite></a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-setup-indexterm-10" class="indexterm"></span>Die Beispiele sind für eine Shell geschrieben</dt>
+<dd class="listitem"><p class="para">Gemeint ist eine Shell, wie macOS und Linux sie haben. Die
+            Befehle dieses Kapitels bestehen nur aus einem Programm und
+            seinen Argumenten: In der PowerShell geben Sie sie ein, wie sie
+            dastehen. Bevor ein Release ausgeliefert wird, laufen diese
+            Befehle auf beiden Arten von Windows, und was sie schreiben,
+            wird an dem geprüft, was dieses Kapitel zeigt. Unter Windows sind zwei Dinge
+            anders: Die Satzmaschine beendet die Zeilen, die sie schreibt,
+            mit zwei Zeichen, einem Wagenrücklauf vor dem Zeilenvorschub,
+            und vor einer Meldung nennt sie sich unter Umständen
+            <code class="literal">dazzle.exe</code>. Spätere Kapitel verbinden
+            Programme durch Pipes mit <b class="command">sed</b> und
+            <b class="command">grep</b>, stellen einem Befehl eine Variable
+            voran und führen kleine Shell-Skripte aus. Dafür gibt es unter
+            Windows drei Wege. Das Windows-Subsystem für Linux ist ein
+            Linux: Dort installieren Sie dazzle mit den beiden Zeilen für
+            Linux, und alles ist so, wie es gedruckt steht. Die Shell, die
+            mit Git for Windows kommt, findet die Programme, die mit der
+            PowerShell installiert wurden, und hat <b class="command">sed</b> und
+            dergleichen. Oder Sie übertragen eine Zeile: Aus
+            <code class="literal">SP_ENCODING=utf<span class="nb">-8</span> dazzle ...</code> wird in der
+            PowerShell
+            <code class="literal">$env:SP_<wbr>ENCODING = 'utf<span class="nb">-8</span>'; dazzle ...</code>.
+            Keiner der drei Wege wurde für dieses Buch erprobt; seine
+            Beispiele wurden unter macOS aufgezeichnet.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die vollständige Beschreibung der Kommandozeile steht in
+      <a class="xref" href="command-line.html">Kapitel 33, „Die Kommandozeile“</a>.</p>
+</section>
+<section id="first-run-document" class="section">
+<h2 class="title"><span class="label">1.3. </span>Ein Dokument</h2>
+<p class="para">Legen Sie in dem Verzeichnis, das Sie eben angelegt haben, die
+      Datei <code class="filename">hello.xml</code> an:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+  2 
+  3 
+  4 
+  5 
+  6 
+  7 
+  8 
+  9 
+ 10 
+ 11 
+ 12 
+</pre><pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> note [
+  <span class="d">&#60;!ELEMENT</span> note  (title, para+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para  (<span class="k">#PCDATA</span> | em)*&#62;
+  <span class="d">&#60;!ELEMENT</span> em    (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">note</span>&#62;
+  &#60;<span class="t">title</span>&#62;Hello&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;This is the &#60;<span class="t">em</span>&#62;first&#60;/<span class="t">em</span>&#62; document.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">para</span>&#62;It has two paragraphs.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">note</span>&#62;</code></pre></div>
+<p class="para">Die Zeilen zwischen <code class="literal">&#60;!DOCTYPE note [</code> und
+      <code class="literal">]&#62;</code> sind die
+      <dfn class="firstterm">Dokumenttypdefinition</dfn><span id="first-run-document-indexterm-1" class="indexterm"></span>, die DTD. Sie legt fest,
+      welche Elemente das Dokument haben und was jedes von ihnen enthalten
+      darf. Ein <code class="literal">note</code> (eine Notiz) hat ein
+      <code class="literal">title</code> (den Titel) und danach ein oder mehrere
+      <code class="literal">para</code> (die Absätze); ein <code class="literal">para</code>
+      enthält Text und <code class="literal">em</code>-Elemente (Hervorhebungen) in
+      beliebiger Reihenfolge. dazzle braucht eine DTD. Sie muss nicht wie
+      hier im Dokument selbst stehen (ein großer Dokumenttyp hat eine eigene
+      Datei), aber es muss eine geben. Was ohne sie geschieht, zeigt
+      <a class="xref" href="first-run.html#first-run-errors">Abschnitt 1.7</a>.</p>
+</section>
+<section id="first-run-stylesheet" class="section">
+<h2 class="title"><span class="label">1.4. </span>Ein Stylesheet</h2>
+<p class="para"><span id="first-run-stylesheet-indexterm-1" class="indexterm"></span>Legen Sie neben dem Dokument die Datei
+      <code class="filename">hello.dsl</code> an:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">element</span> note  (<span class="k">make</span> simple-page-sequence (process-children)))
+(<span class="k">element</span> title (<span class="k">make</span> paragraph <span class="a">font-size:</span> <span class="n">18pt</span> (process-children)))
+(<span class="k">element</span> para  (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> em    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))</code></pre>
+<p class="para">Die erste Zeile werden Sie in jedes Stylesheet kopieren, das Sie
+      schreiben. Ein Stylesheet ist selbst ein SGML-Dokument, und diese
+      Zeile gibt an, von welchem Typ es ist. (Die ganze Geschichte erzählt
+      <a class="xref" href="specifications.html">Kapitel 34, „Stylesheets als Dokumente“</a>;
+      eine Folge davon begegnet Ihnen schon in
+      <a class="xref" href="expressions.html#expressions-markup">Abschnitt 2.7</a>.)</p>
+<p class="para">Die vier Zeilen danach sind das eigentliche Stylesheet. Jede ist
+      eine <dfn class="firstterm">Konstruktionsregel</dfn>. Lesen Sie die erste
+      laut:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> note (<span class="k">make</span> simple-page-sequence (process-children)))</code></pre>
+<p class="para"><span class="quote">„Für ein Element <code class="literal">note</code>: Erzeuge eine Folge
+      von Seiten und lege alles hinein, was die Kinder des Elements
+      erzeugen.“</span> Die anderen drei besagen Ähnliches. Für ein
+      <code class="literal">title</code>: Erzeuge einen Absatz in einer Schrift von
+      18 Punkt und lege den Inhalt des Titels hinein. Für ein
+      <code class="literal">para</code>: Erzeuge einen Absatz. Für ein
+      <code class="literal">em</code>: Erzeuge eine <code class="literal">sequence</code> (ein
+      Stück Text innerhalb einer Zeile), deren Schrift kursiv ist.</p>
+<p class="para">Was eine Regel erzeugt (die Seitenfolge, den Absatz, die Sequenz),
+      nennt man <dfn class="firstterm">Flow-Objekte</dfn>. Ein Stylesheet legt
+      fest, welche Flow-Objekte für welche Teile des Dokuments erzeugt
+      werden; das ist seine ganze Aufgabe.</p>
+<p class="para">Machen Sie sich über die Klammern noch keine Gedanken. Vorerst
+      genügt es zu sehen, dass auf jede öffnende Klammer ein Wort folgt, das
+      angibt, worum es in der Klammer geht (<code class="literal">element</code>,
+      <code class="literal">make</code>, <code class="literal">process-<wbr>children</code>), und
+      dass alles, was hinter diesem Wort steht, dazugehört. Ganz von vorn
+      beginnt
+      <a class="xref" href="expressions.html">Kapitel 2, „Ausdrücke“</a>.</p>
+</section>
+<section id="first-run-fot" class="section">
+<h2 class="title"><span class="label">1.5. </span>Der Lauf: der Flow-Objekt-Baum</h2>
+<p class="para">Starten Sie nun dazzle. Der erste Lauf erzeugt noch keine Seiten.
+      Verlangt wird der <dfn class="firstterm">Flow-Objekt-Baum</dfn><span id="first-run-fot-indexterm-1" class="indexterm"></span>: die
+      Flow-Objekte, die das Stylesheet erzeugt hat, als XML
+      aufgeschrieben.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o hello.fot -d hello.dsl xml.dcl hello.xml</kbd></pre>
+<p class="para"><span id="first-run-fot-indexterm-2" class="indexterm"></span>Der Befehl hat vier Teile, und jeder dazzle-Befehl in diesem Buch
+      besteht aus solchen Teilen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-fot-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-t f</span>ot</code></dt>
+<dd class="listitem"><p class="para">Die Art der Ausgabe, hier der Flow-Objekt-Baum. Der Teil von
+            dazzle, der eine bestimmte Art von Ausgabe schreibt, heißt
+            <dfn class="firstterm">Backend</dfn><span id="first-run-fot-indexterm-4" class="indexterm"></span>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-fot-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-o h</span>ello.fot</code></dt>
+<dd class="listitem"><p class="para">Die Datei, die geschrieben wird. Ohne diese Angabe wird sie
+            nach dem Dokument benannt; hier hätte sie also ohnehin
+            <code class="filename">hello.fot</code> geheißen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-fot-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-d h</span>ello.dsl</code></dt>
+<dd class="listitem"><p class="para">Das Stylesheet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">xml.dcl hello.xml</code></dt>
+<dd class="listitem"><p class="para">Die SGML-Deklaration für XML und das Dokument, für das sie
+            gilt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Befehl gibt nichts aus, und das bedeutet, dass nichts falsch
+      war. Sehen Sie sich <code class="filename">hello.fot</code> an:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"18pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Hello&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;This is the &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;first&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; document.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;It has two paragraphs.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
+<p class="para">Vergleichen Sie die Datei mit dem Dokument. Wo im Dokument
+      <code class="literal">note</code> stand, steht hier eine
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Wo <code class="literal">title</code>
+      stand, steht ein <code class="literal">paragraph</code> mit
+      <code class="literal">font<span class="nb">-s</span>ize="18pt"</code>. Aus dem <code class="literal">em</code> ist
+      eine <code class="literal">sequence</code> mit
+      <code class="literal">font<span class="nb">-p</span>osture="italic"</code> geworden, und zwar in dem
+      Absatz, der zum umgebenden <code class="literal">para</code> gehört. Der Text
+      des Dokuments steht in <code class="literal">text</code>-Elementen. Der Baum hat
+      die Gestalt des Dokuments, weil jede Regel das Ergebnis ihrer Kinder
+      (<code class="literal">(process-<wbr>children)</code>) in das Flow-Objekt gelegt hat,
+      das sie erzeugt hat.</p>
+<p class="para">Die <code class="literal">a</code>-Elemente sind keine Flow-Objekte. Sie
+      markieren, wo in der Ausgabe jedes Element des Dokuments beginnt, und
+      zwar mit seiner Nummer in der Reihenfolge des Dokuments: 0 ist das
+      <code class="literal">note</code>, 1 das <code class="literal">title</code> und so weiter.
+      Ein Link auf ein Element findet durch sie sein Ziel.</p>
+<p class="para">Den Flow-Objekt-Baum werden Sie sich in diesem Lehrgang am
+      häufigsten ansehen. Er zeigt genau, was ein Stylesheet erzeugt hat,
+      noch vor jeder Frage nach Schriften und Zeilenumbrüchen. Und er ist
+      Text: Sie können ihn lesen, ihn durchsuchen und zwei solche Bäume
+      miteinander vergleichen.</p>
+</section>
+<section id="first-run-pdf" class="section">
+<h2 class="title"><span class="label">1.6. </span>Noch ein Lauf: eine Seite</h2>
+<p class="para">Dasselbe Stylesheet mit einem anderen Backend:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o hello.pdf -d hello.dsl xml.dcl hello.xml</kbd></pre>
+<p class="para">Öffnen Sie <code class="filename">hello.pdf</code>. Die Datei hat eine
+      Seite im Format A4. Oben links, innerhalb von Rändern von ungefähr
+      einem Zoll, steht in großer Schrift <span class="quote">„Hello“</span> (Hallo).
+      Darunter stehen in kleinerer Schrift die beiden Absätze, jeder in
+      einer eigenen Zeile, und das Wort <span class="quote">„first“</span> (erstes) ist
+      kursiv. Niemand hat angegeben, welche Schrift zu nehmen ist, also ist
+      der Text in einer serifenlosen Schrift Ihres Systems gesetzt; niemand
+      hat Abstand zwischen den Absätzen verlangt, also gibt es
+      keinen.</p>
+<p class="para"><span id="first-run-pdf-indexterm-1" class="indexterm"></span>dazzle hat diese Seite selbst umbrochen. Dahinter steckt kein TeX
+      und kein anderes Satzprogramm: Das PDF-Backend bricht den
+      Flow-Objekt-Baum, den Sie gesehen haben, in Zeilen und Seiten um,
+      sucht die Schriften unter denen des Systems, bettet sie ein und
+      schreibt die Datei.</p>
+</section>
+<section id="first-run-errors" class="section">
+<h2 class="title"><span class="label">1.7. </span>Wenn etwas nicht stimmt</h2>
+<p class="para"><span id="first-run-errors-indexterm-1" class="indexterm"></span>Was dazzle zu beanstanden hat, meldet es auf der
+      Standardfehlerausgabe, eine Meldung je Zeile. Am Anfang einer Meldung
+      stehen der Name des Programms, die Datei, die Zeile und die Spalte und
+      dann ein Buchstabe: <code class="literal">E</code> steht für einen Fehler,
+      <code class="literal">W</code> für eine Warnung, <code class="literal">I</code> für eine
+      Information. Drei Fehler sind am Anfang so häufig, dass es sich lohnt,
+      sie einmal absichtlich zu machen.</p>
+<section id="first-run-errors-dcl" class="section">
+<h3 class="title"><span class="label">1.7.1. </span>Die Deklaration fehlt</h3>
+<p class="para"><span id="first-run-errors-dcl-indexterm-1" class="indexterm"></span>Lassen Sie <code class="filename">xml.dcl</code> weg:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o forgot.fot -d hello.dsl hello.xml</kbd>
+dazzle:hello.xml:3:32:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified
+dazzle:hello.xml:4:27:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified
+dazzle:hello.xml:5:33:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified
+dazzle:hello.xml:6:27:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified</pre>
+<p class="para">Ohne die Deklaration liest der Parser die Datei nach den Regeln
+        des vollen SGML. Dort hat eine Elementdeklaration einen Teil, den
+        XML nicht kennt, und der Parser beanstandet jede einzelne, in der er
+        fehlt. Wenn Sie diese Meldung sehen, haben Sie
+        <code class="filename">xml.dcl</code> vergessen.</p>
+</section>
+<section id="first-run-errors-dtd" class="section">
+<h3 class="title"><span class="label">1.7.2. </span>Ein Dokument ohne DTD</h3>
+<p class="para"><span id="first-run-errors-dtd-indexterm-1" class="indexterm"></span>Die Datei <code class="filename">plain.xml</code> ist wohlgeformtes XML
+        und hat keine Dokumenttypdeklaration:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">note</span>&#62;
+  &#60;<span class="t">title</span>&#62;Hello&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;This document says nothing about its type.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">note</span>&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o plain.fot -d hello.dsl xml.dcl plain.xml</kbd>
+dazzle:plain.xml:2:0:E: prolog can't be omitted unless CONCUR NO and LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
+dazzle:plain.xml:2:0:E: no document type declaration; will parse without validation</pre>
+<p class="para">Auf die zweite Meldung kommt es an (es gibt keine
+        Dokumenttypdeklaration). dazzle macht weiter und verarbeitet das
+        Dokument, so gut es kann, aber nicht so, wie Sie es haben wollen.
+        Ohne DTD kann der Parser nicht wissen, dass die Zeilenumbrüche und
+        die Einrückung zwischen den Elementen kein Text sind, und so tauchen
+        sie im Ergebnis als Text auf. Geben Sie Ihren Dokumenten eine
+        DTD.</p>
+</section>
+<section id="first-run-errors-typo" class="section">
+<h3 class="title"><span class="label">1.7.3. </span>Ein Fehler im Stylesheet</h3>
+<p class="para"><span id="first-run-errors-typo-indexterm-1" class="indexterm"></span>Das Stylesheet <code class="filename">typo.dsl</code> entspricht
+        <code class="filename">hello.dsl</code>, enthält aber drei Fehler: ein
+        Flow-Objekt, das es nicht gibt, ein falsch geschriebenes
+        <code class="literal">font<span class="nb">-s</span>ize:</code> und eine schließende Klammer, die ganz
+        am Ende fehlt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+
+(<span class="k">element</span> note  (<span class="k">make</span> simple-page-sequence (process-children)))
+(<span class="k">element</span> title (<span class="k">make</span> paragraf <span class="a">font-size:</span> <span class="n">18pt</span> (process-children)))
+(<span class="k">element</span> para  (<span class="k">make</span> paragraph <span class="a">font-sise:</span> <span class="n">12pt</span> (process-children)))
+(<span class="k">element</span> em    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o typo.fot -d typo.dsl xml.dcl hello.xml</kbd>
+dazzle:typo.dsl:6:71:E: missing closing parenthesis
+dazzle:typo.dsl:5:16:E: "font-sise:" is not a valid keyword in a make expression for flow object class "paragraph"
+dazzle:typo.dsl:4:16:E: "paragraf" is not the name of any flow object class</pre>
+<p class="para">Jede Meldung nennt die Zeile und die Spalte im Stylesheet. (Hier
+        kommt zufällig die letzte Zeile zuerst; richten Sie sich nach den
+        Zeilennummern, nicht nach der Reihenfolge.) Die fehlende Klammer
+        fällt erst dort auf, wo die Datei endet; mehr kann die Satzmaschine
+        nicht wissen. Die Stelle, an die die Klammer gehört hätte, müssen
+        Sie selbst finden. Ein Editor, der zusammengehörende Klammern
+        anzeigt, macht sich bezahlt.</p>
+</section>
+</section>
+<section id="first-run-exercises" class="section">
+<h2 class="title"><span class="label">1.8. </span>Übungen</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Setzen Sie den Titel größer, in 24 Punkt, und fett. Der
+          Name für die Schriftstärke ist <code class="literal">font<span class="nb">-w</span>eight:</code>,
+          und der Wert,
+          den Sie brauchen, wird <code class="literal">'bold</code> geschrieben, mit
+          dem Apostroph davor wie bei <code class="literal">'italic</code>. Sehen Sie
+          sich den Flow-Objekt-Baum an.</p>
+</li>
+<li class="listitem"><p class="para">Nehmen Sie die Regel für <code class="literal">em</code> aus dem
+          Stylesheet heraus. Überlegen Sie vor dem Lauf: Was erwarten Sie?
+          Geht das Wort <span class="quote">„first“</span> verloren?</p>
+</li>
+<li class="listitem"><p class="para">Absätze lassen sich mit <code class="literal">space-<wbr>before:</code>
+          voneinander absetzen; der Wert ist eine Länge wie
+          <code class="literal">6pt</code>. Geben Sie den Absätzen der Notiz etwas
+          Luft, erzeugen Sie das PDF und sehen Sie es sich an.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="first-run-solutions" class="section">
+<h2 class="title"><span class="label">1.9. </span>Lösungen</h2>
+<p class="para">1. Zwei Merkmale am Absatz des Titels. Eine Regel dürfen Sie nach
+      Belieben auf mehrere Zeilen verteilen; Zeilenenden und Einrückung sind
+      der Satzmaschine gleichgültig.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> title (<span class="k">make</span> paragraph
+                 <span class="a">font-size:</span> <span class="n">24pt</span>
+                 <span class="a">font-weight:</span> 'bold
+                 (process-children)))</code></pre>
+<p class="para">Der Absatz des Titels lautet im Flow-Objekt-Baum nun
+      <code class="literal">&#60;paragraph font<span class="nb">-s</span>ize="24pt"
+      font<span class="nb">-w</span>eight="bold"&#62;</code>.</p>
+<p class="para">2. Das Wort geht nicht verloren. Ein Element ohne Regel wird nicht
+      übersprungen: Seine Kinder werden verarbeitet, als gäbe es eine Regel,
+      die nur aus <code class="literal">(process-<wbr>children)</code> besteht. Der Text
+      des <code class="literal">em</code> kommt deshalb im Absatz an, nur ohne
+      umgebende Sequenz und somit nicht kursiv:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"18pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Hello&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;This is the &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;first&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; document.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;It has two paragraphs.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
+<p class="para">3. Ein weiteres Merkmal an den Absätzen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> para  (<span class="k">make</span> paragraph
+                 <span class="a">space-before:</span> <span class="n">6pt</span>
+                 (process-children)))</code></pre>
+<p class="para">Auf der Seite stehen die beiden Absätze jetzt mit etwas Abstand
+      zum Titel und zueinander.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="tutorial.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. Ein Lehrgang</span></a><a rel="next" class="next" href="expressions.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Ausdrücke</span></a></nav>
+</footer>
+</body>
+</html>

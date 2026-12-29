@@ -1,5 +1,5 @@
 window.dazyIndex = {
-words: {index: "Stichwortverzeichnis", titles: "In Überschriften", none: "Nichts gefunden", more: "mehr im Index", moreBook: "mehr in diesem Buch", see: "siehe", seealso: "siehe auch", results: "Ergebnisse"},
+words: {index: "Stichwortverzeichnis", titles: "In Überschriften", none: "Nichts gefunden", more: "mehr im Stichwortverzeichnis", moreBook: "mehr in diesem Buch", see: "siehe", seealso: "siehe auch", results: "Ergebnisse"},
 letters: ["0","1","2","3","4","5","6","7","8","9","aAàÀáÁâÂãÃäÄåÅāĀ","bB","cCçÇćĆčČ","dDďĎ","eEèÈéÉêÊëËēĒęĘ","fF","gG","hH","iIìÌíÍîÎïÏ","jJ","kK","lLłŁ","mM","nNñÑńŃ","oOòÒóÓôÔõÕöÖøØōŌ","pP","qQ","rRřŘ","sSśŚšŠß","tTťŤ","uUùÙúÚûÛüÜūŪ","vV","wW","xX","yYýÝÿŸ","zZźŹżŻžŽ"],
 signs: "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~",
 byLetters: true,

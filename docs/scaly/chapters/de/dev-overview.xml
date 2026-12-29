@@ -1,0 +1,675 @@
+<chapter xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="dev-overview">
+  <title>Woraus Scaly besteht</title>
+  <para><indexterm><primary>Repository, was es enthält</primary></indexterm>Scaly ist ein Compiler, ein Werkzeug um ihn herum und ein
+    Sprachserver, alle drei in Scaly geschrieben, eine
+    Standardbibliothek, die sie und jedes Programm linken, eine Reihe von
+    Paketen daneben und alles, was man braucht, um das Ganze aus nichts
+    als LLVM, einem C-Compiler und, für eine einzige Datei, einem
+    C++-Compiler zu bauen
+    (<xref linkend="dev-building-needs"/>). Dieses Kapitel sagt, was im
+    Repository wo liegt, wie die drei Programme aus den Paketen
+    entstehen, welchen Weg ein Programm von seinem Quelltext bis zur
+    Binärdatei nimmt und wo jemand weiterliest, der eine bestimmte
+    Aufgabe hat.</para>
+
+  <section xml:id="dev-overview-programs">
+    <title>Drei Programme aus zwei Paketen</title>
+    <para><indexterm><primary>Programme, die drei</primary></indexterm>Gebaut und ausgeliefert werden drei Programme:</para>
+    <variablelist>
+      <varlistentry>
+        <term><command>scalyc</command>, der Compiler</term>
+        <listitem>
+          <para><indexterm><primary><command>scalyc</command></primary><secondary>Wurzeldatei</secondary></indexterm>Eine Kommandozeile wie die eines C-Compilers: eine
+            Quelldatei, eine Ausgabedatei und Optionen. Seine Wurzeldatei
+            ist <filename>packages/scalyc/0.2.1/main.scaly</filename>,
+            deren Funktion <function>main</function> nichts weiter tut,
+            als <methodname>cli.main</methodname> aufzurufen.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><command>scaly</command>, das Werkzeug</term>
+        <listitem>
+          <para><indexterm><primary><command>scaly</command></primary><secondary>Wurzeldatei</secondary></indexterm>Die REPL und die Befehle, die ein Programm ausführen,
+            bauen und testen und die Pakete in einem Cache halten. Seine
+            Wurzeldatei ist
+            <filename>packages/scalyc/0.2.1/scaly_main.scaly</filename>;
+            sie ruft <methodname>cli.tool_main</methodname> auf.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><command>scalyls</command>, der Sprachserver</term>
+        <listitem>
+          <para><indexterm><primary><command>scalyls</command></primary><secondary>Wurzeldatei</secondary></indexterm>Das Programm, mit dem ein Editor spricht. Seine
+            Wurzeldatei ist
+            <filename>packages/scalyls/0.2.1/main.scaly</filename>. Deren
+            Funktion <function>main</function> ruft
+            <methodname>worker.run_if_worker</methodname> auf. Wurde das
+            Programm als sein eigener Worker gestartet, so erledigt
+            diese Routine die Arbeit und liefert true; andernfalls
+            startet das Programm <methodname>server.run</methodname>
+            (<xref linkend="dev-lsp-processes"/>).</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+    <para>Die ersten beiden sind Wurzeldateien ein und desselben Pakets,
+      <filename>packages/scalyc/</filename>: Der Compiler und das
+      Werkzeug sind derselbe Code hinter zwei Einstiegspunkten
+      (<xref linkend="dev-cli-roots"/>). Der Sprachserver ist ein eigenes
+      Paket, <filename>packages/scalyls/</filename>, und deklariert das
+      Paket des Compilers als Abhängigkeit; denn was er meldet, findet
+      er, indem er die Stufen des Compilers selbst über den Text laufen
+      lässt. Außerdem braucht er das Paket <literal>json</literal>. Alle
+      drei brauchen das Standardpaket,
+      <filename>packages/scaly/</filename>. In jedes Programm sind die
+      Pakete, die es braucht, hineingelinkt. Jedes der drei enthält also
+      einen ganzen Compiler, und eine Änderung am Paket des Compilers ist
+      eine Änderung an allen dreien.</para>
+    <para>Ein Build, der einen Compiler baut, baut daneben auch das
+      Werkzeug, unter demselben Namen bis auf das <literal>c</literal>
+      (<xref linkend="dev-overview-sibling"/>); der Build aus dem Seed,
+      <filename>tools/build-from-seed.sh</filename>, legt den
+      Sprachserver in dasselbe Verzeichnis. Der einzige Compiler, der
+      allein steht, ist der erste eines Bootstraps: Er wird ohne die
+      beiden anderen aus dem Seed gebaut und kompiliert nur den nächsten
+      (<xref linkend="dev-building-bootstrap"/>).</para>
+  </section>
+
+  <section xml:id="dev-overview-layout">
+    <title>Das Repository, Verzeichnis für Verzeichnis</title>
+    <variablelist>
+      <varlistentry>
+        <term><filename>packages/</filename></term>
+        <listitem>
+          <para><indexterm><primary>Pakete</primary><secondary>wo sie liegen</secondary></indexterm>Alles, was in Scaly geschrieben ist. Ein Paket ist ein
+            Verzeichnis
+            <filename role="made">packages/<replaceable>Name</replaceable>/<replaceable>Version</replaceable>/</filename>
+            mit einer Wurzeldatei
+            <filename role="made"><replaceable>Name</replaceable>.scaly</filename>
+            darin; seine Module liegen neben dieser Datei in einem
+            Verzeichnis gleichen Namens. Das Versionsverzeichnis gehört
+            zu jedem Pfad. Ein Skript, das eine bestimmte Datei nennt,
+            schreibt den Pfad aus, wie dieses Buch es tut; ein Skript,
+            das mit der jeweils vorhandenen Version arbeitet, ruft
+            <filename>tools/version.sh</filename> auf. Dieses gibt die
+            Version eines Pakets aus, an der gearbeitet wird, die höchste
+            unter
+            <filename role="made">packages/<replaceable>Name</replaceable>/</filename>
+            (<xref linkend="dev-packages-paths"/>). Die Datei
+            <filename role="made">packages/<replaceable>Name</replaceable>/published</filename>
+            führt die veröffentlichten Versionen auf, jede in einer
+            eigenen Zeile, und eine solche Zeile ändert sich nicht mehr.
+            Ein Paket darf unter seinen Modulen Dateien in C oder
+            Assembler haben; das Werkzeug kompiliert sie
+            zusammen mit dem Paket
+            (<xref linkend="dev-packages-native"/>). Die Regeln stehen in
+            <xref linkend="dev-packages"/>.</para>
+          <para>Es gibt drei Arten von Paketen. Das Standardpaket
+            <filename>packages/scaly/</filename> ist die Bibliothek und
+            das Laufzeitsystem: Speicher in Regionen, Container und
+            Zeichenketten, Fibers und ereignisgesteuerte Ein- und
+            Ausgabe, das Betriebssystem, Mathematik, Tensoren,
+            Zeichnungen, Vektoren, die auf einer Grafikkarte liegen
+            können, was ein Programm braucht, um anderen Rechnern Arbeit
+            zu geben, und das Prelude, das jedes Programm bekommt
+            (<xref linkend="dev-runtime"/>,
+            <xref linkend="dev-memory"/>). Unter
+            <filename>packages/scaly/0.2.1/web/</filename> liegt der
+            Host, in dem ein Programm in einem Browser läuft
+            (<xref linkend="dev-web"/>). Die beiden Pakete der Toolchain
+            sind <filename>packages/scalyc/</filename> und
+            <filename>packages/scalyls/</filename>. Die übrigen –
+            <literal>compress</literal>, <literal>h3</literal>,
+            <literal>http</literal>, <literal>https</literal>,
+            <literal>json</literal>, <literal>pg</literal>,
+            <literal>redis</literal>, <literal>scalygpu</literal>,
+            <literal>sqlite</literal>, <literal>tds</literal>,
+            <literal>tls</literal> – deklariert ein Programm, wenn es sie
+            braucht.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>scaly.sgm</filename>, <filename>grammar.dtd</filename>, <filename>scaly.dcl</filename>, <filename>catalog</filename>, <filename>codegen/</filename></term>
+        <listitem>
+          <para><indexterm><primary>Grammatik</primary><secondary>wo sie liegt</secondary></indexterm>Die Grammatik der Sprache ist ein einziges
+            SGML-Dokument, <filename>scaly.sgm</filename>; daneben liegen
+            sein Dokumenttyp und seine SGML-Deklaration. Die Stylesheets
+            in <filename>codegen/</filename> erzeugen daraus Quelldateien:
+            den Parser, den Syntaxbaum und mehr
+            (<xref linkend="dev-overview-generated"/>). Das Skript, das
+            sie ausführt, ist <filename>mkp</filename>. Von all dem
+            handelt <xref linkend="dev-grammar"/>. Die Datei
+            <filename>grammar.xml</filename> daneben ist eine ältere
+            Sammlung von Produktionen, die kein Skript mehr schreibt; die
+            Produktionen des Buchs stehen in
+            <filename>docs/scaly/grammar.xml</filename>
+            (<xref linkend="dev-grammar-generators"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>seed/</filename></term>
+        <listitem>
+          <para><indexterm><primary>Seed</primary><secondary>wo er liegt</secondary></indexterm>Der Compiler, das Werkzeug und der Sprachserver als
+            LLVM IR, sieben Textdateien und ihre Prüfsummen. Ein
+            Compiler, der in seiner eigenen Sprache geschrieben ist, lässt
+            sich nicht allein aus seinen Quellen bauen; mit dem Seed
+            beginnt ein Build. Wie der Seed entsteht und wann er
+            erneuert wird, sagt <xref linkend="dev-seed"/>.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>trust/</filename></term>
+        <listitem>
+          <para>Noch einmal der Compiler, diesmal von ihm selbst als C++
+            ausgeschrieben, und die Skripte, die aus diesem C++ einen
+            Compiler bauen und den Seed, den er erzeugt, mit dem in
+            <filename>seed/</filename> vergleichen
+            (<xref linkend="dev-seed"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tests/</filename>, <filename>test.dtd</filename></term>
+        <listitem>
+          <para>Für jede Suite ein Verzeichnis, in den meisten ein
+            <filename role="made">run.sh</filename>, das den zu testenden
+            Compiler als Argument nimmt. Dazu vier Dokumente
+            <filename>tests/*.sgm</filename> vom Dokumenttyp
+            <filename>test.dtd</filename>, aus denen sowohl Tests als
+            auch Abschnitte des Benutzerhandbuchs erzeugt werden
+            (<xref linkend="dev-testing"/>). Das einzige Skript, das dort
+            unmittelbar liegt, <filename>tests/platform.sh</filename>,
+            wird von den Suiten eingelesen und sagt, was unter Windows
+            anders ist.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>tools/</filename></term>
+        <listitem>
+          <para>Die Skripte: für den Build aus dem Seed und den Bootstrap
+            (<xref linkend="dev-building"/>), für den Seed
+            (<xref linkend="dev-seed"/>), für den Lauf aller Suiten
+            (<xref linkend="dev-testing"/>), für ein Release
+            (<xref linkend="dev-release"/>), dazu Messinstrumente, die
+            über die Ausgabe des Compilers berichten.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>build.sh</filename>, <filename>mkp</filename>, <filename>mkt</filename></term>
+        <listitem>
+          <para>Die drei Skripte an der Wurzel: Das erste lässt die
+            Generatoren laufen und baut, das zweite lässt nur die
+            Generatoren laufen, das dritte ist das zweite unter einem anderen Namen
+            (<xref linkend="dev-building"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>web/</filename></term>
+        <listitem>
+          <para>Seiten, die Scaly in einem Browser ausführen:
+            <filename>web/repl/</filename> ist der Playground und die
+            Rundreise mit dem Compiler in der Seite, die übrigen
+            Verzeichnisse sind einzelne Showcases
+            (<xref linkend="dev-web"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>editors/</filename></term>
+        <listitem>
+          <para>Die Erweiterungen für zwei Editoren,
+            <filename>editors/vscode/</filename> und
+            <filename>editors/visualstudio/</filename>
+            (<xref linkend="dev-editors"/>); der Server, den sie starten,
+            ist <command>scalyls</command>
+            (<xref linkend="dev-lsp"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>docs/</filename></term>
+        <listitem>
+          <para>Die Bücher, die Stylesheets, mit denen sie gesetzt werden,
+            und unter <filename>docs/website/</filename> die Seiten der
+            Website mit den beiden Installationsskripten
+            (<xref linkend="dev-books"/>,
+            <xref linkend="dev-portal"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>demo/</filename></term>
+        <listitem>
+          <para>Größere Programme mit Skripten, die sie ausführen, zum
+            Beispiel <filename>demo/mann_dist.scaly</filename>, das im
+            <filename>README.md</filename> genannt ist.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>retired/</filename></term>
+        <listitem>
+          <para><indexterm><primary><filename>retired/</filename></primary></indexterm>Frühere Implementierungen, so aufbewahrt, wie sie
+            zuletzt waren. Dazu gehört
+            <filename>retired/scalyc0/</filename>, der Compiler in C++,
+            von dem der in Scaly geschriebene portiert wurde. Ein Build
+            beginnt nicht dort: <filename>build.sh</filename> und
+            <filename>tools/bootstrap.sh</filename> beginnen beim Seed
+            und brechen mit einer Meldung ab, wenn keiner da ist.</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>VERSION</filename>, <filename>RELEASING.md</filename>, <filename>SECURITY.md</filename></term>
+        <listitem>
+          <para>Die Version der Toolchain als Ganzes, die nicht die
+            Version irgendeines Pakets ist
+            (<xref linkend="dev-release-version"/>), wie ein Release
+            entsteht (<xref linkend="dev-release"/>) und wie man meldet,
+            dass der Seed, ein Archiv oder ein Installationsskript nicht
+            ist, was es sein sollte
+            (<xref linkend="dev-seed-verify"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>README.md</filename>, <filename>LICENSE</filename>, <filename>THIRD-PARTY-LICENSES.txt</filename></term>
+        <listitem>
+          <para>Was ein Besucher des Repositorys zuerst liest
+            (<xref linkend="dev-change-records"/>), die Lizenz von Scaly
+            und die Lizenzen der fremden Software, die in den Programmen
+            steckt (<xref linkend="dev-change-licences"/>).</para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term><filename>.github/</filename>, <filename>.gitattributes</filename>, <filename>.gitignore</filename>, <filename>.vscode/</filename></term>
+        <listitem>
+          <para>Was der Quellbaum den Programmen um ihn herum mitteilt.
+            Unter <filename>.github/workflows/</filename> liegen zwei
+            Workflows, beide von Hand zu starten
+            (<xref linkend="dev-change-ci"/>,
+            <xref linkend="dev-release-workflow"/>).
+            <filename>.gitattributes</filename> besteht aus einer
+            einzigen Regel, <literal>* -text</literal>: git wandelt in
+            keiner Datei die Zeilenenden um, weil Dateien dieses
+            Quellbaums Byte für Byte verglichen werden.
+            <filename>.gitignore</filename> hält aus dem Repository
+            heraus, was ein Build erzeugt, darunter
+            <filename role="made">scalyc/build/</filename>.
+            <filename>.vscode/</filename> enthält Tasks und eine
+            Startkonfiguration für alle, die die Arbeitskopie in VS Code
+            öffnen: Damit wird die geöffnete Datei mit
+            <filename role="made">scalyc/build/scalyc</filename> und
+            <option>-g</option> gebaut und gestartet.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </section>
+
+  <section xml:id="dev-overview-compiler">
+    <title>Die Module des Compilers</title>
+    <para><indexterm><primary>Compiler</primary><secondary>seine Module</secondary></indexterm>Das Paket <literal>scalyc</literal> hat fünf Module, die in
+      <filename>packages/scalyc/0.2.1/scalyc.scaly</filename> deklariert
+      sind: <literal>compiler</literal>, <literal>tool</literal>,
+      <literal>lineedit</literal>, <literal>repl</literal> und
+      <literal>cli</literal>. Die letzten vier sind die Frontends
+      (<xref linkend="dev-cli"/>). Das Modul
+      <literal>compiler</literal>
+      (<filename>packages/scalyc/0.2.1/scalyc/compiler.scaly</filename>)
+      deklariert die Stufen und die Analysen, jede eine Datei in
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/</filename>:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="2*"/>
+        <colspec colwidth="5*"/>
+        <thead>
+          <row>
+            <entry>Datei</entry>
+            <entry>was sie ist</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename role="made">Syntax.scaly</filename>, <filename role="made">parser.scaly</filename></entry>
+            <entry>der Syntaxbaum und der Parser, beide aus der Grammatik erzeugt (<xref linkend="dev-grammar"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">lexer.scaly</filename></entry>
+            <entry>der Lexer, von Hand geschrieben (<xref linkend="dev-grammar-lexer"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">Model.scaly</filename>, <filename role="made">Modeler.scaly</filename></entry>
+            <entry>das Modell eines Programms und der Modeler, der es aus der Syntax aufbaut und die Pakete lädt (<xref linkend="dev-modeler"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">ConceptIndex.scaly</filename>, <filename role="made">FunctionIndex.scaly</filename></entry>
+            <entry>zwei nach Namen geordnete Verzeichnisse, in denen der Planner nachschlägt (<xref linkend="dev-modeler-indexes"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">Interface.scaly</filename></entry>
+            <entry>die Schnittstelle eines Pakets, geschrieben für <option>--emit-interface</option> (<xref linkend="dev-modeler"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">Plan.scaly</filename>, <filename role="made">Planner.scaly</filename></entry>
+            <entry>der Plan, in dem jeder Typ bekannt und jeder Name der des Linkers ist, und der Planner, der ihn aus dem Modell erzeugt (<xref linkend="dev-planner"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">TaskPlanner.scaly</filename>, <filename role="made">GpuKernel.scaly</filename>, <filename role="made">GpuMsl.scaly</filename></entry>
+            <entry>welche Schleifen parallel laufen dürfen, welche davon eine Grafikkarte ausführen könnte, und eine solche Schleife als Quelltext eines Kernels (<xref linkend="dev-scaling"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">StoreEffects.scaly</filename>, <filename role="made">StackVectors.scaly</filename>, <filename role="made">PointerCensus.scaly</filename>, <filename role="made">WriteCensus.scaly</filename></entry>
+            <entry>Analysen des Plans: was eine Routine überschreibt, welche Vektoren auf dem Maschinenstack liegen dürfen, und die beiden Berichte über Zeiger und über Schreibzugriffe (<xref linkend="dev-memory"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">LLVM.scaly</filename></entry>
+            <entry>die Funktionen der C-API von LLVM, für Scaly deklariert (<xref linkend="dev-emitter-llvm"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">Emitter.scaly</filename></entry>
+            <entry>vom Plan zu LLVM IR und weiter zu einer Objektdatei, einem Programm oder einem Lauf im selben Prozess (<xref linkend="dev-emitter"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">Parts.scaly</filename></entry>
+            <entry>der Maschinencode eines großen Moduls, in Teilen nebeneinander erzeugt, jeder Teil in einem eigenen Prozess (<xref linkend="dev-planner-parts"/>)</entry>
+          </row>
+          <row>
+            <entry><filename role="made">CppEmitter.scaly</filename></entry>
+            <entry>der Plan als C++ geschrieben, für <option>--emit-cpp</option> (<xref linkend="dev-emitter"/>, <xref linkend="dev-seed"/>)</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Zwei Dateien in diesem Verzeichnis sind nicht in Scaly
+      geschrieben:
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/wasm_eh.cpp</filename>,
+      die einzige C++-Datei, aus der die drei Programme gebaut werden
+      (<xref linkend="dev-building-needs"/>), und
+      <filename>packages/scalyc/0.2.1/scalyc/compiler/stubs_wasm.c</filename>.
+      Diese steht für das ein, was ein für WebAssembly gebauter Compiler
+      nicht hat: die Backends von LLVM für andere Prozessoren, das
+      dynamische Laden und das Starten eines Befehls.</para>
+  </section>
+
+  <section xml:id="dev-overview-pipeline">
+    <title>Der Weg eines Programms vom Quelltext zur Binärdatei</title>
+    <para><indexterm><primary>Weg durch den Compiler</primary></indexterm><indexterm><primary><function>cli.run</function></primary></indexterm>Eine einzige Prozedur steuert das Kompilieren vom ersten bis
+      zum letzten Schritt: <methodname>cli.run</methodname> in
+      <filename>packages/scalyc/0.2.1/scalyc/cli.scaly</filename>. Sie
+      bekommt die Optionen der Kommandozeile übergeben, und mit der einen
+      Quelldatei, die dort genannt ist, tut sie Folgendes (jeder
+      Ausgang aus dieser Prozedur und sein Status stehen in
+      <xref linkend="dev-cli-run"/>):</para>
+    <orderedlist>
+      <listitem>
+        <para>Der <classname>Parser</classname> liest den Text der Datei
+          durch seinen <classname>Lexer</classname>;
+          <methodname>parse_program</methodname> liefert den Syntaxbaum,
+          eine <classname>ProgramSyntax</classname>, oder einen Fehler,
+          in der Regel mit der Stelle und der Meldung zum Ersten, was
+          kein Scaly ist.</para>
+      </listitem>
+      <listitem>
+        <para><methodname>Modeler.build_program_selected</methodname>
+          erzeugt daraus das Modell, ein <classname>Program</classname>.
+          Hier werden die Module gelesen, die die Datei nennt, und die
+          Pakete gefunden und geladen, die sie deklariert, darunter das
+          Prelude des Standardpakets, sofern nicht
+          <option>--no-prelude</option> angegeben ist.</para>
+      </listitem>
+      <listitem>
+        <para>Ein <classname>Planner</classname> erzeugt mit
+          <methodname>plan_program</methodname> aus dem Modell den
+          <classname>Plan</classname>: Typen werden abgeleitet, aus einer
+          generischen Definition wird für jede Kombination von Typen, mit
+          der sie benutzt wird, eine eigene Definition, und jede Funktion
+          bekommt den Namen, den der Linker sehen wird. Was am Programm
+          falsch ist, wird in Form von Diagnosen gesammelt; sie werden
+          nach diesem Schritt ausgegeben, und wenn es welche gibt, endet
+          das Kompilieren dort
+          (<xref linkend="dev-planner-diagnostics"/>).</para>
+      </listitem>
+      <listitem>
+        <para>Die Analysen lesen den Plan. Einige sind zum Berichten da:
+          Mit <option>--pointer-report</option> gibt der Compiler die
+          Zählung aus, noch vor den Diagnosen, und macht weiter; mit
+          <option>--task-plan</option> gibt er aus, was der
+          <classname>TaskPlanner</classname> gefunden hat, und endet,
+          wenn die Kommandozeile nichts zu schreiben oder auszuführen
+          verlangt. Andere Analysen ruft der nächste Schritt auf: Der
+          <classname>Emitter</classname> hat einen eigenen
+          <classname>TaskPlanner</classname>, den er bei einem
+          <literal>for</literal> fragt, ob die Schleife parallel laufen
+          darf; und bevor er die Routinen erzeugt, lässt er
+          <classname>StoreEffects</classname> den Plan lesen und
+          <classname>StackVectors</classname> jede einzelne
+          Routine.</para>
+      </listitem>
+      <listitem>
+        <para>Ein <classname>Emitter</classname> schreibt den Plan mit
+          <methodname>emit</methodname> als ein Modul in LLVM IR. Was aus
+          dem Modul wird, bestimmt die Kommandozeile: die IR als Text
+          (<option>-S</option>,
+          <methodname>write_module_to_file</methodname>), eine
+          Objektdatei (<option>-c</option>,
+          <methodname>write_object_to_file</methodname>), ein Programm
+          oder ein Lauf im Prozess des Compilers selbst
+          (<methodname>jit_run</methodname>); auf diese Weise arbeiten
+          <command>scaly run</command>, <command>scaly test</command> und
+          die REPL auf einem Rechner. Mit <option>--emit-cpp</option>
+          nimmt stattdessen der <classname>CppEmitter</classname> den
+          Plan und schreibt C++.</para>
+      </listitem>
+      <listitem>
+        <para>Für ein Programm wird die Objektdatei von einem C-Compiler
+          gelinkt, der als Befehl gestartet wird
+          (<xref linkend="dev-cli-link"/>):
+          <methodname>cli.link_compiler</methodname> nimmt den
+          Compiler, den <envar>SCALY_CC</envar> nennt, sonst den aus
+          <envar>CC</envar>, sonst <command>clang</command>. Bei
+          einem Programm für Windows wird, wenn keine der beiden
+          Variablen einen Compiler nennt, stattdessen der Linker der
+          Visual Studio Build Tools gesucht und gestartet. Exportiert
+          eine Shell <envar>CC</envar> zu einem anderen Zweck, so wird
+          also jedes Programm mit dem Compiler gelinkt, der dort genannt
+          ist. Der Compiler <command>scalyc</command> linkt gegen das
+          Laufzeitarchiv (<xref linkend="dev-building-archive"/>); das
+          Werkzeug linkt die Objektdateien der Pakete aus seinem Cache
+          (<xref linkend="dev-cli-cache"/>). Nur der Compiler, der selbst
+          für WebAssembly gebaut ist, der in einer Seite, startet keinen
+          Befehl und linkt in seinem eigenen Prozess
+          (<xref linkend="dev-web-compiler"/>).</para>
+      </listitem>
+    </orderedlist>
+    <para>Zu jedem dieser Schritte gehört ein Kapitel in
+      <xref linkend="part-dev-compiler"/>.</para>
+  </section>
+
+  <section xml:id="dev-overview-generated">
+    <title>Was aus der Grammatik erzeugt wird</title>
+    <para><indexterm><primary>erzeugte Dateien</primary><secondary>welche es gibt</secondary></indexterm><indexterm><primary>Grammatik</primary><secondary>was aus ihr erzeugt wird</secondary></indexterm><indexterm><primary><filename>mkp</filename></primary><secondary>was es schreibt</secondary></indexterm>Das Skript <filename>mkp</filename> lässt eine
+      DSSSL-Satzmaschine über fünf Dokumente laufen, und jeder Lauf
+      schreibt Dateien, die wie jede andere Quelldatei eingecheckt
+      werden:</para>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="2*"/>
+        <colspec colwidth="5*"/>
+        <thead>
+          <row>
+            <entry>woraus</entry>
+            <entry>die Dateien</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry><filename>scaly.sgm</filename>, mit <filename>codegen/scaly.dsl</filename></entry>
+            <entry><filename>packages/scalyc/0.2.1/scalyc/compiler/Syntax.scaly</filename>,
+              <filename>packages/scalyc/0.2.1/scalyc/compiler/parser.scaly</filename>,
+              <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>,
+              <filename>packages/scalyls/0.2.1/scalyls/grammar.scaly</filename>,
+              <filename>editors/vscode/syntaxes/scaly.tmLanguage.json</filename>,
+              <filename>editors/vscode/language-configuration.json</filename>,
+              <filename>docs/book/words.js</filename>,
+              <filename>docs/scaly/grammar.xml</filename></entry>
+          </row>
+          <row>
+            <entry><filename>tests/expressions.sgm</filename>,
+              <filename>tests/definitions.sgm</filename>,
+              <filename>tests/choose.sgm</filename>,
+              <filename>tests/controlflow.sgm</filename>, jedes mit seinem
+              <filename>codegen/test-*.dsl</filename></entry>
+            <entry>Abschnitte des Benutzerhandbuchs,
+              <filename>docs/scaly/generated-*.xml</filename>, und für
+              jeden Test darin, der nicht zum Auslassen markiert ist, ein
+              Programm,
+              <filename>tests/selfhosted/*.scaly</filename></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <para>Die Liste in der ersten Tabellenzeile stammt aus dem Stylesheet
+      selbst: Die Regel für das Element <tag>grammar</tag> in
+      <filename>codegen/rules.scm</filename> nennt jede Datei, die sie
+      schreibt. Wie die Stylesheets arbeiten und was die Satzmaschine
+      ist, steht in <xref linkend="dev-grammar"/>; wie das Skript die
+      Satzmaschine auswählt, in
+      <xref linkend="dev-building-mkp"/>.</para>
+  </section>
+
+  <section xml:id="dev-overview-must">
+    <title>Was gelten muss</title>
+
+    <section xml:id="dev-overview-generated-edit">
+      <title>Eine erzeugte Datei wird in ihrem Generator geändert</title>
+      <para><indexterm><primary>erzeugte Dateien</primary><secondary>werden im Generator geändert</secondary></indexterm>Eine Datei aus der Tabelle in
+        <xref linkend="dev-overview-generated"/> wird nicht bearbeitet.
+        Soll etwas anderes darin stehen, so ändert man die Grammatik, das
+        Testdokument oder das Stylesheet unter
+        <filename>codegen/</filename>, das sie schreibt, und lässt
+        <filename>mkp</filename> laufen. In den meisten dieser Dateien
+        steht das in den ersten Zeilen
+        (<computeroutput>DO NOT EDIT</computeroutput>, nicht bearbeiten);
+        in <filename>editors/vscode/syntaxes/scaly.tmLanguage.json</filename>
+        und <filename>docs/scaly/grammar.xml</filename> steht es nicht,
+        und sie gehören trotzdem zu der Tabelle.</para>
+      <para>Der Grund: Der nächste Lauf von <filename>mkp</filename>
+        schreibt jede von ihnen neu, und <filename>build.sh</filename>
+        beginnt mit diesem Lauf. Eine Änderung von Hand ist ohne ein Wort
+        verschwunden, sobald das nächste Mal jemand baut, der eine
+        Satzmaschine zur Hand hat, und bis dahin widersprechen sich die
+        Datei und ihre Quelle.</para>
+      <para>Das sichert für die Dateien, die sie nennt, die Suite
+        <filename>tests/dazzle/codegen/run.sh</filename>: Sie erzeugt die
+        Dateien in einem eigenen Verzeichnis noch einmal und vergleicht
+        jede Byte für Byte mit der eingecheckten. Zwei Dateien der
+        Tabelle sind nicht dabei,
+        <filename>packages/scaly/0.2.1/scaly/operation.scaly</filename>
+        und <filename>docs/scaly/grammar.xml</filename>
+        (<xref linkend="dev-grammar-outputs"/>). Die Suite braucht eine
+        Arbeitskopie der Satzmaschine; fehlt sie, so meldet die Suite
+        <computeroutput>SKIP</computeroutput> und den Grund.</para>
+    </section>
+
+    <section xml:id="dev-overview-sibling">
+      <title>Das Werkzeug liegt neben seinem Compiler und heißt bis auf das c wie er</title>
+      <para><indexterm><primary><filename>tools/scaly-of.sh</filename></primary></indexterm><indexterm><primary><command>scaly</command></primary><secondary>neben seinem Compiler zu finden</secondary></indexterm>Einem Skript oder einer Suite wird ein einziges Programm
+        übergeben, der Compiler. Braucht das Skript das Werkzeug, so
+        fragt es <filename>tools/scaly-of.sh</filename> nach dessen Pfad,
+        und dieses leitet ihn allein aus dem Namen ab: Aus dem
+        <literal>scalyc</literal> am Anfang des Dateinamens wird
+        <literal>scaly</literal>, der Rest und das Verzeichnis
+        bleiben.</para>
+      <programlisting language="sh">tools/scaly-of.sh scalyc/build/scalyc
+tools/scaly-of.sh /tmp/scalyc_stage2
+tools/scaly-of.sh bin/compiler</programlisting>
+      <screen>scalyc/build/scaly
+/tmp/scaly_stage2
+bin/compiler</screen>
+      <para>Wer einen Compiler baut, baut also das Werkzeug unter diesem
+        Namen daneben, und ein Compiler wird nicht allein kopiert oder
+        umbenannt. Ein Compiler, dessen Name nicht mit
+        <literal>scalyc</literal> beginnt, hat nach dieser Regel kein
+        Schwesterprogramm, wie die dritte Zeile zeigt – der Pfad kommt
+        zurück, wie er übergeben wurde, und die Suite führt dann statt
+        des Werkzeugs, das sie meinte, den Compiler aus. Ein Compiler,
+        der allein in ein anderes Verzeichnis kopiert wurde, hat kein
+        Werkzeug neben sich, oder er hat das eines anderen
+        Builds.</para>
+    </section>
+  </section>
+
+  <section xml:id="dev-overview-where">
+    <title>Welches Kapitel zu welcher Aufgabe gehört</title>
+    <informaltable>
+      <tgroup cols="2">
+        <colspec colwidth="3*"/>
+        <colspec colwidth="2*"/>
+        <thead>
+          <row>
+            <entry>die Aufgabe</entry>
+            <entry>das Kapitel</entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>die drei Programme aus einer Arbeitskopie bauen; ein Build scheitert</entry>
+            <entry><xref linkend="dev-building"/></entry>
+          </row>
+          <row>
+            <entry>eine Änderung am Compiler muss in den Seed; den Seed prüfen</entry>
+            <entry><xref linkend="dev-seed"/></entry>
+          </row>
+          <row>
+            <entry>die Suite zu einer Änderung finden, einen Test schreiben, alles laufen lassen</entry>
+            <entry><xref linkend="dev-testing"/></entry>
+          </row>
+          <row>
+            <entry>der Sprache ein Schlüsselwort oder ein Konstrukt hinzufügen</entry>
+            <entry><xref linkend="dev-grammar"/>, dann <xref linkend="dev-modeler"/> und <xref linkend="dev-planner"/></entry>
+          </row>
+          <row>
+            <entry>eine Diagnose ist falsch oder fehlt; ein Typ wird falsch abgeleitet</entry>
+            <entry><xref linkend="dev-planner"/></entry>
+          </row>
+          <row>
+            <entry>wo ein Wert liegt und wann sein Speicher freigegeben wird</entry>
+            <entry><xref linkend="dev-memory"/></entry>
+          </row>
+          <row>
+            <entry>eine Schleife, die parallel, auf einer Karte oder auf anderen Rechnern laufen soll</entry>
+            <entry><xref linkend="dev-scaling"/></entry>
+          </row>
+          <row>
+            <entry>der erzeugte Code; eine weitere Zielplattform; Debug-Information</entry>
+            <entry><xref linkend="dev-emitter"/></entry>
+          </row>
+          <row>
+            <entry>eine Option von <command>scalyc</command>, ein Befehl von <command>scaly</command>, der Cache, die REPL</entry>
+            <entry><xref linkend="dev-cli"/></entry>
+          </row>
+          <row>
+            <entry>die Standardbibliothek; wie ein Programm endet, wenn es scheitert</entry>
+            <entry><xref linkend="dev-runtime"/></entry>
+          </row>
+          <row>
+            <entry>ein neues Paket, eine neue Version eines Pakets</entry>
+            <entry><xref linkend="dev-packages"/></entry>
+          </row>
+          <row>
+            <entry>was ein Editor zeigt</entry>
+            <entry><xref linkend="dev-lsp"/>, <xref linkend="dev-editors"/></entry>
+          </row>
+          <row>
+            <entry>Scaly in einem Browser</entry>
+            <entry><xref linkend="dev-web"/></entry>
+          </row>
+          <row>
+            <entry>ein Release; die Installationsskripte</entry>
+            <entry><xref linkend="dev-release"/></entry>
+          </row>
+          <row>
+            <entry>die Website und diese Bücher</entry>
+            <entry><xref linkend="dev-portal"/>, <xref linkend="dev-books"/></entry>
+          </row>
+          <row>
+            <entry>was nach jeder Änderung fällig ist, bevor sie in einen Commit kommt</entry>
+            <entry><xref linkend="dev-change"/></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+</chapter>

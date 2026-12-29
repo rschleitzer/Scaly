@@ -13,6 +13,7 @@
 <link rel="prev" href="modes.html" title="Chapter 11. Modes">
 <link rel="next" href="first-transformation.html" title="Chapter 13. A First Transformation">
 <link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/stylesheet.html" title="Deutsch">
 <script src="dazy-search.js" defer="defer"></script>
 <script src="../book-look.js" defer="defer"></script>
 </head>
@@ -22,6 +23,7 @@
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 12. A Complete Stylesheet</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="modes.html" title="Chapter 11. Modes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="first-transformation.html" title="Chapter 13. A First Transformation"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/stylesheet.html">Deutsch</a></nav>
 </header>
 <main id="text">
 <section id="stylesheet" class="chapter">
@@ -286,11 +288,6 @@
     <span class="a">start-indent:</span> %indent%
     (process-children)))
 
-(<span class="k">element</span> steps
-  (<span class="k">make</span> display-group
-    <span class="a">start-indent:</span> %indent%
-    (process-children)))
-
 (<span class="k">element</span> step
   (<span class="k">make</span> paragraph
     <span class="a">first-line-start-indent:</span> (- %indent%)
@@ -365,9 +362,9 @@
 
 (<span class="k">mode</span> page
   (<span class="k">element</span> recipe (current-node-page-number-sosofo)))</code></pre>
-<p class="para">Both were developed in the last two chapters: emphasis that is
-      upright where the text around it is italic, and a reference that is
-      a link with the title and the page of what it refers to.</p>
+<p class="para">Both were developed in the last three chapters: emphasis that is
+      upright where the text around it is italic, and a reference that is a
+      link with the title and the page of what it refers to.</p>
 </section>
 <section id="stylesheet-run" class="section">
 <h2 class="title"><span class="label">12.7. </span>The book</h2>

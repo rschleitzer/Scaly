@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Der Seed und der Bootstrap – Das Scaly-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Das Scaly-Buch">
+<link rel="up" href="part-dev-work.htm" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-building.htm" title="Kapitel 2. Scaly bauen">
+<link rel="next" href="dev-testing.htm" title="Kapitel 4. Die Messlatte und die Suiten">
+<link rel="index" href="index-developer.htm" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-seed.htm" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das Scaly-Buch</a></li><li><a href="book-developer.htm">Entwicklerhandbuch</a></li><li><a href="part-dev-work.htm">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 3. Der Seed und der Bootstrap</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.htm" data-book="2" data-label="Stichwort suchen"><a href="index-developer.htm">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.htm" title="Kapitel 2. Scaly bauen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.htm" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das Scaly-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-testing.htm" title="Kapitel 4. Die Messlatte und die Suiten"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-seed.htm">English</a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="scaly-developer.pdf">PDF</a><a href="../../play/playground.html?lang=de">Rundreise</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../../">scaly.io</a>
+</header>
+<main id="text">
+<section id="dev-seed" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Der Seed und der Bootstrap</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-seed.htm#dev-seed-files"><span class="label">3.1. </span>Was der Seed ist</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-build"><span class="label">3.2. </span>Vom Seed zu drei Programmen</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-stages"><span class="label">3.3. </span>Die Stufen des Bootstraps</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-fixpoint"><span class="label">3.4. </span>Der Fixpunkt</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-refresh"><span class="label">3.5. </span>Den Seed neu schreiben</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-trust"><span class="label">3.6. </span>Der Compiler als C++</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-verify"><span class="label">3.7. </span>Einen Seed prüfen</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must"><span class="label">3.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-bootstrap"><span class="label">3.8.1. </span>Eine Änderung am Compiler kommt nur über den Bootstrap in ein Programm</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-refresh"><span class="label">3.8.2. </span>Hat sich das Erzeugte geändert, wird es als neuer Seed
+        eingecheckt, zusammen mit dem C++</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-learns"><span class="label">3.8.3. </span>Der Seed lernt eine neue Möglichkeit der Sprache, bevor der Quellbaum sie benutzt</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-target"><span class="label">3.8.4. </span>Der Seed wird für eine benannte Zielplattform erzeugt, in der zielneutralen Form</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-arbiter"><span class="label">3.8.5. </span>Über den Fixpunkt entscheidet <code class="filename">tools/<wbr>seed.sh</code>, nicht <code class="filename">tools/<wbr>cycle.sh</code></a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.6. </span>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.7. </span>Jede Stufe linkt gegen ein Laufzeitarchiv, das ihr eigener Compiler gebaut hat</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.8. </span>Eine native Objektdatei, die zu den Programmen hinzukommt,
+        wird überall eingetragen, wo diese gelinkt werden</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.9. </span>Die Dateien des Sprachservers werden erzeugt, wenn die Schnittstellen der Pakete im Cache liegen</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> schreibt in ein temporäres Verzeichnis, und das Manifest nennt sieben Dateien</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.11. </span>Nichts unter <code class="filename">seed/</code> und kein C++ unter <code class="filename">trust/</code> wird von Hand geschrieben</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.12. </span>Die Hauptversion von libLLVM ist die des Seeds</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-seed.htm#dev-seed-tests"><span class="label">3.9. </span>Was es sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-seed-indexterm-1" class="indexterm"></span><span id="dev-seed-indexterm-2" class="indexterm"></span>Der Compiler ist in Scaly geschrieben. Um ihn zu bauen, braucht man also
+    einen Compiler, und das Repository bringt einen mit: den
+    <dfn class="firstterm">Seed</dfn>. Das sind die drei Programme als LLVM IR
+    in Textform unter <code class="filename">seed/</code>, erzeugt vom Compiler
+    selbst. Jeder Build des Quellbaums beginnt dort, ebenso eine
+    Installation auf einem System, für das es keine fertigen Programme
+    gibt. Dieses Kapitel sagt, woraus der Seed besteht, wie aus ihm
+    Programme werden, in welchen Stufen mit ihm der Compiler des
+    Quellbaums gebaut wird, was der Fixpunkt ist und welches Skript über
+    ihn entscheidet, wann und wie der Seed neu geschrieben wird und wie
+    jemand, der der eingecheckten IR nicht vertraut, sie prüft: anhand
+    ihrer Prüfsummen, durch erneutes Erzeugen und durch einen Build des
+    Compilers aus dem C++ unter <code class="filename">trust/</code>. Was ein Build
+    auf einem Rechner braucht, steht in <a class="xref" href="dev-building.htm">Kapitel 2</a>,
+    die Geschichte des Bootstraps in
+    <a class="xref" href="appendix-bootstrap.htm">Anhang C, „Die Geschichte des Bootstraps und der Seed“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<section id="dev-seed-files" class="section">
+<h2 class="title"><span class="label">3.1. </span>Was der Seed ist</h2>
+<p class="para"><span id="dev-seed-files-indexterm-1" class="indexterm"></span><code class="filename">seed/</code> enthält sieben Dateien mit LLVM IR und
+      ein Manifest. Jede der sieben hat der Compiler aus einer
+      Wurzeldatei der Quellen erzeugt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 67%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">erzeugt aus</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/m</span>ain.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>main<wbr>.scaly</code>, dem
+              Einstieg des Compilers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/s</span>caly_<wbr>main.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scaly_<wbr>main<wbr>.scaly</code>,
+              dem Einstieg des Werkzeugs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/s</span>calyc.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc<wbr>.scaly</code>, dem
+              Paket, aus dem beide bestehen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/s</span>caly.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly<wbr>.scaly</code>, der
+              Standardbibliothek</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/s</span>calyls_<wbr>main.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>main<wbr>.scaly</code>, dem
+              Einstieg des Sprachservers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/s</span>calyls.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls<wbr>.scaly</code>,
+              dem Sprachserver</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/j</span>son.ll</code></td>
+<td class="entry"><code class="filename">packages/<wbr>json/<wbr>0.2.0/<wbr>json<wbr>.scaly</code>, das der
+              Sprachserver benutzt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">seed<span class="nb">/S</span>HA256SUMS</code></td>
+<td class="entry">die SHA-256 jeder der sieben Dateien, in der Form, die
+              <b class="command">shasu<span class="nb">m -a 2</span>5<span class="nb">6 -c</span></b> liest</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Aus ihnen werden drei Programme gelinkt. Der Compiler
+      <b class="command">scalyc</b> besteht aus
+      <code class="filename">seed<span class="nb">/m</span>ain.ll</code>,
+      <code class="filename">seed<span class="nb">/s</span>calyc.ll</code> und
+      <code class="filename">seed<span class="nb">/s</span>caly.ll</code>, das Werkzeug
+      <b class="command">scaly</b> aus <code class="filename">seed<span class="nb">/s</span>caly_<wbr>main.ll</code>
+      und denselben beiden Dateien. Der Sprachserver
+      <b class="command">scalyls</b> besteht aus
+      <code class="filename">seed<span class="nb">/s</span>calyls_<wbr>main.ll</code>,
+      <code class="filename">seed<span class="nb">/s</span>calyls.ll</code> und
+      <code class="filename">seed<span class="nb">/j</span>son.ll</code>, wiederum zusammen mit
+      <code class="filename">seed<span class="nb">/s</span>calyc.ll</code> und
+      <code class="filename">seed<span class="nb">/s</span>caly.ll</code>. Die ersten vier Dateien der
+      Tabelle gehören dem Compiler: An ihnen wird der Fixpunkt geprüft
+      (<a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Abschnitt 3.4</a>). Der Sprachserver kompiliert
+      sich nicht selbst. Seine drei Dateien werden von dem Compiler
+      erzeugt, den der Seed ergibt, dann gelinkt und ausprobiert; mehr
+      wird von ihnen nicht verlangt.</p>
+<p class="para"><span id="dev-seed-files-indexterm-2" class="indexterm"></span><span id="dev-seed-files-indexterm-3" class="indexterm"></span><span id="dev-seed-files-indexterm-4" class="indexterm"></span>Jede Datei wird mit denselben Optionen erzeugt:</p>
+<pre class="programlisting">
+<code class="language-sh">scalyc -S --no-tests --portable-simd --target arm64-apple-darwin -o main.ll packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/main.scaly</code></pre>
+<p class="para"><code class="option"><span class="nb">-S</span></code> schreibt IR als Text.
+      <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code> lässt die Testfunktionen der Pakete weg,
+      die die Programme nie aufrufen. <code class="option"><span class="nb">--t</span>arget</code> nennt die
+      Zielplattform, für die der Text erzeugt wird (in den Skripten
+      <code class="envar">SEED_TARGET</code>), und <code class="option"><span class="nb">--p</span>ortable<span class="nb">-s</span>imd</code>
+      belässt eine SIMD-Operation in ihrer zielneutralen Form. Warum beide
+      dastehen, sagt <a class="xref" href="dev-seed.htm#dev-seed-must-target">Abschnitt 3.8.4</a>.</p>
+<p class="para"><span id="dev-seed-files-indexterm-5" class="indexterm"></span>Ein einziger Seed dient allen Systemen, für die die Programme gebaut
+      werden. Eine Datei des Seeds hat eine Zeile <code class="literal">target
+      datalayout</code> und kein <code class="literal">target triple</code>.
+      Deshalb kompilieren <b class="command">llc</b> und
+      <b class="command">opt</b> sie für den Rechner, auf dem sie laufen, und
+      das Programm, das daraus entsteht, fragt zur Laufzeit ab, welcher
+      Rechner das ist. Der Text selbst hängt über diese eine Zeile hinaus
+      nicht von der Zielplattform ab: Mit <code class="option"><span class="nb">--t</span>arge<span class="nb">t
+      x</span>86_64-<wbr>linux<span class="nb">-g</span>nu</code> erzeugt, gleicht die Standardbibliothek
+      der Datei <code class="filename">seed<span class="nb">/s</span>caly.ll</code> bis auf die Zeile
+      <code class="literal">datalayout</code>. In einer Datei des Seeds ist
+      <code class="literal">main</code> eine externe Definition, und die Funktionen
+      der Pakete sind in der Regel <code class="literal">linkonce_odr</code>:
+      Definitionen, die ein Linker oder ein Optimierer weglassen darf,
+      wenn nichts auf sie verweist. Damit müssen die unten beschriebenen
+      Builds rechnen.</p>
+<p class="para">Der Seed ist eingecheckt. Er verlässt das Repository im
+      Quellarchiv eines Release, aus dem das Installationsskript baut,
+      wenn es bauen muss (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+</section>
+<section id="dev-seed-build" class="section">
+<h2 class="title"><span class="label">3.2. </span>Vom Seed zu drei Programmen</h2>
+<p class="para"><span id="dev-seed-build-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> macht aus dem Seed
+      Programme, und zwar mit den Werkzeugen von LLVM und einem
+      C-Compiler. Bis der erste Scaly-Compiler gelinkt ist, ist keiner
+      beteiligt:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/build-from-seed.sh [output-binary]     <span class="c"># default scalyc/build/scalyc</span></code></pre>
+<p class="para">Das Skript legt den Compiler unter dem angegebenen Pfad an, das
+      Werkzeug daneben unter dem Namen, den
+      <code class="filename">tools/<wbr>scaly<span class="nb">-o</span>f.sh</code> liefert
+      (<code class="filename made">scalyc/<wbr>build/<wbr>scaly</code>), den
+      Sprachserver als <code class="filename made">scalyls</code> im selben
+      Verzeichnis und das Laufzeitarchiv
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. Gegen dieses
+      Archiv linkt ein Compiler, der kein <code class="envar">SCALY_HOME</code> hat,
+      jedes Programm (<a class="xref" href="dev-building.htm">Kapitel 2</a>). Der Reihe
+      nach:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Der Seed wird an seinem Manifest geprüft; eine Abweichung
+          beendet das Skript. Findet es weder <b class="command">shasum</b>
+          noch <b class="command">sha256sum</b>, so meldet es, dass die
+          Prüfsummen nicht geprüft wurden, und läuft weiter.</p>
+</li>
+<li class="listitem"><p class="para">Die nativen Objektdateien, die jedes der drei Programme
+          linkt, werden erzeugt: der Kontextwechsel der Fibers, die
+          ereignisgesteuerte Ein- und Ausgabe, die Kalenderzeit und der
+          Auffangpunkt des Laufzeitsystems
+          (<code class="filename">tools/<wbr>fcontext.sh</code>,
+          <code class="filename">tools/<wbr>eio.sh</code>,
+          <code class="filename">tools/<wbr>ctime.sh</code>,
+          <code class="filename">tools/<wbr>panic.sh</code>) sowie die eine C++-Datei
+          des Compilers (<code class="filename">tools/<wbr>wasmeh.sh</code>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-seed-build-indexterm-2" class="indexterm"></span>Die Dateien jedes Programms werden mit
+          <b class="command">llvm<span class="nb">-l</span>ink</b> zu einem Modul gelinkt, mit
+          <b class="command">op<span class="nb">t -O</span>2</b> als Ganzes optimiert und von
+          <b class="command">llc</b> kompiliert, durch
+          <code class="filename">tools/<wbr>llc-<wbr>split.sh</code> in parallelen Teilen.
+          Beim Compiler und beim Werkzeug wird der Text vor und nach dem
+          Optimieren je einmal geändert: Bevor die Module gelinkt werden,
+          wird jedes <code class="literal">define linkonce_odr</code> zu
+          <code class="literal">define weak_odr</code>, und nach dem Optimieren wird
+          <code class="literal">unnamed_addr</code> aus den Definitionen entfernt.
+          Beides hält das Laufzeitsystem und die Standardbibliothek als
+          Symbole im Programm, die es exportiert: Ein Programm, das im
+          Prozess eines anderen läuft (<code class="option"><span class="nb">--j</span>it</code>,
+          <b class="command">scal<span class="nb">y r</span>un</b>, <b class="command">scal<span class="nb">y t</span>est</b>, die
+          REPL), findet sie in dem Programm, das es ausführt. Fehlt
+          <b class="command">opt</b> oder <b class="command">llvm<span class="nb">-l</span>ink</b> oder
+          ist <code class="envar">SCALYC_<wbr>NO_OPT</code> auf 1 gesetzt, so wird jede
+          Datei für sich mit <b class="command">llc</b> kompiliert.</p>
+</li>
+<li class="listitem"><p class="para">Die Programme werden gegen libLLVM gelinkt, mit
+          <code class="option"><span class="nb">-l</span>m</code> an letzter Stelle; unter Linux mit lld und
+          <code class="option"><span class="nb">-r</span>dynamic</code>.</p>
+</li>
+<li class="listitem"><p class="para">Der Compiler wird nach
+          <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code> kopiert,
+          mit seinem Schlüssel daneben: Er ist die Wurzel des Bootstraps
+          für diesen Seed (<a class="xref" href="dev-seed.htm#dev-seed-stages">Abschnitt 3.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Der eben gelinkte Compiler erzeugt IR aus der
+          Standardbibliothek des Quellbaums. Sie wird außerhalb des
+          Compilers optimiert und kompiliert und mit den nativen
+          Objektdateien des Laufzeitsystems in das Laufzeitarchiv
+          gepackt.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="dev-seed-build-indexterm-3" class="indexterm"></span><span id="dev-seed-build-indexterm-4" class="indexterm"></span><span id="dev-seed-build-indexterm-5" class="indexterm"></span>Ist <code class="envar">SCALYC_<wbr>SEED_<wbr>NO_<wbr>SCALYLS</code> auf 1 gesetzt, bleibt
+      der Sprachserver weg, bei <code class="envar">SCALYC_<wbr>SEED_<wbr>NO_TOOL</code> das
+      Werkzeug. Der Bootstrap setzt beide, denn seine Wurzel ist ein
+      Compiler und sonst nichts. Ist <code class="envar">SCALYC_<wbr>LLC_<wbr>SPLIT</code> auf 1
+      gesetzt, kompiliert ein einziges <b class="command">llc</b>. Ist
+      <code class="envar">SCALY_<wbr>STATIC_LLVM</code> auf 1 gesetzt, wird LLVM in die
+      Programme hineingelinkt, statt dass sie gegen seine gemeinsam
+      genutzte Bibliothek gelinkt werden; so entstehen die Programme eines
+      Release (<a class="xref" href="dev-release.htm">Kapitel 17</a>). Unter Windows geht das
+      Skript einen anderen Weg, weil dort die Werkzeuge fehlen, die es
+      braucht, und sich der Text des Seeds für das dortige
+      Objektformat nicht Datei für Datei kompilieren lässt:
+      <code class="filename">tools/<wbr>win-<wbr>lto.sh</code> kompiliert jede Datei mit
+      <b class="command">clan<span class="nb">g -f</span>lto=full</b> und linkt mit
+      <b class="command">lld<span class="nb">-l</span>ink</b>.</p>
+<p class="para">Das Skript linkt den Seed. Die Quellen des Compilers kompiliert
+      es nicht: Was unter <code class="filename">packages/<wbr>scalyc/</code> geändert
+      wurde, steckt nicht in dem Programm, das es baut
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-bootstrap">Abschnitt 3.8.1</a>).</p>
+</section>
+<section id="dev-seed-stages" class="section">
+<h2 class="title"><span class="label">3.3. </span>Die Stufen des Bootstraps</h2>
+<p class="para"><span id="dev-seed-stages-indexterm-1" class="indexterm"></span><span id="dev-seed-stages-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>bootstrap.sh</code> baut den Compiler des
+      Quellbaums zweimal, in einer Folge von drei Compilern:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">die Wurzel, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-seed-stages-indexterm-3" class="indexterm"></span>Der Compiler des eingecheckten Seeds, gebaut von
+            <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> ohne das
+            Werkzeug und den Sprachserver. Er hängt nur vom Seed und von
+            dem Skript ab, das ihn baut, und wird deshalb aufbewahrt: Der
+            Bootstrap nimmt den vorhandenen, solange in
+            <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_<wbr>root.key</code>
+            steht, was <code class="filename">tools/<wbr>seed-<wbr>root-<wbr>key.sh</code>
+            ausgibt, eine SHA-256 über <code class="filename">seed<span class="nb">/m</span>ain.ll</code>,
+            <code class="filename">seed<span class="nb">/s</span>calyc.ll</code>,
+            <code class="filename">seed<span class="nb">/s</span>caly.ll</code>, das Build-Skript und die
+            C++-Datei des Compilers. Eine so übernommene Wurzel baut
+            zuerst ein eigenes Laufzeitarchiv, denn das Archiv in
+            <code class="filename made"><span class="nb">/t</span>mp</code> kann von irgendeinem
+            anderen Compiler stammen. Unter Windows wird die Wurzel jedes
+            Mal gebaut.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Stufe 1, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</code></dt>
+<dd class="listitem"><p class="para">Die Wurzel kompiliert das Paket des Compilers aus dem
+            Quellbaum
+            (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc<wbr>.scaly</code>) zu
+            einer Objektdatei, die mit der Objektdatei der C++-Datei in
+            ein Archiv kommt. Dann kompiliert sie den Einstieg und linkt
+            ihn gegen dieses Archiv und libLLVM. Stufe 1 ist der Compiler,
+            den der Quellbaum beschreibt, gebaut von dem Compiler, den der
+            Seed beschreibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Stufe 2, <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code></dt>
+<dd class="listitem"><p class="para">Stufe 1 baut das Laufzeitarchiv aus dem Quellbaum und
+            kompiliert das Paket des Compilers noch einmal, und daraus
+            wird Stufe 2 gelinkt: der Compiler des Quellbaums, gebaut vom
+            Compiler des Quellbaums. Mit ihm wird der Seed
+            erzeugt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-seed-stages-indexterm-4" class="indexterm"></span>Jede Stufe besteht aus zwei Programmen, die sich ein Archiv des
+      Pakets teilen: dem Compiler und daneben dem Werkzeug
+      (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage1</code>,
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>caly_<wbr>stage2</code>).
+      <code class="function">link_stage</code> linkt beide, und eine Suite, der der
+      Compiler einer Stufe übergeben wird, findet dessen Werkzeug über
+      <code class="filename">tools/<wbr>scaly<span class="nb">-o</span>f.sh</code>. Die Stufen werden ohne
+      Optimierung der IR kompiliert, und jedes Kompilieren des
+      Compiler-Pakets läuft mit einem Stack von 64 MB (<b class="command">ulimi<span class="nb">t -s
+      6</span>5520</b>).</p>
+<pre class="programlisting">
+<code class="language-sh">tools/bootstrap.sh            <span class="c"># the root, stage 1, stage 2</span>
+tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is REMOVED</span></code></pre>
+<p class="para"><span id="dev-seed-stages-indexterm-5" class="indexterm"></span>Mit <code class="option"><span class="nb">--s</span>tage1</code> endet das Skript, sobald Stufe 1 und das von
+      ihr gebaute Laufzeitarchiv da sind. Stufe 1 ist schon der neue
+      Compiler; eine einzelne Suite kann also mit ihr laufen, wenn man der
+      Suite den Namen des Programms übergibt
+      (<b class="command">tests/<wbr>regress/<wbr>run.s<span class="nb">h /t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1</b>). Dass
+      der neue Compiler sich selbst kompiliert, zeigt das nicht; diesen
+      Nachweis müssen Stufe 2, der Seed und die Messlatte noch erbringen
+      (<a class="xref" href="dev-testing.htm">Kapitel 4</a>).</p>
+<p class="para">Der Bootstrap braucht, was ein Build aus dem Seed braucht:
+      LLVM 21 mit seinen Werkzeugen und seiner Bibliothek, einen
+      C-Compiler und <b class="command">ar</b>
+      (<a class="xref" href="dev-building.htm">Kapitel 2</a>). Er schreibt unter festen Namen
+      nach <code class="filename made"><span class="nb">/t</span>mp</code>: die Stufen, ihre
+      Objektdateien und Archive und das Laufzeitarchiv. Solange er läuft,
+      darf auf dem Rechner deshalb kein zweiter Bootstrap laufen.</p>
+</section>
+<section id="dev-seed-fixpoint" class="section">
+<h2 class="title"><span class="label">3.4. </span>Der Fixpunkt</h2>
+<p class="para"><span id="dev-seed-fixpoint-indexterm-1" class="indexterm"></span><span id="dev-seed-fixpoint-indexterm-2" class="indexterm"></span>Ein Seed ist richtig, wenn der Compiler, der aus ihm entsteht,
+      ihn noch einmal erzeugt, Byte für Byte.
+      <code class="filename">tools/<wbr>seed.sh</code> schreibt einen Seed und weist
+      nach, dass er in diesem Sinn richtig ist:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/seed.sh [compiler] [out-dir]     <span class="c"># default /tmp/scalyc_stage2, dist/seed</span></code></pre>
+<p class="para">Gibt es den genannten Compiler nicht, führt das Skript zuerst
+      den Bootstrap aus und nimmt Stufe 2. Danach:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><span id="dev-seed-fixpoint-indexterm-3" class="indexterm"></span>Der angegebene Compiler erzeugt die vier Dateien des
+          Compilers im Ausgabeverzeichnis
+          (<code class="function">emit_roots</code>, alle Wurzeldateien
+          nebeneinander).</p>
+</li>
+<li class="listitem"><p class="para">Sie werden mit <b class="command">ll<span class="nb">c -O</span>0</b> kompiliert und im
+          selben Verzeichnis mit den nativen Objektdateien zu
+          <code class="filename made">scalyc_seed</code> und
+          <code class="filename made">scaly_seed</code> gelinkt. Dabei darf
+          der Linker die Suche nach keinem Symbol auf später verschieben:
+          Dass das Linken gelingt, ist der Nachweis, dass der Seed auf nichts verweist,
+          was er nicht definiert.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tools/<wbr>interfaces.sh</code> schreibt mit dem
+          eben gelinkten Compiler
+          <code class="filename made">scalyc_seed</code> die Schnittstellen
+          der Pakete in den Cache
+          (<a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Abschnitt 3.8.9</a>).</p>
+</li>
+<li class="listitem"><p class="para">Drei Aufgaben laufen mit
+          <code class="filename made">scalyc_seed</code> nebeneinander. Die
+          erste baut <code class="filename">tests/<wbr>aot/<wbr>hello<wbr>.scaly</code>, das
+          <code class="literal">Hello, World!</code> ausgeben muss, lässt das
+          Werkzeug daneben <code class="filename">tests/<wbr>tool/<wbr>hello<wbr>.scaly</code> im
+          eigenen Prozess ausführen (nicht unter Windows) und baut und
+          startet die Programme aus <code class="filename">tests<span class="nb">/a</span>ot/</code>
+          (<code class="filename">tools/<wbr>aot_<wbr>corpus.sh</code>). Die zweite erzeugt
+          die vier Dateien des Compilers ein zweites Mal. Die dritte
+          erzeugt die drei Dateien des Sprachservers.</p>
+</li>
+<li class="listitem"><p class="para">Jede der vier Dateien wird in ihrer zweiten Fassung mit der
+          ersten verglichen. Ein Unterschied beendet das Skript mit
+          <code class="literal">SEED: FAIL — fixed point:</code> (gescheitert am
+          Fixpunkt) und dem Namen der Datei.</p>
+</li>
+<li class="listitem"><p class="para">Der Sprachserver wird aus seinen Dateien gelinkt und
+          bekommt, wie von einem Editor, die Anfragen, sich zu
+          initialisieren und die Symbole eines kleinen Dokuments
+          aufzulisten.</p>
+</li>
+</ol>
+</div>
+<p class="para">Verglichen wird also, was zwei Generationen erzeugt haben: der
+      angegebene Compiler, der auf dem Weg über den eingecheckten Seed aus
+      dem Quellbaum gebaut wurde, und der Compiler, der aus den Dateien
+      des ersten entstanden ist. Stimmt beides überein, so reproduzieren
+      sich die Dateien selbst: Der Compiler, der aus ihnen besteht,
+      erzeugt sie. Die Dateien bleiben im Ausgabeverzeichnis, und das ist
+      nicht das Verzeichnis <code class="filename">seed/</code> des Repositorys
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-scratch">Abschnitt 3.8.10</a>).</p>
+<p class="para"><span id="dev-seed-fixpoint-indexterm-4" class="indexterm"></span><code class="filename">tools/<wbr>cycle.sh</code> stellt eine kleinere Frage. Das
+      Skript nimmt die Wurzel, baut eine eigene Stufe 1 und eine eigene
+      Stufe 2 (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1_new</code>,
+      <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2_new</code>), lässt
+      beide Stufen die IR der Standardbibliothek samt Tests erzeugen und
+      gibt <code class="literal">RESULT: IDENTICAL</code> (gleich) oder
+      <code class="literal">RESULT: DIVERGES</code> (verschieden) aus. Ob es seine
+      Wurzel behalten kann, entscheidet es nach der Zeit der Datei, nicht
+      nach dem Schlüssel. Die Messlatte führt es nicht aus
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-arbiter">Abschnitt 3.8.5</a>).</p>
+</section>
+<section id="dev-seed-refresh" class="section">
+<h2 class="title"><span class="label">3.5. </span>Den Seed neu schreiben</h2>
+<p class="para"><span id="dev-seed-refresh-indexterm-1" class="indexterm"></span><span id="dev-seed-refresh-indexterm-2" class="indexterm"></span><span id="dev-seed-refresh-indexterm-3" class="indexterm"></span>Neu geschrieben wird der Seed von der Messlatte. Die erste Phase von
+      <code class="filename">tools/<wbr>bar.sh</code> führt den Bootstrap aus und danach
+      die Funktion <code class="function">seed_refresh</code> dieses Skripts. Die
+      Funktion</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">führt <code class="filename">tools/<wbr>seed.sh</code> mit Stufe 2 aus und
+          lässt es in ein Verzeichnis im Protokollverzeichnis der
+          Messlatte schreiben,</p>
+</li>
+<li class="listitem"><p class="para">vergleicht jede der sieben Dateien mit der eingecheckten und
+          kopiert die abweichenden nach <code class="filename">seed/</code>,</p>
+</li>
+<li class="listitem"><p class="para">schreibt mit <code class="filename">trust/<wbr>emit.sh</code> den Compiler
+          als C++ und kopiert ebenso, was abweicht, nach
+          <code class="filename">trust/</code>
+          (<a class="xref" href="dev-seed.htm#dev-seed-trust">Abschnitt 3.6</a>),</p>
+</li>
+<li class="listitem"><p class="para">schreibt <code class="filename">seed<span class="nb">/S</span>HA256SUMS</code> neu, falls
+          etwas kopiert wurde, und meldet dann <code class="literal">seed
+          REFRESHED:</code> (Seed erneuert) mit den Namen der Dateien,
+          sonst <code class="literal">seed unchanged</code> (Seed
+          unverändert).</p>
+</li>
+</ul>
+</div>
+<p class="para">Den Compiler, mit dem die Suiten danach laufen, baut
+      <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> aus diesem Seed, und
+      später in der Messlatte prüft <code class="filename">trust/<wbr>check.sh</code>
+      das C++ an diesem Seed. Was die Messlatte kopiert hat, wird
+      zusammen mit der Änderung eingecheckt, von der es stammt
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-refresh">Abschnitt 3.8.2</a>).</p>
+<p class="para"><span id="dev-seed-refresh-indexterm-4" class="indexterm"></span>Von Hand sind es drei Skripte: zuerst <code class="filename">tools/<wbr>seed.sh</code>,
+      dann <code class="filename">tools/<wbr>install-<wbr>seed.sh</code>, das die Dateien aus
+      <code class="filename made">dist<span class="nb">/s</span>eed</code> (oder aus dem
+      Verzeichnis, das ihm übergeben wird) nach <code class="filename">seed/</code>
+      kopiert und das Manifest schreibt, dann
+      <code class="filename">trust/<wbr>emit.sh</code>.
+      <code class="filename">tools/<wbr>install-<wbr>seed.sh</code> verweigert die Arbeit,
+      wenn dort, wo es liest, eine der vier Dateien des Compilers
+      fehlt.</p>
+<p class="para"><span id="dev-seed-refresh-indexterm-5" class="indexterm"></span><span id="dev-seed-refresh-indexterm-6" class="indexterm"></span>Welche Dateien eine Erneuerung nennt, zeigt, was eine Änderung
+      bewirkt hat. <code class="filename">seed<span class="nb">/s</span>calyc.ll</code> ist der eigene Code
+      des Compilers; ein Eingriff in diesen Code verändert also die Datei
+      und mit ihr <code class="filename">trust/<wbr>scalyc.cpp</code>. Eine Änderung,
+      die nur eine Prüfung hinzufügt oder eine Diagnose anders formuliert,
+      lässt unberührt, was der Compiler für anderen Code erzeugt: Dateien
+      aus Quellen, die die Änderung nicht angetastet hat, werden nicht
+      genannt. Eine Änderung daran, wie Code erzeugt wird, verändert auch
+      sie, und dann gibt es einen neuen Fixpunkt, den
+      <code class="filename">tools/<wbr>seed.sh</code> erst erreichen muss.</p>
+<p class="para"><span id="dev-seed-refresh-indexterm-7" class="indexterm"></span>Die Zeile, die eine Erneuerung meldet, ist der Nachweis, der nach
+      einer Änderung fällig ist, die ohne Einfluss auf das Erzeugte bleiben sollte.
+      <code class="function">seed_refresh</code> vergleicht mit
+      <b class="command">cmp</b> jede Datei, die Stufe 2 erzeugt hat, die
+      sieben des Seeds und die vier aus <code class="filename">trust/</code>, Byte
+      für Byte mit der eingecheckten und nennt jede, die abweicht. Die Zeile
+      ist die letzte von <code class="filename made">seed.log</code> im
+      Protokollverzeichnis der Messlatte, und die Messlatte gibt sie neben
+      dem Schritt <code class="literal">seed</code> aus. Gleich bleiben müssen die
+      Dateien, an deren Quellen nichts geändert wurde.
+      <code class="filename">seed<span class="nb">/s</span>caly.ll</code> und
+      <code class="filename">seed<span class="nb">/j</span>son.ll</code> werden allein aus der
+      Standardbibliothek und dem Paket json erzeugt und enthalten nichts
+      vom Paket des Compilers: Nach einer Änderung am Compiler sind sie
+      die eindeutigen Zeugen, ebenso wie
+      <code class="filename">trust/<wbr>libscaly.cpp</code> und
+      <code class="filename">trust/<wbr>scaly_<wbr>types.h</code>. Die beiden
+      Einstiegsdateien und die Dateien des Sprachservers deklarieren das
+      Paket des Compilers; sie ändern sich daher nur, wenn sich geändert
+      hat, was sie davon benutzen. Nennt die Zeile nach einer Änderung am
+      Compiler <code class="filename">seed<span class="nb">/s</span>caly.ll</code> oder
+      <code class="filename">seed<span class="nb">/j</span>son.ll</code>, so erzeugt der Compiler für eine
+      gleich gebliebene Quelle etwas anderes als vorher. Eine Änderung,
+      die keine Quelle der sieben Wurzeldateien antastet, endet mit
+      <code class="literal">seed unchanged</code>. Außerhalb der Messlatte leisten
+      denselben Vergleich <code class="filename">tools/<wbr>seed.sh</code> und danach
+      <b class="command">cmp</b>, angewandt auf jede Datei im
+      Ausgabeverzeichnis und die gleichnamige in
+      <code class="filename">seed/</code>.</p>
+</section>
+<section id="dev-seed-trust" class="section">
+<h2 class="title"><span class="label">3.6. </span>Der Compiler als C++</h2>
+<p class="para"><span id="dev-seed-trust-indexterm-1" class="indexterm"></span><span id="dev-seed-trust-indexterm-2" class="indexterm"></span><span id="dev-seed-trust-indexterm-3" class="indexterm"></span>Ein Seed ist IR, die niemand geschrieben hat, und der Compiler,
+      der sagen könnte, ob sie das ist, was die Quellen meinen, entsteht
+      aus ihr. Deshalb enthält das Repository den Compiler ein zweites
+      Mal, als C++, unter <code class="filename">trust/</code>. Baut ein
+      C++-Compiler, der mit Scaly nichts zu tun hat, aus diesem C++ einen
+      Compiler, so erzeugt dieser den Seed; gleicht das Ergebnis dem
+      eingecheckten Seed, so ist der Seed das, was die Quellen sagen. Das
+      C++ schreibt das zweite Backend des Compilers,
+      <code class="option"><span class="nb">--e</span>mit<span class="nb">-c</span>pp</code>
+      (<code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code>;
+      <a class="xref" href="dev-emitter.htm">Kapitel 10</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 67%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">was sie ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>libscaly.cpp</code></td>
+<td class="entry">die Standardbibliothek</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>scaly_<wbr>types.h</code></td>
+<td class="entry">die Records der Standardbibliothek, geschrieben beim
+              Lauf über die Standardbibliothek und von den beiden anderen
+              Dateien eingebunden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>scalyc.cpp</code></td>
+<td class="entry">das Paket des Compilers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>main.cpp</code></td>
+<td class="entry">der Einstieg des Compilers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>emit.sh</code></td>
+<td class="entry">schreibt die vier aus den Quellen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>build.sh</code></td>
+<td class="entry">baut aus ihnen einen Compiler</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>check.sh</code></td>
+<td class="entry">baut, erzeugt den Seed, vergleicht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>check-<wbr>gcc.sh</code></td>
+<td class="entry">die Prüfung mit GCC, in einem Container ohne
+              clang</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">trust/<wbr>README.md</code></td>
+<td class="entry">was die Prüfung nachweist und worauf man weiter
+              vertrauen muss</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-seed-trust-indexterm-4" class="indexterm"></span><code class="filename">trust/<wbr>emit.sh</code> nimmt einen Compiler (ohne
+      Angabe Stufe 2) und ein Verzeichnis (ohne Angabe
+      <code class="filename">trust/</code>) und ruft den Compiler dreimal mit
+      <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>est<span class="nb">s --e</span>mit<span class="nb">-c</span>pp</code> auf: für die
+      Standardbibliothek (mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code>), für das
+      Paket des Compilers und für den Einstieg des Compilers.</p>
+<p class="para"><span id="dev-seed-trust-indexterm-5" class="indexterm"></span><span id="dev-seed-trust-indexterm-6" class="indexterm"></span><code class="filename">trust/<wbr>build.sh</code> kompiliert die drei Dateien mit
+      <code class="envar">CXX</code> (ohne Angabe <b class="command">c++</b>) als C++20,
+      erzeugt die nativen Objektdateien des Laufzeitsystems mit
+      <code class="envar">CC</code> (ohne Angabe <b class="command">cc</b>) und die
+      Objektdatei der eigenen C++-Datei des Compilers mit den Flags, die
+      <b class="command">llvm<span class="nb">-c</span>onfig</b> von LLVM für dessen Header-Dateien
+      liefert, und linkt
+      <code class="filename made">dist<span class="nb">/t</span>rust/<wbr>scalyc</code> (oder
+      <code class="filename made">scalyc</code> in dem Verzeichnis, das ihm
+      übergeben wird) gegen libLLVM. Es braucht keinen Scaly-Compiler,
+      keinen Seed und kein clang. Drei Flags gehören zur Übersetzung:
+      <code class="option"><span class="nb">-f</span>wrapv</code>, weil Scalys Arithmetik mit ganzen Zahlen
+      bei einem Überlauf umläuft; <code class="option"><span class="nb">-f</span>no<span class="nb">-s</span>trict-<wbr>aliasing</code>,
+      weil ein Record als ein anderer mit demselben Datenlayout gelesen
+      werden darf; <code class="option"><span class="nb">-f</span>fp<span class="nb">-c</span>ontract=off</code>, weil ein
+      Gleitkomma-Ausdruck so ausgewertet wird, wie er dasteht.
+      <code class="envar">CXX_OPT</code> ist die Optimierungsstufe, ohne Angabe
+      <code class="option"><span class="nb">-O</span>1</code>.</p>
+<p class="para"><span id="dev-seed-trust-indexterm-7" class="indexterm"></span><code class="filename">trust/<wbr>check.sh</code> baut diesen Compiler, prüft
+      <code class="filename">seed/</code> an seinem Manifest und schreibt die
+      Schnittstellen der Pakete in einen eigenen Cache, damit nichts
+      gelesen wird, was ein anderer Compiler geschrieben hat. Dann erzeugt
+      es die sieben Dateien genau so wie
+      <code class="filename">tools/<wbr>seed.sh</code> und vergleicht jede mit der
+      eingecheckten. Am Ende steht <code class="literal">trust/<wbr>check.sh: OK</code>,
+      oder es nennt die Dateien, die abweichen.</p>
+<pre class="programlisting">
+<code class="language-sh">trust/check.sh                  <span class="c"># with the machine's C++ compiler</span>
+CXX=g++ CC=gcc trust/check.sh   <span class="c"># with GCC: no compiler of LLVM's takes part</span>
+trust/check-gcc.sh              <span class="c"># that, in a container</span></code></pre>
+<p class="para"><span id="dev-seed-trust-indexterm-8" class="indexterm"></span><span id="dev-seed-trust-indexterm-9" class="indexterm"></span><code class="filename">trust/<wbr>check-<wbr>gcc.sh</code> braucht Docker. Es
+      übergibt den Quellbaum, also die Dateien, die git kennt, und die
+      neuen, die es nicht ignoriert, einem Container mit AlmaLinux (dem
+      Image, das <code class="filename">tools/<wbr>alma-<wbr>pin.sh</code> nennt, oder
+      <code class="envar">SCALY_<wbr>TRUST_<wbr>IMAGE</code>) und führt sich dort selbst aus: Es
+      installiert GCC und die Bibliothek und die Header-Dateien von LLVM,
+      scheitert, wenn im Container ein clang vorhanden ist, und lässt die
+      Prüfung mit <b class="command">g++</b> und <b class="command">gcc</b>
+      laufen. Mit ihm beginnt der Release-Workflow
+      (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+<p class="para">Die Prüfung weist eines nach: Der Compiler, den der gewählte
+      C++-Compiler aus diesem C++ baut, erzeugt den eingecheckten Seed.
+      Trüge ein Seed etwas in sich, was die Quellen nicht sagen, so müsste
+      es auch aus dem C++ kommen, und dort kann man es lesen. Vertrauen
+      muss man weiterhin dem C++-Compiler, und eben darum geht es, wenn
+      man ihn wählt; libLLVM, das beide Builds aufrufen, um die IR zu
+      schreiben, sodass beide in allem übereinstimmen würden, was libLLVM
+      hinzufügt; den Dateien des Laufzeitsystems in C und Assembler und
+      der C++-Datei des Compilers, die beide Builds unverändert
+      kompilieren; und dem C++ selbst, das es zu lesen gilt.</p>
+</section>
+<section id="dev-seed-verify" class="section">
+<h2 class="title"><span class="label">3.7. </span>Einen Seed prüfen</h2>
+<p class="para"><span id="dev-seed-verify-indexterm-1" class="indexterm"></span>An einer Arbeitskopie lassen sich drei Prüfungen vornehmen, von
+      der billigsten bis zu der, die am meisten verlangt.</p>
+<p class="para">Das Manifest sagt, ob die Dateien die sind, die zusammen
+      eingecheckt wurden:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">cd</span> seed &#38;&#38; shasum -a <span class="n">256</span> -c SHA256SUMS</code></pre>
+<pre class="screen">
+main.ll: OK
+scaly_main.ll: OK
+scalyc.ll: OK
+scaly.ll: OK
+scalyls.ll: OK
+scalyls_main.ll: OK
+json.ll: OK</pre>
+<p class="para">Ein Compiler desselben Quellbaums erzeugt eine Datei des Seeds
+      noch einmal. Für die kleinste geht das so, in der Wurzel der
+      Arbeitskopie, mit einem installierten Compiler in der Version des
+      Quellbaums und einem <code class="envar">SCALY_HOME</code>, das die Arbeitskopie
+      nennt:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p again
+scalyc -S --no-tests --portable-simd --target arm64-apple-darwin -o again/main.ll packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/main.scaly
+cmp again/main.ll seed/main.ll &#38;&#38; <span class="k">echo</span> same</code></pre>
+<pre class="screen">
+same</pre>
+<p class="para"><span id="dev-seed-verify-indexterm-2" class="indexterm"></span><span id="dev-seed-verify-indexterm-3" class="indexterm"></span><code class="filename">tools/<wbr>verify-<wbr>seed.sh</code> prüft einen aus dem Seed
+      gebauten Compiler auf dem Rechner, auf dem er läuft:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/build-from-seed.sh
+tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scalyc</span></code></pre>
+<p class="para">Das Skript baut <code class="filename">tests/<wbr>aot/<wbr>hello<wbr>.scaly</code> und
+      startet es. Es baut jedes Programm aus
+      <code class="filename">tests<span class="nb">/a</span>ot/</code> bis auf eines und prüft, was es
+      ausgibt, an der Zeile <code class="literal">; Expected:</code> (erwartet) in
+      seiner Quelle, wenn sie eine hat. Es führt
+      <code class="filename">tests/<wbr>regress/<wbr>run.sh</code> aus. Es linkt den
+      Sprachserver aus den eingecheckten Dateien und schickt ihm die
+      Anfrage, sich zu initialisieren, oder meldet, dass es das
+      überspringt, wenn LLVM nicht gefunden wird. Ist
+      <code class="envar">VERIFY_<wbr>FIXEDPOINT</code> gesetzt, erzeugt es außerdem die
+      vier Dateien des Compilers und vergleicht sie mit
+      <code class="filename">seed/</code>. Dieser letzte Schritt erzeugt sie ohne
+      <code class="option"><span class="nb">--t</span>arget</code> und ohne
+      <code class="option"><span class="nb">--p</span>ortable<span class="nb">-s</span>imd</code>; mit dem eingecheckten Seed kann er
+      also nur auf einem Rechner der Zielplattform übereinstimmen, für die
+      der Seed erzeugt wurde. Auf anderen Rechnern prüfen den Fixpunkt
+      <code class="filename">tools/<wbr>seed.sh</code> oder
+      <code class="filename">trust/<wbr>check.sh</code>, die die Zielplattform
+      nennen.</p>
+<p class="para">Und die Prüfung aus <a class="xref" href="dev-seed.htm#dev-seed-trust">Abschnitt 3.6</a> fragt, ob
+      der Seed das ist, was die Quellen sagen, mit einem Compiler, der
+      nicht aus dem Seed gebaut wurde.</p>
+<p class="para"><span id="dev-seed-verify-indexterm-4" class="indexterm"></span>Wer feststellt, dass der Seed, ein Archiv oder ein
+      Installationsskript nicht ist, was es sein soll, meldet das
+      vertraulich: <code class="filename">SECURITY.md</code> sagt, wie, und nennt,
+      was darunter fällt, unter anderem die Installationsskripte und die Archive,
+      die sie holen.</p>
+</section>
+<section id="dev-seed-must" class="section">
+<h2 class="title"><span class="label">3.8. </span>Was gelten muss</h2>
+<section id="dev-seed-must-bootstrap" class="section">
+<h3 class="title"><span class="label">3.8.1. </span>Eine Änderung am Compiler kommt nur über den Bootstrap in ein Programm</h3>
+<p class="para"><code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> linkt den
+        eingecheckten Seed. Aus <code class="filename">packages/<wbr>scalyc/</code>
+        liest es die eine C++-Datei und sonst nichts. Der Compiler, den es
+        baut, ist also der, den der Seed beschreibt, was immer die Quellen
+        inzwischen sagen. Einen geänderten Compiler gibt es nur als Stufe
+        1 oder Stufe 2 von <code class="filename">tools/<wbr>bootstrap.sh</code> (oder
+        von <code class="filename">tools/<wbr>cycle.sh</code>), und in
+        <code class="filename made">scalyc/<wbr>build/</code> erst, nachdem aus
+        ihm der Seed neu geschrieben wurde.</p>
+<p class="para">Sonst wird eine Änderung mit einem Compiler ausprobiert, der
+        sie nicht enthält, und ob der Test bestanden ist oder
+        fehlschlägt, liegt am alten Compiler. Dass eine Änderung in einem Programm steckt,
+        ist nachgewiesen, wenn das Programm etwas tut, wozu nur die
+        Änderung es bringt. Die Messlatte hält die Reihenfolge ein:
+        Bootstrap, Seed, Build aus dem Seed, dann die Suiten.</p>
+</section>
+<section id="dev-seed-must-refresh" class="section">
+<h3 class="title"><span class="label">3.8.2. </span>Hat sich das Erzeugte geändert, wird es als neuer Seed
+        eingecheckt, zusammen mit dem C++</h3>
+<p class="para"><span id="dev-seed-must-refresh-indexterm-1" class="indexterm"></span>Eine Änderung am Compiler, an der Standardbibliothek oder am Sprachserver
+        ist erst fertig, wenn der Seed, zu dem sie führt, eingecheckt ist
+        und mit ihm <code class="filename">trust/</code>, geschrieben aus demselben
+        Quellbaum. Mit diesem Seed beginnt der Bootstrap der nächsten
+        Arbeitskopie, und aus ihm baut ein Installationsskript. Ein
+        Quellbaum, dessen Seed älter ist als seine Quellen, baut einen
+        Compiler, der nicht der des Quellbaums ist, und
+        <code class="filename">trust/<wbr>check.sh</code> schlägt bei einem Quellbaum
+        fehl, dessen C++ und dessen Seed für verschiedene Quellen
+        stehen.</p>
+<p class="para">Das Schreiben übernimmt die Messlatte
+        (<a class="xref" href="dev-seed.htm#dev-seed-refresh">Abschnitt 3.5</a>), und sie meldet, welche
+        Dateien sich verändert haben; dem Entwickler bleibt, sie
+        einzuchecken. Keines der beiden Verzeichnisse wird je
+        zusammengeführt: Haben zwei Entwicklungslinien beide den Seed
+        verändert, so führt man die Quellen zusammen und lässt die
+        Messlatte noch einmal laufen. Das sichern die Schritte
+        <code class="literal">seed</code> und <code class="literal">trust</code> der Messlatte
+        und vor einem Release
+        <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code>.</p>
+</section>
+<section id="dev-seed-must-learns" class="section">
+<h3 class="title"><span class="label">3.8.3. </span>Der Seed lernt eine neue Möglichkeit der Sprache, bevor der Quellbaum sie benutzt</h3>
+<p class="para"><span id="dev-seed-must-learns-indexterm-1" class="indexterm"></span>Der Compiler des eingecheckten Seeds kompiliert den Quellbaum
+        an zwei Stellen: Als Wurzel des Bootstraps kompiliert er das Paket
+        des Compilers, und in
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> erzeugt er die
+        Standardbibliothek für das Laufzeitarchiv. Die Quellen des
+        Compilers und der Standardbibliothek dürfen also nur benutzen, was
+        der Compiler des eingecheckten Seeds versteht. Eine neue
+        Möglichkeit der Sprache kommt deshalb in zwei Commits: zuerst ihre
+        Unterstützung im Compiler, zusammen mit dem Seed, der sie dann
+        kennt; danach die Quellen, die sie benutzen.</p>
+<p class="para">Geschieht beides in einem Commit, so trifft die Wurzel auf
+        Code, den sie nicht kompilieren kann, und der Quellbaum lässt sich
+        nicht aus seinem eigenen Seed bauen. Das sichert der Bootstrap;
+        benutzt das Paket des Compilers die neue Möglichkeit, so endet er
+        mit <code class="literal">bootstrap: FAIL — the ROOT could not build stage1
+        from the tree</code> (die Wurzel konnte Stufe 1 nicht aus dem
+        Quellbaum bauen).</p>
+</section>
+<section id="dev-seed-must-target" class="section">
+<h3 class="title"><span class="label">3.8.4. </span>Der Seed wird für eine benannte Zielplattform erzeugt, in der zielneutralen Form</h3>
+<p class="para"><span id="dev-seed-must-target-indexterm-1" class="indexterm"></span><span id="dev-seed-must-target-indexterm-2" class="indexterm"></span>Wann immer eine Datei des Seeds erzeugt wird oder eine, die
+        mit einer solchen verglichen wird, werden dasselbe
+        <code class="option"><span class="nb">--t</span>arget</code> und <code class="option"><span class="nb">--p</span>ortable<span class="nb">-s</span>imd</code>
+        übergeben: in <code class="filename">tools/<wbr>seed.sh</code> beim ersten und
+        beim zweiten Erzeugen, in <code class="filename">trust/<wbr>check.sh</code> beim
+        Erzeugen mit dem aus C++ gebauten Compiler. Die Zielplattform ist
+        <code class="envar">SEED_TARGET</code>, ohne Angabe
+        <code class="literal">arm64-<wbr>apple-<wbr>darwin</code>, und nicht die des
+        Hosts.</p>
+<p class="para">Der Grund ist, dass ein Text allen Systemen dient. Die
+        Zielplattform bestimmt die Zeile <code class="literal">datalayout</code>,
+        und bei einer Zielplattform mit COFF-Objektdateien gibt
+        <code class="methodname">Emitter<wbr>.set_<wbr>linkonce_odr</code> jeder
+        <code class="literal">linkonce_odr</code>-Funktion ein Comdat, das
+        <b class="command">llc</b> für Mach-O ablehnt: Ein Seed, der unter
+        Windows für den Host erzeugt wurde, ließe sich auf einem Mac nicht
+        bauen. Ohne <code class="option"><span class="nb">--p</span>ortable<span class="nb">-s</span>imd</code> nimmt eine
+        SIMD-Operation die Form an, die die benannte Zielplattform für sie
+        hat, und ein Build für einen anderen Prozessor stößt darauf. Ist
+        die Zielplattform benannt, so ist der Seed außerdem derselbe Text,
+        gleich welcher Rechner ihn erzeugt; nur deshalb lässt sich der
+        Compiler, der in einem Linux-Container aus C++ gebaut wurde, mit
+        einem Seed vergleichen, der auf einem Mac geschrieben wurde. Ein
+        Vergleich, der die Optionen weglässt, vergleicht Verschiedenes:
+        Auf einem Rechner einer anderen Zielplattform schlägt er fehl,
+        obwohl nichts falsch ist.</p>
+</section>
+<section id="dev-seed-must-arbiter" class="section">
+<h3 class="title"><span class="label">3.8.5. </span>Über den Fixpunkt entscheidet <code class="filename">tools/<wbr>seed.sh</code>, nicht <code class="filename">tools/<wbr>cycle.sh</code></h3>
+<p class="para">Nach einer Änderung daran, wie Code erzeugt wird, belegt ein
+        <code class="literal">RESULT: IDENTICAL</code> von
+        <code class="filename">tools/<wbr>cycle.sh</code> nicht, dass der Quellbaum
+        seinen Fixpunkt erreicht hat. Dieses Skript vergleicht, was zwei
+        Stufen aus einer Wurzeldatei erzeugen, der Standardbibliothek; die
+        eigene IR des Compilers vergleicht es nie.
+        <code class="filename">tools/<wbr>seed.sh</code> vergleicht alle vier Dateien
+        des Compilers, erzeugt mit den Optionen des Seeds, und beim
+        zweiten Mal erzeugt sie ein Compiler, der aus dem Text des ersten
+        Mals entstanden ist: Das Skript fragt bei genau den Dateien, die
+        der Seed werden sollen, ob der aus ihnen gebaute Compiler sie wieder
+        erzeugt. Erzeugen diese beiden Compiler den eigenen Code des
+        Compilers verschieden, so zeigt es sich dort; das andere Skript,
+        das diesen Code nie erzeugt, kann es nicht zeigen.</p>
+<p class="para">Die Messlatte führt <code class="filename">tools/<wbr>seed.sh</code> aus und
+        nicht das andere Skript. Ein Quellbaum, für den nur das Ergebnis
+        des anderen spricht, kann also noch in der ersten Phase der
+        Messlatte scheitern, und dann läuft keine Suite. Meldet
+        <code class="filename">tools/<wbr>seed.sh</code> <code class="literal">fixed point: scalyc.ll
+        differs</code> (diese Datei weicht vom Fixpunkt ab), so
+        erzeugen der Compiler, der ihm übergeben wurde, und der Compiler,
+        der aus dessen Dateien entstanden ist, nicht dasselbe. Das Skript
+        nimmt als erstes Argument jeden Compiler, sodass sich dieselbe
+        Frage eine Generation später stellen lässt: Noch einmal gestartet,
+        mit dem Compiler, den es gelinkt hat
+        (<code class="filename made">scalyc_seed</code> in seinem
+        Ausgabeverzeichnis), und mit einem anderen Ausgabeverzeichnis,
+        erzeugt es die Dateien mit diesem Compiler, baut aus ihnen einen
+        Compiler und vergleicht wieder. Dateien, die diesen Vergleich
+        bestehen, sind ein Seed nach der Definition aus
+        <a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Abschnitt 3.4</a>. Dass eine zweite Runde
+        gelingt, verspricht nichts in den Skripten.</p>
+</section>
+<section id="dev-seed-must-stale" class="section">
+<h3 class="title"><span class="label">3.8.6. </span>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</h3>
+<p class="para">Suiten wie <code class="filename">tests/<wbr>regress/<wbr>run.sh</code> nehmen
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, wenn ihnen
+        kein Compiler übergeben wird, und die Stufen bleiben von einem
+        Lauf zum nächsten in <code class="filename made"><span class="nb">/t</span>mp</code> liegen.
+        Eine Stufe aus einem früheren Lauf würde anstelle derjenigen
+        getestet, deren Build gescheitert ist, und jedes Ergebnis wäre das
+        des alten Compilers. Deshalb löscht
+        <code class="filename">tools/<wbr>bootstrap.sh</code>, bevor es baut: Stufe 1
+        und die Objektdatei, aus der sie gelinkt wird, bevor die Wurzel
+        kompiliert; Stufe 2, bevor sie gelinkt wird; und mit
+        <code class="option"><span class="nb">--s</span>tage1</code> Stufe 2 ganz, weil sie nicht mehr zum
+        Quellbaum passt. Das Skript scheitert, wenn die Programme einer
+        Stufe danach nicht da sind.</p>
+<p class="para">Ein Schritt, der zum Bootstrap hinzukommt, hält sich daran:
+        Was ein Schritt hervorbringen soll, wird zuerst gelöscht und
+        danach gesucht, denn läuft die Ausgabe des Compilers durch eine
+        Pipe in einen Filter, so geht sein Status verloren. Die Messlatte
+        sieht zusätzlich selbst nach: Sie verlangt im Protokoll die Zeile
+        <code class="literal">bootstrap: OK</code>.</p>
+</section>
+<section id="dev-seed-must-archive" class="section">
+<h3 class="title"><span class="label">3.8.7. </span>Jede Stufe linkt gegen ein Laufzeitarchiv, das ihr eigener Compiler gebaut hat</h3>
+<p class="para"><span id="dev-seed-must-archive-indexterm-1" class="indexterm"></span>Ein Compiler ohne <code class="envar">SCALY_HOME</code> linkt jedes Programm gegen
+        einen festen Pfad,
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. Das Archiv
+        enthält die Standardbibliothek so, wie der Compiler sie erzeugt
+        hat, der das Archiv gebaut hat. Bevor eine Stufe irgendetwas
+        linkt, hat der Compiler, der das Linken übernimmt, das Archiv aus
+        dem Quellbaum neu gebaut: vor Stufe 1 die Wurzel, wenn sie aus dem
+        Cache kam; vor Stufe 2 ist es Stufe 1.
+        <code class="filename">tools/<wbr>cycle.sh</code> tut dasselbe in
+        <code class="function">rebuild_<wbr>runtime</code>.</p>
+<p class="para">Das Archiv eines anderen Compilers richtet Schaden an, ohne
+        dass etwas darauf hinweist. Der Linker nimmt dessen Kopien
+        generischer Instanzen anstelle der neuen, sodass ein behobener
+        Mangel in Stufe 2 wiederkehrt, während Stufe 1 richtig ist. Und
+        wirkt sich eine Änderung darauf aus, wie das Laufzeitsystem
+        aufgerufen wird, so sind sich beide Seiten über die Argumente
+        uneins; das Programm stürzt ab, und kein Name eines Symbols
+        verrät, warum. Gebaut wird das Archiv mit
+        <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> und <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>: Die
+        erste Option hält <code class="literal">print</code> und
+        <code class="literal">println</code> aus ihm heraus, die sonst doppelt
+        definiert wären, die zweite die Testfunktionen, die auf generische
+        Instanzen verweisen, die niemand erzeugt hat.</p>
+</section>
+<section id="dev-seed-must-native" class="section">
+<h3 class="title"><span class="label">3.8.8. </span>Eine native Objektdatei, die zu den Programmen hinzukommt,
+        wird überall eingetragen, wo diese gelinkt werden</h3>
+<p class="para"><span id="dev-seed-must-native-indexterm-1" class="indexterm"></span>Die drei Programme werden mit fünf Objektdateien gelinkt, die nicht aus
+        Scaly stammen: <code class="filename made">fcontext.o</code>,
+        <code class="filename made">eio.o</code>,
+        <code class="filename made">ctime.o</code>,
+        <code class="filename made">panic.o</code> und
+        <code class="filename made">wasm_eh.o</code>. Die Liste steht
+        überall ausgeschrieben, wo die Programme aus IR oder C++ gelinkt
+        werden: in <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, in
+        <code class="filename">tools/<wbr>seed.sh</code>, in
+        <code class="filename">tools/<wbr>verify-<wbr>seed.sh</code>, in
+        <code class="filename">trust/<wbr>build.sh</code>, in
+        <code class="filename">tests/<wbr>lsp/<wbr>run.sh</code>, das den Sprachserver und
+        dessen Testprogramme aus selbst erzeugter IR linkt, unter Windows
+        in <code class="filename">tools/<wbr>win-<wbr>lto.sh</code>, das eine Objektdatei
+        mehr hat, und in dem Teil des Installationsskripts
+        <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.sh</code>, der aus dem Seed
+        baut; dort gibt es kein Skript des Quellbaums, das aufgerufen
+        werden könnte, und das Installationsskript kompiliert die Dateien
+        selbst. Die ersten vier Objektdateien gehören außerdem neben der
+        Standardbibliothek in das Laufzeitarchiv, und zwar in
+        <code class="filename">tools/<wbr>bootstrap.sh</code>, in
+        <code class="filename">tools/<wbr>cycle.sh</code>, in
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> und im
+        Installationsskript. Die Skripte des Quellbaums fügen hinzu, was
+        <code class="filename">tools/<wbr>gpu.sh</code> erzeugt, unter macOS den Host
+        der Grafikkarte.</p>
+<p class="para">Eine sechste Objektdatei wird an allen diesen Stellen
+        hinzugefügt, und eine Datei, die das Installationsskript
+        kompilieren muss, muss im Quellarchiv mitkommen
+        (<code class="filename">tools/<wbr>make-<wbr>dist.sh</code>). Wird eine Stelle
+        vergessen, so scheitert dort das Linken an undefinierten Symbolen,
+        und ist diese Stelle das Installationsskript, so scheitert es auf
+        dem Rechner eines Benutzers und nirgends sonst. Die Skripte des
+        Quellbaums sichert die Messlatte; den Weg des Installationsskripts
+        sichert <code class="filename">tests/<wbr>install/<wbr>run.sh</code>, das nicht zur
+        Messlatte gehört (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+</section>
+<section id="dev-seed-must-interfaces" class="section">
+<h3 class="title"><span class="label">3.8.9. </span>Die Dateien des Sprachservers werden erzeugt, wenn die Schnittstellen der Pakete im Cache liegen</h3>
+<p class="para"><span id="dev-seed-must-interfaces-indexterm-1" class="indexterm"></span><span id="dev-seed-must-interfaces-indexterm-2" class="indexterm"></span>Aus einer Wurzeldatei, die ein Bibliothekspaket benutzt,
+        entsteht mit der Schnittstelle des Pakets anderes als mit seinen
+        Quellen, und der Sprachserver liest das Paket des Compilers auf
+        diese Weise. Die Schnittstellen liegen im Cache, unter einem
+        Schlüssel, in den der Compiler eingeht, der sie geschrieben hat.
+        Deshalb rufen <code class="filename">tools/<wbr>seed.sh</code> und
+        <code class="filename">trust/<wbr>check.sh</code>
+        <code class="filename">tools/<wbr>interfaces.sh</code> mit genau dem Compiler
+        auf, der danach die Dateien erzeugt. Die drei Dateien des
+        Sprachservers erzeugen sie mit gesetztem
+        <code class="envar">SCALY_<wbr>REQUIRE_<wbr>INTERFACES</code>; damit ist ein Paket, das
+        im Cache keine Schnittstelle hat, ein Fehler des
+        Compilers.</p>
+<p class="para">Ohne die Variable gelingt das Erzeugen auch auf einem Rechner,
+        dessen Cache keine Schnittstelle enthält, und liefert ein anderes
+        <code class="filename">seed<span class="nb">/s</span>calyls.ll</code>: einen Seed, der sich von
+        Rechner zu Rechner unterscheidet, ohne dass sich an den Quellen
+        etwas geändert hat. Ein neues Skript, das eine Datei des Seeds
+        erzeugt, tut beides.</p>
+</section>
+<section id="dev-seed-must-scratch" class="section">
+<h3 class="title"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> schreibt in ein temporäres Verzeichnis, und das Manifest nennt sieben Dateien</h3>
+<p class="para">Im Ausgabeverzeichnis von <code class="filename">tools/<wbr>seed.sh</code>
+        sammelt sich mehr als ein Seed: die zum zweiten Mal erzeugten
+        Dateien (<code class="filename made">r_main.ll</code> und
+        dergleichen), Objektdateien, die gelinkten Programme, Protokolle.
+        Es ist <code class="filename made">dist<span class="nb">/s</span>eed</code> oder ein
+        Verzeichnis im Protokollverzeichnis der Messlatte, nie
+        <code class="filename">seed/</code>; von dort kopiert die Messlatte oder
+        <code class="filename">tools/<wbr>install-<wbr>seed.sh</code> die sieben
+        Dateien.</p>
+<p class="para">Das Manifest wird geschrieben, indem die sieben Dateien einzeln
+        genannt werden, nicht mit einem Muster, und in einer einzigen
+        Schreibweise: zwei Leerzeichen zwischen Prüfsumme und Name. Die
+        Skripte stellen sie mit <b class="command">sed</b> aus der Ausgabe von
+        <b class="command">shasum</b> her, denn in Git Bash unter Windows
+        kennzeichnet dieses Programm eine binär gelesene Datei mit einem
+        Sternchen und würde jede Zeile eines unveränderten Manifests neu
+        schreiben. Ein Manifest, das eine Datei zu viel aufführt, lässt
+        jeden Build mit <code class="literal">seed checksum mismatch</code>
+        (Prüfsumme des Seeds stimmt nicht) abbrechen, sobald es diese
+        Datei nicht mehr gibt. <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>,
+        <code class="filename">trust/<wbr>check.sh</code> und das Installationsskript
+        prüfen den Seed am Manifest, bevor sie ihn benutzen.</p>
+</section>
+<section id="dev-seed-must-generated" class="section">
+<h3 class="title"><span class="label">3.8.11. </span>Nichts unter <code class="filename">seed/</code> und kein C++ unter <code class="filename">trust/</code> wird von Hand geschrieben</h3>
+<p class="para">Die sieben Dateien des Seeds und die vier erzeugten Dateien
+        unter <code class="filename">trust/</code> sind das, was ein Compiler aus
+        den Quellen gemacht hat. Ein Fehler darin wird in den Quellen
+        behoben oder in dem Emitter, der ihn geschrieben hat, und die
+        Dateien werden neu geschrieben. Eine Änderung von Hand hat keinen
+        Bestand: <code class="filename">tools/<wbr>seed.sh</code> reproduziert den Seed
+        ohne sie, und die Messlatte kopiert das Reproduzierte darüber;
+        <code class="filename">trust/<wbr>check.sh</code> vergleicht, was das C++
+        erzeugt, mit einem Seed, in dem die Änderung fehlt. Die Skripte
+        unter <code class="filename">trust/</code> und
+        <code class="filename">trust/<wbr>README.md</code> sind von Hand geschrieben und
+        werden geändert wie jede Quelle.</p>
+</section>
+<section id="dev-seed-must-llvm" class="section">
+<h3 class="title"><span class="label">3.8.12. </span>Die Hauptversion von libLLVM ist die des Seeds</h3>
+<p class="para"><span id="dev-seed-must-llvm-indexterm-1" class="indexterm"></span><span id="dev-seed-must-llvm-indexterm-2" class="indexterm"></span>Der Compiler schreibt IR, indem er libLLVM aufruft. Die Hauptversion der
+        Bibliothek entscheidet also, wie der Text lautet, und ein Seed ist
+        der Text einer bestimmten Hauptversion. Die Skripte des Quellbaums
+        entnehmen sie <code class="varname">LLVM_MAJOR</code> in
+        <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code>; im Installationsskript
+        steht sie noch einmal eigens, und die genaue Version, mit der ein
+        Release gebaut wird, steht in <a class="xref" href="dev-release.htm#dev-release-pins">Abschnitt 17.10</a>.
+        Die Werkzeuge, die den Seed nur lesen, <b class="command">llc</b>,
+        <b class="command">opt</b> und <b class="command">llvm<span class="nb">-l</span>ink</b>, werden in
+        derselben Installation gesucht oder unter den Namen, die die
+        Hauptversion tragen (<b class="command">llc<span class="nb">-2</span>1</b>); kein Skript fragt
+        eines dieser Werkzeuge nach seiner Version. Die Kommentare in
+        <code class="filename">tools/<wbr>llvm-<wbr>env.sh</code> halten fest, was geschah,
+        als beide verschieden waren: Ein <b class="command">llc</b> einer
+        älteren Hauptversion brach bei Text ab, den eine neuere Bibliothek
+        geschrieben hatte, und ein neueres hat den Text einer älteren
+        Bibliothek in einem Fall gelesen und in einem anderen abgelehnt.
+        Dieselbe Hauptversion für die Werkzeuge und die Bibliothek ist die
+        einzige Kombination, nach der die Skripte suchen.</p>
+<p class="para">Der Wechsel zu einer anderen Hauptversion ist deshalb eine
+        Änderung des Seeds wie eine Änderung am Emitter und geschieht in
+        einem Schritt mit der Änderung der Zahl.
+        <code class="filename">trust/<wbr>check.sh</code> läuft mit der Bibliothek, mit
+        der der Seed erzeugt wurde; sonst weicht das Erzeugte aus einem
+        Grund ab, der mit Vertrauen nichts zu tun hat.</p>
+</section>
+</section>
+<section id="dev-seed-tests" class="section">
+<h2 class="title"><span class="label">3.9. </span>Was es sichert</h2>
+<p class="para">Die erste Phase der Messlatte führt den Bootstrap aus, erzeugt
+      den Seed, prüft seinen Fixpunkt und baut aus dem Seed. Die
+      Compiler-Bahn der Messlatte führt
+      <code class="filename">trust/<wbr>check.sh</code> aus, das
+      unter Windows namentlich übersprungen wird
+      (<a class="xref" href="dev-testing.htm">Kapitel 4</a>). <code class="filename">tools/<wbr>seed.sh</code>
+      sichert für sich allein, dass der Seed sich linken lässt, dass sein
+      Compiler die Programme aus <code class="filename">tests<span class="nb">/a</span>ot/</code> baut und
+      ausführt, dass er sich selbst wieder erzeugt und dass der
+      Sprachserver antwortet. <code class="filename">tools/<wbr>verify-<wbr>seed.sh</code>
+      prüft einen aus dem Seed gebauten Compiler auf einem anderen
+      Rechner. Der Release-Workflow führt
+      <code class="filename">trust/<wbr>check-<wbr>gcc.sh</code> aus, bevor er irgendetwas
+      baut, und <code class="filename">tests/<wbr>install/<wbr>run.sh</code> baut so aus dem
+      Seed, wie es ein Installationsskript tut
+      (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Scaly bauen</span></a><a rel="next" class="next" href="dev-testing.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Die Messlatte und die Suiten</span></a></nav>
+</footer>
+</body>
+</html>

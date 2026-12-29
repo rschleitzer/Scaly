@@ -297,6 +297,7 @@ entries: [
 ["searching and copying text",[["A Character Is Its Glyph","ref-fonts.html#ref-fonts-text-indexterm-5",1,1],["The Five Objects of a Font Given","dev-fonts.html#dev-fonts-objects-indexterm-6",2]],[],[],[]],
 ["select",[["select","ref-font.html#ref-font-select-indexterm-1",1,1],["The Standard Fonts","dev-fonts.html#dev-fonts-standard-indexterm-3",2]],[],[],[],[0,6,20]],
 ["set of books",[["The Set and Its Files","dev-books.html#dev-books-set-indexterm-2",2]],[],[],[]],
+["SET_ALTERNATES",[["A Set in Another Language","dev-books.html#dev-books-languages-indexterm-2",2]],[],[],[],[0,14,26]],
 ["set_color",[["set_color","ref-document.html#ref-document-set-color-indexterm-1",1,1],["Centred, Flush Right, Line by Line","text.html#text-page-indexterm-4",1]],[],[],[],[0,9,20]],
 ["set_outline_open",[["set_outline_open","ref-document.html#ref-document-set-outline-open-indexterm-1",1,1],["The Outline","navigation.html#navigation-outline-indexterm-4",1]],[],[],[],[0,16,20]],
 ["set_title",[["set_title","ref-document.html#ref-document-set-title-indexterm-1",1,1],["The File as Bytes, or on the Disk","twice.html#twice-finish-indexterm-3",1]],[],[],[],[0,9,20]],

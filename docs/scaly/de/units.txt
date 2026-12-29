@@ -1,0 +1,1025 @@
+The texts of the chapters ./mkp writes (docs/scaly/generated-*.xml and
+docs/scaly/grammar.xml), in the language "de": docs/tools/build.py writes
+docs/scaly/de/generated-*.xml and docs/scaly/de/grammar.xml from the
+English files and these units.
+
+A unit is one text -- a title, a paragraph (para), the head of a column, a
+word behind an entry of the index -- and stands here twice: under
+"----- en -----" the English one as DocBook has it, under "----- de -----" its
+translation, as DocBook too, with the elements of the English one. Lines are
+broken as one likes. A unit's kind and the first place it stands in follow
+the first mark.
+
+"???" is a unit nobody translated yet: a chapter that needs it is not
+written. Where the English text changed a little, the translation of the text
+it was stands behind a line that begins with "???", to be made right: that
+line is taken away then. "=" alone says that the text is the same here.
+
+Only the translations are written by hand. The English texts, their order,
+the units that are new and, at the end, those no longer used are written by
+
+    python3 docs/tools/build.py --units de
+
+which keeps every translation; python3 docs/tools/build.py then writes the
+chapters. `python3 docs/tools/build.py --check` says when either is owed.
+This head is the script's too.
+
+----- en ----- index grammar.xml
+(keyword)
+----- de -----
+(Schlüsselwort)
+
+----- en ----- index grammar.xml
+(production)
+----- de -----
+(Produktion)
+
+----- en ----- title generated-definitions.xml: category-DEFINITIONS
+Definitions
+----- de -----
+Definitionen
+
+----- en ----- para generated-definitions.xml: category-DEFINITIONS
+Definitions declare new types that can be used throughout a program.
+----- de -----
+Definitionen deklarieren neue Typen, die im ganzen Programm benutzt werden
+können.
+
+----- en ----- title generated-definitions.xml: tests-STRUCTURE-DEFINITIONS
+Structure Definitions
+----- de -----
+Strukturen definieren
+
+----- en ----- para generated-definitions.xml: tests-STRUCTURE-DEFINITIONS
+The define keyword creates a new structure type with named properties.
+----- de -----
+Das Schlüsselwort define erzeugt einen neuen Strukturtyp mit benannten
+Feldern.
+
+----- en ----- head generated-definitions.xml
+Input
+----- de -----
+Eingabe
+
+----- en ----- head generated-definitions.xml
+Result
+----- de -----
+Ergebnis
+
+----- en ----- title generated-definitions.xml: tests-UNION-DEFINITIONS
+Union Definitions
+----- de -----
+Unions definieren
+
+----- en ----- para generated-definitions.xml: tests-UNION-DEFINITIONS
+Unions define types with multiple variants. Each variant can optionally carry
+a value.
+----- de -----
+Unions definieren Typen mit mehreren Varianten. Jede Variante kann einen Wert
+tragen, muss es aber nicht.
+
+----- en ----- title generated-definitions.xml: tests-FUNCTION-NAMES
+Function Names
+----- de -----
+Namen von Funktionen
+
+----- en ----- para generated-definitions.xml: tests-FUNCTION-NAMES
+A routine's role is set by its declaration keyword, not by how its name is
+spelled. A function may be named with ordinary letters, with a single-quoted
+string identifier (which may contain spaces), or with operator characters; in
+every case it is an ordinary function, applied by writing its name before a
+parenthesized argument.
+----- de -----
+Welche Rolle eine Routine hat, bestimmt das Schlüsselwort ihrer Deklaration
+und nicht die Schreibweise ihres Namens. Eine Funktion kann mit gewöhnlichen
+Buchstaben benannt sein, mit einem Bezeichner in einfachen Anführungszeichen
+(der Leerzeichen enthalten darf) oder mit Operatorzeichen; in jedem Fall ist
+sie eine gewöhnliche Funktion und wird angewendet, indem ihr Name vor einem
+Argument in runden Klammern steht.
+
+----- en ----- title generated-definitions.xml: tests-EXTERN-ROUTINES
+Routines of C and for C
+----- de -----
+Routinen von C und für C
+
+----- en ----- para generated-definitions.xml: tests-EXTERN-ROUTINES
+A routine that ends in extern is a C routine: known by its own name,
+unmangled, and called the C way. Alone, the keyword declares one that is
+defined elsewhere, in the C library or in an object the program is linked
+with. With a body after it on its line, the routine is defined here and
+exported: C code may call it by name, and a WebAssembly module has it among
+its exports. A call from Scaly looks the same either way.
+----- de -----
+Eine Routine, die mit extern endet, ist eine C-Routine: Sie trägt ihren
+eigenen, unkodierten Namen und wird nach der Konvention von C aufgerufen.
+Steht das Schlüsselwort allein, deklariert es eine Routine, die anderswo
+definiert ist, in der C-Bibliothek oder in einer Objektdatei, mit der das
+Programm gelinkt wird. Folgt ihm in seiner Zeile ein Rumpf, ist die Routine
+hier definiert und wird exportiert: C-Code kann sie beim Namen aufrufen, und
+ein WebAssembly-Modul hat sie unter seinen Exporten. Ein Aufruf aus Scaly
+sieht in beiden Fällen gleich aus.
+
+----- en ----- title generated-definitions.xml: tests-OPERATOR-DEFINITIONS
+Operator Definitions
+----- de -----
+Operatoren definieren
+
+----- en ----- para generated-definitions.xml: tests-OPERATOR-DEFINITIONS
+The operator keyword declares an operator, applied infix between its two
+operands. Like functions, operators may be named with operator characters or
+with a text or single-quoted name. Operators may be declared at the top level,
+not only inside a type. An operator that no level of the operation names, a
+text-named one among them, binds more weakly than every level, so the
+arithmetic combines first.
+----- de -----
+Das Schlüsselwort operator deklariert einen Operator, der zwischen seinen
+beiden Operanden steht. Wie Funktionen können auch Operatoren mit
+Operatorzeichen, mit einem Wort oder mit einem Namen in einfachen
+Anführungszeichen benannt sein. Operatoren lassen sich auf oberster Ebene
+deklarieren, nicht nur in einem Typ. Ein Operator, den keine Stufe der
+Operation nennt, etwa ein mit einem Wort benannter, bindet schwächer als alle
+Stufen; die Arithmetik verbindet sich also zuerst.
+
+----- en ----- title generated-definitions.xml: tests-LAZY-PARAMETERS
+Lazy Parameters
+----- de -----
+Verzögerte Parameter
+
+----- en ----- para generated-definitions.xml: tests-LAZY-PARAMETERS
+A parameter declared <literal>lazy</literal> before its type receives its
+argument unevaluated: the routine's body is put in where the call stands, and
+the argument runs where the body names it, and only there. This is how the
+standard library declares <literal>and</literal> and <literal>or</literal>,
+and it works for an ordinary function as well.
+----- de -----
+Ein Parameter, vor dessen Typ <literal>lazy</literal> steht, erhält sein
+Argument unausgewertet: Der Rumpf der Routine wird dort eingesetzt, wo der
+Aufruf steht, und das Argument läuft dort, wo der Rumpf es nennt, und nur
+dort. So deklariert die Standardbibliothek <literal>and</literal> und
+<literal>or</literal>, und bei einer gewöhnlichen Funktion geht es
+ebenso.
+
+----- en ----- title generated-expressions.xml: category-LITERALS
+Literals
+----- de -----
+Literale
+
+----- en ----- para generated-expressions.xml: category-LITERALS
+Expressions are the core computational units of Scaly. Every expression
+evaluates to a value.
+----- de -----
+Ausdrücke sind die Grundbausteine jeder Berechnung in Scaly. Jeder Ausdruck
+wird zu einem Wert ausgewertet.
+
+----- en ----- title generated-expressions.xml: tests-BOOLEAN-LITERALS
+Boolean Literals
+----- de -----
+Boolesche Literale
+
+----- en ----- para generated-expressions.xml: tests-BOOLEAN-LITERALS
+The boolean literals are true and false.
+----- de -----
+Die booleschen Literale sind true und false.
+
+----- en ----- title generated-expressions.xml: tests-INTEGER-LITERALS
+Integer Literals
+----- de -----
+Ganzzahlige Literale
+
+----- en ----- para generated-expressions.xml: tests-INTEGER-LITERALS
+Integer literals are sequences of decimal digits, optionally preceded by a
+minus sign for negative numbers.
+----- de -----
+Ganzzahlige Literale sind Folgen von Dezimalziffern; bei negativen Zahlen
+steht ein Minuszeichen davor.
+
+----- en ----- title generated-expressions.xml: tests-HEX-LITERALS
+Hexadecimal Literals
+----- de -----
+Hexadezimale Literale
+
+----- en ----- para generated-expressions.xml: tests-HEX-LITERALS
+Hexadecimal literals start with 0x or 0X followed by hexadecimal digits (0-9,
+a-f, A-F).
+----- de -----
+Hexadezimale Literale beginnen mit 0x oder 0X, darauf folgen hexadezimale
+Ziffern (0–9, a–f, A–F).
+
+----- en ----- title generated-expressions.xml: tests-FLOAT-LITERALS
+Floating-Point Literals
+----- de -----
+Gleitkommaliterale
+
+----- en ----- para generated-expressions.xml: tests-FLOAT-LITERALS
+Floating-point literals contain a decimal point separating the integer and
+fractional parts.
+----- de -----
+Gleitkommaliterale enthalten einen Dezimalpunkt, der den ganzzahligen Teil vom
+gebrochenen trennt.
+
+----- en ----- title generated-expressions.xml: tests-STRING-LITERALS
+String Literals
+----- de -----
+Zeichenkettenliterale
+
+----- en ----- para generated-expressions.xml: tests-STRING-LITERALS
+String literals are enclosed in double quotes. They may span multiple lines,
+with line breaks preserved in the resulting string.
+----- de -----
+Zeichenkettenliterale stehen in doppelten Anführungszeichen. Sie dürfen über
+mehrere Zeilen gehen; die Zeilenumbrüche bleiben in der entstehenden
+Zeichenkette erhalten.
+
+----- en ----- title generated-expressions.xml: tests-CHARACTER-LITERALS
+Character Literals
+----- de -----
+Zeichenliterale
+
+----- en ----- para generated-expressions.xml: tests-CHARACTER-LITERALS
+A character is written as a string literal of one character wherever a char is
+expected: a char parameter, a typed binding, or the cast <literal>as
+char</literal>.
+----- de -----
+Ein Zeichen wird als Zeichenkettenliteral mit einem einzigen Zeichen
+geschrieben, wo immer ein char erwartet wird: bei einem Parameter vom Typ
+char, bei einer Bindung mit Typ oder bei der Typumwandlung <literal>as
+char</literal>.
+
+----- en ----- title generated-expressions.xml: category-OPERATIONS
+Operations
+----- de -----
+Operationen
+
+----- en ----- para generated-expressions.xml: category-OPERATIONS
+An operation is a sequence of things: values, names, operator names, tuples in
+parentheses, vector literals in brackets and blocks in braces, each perhaps
+followed by a member access with a dot. The compiler reads the sequence from
+left to right and holds one current value; the TYPE of that value says what
+the next thing means. A tuple after a function is the call, a tuple after a
+type the construction, a vector literal after a value the indexing, an
+operator name after a value one of the operators its type declares.
+Parentheses, brackets, braces and the dot are what structure a sequence, and
+nothing else does. An operation ends with a colon, a line break, or anything
+that is not part of it.
+----- de -----
+Eine Operation ist eine Folge von Dingen: Werte, Namen, Operatornamen, Tupel
+in runden Klammern, Vektorliterale in eckigen und Blöcke in geschweiften
+Klammern; auf jedes kann mit einem Punkt der Zugriff auf einen Member folgen.
+Der Compiler liest die Folge von links nach rechts und hält dabei einen
+aktuellen Wert; der TYP dieses Werts sagt, was das nächste Ding bedeutet. Ein
+Tupel nach einer Funktion ist der Aufruf, ein Tupel nach einem Typ die
+Konstruktion, ein Vektorliteral nach einem Wert die Indizierung, ein
+Operatorname nach einem Wert einer der Operatoren, die sein Typ deklariert.
+Runde, eckige und geschweifte Klammern und der Punkt gliedern eine Folge, und
+nichts sonst tut es. Eine Operation endet mit einem Doppelpunkt, einem
+Zeilenumbruch oder mit allem, was nicht zu ihr gehört.
+
+----- en ----- title generated-expressions.xml: tests-PREFIX-FUNCTIONS
+Prefix Operators
+----- de -----
+Präfixoperatoren
+
+----- en ----- para generated-expressions.xml: tests-PREFIX-FUNCTIONS
+Where a value is expected an operator name is a prefix: it takes the next
+value as its operand. A value is expected at the start of an operation, after
+an operator, after a function, and after another prefix, so <literal>a -
+-2</literal> subtracts minus two, <literal>twice -5</literal> is
+<literal>twice(-5)</literal>, and <literal>not not a</literal> reads as
+written. An <literal>=</literal> at the start of an operation does nothing, so
+<literal>let a = 42</literal> reads as <literal>let a 42</literal>.
+----- de -----
+Wo ein Wert erwartet wird, ist ein Operatorname ein Präfix: Er nimmt den
+nächsten Wert als Operanden. Ein Wert wird am Anfang einer Operation erwartet,
+nach einem Operator, nach einer Funktion und nach einem anderen Präfix.
+Deshalb zieht <literal>a - -2</literal> minus zwei ab, <literal>twice
+-5</literal> ist <literal>twice(-5)</literal>, und <literal>not not
+a</literal> liest sich, wie es dasteht. Ein <literal>=</literal> am Anfang
+einer Operation bewirkt nichts; <literal>let a = 42</literal> liest sich also
+wie <literal>let a 42</literal>.
+
+----- en ----- title generated-expressions.xml: tests-OPERATOR-CHAINS
+Operator Chains
+----- de -----
+Ketten von Operatoren
+
+----- en ----- para generated-expressions.xml: tests-OPERATOR-CHAINS
+Several operators in a row combine by their binding strength, which the
+standard library states as a protocol of pending types: the compiler itself
+has no precedence table. Strongest first, the levels are <literal>*</literal>
+<literal>/</literal> <literal>%</literal> <literal>div</literal>
+<literal>mod</literal>; <literal>+</literal> <literal>-</literal>;
+<literal>&lt;&lt;</literal> <literal>&gt;&gt;</literal>;
+<literal>&lt;</literal> <literal>&gt;</literal> <literal>&lt;=</literal>
+<literal>&gt;=</literal>; <literal>=</literal> <literal>&lt;&gt;</literal>;
+<literal>&amp;</literal>; <literal>xor</literal>; <literal>|</literal>;
+<literal>and</literal> <literal>&amp;&amp;</literal>; <literal>or</literal>
+<literal>||</literal>. An operator a type declares that no level names, such
+as <literal>==</literal> or a text name, binds most weakly of all. Operators
+of one level combine from left to right.
+----- de -----
+Mehrere Operatoren hintereinander verbinden sich nach ihrer Bindungsstärke.
+Die Standardbibliothek legt sie als Protokoll offener Typen fest: Der Compiler
+selbst hat keine Vorrangtabelle. Die Stufen, die stärkste zuerst, sind
+<literal>*</literal> <literal>/</literal> <literal>%</literal>
+<literal>div</literal> <literal>mod</literal>; <literal>+</literal>
+<literal>-</literal>; <literal>&lt;&lt;</literal> <literal>&gt;&gt;</literal>;
+<literal>&lt;</literal> <literal>&gt;</literal> <literal>&lt;=</literal>
+<literal>&gt;=</literal>; <literal>=</literal> <literal>&lt;&gt;</literal>;
+<literal>&amp;</literal>; <literal>xor</literal>; <literal>|</literal>;
+<literal>and</literal> <literal>&amp;&amp;</literal>; <literal>or</literal>
+<literal>||</literal>. Ein Operator, den ein Typ deklariert und keine Stufe
+nennt, etwa <literal>==</literal> oder ein mit einem Wort benannter, bindet am
+schwächsten von allen. Operatoren einer Stufe verbinden sich von links nach
+rechts.
+
+----- en ----- title generated-expressions.xml: tests-APPLICATION
+Application Before Operators
+----- de -----
+Anwendung vor Operatoren
+
+----- en ----- para generated-expressions.xml: tests-APPLICATION
+Before an operator takes the thing that follows it, that thing takes what is
+applied to it: a function its tuple, a value its vector literal, anything its
+members. So <literal>a + f(1)</literal> adds the call's result, and <literal>a
++ v[i]</literal> the element. A function called without parentheses takes
+exactly one thing; an argument that is itself a call, an indexing or a
+construction takes its parentheses, <literal>print(f(x))</literal>.
+----- de -----
+Bevor ein Operator das Ding nimmt, das ihm folgt, nimmt dieses Ding, was
+darauf angewendet wird: eine Funktion ihr Tupel, ein Wert sein Vektorliteral,
+jedes Ding seine Member. So addiert <literal>a + f(1)</literal>
+das Ergebnis des Aufrufs und <literal>a + v[i]</literal> das Element. Eine
+Funktion, die ohne runde Klammern aufgerufen wird, nimmt genau ein Ding; ein
+Argument, das selbst ein Aufruf, eine Indizierung oder eine Konstruktion ist,
+steht in runden Klammern: <literal>print(f(x))</literal>.
+
+----- en ----- title generated-expressions.xml: tests-PARENTHESES-GROUPING
+Parentheses and Grouping
+----- de -----
+Runde Klammern und Gruppen
+
+----- en ----- para generated-expressions.xml: tests-PARENTHESES-GROUPING
+Parentheses around a single value group it: <literal>(a)</literal> is
+<literal>a</literal>. The group is read as an operation of its own, so a
+prefix may begin it inside a longer chain, and it combines first.
+----- de -----
+Runde Klammern um einen einzelnen Wert gruppieren ihn: <literal>(a)</literal>
+ist <literal>a</literal>. Die Gruppe wird als eigene Operation gelesen;
+deshalb darf sie auch mitten in einer längeren Kette mit einem Präfix
+beginnen, und sie verbindet sich zuerst.
+
+----- en ----- title generated-expressions.xml: tests-CASTS-WHOLE-OPERATION
+Casts Take the Whole Operation
+----- de -----
+Typumwandlungen gelten für die ganze Operation
+
+----- en ----- para generated-expressions.xml: tests-CASTS-WHOLE-OPERATION
+A cast <literal>as T</literal> and a test <literal>is T</literal> apply to the
+whole operation before them: <literal>a + b as T</literal> is <literal>(a + b)
+as T</literal>. A cast of the right side alone takes parentheses.
+----- de -----
+Eine Typumwandlung <literal>as T</literal> und eine Prüfung <literal>is
+T</literal> gelten für die ganze Operation vor ihnen: <literal>a + b as
+T</literal> ist <literal>(a + b) as T</literal>. Soll nur die rechte Seite
+umgewandelt werden, braucht es runde Klammern.
+
+----- en ----- title generated-expressions.xml: tests-IDENTIFIER-SHAPES
+Identifier Shapes
+----- de -----
+Die Form von Bezeichnern
+
+----- en ----- para generated-expressions.xml: tests-IDENTIFIER-SHAPES
+Identifiers can have name shape (alphanumeric) or operator shape (symbols).
+The shape is purely lexical and does not determine behavior: what a name means
+depends on its declaration and on what the operation holds when it is reached.
+----- de -----
+Bezeichner können die Form eines Namens haben (Buchstaben und Ziffern) oder
+die eines Operators (Symbole). Die Form ist rein lexikalisch und legt kein
+Verhalten fest: Was ein Name bedeutet, hängt von seiner Deklaration ab und
+davon, was die Operation hält, wenn er erreicht wird.
+
+----- en ----- title generated-expressions.xml: tests-LET-BINDINGS
+Let Bindings
+----- de -----
+Bindungen mit let
+
+----- en ----- para generated-expressions.xml: tests-LET-BINDINGS
+Let bindings introduce local variables. The syntax is let followed by a name
+and a value expression (no equals sign). Multiple statements are separated by
+colons or newlines.
+----- de -----
+Bindungen mit let führen lokale Variablen ein. Geschrieben wird let, danach
+ein Name und ein Ausdruck für den Wert (ohne Gleichheitszeichen). Mehrere
+Anweisungen werden durch Doppelpunkte oder Zeilenumbrüche getrennt.
+
+----- en ----- title generated-expressions.xml: category-TUPLES
+Tuples and Function Values
+----- de -----
+Tupel und Funktionen als Werte
+
+----- en ----- para generated-expressions.xml: category-TUPLES
+A tuple is a value: an anonymous record written in parentheses. Its components
+may carry labels, and its type is written the same way, <literal>(int,
+String)</literal>. The empty tuple <literal>()</literal> is the type of no
+value, which a routine without a result answers. Functions are values too: a
+name bound to a function, or a method bound to its receiver, is called later
+like the function itself.
+----- de -----
+Ein Tupel ist ein Wert: ein anonymer Record, in runden Klammern geschrieben.
+Seine Komponenten dürfen Namen tragen, und sein Typ wird ebenso geschrieben,
+<literal>(int, String)</literal>. Das leere Tupel <literal>()</literal> ist
+der Typ für „kein Wert“; ihn liefert eine Routine ohne Ergebnis. Auch
+Funktionen sind Werte: Ein Name, der an eine Funktion gebunden ist, oder eine
+Methode, die an ihren Empfänger gebunden ist, wird später aufgerufen wie die
+Funktion selbst.
+
+----- en ----- title generated-expressions.xml: tests-TUPLE-VALUES
+Tuples
+----- de -----
+Tupel
+
+----- en ----- para generated-expressions.xml: tests-TUPLE-VALUES
+A labelled component is read by its label. Unlabelled components are reached
+by decomposition, <literal>let (a, b) t</literal>; a tuple is not an array and
+has no indexing. A routine returns several values as a tuple.
+----- de -----
+Eine benannte Komponente wird über ihren Namen gelesen. An Komponenten ohne
+Namen kommt man, indem man das Tupel zerlegt, <literal>let (a, b) t</literal>;
+ein Tupel ist kein Array und wird nicht indiziert. Eine Routine gibt mehrere
+Werte als Tupel zurück.
+
+----- en ----- title generated-expressions.xml: tests-TUPLE-APPLICATION
+Applying a Bound Tuple
+----- de -----
+Ein gebundenes Tupel anwenden
+
+----- en ----- para generated-expressions.xml: tests-TUPLE-APPLICATION
+A tuple bound to a name stands for its components where it is applied:
+<literal>f args</literal> calls f with them, and
+<literal>Point(args)</literal> builds the record from them. Its components are
+evaluated once, when it is bound.
+----- de -----
+Ein Tupel, das an einen Namen gebunden ist, steht dort, wo es angewendet wird,
+für seine Komponenten: <literal>f args</literal> ruft f mit ihnen auf, und
+<literal>Point(args)</literal> baut den Record aus ihnen. Seine Komponenten
+werden einmal ausgewertet, beim Binden.
+
+----- en ----- title generated-expressions.xml: tests-FUNCTION-VALUES
+Functions as Values
+----- de -----
+Funktionen als Werte
+
+----- en ----- para generated-expressions.xml: tests-FUNCTION-VALUES
+<literal>let g twice</literal> binds the function at compile time and costs
+nothing; <literal>g(21)</literal> is a direct call. <literal>x.m</literal>
+without a tuple is the method bound to its receiver. Where a delegate type is
+declared, a named function becomes a closure value, chosen by the delegate's
+signature.
+----- de -----
+<literal>let g twice</literal> bindet die Funktion beim Kompilieren und kostet
+nichts; <literal>g(21)</literal> ist ein direkter Aufruf.
+<literal>x.m</literal> ohne Tupel ist die an ihren Empfänger gebundene
+Methode. Wo ein Delegattyp deklariert ist, wird eine benannte Funktion zu
+einem Closure-Wert, ausgewählt nach der Signatur des Delegaten.
+
+----- en ----- title generated-expressions.xml: category-COMPARISON-OPERATORS
+Comparison Operators
+----- de -----
+Vergleichsoperatoren
+
+----- en ----- para generated-expressions.xml: category-COMPARISON-OPERATORS
+Comparison operators compare two values and return a boolean result.
+----- de -----
+Vergleichsoperatoren vergleichen zwei Werte und geben ein boolesches Ergebnis
+zurück.
+
+----- en ----- title generated-expressions.xml: tests-EQUALITY
+Equality
+----- de -----
+Gleichheit
+
+----- en ----- para generated-expressions.xml: tests-EQUALITY
+The equality operator (=) tests if two values are equal. The inequality
+operator (not equal to) tests if two values are different.
+----- de -----
+Der Gleichheitsoperator (=) prüft, ob zwei Werte gleich sind. Der
+Ungleichheitsoperator (nicht gleich) prüft, ob zwei Werte verschieden sind.
+
+----- en ----- title generated-expressions.xml: tests-RELATIONAL
+Relational Operators
+----- de -----
+Relationale Operatoren
+
+----- en ----- para generated-expressions.xml: tests-RELATIONAL
+Relational operators compare the ordering of values.
+----- de -----
+Relationale Operatoren vergleichen, wie zwei Werte angeordnet sind.
+
+----- en ----- title generated-expressions.xml: category-BOOLEAN-OPERATORS
+Boolean Operators
+----- de -----
+Boolesche Operatoren
+
+----- en ----- para generated-expressions.xml: category-BOOLEAN-OPERATORS
+Boolean operators combine boolean values.
+----- de -----
+Boolesche Operatoren verknüpfen boolesche Werte.
+
+----- en ----- title generated-expressions.xml: tests-BOOLEAN-NEGATION
+Boolean Negation
+----- de -----
+Boolesche Negation
+
+----- en ----- para generated-expressions.xml: tests-BOOLEAN-NEGATION
+The word operator <literal>not</literal> negates a boolean value. The tilde is
+the bitwise complement, which on a bool is the same. The exclamation mark is
+not negation in Scaly: it is the sigil of the thrown lifetime.
+----- de -----
+Der Wortoperator <literal>not</literal> negiert einen booleschen Wert. Die
+Tilde ist das bitweise Komplement, was bei einem bool dasselbe ist. Das
+Ausrufezeichen ist in Scaly keine Negation: Es ist die Marke für die
+Lebensdauer geworfener Werte.
+
+----- en ----- title generated-expressions.xml: tests-BOOLEAN-AND-OR
+Boolean And/Or
+----- de -----
+Boolesches Und/Oder
+
+----- en ----- para generated-expressions.xml: tests-BOOLEAN-AND-OR
+The operators <literal>and</literal> and <literal>or</literal> (also spelled
+<literal>&amp;&amp;</literal> and <literal>||</literal>) are declared by the
+standard library with a lazy right operand: the right side is evaluated only
+where the left one does not decide. The bitwise operators
+<literal>&amp;</literal>, <literal>|</literal> and <literal>xor</literal>
+combine two bools as well, and evaluate both sides.
+----- de -----
+Die Operatoren <literal>and</literal> und <literal>or</literal> (auch
+<literal>&amp;&amp;</literal> und <literal>||</literal> geschrieben)
+deklariert die Standardbibliothek mit einem verzögerten rechten Operanden: Die
+rechte Seite wird nur ausgewertet, wenn die linke nicht schon entscheidet. Die
+bitweisen Operatoren <literal>&amp;</literal>, <literal>|</literal> und
+<literal>xor</literal> verknüpfen zwei Werte vom Typ bool ebenfalls und werten
+beide Seiten aus.
+
+----- en ----- title generated-expressions.xml: category-BITWISE-OPERATORS
+Bitwise Operators
+----- de -----
+Bitweise Operatoren
+
+----- en ----- para generated-expressions.xml: category-BITWISE-OPERATORS
+Bitwise operators manipulate integer values at the bit level.
+----- de -----
+Bitweise Operatoren verändern ganzzahlige Werte auf der Ebene der Bits.
+
+----- en ----- title generated-expressions.xml: tests-BIT-SHIFTS
+Bit Shifts
+----- de -----
+Bits verschieben
+
+----- en ----- para generated-expressions.xml: tests-BIT-SHIFTS
+The left shift operator shifts bits to the left, effectively multiplying by
+powers of two. The right shift operator shifts bits to the right, effectively
+dividing by powers of two.
+----- de -----
+Der Operator für die Verschiebung nach links verschiebt Bits nach links; das
+wirkt wie eine Multiplikation mit Zweierpotenzen. Der Operator für die
+Verschiebung nach rechts verschiebt Bits nach rechts; das wirkt wie eine
+Division durch Zweierpotenzen.
+
+----- en ----- title generated-expressions.xml: category-LAMBDAS
+Lambdas
+----- de -----
+Lambdas
+
+----- en ----- para generated-expressions.xml: category-LAMBDAS
+A lambda is an anonymous function written with a backslash: <literal>\params:
+body</literal>. Parameters are space-separated. A lambda bound to a name and
+applied to arguments is monomorphized at the call site for those argument
+types, so the same lambda works at any argument type.
+----- de -----
+Ein Lambda ist eine anonyme Funktion, geschrieben mit einem umgekehrten
+Schrägstrich: <literal>\params: body</literal>. Parameter werden durch Leerzeichen getrennt.
+Ein Lambda, das an einen Namen gebunden ist und auf Argumente angewendet wird,
+wird an der Aufrufstelle für deren Typen monomorphisiert; dasselbe Lambda
+funktioniert deshalb mit jedem Argumenttyp.
+
+----- en ----- title generated-expressions.xml: tests-LAMBDA-APPLICATION
+Lambda Application
+----- de -----
+Ein Lambda anwenden
+
+----- en ----- para generated-expressions.xml: tests-LAMBDA-APPLICATION
+A lambda bound to a name can be called like a function.
+----- de -----
+Ein Lambda, das an einen Namen gebunden ist, wird aufgerufen wie eine
+Funktion.
+
+----- en ----- title generated-expressions.xml: tests-LAMBDA-CAPTURES
+Captures
+----- de -----
+Eingefangene Werte
+
+----- en ----- para generated-expressions.xml: tests-LAMBDA-CAPTURES
+A lambda captures enclosing variables by value. The captured value is fixed
+when the lambda is applied.
+----- de -----
+Ein Lambda fängt umgebende Variablen als Wert ein. Der eingefangene Wert steht
+fest, sobald das Lambda angewendet wird.
+
+----- en ----- title generated-expressions.xml: tests-LAMBDA-BLOCK-CAPTURES
+Captures in Braced Bodies
+----- de -----
+Einfangen in Rümpfen mit geschweiften Klammern
+
+----- en ----- para generated-expressions.xml: tests-LAMBDA-BLOCK-CAPTURES
+Capture discovery reaches inside a braced body, and a body-local binding that
+shadows an enclosing name is the local, not a capture.
+----- de -----
+Die Suche nach einzufangenden Variablen reicht in einen Rumpf mit geschweiften
+Klammern hinein. Eine Bindung im Rumpf, die einen umgebenden Namen verdeckt,
+ist die lokale Variable und wird nicht eingefangen.
+
+----- en ----- title generated-expressions.xml: tests-LAMBDA-EMBEDDED
+Embedded Calls
+----- de -----
+Aufrufe innerhalb von Ausdrücken
+
+----- en ----- para generated-expressions.xml: tests-LAMBDA-EMBEDDED
+A lambda call may appear anywhere inside a larger expression, not only as the
+whole right-hand side of a binding. Like every application, each call takes
+its arguments before the operators around it combine.
+----- de -----
+Der Aufruf eines Lambdas darf überall in einem größeren Ausdruck stehen, nicht
+nur als ganze rechte Seite einer Bindung. Wie bei jeder Anwendung nimmt jeder
+Aufruf seine Argumente, bevor sich die Operatoren um ihn herum verbinden.
+
+----- en ----- title generated-expressions.xml: tests-LAMBDA-DELEGATES
+Delegate Values
+----- de -----
+Delegaten als Werte
+
+----- en ----- para generated-expressions.xml: tests-LAMBDA-DELEGATES
+A <literal>delegate</literal> names a function type. A non-capturing lambda
+assigned to a delegate-typed binding is a function-pointer value that can be
+passed to a function and called indirectly. A lambda literal may also be
+passed straight to a delegate parameter, and so may a named function.
+----- de -----
+Ein <literal>delegate</literal> benennt einen Funktionstyp. Ein Lambda, das
+nichts einfängt und einer Bindung mit Delegattyp zugewiesen wird, ist ein
+Funktionszeiger; er lässt sich an eine Funktion übergeben und indirekt
+aufrufen. Auch ein Lambda-Literal kann direkt an einen Delegatparameter
+übergeben werden, und ebenso eine benannte Funktion.
+
+----- en ----- title generated-expressions.xml: tests-LAMBDA-CLOSURES
+Closures
+----- de -----
+Closures
+
+----- en ----- para generated-expressions.xml: tests-LAMBDA-CLOSURES
+A capturing lambda assigned to a delegate type is a true closure value
+carrying the captured variables. (Closures returned from a function escape
+onto the caller's region -- see the escaping-closure AOT regression test.)
+----- de -----
+Ein einfangendes Lambda, das einem Delegattyp zugewiesen wird, ist ein echter
+Closure-Wert und trägt die eingefangenen Variablen. (Closures, die eine
+Funktion zurückgibt, entkommen in die Region des Aufrufers – siehe den
+AOT-Regressionstest für entkommende Closures.)
+
+----- en ----- title generated-choose.xml: category-CHOOSE-EXPRESSIONS
+Choose Expressions
+----- de -----
+Ausdrücke mit choose
+
+----- en ----- para generated-choose.xml: category-CHOOSE-EXPRESSIONS
+Choose expressions pattern match on union types, allowing different code paths
+based on which variant is present.
+----- de -----
+Ausdrücke mit choose sind ein Mustervergleich über Union-Typen: Je nachdem,
+welche Variante vorliegt, läuft anderer Code.
+
+----- en ----- title generated-choose.xml: tests-CHOOSE-ON-VARIANTS
+Choose on Variant Construction
+----- de -----
+choose bei einer gerade konstruierten Variante
+
+----- en ----- para generated-choose.xml: tests-CHOOSE-ON-VARIANTS
+Choose can match directly on constructed variants.
+----- de -----
+choose kann direkt auf konstruierte Varianten angewendet werden.
+
+----- en ----- title generated-choose.xml: tests-CHOOSE-BINDING
+Choose with Binding
+----- de -----
+choose mit Bindung
+
+----- en ----- para generated-choose.xml: tests-CHOOSE-BINDING
+When a variant carries a value, the value can be bound to a name.
+----- de -----
+Trägt eine Variante einen Wert, kann er an einen Namen gebunden werden.
+
+----- en ----- title generated-choose.xml: tests-CHOOSE-MULTIPLE-WHEN
+Multiple When Clauses
+----- de -----
+Mehrere when-Klauseln
+
+----- en ----- para generated-choose.xml: tests-CHOOSE-MULTIPLE-WHEN
+Choose can have multiple when clauses to match different variants.
+----- de -----
+choose kann mehrere when-Klauseln haben, für jede Variante eine andere.
+
+----- en ----- title generated-choose.xml: category-OPTIONAL-TYPES
+Optional Types
+----- de -----
+Optionale Typen
+
+----- en ----- para generated-choose.xml: category-OPTIONAL-TYPES
+Optional types use null pointer optimization (NPO) for efficient
+representation.
+----- de -----
+Optionale Typen nutzen die Nullzeiger-Optimierung (null pointer optimization,
+NPO) und sind dadurch sparsam dargestellt.
+
+----- en ----- title generated-choose.xml: tests-IS-NULL-CHECK
+Is Null Check
+----- de -----
+Prüfen mit is null
+
+----- en ----- para generated-choose.xml: tests-IS-NULL-CHECK
+The is null expression checks if an optional value is None.
+----- de -----
+Der Ausdruck is null prüft, ob ein optionaler Wert None ist.
+
+----- en ----- title generated-choose.xml: tests-OPTIONAL-SUGAR
+Optional Type Sugar
+----- de -----
+Kurzschreibweise für optionale Typen
+
+----- en ----- para generated-choose.xml: tests-OPTIONAL-SUGAR
+T? is syntactic sugar for Option[T].
+----- de -----
+T? ist die Kurzschreibweise für Option[T].
+
+----- en ----- title generated-choose.xml: tests-GENERIC-OPTION
+Generic Option Types
+----- de -----
+Generische Option-Typen
+
+----- en ----- para generated-choose.xml: tests-GENERIC-OPTION
+Generic unions like Option[T] work with choose for pattern matching.
+----- de -----
+Generische Unions wie Option[T] funktionieren mit dem Mustervergleich durch
+choose.
+
+----- en ----- title generated-choose.xml: category-VARIANT-CONSTRUCTION
+Variant Construction
+----- de -----
+Varianten konstruieren
+
+----- en ----- para generated-choose.xml: category-VARIANT-CONSTRUCTION
+Union variants can be constructed explicitly using Type.Variant syntax.
+----- de -----
+Die Varianten einer Union lassen sich mit der Schreibweise Type.Variant
+ausdrücklich konstruieren.
+
+----- en ----- title generated-choose.xml: tests-VARIANT-CONSTRUCT
+Construct Variants
+----- de -----
+Varianten mit einem Wert
+
+----- en ----- para generated-choose.xml: tests-VARIANT-CONSTRUCT
+Variants are constructed with Type.Variant(value) syntax.
+----- de -----
+Varianten werden mit der Schreibweise Type.Variant(value) konstruiert.
+
+----- en ----- title generated-choose.xml: tests-VARIANT-IS
+Variant Is Expression
+----- de -----
+Prüfen einer Variante mit is
+
+----- en ----- para generated-choose.xml: tests-VARIANT-IS
+The is expression tests if a union value matches a variant.
+----- de -----
+Der Ausdruck mit is prüft, ob ein Union-Wert einer Variante entspricht.
+
+----- en ----- title generated-controlflow.xml: category-IF-EXPRESSIONS
+If Expressions
+----- de -----
+Ausdrücke mit if
+
+----- en ----- para generated-controlflow.xml: category-IF-EXPRESSIONS
+If expressions evaluate a condition and return one of two values.
+----- de -----
+Ausdrücke mit if werten eine Bedingung aus und geben einen von zwei Werten
+zurück.
+
+----- en ----- title generated-controlflow.xml: tests-IF-BASIC
+Basic If
+----- de -----
+Ein einfaches if
+
+----- en ----- para generated-controlflow.xml: tests-IF-BASIC
+The if expression takes a boolean condition and two branches.
+----- de -----
+Der Ausdruck mit if nimmt eine boolesche Bedingung und zwei Zweige.
+
+----- en ----- title generated-controlflow.xml: tests-IF-WITH-BINDINGS
+If with Bindings
+----- de -----
+if mit Bindungen
+
+----- en ----- para generated-controlflow.xml: tests-IF-WITH-BINDINGS
+If expressions can use values from let bindings.
+----- de -----
+Ausdrücke mit if können Werte aus let-Bindungen benutzen.
+
+----- en ----- title generated-controlflow.xml: tests-IF-ELSE-IF-STATEMENT
+Else-If Chains without a Final Else
+----- de -----
+Ketten aus else if ohne abschließendes else
+
+----- en ----- para generated-controlflow.xml: tests-IF-ELSE-IF-STATEMENT
+An if statement may chain an else if without a final else. Such a chain yields
+no value; when no condition holds, the statement falls through and any
+bindings keep their prior values. (Regression: the emitter used to merge the
+arms' values into a dead phi node that failed LLVM verification when the inner
+arm's value was computed inside its own branch.)
+----- de -----
+Eine if-Anweisung darf ein else if anhängen, ohne mit einem else zu enden.
+Eine solche Kette ergibt keinen Wert; trifft keine Bedingung zu, geht es
+hinter der Anweisung weiter, und alle Bindungen behalten ihre bisherigen
+Werte. (Regression: Der Emitter führte die Werte der Zweige früher in einem
+toten Phi-Knoten zusammen, an dem die Prüfung von LLVM scheiterte, wenn der
+Wert des inneren Zweigs erst innerhalb dieses Zweigs berechnet wurde.)
+
+----- en ----- title generated-controlflow.xml: category-WHILE-LOOPS
+While Loops
+----- de -----
+while-Schleifen
+
+----- en ----- para generated-controlflow.xml: category-WHILE-LOOPS
+While loops repeat as long as a condition is true.
+----- de -----
+while-Schleifen wiederholen sich, solange eine Bedingung wahr ist.
+
+----- en ----- title generated-controlflow.xml: tests-WHILE-BASIC
+Basic While
+----- de -----
+Eine einfache while-Schleife
+
+----- en ----- para generated-controlflow.xml: tests-WHILE-BASIC
+A while loop evaluates its body repeatedly while the condition is true.
+----- de -----
+Eine while-Schleife wertet ihren Rumpf immer wieder aus, solange die Bedingung
+wahr ist.
+
+----- en ----- title generated-controlflow.xml: tests-WHILE-ACCUMULATION
+While with Accumulation
+----- de -----
+Mit while aufsummieren
+
+----- en ----- para generated-controlflow.xml: tests-WHILE-ACCUMULATION
+While loops can accumulate values across iterations.
+----- de -----
+while-Schleifen können Werte über ihre Iterationen hinweg ansammeln.
+
+----- en ----- title generated-controlflow.xml: category-FOR-LOOPS
+For Loops
+----- de -----
+for-Schleifen
+
+----- en ----- para generated-controlflow.xml: category-FOR-LOOPS
+For loops iterate over a range of integers.
+----- de -----
+for-Schleifen durchlaufen einen Bereich ganzer Zahlen.
+
+----- en ----- title generated-controlflow.xml: tests-FOR-BASIC
+Basic For
+----- de -----
+Eine einfache for-Schleife
+
+----- en ----- para generated-controlflow.xml: tests-FOR-BASIC
+A for loop iterates from 0 to n-1 where n is the range expression.
+----- de -----
+Eine for-Schleife läuft von 0 bis n-1, wobei n der Ausdruck für den Bereich
+ist.
+
+----- en ----- title generated-controlflow.xml: tests-FOR-ACCUMULATION
+For with Accumulation
+----- de -----
+Mit for aufsummieren
+
+----- en ----- para generated-controlflow.xml: tests-FOR-ACCUMULATION
+For loops can accumulate values using the loop variable.
+----- de -----
+for-Schleifen können mit der Schleifenvariablen Werte ansammeln.
+
+----- en ----- title generated-controlflow.xml: category-BREAK-CONTINUE
+Break and Continue
+----- de -----
+break und continue
+
+----- en ----- para generated-controlflow.xml: category-BREAK-CONTINUE
+Break exits a loop early, continue skips to the next iteration.
+----- de -----
+break verlässt eine Schleife vorzeitig, continue springt zur nächsten Runde.
+
+----- en ----- title generated-controlflow.xml: tests-BREAK-STATEMENTS
+Break Statements
+----- de -----
+Anweisungen mit break
+
+----- en ----- para generated-controlflow.xml: tests-BREAK-STATEMENTS
+Break exits the innermost enclosing loop.
+----- de -----
+break verlässt die innerste umgebende Schleife.
+
+----- en ----- title generated-controlflow.xml: tests-CONTINUE-STATEMENTS
+Continue Statements
+----- de -----
+Anweisungen mit continue
+
+----- en ----- para generated-controlflow.xml: tests-CONTINUE-STATEMENTS
+Continue skips the rest of the current iteration and continues with the next.
+----- de -----
+continue überspringt den Rest der laufenden Runde und macht mit der nächsten
+weiter.
+
+----- en ----- title generated-controlflow.xml: tests-NESTED-LOOPS
+Nested Loops
+----- de -----
+Verschachtelte Schleifen
+
+----- en ----- para generated-controlflow.xml: tests-NESTED-LOOPS
+By default break and continue affect only the innermost loop.
+----- de -----
+Ohne weitere Angabe wirken break und continue nur auf die innerste Schleife.
+
+----- en ----- title generated-controlflow.xml: tests-LABELED-LOOPS
+Labeled Break and Continue
+----- de -----
+break und continue mit Marke
+
+----- en ----- para generated-controlflow.xml: tests-LABELED-LOOPS
+A loop may carry a label written <literal>label NAME</literal> after its
+colon. From within a nested loop, <literal>break loop NAME</literal> exits the
+named loop and <literal>continue loop NAME</literal> jumps to its next
+iteration, rather than acting on the innermost loop.
+----- de -----
+Eine Schleife kann nach ihrem Doppelpunkt eine Marke tragen, geschrieben
+<literal>label NAME</literal>. Aus einer verschachtelten Schleife heraus
+verlässt <literal>break loop NAME</literal> die so benannte Schleife, und
+<literal>continue loop NAME</literal> springt zu deren nächster Runde, statt
+auf die innerste Schleife zu wirken.
+
+----- en ----- title generated-controlflow.xml: category-REPEAT-LOOPS
+Repeat Loops
+----- de -----
+repeat-Schleifen
+
+----- en ----- para generated-controlflow.xml: category-REPEAT-LOOPS
+A repeat loop runs its body forever and exits only through break (or return).
+Because break is the only way out, a break carrying a value (<literal>break
+v</literal>) makes the repeat an expression that yields that value.
+----- de -----
+Eine repeat-Schleife führt ihren Rumpf endlos aus und wird nur durch break
+(oder return) verlassen. Weil break der einzige Ausgang ist, macht ein break
+mit einem Wert (<literal>break v</literal>) das repeat zu einem Ausdruck, der
+diesen Wert ergibt.
+
+----- en ----- title generated-controlflow.xml: tests-REPEAT-BASIC
+Repeat and Break Value
+----- de -----
+repeat und der Wert von break
+
+----- en ----- para generated-controlflow.xml: tests-REPEAT-BASIC
+The value of a repeat expression is the operand of the break that exits it.
+----- de -----
+Der Wert eines repeat-Ausdrucks ist der Operand des break, das ihn verlässt.
+
+----- en ----- title generated-controlflow.xml: category-VAR-SET
+Mutable Variables
+----- de -----
+Veränderliche Variablen
+
+----- en ----- para generated-controlflow.xml: category-VAR-SET
+A binding introduced with var may be assigned a new value; one introduced with
+let may not. The assignment is written <literal>target := source</literal>, in
+the Algol tradition, and is a statement of its own: it introduces no name and
+is never part of a condition. The equals sign always compares.
+----- de -----
+Einer mit var eingeführten Bindung kann ein neuer Wert zugewiesen werden,
+einer mit let eingeführten nicht. Die Zuweisung wird nach der Tradition von
+Algol <literal>target := source</literal> geschrieben und ist eine eigene
+Anweisung: Sie führt keinen Namen ein und ist nie Teil einer Bedingung. Das
+Gleichheitszeichen vergleicht immer.
+
+----- en ----- title generated-controlflow.xml: tests-VAR-BASIC
+Var and Assignment
+----- de -----
+var und die Zuweisung
+
+----- en ----- para generated-controlflow.xml: tests-VAR-BASIC
+Var creates a mutable variable, and <literal>:=</literal> assigns it.
+----- de -----
+var erzeugt eine veränderliche Variable, und <literal>:=</literal> weist ihr
+einen Wert zu.

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Das Repository und seine Tests – Das pdf-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das pdf-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-project.html" title="Kapitel 2. In ein Projekt">
+<link rel="next" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-tests.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das pdf-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 3. Das Repository und seine Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-project.html" title="Kapitel 2. In ein Projekt"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das pdf-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-install.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-tests.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="install-tests" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Das Repository und seine Tests</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-tests.html#install-tests-clone"><span class="label">3.1. </span>Das Repository holen</a></li>
+<li class="section"><a href="install-tests.html#install-tests-run"><span class="label">3.2. </span>Die Tests ausführen</a></li>
+<li class="section"><a href="install-tests.html#install-tests-examples"><span class="label">3.3. </span>Die Programme dieser Bücher</a></li>
+<li class="section"><a href="install-tests.html#install-tests-newer"><span class="label">3.4. </span>Ein neuerer Stand, und das Entfernen</a></li>
+</ol>
+</nav>
+<p class="para">Um das Paket zu benutzen, braucht niemand das Repository: Was ein
+    Programm braucht, holt das Werkzeug. Das Repository ist für alle da,
+    die sehen wollen, dass das Paket auf ihrem Rechner funktioniert, die
+    seine Quellen neben diesen Büchern lesen oder die es ändern wollen. Dieses
+    Kapitel holt das Repository und führt aus, was es mitbringt; von da an
+    übernimmt das <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
+<section id="install-tests-clone" class="section">
+<h2 class="title"><span class="label">3.1. </span>Das Repository holen</h2>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/pdf.git
+<span class="k">cd</span> pdf</code></pre>
+<p class="para"><span id="install-tests-clone-indexterm-1" class="indexterm"></span>Ein Klon enthält das Paket in
+      <code class="filename">packages/<wbr>pdf<span class="nb">/0</span>.2.0/</code>, seine Tests in
+      <code class="filename">tests/</code>, zwei Werkzeuge in
+      <code class="filename">tools/</code> und diese Bücher in
+      <code class="filename">book/</code>. Das Paket selbst umfasst rund
+      fünfeinhalbtausend Zeilen.</p>
+</section>
+<section id="install-tests-run" class="section">
+<h2 class="title"><span class="label">3.2. </span>Die Tests ausführen</h2>
+<p class="para"><span id="install-tests-run-indexterm-1" class="indexterm"></span><span id="install-tests-run-indexterm-2" class="indexterm"></span>Ein einziges Skript baut alles und führt es aus:</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh</code></pre>
+<p class="para">Das Skript braucht das Werkzeug <b class="command">scaly</b>, das
+      im <code class="envar system">PATH</code> steht oder ihm als Argument
+      oder in der Variablen <code class="envar">SCALY</code> genannt wird, eine Shell
+      und, für eine seiner Prüfungen, python3. Es baut die zwanzig Testprogramme,
+      führt jedes aus und vergleicht die eine Zeile, die es ausgibt, mit
+      der Zeile, die das Programm erwartet. Dann prüft es, dass die
+      Breitentabelle der Standardschriften dem entspricht, was ihr
+      Generator schreibt, dass keine veröffentlichte Version des Pakets
+      geändert wurde und dass diese letzte Prüfung die Wahrheit sagt;
+      das probiert es in eigenen temporären Repositorys aus. Das Ganze dauert ein paar
+      Sekunden. Eine Zeile zählt, was bestanden hat und was
+      fehlgeschlagen ist: <code class="literal">pdf:</code>, eine Zahl und
+      <code class="literal">PASS</code>, eine Zahl und <code class="literal">FAIL</code>; ohne
+      Fehlschlag ist sie die letzte Zeile, und der Status ist 0.</p>
+<p class="para"><span id="install-tests-run-indexterm-3" class="indexterm"></span>Die Prüfung der veröffentlichten Versionen fragt das Repository
+      im Netz, was veröffentlicht ist. Wenn sie das nicht kann – weil es
+      kein Netz gibt oder weil die Kopie der Dateien kein Git-Repository
+      ist –, gibt das Skript eine Zeile aus, die mit
+      <code class="literal">SKIP publish <span class="nb">--c</span>heck</code> beginnt und den Grund nennt,
+      und zählt eine Prüfung weniger: 22, wenn sie übersprungen wurde, 23,
+      wenn sie fragen konnte. Das ist kein Fehlschlag.</p>
+<p class="para">Ein Test, der fehlschlägt, wird unter der Zählung genannt,
+      zusammen mit dem, was er anstelle des Erwarteten ausgegeben hat. Die
+      meisten Tests geben unter anderem die Länge des PDF aus, das sie
+      erzeugt haben, und die Summe seiner Bytes: Das Paket schreibt für
+      dieselben Aufrufe auf jedem Rechner dieselben Bytes. Eine Zahl, die
+      bei Ihnen anders lautet, ist deshalb eine Meldung an das Repository
+      wert, mitsamt der Zeile.</p>
+</section>
+<section id="install-tests-examples" class="section">
+<h2 class="title"><span class="label">3.3. </span>Die Programme dieser Bücher</h2>
+<p class="para"><span id="install-tests-examples-indexterm-1" class="indexterm"></span>Jedes Programm, das diese Bücher zeigen, liegt unter
+      <code class="filename">book<span class="nb">/e</span>xamples/</code>, mit einem Verzeichnis für jedes
+      Kapitel. Ein Skript baut sie alle, führt sie aus und vergleicht, was
+      sie ausgeben und welche Dateien sie schreiben, mit dem, was die
+      Bücher zeigen:</p>
+<pre class="programlisting">
+<code class="language-sh">book/examples/run.sh</code></pre>
+<p class="para">Es braucht das Werkzeug und python3 und dauert deutlich weniger
+      als eine Minute. Es zählt wie die Tests, in einer Zeile, die mit
+      <code class="literal">examples:</code> beginnt. Einer seiner Befehle baut ein
+      Programm so, wie es der erste Build eines Benutzers tut, und setzt
+      voraus, dass der Klon ein Git-Repository ist; in einer Kopie ohne
+      git wird er namentlich übersprungen. Die Programme sind ein guter
+      Ausgangspunkt: Jedes ist vollständig, und
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>02-<wbr>first/<wbr>first<wbr>.scaly</code> ist das
+      erste des <cite class="citetitle">Benutzerhandbuchs</cite>.</p>
+</section>
+<section id="install-tests-newer" class="section">
+<h2 class="title"><span class="label">3.4. </span>Ein neuerer Stand, und das Entfernen</h2>
+<p class="para"><b class="command">gi<span class="nb">t p</span>ull</b> holt in den Klon, was das Repository
+      inzwischen hat; führen Sie danach die Tests noch einmal aus. Ein
+      eigenes Programm benutzt den Klon nicht, solange Sie keine Kopie und
+      keinen Link in sein Projekt legen
+      (<a class="xref" href="install-project.html#install-project-copy">Abschnitt 2.4</a>): Was das Werkzeug dafür
+      geholt hat, liegt an einem anderen Ort und wird mit
+      <b class="command">scal<span class="nb">y u</span>pdate</b> erneuert
+      (<a class="xref" href="install-project.html#install-project-newer">Abschnitt 2.3</a>). Um den Klon zu entfernen,
+      löschen Sie sein Verzeichnis; nirgendwo sonst liegt etwas
+      davon.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-project.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. In ein Projekt</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>
