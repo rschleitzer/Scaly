@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 11. Indexing a Book</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 11. Indexing a Book</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="limits.html" title="Chapter 12. What Is Not There"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -337,7 +337,7 @@ year.&#60;/<span class="t">para</span>&#62;
         itself to that: an example asks the tool of <a class="xref" href="indexing.html#indexing-terminal">Section 11.6</a> about the book's own chapters
         whenever the examples are run.</p>
 <pre class="screen">
-$ python3 tools/index.py --wrong book/dazy-book.xml
+$ python3 tools/index.py --wrong --book book-user book/dazy-book.xml
   the kinds it says: alike
   lines of another kind than "alike": none
   of the lines that are alike, two notions beside each other: none -- every
@@ -925,7 +925,7 @@ lines whose terms do not write them alike (with markup and without, or in
     another element): 0</pre>
 <p class="para">It says how many terms, lines and places the index has, and
       then every measure with the lines it is said of, in the words of
-      the panel. Five options make it say less or more:</p>
+      the panel. Six options make it say less or more:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -966,6 +966,18 @@ lines whose terms do not write them alike (with markup and without, or in
             says it, a line under a primary with the primary and a
             comma before it. An entry the index has not is a message
             and the status 1.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--b</span>ook</code> <var class="replaceable">id</var></dt>
+<dd class="listitem"><p class="para"><span id="indexing-terminal-indexterm-2" class="indexterm"></span>Of a set of books, the one book that has this
+            <code class="code">xml:id</code>. A set has an index for each of its
+            books, made of the terms of that book, and the script
+            measures each by itself: without the option one book after
+            the other, each under a line with its title and its ID;
+            <code class="option"><span class="nb">--w</span>rong</code> then has the ID of the book behind
+            a second tab. The panel of the application does not divide
+            a set so (<a class="xref" href="indexing.html#indexing-not">Section 11.9</a>).</p>
 </dd>
 </div>
 </dl>
@@ -1141,6 +1153,20 @@ with the terms shown, the index is page 5 of 5, and a click on the number
 <li class="listitem"><p class="para">There is one index. DocBook can tell several apart by a
           <code class="code">type</code> of the terms; here every term is a line of
           the one.</p>
+</li>
+<li class="listitem"><p class="para"><span id="indexing-not-indexterm-1" class="indexterm"></span>The index beside the pages does not know the books of a set.
+          It files the terms of all books as one index. That is the
+          index a <code class="tag">setindex</code> prints, line for line. Where each
+          book has an <code class="tag">index</code> of its own, it is the index of
+          none of them: a word that two books index is one line with
+          the places of both, and what is measured is the set. Two
+          words that stand in different books are then called alike,
+          and a line with four places in each of two books has too
+          many. A secondary that is alone in its book, and a
+          <span class="quote">“see”</span> that leads to an entry only another book
+          has, are not said. For the index of one book, ask the script
+          (<code class="option"><span class="nb">--b</span>ook</code>, <a class="xref" href="indexing.html#indexing-terminal">Section 11.6</a>): it says of the terms of one
+          book what the printed index of that book has.</p>
 </li>
 <li class="listitem"><p class="para">The <code class="code">zone</code> of a term is counted and kept, not
           made or changed in the card.</p>

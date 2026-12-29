@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. Spelling – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-document.html" title="Part II. The Document">
+<link rel="prev" href="dev-session.html" title="Chapter 7. The Session">
+<link rel="next" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-document.html">Part II. The Document</a></li><li><span aria-current="page">Chapter 8. Spelling</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-session.html" title="Chapter 7. The Session"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-document.html" title="Part II. The Document"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-spelling" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>Spelling</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-spelling.html#dev-spelling-dictionary"><span class="label">8.1. </span>A Dictionary Read</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-word"><span class="label">8.2. </span>Whether a Word Is Right</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-suggest"><span class="label">8.3. </span>What Might Be Meant</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-words"><span class="label">8.4. </span>The Words of a Document</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-kept"><span class="label">8.5. </span>The Words Kept</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-given"><span class="label">8.6. </span>How a Dictionary Gets There</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-must"><span class="label">8.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-spelling.html#dev-spelling-marks"><span class="label">8.7.1. </span>Whatever decides over a word besides the tree is in the marks, or counts spell_rules up</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-changed"><span class="label">8.7.2. </span>Whatever changes the tree other than through a step says that more than a text changed</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-paragraph"><span class="label">8.7.3. </span>No word reaches across the end of a paragraph, and nothing a word is asked with does</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-round"><span class="label">8.7.4. </span>A new rule gets a round in the test that holds the words kept against all words looked up</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-forget"><span class="label">8.7.5. </span>A dictionary or a word more forgets the answers remembered and the words kept</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-stem"><span class="label">8.7.6. </span>A dictionary's question leaves its switches as they were, and nothing stands between strip and listed</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-unknown"><span class="label">8.7.7. </span>What a file asks and the reader does not do is named, never passed over</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-apart"><span class="label">8.7.8. </span>The names that are a whole while the pages leave them out part words</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-held"><span class="label">8.7.9. </span>The reader is held against words whose answer is known, and a change to it against the lists of a real dictionary</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-tests"><span class="label">8.8. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-spelling-indexterm-1" class="indexterm"></span><span id="dev-spelling-indexterm-2" class="indexterm"></span>The spelling is two things that know little of each other. A
+    dictionary -- the type <code class="classname">Spell</code> in
+    <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Spell<wbr>.scaly</code> -- reads
+    the two files a free spelling dictionary is written as and says of a
+    word whether it is right and what might have been meant; it knows
+    nothing of documents. The session
+    (<code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Session<wbr>.scaly</code>, the
+    stretch headed "spelling") walks the document, decides what in it
+    is a word and of which language, asks a dictionary, and keeps the
+    words that are not right so that a key does not look up every word
+    of a book again. What a writer sees of it is in
+    <a class="xref" href="find-spell.html#spell">Section 9.3, “Spelling” in <cite>User's Guide</cite></a>; what an editor is asked, in
+    <a class="xref" href="editor-api.html#editor-api-find">Section 23.10, “Finding and Spelling” in <cite>User's Guide</cite></a>.</p>
+<section id="dev-spelling-dictionary" class="section">
+<h2 class="title"><span class="label">8.1. </span>A Dictionary Read</h2>
+<p class="para"><span id="dev-spelling-dictionary-indexterm-1" class="indexterm"></span>The format is the one of Hunspell: a list of words, each with
+      the flags of the rules it takes (the <code class="filename made">.dic</code>
+      file), and the rules (the <code class="filename made">.aff</code> file) --
+      the endings and beginnings a flag stands for, which words go
+      together to one, how capitals are read.
+      <code class="methodname">Spell.load</code> is given the bytes of both and
+      a page of memory, and answers a dictionary or null with the reason
+      in <code class="literal">status</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Why it is not loaded</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">L_ENCODING</code></td>
+<td class="entry"><code class="literal">SET</code> names a coding other than UTF-8, ISO8859-1 and ISO8859-15</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">L_FLAGS</code></td>
+<td class="entry"><code class="literal">FLAG</code> names a way of writing flags other than <code class="literal">long</code>, <code class="literal">num</code> and <code class="literal">UTF<span class="nb">-8</span></code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">L_ALIAS</code></td>
+<td class="entry">the flags are numbered sets (<code class="literal">AF</code>): every word would be read with the wrong rules</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">L_EMPTY</code></td>
+<td class="entry">no word in it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="methodname">Spell<wbr>.read_<wbr>rules</code> goes through the
+      rules twice. How the bytes are read and how flags are written
+      stands somewhere in the file and holds for all of it, so the first
+      pass reads every line byte for byte and looks only for
+      <code class="literal">SET</code>, <code class="literal">FLAG</code> and
+      <code class="literal">AF</code>; the second reads with the coding found and
+      hands every line that is no comment to
+      <code class="methodname">Spell.rule</code>.</p>
+<p class="para">A dictionary of a quarter of a million words is not a quarter
+      of a million objects. All characters -- of the words, and of what
+      the rules strip, add and ask -- are in one array,
+      <code class="property">chars</code>; all flags in another,
+      <code class="property">flags</code>; a word is four numbers
+      (<code class="property">word_at</code>, <code class="property">word_length</code>,
+      <code class="property">word_flags</code>,
+      <code class="property">word_flag_<wbr>count</code>), found through
+      <code class="property">table</code>, a hash table with open addressing that
+      <code class="methodname">Spell<wbr>.read_<wbr>words</code> makes twice as large as
+      the file has lines, and some eight thousand slots more for the words a user adds. A flag is one number whatever way the file writes it:
+      the character, two characters in one number, or the number
+      itself.</p>
+<p class="para">A rule is an ending or a beginning: the flag it belongs to
+      (<code class="property">affix_flag</code>), what it takes from the word
+      (<code class="property">affix_<wbr>strip</code>), what it adds
+      (<code class="property">affix_add</code>), what the word must be for it
+      (<code class="property">affix_<wbr>condition</code>, with
+      <code class="property">affix_<wbr>places</code> the number of characters that
+      asks), whether it goes together with rules of the other kind
+      (<code class="property">affix_<wbr>cross</code>), and flags of its own
+      (<code class="property">affix_<wbr>flags</code>). The rules are chained by the
+      character their addition ends with, for an ending, or begins
+      with, for a beginning (<code class="property">suffix_head</code>,
+      <code class="property">prefix_head</code>: 256 chains each and a 257th of
+      those that add nothing), so that a word is asked only about the
+      rules that can have made it.</p>
+<p class="para"><span id="dev-spelling-dictionary-indexterm-2" class="indexterm"></span>What <code class="methodname">Spell.rule</code> does with a line:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Understood</dt>
+<dd class="listitem"><p class="para"><code class="literal">SFX</code> and <code class="literal">PFX</code> with
+            conditions and with flags of their own; one beginning and
+            one ending to a word, and for a word that stands alone an
+            ending on an ending. <code class="literal">NEEDAFFIX</code> (also
+            written <code class="literal">PSEUDOROOT</code>),
+            <code class="literal">CIRCUMFIX</code>,
+            <code class="literal">FORBIDDENWORD</code>,
+            <code class="literal">KEEPCASE</code>, <code class="literal">FULLSTRIP</code>.
+            <code class="literal">COMPOUNDFLAG</code>,
+            <code class="literal">COMPOUNDBEGIN</code>,
+            <code class="literal">COMPOUNDMIDDLE</code>,
+            <code class="literal">COMPOUNDEND</code> (or
+            <code class="literal">COMPOUNDLAST</code>),
+            <code class="literal">COMPOUNDPERMITFLAG</code>,
+            <code class="literal">COMPOUNDFORBIDFLAG</code>,
+            <code class="literal">ONLYINCOMPOUND</code>,
+            <code class="literal">COMPOUNDMIN</code>,
+            <code class="literal">COMPOUNDWORDMAX</code>,
+            <code class="literal">CHECKCOMPOUNDCASE</code>.
+            <code class="literal">CHECKSHARPS</code>. <code class="literal">BREAK</code>.
+            For suggestions: <code class="literal">TRY</code>,
+            <code class="literal">REP</code>, <code class="literal">MAP</code>,
+            <code class="literal">NOSUGGEST</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Read over</dt>
+<dd class="listitem"><p class="para">what names the file or tunes a program that is not this
+            one: <code class="literal">LANG</code>, <code class="literal">NAME</code>,
+            <code class="literal">VERSION</code>, <code class="literal">HOME</code>,
+            <code class="literal">KEY</code>, <code class="literal">WORDCHARS</code>,
+            <code class="literal">MAXNGRAMSUGS</code>,
+            <code class="literal">MAXCPDSUGS</code>, <code class="literal">MAXDIFF</code>,
+            <code class="literal">ONLYMAXDIFF</code>,
+            <code class="literal">NOSPLITSUGS</code>,
+            <code class="literal">SUGSWITHDOTS</code>. None of them decides
+            whether a word is right.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Not understood, and named</dt>
+<dd class="listitem"><p class="para">everything else
+            (<code class="methodname">Spell<wbr>.not_<wbr>understood</code>): its name is
+            kept in <code class="property">unknown</code>, once, and
+            <code class="methodname">Spell<wbr>.not_<wbr>understood_<wbr>names</code> says
+            them. Among the free dictionaries that is mostly
+            <code class="literal">COMPOUNDRULE</code> (rules for whole compounds),
+            the patterns at the joints of compounds, and
+            <code class="literal">ICONV</code>, which converts what is typed
+            before it is looked up.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">One thing is done while the words are read. A word with a
+      capital inside ("iPod") is right written all in capitals, and the
+      way from "IPOD" back to it does not exist: small it is "ipod",
+      with one capital "Ipod", and neither is listed. So
+      <code class="methodname">Spell<wbr>.read_<wbr>words</code> enters such a word a
+      second time in the form with one capital, with the flag
+      <code class="constant">ONLY_CAPITALS</code>, which
+      <code class="methodname">Spell<wbr>.accepts</code> takes only while a word all
+      in capitals is asked about. These hidden words are not counted by
+      <code class="methodname">Spell<wbr>.words</code>.</p>
+</section>
+<section id="dev-spelling-word" class="section">
+<h2 class="title"><span class="label">8.2. </span>Whether a Word Is Right</h2>
+<p class="para"><span id="dev-spelling-word-indexterm-1" class="indexterm"></span>A word is an array of characters and two indexes into it. The question goes down through these procedures, each of which takes away one way in which a right word can differ from a line of the
+      list:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Spell<wbr>.check</code></dt>
+<dd class="listitem"><p class="para">a number (digits with single dots, commas or hyphens
+            between them) is right; a word with dots at its end is
+            asked again without them, the end of a sentence.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Spell<wbr>.parted</code></dt>
+<dd class="listitem"><p class="para">what is no word as a whole may be right in parts at a
+            break: the texts the file names with
+            <code class="literal">BREAK</code>, each anywhere, only at the
+            beginning (<code class="literal">^</code>) or only at the end
+            (<code class="literal">$</code>); a file that names none has the
+            hyphen in all three ways. Eight levels deep at most.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Spell<wbr>.cased</code></dt>
+<dd class="listitem"><p class="para">the word as it is written; if it is all capitals, as it
+            would be written small or with one capital
+            (<code class="methodname">Spell<wbr>.either_case</code>), with a sharp s
+            for "SS" where the file says <code class="literal">CHECKSHARPS</code>
+            (<code class="methodname">Spell<wbr>.sharps</code>), and with a capital
+            behind an apostrophe; if it begins with a capital, with a
+            small letter there -- the beginning of a sentence.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Spell<wbr>.plain</code></dt>
+<dd class="listitem"><p class="para">a word as it stands: listed, or a form
+            (<code class="methodname">Spell.form</code>), or a compound
+            (<code class="methodname">Spell<wbr>.compound</code>) where the file has
+            flags for compounds.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Spell.form</code></dt>
+<dd class="listitem"><p class="para">a word of the list with an ending, with an ending and a
+            beginning (<code class="methodname">Spell<wbr>.with_<wbr>beginning</code>),
+            with a beginning, or with an ending on an ending
+            (<code class="methodname">Spell<wbr>.inner</code>; only where some
+            ending of the file has the flag of another among its own,
+            <code class="property">two_fold</code>, and only for a word that
+            stands alone).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Spell<wbr>.listed</code>, <code class="methodname">Spell<wbr>.accepts</code></dt>
+<dd class="listitem"><p class="para">whether a word of the list is the one in
+            <code class="property">stem</code> and, with these rules and in this
+            role, a word: here every flag is asked -- of the word, and
+            of the rules, which may carry the flags a word would.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A rule is tried backwards.
+      <code class="methodname">Spell.fits</code> asks whether the word ends (or
+      begins) with what the rule adds;
+      <code class="methodname">Spell<wbr>.strip</code> takes that away and puts back
+      what the rule took, into <code class="property">stem</code>;
+      <code class="methodname">Spell<wbr>.holds</code> asks the rule's condition of
+      that stem; and the stem is looked up. A compound is tried joint by
+      joint: <code class="methodname">Spell<wbr>.compound</code> cuts the word at
+      every place that leaves <code class="property">compound_min</code>
+      characters on both sides, asks the first part as a form in the
+      role <code class="constant">W_BEGIN</code> or
+      <code class="constant">W_MIDDLE</code> and the rest as
+      <code class="constant">W_END</code> or, again, as a compound.</p>
+<p class="para">A word the file forbids is wrong whatever else would make it:
+      <code class="methodname">Spell<wbr>.accepts</code> sets
+      <code class="property">struck</code> when it meets the flag, and
+      <code class="methodname">Spell<wbr>.plain</code> gives up on it before it
+      tries forms and compounds; <code class="methodname">Spell<wbr>.cased</code>
+      turns that into <code class="property">banned</code>, so that neither
+      another case nor the parts at a break make the word right
+      again.</p>
+<p class="para"><span id="dev-spelling-word-indexterm-2" class="indexterm"></span>The session asks through <code class="methodname">Spell<wbr>.known</code>,
+      which remembers what was answered (<code class="property">asked_<wbr>table</code>
+      and its arrays): a text is asked about again with every change to
+      it, and nearly all of its words are the words of a moment ago.
+      When half of <code class="constant">ASKED</code> answers are kept, all are
+      forgotten (<code class="methodname">Spell<wbr>.forget</code>). A word of the
+      user's (<code class="methodname">Spell<wbr>.add_word</code>) is entered as a
+      word without flags -- right as it is written, and with a capital
+      where a sentence begins -- and forgets the answers too, for one of
+      them is wrong now.</p>
+</section>
+<section id="dev-spelling-suggest" class="section">
+<h2 class="title"><span class="label">8.3. </span>What Might Be Meant</h2>
+<p class="para"><span id="dev-spelling-suggest-indexterm-1" class="indexterm"></span><code class="methodname">Spell<wbr>.suggest</code> answers at most
+      <code class="constant">OFFERED</code> words, the likeliest first, a line
+      each. It does not rank what it finds: it tries the kinds of slip
+      in the order of their likelihood and takes every candidate that is
+      right (<code class="methodname">Spell<wbr>.offer</code>, which asks
+      <code class="methodname">Spell<wbr>.check</code>, also with a capital first).
+      <code class="methodname">Spell<wbr>.candidates</code> tries: the word small;
+      what the file says is often written for what
+      (<code class="literal">REP</code>); a character or a run of them in the
+      place of a related one (<code class="literal">MAP</code>); two characters
+      changed about; one too many; one missing and one wrong, with the
+      characters of <code class="literal">TRY</code> or, without it, a to z. Then
+      <code class="methodname">Spell<wbr>.two_<wbr>words</code> tries the word as
+      two.</p>
+<p class="para">Nearly every slip of the pen is some compound of a language
+      that makes them freely. So the candidates are first asked with
+      <code class="property">simple_only</code>, which keeps
+      <code class="methodname">Spell<wbr>.plain</code> from trying compounds, and
+      only when that gave nothing a second time without. While
+      suggestions are made <code class="property">suggesting</code> is set, and a
+      word with the flag of <code class="literal">NOSUGGEST</code> is right but
+      never offered.</p>
+</section>
+<section id="dev-spelling-words" class="section">
+<h2 class="title"><span class="label">8.4. </span>The Words of a Document</h2>
+<p class="para"><span id="dev-spelling-words-indexterm-1" class="indexterm"></span><span id="dev-spelling-words-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.misspelled</code> is given the
+      dictionaries and the language each is for, and says the words that
+      are not right, a line each. The work is
+      <code class="methodname">Session<wbr>.spell_walk</code>: it goes through the
+      document with <code class="methodname">Session<wbr>.advance</code>, the step
+      of a caret (<a class="xref" href="dev-session.html">Chapter 7</a>), which crosses one
+      thing at a time -- a character, an element that goes as a whole,
+      an element without content, the boundary of two paragraphs -- and
+      so goes through the elements that begin and end in a word without
+      knowing of them. "Schrift<em class="emphasis">satz</em>" is one word of
+      eleven letters.</p>
+<p class="para">What is a word is decided there, not in the dictionary:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">letters and digits (<code class="function">sort_of</code> says 1);
+          a hyphen between two letters; an apostrophe between two
+          letters, the typographic one read as the plain one. An
+          apostrophe before a word or behind it is a quotation
+          mark.</p>
+</li>
+<li class="listitem"><p class="para">not what has a digit or an underscore in it, and not one
+          letter alone.</p>
+</li>
+<li class="listitem"><p class="para">not what stands in something the user may not change
+          (<code class="methodname">Session<wbr>.locked_at</code>).</p>
+</li>
+<li class="listitem"><p class="para">not what begins or ends in an element whose text is not
+          looked at (<code class="methodname">Session<wbr>.unspelled_at</code>,
+          asked where the first character is and where the last is; a
+          word that begins and ends in prose and has such an element in
+          its middle is looked at whole).</p>
+</li>
+<li class="listitem"><p class="para">not what is written as no word is, where the host said so
+          (<code class="methodname">Session<wbr>.written_so</code>: all in capitals,
+          also with a plural s; a capital behind a small letter). A word
+          with hyphens is then right when its other parts are
+          (<code class="methodname">Session<wbr>.right_<wbr>in_<wbr>parts</code>).</p>
+</li>
+<li class="listitem"><p class="para">not an address written out, where the host said so: a
+          word behind which <code class="literal">:<span class="nb">//</span></code> stands, and all that
+          follows it up to the next white space.</p>
+</li>
+</ul>
+</div>
+<p class="para">The dictionary of a word is that of the language its first
+      character is in: <code class="methodname">Session<wbr>.language_at</code>
+      looks up from there for the nearest element with one of the
+      attributes that say a language, else takes the language of the
+      rest; <code class="function">dictionary_for</code> picks the dictionary
+      whose language is the same, else one that is the same up to the
+      first hyphen (<code class="function">language_fit</code>: capitals and an
+      underscore for the hyphen make no difference), else one that is
+      for any language. A text that says no language at all is held
+      against the first; one in a language no dictionary is for is not
+      looked at.</p>
+<p class="para"><code class="methodname">Session<wbr>.spelled</code> then asks the
+      dictionary, and a few more times where the text around the word
+      says that it is no plain word: with the dot behind it (an
+      abbreviation the list has with its dot), with the hyphen behind it
+      or before it (a half that waits for the other), without the
+      <code class="literal">'s</code> of an owner, without the apostrophes around
+      it.</p>
+<p class="para">The rules a host gives, each a procedure of the session and a
+      call of the library (<a class="xref" href="dev-core.html">Chapter 9</a>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Procedure</th>
+<th class="entry" scope="col">Method of <code class="classname">Core</code></th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.language_<wbr>attribute</code></td>
+<td class="entry"><code class="methodname">Core.spell_<wbr>language_<wbr>attribute</code></td>
+<td class="entry">an attribute of this name says the language of a part</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.language</code></td>
+<td class="entry"><code class="methodname">Core.spell_<wbr>language</code></td>
+<td class="entry">the language of what says none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.unspelled</code></td>
+<td class="entry"><code class="methodname">Core.spell_skip</code></td>
+<td class="entry">the text of elements of this name is not looked at</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.unspelled_<wbr>written</code></td>
+<td class="entry"><code class="methodname">Core.spell_<wbr>ignore</code></td>
+<td class="entry">1 words all in capitals, 2 words with a capital behind a small letter, 3 addresses written out are not looked at</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.spelled_<wbr>apart</code></td>
+<td class="entry"><code class="methodname">Core.spell_<wbr>apart</code></td>
+<td class="entry">a word does not reach over the tags of elements of this name</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-spelling-words-indexterm-3" class="indexterm"></span>The rules are the session's and are gone with it: an editor
+      tells them again whenever it opens the document
+      (<a class="xref" href="dev-editor.html">Chapter 12</a>). The dictionaries are not the
+      session's. <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> keeps them on a
+      shelf of its own (<code class="classname">Dictionaries</code>: the
+      dictionaries, the page of memory each lies on, the language each
+      is for) and hands the shelf to
+      <code class="methodname">Session<wbr>.misspelled</code> at every call, so a
+      dictionary of a quarter of a million words is read once for a page, however
+      often its document is opened anew. One read again for a language
+      takes the place of the one before, whose page goes back.</p>
+<p class="para"><span id="dev-spelling-words-indexterm-4" class="indexterm"></span>A word that is not right is said as nine numbers: the place
+      before its first character and the place behind its last (a
+      holder and an offset each), the index of its dictionary, and for
+      its first and its last character the index of the element it is
+      in and which of that element's own characters it is
+      (<code class="methodname">Session.edge</code>). The last four are for the
+      page: the engine says of every run of text which characters of
+      which element it shows, so the editor finds the boxes of five
+      hundred words without asking the library about each
+      (<a class="xref" href="dev-editor.html">Chapter 12</a>).</p>
+</section>
+<section id="dev-spelling-kept" class="section">
+<h2 class="title"><span class="label">8.5. </span>The Words Kept</h2>
+<p class="para"><span id="dev-spelling-kept-indexterm-1" class="indexterm"></span><span id="dev-spelling-kept-indexterm-2" class="indexterm"></span>A page asks for the misspelled words after every command. To
+      walk a book of a megabyte takes some thirty milliseconds, which is
+      more than a key may cost; so the nine numbers of every word found
+      are kept (<code class="property">spell_<wbr>words</code>, on
+      <code class="property">spell_page</code>, a page of memory that is made
+      anew with them), and <code class="methodname">Session<wbr>.spell_look</code>
+      decides how much of the document is walked:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Nothing</dt>
+<dd class="listitem"><p class="para">where nothing changed since the words were kept:
+            <code class="property">spell_<wbr>changed</code> is 0 and what decides
+            besides the document is what it was.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Around one element</dt>
+<dd class="listitem"><p class="para">where nothing changed but the text of ONE element
+            (<code class="property">spell_<wbr>changed</code> 1,
+            <code class="property">spell_<wbr>holder</code>): from the end of a
+            paragraph before the paragraph that element is in to the
+            first one at or behind its end. The words kept before that
+            stretch and behind it are taken as they are, found by
+            <code class="methodname">Session<wbr>.spell_<wbr>first</code>, a search by
+            halves over places that are in the order of the
+            document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Everything</dt>
+<dd class="listitem"><p class="para">after anything else: a step that is more than text, a
+            dictionary or a word of the user's more, another rule,
+            another name that makes paragraphs.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="property">spell_<wbr>changed</code> is set where every step is
+      seen before it is taken, taken back or taken again:
+      <code class="methodname">Session<wbr>.changed_by</code>, beside the state the
+      engine's keeping is told from (<code class="property">typed_<wbr>state</code>,
+      <a class="xref" href="dev-session.html">Chapter 7</a>). A step that is the text of a run
+      makes 0 a 1 and notes the holder; a second such step in another
+      holder, or any step that is more, makes it 2. A character taken
+      back is the text of one run too, so the key that takes back costs
+      what a key costs. What decides besides the document is said in
+      numbers (<code class="methodname">Session<wbr>.spell_<wbr>marks_now</code>) and
+      kept with the words (<code class="property">spell_<wbr>marks</code>): how many
+      names make paragraphs, <code class="property">spell_<wbr>rules</code>, how many
+      dictionaries there are, and of each which it is and how many words
+      it has. <code class="methodname">Session<wbr>.spell_<wbr>looked</code> says which
+      of the three ways was gone when the words were last asked for; it
+      is there for the test.</p>
+</section>
+<section id="dev-spelling-given" class="section">
+<h2 class="title"><span class="label">8.6. </span>How a Dictionary Gets There</h2>
+<p class="para"><span id="dev-spelling-given-indexterm-1" class="indexterm"></span>The library reads a dictionary from two files of its own file
+      system (<code class="methodname">Core.spell_load</code> with the two
+      paths and a language); where the bytes come from is the page's
+      business. The application is started with the dictionaries of the
+      machine or finds them in the user's settings
+      (<a class="xref" href="find-spell.html#spell-dictionaries">Section 9.3.1, “Dictionaries” in <cite>User's Guide</cite></a>), the program hands the two
+      files of each to the page (<a class="xref" href="dev-server.html">Chapter 18</a>), and the
+      page lays them into the library's files and loads them when the
+      document is shown, then the user's own words from
+      <code class="filename made">dazy.words</code>
+      (<a class="xref" href="dev-app-page.html">Chapter 19</a>). The sample page is built with
+      <code class="filename">tests/<wbr>data/<wbr>letter.aff</code> and
+      <code class="filename">tests/<wbr>data/<wbr>letter.dic</code>, or with one named in
+      <code class="envar">DAZY_DICTIONARY</code>
+      (<a class="xref" href="dev-building.html">Chapter 2</a>).</p>
+<p class="para">No dictionary of a language is in the repository, and none
+      may come into it. The free dictionaries have licences of their
+      own -- some may be passed on with their notices kept, others are under the GNU General Public License --, and dazy gives none out. The two files under
+      <code class="filename">tests<span class="nb">/d</span>ata/</code> are forty-seven words written for the tests and the sample page, and the dictionary of the package's own tests is
+      two strings in
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code>.</p>
+</section>
+<section id="dev-spelling-must" class="section">
+<h2 class="title"><span class="label">8.7. </span>What Must Hold</h2>
+<section id="dev-spelling-marks" class="section">
+<h3 class="title"><span class="label">8.7.1. </span>Whatever decides over a word besides the tree is in the marks, or counts spell_rules up</h3>
+<p class="para"><span id="dev-spelling-marks-indexterm-1" class="indexterm"></span><span id="dev-spelling-marks-indexterm-2" class="indexterm"></span>The words kept are right only for the questions they were
+        found with. <code class="methodname">Session<wbr>.spell_look</code> knows
+        that a question is another by comparing
+        <code class="property">spell_<wbr>marks</code>, and by nothing else. So every
+        procedure that changes what
+        <code class="methodname">Session<wbr>.spell_walk</code> would say of an
+        unchanged document counts <code class="property">spell_<wbr>rules</code> up:
+        the five of the table above, and
+        <code class="methodname">Session<wbr>.protect</code> and
+        <code class="methodname">Session<wbr>.protect_as</code>, because what is
+        locked is not looked at and what goes as a whole parts words. A
+        name that makes paragraphs is in the marks by the count of
+        such names, which only grows. A dictionary is there by its
+        address and the number of its words.</p>
+<p class="para">A new rule of the spelling that forgets this is right in
+        every test that asks once, and wrong after the next key: the
+        page shows the marks of before the rule until something else
+        makes the session walk the document. That is why
+        <a class="xref" href="dev-spelling.html#dev-spelling-round">Section 8.7.4</a> is a rule of its
+        own.</p>
+</section>
+<section id="dev-spelling-changed" class="section">
+<h3 class="title"><span class="label">8.7.2. </span>Whatever changes the tree other than through a step says that more than a text changed</h3>
+<p class="para"><span id="dev-spelling-changed-indexterm-1" class="indexterm"></span>Steps are seen by
+        <code class="methodname">Session<wbr>.changed_by</code>. What changes the
+        tree and is no step seen there must set
+        <code class="property">spell_<wbr>changed</code> to 2 itself. There are two
+        such places today, and in both the line stands beside the one
+        that says the same to the engine's keeping
+        (<code class="property">typed_<wbr>state</code> set to 2) and beside
+        <code class="methodname">Session<wbr>.touch_any</code>:
+        <code class="methodname">Session<wbr>.give_up</code>, where a command that
+        could not be finished has its steps abandoned, and
+        <code class="methodname">Session<wbr>.compact</code>, where the document
+        moves to a fresh page. The three belong together: whoever adds a
+        fourth way to change the tree behind the steps writes all three
+        lines, or the page keeps marks, pages or a file's state that are
+        of another document.</p>
+</section>
+<section id="dev-spelling-paragraph" class="section">
+<h3 class="title"><span class="label">8.7.3. </span>No word reaches across the end of a paragraph, and nothing a word is asked with does</h3>
+<p class="para">Looking up again only around one element is sound because of
+        a boundary nothing crosses.
+        <code class="methodname">Session<wbr>.advance</code> answers 0x0A between
+        two paragraphs, which ends a word; and what is asked of the
+        characters beside a word -- the dot or the hyphen behind it, the
+        hyphen before it, the two slashes of an address -- is asked
+        through the same step and stops at the same boundary. So a
+        change in one paragraph cannot make a word of another paragraph
+        right or wrong. The words kept outside the stretch also keep
+        their numbers: their places are in other elements, and a step
+        that is the text of one run neither makes nor takes an element,
+        so the indexes of the elements are what they were.</p>
+<p class="para">A rule that looks further -- the word before in the sentence
+        before, say -- breaks this without failing any test that asks
+        once. It would have to widen the stretch in
+        <code class="methodname">Session<wbr>.spell_look</code> or count
+        <code class="property">spell_<wbr>changed</code> up to 2 for every
+        step.</p>
+</section>
+<section id="dev-spelling-round" class="section">
+<h3 class="title"><span class="label">8.7.4. </span>A new rule gets a round in the test that holds the words kept against all words looked up</h3>
+<p class="para"><span id="dev-spelling-round-indexterm-1" class="indexterm"></span><code class="function">test_spell_kept</code> gives 900 commands drawn
+        by chance to a document of DocBook's shape -- keys of several
+        kinds, erasing, the Enter key, marks laid and taken, steps taken
+        back and again, two keys at two places before the words are
+        asked for -- and after each asks for the misspelled words twice:
+        once from what is kept, once after
+        <code class="methodname">Session<wbr>.spell_<wbr>forget</code>, which makes the
+        session walk everything. The two must be the same text. At four
+        rounds something that decides besides the document comes in: a
+        name whose text is not looked at, a word added to the
+        dictionary, a name that makes paragraphs, a rule of protection.
+        The test also holds that each of the three ways was gone often
+        enough to mean something (the stretch around one element at
+        least 150 times). A new rule of the spelling is added there as a
+        fifth such round; without it nothing would notice that its
+        procedure does not count <code class="property">spell_<wbr>rules</code>
+        up.</p>
+</section>
+<section id="dev-spelling-forget" class="section">
+<h3 class="title"><span class="label">8.7.5. </span>A dictionary or a word more forgets the answers remembered and the words kept</h3>
+<p class="para">Two memories lie between a question and the list of words:
+        the answers of a dictionary
+        (<code class="methodname">Spell<wbr>.known</code>) and the words of the
+        session. <code class="methodname">Spell<wbr>.add_word</code> calls
+        <code class="methodname">Spell<wbr>.forget</code> itself. The session's
+        words would be given up by the marks anyway, but the library
+        does not rely on an address being another: where a dictionary is
+        loaded or a word added
+        (<code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>), it calls
+        <code class="methodname">Session<wbr>.spell_<wbr>forget</code> first. Anything
+        new that makes a dictionary answer otherwise -- a word taken
+        away again, a rule switched -- does both.
+        <code class="function">test_spell_text</code> adds a word and holds that
+        it is right at once, also where it was answered wrong before,
+        and asks five thousand words, twice, which is more than is remembered: the answers are forgotten on the way and given again as they were.</p>
+</section>
+<section id="dev-spelling-stem" class="section">
+<h3 class="title"><span class="label">8.7.6. </span>A dictionary's question leaves its switches as they were, and nothing stands between strip and listed</h3>
+<p class="para"><span id="dev-spelling-stem-indexterm-1" class="indexterm"></span>A dictionary is asked with state that is not in the
+        arguments. <code class="property">stem</code> is one array that
+        <code class="methodname">Spell<wbr>.strip</code> fills and
+        <code class="methodname">Spell<wbr>.listed</code>,
+        <code class="methodname">Spell<wbr>.holds</code> and
+        <code class="methodname">Spell.same</code> read: a call that asks
+        another word between the two -- and
+        <code class="methodname">Spell<wbr>.listed_with</code> does strip -- leaves
+        the wrong stem there. <code class="property">mid</code> is the same for
+        an ending on an ending. And five fields are switches set around
+        a call: <code class="property">all_caps</code> and
+        <code class="property">sharp_<wbr>written</code> in
+        <code class="methodname">Spell<wbr>.cased</code>, <code class="property">outer</code>
+        in <code class="methodname">Spell.form</code>,
+        <code class="property">suggesting</code> and
+        <code class="property">simple_only</code> in
+        <code class="methodname">Spell<wbr>.suggest</code>. Each is put back on
+        every way out of the procedure that set it; a return added in
+        the middle of one of them leaves a dictionary that takes hidden
+        words for right, or never tries a compound again.
+        <code class="function">test_spell</code> asks the same words before and
+        after suggestions were made for exactly that.</p>
+</section>
+<section id="dev-spelling-unknown" class="section">
+<h3 class="title"><span class="label">8.7.7. </span>What a file asks and the reader does not do is named, never passed over</h3>
+<p class="para">A dictionary that asks for something the reader does not
+        understand still loads, and judges some words otherwise than
+        the program it was written for. That is acceptable only because
+        it is said: <code class="methodname">Spell.rule</code> ends in
+        <code class="methodname">Spell<wbr>.not_<wbr>understood</code> for every name it
+        has no branch for, and the application shows the names in the
+        line under the bar. A name is added to the list that is read
+        over in silence only if it cannot change whether a word is
+        right. And numbered sets of flags are refused outright
+        (<code class="constant">L_ALIAS</code>): with them every flag of every
+        word would be read as another, and no list of names says how
+        wrong that is. <code class="function">test_spell</code> holds that two
+        made-up names are named, each once.</p>
+</section>
+<section id="dev-spelling-apart" class="section">
+<h3 class="title"><span class="label">8.7.8. </span>The names that are a whole while the pages leave them out part words</h3>
+<p class="para"><span id="dev-spelling-apart-indexterm-1" class="indexterm"></span><span id="dev-spelling-apart-indexterm-2" class="indexterm"></span>An index term stands in the middle of a sentence, right behind
+        the word it is for, with no white space between: "term" and the
+        <code class="tag">indexterm</code> whose <code class="tag">primary</code> begins with
+        "term". While the pages leave the term out it goes as a whole
+        and <code class="methodname">Session<wbr>.advance</code> crosses it as one
+        thing. Once a stylesheet shows it, it is text like any other,
+        and to a walk that goes through tags the two are one word,
+        "termterm", marked as misspelled. So the names an editor is told
+        to treat as a whole unless shown are also told to the spelling
+        (<code class="methodname">Core.spell_<wbr>apart</code>,
+        <code class="methodname">Session<wbr>.spelled_<wbr>apart</code>):
+        <code class="methodname">Session<wbr>.parted</code> ends a word where a tag
+        of such an element lies between its last character and the
+        next. The editor tells them at every opening with the other
+        rules, and when a name is added
+        (<a class="xref" href="dev-editor.html">Chapter 12</a>); a host that keeps its own list
+        of such names tells them the same way.
+        <code class="function">test_spell_<wbr>addresses</code> holds it together
+        with the addresses: six words marked without the two rules, one
+        with them.</p>
+</section>
+<section id="dev-spelling-held" class="section">
+<h3 class="title"><span class="label">8.7.9. </span>The reader is held against words whose answer is known, and a change to it against the lists of a real dictionary</h3>
+<p class="para"><span id="dev-spelling-held-indexterm-1" class="indexterm"></span>The package's tests hold the reader against a dictionary of some thirty words made to have every rule once. That shows that each
+        rule works, not that the reader agrees with the program the
+        free dictionaries are written for. What stands in for that
+        program is <code class="filename">tests/<wbr>web/<wbr>spell.mjs</code>, a tool and
+        no part of a suite, because it needs files the repository must
+        not have:</p>
+<pre class="programlisting">
+<code class="language-sh">node tests/web/spell.mjs &#60;core-dir&#62; words &#60;aff&#62; &#60;dic&#62; &#60;file&#62;
+node tests/web/spell.mjs &#60;core-dir&#62; suggest &#60;aff&#62; &#60;dic&#62; &#60;word&#62; ...
+node tests/web/spell.mjs &#60;core-dir&#62; sets &#60;dir&#62; [name ...]</code></pre>
+<p class="para">The first says of every line of a file whether the
+        dictionary has it, with what its rules ask that is not
+        understood and what a word costs; the second what is suggested
+        and how long that took; the third takes a directory laid out as
+        the tests of the file format are -- for each name the two files
+        of a dictionary, a list of words it must have and one of words
+        it must not -- and says for each set whether the words are
+        judged as the lists say, apart for the sets whose rules are all
+        understood and for those that ask more. A change to
+        <code class="methodname">Spell<wbr>.accepts</code> or to the reading of the
+        rules is run through all three with the dictionaries of one's
+        own machine before and after; a word that changed sides is the
+        finding.</p>
+</section>
+</section>
+<section id="dev-spelling-tests" class="section">
+<h2 class="title"><span class="label">8.8. </span>The Tests That Hold It</h2>
+<p class="para">In the package
+      (<code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code>, run by
+      <code class="filename">tests/<wbr>run.sh</code>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_spell</code><span id="dev-spelling-tests-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">the dictionary alone: words of the list and their
+            capitals; endings and beginnings with their conditions;
+            compounds with their roles, joints and what is forbidden in
+            them; the sharp s; breaks; numbers; a dot at the end; a word
+            of the user's; suggestions of every kind; an ending on an
+            ending; a word with a capital inside; files in another
+            coding and with flags written in the two other ways; and
+            what is not loaded, with its reason.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_spell_text</code><span id="dev-spelling-tests-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">what is a word in a text: through elements, with
+            hyphens, with a digit, with the dot or the hyphen beside it,
+            in apostrophes; what is locked is not looked at; a word
+            added; the answers remembered.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_spell_<wbr>languages</code><span id="dev-spelling-tests-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">two dictionaries and a text in three languages: how a
+            language fits a dictionary's, the language of a part and of
+            the rest, elements whose text is not looked at, words
+            written as no word is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_spell_<wbr>addresses</code><span id="dev-spelling-tests-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">an address written out, and an element that parts
+            words.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_spell_kept</code></dt>
+<dd class="listitem"><p class="para">the words kept against all words looked up, after each
+            of 900 commands (<a class="xref" href="dev-spelling.html#dev-spelling-round">Section 8.7.4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Through an editor, under node: the dictionary of the sample
+      letter is loaded in <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code> (the
+      misspelled words with their boxes on the page),
+      <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> (the menu of a word
+      without a pointer, and what a screen reader is told) and
+      <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> (two dictionaries, for
+      two languages, over a document of DocBook's shape); those belong
+      to <a class="xref" href="dev-editor.html">Chapter 12</a> and
+      <a class="xref" href="dev-view.html">Chapter 13</a>. <code class="filename">tests/<wbr>app.mjs</code>
+      holds that the program hands out the files of a dictionary it was
+      started with and no other file by that route
+      (<a class="xref" href="dev-server.html">Chapter 18</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-session.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. The Session</span></a><a rel="next" class="next" href="part-dev-page.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part III. The Editor in a Page</span></a></nav>
+</footer>
+</body>
+</html>

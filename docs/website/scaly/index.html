@@ -97,6 +97,35 @@
         .way.primary { border-color: var(--accent); background: var(--accent-soft); grid-column: 1 / -1; }
         .way.primary p { color: var(--text); }
 
+        /* the handbooks: a card for each book, written by docs/books.sh
+           from the books themselves (the rules of dazy/site.css, in the
+           colours of this page) */
+        .handbooks { display: grid; gap: 12px; margin-top: 16px; }
+        .handbook { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px 16px; }
+        .handbook h3 { font-size: 1.0625rem; font-weight: 500; }
+        .handbook h3 a { color: inherit; }
+        .handbook h3 a:hover { color: var(--accent); text-decoration: none; }
+        .handbook p { font-size: 0.9375rem; }
+        .handbook h3 + p { margin-top: 2px; }
+        .handbook p + p { margin-top: 8px; }
+        .handbook-sub { color: var(--text-muted); }
+        .handbook-forms { list-style: none; margin-top: 2px; }
+        .handbook-forms li { display: flex; flex-wrap: wrap; align-items: baseline; }
+        .handbook-get { flex: 1 1 0; min-width: 0; }
+        .handbook-pdf { display: inline-block; white-space: nowrap; }
+        .handbooks .tag, .handbooks-all .tag {
+            display: inline-block; margin: 10px 6px 0 0; padding: 4px 10px; background: var(--accent-soft);
+            color: #047857; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; border-radius: 4px;
+        }
+        .handbook-language, .handbook-size { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); }
+        .handbook-language { flex: 0 0 5.5rem; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+        .handbook-title { flex: 0 0 auto; font-size: 0.9375rem; margin: 10px 12px 0 0; }
+        @media (max-width: 560px) {
+            .handbook-get { flex-basis: 100%; }
+            .handbook-forms li + li { margin-top: 6px; }
+            .handbook-language + .handbook-get .tag, .handbook-title + .handbook-get .tag { margin-top: 4px; }
+        }
+
         .install-label {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
@@ -285,6 +314,8 @@ serve(app, 8080)</pre>
         <tr><td><a href="../downloads/scaly-vscode.vsix">VS Code</a></td><td>An extension on the language server: diagnostics as you type, hover, go to definition, references, rename, completion. Source-level debugging through DWARF with lldb.</td></tr>
         <tr><td><a href="https://github.com/rschleitzer/Scaly">The source</a></td><td>The compiler, the standard library and the packages, MIT licensed.</td></tr>
     </table>
+    <!-- handbooks: written by docs/books.sh -->
+    <!-- /handbooks -->
 
     <div class="section-label">Built with Scaly</div>
     <ul class="plain">

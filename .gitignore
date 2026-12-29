@@ -54,6 +54,7 @@ docs/scaly-spec.rtf
 /web/field/site/
 /web/model/site/
 
-# The books of dazy and dazzle as PDF beside their pages: set by docs/books.sh
-docs/website/dazy/book/*.pdf
-docs/website/dazzle/book/*.pdf
+# The books of dazy and dazzle as PDF beside their pages, those of another
+# language one directory further down: set by docs/books.sh
+docs/website/dazy/book/**/*.pdf
+docs/website/dazzle/book/**/*.pdf

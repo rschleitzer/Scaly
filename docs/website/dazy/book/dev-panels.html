@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14. The Panels – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-view.html" title="Chapter 13. The View">
+<link rel="next" href="dev-hints.html" title="Chapter 15. Hints, and the Stylesheet Made from a Document Type">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 14. The Panels</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-view.html" title="Chapter 13. The View"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-hints.html" title="Chapter 15. Hints, and the Stylesheet Made from a Document Type"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-panels" class="chapter">
+<h1 class="title"><span class="label">Chapter 14. </span>The Panels</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-panels.html#dev-panels-shape"><span class="label">14.1. </span>What Every Panel Is</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-bars"><span class="label">14.2. </span>The Two Bars</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-path"><span class="label">14.3. </span>The Path, Its Cards and the Catalogue</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-tree"><span class="label">14.4. </span>The Structure</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-small"><span class="label">14.5. </span>A Word's Menu, Find and Replace, the Icons</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-hold"><span class="label">14.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-panels.html#dev-panels-told"><span class="label">14.6.1. </span>What Is Told of a Change Asks the Editor Directly; a Listener Asks Through the View</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-made"><span class="label">14.6.2. </span>A Panel Asks Nothing While It Is Made</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-host"><span class="label">14.6.3. </span>What a Host Has Is Not Changed; a Thing for the Application Is an Option or a Module</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-keys"><span class="label">14.6.4. </span>A Button Takes No Focus, and What Takes the Keys Gives Them Back</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-disabled"><span class="label">14.6.5. </span>A Button That Cannot Be Pressed Is Not Disabled</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-key-stops"><span class="label">14.6.6. </span>A Key That Opens Something Stops There</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-offered"><span class="label">14.6.7. </span>What Is Shown of Itself Takes No Key and Goes With Its Place</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-point"><span class="label">14.6.8. </span>An Anchor May Be a Point, and Has Four Things</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-stay"><span class="label">14.6.9. </span>What Is Under the Pointer Stays the Element It Was</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-cheap"><span class="label">14.6.10. </span>What Is Asked After Every Command Stays in the Tens of Milliseconds</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-browser"><span class="label">14.6.11. </span>A Panel Is Looked at in a Browser</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-stand-in"><span class="label">14.6.12. </span><code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> Is the Stand-in for a Browser's Elements, Not a Test</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-panels.html#dev-panels-tests"><span class="label">14.7. </span>The Tests That Hold the Panels</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-panels-indexterm-1" class="indexterm"></span>Around the pages a page shows what the pages do not: the
+    buttons of a bar, the elements the caret is in, the structure of the
+    document, the menu of a misspelled word, the bar a text is found
+    with. Each of these is a module of its own under
+    <code class="filename">web/</code>, a single function that is given an element
+    of the page and fills it. <a class="xref" href="view-api.html#view-bars">Section 24.4, “Two Bars” in <cite>User's Guide</cite></a>, <a class="xref" href="view-api.html#view-path">Section 24.5, “The Path” in <cite>User's Guide</cite></a> and <a class="xref" href="view-api.html#view-tree">Section 24.6, “The Tree, the Menu of a Word, the Find Bar” in <cite>User's Guide</cite></a> say how a page
+    calls them; this chapter says how they are built, and what must hold
+    when one of them is changed or a new one is written.</p>
+<p class="para">None of the panels holds anything of the document. What a panel
+    shows it asks of the editor after every command, and what a hand does
+    in it is a command of the editor, given through the view. That makes
+    them small, and it makes them easy to break in one way only: by
+    asking at the wrong moment.</p>
+<section id="dev-panels-shape" class="section">
+<h2 class="title"><span class="label">14.1. </span>What Every Panel Is</h2>
+<p class="para"><span id="dev-panels-shape-indexterm-1" class="indexterm"></span>A panel is a function <code class="code">panel(element, editor, view, told,
+      options)</code>. It builds its elements into
+      <code class="code">element</code>, adds listeners, and pushes one function into
+      the array <code class="code">told</code>. The page calls every function of that
+      array from the view's <code class="property">on_change</code>, one after the
+      other, awaiting each:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> told = [];
+view.on_change = <span class="k">async</span> () =&#62; { <span class="k">for</span> (<span class="k">const</span> tell <span class="k">of</span> told) <span class="k">await</span> tell(); };
+path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, told, { asked });</code></pre>
+<p class="para">So a panel has two kinds of code, and the difference between
+      them is the subject of most of what follows. What it pushed into
+      <code class="code">told</code> runs <em class="emphasis">inside</em> the view's turn,
+      behind the command and the drawing of the pages (<a class="xref" href="dev-view.html#dev-view-told">Section 13.5.2</a>). What its listeners do (a click on a
+      button, a key in a field) runs <em class="emphasis">outside</em> any
+      turn, whenever the browser says so.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 25%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Module</th>
+<th class="entry" scope="col">Function</th>
+<th class="entry" scope="col">What it is, and what it hangs on</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/b</span>ar.mjs</code></td>
+<td class="entry"><code class="function">bar</code></td>
+<td class="entry">Buttons out of the handles, by what a hand calls them. What a host's page has.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/e</span>lements.mjs</code></td>
+<td class="entry"><code class="function">element_bar</code></td>
+<td class="entry">Buttons out of the document type, by the names of the elements. The application's. May be given what <code class="function">path_bar</code> returned, tips and icons.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/p</span>ath.mjs</code></td>
+<td class="entry"><code class="function">path_bar</code></td>
+<td class="entry">The row of the elements the caret is in, the cards of elements, the catalogue of a place. Sets the view's <code class="property">on_between</code>; uses <code class="methodname">View.point_at</code> and the view's <code class="property">gap</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/t</span>ree.mjs</code></td>
+<td class="entry"><code class="function">tree_panel</code></td>
+<td class="entry">The structure level by level, with the places between elements. Asks the core itself (<code class="methodname">Core.children</code>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/w</span>ords.mjs</code></td>
+<td class="entry"><code class="function">words</code></td>
+<td class="entry">The menu of a misspelled word. Sets the view's <code class="property">on_misspelled</code>; pushes nothing into <code class="code">told</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/f</span>ind.mjs</code></td>
+<td class="entry"><code class="function">finder</code></td>
+<td class="entry">The bar a text is found and replaced with. Sets the view's <code class="property">on_find</code>; pushes nothing into <code class="code">told</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/i</span>cons.mjs</code></td>
+<td class="entry"><code class="function">icons_of</code></td>
+<td class="entry">No panel: the pictures of the roles of <a class="xref" href="dev-hints.html">Chapter 15</a>, as text of SVG for a button.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Three things all of them do alike. A panel that has a look of
+      its own brings it: a constant <code class="constant">STYLE</code> with its
+      rules, laid into the head of the page once, under an ID
+      (<code class="literal">dazy<span class="nb">-p</span>ath-<wbr>style</code>, <code class="literal">dazy<span class="nb">-t</span>ree-<wbr>style</code>,
+      <code class="literal">dazy<span class="nb">-e</span>lements-<wbr>style</code>) that a second panel of the
+      kind finds there. A command is given as <code class="code">view.run(() =&#62;
+      editor<wbr>.command())</code> and never to the editor directly. And the
+      keys stay in the text: the view's text area
+      (<code class="property">input</code>) has the focus before a click on a
+      panel and has it after (<a class="xref" href="dev-panels.html#dev-panels-keys">Section 14.6.4</a>).</p>
+<p class="para">No panel imports another. Where two work together, the page
+      hands one to the other: <code class="function">element_bar</code> is given
+      the object <code class="function">path_bar</code> returned
+      (<code class="literal">path</code>), the tree's menu calls the view's
+      <code class="property">on_between</code>, which the path has set. The one
+      import from the editor is <code class="constant">FILE_WHY</code>, the
+      reasons a file of the document is not made, named anew or taken
+      back, which the path's card and the tree's menu both say.</p>
+</section>
+<section id="dev-panels-bars" class="section">
+<h2 class="title"><span class="label">14.2. </span>The Two Bars</h2>
+<p class="para"><span id="dev-panels-bars-indexterm-1" class="indexterm"></span><span id="dev-panels-bars-indexterm-2" class="indexterm"></span>There are two because there are two kinds of pages. A host
+      keeps the document type out of sight: its authors press "bold" and
+      do not know that this is an <code class="tag">emphasis</code> with a
+      <code class="tag">role</code>. The application hides nothing:
+      a button says the element that comes.</p>
+<p class="para"><code class="function">bar</code> walks the handles it is given (<a class="xref" href="handles.html#handles-bar">Section 20.8, “The Bar, and Two More Entries” in <cite>User's Guide</cite></a>) and makes a button for every mark and
+      every list, a list to choose from for the marks of
+      <code class="literal">inline</code> and one for references, and the buttons
+      of sections, terms, items, attributes and tables where the handles
+      name such things. Every button that can show a state pushes a
+      function into a local array <code class="code">shown</code>; the one function
+      the bar pushes into <code class="code">told</code> runs through
+      <code class="code">shown</code>, sets <code class="tag">aria<span class="nb">-p</span>ressed</code>,
+      and hides the tools of a place where the caret is not in one
+      (<code class="methodname">Editor<wbr>.in_<wbr>table</code>,
+      <code class="methodname">Editor<wbr>.in_item</code>,
+      <code class="methodname">Editor<wbr>.in_<wbr>section</code>,
+      <code class="methodname">Editor<wbr>.in_<wbr>entry</code>).</p>
+<p class="para"><code class="function">element_bar</code> has two rows: what stands in
+      a line of text, and under it what is done to paragraphs and around
+      them. The second row is the first bar's again with other labels
+      (<code class="literal">itemizedlist</code> where that one says "bullets").
+      The first row is what the module is for, and it is made of four
+      things the editor is asked after every command:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Editor.used</code></dt>
+<dd class="listitem"><p class="para">The elements the document uses in text, each with how
+            often. Those that take text, are no paragraph of their own
+            (<code class="literal">paragraph</code>, <code class="literal">blocks</code>,
+            <code class="literal">verbatim</code> of the handles) and have no icon
+            get a button. The map <code class="code">buttons</code> keeps a button by
+            its element's name for as long as the document uses that
+            element; <code class="code">order</code> is fixed at the first look, the
+            most used first, and an element that comes to be used later
+            stands behind them (<a class="xref" href="dev-panels.html#dev-panels-stay">Section 14.6.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Editor<wbr>.catalogue</code> at the caret</dt>
+<dd class="listitem"><p class="para">What the document takes there with text: the set
+            <code class="code">taken</code>. It is empty between elements. A button
+            whose element is not in it and that is not pressed cannot be
+            pressed, and the field offers the names of
+            <code class="code">taken</code> that have no button.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Editor<wbr>.marks_<wbr>named</code></dt>
+<dd class="listitem"><p class="para">Which of the elements shown all that is selected is in:
+            what is pressed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Editor<wbr>.marks_now</code></dt>
+<dd class="listitem"><p class="para">The same for the roles, only where
+            <code class="literal">icons</code> were given: a role in a line is a
+            mark of the handles by the role's name, and its button is
+            <code class="code">editor<wbr>.toggle(role)</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">An element comes in through the local function
+      <code class="code">lay(anchor, name)</code>. It is
+      <code class="methodname">Editor<wbr>.mark_<wbr>element</code>, which is the element by its
+      name alone, laid over what is selected or taken from it, or made
+      the place for what is typed next (<a class="xref" href="dev-editor.html#dev-editor-hollow">Section 12.6.2</a>), unless the page asks attributes
+      for that element: then <code class="code">path.asks(name)</code> is true, and
+      <code class="code">path.take(anchor, name)</code> opens the path's card under
+      the button and lays the element with what was entered there, in
+      one step (<a class="xref" href="dev-editor.html#dev-editor-unset">Section 12.5.8</a> says why it must be
+      one). A role whose element alone is the mark
+      (<code class="literal">plain</code> of <code class="function">icons_of</code>) goes
+      the same way; its element is in the set <code class="code">with_icon</code> and
+      has no second button by its name.</p>
+</section>
+<section id="dev-panels-path" class="section">
+<h2 class="title"><span class="label">14.3. </span>The Path, Its Cards and the Catalogue</h2>
+<p class="para"><span id="dev-panels-path-indexterm-1" class="indexterm"></span><span id="dev-panels-path-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/p</span>ath.mjs</code> is the largest of the panels
+      because it is three things that share one piece of state: the row,
+      the card of an element, and the catalogue of a place.</p>
+<p class="para">The shared state is the variable <code class="code">open</code>: at most
+      one thing is open at a time.</p>
+<pre class="programlisting">
+<code class="language-javascript">open = { card, anchor, node, offered: <span class="s">''</span>, narrow: <span class="n">null</span>, show: <span class="n">null</span> };</code></pre>
+<p class="para"><code class="literal">card</code> is the element shown
+      (<code class="literal">div.dazy<span class="nb">-c</span>ard</code>, a child of the page's body with
+      a fixed position), <code class="literal">anchor</code> what it stands under,
+      <code class="literal">node</code> the element of the document it is the card
+      of (null for a catalogue). <code class="literal">offered</code> is not empty
+      where the card was shown of itself for a place between elements
+      and names that place; <code class="literal">narrow</code> and
+      <code class="literal">show</code> are the field that narrows a catalogue in
+      it and the function that fills the list again.
+      <code class="function">card_under</code> closes what was open and makes a
+      new one, <code class="function">put</code> places it (under its anchor,
+      or over it where the window has no room), and
+      <code class="function">close</code> takes it away and gives the keys back
+      to the text.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The row</dt>
+<dd class="listitem"><p class="para">What the module pushed into <code class="code">told</code> asks
+            <code class="methodname">Editor.path</code> and
+            <code class="methodname">Editor<wbr>.between</code> and builds a string
+            of them, <code class="code">key</code>. Only when that string is another
+            than the last time are the buttons of the row made anew.
+            Between elements the row ends with the two tags the caret
+            stands between.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The card of an element</dt>
+<dd class="listitem"><p class="para"><span id="dev-panels-path-indexterm-3" class="indexterm"></span><code class="function">card_of</code> asks
+            <code class="methodname">Editor<wbr>.attributes_of</code> and makes a
+            field for each attribute as its declaration takes it (the
+            local function <code class="code">field</code>: a list for a group of
+            tokens and for what refers to an ID, a text field
+            otherwise). A change of a field is
+            <code class="methodname">Editor<wbr>.set_<wbr>attribute_of</code>; where the
+            document refuses the value, the field is given what the
+            document has. Under the attributes stand the buttons for
+            what comes in before and behind the element, what can be
+            laid around it, its tags taken away, and the file it is or
+            becomes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The catalogue</dt>
+<dd class="listitem"><p class="para"><span id="dev-panels-path-indexterm-4" class="indexterm"></span>A catalogue in a card is a list of places, each with the
+            entries <code class="methodname">Editor<wbr>.catalogue</code> gave for
+            it (<code class="literal">{ name, text, made, required }</code>) or
+            <code class="methodname">Editor<wbr>.wrappers</code> (the same with
+            <code class="literal">before</code> and <code class="literal">behind</code>:
+            what comes in with an element laid around others).
+            <code class="function">fill</code> writes them into the card with a
+            field that narrows them, marks the name the Enter key
+            takes, and moves that mark with the arrow keys.
+            <code class="function">choose</code> takes an entry: with the
+            attributes it must have asked for first in the same card,
+            then as a mark, as an element laid over what is selected, as
+            an element laid around elements, or as an element made at
+            the place, whichever the place and the entry say.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A catalogue is opened in two ways, and they differ in who asks
+      the editor. A button opens one through <code class="function">offer</code>
+      or the card's own buttons, which call <code class="function">list</code>;
+      that asks through <code class="code">view.run</code>. Between elements the
+      catalogue of the place is shown at once under the caret, for as
+      long as the caret is there; that one is asked for and filled in
+      what was pushed into <code class="code">told</code>, directly (<a class="xref" href="dev-panels.html#dev-panels-told">Section 14.6.1</a>). It stands under the view's
+      <code class="property">gap</code>, the element the view shows a caret
+      between elements with, and has the class
+      <code class="literal">dazy<span class="nb">-o</span>ffer</code>.</p>
+<p class="para">What the function gives back is for the page and for the
+      other bar: <code class="code">asks(name)</code> and <code class="code">take(anchor,
+      name)</code> as above, <code class="code">here()</code> (the element at the
+      caret: the one element that is all that is selected, else the
+      innermost the caret is in) and <code class="code">card_at({ x, y })</code>,
+      that element's card at a point of the window (<a class="xref" href="dev-panels.html#dev-panels-point">Section 14.6.8</a>).</p>
+</section>
+<section id="dev-panels-tree" class="section">
+<h2 class="title"><span class="label">14.4. </span>The Structure</h2>
+<p class="para"><span id="dev-panels-tree-indexterm-1" class="indexterm"></span><span id="dev-panels-tree-indexterm-2" class="indexterm"></span><code class="function">tree_panel</code> shows a document of any size
+      because it never asks for more than is in sight. A row is an
+      object: what <code class="methodname">Core.children</code> said of its
+      element (<code class="literal">node</code>, <code class="literal">name</code>,
+      <code class="literal">holds</code>, <code class="literal">text</code>,
+      <code class="literal">whole</code>, <code class="literal">begins</code>, the file it
+      is) and with it <code class="literal">open</code>,
+      <code class="literal">by_hand</code>, <code class="literal">children</code>,
+      <code class="literal">gaps</code>, <code class="literal">parent</code> and its
+      elements of the page. The map <code class="code">items</code> finds a row by
+      the node of its element; <code class="code">top</code> stands for the document
+      itself, node 0, whose one child is the document element.</p>
+<p class="para">After every command <code class="function">sync</code> goes through the
+      rows that are open, from the top down, and asks the children of
+      each again (<code class="function">load</code>); a row that is closed costs
+      nothing. Then the panel asks where the caret is, walks from its
+      holder up to the document, opens the rows on that way as far as
+      they hold elements, marks the one the caret is in (between
+      elements the place, an element <code class="literal">dazy<span class="nb">-t</span>ree<span class="nb">-g</span>ap</code>
+      between two rows), and closes what it had opened to follow the
+      caret before and the caret has left. What a hand opened
+      (<code class="literal">by_hand</code>) stays open.</p>
+<p class="para">The menu of a row (<code class="function">menu_of</code>) is the only
+      part with commands of several steps. "Wrap in" selects the element
+      and then calls the view's <code class="property">on_between</code>, so that
+      what can be laid around it is offered where the page offers such
+      things: in the path's card under the caret. The choices about
+      files ask for a name in the menu itself (<code class="function">ask</code>)
+      and say the reason where the editor answers anything but 0. What
+      the editor cannot do for a file, which is to bring one in that lies in the
+      directory, the page does and hands in as
+      <code class="literal">hands</code>.</p>
+</section>
+<section id="dev-panels-small" class="section">
+<h2 class="title"><span class="label">14.5. </span>A Word's Menu, Find and Replace, the Icons</h2>
+<p class="para"><span id="dev-panels-small-indexterm-1" class="indexterm"></span><span id="dev-panels-small-indexterm-2" class="indexterm"></span><span id="dev-panels-small-indexterm-3" class="indexterm"></span><code class="function">words</code> and <code class="function">finder</code> do
+      not listen to changes at all. Each sets one property of the view
+      and waits to be called: <code class="property">on_misspelled</code> with
+      the word, its suggestions and where it was asked for,
+      <code class="property">on_find</code> with the text that is selected. The
+      view decides when (the other button or the menu key at a word that
+      is drawn as misspelled; Ctrl+F), and it has already asked the
+      editor what it hands over.</p>
+<p class="para">The menu's entries are <code class="methodname">Editor<wbr>.correct</code>
+      and <code class="methodname">Editor<wbr>.learn</code>; asked for with a key
+      (<code class="literal">keyboard</code>) the menu takes the keys, asked for
+      with the pointer it leaves them in the text. The find bar is three
+      commands, <code class="methodname">Editor.find</code> (on and back),
+      <code class="methodname">Editor<wbr>.replace</code> and
+      <code class="methodname">Editor<wbr>.replace_all</code>, each through
+      <code class="code">view.run</code>, and a line that says what
+      <code class="methodname">Editor.find</code> answered: 0 not found, 2
+      found from the other end. What a text to find matches (a blank
+      of it is a run of white space of the document) is decided in the
+      package (<a class="xref" href="dev-session.html">Chapter 7</a>); the bar knows nothing of
+      it. The stylesheet beside the pages has a find bar of its own
+      (<a class="xref" href="dev-sheet.html">Chapter 17</a>).</p>
+<p class="para"><code class="filename">web<span class="nb">/i</span>cons.mjs</code> holds
+      <code class="constant">ICONS</code>, one picture of 16 by 16 for every role
+      of the hints' vocabulary, drawn in the colour of the text it
+      stands in. <code class="function">icons_of</code> makes of the hints and
+      the handles what <code class="function">element_bar</code> takes:
+      <code class="literal">marks</code>, the roles in a line that the editor has
+      as marks, in the order of the vocabulary, each with the handle
+      <code class="methodname">Editor<wbr>.toggle</code> takes; and
+      <code class="code">element(name)</code>, the icon of the role an element has by
+      its name alone. A new role needs its picture here:
+      <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> holds that every role of
+      <code class="constant">ROLES</code> has one.</p>
+</section>
+<section id="dev-panels-hold" class="section">
+<h2 class="title"><span class="label">14.6. </span>What Must Hold</h2>
+<section id="dev-panels-told" class="section">
+<h3 class="title"><span class="label">14.6.1. </span>What Is Told of a Change Asks the Editor Directly; a Listener Asks Through the View</h3>
+<p class="para"><span id="dev-panels-told-indexterm-1" class="indexterm"></span>A function pushed into <code class="code">told</code> runs inside the
+        view's turn. It calls the editor's methods and awaits them; it
+        never calls <code class="code">view.run</code> and never awaits something
+        that does. A listener, of a click or of a key, is outside any
+        turn and does the opposite: whatever it asks or changes goes
+        through <code class="code">view.run</code>.</p>
+<p class="para">The reason for the first half is that
+        <code class="methodname">View.run</code> queues behind the turn that is
+        running, and the turn that is running is waiting for the
+        function that called it: the page stops. The reason for the
+        second half is that a command of the editor is several questions
+        to the core, and a second one started between them finds the
+        caret where the first has not put it yet (<a class="xref" href="dev-view.html#dev-view-turn">Section 13.5.1</a>).</p>
+<p class="para">The path shows both in one file. Between elements, what was
+        pushed into <code class="code">told</code> calls
+        <code class="code">editor<wbr>.catalogue()</code> or
+        <code class="code">editor<wbr>.wrappers()</code> and hands the answer to
+        <code class="function">fill</code>. The button <span class="guibutton">insert
+        …</span> and the buttons of a card call
+        <code class="function">list</code>, which wraps the same question in
+        <code class="code">view.run</code>. A new piece of a panel is written as the
+        one or the other by where it is called from, and a function
+        that is called from both must be given what it needs instead of
+        asking for it: <code class="function">fill</code> takes the entries as an
+        argument for exactly that reason.</p>
+<p class="para">No test under node sees a mistake here, because a test
+        awaits every call. In a browser it is a page that takes no key
+        any more, with nothing in the console.</p>
+</section>
+<section id="dev-panels-made" class="section">
+<h3 class="title"><span class="label">14.6.2. </span>A Panel Asks Nothing While It Is Made</h3>
+<p class="para">The function of a panel builds elements and returns. It does
+        not ask the editor for the state it will show; until the first
+        change is told, the tools of a place (of a table, an item, a
+        section, an entry) are hidden and the field of
+        <code class="function">element_bar</code> is disabled.</p>
+<p class="para">A panel is made while the page opens, and the page is then
+        asking the core questions of its own, one behind the other. A
+        question from a panel between two of them is exactly the second
+        command of <a class="xref" href="dev-core.html#dev-core-turn">Section 9.3.1</a>: a bar that asked for
+        its state while the page read the document made the page keep a
+        wrong text as what lies in the file, and every save was refused
+        afterwards. The page tells the first change itself once it is
+        ready. The one thing a bar reads when it is made,
+        <code class="methodname">Editor<wbr>.targets</code>, asks no core: it reads
+        the text the editor last handed to the engine.</p>
+</section>
+<section id="dev-panels-host" class="section">
+<h3 class="title"><span class="label">14.6.3. </span>What a Host Has Is Not Changed; a Thing for the Application Is an Option or a Module</h3>
+<p class="para"><span id="dev-panels-host-indexterm-1" class="indexterm"></span><code class="function">bar</code> with its handles,
+        <code class="function">path_bar</code> with <code class="literal">asked</code>
+        alone and <code class="function">tree_panel</code> are what a page other than the
+        application may have built on, and they behave as they did when
+        that page was written. Whatever the application needs beyond
+        them came in as something a page must ask for: the module
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code> beside the old bar; the
+        options <code class="literal">used</code>, <code class="literal">selected</code>,
+        <code class="literal">over</code>, <code class="literal">tips</code> and
+        <code class="literal">cards</code> of <code class="function">path_bar</code>, all
+        off unless given; <code class="literal">hands</code> of
+        <code class="function">tree_panel</code>; <code class="literal">more</code> of
+        <code class="function">words</code>; <code class="literal">history</code> of both
+        bars, which is on unless a page says it has those two buttons
+        elsewhere.</p>
+<p class="para">The rule is the editor's (<a class="xref" href="dev-editor.html#dev-editor-host">Section 12.5.1</a>) and reaches into the panels through
+        the handles: an element by its name alone is a handle that
+        begins with <code class="literal">=</code> and is never put into the
+        editor's <code class="property">marks</code>, so
+        <code class="methodname">Editor<wbr>.marks_now</code> says to the old bar
+        what it always said. <code class="filename">tests/<wbr>web/<wbr>names.mjs</code>
+        holds that: an <code class="tag">emphasis</code> laid by its name is "bold"
+        or "italic" to the handles as before, and no handle that begins
+        with <code class="literal">=</code> is among what
+        <code class="methodname">Editor<wbr>.marks_now</code> answers.</p>
+</section>
+<section id="dev-panels-keys" class="section">
+<h3 class="title"><span class="label">14.6.4. </span>A Button Takes No Focus, and What Takes the Keys Gives Them Back</h3>
+<p class="para"><span id="dev-panels-keys-indexterm-1" class="indexterm"></span>The keys of the document are the keys of one text area, the
+        view's <code class="property">input</code>. Every button of a panel
+        prevents the default of <code class="literal">mousedown</code>, so that a
+        click on it does not move the focus, and calls
+        <code class="code">view.input<wbr>.focus({ preventScroll: true })</code> after its
+        command all the same. What must take the keys (a field, a
+        list, a card, a menu asked for with a key) gives them back
+        when it is done and when the Escape key sends it away:
+        <code class="function">close</code> of the path, <code class="code">back</code> of the
+        bar of the document type, of the tree and of the menu of a
+        word.</p>
+<p class="para">Without the first, a click on "bold" leaves the keys on the
+        button, and the next character typed goes nowhere. Without the
+        second the same happens one step later. The rows of the tree take no key at all for this reason; they
+        prevent the default of <code class="literal">mousedown</code> too.</p>
+<p class="para">The menu of a word shows a finer point. Asked for with the
+        pointer it must put the focus back into the text at once: the
+        other button on a page takes it away, and what is typed behind
+        the Escape key that closes the menu would be lost. The example
+        of <code class="filename">book<span class="nb">/e</span>xamples/<wbr>20-<wbr>pieces/</code> that runs a
+        page with a bar in a browser prints, after a click on a button,
+        whether the active element is the view's text area.</p>
+</section>
+<section id="dev-panels-disabled" class="section">
+<h3 class="title"><span class="label">14.6.5. </span>A Button That Cannot Be Pressed Is Not Disabled</h3>
+<p class="para"><span id="dev-panels-disabled-indexterm-1" class="indexterm"></span><span id="dev-panels-disabled-indexterm-2" class="indexterm"></span>A browser tells nobody of a click on a button that has the
+        attribute <code class="tag">disabled</code>: no
+        <code class="literal">mousedown</code>, no <code class="literal">click</code>. So
+        the listener that would have kept the focus in the text is not
+        called, the focus goes to the body of the page, and what is
+        typed next is lost. The buttons of
+        <code class="function">element_bar</code> therefore say
+        <code class="tag">aria<span class="nb">-d</span>isabled</code>, look grey by a rule
+        of <code class="constant">STYLE</code>, and their listener does nothing
+        but give the keys back where that attribute is
+        <code class="literal">true</code>.</p>
+<p class="para">Where an element of a form is really disabled (the field
+        of <code class="function">element_bar</code> while the document takes no
+        element with text at the caret), the page must catch what the
+        browser does not tell. The application does that itself: it
+        listens to <code class="literal">blur</code> of the text area and takes
+        the focus back where nothing got it and the pointer is over its
+        bar (<a class="xref" href="dev-app-page.html">Chapter 19</a>). A page of another kind
+        that uses <code class="function">element_bar</code> needs the same, and
+        a new button in a bar is given <code class="tag">aria<span class="nb">-d</span>isabled</code>, never
+        <code class="tag">disabled</code>. Only a driven browser
+        shows the difference.</p>
+</section>
+<section id="dev-panels-key-stops" class="section">
+<h3 class="title"><span class="label">14.6.6. </span>A Key That Opens Something Stops There</h3>
+<p class="para"><span id="dev-panels-key-stops-indexterm-1" class="indexterm"></span>The core answers in microtasks (<a class="xref" href="dev-core.html#dev-core-microtasks">Section 9.3.3</a>). Whatever the listener of a key
+        starts (a question to the editor, the card built from the
+        answer, the focus put into its first field) is therefore
+        finished before the browser hands the same key to the next
+        listener. A listener whose key opens, builds or closes
+        something calls <code class="methodname">preventDefault</code> and
+        <code class="methodname">stopPropagation</code> on the event before it
+        does.</p>
+<p class="para">Without it a card that the Enter key built is given that
+        same Enter key: the key in the field of a catalogue takes the
+        element that is marked, the card is filled anew with what that
+        element is asked for, and the key, still on its way, is a key
+        of what was just built. The places that hold the rule: the field of a catalogue
+        (<code class="function">fill</code>: the Enter key and the two arrows),
+        the name of a file in a card and in the tree's menu (there every
+        key but Escape stops, so that no key of the form is a key of the
+        document), and the menu of a word, which takes the Enter key
+        itself so that the text, which has the keys again a moment
+        later, is not given it too.</p>
+<p class="para">Two listeners outside the panels belong to the same rule: the
+        view's own listener
+        for the Enter key between elements prevents the default before
+        it calls <code class="property">on_between</code>, and the path's
+        listener for the Escape key is added in the capture phase, so
+        that it closes the card before anything under it sees the
+        key.</p>
+</section>
+<section id="dev-panels-offered" class="section">
+<h3 class="title"><span class="label">14.6.7. </span>What Is Shown of Itself Takes No Key and Goes With Its Place</h3>
+<p class="para"><span id="dev-panels-offered-indexterm-1" class="indexterm"></span>The catalogue under a caret between elements is filled with
+        <code class="literal">focus: false</code>. The arrow keys must go on
+        moving the caret, and they do only while the keys are in the
+        text area; the card follows. It takes the keys when it is asked
+        to (the Enter key, or text typed there, both of which the view
+        hands to <code class="property">on_between</code>), and from then on the
+        Enter key takes the name that is marked.</p>
+<p class="para">Three small pieces of state keep it from being a nuisance.
+        <code class="literal">offered</code> of the open card is the place it was
+        shown for (holder, offset, the two names, and with elements
+        selected their range); when what is told names another place,
+        the card closes. <code class="code">dismissed</code> is the place a hand sent
+        the card away from with the Escape key; it is not shown there
+        again until the caret has stood elsewhere. And with elements
+        selected as wholes, nothing is shown of itself where nothing can
+        be laid around them: the Enter key asks then, and is told so.
+        The card is made only while the view's
+        <code class="property">gap</code> is in the page
+        (<code class="property">isConnected</code>): it is the card's
+        anchor.</p>
+<p class="para">A new thing a panel shows without being asked follows the
+        same three: it takes no focus, it is tied to what it was shown
+        for, and a hand can send it away.</p>
+</section>
+<section id="dev-panels-point" class="section">
+<h3 class="title"><span class="label">14.6.8. </span>An Anchor May Be a Point, and Has Four Things</h3>
+<p class="para"><span id="dev-panels-point-indexterm-1" class="indexterm"></span><span id="dev-panels-point-indexterm-2" class="indexterm"></span>A card usually stands under a button. The card asked for at
+        the element itself (the other button of the pointer on a page,
+        the menu key) stands where the pointer is, and
+        <code class="function">card_at</code> makes an anchor for it that is no
+        element:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> anchor = {
+  pointer: <span class="n">true</span>,
+  getBoundingClientRect: () =&#62;
+    ({ left: x, right: x, top: y, bottom: y, width: <span class="n">0</span>, height: <span class="n">0</span> }),
+  setAttribute() {},
+  contains: () =&#62; <span class="n">false</span>,
+};</code></pre>
+<p class="para">These four are everything the module asks of an anchor
+        today: <code class="function">put</code> reads the rectangle and
+        <code class="literal">pointer</code> (a card at a point stands under it,
+        or over it, never on what was pointed at),
+        <code class="function">card_under</code> and <code class="function">close</code>
+        set <code class="tag">aria<span class="nb">-e</span>xpanded</code>, and the listener
+        that closes a card on a click elsewhere asks
+        <code class="methodname">contains</code>. Code that newly asks an
+        anchor for anything else adds it to this object too, or the
+        card at a point throws where the card under a button works.
+        The row also leaves such an anchor alone when it is made anew:
+        a card asked for where the pointer was stays there.</p>
+<p class="para"><code class="function">card_at</code> and <code class="code">here()</code> ask
+        through <code class="code">view.run</code>. They are for listeners: the
+        application calls them from the view's
+        <code class="property">on_context</code> and from the menu of a word,
+        both of which the view calls outside its turn. Called from a
+        function of <code class="code">told</code> they would wait for the turn they
+        are in (<a class="xref" href="dev-panels.html#dev-panels-told">Section 14.6.1</a>).</p>
+</section>
+<section id="dev-panels-stay" class="section">
+<h3 class="title"><span class="label">14.6.9. </span>What Is Under the Pointer Stays the Element It Was</h3>
+<p class="para"><span id="dev-panels-stay-indexterm-1" class="indexterm"></span>Every panel is told after every command, and none of them
+        makes its elements anew for that. The tree's
+        <code class="function">load</code> compares what the core said of a
+        row's children with what it said last
+        (<code class="literal">said</code>, the answer as JSON) and does nothing
+        where it is the same; where it is not, a child that is still
+        there keeps its row object, with everything open under it
+        (<code class="code">were</code>). <code class="function">element_bar</code> keeps a
+        button in <code class="code">buttons</code> while its element is used and
+        moves it only where its place is another. The path makes its
+        row anew only where <code class="code">key</code> is another.</p>
+<p class="para">A row that is replaced under a pointer at rest is a new
+        element to the browser. What the old one was told of the
+        pointer (that it came over it, that a button went down on it)
+        the new one was not: the frame the view draws around the
+        element pointed at is left standing or lost, and a click whose
+        two halves meet two different elements is no click on either of
+        them. The same care is the reason the order of the buttons of
+        <code class="function">element_bar</code> is fixed at the first look and
+        not sorted again: a button would move away from under the
+        pointer that is about to press it.</p>
+</section>
+<section id="dev-panels-cheap" class="section">
+<h3 class="title"><span class="label">14.6.10. </span>What Is Asked After Every Command Stays in the Tens of Milliseconds</h3>
+<p class="para"><span id="dev-panels-cheap-indexterm-1" class="indexterm"></span>Everything in <code class="code">told</code> is paid for every key. A panel
+        asks there only what is cheap in a long book, and asks nothing
+        while nobody sees it.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The tree returns at once while its element has no box
+            (<code class="code">getClientRects().length === 0</code>), and otherwise
+            asks one question for every row that is open, not for every
+            element.</p>
+</li>
+<li class="listitem"><p class="para">The path asks what can be laid around elements
+            (<code class="methodname">Editor<wbr>.wrappers</code>) after every
+            command while elements are selected as wholes. That
+            question is a search in the parser's automaton, and it is
+            bounded in the package for this caller (<a class="xref" href="dev-document.html">Chapter 5</a>): unbounded it cost 25 to 60
+            milliseconds in a book, and it offered what nobody means:
+            a list around a paragraph.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">element_bar</code> asks
+            <code class="methodname">Editor.used</code> and the catalogue of
+            the caret, one call of the core each. The first walks
+            every node of the document, inside the core: under a
+            millisecond for a document of thirty thousand elements. The
+            second looks at one place.</p>
+</li>
+</ul>
+</div>
+<p class="para">A question that walks the document for every key does not
+        belong into <code class="code">told</code>. It is asked when a hand asks for
+        it (the values an attribute has in the document,
+        <code class="methodname">Editor<wbr>.values_used</code>, are asked when a
+        card opens), or behind the commands on a timer, as the
+        application's larger panels do (<a class="xref" href="dev-index.html">Chapter 16</a>,
+        <a class="xref" href="dev-sheet.html">Chapter 17</a>). <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>
+        counts what the view does for a key (<a class="xref" href="dev-view.html">Chapter 13</a>); what the panels add is not counted there
+        and is measured in a browser.</p>
+</section>
+<section id="dev-panels-browser" class="section">
+<h3 class="title"><span class="label">14.6.11. </span>A Panel Is Looked at in a Browser</h3>
+<p class="para"><span id="dev-panels-browser-indexterm-1" class="indexterm"></span>No test under node runs <code class="filename">web<span class="nb">/p</span>ath.mjs</code>,
+        <code class="filename">web<span class="nb">/t</span>ree.mjs</code>,
+        <code class="filename">web<span class="nb">/b</span>ar.mjs</code>,
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code>,
+        <code class="filename">web<span class="nb">/w</span>ords.mjs</code> or
+        <code class="filename">web<span class="nb">/f</span>ind.mjs</code>. The tests hold what the
+        panels call (<a class="xref" href="dev-panels.html#dev-panels-tests">Section 14.7</a>), and that is
+        the smaller half: a panel can be right in every call it makes
+        and wrong on a screen. What node does not have is the focus, a key on its way through
+        several listeners, and a pointer that does not move while the
+        element under it changes: the subjects of the five sections
+        before this one.</p>
+<p class="para">A change to a panel is therefore tried in a browser driven
+        without a window, at a copy of the tree, with real clicks and
+        keys (<a class="xref" href="dev-testing.html">Chapter 3</a> says how such a browser is
+        started and driven). Three things to look at each time: where
+        the focus is after the step
+        (<code class="code">document<wbr>.activeElement === view.input</code>), whether
+        the page still takes a key afterwards, and the console.</p>
+</section>
+<section id="dev-panels-stand-in" class="section">
+<h3 class="title"><span class="label">14.6.12. </span><code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> Is the Stand-in for a Browser's Elements, Not a Test</h3>
+<p class="para"><span id="dev-panels-stand-in-indexterm-1" class="indexterm"></span><span id="dev-panels-stand-in-indexterm-2" class="indexterm"></span>The tests name their files after the modules they hold, with
+        one exception that has cost a file once.
+        <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> is not the test of
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code>: it is the class
+        <code class="classname">Element</code> and the
+        <code class="code">document</code> that the tests of the view run over
+        (<code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code>). The test of what the
+        bar out of the document type is made of is
+        <code class="filename">tests/<wbr>web/<wbr>names.mjs</code>. A new test file is
+        looked for under its name before it is written.</p>
+<p class="para">The stand-in has what the view uses and no more
+        (<a class="xref" href="dev-view.html#dev-view-stand-in">Section 13.5.13</a>): an element there has
+        <code class="methodname">appendChild</code> and
+        <code class="methodname">replaceChildren</code> and no
+        <code class="methodname">append</code>, no
+        <code class="methodname">querySelector</code>, and its
+        <code class="property">classList</code> does nothing. The panels use
+        all of these, which is one more reason they do not run under
+        node as they are; a test that is to run one of them brings
+        elements of its own, as
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> does for the panel of
+        the index.</p>
+</section>
+</section>
+<section id="dev-panels-tests" class="section">
+<h2 class="title"><span class="label">14.7. </span>The Tests That Hold the Panels</h2>
+<p class="para"><span id="dev-panels-tests-indexterm-1" class="indexterm"></span>Under node, what the panels ask and do is held through the
+      editor:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>names.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-panels-tests-indexterm-2" class="indexterm"></span>What <code class="function">element_bar</code> is made of: the
+            elements a document uses in text and how often, the values
+            an attribute has in it, what the document takes at the
+            caret, an element laid over text by its name and taken from
+            it whatever its attributes, what is typed next in one, and
+            that the handles see their two marks as before.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code></dt>
+<dd class="listitem"><p class="para">Every command a card or the tree's menu gives
+            (<code class="methodname">Editor.make</code> at each kind of place,
+            <code class="methodname">Editor<wbr>.wrappers</code> and
+            <code class="methodname">Editor<wbr>.wrap_in</code>,
+            <code class="methodname">Editor<wbr>.unwrap_<wbr>element</code>,
+            <code class="methodname">Editor<wbr>.set_<wbr>attribute_of</code>, the caret
+            between elements), and what
+            <code class="methodname">Core.children</code> says of a level.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="function">icons_of</code> and
+            <code class="constant">ICONS</code>: a picture for every role, the
+            marks in the order of the vocabulary, a hint that names
+            another icon.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The package's tests</dt>
+<dd class="listitem"><p class="para">The catalogue itself: every element tried at every
+            place against the parser (<a class="xref" href="dev-document.html">Chapter 5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">One of them is run by itself against pieces built once.
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> writes the core and the modules
+      into a directory (<code class="filename made">~<span class="nb">/c</span>ore</code> below
+      stands for any directory of yours); the engine's directory is the one
+      <code class="envar">DAZZLE_WEB</code> names for the whole suite (<a class="xref" href="dev-building.html">Chapter 2</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/names.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data \
+  app/handles/docbook.json</code></pre>
+<p class="para">It says <samp class="computeroutput">dazy<span class="nb">-n</span>ames: PASS</samp> with
+      22 checks and what they were, or <samp class="computeroutput">FAIL</samp>
+      with the first twelve that did not hold.</p>
+<p class="para">In a browser, the examples of the user's book are the tests:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>20-<wbr>pieces/</code> opens a page with
+      the bar of the handles and the path, presses a button, types,
+      follows a link and prints the row of the path after each; the
+      examples that drive the application (<a class="xref" href="dev-books.html">Chapter 25</a>)
+      open a page with every panel in it. They are SKIPPED by name on a machine without a browser, and they
+      look at what the book shows, which is a small part of what a card
+      or the tree can do. The rest is looked at by hand as <a class="xref" href="dev-panels.html#dev-panels-browser">Section 14.6.11</a> says.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-view.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. The View</span></a><a rel="next" class="next" href="dev-hints.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. Hints, and the Stylesheet Made from a Document Type</span></a></nav>
+</footer>
+</body>
+</html>

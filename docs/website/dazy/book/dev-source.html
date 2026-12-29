@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. The Files a Document Was Read From – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-document.html" title="Part II. The Document">
+<link rel="prev" href="dev-document.html" title="Chapter 5. The Document Held Against Its DTD">
+<link rel="next" href="dev-session.html" title="Chapter 7. The Session">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-document.html">Part II. The Document</a></li><li><span aria-current="page">Chapter 6. The Files a Document Was Read From</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-document.html" title="Chapter 5. The Document Held Against Its DTD"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-document.html" title="Part II. The Document"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-session.html" title="Chapter 7. The Session"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-source" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>The Files a Document Was Read From</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-source.html#dev-source-idea"><span class="label">6.1. </span>The Tree Stays as It Is, the Files Are Read a Second Time</a></li>
+<li class="section"><a href="dev-source.html#dev-source-fragments"><span class="label">6.2. </span>Fragments</a></li>
+<li class="section"><a href="dev-source.html#dev-source-nodes"><span class="label">6.3. </span>A Node as It Was Read</a></li>
+<li class="section"><a href="dev-source.html#dev-source-writing"><span class="label">6.4. </span>Writing a File</a></li>
+<li class="section"><a href="dev-source.html#dev-source-modules"><span class="label">6.5. </span>A File That Is One Element</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again"><span class="label">6.6. </span>A File More, a File Less</a></li>
+<li class="section"><a href="dev-source.html#dev-source-touched"><span class="label">6.7. </span>Which File a Step Is Written Into</a></li>
+<li class="section"><a href="dev-source.html#dev-source-anew"><span class="label">6.8. </span>What Is Written Anew</a></li>
+<li class="section"><a href="dev-source.html#dev-source-calls"><span class="label">6.9. </span>What a Page Reaches</a></li>
+<li class="section"><a href="dev-source.html#dev-source-must"><span class="label">6.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-source.html#dev-source-no-hole"><span class="label">6.10.1. </span>The fragments of a file have no hole, and the reader gives up where it cannot say what a byte is</a></li>
+<li class="section"><a href="dev-source.html#dev-source-number"><span class="label">6.10.2. </span>A node that was read is known by its number, and whatever gives numbers out again tells the source</a></li>
+<li class="section"><a href="dev-source.html#dev-source-three"><span class="label">6.10.3. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</a></li>
+<li class="section"><a href="dev-source.html#dev-source-read"><span class="label">6.10.4. </span>Where a node ended and which file it was is asked of what was read, not of the tree</a></li>
+<li class="section"><a href="dev-source.html#dev-source-target"><span class="label">6.10.5. </span>Nothing is appended that did not ask which file is being written</a></li>
+<li class="section"><a href="dev-source.html#dev-source-whole"><span class="label">6.10.6. </span>What was written as one thing is kept whole or not at all</a></li>
+<li class="section"><a href="dev-source.html#dev-source-single"><span class="label">6.10.7. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again-read"><span class="label">6.10.8. </span>A file more or a file less is the files written and read again, never a source changed in place</a></li>
+<li class="section"><a href="dev-source.html#dev-source-not-steps"><span class="label">6.10.9. </span>A file that comes or goes is no step of the document</a></li>
+<li class="section"><a href="dev-source.html#dev-source-names"><span class="label">6.10.10. </span>Whether a path is a file of the document is asked by the name from where the document lies</a></li>
+<li class="section"><a href="dev-source.html#dev-source-file-names"><span class="label">6.10.11. </span>The name of a file is held against names_file before anything is made of it</a></li>
+<li class="section"><a href="dev-source.html#dev-source-live"><span class="label">6.10.12. </span>A file whose element went with the reference to it is not written</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-source.html#dev-source-tests"><span class="label">6.11. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-source-indexterm-1" class="indexterm"></span><span id="dev-source-indexterm-2" class="indexterm"></span><span id="dev-source-indexterm-3" class="indexterm"></span>A document that was not changed is written as the files it was
+    read from, byte for byte, and a document in which one character was
+    typed differs from them in that character. What a writer sees of that
+    is said in <a class="xref" href="files.html#files-diff">Section 10.2, “Files as They Were” in <cite>User's Guide</cite></a>, what a host is handed in
+    <a class="xref" href="host.html#host-files">Section 25.6, “The Files” in <cite>User's Guide</cite></a>. This chapter is about how it is done:
+    the type <code class="classname">Source</code> in
+    <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Source<wbr>.scaly</code>, and the
+    few procedures of <code class="classname">Session</code> that stand between
+    it and a page.</p>
+<section id="dev-source-idea" class="section">
+<h2 class="title"><span class="label">6.1. </span>The Tree Stays as It Is, the Files Are Read a Second Time</h2>
+<p class="para">The tree (<a class="xref" href="dev-tree.html">Chapter 4</a>) is elements and text. A
+      file is more: the lines its tags stand in and how far they are
+      indented, comments, processing instructions, the document type
+      declaration, a character written as a reference or in a marked
+      section, and the files of the entities the document is made of. A
+      tree written as it stands (<code class="methodname">Tree.write</code>) is
+      one line without any of that.</p>
+<p class="para">None of it was put into the tree. The steps, the history and
+      what the engine is given are as they would be without the files; a
+      step does not know that there is a source. Instead the files are
+      kept as they were read, and beside the tree stands what each node
+      of it was in them. That record is made by reading the files a
+      second time, with a small reader of XML of this module's own, right
+      after the parser has made the tree
+      (<code class="methodname">Source.read</code>, called by
+      <code class="methodname">Session.open</code> behind
+      <code class="methodname">Load.fill</code>): every tag the reader meets
+      must be the next element of the tree and every character the next
+      character of its text.</p>
+<p class="para">Why a second reader and not the parser's own account of where
+      it read what: the parser says events, and an event for a run of
+      data does not say that three of its characters were one reference
+      and the fourth the end of a line. The second reader costs a pass
+      over bytes that are already in memory, and it is the one place that
+      decides what a file is cut into.</p>
+<p class="para"><span id="dev-source-idea-indexterm-1" class="indexterm"></span>Where the reader and the tree do not agree, the source is
+      <em class="emphasis">not held</em>: <code class="property">why</code> is one of
+      the constants below, <code class="property">why_file</code> and
+      <code class="property">why_at</code> say the file and the byte at which the
+      two parted, and the document is written as the tree alone. The
+      reader never guesses; <code class="methodname">Source.fail</code> keeps
+      the first reason and every loop of the reader stops at it.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Reason</th>
+<th class="entry" scope="col">Where the reader says it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">SW_FILE</code></td>
+<td class="entry">a file of an entity is not there (<code class="methodname">Source.file</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SW_MARKUP</code></td>
+<td class="entry">a comment, a declaration, a tag or a reference that does not end</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SW_ELEMENT</code></td>
+<td class="entry">a tag that is not the next element of the tree, or an end tag while the open element still has a child (a document with omitted tags, names in another case)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SW_TEXT</code></td>
+<td class="entry">a character the tree has not at that place and that is no blank or tab (a file in another coding than UTF-8)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SW_ENTITY</code></td>
+<td class="entry">a reference to an entity the document type does not declare, to one whose text holds markup, or to an external one that is no text of the document</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SW_END</code></td>
+<td class="entry">the files are read and the tree has more</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SW_TWICE</code></td>
+<td class="entry">a file that was entered before is entered again</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The words a user reads for these numbers are in
+      <a class="xref" href="host.html#host-files-not">Section 25.6.1, “Files That Cannot Be Kept” in <cite>User's Guide</cite></a>. A session has its source on a
+      page of memory of its own (<code class="property">source_page</code>), so
+      that a source made anew (<a class="xref" href="dev-source.html#dev-source-again">Section 6.6</a>) takes
+      the place of the old one and the old page goes back whole.</p>
+</section>
+<section id="dev-source-fragments" class="section">
+<h2 class="title"><span class="label">6.2. </span>Fragments</h2>
+<p class="para"><span id="dev-source-fragments-indexterm-1" class="indexterm"></span>A file is cut into fragments, one behind the other without a
+      hole. A fragment is bytes of one file
+      (<code class="property">f_file</code>, <code class="property">f_from</code>,
+      <code class="property">f_to</code>) of one kind
+      (<code class="property">f_kind</code>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">SF_OPEN</code>, <code class="constant">SF_CLOSE</code></td>
+<td class="entry">the start tag, the end tag of one element; a tag that is all of its element is <code class="constant">SF_OPEN</code> alone</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SF_TEXT</code></td>
+<td class="entry">characters of one text, each as its UTF-8</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SF_WHOLE</code></td>
+<td class="entry">characters of one text that are written as one thing: a reference to a character or to an entity whose text is characters, the end of a line, a marked section</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SF_SPACE</code></td>
+<td class="entry">white space the tree has not</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SF_OTHER</code></td>
+<td class="entry">anything else the tree has not: a comment, a processing instruction, a declaration, a byte order mark, a reference to an entity that is a processing instruction or holds nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">SF_ENTER</code></td>
+<td class="entry">the reference to an external entity; the fragments of its file follow</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The fragments of all files are in ONE row, in the order of the
+      document: behind an <code class="constant">SF_ENTER</code> come those of the
+      file it enters, then the file around it goes on.
+      <code class="property">f_at</code> says how many characters of the tree
+      stand before a fragment, counted through
+      <code class="property">characters</code>, the characters of all texts as
+      they were read; <code class="property">f_entries</code> how many entries.
+      One fragment more than there are is added at the end, so that every
+      fragment has a next one to subtract from.</p>
+<p class="para"><code class="methodname">Source.scan</code> reads one file from its
+      first byte to its last. At a <code class="literal">&#60;</code> it tells a
+      comment, a marked section (<code class="methodname">Source<wbr>.section</code>),
+      a declaration (<code class="function">declaration</code> finds its end
+      outside of literals, comments and the subset in brackets), a
+      processing instruction, an end tag and a start tag apart; at an
+      <code class="literal">&#38;</code> it reads a reference
+      (<code class="methodname">Source<wbr>.reference</code>); everything between is
+      handed to <code class="methodname">Source.run</code>, which asks of each
+      character whether it is the tree's next
+      (<code class="methodname">Source<wbr>.next_is</code>). If it is, it is text;
+      if it is not and is a blank or a tab, it is white space between
+      elements; anything else ends the reading with
+      <code class="constant">SW_TEXT</code>.</p>
+<p class="para"><span id="dev-source-fragments-indexterm-2" class="indexterm"></span>The end of a line needs its own care. To the parser a line end
+      inside text is two characters, the end of a record and the start
+      of the next (0x0D, 0x0A in the tree); at some places it is one of
+      them, and between elements it is none. So
+      <code class="methodname">Source.run</code> takes whichever of the two the
+      tree has next and makes of the line end a fragment
+      <code class="constant">SF_WHOLE</code> of that many characters -- or leaves
+      it to the white space around it where the tree has none. A file
+      with CR LF and one with LF are both written as they were read,
+      because the fragment is the bytes and not the characters.</p>
+<p class="para">A reference is, by what it refers to:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">to a character, or one of the five every XML document has:
+          one character, <code class="constant">SF_WHOLE</code>
+          (<code class="methodname">Source.one</code>);</p>
+</li>
+<li class="listitem"><p class="para">to an entity declared with its text: the characters of that
+          text, read as the parser gives them (a reference to a character
+          inside it is resolved by <code class="function">number</code>), all in
+          one <code class="constant">SF_WHOLE</code>; a <code class="literal">&#60;</code> or
+          another reference in it is <code class="constant">SW_ENTITY</code>;</p>
+</li>
+<li class="listitem"><p class="para">to an entity that is a file: <code class="methodname">Source<wbr>.enter</code>
+          makes the file the next of <code class="property">paths</code> and
+          <code class="property">contents</code>, lays the fragment
+          <code class="constant">SF_ENTER</code>, remembers it as that file's
+          <code class="property">m_entry</code>, and scans the file. Where the
+          file lies is what the parser read it from
+          (<code class="function">external_path</code>: the effective system
+          identifier without the kind of storage the parser writes
+          before it, or the system identifier from the directory of the
+          file that declares it).</p>
+</li>
+</ul>
+</div>
+<p class="para">The files are numbered in the order they are entered, the
+      document's own being 0. That number is what a page calls "the
+      file": every call of <code class="classname">Session</code> that takes or
+      gives a file means it.</p>
+</section>
+<section id="dev-source-nodes" class="section">
+<h2 class="title"><span class="label">6.3. </span>A Node as It Was Read</h2>
+<p class="para"><span id="dev-source-nodes-indexterm-1" class="indexterm"></span>For every node of the tree, by its number, four fragments are
+      kept:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">n_lead</code></dt>
+<dd class="listitem"><p class="para">the first fragment of what stood before the node and
+            belongs to no node: white space, a comment, the reference to
+            a file. While reading, <code class="property">gap</code> is that
+            fragment.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">n_open</code></dt>
+<dd class="listitem"><p class="para">its start tag, or the fragment of its first
+            character.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">n_trail</code></dt>
+<dd class="listitem"><p class="para">for an element the first fragment of what stood before
+            its end tag and is no child's; for a text, and for an
+            element that is one tag, the fragment behind its
+            last.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">n_close</code></dt>
+<dd class="listitem"><p class="para">its end tag; <code class="constant">NONE</code> for a text and
+            for an element that was one tag.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Take a file of three lines whose document element is a
+      paragraph:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="c">&#60;!-- a note --&#62;</span>
+&#60;<span class="t">p</span> <span class="a">id</span>=<span class="s">"p1"</span>&#62;Fish <span class="e">&#38;amp;</span> chips&#60;<span class="t">br</span>/&#62;
+  twice.&#60;/<span class="t">p</span>&#62;</code></pre>
+<p class="para">It is eleven fragments: the comment (other, 0), the line end
+      behind it (space, 1), the start tag (2), <code class="literal">Fish </code>
+      (text, 3), the reference (whole, one character, 4),
+      <code class="literal"> chips</code> (text, 5), the tag of the line break
+      (open, 6), the line end (whole, two characters of the tree, 7),
+      the two blanks and <code class="literal">twice.</code> (text, 8), the end
+      tag (9) and the last line end (space, 10). The paragraph has
+      <code class="property">n_lead</code> 0, <code class="property">n_open</code> 2,
+      <code class="property">n_trail</code> 9 and <code class="property">n_close</code> 9;
+      its first text 3, 3 and 6; the line break 6, 6, 7 and no end tag;
+      the second text 7, 7 and 9. The last line end belongs to the
+      document itself: <code class="property">n_trail</code> of node 0 is
+      10.</p>
+<p class="para">When all files are read, <code class="methodname">Source.hold</code>
+      notes of every node of the document that it is held
+      (<code class="property">n_held</code>) and where it was: its parent
+      (<code class="property">n_up</code>), its first child
+      (<code class="property">n_begin</code>), its next sibling
+      (<code class="property">n_after</code>), the how manieth child it was
+      (<code class="property">n_order</code>), and what its start tag said, as a
+      number made of its attributes in their order
+      (<code class="property">n_tag</code>, <code class="methodname">Source<wbr>.tag_of</code>).
+      The writer compares the tree as it stands with these to know what
+      is where it was.</p>
+</section>
+<section id="dev-source-writing" class="section">
+<h2 class="title"><span class="label">6.4. </span>Writing a File</h2>
+<p class="para"><span id="dev-source-writing-indexterm-1" class="indexterm"></span><code class="methodname">Source<wbr>.written</code> answers one file as it
+      is to be written for the document as it stands. It does not walk
+      the fragments of that file: it walks the WHOLE tree from node 0
+      (<code class="methodname">Source<wbr>.node_out</code>) and lets through only
+      what is for the file that is asked for. Two fields do that:
+      <code class="property">want</code> is the file asked for,
+      <code class="property">target</code> the file that what is written at this
+      moment belongs to. Every fragment put
+      (<code class="methodname">Source.put</code>) sets
+      <code class="property">target</code> to its own file
+      (<code class="methodname">Source.aim</code>) and is appended only where
+      <code class="property">target</code> is <code class="property">want</code>. So the
+      writer follows the document into the file of a chapter and out of
+      it again without a stack: the fragments themselves say whose they
+      are. A book of fifty files is fifty such walks; which of them is
+      needed after a key is the subject of
+      <a class="xref" href="dev-source.html#dev-source-touched">Section 6.7</a>.</p>
+<p class="para"><code class="methodname">Source<wbr>.node_out</code> has, beside the node,
+      three things to know: <code class="literal">here</code> (the node stands
+      where it was read, under the parent it was read under and behind
+      the siblings before it), <code class="literal">copy</code> (it is in
+      something that was moved, so it is written into the file that is
+      being written, whatever file it was read from), and
+      <code class="literal">at</code> (by how many characters an element that was
+      not read is indented, -1 where it begins no line).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A text that was read</dt>
+<dd class="listitem"><p class="para"><span id="dev-source-writing-indexterm-2" class="indexterm"></span><code class="methodname">Source<wbr>.text_out</code>. Unchanged, it is its
+            fragments. Changed, <code class="methodname">Source.kept</code>
+            says which of the characters it was read with it still has:
+            what the two texts have in common at the beginning and at
+            the end, and between those the shortest way from the one to
+            the other as Myers finds it, given up after 200 steps (then
+            nothing between is kept). The characters kept are written as
+            the bytes they were (<code class="methodname">Source.part</code>),
+            what is new between them as the tree writes it
+            (<code class="methodname">Source<wbr>.fresh</code>, which calls
+            <code class="methodname">Tree.write_text</code>). A comment in
+            the text stays, where the characters around it went; white
+            space the tree has not goes with the characters it stood
+            among.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An element that was read</dt>
+<dd class="listitem"><p class="para">Its start tag is its fragment if
+            <code class="methodname">Source<wbr>.tag_of</code> still says what
+            <code class="property">n_tag</code> said. If an attribute changed,
+            <code class="methodname">Source<wbr>.tag_<wbr>again</code> writes the tag as
+            it was read with what is other: an attribute that has its
+            value is its bytes, one with another value is that value
+            between the quotes it had, one that is gone goes with the
+            white space before it, one that came in stands behind the
+            last -- so a tag over three lines stays a tag over three
+            lines. Where a value as it was read cannot be held against
+            what it is now (it refers to an entity:
+            <code class="function">literal_says</code> answers -1), the tag is
+            written as the tree writes it.</p>
+<p class="para">Then the children it has are held against the children
+            it had: a cursor goes through the children as read
+            (<code class="property">n_begin</code>, <code class="property">n_after</code>)
+            while the loop goes through those of the tree. A child
+            <em class="emphasis">stays</em> if it is held, was read under
+            this parent and not before the cursor; then what was read
+            between the cursor and it is gone
+            (<code class="methodname">Source<wbr>.passed</code>: white space goes
+            with a child that is gone, anything else stays), and the
+            child is written with what stood before it. A child that
+            does not stay came in or was moved here: an element among
+            them begins a line as its neighbour does
+            (<code class="methodname">Source<wbr>.between</code> copies the line end
+            and the indentation of the next child as read, or of the one
+            before). Last comes what stood before the end tag, and the
+            end tag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A node that was not read</dt>
+<dd class="listitem"><p class="para">It is written as the tree writes it
+            (<code class="methodname">Tree.write_open</code>,
+            <code class="methodname">Tree.write_<wbr>close</code>,
+            <code class="methodname">Tree.write</code> for a text). An element
+            that takes elements and no text
+            (<code class="methodname">Source<wbr>.only_<wbr>elements</code> asks the
+            document type) is broken as the files are: each thing it
+            holds in a line of its own, one step further in.
+            <code class="methodname">Source<wbr>.measure</code> finds that step once
+            for a source -- <code class="property">unit_width</code>,
+            <code class="property">unit_tab</code>,
+            <code class="property">unit_crlf</code> -- from the first element
+            that stands further in than the element it was read in, and
+            <code class="methodname">Source.line</code> writes it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A node that was read and stands elsewhere</dt>
+<dd class="listitem"><p class="para">It keeps its bytes if it was read from one file with no
+            entity in it (<code class="methodname">Source<wbr>.single</code>), and
+            is then written with <code class="literal">copy</code>: into the file
+            that is written there. A comment that stood before a node
+            whose parent is no longer in the document goes where the
+            node goes (<code class="methodname">Source.led</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What <code class="classname">Session</code> makes of it for a page:
+      <code class="methodname">Session<wbr>.file_text</code> is
+      <code class="methodname">Source<wbr>.written</code>,
+      <code class="methodname">Session<wbr>.file_<wbr>changed</code> compares it with
+      <code class="methodname">Source<wbr>.read_of</code>, the file as it was read.
+      "Changed" is so never a flag that a step sets and a step back
+      forgets to clear: it is asked of the bytes.</p>
+</section>
+<section id="dev-source-modules" class="section">
+<h2 class="title"><span class="label">6.5. </span>A File That Is One Element</h2>
+<p class="para"><span id="dev-source-modules-indexterm-1" class="indexterm"></span><span id="dev-source-modules-indexterm-2" class="indexterm"></span>A chapter in a file of its own is the common case of a book, and
+      it has a rule: such a file goes where its element goes. The element
+      laid into another is written into its file as before and the
+      reference to the file stands where the element stands now; and
+      what comes in behind it comes in behind the reference, not into
+      the file. How that looks from outside:
+      <a class="xref" href="files.html#files-modules">Section 10.3, “A Book of Many Files” in <cite>User's Guide</cite></a>.</p>
+<p class="para"><code class="methodname">Source<wbr>.modules</code> finds these files when
+      all are read. A file is one if exactly one element was read from
+      it that lies in an element of another file, no text was read from
+      it beside that, the reference to it stood in what was before that
+      element, and between the reference and the element and behind the
+      element it holds nothing but white space and comments. Of such a
+      file <code class="property">m_root</code> is the element,
+      <code class="property">m_entry</code> the fragment of the reference and
+      <code class="property">m_tail</code> the fragment behind what the file
+      holds behind its element. A file that holds two paragraphs, or
+      text, is none: <code class="property">m_root</code> is
+      <code class="constant">NONE</code>, and what is read from it and moves is
+      written where it stands.</p>
+<p class="para"><code class="methodname">Source<wbr>.module_of</code> answers the file an
+      element is (0: none) and is what the writer asks of every child
+      that does not stay. <code class="methodname">Source<wbr>.module_out</code>
+      then writes the reference as a copy into the file that is written
+      there, and the element with what its file holds before and behind
+      it into its own file, as read. Behind an element that stays,
+      <code class="methodname">Source<wbr>.tail_out</code> writes what its file
+      holds behind it and aims the writer at the file of the reference
+      again -- that one line is why a chapter made behind a chapter's
+      file lands in the book's file.</p>
+<p class="para"><span id="dev-source-modules-indexterm-3" class="indexterm"></span>A chapter that is erased takes the reference to its file along.
+      The file then lies where it lay and is no part of the document;
+      <code class="methodname">Source<wbr>.live_of</code> says so (it writes the
+      file and looks whether the reference to it was put:
+      <code class="property">entered</code>), and whoever saves leaves such a
+      file alone. <code class="methodname">Session<wbr>.file_<wbr>was_live</code> answers
+      the same for the file written last without writing it again.
+      <code class="methodname">Source<wbr>.begins</code> is the weaker thing a row
+      of the structure shows: the file whose reference stood before an
+      element, whether the element is all of it or not.</p>
+</section>
+<section id="dev-source-again" class="section">
+<h2 class="title"><span class="label">6.6. </span>A File More, a File Less</h2>
+<p class="para"><span id="dev-source-again-indexterm-1" class="indexterm"></span>An element becomes a file of its own, a file stops being one, a
+      file gets another name. None of these changes the tree, and none
+      is done by changing fragments in place -- an element that was not
+      read, a new chapter, has no fragments to move. Instead
+      <code class="methodname">Source<wbr>.again</code> writes the files as they
+      would then be and reads them AGAIN beside the same tree:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The writer is told what is other.
+          <code class="property">cut</code> is the element that becomes a file:
+          <code class="methodname">Source<wbr>.node_out</code> writes a reference
+          where its start tag would stand
+          (<code class="methodname">Source<wbr>.reference_out</code>) and all of it
+          into a file with the number behind the last
+          (<code class="property">cut_to</code>). <code class="property">join</code> is
+          the file that stops being one:
+          <code class="methodname">Source.aim</code> sends what is of it into
+          the file its reference stood in
+          (<code class="property">join_to</code>), and the reference itself is
+          not written.</p>
+</li>
+<li class="listitem"><p class="para">The document's own file gets or loses the declaration of
+          the entity, text against text
+          (<code class="function">declared</code>): the new one in a line of its
+          own before the bracket that closes the subset, indented as the
+          last declaration of an entity there is; a subset made where
+          there was none, and one that declares nothing any more taken
+          away with the declaration that goes. A file named anew has the
+          literal of its declaration changed
+          (<code class="function">resystemed</code>).</p>
+</li>
+<li class="listitem"><p class="para">The texts are laid before a new, bare source
+          (<code class="property">laid_paths</code>,
+          <code class="property">laid_texts</code>) in place of the files of the
+          file system, the entities declared since the parser read the
+          document are told to it (<code class="property">own_names</code>,
+          <code class="property">own_paths</code>: the parser's document type
+          does not know them), and it reads them from the document's own
+          on (<code class="methodname">Source<wbr>.begin</code>). With each text
+          goes the path its file had when the document was opened
+          (<code class="property">first_<wbr>paths</code>): a file named anew may be
+          given that name again while the file still lies under
+          it.</p>
+</li>
+</ol>
+</div>
+<p class="para">The answer is a source on a fresh page.
+      <code class="methodname">Session<wbr>.sourced</code> takes it if it is held
+      and lets the old one go; if it is not, the fresh page goes back,
+      the old source stands, and the command answers
+      <code class="constant">FS_FAILED</code>. So what is held after such a
+      command is exactly what a document read from those files holds,
+      and the reader has said that they are this document.</p>
+<p class="para">The commands are procedures of <code class="classname">Session</code>,
+      each answering 0 or why not:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Procedure</th>
+<th class="entry" scope="col">What it asks before, and may answer</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.file_<wbr>split</code></td>
+<td class="entry">the element is in the document, is not the document element and stands in nothing that takes text (<code class="constant">FS_NOT</code>); it is no file yet (<code class="constant">FS_IS</code>); the name is one below the document's directory (<code class="constant">FS_NAME</code>, <code class="function">names_file</code>); no file of that name is the document's or lies there (<code class="constant">FS_THERE</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.file_join</code></td>
+<td class="entry">the number is a file of the document other than its own (<code class="constant">FS_NOT</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.file_<wbr>rename</code></td>
+<td class="entry">as a split asks of the name; and the file is declared in the document's own file, where the name can be changed (<code class="constant">FS_DECLARED</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.file_<wbr>include</code></td>
+<td class="entry">the place is between elements (<code class="constant">FS_NOT</code>); the file is not a part of the document already (<code class="constant">FS_IS</code>); it lies there (<code class="constant">FS_MISSING</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">All four answer <code class="constant">FS_HELD</code> for a document
+      whose files are not held. The name of the new entity is made by
+      <code class="methodname">Session<wbr>.entity_<wbr>named</code> from the name of the
+      file, with a number behind it where one of that name is
+      declared.</p>
+<p class="para"><span id="dev-source-again-indexterm-2" class="indexterm"></span>The fourth is of another kind. A file that lies in the directory
+      and is to become a part of the document was never read: the tree
+      has not what it holds, and only a parser can say whether the
+      document takes it at that place. So
+      <code class="methodname">Session<wbr>.file_<wbr>include</code> changes nothing. It
+      has <code class="methodname">Source<wbr>.including</code> write the files as
+      they would be with the reference (<code class="property">add_holder</code>,
+      <code class="property">add_before</code>) and keeps in
+      <code class="property">included</code> those that are other: each as its
+      path, a character 1, its text and a character 1. The page lays
+      them before the libraries and opens the document anew
+      (<a class="xref" href="host.html#host-files-parts">Section 25.6.2, “Parts as Files of Their Own” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-source-touched" class="section">
+<h2 class="title"><span class="label">6.7. </span>Which File a Step Is Written Into</h2>
+<p class="para"><span id="dev-source-touched-indexterm-1" class="indexterm"></span>A file is written from the whole tree. To say after every key
+      which files of a book are another than they lie in the directory,
+      all of them would be written, for one character in one of them.
+      So a step says which file it is written into
+      (<code class="methodname">Session<wbr>.touches</code>, explained with the
+      steps in <a class="xref" href="dev-session.html">Chapter 7</a>), and the source answers
+      the three questions that needs:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Source<wbr>.whole_<wbr>files</code></dt>
+<dd class="listitem"><p class="para">whether every file but the document's own is one
+            element. Where one holds more, what is read from it and
+            moves is written where it stands, and the step says "any
+            file".</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Source<wbr>.written_in</code></dt>
+<dd class="listitem"><p class="para">the file the content of a node is written into: the one
+            its nearest element at or above it is; 0 where none is a
+            file.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Source<wbr>.files_<wbr>within</code></dt>
+<dd class="listitem"><p class="para">whether an element that is a file lies in a node, or
+            in no document at all (taken out, and a step may bring it
+            back). A step among the content of such a node may be the
+            reference to a file coming or going, and then two files
+            change: again "any file".</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-source-anew" class="section">
+<h2 class="title"><span class="label">6.8. </span>What Is Written Anew</h2>
+<p class="para"><span id="dev-source-anew-indexterm-1" class="indexterm"></span>The bytes of a file are kept wherever the writer can say that
+      they still are what the document says. Where it cannot, the tree
+      writes, and the tree writes its own way: an element with all that
+      is in it on one line (but for the element that takes only
+      elements, see above), attributes in the order the tree has them
+      between double quotes, a markup character as a reference, a
+      character beyond ASCII as its UTF-8. That happens to</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">every node that was not read: what was typed, laid in or
+          pasted;</p>
+</li>
+<li class="listitem"><p class="para">what is new in a text that was read, and the whole middle
+          of a text whose old and new form are more than 200 steps of
+          the comparison apart (a paragraph replaced by another);</p>
+</li>
+<li class="listitem"><p class="para">a thing written as one of which a part changed: the marked
+          section, the entity, the line end;</p>
+</li>
+<li class="listitem"><p class="para">a start tag one of whose values refers to an entity, once
+          any of its attributes is another;</p>
+</li>
+<li class="listitem"><p class="para">an element that was read through more than one file and
+          stands elsewhere now;</p>
+</li>
+<li class="listitem"><p class="para">after a file came or went: whatever was not in the
+          document then.</p>
+</li>
+</ul>
+</div>
+<p class="para">A line end that is new in a text is written by the tree as one
+      line feed, whatever the other lines of the file end with; only the
+      lines the writer breaks itself around elements
+      (<code class="methodname">Source.line</code>) follow the file
+      (<code class="property">unit_crlf</code>). And nothing here reads a file
+      that is not UTF-8: such a document is not held at all.</p>
+</section>
+<section id="dev-source-calls" class="section">
+<h2 class="title"><span class="label">6.9. </span>What a Page Reaches</h2>
+<p class="para">A page asks none of this of <code class="classname">Source</code>
+      itself. <code class="classname">Session</code> has, for each question, a
+      procedure that checks the number of the file and passes it on:
+      <code class="methodname">Session<wbr>.source_why</code>,
+      <code class="methodname">Session<wbr>.source_file</code> and
+      <code class="methodname">Session<wbr>.source_at</code>;
+      <code class="methodname">Session<wbr>.file_<wbr>count</code>,
+      <code class="methodname">Session<wbr>.file_path</code>,
+      <code class="methodname">Session<wbr>.file_name</code> (the path from where
+      the document lies) and <code class="methodname">Session<wbr>.file_<wbr>named</code>
+      (the other way round); <code class="methodname">Session<wbr>.file_text</code>,
+      <code class="methodname">Session<wbr>.file_<wbr>changed</code>,
+      <code class="methodname">Session<wbr>.file_live</code>;
+      <code class="methodname">Session<wbr>.file_of</code> and
+      <code class="methodname">Session<wbr>.file_<wbr>begins</code> for an element; and
+      the four commands above. <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>
+      exports them under names that begin with
+      <code class="literal">dazy_file</code> and <code class="literal">dazy_source</code>,
+      and <code class="classname">Core</code> has a method for each
+      (<a class="xref" href="dev-core.html">Chapter 9</a>; the table a host reads is in
+      <a class="xref" href="host.html#host-files">Section 25.6, “The Files” in <cite>User's Guide</cite></a>). What the application does with
+      them -- saving, a file that changed in the directory -- is in
+      <a class="xref" href="dev-app-page.html">Chapter 19</a>.</p>
+</section>
+<section id="dev-source-must" class="section">
+<h2 class="title"><span class="label">6.10. </span>What Must Hold</h2>
+<section id="dev-source-no-hole" class="section">
+<h3 class="title"><span class="label">6.10.1. </span>The fragments of a file have no hole, and the reader gives up where it cannot say what a byte is</h3>
+<p class="para"><span id="dev-source-no-hole-indexterm-1" class="indexterm"></span>Every byte of every file is in exactly one fragment, and the
+        fragments of a file in their order are the file. That is the
+        whole reason an unchanged document is written as it was read:
+        nothing is ever made again that could have been copied. So
+        whatever the reader is taught to pass over becomes a fragment
+        (<code class="constant">SF_OTHER</code> if nothing else), never a jump
+        of the index; and a construct it cannot place ends the reading
+        with a reason. A reader that guessed -- took a character the
+        tree does not have for white space, say -- would hold a source
+        that writes a file which is not the document, and nobody would
+        be told. The loss on the other side is small and said aloud: the
+        document is written as the tree alone, and the application says
+        that it is not saved in place.</p>
+<p class="para">Held by <code class="function">test_source</code> (a file with
+        comments, a reference, a marked section, a tag over two lines:
+        written as read) and by <code class="filename">tests/<wbr>web/<wbr>files.mjs</code>,
+        which holds every file of the fixtures against what was read and
+        can be given any document of one's own.</p>
+</section>
+<section id="dev-source-number" class="section">
+<h3 class="title"><span class="label">6.10.2. </span>A node that was read is known by its number, and whatever gives numbers out again tells the source</h3>
+<p class="para"><span id="dev-source-number-indexterm-1" class="indexterm"></span><span id="dev-source-number-indexterm-2" class="indexterm"></span>Whether a node is "the one that was read" hangs on nothing but
+        its number: the arrays <code class="property">n_held</code> to
+        <code class="property">n_tag</code> are indexed by it. That is sound as
+        long as a number means one node, and the tree gives a number out
+        a second time only after the document was copied to a fresh page
+        (<code class="methodname">Session<wbr>.compact</code>,
+        <code class="methodname">Document<wbr>.copy_to</code>): the nodes that
+        neither the document nor a step that can still be taken back
+        holds are gone, and their numbers are free.
+        <code class="methodname">Session<wbr>.compact</code> therefore calls
+        <code class="methodname">Source<wbr>.moved</code>, which takes
+        <code class="property">n_held</code> from every number that is free on
+        the new tree. A second place that frees numbers and does not
+        tell the source would let a new paragraph be written with the
+        bytes of one that was erased an hour before.</p>
+<p class="para">A node made after the reading has a number beyond the
+        arrays; <code class="methodname">Source<wbr>.holds</code> answers false for
+        it. Ask <code class="methodname">Source<wbr>.holds</code>, do not index
+        <code class="property">n_held</code>. <code class="function">test_source</code>
+        splits a paragraph, calls
+        <code class="methodname">Session<wbr>.compact</code> and holds the file
+        against what it must be, then takes the split back and holds it
+        against the file read.</p>
+</section>
+<section id="dev-source-three" class="section">
+<h3 class="title"><span class="label">6.10.3. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</h3>
+<p class="para"><span id="dev-source-three-indexterm-1" class="indexterm"></span><span id="dev-source-three-indexterm-2" class="indexterm"></span>Before files could be one element, the fragments from
+        <code class="property">n_lead</code> to <code class="property">n_open</code> were
+        simply what stood before a node. Since then they may be three
+        things in a row:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">what the file BEFORE it holds behind its element -- the
+            last line end of the chapter before. It belongs to that
+            element and is written with it
+            (<code class="methodname">Source<wbr>.tail_out</code>,
+            <code class="methodname">Source<wbr>.module_out</code>), never by the
+            node behind. <code class="methodname">Source<wbr>.past_tail</code> steps
+            over it.</p>
+</li>
+<li class="listitem"><p class="para">the node's own: from
+            <code class="methodname">Source<wbr>.lead_from</code> to
+            <code class="methodname">Source<wbr>.lead_to</code>.</p>
+</li>
+<li class="listitem"><p class="para">where the node is itself a file: the reference to it,
+            and what its file holds before it.</p>
+</li>
+</ol>
+</div>
+<p class="para">Whatever reads these fragments as the white space before a
+        node -- <code class="methodname">Source<wbr>.spaced</code>,
+        <code class="methodname">Source<wbr>.width_at</code>,
+        <code class="methodname">Source<wbr>.width_<wbr>at_end</code>,
+        <code class="methodname">Source<wbr>.between</code>,
+        <code class="methodname">Source.led</code>,
+        <code class="methodname">Source<wbr>.passed</code> -- takes the own part. A
+        new reader that takes all of them measures the indentation of a
+        chapter by the line end of the file before it, and copies the
+        reference to another file into a place where an element came in.
+        The same holds before an end tag: what stood there is written
+        from <code class="methodname">Source<wbr>.past_tail</code> of
+        <code class="property">n_trail</code> on.</p>
+<p class="para"><code class="function">test_source_<wbr>modules</code> lays two chapters
+        that are files into a part, makes a chapter behind the first,
+        and holds each file against what it must be: the references in
+        the part, indented one step further, the new chapter in the
+        book's file behind the reference, the chapters' files as they
+        were.</p>
+</section>
+<section id="dev-source-read" class="section">
+<h3 class="title"><span class="label">6.10.4. </span>Where a node ended and which file it was is asked of what was read, not of the tree</h3>
+<p class="para"><span id="dev-source-read-indexterm-1" class="indexterm"></span><span id="dev-source-read-indexterm-2" class="indexterm"></span><code class="methodname">Source<wbr>.end_of</code>,
+        <code class="methodname">Source<wbr>.module_at</code> and
+        <code class="methodname">Source<wbr>.past_tail</code> are asked about nodes
+        that may be gone. The writer walks the children an element HAD
+        (<code class="property">n_after</code>); one of them may have been erased
+        long ago, and after <code class="methodname">Session<wbr>.compact</code> its
+        number may belong to another node of another kind. So these
+        three read only the arrays of the source:
+        <code class="methodname">Source<wbr>.end_of</code> says the fragment behind
+        a node by <code class="property">n_close</code> and
+        <code class="property">n_trail</code>, not by asking the tree whether it
+        is an element. <code class="methodname">Source<wbr>.module_of</code> is the
+        variant for a node of the tree as it stands: it asks
+        <code class="methodname">Source<wbr>.holds</code> and the kind first, and
+        so does not take a new node that was given the number of an old
+        one for the old one. Use
+        <code class="methodname">Source<wbr>.module_of</code> for a node you got
+        from the tree, and <code class="methodname">Source<wbr>.module_at</code> for
+        a number you got from what was read
+        (<code class="property">n_after</code>, <code class="property">n_begin</code>,
+        <code class="property">m_root</code>), whose node may be gone. The other way round, the
+        first answers "no file" for a file whose element is gone, and
+        the second hands a new node the file of the node that had its
+        number before.</p>
+<p class="para"><code class="function">test_source_<wbr>modules</code> erases a chapter
+        that is a file and holds what the book's file is then (the
+        reference gone with its line), and that the chapter's file is no
+        longer live.</p>
+</section>
+<section id="dev-source-target" class="section">
+<h3 class="title"><span class="label">6.10.5. </span>Nothing is appended that did not ask which file is being written</h3>
+<p class="para">One walk over the tree serves every file, so every place
+        that appends to the output asks <code class="property">target</code>
+        against <code class="property">want</code> first:
+        <code class="methodname">Source.put</code>,
+        <code class="methodname">Source.part</code>,
+        <code class="methodname">Source<wbr>.fresh</code>,
+        <code class="methodname">Source.line</code>,
+        <code class="methodname">Source<wbr>.reference_out</code>, and the calls of
+        the tree's writers in <code class="methodname">Source<wbr>.node_out</code>.
+        A new piece of output that forgets it is written into every file
+        of the document. And only a fragment that stands in its own
+        place moves <code class="property">target</code>
+        (<code class="methodname">Source.aim</code> is not called for a copy):
+        a paragraph moved out of a chapter's file into the book's must
+        not drag the writer into the chapter's file.
+        <code class="methodname">Source<wbr>.module_out</code> puts
+        <code class="property">target</code> back when it is done for the same
+        reason. <code class="function">test_source_<wbr>files</code> types a character
+        into the third of three files and holds that the other two are
+        not changed; <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> does it for
+        a hundred texts ("one line of one file").</p>
+</section>
+<section id="dev-source-whole" class="section">
+<h3 class="title"><span class="label">6.10.6. </span>What was written as one thing is kept whole or not at all</h3>
+<p class="para">A reference, a marked section and the end of a line are
+        each several bytes for characters that cannot be cut out of
+        them. <code class="methodname">Source<wbr>.text_out</code> therefore looks
+        at every fragment <code class="constant">SF_WHOLE</code> before it
+        writes: if not all of its characters are kept, one behind the
+        other, none of them is, and they are written as the tree writes
+        them. A marked section in which one character was changed
+        becomes plain text with references; an entity whose text was
+        changed becomes that text. Writing the kept half of such a thing
+        as its bytes would write half a reference.
+        <code class="function">test_source</code> changes a character in a
+        marked section and one beside a reference and holds both
+        files.</p>
+</section>
+<section id="dev-source-single" class="section">
+<h3 class="title"><span class="label">6.10.7. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</h3>
+<p class="para">A paragraph that is moved is written at its new place as
+        the bytes it was read from -- that is what keeps a tag over two
+        lines and a reference in it. It holds only if those bytes are
+        one stretch of one file
+        (<code class="methodname">Source<wbr>.single</code>: first and last fragment
+        in the same file, and no entry between them). An element that
+        was read through a reference to a file has its content in
+        another file; copied as bytes it would bring the reference
+        along and leave the content behind. Such an element is written
+        as the tree writes it, and what is in it is nowhere it was
+        read. The exception is the file that is all of one element,
+        which is not copied at all but goes with its element
+        (<a class="xref" href="dev-source.html#dev-source-modules">Section 6.5</a>).</p>
+</section>
+<section id="dev-source-again-read" class="section">
+<h3 class="title"><span class="label">6.10.8. </span>A file more or a file less is the files written and read again, never a source changed in place</h3>
+<p class="para"><span id="dev-source-again-read-indexterm-1" class="indexterm"></span><span id="dev-source-again-read-indexterm-2" class="indexterm"></span>The tree is the same before and after, and the reader decides
+        whether the files as they were written for the new state are
+        that tree. This turns every fault of the writer in these
+        commands into a refusal: a change to
+        <code class="methodname">Source<wbr>.node_out</code> that the reader does
+        not read back as the tree is <code class="constant">FS_FAILED</code> and
+        the source as it was, not a wrong file on the disk. Keep it so:
+        a shortcut that edits <code class="property">m_root</code> or the
+        fragments directly has no such judge.</p>
+<p class="para">Three things follow from it and are easy to forget.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">What the reader accepts and a parser would
+            not is NOT caught.</em> The reader is lenient about
+            things that are not its question. A file may begin with a
+            byte order mark and a text declaration; laid into the file
+            around it, a text declaration in the middle of a document
+            is read over by this reader as one more processing
+            instruction and refused by every parser. That is why
+            <code class="methodname">Source<wbr>.again</code> finds
+            <code class="property">join_body</code>, the first fragment of the
+            file that is written into the other, behind what the file
+            begins with as a file. Whatever else a file may have only as
+            a file needs the same care.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The line end a file ends with is the
+            file's.</em> The new file of an element ends with one
+            (<code class="methodname">Source<wbr>.node_out</code> writes it behind
+            the element that is cut), and a file that stops being one
+            leaves its last behind (<code class="property">join_last</code>).
+            For the same reason an element in something that takes text
+            becomes no file: the line end its file ends with would be
+            text of the document.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The new source holds what stands in the
+            document.</em> <code class="methodname">Source.hold</code>
+            holds the nodes that are in the document when the files are
+            read again. A chapter that was erased before the split and
+            comes back by a step taken back is from then on written as
+            the tree writes it.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="function">test_source_<wbr>modules</code> makes a section a
+        file, a second one of a name that is taken, ends both, names a
+        file anew and back, and joins a file that begins with a text
+        declaration; after each the files are held against what they
+        must be and the document against what it was.
+        <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> does the split and the
+        join through the library a page has.</p>
+</section>
+<section id="dev-source-not-steps" class="section">
+<h3 class="title"><span class="label">6.10.9. </span>A file that comes or goes is no step of the document</h3>
+<p class="para">Splitting, joining and naming anew leave the tree alone, so
+        nothing of them is in the history: a step back does not take
+        them back, the other command does. Two things must be told all
+        the same, because no step tells them.
+        <code class="methodname">Session<wbr>.sourced</code> calls
+        <code class="methodname">Session<wbr>.touch_any</code>: every file may be
+        another now. And the numbers of the files are other -- a file
+        that came is numbered where the document enters it, not behind
+        the last --, so a page counts its files anew after each of
+        these commands (<a class="xref" href="dev-app-page.html">Chapter 19</a>).
+        <code class="function">test_source_<wbr>modules</code> holds the order: a new
+        chapter made a file stands before the file of the chapter behind
+        it.</p>
+</section>
+<section id="dev-source-names" class="section">
+<h3 class="title"><span class="label">6.10.10. </span>Whether a path is a file of the document is asked by the name from where the document lies</h3>
+<p class="para"><span id="dev-source-names-indexterm-1" class="indexterm"></span><span id="dev-source-names-indexterm-2" class="indexterm"></span>The path of a file is said two ways. The source has it as the
+        parser resolved the entity (<code class="property">paths</code>): with
+        or without the directory the document was opened from, with a
+        dot and a slash before it or not, as the parser's reading of
+        the system identifier came out. A page names a file from where
+        the document lies, and a command joins that name to
+        <code class="methodname">Session<wbr>.directory</code>.
+        <code class="methodname">Source<wbr>.has_file</code> compares such a joined
+        path with those of the first kind and is right only where the
+        two happen to be written alike. So whatever asks "is this already a file of the
+        document" asks <code class="methodname">Session<wbr>.file_<wbr>named</code>,
+        which compares <code class="methodname">Session<wbr>.file_name</code> of
+        every file -- its path with the document's directory taken off
+        (<code class="methodname">Session<wbr>.from_here</code>). The commands ask
+        both. The tests under node do not see the difference: there the two are
+        written alike. In a page they need not be, and
+        <code class="methodname">Source<wbr>.has_file</code> alone then says of a
+        file of the document that it is none.</p>
+</section>
+<section id="dev-source-file-names" class="section">
+<h3 class="title"><span class="label">6.10.11. </span>The name of a file is held against names_file before anything is made of it</h3>
+<p class="para"><span id="dev-source-file-names-indexterm-1" class="indexterm"></span>The name of a new file comes from a page, and it goes two
+        ways: between the quotes of a declaration in the document's own
+        file, and to whoever writes the file into the directory. So
+        <code class="methodname">Session<wbr>.file_<wbr>split</code>,
+        <code class="methodname">Session<wbr>.file_<wbr>rename</code> and
+        <code class="methodname">Session<wbr>.file_<wbr>include</code> ask
+        <code class="function">names_file</code> first: parts between slashes,
+        none of them empty and none dots alone -- no path that begins
+        at the top of the file system, none that leaves the document's
+        directory --, and in them no control character, no double quote, no
+        ampersand, no angle bracket, no backslash and no percent sign:
+        nothing that a declaration, or the path of a request, would
+        read as something else than a letter of a name. A new command that takes the name of a file
+        asks the same before it does anything.
+        <code class="function">test_source_<wbr>modules</code> holds five names that
+        are refused, each with <code class="constant">FS_NAME</code>.</p>
+</section>
+<section id="dev-source-live" class="section">
+<h3 class="title"><span class="label">6.10.12. </span>A file whose element went with the reference to it is not written</h3>
+<p class="para">Erasing a chapter that is a file must not empty the file on
+        the disk: the step may be taken back, and until then the file
+        is simply not a part of the document. So
+        <code class="methodname">Source<wbr>.passed</code> lets the reference go
+        with the element, and whoever writes the files asks
+        <code class="methodname">Session<wbr>.file_live</code> (or, right after
+        <code class="methodname">Session<wbr>.file_text</code> of the same file,
+        <code class="methodname">Session<wbr>.file_<wbr>was_live</code>) and leaves
+        alone what is not. A file that holds more than one element is
+        different: it is always referred to, and a paragraph erased from
+        it is erased in it. <code class="function">test_source_<wbr>modules</code>
+        holds both states of a chapter erased and brought back.</p>
+</section>
+</section>
+<section id="dev-source-tests" class="section">
+<h2 class="title"><span class="label">6.11. </span>The Tests That Hold It</h2>
+<p class="para">In the package
+      (<code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code>, run by
+      <code class="filename">tests/<wbr>run.sh</code>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_source</code><span id="dev-source-tests-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">one file with everything a tree has not: written as
+            read; a character typed, a word beside a reference, two
+            words in one text, a character in a marked section, markup
+            characters typed, an attribute in a tag with blanks around
+            its sign, an element taken out with its line, a paragraph
+            split, the session compacted -- each the file it must be,
+            and taken back the file read.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_source_<wbr>files</code><span id="dev-source-tests-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">a document of three files: a change is in the file it
+            was made in, the changed text of an entity is that text in
+            place of the reference.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_source_<wbr>modules</code><span id="dev-source-tests-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">a book of chapters that are files: what a file is and
+            what the rows of the structure say of it; chapters moved,
+            made and erased; a file included; an element a file and
+            none again; a file named anew; every refusal with its
+            number.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">test_line_ends</code><span id="dev-source-tests-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">the tree's side of a line end: two characters read, one
+            line end written, one of the two alone a reference -- what
+            <code class="methodname">Source<wbr>.fresh</code> relies on.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">These write the documents they read into the directory for
+      temporary files and open them with the session, so they go
+      through the parser as a real document does.</p>
+<p class="para"><span id="dev-source-tests-indexterm-5" class="indexterm"></span>Through the library a page has,
+      <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> (run by
+      <code class="filename">tests/<wbr>web.sh</code> over
+      <code class="filename">tests<span class="nb">/d</span>ata/</code>): the letter and the book of the
+      fixtures and a letter of three files are written as read; a
+      character typed into texts all through each is one line of one
+      file one byte longer, and taken back every file is as read; eleven
+      changes are each what they must be in the files; an element
+      becomes a file and is none again. Given a directory and a document
+      of one's own, the same file says whether that document is held --
+      with the reason, the file and the line where it is not -- and what
+      opening and writing it cost:</p>
+<pre class="programlisting">
+<code class="language-sh">node tests/web/files.mjs &#60;core-dir&#62; &#60;root-dir&#62; &#60;document&#62; [declaration]</code></pre>
+<p class="para">That is the first thing to run after a change to the reader,
+      over the largest documents at hand: the fixtures are small, and a
+      reader is wrong first at what they do not have.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-document.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. The Document Held Against Its DTD</span></a><a rel="next" class="next" href="dev-session.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. The Session</span></a></nav>
+</footer>
+</body>
+</html>

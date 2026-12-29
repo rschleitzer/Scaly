@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 13. The DocBook Outfit</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 13. The DocBook Outfit</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 14. How a Page Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -267,7 +267,7 @@ the key of saving: saved book.xml</pre>
 <section id="outfit-copy-used" class="section">
 <h3 class="title"><span class="label">13.2.3. </span>How the Copy Is Found and Used</h3>
 <p class="para"><span id="outfit-copy-used-indexterm-1" class="indexterm"></span>The application needs no setting for a book with a copy
-        (<a class="xref" href="start.html#start-settings">Section 2.7</a>). Where no stylesheet is named
+        (<a class="xref" href="start.html#start-settings">Section 2.8</a>). Where no stylesheet is named
         and the directory has none outside the copy, the copy's
         <code class="filename">dsssl/<wbr>dazy.dsl</code> sets the document; where no
         declaration is named, the copy's <code class="filename">xml.dcl</code> is
@@ -443,9 +443,10 @@ dazy has a newer outfit for DocBook, version N+1 of DATE; these pages are
 </section>
 <section id="outfit-book" class="section">
 <h2 class="title"><span class="label">13.6. </span>This Book as an Example</h2>
-<p class="para"><span id="outfit-book-indexterm-1" class="indexterm"></span>This book is set and edited the way this chapter says. Its
-      directory, <code class="filename">book/</code> in the repository of dazy,
-      holds</p>
+<p class="para"><span id="outfit-book-indexterm-1" class="indexterm"></span>This book is set and edited the way this chapter says, and
+      with it the two books beside it: the three are one document, a
+      set of books. Its directory, <code class="filename">book/</code> in the
+      repository of dazy, holds</p>
 <pre class="screen">
 book/
   dazy-book.xml
@@ -461,7 +462,7 @@ book/
 <p class="para">The master file names its document type as every document of
       a directory with a copy does:</p>
 <pre class="programlisting">
-<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> set PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
   <span class="s">"docbook/dazy.dtd"</span> [</code></pre>
 <p class="para">and <code class="filename">style/<wbr>dazy-<wbr>book.dsl</code> is a stylesheet
       of the book's own over the copy's; why it lies in a directory of
@@ -481,8 +482,11 @@ $ <kbd class="userinput">python3 docbook/outfit.py book/docbook</kbd></pre>
       the end of the book, its title page and the footnotes at the foot
       of some of its pages are the outfit's work; how the index was
       made is told in <a class="xref" href="indexing.html#indexing-rule">Section 11.2</a>. The same
-      directory makes the book a site, with the command of <a class="xref" href="html.html#html-command">Section 17.1</a> and <code class="filename">dazy<span class="nb">-b</span>ook.xml</code>
-      in the place of the document.</p>
+      directory makes the three books a site, with the command of <a class="xref" href="html.html#html-command">Section 17.1</a>, <code class="filename">dazy<span class="nb">-b</span>ook.xml</code>
+      in the place of the document and a stylesheet of a few lines over
+      the outfit's that lays the pages of all three into one directory
+      (<code class="filename">style/<wbr>dazy-<wbr>book-<wbr>html.dsl</code>). <a class="xref" href="dev-books.html">Chapter 25, “How These Books Are Made” in <cite>Developer's Guide</cite></a> says how these books are made, for whoever
+      writes on them.</p>
 </section>
 <section id="outfit-not" class="section">
 <h2 class="title"><span class="label">13.7. </span>What Is Not There</h2>

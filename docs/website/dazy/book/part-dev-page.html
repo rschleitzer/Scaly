@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part III. The Editor in a Page – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-spelling.html" title="Chapter 8. Spelling">
+<link rel="next" href="dev-core.html" title="Chapter 9. The Core in a Page">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Part III. The Editor in a Page</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-spelling.html" title="Chapter 8. Spelling"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-core.html" title="Chapter 9. The Core in a Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="part-dev-page" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part III. </span>The Editor in a Page</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-core.html"><span class="label">Chapter 9. </span>The Core in a Page</a><ol>
+<li class="section"><a href="dev-core.html#dev-core-library"><span class="label">9.1. </span>A Library, Not a Program</a></li>
+<li class="section"><a href="dev-core.html#dev-core-class"><span class="label">9.2. </span>The Class <code class="classname">Core</code></a></li>
+<li class="section"><a href="dev-core.html#dev-core-hold"><span class="label">9.3. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-core.html#dev-core-tests"><span class="label">9.4. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-engine.html"><span class="label">Chapter 10. </span>The Engine</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-pieces"><span class="label">10.1. </span>What dazy Takes From dazzle</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-description"><span class="label">10.2. </span>The Page Description, Field by Field</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-keeps"><span class="label">10.3. </span>An Engine That Keeps</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-hold"><span class="label">10.4. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-tests"><span class="label">10.5. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-geometry.html"><span class="label">Chapter 11. </span>The Geometry of the Pages</a><ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-data"><span class="label">11.1. </span>Lines, Runs, Edges</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-making"><span class="label">11.2. </span>How a Geometry Is Made</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-hold"><span class="label">11.3. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-tests"><span class="label">11.4. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-editor.html"><span class="label">Chapter 12. </span>The Editor Without a Screen</a><ol>
+<li class="section"><a href="dev-editor.html#dev-editor-state"><span class="label">12.1. </span>What an Editor Keeps</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-command"><span class="label">12.2. </span>A Command, From the Core to New Pages</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-caret"><span class="label">12.3. </span>From a Place to a Caret</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-switches"><span class="label">12.4. </span>The Application's Switches</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-hold"><span class="label">12.5. </span>What Must Hold: Commands and Pages</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-hold-caret"><span class="label">12.6. </span>What Must Hold: Places and the Caret</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-clipboard"><span class="label">12.7. </span>The Clipboard</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-tests"><span class="label">12.8. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-view.html"><span class="label">Chapter 13. </span>The View</a><ol>
+<li class="section"><a href="dev-view.html#dev-view-makes"><span class="label">13.1. </span>What a View Makes</a></li>
+<li class="section"><a href="dev-view.html#dev-view-run"><span class="label">13.2. </span>The Turn: <code class="methodname">View.run</code> and <code class="methodname">View.refresh</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-input"><span class="label">13.3. </span>The Text Area</a></li>
+<li class="section"><a href="dev-view.html#dev-view-given"><span class="label">13.4. </span>What a View Does Only When Asked</a></li>
+<li class="section"><a href="dev-view.html#dev-view-hold"><span class="label">13.5. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-view.html#dev-view-tests"><span class="label">13.6. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-panels.html"><span class="label">Chapter 14. </span>The Panels</a><ol>
+<li class="section"><a href="dev-panels.html#dev-panels-shape"><span class="label">14.1. </span>What Every Panel Is</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-bars"><span class="label">14.2. </span>The Two Bars</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-path"><span class="label">14.3. </span>The Path, Its Cards and the Catalogue</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-tree"><span class="label">14.4. </span>The Structure</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-small"><span class="label">14.5. </span>A Word's Menu, Find and Replace, the Icons</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-hold"><span class="label">14.6. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-tests"><span class="label">14.7. </span>The Tests That Hold the Panels</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-hints.html"><span class="label">Chapter 15. </span>Hints, and the Stylesheet Made from a Document Type</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>From a Processing Instruction to a Record</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-handles"><span class="label">15.2. </span>What Is Made of a Role</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain"><span class="label">15.3. </span>How the Stylesheet Is Made</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-hold"><span class="label">15.4. </span>What Must Hold: the Hints</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-hold"><span class="label">15.5. </span>What Must Hold: the Stylesheet That Is Made</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-tests"><span class="label">15.6. </span>The Tests That Hold the Two Modules</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-index.html"><span class="label">Chapter 16. </span>The Index of a Book</a><ol>
+<li class="section"><a href="dev-index.html#dev-index-parts"><span class="label">16.1. </span>Three Modules, a Script and the Stylesheets</a></li>
+<li class="section"><a href="dev-index.html#dev-index-data"><span class="label">16.2. </span>A Term, a Part, a Line</a></li>
+<li class="section"><a href="dev-index.html#dev-index-terms"><span class="label">16.3. </span>Terms Read, Made and Changed</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk"><span class="label">16.4. </span>Where Else It Stands</a></li>
+<li class="section"><a href="dev-index.html#dev-index-panel"><span class="label">16.5. </span>The Panel and the Card</a></li>
+<li class="section"><a href="dev-index.html#dev-index-hold"><span class="label">16.6. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-index.html#dev-index-tests"><span class="label">16.7. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-sheet.html"><span class="label">Chapter 17. </span>The Stylesheet Beside Its Pages</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-modules"><span class="label">17.1. </span>Five Modules and a Server</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface"><span class="label">17.2. </span>The Surface: A Text Area Over Its Colours</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-folds"><span class="label">17.3. </span>Lines Folded Away</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-texts"><span class="label">17.4. </span>The Texts, and What the Server Says of Them</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-coupled"><span class="label">17.5. </span><code class="classname">Coupled</code>: The Texts and the Document</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-panel"><span class="label">17.6. </span>The Panel</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-key"><span class="label">17.7. </span>A Key in the Stylesheet, to New Pages</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold"><span class="label">17.8. </span>What Must Hold: The Surface</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold-texts"><span class="label">17.9. </span>What Must Hold: The Texts and the Document</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-tests"><span class="label">17.10. </span>The Tests</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-browser"><span class="label">17.11. </span>Trying It in a Browser</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-spelling.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. Spelling</span></a><a rel="next" class="next" href="dev-core.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. The Core in a Page</span></a></nav>
+</footer>
+</body>
+</html>

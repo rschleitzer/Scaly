@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17. The Stylesheet Beside Its Pages – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-index.html" title="Chapter 16. The Index of a Book">
+<link rel="next" href="part-dev-app.html" title="Part IV. The Application">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 17. The Stylesheet Beside Its Pages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-index.html" title="Chapter 16. The Index of a Book"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-app.html" title="Part IV. The Application"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-sheet" class="chapter">
+<h1 class="title"><span class="label">Chapter 17. </span>The Stylesheet Beside Its Pages</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-modules"><span class="label">17.1. </span>Five Modules and a Server</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface"><span class="label">17.2. </span>The Surface: A Text Area Over Its Colours</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-folds"><span class="label">17.3. </span>Lines Folded Away</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-texts"><span class="label">17.4. </span>The Texts, and What the Server Says of Them</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-coupled"><span class="label">17.5. </span><code class="classname">Coupled</code>: The Texts and the Document</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-panel"><span class="label">17.6. </span>The Panel</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-key"><span class="label">17.7. </span>A Key in the Stylesheet, to New Pages</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold"><span class="label">17.8. </span>What Must Hold: The Surface</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-own-history"><span class="label">17.8.1. </span>Taking Back Is the Surface's Own, and a Stretch Is Put In With <code class="code">setRangeText</code></a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-input-inside"><span class="label">17.8.2. </span><code class="property">on_input</code> Is Told Inside the Call That Changed the Text</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-caret-change"><span class="label">17.8.3. </span>A Change Among Equal Letters Is Said Where the Caret Made It</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-offsets"><span class="label">17.8.4. </span>Every Offset Is One of the Text That Is</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-junction"><span class="label">17.8.5. </span>The One Line End Shown Before Folded Lines Is Two Line Ends</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-reached"><span class="label">17.8.6. </span>What a Change Reaches Comes Back First</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-step-peeks"><span class="label">17.8.7. </span>A Question Closes No Step</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-kept"><span class="label">17.8.8. </span>A Text That Is Not Shown Is Changed With <code class="methodname">change_kept</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold-texts"><span class="label">17.9. </span>What Must Hold: The Texts and the Document</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface-first"><span class="label">17.9.1. </span>The Surface's Text Is the Text, and <code class="classname">Sheets</code> Follows</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-apply-catches"><span class="label">17.9.2. </span><code class="methodname">Coupled<wbr>.apply</code> Catches the Engine's Refusal Inside the View's Turn, and Gives the Engine Back What It Last Took</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-engine-said"><span class="label">17.9.3. </span>What the Engine Said of a Text Is Said of That Text Only</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-stands"><span class="label">17.9.4. </span>A Place the Engine Names Is a Place in the Text It Took</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-rule-again"><span class="label">17.9.5. </span>A Rule Is Known Again by Its Name, Its Mode and Its Number Among Those</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-rows"><span class="label">17.9.6. </span>A Row of a List Is Made of Its Place Whenever the List Is Shown</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-asked-behind"><span class="label">17.9.7. </span>What a Change of the Pages Asks Anew Is Asked Behind the Commands, Never Through the View's Turn</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-turn-holds-nothing"><span class="label">17.9.8. </span>The Panel's Turn Holds Nothing While the Editor Is Asked</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-fixes-version"><span class="label">17.9.9. </span>A Fix Is Offered for One Version of a Text</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-files-told"><span class="label">17.9.10. </span>A File That Changes Under the Page Is Told Three Times</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-fixed"><span class="label">17.9.11. </span>A File That Cannot Be Written Back Byte for Byte Is Shown and Not Changed</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-server-again"><span class="label">17.9.12. </span>A Server That Stopped Is Told Again What It Was Told</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-keys"><span class="label">17.9.13. </span>The Keys Belong to Whoever Has the Focus</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-no-server"><span class="label">17.9.14. </span>Without the Language Server There Is No Panel, and the Tests Say So by Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-tests"><span class="label">17.10. </span>The Tests</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-browser"><span class="label">17.11. </span>Trying It in a Browser</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-sheet-indexterm-1" class="indexterm"></span><span id="dev-sheet-indexterm-2" class="indexterm"></span>The
+    application shows the stylesheet that sets the open document beside
+    the pages it makes, and the stylesheet is edited there: what is typed
+    into a rule is what the pages are set with a moment later. What an
+    author sees of it is told in <a class="xref" href="adapting.html#adapting-pages">Section 16.4, “Writing It Beside the Pages” in <cite>User's Guide</cite></a>. This
+    chapter is about how it is made: a text surface that is the browser's
+    own text area over a layer of coloured text, the texts of a
+    specification with what dazzle's language server for DSSSL says of
+    them, and the piece that holds those texts against the document that
+    is set with them.</p>
+<p class="para">All of it is the application's. A host's editor
+    (<a class="xref" href="dev-editor.html#dev-editor-host">Section 12.5.1</a>) has none of these modules, and
+    nothing in them is called by <code class="filename">web<span class="nb">/e</span>ditor.mjs</code> or
+    <code class="filename">web<span class="nb">/v</span>iew.mjs</code>: the stylesheet's side asks the
+    editor and the view through calls any page has.</p>
+<section id="dev-sheet-modules" class="section">
+<h2 class="title"><span class="label">17.1. </span>Five Modules and a Server</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Module</th>
+<th class="entry" scope="col">What it is</th>
+<th class="entry" scope="col">Needs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/c</span>ode.mjs</code></td>
+<td class="entry"><code class="classname">Surface</code>: a text of code on a
+              screen. Knows nothing of DSSSL, of a server or of a
+              document.</td>
+<td class="entry">an element of the page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heets.mjs</code></td>
+<td class="entry"><code class="classname">Sheets</code>: the texts that are
+              open, and the conversation with the language server about
+              them, without a screen. Also <code class="function">matches</code>
+              and <code class="function">replaced</code> (finding in one text),
+              <code class="function">sheet_over</code>,
+              <code class="function">path_from</code> and
+              <code class="function">defined_<wbr>again</code> (a stylesheet of one's
+              own over another).</td>
+<td class="entry">a server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heet.mjs</code></td>
+<td class="entry"><code class="classname">Coupled</code>: the texts with the
+              engine and the editor, without a screen;
+              <code class="function">sheet_<wbr>panel</code>: the screen;
+              <code class="function">rule_lines</code>: the list "its rules" as
+              lines.</td>
+<td class="entry">a server, an engine, an editor; the panel an
+              element</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heet-<wbr>server.mjs</code></td>
+<td class="entry"><code class="classname">ServerBeside</code>: the server in a
+              worker, held as dazzle's <code class="classname">Server</code> is
+              held in the page itself.</td>
+<td class="entry">the server's module</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/s</span>heet-<wbr>worker.mjs</code></td>
+<td class="entry">the worker: dazzle's
+              <code class="filename made">dssslls.mjs</code> over a
+              <code class="classname">MemoryFiles</code> of its own.</td>
+<td class="entry"><code class="filename made">dssslls.wasm</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-sheet-modules-indexterm-1" class="indexterm"></span><span id="dev-sheet-modules-indexterm-2" class="indexterm"></span>The
+      server is dazzle's program <b class="command">dssslls</b> built as a
+      library: <code class="filename made">dssslls.wasm</code> with
+      <code class="filename made">dssslls.mjs</code>, whose class
+      <code class="classname">Server</code> hands the module one message of the
+      Language Server Protocol at a time and reads what it wrote. It is
+      built in dazzle (<b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls</b>) and lies
+      beside the engine in the directory <code class="envar">DAZZLE_WEB</code> names
+      (<a class="xref" href="dev-building.html">Chapter 2</a>). <code class="filename">web<span class="nb">/b</span>uild.sh</code>
+      and <code class="filename">app<span class="nb">/b</span>uild.sh</code> copy dazy's five modules as
+      they are.</p>
+<p class="para">The tests under node take <code class="classname">Server</code>
+      directly, in the same thread. The application takes
+      <code class="classname">ServerBeside</code>, which has the same calls
+      (<code class="methodname">tell</code>, <code class="methodname">request</code>,
+      <code class="methodname">notify</code>, <code class="methodname">start</code>,
+      <code class="methodname">open</code>, <code class="methodname">change</code>,
+      <code class="methodname">close</code>,
+      <code class="methodname">files_<wbr>changed</code>, the map
+      <code class="property">problems</code>, the listener
+      <code class="property">said</code> and <code class="property">files</code> with
+      <code class="methodname">write</code>): judging a specification of a
+      hundred files then holds up neither the keys nor the window.
+      <code class="classname">Sheets</code> and <code class="classname">Coupled</code>
+      do not know which of the two they were given.</p>
+</section>
+<section id="dev-sheet-surface" class="section">
+<h2 class="title"><span class="label">17.2. </span>The Surface: A Text Area Over Its Colours</h2>
+<p class="para"><span id="dev-sheet-surface-indexterm-1" class="indexterm"></span><span id="dev-sheet-surface-indexterm-2" class="indexterm"></span>The
+      text area is the editor. The caret, the selection, typing in any
+      input method, the clipboard and a screen reader are the browser's,
+      for a text of any length. Its letters have no colour; what is seen
+      is a layer under it with the same text in the same font at the same
+      places, in the colours a caller gives
+      (<code class="property">paint</code>), with what is wrong underlined
+      (<code class="property">wrong</code>) and what is marked laid under
+      (<code class="property">marked</code>). Of the layer only the lines in
+      sight are made, ten more above and below
+      (<code class="methodname">Surface.draw</code>): a text of five thousand
+      lines is a text area of five thousand lines and some fifty lines of
+      coloured spans.</p>
+<p class="para">The two must set every letter at the same place, so the style
+      of the module fixes one font of fixed pitch, one size, a line of 19
+      pixels, no ligatures and tabs of eight. The width of a letter is
+      measured (<code class="property">pitch</code>), and what the surface counts
+      in columns, <code class="methodname">Surface<wbr>.place</code> (where an offset
+      is in the window) and <code class="methodname">Surface.at</code> (the
+      letter under a point), is off behind a letter that is wider than
+      the pitch.</p>
+<p class="para">What the surface holds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">text</code>,
+          <code class="property">starts</code></dt>
+<dd class="listitem"><p class="para">The text that is, and where each of its lines begins
+            (<code class="function">lines_of</code>; a line of an offset is
+            <code class="function">line_at</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">shown</code>,
+          <code class="property">shown_<wbr>starts</code>,
+          <code class="property">folds</code></dt>
+<dd class="listitem"><p class="para">The text the text area holds, which lacks the lines
+            folded away, and those lines
+            (<a class="xref" href="dev-sheet.html#dev-sheet-folds">Section 17.3</a>). Without a fold
+            <code class="property">shown</code> is <code class="property">text</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">history</code>,
+          <code class="property">together</code></dt>
+<dd class="listitem"><p class="para">What can be taken back and taken again in the text
+            shown, and the step that is open while several changes are
+            put in as one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">areas</code>, <code class="property">key</code></dt>
+<dd class="listitem"><p class="para">The text areas of the texts shown before, each under the
+            key it was shown with (the path of a file), with its
+            history, its folds, its selection and where it was scrolled
+            to; at most two dozen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Whatever changes the text ends in
+      <code class="methodname">Surface.#typed</code>: the
+      <code class="literal">input</code> listener of the text area calls it after a
+      key, and <code class="methodname">Surface.#apply</code> calls it after it
+      has put a stretch in. It compares the text area's value with
+      <code class="property">shown</code>, makes of the difference one change
+      (<code class="function">changed</code>: the one stretch of the old text that
+      went, and what stands there now), counts it into the text that is,
+      records it, and tells <code class="property">on_input</code>:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ <span class="k">from</span>, to, text, line, went, again }
+<span class="c">// the text from `from` to `to`, as it was, is now `text`;</span>
+<span class="c">// `line`: the line the change begins in; `went`: how many line ends went;</span>
+<span class="c">// `again`: taken back or taken again, not typed</span></code></pre>
+<p class="para"><span id="dev-sheet-surface-indexterm-3" class="indexterm"></span>A
+      step of the history is a list of such changes with what went:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ changes: [{ <span class="k">from</span>, gone, text }], time, typing }</code></pre>
+<p class="para"><code class="methodname">Surface.#record</code> decides what is one
+      step. Letters typed one behind the other within 1.2 seconds are
+      one, until a word begins behind white space; letters erased one
+      before the other are one; anything else is a step of its own.
+      <code class="methodname">Surface<wbr>.group</code> makes one step of whatever
+      a function puts in, <code class="methodname">Surface.join</code> adds it
+      to the step before (the white space of a line just begun, with the
+      line end that began it), and a composition of the input method is
+      one step from its start to its end.
+      <code class="methodname">Surface.undo</code> and
+      <code class="methodname">Surface.redo</code> put the changes of a step in
+      backwards or forwards through <code class="methodname">#apply</code> with
+      <code class="property">replaying</code> set, select what came back, and
+      tell <code class="property">on_history</code>.</p>
+<p class="para"><code class="methodname">Surface.set</code> shows another text. With
+      a key, the text area of the text shown before is kept under its
+      key; a text shown again under a key, if it is the text its area
+      held, gets that area back, with its history, its folds, its
+      selection and its place in the window. A text that is another than
+      its area held gets a new area and an empty history.
+      <code class="methodname">Surface.put</code> replaces a stretch as if it
+      had been typed, <code class="methodname">Surface.go</code> sets the
+      selection and brings it into sight.</p>
+</section>
+<section id="dev-sheet-folds" class="section">
+<h2 class="title"><span class="label">17.3. </span>Lines Folded Away</h2>
+<p class="para"><span id="dev-sheet-folds-indexterm-1" class="indexterm"></span>Lines
+      that are folded away are not in the text area. A fold is a record
+      <code class="literal">{ from, to }</code> of offsets of the text that is:
+      <code class="property">from</code> is where the first line that is away
+      begins, <code class="property">to</code> where the line behind the last of
+      them begins. Folds are whole lines, lie in the order of the text
+      and never touch. The line before a fold stays, with its line end,
+      and says behind its end how many lines are away.</p>
+<p class="para">Two private functions carry every offset across:
+      <code class="methodname">Surface.#inner</code> makes of an offset of what
+      is shown the offset of the text, and
+      <code class="methodname">Surface.#outer</code> the other way. Where a
+      fold begins the two texts have one place for two: the beginning of
+      the line behind the fold, as shown, is <code class="property">from</code>
+      in the text area and <code class="property">to</code> in the text.
+      <code class="methodname">#inner</code> takes it as behind what is away;
+      <code class="methodname">#outer</code> takes every place that is away to
+      that same point. <code class="methodname">Surface.#reshow</code> makes
+      the text area's value anew from <code class="property">text</code> and
+      <code class="property">folds</code> and sets the selection, given in
+      offsets of the text.</p>
+<p class="para">A caller says what can be folded
+      (<code class="property">foldable</code>, a map from the first line of a
+      range to its last) and gets a mark before each such line;
+      <code class="methodname">Surface.fold</code>,
+      <code class="methodname">Surface<wbr>.unfold</code>,
+      <code class="methodname">Surface<wbr>.fold_all</code> and
+      <code class="methodname">Surface<wbr>.unfold_all</code> do it, and
+      <code class="property">on_fold</code> is told. A fold laid around folds
+      takes them in; one whose own first line is away is refused. The
+      words behind the end of a line, the count of a fold and what a
+      caller puts into <code class="property">badges</code>, are drawn in the
+      layer and answer a click through
+      <code class="property">on_badge</code>.</p>
+</section>
+<section id="dev-sheet-texts" class="section">
+<h2 class="title"><span class="label">17.4. </span>The Texts, and What the Server Says of Them</h2>
+<p class="para"><span id="dev-sheet-texts-indexterm-1" class="indexterm"></span><span id="dev-sheet-texts-indexterm-2" class="indexterm"></span>A
+      DSSSL stylesheet is several files that are one specification.
+      <code class="classname">Sheets</code> holds those that are open in
+      <code class="property">texts</code>, a map from the path of a file in the
+      directory to</p>
+<pre class="programlisting">
+<code class="language-javascript">{ text, starts, version, lying, there }
+<span class="c">// the text as it stands, where its lines begin, its number for the server,</span>
+<span class="c">// the text as it lies in the directory, and -- where another hand wrote</span>
+<span class="c">// the file while it is changed here -- the text that lies there now</span></code></pre>
+<p class="para">A place is an offset into a text, counted as JavaScript counts
+      a string; the server's lines and characters are made of offsets
+      here (<code class="methodname">Sheets<wbr>.position</code>,
+      <code class="methodname">Sheets<wbr>.offset</code>) and nowhere else.
+      <code class="methodname">Sheets<wbr>.begin</code> starts the server for the
+      directory with the document and its declaration, so that the
+      server knows the names of the document type, and opens the main
+      file; <code class="methodname">Sheets<wbr>.files</code> asks which files are
+      the specification. <code class="methodname">Sheets.edit</code> changes a
+      stretch of a text, raises its version and tells the server that
+      stretch; <code class="methodname">Sheets<wbr>.replace</code> gives it a whole
+      text.</p>
+<p class="para">What the server says without being asked, the problems of a
+      file, it keeps itself (<code class="property">problems</code> of the
+      server, by URI); <code class="classname">Sheets</code> listens only to
+      tell <code class="property">on_problems</code>. Everything else is a
+      request with its answer made into offsets:
+      <code class="methodname">colours</code> (with the version of the text
+      they are of), <code class="methodname">hover</code>,
+      <code class="methodname">signature</code>,
+      <code class="methodname">completion</code>,
+      <code class="methodname">definition</code>,
+      <code class="methodname">references</code>,
+      <code class="methodname">same</code>, <code class="methodname">outline</code>,
+      <code class="methodname">rules</code>, <code class="methodname">fixes</code>,
+      <code class="methodname">folds</code>, <code class="methodname">around</code>,
+      <code class="methodname">indentation</code>,
+      <code class="methodname">begun</code>, <code class="methodname">rename</code>.</p>
+<p class="para">The engine speaks too, and only when it sets the document.
+      <code class="methodname">Sheets<wbr>.said_<wbr>by_<wbr>engine</code> reads its messages,
+      one a line with a file, a line and a column, and keeps them by
+      file in <code class="property">engine</code>.
+      <code class="methodname">Sheets<wbr>.problems</code> answers both for a file,
+      the server's as it has them for the text as it stands and the
+      engine's with the source <code class="literal">dazzle</code>, at the word
+      that stands where the engine pointed.
+      <code class="methodname">Sheets<wbr>.severe</code> answers the first error
+      the server found in any open text.</p>
+<p class="para">Against the directory:
+      <code class="methodname">Sheets<wbr>.changed</code> names the texts that are
+      not what lies there, <code class="methodname">Sheets<wbr>.saved</code> is told
+      of a file written, and <code class="methodname">Sheets.lies</code> is
+      told that a file lies there with another text. It answers
+      <code class="literal">taken</code> where the text here was unchanged and now
+      is the new one, and <code class="literal">held</code> where it is changed
+      here too: then it stays, the other text is kept in
+      <code class="property">there</code>, and
+      <code class="methodname">Sheets<wbr>.take_<wbr>theirs</code> or a save that is told
+      to write over it decides.</p>
+</section>
+<section id="dev-sheet-coupled" class="section">
+<h2 class="title"><span class="label">17.5. </span><code class="classname">Coupled</code>: The Texts and the Document</h2>
+<p class="para"><span id="dev-sheet-coupled-indexterm-1" class="indexterm"></span><span id="dev-sheet-coupled-indexterm-2" class="indexterm"></span><code class="classname">Coupled</code>
+      is what only an editor that also sets the document can do. It is
+      made with the server and with what the page does around it:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">new</span> Coupled(server, { root, lying, engine, editor, run, read, write, wrote })
+<span class="c">// lying(path): the bytes of a file as the page has them</span>
+<span class="c">// run(fn):     how the editor is asked -- a page gives its view's turn</span>
+<span class="c">// read, write: the directory; wrote(path, bytes): told of a file written</span></code></pre>
+<p class="para">It makes the <code class="classname">Sheets</code> itself
+      (<code class="property">sheets</code>) and keeps two maps beside it.
+      <code class="property">forms</code> says how each file is written: with
+      lines that end in CR LF, with a byte order mark, or
+      <code class="property">fixed</code>, with the reason, where the file is not
+      UTF-8 or its lines end in more than one way.
+      <code class="property">given</code> holds the text of each file the engine
+      was last given, where that is not what lies in the directory.
+      <code class="methodname">Coupled<wbr>.pending</code> names the texts that are
+      not what the engine has.</p>
+<p class="para"><code class="methodname">Coupled<wbr>.apply</code> sets the document with
+      the stylesheet as it stands, and answers one of four things:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ held }</code></dt>
+<dd class="listitem"><p class="para">The server finds an error in an open text
+            (<code class="methodname">Sheets<wbr>.severe</code>). The engine is not
+            asked.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ same }</code></dt>
+<dd class="listitem"><p class="para">Nothing is pending.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ set, paths }</code></dt>
+<dd class="listitem"><p class="para">The pending texts were written into the engine's files,
+            <code class="methodname">Editor<wbr>.restyle</code> set the document
+            whole, and the texts are now the ones
+            <code class="property">given</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">{ failed, message }</code></dt>
+<dd class="listitem"><p class="para">The engine did not take the stylesheet. The pages are as
+            they were, and what the engine said is kept at its
+            places.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="methodname">Coupled.save</code> writes each changed text
+      into its file, unless the file is another now than it was when it
+      was read; that one is answered as <code class="literal">refused</code>.
+      <code class="methodname">Coupled.lies</code> is told of files another
+      hand wrote and hands each to
+      <code class="methodname">Sheets.lies</code>.</p>
+<p class="para"><span id="dev-sheet-coupled-indexterm-3" class="indexterm"></span>Which
+      rule made what is asked of the pages, both ways. What a page says
+      and how <code class="classname">Geometry</code> answers
+      (<code class="methodname">rules_of</code>,
+      <code class="methodname">set_by</code>,
+      <code class="property">says_rules</code>) is told in
+      <a class="xref" href="dev-geometry.html#dev-geometry-rules">Section 11.3.10</a>; here is what is made of the
+      answers. <code class="methodname">Coupled<wbr>.set_for</code> asks, in the
+      turn it is given, for the rules that set an element where it
+      stands; <code class="methodname">Coupled<wbr>.placed</code> gives each rule of
+      their chains its place in the texts as they stand, the file
+      opened; <code class="methodname">Coupled<wbr>.made_for</code> is both.
+      <code class="methodname">Coupled<wbr>.made_by</code> goes from a place in a
+      rule, or from the <code class="literal">id</code> an earlier answer gave, to
+      the boxes and elements that rule set. With an engine that does not
+      name the rules <code class="methodname">made_for</code> answers nothing
+      and <code class="methodname">made_by</code> says
+      <code class="literal">known: false</code>; the panel then falls back to what
+      the server knows, the rules that can be for an element of that
+      name.</p>
+</section>
+<section id="dev-sheet-panel" class="section">
+<h2 class="title"><span class="label">17.6. </span>The Panel</h2>
+<p class="para"><span id="dev-sheet-panel-indexterm-1" class="indexterm"></span><code class="function">sheet_<wbr>panel</code>
+      fills an element with the files to choose from, the outline, the
+      buttons, a line that says things, the call the caret is in, the
+      surface, and a list: what is wrong, and above it a list of places
+      that was asked for. It is one closure, and four things in it carry
+      the rest:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">run</code></dt>
+<dd class="listitem"><p class="para">The panel's own turn: a chain of promises. Whatever asks
+            the server is queued here, so that it is asked of the text
+            as it then is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">current</code>, <code class="literal">colours</code></dt>
+<dd class="listitem"><p class="para">The path of the file shown, and its colours by line with
+            the version of the text they were said for.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">found</code></dt>
+<dd class="listitem"><p class="para">The list of places that is shown:
+            <code class="literal">{ title, where, again }</code>, with
+            <code class="property">again</code> the way the list is asked for
+            anew, or null.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fixes</code></dt>
+<dd class="listitem"><p class="para">What the server offers for the problems of the file
+            shown: <code class="literal">{ path, version, by }</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The page gives it what it does around the panel:
+      <code class="property">on_edit</code> after every change of a text,
+      <code class="property">save</code>, <code class="property">on_rule</code> for "on
+      the pages", <code class="property">on_history</code> after a step taken
+      back or again, and <code class="property">own</code>, a button of the
+      page's among the panel's. What the function returns is what the
+      page asks of the panel: <code class="methodname">show</code>,
+      <code class="methodname">refresh</code>, <code class="methodname">rules_for</code>,
+      <code class="methodname">again</code>, <code class="property">listed</code>,
+      <code class="methodname">focused</code>, <code class="methodname">undo</code>,
+      <code class="methodname">redo</code>, <code class="methodname">can_undo</code>,
+      <code class="methodname">can_redo</code>,
+      <code class="methodname">settled</code>, and the commands of its keys.
+      The page's side, the timer that sets the document, the marks on
+      the pages and the buttons of the bar, is in
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>
+      (<a class="xref" href="dev-app-page.html">Chapter 19</a>).</p>
+<p class="para">Where a directory has no stylesheet the page sets the document
+      with one it made (<a class="xref" href="dev-hints.html">Chapter 15</a>), which is no file
+      yet. The panel shows it like any other, since its text lies where
+      <code class="property">lying</code> finds it; the page gives a
+      <code class="property">write</code> that, for a made stylesheet not yet
+      kept, makes the file (never over one that is there) and names it
+      as the stylesheet the directory is set with. The panel's save is
+      then also what keeps it.</p>
+</section>
+<section id="dev-sheet-key" class="section">
+<h2 class="title"><span class="label">17.7. </span>A Key in the Stylesheet, to New Pages</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The browser puts the letter into the text area and tells
+          <code class="literal">input</code>.
+          <code class="methodname">Surface.#typed</code> makes the change,
+          counts it into the text, records it, and tells
+          <code class="property">on_input</code>.</p>
+</li>
+<li class="listitem"><p class="para">The panel's listener, still inside that event, moves what
+          it shows by offsets (the places listed, the colours of the
+          line), drops the badges, and queues in its turn:
+          <code class="methodname">Sheets.edit</code>, then
+          <code class="function">painted</code>, which asks the colours, takes
+          the problems and what can be folded, and draws; then the
+          indentation of a line just begun, or what can stand at the
+          caret. It calls the page's <code class="property">on_edit</code>.</p>
+</li>
+<li class="listitem"><p class="para">A moment after the colours, the fixes for the problems are
+          asked for (<code class="function">look_for_<wbr>fixes</code>).</p>
+</li>
+<li class="listitem"><p class="para">The page starts a timer of 0.7 seconds anew with every
+          <code class="property">on_edit</code>. When the hand has rested it
+          calls <code class="methodname">Coupled<wbr>.apply</code>, says in the
+          panel's line what became of it, and has the panel
+          <code class="methodname">refresh</code>.</p>
+</li>
+<li class="listitem"><p class="para">Inside the view's turn the editor sets the document whole
+          with the engine's files as they now are, and the view tells
+          <code class="methodname">on_change</code>; the page's listener there
+          sees another geometry and asks, behind the commands, for the
+          marks of a rule and the list "its rules" as they are
+          now.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-sheet-hold" class="section">
+<h2 class="title"><span class="label">17.8. </span>What Must Hold: The Surface</h2>
+<section id="dev-sheet-own-history" class="section">
+<h3 class="title"><span class="label">17.8.1. </span>Taking Back Is the Surface's Own, and a Stretch Is Put In With <code class="code">setRangeText</code></h3>
+<p class="para"><span id="dev-sheet-own-history-indexterm-1" class="indexterm"></span>The
+        surface never leaves taking back to the browser, and never
+        changes the text with <code class="code">document<wbr>.execCommand</code>. The
+        keys (the command key with Z, with Shift and Z, Ctrl and Y) are
+        caught in <code class="literal">keydown</code>, and
+        <code class="literal">beforeinput</code> with
+        <code class="literal">historyUndo</code> or <code class="literal">historyRedo</code>
+        is prevented and answered by
+        <code class="methodname">Surface.undo</code> and
+        <code class="methodname">Surface.redo</code>.
+        <code class="methodname">Surface.#apply</code> changes the text area
+        with <code class="code">setRangeText</code>, which does not go through the
+        browser's stack, and calls <code class="methodname">#typed</code>
+        itself, since no <code class="literal">input</code> event follows
+        it.</p>
+<p class="para">The reason is that the browser has one stack of what can be
+        taken back for the whole page. Every file of a stylesheet keeps
+        its text area while another is shown, so a key taken back in the
+        file in sight took back in a text area that was not; a stretch
+        put in with <code class="code">execCommand</code> would be a step of that one
+        stack too. With a history of the surface's own every text
+        has its steps and none is taken back into another.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>code.mjs</code> holds the steps, the
+        keys, <code class="literal">beforeinput</code>, and that what is taken
+        back in a text under one key is not taken back in the text under
+        another.</p>
+</section>
+<section id="dev-sheet-input-inside" class="section">
+<h3 class="title"><span class="label">17.8.2. </span><code class="property">on_input</code> Is Told Inside the Call That Changed the Text</h3>
+<p class="para"><code class="methodname">Surface.put</code>,
+        <code class="methodname">undo</code>, <code class="methodname">redo</code>
+        and <code class="methodname">group</code> have told
+        <code class="property">on_input</code> of every change before they
+        return, and a key has told it before its
+        <code class="literal">input</code> event is over. So whatever asks "did
+        this change anything", or "is the text still what the server was
+        asked about", takes the text as it was <em class="emphasis">before</em>
+        the call and compares with that. Code that compared afterwards, with
+        a text the listener had already brought up to date, concluded
+        that nothing had changed, and a completion was put in twice.
+        <code class="methodname">Surface.#typed</code> itself compares the text
+        area's value with <code class="property">shown</code>, the text as it
+        was.</p>
+<p class="para">Two places in <code class="filename">web<span class="nb">/s</span>heet.mjs</code> show the
+        pattern: <code class="function">sync</code> takes
+        <code class="literal">surface.text</code> before it puts the differences
+        in and sets <code class="literal">quiet</code> so that the panel's own
+        listener does not tell the server what the server already has;
+        <code class="function">indent</code> decides whether the hand went on
+        typing (<code class="literal">stale</code>) before its first
+        <code class="methodname">put</code>.</p>
+</section>
+<section id="dev-sheet-caret-change" class="section">
+<h3 class="title"><span class="label">17.8.3. </span>A Change Among Equal Letters Is Said Where the Caret Made It</h3>
+<p class="para"><code class="function">changed</code> finds the smallest difference
+        of two texts, and among equal letters that is ambiguous: a blank
+        typed between blanks, or a line end typed at the end of a line
+        that is followed by an empty line, is found at the last of them.
+        <code class="methodname">Surface.#typed</code> therefore moves an
+        insertion to where the caret says it was made (the caret stands
+        behind what came in), and an erasure to the caret, where the
+        text between the two places reads the same.</p>
+<p class="para">Otherwise a line end typed at the end of a line is recorded
+        as the line end of the line below, and taken back the caret
+        stands there, a line under where the key was pressed.
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> types a blank between
+        blanks and holds where it is told and where the caret stands
+        when it is taken back.</p>
+</section>
+<section id="dev-sheet-offsets" class="section">
+<h3 class="title"><span class="label">17.8.4. </span>Every Offset Is One of the Text That Is</h3>
+<p class="para"><span id="dev-sheet-offsets-indexterm-1" class="indexterm"></span><code class="property">text</code>,
+        <code class="property">starts</code>, <code class="property">caret</code>,
+        <code class="property">selection</code>, <code class="methodname">put</code>,
+        <code class="methodname">go</code>, <code class="methodname">place</code>,
+        <code class="methodname">at</code>, <code class="property">wrong</code>,
+        <code class="property">marked</code>, <code class="property">foldable</code>, a
+        change told and a step kept all count in the text that is. Only
+        the surface itself reads <code class="literal">area.selectionStart</code>,
+        <code class="literal">area.selectionEnd</code> or
+        <code class="literal">area.value</code>, and only through
+        <code class="methodname">#inner</code> and
+        <code class="methodname">#outer</code>.</p>
+<p class="para">Code outside that reads the text area directly is right
+        until the first line is folded, and then every offset behind the
+        fold is short by the length of what is away: a completion
+        replaces the wrong stretch, a problem is underlined lines too
+        high. The panel uses the text area for nothing but
+        <code class="literal">readOnly</code>.</p>
+<p class="para">The second half of <code class="filename">tests/<wbr>web/<wbr>code.mjs</code>
+        holds it: the same commands drawn by chance are given to a
+        surface that folds and to one that does not, and after each the
+        two have the same text and the same caret, what was told adds up
+        to that text, and the text area holds exactly the text without
+        the lines away.</p>
+</section>
+<section id="dev-sheet-junction" class="section">
+<h3 class="title"><span class="label">17.8.5. </span>The One Line End Shown Before Folded Lines Is Two Line Ends</h3>
+<p class="para">Where lines are away, the line end at the end of the line
+        before them is, on the screen, also the line end before the line
+        behind them. In the text those are two: the one at
+        <code class="literal">from - 1</code> and the one at
+        <code class="literal">to - 1</code>. A key that erases that one shown
+        character means one of them, and which one depends on the key:
+        the key that erases backwards, pressed at the beginning of the
+        line behind, means the second; the key that erases forwards,
+        pressed at the end of the line before, means the first. The
+        difference of the two texts cannot say it, so the
+        <code class="literal">beforeinput</code> listener keeps the event's
+        <code class="literal">inputType</code> in <code class="property">erasing</code>,
+        and <code class="methodname">#typed</code> reads it. Mapped plainly
+        through <code class="methodname">#inner</code> the change would reach
+        from <code class="literal">from - 1</code> to <code class="property">to</code> and
+        erase every line that is away.</p>
+<p class="para">In either case the fold comes back, and the line joined is
+        the right neighbour of what the author saw. A test hand must
+        tell <code class="literal">beforeinput</code> before it erases, as a
+        browser does; <code class="literal">backspace</code> and
+        <code class="literal">erase_<wbr>forward</code> of
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> do.</p>
+</section>
+<section id="dev-sheet-reached" class="section">
+<h3 class="title"><span class="label">17.8.6. </span>What a Change Reaches Comes Back First</h3>
+<p class="para"><code class="methodname">Surface.#reached</code> names the folds a
+        change touches: one whose line end before it, or anything of it,
+        lies in the stretch, and one that has a line end put right
+        before it. <code class="methodname">#apply</code> takes those out of
+        <code class="property">folds</code> and shows the text anew
+        <em class="emphasis">before</em> it puts the stretch in, so that
+        <code class="methodname">#outer</code> maps into a text area that has
+        the lines; <code class="methodname">#typed</code> takes them out after
+        a key and then shows the text anew. Folds behind the change move
+        by its length. A letter typed at the end of the line before a
+        fold, or at the beginning of the line behind it, reaches
+        nothing, and the lines stay away.</p>
+<p class="para">A selection that covers all of a fold and is erased or typed
+        over takes the lines with it, as it takes what is seen: the
+        stretch counted into the text reaches from before them to behind
+        them. So must copying and cutting, which the browser would do
+        with the text area's value alone: the listeners of
+        <code class="literal">copy</code> and <code class="literal">cut</code> give the
+        clipboard the stretch of the text that is. A jump
+        (<code class="methodname">go</code>) into what is away, and a caret
+        given to <code class="methodname">put</code> there, bring it back
+        through <code class="methodname">Surface.#open</code>.</p>
+<p class="para">A new way to change the text that does not go through
+        <code class="methodname">#apply</code> or
+        <code class="methodname">#typed</code> leaves folds whose offsets no
+        longer begin at a line.
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> asks after every command
+        that each fold is whole lines and that folds lie apart.</p>
+</section>
+<section id="dev-sheet-step-peeks" class="section">
+<h3 class="title"><span class="label">17.8.7. </span>A Question Closes No Step</h3>
+<p class="para"><code class="methodname">Surface.step</code> answers what the last
+        step that can be taken back changed. While several changes are
+        put in as one it answers those so far, from
+        <code class="property">together</code>, and leaves the group open.</p>
+<p class="para">The page asks it after every change, through the panel's
+        <code class="methodname">can_undo</code>, to say whether its button for
+        taking back is live. When the question closed the open group, a
+        replacing in nineteen places asked nineteen times in the middle
+        and was nineteen steps. Nothing under node asks in between,
+        unless a test makes it: <code class="filename">tests/<wbr>web/<wbr>code.mjs</code>
+        asks from <code class="property">on_input</code> while three stretches
+        are put in and holds that they are still one step.</p>
+</section>
+<section id="dev-sheet-kept" class="section">
+<h3 class="title"><span class="label">17.8.8. </span>A Text That Is Not Shown Is Changed With <code class="methodname">change_kept</code></h3>
+<p class="para">A fix, a replacing in all files and another name for a name
+        change files that are not in sight.
+        <code class="methodname">Surface<wbr>.change_kept</code> takes the key of
+        such a text, the text as it is and the changes, each of the text
+        as the one before it left it, and makes them one step of that
+        text's history, to be taken back when the text is shown. What
+        was folded in it comes back, since its lines are others, and the
+        kept area's value is set, so that
+        <code class="methodname">Surface.set</code> finds the text it expects
+        and keeps the history. For the text that is shown the same call
+        puts the changes in as one group.</p>
+<p class="para">The panel does this in <code class="function">change_<wbr>files</code>,
+        and tells <code class="methodname">Sheets.edit</code> of each change of
+        a file that is not shown itself; for the file shown the
+        surface's <code class="property">on_input</code> does. Changing
+        <code class="classname">Sheets</code> alone leaves the kept area with
+        the old text: when the file is shown,
+        <code class="methodname">set</code> sees another text, makes a new
+        area, and the change can no longer be taken back there.
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> holds it for a text that
+        was shown before and for one that never was.</p>
+</section>
+</section>
+<section id="dev-sheet-hold-texts" class="section">
+<h2 class="title"><span class="label">17.9. </span>What Must Hold: The Texts and the Document</h2>
+<section id="dev-sheet-surface-first" class="section">
+<h3 class="title"><span class="label">17.9.1. </span>The Surface's Text Is the Text, and <code class="classname">Sheets</code> Follows</h3>
+<p class="para"><span id="dev-sheet-surface-first-indexterm-1" class="indexterm"></span>A
+        key changes the surface at once and queues
+        <code class="methodname">Sheets.edit</code> in the panel's turn. Until
+        that turn has come round, <code class="methodname">Sheets.text</code>
+        is the older text, and an answer of the server is of the older
+        text. So: what the panel asks of the server it asks inside
+        <code class="function">run</code>, behind the edits queued before it;
+        what it puts into the text it holds against
+        <code class="literal">surface.text</code>; and an answer is dropped where
+        the file shown or the version is another by the time it arrives
+        (<code class="function">painted</code> compares the version the colours
+        were said for, <code class="function">complete</code> and
+        <code class="function">around</code> the caret).</p>
+<p class="para">The indentation of a line just begun shows what it is for:
+        the server's edits are of the text it had, a hand may have typed
+        on, and <code class="function">indent</code> puts in only the edits that
+        still replace white space at the beginning of a line of the
+        surface's text, and leaves the caret to the hand where the two
+        texts differ.</p>
+</section>
+<section id="dev-sheet-apply-catches" class="section">
+<h3 class="title"><span class="label">17.9.2. </span><code class="methodname">Coupled<wbr>.apply</code> Catches the Engine's Refusal Inside the View's Turn, and Gives the Engine Back What It Last Took</h3>
+<p class="para">The call of <code class="methodname">Editor<wbr>.restyle</code> stands
+        in a <code class="literal">try</code> inside the function handed to
+        <code class="property">run</code>, not around it. The application listens
+        to <code class="property">on_unset</code>
+        (<a class="xref" href="dev-editor.html#dev-editor-unset">Section 12.5.8</a>), and an error that leaves
+        the view's turn there is taken to mean that the document's last
+        command made a document the stylesheet does not set: the view
+        would take back a step of the document for a mistake in the
+        stylesheet.</p>
+<p class="para">After a refusal the engine's files hold a stylesheet it
+        cannot load, and the next key in the document would fail too. So
+        <code class="methodname">apply</code> writes the texts
+        <code class="property">given</code> before (else those lying in the
+        directory) back into the engine's files and calls the engine's
+        <code class="methodname">renew</code>, so that it reads them
+        (<a class="xref" href="dev-engine.html#dev-engine-restyle">Section 10.4.8</a>). The refused texts stay
+        pending; typed right, they are applied again.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> gives the engine a
+        value only it can judge, and holds that the pages are as they
+        were, that the engine's message stands at its place, that a key
+        in the document is set afterwards, and that the text refused is
+        still not what the engine has.</p>
+</section>
+<section id="dev-sheet-engine-said" class="section">
+<h3 class="title"><span class="label">17.9.3. </span>What the Engine Said of a Text Is Said of That Text Only</h3>
+<p class="para"><code class="methodname">Sheets.edit</code> and
+        <code class="methodname">Sheets<wbr>.replace</code> delete what the engine
+        said of the file they change, and a setting that succeeds clears
+        all of it. The engine names a line and a column of the text it
+        read; a key later the word there is another one, and a message
+        kept would underline something it was never about.
+        <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> holds that the
+        engine's problem is gone with the first change of its
+        file.</p>
+</section>
+<section id="dev-sheet-stands" class="section">
+<h3 class="title"><span class="label">17.9.4. </span>A Place the Engine Names Is a Place in the Text It Took</h3>
+<p class="para">A rule the pages name has a file, a line and a character,
+        counted in the text the engine set the document with. The texts
+        may have been typed into since.
+        <code class="methodname">Coupled.#stands</code> counts the place into
+        the text the engine was <code class="property">given</code> (else the one
+        <code class="property">lying</code>) and moves it by the one stretch that
+        differs between that text and the text as it stands. Every
+        reader of a place of the engine's goes through it;
+        <code class="methodname">placed</code> and
+        <code class="methodname">made_by</code> do. Read straight into the
+        text as it stands, the place is a line off after the first Enter
+        key above it, and "its rules" leads to the rule above the one
+        that set the element.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> types lines in
+        above a rule without setting the document and holds that the
+        rule that set an element is found where it stands now, and that
+        it set what it set.</p>
+</section>
+<section id="dev-sheet-rule-again" class="section">
+<h3 class="title"><span class="label">17.9.5. </span>A Rule Is Known Again by Its Name, Its Mode and Its Number Among Those</h3>
+<p class="para">The marks of "on the pages" follow the pages: after every
+        setting the same rule is asked about again. Its offset is no
+        name for it, since the text changes around it.
+        <code class="methodname">Sheets<wbr>.form_at</code> answers the rule a place
+        is in with <code class="property">nth</code>, which of the entries of
+        that name in that mode it is, and
+        <code class="methodname">Sheets<wbr>.form_<wbr>again</code> finds it by name,
+        mode and that number; <code class="methodname">Coupled<wbr>.made_by</code>
+        returns the three with the path as <code class="literal">id</code> and
+        takes them in place of an offset.</p>
+<p class="para">A form is told by the word it begins with
+        (<code class="literal">element</code>, <code class="literal">default</code>,
+        <code class="literal">root</code>, <code class="literal">id</code>), read from the
+        text, since a procedure may be named <code class="literal">root</code>.
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> finds the rule of a
+        row again by what it is after the stylesheet was set with a rule
+        more.</p>
+</section>
+<section id="dev-sheet-rows" class="section">
+<h3 class="title"><span class="label">17.9.6. </span>A Row of a List Is Made of Its Place Whenever the List Is Shown</h3>
+<p class="para">The list of places keeps
+        <code class="literal">{ path, from, to }</code>, not the line that was
+        read there. <code class="function">found_rows</code> reads the line and
+        its number each time the list is made, and the panel's
+        <code class="property">on_input</code> moves the places behind a change
+        by its length. A list that kept its lines as text showed a stale
+        line and a stale number after the first key above it, and a
+        click went to where the place had been.</p>
+</section>
+<section id="dev-sheet-asked-behind" class="section">
+<h3 class="title"><span class="label">17.9.7. </span>What a Change of the Pages Asks Anew Is Asked Behind the Commands, Never Through the View's Turn</h3>
+<p class="para">The page's listener for a change
+        (<code class="function">rules_told</code>, among those the view tells in
+        <code class="methodname">on_change</code>) runs inside the view's turn
+        (<a class="xref" href="dev-view.html#dev-view-told">Section 13.5.2</a>). It asks nothing there. It
+        notes that <code class="literal">editor<wbr>.geometry</code> or the scale is
+        another object than last time, and on a timer asks through a
+        function that chains to <code class="literal">view.busy</code> without
+        <code class="methodname">View.run</code>:
+        <code class="methodname">Coupled<wbr>.made_by</code> and
+        <code class="methodname">Coupled<wbr>.set_for</code> take the way they are
+        asked as the option <code class="literal">run</code> for this.</p>
+<p class="para"><code class="methodname">View.run</code> brings the screen up to
+        date and tells <code class="methodname">on_change</code> when its
+        command is done. A question asked through it from what
+        <code class="methodname">on_change</code> told is therefore a loop:
+        told of a change, ask, be told of a change. And the list is
+        asked anew only while the panel is seen; with the panel hidden
+        every key in the document asked the pages and the server for a
+        list nobody read.</p>
+</section>
+<section id="dev-sheet-turn-holds-nothing" class="section">
+<h3 class="title"><span class="label">17.9.8. </span>The Panel's Turn Holds Nothing While the Editor Is Asked</h3>
+<p class="para">Two turns can wait for each other. The page awaits the
+        panel's <code class="methodname">refresh</code> from inside the view's
+        turn when files of the directory were taken in. If the panel's
+        turn at that moment held a question to the editor, which needs
+        the view's turn (<a class="xref" href="dev-view.html#dev-view-turn">Section 13.5.1</a>), neither would
+        end.</p>
+<p class="para">So the order in <code class="function">sheet_<wbr>panel</code> is fixed.
+        <code class="methodname">rules_for</code> asks what the pages say
+        (<code class="literal">made(false)</code>) <em class="emphasis">before</em> it
+        enters <code class="function">run</code>; the way a list is asked anew
+        does the same, and only then queues the list.
+        <code class="methodname">refresh</code> queues its own work, returns
+        that promise, and starts the asking-again behind it without
+        waiting for it. A new command of the panel that needs both the
+        server and the editor asks the editor first, outside
+        <code class="function">run</code>.</p>
+</section>
+<section id="dev-sheet-fixes-version" class="section">
+<h3 class="title"><span class="label">17.9.9. </span>A Fix Is Offered for One Version of a Text</h3>
+<p class="para"><span id="dev-sheet-fixes-version-indexterm-1" class="indexterm"></span>The
+        protocol's answer to "what can be put right here" does not say
+        which problem an action is for. So
+        <code class="function">look_for_<wbr>fixes</code> asks problem by problem
+        (<code class="methodname">Sheets<wbr>.fixes</code>, each with its one
+        diagnostic), the worst first and no more than a hundred and
+        fifty, a moment after the colours, and gives up as soon as the
+        file shown or its version is another. What it found is kept with
+        that version, and <code class="function">fixes_of</code> answers nothing
+        for any other: the edits of a fix are offsets of the text it was
+        offered for. The first change of the text also drops the badges
+        behind the lines. A button of a row that is clicked after the
+        text went on says so and does nothing.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> holds what the
+        server offers for each trap of a stylesheet and that the edits
+        put in leave no problem; that a stale fix is not put in is the
+        panel's, and no suite holds it.</p>
+</section>
+<section id="dev-sheet-files-told" class="section">
+<h3 class="title"><span class="label">17.9.10. </span>A File That Changes Under the Page Is Told Three Times</h3>
+<p class="para">The server reads the files of the specification from a file
+        system of its own, as the engine does. When the page takes in
+        files another program wrote, it lays them before the server
+        (<code class="literal">files<wbr>.write</code> of the
+        <code class="classname">ServerBeside</code>, which travel with the next
+        message), tells the server they changed
+        (<code class="methodname">files_<wbr>changed</code>), and tells
+        <code class="methodname">Coupled.lies</code>, which takes each open
+        text that is unchanged here and holds each that is changed.
+        After a save the page does the first two for what was written
+        (<code class="property">wrote</code>). A new way a file of the directory
+        changes under the page owes all three, or the server judges a
+        specification the engine no longer has, and a later save writes
+        an old text over a new file.</p>
+<p class="para">A text that is held was laid before the engine as the other
+        hand wrote it, so <code class="methodname">Coupled.lies</code> notes
+        that text as <code class="property">given</code>: what stands here is
+        then pending, and the page applies it again.
+        <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> holds a file taken, a
+        file held and not written over, and what lies there taken at
+        last.</p>
+</section>
+<section id="dev-sheet-fixed" class="section">
+<h3 class="title"><span class="label">17.9.11. </span>A File That Cannot Be Written Back Byte for Byte Is Shown and Not Changed</h3>
+<p class="para">A file is edited as the text it is and written as the bytes
+        it was: a byte order mark and lines that end in CR LF are noted
+        in <code class="property">forms</code> and written again. A file that is
+        not UTF-8, or whose lines end in more than one way, has no such
+        form. <code class="methodname">Coupled<wbr>.fixed</code> answers the reason,
+        the panel makes the text area read-only, and
+        <code class="methodname">pending</code>, <code class="methodname">save</code>
+        and <code class="function">change_<wbr>files</code> pass it over. A command
+        that writes into several files must ask
+        <code class="methodname">fixed</code> for each, as
+        <code class="function">change_<wbr>files</code> does, and name those it
+        passed over. <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> holds
+        both kinds of file.</p>
+</section>
+<section id="dev-sheet-server-again" class="section">
+<h3 class="title"><span class="label">17.9.12. </span>A Server That Stopped Is Told Again What It Was Told</h3>
+<p class="para">A call that ends the server's module leaves nothing of the
+        server. dazzle's <code class="classname">Server</code> makes a new
+        instance with the next message and tells it first how it was
+        started and every text that is open, with its version, from the
+        messages it kept. That is why <code class="classname">Sheets</code> and
+        the panel keep no list of their own to replay, and why
+        everything goes through the messages:
+        <code class="classname">ServerBeside</code> only passes them on, one
+        after the other, each with the files written since the last.
+        State of the server that is set by anything but a message would
+        be lost with the first trap. <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>
+        drops the instance and holds that the next question is answered
+        and the problems are those of the texts as they stand.</p>
+</section>
+<section id="dev-sheet-keys" class="section">
+<h3 class="title"><span class="label">17.9.13. </span>The Keys Belong to Whoever Has the Focus</h3>
+<p class="para"><span id="dev-sheet-keys-indexterm-1" class="indexterm"></span>The
+        document has one history and every file of the stylesheet its
+        own, and a key takes back where the keys are, never in the
+        other. One history over both was weighed and not built: what a
+        key takes back would then depend on the order of two hands'
+        work, not on where the author looks.</p>
+<p class="para">The modules' part of this is small and must stay so. The
+        surface's <code class="literal">keydown</code> listener is on its text
+        area and asks <code class="property">on_key</code> before the browser
+        acts; the find bar has a <code class="literal">keydown</code> listener of
+        its own, which stops the command key with F from going on to the
+        document's finding. The panel returns
+        <code class="methodname">focused</code>, <code class="methodname">undo</code>,
+        <code class="methodname">redo</code>, <code class="methodname">can_undo</code>
+        and <code class="methodname">can_redo</code>, and tells
+        <code class="property">on_history</code>. With those the page makes its
+        two buttons those of whoever has the keys, asks again on
+        <code class="literal">focusin</code>, and says what was taken back where
+        (<a class="xref" href="dev-app-page.html">Chapter 19</a>). A key of the panel that the
+        document's listeners also know must be stopped in the panel, and
+        a button of the page that acts on "the text" must ask
+        <code class="methodname">focused</code> first.</p>
+</section>
+<section id="dev-sheet-no-server" class="section">
+<h3 class="title"><span class="label">17.9.14. </span>Without the Language Server There Is No Panel, and the Tests Say So by Name</h3>
+<p class="para">An engine's directory built from an older dazzle has no
+        <code class="filename made">dssslls.wasm</code>. The application
+        asks for the file once and shows the button "stylesheet" only
+        where it is there (the button "its rules" appears when the panel
+        has started); nothing else of the page depends on it.
+        <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code> and
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> then print a line that
+        begins with their name and <code class="literal">SKIP</code> and end well.
+        A test that fails there, or passes without saying that it held
+        nothing, hides a missing piece of the build
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>).
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> has a second such case:
+        with an engine whose pages do not name the rules it holds that
+        nothing is answered and the list is what the server alone makes
+        it, and says so in its last line.</p>
+</section>
+</section>
+<section id="dev-sheet-tests" class="section">
+<h2 class="title"><span class="label">17.10. </span>The Tests</h2>
+<p class="para"><span id="dev-sheet-tests-indexterm-1" class="indexterm"></span><span id="dev-sheet-tests-indexterm-2" class="indexterm"></span><span id="dev-sheet-tests-indexterm-3" class="indexterm"></span>Three
+      tests of <code class="filename">tests/<wbr>web.sh</code> hold the piece, all
+      under node.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>code.mjs</code></dt>
+<dd class="listitem"><p class="para">The surface alone, over the stand-in elements of
+            <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> with what a
+            surface asks beyond them, in a class of the test's own
+            (<code class="code">setRangeText</code>, <code class="code">replaceWith</code>, a
+            letter eight wide and a line nineteen high), and a clock the
+            test moves. A change said; steps; every text with a history
+            of its own; 4000 changes drawn by chance in three texts, all
+            taken back and again; folded lines case by case; then 3000
+            commands of the same hand at a surface that folds and at one
+            that does not; what is drawn. A new way the text changes or
+            the caret moves goes into that hand, or it is held by
+            nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code></dt>
+<dd class="listitem"><p class="para"><code class="classname">Sheets</code> and
+            <code class="classname">Coupled</code> with the server, a real
+            editor and a real engine: the fixture's book with its
+            stylesheet made two files that are one specification.
+            Everything the server answers; the document set with the
+            stylesheet as it is typed, and one the engine refuses; the
+            traps of a stylesheet and their fixes; finding and
+            replacing; a stylesheet of one's own over another; saving,
+            a file another hand wrote, a file that is not to be changed;
+            a server that stopped.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>rules.mjs</code></dt>
+<dd class="listitem"><p class="para">Which rule set what, both ways, with
+            <code class="function">rule_lines</code>; again with the stylesheet
+            typed into and not set, set with a rule more, and behind
+            keys in the document, an editor whose engine keeps its pages
+            held against one that sets everything.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Each runs by itself against the pieces built once and an
+      engine's directory:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/code.mjs ~/core
+node --no-warnings tests/web/sheets.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/rules.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data</code></pre>
+<p class="para">With the engine of the release these say, each in one long
+      line that begins so:</p>
+<pre class="screen">
+dazy-code: PASS (74 checks: the text surface without a browser -- ...
+dazy-sheets: PASS (116 checks: a stylesheet of two files with the language server for DSSSL kept as a page keeps it -- ...
+dazy-rules: PASS (55 checks: which rule of a stylesheet of two files set what -- ...</pre>
+<p class="para">and with an engine's directory that has no language
+      server:</p>
+<pre class="screen">
+dazy-sheets: SKIP (no language server beside the engine: dssslls.wasm and dssslls.mjs of dazzle's web/build.sh dssslls)
+dazy-rules: SKIP (no language server beside the engine: dssslls.wasm and dssslls.mjs of dazzle's web/build.sh dssslls)</pre>
+<p class="para">No suite runs <code class="function">sheet_<wbr>panel</code>: its bar, its
+      lists and its keys need a browser's focus, layout and events, and
+      of the panel only <code class="function">rule_lines</code> is a function
+      without a screen. What is said above of the panel's turn, of fixes
+      that went stale and of the keys is held by reading and by trying
+      it.</p>
+</section>
+<section id="dev-sheet-browser" class="section">
+<h2 class="title"><span class="label">17.11. </span>Trying It in a Browser</h2>
+<p class="para">The way to drive a browser without a window is told in
+      <a class="xref" href="dev-testing.html">Chapter 3</a>. Four things are particular to this
+      panel.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The page remembers that the panel was open (the entry
+          <code class="literal">dazy<span class="nb">-s</span>heet</code> of the browser's local storage)
+          and opens it by itself in a wide window. A driver clicks the
+          button "stylesheet" only where the element with the ID
+          <code class="literal">sheet</code> is hidden.</p>
+</li>
+<li class="listitem"><p class="para">A page left with a stylesheet or a document changed asks
+          (<code class="literal">beforeunload</code>). A navigation over it hangs
+          every later question of the driver until the dialog is
+          answered: listen for
+          <code class="literal">Page.javascriptDialogOpening</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">Input<wbr>.dispatchKeyEvent</code> types an Enter
+          key into the text area only with
+          <code class="literal">text: "\r"</code>. The keys that fold are read by
+          the key's place on the board, since with the Option key it
+          writes another sign: <code class="literal">code: 'BracketLeft'</code>,
+          with the modifiers 5 on a Mac (Option and the command
+          key).</p>
+</li>
+<li class="listitem"><p class="para">The browser's own taking back from a menu reaches the
+          surface only as <code class="literal">beforeinput</code>; the keys
+          always do. A driver that wants to see the step of a text taken
+          back sends the keys.</p>
+</li>
+</ul>
+</div>
+<p class="para">What a browser shows and node does not: two files typed into
+      in turn and each taken back by itself; the buttons for taking back
+      changing hands when the focus goes from the pages to the panel; a
+      replacing in all files followed by one press of the key that takes
+      back in each file; a line end typed at the end of a line and taken
+      back with the caret in that line.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 16. The Index of a Book</span></a><a rel="next" class="next" href="part-dev-app.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. The Application</span></a></nav>
+</footer>
+</body>
+</html>

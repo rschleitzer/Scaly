@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20. DocBook's Document Type – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-docbook.html" title="Part V. DocBook">
+<link rel="prev" href="part-dev-docbook.html" title="Part V. DocBook">
+<link rel="next" href="dev-print.html" title="Chapter 21. The Stylesheets for Print">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-docbook.html">Part V. DocBook</a></li><li><span aria-current="page">Chapter 20. DocBook's Document Type</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-print.html" title="Chapter 21. The Stylesheets for Print"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-dtd" class="chapter">
+<h1 class="title"><span class="label">Chapter 20. </span>DocBook's Document Type</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-dtd.html#dev-dtd-made"><span class="label">20.1. </span>How the File Is Written</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-against"><span class="label">20.2. </span>Held Against the Schema</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-documents"><span class="label">20.3. </span>The Documents It Is Tried On</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-names"><span class="label">20.4. </span>The Names the Stylesheets Read</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-hints"><span class="label">20.5. </span>Hints and Handles</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-rules"><span class="label">20.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-dtd.html#dev-dtd-never-less"><span class="label">20.6.1. </span>The DTD Never Takes Less Than the Schema</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-deterministic"><span class="label">20.6.2. </span>Every Content Model Is Deterministic</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-names-made"><span class="label">20.6.3. </span>The Lists of Names Are Made, Never Written</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-two-files"><span class="label">20.6.4. </span>A Change to the Hints Is Made in the Handles, and the Other Way Round</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-looser"><span class="label">20.6.5. </span>A Rule of the Editor Is Looked At by the Editor</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-order"><span class="label">20.6.6. </span>The Order of Attributes Is the Document Type's</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-later"><span class="label">20.6.7. </span>Against a Later DocBook, Declare Until Nothing Is Less</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-tests"><span class="label">20.7. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-dtd-indexterm-1" class="indexterm"></span>The editor asks a document type what may come in at a place, and
+    the engine reads a document with its document type before it sets a
+    page. Both read a DTD, and DocBook 5.2 is defined by a RELAX NG
+    schema: no DTD is published for it. <code class="filename">docbook/<wbr>dazy.dtd</code>
+    is DocBook 5.2.1 written as a DTD, 390 elements of DocBook and 22 of
+    MathML. This chapter says how the file is written, how it is held
+    against the schema it follows, what is made from it, and what goes
+    with it: the list of names the stylesheets read, the hints that say
+    what DocBook's elements are for, and the handles by which the
+    application's commands find them.</p>
+<p class="para">What the document type takes and what it cannot take is said for
+    its users in <code class="filename">docbook/<wbr>README.md</code>, and how a book
+    comes by it in <a class="xref" href="outfit.html#outfit-what">Section 13.1, “What Is in It” in <cite>User's Guide</cite></a>. This chapter is for
+    whoever changes it.</p>
+<section id="dev-dtd-made" class="section">
+<h2 class="title"><span class="label">20.1. </span>How the File Is Written</h2>
+<p class="para"><span id="dev-dtd-made-indexterm-1" class="indexterm"></span>The file is written by hand. It began as the DTD that was
+      published for DocBook 5.0 and keeps that file's ways, so that a
+      reader of one finds the other familiar:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The namespace of DocBook is a <code class="literal">#FIXED</code>
+          attribute <code class="tag">xmlns</code> of every element,
+          XLink comes through <code class="tag">xmlns:<wbr>xlink</code>,
+          and the prefixes <code class="literal">trans</code> and
+          <code class="literal">mml</code> are bound the same way. A parser that
+          reads the DTD knows the namespaces where the document does not
+          say them, and a prefix other than these is an attribute the DTD
+          does not know.</p>
+</li>
+<li class="listitem"><p class="para">The attributes many elements share are parameter entities:
+          <code class="literal">db.common<wbr>.attributes</code> with
+          <code class="tag">xml:id</code> implied,
+          <code class="literal">db.common<wbr>.idreq<wbr>.attributes</code> with it required,
+          <code class="literal">db.common<wbr>.linking<wbr>.attributes</code> for
+          <code class="tag">linkend</code> and the attributes of
+          XLink.</p>
+</li>
+<li class="listitem"><p class="para">New against the DTD of 5.0 are entities for the titles of an
+          element, which the schema says alike for
+          most elements that have one: <code class="literal">db.titles</code> (a title, a short title and
+          a subtitle, each at most once and in any order, and an
+          <code class="tag">info</code> behind them), <code class="literal">db.titlereq</code>
+          (the title, or else an info, demanded),
+          <code class="literal">db.titleonly</code> and
+          <code class="literal">db.titleonlyreq</code> (the same without a
+          subtitle). And <code class="literal">db.info<wbr>.elements</code> names what an
+          info holds beside its titles.</p>
+</li>
+</ul>
+</div>
+<p class="para">"Each at most once and in any order" is written out as the
+      alternatives it means, since a DTD has no word for it. That is why
+      a model such as <code class="literal">db.titles</code> is long:</p>
+<pre class="programlisting">
+<code class="language-dtd"><span class="d">&#60;!ENTITY</span> % db.titleonly
+  <span class="s">"(((title, (titleabbrev)?)|(titleabbrev, (title)?))?, (info)?)"</span>&#62;</code></pre>
+<p class="para">The model must also stay deterministic: at every child the
+      parser must know which branch it is in without looking ahead. The
+      alternatives above begin with different elements, so it does. A
+      model written the short way, <code class="literal">(title?, titleabbrev?,
+      info?)|(titleabbrev?, title?, info?)</code>, takes the same
+      documents, and the parser of the engine says of it "content model
+      is ambiguous" when it reads the DTD.</p>
+<p class="para">An element the schema defines several times, by where it
+      stands, has one declaration here that takes what any of the
+      definitions takes; the README lists the nineteen names. Where the
+      definitions can be told apart by what the element holds, the
+      declaration says them as alternatives: a <code class="tag">table</code> is a CALS
+      table with its title or an HTML table with its caption, not half of
+      each.</p>
+<p class="para"><span id="dev-dtd-made-indexterm-2" class="indexterm"></span>One thing is said here that the schema leaves open. An
+      <code class="tag">orderedlist</code> has <code class="tag">continuation</code>
+      <code class="literal">restarts</code> and <code class="tag">inheritnum</code>
+      <code class="literal">ignore</code> as defaults. The schema gives them none
+      and nothing else is meant by a list without them; but a stylesheet
+      that asks for the value then gets none, and the DocBook DSSSL
+      Stylesheets 1.79 stop at such a list. With the default the parser
+      hands the stylesheet a value, the document is written as it was,
+      and what is valid stays the same.</p>
+<p class="para">The copyright and permission notice of the schema stands at the
+      head of the file, and the file calls itself a variant, as DocBook
+      asks of a schema that was changed: its public identifier is
+      <code class="literal"><span class="nb">-//d</span>azy<span class="nb">//D</span>TD DocBook V5.2.1<span class="nb">-B</span>ased Variant dazy V1.0<span class="nb">//E</span>N</code>,
+      and <code class="filename">docbook/<wbr>catalog</code> maps that identifier to
+      the file.</p>
+</section>
+<section id="dev-dtd-against" class="section">
+<h2 class="title"><span class="label">20.2. </span>Held Against the Schema</h2>
+<p class="para"><span id="dev-dtd-against-indexterm-1" class="indexterm"></span><span id="dev-dtd-against-indexterm-2" class="indexterm"></span>A DTD written by hand from a schema of eighteen thousand lines
+      is wrong somewhere unless a program reads both.
+      <code class="filename">docbook/<wbr>against-<wbr>schema.py</code> does: python3 and
+      its standard library, the schema read as data. For every element
+      it compares four things, and says for each whether the DTD takes
+      the same as the schema, more, or less:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">children</dt>
+<dd class="listitem"><p class="para">the names of the elements allowed in it, and whether text
+            is;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">model</dt>
+<dd class="listitem"><p class="para">the content model as a language. Every definition the
+            schema has of the element is walked together with the
+            declaration of the DTD, one child at a time, until one of the
+            two takes a child the other does not, or may end where the
+            other may not;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">attributes</dt>
+<dd class="listitem"><p class="para">the names of its attributes;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">values</dt>
+<dd class="listitem"><p class="para">the type of each attribute and the values of an enumerated
+            one. A datatype of the schema that no tokenized type of a DTD
+            corresponds to, a number or a date, is
+            <code class="literal">CDATA</code> and not compared.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Less is an error and the exit status says so; so is an element
+      of the schema the DTD lacks, a content model that is not
+      deterministic, and a prefix the DTD uses without binding it to the
+      namespace the schema means. More is allowed and listed: with
+      <code class="option"><span class="nb">--m</span>odels</code> the program says for each such model
+      after which children it first goes beyond the schema, so that each
+      case can be seen to be one a DTD cannot say. What it reports apart,
+      because a DTD has no way to declare it, are the wildcards of the
+      schema, the namespace declarations made with fixed attributes, the
+      elements defined several times, the attributes given a default, and
+      the attributes of which the schema takes one set or another. The
+      Schematron rules of the schema are not compared at all.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 -I docbook/against-schema.py --models docbook/dazy.dtd docbook.rng</code></pre>
+<p class="para">The schema is <code class="filename made">docbook.rng</code> of
+      the DocBook 5.2.1 distribution. It is not in the repository; a
+      machine that runs the comparison has it as data. The test script
+      prints the summary of the program:</p>
+<pre class="screen">
+== dazy.dtd against the schema
+elements compared: 390
+              equal   more   LESS
+children        390      0      0
+model           370     20      0
+attributes      390      0      0
+values          390      0      0
+in all          370     20      0
+defined once in the schema: 371, of them equal in everything: 354; defined several times: 19
+in the schema only: 0; in the DTD only: 0; not deterministic: 0; prefixes not bound: 0
+
+The DTD takes everything the schema takes: the elements and text in every order
+the schema has them in, the attributes, the values of the enumerated ones.</pre>
+</section>
+<section id="dev-dtd-documents" class="section">
+<h2 class="title"><span class="label">20.3. </span>The Documents It Is Tried On</h2>
+<p class="para"><span id="dev-dtd-documents-indexterm-1" class="indexterm"></span><span id="dev-dtd-documents-indexterm-2" class="indexterm"></span><span id="dev-dtd-documents-indexterm-3" class="indexterm"></span>A comparison of two grammars says nothing of the parsers that
+      will read the file. <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> takes
+      the schema and a parser as its two arguments, runs the comparison,
+      and then parses documents against the DTD, each with
+      <b class="command">xmllint</b> and, where one is named, with the parser
+      of the engine (the program <b class="command">dazzle</b> or
+      <b class="command">onsgmls</b> of dazzle):</p>
+<pre class="programlisting">
+<code class="language-sh">SP_ENCODING=utf-<span class="n">8</span> docbook/tests/run.sh docbook.rng dazzle</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook/<wbr>tests/</code></dt>
+<dd class="listitem"><p class="para">Nine documents, each valid DocBook 5.2.1 by the schema,
+            which together use the 28 elements that are new since 5.0,
+            the new attributes, and what else changed in the content of
+            the old ones. Each must be taken.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook/<wbr>tests/<wbr>looser/</code></dt>
+<dd class="listitem"><p class="para">Ten documents the schema refuses and the DTD takes: one
+            for each kind of thing a DTD cannot say, a title twice, text
+            and blocks together in a cell, a number that is none. A
+            document here that the schema begins to take, or the DTD to
+            refuse, fails.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook/<wbr>tests/<wbr>refused/</code></dt>
+<dd class="listitem"><p class="para">Ten documents both refuse: what a DTD can say and this one
+            must go on saying, a list without an item, a required
+            attribute missing, sections of the two kinds mixed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook/<wbr>tests/<wbr>every-<wbr>element.py</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-dtd-documents-indexterm-4" class="indexterm"></span>Writes one small document for every element the DTD
+            declares, 412 of them: the element in the elements it must be
+            in, up to one that may be the root, each with the shortest
+            content its declaration takes and the attributes it demands.
+            The parser of libxml2 looks at a content model only when a
+            document uses the element; with these it has seen them all.
+            The engine's parser checks every model when it reads the DTD.
+            The same documents are what the stylesheets are tried on
+            (<a class="xref" href="dev-print.html#dev-print-tests">Section 21.11</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Without a schema or without a parser the script says by name
+      what it skipped and runs the rest. The exit status of
+      <b class="command">xmllint</b> is not enough for it: a model that is
+      not deterministic is said by that program with status 0, so the
+      script reads what was said.</p>
+</section>
+<section id="dev-dtd-names" class="section">
+<h2 class="title"><span class="label">20.4. </span>The Names the Stylesheets Read</h2>
+<p class="para"><span id="dev-dtd-names-indexterm-1" class="indexterm"></span><span id="dev-dtd-names-indexterm-2" class="indexterm"></span><span id="dev-dtd-names-indexterm-3" class="indexterm"></span>A stylesheet cannot ask a document type anything; it sees
+      the document. What the stylesheets need to know of DocBook's
+      declarations is therefore written out for them by
+      <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code>, which reads the DTD
+      with its parameter entities resolved and writes
+      <code class="filename">docbook/<wbr>dsssl/<wbr>names.dsl</code>, three lists:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%text<span class="nb">-e</span>lements%</code></dt>
+<dd class="listitem"><p class="para">the elements whose model has <code class="literal">#PCDATA</code>:
+            what takes text;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%empty-<wbr>elements%</code></dt>
+<dd class="listitem"><p class="para">the elements declared <code class="literal">EMPTY</code>;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%inline-<wbr>elements%</code></dt>
+<dd class="listitem"><p class="para">what may stand in a line of text: the names in the model
+            of <code class="tag">emphasis</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The stylesheets for print and for HTML both read the file. The
+      last rule of each, for an element no rule was written for, decides
+      by these lists what the element is on a page: nothing where it is
+      declared empty, a piece of its line where it stands in text, a
+      paragraph where it takes text, else a group of what it holds
+      (<code class="filename">docbook/<wbr>dsssl/<wbr>others.dsl</code>). The test that asks
+      whether every element that takes text has a place on the pages
+      takes its list of elements from the same file. So an element the
+      DTD gets is set, and tested, before anybody writes a rule for
+      it.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 -I docbook/dsssl/names.py docbook/dazy.dtd</code></pre>
+</section>
+<section id="dev-dtd-hints" class="section">
+<h2 class="title"><span class="label">20.5. </span>Hints and Handles</h2>
+<p class="para"><span id="dev-dtd-hints-indexterm-1" class="indexterm"></span><span id="dev-dtd-hints-indexterm-2" class="indexterm"></span>Two files say what DocBook's elements are to somebody who
+      edits. Neither is part of the DTD, and the DTD has no word of an
+      editor in it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code></dt>
+<dd class="listitem"><p class="para">The handles: which element is the paragraph, which are
+            the lists and their items, the table and its parts, the marks
+            (<code class="literal">bold</code> is an <code class="tag">emphasis</code> with a
+            role), what is a whole (<code class="literal">atomic</code>), what must
+            be asked before an element comes in
+            (<code class="literal">asked</code>), which elements are wholes only
+            while the pages do not show them
+            (<code class="literal">unless_<wbr>shown</code>). The application gives the
+            file to its editor for a DocBook document. <a class="xref" href="handles.html">Chapter 20, “Handles” in <cite>User's Guide</cite></a> describes the keys.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code></dt>
+<dd class="listitem"><p class="para">The hints: 176 processing instructions
+            <code class="literal">ed</code> and nothing else, each with a tip that
+            says when an element is taken and not the one beside it, and
+            many with a role (<a class="xref" href="hints.html">Chapter 19, “Hints: Tips, Roles and Icons” in <cite>User's Guide</cite></a>). No declaration of
+            DocBook is in it and none is changed. The application lays
+            the file under every DocBook document whose document type
+            says no hints of its own; a document type that wants them
+            among its declarations takes the file in as a parameter
+            entity. It is a file of the outfit
+            (<a class="xref" href="dev-outfit.html#dev-outfit-list">Section 23.1</a>), where a copy has it as
+            <code class="filename made">docbook.ed</code> beside the
+            DTD.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The hints make handles too
+      (<code class="function">handles_of</code> in
+      <code class="filename">web<span class="nb">/h</span>ints.mjs</code>): a role
+      <code class="literal">list<span class="nb">-u</span>nordered</code> is the list of bullets. For
+      DocBook much is therefore said twice, once in each file. The
+      application lays the handles made of the hints under those written
+      by hand, so the written ones decide.</p>
+<p class="para">The hints are read in two ways. Laid under a document they are
+      read leniently (<code class="function">hints_of</code> with
+      <code class="literal">under</code>): a hint about an element this document
+      type has not is passed over, because the same file lies under a
+      document of any version of DocBook and under the smaller document
+      types of the tests. Held against
+      <code class="filename">docbook/<wbr>dazy.dtd</code> by the test they are read
+      strictly: none may be about something DocBook has not.</p>
+</section>
+<section id="dev-dtd-rules" class="section">
+<h2 class="title"><span class="label">20.6. </span>What Must Hold</h2>
+<section id="dev-dtd-never-less" class="section">
+<h3 class="title"><span class="label">20.6.1. </span>The DTD Never Takes Less Than the Schema</h3>
+<p class="para"><span id="dev-dtd-never-less-indexterm-1" class="indexterm"></span>Every document that is valid DocBook 5.2.1 and keeps to what a
+        DTD can declare at all parses against the file. Where a DTD
+        cannot say what the schema says, the declaration takes more,
+        never less, and each such case has its document in
+        <code class="filename">docbook/<wbr>tests/<wbr>looser/</code>.</p>
+<p class="para">The reason is who uses the file. A writer brings a book that
+        was valid elsewhere; an editor that refuses it at the door, or
+        refuses a step inside it that DocBook allows, is wrong in a way
+        the writer cannot work around. An editor that allows a little
+        more than DocBook is wrong only where the writer does something
+        DocBook forbids, and the schema is still there to say so.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>against-<wbr>schema.py</code>, whose
+        column <code class="literal">LESS</code> must be zero in every row, and by
+        the nine valid documents. A change to a content model is followed
+        by <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> with the schema
+        named; without the schema the script skips exactly this, and
+        says so.</p>
+</section>
+<section id="dev-dtd-deterministic" class="section">
+<h3 class="title"><span class="label">20.6.2. </span>Every Content Model Is Deterministic</h3>
+<p class="para"><span id="dev-dtd-deterministic-indexterm-1" class="indexterm"></span>A model is deterministic when the parser knows at each child
+        which token of the model it matches. XML demands it; libxml2
+        says so and goes on, and the parser of the engine says an error
+        of the DTD. More
+        depends on it here than validity: the catalogue of the editor,
+        the list of what can come in at a place, is that parser's
+        automaton asked token by token (<a class="xref" href="dev-document.html">Chapter 5</a>),
+        and an ambiguous model has no such automaton.</p>
+<p class="para">What goes wrong: an error is said of every document read with
+        the DTD, before its first element, by the parser the editor and
+        the engine share, and every test that wants a document set
+        without a message fails. Held three times: the comparison counts
+        such models (<code class="literal">not deterministic: 0</code>),
+        <b class="command">xmllint</b> is listened to for every one of the 412
+        generated documents, and the engine's parser reads the whole DTD
+        for each of them.</p>
+</section>
+<section id="dev-dtd-names-made" class="section">
+<h3 class="title"><span class="label">20.6.3. </span>The Lists of Names Are Made, Never Written</h3>
+<p class="para">After any change to an <code class="literal">ELEMENT</code> declaration
+        <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code> is run, and what it
+        writes is committed with the DTD. A list edited by hand, or one
+        left as it was, makes the stylesheets wrong quietly: a new element
+        that takes text and is not in
+        <code class="code">%text<span class="nb">-e</span>lements%</code> is set as a group, has no
+        paragraph of its own, and the caret has no place in it while it is
+        empty.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, which
+        compares the file with what the script prints
+        (<code class="option"><span class="nb">--p</span>rint</code>), byte for byte. And since
+        <code class="filename">docbook/<wbr>dsssl/<wbr>names.dsl</code> is a file of the
+        outfit, the change owes the outfit its stamp
+        (<a class="xref" href="dev-outfit.html#dev-outfit-stamp-owed">Section 23.5.1</a>); so does the change to
+        the DTD itself.</p>
+</section>
+<section id="dev-dtd-two-files" class="section">
+<h3 class="title"><span class="label">20.6.4. </span>A Change to the Hints Is Made in the Handles, and the Other Way Round</h3>
+<p class="para"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> stays whole
+        though <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code> says much of it
+        again. The tests under node give the JSON to their editors
+        directly, with no hints read, so a handle that existed only as a
+        role in the hints would be missing in nearly every test of the
+        editor. And the application reads both, so two files that
+        disagree give one command two meanings by where it is
+        asked.</p>
+<p class="para">Held by <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code>: it makes
+        handles of the hints and compares them with the JSON, then holds
+        the hints strictly against
+        <code class="filename">docbook/<wbr>dazy.dtd</code>. A new pseudo-attribute or
+        role of the hints vocabulary is a change to
+        <code class="filename">web<span class="nb">/h</span>ints.mjs</code> first
+        (<a class="xref" href="dev-hints.html">Chapter 15</a>).</p>
+</section>
+<section id="dev-dtd-looser" class="section">
+<h3 class="title"><span class="label">20.6.5. </span>A Rule of the Editor Is Looked At by the Editor</h3>
+<p class="para"><span id="dev-dtd-looser-indexterm-1" class="indexterm"></span>The commands of the editor were first written against the
+        document type of the tests, three dozen elements with tight
+        models. A command may lean on such a model without saying so:
+        it tries a step, and the document type refuses what must not be.
+        A looser document type then takes it. DocBook 5.2 takes a section
+        that holds its title and nothing else, and the command that makes
+        a section (<code class="methodname">Editor<wbr>.section</code>) had relied on
+        such a section being refused.</p>
+<p class="para">So where a command must not leave a certain shape behind,
+        the command asks for the shape itself, and does not wait for the
+        document type to object. The other direction exists too: the 1.79
+        stylesheets stop at documents this DTD takes, a
+        <code class="tag">formalpara</code> with an empty title, a
+        <code class="tag">mediaobject</code> the catalogue makes with nothing in it. A
+        stylesheet may refuse what a document type takes
+        (<a class="xref" href="dev-print.html#dev-print-nothing-stops">Section 21.6.6</a>), and the stylesheets
+        of the outfit are written so that these do not.</p>
+<p class="para">Held by running the same commands twice:
+        <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> without and with
+        <code class="filename">docbook/<wbr>dazy.dtd</code> as its last argument, and
+        both again with an engine that keeps its pages.</p>
+</section>
+<section id="dev-dtd-order" class="section">
+<h3 class="title"><span class="label">20.6.6. </span>The Order of Attributes Is the Document Type's</h3>
+<p class="para"><span id="dev-dtd-order-indexterm-1" class="indexterm"></span><span id="dev-dtd-order-indexterm-2" class="indexterm"></span>The core writes the attributes of an element in the order
+        they are declared in (<code class="methodname">Core.xml</code>). The
+        same element with two attributes is therefore written two ways
+        under two document types, and a test that expects a string with
+        two attributes in it holds for one of them only. The test of the
+        commands meets this with two small functions:
+        <code class="function">shaped</code> turns the text of the fixture into
+        what DocBook writes otherwise
+        (<code class="tag">xml:id</code> for
+        <code class="tag">id</code>), and
+        <code class="function">ordered</code> sorts the attributes of every tag by
+        name before two texts are compared. A new expected string in that
+        test goes through both.</p>
+</section>
+<section id="dev-dtd-later" class="section">
+<h3 class="title"><span class="label">20.6.7. </span>Against a Later DocBook, Declare Until Nothing Is Less</h3>
+<p class="para">When DocBook publishes a new schema, the comparison is run
+        with it. It lists the elements the DTD lacks, and for every other
+        element what it takes less: a child, a sequence with the
+        definition that takes it, an attribute, a value. What is missing
+        is declared by hand until nothing is less. Then what is
+        <em class="emphasis">more</em> is read with <code class="option"><span class="nb">--m</span>odels</code>,
+        and each case must be one a DTD cannot say; if it can be said, it
+        is. The parsers say whether the models are still deterministic,
+        <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code> is run, the public
+        identifier gets the new version in the DTD, in
+        <code class="filename">docbook/<wbr>catalog</code> and in the documents of the
+        tests, the hints get tips for the new elements, and the outfit is
+        stamped.</p>
+</section>
+</section>
+<section id="dev-dtd-tests" class="section">
+<h2 class="title"><span class="label">20.7. </span>The Tests That Hold It</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">test</th>
+<th class="entry" scope="col">what it holds of the document type</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, parts 1 to
+              4</td>
+<td class="entry">nothing less than the schema; the documents taken and
+              refused, by two parsers; one document for every
+              element</td>
+</tr>
+<tr class="row"><td class="entry">the same, part 5</td>
+<td class="entry"><code class="filename">docbook/<wbr>dsssl/<wbr>names.dsl</code> is what
+              the script makes; every document the DTD takes is set
+              without a message</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> with the DTD
+              named</td>
+<td class="entry">the commands of DocBook's handles under DocBook as it
+              is declared, with an engine that sets anew and one that
+              keeps</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> with the DTD
+              named</td>
+<td class="entry">the hints strictly against the DTD; the handles they
+              make against the JSON</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code></td>
+<td class="entry">the editor over the DTD and the stylesheets of the
+              outfit together: every element the catalogue offers comes
+              in, is typed into, emptied and taken away on the page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>plain.mjs</code></td>
+<td class="entry">a stylesheet made from this document type and its
+              hints sets a document for every element</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The first is run by itself; the others are parts of
+      <code class="filename">tests/<wbr>web.sh</code> (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-docbook.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part V. DocBook</span></a><a rel="next" class="next" href="dev-print.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. The Stylesheets for Print</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. The Session – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-document.html" title="Part II. The Document">
+<link rel="prev" href="dev-source.html" title="Chapter 6. The Files a Document Was Read From">
+<link rel="next" href="dev-spelling.html" title="Chapter 8. Spelling">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-document.html">Part II. The Document</a></li><li><span aria-current="page">Chapter 7. The Session</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-source.html" title="Chapter 6. The Files a Document Was Read From"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-document.html" title="Part II. The Document"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-spelling.html" title="Chapter 8. Spelling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-session" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>The Session</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-session.html#dev-session-what"><span class="label">7.1. </span>What a Session Holds</a></li>
+<li class="section"><a href="dev-session.html#dev-session-places"><span class="label">7.2. </span>Places, and the Slots They Are Kept In</a></li>
+<li class="section"><a href="dev-session.html#dev-session-origins"><span class="label">7.3. </span>Elements by Index, Characters by Their Own Offset</a></li>
+<li class="section"><a href="dev-session.html#dev-session-moving"><span class="label">7.4. </span>A Step of the Caret</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-exact"><span class="label">7.4.1. </span>One Point of the Page, Several Places</a></li>
+<li class="section"><a href="dev-session.html#dev-session-between"><span class="label">7.4.2. </span>Places Between Elements</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-steps"><span class="label">7.5. </span>Steps, and What Every Step Goes Through</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-commands"><span class="label">7.5.1. </span>Commands: All of the Steps or None</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-marks"><span class="label">7.6. </span>Marks</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-kinds"><span class="label">7.6.1. </span>Two Marks That Are One Element</a></li>
+<li class="section"><a href="dev-session.html#dev-session-valued"><span class="label">7.6.2. </span>Marks With a Value, and Attributes of Paragraphs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-made"><span class="label">7.7. </span>The Place for What Is Typed Next</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo"><span class="label">7.8. </span>Groups, Back and Again</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changed"><span class="label">7.9. </span>What a Step Says Changed</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-typed"><span class="label">7.9.1. </span>The Text of One Run</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes"><span class="label">7.9.2. </span>The Content of One Element</a></li>
+<li class="section"><a href="dev-session.html#dev-session-touched"><span class="label">7.9.3. </span>The File a Step Is Written Into</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-copied"><span class="label">7.10. </span>What Is Selected, as Text and as Tokens</a></li>
+<li class="section"><a href="dev-session.html#dev-session-finding"><span class="label">7.11. </span>Finding and Replacing</a></li>
+<li class="section"><a href="dev-session.html#dev-session-files"><span class="label">7.12. </span>Files, Asked by Number and by Name</a></li>
+<li class="section"><a href="dev-session.html#dev-session-must"><span class="label">7.13. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-constructor"><span class="label">7.13.1. </span>A new field goes to the end of the definition, and to the end of the one call in open</a></li>
+<li class="section"><a href="dev-session.html#dev-session-through-take"><span class="label">7.13.2. </span>Whatever changes the tree goes through take, or says that everything changed</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes-all"><span class="label">7.13.3. </span>What changes_of says is all that changed</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes-within"><span class="label">7.13.4. </span>What is said changed is in the element named, never beside it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-typed-run"><span class="label">7.13.5. </span>A key is the text of one run only while no line ends in it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-touches"><span class="label">7.13.6. </span>A step says which file it is written into</a></li>
+<li class="section"><a href="dev-session.html#dev-session-settle"><span class="label">7.13.7. </span>Whatever asks where typed text would stand goes through settle</a></li>
+<li class="section"><a href="dev-session.html#dev-session-settle-text"><span class="label">7.13.8. </span>settle does not go into an element that takes no text</a></li>
+<li class="section"><a href="dev-session.html#dev-session-resting"><span class="label">7.13.9. </span>Only the one step that is asked to rests at tags</a></li>
+<li class="section"><a href="dev-session.html#dev-session-boundary"><span class="label">7.13.10. </span>A line feed that advance crossed is one of two things</a></li>
+<li class="section"><a href="dev-session.html#dev-session-found-run"><span class="label">7.13.11. </span>A match never begins inside a run of white space</a></li>
+<li class="section"><a href="dev-session.html#dev-session-found-is"><span class="label">7.13.12. </span>Whether the selection is the text found is asked of found_is</a></li>
+<li class="section"><a href="dev-session.html#dev-session-flowed"><span class="label">7.13.13. </span>What a host copies is as the file has it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-block-between"><span class="label">7.13.14. </span>is_block is true of elements that take no text</a></li>
+<li class="section"><a href="dev-session.html#dev-session-range-walk"><span class="label">7.13.15. </span>A walk over a range does not take block_of for "the paragraph the range ends in"</a></li>
+<li class="section"><a href="dev-session.html#dev-session-step-cost"><span class="label">7.13.16. </span>What is asked for every step of the caret does not walk what the holder holds</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tags"><span class="label">7.13.17. </span>tags counts to the nearest thing the page shows</a></li>
+<li class="section"><a href="dev-session.html#dev-session-is-kind"><span class="label">7.13.18. </span>Whatever walks the marks of a name asks is_kind</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kind-order"><span class="label">7.13.19. </span>Where two marks of one element cover the same text, the one without the attribute lies outside</a></li>
+<li class="section"><a href="dev-session.html#dev-session-group"><span class="label">7.13.20. </span>A command that changes the document begins with group; one that keeps the place does not call it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-placed"><span class="label">7.13.21. </span>Whether anything lies is asked of placed, not of hollow</a></li>
+<li class="section"><a href="dev-session.html#dev-session-place-anew"><span class="label">7.13.22. </span>A place is made anew for every switch, never added to</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo-place"><span class="label">7.13.23. </span>While a place lies, undo is not a plain undo</a></li>
+<li class="section"><a href="dev-session.html#dev-session-slots"><span class="label">7.13.24. </span>Slots 5, 6 and 7 are the session's while one of its commands runs</a></li>
+<li class="section"><a href="dev-session.html#dev-session-file-named"><span class="label">7.13.25. </span>Whether a file is the document's is asked by its name from where the document lies</a></li>
+<li class="section"><a href="dev-session.html#dev-session-rename"><span class="label">7.13.26. </span>rename drops the attributes, renamed keeps them, and both tell the session that the new name makes a paragraph</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-session-indexterm-1" class="indexterm"></span><span id="dev-session-indexterm-2" class="indexterm"></span>A session is a document held open for somebody who edits it: the
+    tree, the document type it is held against, the files it was read
+    from, and everything an editor asks of them in numbers and text.
+    <code class="classname">Tree</code>, <code class="classname">Document</code> and
+    <code class="classname">Source</code> are what an editor is made of
+    (<a class="xref" href="dev-tree.html">Chapter 4</a>, <a class="xref" href="dev-document.html">Chapter 5</a>,
+    <a class="xref" href="dev-source.html">Chapter 6</a>); nobody outside the package holds their
+    pieces. A page, a test or a program opens a document and has a
+    <code class="classname">Session</code>, the one type of
+    <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Session<wbr>.scaly</code>. Every
+    command of the editor that changes the document, moves the caret or
+    asks what is selected ends in a routine of this file. A page reaches
+    them through the exports of <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>, each
+    of which hands its arguments to one method here
+    (<a class="xref" href="dev-core.html">Chapter 9</a>); the tests of the package call them
+    directly.</p>
+<p class="para">The file is long, some 360 routines, because the session is where
+    the editor's rules about text live: what a step of the caret crosses,
+    where a typed character comes to stand, how a mark is laid over a
+    selection that reaches into three elements, what the Enter key makes
+    of an item of a list. What a host calls of it, and what each call does
+    seen from outside, is in <a class="xref" href="editor-api.html">Chapter 23, “The Editor Without a Screen” in <cite>User's Guide</cite></a>; this chapter
+    says how the session does it and what must stay true when it is
+    changed.</p>
+<section id="dev-session-what" class="section">
+<h2 class="title"><span class="label">7.1. </span>What a Session Holds</h2>
+<p class="para"><span id="dev-session-what-indexterm-1" class="indexterm"></span><code class="methodname">Session.open</code> takes a page of memory
+      (<code class="varname">home</code>), an SGML declaration, an encoding and a
+      path. It parses the document (<code class="methodname">Load.parse</code>),
+      fills a tree from what the parser read, makes a
+      <code class="classname">Document</code> of the tree and the parser's DTD,
+      and reads the files the document came from
+      (<code class="methodname">Source.read</code>). A document that is not
+      opened answers null and a reason:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Reason</th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="constant">O_PARSER</code></td>
+<td class="entry">The parser had something to say; it said it on the standard error.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">O_DTD</code></td>
+<td class="entry">The document has no DTD. Nothing can be edited without one: every step is held against it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">O_EMPTY</code></td>
+<td class="entry">There is no document element.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">O_INVALID</code></td>
+<td class="entry">The document is not valid as the steps understand validity (<code class="methodname">Document<wbr>.valid</code>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-session-what-indexterm-2" class="indexterm"></span>A session lives on five pages of memory. The session itself and
+      what the parser read, the DTD among it, are on
+      <code class="varname">home</code>, which belongs to whoever opened the session
+      and is theirs to give back after
+      <code class="methodname">Session<wbr>.close</code>. The tree and the document
+      with its history are on a page of their own
+      (<code class="property">page</code>). Three more hold what is derived and
+      made anew: the elements in the order of the document
+      (<code class="property">index_page</code>), the words not spelled right
+      (<code class="property">spell_page</code>) and the files
+      (<code class="property">source_page</code>). A derived thing is never
+      patched in place: a fresh page is allocated, the thing is built
+      there, and the old page is released.
+      <span id="dev-session-what-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.compact</code>
+      does the same for the document itself: it copies the tree and the
+      last groups of the history to a fresh page
+      (<code class="methodname">Document<wbr>.copy_to</code>) and releases the old
+      one. Nodes keep their numbers through it, so a place kept before is
+      the same place behind.
+      <code class="function">test_long_<wbr>session</code> runs thousands of groups
+      with a copy every two hundred and holds that the memory and the
+      numbers given out stop growing.</p>
+<p class="para">Everything a session answers is a number, a truth value or a
+      text. A node is its number in the tree; where there is none the
+      answer is -1 (<code class="methodname">Session<wbr>.number</code> turns the
+      tree's <code class="constant">NONE</code> into it). A text that says several
+      things is lines, with tabs between the fields of a line; the comment
+      over each routine says the fields.</p>
+<p class="para">The sources are in the order of the following table. The
+      headings are those of the comments that part the file
+      (<code class="literal">; <span class="nb">----</span> places <span class="nb">----</span></code>), so a search for one finds
+      it.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Part of the file</th>
+<th class="entry" scope="col">What is in it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the files; a file more, a file less</td>
+<td class="entry">The files asked by number and by name, and the four commands that change which files a document is (<a class="xref" href="dev-session.html#dev-session-files">Section 7.12</a>).</td>
+</tr>
+<tr class="row"><td class="entry">the document, read</td>
+<td class="entry">A node's kind, parent, first child, next sibling, units, name, text, attributes, XML.</td>
+</tr>
+<tr class="row"><td class="entry">what shows a place; places</td>
+<td class="entry">The character edge beside a place, for whoever draws a caret; the slots places are kept in (<a class="xref" href="dev-session.html#dev-session-places">Section 7.2</a>).</td>
+</tr>
+<tr class="row"><td class="entry">moving a place</td>
+<td class="entry">What makes a paragraph, a step of the caret, a word, a paragraph (<a class="xref" href="dev-session.html#dev-session-moving">Section 7.4</a>).</td>
+</tr>
+<tr class="row"><td class="entry">steps; what changed since it was last asked</td>
+<td class="entry"><code class="methodname">Session.take</code> and what it says of each step (<a class="xref" href="dev-session.html#dev-session-steps">Section 7.5</a>, <a class="xref" href="dev-session.html#dev-session-changed">Section 7.9</a>).</td>
+</tr>
+<tr class="row"><td class="entry">commands</td>
+<td class="entry">Erasing, typing, pasting text, the Enter key; where typed text comes to stand.</td>
+</tr>
+<tr class="row"><td class="entry">marks; marks of a kind; marks with a value; attributes of paragraphs</td>
+<td class="entry">Elements laid over a selection and taken from it (<a class="xref" href="dev-session.html#dev-session-marks">Section 7.6</a>).</td>
+</tr>
+<tr class="row"><td class="entry">lists; lists whose items hold paragraphs; a list of terms; sections; tables</td>
+<td class="entry">The commands that go through what is not valid (<a class="xref" href="dev-session.html#dev-session-commands">Section 7.5.1</a>).</td>
+</tr>
+<tr class="row"><td class="entry">finding and replacing</td>
+<td class="entry"><a class="xref" href="dev-session.html#dev-session-finding">Section 7.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry">spelling</td>
+<td class="entry">The words kept and looked up again, which <a class="xref" href="dev-spelling.html">Chapter 8</a> explains.</td>
+</tr>
+<tr class="row"><td class="entry">what is selected, with what it is in</td>
+<td class="entry">The selection as lines for a clipboard that carries more than text (<a class="xref" href="dev-session.html#dev-session-copied">Section 7.10</a>).</td>
+</tr>
+<tr class="row"><td class="entry">beside the page; the catalogue; around elements</td>
+<td class="entry">What the document type declares and takes at a place, asked of the <code class="classname">Document</code>; an element made with the least it must hold (<code class="methodname">Session.make</code>, <code class="methodname">Session<wbr>.wrap_in</code>).</td>
+</tr>
+<tr class="row"><td class="entry">between elements</td>
+<td class="entry">Places in elements that take no text, and the steps among them.</td>
+</tr>
+<tr class="row"><td class="entry">rules</td>
+<td class="entry"><code class="methodname">Session<wbr>.protect</code> and <code class="methodname">Session<wbr>.protect_as</code>, which hand a rule to the <code class="classname">Document</code>.</td>
+</tr>
+<tr class="row"><td class="entry">back and again</td>
+<td class="entry">Groups, the place made for what is typed next, undo and redo (<a class="xref" href="dev-session.html#dev-session-made">Section 7.7</a>, <a class="xref" href="dev-session.html#dev-session-undo">Section 7.8</a>).</td>
+</tr>
+<tr class="row"><td class="entry">memory; origins</td>
+<td class="entry"><code class="methodname">Session<wbr>.compact</code>; elements by their index, characters by their own offset (<a class="xref" href="dev-session.html#dev-session-origins">Section 7.3</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-session-what-indexterm-4" class="indexterm"></span><span id="dev-session-what-indexterm-5" class="indexterm"></span>A step or a command that is not taken answers 0, and the session
+      keeps why: <code class="methodname">Session<wbr>.refuse</code> writes
+      <code class="property">reason</code>, <code class="property">detail</code> and
+      <code class="property">culprit</code> and counts the refusal
+      (<code class="property">refusals</code>). The reasons are the tree's and the
+      document's (<code class="constant">R_NODE</code>,
+      <code class="constant">R_INVALID</code> with a detail,
+      <code class="constant">R_PROTECTED</code>) and one of the session's own,
+      <code class="constant">R_CELL</code>: a command would take a cell of a table
+      apart or out of its row. The count is there because a command asks
+      several things and not all of them refuse through the same path:
+      who reads <code class="methodname">Session<wbr>.refused_<wbr>count</code> before and
+      behind a command knows whether the reason is that command's or an
+      older one. <a class="xref" href="editor-api.html#editor-api-refusals">Section 23.11, “Refusals” in <cite>User's Guide</cite></a> says what a page
+      makes of them.</p>
+</section>
+<section id="dev-session-places" class="section">
+<h2 class="title"><span class="label">7.2. </span>Places, and the Slots They Are Kept In</h2>
+<p class="para"><span id="dev-session-places-indexterm-1" class="indexterm"></span>A place is a holder and an offset in the units of its content: a
+      character of the holder's own texts counts one, a child element
+      one. The session keeps eight of them
+      (<code class="constant">PLACES</code>), each in a slot:
+      <span id="dev-session-places-indexterm-2" class="indexterm"></span><code class="methodname">Session.keep</code> puts a place into a
+      slot, <code class="methodname">Session<wbr>.kept_<wbr>holder</code> and
+      <code class="methodname">Session<wbr>.kept_at</code> read it,
+      <code class="methodname">Session<wbr>.forget</code> empties it. A place that is
+      kept is carried through everything that changes the document.
+      <span id="dev-session-places-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.carry</code> runs behind every step
+      taken, taken back or taken again and maps each slot through the
+      step and its inverse (<code class="methodname">Tree.map</code>), so the
+      caller asks where its place is now and never computes it.</p>
+<p class="para">The fourth argument of <code class="methodname">Session.keep</code>,
+      <code class="varname">behind</code>, decides the one case a step alone cannot:
+      content comes in exactly at the place. Without it the place stays
+      before what came in; with it the place goes behind. The commands set
+      it for the moment they need it: typing sets the caret to go behind
+      the text that comes in and puts the flag back as it was.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Slot</th>
+<th class="entry" scope="col">Whose it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">The anchor of the selection. Every command of the session that says "what is selected" means slots 0 and 1.</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">The caret.</td>
+</tr>
+<tr class="row"><td class="entry">2, 3</td>
+<td class="entry">The editor's: a scout it sends ahead to find what shows a place, and where a link that is being put in began (<a class="xref" href="dev-editor.html">Chapter 12</a>).</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">Nobody's.</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">The session's cursor while one of its commands walks a selection.</td>
+</tr>
+<tr class="row"><td class="entry">6, 7</td>
+<td class="entry">The two ends of the selection in the order of the document, while a command of the session runs (<code class="methodname">Session.span</code>); between such commands the module that writes index terms keeps the end of a range there (<a class="xref" href="dev-index.html">Chapter 16</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-session-places-indexterm-4" class="indexterm"></span>The selection has no direction for most commands, and comparing
+      two places costs a walk up the tree
+      (<code class="methodname">Session<wbr>.common</code>,
+      <code class="methodname">Session.rank</code>,
+      <code class="methodname">Session<wbr>.order</code>). A command that walks the
+      selection therefore begins with
+      <code class="methodname">Session.span</code>, which copies its two ends
+      into slots 6 and 7, the first first, the first to stay before what
+      comes in and the last to go behind it; it works on those and ends
+      with <code class="methodname">Session<wbr>.span_done</code>, which writes them
+      back to slots 0 and 1 with the caret at the end it was at and gives
+      up slots 5 to 7. Because the ends are kept places, the steps of the
+      command carry them: after a mark was split at both ends, slots 6 and
+      7 say where the selection is now.</p>
+<p class="para"><span id="dev-session-places-indexterm-5" class="indexterm"></span>One correction follows a group taken back or again. A place of
+      the selection may come to stand between paragraphs, because what it
+      stood in was taken back or was made again under another name.
+      <code class="methodname">Session<wbr>.into_<wbr>block</code> moves such a place into
+      the paragraph beside it: a place that stays behind what comes in
+      goes to the end of what stands before it, another to the beginning
+      of what follows. In a document no paragraphs were told of, every
+      place stays.</p>
+</section>
+<section id="dev-session-origins" class="section">
+<h2 class="title"><span class="label">7.3. </span>Elements by Index, Characters by Their Own Offset</h2>
+<p class="para"><span id="dev-session-origins-indexterm-1" class="indexterm"></span>The engine that sets the document knows no node numbers. It says
+      of every run of text which characters of the document it is: the
+      element as its index among the elements in the order of the
+      document, and an offset in that element's
+      <em class="emphasis">own</em> characters, those of its texts and not of
+      its child elements (<a class="xref" href="dev-engine.html">Chapter 10</a>). The last part of
+      the file turns that into nodes and places and back.</p>
+<p class="para"><span id="dev-session-origins-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.index</code> walks the tree once and
+      fills two arrays on <code class="property">index_page</code>:
+      <code class="property">elements</code>, the nodes in the order of the
+      document, and <code class="property">indexes</code>, for every node its index
+      among them. It does so only where <code class="property">stale</code> is
+      true, and every step taken, taken back or taken again sets
+      <code class="property">stale</code>.
+      <code class="methodname">Session<wbr>.element_node</code>,
+      <code class="methodname">Session<wbr>.element_<wbr>index</code> and
+      <code class="methodname">Session<wbr>.element_<wbr>count</code> call it first.
+      <code class="methodname">Session<wbr>.own_<wbr>place</code> turns an own character
+      into an offset of the element's content,
+      <code class="methodname">Session<wbr>.own_<wbr>before</code> an offset into the
+      number of own characters before it.</p>
+<p class="para"><span id="dev-session-origins-indexterm-3" class="indexterm"></span>The way back is <code class="methodname">Session.edge</code>: the
+      character edge that shows a place, of the character before it or
+      with <code class="varname">after</code> of the one behind it. Where an element
+      stands beside the place the edge is the last one in that element
+      (<code class="methodname">Session<wbr>.edge_in</code>); where the holder ends
+      there, the walk goes on beside the holder, and it stops where a
+      paragraph ends: what stands beside a paragraph does not show a place
+      in it. The answer is 1 for an edge, said by
+      <code class="methodname">Session<wbr>.edge_<wbr>element</code>,
+      <code class="methodname">Session<wbr>.edge_<wbr>character</code> and
+      <code class="methodname">Session<wbr>.edge_<wbr>right</code>; 2 for an element
+      without content, which shows only where it begins; 0 where nothing
+      shows the place. What a page does with an edge is the geometry's
+      (<a class="xref" href="dev-geometry.html">Chapter 11</a>).</p>
+<p class="para"><span id="dev-session-origins-indexterm-4" class="indexterm"></span>The engine also names the elements its paragraphs were made for.
+      <code class="methodname">Session<wbr>.block_at</code> takes such an index, adds
+      the element's name to the names that make paragraphs
+      (<code class="property">blocks</code>) and answers whether the element has
+      content: 1 it has none, 0 it has, and 2 plus an index where it has
+      content but takes no text itself and the first place for text in it
+      is an element without content
+      (<code class="methodname">Session<wbr>.stood_in</code>): the paragraph the
+      engine set is then where that inner element shows.</p>
+</section>
+<section id="dev-session-moving" class="section">
+<h2 class="title"><span class="label">7.4. </span>A Step of the Caret</h2>
+<p class="para"><span id="dev-session-moving-indexterm-1" class="indexterm"></span><span id="dev-session-moving-indexterm-2" class="indexterm"></span>What makes a paragraph is the stylesheet's to decide, so the
+      session is told: <code class="methodname">Session<wbr>.block</code> names an
+      element whose instances make paragraphs,
+      <code class="methodname">Session<wbr>.is_<wbr>block</code> asks it of an element, and
+      <code class="methodname">Session<wbr>.block_of</code> gives the nearest element
+      around a node that does. A session that was told nothing has no
+      paragraphs: a caret then steps through the whole document as through
+      one text.</p>
+<p class="para"><span id="dev-session-moving-indexterm-3" class="indexterm"></span>All movement over text is one routine,
+      <code class="methodname">Session<wbr>.advance</code>. It takes a place and a
+      direction, goes through the elements that begin and end on the way,
+      and crosses exactly one thing, which is its answer:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Answer</th>
+<th class="entry" scope="col">What was crossed</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a character's code</td>
+<td class="entry">That character of a text.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0xFFFC</code></td>
+<td class="entry">An element without content that makes no paragraph: a line break, an anchor.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">C_ATOM</code></td>
+<td class="entry">An element that comes and goes as a whole (a rule says so, <a class="xref" href="host.html#host-rules">Section 25.2, “Rules: Locked and Whole” in <cite>User's Guide</cite></a>), with all that is in it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">0x0A</code></td>
+<td class="entry">The boundary between two paragraphs. No character is crossed: the place is the end of the paragraph before or the beginning of the one behind. A paragraph without content is stepped into, and the place stands in it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">C_TAG</code></td>
+<td class="entry">Only while a step rests at tags: the tag an element in a line begins or ends with. The step goes into such an element or out of it and no further.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="constant">NONE</code></td>
+<td class="entry">The document ends there; the place stays.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Nearly everything else in the file that reads text is a loop
+      around <code class="methodname">Session<wbr>.advance</code>: a word
+      (<code class="methodname">Session.move</code> with
+      <code class="varname">word</code>, <code class="methodname">Session<wbr>.select</code>),
+      the text that is copied, a text that is found, the words that are
+      looked up for their spelling. That is why they all agree on what a
+      character is, and why a word half of which is bold is one word to
+      each of them.</p>
+<p class="para"><span id="dev-session-moving-indexterm-4" class="indexterm"></span><code class="methodname">Session<wbr>.move_on</code> moves the place of a
+      slot by one such step; <code class="methodname">Session.move</code> is the
+      same without resting. With <code class="varname">word</code> it goes on to the
+      beginning of the next word, or back to that of the word before. A
+      word is letters and digits; a run of other signs is a word of its
+      own, and so is anything crossed as a whole
+      (<code class="methodname">Session<wbr>.sort_of</code> sorts a character into
+      nothing of a word, a letter or digit, any other sign).
+      <code class="methodname">Session<wbr>.move_<wbr>block</code> goes to the beginning
+      of the paragraph, from there to that of the one before, or forward
+      to the next.</p>
+<section id="dev-session-exact" class="section">
+<h3 class="title"><span class="label">7.4.1. </span>One Point of the Page, Several Places</h3>
+<p class="para"><span id="dev-session-exact-indexterm-1" class="indexterm"></span><span id="dev-session-exact-indexterm-2" class="indexterm"></span>Where an element in a line begins or ends, one point of the page
+        is several places of the tree: before the element, at its
+        beginning, and so on for each element that begins there. A
+        session has two answers to which of them is meant, and
+        <code class="property">exact</code> says which answer holds
+        (<code class="methodname">Session<wbr>.be_<wbr>exact</code>).</p>
+<p class="para">Without it, which is what a host has, the place that was kept
+        does not matter. What is typed goes on as the character before it
+        is: <code class="methodname">Session<wbr>.settle</code> takes the place out of
+        the elements that begin there and then into the element that ends
+        there, and into one that begins there only where a paragraph
+        begins with it. An element is gone into only if it makes no
+        paragraph, has content, is the user's to change
+        (<code class="methodname">Session<wbr>.open_<wbr>inline</code>) and takes text.
+        <code class="methodname">Session.type</code> settles the caret before the
+        text comes in, and <code class="methodname">Session<wbr>.marked</code> and
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code> settle it before they
+        say what the text typed there would be in, so a button and the
+        next key agree.</p>
+<p class="para">With it, which the application switches on
+        (<a class="xref" href="editor-api.html#editor-api-modes">Section 23.2.1, “Three Switches: <code class="code">stops</code>, <code class="code">exact</code> and <code class="code">written</code>” in <cite>User's Guide</cite></a>), every place is its own:
+        <code class="methodname">Session<wbr>.settle</code> returns at once, what is
+        typed stands where the caret is kept, and the caret can be put at
+        each of the places with the keys. For that a step may rest at
+        tags. <code class="methodname">Session<wbr>.move_on</code> with
+        <code class="varname">rest</code> sets the field
+        <code class="property">resting</code> for the one call of
+        <code class="methodname">Session<wbr>.advance</code> it makes, and that call
+        answers <code class="constant">C_TAG</code> when it has gone over the tag
+        of an element in a line. The page reaches it as
+        <code class="function">dazy_move_<wbr>resting</code>.</p>
+</section>
+<section id="dev-session-between" class="section">
+<h3 class="title"><span class="label">7.4.2. </span>Places Between Elements</h3>
+<p class="para"><span id="dev-session-between-indexterm-1" class="indexterm"></span><span id="dev-session-between-indexterm-2" class="indexterm"></span>A place in an element that takes no text is between elements:
+        before the first paragraph of a section, between two items of a
+        list. No character shows such a place and
+        <code class="methodname">Session<wbr>.advance</code> never rests in one; it is
+        where an element comes in
+        (<code class="methodname">Session<wbr>.catalogue</code>,
+        <code class="methodname">Session.make</code>).
+        <code class="methodname">Session<wbr>.between</code> says whether the places
+        of a node are of this kind: it is an element of the document whose
+        declaration takes no text.</p>
+<p class="para">A place goes there and moves there by steps of its own.
+        <span id="dev-session-between-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.step_<wbr>between</code> moves a slot over
+        one tag (<code class="varname">deep</code>: into the element that begins
+        behind the place, or out of the holder where it ends) or over a
+        whole element. An element that comes and goes as a whole, and one
+        that is declared to hold nothing, is not gone into
+        (<code class="methodname">Session<wbr>.goes_into</code>): it is one step
+        either way. <code class="methodname">Session<wbr>.leave</code> takes a slot
+        out of what it is in to the nearest place between elements, before
+        or behind.</p>
+<p class="para"><span id="dev-session-between-indexterm-4" class="indexterm"></span><span id="dev-session-between-indexterm-5" class="indexterm"></span>For whoever shows such a place,
+        <code class="methodname">Session<wbr>.place_<wbr>between</code> says it in one
+        line: the name of the holder, of the element that ends before the
+        place and of the one that begins behind it, how many tags stand
+        before the place and behind it, and three numbers of the order of
+        the document. The counts come from
+        <code class="methodname">Session.tags</code>, which counts the tags
+        between a place and the nearest thing a page shows in a direction:
+        text, or an element that goes as a whole. Several places between
+        elements share one white strip of the page, and the counts are
+        what puts them in an order there: the fewer tags before a place,
+        the nearer it is to what stands before.
+        <a class="xref" href="structure.html#structure-places">Section 6.1, “Places Between Elements” in <cite>User's Guide</cite></a> describes what a user sees of
+        it.</p>
+</section>
+</section>
+<section id="dev-session-steps" class="section">
+<h2 class="title"><span class="label">7.5. </span>Steps, and What Every Step Goes Through</h2>
+<p class="para"><span id="dev-session-steps-indexterm-1" class="indexterm"></span><span id="dev-session-steps-indexterm-2" class="indexterm"></span>The tree changes by steps, each with an inverse
+      (<a class="xref" href="dev-tree.html">Chapter 4</a>), and the document takes a step only if
+      what it leaves is valid and no rule keeps the asker out
+      (<a class="xref" href="dev-document.html">Chapter 5</a>). The session adds what an editor
+      needs around that, in one routine:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> take(<span class="k">mutable</span> <span class="n">this</span>: ref[Session], s: Step, as_host: bool) <span class="k">returns</span> i32
+{
+    ...
+    <span class="k">let</span> run typed_run_of(s)
+    <span class="k">var</span> count: u32 <span class="n">0</span>
+    <span class="k">if</span> run &#60;&#62; NONE
+        count := run_length(s.node, run)
+    changes_of(s, run)
+    touches(s, run)
+    <span class="k">var</span> inverse Step(S_REFUSED, NONE, R_STEP, <span class="n">0</span>, NONE, NONE, <span class="n">0</span>, <span class="n">false</span>, String())
+    <span class="k">if</span> as_host
+        inverse := document.step(s)
+    <span class="k">else</span>
+        inverse := document.edit(s)
+    <span class="k">if</span> inverse.kind = S_REFUSED
+        <span class="k">return</span> refuse(inverse.node, inverse.from, inverse.to)
+    carry(s, inverse)
+    stale := <span class="n">true</span>
+    changed_by(s.node, run, count)
+    <span class="n">1</span>
+}</code></pre>
+<p class="para">Three things are looked at <em class="emphasis">before</em> the step
+      is taken, because behind it the tree no longer shows them: whether
+      the step is nothing but the text of one run
+      (<code class="methodname">Session<wbr>.typed_<wbr>run_of</code>), which elements it
+      makes come, go or stand elsewhere
+      (<code class="methodname">Session<wbr>.changes_of</code>), and which file it is
+      written into (<code class="methodname">Session<wbr>.touches</code>). Then the
+      document takes the step as the host
+      (<code class="methodname">Document.step</code>) or as the user
+      (<code class="methodname">Document.edit</code>), the places are carried,
+      the index of elements is marked stale, and what the step was to the
+      text is recorded (<code class="methodname">Session<wbr>.changed_by</code>).
+      <a class="xref" href="dev-session.html#dev-session-changed">Section 7.9</a> says what the three records
+      are for. A step that is refused has been looked at all the same;
+      more is said then than happened, which costs a setting and nothing
+      else.</p>
+<p class="para">The plain steps are thin wrappers that build what the step
+      needs and call <code class="methodname">Session.take</code>:
+      <code class="methodname">Session<wbr>.replace_text</code>,
+      <code class="methodname">Session<wbr>.insert_<wbr>element</code>,
+      <code class="methodname">Session<wbr>.split</code>,
+      <code class="methodname">Session.join</code>,
+      <code class="methodname">Session.wrap</code>,
+      <code class="methodname">Session<wbr>.unwrap</code>,
+      <code class="methodname">Session<wbr>.set_<wbr>attribute</code> and
+      <code class="methodname">Session<wbr>.remove_<wbr>attribute</code>. Each takes
+      <code class="varname">as_host</code> first. A host uses them to change what
+      the user is kept out of (<a class="xref" href="host.html#host-fields">Section 25.3, “Fields” in <cite>User's Guide</cite></a>).</p>
+<section id="dev-session-commands" class="section">
+<h3 class="title"><span class="label">7.5.1. </span>Commands: All of the Steps or None</h3>
+<p class="para"><span id="dev-session-commands-indexterm-1" class="indexterm"></span><span id="dev-session-commands-indexterm-2" class="indexterm"></span>What a hand does to a text is mostly more than one step. What is
+        selected goes from the three elements it reaches into; two
+        paragraphs become one. A command takes its steps as the user's
+        edits and takes them all or none. Every command has the same
+        frame: it remembers the two places of the selection and where the
+        history stands (<code class="methodname">Document<wbr>.done_<wbr>count</code>),
+        takes its steps, and where one is refused calls
+        <code class="methodname">Session<wbr>.give_up</code>, which takes the steps
+        back to that mark (<code class="methodname">Document<wbr>.abandon</code>) and
+        puts the two places back. The document and the selection are then
+        as they were, and the reason of the refusal is still to be
+        read.</p>
+<p class="para"><span id="dev-session-commands-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.erase</code> is the command most
+        others begin with. It orders the two places, refuses a selection
+        that reaches out of a cell of a table, and hands them to
+        <code class="methodname">Session<wbr>.erase_<wbr>between</code>: an element the
+        range reaches into loses what is in the range, one the range
+        covers to its beginning or end goes as a whole unless it makes a
+        paragraph, and where the two places are in two paragraphs what is
+        left of the second comes to the end of the first. Behind it
+        <code class="methodname">Session.tidy</code> takes away an element in a
+        line that lost all its content, and
+        <code class="methodname">Session.mend</code> makes one again of two
+        elements that came to stand side by side with the same name and
+        attributes: what the Enter key made two of, the Backspace key
+        makes one of. <code class="methodname">Session.type</code>,
+        <code class="methodname">Session<wbr>.paste</code>,
+        <code class="methodname">Session<wbr>.place_<wbr>element</code> and
+        <code class="methodname">Session<wbr>.break_<wbr>block</code> erase what is
+        selected first and then do their own step.</p>
+<p class="para"><span id="dev-session-commands-indexterm-4" class="indexterm"></span>The Enter key, <code class="methodname">Session<wbr>.break_<wbr>block</code>,
+        splits every element the caret is inside of up to its paragraph
+        and then the paragraph. The second halves are made by
+        <code class="methodname">Session.like</code>: the name and the attributes
+        of the first, but no attribute that is declared an ID, for two
+        elements have no one ID.</p>
+<p class="para"><span id="dev-session-commands-indexterm-5" class="indexterm"></span>A list, a section, an entry of terms or a paragraph made of a
+        cell's text cannot be built in steps each of which leaves a valid
+        document: a paragraph that gets the name of an item is not valid
+        until the list is around it. Those commands call
+        <code class="methodname">Document<wbr>.loosen</code> first, take their steps
+        through what is not valid, and end in
+        <code class="methodname">Session<wbr>.arrive</code>, which tightens the
+        document again (<code class="methodname">Document<wbr>.tighten</code>) and
+        gives up where a step was refused or what was arrived at is not
+        valid. <a class="xref" href="dev-document.html">Chapter 5</a> explains the mechanism. The
+        commands themselves read as what they do to the tree:
+        <code class="methodname">Session<wbr>.list_on</code> and
+        <code class="methodname">Session<wbr>.list_off</code> for lists whose items
+        are paragraphs, <code class="methodname">Session<wbr>.held_on</code>,
+        <code class="methodname">Session<wbr>.held_off</code>,
+        <code class="methodname">Session<wbr>.item_<wbr>break</code>,
+        <code class="methodname">Session<wbr>.item_<wbr>deeper</code> and
+        <code class="methodname">Session<wbr>.item_<wbr>shallower</code> for lists whose
+        items hold paragraphs,
+        <code class="methodname">Session<wbr>.entry_on</code> and
+        <code class="methodname">Session<wbr>.entry_off</code> for a list of terms,
+        <code class="methodname">Session<wbr>.section_here</code>,
+        <code class="methodname">Session<wbr>.section_<wbr>deeper</code>,
+        <code class="methodname">Session<wbr>.section_<wbr>shallower</code> and
+        <code class="methodname">Session<wbr>.section_join</code> for sections,
+        <code class="methodname">Session<wbr>.break_<wbr>block_as</code> for the Enter key
+        in a heading, <code class="methodname">Session<wbr>.cell_<wbr>break</code> for it
+        in a cell.</p>
+<p class="para">None of them knows a name of a document type. Which elements
+        are the list, its item and the plain paragraph, the levels of
+        sections, the table, its row and its cell, the caller says with
+        every command as words parted by spaces
+        (<code class="methodname">Session<wbr>.word_at</code> takes one out). Only
+        what must hold between commands is told once:
+        <code class="methodname">Session<wbr>.block</code>,
+        <code class="methodname">Session.cell</code> (a cell stays where it is:
+        nothing is erased that reaches out of one, and the Enter key
+        makes no second cell), <code class="methodname">Session<wbr>.island</code>
+        (<a class="xref" href="host.html#host-islands">Section 25.4, “Islands” in <cite>User's Guide</cite></a>) and
+        <code class="methodname">Session<wbr>.keeps_<wbr>lines</code>.</p>
+</section>
+</section>
+<section id="dev-session-marks" class="section">
+<h2 class="title"><span class="label">7.6. </span>Marks</h2>
+<p class="para"><span id="dev-session-marks-indexterm-1" class="indexterm"></span>A mark is an element laid over text: bold, a language, a link.
+      Which element is a mark the caller says by naming it; whether it may
+      stand at a place the DTD says, step by step. To lay one over what is
+      selected is to wrap every stretch of the selection that is not in
+      such an element yet; to take it away is to split the marks the
+      selection ends in and to unwrap those it covers. Four routines do
+      the work on the ends kept in slots 6 and 7, with slot 5 as their
+      cursor:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.split_out</code><span id="dev-session-marks-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The place in a slot comes to stand outside every element
+            of the name it is in: those are split there, with the elements
+            in them that the place is in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.strip</code><span id="dev-session-marks-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Every element of the name that the selection covers gives
+            its place to its content. Elements the user is kept out of are
+            passed by, with all that is in them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.cover</code><span id="dev-session-marks-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Every stretch of the selection that is in no element of
+            the name comes into one. A stretch is text and the elements
+            the selection covers that make no paragraph, are not locked
+            and are not of the name themselves. Where the document takes
+            no such element around a whole stretch, the routine tries the
+            text the stretch begins with or its one element, and then goes
+            into the element and tries what is in it. Pieces that come to
+            stand side by side are mended into one
+            (<code class="methodname">Session<wbr>.mend_at</code>). The answer is how
+            many elements were made.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.named_<wbr>above</code><span id="dev-session-marks-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The nearest element of the name a node is or is in.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-session-marks-indexterm-6" class="indexterm"></span><code class="methodname">Session.mark</code> strips and then covers, so
+      one mark lies over all that is selected, in as many pieces as the
+      elements it reaches into make; where not one piece took the mark it
+      gives up. <code class="methodname">Session<wbr>.unmark</code> splits out at both
+      ends and strips. <code class="methodname">Session<wbr>.marked</code> says
+      whether all the text of the selection is in elements of the name,
+      and with nothing selected whether what is typed at the caret would
+      be (after <code class="methodname">Session<wbr>.settle</code>).</p>
+<section id="dev-session-kinds" class="section">
+<h3 class="title"><span class="label">7.6.1. </span>Two Marks That Are One Element</h3>
+<p class="para"><span id="dev-session-kinds-indexterm-1" class="indexterm"></span><span id="dev-session-kinds-indexterm-2" class="indexterm"></span>In DocBook italic is an <code class="tag">emphasis</code> and bold an
+        <code class="tag">emphasis</code> with a <code class="tag">role</code>. Two
+        marks are then one element, told apart by an attribute, and a text
+        may have both, one element in the other. The session calls such a
+        mark a <em class="emphasis">kind</em> of its element.
+        <code class="methodname">Session<wbr>.mark_as</code>,
+        <code class="methodname">Session<wbr>.marked_as</code> and
+        <code class="methodname">Session<wbr>.place_<wbr>part_as</code> take the name, the
+        attribute and its values, a line each; the first value is the one
+        written, and no values at all stand for the mark that is the
+        element <em class="emphasis">without</em> the attribute. They set four
+        fields (<code class="methodname">Session<wbr>.as_kind</code>:
+        <code class="property">kind_on</code>, <code class="property">kind_attribute</code>,
+        <code class="property">kind_plain</code>, <code class="property">kind_lines</code>),
+        call the plain routine, and clear them again
+        (<code class="methodname">Session<wbr>.no_kind</code>).</p>
+<p class="para"><span id="dev-session-kinds-indexterm-3" class="indexterm"></span>While the fields are set,
+        <code class="methodname">Session<wbr>.is_kind</code> answers the question "is
+        this element a mark of the name" with the kind in mind: with the
+        attribute at one of the values, or without the attribute. Every
+        routine above asks it, so one body serves a host's plain marks,
+        which have no kind and go through
+        <code class="methodname">Session.mark</code>,
+        <code class="methodname">Session<wbr>.unmark</code> and
+        <code class="methodname">Session<wbr>.marked</code> as ever, and the kinds.
+        <code class="methodname">Session<wbr>.fresh</code> makes the element for a new
+        mark, with the attribute at the first value where the kind has
+        one.</p>
+</section>
+<section id="dev-session-valued" class="section">
+<h3 class="title"><span class="label">7.6.2. </span>Marks With a Value, and Attributes of Paragraphs</h3>
+<p class="para"><span id="dev-session-valued-indexterm-1" class="indexterm"></span><span id="dev-session-valued-indexterm-2" class="indexterm"></span>A mark may say more than that it is there: a size, a colour.
+        That is an attribute of its element, and an element of the name
+        may carry several, each set and taken by itself.
+        <code class="methodname">Session<wbr>.mark_<wbr>attribute</code> splits the
+        elements of the name at the ends of the selection, covers what is
+        in none, and sets or takes the attribute on each
+        (<code class="methodname">Session<wbr>.value_<wbr>within</code>); it does not say
+        again what an element around already says, an element left without
+        any attribute goes, and neighbours that came to be the same are
+        one again (<code class="methodname">Session<wbr>.mend_<wbr>within</code>).
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code> reads the value over
+        the selection: one value all over, none, or not the same.</p>
+<p class="para">How a paragraph is set is an attribute of its element in most
+        documents. <code class="methodname">Session<wbr>.block_<wbr>attribute</code> sets
+        one on every paragraph the selection touches, and
+        <code class="methodname">Session<wbr>.block_step</code> moves it one step on
+        in a list of values or back. A paragraph whose declaration does
+        not take the attribute or the value refuses its step and is left;
+        the command is taken if one paragraph took it.</p>
+</section>
+</section>
+<section id="dev-session-made" class="section">
+<h2 class="title"><span class="label">7.7. </span>The Place for What Is Typed Next</h2>
+<p class="para"><span id="dev-session-made-indexterm-1" class="indexterm"></span>A user switches bold on with nothing selected and then types. The
+      text typed must be bold, and before the first character the page
+      should show that it will be: the caret in the shape of bold text,
+      the button pressed. The session does not remember a wish for that.
+      It <em class="emphasis">makes the place in the document</em>, so that the
+      engine sets it and everything that reads the document sees it, and
+      it takes the place away again as if it had never been when the user
+      leaves without typing. All of it needs
+      <code class="property">exact</code>: in a session that types "as the
+      character before it is", a caret at the beginning of an empty
+      element would type outside it.</p>
+<p class="para"><span id="dev-session-made-indexterm-2" class="indexterm"></span>The simple form is
+      <code class="methodname">Session<wbr>.lay_<wbr>hollow</code>: an element of a name
+      comes in empty at the caret, in a group of its own, and the caret
+      goes into it. It is laid only with nothing selected and only if it
+      takes text and need hold nothing. The session remembers the element
+      (<code class="property">hollow_node</code>) and how many steps were done when
+      it had come in (<code class="property">hollow_done</code>).</p>
+<p class="para"><span id="dev-session-made-indexterm-3" class="indexterm"></span>The general form makes a place out of several changes, because
+      switching a mark <em class="emphasis">off</em> inside it needs more than
+      an empty element:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_<wbr>begin</code></dt>
+<dd class="listitem"><p class="para">Drops a place that lies, begins a group, and remembers
+            where the history and the caret stand
+            (<code class="property">place_mark</code>,
+            <code class="property">place_h</code>,
+            <code class="property">place_at</code>). 0 where no place can be made:
+            not exact, or something is selected.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_part</code><span id="dev-session-made-indexterm-4" class="indexterm"></span>,
+          <code class="methodname">Session<wbr>.place_<wbr>part_as</code></dt>
+<dd class="listitem"><p class="para">The caret comes to stand outside the marks of a name, or
+            of a kind, as far as its paragraph: they are split where it
+            stands. What the caret is in besides, another mark or any
+            element in the line, is split with them and laid again, empty,
+            between the halves, with the caret in it, so that what is
+            typed next has all it had but this mark. The parting goes on
+            outwards through elements that have no text of their own
+            (<code class="methodname">Session<wbr>.says_text</code>): the caret must
+            come to stand in something that says how its text is set, and
+            of an element without content the engine says that.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_lay</code></dt>
+<dd class="listitem"><p class="para">An element comes in empty where the caret now stands, the
+            caret in it, as <code class="methodname">Session<wbr>.lay_<wbr>hollow</code>
+            lays one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.place_end</code></dt>
+<dd class="listitem"><p class="para">1 if a place lies now, 0 if the document is as it was. It
+            records the place as made (<code class="property">place_made</code>,
+            <code class="property">made_h</code>, <code class="property">made_at</code>,
+            <code class="property">made_empty</code>) and sets
+            <code class="property">hollow_node</code> and
+            <code class="property">hollow_done</code> as for an empty
+            element.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A step that is refused on the way takes all of it back
+      (<code class="methodname">Session<wbr>.place_fail</code>).
+      <code class="methodname">Session<wbr>.place_<wbr>enter</code> is the opposite case
+      and changes nothing: a mark switched on right behind such a mark, or
+      right before one, is that mark gone on with, so the caret moves into
+      it.</p>
+<p class="para"><span id="dev-session-made-indexterm-5" class="indexterm"></span><span id="dev-session-made-indexterm-6" class="indexterm"></span>Whether a place lies is one comparison:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> placed(<span class="n">this</span>: Session) <span class="k">returns</span> bool
+{
+    <span class="k">if</span> hollow_node = NONE
+        <span class="k">return</span> <span class="n">false</span>
+    <span class="k">if</span> document.done_count() &#60;&#62; hollow_done
+        <span class="k">return</span> <span class="n">false</span>
+    tree.in_document(hollow_node)
+}</code></pre>
+<p class="para">The place is a place only while nothing was done since it was
+      made. The first character typed into it is a step, the count moves
+      on, and from then on it is the document's: one thing to take back,
+      with the text in it. <code class="methodname">Session<wbr>.hollow</code> is
+      narrower: it gives the element, and only while that element is
+      empty. A place made by parting, with the caret between two halves in
+      an element that has content beside it, lies and has no hollow
+      element.</p>
+<p class="para"><span id="dev-session-made-indexterm-7" class="indexterm"></span>A place that still lies is taken away by
+      <code class="methodname">Session<wbr>.drop_<wbr>hollow</code>, which calls
+      <code class="methodname">Session<wbr>.unplace</code>: the group is taken back
+      and what could be taken again is forgotten
+      (<code class="methodname">Document<wbr>.forget_<wbr>forth</code>), and a caret that
+      still stands in the place goes back to where it stood before the
+      place was made. <code class="methodname">Session<wbr>.group</code> drops it
+      before it begins the next group, so a place never survives into
+      another command; the editor drops it when the caret goes elsewhere
+      (<a class="xref" href="dev-editor.html">Chapter 12</a>).</p>
+<p class="para"><span id="dev-session-made-indexterm-8" class="indexterm"></span>One thing is left to do behind the first character.
+      <code class="methodname">Session<wbr>.place_part</code> may have parted an
+      element only to give the caret its shape and laid it again empty
+      between its halves. With text in it, the element is the same as its
+      neighbours on both sides.
+      <code class="methodname">Session<wbr>.place_<wbr>typed</code>, asked right behind
+      the typing, mends both seams in the group of that text, and the file
+      has one element again where it had one.</p>
+</section>
+<section id="dev-session-undo" class="section">
+<h2 class="title"><span class="label">7.8. </span>Groups, Back and Again</h2>
+<p class="para"><span id="dev-session-undo-indexterm-1" class="indexterm"></span><span id="dev-session-undo-indexterm-2" class="indexterm"></span>The history is the document's
+      (<a class="xref" href="dev-tree.html">Chapter 4</a>): steps in groups, and a group is what
+      one undo takes back. The session decides nothing about where a
+      group ends. Its caller says <code class="methodname">Session<wbr>.group</code>
+      before a command, and everything up to the next such call is one
+      group. Typing a word is therefore one group or five as the editor
+      chooses.</p>
+<p class="para"><span id="dev-session-undo-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.take_back</code> takes the last group
+      back step by step. Before each step goes it is looked at as a step
+      that is taken is (<code class="methodname">Session<wbr>.changes_by</code>, which
+      calls <code class="methodname">Session<wbr>.changed_by</code>,
+      <code class="methodname">Session<wbr>.changes_of</code> and
+      <code class="methodname">Session<wbr>.touches</code>), so a character taken back
+      is the text of one run changed, as a character typed is. Then the
+      places are carried through the inverses, and the two places of the
+      selection are brought into a paragraph
+      (<code class="methodname">Session<wbr>.into_<wbr>block</code>).
+      <code class="methodname">Session.redo</code> is the mirror of it.</p>
+<p class="para"><span id="dev-session-undo-indexterm-4" class="indexterm"></span><span id="dev-session-undo-indexterm-5" class="indexterm"></span>Three routines take a group back, and they differ in what is left
+      to take again:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Routine</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.take_back</code></td>
+<td class="entry">The last group, whatever it is. It can be taken again.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session.undo</code></td>
+<td class="entry">What the user's key asks: while a place for what is typed next lies, that place goes and nothing is left to take again; otherwise <code class="methodname">Session<wbr>.take_back</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">Session<wbr>.revoke</code></td>
+<td class="entry"><code class="methodname">Session.undo</code>, and what could be taken again is forgotten: for a command that left a document its stylesheet does not set, which is no step of the history.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-session-changed" class="section">
+<h2 class="title"><span class="label">7.9. </span>What a Step Says Changed</h2>
+<p class="para"><span id="dev-session-changed-indexterm-1" class="indexterm"></span>A page that set the whole document anew for every key would be
+      unusable in a book. The engine can set a key from the pages it kept,
+      the spelling can look at one paragraph, and the application can ask
+      one file whether it changed, but only if the core says exactly how
+      little happened. The session keeps four small records for that. Each
+      is a state of three values (nothing, one thing, more) with the one
+      thing beside it, each is fed by <code class="methodname">Session.take</code>
+      and by the steps taken back and again, and each falls to "more"
+      whenever it cannot be sure.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Record</th>
+<th class="entry" scope="col">The one thing</th>
+<th class="entry" scope="col">For whom</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">typed_<wbr>state</code>, with <code class="property">typed_<wbr>holder</code>, <code class="property">typed_run</code>, <code class="property">typed_<wbr>count</code></td>
+<td class="entry">The text of one run of one element: its text between two of its child elements, or between one and an end of it.</td>
+<td class="entry">An engine that sets a key from what it kept.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">changed_<wbr>state</code>, with <code class="property">changed_<wbr>parent</code>, <code class="property">changed_<wbr>first</code>, <code class="property">changed_<wbr>behind</code>, <code class="property">changed_<wbr>count</code></td>
+<td class="entry">The content of one element, and in it a range of elements that came, went or stand in another.</td>
+<td class="entry">An engine that sets a changed document with what it kept of the one before.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">spell_<wbr>changed</code>, with <code class="property">spell_<wbr>holder</code></td>
+<td class="entry">The text of one element, whichever run.</td>
+<td class="entry">The spelling (<a class="xref" href="dev-spelling.html">Chapter 8</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">touch_<wbr>stamp</code>, <code class="property">touch_all</code>, <code class="property">touch_<wbr>files</code></td>
+<td class="entry">The one file a step is written into.</td>
+<td class="entry">Whoever holds the files against what lies in a directory (<a class="xref" href="dev-app-page.html">Chapter 19</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="dev-session-typed" class="section">
+<h3 class="title"><span class="label">7.9.1. </span>The Text of One Run</h3>
+<p class="para"><span id="dev-session-typed-indexterm-1" class="indexterm"></span><span id="dev-session-typed-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.typed_<wbr>run_of</code> looks at a step
+        before it is taken and answers a run, as the number of child
+        elements that stand before it, or <code class="constant">NONE</code>. A
+        run it is only for a replace in an element where text comes in,
+        text of one run goes, and no character that ends a line is among
+        what comes in. <code class="methodname">Session<wbr>.changed_by</code> then
+        moves the state: the first such step records the holder, the run
+        and how many characters the run had before
+        (<code class="methodname">Session<wbr>.run_<wbr>length</code>); a second step in
+        the same run changes nothing; any other step makes it "more".
+        The caller reads <code class="methodname">Session<wbr>.typed</code> and, for
+        the state 1, <code class="methodname">Session<wbr>.typed_<wbr>element</code> (an
+        index in the order of the document),
+        <code class="methodname">Session<wbr>.typed_from</code> (the own characters
+        of the element before the run),
+        <code class="methodname">Session<wbr>.typed_<wbr>before</code> (how many the run
+        had) and <code class="methodname">Session<wbr>.typed_text</code> (the run as
+        it is now). <code class="methodname">Session<wbr>.typed_<wbr>begin</code> starts
+        all over, and with it the record of what changed among the
+        elements. How the editor turns this into a key that is set from
+        the pages kept is in <a class="xref" href="dev-editor.html">Chapter 12</a>.</p>
+</section>
+<section id="dev-session-changes" class="section">
+<h3 class="title"><span class="label">7.9.2. </span>The Content of One Element</h3>
+<p class="para"><span id="dev-session-changes-indexterm-1" class="indexterm"></span>For a step that is more than text,
+        <code class="methodname">Session<wbr>.changes_of</code> names an element whose
+        content the step changes, which itself stays the element it was,
+        and the elements in it that come, go or stand in another element
+        behind the step, as a range of indexes in the order of the
+        document:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Step</th>
+<th class="entry" scope="col">The element named</th>
+<th class="entry" scope="col">The range in it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">replace</td>
+<td class="entry">the holder</td>
+<td class="entry">the elements that go and those that come</td>
+</tr>
+<tr class="row"><td class="entry">wrap</td>
+<td class="entry">the holder</td>
+<td class="entry">the wrapper and what it is laid around</td>
+</tr>
+<tr class="row"><td class="entry">split</td>
+<td class="entry">what the element is in</td>
+<td class="entry">the element and all in it: its second half comes beside it, not in it</td>
+</tr>
+<tr class="row"><td class="entry">join</td>
+<td class="entry">what the element is in</td>
+<td class="entry">the element, the one behind it, which goes, and all in both</td>
+</tr>
+<tr class="row"><td class="entry">unwrap, attribute</td>
+<td class="entry">what the element is in</td>
+<td class="entry">the element and all in it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The range is kept as <code class="property">changed_<wbr>first</code>, the
+        index of its first element, and
+        <code class="property">changed_<wbr>behind</code>, how many elements stand
+        behind it up to the document's last. Counting from the end is the
+        point: the elements behind a change keep their distance from the
+        end whatever came or went before them, so the same pair of numbers
+        describes the range in the document before and in the document
+        now. <code class="methodname">Session<wbr>.changed_was</code> and
+        <code class="methodname">Session<wbr>.changed_now</code> give its length in
+        each, from <code class="property">changed_<wbr>count</code> (the number of
+        elements at <code class="methodname">Session<wbr>.typed_<wbr>begin</code>) and the
+        number now.</p>
+<p class="para">Several steps are brought together in the lowest element all
+        of them are in (<code class="methodname">Session<wbr>.common</code>). When
+        that element is higher than one named before,
+        <span id="dev-session-changes-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.changed_<wbr>around</code>
+        puts into the range the whole child of the common element that
+        the earlier one lies under. Steps that are text of the same
+        element as before cost nothing: the range is not even looked up
+        while nothing else changes (<code class="property">changed_<wbr>first</code> is
+        <code class="constant">NONE</code> until
+        <code class="methodname">Session<wbr>.changed_<wbr>place</code> fills it in).
+        After 64 steps that needed looking at, or where the element to
+        name would be the document itself, the state is "more".
+        <code class="methodname">Session<wbr>.changed</code> checks once more that
+        the element named is still an element of the document and that
+        the numbers make sense, and answers; the caller reads
+        <code class="methodname">Session<wbr>.changed_<wbr>element</code>,
+        <code class="methodname">Session<wbr>.changed_at</code>,
+        <code class="methodname">Session<wbr>.changed_now</code> and
+        <code class="methodname">Session<wbr>.changed_was</code>.</p>
+</section>
+<section id="dev-session-touched" class="section">
+<h3 class="title"><span class="label">7.9.3. </span>The File a Step Is Written Into</h3>
+<p class="para"><span id="dev-session-touched-indexterm-1" class="indexterm"></span><span id="dev-session-touched-indexterm-2" class="indexterm"></span>A file of a document is written from the whole tree
+        (<a class="xref" href="dev-source.html">Chapter 6</a>). A book is fifty files and a key is
+        in one of them; an application that wrote all fifty after every
+        key to see which had changed spent most of the key's time there.
+        <code class="methodname">Session<wbr>.touches</code> says the file instead. It
+        is certain of one file for the text of a run, for an attribute,
+        and for a step among the content of an element in which no element
+        lies that is a file of its own
+        (<code class="methodname">Source<wbr>.files_<wbr>within</code>); the file is then
+        the one the element is written in
+        (<code class="methodname">Source<wbr>.written_in</code>). Otherwise, and
+        always where some file of the document holds more than one
+        element (<code class="methodname">Source<wbr>.whole_<wbr>files</code> is false),
+        it says
+        "any of them" (<code class="methodname">Session<wbr>.touch_any</code>): the
+        reference to a file may come or go with the step, and then the
+        file is the document's or is not.</p>
+<p class="para">The record is a counter. Every step that names a file raises
+        <code class="property">touch_<wbr>stamp</code> and writes it into
+        <code class="property">touch_<wbr>files</code> at that file;
+        <code class="methodname">Session<wbr>.touch_any</code> raises it and writes
+        it into <code class="property">touch_all</code>.
+        <code class="methodname">Session<wbr>.touched</code> with a file answers the
+        larger of the two, a number that is another when the file may be
+        written otherwise than when it was last asked. The caller keeps
+        the number with what it found, and asks again only when the
+        number moved. (The file has a second routine of the name
+        <code class="methodname">Session<wbr>.touched</code>, with other arguments:
+        the first and the last paragraph the selection touches. The two
+        have nothing to do with each other.)</p>
+</section>
+</section>
+<section id="dev-session-copied" class="section">
+<h2 class="title"><span class="label">7.10. </span>What Is Selected, as Text and as Tokens</h2>
+<p class="para"><span id="dev-session-copied-indexterm-1" class="indexterm"></span><span id="dev-session-copied-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.selected</code> gives the text between
+      the places in slots 0 and 1 as a hand copies it. It orders the two
+      places and steps from the first with
+      <code class="methodname">Session<wbr>.advance</code> until a step ends beyond
+      the second: a character crossed is written, a boundary of two
+      paragraphs is a line feed, an element named
+      <code class="varname">breaker</code> (the one that breaks a line) is a line
+      feed too, and an element crossed as a whole is written with all its
+      text.</p>
+<p class="para">The expensive question in that loop is whether a step still
+      ends inside the range, for comparing two places walks up the tree.
+      The routine asks it only in the paragraph the range ends in: before
+      that paragraph every step is inside, and a step that leaves it is
+      beyond. Inside it, two places are compared by the children of their
+      common holder that they lie under, and the offset of such a child
+      is counted once and kept for all the steps under it
+      (<code class="varname">top</code> for the step, <code class="varname">end_top</code>
+      for the end of the range), not once for every character.</p>
+<p class="para"><span id="dev-session-copied-indexterm-3" class="indexterm"></span>A switch decides what white space is copied as.
+      Without it the text is as the file has it, which is what a host
+      copies. With <code class="property">flowed</code>
+      (<code class="methodname">Session<wbr>.be_<wbr>flowed</code>, the application's) it
+      is as the page sets it: a run of white space, the end of a line of
+      the file and the indentation of the next, is one space; none stands
+      at the beginning or the end of a paragraph; text that keeps its
+      lines keeps them; and an element that goes as a whole and holds no
+      text is written as the character <code class="literal">U+FFFC</code>. The
+      elements said so are remembered in <code class="property">wholes</code>, and
+      <code class="methodname">Session<wbr>.selected_<wbr>wholes</code> gives their
+      indexes, so that the editor can put in what the page shows for each
+      (the text of a reference, which the stylesheet writes).</p>
+<p class="para"><span id="dev-session-copied-indexterm-4" class="indexterm"></span>For a clipboard that carries more than text,
+      <code class="methodname">Session<wbr>.selected_<wbr>tokens</code> says the selection
+      with what it is in, a line for each thing
+      (<code class="methodname">Session<wbr>.tokens_of</code> writes them):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Line</th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">P name parent</code></td>
+<td class="entry">A paragraph begins: its element and what holds it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">S name</code></td>
+<td class="entry">An element in a paragraph begins; behind the name its attributes, a tab before each name and each value.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">E</code></td>
+<td class="entry">It ends.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">T text</code></td>
+<td class="entry">Text, with a line feed written as a backslash and <code class="literal">n</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Of an element the selection reaches into there is what is
+      selected; what holds paragraphs is not said but as the parent of
+      each. What the clipboard makes of the lines is in
+      <a class="xref" href="dev-editor.html">Chapter 12</a>.</p>
+</section>
+<section id="dev-session-finding" class="section">
+<h2 class="title"><span class="label">7.11. </span>Finding and Replacing</h2>
+<p class="para"><span id="dev-session-finding-indexterm-1" class="indexterm"></span><span id="dev-session-finding-indexterm-2" class="indexterm"></span>Text is found as a caret steps through the document: over the
+      elements that begin and end on the way, not over the boundary of two
+      paragraphs, and not in an element that goes as a whole.
+      <code class="methodname">Session<wbr>.found_at</code> asks whether a text stands
+      at a place, by advancing through the document and through the text
+      (as code points, <code class="methodname">Session<wbr>.code_<wbr>points</code>) side
+      by side; capitals are folded unless <code class="varname">exact</code> is
+      given (<code class="methodname">Session<wbr>.folded</code>). Where it stands, it
+      is selected: slot 0 before its first character, in what holds that
+      character, and slot 1 behind its last.
+      <code class="methodname">Session.find</code> tries every place from the end
+      of the selection on, or back from its beginning, and once more from
+      the other end of the document with <code class="varname">round</code>.</p>
+<p class="para"><span id="dev-session-finding-indexterm-3" class="indexterm"></span>White space is found as a page shows it. A paragraph written by
+      hand is broken into lines and indented in its file; in the tree the
+      two words on either side of a line end have a carriage return, a
+      line feed and six blanks between them, and on the page one space. A
+      blank of the text to find therefore stands for a whole run of white
+      space of the document (<code class="methodname">Session<wbr>.is_<wbr>white</code>),
+      which is found whole. Not so in text that keeps its lines: the
+      names of such elements are told with
+      <code class="methodname">Session<wbr>.keeps_<wbr>lines</code>, and
+      <code class="methodname">Session<wbr>.runs_<wbr>as_one</code> answers false in their
+      paragraphs, where a blank is one blank.</p>
+<p class="para"><span id="dev-session-finding-indexterm-4" class="indexterm"></span><code class="methodname">Session<wbr>.replace_<wbr>found</code> replaces what is
+      selected in a way that keeps what the text was in: everything
+      behind the first character is erased, and then the first character
+      becomes the new text, so text found bold is replaced bold.
+      <code class="methodname">Session<wbr>.replace_all</code> finds from the
+      beginning and replaces each; what the user may not change refuses
+      and is left.</p>
+</section>
+<section id="dev-session-files" class="section">
+<h2 class="title"><span class="label">7.12. </span>Files, Asked by Number and by Name</h2>
+<p class="para"><span id="dev-session-files-indexterm-1" class="indexterm"></span>The files a document was read from belong to
+      <code class="classname">Source</code> (<a class="xref" href="dev-source.html">Chapter 6</a>); the
+      session hands the questions on.
+      <code class="methodname">Session<wbr>.file_<wbr>count</code>,
+      <code class="methodname">Session<wbr>.file_path</code>,
+      <code class="methodname">Session<wbr>.file_text</code> and
+      <code class="methodname">Session<wbr>.file_<wbr>changed</code> go by the number of a
+      file, the document's own being 0.
+      <code class="methodname">Session<wbr>.source_why</code> says why the files are
+      not held, where they are not; the document is then written as the
+      tree alone.</p>
+<p class="para"><span id="dev-session-files-indexterm-2" class="indexterm"></span>A file also has a name, and the name is relative.
+      <code class="methodname">Session<wbr>.directory</code> is the path of the
+      document's own file up to its name,
+      <code class="methodname">Session<wbr>.from_here</code> takes that off a path,
+      <code class="methodname">Session<wbr>.file_name</code> gives a file so, and
+      <code class="methodname">Session<wbr>.file_<wbr>named</code> finds the number of the
+      file that is named so, 0 for none.
+      <code class="methodname">Session<wbr>.names_file</code> says whether a text can
+      be such a name at all: no empty part, no part of dots alone, so no
+      way out of the directory, and no character a declaration cannot
+      say.</p>
+<p class="para">Four commands change which files a document is, and none of
+      them is a step: the tree stays the same and nothing is taken back
+      with them. <code class="methodname">Session<wbr>.file_<wbr>split</code> makes an
+      element a file of its own,
+      <code class="methodname">Session<wbr>.file_join</code> ends a file's being one,
+      <code class="methodname">Session<wbr>.file_<wbr>rename</code> names one anew, and
+      <code class="methodname">Session<wbr>.file_<wbr>include</code> says the files as they
+      would be with a file that lies in the directory referred to at a
+      place between elements; the caller lays those before a parser and
+      opens the document anew, and the parser says whether the document
+      takes what the file holds. The first three end in
+      <code class="methodname">Session<wbr>.sourced</code>: the files are written the
+      new way and read again (<code class="methodname">Source<wbr>.again</code>), and
+      only if the reader makes of them the tree that is there do they
+      become the session's source. A refusal is one of the
+      <code class="literal">FS_</code> constants at the head of the file. What a
+      user sees of all four is in <a class="xref" href="files.html#files-modules">Section 10.3, “A Book of Many Files” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-session-must" class="section">
+<h2 class="title"><span class="label">7.13. </span>What Must Hold</h2>
+<p class="para">The rules below are what the routines above rely on. With each
+      is why it is so, what goes wrong without it, and the test that
+      holds it.</p>
+<section id="dev-session-constructor" class="section">
+<h3 class="title"><span class="label">7.13.1. </span>A new field goes to the end of the definition, and to the end of the one call in open</h3>
+<p class="para"><span id="dev-session-constructor-indexterm-1" class="indexterm"></span><span id="dev-session-constructor-indexterm-2" class="indexterm"></span>A type of Scaly is made by giving its fields in the order of
+        its definition. <code class="classname">Session</code> has some eighty,
+        and they are given in one line at the end of
+        <code class="methodname">Session.open</code>:
+        <code class="literal">Session^home(page, d, t, 0, 0, NONE, ...)</code>.
+        Most of them are numbers and truth values. A field put into the
+        middle of the definition moves every value behind it by one
+        place, and where the types still fit the compiler says nothing:
+        the session opens, and a flag is true that should be a count of
+        zero. A new field is therefore the last of the definition, and
+        its first value the last of that call. Each field has its comment
+        where it is defined; the comment is the only place that says what
+        the field means.</p>
+</section>
+<section id="dev-session-through-take" class="section">
+<h3 class="title"><span class="label">7.13.2. </span>Whatever changes the tree goes through take, or says that everything changed</h3>
+<p class="para"><span id="dev-session-through-take-indexterm-1" class="indexterm"></span><span id="dev-session-through-take-indexterm-2" class="indexterm"></span><code class="methodname">Session.take</code> is where a change is
+        looked at for the four records, where the places are carried and
+        where the index of the elements is marked stale. A change that
+        reaches the tree another way does none of it. There are two such
+        ways in the file, and each says "more" to everybody by hand:</p>
+<pre class="programlisting">
+<code class="language-scaly">stale := <span class="n">true</span>
+typed_state := <span class="n">2</span>
+spell_changed := <span class="n">2</span>
+changed_state := <span class="n">2</span>
+touch_any()</code></pre>
+<p class="para">They are <code class="methodname">Session<wbr>.give_up</code>, which
+        abandons steps without looking at each, and
+        <code class="methodname">Session<wbr>.compact</code>, which replaces the tree
+        by a copy. A third, <code class="methodname">Session<wbr>.sourced</code>,
+        leaves the tree alone and changes the files, and says only
+        <code class="methodname">Session<wbr>.touch_any</code>. A new routine that
+        changes the tree without a step writes the five lines. One that
+        forgets <code class="property">typed_<wbr>state</code> leaves the engine setting
+        a key into pages of another document; one that forgets
+        <code class="property">spell_<wbr>changed</code> is right in every test that
+        asks the words once and wrong after the next key
+        (<a class="xref" href="dev-spelling.html">Chapter 8</a>); one that forgets
+        <code class="methodname">Session<wbr>.touch_any</code> leaves a file that
+        changed counted as unchanged, and the application says nothing
+        where there is something to save.</p>
+<p class="para"><code class="methodname">Session<wbr>.give_up</code> writes them only
+        where a step was really taken. A command that asks first and
+        gives up without a step has changed nothing, and to say "more"
+        then costs a whole setting of the document for a button that only
+        asked whether it applies.</p>
+</section>
+<section id="dev-session-changes-all" class="section">
+<h3 class="title"><span class="label">7.13.3. </span>What changes_of says is all that changed</h3>
+<p class="para"><span id="dev-session-changes-all-indexterm-1" class="indexterm"></span><span id="dev-session-changes-all-indexterm-2" class="indexterm"></span>The engine that takes the answer sets the one element anew and,
+        among the elements in it, reads again those in the range. An
+        element it is not told of is <em class="emphasis">taken as it was</em>,
+        with everything in it. So the range must hold every element that
+        came, went or stands in another element, and everything that lies
+        between the element named and one whose content changed: that is
+        what <code class="methodname">Session<wbr>.changed_<wbr>around</code> adds when two
+        steps are brought together. Without it, an item of a list whose
+        paragraph took the text of the next item was neither the element
+        named nor in the range; the engine kept the item as it had been,
+        and the text was gone from the page until the whole document was
+        set.</p>
+<p class="para">A new kind of step therefore gets its line in
+        <code class="methodname">Session<wbr>.changes_of</code>, with the element it
+        names and the range it makes; a step the routine does not know
+        falls into the last branch, which is right only for a step that
+        changes one element and what is in it. Where a range cannot be
+        said, <code class="literal">changed_<wbr>state := 2</code> is always right and
+        costs one setting of the whole document.</p>
+<p class="para"><span id="dev-session-changes-all-indexterm-3" class="indexterm"></span><code class="function">test_changed</code> holds the numbers for each
+        kind of step and for steps brought together.
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> holds what they are for:
+        it gives the same keys, drawn by chance, to an editor whose engine
+        keeps and to one that sets the whole document every time, and
+        compares their pages after every command.</p>
+</section>
+<section id="dev-session-changes-within" class="section">
+<h3 class="title"><span class="label">7.13.4. </span>What is said changed is in the element named, never beside it</h3>
+<p class="para">The engine styles the element named by itself. A neighbour
+        of that element which it is not told of stays on the page as it
+        was. A join said of the element that was joined into, which is the
+        natural thing to write, left the paragraph that went standing on
+        the page beside the one that now held its text. A split and a join
+        are therefore said of what the element is <em class="emphasis">in</em>,
+        with the element, the half that comes or goes, and all in both in
+        the range; and so are unwrap and a changed attribute, which may
+        change how the element stands among its siblings. The table in
+        <a class="xref" href="dev-session.html#dev-session-changes">Section 7.9.2</a> is the rule.</p>
+</section>
+<section id="dev-session-typed-run" class="section">
+<h3 class="title"><span class="label">7.13.5. </span>A key is the text of one run only while no line ends in it</h3>
+<p class="para"><span id="dev-session-typed-run-indexterm-1" class="indexterm"></span><span id="dev-session-typed-run-indexterm-2" class="indexterm"></span>What <code class="methodname">Session<wbr>.typed</code> hands to an engine
+        that keeps is one run: an element, the own characters before the
+        run, how many the run had, and the run as it is now. The engine
+        counts those characters as the parser gave them to it, and the
+        tree counts as the parser does: a line end of the file is two
+        characters, a carriage return and a line feed. The two counts
+        agree as long as the run that goes to the engine has no line end
+        in it, for the engine reads its new text as text and not as a
+        file. <code class="methodname">Session<wbr>.typed_<wbr>run_of</code> therefore
+        answers <code class="constant">NONE</code> for a step that brings in
+        character 10 or 13, and such a step is "more". Whoever widens what
+        counts as a run (an element that comes in with the text, text of
+        two runs) must be sure the engine's place for it is the same;
+        <code class="function">test_typed</code> holds the states, and
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> the pages.</p>
+</section>
+<section id="dev-session-touches" class="section">
+<h3 class="title"><span class="label">7.13.6. </span>A step says which file it is written into</h3>
+<p class="para"><span id="dev-session-touches-indexterm-1" class="indexterm"></span><span id="dev-session-touches-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.touches</code> is called beside
+        <code class="methodname">Session<wbr>.changes_of</code> in both places a step
+        is looked at, <code class="methodname">Session.take</code> and
+        <code class="methodname">Session<wbr>.changes_by</code>. A new kind of step
+        must be looked at there: is it certain which file it is written
+        into? It is not where the step moves an element that is a file of
+        its own, or may bring one back that is out of the document. If in
+        doubt the step says <code class="methodname">Session<wbr>.touch_any</code>,
+        which is never wrong and costs the caller a look at every file.
+        The failure of the other mistake is quiet: the application keeps a
+        file as unchanged that is not, and its bar offers nothing to save.
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> counts, for a key in a
+        chapter of a book of fifty files, how many files are written to be
+        compared: one.</p>
+</section>
+<section id="dev-session-settle" class="section">
+<h3 class="title"><span class="label">7.13.7. </span>Whatever asks where typed text would stand goes through settle</h3>
+<p class="para"><span id="dev-session-settle-indexterm-1" class="indexterm"></span><span id="dev-session-settle-indexterm-2" class="indexterm"></span>"Would what is typed here be bold" has two answers, one for
+        each mode of <a class="xref" href="dev-session.html#dev-session-exact">Section 7.4.1</a>, and
+        <code class="methodname">Session<wbr>.settle</code> is the one routine that
+        knows both. <code class="methodname">Session.type</code>,
+        <code class="methodname">Session<wbr>.marked</code> and
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code> go through it. A new
+        question of that kind that reads the kept place directly is right
+        in one mode and wrong in the other: in a host's editor a button
+        then says the state of a place the next key does not type at.
+        <code class="function">test_moves</code> holds both answers at the same
+        place: behind a bold element, the caret is "in bold" without
+        <code class="property">exact</code> and not with it.</p>
+</section>
+<section id="dev-session-settle-text" class="section">
+<h3 class="title"><span class="label">7.13.8. </span>settle does not go into an element that takes no text</h3>
+<p class="para"><span id="dev-session-settle-text-indexterm-1" class="indexterm"></span>An element may stand in a line of text and hold paragraphs, as
+        a footnote does. It ends at the caret, it makes no paragraph, it
+        has content and it is the user's: by those tests alone
+        <code class="methodname">Session<wbr>.settle</code> went into it, the text
+        typed behind a footnote was offered to an element that takes
+        none, and the key was refused. The routine asks
+        <code class="methodname">Document<wbr>.takes_<wbr>text_at</code> as well. What is
+        typed behind such an element is text of what it stands in.
+        <span id="dev-session-settle-text-indexterm-2" class="indexterm"></span><code class="function">test_paragraphs_<wbr>in_<wbr>a_line</code> types there.</p>
+</section>
+<section id="dev-session-resting" class="section">
+<h3 class="title"><span class="label">7.13.9. </span>Only the one step that is asked to rests at tags</h3>
+<p class="para"><span id="dev-session-resting-indexterm-1" class="indexterm"></span><span id="dev-session-resting-indexterm-2" class="indexterm"></span><code class="property">resting</code> is a field and not an argument of
+        <code class="methodname">Session<wbr>.advance</code> because that routine has
+        a dozen callers, and all but one must not rest: erasing, the text
+        that is copied, a word, a text that is found, the spelling.
+        <code class="methodname">Session<wbr>.move_on</code> sets the field, calls
+        once, and clears it. A caller of
+        <code class="methodname">Session<wbr>.advance</code> that ran while it was
+        set would get <code class="constant">C_TAG</code>, which is no character
+        and no boundary, and would count a tag as a letter or stop a word
+        at it. A new use of resting steps keeps to the same three lines;
+        a new caller of <code class="methodname">Session<wbr>.advance</code> need not
+        know <code class="constant">C_TAG</code> as long as nobody leaves the
+        field set.</p>
+</section>
+<section id="dev-session-boundary" class="section">
+<h3 class="title"><span class="label">7.13.10. </span>A line feed that advance crossed is one of two things</h3>
+<p class="para"><span id="dev-session-boundary-indexterm-1" class="indexterm"></span><span id="dev-session-boundary-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.advance</code> answers
+        <code class="literal">0x0A</code> for the boundary of two paragraphs, and it
+        answers the same number for a line feed that is a character of a
+        text, the second character of a line end of the file. Whoever
+        reads what was crossed and cares which it was asks whether the
+        step stayed in its paragraph:
+        <code class="methodname">Session<wbr>.block_of</code> of the holder before the
+        step and behind it is the same for text and differs at a boundary.
+        <code class="methodname">Session<wbr>.found_at</code> and
+        <code class="methodname">Session<wbr>.selected</code> both do. A reader that
+        does not ask takes the line ends of a paragraph written by hand
+        for the ends of paragraphs.</p>
+</section>
+<section id="dev-session-found-run" class="section">
+<h3 class="title"><span class="label">7.13.11. </span>A match never begins inside a run of white space</h3>
+<p class="para"><span id="dev-session-found-run-indexterm-1" class="indexterm"></span>A blank of the text to find matches a whole run. If a match
+        could begin at any blank of the run, a search for " bar" back from
+        the end began at the run's last blank, and replacing it left the
+        line end and the indentation before it standing in the file.
+        <code class="methodname">Session<wbr>.found_at</code> looks at the character
+        before the first one it matched and answers false if that is
+        white space of the same paragraph.
+        <span id="dev-session-found-run-indexterm-2" class="indexterm"></span><code class="function">test_find_<wbr>over_<wbr>lines</code> finds, replaces and
+        holds that the lines of the file which are not in the match
+        stay.</p>
+</section>
+<section id="dev-session-found-is" class="section">
+<h3 class="title"><span class="label">7.13.12. </span>Whether the selection is the text found is asked of found_is</h3>
+<p class="para"><span id="dev-session-found-is-indexterm-1" class="indexterm"></span>Before it replaces, an editor must know that what is selected
+        is still what was found. Comparing the text to find with the text
+        that is copied does not answer that: over a run of white space the
+        two differ by design. <code class="methodname">Session<wbr>.found_is</code>
+        asks the session to find the text at the beginning of the
+        selection and compares where it ends with where the selection
+        ends. Two places are the same point there if they are the same
+        place or if the same step leaves both at the same place, since a
+        selection may end before a tag that the match ends behind.</p>
+</section>
+<section id="dev-session-flowed" class="section">
+<h3 class="title"><span class="label">7.13.13. </span>What a host copies is as the file has it</h3>
+<p class="para"><span id="dev-session-flowed-indexterm-1" class="indexterm"></span><span id="dev-session-flowed-indexterm-2" class="indexterm"></span><code class="property">flowed</code> is off unless a session is told
+        otherwise, and a session that was not told copies a run of white
+        space as it is written, line end and indentation. That is what a
+        host's clipboard has always received, and what its paste makes of
+        a line feed is its own business. To copy "as the page sets it"
+        everywhere would be the better default for a new application and
+        a change of behaviour for an existing one, so it is a switch; a
+        fix of this kind for the application is a new switch, never a new
+        default (<a class="xref" href="dev-change.html">Chapter 26</a>).
+        <span id="dev-session-flowed-indexterm-3" class="indexterm"></span><code class="function">test_copied_<wbr>as_set</code> holds both.</p>
+</section>
+<section id="dev-session-block-between" class="section">
+<h3 class="title"><span class="label">7.13.14. </span>is_block is true of elements that take no text</h3>
+<p class="para"><span id="dev-session-block-between-indexterm-1" class="indexterm"></span><span id="dev-session-block-between-indexterm-2" class="indexterm"></span>The names that make paragraphs come from the engine, and the
+        engine names every element a paragraph was made <em class="emphasis">for</em>.
+        A stylesheet that writes a line in the rule of a section makes a
+        paragraph for the section, and <code class="tag">sect2</code>,
+        <code class="tag">chapter</code> and <code class="tag">book</code> are then among the names.
+        For a place between elements,
+        <code class="methodname">Session<wbr>.block_of</code> of the holder is
+        therefore the whole section. Whatever reads "the caret's
+        paragraph" asks <code class="methodname">Session<wbr>.between</code> first. Without
+        the question, the text a view keeps of the caret's paragraph for
+        a screen reader is the whole book at every step between two
+        chapters, and "select the paragraph"
+        (<code class="methodname">Session<wbr>.select</code>) selects a chapter.</p>
+</section>
+<section id="dev-session-range-walk" class="section">
+<h3 class="title"><span class="label">7.13.15. </span>A walk over a range does not take block_of for "the paragraph the range ends in"</h3>
+<p class="para"><span id="dev-session-range-walk-indexterm-1" class="indexterm"></span><span id="dev-session-range-walk-indexterm-2" class="indexterm"></span>The same fact breaks a walker that asks
+        <code class="literal">block_of(x) = last_block</code> to know that a step
+        is still in the last paragraph. Where the range ends between
+        elements of a section that counts as a paragraph, the "last
+        paragraph" holds every other paragraph of the section, the first
+        step into one of them is in another block, and whole elements
+        were copied as nothing. A paragraph may also hold paragraphs in
+        earnest: a footnote stands in a line and holds some.
+        <code class="methodname">Session<wbr>.selected</code> therefore asks "inside"
+        by walking up from the step's holder to any depth; it treats a
+        place whose holder takes no text as one from which the first step
+        goes <em class="emphasis">into</em> a paragraph, so no line feed is
+        written before the first paragraph; and
+        <code class="methodname">Session<wbr>.selected_<wbr>tokens</code> says no paragraph
+        around what is selected where the common holder takes no text. A
+        new walker over a range is asked the same.
+        <span id="dev-session-range-walk-indexterm-3" class="indexterm"></span><code class="function">test_whole_<wbr>elements_<wbr>copied</code> and
+        <code class="function">test_paragraphs_<wbr>in_<wbr>a_line</code> hold it.</p>
+</section>
+<section id="dev-session-step-cost" class="section">
+<h3 class="title"><span class="label">7.13.16. </span>What is asked for every step of the caret does not walk what the holder holds</h3>
+<p class="para"><span id="dev-session-step-cost-indexterm-1" class="indexterm"></span>A place between elements is in a section, a chapter, a book.
+        <code class="methodname">Session<wbr>.place_<wbr>between</code> is asked after
+        every step there, and one of its numbers is how many elements the
+        holder is with those in it. Counting them is a walk through the
+        book for every arrow key. The routine goes down the last elements
+        of the holder to the deepest and takes the difference of two
+        indexes. <code class="methodname">Session<wbr>.element_span</code> and
+        <code class="methodname">Session<wbr>.elements_in</code> do count; they are
+        for commands, not for steps.</p>
+</section>
+<section id="dev-session-tags" class="section">
+<h3 class="title"><span class="label">7.13.17. </span>tags counts to the nearest thing the page shows</h3>
+<p class="para"><span id="dev-session-tags-indexterm-1" class="indexterm"></span>The places that share one white strip between two paragraphs
+        are shown in the order of their counts of tags. That order is the
+        order of the document only if the count runs to something the
+        page really shows: text, or an element that goes as a whole. An
+        element declared to hold nothing is two tags and shows nothing,
+        so the count goes over it and on. A new thing that a page shows
+        without text of the document, or a new thing it does not show,
+        changes where the count must stop.
+        <span id="dev-session-tags-indexterm-2" class="indexterm"></span><code class="function">test_between</code> counts the tags in a document
+        of DocBook's shape, and <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>
+        holds the order on the pages.</p>
+</section>
+<section id="dev-session-is-kind" class="section">
+<h3 class="title"><span class="label">7.13.18. </span>Whatever walks the marks of a name asks is_kind</h3>
+<p class="para"><span id="dev-session-is-kind-indexterm-1" class="indexterm"></span><span id="dev-session-is-kind-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.named_<wbr>above</code>,
+        <code class="methodname">Session<wbr>.strip</code>,
+        <code class="methodname">Session<wbr>.cover</code>,
+        <code class="methodname">Session<wbr>.marked</code>,
+        <code class="methodname">Session<wbr>.split_out</code>,
+        <code class="methodname">Session<wbr>.place_part</code> and
+        <code class="methodname">Session<wbr>.place_<wbr>enter</code> all ask
+        <code class="methodname">Session<wbr>.is_kind</code> where they once compared
+        <code class="literal">tree.name_<wbr>number(e) = name</code>. A new walker that
+        compares the name alone takes bold for italic wherever the two
+        are one element: switching italic off unwraps the bold element
+        too. The marks with a value
+        (<code class="methodname">Session<wbr>.value_<wbr>within</code>,
+        <code class="methodname">Session<wbr>.valued_<wbr>above</code>) compare the name on
+        purpose: they are asked without a kind.
+        <span id="dev-session-is-kind-indexterm-3" class="indexterm"></span><code class="function">test_marks_<wbr>of_<wbr>a_kind</code> lays and takes each of
+        two such marks by itself over text that has the other.</p>
+</section>
+<section id="dev-session-kind-order" class="section">
+<h3 class="title"><span class="label">7.13.19. </span>Where two marks of one element cover the same text, the one without the attribute lies outside</h3>
+<p class="para"><span id="dev-session-kind-order-indexterm-1" class="indexterm"></span>A text that is bold and italic can be written two ways, and a
+        mark switched off and on again must leave the file as it was, or
+        a version control shows a change where the author made none.
+        <code class="methodname">Session<wbr>.cover</code> keeps one order: the mark
+        an attribute makes goes <em class="emphasis">into</em> an element alone
+        that is all there is to cover, and the mark that is the element
+        alone goes <em class="emphasis">around</em> an element with the
+        attribute that fills its place, whichever came first and wherever
+        the selection was made. Where the two cover different text
+        nothing is moved. A third place that lays marks keeps the order;
+        the editor's own place for what is typed next lays its elements in
+        it too (<a class="xref" href="dev-editor.html">Chapter 12</a>).</p>
+</section>
+<section id="dev-session-group" class="section">
+<h3 class="title"><span class="label">7.13.20. </span>A command that changes the document begins with group; one that keeps the place does not call it</h3>
+<p class="para"><span id="dev-session-group-indexterm-1" class="indexterm"></span><span id="dev-session-group-indexterm-2" class="indexterm"></span><code class="methodname">Session<wbr>.group</code> is what takes a place
+        for what is typed next away before anything else is done. A
+        command of the editor that changes the document and does not
+        begin with it leaves the empty element lying: it is then an
+        ordinary element of the document, behind steps that came after
+        it, and nothing takes it away any more. The opposite mistake is as
+        easy: typing must <em class="emphasis">keep</em> the place, for the
+        place is where it types, so the command that types does not call
+        <code class="methodname">Session<wbr>.group</code> while a place lies; its
+        text goes into the group the place was made in, and one undo takes
+        both. <code class="function">test_moves</code> lays an element, begins a
+        group, and holds that the document is as it was.</p>
+</section>
+<section id="dev-session-placed" class="section">
+<h3 class="title"><span class="label">7.13.21. </span>Whether anything lies is asked of placed, not of hollow</h3>
+<p class="para"><span id="dev-session-placed-indexterm-1" class="indexterm"></span><code class="methodname">Session<wbr>.hollow</code> is still "the empty
+        element that was laid", and it is -1 for a place that was made by
+        parting a mark where the caret stands between the halves in an
+        element with content. A command that must know whether to keep a
+        place asks <code class="methodname">Session<wbr>.placed</code>. One that asks
+        <code class="methodname">Session<wbr>.hollow</code> calls
+        <code class="methodname">Session<wbr>.group</code> at such a place, the
+        parting is taken back under it, and the character lands in the
+        mark the user had just switched off.</p>
+</section>
+<section id="dev-session-place-anew" class="section">
+<h3 class="title"><span class="label">7.13.22. </span>A place is made anew for every switch, never added to</h3>
+<p class="para"><span id="dev-session-place-anew-indexterm-1" class="indexterm"></span><code class="methodname">Session<wbr>.place_part</code> and
+        <code class="methodname">Session<wbr>.place_lay</code> answer 0 outside
+        <code class="methodname">Session<wbr>.place_<wbr>begin</code> and
+        <code class="methodname">Session<wbr>.place_end</code>, and
+        <code class="methodname">Session<wbr>.place_<wbr>begin</code> drops the place that
+        lies. A second mark switched at a place that lies is therefore
+        not a second parting on top of the first: the caller keeps what
+        was switched off and on since the caret came there, and makes the
+        whole place again from where the caret stood. The reason is the
+        result: switching the same mark twice leaves the document as it
+        was, and two marks switched off in either order leave the same
+        place.</p>
+</section>
+<section id="dev-session-undo-place" class="section">
+<h3 class="title"><span class="label">7.13.23. </span>While a place lies, undo is not a plain undo</h3>
+<p class="para"><span id="dev-session-undo-place-indexterm-1" class="indexterm"></span><span id="dev-session-undo-place-indexterm-2" class="indexterm"></span>The place is a group of the history. Taken back plainly, it
+        could be taken <em class="emphasis">again</em>, and it came back as an
+        element of the document: text typed beside it left it standing,
+        empty, and nothing took it away any more.
+        <code class="methodname">Session.undo</code> therefore drops the place
+        and forgets what could be taken again;
+        <code class="methodname">Session<wbr>.take_back</code> is the plain one. Two
+        consequences reach the caller. Whatever writes the document must
+        let the place go first, or it writes an empty element into a
+        file; and a command that is taken back because the stylesheet did
+        not set its result goes through
+        <code class="methodname">Session<wbr>.revoke</code>, not through
+        <code class="methodname">Session.undo</code>, so that nothing is left to
+        take again (<a class="xref" href="dev-editor.html">Chapter 12</a>).
+        <code class="function">test_moves</code> takes a lying place back, holds
+        that nothing can be taken again, and types.</p>
+</section>
+<section id="dev-session-slots" class="section">
+<h3 class="title"><span class="label">7.13.24. </span>Slots 5, 6 and 7 are the session's while one of its commands runs</h3>
+<p class="para"><span id="dev-session-slots-indexterm-1" class="indexterm"></span><code class="methodname">Session.span</code> overwrites slots 6 and
+        7, and every routine that calls it empties them when it is done:
+        the marks, <code class="methodname">Session<wbr>.marked</code> and
+        <code class="methodname">Session<wbr>.mark_<wbr>value</code>, the attributes of
+        paragraphs and the lists (through the paragraphs the selection
+        touches), <code class="methodname">Session.find</code>,
+        <code class="methodname">Session<wbr>.found_is</code>,
+        <code class="methodname">Session<wbr>.replace_<wbr>found</code> and
+        <code class="methodname">Session<wbr>.selected_<wbr>tokens</code>. Slot 5 is their
+        cursor. A caller that keeps a place of its own in one of the
+        three keeps it only across calls that are none of those, and
+        reads it back and forgets it before it asks anything else. The
+        slots for a place that must outlive a command are 2 to 4.</p>
+</section>
+<section id="dev-session-file-named" class="section">
+<h3 class="title"><span class="label">7.13.25. </span>Whether a file is the document's is asked by its name from where the document lies</h3>
+<p class="para"><span id="dev-session-file-named-indexterm-1" class="indexterm"></span><span id="dev-session-file-named-indexterm-2" class="indexterm"></span>A file's path is said two ways: by the parser, as it resolved
+        the entity, and by whoever asks, from where the document lies.
+        In a test under node the two are the same text; in a page they
+        are not. A comparison of paths
+        (<code class="methodname">Source<wbr>.has_file</code>) alone is therefore
+        right in every test under node and wrong in the browser, where a
+        file of the document is not known as one. Whatever asks "is this a file of the document" compares names
+        from where the document lies, with
+        <code class="methodname">Session<wbr>.file_<wbr>named</code>; the three commands
+        that take a name do, beside the comparison of paths.</p>
+</section>
+<section id="dev-session-rename" class="section">
+<h3 class="title"><span class="label">7.13.26. </span>rename drops the attributes, renamed keeps them, and both tell the session that the new name makes a paragraph</h3>
+<p class="para"><span id="dev-session-rename-indexterm-1" class="indexterm"></span><span id="dev-session-rename-indexterm-2" class="indexterm"></span>An element gets another name by a new element laid around it
+        and its own tags taken away, two steps between which the document
+        is not valid. <code class="methodname">Session<wbr>.rename</code> makes the
+        new element bare: a paragraph that becomes an item or a title
+        does not take the attributes of a paragraph along, which the other
+        declaration may not have.
+        <code class="methodname">Session<wbr>.renamed</code> copies them: a section
+        that becomes a section of another level is the same section. Both
+        call <code class="methodname">Session<wbr>.block</code> for the new name where
+        the old element made a paragraph. The page that would say so is
+        not set yet, and until it is the caret in the renamed paragraph
+        would be in no paragraph: the next step of a command that asks
+        <code class="methodname">Session<wbr>.block_of</code> fails, and a selection
+        taken back comes to stand beside the paragraph.
+        <span id="dev-session-rename-indexterm-3" class="indexterm"></span><code class="function">test_list_<wbr>names</code> holds it.</p>
+</section>
+</section>
+<section id="dev-session-tests" class="section">
+<h2 class="title"><span class="label">7.14. </span>The Tests That Hold It</h2>
+<p class="para"><span id="dev-session-tests-indexterm-1" class="indexterm"></span>The session is tested without a page, in
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code>, which
+      <code class="filename">tests/<wbr>run.sh</code> runs
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>). A test there opens a fixture of
+      <code class="filename">tests<span class="nb">/d</span>ata/</code> or builds a small tree, tells the
+      session what a page would tell it (the names that make paragraphs,
+      the cells, the rules), and holds the XML after each command against
+      a string. Most of them end by taking everything back and comparing
+      with the document as it was, and those that read files hold that
+      the files written are read again as the same document.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Test</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">test_session</code></td>
+<td class="entry">A session opened, used and closed leaves no memory behind.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_long_<wbr>session</code></td>
+<td class="entry">Thousands of groups with <code class="methodname">Session<wbr>.compact</code> between them: the copy is the document, memory and node numbers stop growing.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_moves</code><span id="dev-session-tests-indexterm-2" class="indexterm"></span></td>
+<td class="entry">A caret's steps by character, word and paragraph; resting at tags; where typed text stands with and without <code class="property">exact</code>; the element laid empty, dropped, typed into, taken back, revoked.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_commands</code></td>
+<td class="entry">Erasing out of several elements and over paragraphs, typing, the Enter key, each as a whole or not at all.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_marks</code>, <code class="function">test_marks_<wbr>with_<wbr>a_<wbr>value</code>, <code class="function">test_marks_<wbr>of_<wbr>a_kind</code>, <code class="function">test_paragraph_<wbr>attributes</code></td>
+<td class="entry">Marks laid and taken; the attribute of a mark; two marks that are one element, and the place for what is typed next made by parting and laying; attributes of paragraphs.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_lists</code>, <code class="function">test_list_<wbr>names</code>, <code class="function">test_items_<wbr>that_hold</code>, <code class="function">test_sections</code>, <code class="function">test_terms_<wbr>and_<wbr>references</code>, <code class="function">test_enter_<wbr>in_<wbr>a_<wbr>heading</code></td>
+<td class="entry">The commands that go through what is not valid, and that they are not taken where what they arrive at is not valid.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_tables</code>, <code class="function">test_cals_<wbr>tables</code></td>
+<td class="entry">Rows and columns come and go, the Tab key, a cell that stays; the same for a table with a head, a body and a count of its columns.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_find</code>, <code class="function">test_find_<wbr>over_<wbr>lines</code></td>
+<td class="entry">Finding on, back and round, with and without capitals; a blank as a run of white space, and text that keeps its lines.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_copied_<wbr>as_set</code>, <code class="function">test_whole_<wbr>elements_<wbr>copied</code>, <code class="function">test_paragraphs_<wbr>in_<wbr>a_line</code></td>
+<td class="entry">The text copied with and without <code class="property">flowed</code>; whole elements between elements; an element in a line that holds paragraphs.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_typed</code>, <code class="function">test_changed</code><span id="dev-session-tests-indexterm-3" class="indexterm"></span></td>
+<td class="entry">What changed since it was last asked: the text of one run, and the element and range for each kind of step.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_between</code>, <code class="function">test_around</code></td>
+<td class="entry">Every place between elements of a document of DocBook's shape, forward and back; the tags counted; an element laid around whole children and its tags taken away.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">test_random_<wbr>docbook</code><span id="dev-session-tests-indexterm-4" class="indexterm"></span></td>
+<td class="entry">Six rounds of 240 commands drawn by chance over that document: the caret anywhere, typing, marks, lists, sections, tables, undo. After each the document is valid and the files written are read again as it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Three things of the session no test of the package reaches,
+      because they need a page or files in a directory. The stamps of
+      <code class="methodname">Session<wbr>.touched</code> are held by
+      <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>.
+      <code class="methodname">Session<wbr>.protect_as</code> is held with the rule
+      that an element is a whole only while the pages show nothing of it,
+      in <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code>. And every rule of this
+      chapter that is about the engine (what
+      <code class="methodname">Session<wbr>.changes_of</code> and
+      <code class="methodname">Session<wbr>.typed</code> say) is held in the end by
+      <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code>, which compares pages; a
+      change to either routine that passes
+      <code class="function">test_changed</code> and fails there has said too
+      little.</p>
+<p class="para">A new command gets a test of its own in
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code> that holds
+      the XML it leaves and that it is taken back whole, and a place among
+      the commands <code class="function">random_<wbr>docbook</code> draws from. A new
+      command that moves the caret or changes the document is also asked
+      what it does at a place between elements
+      (<a class="xref" href="dev-session.html#dev-session-between">Section 7.4.2</a>):
+      <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> goes through all of
+      them.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-source.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. The Files a Document Was Read From</span></a><a rel="next" class="next" href="dev-spelling.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. Spelling</span></a></nav>
+</footer>
+</body>
+</html>

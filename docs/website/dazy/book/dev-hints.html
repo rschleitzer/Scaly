@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15. Hints, and the Stylesheet Made from a Document Type – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-panels.html" title="Chapter 14. The Panels">
+<link rel="next" href="dev-index.html" title="Chapter 16. The Index of a Book">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 15. Hints, and the Stylesheet Made from a Document Type</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-panels.html" title="Chapter 14. The Panels"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-index.html" title="Chapter 16. The Index of a Book"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-hints" class="chapter">
+<h1 class="title"><span class="label">Chapter 15. </span>Hints, and the Stylesheet Made from a Document Type</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>From a Processing Instruction to a Record</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-handles"><span class="label">15.2. </span>What Is Made of a Role</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain"><span class="label">15.3. </span>How the Stylesheet Is Made</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-hold"><span class="label">15.4. </span>What Must Hold: the Hints</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-after-parse"><span class="label">15.4.1. </span>The Hints Are Known Only After a Parse, and an Editor Takes Its Handles When It Is Made</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-under-hand"><span class="label">15.4.2. </span>Handles Made of Hints Lie Under Those Written by Hand</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-new"><span class="label">15.4.3. </span>A New Role or Pseudo-Attribute Is Added in Every Place That Lists Them</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-lenient"><span class="label">15.4.4. </span>Hints Laid Under Are Read Leniently, and a Role Keeps What It Can</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-json-whole"><span class="label">15.4.5. </span>DocBook's Handles Stay Whole Though Its Hints Say Much of Them Again</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-atomic"><span class="label">15.4.6. </span>What the Hints Call a Whole Is Added To, Not Replaced</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-unless-shown"><span class="label">15.4.7. </span>A Name That Is a Whole Unless Shown Stands in Both Lists</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-role-name"><span class="label">15.4.8. </span>A Role in a Line Is a Mark by the Role's Own Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-hold"><span class="label">15.5. </span>What Must Hold: the Stylesheet That Is Made</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-places"><span class="label">15.5.1. </span>Every Element Has a Rule, and Every Element That Takes Text Has a Place</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-needed"><span class="label">15.5.2. </span>What No Rule Needs Is Left Out by the Words of the Pieces</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-names"><span class="label">15.5.3. </span>No Procedure Has the Name of a Class of Flow Objects</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-capital"><span class="label">15.5.4. </span>The Made Text Uses Nothing That Needs a Language</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-ascii"><span class="label">15.5.5. </span>The Text Is ASCII and Holds No Markup</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-role"><span class="label">15.5.6. </span>A New Role Has a Form, a Place Among Blocks, and a Use in the Test</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-string"><span class="label">15.5.7. </span>A Text Shown Again Is a String</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-three"><span class="label">15.5.8. </span>Three Things Are a Rule That Cannot Be Derived</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-division"><span class="label">15.5.9. </span>What Makes Pages Is a Division, and a Sequence of Pages Is Never in One</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-page"><span class="label">15.5.10. </span>A Group That Begins a Page Begins One Though Nothing Is in It</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-meta"><span class="label">15.5.11. </span>What Is Left Out Has No Place, and the Test Must Ask With It Shown</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-head"><span class="label">15.5.12. </span>A Kept Stylesheet Is Known by the Words at Its Head</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-hints.html#dev-hints-tests"><span class="label">15.6. </span>The Tests That Hold the Two Modules</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-hints-indexterm-1" class="indexterm"></span>A document type declares what its elements may hold. It does
+    not say what they are for: that <code class="tag">b</code> is what a hand calls
+    bold, that <code class="tag">li</code> is the item of <code class="tag">ul</code>, that
+    <code class="tag">note</code> is a remark set apart. The hints say it, in
+    processing instructions of the document type (<a class="xref" href="hints.html">Chapter 19, “Hints: Tips, Roles and Icons” in <cite>User's Guide</cite></a> introduces them, <a class="xref" href="hints-reference.html">Appendix B, “The Hints: A Reference” in <cite>User's Guide</cite></a> is their reference). Two modules read
+    them. <code class="filename">web<span class="nb">/h</span>ints.mjs</code> holds them against the
+    document type and makes of them what the editor and the panels
+    already take: handles, tips, and through
+    <code class="filename">web<span class="nb">/i</span>cons.mjs</code> icons.
+    <code class="filename">web<span class="nb">/p</span>lain.mjs</code> makes of the same facts the text
+    of a stylesheet, for a document type that has none (<a class="xref" href="setup.html#setup-plain">Section 18.2, “No Stylesheet to Begin With” in <cite>User's Guide</cite></a>, <a class="xref" href="stylesheet.html#stylesheet-kept">Section 21.1, “Begin with the One That Was Made” in <cite>User's Guide</cite></a>).</p>
+<p class="para">Neither module knows a page, an editor or an engine. Both are
+    functions of what a core says about the document type it has open,
+    and both run under node as they are.</p>
+<section id="dev-hints-read" class="section">
+<h2 class="title"><span class="label">15.1. </span>From a Processing Instruction to a Record</h2>
+<p class="para"><span id="dev-hints-read-indexterm-1" class="indexterm"></span>The parser hands the processing instructions of the document
+      type on with it. <code class="methodname">Core.hints</code> gives those
+      whose target is <code class="literal">ed</code> or begins with
+      <code class="literal">ed-</code>, each as it was written, and two more
+      calls say what the hints are held against:
+      <code class="methodname">Core.elements_<wbr>declared</code> (every element
+      with its <code class="literal">content</code>, which is <code class="literal">mixed</code>,
+      <code class="literal">text</code>, <code class="literal">elements</code>,
+      <code class="literal">empty</code> or <code class="literal">any</code>, and the
+      names its content model <code class="literal">holds</code>) and
+      <code class="methodname">Core.declared_<wbr>named</code> (the attributes an
+      element of a name is declared to have, with their tokens, whether
+      one is required, and whether its value refers to an ID).</p>
+<p class="para">The way from there is three functions, each usable by
+      itself:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">parse_hint</code></dt>
+<dd class="listitem"><p class="para">One instruction, without its delimiters, to
+            <code class="literal">{ target, given, rest, wrong }</code>:
+            <code class="literal">given</code> the pseudo-attributes by name,
+            <code class="literal">wrong</code> why it could not be read. A name
+            that is not in <code class="constant">NAMES</code> is refused here,
+            and so is one said twice. No reference is resolved in a
+            value.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">read_hints</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-hints-read-indexterm-2" class="indexterm"></span>All of them, held against the document type. It answers
+            <code class="literal">{ version, elements, attributes, roles, errors,
+            warnings, passed }</code>: the tips by element (and by
+            element in a context) and by attribute (and by value), and
+            the roles as a list of records. A hint with a mistake is
+            left out and said in <code class="literal">errors</code>, a line
+            each, with the instruction as it was written before the
+            reason (<a class="xref" href="hints-reference.html#hr-checks">Section B.6, “Checks” in <cite>User's Guide</cite></a> lists them for an
+            author).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">handles_of</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-hints-read-indexterm-3" class="indexterm"></span>The roles made the options of an
+            <code class="classname">Editor</code>: <code class="literal">{ handles, left
+            }</code>, where <code class="literal">left</code> names the roles
+            nothing is made of, a line each with why.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A role is one record, and everything behind
+      <code class="function">read_hints</code> works on these:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ role, element, attribute, values, context, level, src,
+  columns, around, width, name, align, icon, preferred, tip }</code></pre>
+<p class="para"><code class="literal">attribute</code> is null for a role told by the
+      element's name alone; told by an attribute, the hints of one
+      element, one attribute and one context are laid together into one
+      record whose <code class="literal">values</code> grow. Everything else in
+      the module asks three questions of such a record and builds on
+      them throughout: is it told by the name alone
+      (<code class="code">attribute === null</code>), does it hold anywhere
+      (<code class="code">context === null</code>), and which of several is meant
+      (the local function <code class="function">chosen</code>: the preferred
+      one, else the first said).</p>
+<p class="para">After the hints one by one, <code class="function">read_hints</code>
+      looks at what the roles need of each other (a list takes an
+      element that is an item, a table reaches a row, a row takes a
+      cell, a head or a foot takes a row, a list of terms reaches a
+      term) and warns where two elements are one role in one context and
+      none is preferred. The roles of which a document type naturally
+      has several (items, headings, cells, remarks and the like) are
+      excepted from that warning by a list in the code.</p>
+<p class="para"><code class="function">hints_of</code> puts it together for a page:
+      it asks the core for the lines, for the elements, and for the
+      attributes of exactly those elements a hint names (a document type
+      of four hundred elements is not asked four hundred times), reads,
+      makes the handles, and answers the hints with
+      <code class="literal">handles</code>, <code class="literal">left</code> and
+      <code class="literal">own</code>. <code class="function">tips_of</code> makes the
+      three lookups a bar and a card take, <code class="function">lines_of</code>
+      reads the instructions out of a text that is no document type (a
+      file of hints, <a class="xref" href="hints-reference.html#hr-under">Section B.7, “Hints Laid Under a Document Type” in <cite>User's Guide</cite></a>), and
+      <code class="function">catalogue_of</code> writes all of it down as one
+      object, for whoever wants the document type as JSON.</p>
+</section>
+<section id="dev-hints-handles" class="section">
+<h2 class="title"><span class="label">15.2. </span>What Is Made of a Role</h2>
+<p class="para"><span id="dev-hints-handles-indexterm-1" class="indexterm"></span><code class="function">handles_of</code> is a translation between two
+      vocabularies that were made at different times: the handles are
+      what the editor's commands were written for (<a class="xref" href="handles.html">Chapter 20, “Handles” in <cite>User's Guide</cite></a>), the roles what a document type can say.
+      Where the editor's command asks for more than a role says, the
+      function looks it up in the declarations.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 73%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Role</th>
+<th class="entry" scope="col">What is made of it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a role in a line that is a mark</td>
+<td class="entry"><code class="literal">marks</code> under the role's own name: the element, or the element with the attribute and its values. For <code class="literal">link</code> also <code class="literal">asked</code>: the attributes the element is declared to require.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break</code>, <code class="literal">reference</code></td>
+<td class="entry"><code class="literal">line_break</code>; <code class="literal">references</code> with the attribute that is declared to refer, and every element that is a reference in <code class="literal">atomic</code>. <code class="literal">footnote</code> makes no handle: it comes in from the catalogue. These three are the constant <code class="constant">NO_MARKS</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code>, <code class="literal">codeblock</code></td>
+<td class="entry"><code class="literal">paragraph</code> (one, told by its name); <code class="literal">verbatim</code> (all of them).</td>
+</tr>
+<tr class="row"><td class="entry">the two lists, <code class="literal">list<span class="nb">-i</span>tem</code></td>
+<td class="entry"><code class="literal">lists</code> under the handles <code class="constant">LISTS</code> names, "bullets" and "numbers": the list, the item the list takes (one said for that list before one said anywhere), and <code class="literal">holds</code> where the item holds elements alone.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-t</span>erms</code>, <code class="literal">term</code>, <code class="literal">definition</code></td>
+<td class="entry"><code class="literal">entries</code>, where an element of the list holds a term and a definition; else it is left.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code> and its parts</td>
+<td class="entry"><code class="literal">table</code>: the rows the table's children, or those of one element between that is neither head nor foot (<code class="literal">body</code>); <code class="literal">around</code>, <code class="literal">columns</code>, <code class="literal">column</code>, <code class="literal">column_name</code> where said; <code class="literal">paragraphs</code> where a cell takes the paragraph.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading</code></td>
+<td class="entry">With a context: <code class="literal">sections</code> (one title, the contexts as levels, by number or as a ladder by depth) and <code class="literal">enter</code>. Every heading: <code class="literal">roles</code>, for whoever reads the page to a user.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">caption</code>, <code class="literal">term</code></td>
+<td class="entry"><code class="literal">blocks</code>: a paragraph whatever the pages say; a caption also in <code class="literal">enter</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">meta</code></td>
+<td class="entry">Where it may stand in mixed content: <code class="literal">atomic</code> and <code class="literal">unless_<wbr>shown</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quote</code>, <code class="literal">image</code>, <code class="literal">figure</code></td>
+<td class="entry">Nothing: read, checked, kept in <code class="literal">roles</code>, and said in <code class="literal">left</code>. The stylesheet that is made uses them.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-hints-plain" class="section">
+<h2 class="title"><span class="label">15.3. </span>How the Stylesheet Is Made</h2>
+<p class="para"><span id="dev-hints-plain-indexterm-1" class="indexterm"></span><span id="dev-hints-plain-indexterm-2" class="indexterm"></span><code class="function">plain_<wbr>sheet</code> takes the elements, their
+      attributes, the hints and the name of the document element, and
+      answers <code class="literal">{ text, left, made }</code>: one file of
+      DSSSL, what nothing was made of, and how many elements were set
+      by a role, as text, as elements, as nothing.
+      <code class="function">plain_of</code> asks a core for the four and calls
+      it. What the result looks like and what an author does with it is
+      in <a class="xref" href="stylesheet.html#stylesheet-kept">Section 21.1, “Begin with the One That Was Made” in <cite>User's Guide</cite></a> and <a class="xref" href="stylesheet.html#stylesheet-whole">Section 21.2, “What It Makes of a Whole Document” in <cite>User's Guide</cite></a>; here is how it comes about. The
+      function works in four stages.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The elements are sorted by what the document type lets them be</dt>
+<dd class="listitem"><p class="para">Several fixed points over the content models, each a
+            loop that runs until nothing more is added. What is a
+            table: the elements with the roles, and
+            <code class="code">parts</code>, what may stand between a table and its
+            rows. Where an element can stand: <code class="code">in_line</code> and
+            <code class="code">among</code> grow from the holders of each element,
+            and <code class="code">stands(name)</code> answers
+            <code class="literal">'line'</code>, <code class="literal">'block'</code> or
+            <code class="literal">'both'</code>. What the document is as a whole:
+            <code class="code">sectioned</code> (the contexts of headings),
+            <code class="code">above</code> (what holds such, at any depth),
+            <code class="code">numbered</code>, <code class="code">divisions</code> and
+            <code class="code">chapters</code> (<a class="xref" href="dev-hints.html#dev-hints-plain-division">Section 15.5.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Every element gets its rules</dt>
+<dd class="listitem"><p class="para"><code class="code">rule(name, context)</code> is called once for
+            every element with no context, and once more for every
+            context a role of it names, for every holder in which a
+            heading is the heading of what holds sections, and for a
+            title on the title page. It asks <code class="code">form(name, role,
+            context, said)</code> what the element is by a role, or
+            with a role of null by what it holds, and gets
+            <code class="literal">{ section, lines, word }</code>: the part of
+            the file the rule goes into, the rule's body, and what a
+            comment calls it. Roles told by the value of an attribute
+            become the branches of one <code class="literal">cond</code>, and
+            what the element is without any of them the last.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What the rules share is said in pieces</dt>
+<dd class="listitem"><p class="para">The body of the file is a list of pieces in the order
+            they will stand: <code class="code">head</code> (a heading in a
+            comment), <code class="code">define(defines, ...lines)</code> (a piece
+            of DSSSL with the names it defines),
+            <code class="code">define_<wbr>under</code> (the same without an empty line
+            before it), <code class="code">put(section)</code> and
+            <code class="code">put_by</code> (the rules of a part). A piece that has
+            no names stands always: the page, the root rule.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What nothing needs is left out</dt>
+<dd class="listitem"><p class="para">The words of all rules are collected, then every piece
+            that defines one of them is taken with its own words, until
+            nothing more is taken (<a class="xref" href="dev-hints.html#dev-hints-plain-needed">Section 15.5.2</a>). A heading in a comment
+            is written only over something. So a document type without
+            a list gets a file without a line about lists.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Those rules of the memo of the user's book that are one line,
+      with its hints laid under, as a few lines of node that call
+      <code class="function">plain_of</code> printed them when this was
+      written:</p>
+<pre class="screen">
+(element item (item))
+(element subject (heading 1))
+(element (section title) (section-heading (+ 1 (nested "section"))))
+(element title (caption))
+(element memo (division))
+(element section (division))
+(element note (process-children))
+(element see (reference "to"))</pre>
+<p class="para">Eight of its thirteen elements are set by a role, one as
+      text, three as elements and one as nothing; the file has some six
+      hundred lines, nearly all of them the procedures these rules
+      call.</p>
+<p class="para"><code class="function">unruled</code> goes the other way: given the
+      text of a stylesheet (every file of it) and the names a document
+      type declares, it says which have no rule. It reads no DSSSL; it
+      takes out comments and strings and looks for <code class="literal">(element
+      name</code> and <code class="literal">(element (... name)</code> in
+      whatever mode, and answers null where a
+      <code class="literal">default</code> rule stands outside of every mode,
+      because then nothing is lacking.</p>
+</section>
+<section id="dev-hints-hold" class="section">
+<h2 class="title"><span class="label">15.4. </span>What Must Hold: the Hints</h2>
+<section id="dev-hints-after-parse" class="section">
+<h3 class="title"><span class="label">15.4.1. </span>The Hints Are Known Only After a Parse, and an Editor Takes Its Handles When It Is Made</h3>
+<p class="para"><span id="dev-hints-after-parse-indexterm-1" class="indexterm"></span>The hints are part of the document type, so a core has them
+        once it has opened a document. The handles they make are
+        options of the constructor of an
+        <code class="classname">Editor</code>, and that constructor opens
+        nothing. A page that wants both therefore opens the document
+        twice: once in the core alone, to ask
+        <code class="function">hints_of</code>, then it makes its editor with
+        what came of it, and the editor's
+        <code class="methodname">Editor.open</code> opens the document
+        again.</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">const</span> opened = <span class="k">await</span> core.open(name, { declaration });
+<span class="k">const</span> hints = opened.status === <span class="n">0</span> ? <span class="k">await</span> hints_of(core, { under }) : <span class="n">null</span>;
+<span class="k">const</span> handles = { ...hints?.handles, ...by_hand };
+<span class="k">const</span> editor = <span class="k">new</span> Editor({ core, engine, prolog, stylesheet, ...handles });
+<span class="k">await</span> editor.open(name);</code></pre>
+<p class="para">The obvious order (make the editor, open, then ask for the
+        hints) gives an editor that has none of them, and nothing
+        says so: the bar has no button, the Enter key in a heading does
+        what it does without <code class="literal">enter</code>. The handles an
+        editor has are those of the moment it was made; when a document
+        type changes under an open document, the application reads the
+        document again and makes the stylesheet again, but its editor
+        keeps the handles it began with (<a class="xref" href="dev-app-page.html">Chapter 19</a>).</p>
+</section>
+<section id="dev-hints-under-hand" class="section">
+<h3 class="title"><span class="label">15.4.2. </span>Handles Made of Hints Lie Under Those Written by Hand</h3>
+<p class="para"><span id="dev-hints-under-hand-indexterm-1" class="indexterm"></span>Where a page has handles from two sources, what was written
+        by hand wins, key by key; and in the handles that are maps of
+        names (<code class="literal">marks</code>, <code class="literal">lists</code>,
+        <code class="literal">roles</code>, <code class="literal">asked</code>,
+        <code class="literal">enter</code>) name by name, so that the two are
+        laid together and not one in the place of the other. The
+        application does it so (<a class="xref" href="dev-app-page.html">Chapter 19</a>), and
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> makes its editor for
+        DocBook the same way; <a class="xref" href="hints-reference.html#hr-handles">Section B.8, “Hints and Handles Together” in <cite>User's Guide</cite></a> says it to
+        an author.</p>
+<p class="para">A file of handles is the more exact of the two: it can name
+        what no role says (<code class="literal">inline</code>,
+        <code class="literal">spelling</code>, an attribute that goes in steps),
+        and it was written by somebody who tried it. Hints that took
+        its place would change an editor that worked.</p>
+</section>
+<section id="dev-hints-new" class="section">
+<h3 class="title"><span class="label">15.4.3. </span>A New Role or Pseudo-Attribute Is Added in Every Place That Lists Them</h3>
+<p class="para"><span id="dev-hints-new-indexterm-1" class="indexterm"></span>The vocabulary is small and is written down several times, on
+        purpose: each place does something else with it. A new
+        pseudo-attribute, or a new role, goes through this list.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="filename">web<span class="nb">/h</span>ints.mjs</code>:
+            <code class="constant">NAMES</code> for a pseudo-attribute (and
+            <code class="constant">OF_ROLES</code> where it is said of some
+            roles alone), <code class="constant">ROLES</code> for a role, in the
+            place in its list where a bar is to show it. Its checks in
+            <code class="function">read_hints</code>: what kind of element it
+            may be said of, whether it may be told by an attribute,
+            what it needs of other roles, and whether several of it in
+            one context are a mistake. Then either a handle in
+            <code class="function">handles_of</code> or a line in
+            <code class="literal">left</code>; a role that is read and of which
+            nothing is said is a role an author believes to
+            work.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">web<span class="nb">/i</span>cons.mjs</code>: a picture in
+            <code class="constant">ICONS</code> under the role's name.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">web<span class="nb">/p</span>lain.mjs</code>: its form in
+            <code class="code">form()</code>, and the rest of <a class="xref" href="dev-hints.html#dev-hints-plain-role">Section 15.5.6</a>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code>: the two
+            numbers of roles it holds (eleven in a line, twenty-two of
+            paragraphs and around them), a case for each new check
+            among its mistakes, and what the handles become.</p>
+</li>
+<li class="listitem"><p class="para">The user's book. The message for a name that is no
+            role lists every role, and the book prints it twice as the
+            output of an example: in
+            <code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>hints/<wbr>expected/<wbr>mistakes.out</code>
+            and
+            <code class="filename">book<span class="nb">/e</span>xamples/<wbr>25-<wbr>hints-<wbr>reference/<wbr>expected/<wbr>reference.out</code>.
+            Both change with <code class="constant">ROLES</code> and are
+            recorded anew with <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>
+            (<a class="xref" href="dev-books.html">Chapter 25</a>), and the reference of the
+            roles (<a class="xref" href="hints-reference.html#hr-roles">Section B.5, “Roles” in <cite>User's Guide</cite></a>) gets its entry.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code>, where
+            DocBook has an element for it (<a class="xref" href="dev-dtd.html">Chapter 20</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">The version of the vocabulary is the constant
+        <code class="constant">VERSION</code>, 1. A reader that meets a name it
+        does not know refuses that one hint and keeps the rest, and one
+        that meets another version says so as an error and reads the
+        hints all the same, as far as it can.</p>
+</section>
+<section id="dev-hints-lenient" class="section">
+<h3 class="title"><span class="label">15.4.4. </span>Hints Laid Under Are Read Leniently, and a Role Keeps What It Can</h3>
+<p class="para"><span id="dev-hints-lenient-indexterm-1" class="indexterm"></span>Hints written for one document type are held strictly:
+        whatever names an element or an attribute that is not declared
+        is an error. Hints laid under a document type that says nothing
+        itself (DocBook's, under whatever version or variant of
+        DocBook a document has) are read with <code class="literal">lenient</code>:
+        a hint about what is not declared there is passed over and
+        counted in <code class="literal">passed</code>, and
+        <code class="function">hints_of</code> says <code class="literal">own:
+        false</code>.</p>
+<p class="para">The fine point is a role that names an attribute or an
+        element the document type has not: <code class="literal">align</code> of
+        a cell, where this variant's cell has no such attribute.
+        Leniently, the one name is dropped and counted, and
+        <em class="emphasis">the role stays</em> (the object
+        <code class="code">names</code> and the list <code class="code">undeclared</code> in
+        <code class="function">read_hints</code>). Passing the whole hint over
+        instead takes the cell's role away, and the row then takes no
+        element that is a cell: no table in the handles, and rows
+        without cells in the stylesheet that is made, all for an
+        alignment.</p>
+<p class="para">Leniency is for that one caller. What is wrong in itself
+        (a name the vocabulary has not, a role that is none, a value an
+        attribute is not declared to take, a break that is not EMPTY)
+        is an error in both readings. And the hints of DocBook are held
+        strictly where it counts: <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code>
+        reads <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code> against
+        <code class="filename">docbook/<wbr>dazy.dtd</code> with nothing passed over,
+        no error and no warning, and leniently against the small
+        document type of the fixtures, where much is passed over and
+        nothing is wrong.</p>
+</section>
+<section id="dev-hints-json-whole" class="section">
+<h3 class="title"><span class="label">15.4.5. </span>DocBook's Handles Stay Whole Though Its Hints Say Much of Them Again</h3>
+<p class="para"><span id="dev-hints-json-whole-indexterm-1" class="indexterm"></span><span id="dev-hints-json-whole-indexterm-2" class="indexterm"></span><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> and
+        <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code> overlap: the
+        paragraph, the lists, the table, the list of terms, the
+        reference, the sections and three of the marks are in both.
+        Neither is made from the other, and the JSON is not cut down to
+        what the hints do not say: most tests under node give the JSON
+        to their editors directly, with no hints read at all, and a
+        file that needed the hints to be whole would make each of them
+        read both.</p>
+<p class="para">So a change to one is made in the other, and
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> is what notices when
+        it was not: it holds the handles the hints make against the
+        file: the paragraph, the lists, <code class="literal">enter</code>, the
+        marks, the title of the sections; and against DocBook's own
+        document type the table, the entries and the reference, key for
+        key, and that whatever the hints call a whole is one in the
+        file too or is among <code class="literal">unless_<wbr>shown</code>. <a class="xref" href="dev-dtd.html">Chapter 20</a> has the two files themselves.</p>
+</section>
+<section id="dev-hints-atomic" class="section">
+<h3 class="title"><span class="label">15.4.6. </span>What the Hints Call a Whole Is Added To, Not Replaced</h3>
+<p class="para"><span id="dev-hints-atomic-indexterm-1" class="indexterm"></span>The hints make <code class="literal">atomic</code> (every reference,
+        and what is said about the document where it can stand in a
+        line) and <code class="literal">unless_<wbr>shown</code> for the second kind
+        (a whole only while the pages show nothing of it; <a class="xref" href="dev-editor.html">Chapter 12</a>). A page has reasons of its own to call
+        elements wholes: the application does it for every element
+        declared EMPTY where no handles were written for a document
+        (<a class="xref" href="dev-app-page.html">Chapter 19</a>). Such a page joins its names
+        with those of the hints. A page that sets
+        <code class="literal">atomic</code> only where it is undefined, as was
+        natural while no hint made it, drops its own names for every
+        document type with a reference.</p>
+<p class="para"><code class="function">handles_of</code> itself builds the list in
+        two places and joins there too (a reference first, then what is
+        said about the document); a third source inside the function
+        does the same.</p>
+</section>
+<section id="dev-hints-unless-shown" class="section">
+<h3 class="title"><span class="label">15.4.7. </span>A Name That Is a Whole Unless Shown Stands in Both Lists</h3>
+<p class="para"><span id="dev-hints-unless-shown-indexterm-1" class="indexterm"></span><code class="literal">unless_<wbr>shown</code>
+        makes no element a whole. It says of a name that
+        <em class="emphasis">is</em> in <code class="literal">atomic</code> that the
+        pages are asked first. <code class="function">handles_of</code> writes
+        the names it finds of that kind into both lists, and
+        <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> has
+        <code class="tag">indexterm</code> in both. Every reader counts on it, each in
+        its own way. The application takes from
+        <code class="literal">unless_<wbr>shown</code> only the names it also finds in
+        <code class="literal">atomic</code>, tells the core the other names of
+        <code class="literal">atomic</code> at once and asks the pages for these
+        (<a class="xref" href="dev-editor.html#dev-editor-shown">Section 12.6.9</a>);
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> and
+        <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code> do as it does, and the
+        last stops where the handles do not name <code class="tag">indexterm</code>
+        among the wholes. <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>
+        tells the core every name of <code class="literal">atomic</code> and never
+        asks the pages: for it an index term is a whole because it
+        stands in that list.
+        <code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code> does the same, and
+        for its round with the terms shown takes <code class="tag">indexterm</code>
+        out of the list by hand before it makes its editor, the one
+        place where the name is left out on purpose.</p>
+<p class="para">A name taken out of <code class="literal">atomic</code> because
+        <code class="literal">unless_<wbr>shown</code> seems to say enough is therefore
+        no whole anywhere: the application never asks the pages about
+        it, and in the tests a step goes into every index term of the
+        fixtures. A new name of the kind goes into both lists, in the
+        hints by its role and in the file by hand.
+        <code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> holds the half that can
+        be held from the two files: whatever the hints call a whole is
+        one in the file too or is among those the hints say are wholes
+        unless shown, and every name the file says so of, the hints say
+        so of. That such a name is in <code class="literal">atomic</code> of the
+        file only <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code> says, and
+        only of the index term.</p>
+</section>
+<section id="dev-hints-role-name" class="section">
+<h3 class="title"><span class="label">15.4.8. </span>A Role in a Line Is a Mark by the Role's Own Name</h3>
+<p class="para"><span id="dev-hints-role-name-indexterm-1" class="indexterm"></span>The handle a role in a line makes has the role's name:
+        <code class="literal">bold</code>, <code class="literal">sub</code>,
+        <code class="literal">code</code>. Three things rely on that name and on
+        nothing else: <code class="function">icons_of</code> finds the editor's
+        mark for a role by it and gives it to the bar as what
+        <code class="methodname">Editor<wbr>.toggle</code> takes; the application
+        lays the marks of the hints under those written by hand by it;
+        and the clipboard carries bold and italic in and out by
+        it.</p>
+<p class="para">It also means that two handles may come to be one element:
+        DocBook's handles written by hand call
+        <code class="tag">subscript</code> by its own name among
+        <code class="literal">inline</code>, and the hints call it
+        <code class="literal">sub</code>. Code of the editor that goes through
+        all handles must expect to meet an element twice (<a class="xref" href="dev-editor.html">Chapter 12</a>); a handle of the hints is not renamed
+        to avoid it.</p>
+</section>
+</section>
+<section id="dev-hints-plain-hold" class="section">
+<h2 class="title"><span class="label">15.5. </span>What Must Hold: the Stylesheet That Is Made</h2>
+<p class="para">What a stylesheet must do so that its pages can be edited is
+      the subject of <a class="xref" href="stylesheet.html">Chapter 21, “What a Stylesheet Must Do” in <cite>User's Guide</cite></a>, and what the engine
+      and the parser of a stylesheet do not take is in <a class="xref" href="dev-print.html">Chapter 21</a>. The made stylesheet is held to all of it.
+      The sections here are where <code class="filename">web<span class="nb">/p</span>lain.mjs</code>
+      meets those rules, and what is its own.</p>
+<section id="dev-hints-plain-places" class="section">
+<h3 class="title"><span class="label">15.5.1. </span>Every Element Has a Rule, and Every Element That Takes Text Has a Place</h3>
+<p class="para"><span id="dev-hints-plain-places-indexterm-1" class="indexterm"></span>The made stylesheet has exactly one rule without a context
+        for every element declared, and each element that takes text
+        makes its own paragraph or its own sequence in its own rule, so
+        that it has a place on the page while it is empty. An element
+        that holds paragraphs makes no paragraph in its own rule: a
+        line the stylesheet writes for it (the mark of an item that
+        begins with a list, the word over a remark, a line of the
+        contents) is made in a mode (<code class="literal">mark<span class="nb">-a</span>lone</code>,
+        <code class="literal">note<span class="nb">-w</span>ord</code>, <code class="literal">contents<span class="nb">-l</span>ine</code>),
+        or the engine names that element as one a paragraph was made
+        for, and it is a paragraph to the editor though it takes no
+        text. And every
+        sequence of pages ends with <code class="literal">pages<span class="nb">-e</span>nd</code>, a
+        paragraph of no height, without which an empty element at the
+        end has no place and an empty document no page.</p>
+<p class="para">For the items of a list this takes one device that every
+        new procedure must know. A paragraph that may be the first
+        thing in an item carries the item's mark in its own first line:
+        its rule has the two lines <code class="code">first-<wbr>line-<wbr>start-<wbr>indent:
+        (mark<span class="nb">-h</span>ang)</code> and <code class="code">(mark<span class="nb">-h</span>ere)</code>, which are
+        nothing anywhere else. A rule gets them through
+        <code class="code">mark_lines(name)</code>, a shared procedure through the
+        constant <code class="code">marked</code>, and <code class="code">carries(name)</code>
+        says of which elements this is true, for the list
+        <code class="literal">%item<span class="nb">-p</span>aragraphs%</code> that tells an item whether
+        its first child brings the mark or the mark needs a line of its
+        own.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>plain.mjs</code> holds it for six
+        document types: a rule for every element and for nothing else,
+        the document set without a message, and for every element that
+        takes text a place in a document made for it, once without
+        content and once with a text. Then an editor types, splits and
+        joins on those pages, with an engine that sets anew and with
+        one that keeps.</p>
+</section>
+<section id="dev-hints-plain-needed" class="section">
+<h3 class="title"><span class="label">15.5.2. </span>What No Rule Needs Is Left Out by the Words of the Pieces</h3>
+<p class="para"><span id="dev-hints-plain-needed-indexterm-1" class="indexterm"></span>Whether a piece is written is decided by words. The set
+        <code class="code">needed</code> begins with every word of the bodies of the
+        rules and of the pieces without names; a piece that defines a
+        word of the set is taken and its own words are added; and so on
+        until nothing is added. A word is what the local function
+        <code class="code">words</code> finds between white space, parentheses and
+        apostrophes, with strings and comments taken out first.</p>
+<p class="para">Two things follow for whoever writes a piece. A variable of
+        a piece must not have the name of a procedure another piece
+        defines: a <code class="literal">let</code> that binds
+        <code class="literal">item</code> takes the piece that defines
+        <code class="literal">(item)</code> into a stylesheet without lists, and
+        the language server then calls that procedure unused. And the
+        names of the elements must not count: a rule gives the set its
+        body (<code class="literal">needs</code>), not its first line, because a
+        document type has elements called <code class="tag">item</code>,
+        <code class="tag">term</code> and <code class="tag">note</code>, and those are names of
+        procedures here.</p>
+<p class="para">The test holds both from the outside: the language server
+        for DSSSL finds no problem in any of the stylesheets made
+        (where the engine's directory has one), an unused definition
+        being one of the things it reports; and the stylesheet of the
+        letter without hints has no heading, no mark and no table row
+        in it.</p>
+</section>
+<section id="dev-hints-plain-names" class="section">
+<h3 class="title"><span class="label">15.5.3. </span>No Procedure Has the Name of a Class of Flow Objects</h3>
+<p class="para"><span id="dev-hints-plain-names-indexterm-1" class="indexterm"></span>A procedure named <code class="literal">table</code>,
+        <code class="literal">table<span class="nb">-p</span>art</code> or <code class="literal">rule</code> hides
+        the class of that name: the engine stops at the
+        <code class="literal">make</code> with "is not the name of any flow
+        object class", and the language server says nothing. The
+        procedures of a table are therefore
+        <code class="literal">the<span class="nb">-t</span>able</code>, <code class="literal">the<span class="nb">-r</span>ows</code>,
+        <code class="literal">the<span class="nb">-r</span>ow</code>, <code class="literal">the<span class="nb">-c</span>ell</code> and
+        <code class="literal">the<span class="nb">-t</span>ext<span class="nb">-c</span>ell</code>. A procedure named after a
+        role is checked against the classes before it is given that
+        name; <code class="literal">paragraph</code>, <code class="literal">sequence</code>,
+        <code class="literal">link</code>, <code class="literal">score</code> and
+        <code class="literal">leader</code> are others the made text
+        uses.</p>
+</section>
+<section id="dev-hints-plain-capital" class="section">
+<h3 class="title"><span class="label">15.5.4. </span>The Made Text Uses Nothing That Needs a Language</h3>
+<p class="para"><span id="dev-hints-plain-capital-indexterm-1" class="indexterm"></span>The word over a remark is the name of its element with a
+        capital. <code class="literal">char<span class="nb">-u</span>pcase</code> would make it, and stops
+        the engine with "no current language": the procedures that
+        compare or change the case of characters need a language the
+        stylesheet defined, and this one defines none. The procedure
+        <code class="literal">capital</code> goes through the twenty-six letters
+        instead. The same holds for anything else that would sort or
+        fold text; <a class="xref" href="dev-print.html">Chapter 21</a> has more of this
+        kind.</p>
+</section>
+<section id="dev-hints-plain-ascii" class="section">
+<h3 class="title"><span class="label">15.5.5. </span>The Text Is ASCII and Holds No Markup</h3>
+<p class="para"><span id="dev-hints-plain-ascii-indexterm-1" class="indexterm"></span>A stylesheet is read as SGML. A less-than sign before a
+        letter or an ampersand before one is markup wherever it stands,
+        in a string as in a comment, and a comment that happens to end
+        swallows what follows without a message. What comes from
+        outside (names of elements and attributes, values, tips) is
+        therefore never written as it is. It goes through
+        <code class="code">str</code> where it becomes a string of DSSSL (a quote
+        and a backslash escaped; a less-than sign, an ampersand and
+        whatever is beyond ASCII by its number) or through
+        <code class="code">plainly</code> where it becomes a comment (no markup, no
+        two hyphens in the comment at the head, ASCII).</p>
+<p class="para">The test reads every made text for it: no character beyond
+        ASCII, nothing that begins a tag or a reference outside the
+        document type declaration, no two hyphens in the first comment,
+        and no line longer than 120 characters. A value with an
+        ampersand, a less-than sign and an accented letter is among its
+        cases.</p>
+</section>
+<section id="dev-hints-plain-role" class="section">
+<h3 class="title"><span class="label">15.5.6. </span>A New Role Has a Form, a Place Among Blocks, and a Use in the Test</h3>
+<p class="para"><span id="dev-hints-plain-role-indexterm-1" class="indexterm"></span>In <code class="filename">web<span class="nb">/p</span>lain.mjs</code> a role is known in up
+        to four places. <code class="code">form()</code> has its case: the part of
+        the file, the body of the rule, the word for the comment, and a
+        <code class="literal">break</code> out of the switch where the element
+        cannot be that (a caption that takes no text), which sets it by
+        what it holds. Where the role makes a block of its own of an
+        element that holds elements, it is in <code class="code">block_<wbr>roles</code>,
+        so that <code class="code">begins_<wbr>block</code> is true and what is in it is
+        not taken for a piece of the line around it. Where its rule
+        makes a paragraph or must not carry an item's mark, it is in
+        one of the lists of <code class="code">carries</code>. And the report of
+        <code class="filename">tests/<wbr>web/<wbr>plain.mjs</code>, the document type
+        written there that uses every role of a paragraph and of a
+        line, gets an element with it.</p>
+<p class="para"><code class="literal">footnote</code>, <code class="literal">definition</code>
+        and <code class="literal">note</code> show why the second matters. A
+        footnote stands in a line, but what it holds is not in that
+        line: the procedure <code class="literal">in<span class="nb">-l</span>ine?</code> walks up from
+        an element and stops with false at the first of
+        <code class="literal">%block-<wbr>elements%</code>. Without the footnote
+        there, the paragraphs of a footnote were pieces of the line
+        that calls it.</p>
+</section>
+<section id="dev-hints-plain-string" class="section">
+<h3 class="title"><span class="label">15.5.7. </span>A Text Shown Again Is a String</h3>
+<p class="para"><span id="dev-hints-plain-string-indexterm-1" class="indexterm"></span>The heading of a section stands in the contents, at the head
+        of its pages, and where a reference names it. In all three
+        places the made stylesheet writes it as a string
+        (<code class="literal">text<span class="nb">-o</span>f</code>, <code class="literal">heading<span class="nb">-t</span>ext</code>,
+        <code class="literal">called</code>) and never processes the heading a
+        second time. <code class="literal">text<span class="nb">-o</span>f</code> leaves out what is in
+        <code class="literal">%unsaid%</code>: the footnotes and what is said
+        about the document.</p>
+<p class="para">It costs something (a word set in italics in a heading is
+        upright in the contents) and it buys three things. No
+        footnote is called twice (processed again, a footnote in a
+        title is called at every showing). No reference is resolved into a text
+        that holds a reference (the engine stops at a loop). And no
+        mark of the document stands in a line the stylesheet wrote, so
+        every character of the document has one place (<a class="xref" href="stylesheet.html#stylesheet-twice">Section 21.10, “Text Shown More Than Once” in <cite>User's Guide</cite></a>). The stylesheets for DocBook pay
+        for the marks with a mode of their own (<a class="xref" href="dev-print.html">Chapter 21</a>); here the simple way was taken on
+        purpose, and a new place that shows a title again uses the
+        three procedures. The test holds that the footnote in the title
+        of its manual is said once, at the foot of the title page, and
+        not at the head of the pages.</p>
+</section>
+<section id="dev-hints-plain-three" class="section">
+<h3 class="title"><span class="label">15.5.8. </span>Three Things Are a Rule That Cannot Be Derived</h3>
+<p class="para"><span id="dev-hints-plain-three-indexterm-1" class="indexterm"></span>A document type with hints says what a heading is and what a
+        section. It does not say three things a document as a whole
+        needs, and for each the module has a rule and a way for the
+        author to say otherwise.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">What is a chapter</dt>
+<dd class="listitem"><p class="para">By default what holds sections, has no role of its
+              own, and stands in something that holds such. It cannot
+              be told from a section by its heading: a chapter whose
+              title the hints give a level looks exactly like the first
+              level of the sections of an article. So it is the
+              parameter <code class="literal">%chapters%</code> at the head of
+              the file, and the manual of the test leaves the title of
+              its chapter unhinted to get chapters.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">How a section is counted</dt>
+<dd class="listitem"><p class="para">Among the elements of its name in what holds it
+              (<code class="literal">child-<wbr>number</code> in
+              <code class="literal">section-<wbr>number</code>). Counted among all
+              that have numbers, a preface before the first chapter
+              would make that chapter the second; counted by name, a
+              preface and an appendix are both "1" beside chapter 1.
+              Neither is right for every document type, and the one
+              that keeps the chapters right was taken.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Whether there are contents</dt>
+<dd class="listitem"><p class="para">From so many sections on:
+              <code class="literal">%contents<span class="nb">-f</span>rom%</code>, with
+              <code class="literal">%contents-<wbr>depth%</code> for how deep.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A change to one of the three defaults changes the pages of
+        every document that is set with a made stylesheet nobody kept.
+        The test sets its manual with four parameters switched, one at
+        a time: without numbers, without contents, without chapters on
+        pages of their own, and with what is said about the document
+        shown.</p>
+</section>
+<section id="dev-hints-plain-division" class="section">
+<h3 class="title"><span class="label">15.5.9. </span>What Makes Pages Is a Division, and a Sequence of Pages Is Never in One</h3>
+<p class="para"><span id="dev-hints-plain-division-indexterm-1" class="indexterm"></span><span id="dev-hints-plain-division-indexterm-2" class="indexterm"></span>The elements that have a number and a line in the contents
+        are <code class="code">numbered</code>. Those of them that hold elements
+        alone, stand among paragraphs and have <em class="emphasis">no role at
+        all</em> are <code class="code">divisions</code>: their rule is
+        <code class="literal">(division)</code>, and the root rule lets the
+        document element make its pages itself where it is one of
+        <code class="literal">%divisions%</code>. An element that has any role,
+        or is told what it is by an attribute, is no division: its rule
+        may be a branch that is not reached, and then nothing of the
+        document would be on a page.</p>
+<p class="para">A division makes a sequence of pages only where nothing
+        above it has made one. The procedure <code class="literal">unpaged?</code>
+        is true of the document and of a chapter directly in a division
+        that is itself unpaged; everywhere else
+        <code class="literal">(division)</code> is <code class="literal">(process-<wbr>children)</code>.
+        The engine takes no sequence of pages inside another, and a
+        document type lets a chapter stand in a part, a part in a book,
+        and all three be the document element of some document.</p>
+</section>
+<section id="dev-hints-plain-page" class="section">
+<h3 class="title"><span class="label">15.5.10. </span>A Group That Begins a Page Begins One Though Nothing Is in It</h3>
+<p class="para"><span id="dev-hints-plain-page-indexterm-1" class="indexterm"></span>What follows the title page begins on a new page. The two
+        obvious ways both make an empty page. A group with
+        <code class="code">break-<wbr>before: 'page</code> around the contents begins a
+        page even where the document has no contents, and so does one
+        around an element that is left out. And
+        <code class="code">break-<wbr>after: 'page</code> on the title page makes a page
+        where nothing follows in its sequence, on which
+        <code class="literal">pages<span class="nb">-e</span>nd</code> then lands.</p>
+<p class="para">So the title page does not end its page.
+        <code class="literal">with<span class="nb">-c</span>ontents</code> walks the children with a flag
+        <code class="literal">turn?</code> that is set behind the title page and
+        used up by the next thing that is really set: that one is laid
+        into the group that begins a page
+        (<code class="literal">on<span class="nb">-n</span>ew<span class="nb">-p</span>age</code>). What is not set (no
+        element, or one of <code class="literal">%fronts%</code> that is left
+        out: <code class="literal">not<span class="nb">-s</span>et?</code>) is processed without the group
+        and leaves the flag standing, and the contents take it only
+        where there are contents. The test holds the number of pages of
+        the manual with contents and without.</p>
+</section>
+<section id="dev-hints-plain-meta" class="section">
+<h3 class="title"><span class="label">15.5.11. </span>What Is Left Out Has No Place, and the Test Must Ask With It Shown</h3>
+<p class="para"><span id="dev-hints-plain-meta-indexterm-1" class="indexterm"></span>An element with the role <code class="literal">meta</code> is set only
+        where <code class="literal">%show<span class="nb">-m</span>eta%</code> is true; left out, it and
+        everything that stands in such elements alone is on no page.
+        That is right, and it is the one case in which "every element
+        that takes text has a place" does not hold. The test therefore
+        works out which elements are hidden (its function
+        <code class="function">hidden_of</code>: the elements of the role, and
+        what has no other holder), asks the places of those with a
+        second stylesheet in which the parameter is switched on, and
+        holds for the first that they are on no page. A new role that
+        hides something needs the same pair, or the check of places
+        fails for a reason that is none, or passes while a rule is
+        broken.</p>
+</section>
+<section id="dev-hints-plain-head" class="section">
+<h3 class="title"><span class="label">15.5.12. </span>A Kept Stylesheet Is Known by the Words at Its Head</h3>
+<p class="para"><span id="dev-hints-plain-head-indexterm-1" class="indexterm"></span><span id="dev-hints-plain-head-indexterm-2" class="indexterm"></span>Once an author keeps the made stylesheet it is a file like
+        any other, and the document type may go on. The application
+        then says which elements the file has no rule for
+        (<code class="function">unruled</code>, <a class="xref" href="stylesheet.html#stylesheet-type">Section 21.3, “When the Document Type Goes On” in <cite>User's Guide</cite></a>), but only for a stylesheet that
+        was made here: one of another hand is not asked, because its
+        author may have meant a <code class="literal">default</code> rule in a
+        mode, or an element without a rule. It knows such a file by the
+        words "made by dazy from the document type" in the comment at
+        its head, which <code class="function">plain_<wbr>sheet</code> writes and the
+        page looks for (<a class="xref" href="dev-app-page.html">Chapter 19</a>). The two are in
+        different files and nothing but this section ties them: a
+        change to the wording of the head is a change to that
+        expression, and stylesheets kept before the change must still
+        be known.</p>
+<p class="para">Until it is kept the made stylesheet is no file at all. It
+        lies in the memory of the core and of the engine under a name no
+        file of the directory has, and what the page must mind about
+        that is the page's (<a class="xref" href="dev-app-page.html">Chapter 19</a>). For the
+        module it means one thing: made again from the same document
+        type it must be the same text, character for character, since
+        the page makes it again when the document type changes. Nothing
+        in it depends on a date, on the order of a
+        set that was filled from outside, or on anything but its four
+        arguments; the test makes each stylesheet twice.</p>
+</section>
+</section>
+<section id="dev-hints-tests" class="section">
+<h2 class="title"><span class="label">15.6. </span>The Tests That Hold the Two Modules</h2>
+<p class="para"><span id="dev-hints-tests-indexterm-1" class="indexterm"></span><span id="dev-hints-tests-indexterm-2" class="indexterm"></span><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code> writes the letter of
+      the fixtures a document type with hints, among them more than two
+      dozen with a mistake each, and holds: the lines the core hands
+      on; the tips; every mistake refused with its reason and nothing
+      else refused; the handles against those the fixture has by hand;
+      an editor that has nothing but them making bold, a list and a
+      table; what the roles need of each other, case by case in small
+      document types written there; the catalogue as JSON; an icon for
+      every role; and DocBook's hints, laid under and strictly.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>plain.mjs</code> is described with
+      the sections above. Its last part wants a directory with a
+      document for every element of DocBook, which
+      <code class="filename">tests/<wbr>web.sh</code> has
+      <code class="filename">docbook/<wbr>tests/<wbr>every-<wbr>element.py</code> write where
+      there is a python3; without the directory that part is SKIPPED by
+      name.</p>
+<p class="para">Both run by themselves against pieces built once
+      (<code class="filename made">~<span class="nb">/c</span>ore</code> stands for the directory
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> wrote into,
+      <code class="envar">DAZZLE_WEB</code> the engine's; <a class="xref" href="dev-building.html">Chapter 2</a>). The second finds the memo of the
+      user's book by the names of two directories of its
+      examples:</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/hints.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data \
+  app/handles/docbook.ed app/handles/docbook.json docbook/dazy.dtd
+node --no-warnings tests/web/plain.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data \
+  book/examples/<span class="n">16</span>-setup/memo book/examples/<span class="n">17</span>-hints/memo/memo.ed \
+  app/handles/docbook.ed app/handles/docbook.json docbook/dazy.dtd</code></pre>
+<p class="para">The first says 92 checks, the second 767 and that the part
+      with a document for every element was SKIPPED; in the suite, with
+      that directory, it is 769. To look at a stylesheet that was made,
+      call <code class="function">plain_of</code> from a few lines of node with
+      a core that has the document open, as <a class="xref" href="view-api.html#view-hints">Section 24.7, “Hints, Tips and Icons” in <cite>User's Guide</cite></a>
+      shows for the hints, and print <code class="literal">text</code>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-panels.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 14. The Panels</span></a><a rel="next" class="next" href="dev-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 16. The Index of a Book</span></a></nav>
+</footer>
+</body>
+</html>

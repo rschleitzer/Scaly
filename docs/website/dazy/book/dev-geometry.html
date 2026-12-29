@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11. The Geometry of the Pages – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-engine.html" title="Chapter 10. The Engine">
+<link rel="next" href="dev-editor.html" title="Chapter 12. The Editor Without a Screen">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 11. The Geometry of the Pages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-engine.html" title="Chapter 10. The Engine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-editor.html" title="Chapter 12. The Editor Without a Screen"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-geometry" class="chapter">
+<h1 class="title"><span class="label">Chapter 11. </span>The Geometry of the Pages</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-data"><span class="label">11.1. </span>Lines, Runs, Edges</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-making"><span class="label">11.2. </span>How a Geometry Is Made</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-hold"><span class="label">11.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-parts"><span class="label">11.3.1. </span>A Part Is the Page's Alone, and What It Asked Beyond the Page Is Kept With It</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-both"><span class="label">11.3.2. </span>Every Line Has Every Field, in Both Places a Line Is Made</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-shift"><span class="label">11.3.3. </span>Whatever Names an Element by Its Index Is Moved When Elements Come or Go</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-place"><span class="label">11.3.4. </span><code class="property">place</code> Says a Run Is a Place, and Lines Are Filled Only for Pages Where That Changed</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-flows"><span class="label">11.3.5. </span>The Order of the Lines Is Not the Order of the Document Where Footnotes Stand at the Foot</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-made"><span class="label">11.3.6. </span>A Paragraph Without Content Is a Line the Geometry Makes, as the Mark Says It</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-lone"><span class="label">11.3.7. </span>A Paragraph Made in a Mode for an Element Without Content Is That Element's Line</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-white"><span class="label">11.3.8. </span>A Run of White Space Has No Text Operation</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-links"><span class="label">11.3.9. </span>Links Are Read From the Operations Themselves</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-rules"><span class="label">11.3.10. </span>Which Rule Set a Part of a Page Is Said per Page, in Numbers of the Page's Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-tests"><span class="label">11.4. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-geometry-indexterm-1" class="indexterm"></span><span id="dev-geometry-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/g</span>eometry.mjs</code> answers the two questions an
+    editor asks of pages it did not lay out: where on the pages does this
+    character of the document stand, and which character stands at this
+    point. It knows no tree and draws nothing. It is given the engine's
+    page description (<a class="xref" href="dev-engine.html#dev-engine-description">Section 10.2</a>) and a few
+    sets of elements that only the document can name, and makes of them
+    one object, a <code class="classname">Geometry</code>, which the editor asks
+    until the pages are set again. This chapter says what that object
+    holds, how it is made cheaply for every key, and the rules its
+    cheapness depends on.</p>
+<section id="dev-geometry-data" class="section">
+<h2 class="title"><span class="label">11.1. </span>Lines, Runs, Edges</h2>
+<p class="para">The engine says a page as lines, and a line as runs: so many
+      own characters of one element, at such an x, drawn by such a text
+      operation. The geometry keeps that shape and adds what can be
+      worked out from it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A line</dt>
+<dd class="listitem"><p class="para">An object with every field, whether it needs it or
+            not:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ page, line, x, top, width, height, baseline,   <span class="c">// as the engine says it; line -1: made here</span>
+  runs, others, literal,                         <span class="c">// the runs that are places, and what is no place</span>
+  paragraph, made_for_paragraph, moded,          <span class="c">// the element its paragraph was made for</span>
+  empty, at,                                     <span class="c">// the element without content whose one edge it holds</span>
+  made, made_for, beside, sized, shape, over,    <span class="c">// a line the engine did not make</span>
+  bare, stood, lone, note }                      <span class="c">// why it holds an empty element; its footnote</span></code></pre>
+<p class="para"><code class="property">lines</code> of a geometry is all lines of
+            all pages in the order the engine set them, and "a line" in
+            every answer is an index into that array, not the line's
+            number on its page (that is the field
+            <code class="property">line</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A run</dt>
+<dd class="listitem"><p class="para"><code class="literal">{ element, own, count, line, local, x, width,
+            op, char, mode, again, xs, taken, place }</code>.
+            <code class="property">xs</code> is the x of each of the
+            <code class="property">count</code> + 1 edges of its characters,
+            worked out from the advances of its text operation the first
+            time the run is taken as a place.
+            <code class="property">op</code> is <code class="literal">null</code> for a run
+            of white space, which no operation draws: its edges are
+            spread evenly over its width.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An edge</dt>
+<dd class="listitem"><p class="para"><span id="dev-geometry-data-indexterm-1" class="indexterm"></span>What every question about a character answers:
+            <code class="literal">{ page, line, x, element, own, side }</code>,
+            the left or the right side of one own character of an
+            element. A paragraph without content has one edge,
+            <code class="literal">{ page, line, x, element, empty: true }</code>.
+            The editor turns an edge into a place of the tree
+            (<code class="methodname">Core.own_<wbr>place</code>) and a place into
+            an edge (<code class="methodname">Core.edge</code>, then
+            <code class="methodname">Geometry.left</code> or
+            <code class="methodname">Geometry<wbr>.right</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Not everything on a page is a place, and not every character
+      has one. Text the document does not have (the number of a list
+      item, a page number, the hyphen of a divided word, the sign a
+      stylesheet sets where it wraps a line of a listing) is in a line's
+      <code class="property">others</code> and no edge is ever in it. A character
+      that no run sets (the white space a line was broken at, a soft
+      hyphen, white space the layout collapsed) has no edge:
+      <code class="methodname">Geometry.left</code> and
+      <code class="methodname">Geometry<wbr>.right</code> answer
+      <code class="literal">null</code>, and whoever asked goes to a
+      neighbour.</p>
+<p class="para">Beside the lines a geometry holds maps from an element to what
+      is known of it: <code class="property">runs</code> (its runs, in the order
+      of its own characters), <code class="property">marks</code> (where it
+      begins), <code class="property">within</code> (the line it begins in),
+      <code class="property">empties</code> (the line of a paragraph without
+      content), <code class="property">block_<wbr>lines</code> (the lines of its
+      paragraph), <code class="property">notes</code> and
+      <code class="property">calls</code> (footnotes),
+      <code class="property">rows</code> and <code class="property">row_of</code>
+      (paragraphs side by side) and <code class="property">moded</code> (elements
+      whose paragraph was made in a mode).</p>
+</section>
+<section id="dev-geometry-making" class="section">
+<h2 class="title"><span class="label">11.2. </span>How a Geometry Is Made</h2>
+<p class="para">A geometry is made anew after every setting, including the
+      setting of one key in a book of five hundred pages. It is cheap
+      because it is made in two layers.</p>
+<p class="para"><span id="dev-geometry-making-indexterm-1" class="indexterm"></span>The first layer is the page.
+      <code class="function">part_of</code> works out what one page gives by
+      itself: its lines, the runs in them, which elements show on it
+      (<code class="property">shown</code>), where elements begin
+      (<code class="property">begins</code>, <code class="property">starts</code>), the
+      paragraphs that begin at one height (<code class="property">begun</code>),
+      its footnote calls. The result, a <em class="emphasis">part</em>, is
+      kept in a <code class="classname">WeakMap</code> by the page object
+      (<code class="constant">PARTS</code>). An engine that keeps its pages
+      replaces only the page objects that changed
+      (<a class="xref" href="dev-editor.html#dev-editor-paths">Section 12.5.2</a>), so for a key one part is
+      worked out and all others are taken as they were. The counters
+      <code class="property">worked</code> and <code class="property">kept</code> say how
+      many of each.</p>
+<p class="para">The second layer is what can only be said across pages, and it
+      is decided anew every time from the parts: the lines in one array,
+      the rows of a table, which line holds an empty element when
+      several could, and above all which showing of a text is its
+      place.</p>
+<p class="para"><span id="dev-geometry-making-indexterm-2" class="indexterm"></span>A title stands in its heading, in the contents, in a running
+      head and in a reference to it, and the engine says a run for each.
+      The document has the text once, so one showing is the place and
+      the others are like text the document does not have. A showing is
+      the runs of an element as long as its own characters go on; where
+      they begin again, another showing begins.
+      <code class="methodname">Geometry.#place</code> chooses, in this
+      order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">not a showing in a line that is set again (a header, the
+          head of a table on a later page), if there is another;</p>
+</li>
+<li class="listitem"><p class="para">of those left, the one not set in a mode, if exactly one
+          is;</p>
+</li>
+<li class="listitem"><p class="para">else the one that stands where the document has it:
+          behind where the element before it begins and before where the
+          next element behind it begins, as the marks say; with none
+          there, the one nearest to those neighbours.</p>
+</li>
+</ol>
+</div>
+<p class="para">That a run was set in a mode says nothing by itself: a
+      stylesheet may set the first paragraph of a list item in a mode
+      and nowhere else. The counts in <code class="property">found</code>
+      (<code class="property">once</code>, <code class="property">again</code>,
+      <code class="property">plain</code>, <code class="property">between</code>,
+      <code class="property">nearest</code>) say how each element's place was
+      found; <code class="filename">tests/<wbr>web/<wbr>book.mjs</code> holds every
+      character of a book with contents, running heads and references at
+      its one place.</p>
+<p class="para">The questions are then lookups.
+      <code class="methodname">Geometry.hit</code> finds the line of a page
+      nearest to a point (<code class="methodname">Geometry<wbr>.line_at</code>) and
+      the edge in it nearest to the x
+      (<code class="methodname">Geometry<wbr>.edge_at</code>);
+      <code class="methodname">Geometry<wbr>.line_<wbr>vertical</code> the line over or
+      under a line for a caret that keeps its column;
+      <code class="methodname">Geometry<wbr>.extent</code> the boxes an element takes
+      on the pages; <code class="methodname">Geometry.gap</code> where a place
+      between elements has room: in the white between the last line
+      that shows something before the place and the first that shows
+      something behind it, as many parts down as tags stand before the
+      place of all the tags between the two.
+      <code class="methodname">Geometry.made</code>,
+      <code class="methodname">Geometry<wbr>.written</code> and
+      <code class="methodname">Geometry<wbr>.made_at</code> are about text a
+      stylesheet wrote where an element without characters begins (the
+      text of a reference).</p>
+<p class="para">Paragraphs side by side, the cells of a row, begin at one
+      height and at different x; the marks say so. A point in the band
+      of such a row is in the paragraph whose column it is in, however
+      many lines its neighbours have, and a line up or down stays in the
+      column (<code class="property">rows</code>,
+      <code class="methodname">Geometry.#cell</code>).</p>
+</section>
+<section id="dev-geometry-hold" class="section">
+<h2 class="title"><span class="label">11.3. </span>What Must Hold</h2>
+<section id="dev-geometry-parts" class="section">
+<h3 class="title"><span class="label">11.3.1. </span>A Part Is the Page's Alone, and What It Asked Beyond the Page Is Kept With It</h3>
+<p class="para"><span id="dev-geometry-parts-indexterm-1" class="indexterm"></span>A part may be taken again only if it would come out the same.
+        Most of it depends on the page object alone, which is the key.
+        Three things do not: whether an element is a paragraph without
+        content (<code class="property">bare</code>), which empty element shows
+        in the paragraph of another (<code class="property">stood</code>), and
+        whether that empty element already had its place on a page
+        before. The document knows these, not the page.
+        <code class="function">part_of</code> therefore asks them through three
+        small functions that write every question and its answer into
+        <code class="property">asked</code> of the part, as triples of a kind
+        (0, 1, 2), an element and the answer; and
+        <code class="function">still</code> asks them all again before a part is
+        taken. A part is also dropped when its page has another number
+        or the fonts have other units.</p>
+<p class="para">The rule for a change: whatever
+        <code class="function">part_of</code> comes to read that is not in its
+        page goes through such a function. A dependency that is read
+        directly is right in every test that sets the whole document and
+        wrong after the next key, when the answer has changed and the
+        part has not. <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> compares
+        the editor's geometry after every command with one made with
+        <code class="literal">{ fresh: true }</code>, which works every page out
+        and keeps nothing; that comparison is what finds a missing
+        question.</p>
+<p class="para">A second consequence is easy to overlook: the lines and runs
+        of a page that stayed are the same objects in the next geometry,
+        and the constructor writes into them again
+        (<code class="property">paragraph</code>, <code class="property">empty</code>,
+        <code class="property">at</code>, <code class="property">runs</code>, a run's
+        <code class="property">line</code>). A geometry made before is therefore
+        not to be asked once the next exists. The editor has one. A
+        second one beside it, to compare, is made with
+        <code class="property">fresh</code>.</p>
+</section>
+<section id="dev-geometry-both" class="section">
+<h3 class="title"><span class="label">11.3.2. </span>Every Line Has Every Field, in Both Places a Line Is Made</h3>
+<p class="para"><code class="function">part_of</code> makes lines in two places: in
+        <code class="function">put</code>, for a paragraph the engine made no line
+        for, and in the loop over the page's lines. Both write the same
+        fields in the same order, with
+        <code class="literal">undefined</code>, -1 or
+        <code class="literal">false</code> for what does not apply. A new field is
+        added to both. The constructor resets the fields it decides
+        (<code class="property">paragraph</code>, <code class="property">empty</code>,
+        <code class="property">at</code>) on every line for every geometry,
+        because a kept line carries what the geometry before wrote into
+        it; a field that is set only where it applies keeps a stale
+        value on the lines where it no longer does.</p>
+<p class="para">A new field that holds the index of an element is also added
+        to <code class="constant">LINE_ELEMENTS</code>
+        (<a class="xref" href="dev-geometry.html#dev-geometry-shift">Section 11.3.3</a>).</p>
+</section>
+<section id="dev-geometry-shift" class="section">
+<h3 class="title"><span class="label">11.3.3. </span>Whatever Names an Element by Its Index Is Moved When Elements Come or Go</h3>
+<p class="para"><span id="dev-geometry-shift-indexterm-1" class="indexterm"></span><span id="dev-geometry-shift-indexterm-2" class="indexterm"></span>After a change in which elements came or went, the engine says
+        only the pages that differ in what they show
+        (<a class="xref" href="dev-engine.html#dev-engine-shift">Section 10.4.3</a>). The pages it does not say
+        are kept, with their parts, and every index in them at or behind
+        the change is wrong by <code class="literal">now - was</code>.
+        <code class="function">shift_page</code> moves them: in the page itself
+        the marks, notes, calls, lines, runs and the links that name an
+        element; in the part the fields of
+        <code class="constant">LINE_ELEMENTS</code> on every line, the element of
+        every run, the keys of <code class="property">shown</code> and
+        <code class="property">begins</code>, the cells of
+        <code class="property">begun</code>, <code class="property">starts</code>,
+        <code class="property">calls</code>, and the elements in
+        <code class="property">asked</code>. A page on which an element that went
+        is still named loses its part and is worked out anew.</p>
+<p class="para"><code class="methodname">Editor.#take</code> calls it for every page
+        the answer did not say, and moves what the editor itself keeps
+        by index, <code class="property">blocks_told</code>
+        (<a class="xref" href="dev-editor.html#dev-editor-take">Section 12.5.4</a>). The rule is one sentence:
+        whatever is held from one setting to the next by the index of an
+        element is moved in one of these two places, or it is wrong
+        after the next Enter key. A new field of a part goes into
+        <code class="function">shift_page</code>; a new set or map of the editor
+        into <code class="methodname">Editor.#take</code>.</p>
+<p class="para"><span id="dev-geometry-shift-indexterm-3" class="indexterm"></span><code class="function">shift_page</code> skips a page that names no
+        element at or behind the change, which in a book is every page
+        before the paragraph that was split. It knows that from
+        <code class="constant">HIGHEST</code>, the highest index the page named
+        when it was last looked through. So whatever else writes an
+        index into a page object either goes through
+        <code class="function">shift_page</code> or forgets the page's entry in
+        <code class="constant">HIGHEST</code>; otherwise the page is skipped with
+        an index in it that should have moved.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> holds the places of
+        the editor that keeps against a geometry made anew and against
+        the editor that sets the whole document, after every one of
+        some hundred commands, the Enter key and its undo among
+        them.</p>
+</section>
+<section id="dev-geometry-place" class="section">
+<h3 class="title"><span class="label">11.3.4. </span><code class="property">place</code> Says a Run Is a Place, and Lines Are Filled Only for Pages Where That Changed</h3>
+<p class="para">A book has hundreds of thousands of runs, and going through
+        all of them for a key was most of what a key cost. Which runs
+        are places is therefore kept with the runs, in
+        <code class="property">place</code>, and a line's
+        <code class="property">runs</code> and <code class="property">others</code> are
+        filled anew only for a part that is new
+        (<code class="property">fresh</code>) or whose page is in
+        <code class="property">dirty</code>.</p>
+<p class="para">Three things keep that sound.
+        <code class="methodname">Geometry.#place</code> changes
+        <code class="property">place</code> only through its helper
+        <code class="function">be</code>, which adds the run's page to
+        <code class="property">dirty</code> when the value changes; a second way
+        of making a run a place that writes the field directly leaves
+        lines with the runs of before. The other field,
+        <code class="property">taken</code>, is only a stamp of the geometry
+        that took the run in this pass and says nothing afterwards. And
+        what a page found out about the showings of an element it has
+        alone is kept on the array of its runs
+        (<code class="property">placed</code>, with
+        <code class="property">settled</code> where one showing was taken): it
+        is cleared when the element comes to stand on a second page
+        (<code class="property">joined</code>), and a new way of choosing a
+        showing clears <code class="property">settled</code> where its choice may
+        differ.</p>
+<p class="para"><code class="property">filled</code> counts the pages whose lines were
+        filled; <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> holds it at one
+        or two for a key in a book of fifty files, and
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> holds the result against
+        a geometry made anew.</p>
+</section>
+<section id="dev-geometry-flows" class="section">
+<h3 class="title"><span class="label">11.3.5. </span>The Order of the Lines Is Not the Order of the Document Where Footnotes Stand at the Foot</h3>
+<p class="para"><span id="dev-geometry-flows-indexterm-1" class="indexterm"></span><span id="dev-geometry-flows-indexterm-2" class="indexterm"></span>An engine that sets footnotes at the foot of the page puts a
+        footnote's lines on their page behind text that the document has
+        after the place the footnote is called. So the lines are in
+        <em class="emphasis">flows</em>: the text of the pages is one, every
+        footnote one of its own, and a footnote the page could not hold
+        goes on at the foot of the next. A line says its flow in
+        <code class="property">note</code> (the element the footnote was made
+        for, <code class="literal">undefined</code> for the text);
+        <code class="methodname">Geometry<wbr>.note_of</code>,
+        <code class="methodname">Geometry<wbr>.line_on</code> (the next line of the
+        same flow), <code class="methodname">Geometry.call</code>,
+        <code class="methodname">Geometry<wbr>.note_<wbr>start</code> and
+        <code class="methodname">Geometry<wbr>.note_end</code> are the questions.</p>
+<p class="para">What must hold follows from that one fact:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Whatever compares two edges by
+            <code class="property">line</code> and <code class="property">x</code> to say
+            which comes first asks first whether both are in one flow
+            (<code class="literal">note_of(a.line) === note_of(b.line)</code>).
+            Across flows the document decides, and the editor asks it
+            (<a class="xref" href="dev-editor.html#dev-editor-flow">Section 12.6.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Whatever walks "the next line" or "the lines between
+            these two" walks with
+            <code class="methodname">Geometry<wbr>.line_on</code>, not with
+            <code class="methodname">Geometry<wbr>.line_<wbr>beside</code>, unless it
+            means the page as it is seen.
+            <code class="methodname">Geometry<wbr>.line_<wbr>vertical</code> goes through
+            <code class="methodname">Geometry.#beyond</code>: from the last
+            line of a page's text to the first of the next page's text,
+            not into the footnotes under it, and out of a footnote as
+            the document goes on.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Geometry.gap</code> takes the flow of
+            the caret (<code class="property">note</code>) and looks only at
+            lines of it; <code class="methodname">Geometry<wbr>.extent</code> makes
+            a box of its own for a footnote's lines;
+            <code class="function">part_of</code> puts a paragraph without
+            content of a footnote among that footnote's lines
+            (<code class="varname">waiting_<wbr>notes</code>);
+            <code class="methodname">Geometry.#place</code> takes as
+            neighbours of a showing only elements that begin in the same
+            flow.</p>
+</li>
+<li class="listitem"><p class="para">The elements in <code class="property">notes</code> and
+            <code class="property">calls</code> of a page are indexes like any
+            other: position 0 of each is moved by
+            <code class="function">shift_page</code>, and
+            <code class="property">note</code> is in
+            <code class="constant">LINE_ELEMENTS</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">All of it is dead code on pages that say no
+        <code class="property">notes</code>: every such branch begins with
+        <code class="literal">this.notes.size === 0</code> or compares two values
+        that are both <code class="literal">undefined</code>, and a host whose
+        stylesheets make no footnotes at the foot has the numbers it
+        had. A new thing of the geometry that goes "the line before" or
+        "between these two lines" is written the same way and held the
+        same way: <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> types its
+        keys once into the book without footnotes and once into the
+        book of <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code>, half of the
+        clicks in a footnote, and
+        <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code> walks through that book
+        step by step and back.</p>
+<p class="para">A stylesheet has a part in this too. One that shows a title
+        again (in the contents, in a running head) must leave the
+        footnote out there, or the footnote is called at every showing
+        and the pages name a call for an element that has none
+        (<a class="xref" href="dev-print.html">Chapter 21</a>).</p>
+</section>
+<section id="dev-geometry-made" class="section">
+<h3 class="title"><span class="label">11.3.6. </span>A Paragraph Without Content Is a Line the Geometry Makes, as the Mark Says It</h3>
+<p class="para"><span id="dev-geometry-made-indexterm-1" class="indexterm"></span>A paragraph that holds nothing sets nothing, so the engine has no
+        line for it; it has a mark with
+        <code class="property">paragraph</code> 1. A caret must stand in it all
+        the same. <code class="function">part_of</code> makes a line for every
+        such mark whose element the document says is bare
+        (<code class="function">put</code>): at the mark's x and y, of no width,
+        with <code class="property">made</code> true and the element in
+        <code class="property">empty</code>. It is put before the first line of
+        a paragraph that comes behind it in the document.</p>
+<p class="para">How high that line is depends on what the engine says with
+        the mark, and three engines are in use
+        (<a class="xref" href="dev-engine.html#dev-engine-ages">Section 10.4.10</a>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The mark has</th>
+<th class="entry" scope="col">The made line</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">six numbers</td>
+<td class="entry">is as high as the line beside it, which may be a heading's; the editor then looks for a line of a paragraph like it (<a class="xref" href="dev-editor.html#dev-editor-caret">Section 12.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">ten: size, baseline, how, and the height of the line</td>
+<td class="entry">has that height and baseline, <code class="property">sized</code> true, and <code class="property">shape</code> <code class="literal">{ size, baseline, how }</code> for the caret's ink</td>
+</tr>
+<tr class="row"><td class="entry">an eleventh, 1</td>
+<td class="entry">has <code class="property">over</code> true: the line has no room on that page, and a character typed begins the next. The engine says it where the paragraph without content ends a sequence of pages on a page that is full, and makes no page for it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Three things follow that are easy to get wrong. The mark's y
+        is where the paragraph's first line <em class="emphasis">would
+        begin</em>: above what follows, and on the page before
+        where what follows went to the next, so a made line may lie on
+        another page than the block behind it. A made line takes no room:
+        <code class="methodname">Geometry<wbr>.line_at</code> gives it a distance one
+        larger than a real line's, so a point is in it only where no
+        line with text is nearer, and
+        <code class="methodname">Geometry<wbr>.in_text</code> does not count it. And
+        a line with <code class="property">over</code> lies under the last line,
+        in the margin, on purpose: the caret is drawn there, and
+        <code class="methodname">Editor<wbr>.caret</code> says
+        <code class="literal">over: true</code> for a view that wants to show it
+        otherwise.</p>
+<p class="para">Two more kinds of empty element have a line without a made
+        one. A bare paragraph for which the stylesheet set something (the
+        number of an item) has a line of the engine's; the caret stands
+        at its end (<code class="property">bare</code>). And an element whose
+        paragraph an empty element in it shows in, a note that holds one
+        empty paragraph, has that inner element at the end of its last
+        line (<code class="property">stood</code>).
+        <code class="filename">tests/<wbr>web/<wbr>exact.mjs</code> holds the made line
+        against the line the engine makes once a character is typed
+        into it (top, height, baseline, the caret's shape), for each of
+        the three engines.</p>
+</section>
+<section id="dev-geometry-lone" class="section">
+<h3 class="title"><span class="label">11.3.7. </span>A Paragraph Made in a Mode for an Element Without Content Is That Element's Line</h3>
+<p class="para"><span id="dev-geometry-lone-indexterm-1" class="indexterm"></span>The first paragraph of a list item is set by the rule of the
+        item, behind its bullet; a heading by the rule of its section.
+        Both are made by the rule of <em class="emphasis">another</em>
+        element, with the element itself processed in a mode. For such
+        an element the engine marks nothing; it names the element with
+        the line, at position 8. While the element has text, its runs
+        say where it is. While it has none, only that position does,
+        and the line holds a bullet or a number and no character of the
+        document. <code class="property">lone</code> is the set of such elements
+        that have no content, and the line is theirs, with one edge
+        behind what the stylesheet set there.</p>
+<p class="para">Three things are to be kept:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A line is a candidate by the page alone
+            (<code class="property">paragraph</code> below 0,
+            <code class="property">moded</code> at least 0, not set again, no run
+            of the document), and whether its element has content is
+            the core's to say. So the question is in
+            <code class="property">asked</code> of the part with the others, and
+            the editor's set <code class="property">lone</code> of
+            <code class="property">blocks_told</code> is moved in
+            <code class="methodname">Editor.#take</code> and pruned against all
+            pages (<a class="xref" href="dev-editor.html#dev-editor-take">Section 12.5.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Of several such lines of one element, its heading and
+            its line in the contents, the first at or behind where the
+            element <em class="emphasis">before</em> it begins is taken: the
+            contents stand before the text. A showing of an empty
+            element in a mode <em class="emphasis">behind</em> the text (a
+            list of figures at the back) would be taken wrongly; the
+            page says no more than it says.</p>
+</li>
+<li class="listitem"><p class="para">Such a line beats a line that was
+            <em class="emphasis">made</em> for the element where an element
+            around it begins: that one stood only for want of this.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> shows a caret in
+        an element without content some dozen times (a heading, the
+        first paragraph of items that hold paragraphs), with DocBook's
+        own document type and the fixture's.</p>
+</section>
+<section id="dev-geometry-white" class="section">
+<h3 class="title"><span class="label">11.3.8. </span>A Run of White Space Has No Text Operation</h3>
+<p class="para">White space between words is a run with
+        <code class="property">op</code> <code class="literal">null</code>: it has a width
+        and a count and no font, size or baseline. Whatever reads how a
+        run is set (<code class="methodname">Editor.#ink</code> for the caret's
+        shape) asks for a run that has an operation and goes to a
+        neighbour otherwise. A caret behind a blank that read the
+        blank's run had no shape at all.</p>
+</section>
+<section id="dev-geometry-links" class="section">
+<h3 class="title"><span class="label">11.3.9. </span>Links Are Read From the Operations Themselves</h3>
+<p class="para"><span id="dev-geometry-links-indexterm-1" class="indexterm"></span>The links a stylesheet makes are operations of the page.
+        <code class="methodname">Geometry<wbr>.link_at</code> filters them once a
+        page object (<code class="constant">LINKS</code>) and keeps the
+        operations themselves, not copies: a link that names its
+        destination by an element (<code class="literal">#e:</code> and the index)
+        is rewritten in place by <code class="function">shift_page</code>, and a
+        copy would go on naming the old index. A link by an ID
+        (<code class="literal">#</code> and the ID) needs no moving; the editor
+        resolves it with <code class="methodname">Core.with_id</code> when it
+        is followed.</p>
+<p class="para">Of several links over one point the last the page says is
+        taken, the innermost.
+        <code class="methodname">Geometry<wbr>.in_text</code> tells whether the
+        point is in a line that holds text of the document, which
+        decides whether a plain click follows the link or puts the
+        caret (<a class="xref" href="dev-view.html#dev-view-links">Section 13.5.9</a>). The stylesheets of
+        the fixtures make no links;
+        <code class="filename">tests/<wbr>web/<wbr>links.mjs</code> writes one that does
+        into files of its own, and follows a link after elements came
+        in before its destination.</p>
+</section>
+<section id="dev-geometry-rules" class="section">
+<h3 class="title"><span class="label">11.3.10. </span>Which Rule Set a Part of a Page Is Said per Page, in Numbers of the Page's Own</h3>
+<p class="para"><span id="dev-geometry-rules-indexterm-1" class="indexterm"></span>An engine whose <code class="option"><span class="nb">--o</span>rigins</code> names the rules
+        gives a page three more arrays. <code class="property">rules</code> lists
+        the construction rules the page names, each
+        <code class="literal">[file, line, character, mode, kind, within]</code>;
+        <code class="property">taken</code> every way a rule was come to,
+        <code class="literal">[rule, under]</code>, an entry of
+        <code class="property">rules</code> and the entry of
+        <code class="property">taken</code> it was come to from;
+        <code class="property">by</code> is <code class="literal">[lines, marks,
+        runs]</code>, an entry of <code class="property">taken</code> for
+        every line, for every mark, and for every run that another rule
+        set than its line's.</p>
+<p class="para"><code class="methodname">Geometry<wbr>.rules_of</code> answers for an
+        element the rules that set it where it stands, each with its
+        chain up to the root: the rule that made its paragraph, the rule
+        that set its text in a line where that is another, and the rule
+        taken for it in the initial mode where that is yet another.
+        <code class="methodname">Geometry<wbr>.set_by</code> answers the other way:
+        the boxes and elements a rule set, for a predicate over
+        rules. <code class="property">says_rules</code> is false with an engine
+        that does not say any of it, and both answer nothing.</p>
+<p class="para">The rule to keep is in the numbers. A page says its rules by
+        numbers of its own, so that a page set again without the others
+        is the same text when it is the same page. Nothing in these
+        three arrays is the index of an element, so
+        <code class="function">shift_page</code> has nothing to move in them; and
+        nothing may be kept across pages by those numbers, because entry
+        3 of one page's <code class="property">rules</code> is another rule on
+        the next. Both methods therefore walk page by page and turn
+        every number into the rule itself
+        (<code class="literal">{ file, line, character, mode, kind, within }</code>)
+        before they compare or answer. The file is as the engine's
+        parser resolved the entity, and the line is a line of the text
+        the engine took; what a panel beside the pages makes of that is
+        <a class="xref" href="dev-sheet.html">Chapter 17</a>.
+        <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> holds both directions,
+        with the stylesheet typed into and the document changed, an
+        editor that keeps its pages against one that sets
+        everything.</p>
+</section>
+</section>
+<section id="dev-geometry-tests" class="section">
+<h2 class="title"><span class="label">11.4. </span>The Tests</h2>
+<p class="para"><span id="dev-geometry-tests-indexterm-1" class="indexterm"></span><span id="dev-geometry-tests-indexterm-2" class="indexterm"></span><span id="dev-geometry-tests-indexterm-3" class="indexterm"></span>No test imports the geometry alone; it is held through the
+      editor, which is how its answers are used.
+      <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code> holds every edge of the
+      letter against the document, both ways.
+      <code class="filename">tests/<wbr>web/<wbr>book.mjs</code> holds the one place of
+      text shown more than once and prints how each was found:</p>
+<pre class="screen">
+dazy-book: PASS (5 pages, 540 runs, 1375 characters shown, the 1165 of the document among them each at its one place (1165 looked at closely); 7 elements shown more than once: 4 beside lines set again, 0 beside a mode, 3 between their neighbours, 0 nearest to them)</pre>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> is the test of
+      everything that is kept from one setting to the next, and the one
+      to run after any change to <code class="function">part_of</code>,
+      <code class="function">shift_page</code> or
+      <code class="methodname">Geometry.#place</code>; its line ends with "the
+      places of 1525 pages taken as they were kept and of 475 worked
+      out, each time what every page worked out anew says".
+      <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code>,
+      <code class="filename">tests/<wbr>web/<wbr>exact.mjs</code>,
+      <code class="filename">tests/<wbr>web/<wbr>links.mjs</code> and
+      <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code> hold the sections above
+      that name them. Each is run as
+      <code class="filename">tests/<wbr>web.sh</code> runs it:</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/book.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/notes.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/exact.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json</code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-engine.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 10. The Engine</span></a><a rel="next" class="next" href="dev-editor.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. The Editor Without a Screen</span></a></nav>
+</footer>
+</body>
+</html>

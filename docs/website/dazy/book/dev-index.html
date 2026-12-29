@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16. The Index of a Book – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-hints.html" title="Chapter 15. Hints, and the Stylesheet Made from a Document Type">
+<link rel="next" href="dev-sheet.html" title="Chapter 17. The Stylesheet Beside Its Pages">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 16. The Index of a Book</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-hints.html" title="Chapter 15. Hints, and the Stylesheet Made from a Document Type"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-sheet.html" title="Chapter 17. The Stylesheet Beside Its Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-index" class="chapter">
+<h1 class="title"><span class="label">Chapter 16. </span>The Index of a Book</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-index.html#dev-index-parts"><span class="label">16.1. </span>Three Modules, a Script and the Stylesheets</a></li>
+<li class="section"><a href="dev-index.html#dev-index-data"><span class="label">16.2. </span>A Term, a Part, a Line</a></li>
+<li class="section"><a href="dev-index.html#dev-index-terms"><span class="label">16.3. </span>Terms Read, Made and Changed</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk"><span class="label">16.4. </span>Where Else It Stands</a></li>
+<li class="section"><a href="dev-index.html#dev-index-panel"><span class="label">16.5. </span>The Panel and the Card</a></li>
+<li class="section"><a href="dev-index.html#dev-index-hold"><span class="label">16.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-index.html#dev-index-order"><span class="label">16.6.1. </span>The Order of an Index Is Written in Three Places, and All Three Change Together</a></li>
+<li class="section"><a href="dev-index.html#dev-index-measures"><span class="label">16.6.2. </span>A Measure Is Written Twice, Kind by Kind and Word for Word</a></li>
+<li class="section"><a href="dev-index.html#dev-index-where-rule"><span class="label">16.6.3. </span>The Rule of Where an Entry's Words Stand Is Written in Three Places</a></li>
+<li class="section"><a href="dev-index.html#dev-index-text"><span class="label">16.6.4. </span>A Term Is Filed, Found and Measured by Its Text; Only the Showing and One Measure Look at the Markup</a></li>
+<li class="section"><a href="dev-index.html#dev-index-runs"><span class="label">16.6.5. </span>A Part Is Written Through One Method From Its Runs, and a Command That Words Terms Anew Hands the Runs On</a></li>
+<li class="section"><a href="dev-index.html#dev-index-one-step"><span class="label">16.6.6. </span>A Command Is One Step of the History, and One That Fails Takes Back Only What It Took</a></li>
+<li class="section"><a href="dev-index.html#dev-index-valid"><span class="label">16.6.7. </span>Every State Between Two Steps Is Valid: Parts Go From the End and Come From the Beginning</a></li>
+<li class="section"><a href="dev-index.html#dev-index-host"><span class="label">16.6.8. </span>What Is in a Term Is Written as the Host, the Term Itself Comes and Goes as the Author's</a></li>
+<li class="section"><a href="dev-index.html#dev-index-before"><span class="label">16.6.9. </span>A Term Is Found Again From Where the Caret Was Put When It Was Taken to It</a></li>
+<li class="section"><a href="dev-index.html#dev-index-switch"><span class="label">16.6.10. </span>The Switch That Shows the Terms Is a Definition Beside the Stylesheet, Never a Stylesheet Written</a></li>
+<li class="section"><a href="dev-index.html#dev-index-same-object"><span class="label">16.6.11. </span>The Index Is the Same Object While No Term Is Another</a></li>
+<li class="section"><a href="dev-index.html#dev-index-behind"><span class="label">16.6.12. </span>The Panel Reads Behind the Commands, a Moment After the Hand Rests, and Only While It Is Seen</a></li>
+<li class="section"><a href="dev-index.html#dev-index-rows"><span class="label">16.6.13. </span>What the Panel Keeps Across a Reading Is Kept by Texts, Never by a Number or an Element of the Page</a></li>
+<li class="section"><a href="dev-index.html#dev-index-units"><span class="label">16.6.14. </span>The Places of the Walk Are Counted as the Core Writes, and Are Good Only for the Text They Were Read From</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk-list"><span class="label">16.6.15. </span>The List of Places Is the Panel's While It Walks, and Follows the Document</a></li>
+<li class="section"><a href="dev-index.html#dev-index-field"><span class="label">16.6.16. </span>A Field of the Card Lays Only the Element That Was Chosen</a></li>
+<li class="section"><a href="dev-index.html#dev-index-names"><span class="label">16.6.17. </span>An Element Marks a Name Up Only Where It Is in a Fixed List and the Document Type Takes It in a Primary</a></li>
+<li class="section"><a href="dev-index.html#dev-index-standin"><span class="label">16.6.18. </span>The Panel's Test Has a Page of Its Own, With Only What the Panel Uses</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-index.html#dev-index-tests"><span class="label">16.7. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para">The application helps an author index a book: it shows the
+    index as the stylesheets will file it, without a page being set,
+    says what is wrong with it as an index, makes and changes index
+    terms in a card, and finds the places where the words of an entry
+    stand and no term of it does. <a class="xref" href="indexing.html">Chapter 11, “Indexing a Book” in <cite>User's Guide</cite></a> describes
+    all of that from the author's side. This chapter says how it is
+    made: three modules of a page, a script that says the same rules
+    of the files in a terminal, and the stylesheets, which are the
+    third place the order of an index is written down. Nothing of it
+    is a host's: a page that embeds the editor has none of these
+    modules unless it takes them, and nothing here changes what such
+    a page has (<a class="xref" href="dev-editor.html#dev-editor-host">Section 12.5.1</a>).</p>
+<section id="dev-index-parts" class="section">
+<h2 class="title"><span class="label">16.1. </span>Three Modules, a Script and the Stylesheets</h2>
+<p class="para"><span id="dev-index-parts-indexterm-1" class="indexterm"></span>The work is divided by what a piece needs to run.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Piece</th>
+<th class="entry" scope="col">What it gives</th>
+<th class="entry" scope="col">What it needs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/f</span>iling.mjs</code></td>
+<td class="entry">the index made of terms (<code class="function">index_of</code>):
+              its lines in their order, what is wrong with it, the
+              lines that answer to something typed
+              (<code class="function">found</code>, <code class="function">offers</code>),
+              and where the words of an entry stand in a text
+              (<code class="function">sought</code>, <code class="function">stands</code>,
+              <code class="function">sentence_of</code>)</td>
+<td class="entry">nothing: no document, no editor, no screen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-3" class="indexterm"></span><code class="filename">web<span class="nb">/t</span>erms.mjs</code></td>
+<td class="entry">the class <code class="classname">Terms</code>: the terms of
+              the document read, a term made, changed and taken away,
+              the commands on a line of the index, the places of an
+              entry that have no term</td>
+<td class="entry">an editor and its core; no screen</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-4" class="indexterm"></span><code class="filename">web<span class="nb">/i</span>ndex.mjs</code></td>
+<td class="entry"><code class="function">index_<wbr>panel</code>: the panel beside
+              the pages and the card of a term</td>
+<td class="entry">an editor, a view, an element of the page</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-5" class="indexterm"></span><code class="filename">tools/<wbr>index.py</code></td>
+<td class="entry">the same index, the same measures and the same
+              places, read from XML files with regular expressions
+              (<a class="xref" href="indexing.html#indexing-terminal">Section 11.6, “The Same Measures in a Terminal” in <cite>User's Guide</cite></a>)</td>
+<td class="entry">python3 and its standard library</td>
+</tr>
+<tr class="row"><td class="entry"><span id="dev-index-parts-indexterm-6" class="indexterm"></span><code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code></td>
+<td class="entry">the entries of the index that is printed and of the
+              one in HTML: what a term is filed by, the order of two
+              terms, the terms that are one entry</td>
+<td class="entry">the engine (<a class="xref" href="dev-print.html">Chapter 21</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The application puts them into its page in
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> (<a class="xref" href="dev-app-page.html">Chapter 19</a>): it makes the panel only where
+      <code class="methodname">Terms.able</code> answers that the document
+      type declares index terms, gives it the buttons <span class="guibutton">index</span>,
+      <span class="guibutton">index this</span> and the switch that shows the
+      terms where they stand, and the keys
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">X</kbd>
+      and <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">I</kbd>.
+      The names of elements and attributes are DocBook's
+      (<code class="tag">indexterm</code>, <code class="tag">primary</code>, <code class="tag">secondary</code>,
+      <code class="tag">tertiary</code>, <code class="tag">see</code>, <code class="tag">seealso</code>;
+      <code class="tag">class</code>,
+      <code class="tag">startref</code>,
+      <code class="tag">significance</code>,
+      <code class="tag">zone</code>,
+      <code class="tag">sortas</code>); the attribute that names
+      a term is the one its declaration says is an ID, so an older
+      DocBook with <code class="tag">id</code> works as one with
+      <code class="tag">xml:id</code> does.</p>
+<p class="para">A command travels like this. The card asks
+      <code class="methodname">View.run</code> for a turn (<a class="xref" href="dev-view.html#dev-view-turn">Section 13.5.1</a>); in it a method of
+      <code class="classname">Terms</code> takes its steps in the core and
+      then has the editor set the pages, as any command of the editor
+      does. The view tells what it tells after every command; the
+      panel hears it, waits until the hand rests, and reads the terms
+      again behind the commands.</p>
+</section>
+<section id="dev-index-data" class="section">
+<h2 class="title"><span class="label">16.2. </span>A Term, a Part, a Line</h2>
+<p class="para"><span id="dev-index-data-indexterm-1" class="indexterm"></span>Everything passes three kinds of records around. A
+      <em class="emphasis">term</em> is what <code class="function">term_of</code>
+      makes of an <code class="tag">indexterm</code> as the core writes it:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ primary, secondary, tertiary,   <span class="c">// each null or a part</span>
+  see, seealso,                   <span class="c">// a text or null; texts</span>
+  kind,                           <span class="c">// '' | 'startofrange' | 'endofrange'</span>
+  id, startref,                   <span class="c">// of a range</span>
+  preferred,                      <span class="c">// significance="preferred"</span>
+  zone, <span class="k">type</span>,                     <span class="c">// the IDs it names; its type or null</span>
+  node }                          <span class="c">// its element, added by Terms.read</span></code></pre>
+<p class="para"><span id="dev-index-data-indexterm-2" class="indexterm"></span>A <em class="emphasis">part</em> is
+      <code class="literal">{ text, sortas, runs, shape }</code>.
+      <code class="property">text</code> is the part without its markup, white
+      space squeezed (<code class="function">squeezed</code>).
+      <code class="property">runs</code> is the same text piece by piece, each
+      piece with the elements around it from the outermost in:
+      <code class="literal">[{ text, wraps: [[name, { attribute: value }]] }]</code>
+      (<code class="function">runs_in</code>). <code class="property">shape</code> is
+      the part as it is written without the attributes of its markup,
+      and its text where it has no markup
+      (<code class="function">shape_of</code>);
+      <code class="function">mark_of</code> says the one element that lies
+      around the whole of a part, where there is one. A part read also has
+      <code class="property">wraps</code>, the elements around its text where
+      it is one run and null where it is several: an older form that
+      is still read where a part is given.</p>
+<p class="para"><span id="dev-index-data-indexterm-3" class="indexterm"></span>A <em class="emphasis">line</em> is one line of the index as
+      <code class="function">index_of</code> files it:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ level,            <span class="c">// 0 a primary, 1, 2</span>
+  texts,            <span class="c">// what it is filed under, the primary first</span>
+  head,             <span class="c">// on the first line under a new letter: the letter,</span>
+                    <span class="c">// 'Symbols', 'Numbers'; else null</span>
+  terms,            <span class="c">// the terms that stand for the line itself</span>
+  places, ranges, preferred,
+  sees, seealsos,
+  <span class="k">of</span>, under,        <span class="c">// the line it stands under (-1); how many stand under it</span>
+  wrong,            <span class="c">// the kinds of what is wrong with it</span>
+  part, shapes }    <span class="c">// its own text as a term writes it; the ways its terms do</span></code></pre>
+<p class="para">A primary that only has secondaries is a line with no terms
+      of its own. <code class="function">index_of</code> answers
+      <code class="literal">{ lines, wrong, counts, terms, by_letters }</code>;
+      an entry of <code class="property">wrong</code> is
+      <code class="literal">{ kind, line, said }</code>, with
+      <code class="property">line</code> -1 for what is said of no line (the
+      end of a range that never begins).</p>
+<p class="para"><span id="dev-index-data-indexterm-4" class="indexterm"></span>The order comes from <code class="function">filing_key</code>, which
+      makes of a text five things: the places of its letters and
+      digits in the alphabet (<code class="constant">ALPHABET</code>, a group
+      for each place), the place of each among the letters that share
+      its place (the plain letter before the one with a mark), small
+      or capital, its signs, and what it is headed by. Two keys are
+      compared in that order (<code class="function">keys_compared</code>), so
+      the signs tell apart only what is the same but for them. With
+      <code class="property">by_letters</code> false a sign is a place of its
+      own before every letter, as the stylesheets file with
+      <code class="code">%index-<wbr>file-<wbr>by-<wbr>letters%</code> <code class="literal">#f</code>. A
+      part is filed by what it says it is sorted as where it says so,
+      else by its text. <code class="function">arranged</code> sorts by the
+      primary, those of one primary by the secondary, those of one
+      secondary by the tertiary; entries filed alike stay in the
+      order of the document, those of one text together.</p>
+</section>
+<section id="dev-index-terms" class="section">
+<h2 class="title"><span class="label">16.3. </span>Terms Read, Made and Changed</h2>
+<p class="para"><span id="dev-index-terms-indexterm-1" class="indexterm"></span>A <code class="classname">Terms</code> is made over an editor and
+      asks its core. What it reads:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms.able</code></dt>
+<dd class="listitem"><p class="para">What the document type has of an index, asked once:
+            null without <code class="tag">indexterm</code> and <code class="tag">primary</code>,
+            else <code class="literal">{ id, range, preferred, zone, sortas, parts,
+            names }</code>. The card shows a field only for what is
+            there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms.read</code>, <code class="methodname">Terms<wbr>.index</code></dt>
+<dd class="listitem"><p class="para">The terms in the order of the document, each read
+            from <code class="methodname">Core.xml</code> of its element, and
+            the index made of them. Both answer the objects they
+            answered last while no term is another (<a class="xref" href="dev-index.html#dev-index-same-object">Section 16.6.11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms.here</code></dt>
+<dd class="listitem"><p class="para">What <span class="guibutton">index this</span> is asked of:
+            the text selected, or the word at the caret, its two ends
+            in the order of the document, whether it reaches over
+            more than one paragraph, the element of a name all of it
+            lies in (<code class="property">mark</code>), and the term the
+            caret is in or at (<code class="property">term</code>), which is
+            then opened instead of a second one made. To find the
+            word it selects it in the core and puts the selection
+            back: reading changes nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Terms<wbr>.at_<wbr>caret</code>, <code class="methodname">Terms<wbr>.within</code>, <code class="methodname">Terms<wbr>.term_at</code>, <code class="methodname">Terms<wbr>.other_end</code>, <code class="methodname">Terms<wbr>.section_here</code></dt>
+<dd class="listitem"><p class="para">The terms the caret stands at; the one it is in; the
+            term of a node as it stands now; the other end of a
+            range; the section around the caret with the beginning
+            of its first paragraph and the end of its last, for a
+            range over all of it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-index-terms-indexterm-2" class="indexterm"></span>And what it changes: <code class="methodname">Terms.make</code> (a
+      term right before a place, or a range from one place to
+      another), <code class="methodname">Terms<wbr>.change</code>,
+      <code class="methodname">Terms<wbr>.remove</code> (a range with its other
+      end), and on a line of the index
+      <code class="methodname">Terms<wbr>.reword</code> (another wording in every
+      term of the line), <code class="methodname">Terms<wbr>.merge</code> (two
+      entries made one), <code class="methodname">Terms<wbr>.under</code> (the
+      places of a primary made a secondary of another) and
+      <code class="methodname">Terms<wbr>.remove_all</code>. Each answers whether
+      it was done, or how many terms it changed and -1;
+      <code class="property">why</code> says why not, in words the card
+      shows, and <code class="property">made</code> is the node of the term
+      <code class="methodname">Terms.make</code> laid.</p>
+<p class="para">All seven go through one private method,
+      <code class="methodname">Terms.#command</code>. It closes what was
+      typed before (<code class="methodname">Core.group</code>), hands the
+      command a counter for its steps, and afterwards does what a
+      command of the editor does: it clears what the editor kept for
+      the next key, puts the anchor where the focus is, and sets the
+      pages, or leaves them stale where another command is waiting
+      already (<code class="property">hurry</code>). The rules it keeps are
+      <a class="xref" href="dev-index.html#dev-index-one-step">Section 16.6.6</a> and the three sections
+      that follow it.</p>
+</section>
+<section id="dev-index-walk" class="section">
+<h2 class="title"><span class="label">16.4. </span>Where Else It Stands</h2>
+<p class="para"><span id="dev-index-walk-indexterm-1" class="indexterm"></span>The walk lists the paragraphs in which the words of an entry
+      stand and no term of the entry does. It is made of two halves
+      that do not know each other.</p>
+<p class="para">The first is in <code class="filename">web<span class="nb">/f</span>iling.mjs</code> and
+      works on plain text. <code class="function">sought</code> makes of a
+      line of the index what it is looked for by: a part for the
+      primary and one for every level down to the line, each a
+      <em class="emphasis">name</em> (a part its term marks up: looked for
+      exactly, and only inside an element of that name) or
+      <em class="emphasis">words</em> (a notion: whole words one behind
+      the other, each in the forms <code class="function">forms_of</code>
+      makes of it, and not where the text marks a name up). It
+      answers null where the primary has nothing to look for, signs
+      alone. <code class="function">stands</code> finds the places in the text
+      of one paragraph, and is given a function that says whether an
+      offset of that text lies in an element of a name. For a line
+      under a primary it finds one place a sentence: where the
+      primary stands and every telling word of the line's own
+      wording stands in the same sentence
+      (<code class="function">sentence_at</code>).
+      <code class="function">sentence_of</code> cuts the sentence around a
+      place for showing. The rule itself is in
+      <a class="xref" href="indexing.html#indexing-panel-commands">Section 11.5.2, “What Is Done with a Line” in <cite>User's Guide</cite></a>.</p>
+<p class="para"><span id="dev-index-walk-indexterm-2" class="indexterm"></span>The second is in <code class="filename">web<span class="nb">/t</span>erms.mjs</code> and
+      knows the document. <code class="function">paragraphs_in</code> reads
+      the whole document as <code class="methodname">Core.xml</code> writes
+      it and answers its paragraphs and where its index terms stand.
+      A paragraph is an element that takes text in one that takes
+      none; what stands in a line of it is its text too, and what is
+      in it and is no text of it (an element without text, text that
+      keeps its lines, a footnote's own paragraph) leaves one
+      character U+FFFC. Each paragraph has its
+      <code class="property">text</code>, its <code class="property">pieces</code>
+      (<code class="literal">{ start, text, frame, at }</code>: the offset in
+      the text, the element the piece is right in, the unit of that
+      element's content it begins at), its
+      <code class="property">order</code> among paragraphs and terms, and
+      <code class="property">skip</code> for what gets no term: a heading,
+      text that keeps its lines, what is said about a text in its
+      <code class="tag">info</code>. A <em class="emphasis">frame</em> is an element as
+      it was read: its number in the order of the document, its
+      name, its parent, how many units it holds, its ID, its
+      heading.</p>
+<p class="para"><span id="dev-index-walk-indexterm-3" class="indexterm"></span><code class="methodname">Terms<wbr>.unindexed</code> puts the halves
+      together. It leaves a paragraph out where a term of the entry
+      or of a line under it stands in it, where it lies between the
+      two ends of a range of the entry, and where it is in an element
+      a term of the entry names (<code class="tag">zone</code>).
+      Of every other paragraph in which the words stand it says one
+      place, the first:</p>
+<pre class="programlisting">
+<code class="language-javascript">{ <span class="k">from</span>, to,   <span class="c">// what is selected there: the words found</span>
+  at,         <span class="c">// where a term is laid: before them, and before the</span>
+              <span class="c">// element a name stands in</span>
+  said,       <span class="c">// its sentence, [[text, found]]</span>
+  more,       <span class="c">// how often it stands in the paragraph beyond that</span>
+  heading,    <span class="c">// the heading of the section it is in</span>
+  key }       <span class="c">// what it is known by while the document is the same</span></code></pre>
+<p class="para"><code class="property">from</code>, <code class="property">to</code> and
+      <code class="property">at</code> are places of the document: a holder
+      and a unit. <code class="methodname">Terms<wbr>.unindexed_take</code> lays
+      a term of the entry at <code class="property">at</code>, every part
+      written as the index writes it. The panel does the rest
+      (<code class="function">walk_begin</code>, <code class="function">walk_look</code>,
+      <code class="function">walk_to</code>, <code class="function">walk_take</code>):
+      it shows the places in the place of its list, selects the words
+      of one on the page with
+      <code class="methodname">Editor<wbr>.select_<wbr>between</code>, and goes on to
+      the next when one got its term.</p>
+</section>
+<section id="dev-index-panel" class="section">
+<h2 class="title"><span class="label">16.5. </span>The Panel and the Card</h2>
+<p class="para"><span id="dev-index-panel-indexterm-1" class="indexterm"></span><code class="function">index_<wbr>panel</code> is given an element, the
+      editor, the view and the array of functions the page calls
+      after every command, and fills the element: a box to look in
+      the index, the counts, the list, the bar and the list of the
+      walk, and a line that says what was done. It answers an object
+      with what the page's buttons and keys call:
+      <code class="function">term</code> (the card for what
+      <code class="methodname">Terms.here</code> says),
+      <code class="function">card</code> and <code class="function">card_at</code> (the
+      card of a term that is there), <code class="function">term_within</code>,
+      <code class="function">shown</code> (the panel is seen, or no longer),
+      <code class="function">where_else</code>, <code class="function">go</code>,
+      <code class="function">read</code>, <code class="function">focus</code>,
+      <code class="function">close</code>.</p>
+<p class="para">The list is made of <code class="function">found</code> for what
+      stands in the box, three hundred rows at a time
+      (<code class="constant">ROWS</code>) and more as it is scrolled. A click
+      on a row calls <code class="function">go</code>, which takes the caret
+      to the next term of the line with
+      <code class="methodname">Editor.land</code> and says on which page it
+      stands. The commands of a line open a card that asks
+      (<code class="function">ask</code>), and the command runs in a turn of
+      the view through <code class="function">done_of</code>.</p>
+<p class="para">The card of a term is filled by
+      <code class="function">fill_term</code>. Each part is a
+      <code class="function">field</code>: an input, beside it the element
+      its name is marked up with and what it is sorted as, and under
+      it the entries the index already has for what is typed
+      (<code class="function">offers</code>). A field answers
+      <code class="literal">{ input, as, value, sortas, mark, touched, form }</code>;
+      the last three decide how the part is written (<a class="xref" href="dev-index.html#dev-index-field">Section 16.6.16</a>).</p>
+</section>
+<section id="dev-index-hold" class="section">
+<h2 class="title"><span class="label">16.6. </span>What Must Hold</h2>
+<p class="para">Each of these is a rule the code keeps today and that a
+      change breaks without a test of its own failing, unless the
+      rule names the test that holds it.</p>
+<section id="dev-index-order" class="section">
+<h3 class="title"><span class="label">16.6.1. </span>The Order of an Index Is Written in Three Places, and All Three Change Together</h3>
+<p class="para"><span id="dev-index-order-indexterm-1" class="indexterm"></span><span id="dev-index-order-indexterm-2" class="indexterm"></span>The index a book is printed with is filed by the
+        stylesheets: <code class="code">%index-<wbr>alphabet%</code>,
+        <code class="code">filing<span class="nb">-k</span>ey</code>, <code class="code">keys<span class="nb">-c</span>ompared</code> and
+        <code class="code">arranged</code> of
+        <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>, which the
+        printed index and the one in HTML both use. The panel says
+        the same order without a page being set:
+        <code class="constant">ALPHABET</code>,
+        <code class="function">filing_key</code>,
+        <code class="function">keys_compared</code> and
+        <code class="function">arranged</code> of
+        <code class="filename">web<span class="nb">/f</span>iling.mjs</code>. The script says it a
+        third time, with the same names, in
+        <code class="filename">tools/<wbr>index.py</code>. None of the three reads
+        another.</p>
+<p class="para">The reason is what each can run in: the engine compares
+        two texts only by the rules of a language a stylesheet
+        defines, so the stylesheets carry an alphabet of their own;
+        the panel must not set a book to show an index; the script
+        must run where there is no node and no engine.</p>
+<p class="para">A rule changed in one place only gives an author a panel
+        that shows another order than the printed book, and nothing
+        says so while the application runs.
+        <code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> holds them
+        together in two pairs. It has the engine set a book with
+        every case of filing (signs before a letter, capitals, marks,
+        digits, <code class="tag">sortas</code>, three levels,
+        references, a range, marked-up parts) with
+        <code class="filename">docbook/<wbr>dsssl/<wbr>dazy.dsl</code>, reads the lines
+        of the index off the pages column by column, and holds them
+        against the lines of <code class="function">index_of</code>, once
+        filed by letters and once with the signs first. Then it runs
+        the script with <code class="option"><span class="nb">--i</span>ndex</code>, and with
+        <code class="option"><span class="nb">--b</span>y<span class="nb">-s</span>igns</code>, on the same file and holds its
+        output against <code class="function">index_<wbr>lines</code> line for
+        line; that half is SKIPPED by name without a python3. The
+        stylesheets and the script are never compared with each
+        other: the module stands between them. A new rule of filing
+        gets its case in the book of that test.</p>
+</section>
+<section id="dev-index-measures" class="section">
+<h3 class="title"><span class="label">16.6.2. </span>A Measure Is Written Twice, Kind by Kind and Word for Word</h3>
+<p class="para"><span id="dev-index-measures-indexterm-1" class="indexterm"></span><span id="dev-index-measures-indexterm-2" class="indexterm"></span>What is wrong with an index as an index has nine kinds:
+        <code class="literal">many</code>, <code class="literal">crowded</code>,
+        <code class="literal">alone</code>, <code class="literal">beside</code>,
+        <code class="literal">both</code>, <code class="literal">alike</code>,
+        <code class="literal">nowhere</code>, <code class="literal">range</code>,
+        <code class="literal">marked</code> (<a class="xref" href="indexing.html#indexing-panel-look">Section 11.5.3, “What Is to Look At” in <cite>User's Guide</cite></a>). The second half of
+        <code class="function">index_of</code> in
+        <code class="filename">web<span class="nb">/f</span>iling.mjs</code> finds them, and
+        <code class="function">index_of</code> of
+        <code class="filename">tools/<wbr>index.py</code> finds them again; the
+        limits <code class="constant">MOST_PLACES</code> and
+        <code class="constant">MOST_SECONDARIES</code> are in both. What a
+        kind says to a reader is in <code class="constant">WRONG</code> for
+        the panel and in the dictionary <code class="literal">said</code> of
+        the script's <code class="function">main</code>.</p>
+<p class="para">The test holds <code class="function">wrong_<wbr>lines</code> of a
+        book with every case against what the script prints with
+        <code class="option"><span class="nb">--w</span>rong</code>, the kind, a tab and what it is
+        said of, line for line, and it holds that every key of
+        <code class="constant">WRONG</code> has its case in that book. So a
+        new measure is five things: the kind in both
+        <code class="function">index_of</code>, its sentence in
+        <code class="constant">WRONG</code>, its title in
+        <code class="literal">said</code>, and a case in the measured book of
+        the test. One of them left out fails the test; the sentence
+        for an author in <a class="xref" href="indexing.html#indexing-panel-look">Section 11.5.3, “What Is to Look At” in <cite>User's Guide</cite></a> is
+        held by nothing.</p>
+</section>
+<section id="dev-index-where-rule" class="section">
+<h3 class="title"><span class="label">16.6.3. </span>The Rule of Where an Entry's Words Stand Is Written in Three Places</h3>
+<p class="para"><span id="dev-index-where-rule-indexterm-1" class="indexterm"></span>The head of <code class="filename">web<span class="nb">/f</span>iling.mjs</code> says the
+        rule in words and <code class="function">forms_of</code>,
+        <code class="function">looked_for</code>, <code class="function">sought</code>,
+        <code class="function">stands</code> and
+        <code class="function">sentence_at</code> carry it out, with the
+        lists <code class="constant">NAMES</code> (the elements a name is
+        marked up with), <code class="constant">STOPS</code> (words that say
+        nothing) and <code class="constant">GERMAN_<wbr>ENDINGS</code>. The file
+        <code class="filename">README.md</code> says it for whoever reads the
+        record of what the editor does.
+        <code class="filename">tools/<wbr>index.py</code> has functions and lists
+        of the same names and a <code class="function">paragraphs_in</code>
+        of its own for <code class="option"><span class="nb">--w</span>here</code>.</p>
+<p class="para">The two programs do not read a document alike. The
+        module reads what the core writes and knows from the
+        document type which elements take text; the script reads
+        files with regular expressions and takes an element to take
+        text if it has some of its own anywhere in the files. The
+        module takes the elements that keep their lines from the
+        editor (<code class="property">verbatim</code>) and the headings from
+        <code class="property">titles</code> of <code class="classname">Terms</code>;
+        the script has the fixed sets <code class="constant">VERBATIM</code>
+        and <code class="constant">TITLES</code>. The patterns are not the
+        same text either: the module's are made for the flag
+        <code class="literal">u</code> with <code class="literal">\p{L}</code>, the
+        script's with what python's <code class="literal">re</code> has.</p>
+<p class="para">A form, a stop word or a name of
+        <code class="constant">NAMES</code> changed in one is changed in all
+        three, or the list an author walks in the application is
+        another than the one the script prints for the same book.
+        <code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> holds the forms of
+        a word, a notion, a name and a line under a primary by
+        themselves, and then a book with every case (a range, a
+        zone, a footnote, a listing, what is said about the book):
+        the places <code class="methodname">Terms<wbr>.unindexed</code> says,
+        written as <code class="function">where_line</code> writes them,
+        against <code class="option"><span class="nb">--w</span>here</code> of the script, line for
+        line, for five entries.</p>
+<p class="para">One trap is in the module alone. The forms are generated
+        from the entry and put into a regular expression;
+        <code class="function">escaped</code> makes a text safe for that and
+        must not escape the hyphen, because a regular expression
+        with the flag <code class="literal">u</code> refuses
+        <code class="literal">\-</code> outside a class and throws where an
+        entry has a hyphen.</p>
+</section>
+<section id="dev-index-text" class="section">
+<h3 class="title"><span class="label">16.6.4. </span>A Term Is Filed, Found and Measured by Its Text; Only the Showing and One Measure Look at the Markup</h3>
+<p class="para"><span id="dev-index-text-indexterm-1" class="indexterm"></span>A part may be marked up, so that an identifier stands in
+        the index as the text writes it:
+        <code class="literal">&#60;primary&#62;&#60;function&#62;element&#60;<span class="nb">/f</span>unction&#62; (flow object class)&#60;<span class="nb">/p</span>rimary&#62;</code>.
+        It is one line with the same text without markup. The key of
+        a line, what <code class="function">found</code> and
+        <code class="function">offers</code> compare, what
+        <code class="function">folded</code> makes of it for
+        <code class="literal">alike</code>, the name a range gets: all of them
+        take <code class="property">text</code>. Two things take more. The
+        line's <code class="property">part</code> is what a row and an offer
+        are shown by: the part of the first term of that text, and of
+        the first with markup where one has it. And
+        <code class="property">shapes</code> lists the ways the terms of a
+        line write it; more than one is the measure
+        <code class="literal">marked</code>.</p>
+<p class="para">The shape leaves the attributes of the markup out, so two
+        <code class="tag">tag</code> of different
+        <code class="tag">class</code> are one shape and no
+        warning. <code class="function">shape</code> of the script says the
+        same, and the stylesheets set a line with the first term
+        that has markup (<code class="code">shown<span class="nb">-t</span>erm</code>). Filing by the
+        shape, or comparing shapes with their attributes, would part
+        entries that are one line in the printed index; the test's
+        measured book has the three cases (with and without markup,
+        in two elements, alike but for an attribute).</p>
+</section>
+<section id="dev-index-runs" class="section">
+<h3 class="title"><span class="label">16.6.5. </span>A Part Is Written Through One Method From Its Runs, and a Command That Words Terms Anew Hands the Runs On</h3>
+<p class="para"><span id="dev-index-runs-indexterm-1" class="indexterm"></span>Whatever writes a part goes through
+        <code class="methodname">Terms.#write</code>, which lays runs at
+        the end of an element: for each run the elements around it,
+        their attributes, then the text.
+        <code class="methodname">Terms.#rewrite</code> empties the part
+        first and writes it whole where its runs are to be others; a
+        part is never patched in place. Which runs a part that is
+        given gets is decided in one place,
+        <code class="methodname">Terms.#runs</code>: the
+        <code class="property">runs</code> it says; else those of the element
+        it names in <code class="property">mark</code>
+        (<code class="function">runs_of</code>: one element around the name,
+        and what stands behind the name in parentheses outside it);
+        else, for a wording typed anew, the form of the part it
+        takes the place of (<code class="function">runs_like</code>); and
+        plain for a new part that says neither.</p>
+<p class="para">The rule for a new command follows: one that words terms
+        anew hands on <code class="property">runs</code> of the line's
+        <code class="property">part</code>, never the text alone.
+        <code class="methodname">Terms<wbr>.reword</code> makes one part for all
+        the terms of a line, in the form of the entry that has the
+        new wording already or in the line's own;
+        <code class="methodname">Terms<wbr>.merge</code> and
+        <code class="methodname">Terms<wbr>.under</code> take the runs of the
+        line that stays; <code class="methodname">Terms<wbr>.unindexed_take</code>
+        takes them level by level. A command that handed on the text
+        would take the markup out of every term of an entry in one
+        step, and the only thing that says so afterwards is the
+        measure <code class="literal">marked</code> where some terms were not
+        touched. <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> holds the
+        runs after each of these commands, a name in its element
+        among them.</p>
+</section>
+<section id="dev-index-one-step" class="section">
+<h3 class="title"><span class="label">16.6.6. </span>A Command Is One Step of the History, and One That Fails Takes Back Only What It Took</h3>
+<p class="para"><span id="dev-index-one-step-indexterm-1" class="indexterm"></span>A command of <code class="classname">Terms</code> is many steps of
+        the core: another wording in an entry with fourteen places
+        empties and writes fourteen parts. They are one thing to take back because
+        <code class="methodname">Terms.#command</code> begins with
+        <code class="methodname">Core.group</code> and nothing in the
+        command calls it again; the next command, whoever's, begins
+        a group of its own.</p>
+<p class="para">A command that cannot finish, because the document type
+        refuses a step, calls <code class="methodname">Core.revoke</code>,
+        which takes the group back and leaves nothing to take again.
+        It does so only where the counter says it took a step. With
+        no step taken there is no group of this command, and
+        <code class="methodname">Core.revoke</code> would take back the
+        author's last command instead. Every step of a command
+        therefore goes through the counter it is handed
+        (<code class="literal">step(core<wbr>.insert_<wbr>element(...))</code>); a step
+        taken beside it is one the command does not know it
+        took.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> takes every
+        command back once and holds the file against the file as it
+        was, and holds after a command that was refused that the
+        file is unchanged and the step before it is still the one
+        taken back next.</p>
+</section>
+<section id="dev-index-valid" class="section">
+<h3 class="title"><span class="label">16.6.7. </span>Every State Between Two Steps Is Valid: Parts Go From the End and Come From the Beginning</h3>
+<p class="para"><span id="dev-index-valid-indexterm-1" class="indexterm"></span>The core holds every step against the document type, and
+        these commands do not go through what is not valid. So the
+        order of the steps is part of the command.
+        <code class="methodname">Terms.#change</code> first takes away what
+        goes, from the end of the term: the <code class="tag">seealso</code> from
+        the last, the <code class="tag">see</code>, the tertiary, the secondary. A
+        secondary taken out before its tertiary would leave a
+        tertiary under no secondary. Then it writes what stays or
+        comes from the beginning: primary, secondary, tertiary,
+        <code class="tag">see</code>, each <code class="tag">seealso</code> at the end.
+        <code class="methodname">Terms<wbr>.under</code> rewrites the secondary
+        and lays what it was as the tertiary behind it.</p>
+<p class="para"><span id="dev-index-valid-indexterm-2" class="indexterm"></span>A range is two terms, and the second refers to the first
+        (<code class="tag">startref</code>).
+        <code class="methodname">Terms.make</code> lays the beginning with
+        its name first and the end after it;
+        <code class="methodname">Terms.#drop</code> takes the end away
+        first. The beginning comes into the document before the
+        place where the end is to stand, so that place moves:
+        <code class="methodname">Terms.make</code> keeps it in a slot of
+        the core (<code class="methodname">Core.keep</code>), which carries
+        a place through every step, reads it back when the beginning
+        lies, and forgets it. The slot is 7
+        (<code class="constant">TO</code>); <code class="constant">FROM</code>, 6, is
+        named beside it. The editor has slots 0 to 3 (<a class="xref" href="dev-session.html">Chapter 7</a>), and whoever needs another slot
+        takes neither 6 nor 7.</p>
+<p class="para">The name of a range is made of the text it is filed
+        under (<code class="literal">ix.second-<wbr>items</code>), with a number
+        behind it until <code class="methodname">Core.with_id</code> finds
+        no element of that name.</p>
+</section>
+<section id="dev-index-host" class="section">
+<h3 class="title"><span class="label">16.6.8. </span>What Is in a Term Is Written as the Host, the Term Itself Comes and Goes as the Author's</h3>
+<p class="para"><span id="dev-index-host-indexterm-1" class="indexterm"></span>While the pages show nothing of an index term it is a
+        whole to the author: the core refuses a step into it (<a class="xref" href="dev-editor.html#dev-editor-shown">Section 12.6.9</a>). The parts of a term are
+        nevertheless written by these commands, so every step inside
+        a term says that the host takes it: the last argument
+        <code class="literal">true</code> of
+        <code class="methodname">Core.insert_<wbr>element</code>,
+        <code class="methodname">Core.set_<wbr>attribute</code>,
+        <code class="methodname">Core.remove_<wbr>attribute</code> and
+        <code class="methodname">Core.replace_text</code>.</p>
+<p class="para">The term itself is laid and taken away without it, in
+        <code class="methodname">Terms.#place</code> and
+        <code class="methodname">Terms.#drop</code>, and both ask
+        <code class="methodname">Core.locked</code> first. A place the
+        author may not change therefore takes no term, and a term
+        there cannot be taken away. A new command that lays the
+        term as the host would index text the page has locked; one
+        that writes a part as the author is refused as soon as the
+        term is a whole, which is always but while the switch shows
+        the terms. The last round of
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> locks an element
+        and holds that no term comes into a paragraph in it.</p>
+<p class="para">Where the place is in an element that takes no index
+        term, a piece of code, <code class="methodname">Terms.#place</code>
+        tries before that element and goes up as far as the
+        paragraph; beyond it, it gives up and says so.</p>
+</section>
+<section id="dev-index-before" class="section">
+<h3 class="title"><span class="label">16.6.9. </span>A Term Is Found Again From Where the Caret Was Put When It Was Taken to It</h3>
+<p class="para"><span id="dev-index-before-indexterm-1" class="indexterm"></span>The caret cannot stand in a term the pages leave out.
+        <code class="methodname">Editor.land</code> puts it beside the term
+        (<a class="xref" href="dev-editor.html#dev-editor-land">Section 12.6.10</a>): behind the term and
+        those like it that follow at once, so that it is shown
+        before the word the term is for; before the term where
+        nothing follows it in its paragraph; and at the beginning of
+        the paragraph behind it where the term stands between two
+        paragraphs.</p>
+<p class="para"><code class="methodname">Terms.#before</code> is the other half
+        of that agreement, and
+        <code class="methodname">Terms<wbr>.at_<wbr>caret</code> and
+        <code class="methodname">Terms.here</code> go through it. It reads
+        the units right before a place and collects the index terms
+        that stand there side by side, the nearest first; where the
+        place is at the very beginning of what holds it, it goes up
+        and looks before that element, eight levels at most. So it
+        finds the term in the first case and in the third. In the
+        second, a term that ends its paragraph with the caret before
+        it, it finds nothing: the panel does not ask the caret
+        there, <code class="function">go</code> and the card it opens are
+        handed the node. The row of such a term is not marked as
+        the one the caret is at, and <span class="guibutton">index
+        this</span> there opens the card of a new term.</p>
+<p class="para">The two change together. If
+        <code class="methodname">Editor.land</code> puts the caret
+        elsewhere, the row of the term the caret stands at is no
+        longer marked in the panel and <span class="guibutton">index
+        this</span> at a term makes a second one instead of
+        opening the first.
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> holds both ways for
+        a term in a line and for one between a heading and a
+        paragraph; <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> holds
+        that the row is marked after the
+        <kbd class="keycap">Enter</kbd> key in the box.</p>
+</section>
+<section id="dev-index-switch" class="section">
+<h3 class="title"><span class="label">16.6.10. </span>The Switch That Shows the Terms Is a Definition Beside the Stylesheet, Never a Stylesheet Written</h3>
+<p class="para"><span id="dev-index-switch-indexterm-1" class="indexterm"></span><span id="dev-index-switch-indexterm-2" class="indexterm"></span>The stylesheets of the outfit leave an index term out where
+        it stands unless <code class="code">%show<span class="nb">-i</span>ndexterms%</code> is true
+        (<a class="xref" href="indexing.html#indexing-shown">Section 11.3, “Seeing the Terms” in <cite>User's Guide</cite></a>). The application's switch
+        gives the engine that definition as an argument,
+        <code class="option"><span class="nb">-V</span></code> and the form, kept in
+        <code class="constant">TERMS_<wbr>SHOWN</code> of
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>: it is put into
+        <code class="property">more</code> of the editor and taken out by
+        comparing with those two strings, and the document is set
+        whole. No file changes. Four things in that code are easy to
+        lose:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The PDF is written as the stylesheet says: the page
+            takes the arguments out for
+            <code class="methodname">Editor.pdf</code> and puts them back,
+            and calls <code class="methodname">Editor<wbr>.fresh</code> before,
+            because a stale document would otherwise be set with
+            the arguments found at that moment.</p>
+</li>
+<li class="listitem"><p class="para">An error of the engine is caught inside the view's
+            turn, and the document set again with the arguments it
+            had. Thrown out of the turn, the page would take it for
+            a command the stylesheet does not set and take the
+            author's last command back (<a class="xref" href="dev-editor.html#dev-editor-unset">Section 12.5.8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">sheet_<wbr>setting</code> is true around it,
+            so that the setting is not told as a change of the
+            document.</p>
+</li>
+<li class="listitem"><p class="para">Whether the terms are a whole is asked again after
+            the pages were set
+            (<code class="methodname">Editor<wbr>.whole_<wbr>unless_<wbr>shown</code>):
+            shown, a term is none, and the caret goes into its
+            parts.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> works the
+        switch as the page does, with a stylesheet that knows the
+        parameter: shown, a term is no whole and what is typed into
+        a part stands there; switched off, it is a whole again and
+        the file is the file it was. The four points above are the
+        page's and are held only where the application is driven in
+        a browser (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+<section id="dev-index-same-object" class="section">
+<h3 class="title"><span class="label">16.6.11. </span>The Index Is the Same Object While No Term Is Another</h3>
+<p class="para"><span id="dev-index-same-object-indexterm-1" class="indexterm"></span><code class="methodname">Terms.read</code> asks the core for every
+        term and its text each time, which costs milliseconds in a
+        book with two thousand terms, and compares what it got, the
+        nodes with the texts, with what it got last. Where nothing
+        differs it answers the array of terms it answered before,
+        and <code class="methodname">Terms<wbr>.index</code> then answers the
+        index it made of that array. Whoever shows the index
+        compares by identity: the panel makes its list anew only
+        where <code class="literal">next !== index</code>.</p>
+<p class="para">Two things follow. A caller must not change an index or
+        its terms: the next caller gets the same objects. And a
+        line number is good only for the index it was taken from;
+        the commands take the index with the line
+        (<code class="literal">terms<wbr>.reword(index, line, ...)</code>) and read
+        the terms from it, and
+        <code class="methodname">Terms<wbr>.unindexed</code> refuses an index
+        that has another number of terms than the document.
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> holds that asking
+        again with no term changed gives the same index, and
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> that a panel that
+        is not seen is not made anew.</p>
+</section>
+<section id="dev-index-behind" class="section">
+<h3 class="title"><span class="label">16.6.12. </span>The Panel Reads Behind the Commands, a Moment After the Hand Rests, and Only While It Is Seen</h3>
+<p class="para"><span id="dev-index-behind-indexterm-1" class="indexterm"></span>What the page tells after a command runs inside the view's
+        turn (<a class="xref" href="dev-view.html#dev-view-told">Section 13.5.2</a>), under the key. The
+        panel's function there starts a timer and nothing else:
+        120 ms where only the caret moved, 300 ms where the document
+        changed, told apart by a stamp of the editor's three
+        counters (<code class="function">stamp_now</code>:
+        <code class="property">settings</code>,
+        <code class="property">keys</code>, <code class="property">changes</code>).
+        When the timer fires, <code class="function">look</code> is put
+        behind whatever the view is doing: it is chained to
+        <code class="property">busy</code> of the view without
+        <code class="methodname">View.run</code>, so nothing is told of it
+        and it cannot start itself again. It asks nothing while
+        neither the panel is seen nor a card is open.</p>
+<p class="para">A command is the other case and goes through
+        <code class="methodname">View.run</code>: a card's commit, a
+        command of a line, <code class="function">go</code>. A reading put
+        into <code class="methodname">View.run</code> would be told as a
+        command and read again without end; a command chained
+        behind <code class="property">busy</code> would change the document
+        and tell nobody. <code class="filename">tests/<wbr>web/<wbr>index.mjs</code>
+        has a view of its own that runs one command after the other
+        and tells of each, and holds at its end that nothing went
+        wrong in a turn.</p>
+</section>
+<section id="dev-index-rows" class="section">
+<h3 class="title"><span class="label">16.6.13. </span>What the Panel Keeps Across a Reading Is Kept by Texts, Never by a Number or an Element of the Page</h3>
+<p class="para">The list is made anew whenever the index is another, and
+        under an open card too. Three things rely on that being
+        harmless. A row is made of its line when the list is made
+        and holds only the number of the line
+        (<code class="tag">data<span class="nb">-l</span>ine</code>); the mark of the
+        line the caret is at and the mark of the arrow keys are put
+        on by that number after every making. Where a line went to
+        last, so that a click again goes to the next of its places,
+        is kept in <code class="literal">stops_at</code> by what the line is
+        filed under (<code class="function">key_of</code>), not by its
+        number, which is another as soon as an entry comes in before
+        it. And the anchor of a card that a row's button opens is
+        the point where the button was, taken when the card opens:
+        the button itself is gone with the next reading.</p>
+<p class="para">The walk keeps the same way: its line by the texts it is
+        filed under, found again in every new index, and its row by
+        the <code class="property">key</code> of the place.</p>
+</section>
+<section id="dev-index-units" class="section">
+<h3 class="title"><span class="label">16.6.14. </span>The Places of the Walk Are Counted as the Core Writes, and Are Good Only for the Text They Were Read From</h3>
+<p class="para"><span id="dev-index-units-indexterm-1" class="indexterm"></span><code class="function">paragraphs_in</code> is a scanner over the
+        text <code class="methodname">Core.xml</code> answers, and it turns
+        offsets of that text into places of the document. So its
+        counting is the writer's (<a class="xref" href="dev-core.html#dev-core-xml">Section 9.3.8</a>). A
+        unit of a holder's content is a character of its own text or
+        an element in it. The core writes the two characters of a
+        line end of the file as one line feed, which is therefore
+        two units; a character beyond the first plane is two code
+        units of the string and one unit; a carriage return or a
+        line feed alone is written as a numbered reference and is
+        one unit (<code class="function">units_of</code>). The scanner knows
+        the three references of text the core writes and those two
+        numbered ones, and tags whose attributes stand between
+        double quotes; a tag written otherwise it refuses with an
+        error. A change to how <code class="methodname">Core.xml</code>
+        writes text is not refused: the places are then a unit off
+        behind the first line end, and nothing says so.</p>
+<p class="para">The elements are found again by number:
+        <code class="methodname">Core.element_node</code> of a frame's
+        index, and <code class="methodname">Terms.#node</code> holds the
+        node against the frame's name and units. A place is good
+        only for the text it was read from.
+        <code class="methodname">Terms.#paragraphs</code> keeps the text
+        with the paragraphs and reads again only where the core
+        writes another, and <code class="methodname">Terms<wbr>.unindexed_take</code>
+        refuses a place where it does.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>filing.mjs</code> selects a
+        place in a paragraph that is broken into lines in its file
+        and holds the text selected;
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> lays a term at a
+        place, holds that a place read before is refused then, and
+        that read anew the others are as they were.</p>
+</section>
+<section id="dev-index-walk-list" class="section">
+<h3 class="title"><span class="label">16.6.15. </span>The List of Places Is the Panel's While It Walks, and Follows the Document</h3>
+<p class="para"><span id="dev-index-walk-list-indexterm-1" class="indexterm"></span>While a walk is open, <code class="function">look</code> calls
+        <code class="function">walk_look</code> wherever the stamp is another
+        than the walk's or the editor's pages are stale, and the
+        list is read anew. A place that got its term another way is
+        gone, one whose term was taken back is there again. Four
+        things keep that from being felt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The walk stays at the place it was at where that is
+            still one, by its key; else at the first of those that
+            followed it.</p>
+</li>
+<li class="listitem"><p class="para">How many were indexed is counted from the document:
+            what <code class="methodname">Terms<wbr>.unindexed</code> says is
+            indexed now, less what it said when the walk began
+            (<code class="literal">got.indexed - walk.began</code>). A counter
+            of its own would not take one back when the author takes
+            a term back.</p>
+</li>
+<li class="listitem"><p class="para">The rows are made anew, and the row that had the
+            keys is gone with them: where the keys were in the list,
+            they are given to the row that is marked now. Without
+            it the arrow keys stop after the first place
+            indexed.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">walk_to</code> selects the words with
+            <code class="methodname">Editor<wbr>.select_<wbr>between</code>, which
+            answers false for a place that is none any more; it
+            then reads anew and goes once more.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>index.mjs</code> walks a list,
+        indexes a place with the key and one with the button of its
+        row, takes one back, and holds the count, the row marked and
+        the element that has the keys after each.</p>
+</section>
+<section id="dev-index-field" class="section">
+<h3 class="title"><span class="label">16.6.16. </span>A Field of the Card Lays Only the Element That Was Chosen</h3>
+<p class="para"><span id="dev-index-field-indexterm-1" class="indexterm"></span>Beside a part the card shows the element its name is marked
+        up with. That choice shows three different things: what the
+        part has, what an entry of the same wording has, or what
+        the author set by hand. <code class="function">touched</code> says
+        whether it was set by hand, or taken along from the text,
+        which counts as chosen; <code class="function">form</code> is the
+        part whose way of writing the choice shows. When the card
+        is committed, a part gets its runs in this order: the
+        element chosen by hand; else, where the text is as it was,
+        nothing, so that <code class="classname">Terms</code> keeps the part
+        as it is written; else the runs of the entry that has the
+        new text at this level; else the runs of the form, or the
+        wording in the form's way
+        (<code class="function">runs_like</code>).</p>
+<p class="para">The trap is a field that shows an element and lays it
+        though nobody chose it: a part written in several runs shows
+        <span class="guilabel">as written</span> and must stay so, and an
+        entry typed out letter by letter must be written as that
+        entry is, not as the choice stood before. A new field, or a
+        new use of <code class="function">field</code>, asks
+        <code class="function">touched</code> before it takes
+        <code class="function">mark</code>, as the command for another
+        wording does. <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> goes
+        through a name taken along from the text, an entry taken
+        from those offered, an element taken off, and a term typed
+        over that keeps its element.</p>
+</section>
+<section id="dev-index-names" class="section">
+<h3 class="title"><span class="label">16.6.17. </span>An Element Marks a Name Up Only Where It Is in a Fixed List and the Document Type Takes It in a Primary</h3>
+<p class="para"><span id="dev-index-names-indexterm-1" class="indexterm"></span><code class="constant">NAMES</code> of
+        <code class="filename">web<span class="nb">/f</span>iling.mjs</code> lists the elements a
+        name is marked up with in a text and in its index.
+        <code class="methodname">Terms.able</code> answers as
+        <code class="property">names</code> those of the list that the
+        declaration of <code class="tag">primary</code> holds. Both conditions are
+        needed: the list alone would offer an element the document
+        type refuses in a part, and the declaration alone would
+        offer <code class="tag">emphasis</code>. In the fixture's document type a
+        <code class="tag">primary</code> takes <code class="tag">option</code> and
+        <code class="tag">literal</code>, so <code class="tag">code</code> is no name there and
+        is one in DocBook.</p>
+<p class="para">With the caret in such an element,
+        <code class="methodname">Terms.here</code> answers the whole name
+        as the text, its element as <code class="property">mark</code>, and
+        as the place the unit before that element in its parent: a
+        term does not stand inside the name. With a piece of the
+        name selected it answers that piece and a place in the
+        element, and <code class="methodname">Terms.#place</code> then
+        goes up. The walk does the same for a name it finds
+        (<code class="property">at</code> of a place). The script has the
+        same list, and a name added to one is added to the other
+        (<a class="xref" href="dev-index.html#dev-index-where-rule">Section 16.6.3</a>).</p>
+</section>
+<section id="dev-index-standin" class="section">
+<h3 class="title"><span class="label">16.6.18. </span>The Panel's Test Has a Page of Its Own, With Only What the Panel Uses</h3>
+<p class="para"><span id="dev-index-standin-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>web/<wbr>index.mjs</code> runs the panel
+        under node over elements that are no browser's: a class
+        with attributes, children, listeners and a text, events
+        that go down and up the tree as a page tells them, focus
+        and blur, and a global <code class="literal">Option</code>. It is not
+        the stand-in of the other tests (<a class="xref" href="dev-testing.html">Chapter 3</a>). A method of the DOM that the
+        panel newly uses is added to that class, or the test fails
+        in a place that has nothing to do with the change. And what
+        only a browser decides, where a card is put, which element
+        scrolls, is not held there at all.</p>
+</section>
+</section>
+<section id="dev-index-tests" class="section">
+<h2 class="title"><span class="label">16.7. </span>The Tests</h2>
+<p class="para"><span id="dev-index-tests-indexterm-1" class="indexterm"></span><span id="dev-index-tests-indexterm-2" class="indexterm"></span>Three tests of <code class="filename">tests/<wbr>web.sh</code> hold the
+      piece (<a class="xref" href="dev-testing.html">Chapter 3</a> for the suite):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>filing.mjs</code></dt>
+<dd class="listitem"><p class="para">A key by itself; the index against the pages the
+            stylesheets set, and against the script; the nine
+            measures, and the script saying the same; what answers
+            to something typed; the forms of a word; the places of
+            an entry, and the script saying the same. The parts with
+            the script are SKIPPED by name without a python3.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>terms.mjs</code></dt>
+<dd class="listitem"><p class="para">Every command of <code class="classname">Terms</code>, run
+            four times: with the fixture's document type, which
+            names a term by <code class="tag">id</code>, and
+            with <code class="filename">docbook/<wbr>dazy.dtd</code>, each with an
+            engine that sets anew and one that keeps. After each
+            command the document is valid, is written as its file,
+            is read by a second core as the same document, and the
+            file's pages are the pages shown; and each is taken
+            back with one step.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>index.mjs</code></dt>
+<dd class="listitem"><p class="para">The panel and the card over the stand-in page: the
+            list, the box, a line gone to, each command of a line,
+            a term made and changed in the card, the walk.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">One of them is run by itself against pieces that were
+      built once (<a class="xref" href="dev-building.html">Chapter 2</a>): the directory
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> wrote, and the engine's.</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/filing.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> docbook tools/index.py python3
+node --no-warnings tests/web/terms.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json kept docbook/dazy.dtd
+node --no-warnings tests/web/index.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json</code></pre>
+<p class="para">The last two arguments of the second line are the two
+      choices; without them the fixture's document type and an
+      engine that sets anew are taken. Each test ends with one
+      line:</p>
+<pre class="screen">
+dazy-filing: PASS (58 checks: ...)
+dazy-terms: PASS (434 checks, 72 rounds, DocBook as it is declared, an engine that keeps: ...)
+dazy-index: PASS (95 checks: ...)</pre>
+<p class="para">The script is tried on the book itself, whose chapters are
+      a text with some thousand index terms:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tools/index.py --wrong book/chapters
+python3 tools/index.py --where <span class="s">'index terms'</span> book/chapters</code></pre>
+<p class="para">What the tests do not hold is what only a browser shows:
+      where a card is put and that it stays in the window, the list
+      scrolled to the row that is marked, the page brought into
+      sight at the caret, the keys
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">X</kbd>
+      and <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">I</kbd>,
+      and the four points of <a class="xref" href="dev-index.html#dev-index-switch">Section 16.6.10</a>.
+      Those are looked at in the application, driven in a browser
+      without a window.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-hints.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Hints, and the Stylesheet Made from a Document Type</span></a><a rel="next" class="next" href="dev-sheet.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. The Stylesheet Beside Its Pages</span></a></nav>
+</footer>
+</body>
+</html>

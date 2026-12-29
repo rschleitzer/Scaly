@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Tests – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-building.html" title="Chapter 2. Building It">
+<link rel="next" href="part-dev-document.html" title="Part II. The Document">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 3. The Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html" title="Chapter 2. Building It"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-document.html" title="Part II. The Document"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Tests</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-suites"><span class="label">3.1. </span>The Suites</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-package"><span class="label">3.2. </span>The Tests of the Package</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixtures"><span class="label">3.3. </span>The Fixtures</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-web"><span class="label">3.4. </span>The Tests Under node</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-standin"><span class="label">3.5. </span>Elements That Are No Browser's</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-application"><span class="label">3.6. </span>The Tests of the Application</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-browser"><span class="label">3.7. </span>A Browser Driven Without a Window</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-engines"><span class="label">3.8. </span>Engines of Several Ages</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-counted"><span class="label">3.9. </span>Tests That Count Work</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-kept"><span class="label">3.10. </span>An Editor That Keeps Against One That Does Not</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-choosing"><span class="label">3.11. </span>Choosing a Test for a New Thing</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-node-not-page"><span class="label">3.12.1. </span>A test under node awaits every call and does not see what a page sees</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-copy"><span class="label">3.12.2. </span>A driven browser works at a copy with a repository of its own</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-chrome"><span class="label">3.12.3. </span>A driver drives the browser it started</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-config-home"><span class="label">3.12.4. </span>Whatever starts the program sets where it keeps things, and asks for no dialog</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip-named"><span class="label">3.12.5. </span>What is not tested is skipped by name, and an engine that must do a thing and does not is an error</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-standin-methods"><span class="label">3.12.6. </span>The stand-in elements have what the view used so far, and no more</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-counts-not-times"><span class="label">3.12.7. </span>A test holds a count, never a time</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-constants"><span class="label">3.12.8. </span>A page number held against a constant is the engine's to change</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-seeds"><span class="label">3.12.9. </span>What is drawn by chance is drawn from a seed written in the test</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-tests"><span class="label">3.13. </span>What Holds the Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>Nothing in dazy is tested by a framework. A suite is a shell
+    script that builds what it needs and runs programs; a test is a
+    program that prints one line -- <code class="literal">PASS</code> with what
+    it counted, or what failed -- and ends with status 0 or not. This
+    chapter is the map: which suites there are, what each holds and
+    needs, how long it runs, and what it skips. Then the ideas the
+    tests share, and how a test for a new thing is chosen. The chapters
+    on the pieces say for each rule which test holds it.</p>
+<section id="dev-testing-suites" class="section">
+<h2 class="title"><span class="label">3.1. </span>The Suites</h2>
+<p class="para">The times are of one run on a laptop with the engine already
+      built (<code class="envar">DAZZLE_WEB</code>), the application for the
+      examples already built (<code class="envar">DAZY_APP</code>) and the tool's
+      cache warm; they are here to say what is a matter of seconds and
+      what of minutes. All of them together are ten minutes.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 38%"><col style="width: 26%"><col style="width: 12%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it holds</th>
+<th class="entry" scope="col">Needs</th>
+<th class="entry" scope="col">Runs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-1" class="indexterm"></span></td>
+<td class="entry">the package: fifty tests of the tree, the document, the session, the files and the spelling</td>
+<td class="entry">Scaly, the link to the parser</td>
+<td class="entry">5 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web.sh</code><span id="dev-testing-suites-indexterm-2" class="indexterm"></span></td>
+<td class="entry">the core as a library, the editor, the view and the panels under node, with the engine: thirty-three lines</td>
+<td class="entry">also node, a wasi-sdk, an engine; python3 for three parts</td>
+<td class="entry">4 min</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>app.sh</code><span id="dev-testing-suites-indexterm-3" class="indexterm"></span></td>
+<td class="entry">the application: the program started at a copy of the fixtures and asked as its page asks it; directories opened; the outfit laid into one; the handbooks of its page</td>
+<td class="entry">the same, or <code class="envar">DAZY_APP</code> and node alone</td>
+<td class="entry">14 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-4" class="indexterm"></span></td>
+<td class="entry">DocBook's document type against the schema, the stylesheets for print and HTML, the outfit and its stamp (<a class="xref" href="dev-dtd.html">Chapter 20</a> to <a class="xref" href="dev-outfit.html">Chapter 23</a>)</td>
+<td class="entry">python3, <b class="command">xmllint</b>; the schema, the engine as a program, node and a browser for parts</td>
+<td class="entry">2 min</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-5" class="indexterm"></span></td>
+<td class="entry">every example these books print, run again and held against what was recorded (<a class="xref" href="dev-books.html">Chapter 25</a>)</td>
+<td class="entry">the pieces and the application, built or named; a browser, <b class="command">curl</b>, <b class="command">tar</b> for parts</td>
+<td class="entry">2 min</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>fresh.mjs</code><span id="dev-testing-suites-indexterm-6" class="indexterm"></span></td>
+<td class="entry">an installed dazy, from the command to a sentence saved in a book and its PDF (<a class="xref" href="dev-release.html">Chapter 24</a>)</td>
+<td class="entry">node, and an application installed or unpacked; nothing built</td>
+<td class="entry">in a release</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The three suites under <code class="filename">tests/</code> take the
+      tool as their one argument, else <code class="envar">SCALY</code>, else the
+      <b class="command">scaly</b> on the <code class="envar">PATH</code>, and the
+      engine as the builds do
+      (<a class="xref" href="dev-building.html#dev-building-engine">Section 2.5</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">tests/run.sh
+DAZZLE_WEB=~/engine tests/web.sh
+DAZZLE_WEB=~/engine tests/app.sh</code></pre>
+<p class="para">A change to the package owes the first, a change under
+      <code class="filename">web/</code> the second, a change under
+      <code class="filename">app/</code> the third; a change to the session
+      owes all three, since everything stands on it. What a change to
+      the outfit, to a book or to a release owes is in
+      <a class="xref" href="dev-change.html">Chapter 26</a>.</p>
+</section>
+<section id="dev-testing-package" class="section">
+<h2 class="title"><span class="label">3.2. </span>The Tests of the Package</h2>
+<p class="para"><span id="dev-testing-package-indexterm-1" class="indexterm"></span>The module
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code> is the
+      tests: fifty procedures whose names begin with
+      <code class="literal">test_</code>, each of which answers 0 or the number
+      of the check that failed. <code class="filename">tests/<wbr>run.sh</code> is
+      <b class="command">scal<span class="nb">y t</span>est</b> on the package's root and says</p>
+<pre class="screen">
+dazy: PASS (50 passed)</pre>
+<p class="para">One test is run by its name, which takes two seconds and is
+      the way to work on a routine:</p>
+<pre class="screen">
+<kbd class="userinput">scaly test packages/dazy/0.1.0/dazy.scaly test_catalogue</kbd>
+test Check.test_catalogue ... 253 places, 1252 elements offered at them, 1060 made and taken back
+ok
+1 passed</pre>
+<p class="para">The tests are of two kinds. Some go through a thing case by
+      case: every step against the XML it must leave
+      (<code class="function">test_steps</code>), every command of a hand over
+      a small document. The others draw by chance
+      (<code class="function">test_random_<wbr>steps</code>,
+      <code class="function">test_random_<wbr>valid</code>,
+      <code class="function">test_random_undo</code>,
+      <code class="function">test_random_<wbr>docbook</code>,
+      <code class="function">test_spell_kept</code>): thousands of steps or
+      commands, and after each an invariant asked -- the document is
+      valid, the steps taken back leave the XML that was, what is kept
+      is what would be found anew. The numbers come from a generator
+      with a seed written in the test
+      (<code class="function">draw</code>), so a run that fails fails again,
+      at the same round.</p>
+<p class="para">The documents are built in the test or parsed from a text in
+      it; the book of DocBook's shape the random tests work on is
+      <code class="filename">tests/<wbr>data/<wbr>docbook.xml</code> with its small
+      document type. A test that needs the parser writes its text to a
+      scratch file and reads it with opensp, as a page would.</p>
+</section>
+<section id="dev-testing-fixtures" class="section">
+<h2 class="title"><span class="label">3.3. </span>The Fixtures</h2>
+<p class="para"><span id="dev-testing-fixtures-indexterm-1" class="indexterm"></span><code class="filename">tests<span class="nb">/d</span>ata/</code> holds three documents, each
+      with a document type and a stylesheet of the repository's own,
+      and <code class="filename">tests/<wbr>data/<wbr>README.md</code> says what each is
+      for.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The letter</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>data/<wbr>letter.xml</code>: one page,
+            five paragraphs, handles, and a dictionary of a few words
+            (<code class="filename">tests/<wbr>data/<wbr>letter.dic</code>). The sample
+            page shows it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The book</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>data/<wbr>book.xml</code>: a stylesheet
+            that shows a text more than once -- a title on the title
+            page, in the contents, at the head of every page, in a
+            reference -- and sets text in a mode.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The book of DocBook's shape</dt>
+<dd class="listitem"><p class="para"><code class="filename">tests/<wbr>data/<wbr>docbook.xml</code>: three
+            dozen of DocBook's elements with the content DocBook gives
+            them, written as a hand writes a file, and a stylesheet
+            that makes its pages the way the stylesheets for DocBook
+            make theirs. Most tests of the editor work on it, and many
+            a second time with
+            <code class="filename">docbook/<wbr>dazy.dtd</code>, DocBook as it is
+            declared, in the place of the small document type.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">These stylesheets make no links and no footnotes at the foot
+      of a page. A test that needs such a thing writes it into its own
+      copy of the files:
+      <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code><span id="dev-testing-fixtures-indexterm-2" class="indexterm"></span>
+      is no test but the book with five footnotes and its stylesheet,
+      which <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code> and
+      <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> import. No font, no
+      dictionary of a language and no hyphenation patterns are in the
+      repository: the tests set with the engine's standard fonts or
+      with the two synthetic fonts under
+      <code class="filename">tests/<wbr>fonts/</code>, and write the few patterns
+      they need themselves.</p>
+</section>
+<section id="dev-testing-web" class="section">
+<h2 class="title"><span class="label">3.4. </span>The Tests Under node</h2>
+<p class="para"><span id="dev-testing-web-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>web.sh</code> builds the core into a
+      scratch directory (<code class="filename">web<span class="nb">/b</span>uild.sh</code>), takes the
+      engine, and runs the files of <code class="filename">tests<span class="nb">/w</span>eb/</code>
+      one after the other, each given the directory of the core, the
+      directory of the engine, <code class="filename">tests<span class="nb">/d</span>ata/</code> and
+      what else it needs. Any of them is run alone the same way, with
+      a core built once:</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node tests/web/keys.mjs ~/core ~/engine tests/data app/handles/docbook.json</code></pre>
+<p class="para">A test loads the modules from the directory of the core as a
+      page would import them, so it tests what was built, not the
+      files under <code class="filename">web/</code>: after a change to a
+      module the core's directory is built again, or the module copied
+      there.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 64%"><col style="width: 12%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File under <code class="filename">tests<span class="nb">/w</span>eb/</code></th>
+<th class="entry" scope="col">What it holds</th>
+<th class="entry" scope="col">Runs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>probe.mjs</code></td>
+<td class="entry">the page against the document: every run of every page is the characters the core has at that place; a click, a change, a step taken back</td>
+<td class="entry">3 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>book.mjs</code></td>
+<td class="entry">text shown more than once has one place</td>
+<td class="entry">under 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>files.mjs</code></td>
+<td class="entry">a document written as the files it was read from (the core alone)</td>
+<td class="entry">under 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code></td>
+<td class="entry">the view over elements that are no browser's: its text area against the caret's paragraph after every key; what the pages say block by block</td>
+<td class="entry">1 s, 2 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code></td>
+<td class="entry">a view that sets none of the application's options is the view a host has</td>
+<td class="entry">1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code></td>
+<td class="entry">every command of DocBook's handles through the editor; after each the document valid, written, read by a second core as the same. Four times: the small document type and DocBook's, an engine that sets anew and one that keeps</td>
+<td class="entry">2 s, 18 s, 2 s, 15 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code></td>
+<td class="entry">four hundred commands drawn by chance given to an editor whose engine keeps and to one whose engine does not, their documents and pages held against each other; once more in the book with footnotes</td>
+<td class="entry">7 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>far.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>work.mjs</code></td>
+<td class="entry">a key in the middle of a long book: how many pages the engine says for it, and what the page does for it, by count</td>
+<td class="entry">1 s, 3 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>changes.mjs</code></td>
+<td class="entry">changes that are more than text, some hundred behind each other and none waited for: the engine's memory holds</td>
+<td class="entry">1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>names.mjs</code></td>
+<td class="entry">the bar made from the document type (<code class="filename">web<span class="nb">/e</span>lements.mjs</code>)</td>
+<td class="entry">under 1 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>links.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>shown.mjs</code></td>
+<td class="entry">links of a page followed; footnotes edited at the foot of their pages; an element that is a whole only while the pages show nothing of it</td>
+<td class="entry">under 1 s each</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>walked.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>exact.mjs</code></td>
+<td class="entry">the switches of the application's editor, each against an editor without it; every place its own</td>
+<td class="entry">1 s each</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>filing.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>index.mjs</code></td>
+<td class="entry">the index as it will be filed, against the pages and against <code class="filename">tools/<wbr>index.py</code>; index terms made and changed (four times, as <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>); the panel over stand-in elements</td>
+<td class="entry">2 s; 2, 2, 14, 11 s; 18 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>hints.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>plain.mjs</code></td>
+<td class="entry">the hints of a document type read and held against it; a stylesheet made from a document type, set, found without a problem by the language server, typed into</td>
+<td class="entry">under 1 s; 43 s</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/<wbr>web/<wbr>code.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code></td>
+<td class="entry">the surface a stylesheet is typed on; the stylesheet beside its document with the language server; which rule set what</td>
+<td class="entry">under 1 s each</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code></td>
+<td class="entry">the editor over the stylesheets of the outfit: every element of the catalogue that takes text comes in, is typed into, emptied and taken away. Twice: an engine that sets anew, one that keeps</td>
+<td class="entry">64 s, 29 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Four files of the directory are not tests of the suite.
+      <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> is the stand-in for
+      a browser's elements (<a class="xref" href="dev-testing.html#dev-testing-standin">Section 3.5</a>),
+      <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code> a fixture.
+      <code class="filename">tests/<wbr>web/<wbr>long.mjs</code><span id="dev-testing-web-indexterm-2" class="indexterm"></span>
+      prints what a key costs in letters of ten to a thousand
+      paragraphs with an engine that sets the whole document, and
+      where the time goes;
+      <code class="filename">tests/<wbr>web/<wbr>spell.mjs</code><span id="dev-testing-web-indexterm-3" class="indexterm"></span>
+      holds word lists against a dictionary of yours
+      (<a class="xref" href="dev-spelling.html#dev-spelling-held">Section 8.7.9</a>). Both are tools to measure
+      with, run by hand.</p>
+<p class="para">The chapters of <a class="xref" href="part-dev-page.html">Part III</a> say of each
+      module what its test drives and how.</p>
+</section>
+<section id="dev-testing-standin" class="section">
+<h2 class="title"><span class="label">3.5. </span>Elements That Are No Browser's</h2>
+<p class="para"><span id="dev-testing-standin-indexterm-1" class="indexterm"></span><span id="dev-testing-standin-indexterm-2" class="indexterm"></span>The editor (<code class="filename">web<span class="nb">/e</span>ditor.mjs</code>) needs no
+      screen and runs under node as it is. The view and the panels ask
+      a browser for elements, and under node they get
+      <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code>: a class
+      <code class="classname">Element</code> of fifty lines that is what the
+      view asks of an element and no more -- a text area is its text
+      and its selection, an element its attributes, its listeners and
+      what was appended to it. Importing the file puts a
+      <code class="literal">document</code> of such elements where the view
+      looks for the browser's. A test tells an event with
+      <code class="methodname">Element.tell</code> and reads what the view
+      wrote; two counters, <code class="property">given</code> and
+      <code class="property">replaced</code>, say how often a text area was
+      given its text anew and an element its children, which is how
+      <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> holds that a screen
+      reader is not told a paragraph twice.</p>
+<p class="para">Tests of a panel that needs more have a stand-in of their
+      own on top of it or beside it:
+      <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> for the surface
+      (<code class="methodname">setRangeText</code>),
+      <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> for the index panel
+      (events that bubble, focus and blur).</p>
+</section>
+<section id="dev-testing-application" class="section">
+<h2 class="title"><span class="label">3.6. </span>The Tests of the Application</h2>
+<p class="para"><span id="dev-testing-application-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>app.sh</code> builds the application
+      (or takes <code class="envar">DAZY_APP</code>), copies the fixtures into a
+      scratch directory, writes fonts, patterns and a settings file
+      there, starts the program on a port the system gives and reads
+      the address it says. Then four programs under node:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>app.mjs</code><span id="dev-testing-application-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The page behind the program without a browser: it
+            imports the page's own modules
+            (<code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code>,
+            <code class="filename">app<span class="nb">/p</span>age/<wbr>merge.mjs</code>) and asks the
+            program as they do -- what is refused, a letter read,
+            typed into and saved, a file another hand wrote, a chapter
+            made a file of its own, the PDF.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>open.mjs</code><span id="dev-testing-application-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Starts programs itself: without a directory, with a
+            second one, six at the same moment; the directories opened
+            last; the secret of the program that runs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code><span id="dev-testing-application-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The outfit laid into an empty directory by the page,
+            held against a newer one, an empty book begun; skipped by
+            name where the build has no outfit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>help.mjs</code><span id="dev-testing-application-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The handbooks beside the page
+            (<a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>). The table of where
+            one is, held against the books of the tree: every line
+            names a book, a part, a chapter or an appendix, and the
+            section it names is in that chapter's file; and the
+            User's Guide refers to every line of it where it tells
+            its reader of help. Which place and which language the
+            page's module says, of what a page and a browser can say.
+            The pages of the build: a first page that leads to the
+            three books, a page for every line of the table with its
+            section on it, the style sheet and the search, and no
+            PDF. The program: it hands them out as a page, a style
+            sheet and scripts, answers no path that climbs out of
+            them, and keeps a file of the same name in an open
+            directory apart; a page without handbooks, and one that
+            has them in a second language. What needs the pages is
+            skipped by name where the build has none
+            (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A run here ended with</p>
+<pre class="screen">
+dazy-app: PASS (156 checks: ...)
+dazy-open: PASS (55 checks: ...)
+dazy-outfit: PASS (39 checks: ...)
+dazy-help: PASS (43 checks: the table of where one is, held against the books; the handbooks of the build (en) -- a page for every line of the table, handed out by the program as pages, a style sheet and scripts; a page without them has no entry; in a second language under the same names)</pre>
+<p class="para">each line saying in words what was checked.
+      <a class="xref" href="dev-server.html#dev-server-tests">Section 18.11</a> and
+      <a class="xref" href="dev-app-page.html#dev-app-page-tests">Section 19.18</a> say which rule each of them
+      holds.</p>
+</section>
+<section id="dev-testing-browser" class="section">
+<h2 class="title"><span class="label">3.7. </span>A Browser Driven Without a Window</h2>
+<p class="para"><span id="dev-testing-browser-indexterm-1" class="indexterm"></span><span id="dev-testing-browser-indexterm-2" class="indexterm"></span>What only a browser shows is tried in a browser nobody
+      sees: a Chrome or Chromium started with
+      <code class="option"><span class="nb">--h</span>eadless=new</code>, a profile of its own in a
+      scratch directory and a debugging port, and driven from node
+      over that port's WebSocket -- navigate, evaluate an expression
+      of the page, mouse and key events, a picture of the window to
+      look at. No package is needed for it. The repository has such a
+      driver in two places:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code>, which the
+      examples of the books open their pages and the application with
+      (<code class="function">open</code>, <code class="function">application</code>),
+      and <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code>, which
+      holds the pages of HTML in a window as wide as a phone. Both ask
+      for port 0 and read the port the browser took from the file
+      <code class="filename made">DevToolsActivePort</code> in its
+      profile.</p>
+<p class="para">The suites under <code class="filename">tests/</code> do not drive a
+      browser. A change to the view, to a panel or to the
+      application's page is looked at in one by hand, with a script
+      over that driver, and what was found there and can be said
+      without a browser goes into a test under node.</p>
+<p class="para">What a driver has to know of Chrome:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">Input<wbr>.dispatchKeyEvent</code> takes the
+          modifiers as a sum: Alt 1, Ctrl 2, Meta 4, Shift 8. The key
+          of the commands is Meta on a Mac; "out of an element" is
+          Option with Command there, 5. A key is named by its
+          <code class="literal">code</code> (<code class="literal">KeyX</code>,
+          <code class="literal">BracketLeft</code>), and the Enter key types
+          only with <code class="literal">text: "\r"</code>.</p>
+</li>
+<li class="listitem"><p class="para">The caret is drawn before the first click only with
+          <code class="literal">Emulation<wbr>.setFocusEmulationEnabled</code>.</p>
+</li>
+<li class="listitem"><p class="para">A page with something unsaved asks before it is left; a
+          <code class="literal">Page.navigate</code> over it hangs every later
+          question until the driver answers
+          <code class="literal">Page.javascriptDialogOpening</code>.</p>
+</li>
+<li class="listitem"><p class="para">The application's page remembers in the browser's
+          storage what was open (the stylesheet's panel, "not now" for
+          a newer outfit): a driver looks at what is there before it
+          clicks a switch, and a fresh profile begins without
+          any. The page keeps its core, editor and view in one object
+          a driver can ask (<a class="xref" href="dev-app-page.html#dev-app-page-begin">Section 19.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><b class="command">python<span class="nb">3 -m h</span>ttp.server</b> loses requests
+          when a page is opened again and again -- modules answered
+          with status 0, the page left at "loading". A driver serves
+          the directory itself, as
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code> does in
+          ten lines of node.</p>
+</li>
+<li class="listitem"><p class="para">A driver stopped by a timeout leaves its page working;
+          the next measure begins with a browser started anew. And
+          where a command is slow, a profile comes before a guess:
+          <code class="literal">Profiler<wbr>.start</code> and
+          <code class="literal">Profiler.stop</code> around twenty keys name the
+          function the time goes to.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-testing-engines" class="section">
+<h2 class="title"><span class="label">3.8. </span>Engines of Several Ages</h2>
+<p class="para"><span id="dev-testing-engines-indexterm-1" class="indexterm"></span><span id="dev-testing-engines-indexterm-2" class="indexterm"></span>The engine is another repository's, and a page may be given
+      an older one than the source was written against: a host keeps
+      the engine it has, and <code class="envar">DAZZLE_WEB</code> names whatever
+      directory lies there. The editor therefore asks an engine what
+      it can do by what it answers, never by a version -- whether it
+      has a method (<code class="methodname">set</code>,
+      <code class="methodname">type</code>, <code class="methodname">change</code>),
+      whether a page says <code class="literal">notes</code>, how many numbers a
+      mark has -- and the tests do the same
+      (<a class="xref" href="dev-engine.html">Chapter 10</a> has the list). A test of a thing
+      an older engine cannot do skips that part and says so in a line
+      of its own, with the name of what was skipped and what would do
+      it: <code class="filename">tests/<wbr>web/<wbr>notes.mjs</code> says
+      <code class="literal">SKIPPED</code>, that the engine does not set
+      footnotes at the foot of the page, and from which day's dazzle
+      on an engine does.</p>
+<p class="para">The same holds for what a machine lacks: no python3 (the
+      index tool against the panel, a document for every element of
+      DocBook), no language server beside the engine
+      (<code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>,
+      <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code>), no outfit in the
+      build, no browser, no schema of DocBook. A suite without node or
+      without a wasi-sdk prints <code class="literal">SKIP</code> with the
+      reason and ends with status 0. So the last lines of a run are
+      read, not only its status: a run that passed may have held half
+      of what it holds elsewhere.</p>
+</section>
+<section id="dev-testing-counted" class="section">
+<h2 class="title"><span class="label">3.9. </span>Tests That Count Work</h2>
+<p class="para"><span id="dev-testing-counted-indexterm-1" class="indexterm"></span><span id="dev-testing-counted-indexterm-2" class="indexterm"></span>How fast a key is on the screen matters, and a test cannot
+      hold a time: it is another on every machine and on the same
+      machine under load. What is held is the work.
+      <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> makes a book of some
+      sixty pages in fifty files, holds it as the application does --
+      an engine that keeps, a view that draws what is near, the texts
+      of <code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code> --, and counts for a
+      character, the Enter key, the key behind it, two paragraphs made
+      one, a step taken back: the pages the engine says, the pages the
+      geometry works out, the files the core writes to say which
+      changed, the canvases drawn, the pages read for a screen reader.
+      Each is a small number that does not grow with the book, and a
+      change that makes the page look through every page for a key
+      fails the test on any machine.</p>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>far.mjs</code> counts the pages the
+      engine says for a key in a book of 168 pages, and
+      <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> how often the
+      provisional pages behind a key are already those of the whole
+      document -- a number that says something only against the same
+      run before a change. The times the README names were measured in
+      a browser, by hand, and are said there as measurements.</p>
+</section>
+<section id="dev-testing-kept" class="section">
+<h2 class="title"><span class="label">3.10. </span>An Editor That Keeps Against One That Does Not</h2>
+<p class="para"><span id="dev-testing-kept-indexterm-1" class="indexterm"></span>An editor has two ways to its pages
+      (<a class="xref" href="pieces.html#pieces-engines">Section 22.5, “An Engine That Keeps Its Pages” in <cite>User's Guide</cite></a>): with an engine that sets the
+      whole document for every change, and with one that keeps what it
+      made and sets a key from it. The second is some hundred times
+      faster in a book and has every chance to be wrong: a page not
+      said again, an index of an element not moved, a place kept from
+      a geometry that is gone. The first is slow and cannot be wrong
+      in that way. So the first is the measure of the second:
+      <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> gives the same commands
+      to both and compares documents, pages and carets after each, and
+      the tests of commands run a second time with
+      <code class="literal">kept</code> as an argument. A new path through
+      <code class="methodname">Editor.set</code>, a new thing the editor
+      keeps from one setting to the next, or a new kind of command
+      gets its commands among those the test draws.</p>
+<p class="para">The same idea holds elsewhere: a geometry that keeps the
+      parts of pages that stayed against one made fresh
+      (<code class="literal">{ fresh: true }</code>), the words kept as
+      misspelled against all words looked at anew
+      (<code class="function">test_spell_kept</code>), a text surface with
+      lines folded away against one without
+      (<code class="filename">tests/<wbr>web/<wbr>code.mjs</code>), the files kept as
+      changed against every file written
+      (<code class="filename">tests/<wbr>web/<wbr>work.mjs</code>). Whatever is kept to
+      save work has a test that does the work and compares.</p>
+</section>
+<section id="dev-testing-choosing" class="section">
+<h2 class="title"><span class="label">3.11. </span>Choosing a Test for a New Thing</h2>
+<p class="para"><span id="dev-testing-choosing-indexterm-1" class="indexterm"></span>By where the thing lives, from the bottom:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">What the session does to the document is tested in
+          <code class="classname">Check</code>, in Scaly, where a round costs
+          microseconds: the command case by case, and its name among
+          the commands a random test draws.</p>
+</li>
+<li class="listitem"><p class="para">What the editor makes of it on pages is a test under
+          node with the engine; a command of a hand over DocBook gets
+          its line in <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>,
+          which then runs it against both document types and both
+          kinds of engine.</p>
+</li>
+<li class="listitem"><p class="para">An option the application has and a host has not is
+          held twice: with it, and an editor or view without it
+          behaving as before
+          (<code class="filename">tests/<wbr>web/<wbr>walked.mjs</code>,
+          <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code>).</p>
+</li>
+<li class="listitem"><p class="para">What the view or a panel does with events is tried
+          over the stand-in elements, and looked at once in a
+          browser.</p>
+</li>
+<li class="listitem"><p class="para">What the program answers is a request in
+          <code class="filename">tests/<wbr>app.mjs</code> or
+          <code class="filename">tests/<wbr>open.mjs</code>.</p>
+</li>
+<li class="listitem"><p class="para">What a book tells its reader to do is an example of the
+          book, which runs it again
+          (<a class="xref" href="dev-books.html">Chapter 25</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">And a test ends with one line that says in words what it
+      held, with its counts. Whoever reads a run sees what was
+      checked, and a count that falls is a question.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.12. </span>What Must Hold</h2>
+<section id="dev-testing-node-not-page" class="section">
+<h3 class="title"><span class="label">3.12.1. </span>A test under node awaits every call and does not see what a page sees</h3>
+<p class="para"><span id="dev-testing-node-not-page-indexterm-1" class="indexterm"></span>A test asks the editor, waits for the answer, and asks
+        again. A page does not: a second key comes while the first
+        command is between two questions to the core, a listener
+        starts something that is finished before the key has gone on
+        to the next listener, the focus is in a card and not in the
+        text area, the pointer rests on a row that is made anew under
+        it. Every one of these was right under node and wrong in a
+        browser once. So a change to the order in which a page asks
+        -- anything in <code class="filename">web<span class="nb">/v</span>iew.mjs</code>, a panel, the
+        application's page -- is not done when its test passes: it is
+        opened in a browser and used
+        (<a class="xref" href="dev-testing.html#dev-testing-browser">Section 3.7</a>,
+        <a class="xref" href="dev-view.html">Chapter 13</a>). And the rule the page keeps for
+        it, one command after the other through
+        <code class="methodname">View.run</code>, is kept by a test hand too:
+        a scenario that asks inside the view's turn must not wait for
+        <code class="property">busy</code>, which is the turn it is in -- the
+        run hangs until its timeout.</p>
+</section>
+<section id="dev-testing-copy" class="section">
+<h3 class="title"><span class="label">3.12.2. </span>A driven browser works at a copy with a repository of its own</h3>
+<p class="para"><span id="dev-testing-copy-indexterm-1" class="indexterm"></span>The application writes files: a key and the save that
+        follows change the book it was started at. A scenario is
+        therefore never run at a checkout or at a book one cares
+        for, but at a copy of the directory, in which
+        <b class="command">gi<span class="nb">t i</span>nit</b> and a first commit were made, so
+        that <b class="command">gi<span class="nb">t d</span>iff</b> says afterwards exactly what
+        the application wrote -- which is often the finding.</p>
+</section>
+<section id="dev-testing-own-chrome" class="section">
+<h3 class="title"><span class="label">3.12.3. </span>A driver drives the browser it started</h3>
+<p class="para"><span id="dev-testing-own-chrome-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--r</span>emote-<wbr>debugging<span class="nb">-p</span>ort</code> with a number binds
+        one address of the machine, and another browser may listen at
+        the same port on the other: a driver that asks
+        <code class="literal">127.0.0.1</code> for a browser bound to the IPv6
+        loopback drives whoever answers there, for as long as nobody
+        notices. Either the port is 0 and read from the profile, as
+        the drivers of the repository do, or the browser is started
+        with <code class="option"><span class="nb">--r</span>emote-<wbr>debugging-<wbr>address=127.0.0.1</code> on
+        a port nothing listens at, and the driver refuses unless the
+        process that listens is the one it started. A first line of
+        output that says the size of the window shows a foreign
+        browser at once.</p>
+</section>
+<section id="dev-testing-config-home" class="section">
+<h3 class="title"><span class="label">3.12.4. </span>Whatever starts the program sets where it keeps things, and asks for no dialog</h3>
+<p class="para"><span id="dev-testing-config-home-indexterm-1" class="indexterm"></span><span id="dev-testing-config-home-indexterm-2" class="indexterm"></span>The program keeps the directories opened last, and the
+        port and secret of the instance that runs, under
+        <code class="envar">XDG_CONFIG_HOME</code>, else in the user's own
+        configuration (<a class="xref" href="program.html#program-files">Section C.2, “The Files It Reads and Keeps” in <cite>User's Guide</cite></a>). A test that
+        starts it without setting the variable writes into the
+        developer's own list, and may hand its directory to the
+        editor the developer has open. And a request to open a
+        directory through the system's dialog opens the real dialog,
+        which waits for a click that never comes: a test sets
+        <code class="envar">DAZY_DIALOG</code>, which is the dialog's answer.
+        <code class="filename">tests/<wbr>app.sh</code>,
+        <code class="filename">tests/<wbr>open.mjs</code> and
+        <code class="function">application</code> of
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code> do both;
+        <code class="filename">tests/<wbr>open.mjs</code> holds that nothing lies in
+        that directory afterwards but the three files the program
+        keeps. <a class="xref" href="dev-server.html#dev-server-config-tests">Section 18.10.17</a> says the same
+        from the program's side, with what differs on Windows.</p>
+</section>
+<section id="dev-testing-skip-named" class="section">
+<h3 class="title"><span class="label">3.12.5. </span>What is not tested is skipped by name, and an engine that must do a thing and does not is an error</h3>
+<p class="para"><span id="dev-testing-skip-named-indexterm-1" class="indexterm"></span>A part that cannot run says <code class="literal">SKIPPED</code>
+        with what and why; nothing is left out without a word. But a
+        skip must not swallow a failure. The tests of footnotes ask
+        the pages whether the engine sets footnotes at the foot
+        (<code class="function">at_the_foot</code> of
+        <code class="filename">tests/<wbr>web/<wbr>noted.mjs</code>): pages without any
+        mean an older engine, and the part is skipped with the
+        sentence <code class="constant">NO_FOOT</code> -- unless that
+        engine's own module handles the notes of a page, in which
+        case pages without any are a lost footnote flow, and the test
+        throws. What is skipped is as little as cannot be held:
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> types its round over
+        the book with footnotes with an older engine all the same,
+        holds every command of it, and leaves out only the last check,
+        that keys were typed in a footnote at the foot. A new skip for an older engine is written the same
+        way: by what the engine made of a document that needs the
+        thing, with a second look that tells "cannot" from "did
+        not".</p>
+</section>
+<section id="dev-testing-standin-methods" class="section">
+<h3 class="title"><span class="label">3.12.6. </span>The stand-in elements have what the view used so far, and no more</h3>
+<p class="para"><span id="dev-testing-standin-methods-indexterm-1" class="indexterm"></span><code class="classname">Element</code> of
+        <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> has
+        <code class="methodname">appendChild</code> and no
+        <code class="methodname">append</code>,
+        <code class="methodname">replaceChildren</code> and no
+        <code class="property">innerHTML</code>. A view or a panel that builds
+        an element with a method the stand-in has not fails every
+        suite that imports it -- <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>
+        and <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code> among them,
+        which never look at that element. Either the code uses what
+        is there, or the method is added to the stand-in in the same
+        change (and to the stand-ins of
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> and
+        <code class="filename">tests/<wbr>web/<wbr>index.mjs</code> where the panel is
+        theirs). The file is not a test of
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code>, though its name says
+        so: that one is <code class="filename">tests/<wbr>web/<wbr>names.mjs</code>. A
+        new test file is looked for by its name before it is
+        written.</p>
+</section>
+<section id="dev-testing-counts-not-times" class="section">
+<h3 class="title"><span class="label">3.12.7. </span>A test holds a count, never a time</h3>
+<p class="para"><span id="dev-testing-counts-not-times-indexterm-1" class="indexterm"></span>No test of a suite fails because something took too
+        long. Where the cost of a thing is what matters, the test
+        counts what is done for it
+        (<a class="xref" href="dev-testing.html#dev-testing-counted">Section 3.9</a>); the milliseconds a
+        test prints in its line are said, not asked for. A test that
+        asserted a time would fail on a slower machine and on a
+        machine that runs four suites at once, and would be switched
+        off.</p>
+</section>
+<section id="dev-testing-constants" class="section">
+<h3 class="title"><span class="label">3.12.8. </span>A page number held against a constant is the engine's to change</h3>
+<p class="para"><span id="dev-testing-constants-indexterm-1" class="indexterm"></span>Where a line breaks and which page a heading is on is
+        decided by the engine and the stylesheet, and a newer engine
+        sets more of what a stylesheet asked for all along: a heading
+        kept with the text behind it goes to the next page, a frame
+        takes room, a word is parted. A test holds what the editor
+        does -- the place of a character against the document, one
+        editor against another -- and where it does hold a page
+        number or a count of lines against a constant, a failure
+        behind a new engine is first read as "the pages are others
+        now", and the constant looked at. The tests under node set
+        without hyphenation patterns and with the standard fonts, so
+        that their pages are the same on every machine.</p>
+</section>
+<section id="dev-testing-seeds" class="section">
+<h3 class="title"><span class="label">3.12.9. </span>What is drawn by chance is drawn from a seed written in the test</h3>
+<p class="para"><span id="dev-testing-seeds-indexterm-1" class="indexterm"></span>The random tests of the package
+        (<code class="function">draw</code>) and of
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>code.mjs</code> and
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> use a small generator
+        of their own with a fixed seed, not the system's. A failure
+        is then the same failure in the next run, with the number of
+        the round in its message, and can be worked on. The price is
+        that a run tries the same commands every time: a new kind of
+        command is added to what is drawn, and the count of rounds or
+        a second seed is how more is tried, by hand.</p>
+</section>
+</section>
+<section id="dev-testing-tests" class="section">
+<h2 class="title"><span class="label">3.13. </span>What Holds the Tests</h2>
+<p class="para">A release. <code class="filename">tools/<wbr>release.sh</code> runs
+      <code class="filename">tests/<wbr>run.sh</code> and
+      <code class="filename">tests/<wbr>web.sh</code> against what it built, unpacks
+      the archive it packed and runs <code class="filename">tests/<wbr>app.sh</code>
+      against that; the workflow then installs each archive on a
+      machine that built nothing and runs
+      <code class="filename">tests/<wbr>fresh.mjs</code> there, on six systems
+      (<a class="xref" href="dev-release.html">Chapter 24</a>). There is no service that runs
+      the suites for every commit: they are run by whoever makes the
+      change, before it is committed.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Building It</span></a><a rel="next" class="next" href="part-dev-document.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. The Document</span></a></nav>
+</footer>
+</body>
+</html>

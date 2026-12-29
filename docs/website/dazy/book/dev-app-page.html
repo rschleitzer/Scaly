@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19. The Application's Page – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-app.html" title="Part IV. The Application">
+<link rel="prev" href="dev-server.html" title="Chapter 18. The Program">
+<link rel="next" href="part-dev-docbook.html" title="Part V. DocBook">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-app.html">Part IV. The Application</a></li><li><span aria-current="page">Chapter 19. The Application's Page</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-server.html" title="Chapter 18. The Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-app.html" title="Part IV. The Application"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-app-page" class="chapter">
+<h1 class="title"><span class="label">Chapter 19. </span>The Application's Page</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-app-page.html#dev-app-page-files"><span class="label">19.1. </span>Eight Files</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-begin"><span class="label">19.2. </span>How the Page Begins</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-states"><span class="label">19.3. </span>Four States, and Three of Them End Early</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-desk"><span class="label">19.4. </span>The Desk</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-texts"><span class="label">19.5. </span>The Files of the Document as They Lie</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-watch"><span class="label">19.6. </span>A File That Changed Under the Page</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-engine"><span class="label">19.7. </span>The Engine in a Worker, With the Machine's Fonts</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-change"><span class="label">19.8. </span>After Every Command</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-refused"><span class="label">19.9. </span>What Is Said of a Command That Was Not Done</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-made"><span class="label">19.10. </span>A Stylesheet That Is Made</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-outfit"><span class="label">19.11. </span>The Outfit in the Page</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-panels"><span class="label">19.12. </span>The Stylesheet's Panel, the Index, the PDF</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-window-keys"><span class="label">19.13. </span>The Keys the Page Takes Itself</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-parts"><span class="label">19.14. </span>The Parts Beside the Pages, and How Shown Is Known</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help"><span class="label">19.15. </span>The Handbooks Beside the Page</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-memory"><span class="label">19.16. </span>What the Browser Remembers</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-must"><span class="label">19.17. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-app-page.html#dev-app-page-at-base"><span class="label">19.17.1. </span>What is a directory's is asked under its key, what is the machine's is not</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-hints-first"><span class="label">19.17.2. </span>The document is opened once for its hints before the editor is made</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-said"><span class="label">19.17.3. </span>What the page says in its bar stays until the next key or button</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-usual"><span class="label">19.17.4. </span>Every face the engine falls back to is among the fonts the page lays before it</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-environment"><span class="label">19.17.5. </span>The engine reads its environment when it is made</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-renew"><span class="label">19.17.6. </span>What is kept by the number of a file is counted anew when the document's files change</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-lying"><span class="label">19.17.7. </span>Whoever writes what lies there puts new bytes in its place and never changes them</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-soon"><span class="label">19.17.8. </span>Only the bar after a key asks soon</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-own-writing"><span class="label">19.17.9. </span>What the page writes itself it also lays before its libraries</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-moved"><span class="label">19.17.10. </span>A file another hand wrote is never written over</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-rest"><span class="label">19.17.11. </span>Whoever writes the document lets the editor rest first</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-lay"><span class="label">19.17.12. </span>A new way a file changes under the page goes through lay</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-typed"><span class="label">19.17.13. </span>A file the document type is read from opens the document again</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-made-kept"><span class="label">19.17.14. </span>A stylesheet that was made is no file until it is kept, and whoever hands its name on asks first</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-atomic"><span class="label">19.17.15. </span>Without handles the empty elements are whole, and they are added to what the hints say</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-told"><span class="label">19.17.16. </span>What is told of a change asks the editor directly, and never through the view's turn</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-rules-told"><span class="label">19.17.17. </span>What the pages say of rules is asked on a timer, only where the pages are others, and only while it is seen</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-keys"><span class="label">19.17.18. </span>The undo and redo buttons are of whoever has the keys</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-terms"><span class="label">19.17.19. </span>The switch for index terms is a definition beside the stylesheet, and the PDF is written without it</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-worker"><span class="label">19.17.20. </span>The worker hands on every field of an answer the editor reads</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-rest-of"><span class="label">19.17.21. </span>The rest before the whole document is set is by what that setting costs</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-stamp"><span class="label">19.17.22. </span>The stamp has two readers, and a change to one is made in the other</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-no-route"><span class="label">19.17.23. </span>The outfit is written with the hands the program has, and nothing is taken away</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-top"><span class="label">19.17.24. </span>A book is begun at the top of the directory</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-outfit-line"><span class="label">19.17.25. </span>What must stay on the page has an element of its own</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-derived"><span class="label">19.17.26. </span>Opening a document writes nothing into its directory</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-index-html"><span class="label">19.17.27. </span>The page's elements and its script line are also the site's</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-keys-stay"><span class="label">19.17.28. </span>The keys stay in the text where a click takes nothing</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.29. </span>A line of the table of places names a page the books have</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.30. </span>The entry for the handbooks is shown only where the build has them</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.31. </span>What every state of the page has is wired before the branches</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-tests"><span class="label">19.18. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-app-page-indexterm-1" class="indexterm"></span><span id="dev-app-page-indexterm-2" class="indexterm"></span>The page the program serves is eight files under
+    <code class="filename">app<span class="nb">/p</span>age/</code>. It puts together the modules of
+    the editor, which <a class="xref" href="part-dev-page.html">Part III</a> describes, and
+    adds what only the application has: a directory of
+    the machine behind it, a document saved into the files it was read
+    from, files that change under it, the fonts of the machine, the
+    outfit for DocBook, a stylesheet that is made where a directory has
+    none, and these books as its help. What a writer sees of all this is in
+    <a class="xref" href="start.html">Chapter 2, “Starting the Application” in <cite>User's Guide</cite></a> and <a class="xref" href="files.html">Chapter 10, “Files: Saving, Modules, Changes from Outside, the PDF” in <cite>User's Guide</cite></a>; this chapter
+    says where each thing is done and what a change must keep.</p>
+<section id="dev-app-page-files" class="section">
+<h2 class="title"><span class="label">19.1. </span>Eight Files</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code></td>
+<td class="entry">the elements of the page, all of its styles, and one
+              line that loads one module</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code><span id="dev-app-page-files-indexterm-1" class="indexterm"></span></td>
+<td class="entry">the page: one module that runs from its first line to
+              its last when the page is loaded, and exports
+              nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code><span id="dev-app-page-files-indexterm-2" class="indexterm"></span></td>
+<td class="entry">the directory behind the page:
+              <code class="classname">Desk</code> asks the program,
+              <code class="classname">Texts</code> holds the files of the open
+              document against what lies there and saves them,
+              <code class="classname">Watch</code> notices what was written
+              meanwhile; and the functions
+              <code class="function">fonts_<wbr>wanted</code>,
+              <code class="function">patterns_<wbr>wanted</code>,
+              <code class="function">rest_of</code>,
+              <code class="function">same_bytes</code> and
+              <code class="function">is_read</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>merge.mjs</code></td>
+<td class="entry">two texts made of one brought together line by line:
+              <code class="function">merge3</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>beside.mjs</code>,
+              <code class="filename">app<span class="nb">/p</span>age/<wbr>engine-<wbr>worker.mjs</code></td>
+<td class="entry">the engine in a worker: the class the editor holds,
+              <code class="classname">EngineBeside</code>, and the worker's
+              side</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code></td>
+<td class="entry">the outfit for DocBook in a directory:
+              <code class="classname">Outfit</code>, and the reader of its
+              stamp</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/<wbr>help.mjs</code><span id="dev-app-page-files-indexterm-3" class="indexterm"></span></td>
+<td class="entry">the handbooks beside the page:
+              <code class="classname">Help</code>, the table
+              <code class="constant">PLACES</code> of where one is and which
+              page that is, and the functions
+              <code class="function">place_of</code> and
+              <code class="function">language_of</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A build copies these into one flat directory,
+      <code class="filename made">page/</code>, together with the two
+      libraries and their modules, the engine's
+      <code class="filename made">pages.mjs</code>, every module of
+      <code class="filename">web/</code> the page uses, the handles and hints
+      for DocBook under <code class="filename made">handles/</code>, the
+      SGML declaration for XML as
+      <code class="filename made">xml.dcl</code>, the outfit under
+      <code class="filename made">outfit/<wbr>docbook/</code>, and the
+      handbooks under <code class="filename made">help/</code>
+      (<a class="xref" href="dev-building.html">Chapter 2</a>). That is why every import in
+      these files is <code class="literal">./</code> and a name: in the
+      repository the modules lie in two directories, in a page in
+      one.</p>
+<p class="para"><code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code>,
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>merge.mjs</code>,
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code> and
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>help.mjs</code> know no page -- no
+      <code class="literal">document</code>, no <code class="literal">window</code> -- and
+      are held under node against a running program. What needs a
+      screen is in <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>, and there
+      only.</p>
+</section>
+<section id="dev-app-page-begin" class="section">
+<h2 class="title"><span class="label">19.2. </span>How the Page Begins</h2>
+<p class="para"><span id="dev-app-page-begin-indexterm-1" class="indexterm"></span><code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> is read from top to
+      bottom; it is one <code class="literal">try</code> block, and whatever is
+      thrown in it is written into the element
+      <code class="literal">#said</code>. The steps, in the order of the
+      file:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A <code class="classname">Desk</code> is made for the key the
+          address names (<code class="literal">?d=</code>) and asked for its
+          configuration. With <code class="literal">?open</code>, or where no
+          directory is open, the page shows what there is to open
+          (<code class="function">fill_directories</code>) and ends
+          there (<a class="xref" href="dev-app-page.html#dev-app-page-states">Section 19.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">A <code class="classname">Help</code> is made and asked whether
+          the build has the handbooks. The page does not wait for the
+          answer: when it comes, the entry of the bar is shown and the
+          key is listened for, whatever the page has come to by then
+          (<a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>).</p>
+</li>
+<li class="listitem"><p class="para">The directory is listed once and looked through for
+          copies of the outfit. Where no stylesheet is named and the
+          directory has none outside a copy, the copy's
+          <code class="filename made">dsssl/<wbr>dazy.dsl</code> is the
+          stylesheet, and its <code class="filename made">xml.dcl</code>
+          the declaration (<a class="xref" href="dev-app-page.html#dev-app-page-outfit">Section 19.11</a>).</p>
+</li>
+<li class="listitem"><p class="para">Still no stylesheet, and no file
+          <code class="filename made">.dsl</code> in the directory: one
+          will be made (<code class="varname">making</code>,
+          <a class="xref" href="dev-app-page.html#dev-app-page-made">Section 19.10</a>). No stylesheet, but files
+          to choose from: they are listed, and the one clicked is
+          written into the directory's settings
+          (<code class="methodname">Desk.settle</code>). No document named: of
+          one it is opened, of several the one this browser had open
+          here last, else they are listed.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Desk.files</code> reads the directory
+          into one object, <code class="varname">files</code>, by the paths the
+          libraries know them with:
+          <code class="literal"><span class="nb">/w</span>ork/</code><var class="replaceable">path</var>. It
+          is the page's own picture of the directory, and everything
+          later that asks <span class="quote">“what do I have of this file”</span>
+          asks it.</p>
+</li>
+<li class="listitem"><p class="para">The SGML declaration is settled: the one named, else
+          <code class="filename made">xml.dcl</code> beside the document
+          or at the top, else the page's own, laid among the files as
+          <code class="filename made">.dazy<span class="nb">-x</span>ml.dcl</code>
+          (<code class="varname">own_declaration</code>).</p>
+</li>
+<li class="listitem"><p class="para">The core is made over the files. Where a stylesheet is to
+          be made, the document is opened in it and
+          <code class="function">plain_of</code> makes the text, which is laid
+          among the files under a name no file has.</p>
+</li>
+<li class="listitem"><p class="para">The fonts and the patterns the engine will want are
+          fetched and laid among the files, and the engine is made: in a
+          worker (<code class="classname">EngineBeside</code>), or with
+          <code class="literal">?engine=here</code> in the page itself
+          (<a class="xref" href="dev-app-page.html#dev-app-page-engine">Section 19.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">The handles are read
+          (<code class="filename made">dazy.json</code> beside the
+          document, else DocBook's for a DocBook document), the document
+          is opened in the core once more for the hints of its type
+          (<code class="function">hints_of</code>), and the two are laid over
+          each other. Only now is the <code class="classname">Editor</code>
+          made, with the switches of the application, and it opens the
+          document itself.</p>
+</li>
+<li class="listitem"><p class="para">The rules of the handles are given to the core
+          (<code class="function">settle</code>), the
+          <code class="classname">View</code> is made with the options a book
+          needs, then the path, the bar, the structure, the
+          <code class="classname">Texts</code>, what is done after every command
+          (<a class="xref" href="dev-app-page.html#dev-app-page-change">Section 19.8</a>), saving and
+          leaving. The bar is made of the document type
+          (<code class="function">element_bar</code>); a document with handles of
+          its own beside it, or an address that asks for it, gets the
+          bar made of the handles (<code class="function">bar</code>), which is
+          the one a host has and is left as it is
+          (<a class="xref" href="dev-panels.html">Chapter 14</a>).</p>
+</li>
+<li class="listitem"><p class="para">The rest hangs things onto that: the line of the outfit,
+          finding, links, what is said of a command that was refused,
+          the stylesheet's panel, the index, the PDF, the list of
+          documents, the look for files that changed, and last, because
+          a large one takes a moment, the dictionaries.</p>
+</li>
+</ol>
+</div>
+<p class="para">The editor and the view are made with these:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">new</span> Editor({ core, engine, prolog: prolog_of(text), stylesheet, declaration,
+  stops: <span class="n">true</span>, exact: <span class="n">true</span>, written: <span class="n">true</span>,
+  flowed: <span class="n">true</span>, carries: <span class="n">true</span>, onward: <span class="n">true</span>,
+  ...handles, spelling, arguments: terms_on ? [...TERMS_SHOWN] : [] });
+<span class="k">new</span> View(editor, pages, { roles, tab_stays: <span class="n">true</span>, near: <span class="n">true</span>, leaves: <span class="n">true</span>,
+  patience: <span class="n">1500</span>, bytes_of });</code></pre>
+<p class="para">Each of the six switches and of the four options of the view
+      is something a host does not have; what they do is in
+      <a class="xref" href="dev-editor.html">Chapter 12</a> and <a class="xref" href="dev-view.html">Chapter 13</a>. For a
+      look from a browser's console, and for a browser that is driven
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>), the page leaves its objects in
+      <code class="literal">globalThis.dazy</code>: editor, view, core, engine,
+      desk, texts, <code class="function">save</code>, <code class="function">look</code>,
+      help, and the two panels once they exist.</p>
+<p class="para"><a class="xref" href="program.html#program-address">Section C.3, “The Address of the Page” in <cite>User's Guide</cite></a> lists what an address may
+      say. Four more are read: <code class="literal">open</code> (what there is to
+      open, though a directory is), <code class="literal">made</code> (a stylesheet
+      made though the directory has some), <code class="literal">documents</code>
+      (the list of documents, not the one opened last) and
+      <code class="literal">engine=here</code>.</p>
+</section>
+<section id="dev-app-page-states" class="section">
+<h2 class="title"><span class="label">19.3. </span>Four States, and Three of Them End Early</h2>
+<p class="para"><span id="dev-app-page-states-indexterm-1" class="indexterm"></span>The steps above are those of a page that comes to a
+      document. Behind the fourth of them
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> is one chain of
+      <code class="literal">if</code> and <code class="literal">else if</code> with four
+      branches. Three of them are short: the page says what there is
+      to choose, and that is all it does. The last one is four fifths
+      of the file; it alone reads the directory and makes the core,
+      the engine, the editor and the view.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 33%"><col style="width: 44%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">State</th>
+<th class="entry" scope="col">When</th>
+<th class="entry" scope="col">What the page shows</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">no directory</td>
+<td class="entry"><code class="literal">?open</code> in the address, or the
+              program has no directory open</td>
+<td class="entry">the element <code class="literal">#start</code>: a heading,
+              the button for the system's dialog and the directories
+              opened last (<code class="function">fill_directories</code>).
+              The bar, <code class="literal">#top</code>, is hidden.</td>
+</tr>
+<tr class="row"><td class="entry">no stylesheet known</td>
+<td class="entry">none is named, no copy of the outfit gave one, and
+              the directory has stylesheets, so that none is
+              made</td>
+<td class="entry">in <code class="literal">#said</code>, the stylesheets of the
+              directory to choose from, a link for one made from the
+              document type, and the offer to lay the outfit or to
+              begin a book</td>
+</tr>
+<tr class="row"><td class="entry">no document named</td>
+<td class="entry">the directory has no document; or several, and
+              this browser had none of them open last or the address
+              says <code class="literal">documents</code></td>
+<td class="entry">in <code class="literal">#said</code>, the documents as
+              links, or that there is none and the offer to begin a
+              book</td>
+</tr>
+<tr class="row"><td class="entry">a document</td>
+<td class="entry">everything else</td>
+<td class="entry">the pages, the bar with what a document needs, the
+              parts beside the pages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The bar is hidden in the first state alone. In the second
+      and the third it stands as
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> writes it: the button
+      with the directory's name, which is shown as soon as the page
+      knows a directory; <code class="literal">dazy</code> where the name of a
+      document will be; the buttons of a document disabled or hidden,
+      since only the last branch gives them something to do; and the
+      entry for the handbooks, once they are known to be there. The
+      list of documents of the third state is written before the
+      chain begins, by the step that looks for a document; the branch
+      itself only names the page.</p>
+<p class="para">What follows from this for a change is a rule of its own
+      (<a class="xref" href="dev-app-page.html#dev-app-page-every-state">Section 19.17.31</a>): the names a
+      reader meets most in the file -- <code class="function">tell</code>,
+      <code class="varname">view</code>, <code class="varname">editor</code>,
+      <code class="varname">core</code> -- are constants of the last branch and
+      do not exist in the other three.</p>
+</section>
+<section id="dev-app-page-desk" class="section">
+<h2 class="title"><span class="label">19.4. </span>The Desk</h2>
+<p class="para"><span id="dev-app-page-desk-indexterm-1" class="indexterm"></span><code class="classname">Desk</code> is the program's routes as methods
+      (<a class="xref" href="dev-server.html#dev-server-routes">Section 18.2</a>), and nothing of the page
+      calls <code class="function">fetch</code> for a file of a directory in
+      another way. It has two addresses: <code class="property">base</code>, the
+      server, and <code class="property">at</code>, the server with
+      <code class="literal"><span class="nb">/d</span>/</code><var class="replaceable">key</var> behind it
+      where the desk was made with a key.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 17%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Method</th>
+<th class="entry" scope="col">Asked under</th>
+<th class="entry" scope="col">What it gives</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">config</code>, <code class="literal">tree</code>,
+              <code class="literal">read</code></td>
+<td class="entry"><code class="property">at</code></td>
+<td class="entry">what the directory is opened with; its files with
+              size and time; one file as bytes, never a copy the browser
+              kept</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">write</code>, <code class="literal">make</code>,
+              <code class="literal">move</code>, <code class="literal">write_pdf</code>,
+              <code class="literal">settle</code></td>
+<td class="entry"><code class="property">at</code></td>
+<td class="entry">true when the program did it. Each sends the field
+              <code class="literal">X<span class="nb">-D</span>azy</code>; <code class="literal">write_pdf</code>
+              sends pieces of eight megabytes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">files</code></td>
+<td class="entry"><code class="property">at</code></td>
+<td class="entry">every file of the directory a document may need,
+              read by twelve hands at once: all but those larger than
+              eight megabytes and those whose ending says they are no
+              text and no picture (<code class="constant">NOT_READ</code>); what
+              was passed over is named in <code class="literal">left</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">last</code>, <code class="literal">open</code></td>
+<td class="entry"><code class="property">base</code></td>
+<td class="entry">what there is to open; a directory the user chose in
+              the system's dialog</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">fonts</code>, <code class="literal">font</code>,
+              <code class="literal">patterns</code>, <code class="literal">pattern</code>,
+              <code class="literal">dictionary</code></td>
+<td class="entry"><code class="property">base</code></td>
+<td class="entry">the lists of the machine, and one file of each</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-app-page-desk-indexterm-2" class="indexterm"></span><code class="classname">Watch</code> is made with the list the page read
+      the directory by and keeps, for each path, size and time as one
+      text. <code class="methodname">Watch.look</code> asks for the list again
+      and says which paths have another such text or are new
+      (<code class="literal">changed</code>) and which are no longer there
+      (<code class="literal">gone</code>); what it saw is from then on what it
+      compares with.</p>
+</section>
+<section id="dev-app-page-texts" class="section">
+<h2 class="title"><span class="label">19.5. </span>The Files of the Document as They Lie</h2>
+<p class="para"><span id="dev-app-page-texts-indexterm-1" class="indexterm"></span><span id="dev-app-page-texts-indexterm-2" class="indexterm"></span>The core writes a document as the files it was read from
+      (<a class="xref" href="dev-source.html">Chapter 6</a>). <code class="classname">Texts</code> is
+      the other half of saving: it knows what lies in the directory of
+      each of those files, as far as this page can know, and writes a
+      file when the core would write other bytes than lie there.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 80%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Field</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">held</code>, <code class="property">why</code></td>
+<td class="entry">whether the core holds the files, and what it says
+              where it does not; nothing is saved then</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">paths</code></td>
+<td class="entry">the path of each file of the document in the
+              directory, by the number the core gives the file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">lying</code></td>
+<td class="entry">by the same number, the bytes that lie there: as they
+              were read, then as they were last written; null for a file
+              that is not there yet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">left</code></td>
+<td class="entry">files that were the document's and are not any more,
+              with what lies there of them</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">renamed</code></td>
+<td class="entry">files named anew and not saved since: the name each
+              still lies under</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">kept</code>,
+              <code class="property">written</code></td>
+<td class="entry">what was found when a file was last asked whether it
+              is another, and how often the core was asked to write a
+              file for that question</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-app-page-texts-indexterm-3" class="indexterm"></span><code class="methodname">Texts<wbr>.begin</code> fills
+      <code class="property">paths</code> and <code class="property">lying</code> right
+      after the document was opened, when what the core would write is
+      what it read. <code class="methodname">Texts.save</code> goes through the
+      files, the new ones first, because a file that refers to another
+      is written when that one is there. For each file that is another
+      than it lies there and still a part of the document
+      (<code class="methodname">Core.file_live</code>) it reads what lies in
+      the directory now. If that is not what
+      <code class="property">lying</code> has, another hand wrote the file: it is
+      left alone and named in <code class="literal">moved</code>. Else it is
+      written, <code class="property">lying</code> gets the new bytes, and
+      <code class="function">wrote</code> is told. A file that is not there is
+      made, and where the program refuses because one lies there, that
+      one is another hand's too. A file that was named anew is first
+      moved under its new name, if what lies under the old one is still
+      what the page had.</p>
+<p class="para"><span id="dev-app-page-texts-indexterm-4" class="indexterm"></span>The bar says <span class="quote">“changed”</span> after a key, so
+      <code class="methodname">Texts<wbr>.changed</code> is asked after every key,
+      and the plain way to answer -- write every file in the core and
+      compare -- makes a book of fifty files write fifty files for one
+      letter. <code class="methodname">Texts.#other</code> therefore keeps its
+      answer for a file: with the bytes lying there at that time and
+      with the number the core counts up whenever a step is written into
+      that file (<code class="methodname">Core.touched</code>,
+      <a class="xref" href="dev-session.html">Chapter 7</a>). While both are the same, the kept
+      answer is the answer. With <code class="literal">soon</code> it goes one
+      step further: a file that was another and was written into since
+      is said to be another without being written, which may be one file
+      too many -- a letter typed and erased leaves the file what it was.
+      Such an answer is marked <code class="literal">unsure</code>, and
+      <code class="methodname">Texts<wbr>.unsure</code> says whether there is
+      one.</p>
+<p class="para"><code class="methodname">Texts<wbr>.renew</code> is called when the
+      document has a file more or one less, or a file has another name;
+      <code class="methodname">Texts<wbr>.include</code> makes a file that lies
+      there a part of the document; <code class="methodname">Texts.gone</code>
+      takes note of files of the document that are gone from the
+      directory, so that the next save makes them again. The commands
+      behind them are in <a class="xref" href="files.html#files-modules">Section 10.3, “A Book of Many Files” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="dev-app-page-watch" class="section">
+<h2 class="title"><span class="label">19.6. </span>A File That Changed Under the Page</h2>
+<p class="para"><span id="dev-app-page-watch-indexterm-1" class="indexterm"></span><span id="dev-app-page-watch-indexterm-2" class="indexterm"></span><code class="function">look</code> runs when the window gets the keys,
+      when it is seen again, and every two seconds while it is seen;
+      never while a save is on its way, and never twice at once. It asks
+      the <code class="classname">Watch</code>, drops paths the page would not
+      have read, and hands the rest to
+      <code class="methodname">Texts<wbr>.take_in</code> inside the view's turn, so
+      that no key comes between. <code class="methodname">Texts<wbr>.take_in</code>
+      decides file by file:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A file that is none of the document's -- a stylesheet, a
+          picture -- is taken as it lies there. If the page has the same
+          bytes already, nothing happened.</p>
+</li>
+<li class="listitem"><p class="para">A file of the document that was not changed here is taken
+          as it lies there.</p>
+</li>
+<li class="listitem"><p class="para">One that was changed here too is brought together with
+          what lies there by <code class="function">merge3</code>, from what both
+          began with, which is <code class="property">lying</code>. Where both
+          hands changed the same lines, those lines are taken as they
+          lie there: the file is named in
+          <code class="literal">overruled</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-app-page-watch-indexterm-3" class="indexterm"></span>Then it calls <code class="function">lay</code>, which is the page's.
+      <code class="function">lay</code> writes the bytes into
+      <code class="varname">files</code> and before both libraries, tells the
+      stylesheet's panel, and either opens the document again
+      (<code class="literal">whole</code>: a file of the document is among them,
+      or one its type is read from) or only has the pages set again with
+      the stylesheet as it is now
+      (<code class="methodname">Editor<wbr>.restyle</code>). It answers whether the
+      document is open and set. If it is not,
+      <code class="methodname">Texts<wbr>.take_in</code> tries once more with every
+      merged file as it lies there, whole
+      (<code class="literal">dropped</code>), and if that fails too it lays
+      everything back as it was and names the files in
+      <code class="literal">failed</code>. The page says each of these outcomes in
+      its bar, with the names of the files; the caret is put back into
+      its element where that is still there.</p>
+<p class="para"><span id="dev-app-page-watch-indexterm-4" class="indexterm"></span><span id="dev-app-page-watch-indexterm-5" class="indexterm"></span><code class="function">merge3</code> works on lines, each with its end.
+      <code class="function">common</code> finds a longest sequence of lines two
+      texts share, the way Myers' algorithm does, after taking their
+      common beginning and end away; texts that differ in more than six
+      thousand lines are held together by beginning and end alone. A
+      line all three texts have holds the others in place. Between two
+      such lines, what one hand left as it was is taken as the other has
+      it, what both made the same is that, and what each changed its own
+      way is a conflict, counted, and taken from the side asked for. The
+      page always asks for <code class="literal">'theirs'</code>: what lies in the
+      directory goes before what was typed. The reason is that the other
+      hand has finished -- its file is saved --, while this one can type
+      its lines again and is told which file to look at.</p>
+</section>
+<section id="dev-app-page-engine" class="section">
+<h2 class="title"><span class="label">19.7. </span>The Engine in a Worker, With the Machine's Fonts</h2>
+<p class="para"><span id="dev-app-page-engine-indexterm-1" class="indexterm"></span><span id="dev-app-page-engine-indexterm-2" class="indexterm"></span>Setting a book whole takes most of a second, and a page that
+      does it itself takes no key meanwhile. So the engine runs in a
+      worker. <code class="classname">EngineBeside</code> has the methods the
+      editor asks of an engine that keeps what it made --
+      <code class="literal">set</code>, <code class="literal">type</code>,
+      <code class="literal">change</code>, <code class="literal">renew</code>,
+      <code class="literal">run</code>, and <code class="literal">files</code> with
+      <code class="literal">write</code>, <code class="literal">read</code> and
+      <code class="literal">text</code> -- so the editor cannot tell it from the
+      engine's own <code class="classname">Session</code>
+      (<a class="xref" href="dev-engine.html">Chapter 10</a>). A file written through it is not
+      sent at once: it waits in <code class="property">writes</code> and goes
+      with the next call. Calls go one after the other
+      (<code class="property">busy</code>), each with a number the answer comes
+      back under. What a run wrote -- the PDF -- comes back as bytes
+      with the answer, handed over without a copy, and is what
+      <code class="literal">files.read</code> then gives.</p>
+<p class="para"><code class="filename">app<span class="nb">/p</span>age/<wbr>engine-<wbr>worker.mjs</code> is the other
+      side: one <code class="classname">Session</code> over its own
+      <code class="classname">MemoryFiles</code>, made by the first message, and
+      for every later message the files written, then the call, then one
+      answer.</p>
+<p class="para"><span id="dev-app-page-engine-indexterm-3" class="indexterm"></span><span id="dev-app-page-engine-indexterm-4" class="indexterm"></span><span id="dev-app-page-engine-indexterm-5" class="indexterm"></span><span id="dev-app-page-engine-indexterm-6" class="indexterm"></span>The engine has no file system but the files it is given, so
+      the page gives it fonts. A machine has hundreds;
+      <code class="function">fonts_<wbr>wanted</code> picks from the program's list
+      by name alone, without reading a file: the name without its ending
+      and its style (<code class="constant">STYLE</code>) is taken for the
+      family, and a file is wanted if a stylesheet of the directory
+      names that family between quotes, or if it is one of the faces the
+      engine falls back to (<code class="constant">USUAL</code>, and
+      <code class="constant">USUAL_<wbr>FILES</code> for systems whose font files are
+      not named like their families); a file larger than twelve
+      megabytes is left. The files are laid under
+      <code class="literal"><span class="nb">/f</span>onts/</code> and the engine is told so by
+      <code class="envar">DAZZLE_<wbr>FONTS</code>. Patterns go the same way:
+      <code class="function">patterns_<wbr>wanted</code> takes those of the languages
+      the documents name first, then the others, the small ones first,
+      as long as all together stay under twelve megabytes; they are laid
+      under <code class="literal"><span class="nb">/h</span>yphenation/</code>, named by
+      <code class="envar">DAZZLE_<wbr>HYPHENATION</code>. If either fetching fails, what
+      was laid so far is taken away again and the pages are set
+      without.</p>
+</section>
+<section id="dev-app-page-change" class="section">
+<h2 class="title"><span class="label">19.8. </span>After Every Command</h2>
+<p class="para"><span id="dev-app-page-change-indexterm-1" class="indexterm"></span>The view tells its <code class="property">on_change</code> after every
+      command, inside its own turn (<a class="xref" href="dev-view.html">Chapter 13</a>). The
+      page's listener does six things, in this order.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It asks whether the document differs from its files --
+          <code class="methodname">Texts<wbr>.changed</code> with
+          <code class="literal">soon</code> --, unless a place made for what is
+          typed next lies in the document
+          (<code class="methodname">Core.placed</code>), which is nothing
+          changed. If the answer is unsure, a timer of four tenths of a
+          second asks again without <code class="literal">soon</code>, behind the
+          commands.</p>
+</li>
+<li class="listitem"><p class="para">It writes <span class="quote">“changed”</span> or nothing into the bar
+          (<code class="function">tell</code>), unless something was just said
+          there.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">as_shown</code>: where the pages are others,
+          the elements that are a whole only while the pages show nothing
+          of them are asked of the pages again
+          (<code class="methodname">Editor<wbr>.whole_<wbr>unless_<wbr>shown</code>). They
+          are the names of <code class="literal">unless_<wbr>shown</code> of the
+          handles that <code class="literal">atomic</code> names too; a name
+          that stands in the first list alone is passed over, and is a
+          whole nowhere
+          (<a class="xref" href="dev-hints.html#dev-hints-unless-shown">Section 15.4.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">history_told</code>: if the last setting
+          followed a key that takes back or takes again, the bar says
+          so, with the page the change is on.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">show</code> sets the buttons, and every
+          function in <code class="varname">told</code> is called: the path, the
+          bar, the structure, the index and
+          <code class="function">rules_told</code> each put one there.</p>
+</li>
+<li class="listitem"><p class="para">Where the pages are provisional
+          (<code class="property">loose</code>), a timer is set that has the
+          whole document set once the hand has rested
+          (<code class="methodname">Editor<wbr>.settle</code>).</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="function">settle</code> -- the page's own function of that
+      name -- is called once at the beginning and again whenever the
+      document was opened anew, because the core's rules are gone then:
+      it gives <code class="methodname">Core.protect</code> the locked and the
+      whole elements of the handles and asks
+      <code class="function">as_shown</code>.</p>
+</section>
+<section id="dev-app-page-refused" class="section">
+<h2 class="title"><span class="label">19.9. </span>What Is Said of a Command That Was Not Done</h2>
+<p class="para"><span id="dev-app-page-refused-indexterm-1" class="indexterm"></span>The view tells two listeners of the page about commands that
+      were not done, and both end in <code class="function">tell</code>.</p>
+<p class="para"><code class="property">on_refused</code> gets the core's reason
+      (<code class="constant">REFUSED</code>, <code class="constant">INVALID</code>) and
+      makes a sentence of it. For content the document type does not
+      take, the core also says what the declaration would take at that
+      place, up to ninety-six names. That is too many for a line of the
+      bar and in no helpful order, so <code class="function">likely</code> ranks
+      them: text first; then what the handles call a paragraph, a
+      block, a section, a list; then what holds a paragraph; then what
+      takes text itself; and within each, what the document uses
+      already before what it does not. The line names eight of them and
+      says how many more there are, and the whole list is its tooltip.
+      The view awaits this listener, because it asks the core for the
+      declared elements.</p>
+<p class="para"><code class="property">on_unset</code> is told when a command left a
+      document the stylesheet does not set -- an element came in
+      without what its rule needs. The view has taken the command back
+      already; the page says the engine's first message. Listening
+      there changes what an error means that is thrown inside a turn of
+      the view (<a class="xref" href="dev-app-page.html#dev-app-page-terms">Section 19.17.19</a>).</p>
+</section>
+<section id="dev-app-page-made" class="section">
+<h2 class="title"><span class="label">19.10. </span>A Stylesheet That Is Made</h2>
+<p class="para"><span id="dev-app-page-made-indexterm-1" class="indexterm"></span>How a stylesheet comes out of a document type is the subject of
+      <a class="xref" href="dev-hints.html">Chapter 15</a>; here is what the page does with one.
+      The text is laid into <code class="varname">files</code> and before the core
+      and the engine under the name of the document type, beside the
+      document, with a number behind it where such a file exists. From
+      then on engine and panel treat it as a file. The record
+      <code class="varname">made</code> says that it is none:
+      <code class="literal">made.kept</code> is false until
+      <code class="function">keep_made</code> has written it with
+      <code class="methodname">Desk.make</code> and named it in the directory's
+      settings. A line of the bar, <code class="literal">#made</code>, says what
+      the pages are set with and has the button; the panel's own save,
+      asked to write that path, goes through
+      <code class="function">keep_made</code> as well.</p>
+<p class="para">A stylesheet that was made and kept is known by a sentence in
+      its head. For such a one <code class="function">lacking</code> asks
+      <code class="function">unruled</code> which elements the document type
+      declares now that the stylesheet has no rule for, and
+      <code class="function">lacks_<wbr>shown</code> says them in the same line. And
+      where the document type changes under the page while the made
+      stylesheet is no file yet and was not written on in the panel,
+      <code class="function">lay</code> makes it again.</p>
+</section>
+<section id="dev-app-page-outfit" class="section">
+<h2 class="title"><span class="label">19.11. </span>The Outfit in the Page</h2>
+<p class="para"><span id="dev-app-page-outfit-indexterm-1" class="indexterm"></span><span id="dev-app-page-outfit-indexterm-2" class="indexterm"></span>A book keeps a copy of the outfit in its directory and is set
+      with that copy, whatever the page was built with
+      (<a class="xref" href="outfit.html#outfit-copy">Section 13.2, “How a Directory Gets Its Copy” in <cite>User's Guide</cite></a>, <a class="xref" href="dev-outfit.html">Chapter 23</a>).
+      <code class="classname">Outfit</code> is what the page knows of it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit.own</code></dt>
+<dd class="listitem"><p class="para">The stamp of the outfit the page has under
+            <code class="filename made">outfit/<wbr>docbook/</code>; null where
+            the build has none, and then the page says and writes
+            nothing of an outfit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.copies</code>,
+          <code class="methodname">Outfit<wbr>.nearest</code></dt>
+<dd class="listitem"><p class="para">Every stamp among the directory's files, and of those
+            the copy a document is set with: the one beside the document
+            or beside a directory the document is in, the nearest of
+            several, none of two that are as near.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.parts</code></dt>
+<dd class="listitem"><p class="para">The files of the copies that are no stylesheet to choose
+            from: what the copy's two main stylesheets take in as
+            entities, and the one for HTML, which sets no page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.state</code></dt>
+<dd class="listitem"><p class="para">A copy held against its stamp and against the page's
+            own: its version, the files that do not lie there as the
+            stamp says, and whether the page has a newer or an older
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit.lay</code><span id="dev-app-page-outfit-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The page's outfit written into the directory, for a
+            button only: where no copy is, and over an older copy that
+            is unchanged. Never over a copy that was changed, never over
+            a newer one, never over files of these names that are no
+            copy. Every file is first held against the page's own stamp;
+            the stamp is written last, so a copy half written is known
+            by its old stamp.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.begin</code><span id="dev-app-page-outfit-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">An empty book: the outfit laid, and a document of one
+            chapter of one paragraph that names its document type by the
+            public identifier the copy's catalogue has and by the way
+            from where the document lies to the copy.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-app-page-outfit-indexterm-5" class="indexterm"></span><span id="dev-app-page-outfit-indexterm-6" class="indexterm"></span><code class="function">stamp_of</code> reads a stamp: a first line that
+      names the outfit, a version, a date, and a line for each file with
+      the SHA-256 of its text. <code class="function">digest_of</code> makes that
+      number of a file's bytes, with a line end of two characters counted
+      as one, so that a checkout that converts line ends has not changed
+      a file.</p>
+</section>
+<section id="dev-app-page-panels" class="section">
+<h2 class="title"><span class="label">19.12. </span>The Stylesheet's Panel, the Index, the PDF</h2>
+<p class="para">The three are modules of <code class="filename">web/</code>
+      (<a class="xref" href="dev-sheet.html">Chapter 17</a>, <a class="xref" href="dev-index.html">Chapter 16</a>); the
+      page gives each what it needs of the directory and of the
+      bar.</p>
+<p class="para"><span id="dev-app-page-panels-indexterm-1" class="indexterm"></span>The stylesheet's button is shown only where the page has
+      <code class="filename made">dssslls.wasm</code>, which is asked with
+      a request for its head. The language server is started when the
+      panel is first shown (<code class="function">start_<wbr>sheet</code>), with the
+      files of the directory that can be text. The
+      <code class="classname">Coupled</code> the panel works over is given the
+      page's hands: <code class="literal">lying</code> and <code class="literal">read</code>
+      for what the page has and what lies there now,
+      <code class="literal">write</code>, which is
+      <code class="methodname">Desk.write</code> or, for a made stylesheet that
+      is no file yet, <code class="function">keep_made</code>,
+      <code class="literal">wrote</code>, which lays a written file into
+      <code class="varname">files</code> and before the server, and
+      <code class="literal">run</code>, which is the view's turn.
+      <code class="function">apply_<wbr>sheet</code> has the document set with the
+      stylesheet as it stands seven tenths of a second after the last
+      key in it; <code class="function">save_sheet</code> writes the texts.
+      Beside the panel the pages are scaled to the room they have
+      (<code class="function">fit</code>).</p>
+<p class="para"><span id="dev-app-page-panels-indexterm-2" class="indexterm"></span>The index's panel is made where the document type has index
+      terms. The page adds two buttons and the switch that shows the
+      terms where they stand (<code class="function">show_terms</code>,
+      <a class="xref" href="dev-app-page.html#dev-app-page-terms">Section 19.17.19</a>).</p>
+<p class="para">The PDF is written by the engine that sets the pages:
+      <code class="methodname">Editor<wbr>.fresh</code> first, so that the document
+      is set as it stands, then <code class="methodname">Editor.pdf</code>, and
+      the bytes go to the program in pieces
+      (<code class="methodname">Desk.write_pdf</code>).</p>
+</section>
+<section id="dev-app-page-window-keys" class="section">
+<h2 class="title"><span class="label">19.13. </span>The Keys the Page Takes Itself</h2>
+<p class="para"><span id="dev-app-page-window-keys-indexterm-1" class="indexterm"></span>The keys of a document are the view's
+      (<a class="xref" href="dev-view.html">Chapter 13</a>), those of the stylesheet its
+      surface's (<a class="xref" href="dev-sheet.html">Chapter 17</a>). A few are the page's
+      own, whichever of them has the keys, and the page takes them
+      before either: with a listener for <code class="literal">keydown</code> on
+      <code class="literal">window</code> in the capture phase, which is told of
+      a key before any element is. There are four such listeners in
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 45%"><col style="width: 27%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Key</th>
+<th class="entry" scope="col">What the page does</th>
+<th class="entry" scope="col">Listened for</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><kbd class="keycap">F1</kbd>, with no other key held</td>
+<td class="entry">opens the handbooks at the place
+              <code class="function">help_here</code> says; the key is
+              prevented and stopped</td>
+<td class="entry">in every state, once the handbooks are known to be
+              there (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.30</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>, on a Mac
+              <kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd></td>
+<td class="entry"><code class="function">save_sheet</code> where the keys are
+              in the stylesheet's panel, else
+              <code class="function">save</code>; prevented and stopped</td>
+<td class="entry">with a document</td>
+</tr>
+<tr class="row"><td class="entry"><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Z</kbd> and
+              <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Y</kbd>, on a Mac
+              <kbd class="keycap">Command</kbd>+<kbd class="keycap">Z</kbd>; with
+              <kbd class="keycap">Shift</kbd>, taken again</td>
+<td class="entry">only noted, in <code class="varname">history_<wbr>asked</code>,
+              and not where the keys are in the stylesheet's panel;
+              every other key clears the note. The key goes on to the
+              view, which takes the step back
+              (<a class="xref" href="dev-app-page.html#dev-app-page-keys">Section 19.17.18</a>).</td>
+<td class="entry">with a document</td>
+</tr>
+<tr class="row"><td class="entry"><kbd class="keycap">Alt</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">X</kbd>,
+              <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">I</kbd></td>
+<td class="entry">an index term for what is selected; the switch
+              that shows the terms where they stand. Not where the
+              keys are in the stylesheet's panel. Prevented and
+              stopped.</td>
+<td class="entry">with a document whose type has index terms</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The two keys of the index are asked by
+      <code class="literal">event.code</code> (<code class="literal">KeyX</code>,
+      <code class="literal">KeyI</code>), not by <code class="literal">event.key</code>:
+      with the Option key of a Mac held, the key says another
+      character. A key that opens or does something is stopped where
+      it is taken, so that it is not also a key for the panel or the
+      view under it; the key that is only noted is not.</p>
+<p class="para">Three more listeners are on <code class="literal">document</code>.
+      Two in the capture phase, for <code class="literal">keydown</code> and
+      <code class="literal">mousedown</code>, do nothing but clear
+      <code class="varname">said_now</code>
+      (<a class="xref" href="dev-app-page.html#dev-app-page-said">Section 19.17.3</a>). One closes the list of
+      directories at the <kbd class="keycap">Escape</kbd> key, in every state
+      that has a directory. And one, not in the capture phase, takes
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">F</kbd> where nobody has
+      prevented it and calls <code class="literal">view.on_find</code>: in the
+      text the view takes that key itself and hands over what is
+      selected, the stylesheet's surface prevents it for its own bar,
+      and this listener is for the keys anywhere else on the
+      page.</p>
+<p class="para">A new key of the page is a line of this table: on
+      <code class="literal">window</code>, in the capture phase, asking
+      <code class="function">in_sheet</code> where the stylesheet has a use
+      of its own for it, stopped where it does something. It is also a
+      line of the appendix of keys in the User's Guide
+      (<a class="xref" href="keys.html">Appendix A, “Keys” in <cite>User's Guide</cite></a>) and of the tooltip of its button. No
+      suite presses these keys; they are tried in a browser that is
+      driven (<a class="xref" href="dev-testing.html#dev-testing-browser">Section 3.7</a>).</p>
+</section>
+<section id="dev-app-page-parts" class="section">
+<h2 class="title"><span class="label">19.14. </span>The Parts Beside the Pages, and How Shown Is Known</h2>
+<p class="para"><span id="dev-app-page-parts-indexterm-1" class="indexterm"></span>Four elements of
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> are the parts of the
+      page that are not the bar and not the pages. Their ids are what
+      the rest of the page knows them by, the handbooks included
+      (<a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>):</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 33%"><col style="width: 25%"><col style="width: 25%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Element</th>
+<th class="entry" scope="col">What it is</th>
+<th class="entry" scope="col">Shown and hidden by</th>
+<th class="entry" scope="col">At the start</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">#structure</code></td>
+<td class="entry">the structure, which
+              <code class="function">tree_panel</code> builds in
+              <code class="literal">#tree</code></td>
+<td class="entry"><code class="function">structured</code>, the button
+              <code class="literal">#structure-<wbr>button</code></td>
+<td class="entry">as remembered; with nothing remembered, shown in
+              a window at least 1100 pixels wide</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">#index</code></td>
+<td class="entry">the index's panel, where the document type has
+              index terms</td>
+<td class="entry"><code class="function">index_<wbr>shown</code>, the button
+              <code class="literal">#index-<wbr>button</code></td>
+<td class="entry">shown where it was when the page was left, in a
+              window that wide</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">#sheet</code></td>
+<td class="entry">the stylesheet's panel, where the page has the
+              language server</td>
+<td class="entry"><code class="function">sheet_<wbr>shown</code>, the button
+              <code class="literal">#sheet-<wbr>button</code></td>
+<td class="entry">the same</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">#find</code></td>
+<td class="entry">the bar a text is found and replaced with</td>
+<td class="entry"><code class="function">finder</code> of
+              <code class="filename">web<span class="nb">/f</span>ind.mjs</code>: shown by the
+              key, hidden by its own button or the
+              <kbd class="keycap">Escape</kbd> key</td>
+<td class="entry">hidden</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Whether a part is shown is the attribute
+      <code class="literal">hidden</code> of its element and nothing else. The
+      function of a part writes it, and whatever asks reads it there:
+      the buttons (<code class="literal">structure<wbr>.hidden</code>,
+      <code class="literal">index_<wbr>root<wbr>.hidden</code>,
+      <code class="literal">sheet_<wbr>root<wbr>.hidden</code>) and
+      <code class="function">help_here</code>, which asks the three elements
+      by their ids. No variable says it a second time, so none can
+      say another thing than the page shows.</p>
+<p class="para">The three functions do more than write the attribute. Each
+      sets a class of <code class="literal">body</code>
+      (<code class="literal">with<span class="nb">-s</span>tructure</code>,
+      <code class="literal">with<span class="nb">-i</span>ndex</code>, <code class="literal">with<span class="nb">-s</span>heet</code>),
+      by which the styles of the page give the pages their margin;
+      <code class="literal">aria<span class="nb">-p</span>ressed</code> of its button; and what the
+      browser remembers (<a class="xref" href="dev-app-page.html#dev-app-page-memory">Section 19.16</a>).
+      <code class="function">index_<wbr>shown</code> hides the structure first, and
+      the structure's button hides the index: the two have one place.
+      <code class="function">sheet_<wbr>shown</code> starts the language server and
+      scales the pages to the room that is left
+      (<code class="function">fit</code>). So a part is shown through its
+      function, never by writing <code class="literal">hidden</code>: the pages
+      would lie under it at their old width.</p>
+<p class="para">Which part has the keys is asked of the focus, when it is
+      asked: <code class="function">help_here</code> takes the element that
+      has it and looks for the nearest of the four around it,
+      <code class="function">in_sheet</code> asks the panel
+      (<code class="literal">sheet<wbr>.focused</code>). The structure never has
+      them, since a click on one of its rows leaves the keys in the
+      text; what is asked of it is whether the pointer rests on
+      it.</p>
+</section>
+<section id="dev-app-page-help" class="section">
+<h2 class="title"><span class="label">19.15. </span>The Handbooks Beside the Page</h2>
+<p class="para"><span id="dev-app-page-help-indexterm-1" class="indexterm"></span>A build lays the three books of this set beside the page as
+      pages of HTML, under <code class="filename made">help/</code>
+      (<a class="xref" href="dev-building.html#dev-building-application">Section 2.7</a>): the first page is
+      <code class="filename made">help<span class="nb">/i</span>ndex.html</code>, every chapter
+      a page named after its ID, and the pages of a set in another
+      language lie in a directory of that language's name under the
+      same names (<code class="filename made">help<span class="nb">/d</span>e/<wbr>start.html</code>).
+      One small file tells the page what there is,
+      <code class="filename made">help<span class="nb">/h</span>elp.json</code><span id="dev-app-page-help-indexterm-2" class="indexterm"></span>:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"languages"</span>: [<span class="s">"en"</span>, <span class="s">"de"</span>]}</code></pre>
+<p class="para">A build without the handbooks writes the file with an empty
+      list, so that the page asks for a file that is there and has no
+      line in its console for one that is not.</p>
+<p class="para"><code class="filename">app<span class="nb">/p</span>age/<wbr>help.mjs</code> is what the page
+      knows of them, and it knows no page:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Help.begin</code><span id="dev-app-page-help-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Reads <code class="filename made">help.json</code> and
+            answers whether there are handbooks. It keeps the languages
+            and chooses the one to read in with
+            <code class="function">language_of</code><span id="dev-app-page-help-indexterm-4" class="indexterm"></span>: the first of those the
+            browser asks for that the build has. English is taken
+            where it is asked for before another, and where none of
+            those asked for is there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">PLACES</code><span id="dev-app-page-help-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The table of where one is and which page that is. A
+            value is the ID of an element the books have a page for,
+            and behind a <code class="literal">#</code> the ID of a section on
+            that page; <code class="literal">index</code> is the first
+            page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">place_of</code><span id="dev-app-page-help-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Says the place, a key of the table, from four things
+            a page can say of itself: whether a document is open
+            (<code class="literal">open</code>), the part of the page that has
+            the keys (<code class="literal">keys</code>), the part the pointer
+            rests on (<code class="literal">over</code>), and the panels that
+            are shown (<code class="literal">shown</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Help.address</code></dt>
+<dd class="listitem"><p class="para">The address of the page for a place, in the language
+            chosen; the first page for a place the table has
+            not.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">export</span> <span class="k">const</span> PLACES = {
+  start: <span class="s">'start'</span>,
+  document: <span class="s">'index'</span>,
+  structure: <span class="s">'structure#structure-tree'</span>,
+  index: <span class="s">'indexing'</span>,
+  sheet: <span class="s">'adapting#adapting-pages'</span>,
+  find: <span class="s">'find-spell'</span>,
+};</code></pre>
+<p class="para">The order in which <code class="function">place_of</code> asks is
+      the design. Where the keys are goes first: with the keys in the
+      stylesheet, help is about the stylesheet, whatever else is
+      shown. With the keys in the text of the document, the part the
+      pointer rests on is taken; that is how the structure is reached
+      at all, since a click on one of its rows leaves the keys in the
+      text. Then a panel that is shown because somebody asked for it,
+      the index before the stylesheet. That the structure is shown
+      says nothing: a wide window begins with it. What is left is the
+      document, and the first page.</p>
+<p class="para">The page's part is a dozen lines of
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>.
+      <code class="function">help_here</code> reads the four things from the
+      elements as they are -- the element that has the focus, the one
+      under <code class="literal">:hover</code>, which panels are not
+      <code class="literal">hidden</code> -- and they are the elements
+      <code class="literal">#sheet</code>, <code class="literal">#index</code>,
+      <code class="literal">#structure</code> and <code class="literal">#find</code>, whose
+      names are the keys of the table. The entry of the bar,
+      <code class="literal">#help</code>, is a link and not a button: it opens a
+      tab as any link with a target does, also with the browser's own
+      means, and no browser holds it back as it may hold back a
+      window a script opens. Its address is written into it at the
+      click, from where one is then. The key <kbd class="keycap">F1</kbd> opens
+      the same address with <code class="literal">window.open</code>, and where
+      the browser opens nothing the bar says to use the entry. On the
+      page that shows what there is to open the bar is hidden, and
+      <code class="function">help_at_<wbr>start</code> puts a line under the
+      list.</p>
+<p class="para">Where the PDFs of the books are to be had is not the page's
+      to know. The build tells the stylesheet of the books, and the
+      first page of the handbooks says it
+      (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Section 2.8.1</a>).</p>
+</section>
+<section id="dev-app-page-memory" class="section">
+<h2 class="title"><span class="label">19.16. </span>What the Browser Remembers</h2>
+<p class="para"><span id="dev-app-page-memory-indexterm-1" class="indexterm"></span>The page keeps a few things from one visit to the next in the
+      browser's <code class="literal">localStorage</code>, each read and written
+      inside a <code class="literal">try</code>, because a browser may keep
+      nothing.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">What is kept</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">dazy.document.</code><var class="replaceable">key</var></td>
+<td class="entry">the document of that directory this browser had open
+              last</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy.terms.</code><var class="replaceable">key</var></td>
+<td class="entry">whether index terms are shown where they stand</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy.outfit.</code><var class="replaceable">key</var></td>
+<td class="entry">the copy and the version for which <span class="quote">“not
+              now”</span> was said to a newer outfit</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-s</span>tructure</code>,
+              <code class="literal">dazy<span class="nb">-s</span>heet</code>,
+              <code class="literal">dazy<span class="nb">-i</span>ndex</code></td>
+<td class="entry">whether each panel was shown, for every
+              directory</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The names with a key in them are why the key of a directory
+      must not change (<a class="xref" href="dev-server.html#dev-server-key">Section 18.10.7</a>).</p>
+</section>
+<section id="dev-app-page-must" class="section">
+<h2 class="title"><span class="label">19.17. </span>What Must Hold</h2>
+<section id="dev-app-page-at-base" class="section">
+<h3 class="title"><span class="label">19.17.1. </span>What is a directory's is asked under its key, what is the machine's is not</h3>
+<p class="para"><span id="dev-app-page-at-base-indexterm-1" class="indexterm"></span><span id="dev-app-page-at-base-indexterm-2" class="indexterm"></span>A new method of <code class="classname">Desk</code> for something of
+        the open directory builds its address from
+        <code class="property">at</code>; one for something of the machine --
+        fonts, patterns, dictionaries, what there is to open -- from
+        <code class="property">base</code>. With the wrong one everything works
+        as long as the program was started with the directory the page
+        shows, which is every test that starts it so, and the second
+        window of a browser reads or writes the first window's
+        directory. The page itself goes through the desk for every such
+        request; a <code class="function">fetch</code> written into
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> with a path of the
+        directory has the same fault. What the page fetches directly is
+        its own: a module, <code class="filename made">xml.dcl</code>, the
+        handles. <code class="filename">tests/<wbr>open.mjs</code> holds a desk at
+        each of two keys against the files of each.</p>
+</section>
+<section id="dev-app-page-hints-first" class="section">
+<h3 class="title"><span class="label">19.17.2. </span>The document is opened once for its hints before the editor is made</h3>
+<p class="para">The hints of a document type are processing instructions in
+        it, known only after the parser has read it; and an editor takes
+        its handles in its constructor. So the page opens the document
+        in the core, reads the hints, makes the handles, and then makes
+        the editor, which opens the document again. The handles the
+        hints make lie under those written by hand: for the maps of the
+        handles name by name, for everything else key by key. Making the
+        editor first and giving it handles later is not possible, and
+        reading the document type by another reader than the parser
+        would be a second opinion on what it declares. The consequence
+        that is easy to forget: when the document type changes under the
+        open page, the document is read again with it
+        (<a class="xref" href="dev-app-page.html#dev-app-page-typed">Section 19.17.13</a>), but the editor's handles,
+        the bar and the tips are still those of the page's beginning,
+        until the page is loaded again.</p>
+</section>
+<section id="dev-app-page-said" class="section">
+<h3 class="title"><span class="label">19.17.3. </span>What the page says in its bar stays until the next key or button</h3>
+<p class="para"><span id="dev-app-page-said-indexterm-1" class="indexterm"></span>Every command ends in <code class="property">on_change</code>, which
+        writes <span class="quote">“changed”</span> or nothing into the bar. A command
+        that says something there -- why it was refused, what was taken
+        in -- would have its sentence replaced before it could be read.
+        <code class="function">tell</code> therefore sets
+        <code class="varname">said_now</code>, the listener writes only where that
+        is false, and two listeners in the capture phase clear it at the
+        next <code class="literal">keydown</code> or
+        <code class="literal">mousedown</code>. Whatever writes into
+        <code class="literal">#state</code> goes through
+        <code class="function">tell</code>; a line assigned there directly is
+        gone with the command that wrote it.</p>
+</section>
+<section id="dev-app-page-usual" class="section">
+<h3 class="title"><span class="label">19.17.4. </span>Every face the engine falls back to is among the fonts the page lays before it</h3>
+<p class="para"><span id="dev-app-page-usual-indexterm-1" class="indexterm"></span><span id="dev-app-page-usual-indexterm-2" class="indexterm"></span>The pages of the application are meant to be the pages
+        <b class="command">dazzle</b> sets on the same machine, and its PDF
+        the same bytes. They are, but only if the engine in the page
+        finds every font file the engine on the machine would find and
+        use. The families a stylesheet names are found by their names;
+        the faces the engine takes when a family is missing or lacks a
+        character are named nowhere in the directory.
+        <code class="constant">USUAL</code> is that list said a second time. With
+        one of them missing the page still sets, with the same page
+        breaks, and one character comes from another font: a PDF that
+        looks the same and is another file. So a face added to the
+        engine's list of fallback fonts is added to
+        <code class="constant">USUAL</code>, and where its files are not named
+        like the family, their names to
+        <code class="constant">USUAL_<wbr>FILES</code>. <code class="filename">tests/<wbr>app.mjs</code>
+        sets a page with a font file and looks for the font in the PDF;
+        that a fallback face is missing no test sees.</p>
+</section>
+<section id="dev-app-page-environment" class="section">
+<h3 class="title"><span class="label">19.17.5. </span>The engine reads its environment when it is made</h3>
+<p class="para"><code class="envar">DAZZLE_<wbr>FONTS</code> and
+        <code class="envar">DAZZLE_<wbr>HYPHENATION</code> are given to the engine's
+        constructor and read there. Fonts and patterns must therefore be
+        among the files before the engine is made, and whether either is
+        named is decided by what was fetched: no font, the variable is
+        empty and the standard fonts set the pages; no pattern, the
+        second variable is not there at all. The page lays nothing
+        before a running engine later, and could not for the variable
+        it left empty: a file laid afterwards is found by the next
+        setting only in a directory that was named when the engine was
+        made (<a class="xref" href="dev-engine.html#dev-engine-made">Section 10.4.7</a>). The tests under
+        node set with the standard fonts or with two small fonts of
+        their own, and <code class="filename">tests/<wbr>app.sh</code> writes five
+        lines of patterns for a language that is none, so that no file
+        of a real language is needed.</p>
+</section>
+<section id="dev-app-page-renew" class="section">
+<h3 class="title"><span class="label">19.17.6. </span>What is kept by the number of a file is counted anew when the document's files change</h3>
+<p class="para"><span id="dev-app-page-renew-indexterm-1" class="indexterm"></span><span id="dev-app-page-renew-indexterm-2" class="indexterm"></span>The core numbers the files of a document in the order the
+        document enters them. When an element becomes a file of its own,
+        a file is taken back into another, or one is named anew, the
+        numbers behind it shift. The editor says so through
+        <code class="property">on_files</code>, and the page answers with
+        <code class="methodname">Texts<wbr>.renew</code>: paths and bytes are
+        matched again by path, a new file has null lying there, a file
+        that left the document goes to <code class="property">left</code> with
+        what lies there, and <code class="property">kept</code> is emptied. A new
+        field of <code class="classname">Texts</code>, or of the page, that is
+        indexed by the number of a file is rebuilt there or it belongs
+        to the wrong file after the next such command.
+        <code class="literal">null</code> in <code class="property">lying</code> is a
+        value, not a hole: <code class="function">same_bytes</code> takes it, and
+        every comparison with what lies there goes through that
+        function. <code class="filename">tests/<wbr>app.mjs</code> makes a chapter a
+        file, names it anew, takes it out and back in, and saves after
+        each.</p>
+</section>
+<section id="dev-app-page-lying" class="section">
+<h3 class="title"><span class="label">19.17.7. </span>Whoever writes what lies there puts new bytes in its place and never changes them</h3>
+<p class="para"><span id="dev-app-page-lying-indexterm-1" class="indexterm"></span><code class="methodname">Texts.#other</code> trusts a kept answer
+        while the core's number for the file is the same
+        <em class="emphasis">and</em> <code class="literal">lying[i]</code> is the very
+        array it was -- compared by identity, which costs nothing, not
+        byte by byte. Every place that knows a file lies there otherwise
+        assigns another array: after a save, after a taking in, when a
+        file is gone. Code that wrote into the array in place would
+        leave the kept answer standing for bytes that are no longer
+        there, and the bar would say nothing where there is something to
+        save. For the same reason <code class="methodname">Texts<wbr>.renew</code>
+        and <code class="methodname">Texts<wbr>.begin</code> forget everything kept:
+        the numbers mean other files. <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>
+        holds what is kept against what is found with every file
+        written, after a key in each paragraph of a letter of three
+        files.</p>
+</section>
+<section id="dev-app-page-soon" class="section">
+<h3 class="title"><span class="label">19.17.8. </span>Only the bar after a key asks soon</h3>
+<p class="para"><span id="dev-app-page-soon-indexterm-1" class="indexterm"></span>With <code class="literal">soon</code>,
+        <code class="methodname">Texts<wbr>.changed</code> may name a file that is
+        what it lies there as. That is right for a word in the bar that
+        is corrected when the hand rests, and wrong for anything that
+        acts on the answer: <code class="function">save</code>, the question
+        before leaving, and a test ask without it.
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> counts the files the
+        core is asked to write for a key in a book of fifty: none for a
+        key in a chapter that is changed already, one when the answer
+        is asked for sure, and never fewer files named than there
+        are.</p>
+</section>
+<section id="dev-app-page-own-writing" class="section">
+<h3 class="title"><span class="label">19.17.9. </span>What the page writes itself it also lays before its libraries</h3>
+<p class="para"><span id="dev-app-page-own-writing-indexterm-1" class="indexterm"></span>The page learns that a file changed by its size and time,
+        and a file the page wrote has changed by both. What keeps the
+        page from taking its own writing in as another hand's is that it
+        already has those bytes: <code class="methodname">Texts<wbr>.take_in</code>
+        passes over a file whose bytes are what
+        <code class="property">lying</code>, or for a file that is none of the
+        document's what <code class="varname">files</code>, says. So every writing
+        is followed by the assignment: <code class="function">wrote</code>, which
+        <code class="classname">Texts</code> calls for each file saved, puts the
+        bytes into <code class="varname">files</code> and before the core and the
+        engine -- they read the document from what they have when it is
+        opened anew --, and the places that write other files
+        (<code class="function">keep_made</code>, the stylesheet's
+        <code class="literal">wrote</code>, the word list
+        <code class="filename made">dazy.words</code>) do the same by
+        hand. A new thing the page writes into the directory without
+        that is read back two seconds later and, if a document's file,
+        opens the document anew under the writer. While several files
+        are written in a row, as when the outfit is laid, the page sets
+        <code class="varname">saving</code>, and <code class="function">look</code> does
+        nothing.</p>
+</section>
+<section id="dev-app-page-moved" class="section">
+<h3 class="title"><span class="label">19.17.10. </span>A file another hand wrote is never written over</h3>
+<p class="para"><span id="dev-app-page-moved-indexterm-1" class="indexterm"></span>Before <code class="methodname">Texts.save</code> writes a file it
+        reads it and compares with <code class="property">lying</code>; a file
+        that is not there is made with
+        <code class="methodname">Desk.make</code>, which the program refuses
+        where one lies; a file is moved only if what lies under its old
+        name is what the page had. The stylesheet's panel saves the same
+        way. A shortcut that writes without reading first loses the
+        other hand's work without a word, between two looks of the
+        watch. And once one new file could not be made, the files behind
+        it are not written either: one of them may refer to it.
+        <code class="filename">tests/<wbr>app.mjs</code> writes a file behind the
+        page's back before a save and expects it named in
+        <code class="literal">moved</code> and unchanged on disk.</p>
+</section>
+<section id="dev-app-page-rest" class="section">
+<h3 class="title"><span class="label">19.17.11. </span>Whoever writes the document lets the editor rest first</h3>
+<p class="para"><span id="dev-app-page-rest-indexterm-1" class="indexterm"></span>With the application's switch <code class="literal">exact</code>, an
+        element may lie in the document empty, or parted at the caret,
+        for what is typed next (<a class="xref" href="dev-session.html">Chapter 7</a>). It goes
+        again where nothing is typed into it, so it is nothing to save:
+        <code class="function">save</code> calls
+        <code class="methodname">Editor.rest</code> before
+        <code class="methodname">Texts.save</code>, both inside one turn of the
+        view, and the listener of <code class="property">on_change</code> does
+        not ask whether the document changed while
+        <code class="methodname">Core.placed</code> says such a place lies. A
+        new command of the page that hands the document's bytes to
+        anything outside -- another way to save, an export -- does both,
+        or an empty element that nobody asked for is in the
+        file.</p>
+</section>
+<section id="dev-app-page-lay" class="section">
+<h3 class="title"><span class="label">19.17.12. </span>A new way a file changes under the page goes through lay</h3>
+<p class="para"><span id="dev-app-page-lay-indexterm-1" class="indexterm"></span>Four things hold a copy of a file: <code class="varname">files</code>,
+        the core, the engine, and, once its panel was shown, the
+        language server with the texts of the panel.
+        <code class="function">lay</code> is the one place that tells all four:
+        it writes to the first three, writes to the server and tells it
+        which files changed, and asks the panel what it takes
+        (<code class="literal">coupled.lies</code>): a text not changed there is
+        taken, one that is stays and is said. Then it opens the document
+        again or has it restyled. A change that
+        reaches only some of the four gives pages set with one text and
+        a panel that shows another, or a document opened anew from a
+        file the core never got.</p>
+</section>
+<section id="dev-app-page-typed" class="section">
+<h3 class="title"><span class="label">19.17.13. </span>A file the document type is read from opens the document again</h3>
+<p class="para"><span id="dev-app-page-typed-indexterm-1" class="indexterm"></span>A file that is none of the document's normally leaves the
+        document open and has the pages set again. But a file with the
+        ending of a document type, of entities or of hints
+        (<code class="function">of_type</code>:
+        <code class="filename made">.dtd</code>,
+        <code class="filename made">.ent</code>,
+        <code class="filename made">.mod</code>,
+        <code class="filename made">.ed</code>) is the parser's: the core
+        holds the declarations it read, and laying the new file before
+        the engine alone gives pages of one document type over a
+        document held by another. <code class="methodname">Texts<wbr>.take_in</code>
+        asks its fourth argument, <code class="literal">typed</code>, for each
+        file that is none of the document's, and opens the document
+        again where it says yes. <code class="function">lay</code> then makes a
+        made stylesheet again, or says what a kept one lacks
+        (<a class="xref" href="dev-app-page.html#dev-app-page-made">Section 19.10</a>).</p>
+</section>
+<section id="dev-app-page-made-kept" class="section">
+<h3 class="title"><span class="label">19.17.14. </span>A stylesheet that was made is no file until it is kept, and whoever hands its name on asks first</h3>
+<p class="para"><span id="dev-app-page-made-kept-indexterm-1" class="indexterm"></span>The made stylesheet has a path and bytes and is in no
+        directory. Three places would otherwise treat it as a file. The
+        list of documents puts the stylesheet's name into the address of
+        the next document only where <code class="literal">made.kept</code> is
+        true; the next document gets its own. The panel's save writes it
+        through <code class="function">keep_made</code>, not through
+        <code class="methodname">Desk.write</code>, which the program refuses
+        for a file that is not there. And the offer of a stylesheet of
+        one's own over it is not made. The page's own declaration is the
+        same kind of thing, a file among <code class="varname">files</code> that
+        is in no directory, and is left out of an address by
+        <code class="varname">own_declaration</code>. A new place that passes the
+        stylesheet's or the declaration's name to another page, to the
+        settings or to the program asks those two first.
+        <code class="filename">tests/<wbr>app.mjs</code> sets the letter with a made
+        stylesheet while it is no file, keeps it, and holds that it is
+        never written over a file.</p>
+</section>
+<section id="dev-app-page-atomic" class="section">
+<h3 class="title"><span class="label">19.17.15. </span>Without handles the empty elements are whole, and they are added to what the hints say</h3>
+<p class="para">A document that has neither a
+        <code class="filename made">dazy.json</code> nor DocBook's handles
+        would show an element declared <code class="literal">EMPTY</code> as a
+        name on the page that a click cannot select. The page therefore
+        calls those elements <code class="literal">atomic</code>, but for the one
+        that ends a line. The hints make a list of that name as well
+        -- a reference, what is said about the document in a line --, so
+        the page adds to the list and takes care not to replace it. This
+        is done in <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> alone: an
+        editor made by a test under node has neither the empty elements
+        nor the page's own declaration, and a test that needs them gives
+        them itself.</p>
+</section>
+<section id="dev-app-page-told" class="section">
+<h3 class="title"><span class="label">19.17.16. </span>What is told of a change asks the editor directly, and never through the view's turn</h3>
+<p class="para"><span id="dev-app-page-told-indexterm-1" class="indexterm"></span><span id="dev-app-page-told-indexterm-2" class="indexterm"></span><code class="property">on_change</code> and everything in
+        <code class="varname">told</code> run inside the turn of the command that
+        just ended. <code class="methodname">View.run</code> queues behind that
+        turn, so a function that awaits it there waits for the turn it
+        is in, and the page stands still. And
+        <code class="methodname">View.run</code> itself tells
+        <code class="property">on_change</code> when it is done: what is told of
+        a change and asks through it is told again, for ever. A function
+        called from there asks the core and the editor directly. What
+        must be asked later goes onto <code class="property">busy</code> by hand,
+        as <code class="function">behind</code> does: behind the commands, as no
+        command, telling nobody. The page uses that for the answer that
+        was unsure, for the rules, and for marking what a rule
+        set.</p>
+</section>
+<section id="dev-app-page-rules-told" class="section">
+<h3 class="title"><span class="label">19.17.17. </span>What the pages say of rules is asked on a timer, only where the pages are others, and only while it is seen</h3>
+<p class="para"><span id="dev-app-page-rules-told-indexterm-1" class="indexterm"></span><code class="function">rules_told</code> is one of the functions in
+        <code class="varname">told</code>. It does nothing unless
+        <code class="literal">editor<wbr>.geometry</code> is another object or the
+        scale another number than it last saw; then it starts a timer,
+        and what the timer asks goes through
+        <code class="function">behind</code>. The list of the rules that set an
+        element is asked anew only while the panel is shown and has such
+        a list: with the panel hidden, every key in the document asked
+        the pages and the language server for a list nobody reads. It is
+        asked again when the panel is shown (in
+        <code class="function">sheet_<wbr>shown</code>). The panel's own turn must
+        hold nothing while the editor is asked, because
+        <code class="function">lay</code> awaits the panel inside the view's
+        turn (<a class="xref" href="dev-sheet.html">Chapter 17</a>). When a page stops taking keys, the first two things to
+        look at are <code class="literal">view.waiting</code>, which counts the
+        commands that have not ended, and whether the engine answered
+        that it has no memory: then every key is set whole, fails, and
+        is taken back.</p>
+</section>
+<section id="dev-app-page-keys" class="section">
+<h3 class="title"><span class="label">19.17.18. </span>The undo and redo buttons are of whoever has the keys</h3>
+<p class="para"><span id="dev-app-page-keys-indexterm-1" class="indexterm"></span>The document has its history and every file of the stylesheet
+        its own. The keys take back where they are, and the two buttons
+        follow them: <code class="function">in_sheet</code> asks the panel
+        whether it has the focus, <code class="function">show</code> sets
+        buttons and tooltips by it and is called on every
+        <code class="literal">focusin</code>. A key in the document must never
+        take a change of the stylesheet back; it would happen where
+        nobody looks.</p>
+<p class="para">For the document, the keys themselves are the view's. The
+        page only notes them, with a listener in the capture phase that
+        fills <code class="varname">history_<wbr>asked</code>, and
+        <code class="function">history_told</code> says in
+        <code class="property">on_change</code> what was taken back, once
+        <code class="literal">editor<wbr>.settings</code> has moved. It finds the first
+        page that is another object than in
+        <code class="varname">pages_seen</code> and brings it into sight, because
+        the editor leaves the caret where it was and the change may be
+        pages away. While the pages are set again for the stylesheet or
+        for the switch of the index terms,
+        <code class="varname">sheet_<wbr>setting</code> is true: that setting moves
+        <code class="literal">editor<wbr>.settings</code> too and is no change of the
+        document. A new command of the page that sets the pages without
+        changing the document sets that flag around it.</p>
+</section>
+<section id="dev-app-page-terms" class="section">
+<h3 class="title"><span class="label">19.17.19. </span>The switch for index terms is a definition beside the stylesheet, and the PDF is written without it</h3>
+<p class="para"><span id="dev-app-page-terms-indexterm-1" class="indexterm"></span><span id="dev-app-page-terms-indexterm-2" class="indexterm"></span>Showing the index terms where they stand is a look at the
+        document, not a property of it. So the switch writes no
+        stylesheet: <code class="constant">TERMS_<wbr>SHOWN</code> is two arguments
+        for the engine, <code class="option"><span class="nb">-V</span></code> and a definition, put into
+        <code class="literal">editor.more</code> and taken out of it by comparing
+        strings. The definition is of
+        <code class="literal">%show<span class="nb">-i</span>ndexterms%</code>, which the stylesheets of
+        the outfit ask. Where the stylesheet is one the page made from
+        the document type, the same argument defines
+        <code class="literal">%show<span class="nb">-m</span>eta%</code> as well: such a stylesheet
+        leaves an index term out as it leaves out everything that is
+        said about the document, by that one parameter
+        (<a class="xref" href="dev-hints.html">Chapter 15</a>), so the switch shows all of it
+        there. Three things follow. The PDF is the stylesheet's: the
+        button calls <code class="methodname">Editor<wbr>.fresh</code>, takes the
+        two arguments out, has the PDF written, and puts them back in a
+        <code class="literal">finally</code>. An error of the engine is caught
+        inside the function given to <code class="methodname">View.run</code>:
+        the page listens to <code class="property">on_unset</code>, and an error
+        thrown out of a turn is taken there for a command the stylesheet
+        did not set, whose step is taken back -- the user's last
+        command would go for a switch. And
+        <code class="varname">sheet_<wbr>setting</code> is true around the setting
+        (<a class="xref" href="dev-app-page.html#dev-app-page-keys">Section 19.17.18</a>). A second switch of this
+        kind is built the same way, as arguments beside the
+        stylesheet.</p>
+</section>
+<section id="dev-app-page-worker" class="section">
+<h3 class="title"><span class="label">19.17.20. </span>The worker hands on every field of an answer the editor reads</h3>
+<p class="para"><span id="dev-app-page-worker-indexterm-1" class="indexterm"></span><span id="dev-app-page-worker-indexterm-2" class="indexterm"></span>An answer of the engine crosses two lists of names on its way
+        to the editor: the message
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>engine-<wbr>worker.mjs</code> posts, and the
+        object each method of <code class="classname">EngineBeside</code>
+        returns. Both name their fields one by one, so a field the
+        engine newly answers with is dropped unless it is added to both
+        -- and the editor then reads <code class="literal">undefined</code> and
+        takes the slower path without an error. The field
+        <code class="literal">whole</code> is such a one: by it an answer says
+        that the engine set the whole document in the place of a
+        change, and without it the editor sets the document once more
+        for nothing. No suite
+        starts the worker; under node an editor holds the engine's own
+        <code class="classname">Session</code>, which loses nothing. A change to
+        what the engine answers is therefore looked at in a browser,
+        with and without <code class="literal">?engine=here</code>. The two files
+        are also what the small book on the project's site runs its
+        engine with.</p>
+</section>
+<section id="dev-app-page-rest-of" class="section">
+<h3 class="title"><span class="label">19.17.21. </span>The rest before the whole document is set is by what that setting costs</h3>
+<p class="para"><span id="dev-app-page-rest-of-indexterm-1" class="indexterm"></span>A key that meets a whole setting waits for it, and a writer
+        pauses for a second between two words all the time. A fixed rest
+        is therefore wrong at both ends: too long for a letter, which is
+        set in a few hundredths of a second, and too short for a book,
+        where the setting it starts takes longer than the pause.
+        <code class="function">rest_of</code> takes what the last whole setting
+        cost (<code class="literal">editor<wbr>.whole_ms</code>) and whether an element
+        came or went since: four times the cost where only text was
+        typed, twice where more changed, because a number that counts on
+        or a line of the contents may be the old one until then; never
+        under seven tenths of a second, never over ten seconds. The
+        timer does nothing while a command waits
+        (<code class="literal">view.waiting</code>). The function is in
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code> so that a test reaches
+        it: <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> holds six of its
+        values.</p>
+</section>
+<section id="dev-app-page-stamp" class="section">
+<h3 class="title"><span class="label">19.17.22. </span>The stamp has two readers, and a change to one is made in the other</h3>
+<p class="para"><span id="dev-app-page-stamp-indexterm-1" class="indexterm"></span><span id="dev-app-page-stamp-indexterm-2" class="indexterm"></span>The stamp is written and read by
+        <code class="filename">docbook/<wbr>outfit.py</code> and read again by
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code>. Three things must be
+        the same in both: the form of the file
+        (<code class="function">stamp_of</code>), the number of a file with its
+        line ends counted as one character
+        (<code class="function">digest_of</code>), and the rule that a file which
+        is what the newer outfit has is not a changed one -- else a copy
+        half written, with new files under an old stamp, would be called
+        somebody's work and never be finished.
+        <code class="filename">tests/<wbr>outfit.mjs</code> holds every file of the
+        build's outfit against its stamp with the page's reader, and a
+        copy half written against a newer page.</p>
+</section>
+<section id="dev-app-page-no-route" class="section">
+<h3 class="title"><span class="label">19.17.23. </span>The outfit is written with the hands the program has, and nothing is taken away</h3>
+<p class="para"><code class="methodname">Outfit.lay</code> uses
+        <code class="methodname">Desk.make</code> for a file that is not there
+        and <code class="methodname">Desk.write</code> for one that is, and
+        that is all: no route was added to the program for the outfit,
+        and the program has none that removes a file
+        (<a class="xref" href="dev-server.html#dev-server-writes">Section 18.10.10</a>). A file an older copy had
+        and the newer outfit has no longer therefore stays where it is;
+        <code class="methodname">Outfit.lay</code> names such files in
+        <code class="literal">left</code>, and they are the copy's no longer. A
+        new version of the outfit that must get rid of a file cannot do
+        it from the page.</p>
+</section>
+<section id="dev-app-page-top" class="section">
+<h3 class="title"><span class="label">19.17.24. </span>A book is begun at the top of the directory</h3>
+<p class="para"><span id="dev-app-page-top-indexterm-1" class="indexterm"></span>The editor hands the engine the document as a file at the top
+        of the directory, whatever directory the document lies in
+        (<a class="xref" href="dev-editor.html">Chapter 12</a>). A document below the top that
+        names its document type by a path from where it lies is read by
+        the core and not set by the engine.
+        <code class="methodname">Outfit<wbr>.begin</code> works out that path
+        correctly for any depth, and
+        <code class="filename">tests/<wbr>outfit.mjs</code> begins a book two
+        directories down and reads its declaration; but the page calls
+        it without arguments, for <code class="filename made">book.xml</code>
+        at the top with the copy in
+        <code class="filename made">docbook/</code>, and offers no other
+        place.</p>
+</section>
+<section id="dev-app-page-outfit-line" class="section">
+<h3 class="title"><span class="label">19.17.25. </span>What must stay on the page has an element of its own</h3>
+<p class="para">The element <code class="literal">#said</code> under the bar is a line
+        of text that the page writes again and again: while it reads,
+        when the document is set, and once more for each dictionary,
+        which may be seconds after the document is shown. Each of these
+        assigns its text, and whatever was put into the element as an
+        element -- a button -- is gone with the next assignment. The
+        links and buttons the page puts there are those of a page that
+        has no document open, where nothing writes the line
+        again. The offer of a newer outfit, the line of a made
+        stylesheet and the question before leaving each have an element
+        of their own in the bar (<code class="literal">#outfit</code>,
+        <code class="literal">#made</code>, <code class="literal">#leave</code>), and a new
+        thing with a button gets one too.</p>
+</section>
+<section id="dev-app-page-derived" class="section">
+<h3 class="title"><span class="label">19.17.26. </span>Opening a document writes nothing into its directory</h3>
+<p class="para"><span id="dev-app-page-derived-indexterm-1" class="indexterm"></span><span id="dev-app-page-derived-indexterm-2" class="indexterm"></span>A directory with a book in it is usually a repository, and
+        opening the book must not make it dirty. What the page takes by
+        convention -- the copy's stylesheet where the directory has no
+        other, its declaration, its hints, a stylesheet that is made --
+        is worked out at every opening and written nowhere. What is
+        remembered from one visit to the next is the browser's
+        (<a class="xref" href="dev-app-page.html#dev-app-page-memory">Section 19.16</a>). The page writes into a
+        directory only for a button or a key of the user: a save, a
+        stylesheet chosen from a list or kept, an outfit laid, a word
+        called right where the file for such words exists. The one thing
+        written into the directory's settings without being a document
+        is the stylesheet, once and on purpose: the directory is set
+        with it from then on, for everybody who opens it.</p>
+</section>
+<section id="dev-app-page-index-html" class="section">
+<h3 class="title"><span class="label">19.17.27. </span>The page's elements and its script line are also the site's</h3>
+<p class="para"><span id="dev-app-page-index-html-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>site.sh</code> makes the page of the small
+        book that can be tried on the project's site out of
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code>: it replaces the line
+        that loads <code class="filename made">local.mjs</code> by one that
+        loads <code class="filename">site<span class="nb">/b</span>ook/<wbr>book.mjs</code>, and the title. It
+        looks for both lines as they are written and fails where it does
+        not find them. That page has the same elements and styles and no
+        program behind it, so an element taken out of
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code>, or given another
+        <code class="literal">id</code>, is looked for in
+        <code class="filename">site<span class="nb">/b</span>ook/<wbr>book.mjs</code> as well.</p>
+</section>
+<section id="dev-app-page-keys-stay" class="section">
+<h3 class="title"><span class="label">19.17.28. </span>The keys stay in the text where a click takes nothing</h3>
+<p class="para">What is typed goes to the view's text area, and a click
+        anywhere else gives the keys to the page, where they are lost.
+        Every button of the bar therefore prevents the default of its
+        <code class="literal">mousedown</code>, and the bar does it for a click
+        beside its buttons. One case is left: a browser tells nobody of
+        a click on a button that is disabled, neither the button nor the
+        bar. The page sees it from the other side -- the text area's
+        <code class="literal">blur</code> without a target, with the pointer over
+        the bar -- and gives the keys back. A new button follows the
+        first rule; a new control that must take the keys, a field to
+        type in, gives them back when it is done
+        (<code class="literal">view.input<wbr>.focus</code>).</p>
+</section>
+<section id="dev-app-page-places" class="section">
+<h3 class="title"><span class="label">19.17.29. </span>A line of the table of places names a page the books have</h3>
+<p class="para"><span id="dev-app-page-places-indexterm-1" class="indexterm"></span><code class="constant">PLACES</code> in
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>help.mjs</code> is the one place where
+        the page names chapters of these books, by their IDs. An ID is
+        an address (<a class="xref" href="dev-books.html#dev-books-ids">Section 25.1.1</a>), and it stays
+        while its text stays; but a chapter is split, a section moves
+        to another chapter, and then the line of the table leads to a
+        page that is not there. Nothing in the page would say so: the
+        link is followed, and the browser shows that it found
+        nothing.</p>
+<p class="para">So the table is held twice by
+        <code class="filename">tests/<wbr>help.mjs</code>, which
+        <code class="filename">tests/<wbr>app.sh</code> runs. Against the books as
+        they lie in the tree: the ID before the <code class="literal">#</code> is
+        that of a book, a part, a chapter or an appendix, the elements
+        the stylesheets write a page for, and the ID behind it is in
+        that chapter's file. And against the pages the build laid:
+        the page is there in every language, and the section is on it.
+        The first needs no build and no engine, so it fails on every
+        machine that runs the suite; the second holds what a user
+        gets.</p>
+<p class="para">The rule for whoever changes either side: a new place of
+        the page is a new line of the table and a new element in
+        <code class="function">help_here</code>, and the test's list of places
+        a page can say; a chapter that is given another ID, or a
+        section that moves to another chapter, is looked for in the
+        table first. The table holds IDs and nothing else -- no title,
+        no file name, no address --, so that a second language needs
+        no second table (<a class="xref" href="dev-books.html#dev-books-languages-step">Section 25.10.1</a>).</p>
+</section>
+<section id="dev-app-page-help-there" class="section">
+<h3 class="title"><span class="label">19.17.30. </span>The entry for the handbooks is shown only where the build has them</h3>
+<p class="para">The element <code class="literal">#help</code> is written hidden in
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code>, and
+        <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code> shows it, and listens
+        for <kbd class="keycap">F1</kbd>, only after
+        <code class="methodname">Help.begin</code> has answered that the
+        handbooks are there. A build may have none
+        (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>), and an entry that
+        leads to nothing is worse than none; without the handbooks the
+        key is the browser's own. The same file is the page of the
+        small book on the project's site
+        (<a class="xref" href="dev-app-page.html#dev-app-page-index-html">Section 19.17.27</a>), which has no
+        handbooks beside it: an entry shown from the start would be a
+        dead link there.</p>
+<p class="para">The listener for the key is in the capture phase and stops
+        the key there: it opens something, and what it opened must not
+        also be a key for the stylesheet's panel or the view. And the
+        entry prevents the default of its
+        <code class="literal">mousedown</code> as every button of the bar does
+        (<a class="xref" href="dev-app-page.html#dev-app-page-keys-stay">Section 19.17.28</a>) -- here for a
+        second reason: where the keys are is what the entry asks next.
+        <code class="filename">tests/<wbr>help.mjs</code> starts a program whose
+        page has no handbooks and holds that the module finds none; that
+        the entry then stays hidden is seen in a browser.</p>
+</section>
+<section id="dev-app-page-every-state" class="section">
+<h3 class="title"><span class="label">19.17.31. </span>What every state of the page has is wired before the branches</h3>
+<p class="para"><code class="function">tell</code>, <code class="varname">view</code>,
+        <code class="varname">editor</code>, <code class="varname">core</code>,
+        <code class="varname">sheet</code> and the functions around them are
+        made in the last of the four branches
+        (<a class="xref" href="dev-app-page.html#dev-app-page-states">Section 19.3</a>). In the three states
+        that end early they do not exist, and a function written
+        above the branches cannot name them at all. A thing the page
+        is to have in every state -- the handbooks are the first --
+        is therefore made before the chain begins, where there is the
+        <code class="classname">Desk</code>, its configuration,
+        <code class="varname">directory</code>, the address and the elements of
+        the page, and nothing of a document.</p>
+<p class="para">What such a thing needs of a document it takes through a
+        variable that the last branch fills.
+        <code class="function">help_refused</code> writes into
+        <code class="literal">#state</code> itself until that branch makes it
+        <code class="function">tell</code>, so that with a document its line
+        stays as every line of the bar does
+        (<a class="xref" href="dev-app-page.html#dev-app-page-said">Section 19.17.3</a>).
+        <code class="varname">with_document</code> is false until a document is
+        named, and <code class="function">place_of</code> answers the start
+        page for it. And it looks at the page as it is when it is
+        asked, not as it was when it was wired:
+        <code class="function">help_here</code> reads the elements at the
+        click, and <code class="function">help_at_<wbr>start</code> is called from
+        two places, by the answer about the handbooks and by the
+        branch that shows <code class="literal">#start</code>, and does its
+        work for whichever comes second.</p>
+<p class="para">Wired in the last branch, the thing is missing on the
+        page that shows what there is to open and on the two pages
+        that offer a choice, and no test with a document says so.
+        Wired above and calling <code class="function">tell</code>, it throws
+        where it is first used. Neither is held by a suite, since
+        none loads this file (<a class="xref" href="dev-app-page.html#dev-app-page-tests">Section 19.18</a>):
+        a change of this kind is looked at in a browser in all four
+        states -- the address with <code class="literal">?open</code>, a
+        directory with two stylesheets and none named, a directory
+        with two documents and <code class="literal">?documents</code>, and a
+        document.</p>
+</section>
+</section>
+<section id="dev-app-page-tests" class="section">
+<h2 class="title"><span class="label">19.18. </span>The Tests That Hold It</h2>
+<p class="para">No suite loads <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>: it
+      needs a browser. What it does is held in two ways. Its four
+      modules that know no page run under node against a program the
+      suite starts, and the tests repeat the few lines of the page that
+      matter there -- <code class="filename">tests/<wbr>app.mjs</code> has its own
+      <code class="function">lay</code> and <code class="function">wrote</code>, written
+      after the page's. And the page as a whole is driven in a browser
+      without a window, at a copy of a directory, when it is changed
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>app.mjs</code><span id="dev-app-page-tests-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="classname">Desk</code>,
+            <code class="classname">Texts</code> and <code class="classname">Watch</code>
+            against the program: a character typed and saved is that
+            character in its file and nothing else; nothing changed,
+            nothing written; a file another hand wrote is not written
+            over; a document of three files; a chapter that becomes a
+            file, is named anew, taken out and included again; files
+            taken in as they lie there, merged, overruled, dropped and
+            failed; a file that is gone made again; a stylesheet taken
+            in without the document being opened anew; fonts and
+            patterns wanted, fetched and set with; the PDF in pieces;
+            <code class="function">merge3</code> and <code class="function">common</code>
+            by themselves; a made stylesheet kept.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code><span id="dev-app-page-tests-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="classname">Outfit</code>: a stamp read and what is
+            none, the number of a text, the nearest copy; the outfit
+            laid into an empty directory, unchanged there, laid again
+            with nothing written; a changed copy named and not written
+            over; a second program whose page has a newer outfit; an
+            empty book begun, opened, set, typed into and saved. Skipped
+            by name where the build has no outfit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>help.mjs</code><span id="dev-app-page-tests-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="classname">Help</code> and the table of places:
+            every line of it against the books of the tree and against
+            the pages of the build; which place it is, by the keys,
+            the pointer and the panels; which language; the program
+            handing the pages out as pages, a style sheet and scripts;
+            a page without handbooks, and one that has them in two
+            languages. What needs the handbooks is skipped by name
+            where the build has none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>web/<wbr>work.mjs</code><span id="dev-app-page-tests-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Counts what a key makes the page do in a book held as
+            the application holds one; of this chapter's subjects, the
+            files written to say which changed
+            (<code class="methodname">Texts<wbr>.changed</code>, with and without
+            <code class="literal">soon</code>) and <code class="function">rest_of</code>.
+            The rest of it is in <a class="xref" href="dev-editor.html">Chapter 12</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fresh.mjs</code><span id="dev-app-page-tests-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The page as an archive of a release has it: its modules
+            and its handbooks are fetched from the program -- a page
+            for every line of the table of places, and, where the
+            first page names PDFs, those of the release the archive is
+            of --, and a book is begun through
+            <code class="methodname">Outfit<wbr>.begin</code>, opened, typed into,
+            saved, and written as a PDF.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-server.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. The Program</span></a><a rel="next" class="next" href="part-dev-docbook.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part V. DocBook</span></a></nav>
+</footer>
+</body>
+</html>

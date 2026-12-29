@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. A First Directory, and What dazy Finds on Your Machine – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-application.html" title="Chapter 2. Installing the Application">
+<link rel="next" href="install-keeping.html" title="Chapter 4. A Newer Release, and Taking dazy Away">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 3. A First Directory, and What dazy Finds on Your Machine</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-application.html" title="Chapter 2. Installing the Application"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-keeping.html" title="Chapter 4. A Newer Release, and Taking dazy Away"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-working" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>A First Directory, and What dazy Finds on Your Machine</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-working.html#install-first"><span class="label">3.1. </span>The Command, and a First Book</a></li>
+<li class="section"><a href="install-working.html#install-kept"><span class="label">3.2. </span>What the Program Keeps for You</a></li>
+<li class="section"><a href="install-working.html#install-settings"><span class="label">3.3. </span>Your Own Settings</a></li>
+<li class="section"><a href="install-working.html#install-dictionaries"><span class="label">3.4. </span>Dictionaries</a></li>
+<li class="section"><a href="install-working.html#install-hyphenation"><span class="label">3.5. </span>Patterns for Parting Words</a></li>
+<li class="section"><a href="install-working.html#install-fonts"><span class="label">3.6. </span>Fonts</a></li>
+<li class="section"><a href="install-working.html#install-systems"><span class="label">3.7. </span>What Differs Between the Systems</a></li>
+</ol>
+</nav>
+<p class="para">What the script installed is complete: the program, the page,
+    the engine, the outfit for DocBook. This chapter takes it from there
+    to a first book, and then says what the application looks for on
+    your machine and does not bring: your own settings, dictionaries,
+    patterns for parting words, and fonts. None of them is needed for a
+    first book. Each is said here once, with where it is looked for; the
+    <cite class="citetitle">User's Guide</cite> says what the editor does with
+    it.</p>
+<section id="install-first" class="section">
+<h2 class="title"><span class="label">3.1. </span>The Command, and a First Book</h2>
+<p class="para"><span id="install-first-indexterm-1" class="indexterm"></span><span id="install-first-indexterm-2" class="indexterm"></span>The script wrote the command <b class="command">dazy</b> into
+      <code class="filename">.dazy<span class="nb">/b</span>in</code> of your home directory and changed
+      no file of yours. So that the shell finds it, that directory goes
+      on the <code class="code">PATH</code>. On macOS and Linux this is a line for the
+      profile of your shell; the script says it with the path
+      written out:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">export</span> PATH=<span class="s">"$HOME/.dazy/bin:$PATH"</span></code></pre>
+<p class="para">On Windows the script says a line for PowerShell that adds
+      <code class="filename">%USERPROFILE%\.dazy\bin</code> to the
+      <code class="code">Path</code> of your user; new terminals see it. Without
+      either, the command is called by its path,
+      <code class="filename">~<span class="nb">/.</span>dazy<span class="nb">/b</span>in<span class="nb">/d</span>azy</code> or
+      <code class="filename">%USERPROFILE%\.dazy\bin\dazy.cmd</code>. These
+      books write <b class="command">dazy</b>.</p>
+<p class="para"><span id="install-first-indexterm-3" class="indexterm"></span>From there to the first sentence of a book it is two lines and
+      a click:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir mybook</kbd>
+$ <kbd class="userinput">dazy mybook</kbd>
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
+<p class="para">The program prints an address of this machine and keeps
+      running; the number behind the colon is a free port the system
+      chose. Open the address in a browser. The page finds the directory
+      empty and offers <span class="guibutton">begin a book here</span>. The
+      button lays a copy of the outfit for DocBook into the directory,
+      as <code class="filename">docbook/</code>, and makes
+      <code class="filename">book.xml</code> beside it: a book of one chapter of
+      one paragraph, set and ready to be typed into.
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd> saves it (on a Mac
+      <kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd>), and the button
+      <span class="guibutton">PDF</span> writes <code class="filename">book.pdf</code>
+      beside it. <a class="xref" href="outfit.html#outfit-copy-application">Section 13.2.2, “In the Application” in <cite>User's Guide</cite></a> shows such a
+      first book key by key, and <a class="xref" href="start.html">Chapter 2, “Starting the Application” in <cite>User's Guide</cite></a> goes through
+      everything the window shows.</p>
+<p class="para"><span id="install-first-indexterm-4" class="indexterm"></span><span id="install-first-indexterm-5" class="indexterm"></span>What is installed has these books in it. The key
+      <kbd class="keycap">F1</kbd>, or <span class="guibutton">help</span> in the first
+      row of the page, opens them in a tab of their own, from the
+      program on your machine and without the web (<a class="xref" href="start.html#start-help">Section 2.5, “Help: These Books, in the Application” in <cite>User's Guide</cite></a>). Their first page leads to the PDFs of
+      the release that is installed.</p>
+<p class="para">The program stays in the terminal until it is stopped there
+      (<kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">C</kbd>), and the page works
+      only as long as it runs. It listens on this machine alone and
+      answers no other; <a class="xref" href="program.html#program-safety">Section C.4, “What It Answers and What It Reaches” in <cite>User's Guide</cite></a> says what it
+      answers and what it reaches. <b class="command">dazy</b> started
+      without a directory shows the directories opened last (<a class="xref" href="start.html#start-switch-none">Section 2.7.2, “Starting Without a Directory” in <cite>User's Guide</cite></a>), and the arguments and options of
+      the command are listed in <a class="xref" href="program.html#program-arguments">Section C.1, “Arguments and Options” in <cite>User's Guide</cite></a>.</p>
+<p class="para">A directory that already holds a document needs nothing
+      installed into it but what the document itself names: its
+      document type, and a stylesheet where it has one. <a class="xref" href="start.html#start-directory">Section 2.1, “A Directory to Work In” in <cite>User's Guide</cite></a> says what must lie in a directory,
+      and <a class="xref" href="outfit.html#outfit-copy">Section 13.2, “How a Directory Gets Its Copy” in <cite>User's Guide</cite></a> how a directory with a DocBook
+      document gets its copy of the outfit.</p>
+</section>
+<section id="install-kept" class="section">
+<h2 class="title"><span class="label">3.2. </span>What the Program Keeps for You</h2>
+<p class="para"><span id="install-kept-indexterm-1" class="indexterm"></span><span id="install-kept-indexterm-2" class="indexterm"></span>Outside the directories you open, the program writes into one
+      place: your configuration directory. That is
+      <code class="filename">dazy</code> under <code class="envar">XDG_CONFIG_HOME</code>
+      where that variable is set; else, on Windows,
+      <code class="filename">%APPDATA%\dazy</code>; else, on macOS and Linux,
+      <code class="filename">~<span class="nb">/.</span>config<span class="nb">/d</span>azy</code>. It is made when the program
+      first has something to keep. Here the program is started once at
+      a new directory, with a home directory of the example's own
+      (<code class="filename">home</code>; <code class="filename"><span class="nb">/s</span>omewhere</code> is
+      written for the directory the example ran in), and stopped:</p>
+<pre class="screen">
+$ dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- in home/.config/dazy:
+    directories
+    instance
+-- instance can be read by: you alone
+-- directories:
+    /somewhere/mybook</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">directories</code></dt>
+<dd class="listitem"><p class="para"><span id="install-kept-indexterm-3" class="indexterm"></span>The directories opened last, a path a line, the last
+            first, twenty at most. It is what the page offers when you
+            go to another directory (<a class="xref" href="start.html#start-switch">Section 2.7, “Opening Another Directory” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">instance</code></dt>
+<dd class="listitem"><p class="para">Where the running program listens, and a secret by
+            which a later <b class="command">dazy</b> of yours is known to
+            it: that is how a second start hands its directory to the
+            program that already runs (<a class="xref" href="program.html#program-running">Section C.1.1, “When a Program Already Runs” in <cite>User's Guide</cite></a>). Only you can read the
+            file.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">settings.json</code></dt>
+<dd class="listitem"><p class="para">Your own settings. The program reads the file and never
+            writes it; it is there only if you wrote it (<a class="xref" href="install-working.html#install-settings">Section 3.3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What a directory says of itself lies in that directory, not
+      here: which document and which stylesheet it is opened with
+      (<code class="filename">.dazy<span class="nb">/s</span>ettings.json</code> in it), and the words
+      you called right (<code class="filename">dazy.words</code>). <a class="xref" href="program.html#program-files">Section C.2, “The Files It Reads and Keeps” in <cite>User's Guide</cite></a> lists every file the program reads and
+      keeps. And what the page remembers of a directory, the document
+      that was open last and which panels are shown, is the browser's
+      memory, kept by the address of the page.</p>
+</section>
+<section id="install-settings" class="section">
+<h2 class="title"><span class="label">3.3. </span>Your Own Settings</h2>
+<p class="para"><span id="install-settings-indexterm-1" class="indexterm"></span><span id="install-settings-indexterm-2" class="indexterm"></span>Dictionaries and patterns belong to the machine, not to a
+      directory you open. They can be named with every start, by an
+      option, or once, in the file <code class="filename">settings.json</code>
+      of your configuration directory:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"dictionaries"</code></dt>
+<dd class="listitem"><p class="para">A language and, for it, the path of a dictionary
+            without its two endings.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"hyphenation"</code></dt>
+<dd class="listitem"><p class="para">The directories of patterns, as a list; or one path.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What an option names at the start goes before what the
+      settings name. Here the example writes a dictionary of three
+      words and a file of one pattern, names both in the settings, and
+      asks the program what it then has for the page; and starts it
+      once more with a second dictionary named by an option:</p>
+<pre class="screen">
+$ cat home/.config/dazy/settings.json
+{
+  "dictionaries": {
+    "en": "/somewhere/words/en_XX"
+  },
+  "hyphenation": ["/somewhere/patterns"]
+}
+$ dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- the languages it has a dictionary for: en
+-- the pattern files it hands to the page: hyph-en.pat.txt
+$ dazy --dictionary de=/somewhere/more/de_XX mybook
+dazy: http://127.0.0.1:PORT/
+-- the languages it has a dictionary for: de en</pre>
+<p class="para">The file is read when the program starts. After a change to
+      it, stop the program and start it again.</p>
+</section>
+<section id="install-dictionaries" class="section">
+<h2 class="title"><span class="label">3.4. </span>Dictionaries</h2>
+<p class="para"><span id="install-dictionaries-indexterm-1" class="indexterm"></span><span id="install-dictionaries-indexterm-2" class="indexterm"></span>No dictionary comes with dazy: the free dictionaries have
+      licences of their own, and you use the ones you have or fetch
+      for your machine. The editor reads the dictionaries of Hunspell,
+      two files of one name for a language:
+      <code class="filename">en_US.aff</code>, the rules, and
+      <code class="filename">en_US.dic</code>, the words. Many systems have them
+      already or have a package for them, often under
+      <code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>hunspell</code>; the free office suites
+      use the same files, and their projects hand them out.</p>
+<p class="para">Name a dictionary by its language and its path without the
+      endings, for one start</p>
+<pre class="screen">
+<kbd class="userinput">dazy --dictionary en=/usr/share/hunspell/en_US --dictionary de=/usr/share/hunspell/de_DE mybook</kbd></pre>
+<p class="para">or for every start, in your settings (<a class="xref" href="install-working.html#install-settings">Section 3.3</a>). The first one named is the
+      dictionary for text that says no language. The files are read
+      from where they lie and never written. The line under the bar of
+      the page says which were read and how many words each has. Without
+      a dictionary nothing is checked and nothing is marked. <a class="xref" href="find-spell.html#spell">Section 9.3, “Spelling” in <cite>User's Guide</cite></a> is about the spelling itself.</p>
+</section>
+<section id="install-hyphenation" class="section">
+<h2 class="title"><span class="label">3.5. </span>Patterns for Parting Words</h2>
+<p class="para"><span id="install-hyphenation-indexterm-1" class="indexterm"></span><span id="install-hyphenation-indexterm-2" class="indexterm"></span>A word that does not fit its line is parted only where the
+      stylesheet asks for it and the patterns of the word's language
+      allow it. No patterns come with dazy either, for the same
+      reason. The engine reads the text files of TeX's collection
+      hyph-utf8:
+      <code class="filename">hyph-<var class="replaceable">language</var><wbr>.pat.txt</code>,
+      or
+      <code class="filename">hyph-<var class="replaceable">language</var>-<wbr><var class="replaceable">country</var><wbr>.pat.txt</code>
+      where the text says a country, the names in small letters, and
+      beside each a file ending in <code class="filename">.hyp.txt</code> with
+      the words that are parted otherwise. Lay the files of the
+      languages you write in into a directory and name it, for one
+      start</p>
+<pre class="screen">
+<kbd class="userinput">dazy --hyphenation ~/patterns mybook</kbd></pre>
+<p class="para">or for every start, in your settings. Of two files of one
+      name in two directories, the directory named first has it. The
+      program hands the page the files of those names and nothing else
+      of the directory. <a class="xref" href="parameters.html#parameters-hyphenation">Section 15.11, “Words Parted at the End of a Line” in <cite>User's Guide</cite></a> says
+      how a stylesheet asks for words to be parted and what the engine
+      does with the patterns, and the parameter
+      <code class="literal">hyphenation=none</code> of the page's address sets a
+      document without them (<a class="xref" href="program.html#program-address">Section C.3, “The Address of the Page” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-fonts" class="section">
+<h2 class="title"><span class="label">3.6. </span>Fonts</h2>
+<p class="para"><span id="install-fonts-indexterm-1" class="indexterm"></span>The pages are set with the fonts of your machine, and the PDF
+      embeds them. The program reads the font files, never writes one,
+      from where each system keeps them:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">System</th>
+<th class="entry" scope="col">Where font files are looked for</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">macOS</td>
+<td class="entry"><code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code>,
+              <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code>,
+              <code class="filename">~<span class="nb">/L</span>ibrary/<wbr>Fonts</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux</td>
+<td class="entry"><code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+              <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code>,
+              <code class="filename">~<span class="nb">/.</span>fonts</code>,
+              <code class="filename">~<span class="nb">/.</span>local/<wbr>share/<wbr>fonts</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows</td>
+<td class="entry"><code class="filename">Fonts</code> under
+              <code class="code">%WINDIR%</code>, and
+              <code class="filename">Microsoft\Windows\Fonts</code> under
+              <code class="code">%LOCALAPPDATA%</code>, where fonts installed for one
+              user lie</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The stylesheets of the outfit ask for Times New Roman, Arial
+      and Courier New. Where a machine has not those, the engine takes
+      the Liberation fonts, which have their widths, and DejaVu for a
+      character those lack. A machine with neither sets with the
+      standard fonts of a PDF, which have no file: the pages are then
+      not the pages of a machine that has the fonts, and a book breaks
+      its lines elsewhere. So on a Linux machine without the first
+      three, install the Liberation fonts from the packages of the
+      system; the books of a release are set that way. The line under
+      the bar of the page names the families that were taken.</p>
+<p class="para">Two options change where the program looks:
+      <code class="option"><span class="nb">--f</span>onts</code> with a directory takes the font files of
+      that directory in place of the system's, and
+      <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code> hands out none:</p>
+<pre class="screen">
+$ dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- font files of this machine handed to the page: some
+$ dazy --no-fonts mybook
+dazy: http://127.0.0.1:PORT/
+-- font files handed to the page: 0
+$ dazy --fonts /somewhere/faces mybook
+dazy: http://127.0.0.1:PORT/
+-- font files handed to the page, of a directory that holds none: 0</pre>
+<p class="para">A font installed while the page is open is noticed when the
+      page is loaded again. <a class="xref" href="files.html#files-fonts">Section 10.5.1, “Fonts” in <cite>User's Guide</cite></a> says how the
+      page chooses among the files, and what it does not find.</p>
+</section>
+<section id="install-systems" class="section">
+<h2 class="title"><span class="label">3.7. </span>What Differs Between the Systems</h2>
+<p class="para"><span id="install-systems-indexterm-1" class="indexterm"></span>The program is the same on macOS, Linux and Windows, built
+      from one source. Four things differ.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Asking for a directory</dt>
+<dd class="listitem"><p class="para"><span id="install-systems-indexterm-2" class="indexterm"></span>When the page asks for another directory, the program
+            opens the system's own dialog. macOS and Windows always have
+            one. On Linux it is the dialog of <b class="command">zenity</b>
+            or of <b class="command">kdialog</b>, where one of them is
+            installed and there is a screen; without one, the page says
+            that this system has no dialog, and a directory is opened by
+            naming it when <b class="command">dazy</b> is started.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The names</dt>
+<dd class="listitem"><p class="para">On Windows the program is
+            <code class="filename">dazy<span class="nb">-s</span>erve.exe</code> and the command
+            <code class="filename">dazy.cmd</code>, installed under
+            <code class="filename">%USERPROFILE%\.dazy</code>; the
+            configuration directory is
+            <code class="filename">%APPDATA%\dazy</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Paths</dt>
+<dd class="listitem"><p class="para">On Windows the program refuses a request whose path
+            that system would read otherwise than it is written (<a class="xref" href="program.html#program-safety">Section C.4, “What It Answers and What It Reaches” in <cite>User's Guide</cite></a>). A document is not touched by
+            this; it concerns what a page may ask.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">How long it has been lived with</dt>
+<dd class="listitem"><p class="para">On Windows and Linux the program is new: every
+            release is built, installed and tried there by the workflow
+            of the repository (<a class="xref" href="install-application.html#program-install-run">Section 2.5</a>), and it has not been lived
+            with as on macOS.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-application.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Installing the Application</span></a><a rel="next" class="next" href="install-keeping.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. A Newer Release, and Taking dazy Away</span></a></nav>
+</footer>
+</body>
+</html>

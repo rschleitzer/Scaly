@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 16. A Stylesheet of Your Own</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 16. A Stylesheet of Your Own</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="html.html" title="Chapter 17. The Same Book in HTML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -366,7 +366,7 @@ a paragraph written out as one string: "Its paragraph." is the stylesheet's; a
       thing none of them has: the document. What you type into a rule is
       what the pages are set with a moment later.</p>
 <p class="para"><span id="adapting-pages-indexterm-2" class="indexterm"></span>The button is there when the application was built with the
-      engine's language server for DSSSL (<a class="xref" href="program.html#program-build">Section C.2</a>).</p>
+      engine's language server for DSSSL (<a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>).</p>
 <section id="adapting-pages-panel" class="section">
 <h3 class="title"><span class="label">16.4.1. </span>The Panel</h3>
 <p class="para"><span id="adapting-pages-panel-indexterm-1" class="indexterm"></span>Over the text stands a row with a list of files, an arrow
@@ -670,8 +670,8 @@ saved: own.dsl; the file in the directory says "(element command (mono))":
 <h2 class="title"><span class="label">16.6. </span>A Small Example: The Stylesheet of This Book</h2>
 <p class="para"><span id="adapting-book-indexterm-1" class="indexterm"></span>This book is set with a stylesheet of its own,
       <code class="filename">style/<wbr>dazy-<wbr>book.dsl</code> in its directory. It is
-      all three things in a few lines: two parameters, two procedures
-      of the stylesheets said again, and a rule.</p>
+      all three things in a few lines: two parameters, procedures of
+      the stylesheets said again, and a rule.</p>
 <pre class="programlisting">
 <code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
 &#60;!ENTITY dazy.dsl SYSTEM <span class="s">"../docbook/dsssl/dazy.dsl"</span> CDATA DSSSL&#62;
@@ -679,23 +679,29 @@ saved: own.dsl; the file in the directory says "(element command (mono))":
 &#60;!--
     <span class="a">dazy-book.dsl:</span> the stylesheet The dazy Book is set with, a stylesheet
     over the dazy stylesheets for DocBook. It says again the few things
-    this book wants otherwise, <span class="k">and</span> nothing else.
+    these books want otherwise, <span class="k">and</span> nothing else. The document is a set
+    of three books, <span class="k">and</span> each is set to a file of its own by naming it
+    for the <span class="a">run:</span>
+      dazzle -t pdf -V '(<span class="k">define</span> %set-book% <span class="s">"book-user"</span>)' -d style/dazy-book.dsl ...
 --&#62;
 &#60;style-sheet&#62;
 &#60;style-specification use=<span class="s">"dazy"</span>&#62;
 &#60;style-specification-body&#62;
 
 <span class="c">;; The contents name chapters and their sections, not what is in those:</span>
-<span class="c">;; the book has some three hundred sections.</span>
+<span class="c">;; the books have some five hundred sections.</span>
 (<span class="k">define</span> %toc-section-depth% <span class="n">1</span>)
 
-<span class="c">;; The front of the title page says what kind of book this is, the back</span>
-<span class="c">;; what it is about; both lists in the order they are written here.</span>
+<span class="c">;; The front of a title page says what kind of book this is, the back</span>
+<span class="c">;; what it is about; both lists in the order they are written here, and</span>
+<span class="c">;; the title page of the set as that of each of its books.</span>
 (<span class="k">define</span> %titlepage-in-info-order% <span class="n">#f</span>)
 (<span class="k">define</span> (book-titlepage-recto-elements)
   '(<span class="s">"title"</span> <span class="s">"subtitle"</span> <span class="s">"releaseinfo"</span>))
 (<span class="k">define</span> (book-titlepage-verso-elements)
   '(<span class="s">"title"</span> <span class="s">"abstract"</span>))
+(<span class="k">define</span> (set-titlepage-recto-elements) (book-titlepage-recto-elements))
+(<span class="k">define</span> (set-titlepage-verso-elements) (book-titlepage-verso-elements))
 
 <span class="c">;; A key is set as keys are lettered: upright, heavy, in the face of the</span>
 <span class="c">;; headings, a little smaller than the text around it. The rule makes a</span>
@@ -716,7 +722,11 @@ saved: own.dsl; the file in the directory says "(element command (mono))":
 <p class="para"><span id="adapting-book-indexterm-2" class="indexterm"></span>The two lists are how a title page is put together: what an
       <code class="code">info</code> holds is set on the front or on the back as the
       lists name it, and with <code class="code">%titlepage-<wbr>in-<wbr>info-<wbr>order%</code>
-      off, in their order. The keys you read in this book, <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd>,
+      off, in their order. This book is one of a set of three, which
+      are one document; the title page of the set is put together as
+      that of a book, so its two lists are the book's. The comment at
+      the head of the file names the parameter by which one book of
+      the set is set to a file of its own (<a class="xref" href="parameters.html#param-a-set-of-books">Section 15.3.6</a>). The keys you read in this book, <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd>,
       are set by the last rule.</p>
 <p class="para">A stylesheet of your own lies beside the document, as the
       script that lays the outfit says. This one lies in a directory of

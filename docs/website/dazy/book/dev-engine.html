@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. The Engine – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-core.html" title="Chapter 9. The Core in a Page">
+<link rel="next" href="dev-geometry.html" title="Chapter 11. The Geometry of the Pages">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 10. The Engine</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-core.html" title="Chapter 9. The Core in a Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-geometry.html" title="Chapter 11. The Geometry of the Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-engine" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>The Engine</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-engine.html#dev-engine-pieces"><span class="label">10.1. </span>What dazy Takes From dazzle</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-description"><span class="label">10.2. </span>The Page Description, Field by Field</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-keeps"><span class="label">10.3. </span>An Engine That Keeps</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-hold"><span class="label">10.4. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-duck"><span class="label">10.4.1. </span>An Engine Is Known by Its Methods, and Whatever Stands In for One Hands On Every Field</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-change"><span class="label">10.4.2. </span>What a Change Says Is IN the Element It Names, and Everything Else Is Taken As It Was</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-shift"><span class="label">10.4.3. </span>The Pages Not Said After a Change Have the Indexes of Before</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-whole"><span class="label">10.4.4. </span>An Answer With <code class="property">whole</code> Is a Setting</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-provisional"><span class="label">10.4.5. </span>How Often Provisional Pages Are Right Is Counted, and the Count Alone Says Little</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-document"><span class="label">10.4.6. </span>The Engine Is Handed the Document at the Top of the Working Directory</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-made"><span class="label">10.4.7. </span>The Environment and the Working Directory Are Read When the Engine Is Made</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-restyle"><span class="label">10.4.8. </span>A Stylesheet That Changed Is Read at the Next Whole Setting, and Only When Told</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-refuses"><span class="label">10.4.9. </span>An Error of the Engine Is a Thrown Error of the Setting</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ages"><span class="label">10.4.10. </span>Engines of Several Ages: What an Older One Cannot Do Is Skipped by Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-engine.html#dev-engine-tests"><span class="label">10.5. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-engine-indexterm-1" class="indexterm"></span>dazy sets no page itself. The pages come from dazzle, the program
+    that writes the PDF, built as a second WebAssembly library and held by
+    dazzle's own module <code class="filename made">engine.mjs</code>. Nothing
+    of the engine is in this repository; what is here is the use of it,
+    and that use is a contract: the arguments the editor runs it with, the
+    page description it reads field by field, and what an engine that
+    keeps its pages answers to a key and to a change. This chapter writes
+    that contract down as <code class="filename">web<span class="nb">/e</span>ditor.mjs</code> and
+    <code class="filename">web<span class="nb">/g</span>eometry.mjs</code> rely on it. How the engine does
+    its work is the subject of dazzle's own book; what a stylesheet must
+    do so that its pages can be edited is <a class="xref" href="stylesheet.html">Chapter 21, “What a Stylesheet Must Do” in <cite>User's Guide</cite></a>.</p>
+<section id="dev-engine-pieces" class="section">
+<h2 class="title"><span class="label">10.1. </span>What dazy Takes From dazzle</h2>
+<p class="para"><span id="dev-engine-pieces-indexterm-1" class="indexterm"></span>dazzle's <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>azzle
+      <var class="replaceable">directory</var></b> writes
+      <code class="filename made">engine.wasm</code>,
+      <code class="filename made">engine.mjs</code>,
+      <code class="filename made">library.mjs</code> and
+      <code class="filename made">wasi.mjs</code>;
+      <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls
+      <var class="replaceable">directory</var></b> adds the language
+      server for stylesheets (<a class="xref" href="dev-sheet.html">Chapter 17</a>). The tests take
+      such a directory in <code class="envar">DAZZLE_WEB</code>, and build one from the
+      dazzle that <code class="filename made">packages/<wbr>opensp</code> is linked into where
+      the variable is not set (<a class="xref" href="dev-building.html">Chapter 2</a>). A view also
+      needs dazzle's <code class="filename made">pages.mjs</code>, which
+      draws a page of the description on a canvas
+      (<code class="function">load_fonts</code>, <code class="function">load_images</code>,
+      <code class="function">draw_page</code>).</p>
+<p class="para"><code class="filename made">engine.mjs</code> exports two classes
+      with one constructor. <code class="classname">Engine</code> runs the program
+      once for every call of <code class="methodname">Engine.run</code>, in one
+      instance that stays. <code class="classname">Session</code> keeps what a run
+      made and has <code class="methodname">Session.set</code>,
+      <code class="methodname">Session.type</code>,
+      <code class="methodname">Session<wbr>.change</code> and
+      <code class="methodname">Session<wbr>.renew</code> beside
+      <code class="methodname">Session.run</code>. (This
+      <code class="classname">Session</code> is the engine's; the package's class
+      of the same name is the document's, <a class="xref" href="dev-session.html">Chapter 7</a>.
+      The two never meet in one file.)</p>
+<p class="para">Both are given a <code class="classname">MemoryFiles</code>: the engine
+      reads the stylesheet, the document type and the fonts from it and
+      writes its output into it. The editor writes one file there for
+      every setting and reads one back:</p>
+<pre class="programlisting">
+<code class="language-javascript">files.write(<span class="s">`${work}/dazy-document.xml`</span>, prolog + <span class="k">await</span> core.xml() + <span class="s">'\n'</span>);
+<span class="c">// -t canvas --origins [--apart] -o dazy-document.json -d STYLESHEET MORE... [DECLARATION] dazy-document.xml</span>
+JSON.parse(files.text(<span class="s">`${work}/dazy-document.json`</span>));</code></pre>
+<p class="para"><code class="option"><span class="nb">-t c</span>anvas</code> asks for the page description,
+      <code class="option"><span class="nb">--o</span>rigins</code> for where its text comes from, and
+      <code class="option"><span class="nb">--a</span>part</code> (given to a <code class="classname">Session</code>
+      only) for one line of JSON a page, so that a page can be read
+      without the others. <code class="property">more</code> is the option
+      <code class="literal">arguments</code> of the editor: whatever else the
+      engine is to be run with, such as a definition
+      (<code class="option"><span class="nb">-V</span></code>).</p>
+</section>
+<section id="dev-engine-description" class="section">
+<h2 class="title"><span class="label">10.2. </span>The Page Description, Field by Field</h2>
+<p class="para"><span id="dev-engine-description-indexterm-1" class="indexterm"></span><a class="xref" href="stylesheet.html#stylesheet-report">Section 21.6, “What the Engine Reports With a Page” in <cite>User's Guide</cite></a> introduces the description
+      with an example. Here is every field that code in
+      <code class="filename">web/</code> reads, by position, because the fields
+      are arrays and a position is all that names one. Lengths are
+      thousandths of a point from the top left corner of the page, y
+      downwards. An <em class="emphasis">element</em> is always an index in
+      the order of the document (<a class="xref" href="dev-core.html#dev-core-class">Section 9.2</a>), -1
+      for none.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The description</dt>
+<dd class="listitem"><p class="para"><code class="literal">{ fonts, images, pages }</code>.
+            <code class="property">fonts</code> is read for the
+            <code class="property">units</code> of each (the advances of a text
+            operation are in them) and, by the caret's shape, for whether
+            a name says italic or bold. With <code class="option"><span class="nb">--a</span>part</code> the
+            first line of the output is this object without its pages
+            (<code class="property">head</code> of an answer) and each further
+            line a page with its number.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A page</dt>
+<dd class="listitem"><p class="para"><code class="literal">{ width, height, ops, lines, marks, notes, calls,
+            by, rules, taken }</code>; the last five only where the
+            page has something to say of them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An operation, <code class="property">ops</code></dt>
+<dd class="listitem"><p class="para">What <code class="filename made">pages.mjs</code> draws.
+            The editor reads two kinds. A text operation, by the runs
+            that point into it: position 2 its baseline, 3 the number of
+            its font, 4 its size, 6 its text, 7 the advance of every
+            character in the font's units, 8 the spacing added to each.
+            And <code class="literal">["link", x, top, width, height, to]</code>,
+            where <code class="property">to</code> is <code class="literal">#e:</code> and
+            the index of an element, <code class="literal">#</code> and an ID, or
+            an address that leaves the document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A line, <code class="property">lines</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">[x, top, width, height, baseline, runs,
+            paragraph, again, moded]</code>. Position 6 is the element
+            the line's paragraph was made for; 7 is 1 for a line that is
+            set again (a header, a footer, the head of a table on a later
+            page); 8, where there is one, the element a paragraph made
+            in a mode was made for.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A run, position 5 of a line</dt>
+<dd class="listitem"><p class="para"><code class="literal">[x, width, op, char, count, element, offset,
+            mode]</code>: <code class="property">count</code> own characters of
+            <code class="property">element</code> from <code class="property">offset</code>
+            on, which are the characters of the operation
+            <code class="property">op</code> from its character
+            <code class="property">char</code> on. <code class="property">op</code> -1 is
+            white space no operation draws; <code class="property">element</code>
+            -1 is text the document does not have;
+            <code class="property">mode</code> 1 says the run was set while its
+            element was processed in a mode.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A mark, <code class="property">marks</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">[element, x, y, paragraph, line, within, size,
+            baseline, how, high, over]</code>: where an element begins;
+            <code class="property">paragraph</code> 1 where a paragraph was made
+            for it; <code class="property">line</code> and
+            <code class="property">within</code> where that is among the lines.
+            The numbers behind the sixth are there for a mark in a line
+            of text (three: how its text is set) and for a paragraph
+            that set nothing (four, or five:
+            <a class="xref" href="dev-geometry.html#dev-geometry-made">Section 11.3.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Footnotes, <code class="property">notes</code> and <code class="property">calls</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">[element, x, top, width, height, line, lines,
+            mark, marks]</code> for every part of a footnote at the
+            foot of the page: the element it was made under, and which
+            of the page's lines and marks are its own (from
+            <code class="property">line</code> up to
+            <code class="property">lines</code>). And <code class="literal">[element, line,
+            x]</code> for every place a footnote is called.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Rules, <code class="property">by</code>, <code class="property">rules</code>, <code class="property">taken</code></dt>
+<dd class="listitem"><p class="para">Which construction rule of the stylesheet made each line,
+            mark and run, in numbers that are the page's own
+            (<a class="xref" href="dev-geometry.html#dev-geometry-rules">Section 11.3.10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The full description of the format, with what the engine
+      guarantees of each field, stands in dazzle's source at the
+      procedure that writes it and in dazzle's book.</p>
+</section>
+<section id="dev-engine-keeps" class="section">
+<h2 class="title"><span class="label">10.3. </span>An Engine That Keeps</h2>
+<p class="para"><span id="dev-engine-keeps-indexterm-1" class="indexterm"></span>A plain <code class="classname">Engine</code> reads the stylesheet and sets
+      the whole document for every run. A <code class="classname">Session</code>
+      does three cheaper things, and the editor takes each where it can
+      (<a class="xref" href="dev-editor.html#dev-editor-paths">Section 12.5.2</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session.set</code>, the whole document</dt>
+<dd class="listitem"><p class="para">The stylesheet is read once: the first setting runs the
+            engine until the stylesheet is loaded and keeps the bytes of
+            its memory as they are then; every later setting with the
+            same arguments puts them back and goes on from there. The
+            answer is <code class="literal">{ status, stderr, head, count, changed,
+            laid }</code>: <code class="property">changed</code> is the pages
+            that are other than the session said them last, each as
+            <code class="literal">[number, bytes]</code>, all of them the first
+            time.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session.type</code>, a key</dt>
+<dd class="listitem"><p class="para"><code class="literal">type(element, from, count, text)</code>: the
+            own characters of one element from <code class="property">from</code>
+            on, <code class="property">count</code> of them, are now
+            <code class="property">text</code>. The engine puts the new text where
+            the old was shown, breaks the lines again and says the pages
+            that differ. No rule of the stylesheet is evaluated. Where
+            that cannot be had from what is kept it answers
+            <code class="literal">{ status: 'whole' }</code> and has changed
+            nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Session<wbr>.change</code>, more than text</dt>
+<dd class="listitem"><p class="para"><code class="literal">change(args, { parent, at, was, now })</code>
+            after the document's file was written: in the element
+            <code class="property">parent</code>, from the element
+            <code class="property">at</code> on, <code class="property">now</code> elements
+            stand where <code class="property">was</code> stood. The engine
+            processes that one element again with what it kept of
+            everything else. The answer has, beside the fields of a
+            setting, <code class="property">shift</code> (the same
+            <code class="literal">{ at, was, now }</code> where elements came or
+            went, else <code class="literal">null</code>),
+            <code class="property">resumed</code>, <code class="property">declared</code>
+            and, where the engine set the whole document in the place of
+            the change, <code class="property">whole</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="property">laid</code> of every answer is how many pages the
+      layout set for it: those of one page sequence where a key or a
+      change could be laid out there by itself, a multiple of the
+      document's pages where the document was laid out. It is a measure
+      for tests and profiles; the editor does not read it.</p>
+<p class="para">Between a key and the next whole setting the pages are
+      <em class="emphasis">provisional</em>: they are what the pages would be
+      if every rule elsewhere made of the changed text what it made
+      before (<a class="xref" href="stylesheet.html#stylesheet-keys">Section 21.14, “What the Page Shows Between Two Keys” in <cite>User's Guide</cite></a>). The editor says so in
+      <code class="property">loose</code>, and whoever knows that the hand rests
+      calls <code class="methodname">Editor<wbr>.settle</code>.</p>
+</section>
+<section id="dev-engine-hold" class="section">
+<h2 class="title"><span class="label">10.4. </span>What Must Hold</h2>
+<section id="dev-engine-duck" class="section">
+<h3 class="title"><span class="label">10.4.1. </span>An Engine Is Known by Its Methods, and Whatever Stands In for One Hands On Every Field</h3>
+<p class="para">The editor imports nothing of the engine. It asks
+        <code class="literal">typeof engine.set === 'function'</code> to know one
+        that keeps, <code class="literal">typeof engine<wbr>.change</code> and
+        <code class="literal">typeof engine<wbr>.renew</code> for what is optional, and
+        otherwise calls <code class="methodname">Engine.run</code> and reads
+        <code class="property">files</code>. So anything with those methods is an
+        engine, and the application uses that: its engine runs in a
+        worker behind an object of its own
+        (<a class="xref" href="dev-app-page.html">Chapter 19</a>).</p>
+<p class="para">The price is that such an object is a second place where the
+        answer is written out, field by field, and a field it leaves out
+        is <code class="literal">undefined</code> to the editor, which is a valid
+        value for most of them. When <code class="property">whole</code> was not
+        handed on, every change that the engine had answered by setting
+        the document was taken as a plain change: the pages stayed
+        <code class="property">loose</code> and were set whole once more for
+        nothing. A new field of an answer that the editor reads goes
+        into every such object in the same commit;
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> holds a book as the
+        application holds one and counts the settings.</p>
+</section>
+<section id="dev-engine-change" class="section">
+<h3 class="title"><span class="label">10.4.2. </span>What a Change Says Is IN the Element It Names, and Everything Else Is Taken As It Was</h3>
+<p class="para"><span id="dev-engine-change-indexterm-1" class="indexterm"></span>For a change the engine styles the one element named, by
+        itself, and takes every element it is not told of as it made it
+        before, with everything in it. Two consequences bind whoever
+        says a change.</p>
+<p class="para">What changed must lie inside the element named, never beside
+        it. A paragraph joined to its neighbour is not a change "of the
+        joined paragraph": the paragraph that went is a sibling, the
+        engine is not told of it, and it stays on the page. Split and
+        join are said of what the two are in. And the range
+        <code class="property">at</code>, <code class="property">was</code>,
+        <code class="property">now</code> must cover every element under the
+        parent that came, went or stands in another: one left out is
+        shown as it was.</p>
+<p class="para">Saying this is the core's work
+        (<code class="methodname">Core.changed</code>,
+        <a class="xref" href="dev-core.html#dev-core-typed">Section 9.3.7</a>, and behind it the session's
+        record of its steps, <a class="xref" href="dev-session.html">Chapter 7</a>), and the
+        rule there is that a new kind of step either says its change
+        exactly or says "more". The editor adds one case of its own
+        (<a class="xref" href="dev-editor.html#dev-editor-emptied">Section 12.5.3</a>).
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> gives the same commands
+        to an editor whose engine keeps and to one that sets everything,
+        and holds their pages against each other once the document is
+        set; a text that was lost on a page showed there.</p>
+</section>
+<section id="dev-engine-shift" class="section">
+<h3 class="title"><span class="label">10.4.3. </span>The Pages Not Said After a Change Have the Indexes of Before</h3>
+<p class="para"><span id="dev-engine-shift-indexterm-1" class="indexterm"></span>Where elements came or went, the engine says only the pages that
+        differ in what they show. Every other page is the page it was,
+        except that each element behind the change has another index
+        now. The engine does not say those pages again;
+        <code class="property">shift</code> of the answer tells whoever holds
+        pages to move the indexes itself. The session moves the bytes it
+        holds when they are next asked for
+        (<code class="function">shift_page</code> in
+        <code class="filename made">engine.mjs</code>); the editor moves
+        the pages it has parsed and everything else it keeps by the
+        index of an element, with a function of the same name in
+        <code class="filename">web<span class="nb">/g</span>eometry.mjs</code>
+        (<a class="xref" href="dev-geometry.html#dev-geometry-shift">Section 11.3.3</a>).</p>
+<p class="para">The two functions must agree on which positions of a page
+        are elements: position 0 of a mark, of a note and of a call,
+        positions 6 and 8 of a line, position 5 of a run, and the number
+        in a link that begins with <code class="literal">#e:</code>. A field the
+        engine adds that names an element is added to both, or the pages
+        an editor moved and the pages a second reader gets from the
+        session differ after the first Enter key.</p>
+</section>
+<section id="dev-engine-whole" class="section">
+<h3 class="title"><span class="label">10.4.4. </span>An Answer With <code class="property">whole</code> Is a Setting</h3>
+<p class="para"><span id="dev-engine-whole-indexterm-1" class="indexterm"></span>Every change leaves in the engine's memory what it read of the
+        changed document, and a setting of the whole document gives it
+        back. The session reserves room for that (half a gigabyte unless
+        told another, less where the memory cannot be had) and, where
+        the room is used up, a change like the largest so far would not
+        fit, or the run of a change ended the instance, it sets the
+        document whole itself, in the place of the change. The answer is
+        that of a change, with <code class="property">whole</code> true: the
+        pages said are those that differ from the pages held, moved
+        first.</p>
+<p class="para">So the editor is answered for every change and never sees
+        "no memory" in ordinary use, one change in so many being slower
+        than the others. What it must do is take the answer for what it
+        is: after one with <code class="property">whole</code> the pages are the
+        document's and nothing is left to settle
+        (<code class="literal">this.loose = set.whole !== true</code>). An engine
+        of before that behaviour answered <code class="literal">'whole'</code> as
+        a status after a few changes with real stylesheets, and in a
+        page short of memory failed from then on; the editor still
+        handles that status by setting the document.</p>
+<p class="para">A probe or test that makes hundreds of elements one after
+        the other gives its editor a plain <code class="classname">Engine</code>:
+        with a session, what each change reads stays until the next
+        whole setting, which then comes every few changes.
+        <code class="filename">tests/<wbr>web/<wbr>changes.mjs</code> holds the opposite
+        case: 120 changes behind each other beside a document type of
+        four hundred elements, none waited for, each set with what the
+        engine kept.</p>
+</section>
+<section id="dev-engine-provisional" class="section">
+<h3 class="title"><span class="label">10.4.5. </span>How Often Provisional Pages Are Right Is Counted, and the Count Alone Says Little</h3>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> counts, before every
+        whole setting, whether the provisional pages already were the
+        pages of the whole document, and prints the two numbers ("the
+        pages of keys were those of the whole document ... times of
+        ... before it was set"). They are the engine's and move with
+        it; no number is written in the test. The misses
+        are provisional by design: the line of a chapter in the contents
+        and the page it names, the number of an item behind one that
+        came in, a reference to a heading that changed, each counted for
+        every key until the document is set.</p>
+<p class="para">A number below what it was is to be looked at, because a
+        lost text looked exactly like that once. A number above it is
+        not good news by itself: an engine that processed the whole book
+        for every such key scored higher and was three times slower.
+        What to compare is which commands differ, against the engine
+        before; <code class="filename">tests/<wbr>web/<wbr>far.mjs</code> counts for that
+        reason how many pages the engine says for a key in the middle of
+        a long book, which is the same number on every machine.</p>
+</section>
+<section id="dev-engine-document" class="section">
+<h3 class="title"><span class="label">10.4.6. </span>The Engine Is Handed the Document at the Top of the Working Directory</h3>
+<p class="para">Whatever file the document was opened from, the engine reads
+        it as <code class="filename made">dazy<span class="nb">-d</span>ocument.xml</code> in
+        <code class="property">work</code>, the directory the files of the
+        document lie under. A document that lies in a directory below
+        and names its DTD or an entity by a path from where it lies is
+        therefore not set: the engine resolves the path from the top.
+        The core is not affected (it opens the real path), so the
+        document opens, is valid and shows no page. The application
+        begins a new book only at the top of its directory for that
+        reason; a host lays its files so that the document's own file is
+        at the top of <code class="property">work</code>.</p>
+<p class="para">The same file is the document "of before" after keys set
+        from the pages kept, because a key does not write it.
+        <code class="methodname">Editor.pdf</code> writes it anew before it
+        runs the engine; anything else that runs the engine over it does
+        the same.</p>
+</section>
+<section id="dev-engine-made" class="section">
+<h3 class="title"><span class="label">10.4.7. </span>The Environment and the Working Directory Are Read When the Engine Is Made</h3>
+<p class="para">The C library reads the environment once, when an instance
+        is made, so <code class="envar">DAZZLE_<wbr>FONTS</code>,
+        <code class="envar">DAZZLE_<wbr>HYPHENATION</code>, <code class="envar">SP_ENCODING</code>
+        and <code class="envar">SP_CHARSET_<wbr>FIXED</code> are options of the
+        constructor (<code class="property">env</code>) and cannot be changed
+        for a later run. The files can: a run reads them as they are
+        then, so a font or a pattern file laid into the
+        <code class="classname">MemoryFiles</code> later is found by the next
+        run -- as long as the directory it lies in was named when the
+        engine was made. With the variable empty, or not there, nothing
+        laid later is looked at. The application does not use this. It
+        asks the stylesheets which fonts and patterns they want, lays
+        those among the files, and only then makes its engine, naming a
+        directory only where something was fetched
+        (<a class="xref" href="dev-app-page.html#dev-app-page-environment">Section 19.17.5</a>): what it did not
+        fetch at the start is not there for it.</p>
+</section>
+<section id="dev-engine-restyle" class="section">
+<h3 class="title"><span class="label">10.4.8. </span>A Stylesheet That Changed Is Read at the Next Whole Setting, and Only When Told</h3>
+<p class="para"><span id="dev-engine-restyle-indexterm-1" class="indexterm"></span>A session reads the stylesheet once for a set of arguments. A
+        file of the stylesheet written into the engine's files changes
+        nothing until <code class="methodname">Session<wbr>.renew</code> drops what
+        was kept; <code class="methodname">Editor<wbr>.restyle</code> calls it where
+        the engine has it and sets the document whole. Whoever writes a
+        stylesheet's file and forgets <code class="methodname">Editor<wbr>.restyle</code>
+        sees the old pages with a plain setting and the new ones only
+        after something made the session begin anew, which looks like a
+        change that takes effect at random.</p>
+<p class="para">The arguments are part of what the stylesheet was loaded
+        for: an editor whose <code class="property">more</code> changes (a
+        definition switched on) is read anew by the next setting without
+        <code class="methodname">Session<wbr>.renew</code>. The stylesheet edited
+        beside its pages lives on both
+        (<a class="xref" href="dev-sheet.html">Chapter 17</a>).</p>
+</section>
+<section id="dev-engine-refuses" class="section">
+<h3 class="title"><span class="label">10.4.9. </span>An Error of the Engine Is a Thrown Error of the Setting</h3>
+<p class="para">A status that is not 0, or anything on the standard error, is
+        not a page: <code class="methodname">Editor.set</code> throws an
+        <code class="classname">Error</code> whose message begins "the engine did
+        not set" and carries the engine's messages behind its first
+        line. A stylesheet may refuse a document the DTD takes, so this
+        is an ordinary event and not a defect; what becomes of the
+        command that led to it is <a class="xref" href="dev-editor.html#dev-editor-unset">Section 12.5.8</a>.
+        Tests that set a document with a stylesheet of their own compare
+        the standard error with the empty string for the same reason: a
+        warning is a failure here.</p>
+</section>
+<section id="dev-engine-ages" class="section">
+<h3 class="title"><span class="label">10.4.10. </span>Engines of Several Ages: What an Older One Cannot Do Is Skipped by Name</h3>
+<p class="para"><span id="dev-engine-ages-indexterm-1" class="indexterm"></span>A developer's <code class="envar">DAZZLE_WEB</code> may be built from an
+        older dazzle than the release names
+        (<code class="filename">tools<span class="nb">/p</span>ins</code>,
+        <a class="xref" href="dev-release.html">Chapter 24</a>), and the description grew field
+        by field. The modules read every younger field as optional, and
+        each has a test that tells the ages apart by what the engine
+        says, never by a version:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What</th>
+<th class="entry" scope="col">How it is told</th>
+<th class="entry" scope="col">Test</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">footnotes at the foot of a page</td>
+<td class="entry">no page of the book with footnotes says <code class="property">notes</code> (<code class="function">at_the_foot</code>)</td>
+<td class="entry"><code class="filename">tests/<wbr>web/<wbr>notes.mjs</code>; of the second round of <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> only its last check, that keys were typed in a footnote at the foot (the round is typed and held all the same)</td>
+</tr>
+<tr class="row"><td class="entry">the line a paragraph without content would have</td>
+<td class="entry">its mark has six numbers, ten, or eleven</td>
+<td class="entry"><code class="filename">tests/<wbr>web/<wbr>exact.mjs</code>, which holds all three</td>
+</tr>
+<tr class="row"><td class="entry">which rule set what</td>
+<td class="entry">no page has <code class="property">by</code> (<code class="property">says_rules</code>)</td>
+<td class="entry"><code class="filename">tests/<wbr>web/<wbr>rules.mjs</code></td>
+</tr>
+<tr class="row"><td class="entry">the language server</td>
+<td class="entry">no <code class="filename made">dssslls.wasm</code> beside the engine</td>
+<td class="entry"><code class="filename">tests/<wbr>web/<wbr>sheets.mjs</code>, <code class="filename">tests/<wbr>web/<wbr>rules.mjs</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A skip is printed with its reason ("SKIPPED: the engine does
+        not set footnotes at the foot of the page") and the suite still
+        passes. The danger in that is a skip that hides a defect: an
+        engine that should set footnotes at the foot and lost them would
+        read as an old engine. <code class="function">at_the_foot</code> therefore
+        looks at the engine's own module too: one whose
+        <code class="filename made">engine.mjs</code> moves the notes of a
+        page must make them, and pages without any are an error with
+        it, not a skip. A new test of a younger field is written the
+        same way: told by the pages, skipped by name, and an error where
+        the engine is known to be young enough.</p>
+<p class="para">The same order holds for a change that needs something new
+        of the engine. The field or the option is added in dazzle and
+        released there; then the module here reads it as optional, a
+        test tells an engine that has it from one that has not, and the
+        README names the dazzle that is needed. A module that requires
+        a field no released engine says cannot be built by anyone
+        else.</p>
+<p class="para">Pages also differ between engines in what the stylesheets
+        asked for all along and an older engine did not do (keeps, a
+        frame around a displayed box, columns, words parted by
+        patterns). A test that holds a page number or a place against a
+        constant holds it for one engine; the tests here compare an
+        editor with another editor over the same engine wherever they
+        can.</p>
+</section>
+</section>
+<section id="dev-engine-tests" class="section">
+<h2 class="title"><span class="label">10.5. </span>The Tests</h2>
+<p class="para"><span id="dev-engine-tests-indexterm-1" class="indexterm"></span><span id="dev-engine-tests-indexterm-2" class="indexterm"></span><span id="dev-engine-tests-indexterm-3" class="indexterm"></span>Three tests are about this contract alone and are run by
+      themselves after any change to
+      <code class="methodname">Editor.set</code> or to what the core says of a
+      change. Each takes the directory of the core, the directory of the
+      engine, the fixtures and DocBook's handles:</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/keys.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json
+node --no-warnings tests/web/far.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json
+node --no-warnings tests/web/changes.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json docbook/dazy.dtd</code></pre>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> takes a number of
+      commands as a last argument; a failure it found with 400 is looked
+      for again with the same number, since the commands are drawn from
+      a seed. <code class="filename">tests/<wbr>web/<wbr>far.mjs</code> prints, for every
+      kind of command in the middle of a book of 168 pages, how many
+      pages the engine said:</p>
+<pre class="screen">
+dazy-far: PASS (41 checks; a book of 168 pages, opened and set in 178 ms, set whole in 61 ms; the pages the engine says for a key in its middle: a character 1 (14 ms), the Enter key 2 (33 ms), taken back 2 (25 ms), the Enter key at the end of the paragraph 2 (24 ms), the first character of the new paragraph 1 (9 ms), that character erased 1 (10 ms), ...)</pre>
+<p class="para"><code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code> runs every command
+      of DocBook's handles with a plain engine and, given
+      <code class="literal">kept</code> as a further argument, with one that
+      keeps; <code class="filename">docbook/<wbr>tests/<wbr>editor.mjs</code> does the same
+      over the stylesheets of the outfit.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-core.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. The Core in a Page</span></a><a rel="next" class="next" href="dev-geometry.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. The Geometry of the Pages</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What dazy Is Made Of – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="next" href="dev-building.html" title="Chapter 2. Building It">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 1. What dazy Is Made Of</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-building.html" title="Chapter 2. Building It"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What dazy Is Made Of</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-pieces"><span class="label">1.1. </span>The Pieces</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.2. </span>Where Each Lies</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layers"><span class="label">1.3. </span>The Package in Layers</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-two-libraries"><span class="label">1.4. </span>Two Libraries That Do Not Know Each Other</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-key"><span class="label">1.5. </span>How a Key Travels</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-two-pages"><span class="label">1.6. </span>A Host and the Application</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-scaly"><span class="label">1.7. </span>Reading the Scaly Here</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.8. </span>Where to Go With a Task</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-layout"><span class="label">1.9.1. </span>Nothing in the editor lays out text</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-counted-alike"><span class="label">1.9.2. </span>The core and the engine count a document alike</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-readme"><span class="label">1.9.3. </span>A capability that comes or goes is said in the README, in the same commit</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-overview-indexterm-1" class="indexterm"></span>This guide is for whoever changes dazy: a command of the editor,
+    a rule of a stylesheet, a route of the program, a test. It says how
+    each piece is built, why it is built so, and what must hold when it
+    is changed -- the rules that are not written in any one line of the
+    code and that the obvious change breaks. This chapter is the way in.
+    It names the pieces and where they lie, follows one key from the
+    keyboard to the screen through all of them, and says which chapter a
+    reader with a given task goes to.</p>
+<p class="para">The guide describes the source as it is in the repository
+    <code class="literal">github<wbr>.com/<wbr>rschleitzer<span class="nb">/d</span>azy</code>. What the editor does,
+    seen from outside, is the subject of the User's Guide and of the
+    file <code class="filename">README.md</code>, which records every capability
+    and what is not there; the chapters here refer to both and do not
+    say them again.</p>
+<section id="dev-overview-pieces" class="section">
+<h2 class="title"><span class="label">1.1. </span>The Pieces</h2>
+<p class="para"><span id="dev-overview-pieces-indexterm-1" class="indexterm"></span>dazy is one repository with six pieces in it, written in three
+      languages, and one piece that is not in it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The package, in Scaly</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-2" class="indexterm"></span>The document an editor works on:
+            <code class="filename">packages/<wbr>dazy/<wbr>0.1.0<span class="nb">/d</span>azy/</code>. A tree that
+            changes only through steps which can be taken back, held
+            against its DTD, with the places of caret and selection, the
+            history, the files it was read from and the words that are
+            not spelled right. It knows nothing of pages, of a browser
+            or of a stylesheet. Part <a class="xref" href="part-dev-document.html">Part II</a>
+            describes it, module by module.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The core, a library for WebAssembly</dt>
+<dd class="listitem"><p class="para"><code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> makes the package's
+            session a library of some two hundred routines that take
+            and answer numbers, built for
+            <code class="literal">wasm32-<wbr>wasip1</code>;
+            <code class="filename">web<span class="nb">/c</span>ore.mjs</code> holds it for a page as the
+            class <code class="classname">Core</code>
+            (<a class="xref" href="dev-core.html">Chapter 9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The modules of a page, in JavaScript</dt>
+<dd class="listitem"><p class="para">Everything else under <code class="filename">web/</code>: the
+            editor without a screen
+            (<code class="filename">web<span class="nb">/e</span>ditor.mjs</code>,
+            <code class="filename">web<span class="nb">/g</span>eometry.mjs</code>), the view that draws
+            and listens (<code class="filename">web<span class="nb">/v</span>iew.mjs</code>), and the
+            panels a page may put around them. They have no
+            dependencies and are not bundled: a page imports the files
+            as they lie. Part <a class="xref" href="part-dev-page.html">Part III</a> has a
+            chapter for each.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The application</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-3" class="indexterm"></span>The editor for the texts of a machine, under
+            <code class="filename">app/</code>: a small program in Scaly that
+            serves a page and reads and writes the files of the
+            directories that are open
+            (<code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>, with the few lines of
+            C in <code class="filename">packages/<wbr>dazyhost/</code>), and that page
+            (<code class="filename">app<span class="nb">/p</span>age/</code>), which puts the modules
+            together for a writer of books
+            (<a class="xref" href="part-dev-app.html">Part IV</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The outfit for DocBook</dt>
+<dd class="listitem"><p class="para"><code class="filename">docbook/</code>: DocBook 5.2 as a DTD, the
+            stylesheets that set it for print and as HTML, written in
+            DSSSL, and the script that lays all of it into a book's
+            directory (<a class="xref" href="part-dev-docbook.html">Part V</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tools, tests and the books</dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/</code> (a release, the pages to try
+            the editor on, the index of a book measured in a terminal),
+            <code class="filename">tests/</code> and
+            <code class="filename">docbook/<wbr>tests/</code>
+            (<a class="xref" href="dev-testing.html">Chapter 3</a>), and
+            <code class="filename">book/</code>, the set of books this guide is
+            one of, with every example it prints
+            (<a class="xref" href="part-dev-release.html">Part VI</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The engine, which is dazzle's</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-4" class="indexterm"></span>What lays out the pages is not in this repository. dazzle,
+            the program that writes the PDF, is built a second time as a
+            library, and a page of dazy asks it for a description of the
+            pages in place of a PDF. dazy takes four things from a
+            checkout of dazzle beside it: the parser, as the Scaly
+            package <code class="literal">opensp</code>, which the package here
+            reads documents and document types with; the engine for a
+            page (<code class="filename made">engine.wasm</code>,
+            <code class="filename made">engine.mjs</code>); the module
+            that draws a described page on a canvas
+            (<code class="filename made">pages.mjs</code>); and the
+            language server for DSSSL
+            (<code class="filename made">dssslls.wasm</code>), with which
+            the application shows a stylesheet beside its pages. What
+            the editor needs of the engine -- the page description, the
+            origins it names in it -- is changed in dazzle, released
+            there, and then named here
+            (<a class="xref" href="dev-engine.html">Chapter 10</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.2. </span>Where Each Lies</h2>
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>The directories of the repository, with the chapter that
+      describes what is in each.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 46%"><col style="width: 24%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Directory or file</th>
+<th class="entry" scope="col">What it holds</th>
+<th class="entry" scope="col">Chapter</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy<wbr>.scaly</code></td>
+<td class="entry">the package's root: the modules it has and the two packages it needs</td>
+<td class="entry"><a class="xref" href="dev-tree.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazy/<wbr>0.1.0<span class="nb">/d</span>azy/</code></td>
+<td class="entry"><code class="classname">Tree</code>, <code class="classname">Load</code>, <code class="classname">Document</code>, <code class="classname">Source</code>, <code class="classname">Session</code>, <code class="classname">Spell</code>, and <code class="classname">Check</code>, the tests</td>
+<td class="entry"><a class="xref" href="dev-tree.html">Chapter 4</a> to <a class="xref" href="dev-spelling.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>dazyhost/</code></td>
+<td class="entry">what the program asks of the system it runs on, in C</td>
+<td class="entry"><a class="xref" href="dev-server.html">Chapter 18</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">packages/<wbr>opensp</code></td>
+<td class="entry">a link into the checkout of dazzle, made by hand: the parser</td>
+<td class="entry"><a class="xref" href="dev-building.html">Chapter 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>, <code class="filename">web<span class="nb">/c</span>ore.mjs</code></td>
+<td class="entry">the session as a library, and the class that holds it</td>
+<td class="entry"><a class="xref" href="dev-core.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/g</span>eometry.mjs</code>, <code class="filename">web<span class="nb">/e</span>ditor.mjs</code>, <code class="filename">web<span class="nb">/b</span>locks.mjs</code>, <code class="filename">web<span class="nb">/c</span>lipboard.mjs</code></td>
+<td class="entry">the editor without a screen</td>
+<td class="entry"><a class="xref" href="dev-geometry.html">Chapter 11</a>, <a class="xref" href="dev-editor.html">Chapter 12</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/v</span>iew.mjs</code></td>
+<td class="entry">the pages on canvases, the caret, keys and pointer</td>
+<td class="entry"><a class="xref" href="dev-view.html">Chapter 13</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/b</span>ar.mjs</code>, <code class="filename">web<span class="nb">/e</span>lements.mjs</code>, <code class="filename">web<span class="nb">/p</span>ath.mjs</code>, <code class="filename">web<span class="nb">/t</span>ree.mjs</code>, <code class="filename">web<span class="nb">/w</span>ords.mjs</code>, <code class="filename">web<span class="nb">/f</span>ind.mjs</code>, <code class="filename">web<span class="nb">/i</span>cons.mjs</code></td>
+<td class="entry">the panels</td>
+<td class="entry"><a class="xref" href="dev-panels.html">Chapter 14</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/h</span>ints.mjs</code>, <code class="filename">web<span class="nb">/p</span>lain.mjs</code></td>
+<td class="entry">the hints of a document type, and a stylesheet made from one</td>
+<td class="entry"><a class="xref" href="dev-hints.html">Chapter 15</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/f</span>iling.mjs</code>, <code class="filename">web<span class="nb">/t</span>erms.mjs</code>, <code class="filename">web<span class="nb">/i</span>ndex.mjs</code></td>
+<td class="entry">the index of a book</td>
+<td class="entry"><a class="xref" href="dev-index.html">Chapter 16</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/c</span>ode.mjs</code>, <code class="filename">web<span class="nb">/s</span>heets.mjs</code>, <code class="filename">web<span class="nb">/s</span>heet.mjs</code>, <code class="filename">web<span class="nb">/s</span>heet-<wbr>server.mjs</code>, <code class="filename">web<span class="nb">/s</span>heet-<wbr>worker.mjs</code></td>
+<td class="entry">the stylesheet beside its pages</td>
+<td class="entry"><a class="xref" href="dev-sheet.html">Chapter 17</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/b</span>uild.sh</code>, <code class="filename">web<span class="nb">/a</span>pp/</code></td>
+<td class="entry">the build of the pieces, and the sample page</td>
+<td class="entry"><a class="xref" href="dev-building.html">Chapter 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code></td>
+<td class="entry">the program of the application</td>
+<td class="entry"><a class="xref" href="dev-server.html">Chapter 18</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/p</span>age/</code>, <code class="filename">app<span class="nb">/h</span>andles/</code></td>
+<td class="entry">the application's page; what a hand calls DocBook's elements, and DocBook's hints</td>
+<td class="entry"><a class="xref" href="dev-app-page.html">Chapter 19</a>, <a class="xref" href="dev-dtd.html">Chapter 20</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>dazy.dtd</code>, <code class="filename">docbook/<wbr>dsssl/</code>, <code class="filename">docbook/<wbr>outfit.py</code></td>
+<td class="entry">the outfit for DocBook</td>
+<td class="entry"><a class="xref" href="dev-dtd.html">Chapter 20</a> to <a class="xref" href="dev-outfit.html">Chapter 23</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tests/</code>, <code class="filename">docbook/<wbr>tests/</code>, <code class="filename">book<span class="nb">/e</span>xamples/</code></td>
+<td class="entry">the suites</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Chapter 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/</code>, <code class="filename">install.sh</code>, <code class="filename">install.ps1</code>, <code class="filename">site/</code></td>
+<td class="entry">a release, the installers, the pages to try the editor on</td>
+<td class="entry"><a class="xref" href="dev-release.html">Chapter 24</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book/</code></td>
+<td class="entry">these books</td>
+<td class="entry"><a class="xref" href="dev-books.html">Chapter 25</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">README.md</code></td>
+<td class="entry">the record of what the editor does and what it does not</td>
+<td class="entry"><a class="xref" href="dev-change.html">Chapter 26</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The directory of the package is named by its version,
+      <code class="filename">packages/<wbr>dazy<span class="nb">/0</span>.1.0/</code>: the Scaly tool finds a
+      package by name and version, and the scripts take the highest
+      version that lies there.</p>
+</section>
+<section id="dev-overview-layers" class="section">
+<h2 class="title"><span class="label">1.3. </span>The Package in Layers</h2>
+<p class="para"><span id="dev-overview-layers-indexterm-1" class="indexterm"></span>Each module of the package stands on the one before it and
+      adds one kind of knowledge.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Tree</code></dt>
+<dd class="listitem"><p class="para">Elements and text as numbered nodes, and six steps that
+            change them, each of which answers the step that takes it
+            back. It knows no document type: any step that names nodes
+            that are there is taken. <code class="classname">Load</code> fills a
+            tree from what dazzle's parser says of a document
+            (<a class="xref" href="dev-tree.html">Chapter 4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Document</code></dt>
+<dd class="listitem"><p class="para">A tree with the DTD the parser read. A step that would
+            leave the document invalid is refused, by asking the
+            parser's own automaton for the content of the element. It
+            keeps the history as groups of steps, knows which elements
+            are protected, and answers what may come in at a place
+            (<a class="xref" href="dev-document.html">Chapter 5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Source</code></dt>
+<dd class="listitem"><p class="para">The bytes of the files the document was read from, and
+            for every node where it stood in them, so that the document
+            is written as those files, changed only where it changed
+            (<a class="xref" href="dev-source.html">Chapter 6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">Session</code></dt>
+<dd class="listitem"><p class="para">A document held open for a page: commands of a hand
+            (type, erase, split a paragraph, lay a mark) made of steps;
+            places that are carried through every step; what a step
+            changed, said so that an engine can set it without setting
+            the whole document; what is selected, found and copied
+            (<a class="xref" href="dev-session.html">Chapter 7</a>). The spelling lives here
+            too, over the dictionaries
+            <code class="classname">Spell</code> reads
+            (<a class="xref" href="dev-spelling.html">Chapter 8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The layering is strict downwards: a
+      <code class="classname">Tree</code> never asks its document, a
+      <code class="classname">Document</code> never its session. What a lower
+      layer cannot know it is told. The engine says which elements a
+      stylesheet made paragraphs for, the editor tells the session, and
+      the session then knows what "the paragraph of the caret" is,
+      though it has never seen a page.</p>
+</section>
+<section id="dev-overview-two-libraries" class="section">
+<h2 class="title"><span class="label">1.4. </span>Two Libraries That Do Not Know Each Other</h2>
+<p class="para"><span id="dev-overview-two-libraries-indexterm-1" class="indexterm"></span>In a page the document and its layout are in two libraries of
+      WebAssembly, each with a memory of its own: the core, which is the
+      package, and the engine, which is dazzle
+      (<a class="xref" href="pieces.html#pieces-overview">Section 22.1, “Two Libraries and Some Modules” in <cite>User's Guide</cite></a>). Neither calls the other. The
+      editor, in JavaScript, stands between them, and what crosses is
+      text one way and a description the other.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">From the core to the engine goes the document as XML
+          (<code class="methodname">Core.xml</code>), written into the
+          engine's files, or -- for a key -- only what was typed: an
+          element, an offset, a count and a text.</p>
+</li>
+<li class="listitem"><p class="para">From the engine comes the page description: for every
+          page its lines, and for every run of text in a line which
+          characters of which element it shows. These
+          <dfn class="firstterm">origins</dfn><span id="dev-overview-two-libraries-indexterm-2" class="indexterm"></span> are numbers the engine counted
+          while it read the XML; the core counts its tree the same way
+          (<code class="methodname">Core.element_node</code> turns the index
+          of an element into a node). That one agreement -- elements
+          counted in document order, characters as the parser counts
+          them -- is all the two share.</p>
+</li>
+</ul>
+</div>
+<p class="para">The consequence shapes the whole editor. A click is a point on
+      a page; <code class="filename">web<span class="nb">/g</span>eometry.mjs</code> turns it into an
+      element and an offset by the origins, and the core turns those
+      into a place. A caret is a place in the core; the geometry turns
+      it into a point. Nothing in the editor measures text or breaks a
+      line, and so the page that is edited cannot differ from the page
+      that is printed.</p>
+</section>
+<section id="dev-overview-key" class="section">
+<h2 class="title"><span class="label">1.5. </span>How a Key Travels</h2>
+<p class="para"><span id="dev-overview-key-indexterm-1" class="indexterm"></span>A writer types one letter into a paragraph of a book. What
+      happens, piece by piece, with the names to look for:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The view hears it.</em> The keys go to a
+          text area the view keeps under the pages, which holds the
+          text of the caret's paragraph for whatever reads the screen
+          aloud. The letter changes that text area;
+          <code class="methodname">View.#heard</code> finds the difference
+          between what the text area was given and what it holds, and
+          asks the editor to make the same change
+          (<a class="xref" href="dev-view.html">Chapter 13</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">It waits its turn.</em> The command goes
+          into <code class="methodname">View.run</code>, a chain of promises:
+          one command after the other, never two at once. A command is
+          several questions to the core, and a second command between
+          them would find the caret where the first has not put it
+          yet.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The editor makes it a command.</em>
+          <code class="methodname">Editor<wbr>.retype</code> and
+          <code class="methodname">Editor<wbr>.insert</code> open a group of the
+          history where a run of typing begins and ask the core to type
+          (<a class="xref" href="dev-editor.html">Chapter 12</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">It crosses into the core.</em>
+          <code class="methodname">Core.type</code> writes the text into the
+          library's memory and calls the routine
+          <code class="function">dazy_type</code> of
+          <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code>, which hands it to the
+          session (<a class="xref" href="dev-core.html">Chapter 9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The session makes it a step.</em>
+          <code class="methodname">Session.type</code> settles where the text
+          goes, builds a fragment with the letter and takes a step
+          "replace" at the caret through
+          <code class="methodname">Session.take</code>. Before the step is
+          taken the session notes what it will change -- which
+          element, which file --, then asks the document
+          (<a class="xref" href="dev-session.html#dev-session-steps">Section 7.5</a>,
+          <a class="xref" href="dev-session.html#dev-session-changed">Section 7.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The document decides.</em>
+          <code class="methodname">Document.edit</code> refuses the step where
+          a rule protects the place or the element's content would not
+          be valid behind it; otherwise the tree takes it and answers
+          its inverse, which goes into the open group of the history
+          (<a class="xref" href="dev-document.html#dev-document-step">Section 5.3</a>,
+          <a class="xref" href="dev-tree.html#dev-tree-steps">Section 4.5</a>). The session carries every kept
+          place through the step: the caret now stands behind the
+          letter.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The editor has the pages set.</em>
+          <code class="methodname">Editor.set</code> asks the core what
+          changed since the pages were last set
+          (<code class="methodname">Core.typed</code>). For one run of text in
+          one element it gives the engine only that -- the engine keeps
+          what it made and lays out the chapter again, not the book --
+          and the engine answers the pages that are other than they
+          were. A change that is more than text goes another way, and
+          what the engine cannot set from what it kept is set whole
+          (<a class="xref" href="dev-engine.html">Chapter 10</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The geometry reads the pages.</em>
+          <code class="methodname">Editor.#take</code> puts the answered pages
+          in the place of the old ones;
+          <code class="filename">web<span class="nb">/g</span>eometry.mjs</code> reads their lines and
+          runs, keeping what it knew of every page that stayed
+          (<a class="xref" href="dev-geometry.html">Chapter 11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The view draws.</em>
+          <code class="methodname">View.refresh</code> draws the pages that
+          changed, moves the caret to the point the geometry gives for
+          its place, writes the paragraph into the text area again and
+          tells the page (<code class="property">on_change</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The page around it follows.</em> In the
+          application the engine runs in a worker
+          (<code class="filename">app<span class="nb">/p</span>age/<wbr>beside.mjs</code>); the bar asks the
+          one file the step was written into whether it differs from
+          what lies in the directory; and when the hand rests, the
+          whole document is set once, so that what a key left
+          provisional -- the page number in a contents line, a
+          reference to a heading -- is right again
+          (<a class="xref" href="dev-app-page.html#dev-app-page-change">Section 19.8</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">In a book of some five hundred pages the letter is on the
+      screen in about twenty milliseconds, measured in a browser on a
+      laptop. Every piece on this way has
+      rules that keep it so, and tests that count the work a key causes
+      (<a class="xref" href="dev-testing.html#dev-testing-counted">Section 3.9</a>).</p>
+</section>
+<section id="dev-overview-two-pages" class="section">
+<h2 class="title"><span class="label">1.6. </span>A Host and the Application</h2>
+<p class="para"><span id="dev-overview-two-pages-indexterm-1" class="indexterm"></span>The modules under <code class="filename">web/</code> have two kinds of
+      users. A <dfn class="firstterm">host</dfn> is an application of someone
+      else that puts the editor into a page of its own
+      (<a class="xref" href="host.html">Chapter 25, “Documents, Rules and Files of a Host” in <cite>User's Guide</cite></a>); it fetches the modules of a release by
+      their names and calls them as they were when it was written. The
+      application is dazy's own page, which wants more of the same
+      modules with almost every change.</p>
+<p class="para">Both run the same code, and the rule that keeps them apart is
+      this: what is added for the application is a new option, method
+      or module, off unless it is asked for, and an editor or a view
+      made without it behaves as it did. The chapters name the options
+      (<code class="literal">exact</code>, <code class="literal">flowed</code>,
+      <code class="literal">carries</code>, <code class="literal">near</code> and the
+      others), tests hold each against an editor without it, and
+      <a class="xref" href="dev-change.html">Chapter 26</a> says how a change is held to the
+      rule.</p>
+</section>
+<section id="dev-overview-scaly" class="section">
+<h2 class="title"><span class="label">1.7. </span>Reading the Scaly Here</h2>
+<p class="para"><span id="dev-overview-scaly-indexterm-1" class="indexterm"></span>The package, the core and the program are written in Scaly
+      (<code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code> has the language and its
+      tool). Somebody who reads C or Rust reads it at sight; these are
+      the things that differ and that the code here leans on.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A comment begins with a semicolon. The modules explain
+          themselves at their head and at every routine: read the
+          head of a file before its code.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">define</code> makes a type, with its fields
+          in parentheses and its routines in braces. A field is fixed
+          unless it says <code class="literal">var</code>. A value is made by
+          giving the fields in their order, without names -- so a
+          field added in the middle of a type moves every later
+          argument of every place that makes one
+          (<a class="xref" href="dev-session.html#dev-session-constructor">Section 7.13.1</a> is the rule this
+          leads to).</p>
+</li>
+<li class="listitem"><p class="para">A <code class="literal">function</code> reads and answers; a
+          <code class="literal">procedure</code> may write, and says what it
+          writes: <code class="literal">mutable</code> before a parameter, the
+          receiver <code class="literal">this</code> among them, and the
+          module's own variables behind the signature. The compiler
+          holds both, so a question that is a
+          <code class="literal">function</code> is known to change nothing.</p>
+</li>
+<li class="listitem"><p class="para">The last expression of a body is its answer.
+          <code class="literal">=</code> compares, <code class="literal">&#60;&#62;</code> is
+          "not equal", <code class="literal">:=</code> assigns. A number below
+          zero is written as a difference (<code class="literal">0 - 1</code>).</p>
+</li>
+<li class="listitem"><p class="para">Memory is in regions the language calls pages (they have
+          nothing to do with the pages of a document). A value lives on
+          the page it was made on and goes when that page is given
+          back; nothing is freed by itself. The tree of a document
+          therefore only grows, and gives memory back by being copied
+          to a new page (<a class="xref" href="dev-tree.html#dev-tree-memory">Section 4.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">A routine marked <code class="literal">extern</code> is one the
+          outside calls or answers: the routines of
+          <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> a page calls, the
+          procedures of <code class="filename">packages/<wbr>dazyhost/</code> the
+          program asks the system with.</p>
+</li>
+<li class="listitem"><p class="para">A test is a procedure of the module
+          <code class="classname">Check</code> whose name begins with
+          <code class="literal">test_</code> and that answers 0;
+          <b class="command">scal<span class="nb">y t</span>est</b> runs them all
+          (<a class="xref" href="dev-testing.html#dev-testing-package">Section 3.2</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-overview-where" class="section">
+<h2 class="title"><span class="label">1.8. </span>Where to Go With a Task</h2>
+<p class="para"><span id="dev-overview-where-indexterm-1" class="indexterm"></span>Begin with <a class="xref" href="dev-building.html">Chapter 2</a> and
+      <a class="xref" href="dev-testing.html">Chapter 3</a>: a change is made against suites
+      that run in minutes. Then:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 45%"><col style="width: 55%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The task</th>
+<th class="entry" scope="col">Read</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">A command changes the document wrongly, or is refused where it should not be</td>
+<td class="entry"><a class="xref" href="dev-session.html">Chapter 7</a> for the command, <a class="xref" href="dev-document.html">Chapter 5</a> for the refusal</td>
+</tr>
+<tr class="row"><td class="entry">A new command of a hand</td>
+<td class="entry"><a class="xref" href="dev-session.html">Chapter 7</a>, <a class="xref" href="dev-core.html">Chapter 9</a> (the routine and its method), <a class="xref" href="dev-editor.html">Chapter 12</a></td>
+</tr>
+<tr class="row"><td class="entry">The caret stands or shows at the wrong point; a click lands elsewhere</td>
+<td class="entry"><a class="xref" href="dev-geometry.html">Chapter 11</a>, then <a class="xref" href="dev-editor.html">Chapter 12</a></td>
+</tr>
+<tr class="row"><td class="entry">The pages behind a key are not those of the document</td>
+<td class="entry"><a class="xref" href="dev-engine.html">Chapter 10</a> and, for what the core says changed, <a class="xref" href="dev-session.html">Chapter 7</a></td>
+</tr>
+<tr class="row"><td class="entry">A file is written otherwise than it was read</td>
+<td class="entry"><a class="xref" href="dev-source.html">Chapter 6</a></td>
+</tr>
+<tr class="row"><td class="entry">A word is marked, or not, against the dictionary</td>
+<td class="entry"><a class="xref" href="dev-spelling.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry">A key, the pointer, the focus, a screen reader</td>
+<td class="entry"><a class="xref" href="dev-view.html">Chapter 13</a></td>
+</tr>
+<tr class="row"><td class="entry">A bar, a card, the catalogue, the tree at the side</td>
+<td class="entry"><a class="xref" href="dev-panels.html">Chapter 14</a></td>
+</tr>
+<tr class="row"><td class="entry">A hint of a document type, or the stylesheet made from one</td>
+<td class="entry"><a class="xref" href="dev-hints.html">Chapter 15</a></td>
+</tr>
+<tr class="row"><td class="entry">The index panel, a term, the order of an index</td>
+<td class="entry"><a class="xref" href="dev-index.html">Chapter 16</a></td>
+</tr>
+<tr class="row"><td class="entry">The stylesheet's panel</td>
+<td class="entry"><a class="xref" href="dev-sheet.html">Chapter 17</a></td>
+</tr>
+<tr class="row"><td class="entry">Opening directories, saving, what the program answers</td>
+<td class="entry"><a class="xref" href="dev-server.html">Chapter 18</a>, <a class="xref" href="dev-app-page.html">Chapter 19</a></td>
+</tr>
+<tr class="row"><td class="entry">An element of DocBook is set wrongly in print or in HTML</td>
+<td class="entry"><a class="xref" href="dev-print.html">Chapter 21</a>, <a class="xref" href="dev-html.html">Chapter 22</a></td>
+</tr>
+<tr class="row"><td class="entry">DocBook's document type, its hints and handles</td>
+<td class="entry"><a class="xref" href="dev-dtd.html">Chapter 20</a></td>
+</tr>
+<tr class="row"><td class="entry">A file of the outfit changed</td>
+<td class="entry"><a class="xref" href="dev-outfit.html">Chapter 23</a> (the stamp is owed before the commit)</td>
+</tr>
+<tr class="row"><td class="entry">A release, an installer, a system more</td>
+<td class="entry"><a class="xref" href="dev-release.html">Chapter 24</a></td>
+</tr>
+<tr class="row"><td class="entry">A chapter of these books, an example in them</td>
+<td class="entry"><a class="xref" href="dev-books.html">Chapter 25</a></td>
+</tr>
+<tr class="row"><td class="entry">Whatever the change: what it owes</td>
+<td class="entry"><a class="xref" href="dev-change.html">Chapter 26</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.9. </span>What Must Hold</h2>
+<p class="para">Three rules are of no one piece and hold for all of them.</p>
+<section id="dev-overview-no-layout" class="section">
+<h3 class="title"><span class="label">1.9.1. </span>Nothing in the editor lays out text</h3>
+<p class="para"><span id="dev-overview-no-layout-indexterm-1" class="indexterm"></span>Where a line breaks, how wide a word is, which page a
+        paragraph is on: the engine says it, and the editor reads it
+        from the page description. No module of dazy measures a text
+        or guesses a position, not for a caret in an empty paragraph
+        and not for a moment between a key and its pages. Where the
+        editor needs something the description does not say, the
+        description is extended, in dazzle
+        (<a class="xref" href="dev-engine.html">Chapter 10</a>). A guess would be right for one
+        stylesheet and wrong for the next, and it would end what the
+        editor is for: the page that is edited is the page that is
+        printed, because one program made both.</p>
+</section>
+<section id="dev-overview-counted-alike" class="section">
+<h3 class="title"><span class="label">1.9.2. </span>The core and the engine count a document alike</h3>
+<p class="para"><span id="dev-overview-counted-alike-indexterm-1" class="indexterm"></span>The index of an element is its number in document order as
+        the parser reports elements; an offset in an element's text is
+        counted in the characters the parser hands out, in which the
+        end of a line is two (the end of a record and the start of the
+        next) whatever the file has there. The core
+        reads documents with the same parser the engine has, so the
+        counts agree by construction -- and stop agreeing where either
+        side counts something of its own: a normalized line end, a
+        character beyond the sixteen bits of a JavaScript string counted
+        as two, an element the other does not see. <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code>
+        holds every run of every page against the document in the
+        core, and <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> after every
+        command of some hundreds drawn by chance.</p>
+</section>
+<section id="dev-overview-readme" class="section">
+<h3 class="title"><span class="label">1.9.3. </span>A capability that comes or goes is said in the README, in the same commit</h3>
+<p class="para"><span id="dev-overview-readme-indexterm-1" class="indexterm"></span><code class="filename">README.md</code> is the public record of what
+        the editor does, capability by capability, with what is not
+        there. A change that adds or takes one says so there; the
+        User's Guide follows where a reader meets the change.
+        <a class="xref" href="dev-change.html">Chapter 26</a> has the whole of what a change
+        owes.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-work.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. Getting to Work</span></a><a rel="next" class="next" href="dev-building.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Building It</span></a></nav>
+</footer>
+</body>
+</html>

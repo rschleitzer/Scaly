@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. A Newer Release, and Taking dazy Away – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-working.html" title="Chapter 3. A First Directory, and What dazy Finds on Your Machine">
+<link rel="next" href="install-web.html" title="Chapter 5. The Editor for a Page of Your Own">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 4. A Newer Release, and Taking dazy Away</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-working.html" title="Chapter 3. A First Directory, and What dazy Finds on Your Machine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-web.html" title="Chapter 5. The Editor for a Page of Your Own"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-keeping" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>A Newer Release, and Taking dazy Away</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-keeping.html#program-install-newer"><span class="label">4.1. </span>A Newer Release, an Older One, and None</a></li>
+<li class="section"><a href="install-keeping.html#program-install-lacking"><span class="label">4.2. </span>A Release Without an Archive for Your System</a></li>
+<li class="section"><a href="install-keeping.html#install-keeping-left"><span class="label">4.3. </span>What a Newer Release Leaves Alone</a></li>
+<li class="section"><a href="install-keeping.html#install-remove"><span class="label">4.4. </span>Taking dazy Away</a></li>
+</ol>
+</nav>
+<p class="para">What is installed stays as it is until the script is run
+    again: the application looks for no newer release and fetches
+    nothing by itself. This chapter says how a newer release is taken,
+    how an older one is gone back to, what happens where the newest
+    release has no archive for your system, what a newer release leaves
+    alone, and how dazy is taken away again.</p>
+<section id="program-install-newer" class="section">
+<h2 class="title"><span class="label">4.1. </span>A Newer Release, an Older One, and None</h2>
+<p class="para"><span id="program-install-newer-indexterm-1" class="indexterm"></span><span id="program-install-newer-indexterm-2" class="indexterm"></span>The script run again takes the newest release, and
+      <code class="code">DAZY_VERSION</code> names any other:</p>
+<pre class="screen">
+$ home/.dazy/bin/dazy --version
+dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)
+-- a newer release lies beside it; $ sh install.sh
+dazy-install: done: dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)
+$ home/.dazy/bin/dazy --version
+dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)
+$ DAZY_VERSION=2026-01-31-0123abc sh install.sh
+dazy-install: done: dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)
+$ home/.dazy/bin/dazy --version
+dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
+<p class="para">What is installed is touched only when the new archive has
+      passed every check. Here are an archive that was changed after
+      its checksum was made, one without a checksum, one that holds
+      something else, and a damaged newer one over an older one that
+      is installed:</p>
+<pre class="screen">
+-- an archive that is not the one its checksum was made of:
+dazy-install: error: checksum mismatch for
+    dazy-2026-01-31-0123abc-SYSTEM.tar.gz -- the download is damaged, or not
+    the one published (nothing was installed)
+    (no home/.dazy)
+-- an archive without a checksum beside it:
+dazy-install: error: no fetched/dazy-2026-01-31-0123abc-SYSTEM.tar.gz.sha256:
+    an archive is not installed unchecked
+    (no home/.dazy)
+-- an archive that holds something else:
+dazy-install: error: the archive is not the application: no dazy-serve with
+    its page
+    (home/.dazy is empty)
+-- a damaged newer one, with an older one installed:
+dazy-install: error: checksum mismatch for
+    dazy-2026-02-28-4567def-SYSTEM.tar.gz -- the download is damaged, or not
+    the one published (nothing was installed)
+$ home/.dazy/bin/dazy --version
+dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
+<p class="para">The script puts the new application in the place of the old
+      one. A program that still runs is the old program, and it serves
+      the page that lies there from then on, which is the new one. Stop
+      it before the script is run, and start it again afterwards.</p>
+</section>
+<section id="program-install-lacking" class="section">
+<h2 class="title"><span class="label">4.2. </span>A Release Without an Archive for Your System</h2>
+<p class="para"><span id="program-install-lacking-indexterm-1" class="indexterm"></span>The program is built on a machine of each system. Where
+      none was to be had for one of them on the day of a release,
+      the release comes out without that system and gets its
+      archive later, under the name it would have had. In between,
+      the script finds the newest release, asks it for the archive
+      of your system, and stops. Here the stand-in for the newest
+      release has an archive for another system alone, and
+      <code class="literal">RELEASES</code> is written for the address the
+      archives are fetched from:</p>
+<pre class="screen">
+-- the newest release has no archive for this system yet; $ sh install.sh
+dazy-install: fetching RELEASES/dazy-2026-02-28-4567def-SYSTEM.tar.gz
+dazy-install: error: the release 2026-02-28-4567def has no archive for SYSTEM
+    (RELEASES/dazy-2026-02-28-4567def-SYSTEM.tar.gz): a release before the
+    application was handed out, a name that is none, or a release this
+    system's archive is still to be handed in to -- then run this again later,
+    or take the release before it with DAZY_VERSION=&#60;its name&#62;;
+    https://github.com/rschleitzer/dazy/releases lists them
+    (no home/.dazy)
+$ DAZY_VERSION=2026-01-31-0123abc sh install.sh
+dazy-install: done: dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)
+$ home/.dazy/bin/dazy --version
+dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)
+-- the archive for this system was handed in; $ sh install.sh
+dazy-install: done: dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)
+$ home/.dazy/bin/dazy --version
+dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)</pre>
+<p class="para">Nothing was installed, and a release installed before is
+      as it was. Above the error <b class="command">curl</b> says a line
+      of its own about the address, which is left out here. The
+      error names three cases: a release from before the application
+      was handed out, a name that is no release, and a release the
+      archive of this system is still to be handed in to. Where the
+      release named is the newest, it is the third, and the page of
+      that release among the releases of the repository says so
+      under <span class="quote">“Not in this release yet”</span>, with the systems
+      it lacks.</p>
+<p class="para">There are three ways on from there. The error says two of
+      them, and the example goes those. <code class="code">DAZY_VERSION</code>
+      with the name of the release before installs that one. The line
+      that installs, run
+      again once the archive was handed in, takes the newest. And
+      the program can be built, on any day (<a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>). On Windows the script says the
+      same error, and <code class="code">$env:DAZY_<wbr>VERSION</code> names the
+      release.</p>
+</section>
+<section id="install-keeping-left" class="section">
+<h2 class="title"><span class="label">4.3. </span>What a Newer Release Leaves Alone</h2>
+<p class="para"><span id="install-keeping-left-indexterm-1" class="indexterm"></span>A newer release replaces the directory
+      <code class="filename">app</code> of what is installed and the command
+      beside it, and nothing else. Three things of yours are not
+      touched.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Your configuration directory</dt>
+<dd class="listitem"><p class="para">The directories opened last and your settings (<a class="xref" href="install-working.html#install-kept">Section 3.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Your directories</dt>
+<dd class="listitem"><p class="para">The documents, and what each directory says of
+            itself.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The copies of the outfit for DocBook in them</dt>
+<dd class="listitem"><p class="para"><span id="install-keeping-left-indexterm-2" class="indexterm"></span>A book is set with the copy of the outfit in its own
+            directory, not with the one the application brings, so a
+            newer application sets an old book as the old one did.
+            Where the application has a newer outfit than the copy, the
+            page says so in a line under the bar and offers to take
+            it; a copy that was changed is named and left as it is
+            (<a class="xref" href="outfit.html#outfit-newer-application">Section 13.5.2, “In the Application” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="install-remove" class="section">
+<h2 class="title"><span class="label">4.4. </span>Taking dazy Away</h2>
+<p class="para"><span id="install-remove-indexterm-1" class="indexterm"></span><span id="install-remove-indexterm-2" class="indexterm"></span>To remove the program, give the script the word
+      <kbd class="userinput">uninstall</kbd> (the line that installs, ending
+      in <kbd class="userinput">| sh <span class="nb">-s</span> <span class="nb">--</span> uninstall</kbd>); on Windows set
+      <code class="code">DAZY_UNINSTALL</code> to <code class="literal">1</code> before the
+      line that installs; or remove the directory
+      <code class="filename">.dazy</code> of your home directory by hand. Here
+      the installed command is started at a new directory, stopped, and
+      the program removed:</p>
+<pre class="screen">
+$ mkdir mybook &#38;&#38; home/.dazy/bin/dazy mybook
+dazy: http://127.0.0.1:PORT/
+-- the page at that address: dazy | the page of the application
+-- what the program kept for its user:
+    home/.config/dazy/directories
+    home/.config/dazy/instance
+$ sh install.sh uninstall
+dazy-install: removed from home/.dazy
+dazy-install: what the program kept for you is still there: home/.config/dazy
+    (rm -r it, if you want it gone)
+dazy-install: a line that put home/.dazy/bin on your PATH is yours to take out
+-- left in home:
+    home/.config
+    home/.config/dazy</pre>
+<p class="para">The script says what it leaves, because each is yours:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the configuration directory, with the directories opened
+          last and your settings;</p>
+</li>
+<li class="listitem"><p class="para">a line of your shell's profile that put the command on
+          the <code class="code">PATH</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">It says nothing of your directories, and touches none: the
+      documents, the copy of the outfit in <code class="filename">docbook/</code>
+      of a book, a directory's own
+      <code class="filename">.dazy<span class="nb">/s</span>ettings.json</code> and
+      <code class="filename">dazy.words</code> stay. A book with its copy of the
+      outfit is still set without the application, by the engine as a
+      program, which is dazzle's (<a class="xref" href="outfit.html#outfit-copy-script">Section 13.2.1, “With the Script” in <cite>User's Guide</cite></a>
+      has the line). What the browser remembered of the page goes with
+      the data it keeps for the address the program had.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-working.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. A First Directory, and What dazy Finds on Your Machine</span></a><a rel="next" class="next" href="install-web.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Editor for a Page of Your Own</span></a></nav>
+</footer>
+</body>
+</html>

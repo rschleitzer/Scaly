@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 24. A Release – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-release.html" title="Part VI. Releases and the Books">
+<link rel="prev" href="part-dev-release.html" title="Part VI. Releases and the Books">
+<link rel="next" href="dev-books.html" title="Chapter 25. How These Books Are Made">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-release.html">Part VI. Releases and the Books</a></li><li><span aria-current="page">Chapter 24. A Release</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.html" title="Chapter 25. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-release" class="chapter">
+<h1 class="title"><span class="label">Chapter 24. </span>A Release</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-release.html#dev-release-files"><span class="label">24.1. </span>What a Release Is Made Of</a></li>
+<li class="section"><a href="dev-release.html#dev-release-script"><span class="label">24.2. </span>The Script</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pins"><span class="label">24.3. </span>The Pins</a></li>
+<li class="section"><a href="dev-release.html#dev-release-workflow"><span class="label">24.4. </span>The Workflow</a></li>
+<li class="section"><a href="dev-release.html#dev-release-fresh"><span class="label">24.5. </span>The Installers, and a Machine That Built Nothing</a></li>
+<li class="section"><a href="dev-release.html#dev-release-rules"><span class="label">24.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-one-script"><span class="label">24.6.1. </span>Every Archive Is the Script's, Unchanged</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pinned"><span class="label">24.6.2. </span>A Release Is Built From the Pinned Commits and Nothing Else</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proved"><span class="label">24.6.3. </span>What Is Laid Out Is What Was Proved, System by System</a></li>
+<li class="section"><a href="dev-release.html#dev-release-matrix"><span class="label">24.6.4. </span>The Legs Come From the Plan, Not From Conditions on the Jobs</a></li>
+<li class="section"><a href="dev-release.html#dev-release-oldest"><span class="label">24.6.5. </span>A Program Is Linked for the Oldest System Promised</a></li>
+<li class="section"><a href="dev-release.html#dev-release-one-source"><span class="label">24.6.6. </span>The Program Is One Source for Three Systems</a></li>
+<li class="section"><a href="dev-release.html#dev-release-web-names"><span class="label">24.6.7. </span>The Web Archive Is Flat and Its Names Stay</a></li>
+<li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">24.6.8. </span>What Is the Same Bytes, and What Is Not</a></li>
+<li class="section"><a href="dev-release.html#dev-release-book"><span class="label">24.6.9. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pages-start"><span class="label">24.6.10. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">24.6.11. </span>The Programs Are Not Signed</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.html#dev-release-site"><span class="label">24.7. </span>The Pages to Try It On</a></li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">24.8. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-release-indexterm-1" class="indexterm"></span>A release of dazy is a set of files that hang on a tag of the
+    repository: the application for six systems, the editor for a web
+    page as one archive, and The dazy Book as a PDF for each of its three
+    books, each file with its checksum beside it. Whoever installs dazy gets one of them
+    (<a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>). This chapter says how they are
+    made: the one script that builds every archive, the two commits a
+    release is built with beside its own, the workflow that runs the
+    script on seven machines and proves its archives on six more, what
+    is proved before anything is laid out, what of a release is the same bytes wherever it is built and
+    what is not, and the pages on which the editor is tried without
+    installing it.</p>
+<section id="dev-release-files" class="section">
+<h2 class="title"><span class="label">24.1. </span>What a Release Is Made Of</h2>
+<p class="para"><span id="dev-release-files-indexterm-1" class="indexterm"></span>A release is named by the day and the commit of the tree it
+      was built from, <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>6<span class="nb">-4</span>c1131c</code>, and every
+      file has that name in its own:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr><var class="replaceable">system</var><wbr>.tar.gz</code>
+          (<code class="filename made">.zip</code> on Windows)</dt>
+<dd class="listitem"><p class="para">The application for one system: the program
+            <code class="filename made">dazy<span class="nb">-s</span>erve</code>, its starter, the
+            page (<code class="filename made">page/</code>: the core, the
+            engine, the language server for DSSSL, the editor's modules,
+            the handles, the outfit for DocBook, and under
+            <code class="filename made">help/</code> the handbooks, these
+            three books as pages of HTML:
+            <a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>), four licences, and a
+            file <code class="filename made">VERSION</code>. The systems
+            are <code class="literal">darwin-<wbr>arm64</code>,
+            <code class="literal">darwin-<wbr>x86_64</code>,
+            <code class="literal">linux-<wbr>x86_64</code>,
+            <code class="literal">linux-<wbr>aarch64</code>,
+            <code class="literal">windows-<wbr>x86_64</code> and
+            <code class="literal">windows-<wbr>arm64</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>web.zip</code></dt>
+<dd class="listitem"><p class="para">The editor for a web page of one's own: the core, the
+            modules, and beside them the engine they were built against,
+            the language server, the licences and
+            <code class="filename made">VERSION</code>. No directory in it
+            (<a class="xref" href="dev-release.html#dev-release-web-names">Section 24.6.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>install.pdf</code>,
+          <code class="filename made"><span class="nb">-u</span>ser.pdf</code>,
+          <code class="filename made"><span class="nb">-d</span>eveloper.pdf</code></dt>
+<dd class="listitem"><p class="para">The dazy Book, a file for each of its three books, set
+            with the outfit of the tree by the engine of the
+            release.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="filename made">VERSION</code> says what an archive
+      was built from, a line each: dazy with its day and commit (and the
+      system, in an application), dazzle with its commit, the package
+      pdf with its version, commit and tree, the Scaly that built the
+      page and the one that built the program, the wasi-sdk, the version
+      of the outfit, and the address of the repository. Its first line is
+      what <b class="command">daz<span class="nb">y --v</span>ersion</b> prints.</p>
+<p class="para">One more file is made and is no part of a release:
+      <code class="filename made">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>page<wbr>.tar.gz</code>,
+      the page as the application has it, with the licences and a file
+      <code class="filename made">BUILT</code>. The page is WebAssembly and
+      JavaScript and the same for every system, so it is built once and
+      handed to the six machines that build programs.</p>
+</section>
+<section id="dev-release-script" class="section">
+<h2 class="title"><span class="label">24.2. </span>The Script</h2>
+<p class="para"><span id="dev-release-script-indexterm-1" class="indexterm"></span><span id="dev-release-script-indexterm-2" class="indexterm"></span><span id="dev-release-script-indexterm-3" class="indexterm"></span>Every archive is made by <code class="filename">tools/<wbr>release.sh</code>,
+      on a developer's machine as in the workflow; the workflow adds
+      nothing to an archive. The script has three forms:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/release.sh [outdir]           <span class="c"># all this machine builds; default dist/</span>
+tools/release.sh --page [outdir]    <span class="c"># the page, the web archive, the books</span>
+tools/release.sh --page-from application [outdir]
+                                    <span class="c"># the page OUT OF an application</span></code></pre>
+<p class="para">In full it does four things, and checks each before it goes
+      on:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The page.</em> The engine and the language
+          server are built from the dazzle checkout that
+          <code class="filename made">packages/<wbr>opensp</code> is linked into
+          (its <code class="filename made">web<span class="nb">/b</span>uild.sh</code>), then
+          <b class="command">app<span class="nb">/b</span>uild.s<span class="nb">h --p</span>age</b>. The script stops where
+          the page has no outfit for DocBook
+          (<a class="xref" href="dev-outfit.html#dev-outfit-stamp-owed">Section 23.5.1</a>), and where it has no
+          handbooks: a build says both in one line and goes on
+          (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>), a release does
+          not. The first page of the handbooks must lead to the three
+          PDFs of this release, by the address they will have once they
+          hang on it; for a trial it must name no PDF at all, and no
+          PDF may lie among the pages
+          (<a class="xref" href="dev-building.html#dev-building-help-pdfs">Section 2.8.1</a>). Checked:
+          <code class="filename">tests/<wbr>run.sh</code>, and
+          <code class="filename">tests/<wbr>web.sh</code> with that engine.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The web archive</em>, from the same
+          files.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The application</em> for the system the
+          script runs on: <b class="command">app<span class="nb">/b</span>uild.s<span class="nb">h --p</span>rogram</b>
+          beside the page, the licences,
+          <code class="filename made">VERSION</code>, packed. Checked: the
+          archive is <em class="emphasis">unpacked</em> again, its files are
+          looked for by name, and <code class="filename">tests/<wbr>app.sh</code> runs
+          against what was unpacked (<code class="envar">DAZY_APP</code>). What is
+          tested is what a user gets, not what lay in the build
+          directory.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The books</em>, where
+          <code class="envar">DAZZLE</code> names the program. First
+          <b class="command">book<span class="nb">/t</span>ools/<wbr>build.p<span class="nb">y --c</span>heck</b>: the chapters
+          must be what their templates give. Then
+          <b class="command">book<span class="nb">/t</span>ools/<wbr>set.s<span class="nb">h p</span>df</b>, which sets each book
+          of the set to a PDF at a copy of <code class="filename">book/</code>
+          with a fresh copy of the outfit laid beside it
+          (<a class="xref" href="dev-books.html">Chapter 25</a>,
+          <a class="xref" href="dev-release.html#dev-release-book">Section 24.6.9</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">A build machine says what is special about it through the
+      environment:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">RELEASE_PAGE</code></td>
+<td class="entry">a page already built, the archive
+              <code class="option"><span class="nb">--p</span>age</code> wrote or a directory that is one.
+              Then nothing is built for WebAssembly, no dazzle is needed,
+              and steps 1 and 2 are left out. The page must be of this
+              commit: its <code class="filename made">BUILT</code> is held
+              against the tree.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>SYSTEM</code></td>
+<td class="entry">the system's name in the archive, for a machine the
+              script would take for another</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_SKIP</code></td>
+<td class="entry">checks this machine cannot run, by name
+              (<code class="literal">run</code>, <code class="literal">web</code>,
+              <code class="literal">app</code>); each is said in the output as
+              skipped, never left out silently</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>UNPINNED</code></td>
+<td class="entry">for a trial: build with the dazzle and the pdf that
+              are there, whatever their commits. The names of the files
+              are as ever; <code class="filename made">VERSION</code> says
+              <span class="quote">“NOT the pinned commit, or with changes not
+              committed”</span> in the line of each of the two that is
+              not what <code class="filename">tools<span class="nb">/p</span>ins</code> names.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">RELEASE_<wbr>DIRTY</code></td>
+<td class="entry">for a trial: build from a tree of dazy with changes
+              that are not committed. The name of the release then has
+              an <code class="literal">x</code> behind its commit,
+              <code class="literal">2026<span class="nb">-1</span>2<span class="nb">-2</span>6<span class="nb">-4</span>c1131cx</code>, and with it the
+              name of every file and the first line of
+              <code class="filename made">VERSION</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE</code>,
+              <code class="envar">RELEASE_<wbr>BOOK_<wbr>FONTS</code></td>
+<td class="entry">the program that sets the books, which also sets the
+              handbooks of the page where it is named, and a pattern
+              one of the fonts of each book must match</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A tree with changes, or a dazzle or a pdf that is not the
+      pinned one, makes a trial and no release: the handbooks of a
+      trial's page name no PDF, since its files hang nowhere.</p>
+<p class="para">The script needs an installed Scaly with a C compiler, and for
+      the page a wasi-sdk, python3, git and the dazzle checkout. The
+      handbooks of the page are set by node, which runs the engine just
+      built, or by the program <code class="envar">DAZZLE</code> names; one of the
+      two must be there, and a node must start
+      (<a class="xref" href="dev-building.html#dev-building-needs">Section 2.1</a>). For the checks, node
+      (<a class="xref" href="dev-building.html">Chapter 2</a>).</p>
+</section>
+<section id="dev-release-pins" class="section">
+<h2 class="title"><span class="label">24.3. </span>The Pins</h2>
+<p class="para"><span id="dev-release-pins-indexterm-1" class="indexterm"></span>The engine, the parser and the language server are dazzle's,
+      and the engine writes its PDF with the package pdf. Neither is in
+      this repository. <code class="filename">tools<span class="nb">/p</span>ins</code> names the commit
+      of each, two lines:</p>
+<pre class="screen">
+dazzle 706f6940e4b5a42fb78e01942bedf1efed420a97
+pdf 46c0fd12cd9ec8007029e4984e60dec1b237f919</pre>
+<p class="para">The script holds the dazzle checkout against the first: the
+      commit it stands at, and no changes that are not committed. For pdf
+      it looks first at a checkout linked into dazzle as
+      <code class="filename made">packages<span class="nb">/p</span>df</code>, with the same
+      demands, and else at what the Scaly tool fetched and kept. Another
+      commit, or a tree with changes, stops the script. The workflows
+      clone both repositories at these commits and link them as a
+      developer's machine has them.</p>
+<p class="para">What dazy needs of the engine is changed in dazzle, released
+      there, and then named here: raising a pin is a commit of its own,
+      made by hand, whose subject says what the newer dazzle does for the
+      editor (<a class="xref" href="dev-change.html#dev-change-commit">Section 26.4</a>).</p>
+</section>
+<section id="dev-release-workflow" class="section">
+<h2 class="title"><span class="label">24.4. </span>The Workflow</h2>
+<p class="para"><span id="dev-release-workflow-indexterm-1" class="indexterm"></span><span id="dev-release-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>release.yml</code> is started
+      by hand and has five jobs:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">plan</code></dt>
+<dd class="listitem"><p class="para">says the name of the release, which systems this run
+            builds, and where the page comes from: built, or taken out of
+            an archive of a release that is there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">page</code></dt>
+<dd class="listitem"><p class="para">One Linux machine builds what is the same for every
+            system. It clones dazzle and pdf at their pins, takes Scaly
+            from scaly.io as its users get it and the wasi-sdk by its
+            checksum, installs the Liberation and DejaVu fonts, builds
+            the program <b class="command">dazzle</b> of the pinned commit,
+            and runs <b class="command">tools/<wbr>release.s<span class="nb">h --p</span>age</b> with it:
+            the page, the web archive, the three books, with the package's tests
+            and the editor's under node on the way.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">program</code></dt>
+<dd class="listitem"><p class="para">Six machines, one for each system, run
+            <b class="command">tools/<wbr>release.sh</b> with
+            <code class="envar">RELEASE_PAGE</code>: the program built, the archive
+            packed, unpacked, and <code class="filename">tests/<wbr>app.sh</code> run
+            against it. A last step holds the name of the archive against
+            the one promised.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fresh</code></dt>
+<dd class="listitem"><p class="para">Six machines that have built nothing, each with three
+            files of the tree and the archive of its system: the
+            installer installs, <code class="filename">tests/<wbr>fresh.mjs</code> goes
+            from the installed command to a sentence saved in a book, the
+            installer removes it again
+            (<a class="xref" href="dev-release.html#dev-release-fresh">Section 24.5</a>). A leg that passes
+            hands on the checksums of what it proved.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">publish</code></dt>
+<dd class="listitem"><p class="para">only where it was asked for: lays out what was proved as
+            a release (<a class="xref" href="dev-release.html#dev-release-proved">Section 24.6.3</a>), writes its
+            text from what hangs on it, and starts the workflow of the
+            pages.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The jobs hand the page and the archives to each other as
+      artifacts of the run, kept three days. Its inputs:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 83%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">publish</code></td>
+<td class="entry">lay it out as a release named by day and commit.
+              Without it the run builds and proves and leaves nothing
+              behind: the way to try a change to the script or the
+              workflow.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">skip</code></td>
+<td class="entry">checks of the script a runner cannot run, by name:
+              <code class="envar">RELEASE_SKIP</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">without</code></td>
+<td class="entry">systems a release may be laid out without, where their
+              leg did not pass</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">only</code></td>
+<td class="entry">build these systems alone; with
+              <code class="literal">publish</code>, hang them on the release of
+              this commit, which must be there</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scaly</code></td>
+<td class="entry">the version of Scaly to build with; empty, the
+              newest</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="programlisting">
+<code class="language-sh">gh workflow run release                     <span class="c"># build and prove</span>
+gh workflow run release -f publish=<span class="n">true</span>     <span class="c"># ... and lay it out</span></code></pre>
+</section>
+<section id="dev-release-fresh" class="section">
+<h2 class="title"><span class="label">24.5. </span>The Installers, and a Machine That Built Nothing</h2>
+<p class="para"><span id="dev-release-fresh-indexterm-1" class="indexterm"></span><span id="dev-release-fresh-indexterm-2" class="indexterm"></span><span id="dev-release-fresh-indexterm-3" class="indexterm"></span><span id="dev-release-fresh-indexterm-4" class="indexterm"></span><code class="filename">install.sh</code> and
+      <code class="filename">install.ps1</code> at the top of the repository are
+      what a user runs (<a class="xref" href="install-application.html#program-install-does">Section 2.3, “What the Script Does” in <cite>Installation</cite></a>). Both do
+      the same, in the same order: find the system of the machine, not of
+      the shell; find the release, the newest or the one named; fetch the
+      archive and the checksum beside it, and refuse an archive without
+      one; unpack beside the place it goes to; <em class="emphasis">start the
+      program once</em> with <code class="option"><span class="nb">--v</span>ersion</code>; and only
+      then move the application before it aside and the new one into its
+      place. Nothing is changed outside the directory named. The line
+      that would put the command on the <code class="envar">PATH</code> is said, not
+      written anywhere.</p>
+<p class="para">For the workflow, and for anybody who wants to try an archive
+      before it is a release, <code class="envar">DAZY_INSTALL_BASE</code> names a
+      directory or an address where the archive and its checksum lie, in
+      place of the releases, and <code class="envar">DAZY_PREFIX</code> the directory
+      to install into. That is all the job <code class="literal">fresh</code>
+      needs to run the real installer against an archive that is not
+      published yet.</p>
+<p class="para"><code class="filename">tests/<wbr>fresh.mjs</code> then does what somebody
+      does who has just installed the editor. It needs node and nothing
+      else, no Scaly, no compiler. It checks that the program says what
+      it is; that started as a user starts it, at an empty directory with
+      no port named, it says an address; that the page, its modules, the
+      outfit with its stamp and the fonts of the machine are there; that
+      a request whose path this system would read otherwise than it is
+      written is not answered; that the handbooks are handed out, their
+      first page leading to the three books, with a page for every
+      place the page's help leads to, their style sheet and their
+      search; that the PDFs their first page names are the three of
+      this release, by the address of its files, where
+      <code class="filename made">VERSION</code> says a release, and
+      that it names none where it says a trial; that "begin a book
+      here" lays the outfit
+      and makes the book; that the book is opened by the core and set by
+      the engine with its copy; that a sentence typed into its paragraph
+      is saved and in the file; that the PDF is written beside it; and
+      that what the program kept for the user lies where this system
+      keeps such things, the file with its secret readable by the user
+      alone.</p>
+<p class="para">On Linux the installer runs once more in a container of the
+      oldest system promised, with no network: the program must start
+      there. On Windows it runs twice, as a file and piped into the
+      interpreter as the README says to run it.</p>
+</section>
+<section id="dev-release-rules" class="section">
+<h2 class="title"><span class="label">24.6. </span>What Must Hold</h2>
+<section id="dev-release-one-script" class="section">
+<h3 class="title"><span class="label">24.6.1. </span>Every Archive Is the Script's, Unchanged</h3>
+<p class="para">The workflow prepares machines and calls
+        <code class="filename">tools/<wbr>release.sh</code>. It does not build, pack or
+        rename anything itself. So an archive can be made, and a failure
+        of the release found, on a developer's machine with one command,
+        and what is wrong with a release is wrong in a file that has
+        tests. A step that seems to belong in the workflow, a file more
+        in the archive, another name, goes into the script, behind an
+        environment variable where only a build machine needs
+        it.</p>
+</section>
+<section id="dev-release-pinned" class="section">
+<h3 class="title"><span class="label">24.6.2. </span>A Release Is Built From the Pinned Commits and Nothing Else</h3>
+<p class="para"><code class="filename">tools<span class="nb">/p</span>ins</code> names dazzle
+        <em class="emphasis">and</em> pdf. The second is easy to forget, since
+        dazy never names the package: but the Scaly tool fetches the head
+        of a package's repository once and keeps it, so two machines
+        build the same dazzle with two pdfs, and a clean clone of dazzle
+        may not build at all with the pdf of the day. Both pins are
+        raised together where dazzle needs a newer pdf.</p>
+<p class="para">A pin is raised by hand, in a commit of its own, with the
+        three suites green at the new commits:
+        <code class="filename">tests/<wbr>run.sh</code>,
+        <code class="filename">tests/<wbr>web.sh</code>,
+        <code class="filename">tests/<wbr>app.sh</code>. The README says what the
+        editor needs of the engine and is changed in the same commit
+        where that moved. Held by the script, which refuses another
+        commit or a tree with changes, and by
+        <code class="filename made">VERSION</code>, which says the commits
+        in every archive.</p>
+</section>
+<section id="dev-release-proved" class="section">
+<h3 class="title"><span class="label">24.6.3. </span>What Is Laid Out Is What Was Proved, System by System</h3>
+<p class="para"><span id="dev-release-proved-indexterm-1" class="indexterm"></span>A release is not all or nothing. A machine for one system may
+        not be to be had on a given day; a job that no runner took is
+        given up after a quarter of an hour, and that leg fails alone.
+        The workflow is built around it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Everything that can be built on Linux is: the page, the
+            web archive, the books, the pages to try the editor on. The
+            scarce machines are asked for only where they must be, for
+            their two programs and their proofs.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">fresh</code> and <code class="literal">publish</code>
+            run where an earlier leg failed
+            (<code class="literal">!cancelled()</code>), and
+            <code class="literal">publish</code> decides by the artifacts
+            <code class="filename made">proved-<wbr><var class="replaceable">system</var></code>:
+            an archive whose proof did not pass is hung on no
+            release.</p>
+</li>
+<li class="listitem"><p class="para">A system that is neither proved nor named in
+            <code class="literal">without</code> stops the laying out; named there,
+            the release goes out lacking it, and its text names the
+            system. The installer finds no archive for that system and
+            says which release it asked
+            (<a class="xref" href="install-keeping.html#program-install-lacking">Section 4.2, “A Release Without an Archive for Your System” in <cite>Installation</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">The system is handed in by a run with
+            <code class="literal">only</code> at the tag of the release, so that
+            the commit and the workflow are those of the release:</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code class="language-sh">gh workflow run release --ref <span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span> \
+   -f only=darwin-arm64 -f publish=<span class="n">true</span></code></pre>
+<p class="para">Such a run does not build the page again. It takes the page
+        <em class="emphasis">out of</em> an archive of that release
+        (<b class="command">tools/<wbr>release.s<span class="nb">h --p</span>age<span class="nb">-f</span>rom</b>, which holds the
+        archive's first line of <code class="filename made">VERSION</code>
+        against the tree), so the system handed in has the page the
+        others have, to the byte. A release that systems were handed in
+        to stays what it was otherwise: it is not made the latest again,
+        and its text is written anew from what hangs on it.</p>
+<p class="para">Before a run with <code class="literal">without</code>, try "Re-run
+        failed jobs" on the run that lost a leg: what was built is kept
+        three days, and the release is then laid out whole.</p>
+</section>
+<section id="dev-release-matrix" class="section">
+<h3 class="title"><span class="label">24.6.4. </span>The Legs Come From the Plan, Not From Conditions on the Jobs</h3>
+<p class="para">Which systems a run builds is decided once, in
+        <code class="literal">plan</code>, which writes the matrix of the later
+        jobs as its output. The obvious other way, a fixed matrix and an
+        <code class="literal">if</code> on the job that asks the matrix whether
+        this leg is wanted, does not work: a job's condition is evaluated
+        before the matrix is expanded and cannot ask it. A new system is
+        a line in the list of <code class="literal">plan</code>, with its runner,
+        and a name in <code class="envar">SYSTEMS</code>.</p>
+</section>
+<section id="dev-release-oldest" class="section">
+<h3 class="title"><span class="label">24.6.5. </span>A Program Is Linked for the Oldest System Promised</h3>
+<p class="para"><span id="dev-release-oldest-indexterm-1" class="indexterm"></span>A program linked on a build machine asks for that machine's
+        system unless it is told otherwise. On Linux the program is
+        therefore built in a container of the oldest system the release
+        promises (glibc 2.34), and since that container has no node, the
+        tests against the unpacked archive run on the runner afterwards.
+        On macOS the script sets
+        <code class="envar">MACOSX_<wbr>DEPLOYMENT_<wbr>TARGET</code> to 13.0; without it the
+        program's least system is the build machine's. Held by the job
+        <code class="literal">fresh</code>, which installs in such a container
+        again.</p>
+</section>
+<section id="dev-release-one-source" class="section">
+<h3 class="title"><span class="label">24.6.6. </span>The Program Is One Source for Three Systems</h3>
+<p class="para">The six programs are built from the same
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>, and nothing in it is
+        decided when it is compiled: what differs between the systems is
+        asked at run time, and what is not in every C library lies in the
+        package <code class="filename">packages/<wbr>dazyhost/</code>. The program
+        started without <code class="option"><span class="nb">--p</span>age</code> takes the directory
+        <code class="filename made">page</code> beside itself, and
+        <code class="option"><span class="nb">--v</span>ersion</code> reads the first line of
+        <code class="filename made">VERSION</code> there: that is why the
+        starter on Windows can be the program's name alone, and why the
+        installers can try a program before they put it in place.
+        <a class="xref" href="dev-server.html">Chapter 18</a> has the rules.</p>
+</section>
+<section id="dev-release-web-names" class="section">
+<h3 class="title"><span class="label">24.6.7. </span>The Web Archive Is Flat and Its Names Stay</h3>
+<p class="para"><span id="dev-release-web-names-indexterm-1" class="indexterm"></span>Pages that embed the editor fetch the files of the web
+        archive by name, from wherever they unpacked it
+        (<a class="xref" href="pieces.html#pieces-files">Section 22.3, “The Files of a Document” in <cite>User's Guide</cite></a>). So the archive has no
+        directory, a file that was in it keeps its name, and what is new
+        lies beside the old: <code class="filename made">core.wasm</code>,
+        <code class="filename made">core.mjs</code>,
+        <code class="filename made">engine.wasm</code>,
+        <code class="filename made">engine.mjs</code>,
+        <code class="filename made">pages.mjs</code>,
+        <code class="filename made">wasi.mjs</code>,
+        <code class="filename made">library.mjs</code>,
+        <code class="filename made">dazzle.wasm</code> with
+        <code class="filename made">run.mjs</code>, the modules of
+        <code class="filename">web/</code>, the licences. A module that is renamed
+        or moved breaks pages nobody here can see, at their next update.
+        Nothing in the repository holds this but the list of files in the
+        script; a change to that list is looked at with this section in
+        mind (<a class="xref" href="dev-change.html#dev-change-host">Section 26.2</a>).</p>
+</section>
+<section id="dev-release-same-bytes" class="section">
+<h3 class="title"><span class="label">24.6.8. </span>What Is the Same Bytes, and What Is Not</h3>
+<p class="para"><span id="dev-release-same-bytes-indexterm-1" class="indexterm"></span><span id="dev-release-same-bytes-indexterm-2" class="indexterm"></span>The web archive is the same file wherever it is packed from
+        the same files. It is written by a few lines of python in the
+        script, entry by entry: the names in their order, each with the
+        time of the commit and the same rights, nothing of the machine in
+        it. The usual program for the job stamps the time of the build
+        into every entry, and two builds of one commit were two files.
+        The script then says the checksum of every file in the archive,
+        so two machines that built another archive see which file is
+        another.</p>
+<p class="para">The files themselves are the same from one Linux machine to
+        another. They are <em class="emphasis">not</em> the same between Linux
+        and a Mac: the four files of WebAssembly have the same sizes of
+        code and data and differ in two places. The Scaly tool hands the
+        C objects of a package to the linker in the order the directory
+        lists them, which differs between file systems, so a handful of
+        functions stand in another order and every call to them has
+        another index. And the libraries of the wasi-sdk carry debug
+        sections with paths of the machine the SDK itself was built on,
+        which differ between its builds for the two systems. Neither is
+        dazy's; objects handed over in the order of their names, and a
+        build without the debug sections, would make the files one. Until
+        then the web archive of a release is the one the Linux machine of
+        the workflow built, and a developer who builds it on a Mac has
+        the same editor and another checksum.</p>
+<p class="para">The archives of the application are not written to be the
+        same twice: they hold the times of their build. What holds them
+        is the checksum beside each, published with it and checked by
+        the installer, and the chain of the workflow:
+        <code class="literal">publish</code> hangs a file on the release only where
+        the proof of its system is there, and holds it once more against
+        the checksum beside it before it does.</p>
+</section>
+<section id="dev-release-book" class="section">
+<h3 class="title"><span class="label">24.6.9. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</h3>
+<p class="para"><span id="dev-release-book-indexterm-1" class="indexterm"></span>A PDF holds the fonts of the machine it is set on. The
+        stylesheets ask for Times New Roman, Arial and Courier New, and
+        where those are not the engine takes the Liberation fonts, which
+        have their widths, with DejaVu for a character those have not.
+        The books of a release are set on the Linux machine of the
+        workflow with the system's own packages of those fonts, so what
+        is published embeds only fonts whose licence allows it.
+        <code class="envar">RELEASE_<wbr>BOOK_<wbr>FONTS</code> names a pattern one of the
+        fonts of each book must match; a machine whose fonts did not
+        come stops there instead of handing out books in the fourteen
+        standard fonts of a PDF. The output says the pages and the fonts
+        of each book.</p>
+<p class="para">Three consequences. The pages of a released book are other
+        than those the same sources give on a Mac with its own fonts: a
+        page number quoted from one does not hold for the other. Only an
+        <em class="emphasis">error</em> of the engine stops the script; what
+        the engine says otherwise, of a font it took in place of another,
+        is shown in the output and is for whoever lays the release out to
+        read. And a release names the books of the set one by one in
+        three places: in the list <code class="varname">BOOKS</code> of
+        <code class="filename">tools/<wbr>release.sh</code>, in the job
+        <code class="literal">publish</code> of the workflow, and where the
+        handbooks are held -- the same list of the script again, by
+        which it looks for the address of each PDF in the first page
+        of the handbooks, and the IDs of the three books in
+        <code class="filename">tests/<wbr>help.mjs</code> and
+        <code class="filename">tests/<wbr>fresh.mjs</code>, which look for a link to
+        each in that page. The script stops where the set has a book
+        its list has not, so that a book added to the set cannot be
+        left off a release without a word. The workflow's list and the
+        two tests follow by hand: a book the workflow does not name
+        hangs on no release, and one the tests do not name is not
+        looked for. <a class="xref" href="dev-books.html#dev-books-adding">Section 25.9</a> has the places
+        outside a release.</p>
+</section>
+<section id="dev-release-pages-start" class="section">
+<h3 class="title"><span class="label">24.6.10. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</h3>
+<p class="para">A release made with the token of a workflow starts no other
+        workflow: that is the platform's guard against loops. And a
+        workflow triggered by the event of a release would run at the
+        release's tag, which the environment of the pages does not take
+        deployments from. So <code class="literal">publish</code> dispatches the
+        other workflow itself as its last step, and that workflow has no
+        trigger but being dispatched. Where the dispatch fails the run
+        says so, and the pages are started by hand.</p>
+</section>
+<section id="dev-release-unsigned" class="section">
+<h3 class="title"><span class="label">24.6.11. </span>The Programs Are Not Signed</h3>
+<p class="para"><span id="dev-release-unsigned-indexterm-1" class="indexterm"></span>No certificate says who built the programs. The checksum
+        beside an archive says only that it is the file the workflow
+        published. Installed by the scripts, the program starts, because
+        what the scripts fetch is not marked as come from the web; an
+        archive fetched with a browser is marked, and the README says
+        what a user then does on each system.</p>
+<p class="para">A signed release would need three things in the workflow
+        that are not there. A certificate of the platform's kind for
+        each, as a secret of the repository available to the legs of that
+        system. A step <em class="emphasis">in the script</em> between
+        building the program and packing the archive, since the archive
+        is packed, its checksum written and its content tested in one
+        run of <code class="filename">tools/<wbr>release.sh</code>, and a signature
+        laid on afterwards would change the file under its checksum. And,
+        for macOS, the round to the platform's notary service before the
+        archive is proved, so that <code class="literal">fresh</code> proves the
+        file that is published. The proofs themselves would stay as they
+        are.</p>
+</section>
+</section>
+<section id="dev-release-site" class="section">
+<h2 class="title"><span class="label">24.7. </span>The Pages to Try It On</h2>
+<p class="para"><span id="dev-release-site-indexterm-1" class="indexterm"></span><span id="dev-release-site-indexterm-2" class="indexterm"></span>The second workflow,
+      <code class="filename">.github/<wbr>workflows/<wbr>pages.yml</code>, builds static
+      pages on which the editor runs in a browser with nothing installed
+      (<a class="xref" href="install-what.html#install-what-try">Section 1.4, “Looking Before Installing” in <cite>Installation</cite></a>) and hands them to GitHub Pages. It builds the engine from dazzle
+      at the pins, as a release does, takes the books of the newest
+      release where that has them, and runs
+      <code class="filename">tools/<wbr>site.sh</code>, which writes:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">index.html</code></dt>
+<dd class="listitem"><p class="para">the start page, from
+            <code class="filename">site<span class="nb">/i</span>ndex.html</code>, with two marks filled
+            in: where the books are, and the commit the pages were built
+            from;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">letter/</code></dt>
+<dd class="listitem"><p class="para">the sample page as its own script builds it, with the
+            letter of the tests;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">book/</code></dt>
+<dd class="listitem"><p class="para">a small book in DocBook
+            (<code class="filename">site<span class="nb">/b</span>ook/<wbr>book.xml</code>) with a copy of the
+            outfit beside it, on the application's page without the
+            program: <code class="filename">app<span class="nb">/p</span>age/<wbr>index.html</code> with
+            <code class="filename">site<span class="nb">/b</span>ook/<wbr>book.mjs</code> in the place of its
+            module, and of the page's modules those that one imports,
+            found by reading the imports;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy<span class="nb">-i</span>nstall.pdf</code>,
+          <code class="filename made">dazy<span class="nb">-u</span>ser.pdf</code>,
+          <code class="filename made">dazy<span class="nb">-d</span>eveloper.pdf</code></dt>
+<dd class="listitem"><p class="para">the three books of the release, where
+            <code class="envar">SITE_BOOKS</code> names the directory they lie
+            in.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Two rules hold these pages. Every address in them is relative:
+      they are served under a path and not at the top of a host, and the
+      script searches what it wrote for an address that begins with a
+      slash and fails on one. And no server answers anything but files:
+      what the application asks its program for, the pages do
+      without.</p>
+<p class="para">To look at the site as it will lie, serve the directory under
+      the path it will have. Any static server does for a look. A driver
+      that opens a page again and again should not use the small server
+      that comes with python: it has a short backlog, answers some
+      requests for modules with nothing, and the page stays at "loading"
+      for a reason that is not in the page.</p>
+</section>
+<section id="dev-release-tests" class="section">
+<h2 class="title"><span class="label">24.8. </span>The Tests That Hold It</h2>
+<p class="para">A release is held by the suites the script runs
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>) and by the workflow itself: every
+      run without <code class="literal">publish</code> is a test of the whole way,
+      and costs nothing but machine time. <code class="filename">tests/<wbr>app.sh</code>
+      with <code class="envar">DAZY_APP</code> and <code class="filename">tests/<wbr>fresh.mjs</code>
+      can both be run by hand against an unpacked archive:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZY_APP=unpacked/dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-darwin-arm64 tests/app.sh
+node tests/fresh.mjs unpacked/dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-darwin-arm64/dazy \
+     unpacked/dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-darwin-arm64 work</code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-release.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part VI. Releases and the Books</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 25. How These Books Are Made</span></a></nav>
+</footer>
+</body>
+</html>

@@ -48,7 +48,7 @@
             .live-source { max-height: 220px; }
         }
         @media (max-width: 560px) { .live-desk { padding: 10px; } }
-        /* what the view makes (see The dazy Book, "The Pieces") */
+        /* what the view makes (see the User's Guide of The dazy Book, "The Pieces") */
         .dazy-page { position: relative; background: #fff; cursor: text; line-height: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
         .dazy-caret { position: absolute; width: 1.5px; margin-left: -0.75px; background: #000; pointer-events: none; visibility: hidden; scroll-margin: 96px; }
         .dazy-focused .dazy-caret { visibility: visible; animation: dazy-blink 1.06s steps(1) infinite; }
@@ -77,7 +77,7 @@
             <a href="types/">Your document type</a>
             <a href="embed/">In your page</a>
             <a href="install/">Install</a>
-            <a href="book/">Book</a>
+            <a href="book/">Handbooks</a>
             <span class="sep" aria-hidden="true"></span>
             <a href="../dazzle/">dazzle</a>
         </nav>
@@ -222,22 +222,49 @@
             <div class="fact"><b>1.8 s</b><span>for the PDF of a book of 314 pages: 15 MB with the fonts in it, byte for byte what the engine writes from the saved files.</span></div>
             <div class="fact"><b>412</b><span>elements has DocBook 5.2.1 as dazy reads it. Each has a rule of its own in the stylesheets.</span></div>
             <div class="fact"><b>6</b><span>systems have an archive: macOS, Linux and Windows, each on arm64 and on x64.</span></div>
-            <div class="fact"><b>3.3 MB</b><span>is about what the archive for one system weighs: the program, the editor, the engine, the outfit for DocBook.</span></div>
+            <div class="fact"><b>4.2 MB</b><span>is about what the archive for one system weighs: the program, the editor, the engine, the outfit for DocBook, the three handbooks.</span></div>
         </div>
-        <p class="facts-note">The times are those the <a href="https://github.com/rschleitzer/dazy#readme">README</a> states, with the tests that hold them. The sizes are those of the release of 2026-12-26.</p>
+        <p class="facts-note">The times are those the <a href="https://github.com/rschleitzer/dazy#readme">README</a> states, with the tests that hold them. The sizes are those of the release of 2026-12-29.</p>
     </section>
 
-    <section aria-labelledby="book">
-        <p class="section-label" id="book">The book</p>
-        <h2>The dazy Book</h2>
-        <p>Some 275 pages, a first draft, in four parts: the editor for an author, from starting it to writing the PDF; setting DocBook, with every parameter of the stylesheets; a document type of your own, with hints and handles; and the editor as a control in another page, command by command. The appendices list the keys, the vocabulary of the hints, the program's options, and what is not there. The examples were run as they are printed.</p>
-        <p>The book is a DocBook document, written in dazy and set by the outfit it describes. Its pages on this site are the same document, written as HTML by the same stylesheets.</p>
-        <p><a class="tag" href="book/">Read it here</a><a class="tag" href="book/dazy-book.pdf">The book as PDF</a><a class="tag" href="book/index-index.html">Its index</a></p>
+    <section aria-labelledby="handbooks">
+        <p class="section-label" id="handbooks">Handbooks</p>
+        <h2 id="book">The dazy Book</h2>
+        <p>The handbooks of dazy are one DocBook document, a set of books, written in dazy and set by the outfit it describes. Their pages on this site are the same document, written as HTML by the same stylesheets, and the box at the head of a page searches the indexes of all of them. The examples were run as they are printed. All of it is a first draft.</p>
+        <!-- handbooks: written by docs/books.sh -->
+        <div class="handbooks">
+            <article class="handbook">
+                <h3><a href="book/book-install.html">Installation</a></h3>
+                <p class="handbook-sub">Getting dazy onto a machine, and keeping it working</p>
+                <p>How dazy gets onto a machine and into a page: the releases and the systems there is an archive for, the two scripts that install the application, installing it by hand, what the program keeps and reads for you, dictionaries, hyphenation patterns and fonts, a newer release, and taking dazy away again; and the archive with the editor for whoever puts it into a page of their own.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-install.html">Read it here</a><a class="tag" href="book/index-install.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazy-install.pdf">PDF</a><span class="handbook-size">19 pages, 943 kB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-user.html">User&#x27;s Guide</a></h3>
+                <p class="handbook-sub">Editing XML documents on the page they are printed as</p>
+                <p>The manual of dazy, in four parts: for authors who write on its pages, for whoever sets DocBook with the stylesheets dazy brings, for whoever prepares a document type of their own for the editor, and for whoever puts the editor into a page of their own. The appendices are the reference: the keys, the hints a document type gives, the local program, and what is not here.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-user.html">Read it here</a><a class="tag" href="book/index-index.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazy-user.pdf">PDF</a><span class="handbook-size">273 pages, 8.6 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-developer.html">Developer&#x27;s Guide</a></h3>
+                <p class="handbook-sub">How dazy is made, for whoever changes it</p>
+                <p>How dazy is built, and why it is built so: the package that holds a document, the modules of a page, the application, the outfit for DocBook, a release, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it: the rules that break when the obvious is done, each with the test that holds it.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazy-developer.pdf">PDF</a><span class="handbook-size">289 pages, 11.4 MB</span></span></span></li>
+                </ul>
+            </article>
+        </div>
+        <p class="handbooks-all"><a class="tag" href="book/">All of them, with their contents</a></p>
+        <!-- /handbooks -->
     </section>
 
     <section aria-labelledby="not">
         <p class="section-label" id="not">Not here</p>
-        <p>dazy is young. Its record says for every capability what is missing, and the book collects those statements in an appendix. The ones you would meet first:</p>
+        <p>dazy is young. Its record says for every capability what is missing, and the User's Guide collects those statements in an appendix. The ones you would meet first:</p>
         <ul class="plain not-here" style="margin-top:14px">
             <li>Tables have no cells that span rows or columns, and no command sets the width of a column.</li>
             <li>No command places a figure or an equation. A formula in MathML is set, and comes and goes as a whole.</li>
@@ -248,12 +275,13 @@
             <li>The modules for a page of your own have no version and no written promise of compatibility.</li>
             <li>No screen reader has yet read what the editor says beside its pages.</li>
         </ul>
-        <p class="muted" style="margin-top:14px">The whole list: <a href="book/not-here.html">What Is Not Here</a> in the book, and the <a href="https://github.com/rschleitzer/dazy#readme">README</a>, capability by capability.</p>
+        <p class="muted" style="margin-top:14px">The whole list: <a href="book/not-here.html">What Is Not Here</a> in the User's Guide, and the <a href="https://github.com/rschleitzer/dazy#readme">README</a>, capability by capability.</p>
     </section>
 
     <section aria-labelledby="source">
         <p class="section-label" id="source">Where it comes from</p>
         <p>dazy is written in <a href="../scaly/">Scaly</a>, built for WebAssembly and drawn on a canvas. The pages are set by <a href="../dazzle/">dazzle</a>, the DSSSL engine. It is free software under the MIT License. The name is spoken like “daisy”.</p>
+        <p>How it is made, what must hold in each of its pieces and how a change is made is the subject of the <a href="book/book-developer.html">Developer's Guide</a>, from <a href="book/dev-building.html">building it</a> to <a href="book/dev-change.html">a change</a>.</p>
         <p><a class="tag" href="https://github.com/rschleitzer/dazy">Source on GitHub</a><a class="tag" href="https://github.com/rschleitzer/dazy/releases/latest">The newest release</a></p>
     </section>
 </div>

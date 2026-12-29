@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9. The Core in a Page – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="next" href="dev-engine.html" title="Chapter 10. The Engine">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 9. The Core in a Page</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-engine.html" title="Chapter 10. The Engine"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-core" class="chapter">
+<h1 class="title"><span class="label">Chapter 9. </span>The Core in a Page</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-core.html#dev-core-library"><span class="label">9.1. </span>A Library, Not a Program</a></li>
+<li class="section"><a href="dev-core.html#dev-core-class"><span class="label">9.2. </span>The Class <code class="classname">Core</code></a></li>
+<li class="section"><a href="dev-core.html#dev-core-hold"><span class="label">9.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-core.html#dev-core-turn"><span class="label">9.3.1. </span>An Answer That Takes Several Calls Is One Turn</a></li>
+<li class="section"><a href="dev-core.html#dev-core-order"><span class="label">9.3.2. </span>A Command Is Many Turns, and Nothing Orders Them but the Caller</a></li>
+<li class="section"><a href="dev-core.html#dev-core-microtasks"><span class="label">9.3.3. </span>The Core Answers in Microtasks, Not in Tasks</a></li>
+<li class="section"><a href="dev-core.html#dev-core-said"><span class="label">9.3.4. </span>The Library's Text Is Read Before the Next Call</a></li>
+<li class="section"><a href="dev-core.html#dev-core-trap"><span class="label">9.3.5. </span>A Call That Ends the Library Throws, and the Document Is Gone</a></li>
+<li class="section"><a href="dev-core.html#dev-core-slots"><span class="label">9.3.6. </span>The Eight Slots Are Given Out</a></li>
+<li class="section"><a href="dev-core.html#dev-core-typed"><span class="label">9.3.7. </span><code class="methodname">Core.typed</code> and <code class="methodname">Core.changed</code> Count as the Parser Counts</a></li>
+<li class="section"><a href="dev-core.html#dev-core-xml"><span class="label">9.3.8. </span>What <code class="methodname">Core.xml</code> Writes Is Counted by Others</a></li>
+<li class="section"><a href="dev-core.html#dev-core-one"><span class="label">9.3.9. </span>One Document Is Open, and Opening Closes</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-core.html#dev-core-tests"><span class="label">9.4. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-core-indexterm-1" class="indexterm"></span>A page does not link the package: it loads a WebAssembly module and
+    calls it. <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> is that module's source, a
+    session of the package asked in numbers, and
+    <code class="filename">web<span class="nb">/c</span>ore.mjs</code> is the class
+    <code class="classname">Core</code> that a page holds it with. This chapter says
+    how the two are made, what crosses between them and how, and the rules
+    that every module above them relies on. What a host calls is listed in
+    <a class="xref" href="editor-api.html">Chapter 23, “The Editor Without a Screen” in <cite>User's Guide</cite></a> and <a class="xref" href="host.html">Chapter 25, “Documents, Rules and Files of a Host” in <cite>User's Guide</cite></a>; what the
+    session behind the calls does is <a class="xref" href="dev-session.html">Chapter 7</a>.</p>
+<section id="dev-core-library" class="section">
+<h2 class="title"><span class="label">9.1. </span>A Library, Not a Program</h2>
+<p class="para"><span id="dev-core-library-indexterm-1" class="indexterm"></span><span id="dev-core-library-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/b</span>uild.sh</code> builds
+      <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> with <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --t</span>arge<span class="nb">t
+      w</span>asm32-<wbr>wasip<span class="nb">1 --l</span>ibrar<span class="nb">y --r</span>elease</b> into
+      <code class="filename made">core.wasm</code> and copies beside it
+      <code class="filename">web<span class="nb">/c</span>ore.mjs</code>, the modules that need no screen,
+      and two files of the Scaly installation's standard library:
+      <code class="filename made">library.mjs</code> and
+      <code class="filename made">wasi.mjs</code>. A library has no
+      <code class="function">main</code>: the page makes one instance of it
+      (<code class="classname">Library</code> of
+      <code class="filename made">library.mjs</code>), and every procedure of
+      the source that is marked <code class="literal">extern</code> and has a body is
+      an export the page calls by name. What the module holds in its
+      globals it still holds at the next call; that is the whole of how a
+      document stays open.</p>
+<p class="para">The source has four globals that matter: the session
+      (<code class="varname">session</code>) with the page of memory it lives on
+      (<code class="varname">home</code>), the text the library last said
+      (<code class="varname">said</code>, on a page of its own), and the shelf of
+      spelling dictionaries, which stays when a document is closed. Below
+      them come some 190 routines, every one a few lines long: it answers
+      -2 or an empty text where no document is open and otherwise hands
+      its arguments to one method of <code class="classname">Session</code>. Nothing is decided in
+      this file. A behaviour that seems to belong here belongs in the
+      package, where <code class="filename">tests/<wbr>run.sh</code> can hold it without
+      a page.</p>
+<p class="para">Three conventions carry everything across:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Numbers</dt>
+<dd class="listitem"><p class="para">A node is a number, -1 is "none", -2 "no document is
+            open". A step answers 1 when it was taken and 0 when it was
+            refused; why, the routines
+            <code class="function">dazy_refused_<wbr>reason</code>,
+            <code class="function">dazy_refused_<wbr>detail</code>,
+            <code class="function">dazy_refused_node</code> and
+            <code class="function">dazy_refused_said</code> say afterwards. The
+            first argument of a step is who asks: 0 the user, who is kept
+            out of what the rules protect, anything else the host.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text from the page</dt>
+<dd class="listitem"><p class="para">A name, a text or a path is laid into the module's memory
+            for one call (<code class="methodname">Library.put</code>) and
+            crosses as an address and a length; the routine makes a
+            <code class="classname">String</code> of it
+            (<code class="function">given</code>) and reads it during the
+            call.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text from the library</dt>
+<dd class="listitem"><p class="para">A routine that answers text answers the address of what
+            <code class="function">say</code> laid on the page
+            <code class="varname">out</code>; its length is asked with
+            <code class="function">dazy_length</code>. The text stands until the
+            next routine that answers text is called, which releases the
+            page and takes a new one.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A list crosses as lines: one record a line, its fields parted by
+      tabs or blanks, and <code class="filename">web<span class="nb">/c</span>ore.mjs</code> splits them
+      again (<code class="methodname">Core.children</code>,
+      <code class="methodname">Core.catalogue</code>,
+      <code class="methodname">Core.spell_<wbr>wrong</code>). There is no JSON on this
+      border and no structure in memory that both sides know.</p>
+</section>
+<section id="dev-core-class" class="section">
+<h2 class="title"><span class="label">9.2. </span>The Class <code class="classname">Core</code></h2>
+<p class="para"><span id="dev-core-class-indexterm-1" class="indexterm"></span><span id="dev-core-class-indexterm-2" class="indexterm"></span>Every public method of <code class="classname">Core</code> is one of three
+      shapes, and the three private helpers say which:</p>
+<pre class="programlisting">
+<code class="language-javascript">#ask(routine, numbers, texts)   <span class="c">// one call, answers a number</span>
+#said(routine, numbers, texts)  <span class="c">// one call and dazy_length: answers a text</span>
+#one(<span class="k">async</span> () =&#62; { ... })       <span class="c">// several #call()s that are one answer</span></code></pre>
+<p class="para"><code class="methodname">Core.#call</code> is the call itself: it waits
+      for the instance, lays the texts, calls the routine and throws if the
+      call ended the library. <code class="methodname">Core.#ask</code> and
+      <code class="methodname">Core.#said</code> wrap it in
+      <code class="methodname">Core.#one</code>, which queues what it is given
+      behind whatever was asked before
+      (<a class="xref" href="dev-core.html#dev-core-turn">Section 9.3.1</a>).</p>
+<p class="para">The methods come in the groups the source's comments name. The
+      ones the modules above lean on most:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Group</th>
+<th class="entry" scope="col">What it is for</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the document, read (<code class="methodname">Core.kind</code>, <code class="methodname">Core.parent</code>, <code class="methodname">Core.first</code>, <code class="methodname">Core.next</code>, <code class="methodname">Core.units</code>, <code class="methodname">Core.xml</code>)</td>
+<td class="entry">walking the tree node by node; the document as text for the engine</td>
+</tr>
+<tr class="row"><td class="entry">places (<code class="methodname">Core.keep</code>, <code class="methodname">Core.kept</code>, <code class="methodname">Core.forget</code>)</td>
+<td class="entry">eight slots, each a place the core carries through every step, taken, taken back or taken again</td>
+</tr>
+<tr class="row"><td class="entry">origins (<code class="methodname">Core.element_node</code>, <code class="methodname">Core.element_<wbr>index</code>, <code class="methodname">Core.own_<wbr>place</code>, <code class="methodname">Core.own_<wbr>before</code>, <code class="methodname">Core.edge</code>)</td>
+<td class="entry">between what the engine says of a page (an element by its index, a character among its own) and a place of the tree</td>
+</tr>
+<tr class="row"><td class="entry">moving (<code class="methodname">Core.move</code>, <code class="methodname">Core.move_<wbr>resting</code>, <code class="methodname">Core.move_<wbr>block</code>, <code class="methodname">Core.step_<wbr>between</code>, <code class="methodname">Core.leave</code>)</td>
+<td class="entry">a place one step on, and what the step crossed</td>
+</tr>
+<tr class="row"><td class="entry">commands (<code class="methodname">Core.type</code>, <code class="methodname">Core.erase</code>, <code class="methodname">Core.break_<wbr>paragraph</code>, <code class="methodname">Core.paste</code>, <code class="methodname">Core.mark</code>, <code class="methodname">Core.make</code> and the commands of lists, sections, tables)</td>
+<td class="entry">what a hand does, each taken whole or refused whole, over the selection in slots 0 and 1</td>
+</tr>
+<tr class="row"><td class="entry">what changed (<code class="methodname">Core.typed</code>, <code class="methodname">Core.typed_<wbr>begin</code>, <code class="methodname">Core.changed</code>, <code class="methodname">Core.touched</code>)</td>
+<td class="entry">what an engine that keeps its pages is told, and which file a step was written into</td>
+</tr>
+<tr class="row"><td class="entry">back and again (<code class="methodname">Core.group</code>, <code class="methodname">Core.undo</code>, <code class="methodname">Core.redo</code>, <code class="methodname">Core.revoke</code>)</td>
+<td class="entry">the history in groups of steps</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-core-class-indexterm-3" class="indexterm"></span>An element has two numbers, and most mistakes at this border
+      confuse them. Its <em class="emphasis">node</em> is its number in the
+      tree: it stays the same while the document is open, through every
+      step, and is what every method of <code class="classname">Core</code> takes
+      unless it says otherwise. Its <em class="emphasis">index</em> is its
+      place in the order of the document, counted from 0 over the start
+      tags: it is what the engine knows, because the engine reads the
+      document as text, and it is another number as soon as an element
+      comes in or goes before it.
+      <code class="methodname">Core.element_node</code> and
+      <code class="methodname">Core.element_<wbr>index</code> turn one into the other.
+      Whatever is read from a page is an index and is good for the pages
+      it was read from; whatever is kept from one command to the next is
+      a node, or a place in a slot.</p>
+<p class="para">A place is a holder (a node: the document or an element) and an
+      offset in the units of its content, where a character of the
+      holder's own texts counts one and a child element counts one. Beside
+      it the origins count an element's <em class="emphasis">own characters</em>:
+      the characters of its texts alone, its child elements passed over,
+      which is how the engine names a character
+      (<a class="xref" href="dev-engine.html#dev-engine-description">Section 10.2</a>).
+      <code class="methodname">Core.own_<wbr>place</code> makes a place of such a
+      count and <code class="methodname">Core.own_<wbr>before</code> the count of a
+      place.</p>
+<p class="para">To add a call: write the method in the package and test it
+      there; add a routine to <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> that
+      answers -2 or an empty text without a session and otherwise calls
+      it; add a method to <code class="classname">Core</code> through
+      <code class="methodname">Core.#ask</code> or
+      <code class="methodname">Core.#said</code>, with a comment that says what
+      it answers, since this file is what the modules above read. An
+      answer that needs two routines is written with
+      <code class="methodname">Core.#one</code> and
+      <code class="methodname">Core.#call</code>, never with two public
+      methods.</p>
+</section>
+<section id="dev-core-hold" class="section">
+<h2 class="title"><span class="label">9.3. </span>What Must Hold</h2>
+<section id="dev-core-turn" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>An Answer That Takes Several Calls Is One Turn</h3>
+<p class="para"><span id="dev-core-turn-indexterm-1" class="indexterm"></span>Many answers are more than one call of the library: a text is its
+        address and then its length; a step is the step and then what it
+        crossed (<code class="methodname">Core.move</code>); a file is its text,
+        its length and whether it is still of the document
+        (<code class="methodname">Core.file_<wbr>written</code>);
+        <code class="methodname">Core.typed</code> is six calls. Each of them
+        runs inside <code class="methodname">Core.#one</code>, which chains what
+        it is given onto one promise, so that nothing else is asked of
+        the library between the first call and the last.</p>
+<p class="para">The reason is that every call is awaited, and a page has more
+        than one thing asking: a bar asks for its state while a document
+        is saved, a panel reads the structure while a key is typed.
+        Without the turn, a second question between "where does the text
+        lie" and "how long is it" replaced the text, and the first
+        asker read the length of another answer. That happened: the bar
+        asked for its state while the page read the files it had just
+        opened, the page then held a wrong text as "what lies on the
+        disk", and every save was refused.</p>
+<p class="para">So a new method that makes more than one call is written as
+        one function handed to <code class="methodname">Core.#one</code> and
+        uses <code class="methodname">Core.#call</code> inside it. Calling
+        <code class="methodname">Core.#ask</code> or a public method from inside
+        such a function waits for the turn it is in and never returns.
+        No test under node sees a missing turn, because a test awaits
+        every call before it makes the next; it shows in a page, under
+        load.</p>
+<p class="para">Not every answer of several calls is one turn.
+        <code class="methodname">Core.kept</code> (the holder, then the offset),
+        <code class="methodname">Core.unit</code> and
+        <code class="methodname">Core.edge</code> (a number, then what the
+        routine left in a global of the library),
+        <code class="methodname">Core.refusal</code> and
+        <code class="methodname">Core.source</code> ask in turns of their own,
+        one behind the other. They are whole only because whoever calls
+        them is ordered by the rule of the next section. Whoever calls
+        one of them from outside that order, or adds a method of their
+        kind, puts it into one turn first.</p>
+</section>
+<section id="dev-core-order" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>A Command Is Many Turns, and Nothing Orders Them but the Caller</h3>
+<p class="para">The turn of <a class="xref" href="dev-core.html#dev-core-turn">Section 9.3.1</a> makes one answer
+        whole. It does not make a command whole. A command of the editor
+        asks the core dozens of things (where the caret is, what stands
+        before it, a step, the caret again), and a second command started
+        between them finds the caret where the first has not put it yet.
+        <code class="classname">Core</code> has no notion of a command and cannot
+        prevent this.</p>
+<p class="para">The order is therefore made one level up: whatever a page
+        asks of an editor goes through <code class="methodname">View.run</code>
+        (<a class="xref" href="dev-view.html#dev-view-turn">Section 13.5.1</a>), and a program without a view
+        awaits each command before it gives the next
+        (<a class="xref" href="editor-api.html#editor-api-order">Section 23.12, “One Command After the Other” in <cite>User's Guide</cite></a>). A module that calls
+        <code class="classname">Core</code> directly from a listener, beside the
+        view, is correct in every test and wrong in a page.</p>
+</section>
+<section id="dev-core-microtasks" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>The Core Answers in Microtasks, Not in Tasks</h3>
+<p class="para"><span id="dev-core-microtasks-indexterm-1" class="indexterm"></span>The library runs in the page's own thread, and a call of it
+        returns at once; what makes a method of
+        <code class="classname">Core</code> asynchronous is only the promise
+        around it. Its answers therefore arrive as microtasks, and
+        microtasks run before the browser goes on with the event it is
+        delivering. Everything a key's first listener starts, however
+        many awaits long, has finished before the same key reaches the
+        next listener.</p>
+<p class="para">What goes wrong: a listener on <code class="literal">keydown</code>
+        asks the core, builds a card or a menu from the answer and gives
+        it the focus; the key that asked for it is still on its way and
+        is then delivered to the new thing as well. A card opened by the
+        Enter key received that same Enter key and took its first row. A
+        key that opens something must stop there
+        (<code class="literal">preventDefault</code>, and
+        <code class="literal">stopPropagation</code> where another listener would
+        act on it), or open it from a task
+        (<code class="function">setTimeout</code>).</p>
+<p class="para">Under node nothing delivers a key through listeners, so no
+        test holds this. It is one of the reasons a change to a panel is
+        tried in a browser (<a class="xref" href="dev-view.html#dev-view-browser">Section 13.5.14</a>).</p>
+</section>
+<section id="dev-core-said" class="section">
+<h3 class="title"><span class="label">9.3.4. </span>The Library's Text Is Read Before the Next Call</h3>
+<p class="para">What <code class="function">say</code> laid on its page is released
+        by the next routine that answers text. On the page's side
+        <code class="methodname">Core.#said</code> copies the text out
+        (<code class="methodname">Library.text</code>) inside the same turn, and
+        <code class="methodname">Core.file_<wbr>bytes</code> copies the bytes
+        (<code class="literal">.slice()</code>), because
+        <code class="methodname">Library<wbr>.bytes</code> is a view of the module's
+        memory and is another thing after the next call, or detached
+        when the memory grows.</p>
+<p class="para">Two routines use what the call before said and are called
+        through <code class="methodname">Core.#text</code>:
+        <code class="function">dazy_attribute</code> and
+        <code class="function">dazy_mark_<wbr>value</code> answer a number, and the
+        value is "what that call said". They are the pattern for an
+        answer that is "none" or a text; a new one is written the same
+        way, inside one turn.</p>
+</section>
+<section id="dev-core-trap" class="section">
+<h3 class="title"><span class="label">9.3.5. </span>A Call That Ends the Library Throws, and the Document Is Gone</h3>
+<p class="para">A trap or a panic of the Scaly program leaves the instance
+        where it stopped. <code class="classname">Library</code> drops it and
+        answers a status that is not 0;
+        <code class="methodname">Core.#call</code> throws
+        "<var class="replaceable">routine</var> ended the library". The next
+        call would get a fresh instance, whose globals are as the source
+        writes them: no session, no dictionaries. Nothing in
+        <code class="filename">web/</code> recovers from this, on purpose: the
+        document that was open cannot be had back, and an editor that
+        went on would show pages of a document the core no longer
+        holds.</p>
+<p class="para">For the developer this means that a panic in the package is
+        never a refused step. A routine that can fail answers so in a
+        number; a bounds error in the package ends the session of every
+        user who meets it. <code class="classname">Check</code> draws its steps
+        by chance for that reason (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+<section id="dev-core-slots" class="section">
+<h3 class="title"><span class="label">9.3.6. </span>The Eight Slots Are Given Out</h3>
+<p class="para"><span id="dev-core-slots-indexterm-1" class="indexterm"></span>A place kept with <code class="methodname">Core.keep</code> is moved by
+        the core with every step; it is the only way to hold a place
+        across a change. There are eight slots and no owner is written
+        into the core, so the modules share them by agreement:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Slot</th>
+<th class="entry" scope="col">Name</th>
+<th class="entry" scope="col">Whose</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0, 1</td>
+<td class="entry"><code class="constant">ANCHOR</code>, <code class="constant">FOCUS</code></td>
+<td class="entry">the selection: the core's own commands read them, the editor sets them</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><code class="constant">SCOUT</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ditor.mjs</code>: a place to look around with, forgotten before the method returns</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry"><code class="constant">LINK</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/e</span>ditor.mjs</code>: where the text of a link began while it is put in (<a class="xref" href="dev-editor.html#dev-editor-carries">Section 12.6.13</a>)</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry"></td>
+<td class="entry">free</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry"></td>
+<td class="entry">the session's own while one of its commands over the selection runs: a cursor (<a class="xref" href="dev-session.html#dev-session-slots">Section 7.13.24</a>)</td>
+</tr>
+<tr class="row"><td class="entry">6, 7</td>
+<td class="entry"><code class="constant">FROM</code>, <code class="constant">TO</code></td>
+<td class="entry"><code class="filename">web<span class="nb">/t</span>erms.mjs</code>: the ends of a range while its terms come in (<a class="xref" href="dev-index.html">Chapter 16</a>) -- and the session's own while one of its commands over the selection runs: the two ends of the selection in their order</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Slot 4 alone is free. Slots 5, 6 and 7 look free from a
+        page, since no module of <code class="filename">web/</code> but one names
+        them, and are not: while a command of the session over the
+        selection runs -- a mark laid or taken off, an attribute of
+        paragraphs, a list, finding, what is selected as tokens -- the
+        core keeps a cursor in 5 and the two ends of the selection in 6
+        and 7, and empties all three when it is done (<a class="xref" href="dev-session.html#dev-session-slots">Section 7.13.24</a>).
+        <code class="filename">web<span class="nb">/t</span>erms.mjs</code> keeps a place in 7 all the
+        same, and that holds only because nothing between its
+        <code class="methodname">Core.keep</code> and its
+        <code class="methodname">Core.kept</code> asks the core for one of
+        those commands. A module that cannot promise as much takes slot
+        4, names it as a constant at its head, forgets it when it is
+        done, and is added to this table. Two users of one slot fail
+        only when both are at work in one command, which no test of
+        either shows.</p>
+<p class="para">The last argument of <code class="methodname">Core.keep</code>,
+        <var class="parameter">behind</var>, says what becomes of the place
+        when content comes in exactly at it: it stays before what came
+        in, or goes behind it. The caret is kept with it (what is typed
+        stands before the caret); the beginning of a range is kept
+        without it.</p>
+</section>
+<section id="dev-core-typed" class="section">
+<h3 class="title"><span class="label">9.3.7. </span><code class="methodname">Core.typed</code> and <code class="methodname">Core.changed</code> Count as the Parser Counts</h3>
+<p class="para"><span id="dev-core-typed-indexterm-1" class="indexterm"></span><span id="dev-core-typed-indexterm-2" class="indexterm"></span>Between two settings of the pages the session records what the
+        steps did (<a class="xref" href="dev-session.html">Chapter 7</a>).
+        <code class="methodname">Core.typed_<wbr>begin</code> starts the record;
+        <code class="methodname">Core.typed</code> answers
+        <code class="literal">null</code> (nothing), an object
+        <code class="literal">{ element, from, count, text }</code> where the text
+        of ONE run of an element's own characters is another and nothing
+        else, or <code class="literal">'more'</code>.
+        <code class="methodname">Core.changed</code> answers the same three
+        ways one level up: <code class="literal">{ parent, at, was, now }</code>
+        where the content of one element is another, with
+        <code class="property">now</code> elements standing from the index
+        <code class="property">at</code> on where <code class="property">was</code>
+        stood.</p>
+<p class="para">All four numbers of the first and all of the second are
+        indexes and counts as the engine's parser has them, not as
+        JavaScript has them: an element by its index, characters as the
+        parser delivers them. The end of a line in a file is two
+        characters to the parser (a record end and a record start,
+        0x0D 0x0A in the tree), so a paragraph written over three lines
+        has four more own characters than its text has on the page. The
+        editor passes the answer to the engine as it is
+        (<a class="xref" href="dev-editor.html#dev-editor-paths">Section 12.5.2</a>) and must not recount it
+        from a JavaScript string.</p>
+<p class="para">Both methods fall back to <code class="literal">'more'</code> when the
+        library answers something that cannot be right (an element of
+        -1, a range that begins before its parent). A change the session
+        cannot say exactly is always "more", never a guess: the cost is
+        one setting of the whole document, and a wrong answer is a page
+        that shows a text the document does not have.
+        <code class="filename">tests/<wbr>web/<wbr>keys.mjs</code> holds the pages of an
+        editor that uses these answers against one that never
+        does.</p>
+</section>
+<section id="dev-core-xml" class="section">
+<h3 class="title"><span class="label">9.3.8. </span>What <code class="methodname">Core.xml</code> Writes Is Counted by Others</h3>
+<p class="para"><span id="dev-core-xml-indexterm-1" class="indexterm"></span><code class="methodname">Core.xml</code> writes the document element (or
+        any node) as the tree has it: the document element only, without
+        what stands before it in the file, which the editor keeps as its
+        <code class="property">prolog</code>. It is not the text of a file (that
+        is <code class="methodname">Core.file</code>, the bytes that were read,
+        changed where the document changed); it is what the engine is
+        given to set.</p>
+<p class="para">Its writer (<code class="function">write_text</code> in
+        <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Tree<wbr>.scaly</code>) makes
+        one <code class="literal">\n</code> of the two characters of a line end,
+        writes a carriage return that stands alone as
+        <code class="literal">&#38;#13;</code> and a line feed that stands alone as
+        <code class="literal">&#38;#10;</code>, and the three markup characters as
+        references. So an offset in the written text is not an offset in
+        units: a line end is one character written and two units.</p>
+<p class="para">Two readers count in this text and break silently when the
+        writer changes. <code class="methodname">Editor<wbr>.source</code> turns
+        <code class="methodname">Core.source_from</code> (bytes of UTF-8) into
+        an offset of the string. And the walk through the places where
+        the words of an index entry stand reads
+        <code class="methodname">Core.xml</code> with a scanner of its own and
+        counts units as this writer writes them
+        (<a class="xref" href="dev-index.html">Chapter 16</a>); its places are checked against
+        the document before anything is done at them, and
+        <code class="filename">tests/<wbr>web/<wbr>terms.mjs</code> types at them. A change
+        to how text or an element is written is followed into both, and
+        into <code class="methodname">Editor<wbr>.targets</code>, which finds the
+        IDs of the document in the text last set by a regular
+        expression.</p>
+</section>
+<section id="dev-core-one" class="section">
+<h3 class="title"><span class="label">9.3.9. </span>One Document Is Open, and Opening Closes</h3>
+<p class="para"><code class="function">dazy_open</code> closes what was open before it
+        parses, whether or not the new document opens: a failed opening
+        leaves the core without a document, and every routine answers
+        -2 or an empty text from then on. The page of the session is
+        released whole, so no node, no slot and no rule survives; only
+        the dictionaries do. The editor tells the core everything again
+        at every opening for that reason
+        (<code class="methodname">Editor.open</code>: the cell of the table,
+        the preferred paragraph, <code class="methodname">Core.exact</code>,
+        the languages, the islands, the blocks, the names that keep
+        their lines), and a module that told the core a rule
+        (<code class="methodname">Core.protect</code>,
+        <code class="methodname">Core.spell_<wbr>apart</code>) tells it again after
+        a document was opened anew. Forgetting this shows only after the
+        first time a document is reloaded, for instance when its files
+        changed under the editor.</p>
+</section>
+</section>
+<section id="dev-core-tests" class="section">
+<h2 class="title"><span class="label">9.4. </span>The Tests</h2>
+<p class="para"><span id="dev-core-tests-indexterm-1" class="indexterm"></span><span id="dev-core-tests-indexterm-2" class="indexterm"></span>Every test under <code class="filename">tests<span class="nb">/w</span>eb/</code> goes through
+      <code class="classname">Core</code>, so a broken method fails many of them.
+      Two are nearest to this layer.
+      <code class="filename">tests/<wbr>web/<wbr>probe.mjs</code> opens the letter of
+      <code class="filename">tests<span class="nb">/d</span>ata/</code>, has the engine set it, and holds
+      every run of every page against the document through the origins:
+      the element of an index, the place of an own character, the edge
+      that shows a place; then it types where the page was "clicked" and
+      takes it back. <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> uses the
+      core alone, without an engine: documents written as the files they
+      were read from.</p>
+<p class="para">Both take the directory <code class="filename">web<span class="nb">/b</span>uild.sh</code>
+      wrote; the first also the directory of an engine
+      (<a class="xref" href="dev-engine.html">Chapter 10</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">web/build.sh ~/core
+node --no-warnings tests/web/probe.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/files.mjs ~/core tests/data</code></pre>
+<p class="para">The probe ends with a line that says what it held and what a
+      key costs in the core and with its page:</p>
+<pre class="screen">
+dazy-web: PASS (the page held against the document 5 times: 548 runs, 1348 characters at their place, 2696 edges that are their places; 217 steps of the caret through the document and back; 300 keystrokes, each 0.03 ms in the core and 4.59 ms with its page; the core's memory 12386304 bytes, the engine's 25755648)</pre>
+<p class="para">What the package itself must hold is tested without a page, by
+      <code class="filename">tests/<wbr>run.sh</code>; a method that is only reachable
+      through <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> has no test there, which
+      is the argument for keeping that file thin.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-page.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. The Editor in a Page</span></a><a rel="next" class="next" href="dev-engine.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. The Engine</span></a></nav>
+</footer>
+</body>
+</html>

@@ -22,7 +22,7 @@
             <a href="../types/">Your document type</a>
             <a href="../embed/" aria-current="page">In your page</a>
             <a href="../install/">Install</a>
-            <a href="../book/">Book</a>
+            <a href="../book/">Handbooks</a>
             <span class="sep" aria-hidden="true"></span>
             <a href="../../dazzle/">dazzle</a>
         </nav>
@@ -36,7 +36,7 @@
 
     <section aria-labelledby="pieces">
         <p class="section-label" id="pieces">The pieces</p>
-        <p>A release has them built, in one archive that is the same for every system: <code>dazy-&lt;day&gt;-&lt;commit&gt;-web.zip</code>, 4 MB, on the <a href="https://github.com/rschleitzer/dazy/releases/latest">newest release</a>. Unpack it where your page is served from. Every file lies at its top, by the name the modules import it by.</p>
+        <p>A release has them built, in one archive that is the same for every system: <code>dazy-&lt;day&gt;-&lt;commit&gt;-web.zip</code>, 4 MB, on the <a href="https://github.com/rschleitzer/dazy/releases/latest">newest release</a>. Unpack it where your page is served from. Every file lies at its top, by the name the modules import it by. Fetching it, holding it against its checksum and serving it is a chapter of the Installation handbook: <a href="../book/install-web.html">The Editor for a Page of Your Own</a>.</p>
         <div class="scroll">
         <table class="plain">
             <tr><th>Piece</th><th>What it gives</th><th>What it needs</th></tr>
@@ -55,7 +55,7 @@
 
     <section aria-labelledby="smallest">
         <p class="section-label" id="smallest">The smallest page that edits</p>
-        <p>The HTML is an element for the pages and one for a line of text. This is the module, as the book prints it and as it was run in a browser:</p>
+        <p>The HTML is an element for the pages and one for a line of text. This is the module, as the User's Guide prints it and as it was run in a browser:</p>
         <pre class="code"><code>import { MemoryFiles } from './wasi.mjs';
 import { Core } from './core.mjs';
 import { Engine } from './engine.mjs';
@@ -117,7 +117,7 @@ await view.on_change();</code></pre>
         <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git
 ln -s ../../dazzle/packages/opensp dazy/packages/opensp
 cd dazy &amp;&amp; web/app/build.sh &lt;dir&gt;</code></pre>
-        <p class="muted">A page must come over HTTP, from any server of static files that sends <code>.wasm</code> as <code>application/wasm</code>.</p>
+        <p class="muted">A page must come over HTTP, from any server of static files that sends <code>.wasm</code> as <code>application/wasm</code>. What a build needs and what each script makes is in the Developer's Guide: <a href="../book/dev-building.html">Building It</a>.</p>
     </section>
 
     <section aria-labelledby="not">
@@ -129,7 +129,7 @@ cd dazy &amp;&amp; web/app/build.sh &lt;dir&gt;</code></pre>
             <li>The engine in a worker, which keeps a long setting from holding up the keys, is part of the application's page, not of the modules.</li>
             <li>No screen reader has yet read what the view says beside its pages.</li>
         </ul>
-        <p class="muted" style="margin-top:14px">The part of the book, command by command: <a href="../book/pieces.html">The Pieces</a>, <a href="../book/editor-api.html">the editor without a screen</a>, <a href="../book/view-api.html">the view</a>, <a href="../book/host.html">rules, fields and files of a host</a>.</p>
+        <p class="muted" style="margin-top:14px">The part of the User's Guide, command by command: <a href="../book/pieces.html">The Pieces</a>, <a href="../book/editor-api.html">the editor without a screen</a>, <a href="../book/view-api.html">the view</a>, <a href="../book/host.html">rules, fields and files of a host</a>. How the modules are made, for whoever changes one: <a href="../book/part-dev-page.html">The Editor in a Page</a> in the Developer's Guide.</p>
     </section>
 </div>
 </main>

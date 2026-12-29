@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22. The Stylesheets for HTML – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-docbook.html" title="Part V. DocBook">
+<link rel="prev" href="dev-print.html" title="Chapter 21. The Stylesheets for Print">
+<link rel="next" href="dev-outfit.html" title="Chapter 23. The Outfit as a List and a Stamp">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-docbook.html">Part V. DocBook</a></li><li><span aria-current="page">Chapter 22. The Stylesheets for HTML</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-print.html" title="Chapter 21. The Stylesheets for Print"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-outfit.html" title="Chapter 23. The Outfit as a List and a Stamp"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-html" class="chapter">
+<h1 class="title"><span class="label">Chapter 22. </span>The Stylesheets for HTML</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-html.html#dev-html-how"><span class="label">22.1. </span>How a Stylesheet Writes HTML</a></li>
+<li class="section"><a href="dev-html.html#dev-html-shared"><span class="label">22.2. </span>What Both Sides Share</a></li>
+<li class="section"><a href="dev-html.html#dev-html-pages"><span class="label">22.3. </span>Pages, Names and Addresses</a></li>
+<li class="section"><a href="dev-html.html#dev-html-entities"><span class="label">22.4. </span>A Style Sheet and a Script Inside a Stylesheet</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search"><span class="label">22.5. </span>The File of the Search</a></li>
+<li class="section"><a href="dev-html.html#dev-html-code"><span class="label">22.6. </span>The Colours of a Listing</a></li>
+<li class="section"><a href="dev-html.html#dev-html-rules"><span class="label">22.7. </span>What Must Hold: Pages and Addresses</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-option"><span class="label">22.7.1. </span>The Engine Is Asked for <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code></a></li>
+<li class="section"><a href="dev-html.html#dev-html-shared-once"><span class="label">22.7.2. </span>What Print and HTML Say Alike Is Written Once, in a File Both Read</a></li>
+<li class="section"><a href="dev-html.html#dev-html-beside"><span class="label">22.7.3. </span>The Engine Is Started Beside the Document and Told the Directory</a></li>
+<li class="section"><a href="dev-html.html#dev-html-id-once"><span class="label">22.7.4. </span>An <code class="tag">id</code> Is Said Once on a Page</a></li>
+<li class="section"><a href="dev-html.html#dev-html-names-stay"><span class="label">22.7.5. </span>How a Name Is Made Is the Address of Every Published Book</a></li>
+<li class="section"><a href="dev-html.html#dev-html-address-from"><span class="label">22.7.6. </span>Every Address Is Said From a Page</a></li>
+<li class="section"><a href="dev-html.html#dev-html-content-model"><span class="label">22.7.7. </span>HTML's Content Model Is the Checker's</a></li>
+<li class="section"><a href="dev-html.html#dev-html-classes"><span class="label">22.7.8. </span>No Class Around the Text Is a Class in It</a></li>
+<li class="section"><a href="dev-html.html#dev-html-copies"><span class="label">22.7.9. </span>A Picture Is Copied by the Engine, Which Is Asked First</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-html.html#dev-html-rules-files"><span class="label">22.8. </span>What Must Hold: The Style Sheet, the Script and the Search</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-entities-hold"><span class="label">22.8.1. </span>The Style Sheet and the Script Hold Nothing That Ends a String or a Section</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-no-fetch"><span class="label">22.8.2. </span>The File of the Search Is a Script That Sets One Variable</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-one-order"><span class="label">22.8.3. </span>The Entries of the Search Are the Trees of the Index Page, Numbered Alike</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-kinds"><span class="label">22.8.4. </span>What Marks an Entry Up Is a Stretch and a Kind, and a Command in the Index Is One Kind More</a></li>
+<li class="section"><a href="dev-html.html#dev-html-plan-thrice"><span class="label">22.8.5. </span>Where a Line May End in a Name Is Said Three Times</a></li>
+<li class="section"><a href="dev-html.html#dev-html-wrap-names"><span class="label">22.8.6. </span><code class="literal">overflow<span class="nb">-w</span>rap: anywhere</code> Is on the Elements of Names Alone</a></li>
+<li class="section"><a href="dev-html.html#dev-html-code-text"><span class="label">22.8.7. </span>A Coloured Listing Is Its Text, Character for Character</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-html.html#dev-html-tests"><span class="label">22.9. </span>The Tests That Hold Them</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-html-indexterm-1" class="indexterm"></span><code class="filename">docbook/<wbr>dsssl/<wbr>html.dsl</code> is the other side of
+    the stylesheets for print: the same documents become a directory of
+    HTML pages, with one style sheet, an index page made of the index
+    terms and a box on every page that searches it. It is DSSSL too, run
+    by the same engine with another output, and it reads the same files
+    for everything that must be said alike on paper and on a
+    screen.</p>
+<p class="para">What the pages are and how each parameter changes them is in the
+    README of the stylesheets under "HTML" and, for a user, in
+    <a class="xref" href="html.html">Chapter 17, “The Same Book in HTML” in <cite>User's Guide</cite></a>. This chapter is about how the files are
+    built: what both sides share and how, how pages get their names and
+    addresses, how a style sheet and a script travel inside a
+    stylesheet, the file of the search, the colours of a listing. What
+    <a class="xref" href="dev-print.html">Chapter 21</a> says of SGML, of names and of the
+    engine's language holds here unchanged and is not said
+    again.</p>
+<section id="dev-html-how" class="section">
+<h2 class="title"><span class="label">22.1. </span>How a Stylesheet Writes HTML</h2>
+<p class="para"><span id="dev-html-how-indexterm-1" class="indexterm"></span><span id="dev-html-how-indexterm-2" class="indexterm"></span>The engine's SGML transformation has a handful of flow objects
+      in place of paragraphs and pages, and
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html.dsl</code> declares them before
+      anything else: <code class="literal">element</code> and
+      <code class="literal">empty-<wbr>element</code> write a tag with its attributes,
+      <code class="literal">document<span class="nb">-t</span>ype</code> the first line of a page,
+      <code class="literal">formatting-<wbr>instruction</code> text as it is given,
+      unescaped, and <code class="literal">entity</code> a file of its own: what is
+      made inside it goes to the file its <code class="code">system<span class="nb">-i</span>d:</code> names.
+      Two more are dazzle's: <code class="literal">directory</code>, in which every
+      file is written under a path, and <code class="literal">file<span class="nb">-c</span>opy</code>,
+      which lays a file of the machine beside what is written.</p>
+<p class="para">The rules do not use these directly.
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>lib.dsl</code> has the small
+      procedures everything is written with:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">h</code>, <code class="function">hb</code>,
+          <code class="function">void</code></dt>
+<dd class="listitem"><p class="para">An element of HTML by its name, a list of attributes and
+            its content. An attribute whose value is
+            <code class="literal">#f</code> is left out
+            (<code class="function">said<span class="nb">-a</span>ttributes</code>), so a rule lists every
+            attribute it might say. <code class="function">hb</code> ends the line
+            of the file behind the element: it is for what stands between
+            blocks, never in a line of text, where a line end would be a
+            space.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">el</code>, <code class="function">elb</code> and
+          their kin</dt>
+<dd class="listitem"><p class="para">The element of HTML for the current node, with what the
+            node says to every element made of it
+            (<code class="function">own<span class="nb">-a</span>ttributes</code>): its name in the pages
+            as <code class="tag">id</code>, the name of the DocBook
+            element and its role as
+            <code class="tag">class</code>, its language and its
+            direction.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> personblurb
+  (<span class="k">if</span> (set-in-line? (parent (current-node)))
+      (el <span class="s">"span"</span> (literal (text-of (current-node))))
+      (elb <span class="s">"div"</span> (process-children))))</code></pre>
+<p class="para">A page is one <code class="literal">entity</code>
+      (<code class="function">html<span class="nb">-p</span>age</code> in
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>). The rule of an
+      element that has a page of its own writes that file where the
+      element is met, through <code class="function">in<span class="nb">-p</span>age</code>, and leaves
+      nothing in the page around it; the element of the document has its
+      page from the <code class="literal">root</code> rule.</p>
+</section>
+<section id="dev-html-shared" class="section">
+<h2 class="title"><span class="label">22.2. </span>What Both Sides Share</h2>
+<p class="para"><span id="dev-html-shared-indexterm-1" class="indexterm"></span>The two specifications, <code class="literal">dazy</code> for pages and
+      <code class="literal">html</code> for HTML, read eleven files in common, as
+      entities of both documents: the parameters, the library, the names
+      made from the document type, the three files of words,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>labels.dsl</code>,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>numbers.dsl</code>,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>structure.dsl</code>,
+      <code class="filename">docbook/<wbr>dsssl/<wbr>references.dsl</code> and
+      <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code>. A chapter has the
+      same number on paper and on a screen because one procedure counts
+      it; a reference says the same words, an index is filed in the same
+      order.</p>
+<p class="para">Where the two sides differ in the middle of something shared,
+      the shared file calls a procedure that each side defines for
+      itself. There are few:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 38%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">procedure</th>
+<th class="entry" scope="col">for print</th>
+<th class="entry" scope="col">for HTML</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">reference<span class="nb">-p</span>age</code></td>
+<td class="entry">the number of the page an element begins on, behind
+              the word for it</td>
+<td class="entry">nothing: a reference says no page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">reference-<wbr>posture</code></td>
+<td class="entry">a sequence in italics, or as the text around it</td>
+<td class="entry">a <code class="tag">cite</code> around a title, or the content as it is</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">links-<wbr>noted?</code>,
+              <code class="function">noted<span class="nb">-l</span>ink?</code></td>
+<td class="entry">whether the address of a link is said in a footnote,
+              which is then counted among the footnotes</td>
+<td class="entry">never: the link leads there</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">showable?</code></td>
+<td class="entry">whether the engine can set the file of a picture</td>
+<td class="entry">whether a browser shows it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The files only HTML has are named
+      <code class="filename made">html<span class="nb">-*</span>.dsl</code>, with
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code> for its
+      parameters; the README lists them by subject.</p>
+</section>
+<section id="dev-html-pages" class="section">
+<h2 class="title"><span class="label">22.3. </span>Pages, Names and Addresses</h2>
+<p class="para"><span id="dev-html-pages-indexterm-1" class="indexterm"></span><span id="dev-html-pages-indexterm-2" class="indexterm"></span><span id="dev-html-pages-indexterm-3" class="indexterm"></span><span id="dev-html-pages-indexterm-4" class="indexterm"></span>Four questions are asked of a node again and again, and each
+      has one procedure in
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>lib.dsl</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Has it a page of its own?</dt>
+<dd class="listitem"><p class="para"><code class="function">page?</code>: the element of the document
+            has; then what <code class="code">%html<span class="nb">-p</span>age-<wbr>elements%</code> names, in a
+            set, a book, a part or a reference that has one; then
+            sections down to <code class="code">%html<span class="nb">-s</span>ection-<wbr>page-<wbr>depth%</code>.
+            <code class="function">page<span class="nb">-o</span>f<span class="nb">-n</span>ode</code> is the element whose page
+            a node is on.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is it called in the pages?</dt>
+<dd class="listitem"><p class="para"><code class="function">name<span class="nb">-o</span>f</code>: its
+            <code class="tag">xml:id</code>; else a name made of
+            where it stands under the nearest element that has one
+            (<code class="function">made<span class="nb">-n</span>ame</code>:
+            <code class="literal">tides-<wbr>section<span class="nb">-2</span></code>); for an index term and a
+            footnote a shorter one, counted through that element
+            (<code class="function">counted<span class="nb">-n</span>ame</code>:
+            <code class="literal">tides-<wbr>indexterm<span class="nb">-4</span></code>). A made name that
+            happens to be an ID of the document gets a hyphen behind it
+            (<code class="function">free<span class="nb">-n</span>ame</code>).
+            <code class="function">id<span class="nb">-o</span>f</code> gives the name as the
+            <code class="tag">id</code> of the element of HTML only
+            where the document gave an ID or the element is one that
+            something leads to, a list in
+            <code class="code">%html<span class="nb">-n</span>amed%</code>: not every paragraph needs
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">In which file and directory?</dt>
+<dd class="listitem"><p class="para"><code class="function">page<span class="nb">-f</span>ile</code> is the name of a page's
+            file, with the suffix and the ending the parameters say;
+            <code class="function">dir<span class="nb">-o</span>f</code> the directory under that of the
+            pages, which is the name of the book in a set whose books
+            have directories of their own and empty everywhere
+            else.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What leads to it from here?</dt>
+<dd class="listitem"><p class="para"><code class="function">address<span class="nb">-o</span>f</code> with the target and the
+            node the link stands at: the way between the two
+            directories (<code class="function">way</code>), the file, and behind
+            a number sign the name, unless the target is the page's own
+            element. The target is first moved to something that is
+            really on a page: <code class="function">shown<span class="nb">-n</span>ode</code> goes up
+            from an element that is nothing there (a
+            <code class="tag">colspec</code>, an index term in an <code class="tag">info</code>), and
+            <code class="function">named<span class="nb">-n</span>ode</code> up to the nearest element
+            that says an <code class="tag">id</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A file all pages share, the style sheet, the scripts, a
+      picture, is addressed from a page by
+      <code class="function">shared-<wbr>address</code>, which says the way up from the
+      directory of a book before it and leaves an address with a scheme
+      as it is.</p>
+<p class="para">The <code class="literal">root</code> rule
+      (<code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>) puts all of it
+      into the directory <code class="code">%html<span class="nb">-d</span>ir%</code> names
+      (<code class="function">in<span class="nb">-d</span>irectory</code>): the first page with every
+      page under it, the made index page where one is asked for, the
+      style sheet, the script of the search and the file it searches,
+      and the copies of the pictures
+      (<code class="function">media-<wbr>copies</code>).</p>
+</section>
+<section id="dev-html-entities" class="section">
+<h2 class="title"><span class="label">22.4. </span>A Style Sheet and a Script Inside a Stylesheet</h2>
+<p class="para"><span id="dev-html-entities-indexterm-1" class="indexterm"></span><span id="dev-html-entities-indexterm-2" class="indexterm"></span>The pages need two files that are no HTML:
+      <code class="filename">docbook/<wbr>dsssl/<wbr>dazy.css</code> and
+      <code class="filename">docbook/<wbr>dsssl/<wbr>dazy-<wbr>search.js</code>. A stylesheet
+      cannot read a file. So both are taken into the stylesheet as SGML
+      entities, each inside a string of Scheme, and written out again by
+      a <code class="literal">formatting-<wbr>instruction</code> in an
+      <code class="literal">entity</code> of the root rule:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> %html-css-text% <span class="s">"&#38;dazy.css;"</span>)
+(<span class="k">define</span> %html-script-text% <span class="s">"&#38;dazy-search.js;"</span>)</code></pre>
+<p class="para">The parser replaces the reference with the text of the file
+      before the engine reads the expression. For that to give a string,
+      the text must be nothing the parser reads as markup and nothing the
+      language reads as the end of a string. Each file therefore begins
+      with a comment of its own language that opens a marked section of
+      character data, and ends with one that closes it:</p>
+<pre class="programlisting">
+<code class="language-css"><span class="c">/* &#60;![CDATA[ */</span>
+... the style sheet ...
+<span class="c">/* ]]&#62; */</span></code></pre>
+<p class="para">Inside the section the parser reads characters and nothing
+      else, so a less-than sign in a selector or in a comparison is
+      safe. The two comments are written into the pages' files with the
+      rest and mean nothing there. What the files may still not hold is
+      in <a class="xref" href="dev-html.html#dev-html-entities-hold">Section 22.8.1</a>. They are real files of
+      their kind in the repository, which an editor colours and a linter
+      reads, and files of the outfit
+      (<a class="xref" href="dev-outfit.html#dev-outfit-list">Section 23.1</a>).</p>
+</section>
+<section id="dev-html-search" class="section">
+<h2 class="title"><span class="label">22.5. </span>The File of the Search</h2>
+<p class="para"><span id="dev-html-search-indexterm-1" class="indexterm"></span><span id="dev-html-search-indexterm-2" class="indexterm"></span>The box searches a file the stylesheets write beside the
+      pages (<code class="code">%html<span class="nb">-s</span>earch<span class="nb">-d</span>ata%</code>,
+      <code class="filename made">dazy<span class="nb">-i</span>ndex.js</code>). It is written by
+      <code class="function">search<span class="nb">-d</span>ata</code> in
+      <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>index.dsl</code>, as text, piece
+      by piece, with <code class="function">script-<wbr>string</code> for every string
+      that comes from the document. It is a script that sets one
+      variable, <code class="literal">window<wbr>.dazyIndex</code>, an object
+      with:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">words</code></dt>
+<dd class="listitem"><p class="para">the words the box says, in the language of the document,
+            from the stylesheets' own texts;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">letters</code>, <code class="literal">signs</code>,
+          <code class="literal">byLetters</code></dt>
+<dd class="listitem"><p class="para">the alphabet and the signs of
+            <code class="filename">docbook/<wbr>dsssl/<wbr>filing.dsl</code> and the
+            parameter that files by letters, so that the script compares
+            what is typed as the index is filed without a table of its
+            own;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">index</code>, <code class="literal">books</code></dt>
+<dd class="listitem"><p class="para">the address of the index page with the beginning of the
+            names of its entries, and the titles of the books of a
+            set;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">kinds</code></dt>
+<dd class="listitem"><p class="para">what can mark a text up, each as the element of HTML and
+            its class (<code class="literal">code.filename</code>);</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">entries</code></dt>
+<dd class="listitem"><p class="para">each entry of the index: its text, its places, what it
+            refers to, the entries under it, and where its text is
+            marked up;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">titles</code></dt>
+<dd class="listitem"><p class="para">each chapter and section: its label, its title, its
+            address, its book.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The script, <code class="filename">docbook/<wbr>dsssl/<wbr>dazy-<wbr>search.js</code>,
+      has two classes, <code class="classname">Folding</code> (a text as it is
+      compared) and <code class="classname">Index</code> (the file read, what is
+      found for a text, the pieces of an entry for the eye), and behind
+      them the part that makes the box of the link a page has without
+      scripts. Where there is no <code class="literal">document</code> it makes no
+      box and sets <code class="literal">dazySearch</code> with the two classes:
+      that is how the test runs it under node.</p>
+</section>
+<section id="dev-html-code" class="section">
+<h2 class="title"><span class="label">22.6. </span>The Colours of a Listing</h2>
+<p class="para"><span id="dev-html-code-indexterm-1" class="indexterm"></span>A <code class="tag">programlisting</code> that says its
+      <code class="tag">language</code> is read by a small reader
+      written in DSSSL, <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>code.dsl</code>,
+      which cuts its text into pieces and writes each kind in a
+      <code class="tag">span</code> with a class of one letter: <code class="literal">c</code> a
+      comment, <code class="literal">s</code> a string, <code class="literal">k</code> a
+      keyword, <code class="literal">n</code> a number or a constant, and for
+      markup <code class="literal">t</code>, <code class="literal">a</code>,
+      <code class="literal">e</code> and <code class="literal">d</code>. The style sheet
+      gives each class a colour, light and dark.</p>
+<p class="para">Of markup, <code class="literal">t</code> is the name of a tag,
+      <code class="literal">a</code> the name of an attribute,
+      <code class="literal">e</code> a reference, and <code class="literal">d</code> what
+      opens a declaration or a processing instruction. Behind what
+      opens one of them the reader is inside it and reads accordingly.
+      A processing instruction is read as a tag is: its
+      pseudo-attributes are attributes, their values strings, a number
+      a number. A declaration is read for three things only, its
+      strings, the words behind a number sign (as keywords) and the
+      references to parameter entities; a comment between two pairs of
+      hyphens is one, and the names in it stay plain. A document type
+      declaration is read so up to where its own declarations begin.
+      That is why a listing of hints and a listing of a DTD are not one
+      flat colour; <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+      holds a listing of each kind piece by piece.</p>
+<p class="para">The reader knows no grammar. A language is one line of the
+      table <code class="code">%html<span class="nb">-c</span>ode-<wbr>languages%</code>: its names, what begins a
+      comment that ends with its line, pairs that open and close a
+      comment, the characters that quote a string, the characters that
+      are part of a word beside letters and digits, its keywords, its
+      constants, and how it is read: <code class="literal">words</code>,
+      <code class="literal">lisp</code>, <code class="literal">markup</code> or
+      <code class="literal">shell</code>. A new language is a line in that table. A
+      listing in a language without a line is its text, with the language
+      as a class of its <code class="tag">code</code>.</p>
+<p class="para">Only HTML has colours. On the printed page the text of a
+      listing is the document's where it stands and is edited there; a
+      stylesheet that cut it into coloured pieces would write it anew as
+      its own, and the caret would have no place in it
+      (<a class="xref" href="dev-print.html#dev-print-own-paragraph">Section 21.6.1</a>).</p>
+</section>
+<section id="dev-html-rules" class="section">
+<h2 class="title"><span class="label">22.7. </span>What Must Hold: Pages and Addresses</h2>
+<section id="dev-html-option" class="section">
+<h3 class="title"><span class="label">22.7.1. </span>The Engine Is Asked for <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code></h3>
+<p class="para"><span id="dev-html-option-indexterm-1" class="indexterm"></span><span id="dev-html-option-indexterm-2" class="indexterm"></span>The older output options of the transformation,
+        <code class="option"><span class="nb">-t s</span>gml</code> and <code class="option"><span class="nb">-t s</span>gml<span class="nb">-r</span>aw</code>, write
+        a line end that stands right behind a start tag as a character
+        reference to a carriage return: an SGML parser would drop such a
+        line end, so the option protects it. HTML keeps it, and a page
+        had a carriage return at the head of every paragraph that begins
+        on a line of its own in the document, and of every listing.
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> writes the line end as a line end
+        and differs in nothing else. An engine without the option takes
+        it for <code class="option"><span class="nb">-t s</span>gml</code> and says nothing.</p>
+<p class="para">Two smaller facts of the same kind. A line end written as a
+        line end inside a string literal is one in the page, which is
+        what <code class="function">line<span class="nb">-e</span>nd</code> uses; a string made of the
+        character by its number, <code class="code">(string #\U<span class="nb">-0</span>00A)</code>, is
+        dropped by the backend.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, which
+        first asks the engine: it sets a paragraph whose content begins
+        with a line end and looks whether the page has the paragraph
+        without a reference. With an engine that fails this the whole
+        part for HTML is skipped by name.</p>
+</section>
+<section id="dev-html-shared-once" class="section">
+<h3 class="title"><span class="label">22.7.2. </span>What Print and HTML Say Alike Is Written Once, in a File Both Read</h3>
+<p class="para">A new thing that counts, labels, files or says a reference
+        goes into one of the shared files, and where the sides must
+        differ in the middle of it, the shared file calls a procedure
+        each side defines (<a class="xref" href="dev-html.html#dev-html-shared">Section 22.2</a>). The other
+        way, a copy of the procedure on each side, is right on the day
+        it is written and wrong after the first change to one of
+        them: the printed book says "Figure 3.2" and its HTML "Figure
+        3-2".</p>
+<p class="para">Two things follow from how a stylesheet is put together. One
+        specification cannot define a name twice, so what is shared is an
+        entity of both documents and never a third specification that
+        both use. And a definition that is moved from a file of print
+        into a shared file must change no byte of any PDF: that is the
+        proof that the move was only a move. Set a book from a copy
+        taken once, before and after, and compare the files.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+        in its part <code class="literal">core</code>, which asks the pages for
+        numbers, labels and references "as the printed pages say them"
+        and holds the index page to the order
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>more.py</code> holds the
+        printed index to.</p>
+</section>
+<section id="dev-html-beside" class="section">
+<h3 class="title"><span class="label">22.7.3. </span>The Engine Is Started Beside the Document and Told the Directory</h3>
+<p class="para">The pages go into <code class="code">%html<span class="nb">-d</span>ir%</code>, which the
+        stylesheet makes; the engine is started where the document lies.
+        Only so is the way from a page to a picture known
+        (<code class="function">media<span class="nb">-b</span>ase</code>: one step up for each part of
+        the directory's path), and only so does the engine, which reads a
+        file to copy from where it was started, find the pictures by the
+        paths the document names them with. The recipe that looks
+        simpler, make a directory, go into it, name the document from
+        there, wrote pages whose pictures were addressed one directory
+        too high, and it stood in three places of the documentation
+        before it was found. Every test and every example starts the
+        engine beside the document.</p>
+<p class="para"><code class="literal">directory</code> makes one level. A path of
+        several is one <code class="code">make directory</code> inside the other
+        (<code class="function">in<span class="nb">-d</span>irectory</code>); given as one path, the
+        engine says <samp class="computeroutput">cannot open output
+        file</samp>. A path that begins with a slash is taken
+        from the top of the file system, and its pages cannot know the
+        way back to the document: they need
+        <code class="code">%html<span class="nb">-m</span>edia<span class="nb">-b</span>ase%</code>.</p>
+</section>
+<section id="dev-html-id-once" class="section">
+<h3 class="title"><span class="label">22.7.4. </span>An <code class="tag">id</code> Is Said Once on a Page</h3>
+<p class="para"><span id="dev-html-id-once-indexterm-1" class="indexterm"></span>A title is on its page and again in the contents, in the
+        line of pages above the text, in a reference, in the index. If
+        each showing wrote the elements in the title as the text writes
+        them, an element with an ID would say its
+        <code class="tag">id</code> twice on a page, and a link to it
+        would lead to the contents. A text shown again goes through the
+        mode <code class="literal">again</code>, as in print
+        (<a class="xref" href="dev-print.html#dev-print-again">Section 21.2.2</a>); in HTML the rules of that
+        mode write an element in a line <em class="emphasis">without its
+        name</em>, with its class alone
+        (<code class="function">again</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>inlines.dsl</code>). A new rule
+        that shows a title again uses <code class="function">title-<wbr>again</code> or
+        <code class="code">(with<span class="nb">-m</span>ode again …)</code>.</p>
+<p class="para">And a link must lead to an <code class="tag">id</code>
+        that exists. A new element that a link may name and that makes no
+        element of HTML, or one without an
+        <code class="tag">id</code>, is added to
+        <code class="code">%html<span class="nb">-u</span>nshown%</code> (it is nothing on a page: go up) or
+        to <code class="code">%html<span class="nb">-n</span>amed%</code> (it says its name), or the link
+        leads to a place no page has.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>
+        for every page of every document it reads: each
+        <code class="tag">id</code> once on its page, each link to a
+        file and an <code class="tag">id</code> that are there. When
+        the tests ran for this chapter that was 2260 links over the 412
+        generated documents.</p>
+</section>
+<section id="dev-html-names-stay" class="section">
+<h3 class="title"><span class="label">22.7.5. </span>How a Name Is Made Is the Address of Every Published Book</h3>
+<p class="para">The name of a page is its file, and the name of a place is
+        what stands behind the number sign in every link to it: in the
+        file of the search, in a bookmark, in a page of somebody else.
+        The rule by which names are made is therefore not to change. It
+        was chosen so that a name stays while the text elsewhere changes:
+        a made name counts only inside the nearest element with an ID,
+        so only what is added or taken away before the place inside that
+        element moves it. A counted name is given only where no element
+        of the same name as that ancestor lies between, because the
+        engine counts from the nearest element of a name and the number
+        would be another's.</p>
+<p class="para">A change to <code class="function">made<span class="nb">-n</span>ame</code>,
+        <code class="function">counted<span class="nb">-n</span>ame</code>, <code class="function">page<span class="nb">-n</span>ame</code>
+        or <code class="function">file<span class="nb">-o</span>f</code> changes addresses of books that
+        are published. If it must be, it is a parameter that is off as
+        it comes. Held by the part <code class="literal">core</code> of
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>, which
+        asks for the pages of a book by name.</p>
+</section>
+<section id="dev-html-address-from" class="section">
+<h3 class="title"><span class="label">22.7.6. </span>Every Address Is Said From a Page</h3>
+<p class="para">Since the books of a set have directories of their own, no
+        address is right without knowing where it is said. A link to an
+        element goes through <code class="function">address<span class="nb">-o</span>f</code> with the
+        node it stands at; the name of a file all pages share goes
+        through <code class="function">shared-<wbr>address</code>. A rule that writes
+        <code class="literal">dazy.css</code> or the name of a page as a bare
+        string is right for a book and wrong for every page of a book in
+        a set. Two things are written by hand because there is no node
+        for them: the index page that is made for a document without an
+        <code class="tag">index</code> has no element, so the links to it are built in
+        <code class="function">index-<wbr>address</code> and the last page's "next" in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>pages.dsl</code>.</p>
+<p class="para">A caution about cost: <code class="function">books<span class="nb">-o</span>f</code> walks the
+        children of sets only. Walking all descendants of the document
+        for every page doubled the time a set took.</p>
+</section>
+<section id="dev-html-content-model" class="section">
+<h3 class="title"><span class="label">22.7.7. </span>HTML's Content Model Is the Checker's</h3>
+<p class="para"><span id="dev-html-content-model-indexterm-1" class="indexterm"></span>A browser repairs what it reads, silently, and the page it
+        shows is then not the page that was written: a
+        <code class="tag">p</code> ends at the first block inside it, a
+        <code class="tag">dd</code> at the next <code class="tag">dd</code>. The stylesheets must
+        write what needs no repair, and the judge is
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>, which
+        reads every page with python's parser and holds it to the content
+        model as far as the stylesheets use it. The rules that came out
+        of it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Whatever may hold a block is a <code class="tag">div</code>, not a
+            <code class="tag">p</code>; <code class="function">text<span class="nb">-o</span>nly?</code> decides for an
+            element that may hold either.</p>
+</li>
+<li class="listitem"><p class="para">A part of a table holds only parts of a table. A DocBook
+            table that holds a <code class="tag">mediaobject</code> and no
+            <code class="tag">tgroup</code> is no table of HTML
+            (<code class="function">table-<wbr>in<span class="nb">-h</span>tml?</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">A new rule is run through the document for every element
+        before it is believed; that run found six such faults when the
+        checker was written. One practical trap: the script must not be
+        named after a module of python's library. A file
+        <code class="filename made">html.py</code> beside it hides the
+        module the script itself reads pages with.</p>
+</section>
+<section id="dev-html-classes" class="section">
+<h3 class="title"><span class="label">22.7.8. </span>No Class Around the Text Is a Class in It</h3>
+<p class="para">An element of the document gets the name of its DocBook
+        element as its class. What stands around the text of a page, the
+        way to the pages around it, the trail, the foot, has classes too,
+        and one of them must never be the name of a DocBook element: the
+        navigation was once <code class="literal">nav.steps</code>, and
+        <code class="literal">steps</code> is what a procedure's list of steps is
+        called, so one rule of the style sheet dressed both. It is
+        <code class="literal">nav.page-<wbr>steps</code> now. The checker holds it for
+        every document (<code class="function">classes_of</code>): none of the
+        classes around the text is among those in it, leaving out what a
+        title shown in the trail brings along.</p>
+</section>
+<section id="dev-html-copies" class="section">
+<h3 class="title"><span class="label">22.7.9. </span>A Picture Is Copied by the Engine, Which Is Asked First</h3>
+<p class="para">The pictures a document shows are laid beside the pages by
+        the flow object <code class="literal">file<span class="nb">-c</span>opy</code>, each under the path
+        the document names it by, without steps up
+        (<code class="function">media-<wbr>place</code>). An older engine has no such
+        flow object, so the stylesheet asks, in the way
+        <a class="xref" href="dev-print.html#dev-print-names-external">Section 21.4.7</a> describes
+        (<code class="code">%copies-<wbr>media%</code>), and with the answer no the pages
+        address each picture where the document has it. A picture that
+        is not there is said by the engine once, by its name, and the
+        pages are written all the same; the exit status then says that
+        something failed. The checker asks the engine the same question
+        (<b class="command">htmlpages.p<span class="nb">y c</span>opies</b>) and skips by name what
+        needs the copy.</p>
+</section>
+</section>
+<section id="dev-html-rules-files" class="section">
+<h2 class="title"><span class="label">22.8. </span>What Must Hold: The Style Sheet, the Script and the Search</h2>
+<section id="dev-html-entities-hold" class="section">
+<h3 class="title"><span class="label">22.8.1. </span>The Style Sheet and the Script Hold Nothing That Ends a String or a Section</h3>
+<p class="para"><span id="dev-html-entities-hold-indexterm-1" class="indexterm"></span>Each of the two files stands inside a string of Scheme and
+        inside one marked section. Four things are therefore not in
+        them:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">no quotation mark, which would end the string. A string
+            of the script is in apostrophes, and a value of the style
+            sheet too;</p>
+</li>
+<li class="listitem"><p class="para">no backslash, which would escape what follows it. A
+            character the script needs by its number comes from the data:
+            the words of the box are the stylesheets' texts, written into
+            the file of the search;</p>
+</li>
+<li class="listitem"><p class="para">nothing beyond ASCII, as in every file of the
+            stylesheets;</p>
+</li>
+<li class="listitem"><p class="para">no second end of a marked section, and nothing before the
+            opening or behind the closing comment.</p>
+</li>
+</ul>
+</div>
+<p class="para">What goes wrong is not subtle but late: the stylesheet does
+        not load, for any document, with a message about a place in the
+        middle of <code class="filename">docbook/<wbr>dsssl/<wbr>html.dsl</code>. Held by
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, which reads the bytes
+        of both files for each of the four. The standard has a procedure
+        that reads an entity by its name (<code class="code">read<span class="nb">-e</span>ntity</code>), which looks like the simpler
+        way; it resolves the name from where the engine is started, not
+        from where the stylesheet lies, and a copy of the outfit is never
+        where the engine is started.</p>
+</section>
+<section id="dev-html-search-no-fetch" class="section">
+<h3 class="title"><span class="label">22.8.2. </span>The File of the Search Is a Script That Sets One Variable</h3>
+<p class="para">A page read from a disk, by a double click on a file, may
+        load a script and may fetch nothing: the browser refuses a
+        request to a file. A book as a directory of files must work that
+        way, so the data of the search is no JSON to be fetched. It is a
+        script, loaded by a <code class="tag">script</code> element the box adds when
+        it is first used, and not before: a reader who never searches
+        never loads it.</p>
+</section>
+<section id="dev-html-search-one-order" class="section">
+<h3 class="title"><span class="label">22.8.3. </span>The Entries of the Search Are the Trees of the Index Page, Numbered Alike</h3>
+<p class="para"><span id="dev-html-search-one-order-indexterm-1" class="indexterm"></span>The index page and the file of the search are both made of
+        <code class="function">index-<wbr>trees</code>, one tree for each entry with
+        the lines under it, and an entry has the same number in both: the
+        page names its entries by <code class="function">entry<span class="nb">-n</span>ame</code>, the
+        name of the index and that number, and the file says the
+        beginning of those names. What the box shows as "more in the
+        index" leads to an entry by its number. Two orders, or one
+        filter applied on one side only, and it leads to another
+        entry.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code>:
+        every place the script answers leads to an
+        <code class="tag">id</code> a page has.</p>
+</section>
+<section id="dev-html-search-kinds" class="section">
+<h3 class="title"><span class="label">22.8.4. </span>What Marks an Entry Up Is a Stretch and a Kind, and a Command in the Index Is One Kind More</h3>
+<p class="para"><span id="dev-html-search-kinds-indexterm-1" class="indexterm"></span>The script looks for what was typed in the plain text of an
+        entry, and shows what it found with its identifiers in the
+        typewriter face. The file says for each text the stretches that
+        are marked up, as three numbers each: from, to, and a kind, which
+        is a place in the list <code class="literal">kinds</code>
+        (<code class="function">marks<span class="nb">-o</span>f</code>,
+        <code class="function">script-<wbr>marks</code>). The list is
+        <code class="code">%html<span class="nb">-l</span>ine-<wbr>names%</code>, the table by which an element in
+        a line becomes an element of HTML, so the box marks a name up as
+        the page does.</p>
+<p class="para">Two details carry it. The positions are counted in the text
+        as <code class="function">text<span class="nb">-o</span>f</code> gives it, with every run of white
+        space one space: the text up to the end of an element, squeezed,
+        ends with that element's text, squeezed, and that is how
+        <code class="function">marks<span class="nb">-o</span>f</code> finds where it stands. And one kind
+        is not in the table: a <code class="tag">command</code>, which is
+        <code class="tag">b</code> in the text and <code class="tag">code</code> in a line of the
+        index (<code class="function">line<span class="nb">-n</span>ame<span class="nb">-o</span>f</code>,
+        <code class="function">kind<span class="nb">-o</span>f</code>), has the number behind the last of
+        the table, and the file says it as one more kind,
+        <code class="literal">code.command</code>. This is the HTML form of
+        <a class="xref" href="dev-print.html#dev-print-name-where">Section 21.8.4</a>; another exception of the
+        kind gets its kind in the same place, and the checker holds the
+        number by the name it resolves to.</p>
+</section>
+<section id="dev-html-plan-thrice" class="section">
+<h3 class="title"><span class="label">22.8.5. </span>Where a Line May End in a Name Is Said Three Times</h3>
+<p class="para"><span id="dev-html-plan-thrice-indexterm-1" class="indexterm"></span><span id="dev-html-plan-thrice-indexterm-2" class="indexterm"></span>On the printed page the engine breaks a long name by the
+        characteristics the stylesheet gives it
+        (<a class="xref" href="dev-print.html#dev-print-name-procedures">Section 21.8.1</a>). A browser knows no
+        such rule, so the page says the places itself: a
+        <code class="tag">wbr</code> at each, made by <code class="function">name<span class="nb">-p</span>lan</code>
+        and <code class="function">name<span class="nb">-s</span>tretch</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>inlines.dsl</code>. And the box
+        of the search shows names too, which it gets as plain text, so
+        the script has the rule once more
+        (<code class="methodname">Index.plan</code>). The same rule in three
+        places: the engine's, the stylesheet's, the script's. A change to
+        <code class="code">%name<span class="nb">-w</span>rap-<wbr>after%</code>'s meaning, or to how the least
+        count of letters is taken, is made in all three.</p>
+<p class="para">One thing the page must do that the printed page need not: a
+        browser ends a line behind <em class="emphasis">every</em> hyphen and
+        nowhere else by itself. Where the rule gives no place behind a
+        hyphen or a slash, the character is held to the one behind it in
+        a <code class="tag">span</code> of the class <code class="literal">nb</code>, or
+        <code class="literal"><span class="nb">-t</span></code> would be parted. A blank in an option with
+        its argument is held the same way.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code>,
+        which compares the script's plan with the pages' name by
+        name.</p>
+</section>
+<section id="dev-html-wrap-names" class="section">
+<h3 class="title"><span class="label">22.8.6. </span><code class="literal">overflow<span class="nb">-w</span>rap: anywhere</code> Is on the Elements of Names Alone</h3>
+<p class="para"><span id="dev-html-wrap-names-indexterm-1" class="indexterm"></span>The property lets a word be broken anywhere when nothing
+        else serves, and it also changes how narrow a cell of a table may
+        become: with it, a column of long names shrinks until the table
+        fits its page. That is wanted for <code class="tag">code</code>,
+        <code class="tag">samp</code>, <code class="tag">kbd</code> and <code class="tag">var</code>, and a listing
+        says <code class="literal">normal</code> again. On a cell itself it would
+        part the words of prose letter by letter as soon as a table is
+        crowded. A page was never wider than a phone for a name, the body
+        says <code class="literal">break<span class="nb">-w</span>ord</code>; what the rule on names
+        changed is the tables.</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code>,
+        which opens the pages of a document full of long names in a
+        Chrome without a window, 390 pixels wide, and asks each page
+        whether it is wider than its window; with
+        <code class="option"><span class="nb">--t</span>ables</code> a table that scrolls in its box is a
+        fault too. Without a Chrome on the machine the test is skipped by
+        name, and then nothing holds the rule but its text in the style
+        sheet.</p>
+</section>
+<section id="dev-html-code-text" class="section">
+<h3 class="title"><span class="label">22.8.7. </span>A Coloured Listing Is Its Text, Character for Character</h3>
+<p class="para">The reader of a listing writes the text again in pieces. It
+        must write all of it and nothing else: a page read without its
+        elements has the listing as the document has it. Two things make
+        that harder than it sounds. An element in a listing, a mark of a
+        callout, a <code class="tag">replaceable</code>, is set by its own rule, and
+        the text is read anew behind it. And the end of a line in the
+        text of a document is the record end, U+000D, where a text a
+        stylesheet wrote has U+000A: a reader that looks for a comment
+        "to the end of its line" looks for both
+        (<code class="function">line<span class="nb">-e</span>nd?</code>).</p>
+<p class="para">Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>:
+        the text of a page with colours against the same page set with
+        <code class="code">%html<span class="nb">-c</span>ode-<wbr>colors%</code> off. The pages of this book are
+        the larger test, since every listing in it says its language
+        (<a class="xref" href="dev-books.html">Chapter 25</a>); a listing without one has no
+        colours on the site, and nothing fails.</p>
+</section>
+</section>
+<section id="dev-html-tests" class="section">
+<h2 class="title"><span class="label">22.9. </span>The Tests That Hold Them</h2>
+<p class="para">Part 6 of <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, with an
+      engine that has the output option.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">test</th>
+<th class="entry" scope="col">what it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>htmlpages.py</code>,
+              <code class="literal">documents</code></td>
+<td class="entry">every document of the tests and one for each element,
+              set without a message; every page well formed as the
+              stylesheets write HTML, every
+              <code class="tag">id</code> once, every link leading
+              somewhere, the classes around the text apart from those in
+              it, every picture where its page says</td>
+</tr>
+<tr class="row"><td class="entry">the same, <code class="literal">core</code></td>
+<td class="entry">what the pages of two books and of documents written
+              for it must say: the pages a book is divided into and their
+              names, heads, contents, numbers and references as in print,
+              footnotes, tables, listings, the index filed as print files
+              it, each parameter that divides or names pages</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>search.mjs</code></td>
+<td class="entry">the script under node against the files written for
+              it: comparing, the order of what is found, the books of a
+              set, markup shown and not looked at, the plan of a
+              name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>narrow.mjs</code></td>
+<td class="entry">no page wider than a narrow window, no table wider
+              than its page for the names in it</td>
+</tr>
+<tr class="row"><td class="entry">the checks written into the script</td>
+<td class="entry">the output option; the parameters of
+              <code class="filename">docbook/<wbr>dsssl/<wbr>html-<wbr>param.dsl</code> with
+              their comments and in the README; the style sheet and the
+              script fit for a string</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">With the engine of the release this chapter was written
+      beside:</p>
+<pre class="screen">
+ok    412 documents set as HTML without a message: 449 pages read, each well-formed, every id once on its page, 2260 links that lead to a file and an id that are there, none of the 13 classes around the text among the 368 in it, every picture lying where its page says -- and 0 that are not there said by the engine, the pages written all the same
+ok    15 pages in a window of 390 px, none of them wider than it; 2 listings and tables scroll in boxes of their own
+ok    35 parameters of the pages, each with its comment over it in html-param.dsl and its name in the README of the stylesheets
+ok    the style sheet and the script of the pages can stand in a string of a stylesheet: ASCII, no quotation mark, no backslash, one marked section</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-print.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 21. The Stylesheets for Print</span></a><a rel="next" class="next" href="dev-outfit.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. The Outfit as a List and a Stamp</span></a></nav>
+</footer>
+</body>
+</html>

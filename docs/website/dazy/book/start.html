@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 2. Starting the Application</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 2. Starting the Application</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="intro.html" title="Chapter 1. The Page Is the Document"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -33,14 +33,15 @@
 <li class="section"><a href="start.html#start-program"><span class="label">2.2. </span>Starting the Program</a></li>
 <li class="section"><a href="start.html#start-opening"><span class="label">2.3. </span>What Happens When the Page Opens</a></li>
 <li class="section"><a href="start.html#start-window"><span class="label">2.4. </span>What the Window Shows</a></li>
-<li class="section"><a href="start.html#start-documents"><span class="label">2.5. </span>Several Documents in One Directory</a></li>
-<li class="section"><a href="start.html#start-switch"><span class="label">2.6. </span>Opening Another Directory</a><ol>
-<li class="section"><a href="start.html#start-switch-unsaved"><span class="label">2.6.1. </span>Changes That Are Not Saved</a></li>
-<li class="section"><a href="start.html#start-switch-none"><span class="label">2.6.2. </span>Starting Without a Directory</a></li>
+<li class="section"><a href="start.html#start-help"><span class="label">2.5. </span>Help: These Books, in the Application</a></li>
+<li class="section"><a href="start.html#start-documents"><span class="label">2.6. </span>Several Documents in One Directory</a></li>
+<li class="section"><a href="start.html#start-switch"><span class="label">2.7. </span>Opening Another Directory</a><ol>
+<li class="section"><a href="start.html#start-switch-unsaved"><span class="label">2.7.1. </span>Changes That Are Not Saved</a></li>
+<li class="section"><a href="start.html#start-switch-none"><span class="label">2.7.2. </span>Starting Without a Directory</a></li>
 </ol>
 </li>
-<li class="section"><a href="start.html#start-settings"><span class="label">2.7. </span>What a Directory Says of Itself</a></li>
-<li class="section"><a href="start.html#start-leaving"><span class="label">2.8. </span>Leaving</a></li>
+<li class="section"><a href="start.html#start-settings"><span class="label">2.8. </span>What a Directory Says of Itself</a></li>
+<li class="section"><a href="start.html#start-leaving"><span class="label">2.9. </span>Leaving</a></li>
 </ol>
 </nav>
 <p class="para">The application opens a directory, as an editor for programs
@@ -134,14 +135,18 @@ $ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitze
       not write; this book writes <b class="command">dazy</b> as if you had
       added it. <kbd class="userinput">dazy <span class="nb">--v</span>ersion</kbd> says which release
       is installed, and the line that installed it, run again, takes a
-      newer one. <a class="xref" href="program.html#program-install">Section C.1</a> has the rest: the
-      systems there is an archive for, how the program is removed again,
-      and what it means that it is not signed. A release may be out
-      for a while before the archive of one system is: the script then
-      says that the release has no archive for your system and installs
-      nothing (<a class="xref" href="program.html#program-install-lacking">Section C.1.4</a>). Where there
-      is no archive for a system at all, or you would rather not run a
-      program built elsewhere, it is built from its sources (<a class="xref" href="program.html#program-build">Section C.2</a>).</p>
+      newer one. Installing has a book of its own, <a class="xref" href="book-install.html">“Installation”</a>, which has the rest: the systems there is
+      an archive for (<a class="xref" href="install-application.html#program-install-systems">Section 2.2, “The Systems There Is an Archive For” in <cite>Installation</cite></a>), what
+      the program looks for on your machine and does not bring, which
+      is dictionaries, patterns and fonts (<a class="xref" href="install-working.html">Chapter 3, “A First Directory, and What dazy Finds on Your Machine” in <cite>Installation</cite></a>), how the program is removed again
+      (<a class="xref" href="install-keeping.html#install-remove">Section 4.4, “Taking dazy Away” in <cite>Installation</cite></a>), and what it means that it is
+      not signed (<a class="xref" href="install-application.html#program-install-hand">Section 2.4, “By Hand, and Not Signed” in <cite>Installation</cite></a>). A release may
+      be out for a while before the archive of one system is: the script
+      then says that the release has no archive for your system and
+      installs nothing (<a class="xref" href="install-keeping.html#program-install-lacking">Section 4.2, “A Release Without an Archive for Your System” in <cite>Installation</cite></a>).
+      Where there is no archive for a system at all, or you would rather
+      not run a program built elsewhere, it is built from its sources
+      (<a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a>).</p>
 <p class="para"><span id="start-program-indexterm-4" class="indexterm"></span>From there to the first sentence of a book of your own it is
       two more lines:</p>
 <pre class="screen">
@@ -176,7 +181,7 @@ The stylesheet this directory is set with -- chosen once, and kept in its .dazy/
       outfit for DocBook, a last line that lays one into it
       (<a class="xref" href="outfit.html#outfit-copy-application">Section 13.2.2</a>). The choice is written
       into the directory
-      (<a class="xref" href="start.html#start-settings">Section 2.7</a>), and you are not asked again.
+      (<a class="xref" href="start.html#start-settings">Section 2.8</a>), and you are not asked again.
       Then the document is opened: the one document the directory has, or,
       if it has several, the one you had open there last in this browser;
       if there is nothing to go by, the page lists them and you click
@@ -228,14 +233,14 @@ The stylesheet this directory is set with -- chosen once, and kept in its .dazy/
 <div class="varlistentry">
 <dt class="term">The name of the directory</dt>
 <dd class="listitem"><p class="para">A button at the top left, with a small triangle. It opens
-            the list of directories to go to (<a class="xref" href="start.html#start-switch">Section 2.6</a>). Rest the pointer on it to read the
+            the list of directories to go to (<a class="xref" href="start.html#start-switch">Section 2.7</a>). Rest the pointer on it to read the
             whole path.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">The name of the document</dt>
 <dd class="listitem"><p class="para">Beside it. If the directory holds more than one
-            document, the name is a list of them (<a class="xref" href="start.html#start-documents">Section 2.5</a>).</p>
+            document, the name is a list of them (<a class="xref" href="start.html#start-documents">Section 2.6</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -273,6 +278,13 @@ The stylesheet this directory is set with -- chosen once, and kept in its .dazy/
             <span class="guibutton">index this</span> makes an index term at
             the word the caret is in; <span class="guibutton">terms</span>
             shows the index terms where they stand in the text (<a class="xref" href="indexing.html">Chapter 11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">help</span></dt>
+<dd class="listitem"><p class="para">Opens these books in a tab of their own, at the chapter
+            about what you are working in (<a class="xref" href="start.html#start-help">Section 2.5</a>). An application built without the
+            books has no such entry.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -349,8 +361,81 @@ spelling: en (49568 words, 22 ms); 14 words of your own (dazy.words)</pre>
       click on a button that is grey or on the bar beside its buttons.
       What you type afterwards still goes to the caret.<span id="start-window-indexterm-3" class="indexterm"></span></p>
 </section>
+<section id="start-help" class="section">
+<h2 class="title"><span class="label">2.5. </span>Help: These Books, in the Application</h2>
+<p class="para"><span id="start-help-indexterm-1" class="indexterm"></span><span id="start-help-indexterm-2" class="indexterm"></span><span id="start-help-indexterm-3" class="indexterm"></span>The application brings the three books of
+      <cite class="citetitle">The dazy Book</cite> with it, as pages: the
+      <cite class="citetitle">Installation</cite>, this
+      <cite class="citetitle">User's Guide</cite> and the
+      <cite class="citetitle">Developer's Guide</cite>. They are read from the
+      program on your machine, not from the web, and they are the books
+      of the release that is installed. <span class="guibutton">help</span> at
+      the end of the first row, or the key <kbd class="keycap">F1</kbd>, opens
+      them in a tab of their own beside your document. Nothing happens
+      to the document, and the keyboard stays where it was.</p>
+<p class="para">Where they open depends on where you are:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 60%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Where you are</th>
+<th class="entry" scope="col">The page that opens</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">The keyboard is in the stylesheet, the pointer rests
+              on it, or its panel is shown</td>
+<td class="entry"><a class="xref" href="adapting.html#adapting-pages">Section 16.4</a></td>
+</tr>
+<tr class="row"><td class="entry">The keyboard is in the index, the pointer rests on
+              it, or its panel is shown</td>
+<td class="entry"><a class="xref" href="indexing.html">Chapter 11</a></td>
+</tr>
+<tr class="row"><td class="entry">The pointer rests on the structure</td>
+<td class="entry"><a class="xref" href="structure.html#structure-tree">Section 6.9</a></td>
+</tr>
+<tr class="row"><td class="entry">The keyboard is in the bar to find a text with</td>
+<td class="entry"><a class="xref" href="find-spell.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry">No document is open yet: the page shows directories,
+              documents or stylesheets to choose from</td>
+<td class="entry">this chapter</td>
+</tr>
+<tr class="row"><td class="entry">Anywhere else</td>
+<td class="entry">the first page, which names the three books with
+              their contents</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Where the keyboard is counts first, then the pointer, then a
+      panel that is shown. The structure is the exception among the
+      panels: it is shown from the start in a wide window, so that it
+      is shown says nothing, and a click on one of its rows leaves the
+      keyboard in the text. With the keyboard in the stylesheet,
+      <kbd class="keycap">F1</kbd> leads to the stylesheet's pages even while
+      the index is shown beside it.</p>
+<p class="para">Every page of the books has a box at its head that searches the
+      indexes and the titles of all three (<a class="xref" href="html.html#html-search">Section 17.6.1</a>), the way to the pages before and behind
+      it, and the way up to the first page.</p>
+<p class="para">On the page of a program started without a directory, which
+      has no row of buttons, a line <span class="guilabel">help</span> under the
+      list of directories leads to the same books, and so does
+      <kbd class="keycap">F1</kbd>.</p>
+<p class="para">The application of a release also says where the books are to
+      be had as PDFs: the first page, and the first page of each book,
+      lead to the three files that hang on that release. They are
+      fetched from the web when you follow the link; none of them is
+      installed. An application you built yourself names no
+      PDF.</p>
+<p class="para">The books are in English. Where an application has them in a
+      second language too, it opens them in the first language your
+      browser asks for that it has, and in English
+      otherwise.</p>
+</section>
 <section id="start-documents" class="section">
-<h2 class="title"><span class="label">2.5. </span>Several Documents in One Directory</h2>
+<h2 class="title"><span class="label">2.6. </span>Several Documents in One Directory</h2>
 <p class="para"><span id="start-documents-indexterm-1" class="indexterm"></span>Where the directory holds more than one document (an XML file
       that begins with a document type declaration counts as one) the name
       at the top is a list. Choose another name, and that document is
@@ -362,7 +447,7 @@ spelling: en (49568 words, 22 ms); 14 words of your own (dazy.words)</pre>
       book.</p>
 </section>
 <section id="start-switch" class="section">
-<h2 class="title"><span class="label">2.6. </span>Opening Another Directory</h2>
+<h2 class="title"><span class="label">2.7. </span>Opening Another Directory</h2>
 <p class="para"><span id="start-switch-indexterm-1" class="indexterm"></span>When the work in one directory is done you go on to the next
       without stopping the program. There are three ways, and in all of
       them it is you who chooses the directory, never the page: a web page
@@ -420,7 +505,7 @@ $ <kbd class="userinput">dazy ~/texts/handbook</kbd>
       neither <b class="command">zenity</b> nor
       <b class="command">kdialog</b>.</p>
 <section id="start-switch-unsaved" class="section">
-<h3 class="title"><span class="label">2.6.1. </span>Changes That Are Not Saved</h3>
+<h3 class="title"><span class="label">2.7.1. </span>Changes That Are Not Saved</h3>
 <p class="para"><span id="start-switch-unsaved-indexterm-1" class="indexterm"></span>If the document has changes that are not saved when you ask
         for another directory, nothing is thrown away. A line appears in
         the bar:</p>
@@ -432,15 +517,16 @@ what was changed here is not saved:  [save, then go]  [go without saving]  [stay
         <span class="guibutton">stay</span> takes the line away.</p>
 </section>
 <section id="start-switch-none" class="section">
-<h3 class="title"><span class="label">2.6.2. </span>Starting Without a Directory</h3>
+<h3 class="title"><span class="label">2.7.2. </span>Starting Without a Directory</h3>
 <p class="para"><b class="command">dazy</b> started without a directory shows the
         same choice as a page of its own: <span class="guibutton">open a directory
         …</span> and the directories opened last. This is the way to
-        start the program once and leave it running.</p>
+        start the program once and leave it running. Under the list a
+        line <span class="guilabel">help</span> leads to these books (<a class="xref" href="start.html#start-help">Section 2.5</a>).</p>
 </section>
 </section>
 <section id="start-settings" class="section">
-<h2 class="title"><span class="label">2.7. </span>What a Directory Says of Itself</h2>
+<h2 class="title"><span class="label">2.8. </span>What a Directory Says of Itself</h2>
 <p class="para"><span id="start-settings-indexterm-1" class="indexterm"></span><span id="start-settings-indexterm-2" class="indexterm"></span>A directory keeps what it needs to be opened in a small file of
       its own, <code class="filename">.dazy<span class="nb">/s</span>ettings.json</code>. It names up to
       three things, each a path from the directory:</p>
@@ -462,7 +548,7 @@ what was changed here is not saved:  [save, then go]  [go without saving]  [stay
       That is your browser's memory.</p>
 </section>
 <section id="start-leaving" class="section">
-<h2 class="title"><span class="label">2.8. </span>Leaving</h2>
+<h2 class="title"><span class="label">2.9. </span>Leaving</h2>
 <p class="para"><span id="start-leaving-indexterm-1" class="indexterm"></span>Save with <span class="guibutton">save</span> or
       <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>
       (<kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd> on a Mac) and close the

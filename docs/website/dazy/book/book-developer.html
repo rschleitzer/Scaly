@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer's Guide – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="index.html" title="The dazy Book">
+<link rel="prev" href="index-index.html" title="Index">
+<link rel="next" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><span aria-current="page">Developer's Guide</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="index-index.html" title="Index"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="book-developer" class="book">
+<header class="titlepage">
+<h1 class="title">Developer's Guide</h1>
+<p class="subtitle" role="doc-subtitle">How dazy is made, for whoever changes it</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">How dazy is built, and why it is built so: the package
+          that holds a document, the modules of a page, the application,
+          the outfit for DocBook, a release, and these books. Each
+          chapter says what its piece is for, how its parts work
+          together, and what must hold in it: the rules that break when
+          the obvious is done, each with the test that holds it.</p>
+<p class="para">This is the third of the three books of
+          <cite class="citetitle">The dazy Book</cite>. What dazy does for
+          whoever uses it is in the <cite class="citetitle">User's Guide</cite>,
+          and getting it onto a machine in
+          <cite class="citetitle">Installation</cite>.</p>
+</div>
+<p class="releaseinfo">A first draft</p>
+</div>
+<p class="also"><a href="dazy-developer.pdf">This book as a PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="part"><a href="part-dev-work.html"><span class="label">Part I. </span>Getting to Work</a><ol>
+<li class="chapter"><a href="dev-overview.html"><span class="label">Chapter 1. </span>What dazy Is Made Of</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-pieces"><span class="label">1.1. </span>The Pieces</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.2. </span>Where Each Lies</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layers"><span class="label">1.3. </span>The Package in Layers</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-two-libraries"><span class="label">1.4. </span>Two Libraries That Do Not Know Each Other</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-key"><span class="label">1.5. </span>How a Key Travels</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-two-pages"><span class="label">1.6. </span>A Host and the Application</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-scaly"><span class="label">1.7. </span>Reading the Scaly Here</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.8. </span>Where to Go With a Task</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-layout"><span class="label">1.9.1. </span>Nothing in the editor lays out text</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-counted-alike"><span class="label">1.9.2. </span>The core and the engine count a document alike</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-readme"><span class="label">1.9.3. </span>A capability that comes or goes is said in the README, in the same commit</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-building.html"><span class="label">Chapter 2. </span>Building It</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.html#dev-building-scripts"><span class="label">2.2. </span>The Four Scripts</a></li>
+<li class="section"><a href="dev-building.html#dev-building-package"><span class="label">2.3. </span>The Package</a></li>
+<li class="section"><a href="dev-building.html#dev-building-core"><span class="label">2.4. </span>The Core for a Page</a></li>
+<li class="section"><a href="dev-building.html#dev-building-engine"><span class="label">2.5. </span>The Engine: Built Here or Named</a></li>
+<li class="section"><a href="dev-building.html#dev-building-sample"><span class="label">2.6. </span>The Pieces and the Sample Page</a></li>
+<li class="section"><a href="dev-building.html#dev-building-application"><span class="label">2.7. </span>The Application</a></li>
+<li class="section"><a href="dev-building.html#dev-building-help"><span class="label">2.8. </span>The Handbooks in the Page</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-help-pdfs"><span class="label">2.8.1. </span>Where the PDFs Are, a Build Is Told</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.9. </span>The Variables of the Scripts</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed-scaly"><span class="label">2.10.1. </span>dazy builds with an installed Scaly, not with a compiler of a checkout</a></li>
+<li class="section"><a href="dev-building.html#dev-building-opensp-link"><span class="label">2.10.2. </span>The link to the parser is made by hand and is never in the tree</a></li>
+<li class="section"><a href="dev-building.html#dev-building-one-dazzle"><span class="label">2.10.3. </span>The parser in the core and the engine are of one dazzle</a></li>
+<li class="section"><a href="dev-building.html#dev-building-lists"><span class="label">2.10.4. </span>A new module is named in every list that copies modules</a></li>
+<li class="section"><a href="dev-building.html#dev-building-outfit-quiet"><span class="label">2.10.5. </span>A build without the outfit says one line and goes on</a></li>
+<li class="section"><a href="dev-building.html#dev-building-help-quiet"><span class="label">2.10.6. </span>A build without the handbooks says one line and goes on</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.10.7. </span>The tool is started at the root of the tree</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-testing.html"><span class="label">Chapter 3. </span>The Tests</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-suites"><span class="label">3.1. </span>The Suites</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-package"><span class="label">3.2. </span>The Tests of the Package</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixtures"><span class="label">3.3. </span>The Fixtures</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-web"><span class="label">3.4. </span>The Tests Under node</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-standin"><span class="label">3.5. </span>Elements That Are No Browser's</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-application"><span class="label">3.6. </span>The Tests of the Application</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-browser"><span class="label">3.7. </span>A Browser Driven Without a Window</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-engines"><span class="label">3.8. </span>Engines of Several Ages</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-counted"><span class="label">3.9. </span>Tests That Count Work</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-kept"><span class="label">3.10. </span>An Editor That Keeps Against One That Does Not</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-choosing"><span class="label">3.11. </span>Choosing a Test for a New Thing</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-node-not-page"><span class="label">3.12.1. </span>A test under node awaits every call and does not see what a page sees</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-copy"><span class="label">3.12.2. </span>A driven browser works at a copy with a repository of its own</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-chrome"><span class="label">3.12.3. </span>A driver drives the browser it started</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-config-home"><span class="label">3.12.4. </span>Whatever starts the program sets where it keeps things, and asks for no dialog</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-skip-named"><span class="label">3.12.5. </span>What is not tested is skipped by name, and an engine that must do a thing and does not is an error</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-standin-methods"><span class="label">3.12.6. </span>The stand-in elements have what the view used so far, and no more</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-counts-not-times"><span class="label">3.12.7. </span>A test holds a count, never a time</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-constants"><span class="label">3.12.8. </span>A page number held against a constant is the engine's to change</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-seeds"><span class="label">3.12.9. </span>What is drawn by chance is drawn from a seed written in the test</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-tests"><span class="label">3.13. </span>What Holds the Tests</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-document.html"><span class="label">Part II. </span>The Document</a><ol>
+<li class="chapter"><a href="dev-tree.html"><span class="label">Chapter 4. </span>The Tree and Its Steps</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-package"><span class="label">4.1. </span>The Package</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-nodes"><span class="label">4.2. </span>Nodes Are Numbers</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-places"><span class="label">4.3. </span>Places Are a Holder and an Offset in Units</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-building"><span class="label">4.4. </span>Building Outside the Document</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-steps"><span class="label">4.5. </span>The Six Steps</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-steps-inside"><span class="label">4.5.1. </span>How a Step Is Taken</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-tree.html#dev-tree-map"><span class="label">4.6. </span>A Place Carried Through a Step</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-xml"><span class="label">4.7. </span>The Tree Written as XML</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-memory"><span class="label">4.8. </span>Memory, and Numbers Given Out Again</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-load"><span class="label">4.9. </span>A Document Read Into the Tree</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-must"><span class="label">4.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-inverse"><span class="label">4.10.1. </span>A step answers the step that takes it back, to the character of the XML</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-refusal"><span class="label">4.10.2. </span>A step that is refused has changed nothing</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-numbers"><span class="label">4.10.3. </span>An element keeps its number through every step; a text does not</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-handed"><span class="label">4.10.4. </span>A node handed to a step belongs to the history from then on</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-only-steps"><span class="label">4.10.5. </span>What is in the document changes through a step and through nothing else</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-normal"><span class="label">4.10.6. </span>No text is empty and no two texts stand side by side</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-line-ends"><span class="label">4.10.7. </span>A line end of the file is two characters of the tree and is written as one</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-free"><span class="label">4.10.8. </span>A number is given out again only by a copy, and what is alive is closed</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-mirrored"><span class="label">4.10.9. </span>The parser's kinds of event are said again in <code class="classname">Load</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-tree.html#dev-tree-tests"><span class="label">4.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-document.html"><span class="label">Chapter 5. </span>The Document Held Against Its DTD</a><ol>
+<li class="section"><a href="dev-document.html#dev-document-valid"><span class="label">5.1. </span>What Valid Means Here</a></li>
+<li class="section"><a href="dev-document.html#dev-document-automaton"><span class="label">5.2. </span>The Parser's Automaton</a></li>
+<li class="section"><a href="dev-document.html#dev-document-step"><span class="label">5.3. </span>A Step on the Document</a><ol>
+<li class="section"><a href="dev-document.html#dev-document-attribute-place"><span class="label">5.3.1. </span>Where a New Attribute Stands</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-document.html#dev-document-catalogue"><span class="label">5.4. </span>The Catalogue</a><ol>
+<li class="section"><a href="dev-document.html#dev-document-catalogue-place"><span class="label">5.4.1. </span>What a Place Takes</a></li>
+<li class="section"><a href="dev-document.html#dev-document-catalogue-least"><span class="label">5.4.2. </span>The Least an Element Must Hold</a></li>
+<li class="section"><a href="dev-document.html#dev-document-catalogue-lines"><span class="label">5.4.3. </span>What the Document Says of a Place and of Its Type</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-document.html#dev-document-around"><span class="label">5.5. </span>What Can Be Laid Around Elements</a></li>
+<li class="section"><a href="dev-document.html#dev-document-loose"><span class="label">5.6. </span>Commands That Go Through What Is Not Valid</a></li>
+<li class="section"><a href="dev-document.html#dev-document-rules"><span class="label">5.7. </span>The Rules of Protection</a></li>
+<li class="section"><a href="dev-document.html#dev-document-history"><span class="label">5.8. </span>Back and Again</a></li>
+<li class="section"><a href="dev-document.html#dev-document-long"><span class="label">5.9. </span>A Long Session</a></li>
+<li class="section"><a href="dev-document.html#dev-document-must"><span class="label">5.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-document.html#dev-document-after-step"><span class="label">5.10.1. </span>After every step the document is valid, and a refused step leaves it as it was</a></li>
+<li class="section"><a href="dev-document.html#dev-document-touched"><span class="label">5.10.2. </span>A step is checked by what it touched, and the tests check the whole</a></li>
+<li class="section"><a href="dev-document.html#dev-document-one-automaton"><span class="label">5.10.3. </span>The catalogue is the parser's automaton asked, not a second reading of the DTD</a></li>
+<li class="section"><a href="dev-document.html#dev-document-offered-made"><span class="label">5.10.4. </span>What the catalogue offers as made comes in, and what it does not offer is refused</a></li>
+<li class="section"><a href="dev-document.html#dev-document-around-bounded"><span class="label">5.10.5. </span>What is laid around elements takes nothing behind them, and the search for it is bounded</a></li>
+<li class="section"><a href="dev-document.html#dev-document-arrive"><span class="label">5.10.6. </span>A command that loosens the document arrives, on every path</a></li>
+<li class="section"><a href="dev-document.html#dev-document-own-rules"><span class="label">5.10.7. </span>What a command must refuse beyond the DTD, the command looks at itself</a></li>
+<li class="section"><a href="dev-document.html#dev-document-first-rule"><span class="label">5.10.8. </span>The first rule an element meets is its rule, so a rule is changed in its place</a></li>
+<li class="section"><a href="dev-document.html#dev-document-host-user"><span class="label">5.10.9. </span>A step of the user goes through <code class="methodname">Document.edit</code>, also where the document is loose</a></li>
+<li class="section"><a href="dev-document.html#dev-document-missed"><span class="label">5.10.10. </span>A refusal names up to 96 elements, and who says them chooses</a></li>
+<li class="section"><a href="dev-document.html#dev-document-groups"><span class="label">5.10.11. </span>A group is taken back whole, and a new step forgets what could be taken again</a></li>
+<li class="section"><a href="dev-document.html#dev-document-page"><span class="label">5.10.12. </span>What the history keeps lies on the document's own page</a></li>
+<li class="section"><a href="dev-document.html#dev-document-copy"><span class="label">5.10.13. </span>A copy carries the history and the rules, and what else a field means is said again</a></li>
+<li class="section"><a href="dev-document.html#dev-document-scratch"><span class="label">5.10.14. </span>The page a question runs the automaton on goes back on every path</a></li>
+<li class="section"><a href="dev-document.html#dev-document-declared-order"><span class="label">5.10.15. </span>The attributes of an element stand in the order of their declaration</a></li>
+<li class="section"><a href="dev-document.html#dev-document-mirrored"><span class="label">5.10.16. </span>The parser's constants are said again in <code class="classname">Document</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-document.html#dev-document-tests"><span class="label">5.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-source.html"><span class="label">Chapter 6. </span>The Files a Document Was Read From</a><ol>
+<li class="section"><a href="dev-source.html#dev-source-idea"><span class="label">6.1. </span>The Tree Stays as It Is, the Files Are Read a Second Time</a></li>
+<li class="section"><a href="dev-source.html#dev-source-fragments"><span class="label">6.2. </span>Fragments</a></li>
+<li class="section"><a href="dev-source.html#dev-source-nodes"><span class="label">6.3. </span>A Node as It Was Read</a></li>
+<li class="section"><a href="dev-source.html#dev-source-writing"><span class="label">6.4. </span>Writing a File</a></li>
+<li class="section"><a href="dev-source.html#dev-source-modules"><span class="label">6.5. </span>A File That Is One Element</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again"><span class="label">6.6. </span>A File More, a File Less</a></li>
+<li class="section"><a href="dev-source.html#dev-source-touched"><span class="label">6.7. </span>Which File a Step Is Written Into</a></li>
+<li class="section"><a href="dev-source.html#dev-source-anew"><span class="label">6.8. </span>What Is Written Anew</a></li>
+<li class="section"><a href="dev-source.html#dev-source-calls"><span class="label">6.9. </span>What a Page Reaches</a></li>
+<li class="section"><a href="dev-source.html#dev-source-must"><span class="label">6.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-source.html#dev-source-no-hole"><span class="label">6.10.1. </span>The fragments of a file have no hole, and the reader gives up where it cannot say what a byte is</a></li>
+<li class="section"><a href="dev-source.html#dev-source-number"><span class="label">6.10.2. </span>A node that was read is known by its number, and whatever gives numbers out again tells the source</a></li>
+<li class="section"><a href="dev-source.html#dev-source-three"><span class="label">6.10.3. </span>What stood before a node is three things, and whoever asks for "the white space before it" takes the middle one</a></li>
+<li class="section"><a href="dev-source.html#dev-source-read"><span class="label">6.10.4. </span>Where a node ended and which file it was is asked of what was read, not of the tree</a></li>
+<li class="section"><a href="dev-source.html#dev-source-target"><span class="label">6.10.5. </span>Nothing is appended that did not ask which file is being written</a></li>
+<li class="section"><a href="dev-source.html#dev-source-whole"><span class="label">6.10.6. </span>What was written as one thing is kept whole or not at all</a></li>
+<li class="section"><a href="dev-source.html#dev-source-single"><span class="label">6.10.7. </span>An element that moved keeps its bytes only where it was read from one file with no entity in it</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again-read"><span class="label">6.10.8. </span>A file more or a file less is the files written and read again, never a source changed in place</a></li>
+<li class="section"><a href="dev-source.html#dev-source-not-steps"><span class="label">6.10.9. </span>A file that comes or goes is no step of the document</a></li>
+<li class="section"><a href="dev-source.html#dev-source-names"><span class="label">6.10.10. </span>Whether a path is a file of the document is asked by the name from where the document lies</a></li>
+<li class="section"><a href="dev-source.html#dev-source-file-names"><span class="label">6.10.11. </span>The name of a file is held against names_file before anything is made of it</a></li>
+<li class="section"><a href="dev-source.html#dev-source-live"><span class="label">6.10.12. </span>A file whose element went with the reference to it is not written</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-source.html#dev-source-tests"><span class="label">6.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-session.html"><span class="label">Chapter 7. </span>The Session</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-what"><span class="label">7.1. </span>What a Session Holds</a></li>
+<li class="section"><a href="dev-session.html#dev-session-places"><span class="label">7.2. </span>Places, and the Slots They Are Kept In</a></li>
+<li class="section"><a href="dev-session.html#dev-session-origins"><span class="label">7.3. </span>Elements by Index, Characters by Their Own Offset</a></li>
+<li class="section"><a href="dev-session.html#dev-session-moving"><span class="label">7.4. </span>A Step of the Caret</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-exact"><span class="label">7.4.1. </span>One Point of the Page, Several Places</a></li>
+<li class="section"><a href="dev-session.html#dev-session-between"><span class="label">7.4.2. </span>Places Between Elements</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-steps"><span class="label">7.5. </span>Steps, and What Every Step Goes Through</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-commands"><span class="label">7.5.1. </span>Commands: All of the Steps or None</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-marks"><span class="label">7.6. </span>Marks</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-kinds"><span class="label">7.6.1. </span>Two Marks That Are One Element</a></li>
+<li class="section"><a href="dev-session.html#dev-session-valued"><span class="label">7.6.2. </span>Marks With a Value, and Attributes of Paragraphs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-made"><span class="label">7.7. </span>The Place for What Is Typed Next</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo"><span class="label">7.8. </span>Groups, Back and Again</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changed"><span class="label">7.9. </span>What a Step Says Changed</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-typed"><span class="label">7.9.1. </span>The Text of One Run</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes"><span class="label">7.9.2. </span>The Content of One Element</a></li>
+<li class="section"><a href="dev-session.html#dev-session-touched"><span class="label">7.9.3. </span>The File a Step Is Written Into</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-copied"><span class="label">7.10. </span>What Is Selected, as Text and as Tokens</a></li>
+<li class="section"><a href="dev-session.html#dev-session-finding"><span class="label">7.11. </span>Finding and Replacing</a></li>
+<li class="section"><a href="dev-session.html#dev-session-files"><span class="label">7.12. </span>Files, Asked by Number and by Name</a></li>
+<li class="section"><a href="dev-session.html#dev-session-must"><span class="label">7.13. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-constructor"><span class="label">7.13.1. </span>A new field goes to the end of the definition, and to the end of the one call in open</a></li>
+<li class="section"><a href="dev-session.html#dev-session-through-take"><span class="label">7.13.2. </span>Whatever changes the tree goes through take, or says that everything changed</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes-all"><span class="label">7.13.3. </span>What changes_of says is all that changed</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changes-within"><span class="label">7.13.4. </span>What is said changed is in the element named, never beside it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-typed-run"><span class="label">7.13.5. </span>A key is the text of one run only while no line ends in it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-touches"><span class="label">7.13.6. </span>A step says which file it is written into</a></li>
+<li class="section"><a href="dev-session.html#dev-session-settle"><span class="label">7.13.7. </span>Whatever asks where typed text would stand goes through settle</a></li>
+<li class="section"><a href="dev-session.html#dev-session-settle-text"><span class="label">7.13.8. </span>settle does not go into an element that takes no text</a></li>
+<li class="section"><a href="dev-session.html#dev-session-resting"><span class="label">7.13.9. </span>Only the one step that is asked to rests at tags</a></li>
+<li class="section"><a href="dev-session.html#dev-session-boundary"><span class="label">7.13.10. </span>A line feed that advance crossed is one of two things</a></li>
+<li class="section"><a href="dev-session.html#dev-session-found-run"><span class="label">7.13.11. </span>A match never begins inside a run of white space</a></li>
+<li class="section"><a href="dev-session.html#dev-session-found-is"><span class="label">7.13.12. </span>Whether the selection is the text found is asked of found_is</a></li>
+<li class="section"><a href="dev-session.html#dev-session-flowed"><span class="label">7.13.13. </span>What a host copies is as the file has it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-block-between"><span class="label">7.13.14. </span>is_block is true of elements that take no text</a></li>
+<li class="section"><a href="dev-session.html#dev-session-range-walk"><span class="label">7.13.15. </span>A walk over a range does not take block_of for "the paragraph the range ends in"</a></li>
+<li class="section"><a href="dev-session.html#dev-session-step-cost"><span class="label">7.13.16. </span>What is asked for every step of the caret does not walk what the holder holds</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tags"><span class="label">7.13.17. </span>tags counts to the nearest thing the page shows</a></li>
+<li class="section"><a href="dev-session.html#dev-session-is-kind"><span class="label">7.13.18. </span>Whatever walks the marks of a name asks is_kind</a></li>
+<li class="section"><a href="dev-session.html#dev-session-kind-order"><span class="label">7.13.19. </span>Where two marks of one element cover the same text, the one without the attribute lies outside</a></li>
+<li class="section"><a href="dev-session.html#dev-session-group"><span class="label">7.13.20. </span>A command that changes the document begins with group; one that keeps the place does not call it</a></li>
+<li class="section"><a href="dev-session.html#dev-session-placed"><span class="label">7.13.21. </span>Whether anything lies is asked of placed, not of hollow</a></li>
+<li class="section"><a href="dev-session.html#dev-session-place-anew"><span class="label">7.13.22. </span>A place is made anew for every switch, never added to</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo-place"><span class="label">7.13.23. </span>While a place lies, undo is not a plain undo</a></li>
+<li class="section"><a href="dev-session.html#dev-session-slots"><span class="label">7.13.24. </span>Slots 5, 6 and 7 are the session's while one of its commands runs</a></li>
+<li class="section"><a href="dev-session.html#dev-session-file-named"><span class="label">7.13.25. </span>Whether a file is the document's is asked by its name from where the document lies</a></li>
+<li class="section"><a href="dev-session.html#dev-session-rename"><span class="label">7.13.26. </span>rename drops the attributes, renamed keeps them, and both tell the session that the new name makes a paragraph</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-spelling.html"><span class="label">Chapter 8. </span>Spelling</a><ol>
+<li class="section"><a href="dev-spelling.html#dev-spelling-dictionary"><span class="label">8.1. </span>A Dictionary Read</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-word"><span class="label">8.2. </span>Whether a Word Is Right</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-suggest"><span class="label">8.3. </span>What Might Be Meant</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-words"><span class="label">8.4. </span>The Words of a Document</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-kept"><span class="label">8.5. </span>The Words Kept</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-given"><span class="label">8.6. </span>How a Dictionary Gets There</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-must"><span class="label">8.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-spelling.html#dev-spelling-marks"><span class="label">8.7.1. </span>Whatever decides over a word besides the tree is in the marks, or counts spell_rules up</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-changed"><span class="label">8.7.2. </span>Whatever changes the tree other than through a step says that more than a text changed</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-paragraph"><span class="label">8.7.3. </span>No word reaches across the end of a paragraph, and nothing a word is asked with does</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-round"><span class="label">8.7.4. </span>A new rule gets a round in the test that holds the words kept against all words looked up</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-forget"><span class="label">8.7.5. </span>A dictionary or a word more forgets the answers remembered and the words kept</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-stem"><span class="label">8.7.6. </span>A dictionary's question leaves its switches as they were, and nothing stands between strip and listed</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-unknown"><span class="label">8.7.7. </span>What a file asks and the reader does not do is named, never passed over</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-apart"><span class="label">8.7.8. </span>The names that are a whole while the pages leave them out part words</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-held"><span class="label">8.7.9. </span>The reader is held against words whose answer is known, and a change to it against the lists of a real dictionary</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-tests"><span class="label">8.8. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-page.html"><span class="label">Part III. </span>The Editor in a Page</a><ol>
+<li class="chapter"><a href="dev-core.html"><span class="label">Chapter 9. </span>The Core in a Page</a><ol>
+<li class="section"><a href="dev-core.html#dev-core-library"><span class="label">9.1. </span>A Library, Not a Program</a></li>
+<li class="section"><a href="dev-core.html#dev-core-class"><span class="label">9.2. </span>The Class <code class="classname">Core</code></a></li>
+<li class="section"><a href="dev-core.html#dev-core-hold"><span class="label">9.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-core.html#dev-core-turn"><span class="label">9.3.1. </span>An Answer That Takes Several Calls Is One Turn</a></li>
+<li class="section"><a href="dev-core.html#dev-core-order"><span class="label">9.3.2. </span>A Command Is Many Turns, and Nothing Orders Them but the Caller</a></li>
+<li class="section"><a href="dev-core.html#dev-core-microtasks"><span class="label">9.3.3. </span>The Core Answers in Microtasks, Not in Tasks</a></li>
+<li class="section"><a href="dev-core.html#dev-core-said"><span class="label">9.3.4. </span>The Library's Text Is Read Before the Next Call</a></li>
+<li class="section"><a href="dev-core.html#dev-core-trap"><span class="label">9.3.5. </span>A Call That Ends the Library Throws, and the Document Is Gone</a></li>
+<li class="section"><a href="dev-core.html#dev-core-slots"><span class="label">9.3.6. </span>The Eight Slots Are Given Out</a></li>
+<li class="section"><a href="dev-core.html#dev-core-typed"><span class="label">9.3.7. </span><code class="methodname">Core.typed</code> and <code class="methodname">Core.changed</code> Count as the Parser Counts</a></li>
+<li class="section"><a href="dev-core.html#dev-core-xml"><span class="label">9.3.8. </span>What <code class="methodname">Core.xml</code> Writes Is Counted by Others</a></li>
+<li class="section"><a href="dev-core.html#dev-core-one"><span class="label">9.3.9. </span>One Document Is Open, and Opening Closes</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-core.html#dev-core-tests"><span class="label">9.4. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-engine.html"><span class="label">Chapter 10. </span>The Engine</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-pieces"><span class="label">10.1. </span>What dazy Takes From dazzle</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-description"><span class="label">10.2. </span>The Page Description, Field by Field</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-keeps"><span class="label">10.3. </span>An Engine That Keeps</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-hold"><span class="label">10.4. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-duck"><span class="label">10.4.1. </span>An Engine Is Known by Its Methods, and Whatever Stands In for One Hands On Every Field</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-change"><span class="label">10.4.2. </span>What a Change Says Is IN the Element It Names, and Everything Else Is Taken As It Was</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-shift"><span class="label">10.4.3. </span>The Pages Not Said After a Change Have the Indexes of Before</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-whole"><span class="label">10.4.4. </span>An Answer With <code class="property">whole</code> Is a Setting</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-provisional"><span class="label">10.4.5. </span>How Often Provisional Pages Are Right Is Counted, and the Count Alone Says Little</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-document"><span class="label">10.4.6. </span>The Engine Is Handed the Document at the Top of the Working Directory</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-made"><span class="label">10.4.7. </span>The Environment and the Working Directory Are Read When the Engine Is Made</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-restyle"><span class="label">10.4.8. </span>A Stylesheet That Changed Is Read at the Next Whole Setting, and Only When Told</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-refuses"><span class="label">10.4.9. </span>An Error of the Engine Is a Thrown Error of the Setting</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ages"><span class="label">10.4.10. </span>Engines of Several Ages: What an Older One Cannot Do Is Skipped by Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-engine.html#dev-engine-tests"><span class="label">10.5. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-geometry.html"><span class="label">Chapter 11. </span>The Geometry of the Pages</a><ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-data"><span class="label">11.1. </span>Lines, Runs, Edges</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-making"><span class="label">11.2. </span>How a Geometry Is Made</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-hold"><span class="label">11.3. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-geometry.html#dev-geometry-parts"><span class="label">11.3.1. </span>A Part Is the Page's Alone, and What It Asked Beyond the Page Is Kept With It</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-both"><span class="label">11.3.2. </span>Every Line Has Every Field, in Both Places a Line Is Made</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-shift"><span class="label">11.3.3. </span>Whatever Names an Element by Its Index Is Moved When Elements Come or Go</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-place"><span class="label">11.3.4. </span><code class="property">place</code> Says a Run Is a Place, and Lines Are Filled Only for Pages Where That Changed</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-flows"><span class="label">11.3.5. </span>The Order of the Lines Is Not the Order of the Document Where Footnotes Stand at the Foot</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-made"><span class="label">11.3.6. </span>A Paragraph Without Content Is a Line the Geometry Makes, as the Mark Says It</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-lone"><span class="label">11.3.7. </span>A Paragraph Made in a Mode for an Element Without Content Is That Element's Line</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-white"><span class="label">11.3.8. </span>A Run of White Space Has No Text Operation</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-links"><span class="label">11.3.9. </span>Links Are Read From the Operations Themselves</a></li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-rules"><span class="label">11.3.10. </span>Which Rule Set a Part of a Page Is Said per Page, in Numbers of the Page's Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-geometry.html#dev-geometry-tests"><span class="label">11.4. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-editor.html"><span class="label">Chapter 12. </span>The Editor Without a Screen</a><ol>
+<li class="section"><a href="dev-editor.html#dev-editor-state"><span class="label">12.1. </span>What an Editor Keeps</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-command"><span class="label">12.2. </span>A Command, From the Core to New Pages</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-caret"><span class="label">12.3. </span>From a Place to a Caret</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-switches"><span class="label">12.4. </span>The Application's Switches</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-hold"><span class="label">12.5. </span>What Must Hold: Commands and Pages</a><ol>
+<li class="section"><a href="dev-editor.html#dev-editor-host"><span class="label">12.5.1. </span>What a Host Uses Stays As It Is; a Thing for the Application Is New</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-paths"><span class="label">12.5.2. </span>A Key Is Set From the Pages Kept Only While Core and Engine Stand at the Same Document</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-emptied"><span class="label">12.5.3. </span>An Element That Becomes Empty, or Gets Its First Text, Is Not a Plain Key</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-take"><span class="label">12.5.4. </span>What the Editor Holds by the Index of an Element Is Moved in <code class="methodname">Editor.#take</code></a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-changed"><span class="label">12.5.5. </span>A Page That Changed Is Known Three Times</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-stale"><span class="label">12.5.6. </span>Whatever Reads the Pages Calls <code class="methodname">Editor<wbr>.fresh</code> First</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-group"><span class="label">12.5.7. </span>A Command That Changes the Document Begins With <code class="methodname">Core.group</code></a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-unset"><span class="label">12.5.8. </span>A Stylesheet May Refuse a Document the DTD Takes</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-section"><span class="label">12.5.9. </span>A Rule of the Editor Is Looked At by the Editor, Not Left to the Document Type</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-declined"><span class="label">12.5.10. </span>A Command Says Which It Was Only Where the Core's Reason Cannot</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-editor.html#dev-editor-hold-caret"><span class="label">12.6. </span>What Must Hold: Places and the Caret</a><ol>
+<li class="section"><a href="dev-editor.html#dev-editor-exact"><span class="label">12.6.1. </span>One Point of the Page Is Several Places, and Two Modes Say Which Is Meant</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-hollow"><span class="label">12.6.2. </span>The Place for What Is Typed Next Is Made in the Document</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-made"><span class="label">12.6.3. </span>The Place Is Made Anew for Every Switch, and Its Record Is <code class="property">made</code></a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-away"><span class="label">12.6.4. </span>A New Way the Caret Moves Calls <code class="methodname">Editor.#away</code></a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-kinds"><span class="label">12.6.5. </span>Two Marks May Be One Element, and Then a Mark Is a Kind of It</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-between"><span class="label">12.6.6. </span>The Caret May Stand Between Elements, and "the Caret's Paragraph" Asks That First</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-white"><span class="label">12.6.7. </span>A Run of White Space Is One Step, and 0x0A Is Two Things</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-flow"><span class="label">12.6.8. </span>Across Flows the Document Says Which of Two Places Comes First</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-shown"><span class="label">12.6.9. </span>What Is a Whole Only While the Pages Show Nothing of It</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-land"><span class="label">12.6.10. </span>A Place Behind What the Pages Leave Out Is Shown by What Stands There</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-written"><span class="label">12.6.11. </span>A Click on What a Stylesheet Wrote Is a Switch</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-links"><span class="label">12.6.12. </span>A Link Is Known by the Document Type's Types and by XLink's Namespace, Never by a Name</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-carries"><span class="label">12.6.13. </span>The Runs of One Address Come In as One Element</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-flowed-twice"><span class="label">12.6.14. </span>What Is Copied as the Page Sets It Is Said Twice, Once for the Text and Once for the HTML</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-lists"><span class="label">12.6.15. </span>There Are Two Kinds of Lists, and a Command Over Lists Asks Which</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-units"><span class="label">12.6.16. </span>The End of a Paragraph Is <code class="methodname">Core.units</code>, Not the Length of Its Text</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-editor.html#dev-editor-clipboard"><span class="label">12.7. </span>The Clipboard</a></li>
+<li class="section"><a href="dev-editor.html#dev-editor-tests"><span class="label">12.8. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-view.html"><span class="label">Chapter 13. </span>The View</a><ol>
+<li class="section"><a href="dev-view.html#dev-view-makes"><span class="label">13.1. </span>What a View Makes</a></li>
+<li class="section"><a href="dev-view.html#dev-view-run"><span class="label">13.2. </span>The Turn: <code class="methodname">View.run</code> and <code class="methodname">View.refresh</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-input"><span class="label">13.3. </span>The Text Area</a></li>
+<li class="section"><a href="dev-view.html#dev-view-given"><span class="label">13.4. </span>What a View Does Only When Asked</a></li>
+<li class="section"><a href="dev-view.html#dev-view-hold"><span class="label">13.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-view.html#dev-view-turn"><span class="label">13.5.1. </span>What the Editor Is Asked Goes One After the Other, Through <code class="methodname">View.run</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-told"><span class="label">13.5.2. </span>What <code class="property">on_change</code> Is Told Runs Inside the Turn</a></li>
+<li class="section"><a href="dev-view.html#dev-view-busy"><span class="label">13.5.3. </span>A Question That Is No Command Goes Behind the Commands on <code class="property">busy</code>, Not Through <code class="methodname">View.run</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-said"><span class="label">13.5.4. </span>What the Text Area Holds Is Compared With What It Was Last Seen to Hold</a></li>
+<li class="section"><a href="dev-view.html#dev-view-focus"><span class="label">13.5.5. </span>The Text Area Has One Place Among the Elements</a></li>
+<li class="section"><a href="dev-view.html#dev-view-stale"><span class="label">13.5.6. </span>Three Things Say What Is Drawn Anew, and They Are Not One Flag</a></li>
+<li class="section"><a href="dev-view.html#dev-view-options"><span class="label">13.5.7. </span>A View That Says Nothing Has What It Had</a></li>
+<li class="section"><a href="dev-view.html#dev-view-blocks"><span class="label">13.5.8. </span>The Blocks of a Page Need the Page Before and the One Behind</a></li>
+<li class="section"><a href="dev-view.html#dev-view-links"><span class="label">13.5.9. </span>A Click Follows a Link Only Where the View Was Told To</a></li>
+<li class="section"><a href="dev-view.html#dev-view-refused"><span class="label">13.5.10. </span><code class="property">on_refused</code> Is Awaited, and Is Told the Command Only Where the Command Said So</a></li>
+<li class="section"><a href="dev-view.html#dev-view-pages"><span class="label">13.5.11. </span>"A Page Up" Counts the Lines of the Fullest Page</a></li>
+<li class="section"><a href="dev-view.html#dev-view-keys"><span class="label">13.5.12. </span>A Key That the View Takes Is Prevented, and One That Opens Something Ends There</a></li>
+<li class="section"><a href="dev-view.html#dev-view-stand-in"><span class="label">13.5.13. </span>The Stand-In Elements of the Tests Have Only What the View Uses</a></li>
+<li class="section"><a href="dev-view.html#dev-view-browser"><span class="label">13.5.14. </span>A Page in a Real Browser Shows What Node Does Not</a></li>
+<li class="section"><a href="dev-view.html#dev-view-counted"><span class="label">13.5.15. </span>What a Key Makes the Page Do Is Counted</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-view.html#dev-view-tests"><span class="label">13.6. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-panels.html"><span class="label">Chapter 14. </span>The Panels</a><ol>
+<li class="section"><a href="dev-panels.html#dev-panels-shape"><span class="label">14.1. </span>What Every Panel Is</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-bars"><span class="label">14.2. </span>The Two Bars</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-path"><span class="label">14.3. </span>The Path, Its Cards and the Catalogue</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-tree"><span class="label">14.4. </span>The Structure</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-small"><span class="label">14.5. </span>A Word's Menu, Find and Replace, the Icons</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-hold"><span class="label">14.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-panels.html#dev-panels-told"><span class="label">14.6.1. </span>What Is Told of a Change Asks the Editor Directly; a Listener Asks Through the View</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-made"><span class="label">14.6.2. </span>A Panel Asks Nothing While It Is Made</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-host"><span class="label">14.6.3. </span>What a Host Has Is Not Changed; a Thing for the Application Is an Option or a Module</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-keys"><span class="label">14.6.4. </span>A Button Takes No Focus, and What Takes the Keys Gives Them Back</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-disabled"><span class="label">14.6.5. </span>A Button That Cannot Be Pressed Is Not Disabled</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-key-stops"><span class="label">14.6.6. </span>A Key That Opens Something Stops There</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-offered"><span class="label">14.6.7. </span>What Is Shown of Itself Takes No Key and Goes With Its Place</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-point"><span class="label">14.6.8. </span>An Anchor May Be a Point, and Has Four Things</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-stay"><span class="label">14.6.9. </span>What Is Under the Pointer Stays the Element It Was</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-cheap"><span class="label">14.6.10. </span>What Is Asked After Every Command Stays in the Tens of Milliseconds</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-browser"><span class="label">14.6.11. </span>A Panel Is Looked at in a Browser</a></li>
+<li class="section"><a href="dev-panels.html#dev-panels-stand-in"><span class="label">14.6.12. </span><code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> Is the Stand-in for a Browser's Elements, Not a Test</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-panels.html#dev-panels-tests"><span class="label">14.7. </span>The Tests That Hold the Panels</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-hints.html"><span class="label">Chapter 15. </span>Hints, and the Stylesheet Made from a Document Type</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-read"><span class="label">15.1. </span>From a Processing Instruction to a Record</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-handles"><span class="label">15.2. </span>What Is Made of a Role</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain"><span class="label">15.3. </span>How the Stylesheet Is Made</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-hold"><span class="label">15.4. </span>What Must Hold: the Hints</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-after-parse"><span class="label">15.4.1. </span>The Hints Are Known Only After a Parse, and an Editor Takes Its Handles When It Is Made</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-under-hand"><span class="label">15.4.2. </span>Handles Made of Hints Lie Under Those Written by Hand</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-new"><span class="label">15.4.3. </span>A New Role or Pseudo-Attribute Is Added in Every Place That Lists Them</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-lenient"><span class="label">15.4.4. </span>Hints Laid Under Are Read Leniently, and a Role Keeps What It Can</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-json-whole"><span class="label">15.4.5. </span>DocBook's Handles Stay Whole Though Its Hints Say Much of Them Again</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-atomic"><span class="label">15.4.6. </span>What the Hints Call a Whole Is Added To, Not Replaced</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-unless-shown"><span class="label">15.4.7. </span>A Name That Is a Whole Unless Shown Stands in Both Lists</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-role-name"><span class="label">15.4.8. </span>A Role in a Line Is a Mark by the Role's Own Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-hold"><span class="label">15.5. </span>What Must Hold: the Stylesheet That Is Made</a><ol>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-places"><span class="label">15.5.1. </span>Every Element Has a Rule, and Every Element That Takes Text Has a Place</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-needed"><span class="label">15.5.2. </span>What No Rule Needs Is Left Out by the Words of the Pieces</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-names"><span class="label">15.5.3. </span>No Procedure Has the Name of a Class of Flow Objects</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-capital"><span class="label">15.5.4. </span>The Made Text Uses Nothing That Needs a Language</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-ascii"><span class="label">15.5.5. </span>The Text Is ASCII and Holds No Markup</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-role"><span class="label">15.5.6. </span>A New Role Has a Form, a Place Among Blocks, and a Use in the Test</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-string"><span class="label">15.5.7. </span>A Text Shown Again Is a String</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-three"><span class="label">15.5.8. </span>Three Things Are a Rule That Cannot Be Derived</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-division"><span class="label">15.5.9. </span>What Makes Pages Is a Division, and a Sequence of Pages Is Never in One</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-page"><span class="label">15.5.10. </span>A Group That Begins a Page Begins One Though Nothing Is in It</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-meta"><span class="label">15.5.11. </span>What Is Left Out Has No Place, and the Test Must Ask With It Shown</a></li>
+<li class="section"><a href="dev-hints.html#dev-hints-plain-head"><span class="label">15.5.12. </span>A Kept Stylesheet Is Known by the Words at Its Head</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-hints.html#dev-hints-tests"><span class="label">15.6. </span>The Tests That Hold the Two Modules</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-index.html"><span class="label">Chapter 16. </span>The Index of a Book</a><ol>
+<li class="section"><a href="dev-index.html#dev-index-parts"><span class="label">16.1. </span>Three Modules, a Script and the Stylesheets</a></li>
+<li class="section"><a href="dev-index.html#dev-index-data"><span class="label">16.2. </span>A Term, a Part, a Line</a></li>
+<li class="section"><a href="dev-index.html#dev-index-terms"><span class="label">16.3. </span>Terms Read, Made and Changed</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk"><span class="label">16.4. </span>Where Else It Stands</a></li>
+<li class="section"><a href="dev-index.html#dev-index-panel"><span class="label">16.5. </span>The Panel and the Card</a></li>
+<li class="section"><a href="dev-index.html#dev-index-hold"><span class="label">16.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-index.html#dev-index-order"><span class="label">16.6.1. </span>The Order of an Index Is Written in Three Places, and All Three Change Together</a></li>
+<li class="section"><a href="dev-index.html#dev-index-measures"><span class="label">16.6.2. </span>A Measure Is Written Twice, Kind by Kind and Word for Word</a></li>
+<li class="section"><a href="dev-index.html#dev-index-where-rule"><span class="label">16.6.3. </span>The Rule of Where an Entry's Words Stand Is Written in Three Places</a></li>
+<li class="section"><a href="dev-index.html#dev-index-text"><span class="label">16.6.4. </span>A Term Is Filed, Found and Measured by Its Text; Only the Showing and One Measure Look at the Markup</a></li>
+<li class="section"><a href="dev-index.html#dev-index-runs"><span class="label">16.6.5. </span>A Part Is Written Through One Method From Its Runs, and a Command That Words Terms Anew Hands the Runs On</a></li>
+<li class="section"><a href="dev-index.html#dev-index-one-step"><span class="label">16.6.6. </span>A Command Is One Step of the History, and One That Fails Takes Back Only What It Took</a></li>
+<li class="section"><a href="dev-index.html#dev-index-valid"><span class="label">16.6.7. </span>Every State Between Two Steps Is Valid: Parts Go From the End and Come From the Beginning</a></li>
+<li class="section"><a href="dev-index.html#dev-index-host"><span class="label">16.6.8. </span>What Is in a Term Is Written as the Host, the Term Itself Comes and Goes as the Author's</a></li>
+<li class="section"><a href="dev-index.html#dev-index-before"><span class="label">16.6.9. </span>A Term Is Found Again From Where the Caret Was Put When It Was Taken to It</a></li>
+<li class="section"><a href="dev-index.html#dev-index-switch"><span class="label">16.6.10. </span>The Switch That Shows the Terms Is a Definition Beside the Stylesheet, Never a Stylesheet Written</a></li>
+<li class="section"><a href="dev-index.html#dev-index-same-object"><span class="label">16.6.11. </span>The Index Is the Same Object While No Term Is Another</a></li>
+<li class="section"><a href="dev-index.html#dev-index-behind"><span class="label">16.6.12. </span>The Panel Reads Behind the Commands, a Moment After the Hand Rests, and Only While It Is Seen</a></li>
+<li class="section"><a href="dev-index.html#dev-index-rows"><span class="label">16.6.13. </span>What the Panel Keeps Across a Reading Is Kept by Texts, Never by a Number or an Element of the Page</a></li>
+<li class="section"><a href="dev-index.html#dev-index-units"><span class="label">16.6.14. </span>The Places of the Walk Are Counted as the Core Writes, and Are Good Only for the Text They Were Read From</a></li>
+<li class="section"><a href="dev-index.html#dev-index-walk-list"><span class="label">16.6.15. </span>The List of Places Is the Panel's While It Walks, and Follows the Document</a></li>
+<li class="section"><a href="dev-index.html#dev-index-field"><span class="label">16.6.16. </span>A Field of the Card Lays Only the Element That Was Chosen</a></li>
+<li class="section"><a href="dev-index.html#dev-index-names"><span class="label">16.6.17. </span>An Element Marks a Name Up Only Where It Is in a Fixed List and the Document Type Takes It in a Primary</a></li>
+<li class="section"><a href="dev-index.html#dev-index-standin"><span class="label">16.6.18. </span>The Panel's Test Has a Page of Its Own, With Only What the Panel Uses</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-index.html#dev-index-tests"><span class="label">16.7. </span>The Tests</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-sheet.html"><span class="label">Chapter 17. </span>The Stylesheet Beside Its Pages</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-modules"><span class="label">17.1. </span>Five Modules and a Server</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface"><span class="label">17.2. </span>The Surface: A Text Area Over Its Colours</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-folds"><span class="label">17.3. </span>Lines Folded Away</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-texts"><span class="label">17.4. </span>The Texts, and What the Server Says of Them</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-coupled"><span class="label">17.5. </span><code class="classname">Coupled</code>: The Texts and the Document</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-panel"><span class="label">17.6. </span>The Panel</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-key"><span class="label">17.7. </span>A Key in the Stylesheet, to New Pages</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold"><span class="label">17.8. </span>What Must Hold: The Surface</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-own-history"><span class="label">17.8.1. </span>Taking Back Is the Surface's Own, and a Stretch Is Put In With <code class="code">setRangeText</code></a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-input-inside"><span class="label">17.8.2. </span><code class="property">on_input</code> Is Told Inside the Call That Changed the Text</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-caret-change"><span class="label">17.8.3. </span>A Change Among Equal Letters Is Said Where the Caret Made It</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-offsets"><span class="label">17.8.4. </span>Every Offset Is One of the Text That Is</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-junction"><span class="label">17.8.5. </span>The One Line End Shown Before Folded Lines Is Two Line Ends</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-reached"><span class="label">17.8.6. </span>What a Change Reaches Comes Back First</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-step-peeks"><span class="label">17.8.7. </span>A Question Closes No Step</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-kept"><span class="label">17.8.8. </span>A Text That Is Not Shown Is Changed With <code class="methodname">change_kept</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-hold-texts"><span class="label">17.9. </span>What Must Hold: The Texts and the Document</a><ol>
+<li class="section"><a href="dev-sheet.html#dev-sheet-surface-first"><span class="label">17.9.1. </span>The Surface's Text Is the Text, and <code class="classname">Sheets</code> Follows</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-apply-catches"><span class="label">17.9.2. </span><code class="methodname">Coupled<wbr>.apply</code> Catches the Engine's Refusal Inside the View's Turn, and Gives the Engine Back What It Last Took</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-engine-said"><span class="label">17.9.3. </span>What the Engine Said of a Text Is Said of That Text Only</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-stands"><span class="label">17.9.4. </span>A Place the Engine Names Is a Place in the Text It Took</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-rule-again"><span class="label">17.9.5. </span>A Rule Is Known Again by Its Name, Its Mode and Its Number Among Those</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-rows"><span class="label">17.9.6. </span>A Row of a List Is Made of Its Place Whenever the List Is Shown</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-asked-behind"><span class="label">17.9.7. </span>What a Change of the Pages Asks Anew Is Asked Behind the Commands, Never Through the View's Turn</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-turn-holds-nothing"><span class="label">17.9.8. </span>The Panel's Turn Holds Nothing While the Editor Is Asked</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-fixes-version"><span class="label">17.9.9. </span>A Fix Is Offered for One Version of a Text</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-files-told"><span class="label">17.9.10. </span>A File That Changes Under the Page Is Told Three Times</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-fixed"><span class="label">17.9.11. </span>A File That Cannot Be Written Back Byte for Byte Is Shown and Not Changed</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-server-again"><span class="label">17.9.12. </span>A Server That Stopped Is Told Again What It Was Told</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-keys"><span class="label">17.9.13. </span>The Keys Belong to Whoever Has the Focus</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-no-server"><span class="label">17.9.14. </span>Without the Language Server There Is No Panel, and the Tests Say So by Name</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-tests"><span class="label">17.10. </span>The Tests</a></li>
+<li class="section"><a href="dev-sheet.html#dev-sheet-browser"><span class="label">17.11. </span>Trying It in a Browser</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-app.html"><span class="label">Part IV. </span>The Application</a><ol>
+<li class="chapter"><a href="dev-server.html"><span class="label">Chapter 18. </span>The Program</a><ol>
+<li class="section"><a href="dev-server.html#dev-server-shape"><span class="label">18.1. </span>One File, One Record, One Router</a></li>
+<li class="section"><a href="dev-server.html#dev-server-routes"><span class="label">18.2. </span>The Routes</a></li>
+<li class="section"><a href="dev-server.html#dev-server-serve-file"><span class="label">18.3. </span>What the Package Does With a File</a></li>
+<li class="section"><a href="dev-server.html#dev-server-directories"><span class="label">18.4. </span>Directories and Their Keys</a></li>
+<li class="section"><a href="dev-server.html#dev-server-kept"><span class="label">18.5. </span>What Is Kept for the User</a></li>
+<li class="section"><a href="dev-server.html#dev-server-who"><span class="label">18.6. </span>Who Is Answered</a></li>
+<li class="section"><a href="dev-server.html#dev-server-files"><span class="label">18.7. </span>The Files of a Directory</a></li>
+<li class="section"><a href="dev-server.html#dev-server-machine"><span class="label">18.8. </span>Fonts, Patterns and Dictionaries</a></li>
+<li class="section"><a href="dev-server.html#dev-server-systems"><span class="label">18.9. </span>One Source for Three Systems</a></li>
+<li class="section"><a href="dev-server.html#dev-server-must"><span class="label">18.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-server.html#dev-server-compiled"><span class="label">18.10.1. </span>Nothing in the program is decided when it is compiled</a></li>
+<li class="section"><a href="dev-server.html#dev-server-host-c"><span class="label">18.10.2. </span>What a system answers its own way has two C files, and the Windows one declares what it calls</a></li>
+<li class="section"><a href="dev-server.html#dev-server-slashes"><span class="label">18.10.3. </span>A path is said with a slash between its names, and Windows is asked nothing it reads otherwise</a></li>
+<li class="section"><a href="dev-server.html#dev-server-guard"><span class="label">18.10.4. </span>Every route is behind guard, and every path of a directory is asked of reachable</a></li>
+<li class="section"><a href="dev-server.html#dev-server-rooted"><span class="label">18.10.5. </span>A handler of a directory asks rooted, and its route has both forms</a></li>
+<li class="section"><a href="dev-server.html#dev-server-threads"><span class="label">18.10.6. </span>The serving threads share nothing that changes but the files</a></li>
+<li class="section"><a href="dev-server.html#dev-server-key"><span class="label">18.10.7. </span>The key of a directory is counted from its path and from nothing else</a></li>
+<li class="section"><a href="dev-server.html#dev-server-turn"><span class="label">18.10.8. </span>What is kept by reading it first is written in a turn</a></li>
+<li class="section"><a href="dev-server.html#dev-server-instance"><span class="label">18.10.9. </span>The file with the secret is the user's alone before anything is in it</a></li>
+<li class="section"><a href="dev-server.html#dev-server-writes"><span class="label">18.10.10. </span>A file that is there is written only as that file, and one is made only where none lies</a></li>
+<li class="section"><a href="dev-server.html#dev-server-secret"><span class="label">18.10.11. </span>A request that changes something carries the page's field, and a path is taken only with the secret</a></li>
+<li class="section"><a href="dev-server.html#dev-server-listed"><span class="label">18.10.12. </span>Of the machine nothing is read but a file of a list made at the start</a></li>
+<li class="section"><a href="dev-server.html#dev-server-dialog"><span class="label">18.10.13. </span>The system's dialog waits on a thread of its own, and one at a time</a></li>
+<li class="section"><a href="dev-server.html#dev-server-beside"><span class="label">18.10.14. </span>The program finds its page and its version beside itself</a></li>
+<li class="section"><a href="dev-server.html#dev-server-started"><span class="label">18.10.15. </span>The directory a program was started with is open there, whatever became of the list</a></li>
+<li class="section"><a href="dev-server.html#dev-server-page-files"><span class="label">18.10.16. </span>What the page brings is a file under the page's directory, and has no route</a></li>
+<li class="section"><a href="dev-server.html#dev-server-config-tests"><span class="label">18.10.17. </span>Whatever starts the program for a test names the configuration directory and the dialog's answer</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-server.html#dev-server-tests"><span class="label">18.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-app-page.html"><span class="label">Chapter 19. </span>The Application's Page</a><ol>
+<li class="section"><a href="dev-app-page.html#dev-app-page-files"><span class="label">19.1. </span>Eight Files</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-begin"><span class="label">19.2. </span>How the Page Begins</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-states"><span class="label">19.3. </span>Four States, and Three of Them End Early</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-desk"><span class="label">19.4. </span>The Desk</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-texts"><span class="label">19.5. </span>The Files of the Document as They Lie</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-watch"><span class="label">19.6. </span>A File That Changed Under the Page</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-engine"><span class="label">19.7. </span>The Engine in a Worker, With the Machine's Fonts</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-change"><span class="label">19.8. </span>After Every Command</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-refused"><span class="label">19.9. </span>What Is Said of a Command That Was Not Done</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-made"><span class="label">19.10. </span>A Stylesheet That Is Made</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-outfit"><span class="label">19.11. </span>The Outfit in the Page</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-panels"><span class="label">19.12. </span>The Stylesheet's Panel, the Index, the PDF</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-window-keys"><span class="label">19.13. </span>The Keys the Page Takes Itself</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-parts"><span class="label">19.14. </span>The Parts Beside the Pages, and How Shown Is Known</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help"><span class="label">19.15. </span>The Handbooks Beside the Page</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-memory"><span class="label">19.16. </span>What the Browser Remembers</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-must"><span class="label">19.17. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-app-page.html#dev-app-page-at-base"><span class="label">19.17.1. </span>What is a directory's is asked under its key, what is the machine's is not</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-hints-first"><span class="label">19.17.2. </span>The document is opened once for its hints before the editor is made</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-said"><span class="label">19.17.3. </span>What the page says in its bar stays until the next key or button</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-usual"><span class="label">19.17.4. </span>Every face the engine falls back to is among the fonts the page lays before it</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-environment"><span class="label">19.17.5. </span>The engine reads its environment when it is made</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-renew"><span class="label">19.17.6. </span>What is kept by the number of a file is counted anew when the document's files change</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-lying"><span class="label">19.17.7. </span>Whoever writes what lies there puts new bytes in its place and never changes them</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-soon"><span class="label">19.17.8. </span>Only the bar after a key asks soon</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-own-writing"><span class="label">19.17.9. </span>What the page writes itself it also lays before its libraries</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-moved"><span class="label">19.17.10. </span>A file another hand wrote is never written over</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-rest"><span class="label">19.17.11. </span>Whoever writes the document lets the editor rest first</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-lay"><span class="label">19.17.12. </span>A new way a file changes under the page goes through lay</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-typed"><span class="label">19.17.13. </span>A file the document type is read from opens the document again</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-made-kept"><span class="label">19.17.14. </span>A stylesheet that was made is no file until it is kept, and whoever hands its name on asks first</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-atomic"><span class="label">19.17.15. </span>Without handles the empty elements are whole, and they are added to what the hints say</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-told"><span class="label">19.17.16. </span>What is told of a change asks the editor directly, and never through the view's turn</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-rules-told"><span class="label">19.17.17. </span>What the pages say of rules is asked on a timer, only where the pages are others, and only while it is seen</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-keys"><span class="label">19.17.18. </span>The undo and redo buttons are of whoever has the keys</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-terms"><span class="label">19.17.19. </span>The switch for index terms is a definition beside the stylesheet, and the PDF is written without it</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-worker"><span class="label">19.17.20. </span>The worker hands on every field of an answer the editor reads</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-rest-of"><span class="label">19.17.21. </span>The rest before the whole document is set is by what that setting costs</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-stamp"><span class="label">19.17.22. </span>The stamp has two readers, and a change to one is made in the other</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-no-route"><span class="label">19.17.23. </span>The outfit is written with the hands the program has, and nothing is taken away</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-top"><span class="label">19.17.24. </span>A book is begun at the top of the directory</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-outfit-line"><span class="label">19.17.25. </span>What must stay on the page has an element of its own</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-derived"><span class="label">19.17.26. </span>Opening a document writes nothing into its directory</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-index-html"><span class="label">19.17.27. </span>The page's elements and its script line are also the site's</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-keys-stay"><span class="label">19.17.28. </span>The keys stay in the text where a click takes nothing</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-places"><span class="label">19.17.29. </span>A line of the table of places names a page the books have</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-help-there"><span class="label">19.17.30. </span>The entry for the handbooks is shown only where the build has them</a></li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-every-state"><span class="label">19.17.31. </span>What every state of the page has is wired before the branches</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-app-page.html#dev-app-page-tests"><span class="label">19.18. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-docbook.html"><span class="label">Part V. </span>DocBook</a><ol>
+<li class="chapter"><a href="dev-dtd.html"><span class="label">Chapter 20. </span>DocBook's Document Type</a><ol>
+<li class="section"><a href="dev-dtd.html#dev-dtd-made"><span class="label">20.1. </span>How the File Is Written</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-against"><span class="label">20.2. </span>Held Against the Schema</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-documents"><span class="label">20.3. </span>The Documents It Is Tried On</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-names"><span class="label">20.4. </span>The Names the Stylesheets Read</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-hints"><span class="label">20.5. </span>Hints and Handles</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-rules"><span class="label">20.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-dtd.html#dev-dtd-never-less"><span class="label">20.6.1. </span>The DTD Never Takes Less Than the Schema</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-deterministic"><span class="label">20.6.2. </span>Every Content Model Is Deterministic</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-names-made"><span class="label">20.6.3. </span>The Lists of Names Are Made, Never Written</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-two-files"><span class="label">20.6.4. </span>A Change to the Hints Is Made in the Handles, and the Other Way Round</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-looser"><span class="label">20.6.5. </span>A Rule of the Editor Is Looked At by the Editor</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-order"><span class="label">20.6.6. </span>The Order of Attributes Is the Document Type's</a></li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-later"><span class="label">20.6.7. </span>Against a Later DocBook, Declare Until Nothing Is Less</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-dtd.html#dev-dtd-tests"><span class="label">20.7. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-print.html"><span class="label">Chapter 21. </span>The Stylesheets for Print</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-files"><span class="label">21.1. </span>How the Files Divide the Work</a></li>
+<li class="section"><a href="dev-print.html#dev-print-rule"><span class="label">21.2. </span>How a Rule Is Written</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-lines"><span class="label">21.2.1. </span>Lines the Stylesheet Writes</a></li>
+<li class="section"><a href="dev-print.html#dev-print-again"><span class="label">21.2.2. </span>A Text Shown Again</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-sgml"><span class="label">21.3. </span>What Must Hold: SGML Reads the File First</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-sgml-markup"><span class="label">21.3.1. </span>A Less-Than Sign Before a Letter Is Markup, in a String and in a Comment Too</a></li>
+<li class="section"><a href="dev-print.html#dev-print-sgml-ascii"><span class="label">21.3.2. </span>The Files Are ASCII</a></li>
+<li class="section"><a href="dev-print.html#dev-print-sgml-declaration"><span class="label">21.3.3. </span>The SGML Declaration for XML Is Never the Stylesheet's</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-names"><span class="label">21.4. </span>What Must Hold: Names and What They Hide</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-names-class"><span class="label">21.4.1. </span>A Procedure Is Not Named Like a Flow Object Class</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-hide"><span class="label">21.4.2. </span>A Variable Named Like a Procedure Hides It</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-letstar"><span class="label">21.4.3. </span>A Name Is Bound Once in a <code class="code">let*</code></a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-rest"><span class="label">21.4.4. </span>More Arguments Are <code class="code">#!rest</code>, and Optional Ones <code class="code">#!optional</code></a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-language"><span class="label">21.4.5. </span>Capitals and the Order of Texts Need a Language the Stylesheet Has Not</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-root"><span class="label">21.4.6. </span>The <code class="literal">root</code> Rule Asks for the Document Element</a></li>
+<li class="section"><a href="dev-print.html#dev-print-names-external"><span class="label">21.4.7. </span>An Extension of the Engine Is Asked For, and Called Through <code class="code">apply</code></a></li>
+<li class="section"><a href="dev-print.html#dev-print-own-names"><span class="label">21.4.8. </span>Names a Book's Stylesheet Says Again Keep What They Take</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-char"><span class="label">21.5. </span>What Must Hold: Characteristics and What Is Inherited</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-char-style"><span class="label">21.5.1. </span>A <code class="code">style</code> Takes Inherited Characteristics Only</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-inherited"><span class="label">21.5.2. </span>What Asks an Inherited Value Is Called in the Value of a Characteristic</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-footnote"><span class="label">21.5.3. </span>A Footnote at the Foot Says Every Characteristic Anew</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-box"><span class="label">21.5.4. </span>What Is in a Box Stands In by Its Own Indents and Spaces</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-units"><span class="label">21.5.5. </span>An <code class="literal">em</code> Is the Size of the Body, Wherever It Stands</a></li>
+<li class="section"><a href="dev-print.html#dev-print-char-language"><span class="label">21.5.6. </span>A Language Is a Symbol in Capitals, on a Group or a Sequence</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-marks"><span class="label">21.6. </span>What Must Hold: Paragraphs, Modes and the Places of an Editor</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-own-paragraph"><span class="label">21.6.1. </span>Every Element That Takes Text Makes Its Own Paragraph or Its Own Piece of a Line</a></li>
+<li class="section"><a href="dev-print.html#dev-print-no-paragraph"><span class="label">21.6.2. </span>An Element That Holds Paragraphs Makes None in Its Own Rule</a></li>
+<li class="section"><a href="dev-print.html#dev-print-mode-default"><span class="label">21.6.3. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</a></li>
+<li class="section"><a href="dev-print.html#dev-print-again-rule"><span class="label">21.6.4. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</a></li>
+<li class="section"><a href="dev-print.html#dev-print-pages-end"><span class="label">21.6.5. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</a></li>
+<li class="section"><a href="dev-print.html#dev-print-nothing-stops"><span class="label">21.6.6. </span>Nothing the Document Type Takes Stops the Engine</a></li>
+<li class="section"><a href="dev-print.html#dev-print-listing-table"><span class="label">21.6.7. </span>Numbers and Marks Beside a Listing Are a Table of One Row</a></li>
+<li class="section"><a href="dev-print.html#dev-print-wrap-char"><span class="label">21.6.8. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-pages"><span class="label">21.7. </span>What Must Hold: Pages, Keeps and Columns</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-keep-next"><span class="label">21.7.1. </span><code class="code">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> Takes the Whole Paragraph Along</a></li>
+<li class="section"><a href="dev-print.html#dev-print-measured"><span class="label">21.7.2. </span>A Default That Moves Page Breaks Is Measured, on a Copy of a Book</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-table"><span class="label">21.7.3. </span>Nothing That May Be Long Is a Table Inside Columns</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-room"><span class="label">21.7.4. </span>What Begins a Group in Columns Says No Room Before Itself</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-width"><span class="label">21.7.5. </span>A Width Is the Column's</a></li>
+<li class="section"><a href="dev-print.html#dev-print-columns-heading"><span class="label">21.7.6. </span>A Heading Stays With Columns Behind It Only in a Newer Engine</a></li>
+<li class="section"><a href="dev-print.html#dev-print-space-before"><span class="label">21.7.7. </span>Space Before a Block Is the Larger of the Two That Meet, and Never Negative</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-name"><span class="label">21.8. </span>What Must Hold: Names in a Line</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-name-procedures"><span class="label">21.8.1. </span>A Rule That Sets a Name Goes Through One of the Procedures</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-pieces"><span class="label">21.8.2. </span>The Engine Sets a Name in Pieces</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-least"><span class="label">21.8.3. </span>The Least Piece of a Name Is a Measured Default, and Engines of Three Ages Break a Name Differently</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-where"><span class="label">21.8.4. </span>A Rule May Look at Where Its Node Stands, Because a Mode Is Shared</a></li>
+<li class="section"><a href="dev-print.html#dev-print-name-blank"><span class="label">21.8.5. </span>An Option With Its Argument Is One Thing</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-index"><span class="label">21.9. </span>What Must Hold: The Index</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-index-text"><span class="label">21.9.1. </span>Terms Are One Line by Their Text, and the Order Is Written Down</a></li>
+<li class="section"><a href="dev-print.html#dev-print-index-engine"><span class="label">21.9.2. </span>The Number of a Page Is the Engine's</a></li>
+<li class="section"><a href="dev-print.html#dev-print-index-keeps"><span class="label">21.9.3. </span>What Stays Together in a Line of the Index</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-param"><span class="label">21.10. </span>What Must Hold: Parameters and Engines of Several Ages</a><ol>
+<li class="section"><a href="dev-print.html#dev-print-param-comment"><span class="label">21.10.1. </span>A Parameter Has Its Comment Over It and Its Name in the README</a></li>
+<li class="section"><a href="dev-print.html#dev-print-older"><span class="label">21.10.2. </span>What Only a Newer Engine Does Is Said Under "With an Older Engine"</a></li>
+<li class="section"><a href="dev-print.html#dev-print-stamp"><span class="label">21.10.3. </span>A Change to Any of These Files Owes the Outfit Its Stamp</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-print.html#dev-print-tests"><span class="label">21.11. </span>The Tests That Hold Them</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-html.html"><span class="label">Chapter 22. </span>The Stylesheets for HTML</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-how"><span class="label">22.1. </span>How a Stylesheet Writes HTML</a></li>
+<li class="section"><a href="dev-html.html#dev-html-shared"><span class="label">22.2. </span>What Both Sides Share</a></li>
+<li class="section"><a href="dev-html.html#dev-html-pages"><span class="label">22.3. </span>Pages, Names and Addresses</a></li>
+<li class="section"><a href="dev-html.html#dev-html-entities"><span class="label">22.4. </span>A Style Sheet and a Script Inside a Stylesheet</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search"><span class="label">22.5. </span>The File of the Search</a></li>
+<li class="section"><a href="dev-html.html#dev-html-code"><span class="label">22.6. </span>The Colours of a Listing</a></li>
+<li class="section"><a href="dev-html.html#dev-html-rules"><span class="label">22.7. </span>What Must Hold: Pages and Addresses</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-option"><span class="label">22.7.1. </span>The Engine Is Asked for <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code></a></li>
+<li class="section"><a href="dev-html.html#dev-html-shared-once"><span class="label">22.7.2. </span>What Print and HTML Say Alike Is Written Once, in a File Both Read</a></li>
+<li class="section"><a href="dev-html.html#dev-html-beside"><span class="label">22.7.3. </span>The Engine Is Started Beside the Document and Told the Directory</a></li>
+<li class="section"><a href="dev-html.html#dev-html-id-once"><span class="label">22.7.4. </span>An <code class="tag">id</code> Is Said Once on a Page</a></li>
+<li class="section"><a href="dev-html.html#dev-html-names-stay"><span class="label">22.7.5. </span>How a Name Is Made Is the Address of Every Published Book</a></li>
+<li class="section"><a href="dev-html.html#dev-html-address-from"><span class="label">22.7.6. </span>Every Address Is Said From a Page</a></li>
+<li class="section"><a href="dev-html.html#dev-html-content-model"><span class="label">22.7.7. </span>HTML's Content Model Is the Checker's</a></li>
+<li class="section"><a href="dev-html.html#dev-html-classes"><span class="label">22.7.8. </span>No Class Around the Text Is a Class in It</a></li>
+<li class="section"><a href="dev-html.html#dev-html-copies"><span class="label">22.7.9. </span>A Picture Is Copied by the Engine, Which Is Asked First</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-html.html#dev-html-rules-files"><span class="label">22.8. </span>What Must Hold: The Style Sheet, the Script and the Search</a><ol>
+<li class="section"><a href="dev-html.html#dev-html-entities-hold"><span class="label">22.8.1. </span>The Style Sheet and the Script Hold Nothing That Ends a String or a Section</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-no-fetch"><span class="label">22.8.2. </span>The File of the Search Is a Script That Sets One Variable</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-one-order"><span class="label">22.8.3. </span>The Entries of the Search Are the Trees of the Index Page, Numbered Alike</a></li>
+<li class="section"><a href="dev-html.html#dev-html-search-kinds"><span class="label">22.8.4. </span>What Marks an Entry Up Is a Stretch and a Kind, and a Command in the Index Is One Kind More</a></li>
+<li class="section"><a href="dev-html.html#dev-html-plan-thrice"><span class="label">22.8.5. </span>Where a Line May End in a Name Is Said Three Times</a></li>
+<li class="section"><a href="dev-html.html#dev-html-wrap-names"><span class="label">22.8.6. </span><code class="literal">overflow<span class="nb">-w</span>rap: anywhere</code> Is on the Elements of Names Alone</a></li>
+<li class="section"><a href="dev-html.html#dev-html-code-text"><span class="label">22.8.7. </span>A Coloured Listing Is Its Text, Character for Character</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-html.html#dev-html-tests"><span class="label">22.9. </span>The Tests That Hold Them</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-outfit.html"><span class="label">Chapter 23. </span>The Outfit as a List and a Stamp</a><ol>
+<li class="section"><a href="dev-outfit.html#dev-outfit-list"><span class="label">23.1. </span>The List</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp"><span class="label">23.2. </span>The Stamp</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-script"><span class="label">23.3. </span>What the Script Does</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-page"><span class="label">23.4. </span>The Outfit in a Page</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-rules"><span class="label">23.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp-owed"><span class="label">23.5.1. </span>A Change to a File of the Outfit Owes the Stamp Before the Commit</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-version-once"><span class="label">23.5.2. </span>The Version Goes On Once Between Two Commits</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-two-readers"><span class="label">23.5.3. </span>Two Readers of the Stamp Say the Same</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-changed-left"><span class="label">23.5.4. </span>A Changed Copy Is Left As It Is</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp-last"><span class="label">23.5.5. </span>The Stamp Is Written Last, and a Copy Half Written Is Not a Changed One</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-no-route"><span class="label">23.5.6. </span>The Page Writes With the Hands the Server Has</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-catalogue"><span class="label">23.5.7. </span>The Catalogue Names the Document Type and No Declaration</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-top"><span class="label">23.5.8. </span>A Book Is Begun at the Top of Its Directory</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-derived"><span class="label">23.5.9. </span>What the Page Takes From a Copy Is Derived at Every Opening</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-line"><span class="label">23.5.10. </span>The Outfit's Line Has an Element of Its Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-tests"><span class="label">23.6. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-release.html"><span class="label">Part VI. </span>Releases and the Books</a><ol>
+<li class="chapter"><a href="dev-release.html"><span class="label">Chapter 24. </span>A Release</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-files"><span class="label">24.1. </span>What a Release Is Made Of</a></li>
+<li class="section"><a href="dev-release.html#dev-release-script"><span class="label">24.2. </span>The Script</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pins"><span class="label">24.3. </span>The Pins</a></li>
+<li class="section"><a href="dev-release.html#dev-release-workflow"><span class="label">24.4. </span>The Workflow</a></li>
+<li class="section"><a href="dev-release.html#dev-release-fresh"><span class="label">24.5. </span>The Installers, and a Machine That Built Nothing</a></li>
+<li class="section"><a href="dev-release.html#dev-release-rules"><span class="label">24.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-release.html#dev-release-one-script"><span class="label">24.6.1. </span>Every Archive Is the Script's, Unchanged</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pinned"><span class="label">24.6.2. </span>A Release Is Built From the Pinned Commits and Nothing Else</a></li>
+<li class="section"><a href="dev-release.html#dev-release-proved"><span class="label">24.6.3. </span>What Is Laid Out Is What Was Proved, System by System</a></li>
+<li class="section"><a href="dev-release.html#dev-release-matrix"><span class="label">24.6.4. </span>The Legs Come From the Plan, Not From Conditions on the Jobs</a></li>
+<li class="section"><a href="dev-release.html#dev-release-oldest"><span class="label">24.6.5. </span>A Program Is Linked for the Oldest System Promised</a></li>
+<li class="section"><a href="dev-release.html#dev-release-one-source"><span class="label">24.6.6. </span>The Program Is One Source for Three Systems</a></li>
+<li class="section"><a href="dev-release.html#dev-release-web-names"><span class="label">24.6.7. </span>The Web Archive Is Flat and Its Names Stay</a></li>
+<li class="section"><a href="dev-release.html#dev-release-same-bytes"><span class="label">24.6.8. </span>What Is the Same Bytes, and What Is Not</a></li>
+<li class="section"><a href="dev-release.html#dev-release-book"><span class="label">24.6.9. </span>The Books of a Release Are Set on Linux, in Fonts Anyone May Hand On</a></li>
+<li class="section"><a href="dev-release.html#dev-release-pages-start"><span class="label">24.6.10. </span>The Workflow of the Pages Is Started, It Does Not Follow by Itself</a></li>
+<li class="section"><a href="dev-release.html#dev-release-unsigned"><span class="label">24.6.11. </span>The Programs Are Not Signed</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-release.html#dev-release-site"><span class="label">24.7. </span>The Pages to Try It On</a></li>
+<li class="section"><a href="dev-release.html#dev-release-tests"><span class="label">24.8. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Chapter 25. </span>How These Books Are Made</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">25.1. </span>The Set and Its Files</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">25.1.1. </span>An ID Is One in the Set, and One That Is Published Stays</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">25.2. </span>Chapters From Templates</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-templates-src"><span class="label">25.2.1. </span>A Chapter With a Template Is Changed in Its Template</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">25.3. </span>Examples That Are Run Again</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-examples-names"><span class="label">25.3.1. </span>The Name of a Directory Stays</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-one"><span class="label">25.3.2. </span>The Documents of All Chapters Lie in One Directory</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-machine"><span class="label">25.3.3. </span>What a Command Says Is the Same on Every Machine</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-follow"><span class="label">25.3.4. </span>A Change to the Editor Is a Change to the Books</a></li>
+<li class="section"><a href="dev-books.html#dev-books-listings"><span class="label">25.3.5. </span>A Listing Says Its Language</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-index"><span class="label">25.4. </span>An Index for Each Book</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">25.5. </span>The Checks</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-names"><span class="label">25.5.1. </span>What This Book Marks Up as a Name Is One</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">25.6. </span>Setting the Books: One Command</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set-book"><span class="label">25.6.1. </span>One Book of the Set by Itself</a></li>
+<li class="section"><a href="dev-books.html#dev-books-across"><span class="label">25.6.2. </span>A Reference Into Another Book Says the Book</a></li>
+<li class="section"><a href="dev-books.html#dev-books-html"><span class="label">25.6.3. </span>The Pages Lie in One Directory</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">25.6.4. </span>Nothing Is Written Into the Tree</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-fonts"><span class="label">25.7. </span>The Fonts of a Release's Books</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">25.8. </span>The Books' Copy of the Outfit</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">25.9. </span>Adding a Chapter, and a Book</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">25.10. </span>A Set in Another Language</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-languages-step"><span class="label">25.10.1. </span>The Two Sets Stay in Step by Their IDs</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-open"><span class="label">25.10.2. </span>What a Second Language Still Needs</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-tests"><span class="label">25.11. </span>What Holds the Books</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Chapter 26. </span>How a Change Is Made</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">26.1. </span>The README Is the Record of What Is Here and What Is Not</a></li>
+<li class="section"><a href="dev-change.html#dev-change-host"><span class="label">26.2. </span>A Page That Embeds the Editor Must Not Break</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-host-has"><span class="label">26.2.1. </span>What a Host Has</a></li>
+<li class="section"><a href="dev-change.html#dev-change-host-new"><span class="label">26.2.2. </span>A Thing for the Application Is a New Option, Off by Default, With Its Round in a Test</a></li>
+<li class="section"><a href="dev-change.html#dev-change-host-fix"><span class="label">26.2.3. </span>A Fault Mended Is Mended for Everybody, Unless It Changes What a Page Sees</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">26.3. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">26.4. </span>What a Commit Says</a></li>
+<li class="section"><a href="dev-change.html#dev-change-suites"><span class="label">26.5. </span>Which Suites a Change Owes</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="index"><a href="index-developer.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index-index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Index</span></a><a rel="next" class="next" href="part-dev-work.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part I. Getting to Work</span></a></nav>
+</footer>
+</body>
+</html>

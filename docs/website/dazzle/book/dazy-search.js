@@ -25,6 +25,10 @@
    book stands behind it under that book's title, a few of each -- so
    the titles of a large book do not bury what the reader's own has.
 
+   While nothing is typed the box offers the way to the index the page
+   leads to (the page says it: data-index) -- in a set, the index of
+   the book the page is of.
+
    A long name among what is found -- an identifier, a path -- is given
    the places a line may end at that the pages give it (wbr), by the
    same rule.
@@ -445,6 +449,9 @@
   var base = source.slice(0, source.lastIndexOf('/') + 1);
   // the book this page is of, in a set
   var here = holder.getAttribute('data-book') === null ? null : Number(holder.getAttribute('data-book'));
+  // the index this page leads to, as an address from this page: in a
+  // set of books it is the index of the page's own book
+  var own = holder.getAttribute('data-index');
   var index = null;          // the Index, once its file is read
   var asked = false;         // was the file asked for?
   var options = [];          // the links found, in their order
@@ -670,7 +677,7 @@
   function show() {
     var text = input.value;
     var most = (index && index.data.most) || [12, 8, 3];
-    var result, group, groups, g, i, count, name, few;
+    var result, group, groups, g, i, count, name, few, way;
     options = [];
     active = -1;
     found.textContent = '';
@@ -680,8 +687,14 @@
       return;
     }
     if (text.trim() === '') {
-      // nothing typed yet: the way to the index itself
-      if (index.data.index) {
+      // nothing typed yet: the way to the index itself -- to the one
+      // this page leads to, else to the one the file says
+      if (own !== null) {
+        way = option(found, '', 'title');
+        way.setAttribute('href', own);
+        way.textContent = words().index || 'Index';
+        open();
+      } else if (index.data.index) {
         option(found, index.data.index[0], 'title').textContent = words().index || 'Index';
         open();
       } else {

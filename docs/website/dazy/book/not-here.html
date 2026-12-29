@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="../book-look.css">
 <link rel="home" href="index.html" title="The dazy Book">
-<link rel="up" href="index.html" title="The dazy Book">
+<link rel="up" href="book-user.html" title="User's Guide">
 <link rel="prev" href="program.html" title="Appendix C. The Local Program">
 <link rel="next" href="index-index.html" title="Index">
 <link rel="index" href="index-index.html" title="Index">
@@ -19,9 +19,9 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><span aria-current="page">Appendix D. What Is Not Here</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="program.html" title="Appendix C. The Local Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Appendix D. What Is Not Here</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="program.html" title="Appendix C. The Local Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="not-here" class="appendix">
@@ -143,7 +143,11 @@
 <div class="varlistentry">
 <dt class="term">The index of a book</dt>
 <dd class="listitem"><p class="para">An index of a <code class="code">type</code>: every term is a line of
-            the one index. The <code class="code">zone</code> of a term is counted
+            the one index. An index for each book of a set: the index
+            beside the pages files the terms of all books as one, which
+            is the index a <code class="tag">setindex</code> prints and the index of
+            no single book; the script measures each book by itself.
+            The <code class="code">zone</code> of a term is counted
             and kept, not made or changed in the card. The card chooses
             one element around a name, without attributes; markup in
             the middle of a wording, an attribute of it, or one element
@@ -249,12 +253,12 @@
 <li class="listitem"><p class="para">The dialog for a directory is the system's, and a Linux
           without <b class="command">zenity</b> or <b class="command">kdialog</b>
           has none. The programs handed out are not signed, and the
-          program for Windows and for Linux is new (<a class="xref" href="program.html#program-install">Section C.1</a>). A
+          program for Windows and for Linux is new (<a class="xref" href="install-application.html#program-install-hand">Section 2.4, “By Hand, and Not Signed” in <cite>Installation</cite></a>, <a class="xref" href="install-working.html#install-systems">Section 3.7, “What Differs Between the Systems” in <cite>Installation</cite></a>). A
           directory cannot be taken off the list of those opened last. A
           document or a stylesheet is not chosen from within a document,
           and settings are cleared by editing their file. Which document
           was open last is the browser's memory, by the address of the
-          program, and gone with another port (<a class="xref" href="start.html#start-switch">Section 2.6</a>, <a class="xref" href="start.html#start-settings">Section 2.7</a>).</p>
+          program, and gone with another port (<a class="xref" href="start.html#start-switch">Section 2.7</a>, <a class="xref" href="start.html#start-settings">Section 2.8</a>).</p>
 </li>
 </ul>
 </div>

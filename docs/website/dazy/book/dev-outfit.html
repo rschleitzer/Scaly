@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23. The Outfit as a List and a Stamp – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-docbook.html" title="Part V. DocBook">
+<link rel="prev" href="dev-html.html" title="Chapter 22. The Stylesheets for HTML">
+<link rel="next" href="part-dev-release.html" title="Part VI. Releases and the Books">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-docbook.html">Part V. DocBook</a></li><li><span aria-current="page">Chapter 23. The Outfit as a List and a Stamp</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-html.html" title="Chapter 22. The Stylesheets for HTML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-docbook.html" title="Part V. DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-release.html" title="Part VI. Releases and the Books"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-outfit" class="chapter">
+<h1 class="title"><span class="label">Chapter 23. </span>The Outfit as a List and a Stamp</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-outfit.html#dev-outfit-list"><span class="label">23.1. </span>The List</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp"><span class="label">23.2. </span>The Stamp</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-script"><span class="label">23.3. </span>What the Script Does</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-page"><span class="label">23.4. </span>The Outfit in a Page</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-rules"><span class="label">23.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp-owed"><span class="label">23.5.1. </span>A Change to a File of the Outfit Owes the Stamp Before the Commit</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-version-once"><span class="label">23.5.2. </span>The Version Goes On Once Between Two Commits</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-two-readers"><span class="label">23.5.3. </span>Two Readers of the Stamp Say the Same</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-changed-left"><span class="label">23.5.4. </span>A Changed Copy Is Left As It Is</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-stamp-last"><span class="label">23.5.5. </span>The Stamp Is Written Last, and a Copy Half Written Is Not a Changed One</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-no-route"><span class="label">23.5.6. </span>The Page Writes With the Hands the Server Has</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-catalogue"><span class="label">23.5.7. </span>The Catalogue Names the Document Type and No Declaration</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-top"><span class="label">23.5.8. </span>A Book Is Begun at the Top of Its Directory</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-derived"><span class="label">23.5.9. </span>What the Page Takes From a Copy Is Derived at Every Opening</a></li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-line"><span class="label">23.5.10. </span>The Outfit's Line Has an Element of Its Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-outfit.html#dev-outfit-tests"><span class="label">23.6. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-outfit-indexterm-1" class="indexterm"></span>The outfit for DocBook is what a DocBook document is read, set
+    and edited with: the document type, the SGML declaration for XML, a
+    catalogue, the stylesheets and the hints. A book keeps a copy of it
+    in its own directory and is set with that copy, so that the page
+    that was edited stays the page that is printed whatever dazy has
+    meanwhile (<a class="xref" href="outfit.html">Chapter 13, “The DocBook Outfit” in <cite>User's Guide</cite></a> says this for whoever uses
+    it).</p>
+<p class="para">In the repository the outfit is not a directory of its own. It
+    is a list of files that lie where they are worked on, and a stamp
+    that says the list with a version. One script,
+    <code class="filename">docbook/<wbr>outfit.py</code>, knows the list, writes the
+    stamp, and writes copies. The page of the application has a second
+    reader of the stamp, <code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code>, with
+    which it says what a copy in an open directory is and writes one
+    when it is asked to. This chapter is about the list, the stamp, the
+    two readers, and what a change to any file of the outfit owes
+    them.</p>
+<section id="dev-outfit-list" class="section">
+<h2 class="title"><span class="label">23.1. </span>The List</h2>
+<p class="para"><span id="dev-outfit-list-indexterm-1" class="indexterm"></span><span id="dev-outfit-list-indexterm-2" class="indexterm"></span>The list is the function <code class="function">files_here</code> of
+      the script. <b class="command">python<span class="nb">3 d</span>ocbook/<wbr>outfit.p<span class="nb">y --l</span>ist</b>
+      prints it, the names as a copy has them:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">in a copy</th>
+<th class="entry" scope="col">in the repository</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">LICENSE</code>,
+              <code class="filename made">catalog</code>,
+              <code class="filename made">dazy.dtd</code>,
+              <code class="filename made">xml.dcl</code></td>
+<td class="entry"><code class="filename">docbook/<wbr>LICENSE</code>,
+              <code class="filename">docbook/<wbr>catalog</code>,
+              <code class="filename">docbook/<wbr>dazy.dtd</code>,
+              <code class="filename">docbook/<wbr>xml.dcl</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">docbook.ed</code></td>
+<td class="entry"><code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.ed</code>: the hints
+              lie with the application that lays them under a document,
+              and the script takes them from there</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dsssl/</code></td>
+<td class="entry">every file of <code class="filename">docbook/<wbr>dsssl/</code>
+              whose name ends in <code class="literal">.dsl</code>,
+              <code class="literal">.css</code> or <code class="literal">.js</code>, and
+              <code class="filename">docbook/<wbr>dsssl/<wbr>README.md</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">dazy.outfit</code></td>
+<td class="entry"><code class="filename">docbook/<wbr>dazy<wbr>.outfit</code>, the stamp: not
+              on the list, copied with it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The stylesheets are taken by the endings of their names, so a
+      new file <code class="filename made">dsssl/<wbr>more.dsl</code> is a file
+      of the outfit without a line changed in the script. What is not on
+      the list is what a copy does not need to print: the script itself,
+      the comparison with the schema, the generator
+      <code class="filename">docbook/<wbr>dsssl/<wbr>names.py</code>, the tests. The handles
+      <code class="filename">app<span class="nb">/h</span>andles/<wbr>docbook.json</code> are not on it either:
+      they belong to an editor, and the outfit prints with the engine
+      alone.</p>
+<p class="para">The text of the licence is on the list because a copy leaves
+      the repository. <code class="filename">docbook/<wbr>LICENSE</code> is the same
+      text as the <code class="filename">LICENSE</code> of the repository, and the
+      stylesheets name "the file LICENSE of the outfit" in their heads,
+      never a file of the repository.</p>
+</section>
+<section id="dev-outfit-stamp" class="section">
+<h2 class="title"><span class="label">23.2. </span>The Stamp</h2>
+<p class="para"><span id="dev-outfit-stamp-indexterm-1" class="indexterm"></span><span id="dev-outfit-stamp-indexterm-2" class="indexterm"></span>The stamp is a text file:</p>
+<pre class="screen">
+dazy outfit: DocBook
+version: 14
+date: 2026-12-29
+from: https://github.com/rschleitzer/dazy (docbook/outfit.py)
+
+# ... a note for whoever finds the file in a copy ...
+
+9a6a420cc53ab3fc58a4150c0cad62125083889fcff95895ade349c225d4140e  LICENSE
+6f0ea979b5ea58d5e08eb0ef22c1351e774db10b30b760fec5cad3af99398cd6  catalog
+...</pre>
+<p class="para">A reader takes four things from it and passes over every other
+      line: the first line, which must be exactly <code class="literal">dazy outfit:
+      DocBook</code>; a line <code class="literal">version:</code> with a number
+      above 0; a line <code class="literal">date:</code>; and every line that is 64
+      hexadecimal digits, two spaces and a name. A text without the first
+      line or without a version is no stamp.</p>
+<p class="para">The digest of a file is the SHA-256 of its bytes with every
+      line end of two characters, a carriage return and a line feed,
+      counted as a line feed. A checkout that converts line ends has then
+      not changed a file, and a copy that went through a Windows machine
+      is still the copy it was.</p>
+<p class="para">The version is a number that counts up by one for every outfit
+      that differs and is committed. It says nothing of how much changed.
+      By the stamp a copy is known, and known to be unchanged: every file
+      the stamp names lies there with the digest the stamp says.</p>
+</section>
+<section id="dev-outfit-script" class="section">
+<h2 class="title"><span class="label">23.3. </span>What the Script Does</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.p<span class="nb">y --c</span>heck</b></dt>
+<dd class="listitem"><p class="para">The outfit of the repository against its stamp
+            (<code class="function">check_here</code>). It fails where a file
+            changed and the stamp did not, where a file came or went, and
+            where the stamp has the version of the one committed last
+            and names other digests.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.p<span class="nb">y --s</span>tamp</b></dt>
+<dd class="listitem"><p class="para">The stamp brought up to the files
+            (<code class="function">stamp_here</code>): the digests anew, the date
+            of the day, and the next version, or the version it has
+            (<a class="xref" href="dev-outfit.html#dev-outfit-version-once">Section 23.5.2</a>). Where the stamp
+            holds it says so and writes nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.py <var class="replaceable">directory</var></b></dt>
+<dd class="listitem"><p class="para">A copy written, or a newer outfit taken in the place of
+            an older copy that is unchanged (<code class="function">lay</code>).
+            Every file goes to a name with <code class="literal">.new</code> behind
+            it and is then moved into its place; a file the older copy
+            had and this outfit has no longer is taken away; the stamp is
+            written last. Then the script says how a document is set with
+            the copy and how it names its document type.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">outfit.p<span class="nb">y --c</span>heck <var class="replaceable">directory</var></b></dt>
+<dd class="listitem"><p class="para">What lies in a directory: its version, the version dazy
+            has where that is another, and the files that are not what
+            the copy's stamp says (<code class="function">check</code>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The exit status is 0 where the directory has this outfit, 1
+      where nothing was written or a check found a difference, 2 where
+      the arguments make no sense. <code class="function">lay</code> writes
+      nothing in five cases, and names each: the outfit of the repository
+      is not what its own stamp says; the directory has no stamp and has
+      files of these names that are others; the copy was changed; the
+      copy is newer than this outfit; the target is no directory.</p>
+</section>
+<section id="dev-outfit-page" class="section">
+<h2 class="title"><span class="label">23.4. </span>The Outfit in a Page</h2>
+<p class="para"><span id="dev-outfit-page-indexterm-1" class="indexterm"></span><span id="dev-outfit-page-indexterm-2" class="indexterm"></span>The build of the application runs the script
+      (<code class="filename">app<span class="nb">/b</span>uild.sh</code>): the outfit is written into
+      <code class="filename made">page<span class="nb">/o</span>utfit/<wbr>docbook/</code> of what is
+      built, as any copy is. The page can therefore fetch every file of
+      its own outfit, and the stamp first.
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>outfit.mjs</code> holds a copy in an open
+      directory against it. The module knows no page; the class takes
+      the directory (a <code class="classname">Desk</code>,
+      <a class="xref" href="dev-app-page.html">Chapter 19</a>) and reads and writes through
+      it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit.own</code></dt>
+<dd class="listitem"><p class="para">The stamp of the page's own outfit; null where the page
+            was built without one. Then nothing is said of an outfit and
+            nothing is written.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.copies</code>,
+          <code class="methodname">Outfit<wbr>.nearest</code></dt>
+<dd class="listitem"><p class="para">Every stamp among the files of the directory, each with
+            the directory it lies in; and of those the copy a document
+            is set with, by where the two lie: the copy beside the
+            document or beside a directory the document is in, the
+            nearest of several, and none of two that are as near.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.state</code></dt>
+<dd class="listitem"><p class="para">What a copy is: its version and date, the files that do
+            not lie there as its stamp says
+            (<code class="property">changed</code>), and whether the page has a
+            newer outfit or an older one (<code class="property">newer</code>,
+            <code class="property">older</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit.lay</code></dt>
+<dd class="listitem"><p class="para">The page's outfit written into the directory: where no
+            copy is, and in the place of an older copy that is
+            unchanged. It answers <code class="property">done</code>, the files
+            <code class="property">written</code>, the files
+            <code class="property">left</code>, and where it is not done
+            <code class="property">why</code>, one of <code class="literal">none</code>,
+            <code class="literal">changed</code>, <code class="literal">newer</code>,
+            <code class="literal">others</code>, <code class="literal">failed</code>;
+            <code class="methodname">Outfit.why</code> says each in
+            words.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.begin</code></dt>
+<dd class="listitem"><p class="para">An empty book begun: the outfit laid in
+            <code class="filename made">docbook/</code> where no copy is,
+            and a document <code class="filename made">book.xml</code> of
+            one chapter with one paragraph that names its document type
+            there, by the public identifier the copy's catalogue has and
+            by the way from the document to the copy.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">Outfit<wbr>.parts</code></dt>
+<dd class="listitem"><p class="para">The files of the copies that are no stylesheets a page
+            is set with: what the copy's
+            <code class="filename made">dsssl/<wbr>dazy.dsl</code> and
+            <code class="filename made">dsssl/<wbr>html.dsl</code> name as
+            entities, and <code class="filename made">dsssl/<wbr>html.dsl</code>
+            itself, which makes HTML and no pages. A page that offers the
+            stylesheets of a directory to choose from leaves them
+            out.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The page says a copy's version in its bar, and where it has a
+      newer outfit it says so in a line with two buttons: one takes the
+      newer outfit and opens the document anew, one puts the line off
+      until the next version. It writes only for a button. What the page
+      does with these answers is in
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>.</p>
+</section>
+<section id="dev-outfit-rules" class="section">
+<h2 class="title"><span class="label">23.5. </span>What Must Hold</h2>
+<section id="dev-outfit-stamp-owed" class="section">
+<h3 class="title"><span class="label">23.5.1. </span>A Change to a File of the Outfit Owes the Stamp Before the Commit</h3>
+<p class="para"><span id="dev-outfit-stamp-owed-indexterm-1" class="indexterm"></span>Whoever changes the DTD, the declaration, the catalogue, a
+        stylesheet, the style sheet or the script of the HTML pages, the
+        README of the stylesheets, the hints or the licence runs</p>
+<pre class="programlisting">
+<code class="language-sh">python3 docbook/outfit.py --stamp</code></pre>
+<p class="para">and commits the stamp with the change. The stamp is how a
+        book and a page know which outfit they have. One that does not
+        say the files makes every copy written from that commit a
+        "changed copy" by its own stamp, and a changed copy is never
+        written over.</p>
+<p class="para">One failure is loud:
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> begins its last part
+        with <b class="command">outfit.p<span class="nb">y --c</span>heck</b> and fails. Three are
+        quiet, and they are the reason this rule has a section.
+        <code class="function">lay</code> refuses to write from an outfit whose
+        stamp does not hold, so <code class="filename">app<span class="nb">/b</span>uild.sh</code> builds
+        the application <em class="emphasis">without</em> the outfit and says
+        so in one line of its output; the page of such a build says
+        nothing of an outfit and offers no book to begin; and
+        <code class="filename">tests/<wbr>outfit.mjs</code>, finding no outfit in the
+        build, is skipped by name. Everything is green and the
+        application has lost a part.
+        <code class="filename">tools/<wbr>release.sh</code> does not let that through:
+        it stops where the page it built has no outfit.</p>
+</section>
+<section id="dev-outfit-version-once" class="section">
+<h3 class="title"><span class="label">23.5.2. </span>The Version Goes On Once Between Two Commits</h3>
+<p class="para">A copy in a book's directory is compared with dazy's outfit
+        by the number alone: higher is newer. Two outfits that differ
+        must therefore never have one number, and work on a stylesheet
+        over an afternoon, stamped ten times to keep the tests running,
+        should not use up ten.</p>
+<p class="para"><code class="function">stamp_here</code> asks git for the stamp at
+        the commit the tree stands at (<code class="function">committed</code>).
+        If the stamp in the tree has the committed version, the version
+        goes on by one. If it has gone on already since that commit, it
+        keeps its number and only the digests and the date are written
+        anew. A stamp that was never committed keeps the number it has.
+        And <code class="function">check_here</code> fails where the stamp has
+        the committed version and other digests: files changed, were
+        stamped somewhere without the number going on, and two outfits
+        would share it.</p>
+<p class="para">Outside a repository there is no committed stamp to ask, and
+        every stamping that finds a difference is the next number. That
+        is how a newer outfit is made for a trial: a copy of the script,
+        the stamp and the files in a directory that is not under git,
+        with the directories as the script expects them
+        (<code class="filename made">docbook/</code> and
+        <code class="filename made">app<span class="nb">/h</span>andles/</code>), a file changed
+        and stamped there. Written into
+        <code class="filename made">page<span class="nb">/o</span>utfit/<wbr>docbook/</code> of a copy
+        of a built application, it gives a page that "has a newer
+        outfit". <code class="filename">docbook/<wbr>tests/<wbr>outfit.sh</code> and
+        <code class="filename">tests/<wbr>outfit.mjs</code> make theirs this
+        way.</p>
+</section>
+<section id="dev-outfit-two-readers" class="section">
+<h3 class="title"><span class="label">23.5.3. </span>Two Readers of the Stamp Say the Same</h3>
+<p class="para"><span id="dev-outfit-two-readers-indexterm-1" class="indexterm"></span><span id="dev-outfit-two-readers-indexterm-2" class="indexterm"></span>The stamp is read by python in the script and by JavaScript
+        in the page, and three things are written twice:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">what a stamp is: <code class="function">stamp_of</code> in both
+            files, the same four kinds of line;</p>
+</li>
+<li class="listitem"><p class="para">the digest: <code class="function">digest</code> in the script,
+            <code class="function">digest_of</code> in the module, both with a
+            line end of two characters counted as one;</p>
+</li>
+<li class="listitem"><p class="para">what a changed file is: one whose digest is not the
+            stamp's, <em class="emphasis">unless</em> it is the digest the
+            newer outfit has for that name
+            (<code class="function">state_of</code> with
+            <code class="literal">digests</code>;
+            <code class="methodname">Outfit<wbr>.state</code> with the page's own
+            stamp).</p>
+</li>
+</ul>
+</div>
+<p class="para">A change to one is made in the other. If they part, the
+        script calls a copy unchanged that the page calls changed, or
+        the other way round, and a writer is told two things about one
+        directory. <code class="filename">tests/<wbr>outfit.mjs</code> holds every file
+        of the built outfit against its stamp with the page's reader,
+        which is the script's writing read by the module; and both tests
+        hold a file whose line ends were converted to be no
+        change.</p>
+</section>
+<section id="dev-outfit-changed-left" class="section">
+<h3 class="title"><span class="label">23.5.4. </span>A Changed Copy Is Left As It Is</h3>
+<p class="para">Neither reader writes over a copy in which a file differs
+        from its stamp. They name the files and write nothing. A copy
+        that differs is somebody's work, perhaps a parameter changed
+        late at night before a deadline, and the tool that silently puts
+        the outfit's file back has lost it. What a book wants otherwise
+        belongs in a stylesheet of its own over the copy's
+        (<a class="xref" href="adapting.html#adapting-own">Section 16.1, “Three Things a Stylesheet Says Again” in <cite>User's Guide</cite></a>), and the messages of both
+        readers say that; to take the outfit as it is, the copy is taken
+        away by hand first.</p>
+<p class="para">The same care holds where there is no stamp: a directory that
+        has a <code class="filename made">dazy.dtd</code> of another
+        content and no stamp is not written into. And a copy that is
+        newer than the outfit at hand is left too, since an older dazy
+        must not take a book back. Held by both tests, case by
+        case.</p>
+</section>
+<section id="dev-outfit-stamp-last" class="section">
+<h3 class="title"><span class="label">23.5.5. </span>The Stamp Is Written Last, and a Copy Half Written Is Not a Changed One</h3>
+<p class="para">A copy is written file by file and may be interrupted. If
+        the new stamp were written first, an interrupted copy would have
+        the new version and old files: changed by its stamp, and left
+        alone for ever. So the stamp goes last. A copy that was
+        interrupted then has the old stamp, some old files and some new
+        ones, and the rule for a changed file has its exception for
+        exactly this: a file that is what the newer outfit has is not a
+        changed one. The next run goes on where the last
+        stopped.</p>
+<p class="para">Held by the last case of
+        <code class="filename">docbook/<wbr>tests/<wbr>outfit.sh</code> and by the half
+        written copy of <code class="filename">tests/<wbr>outfit.mjs</code>.</p>
+</section>
+<section id="dev-outfit-no-route" class="section">
+<h3 class="title"><span class="label">23.5.6. </span>The Page Writes With the Hands the Server Has</h3>
+<p class="para"><span id="dev-outfit-no-route-indexterm-1" class="indexterm"></span>The page lays an outfit through the two calls it has for any
+        file of an open directory:
+        <code class="methodname">Desk.write</code> for a file that is there and
+        <code class="methodname">Desk.make</code> for one that is not. No route
+        of the server was added for the outfit, and none is to be: every
+        route is a way into a directory of the user's
+        (<a class="xref" href="dev-server.html">Chapter 18</a>), and a route that writes many
+        files at once, or takes one away, would be a wider one than the
+        editor needs.</p>
+<p class="para">The consequence is one difference between the two readers.
+        The script takes away a file the newer outfit has no longer. The
+        page cannot: the file stays, the new stamp does not name it, and
+        <code class="methodname">Outfit.lay</code> answers its name in
+        <code class="property">left</code> so that the page can say it.
+        <code class="filename">tests/<wbr>outfit.mjs</code> holds that the file stays
+        and is named.</p>
+</section>
+<section id="dev-outfit-catalogue" class="section">
+<h3 class="title"><span class="label">23.5.7. </span>The Catalogue Names the Document Type and No Declaration</h3>
+<p class="para"><span id="dev-outfit-catalogue-indexterm-1" class="indexterm"></span><code class="filename">docbook/<wbr>catalog</code> has one entry: the public
+        identifier of the document type and
+        <code class="filename made">dazy.dtd</code> beside it. The engine
+        reads the catalogue that lies beside each file it reads. Because
+        the SGML declaration <code class="filename made">xml.dcl</code> of
+        the copy is named on the command line as a file, before the
+        document, the copy's catalogue is read, and a document that names
+        its document type by the public identifier alone is set.</p>
+<p class="para">A comment in a catalogue stands between two pairs of hyphens
+        and ends at the next pair, so the comment at the head of the file
+        has no two hyphens inside it. What the catalogue must not have
+        is an entry <code class="literal">SGMLDECL</code>. A declaration named in a catalogue
+        is given to every file read beside it or with it, the stylesheet
+        too, and a stylesheet is SGML and no XML: it fails at its first
+        element with <samp class="computeroutput">unknown declaration type
+        "element"</samp>. The same holds for a catalogue given
+        with <code class="option"><span class="nb">-c</span></code>, and for a catalogue of a book's own
+        beside its stylesheet. Held by
+        <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code>, which lays a book as
+        the README says, sets it with its stylesheet in three places and
+        with <code class="option"><span class="nb">-c</span></code>, and then writes such a catalogue beside
+        the stylesheet to see that the engine stops as the README
+        warns.</p>
+</section>
+<section id="dev-outfit-top" class="section">
+<h3 class="title"><span class="label">23.5.8. </span>A Book Is Begun at the Top of Its Directory</h3>
+<p class="para"><span id="dev-outfit-top-indexterm-1" class="indexterm"></span>The editor hands the engine the document as a file at the
+        top of the directory it works in, whatever directory the document
+        was read from (<a class="xref" href="dev-editor.html">Chapter 12</a>). A document that
+        lies two directories down and names its DTD by a path from where
+        it lies is read by the core and not set by the engine: from the
+        top, the path leads nowhere.
+        <code class="methodname">Outfit<wbr>.begin</code> can write a book anywhere
+        and writes the way to the copy correctly, which a test holds; but
+        the application begins a book only at the top, with the copy in
+        <code class="filename made">docbook/</code> under it. A button that
+        begins a book elsewhere needs the editor to set a document where
+        it lies first.</p>
+</section>
+<section id="dev-outfit-derived" class="section">
+<h3 class="title"><span class="label">23.5.9. </span>What the Page Takes From a Copy Is Derived at Every Opening</h3>
+<p class="para">Where a directory has a copy and nothing else is said, the
+        page sets a document with the copy's
+        <code class="filename made">dsssl/<wbr>dazy.dsl</code> (only where the
+        directory has no stylesheet outside the copies), reads the copy's
+        <code class="filename made">xml.dcl</code> before the document, and
+        lays the copy's hints under it. None of this is written into the
+        settings of the directory. It is worked out again each time the
+        page opens, from the stamps that lie there then, so a copy that
+        is moved, taken away or joined by a stylesheet of the book's own
+        changes what the page does without a setting to mend.</p>
+<p class="para">The one thing remembered is "not now" for a newer outfit, and
+        that is the browser's memory, under the key of the directory
+        (<code class="literal">dazy.outfit.</code> and the key): it is a wish of
+        the person at this browser, not a fact of the book.</p>
+</section>
+<section id="dev-outfit-line" class="section">
+<h3 class="title"><span class="label">23.5.10. </span>The Outfit's Line Has an Element of Its Own</h3>
+<p class="para">The line that offers a newer outfit has buttons, and it
+        stands in an element of its own in the bar, with the ID
+        <code class="literal">outfit</code>. The line under the pages where the
+        page says what it read, with the ID <code class="literal">said</code>, is
+        text that the page writes again as a whole whenever a dictionary
+        has arrived. A button put into that line is gone with the next
+        dictionary, some seconds after the page opened; the version of
+        each copy is said there as text, and nothing else of the
+        outfit.</p>
+</section>
+</section>
+<section id="dev-outfit-tests" class="section">
+<h2 class="title"><span class="label">23.6. </span>The Tests That Hold It</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docbook/<wbr>tests/<wbr>outfit.sh</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-outfit-tests-indexterm-1" class="indexterm"></span>The script, run as the last part of
+            <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> and by itself: the
+            stamp says the files; a copy written is every file and the
+            stamp, and written again nothing is written; with an engine
+            named, a document beside the copy that names only the public
+            identifier is set with the copy alone, to the PDF the outfit
+            of the repository makes of it; a changed copy, converted line
+            ends, a directory with a file of its own; a newer outfit made
+            outside the repository and taken, an older one refused, a
+            copy half written taken on. Nothing is written into the
+            repository.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-outfit-tests-indexterm-2" class="indexterm"></span>The module against the program that serves, as a part
+            of <code class="filename">tests/<wbr>app.sh</code>: the same cases through
+            the page's reader and the server's routes, a second program
+            whose page has a newer outfit, an empty book begun, opened by
+            the core, set by the engine with the copy's stylesheet,
+            typed into and saved. Skipped by name where the build has no
+            outfit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fresh.mjs</code></dt>
+<dd class="listitem"><p class="para">On a machine that built nothing, behind the installer:
+            the page of the installed application has its outfit with
+            its stamp, "begin a book here" lays it, and the book is set
+            with its copy (<a class="xref" href="dev-release.html#dev-release-fresh">Section 24.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">When the tests ran for this chapter, the script's part
+      began:</p>
+<pre class="screen">
+ok    the outfit for DocBook, version 14 of 2026-12-29: 54 files, as its stamp says
+ok    written into a directory: 55 files with the stamp, unchanged by its check</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-html.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. The Stylesheets for HTML</span></a><a rel="next" class="next" href="part-dev-release.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part VI. Releases and the Books</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13. The View – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-page.html" title="Part III. The Editor in a Page">
+<link rel="prev" href="dev-editor.html" title="Chapter 12. The Editor Without a Screen">
+<link rel="next" href="dev-panels.html" title="Chapter 14. The Panels">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-page.html">Part III. The Editor in a Page</a></li><li><span aria-current="page">Chapter 13. The View</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-editor.html" title="Chapter 12. The Editor Without a Screen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-page.html" title="Part III. The Editor in a Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-panels.html" title="Chapter 14. The Panels"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-view" class="chapter">
+<h1 class="title"><span class="label">Chapter 13. </span>The View</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-view.html#dev-view-makes"><span class="label">13.1. </span>What a View Makes</a></li>
+<li class="section"><a href="dev-view.html#dev-view-run"><span class="label">13.2. </span>The Turn: <code class="methodname">View.run</code> and <code class="methodname">View.refresh</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-input"><span class="label">13.3. </span>The Text Area</a></li>
+<li class="section"><a href="dev-view.html#dev-view-given"><span class="label">13.4. </span>What a View Does Only When Asked</a></li>
+<li class="section"><a href="dev-view.html#dev-view-hold"><span class="label">13.5. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-view.html#dev-view-turn"><span class="label">13.5.1. </span>What the Editor Is Asked Goes One After the Other, Through <code class="methodname">View.run</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-told"><span class="label">13.5.2. </span>What <code class="property">on_change</code> Is Told Runs Inside the Turn</a></li>
+<li class="section"><a href="dev-view.html#dev-view-busy"><span class="label">13.5.3. </span>A Question That Is No Command Goes Behind the Commands on <code class="property">busy</code>, Not Through <code class="methodname">View.run</code></a></li>
+<li class="section"><a href="dev-view.html#dev-view-said"><span class="label">13.5.4. </span>What the Text Area Holds Is Compared With What It Was Last Seen to Hold</a></li>
+<li class="section"><a href="dev-view.html#dev-view-focus"><span class="label">13.5.5. </span>The Text Area Has One Place Among the Elements</a></li>
+<li class="section"><a href="dev-view.html#dev-view-stale"><span class="label">13.5.6. </span>Three Things Say What Is Drawn Anew, and They Are Not One Flag</a></li>
+<li class="section"><a href="dev-view.html#dev-view-options"><span class="label">13.5.7. </span>A View That Says Nothing Has What It Had</a></li>
+<li class="section"><a href="dev-view.html#dev-view-blocks"><span class="label">13.5.8. </span>The Blocks of a Page Need the Page Before and the One Behind</a></li>
+<li class="section"><a href="dev-view.html#dev-view-links"><span class="label">13.5.9. </span>A Click Follows a Link Only Where the View Was Told To</a></li>
+<li class="section"><a href="dev-view.html#dev-view-refused"><span class="label">13.5.10. </span><code class="property">on_refused</code> Is Awaited, and Is Told the Command Only Where the Command Said So</a></li>
+<li class="section"><a href="dev-view.html#dev-view-pages"><span class="label">13.5.11. </span>"A Page Up" Counts the Lines of the Fullest Page</a></li>
+<li class="section"><a href="dev-view.html#dev-view-keys"><span class="label">13.5.12. </span>A Key That the View Takes Is Prevented, and One That Opens Something Ends There</a></li>
+<li class="section"><a href="dev-view.html#dev-view-stand-in"><span class="label">13.5.13. </span>The Stand-In Elements of the Tests Have Only What the View Uses</a></li>
+<li class="section"><a href="dev-view.html#dev-view-browser"><span class="label">13.5.14. </span>A Page in a Real Browser Shows What Node Does Not</a></li>
+<li class="section"><a href="dev-view.html#dev-view-counted"><span class="label">13.5.15. </span>What a Key Makes the Page Do Is Counted</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-view.html#dev-view-tests"><span class="label">13.6. </span>The Tests</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-view-indexterm-1" class="indexterm"></span><span id="dev-view-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/v</span>iew.mjs</code> puts an editor on a screen: its
+    pages on canvases, a caret over them, and the keys and clicks of a
+    hand turned into the editor's commands. It is the only module that
+    owns time. Everything below it answers when asked; the view decides
+    what is asked when, and in which order, and that order is the rule
+    most of this chapter is about. What a page gives a view and hears
+    from it is listed in <a class="xref" href="view-api.html">Chapter 24, “The View and Its Panels” in <cite>User's Guide</cite></a>.</p>
+<section id="dev-view-makes" class="section">
+<h2 class="title"><span class="label">13.1. </span>What a View Makes</h2>
+<p class="para">Given an editor and an element of the page (the
+      <code class="property">container</code>), a view makes these elements and
+      nothing else:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Element (class)</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-p</span>age</code>, one a page</td>
+<td class="entry">a group with a name, holding the page's canvas (hidden from a screen reader) and <code class="literal">dazy<span class="nb">-b</span>locks</code>, what the page says as elements nobody sees. <code class="property">frames</code> has <code class="literal">{ frame, canvas, text, said, drawn }</code> for each.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-i</span>nput</code></td>
+<td class="entry">a text area nobody sees, which stands where the caret is, has the focus and holds the caret's paragraph</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-c</span>aret</code>; <code class="literal">dazy<span class="nb">-g</span>ap</code> with <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-l</span>ine</code> and <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-t</span>ags</code></td>
+<td class="entry">the caret in text; the caret between elements, a line across the page with the two tags it stands between</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-s</span>election</code>, <code class="literal">dazy<span class="nb">-m</span>isspelled</code>, <code class="literal">dazy<span class="nb">-e</span>xtent</code>, <code class="literal">dazy<span class="nb">-m</span>atched</code></td>
+<td class="entry">boxes laid over a page: what is selected, a misspelled word, the element pointed at, elements marked</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazy<span class="nb">-l</span>ive</code></td>
+<td class="entry">what only the looks of the page say, in words, read out when it changes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The canvases are drawn by dazzle's
+      <code class="filename made">pages.mjs</code>, which puts every
+      character where the engine's advances put it; the view never
+      measures text. Lengths of the description are thousandths of a
+      point, and one private getter turns them into CSS pixels at the
+      view's <code class="property">scale</code>.</p>
+</section>
+<section id="dev-view-run" class="section">
+<h2 class="title"><span class="label">13.2. </span>The Turn: <code class="methodname">View.run</code> and <code class="methodname">View.refresh</code></h2>
+<p class="para"><span id="dev-view-run-indexterm-1" class="indexterm"></span><span id="dev-view-run-indexterm-2" class="indexterm"></span>A view has one promise, <code class="property">busy</code>, and
+      everything that is asked of the editor is chained onto it.
+      <code class="methodname">View.run</code> is the way commands get
+      there:</p>
+<pre class="programlisting">
+<code class="language-javascript">run(command) {
+  <span class="k">this</span>.waiting++;
+  <span class="c">// ... `command` wrapped for on_refused and on_unset ...</span>
+  <span class="k">this</span>.busy = <span class="k">this</span>.busy.then(kept).<span class="k">finally</span>(() =&#62; { <span class="k">this</span>.waiting--; }).then(() =&#62; {
+    <span class="k">if</span> (<span class="k">this</span>.waiting &#62; <span class="n">0</span> &#38;&#38; Date.now() - <span class="k">this</span>.shown_at &#60; <span class="k">this</span>.patience) <span class="k">return</span> <span class="n">undefined</span>;
+    <span class="k">return</span> <span class="k">this</span>.refresh().then(() =&#62; { <span class="k">this</span>.shown_at = Date.now(); <span class="k">return</span> <span class="k">this</span>.on_change?.(<span class="k">this</span>); });
+  }).<span class="k">catch</span>(error =&#62; { console.error(error); });
+  <span class="k">return</span> <span class="k">this</span>.busy;
+}</code></pre>
+<p class="para">One <em class="emphasis">turn</em> is therefore: the command; then
+      <code class="methodname">View.refresh</code>, which brings the screen up
+      to date; then <code class="property">on_change</code>, whose promise is
+      waited for. The next command begins when all three are done. A key
+      pressed while a page is being set waits its turn.</p>
+<p class="para"><code class="methodname">View.refresh</code> does, in this order:
+      the canvases that are to be drawn anew
+      (<a class="xref" href="dev-view.html#dev-view-stale">Section 13.5.6</a>); the boxes of the selection, of
+      the element pointed at and of what is misspelled; what would be
+      copied, read now because a copy event wants its answer at once;
+      whether the caret is in a table or an item (the Tab key); the text
+      area's text and selection (<code class="methodname">View.#say</code>);
+      the caret, the text area moved to it, the caret brought into view
+      where it moved; and what is said in words
+      (<code class="methodname">View.#tell</code>). Each of these asks the
+      editor, which is why it all happens inside the turn.</p>
+<p class="para">Two wrappers stand around a command. With a listener
+      <code class="property">on_refused</code>, the view asks the core's count of
+      refusals before and after, and tells the listener why where the
+      command answered false. With a listener
+      <code class="property">on_unset</code>, it keeps the selection of before,
+      catches an error that begins "the engine did not set", takes the
+      command back with <code class="methodname">Editor<wbr>.revoke</code> and tells
+      the listener the engine's messages
+      (<a class="xref" href="dev-editor.html#dev-editor-unset">Section 12.5.8</a>).</p>
+</section>
+<section id="dev-view-input" class="section">
+<h2 class="title"><span class="label">13.3. </span>The Text Area</h2>
+<p class="para"><span id="dev-view-input-indexterm-1" class="indexterm"></span><span id="dev-view-input-indexterm-2" class="indexterm"></span>A canvas says nothing to whoever reads the screen to its user,
+      and it takes no input method. So the keys go to a real text area,
+      and that text area holds the caret's paragraph as plain text with
+      the editor's selection in it
+      (<code class="methodname">Editor<wbr>.reading</code>). A screen reader reads
+      it character by character and word by word; an input method
+      composes in it; dictation writes into it.</p>
+<p class="para">What is typed is therefore not what the text area holds but
+      what has <em class="emphasis">changed</em> in it since it was given
+      its text. <code class="property">said</code> is what it was given
+      (<code class="literal">{ text, start, end, backward, breaks }</code>);
+      <code class="function">difference</code> compares that with what it holds
+      and answers <code class="literal">{ before, after, text }</code>: the text
+      stands in the place of what was selected, of so many characters
+      before it and so many behind it. That goes to
+      <code class="methodname">Editor<wbr>.retype</code>. A selection the text area
+      was given by another hand than the view's, by a screen reader or
+      a key of the browser, becomes the editor's
+      (<code class="methodname">View.#chosen</code>,
+      <code class="methodname">Editor<wbr>.select</code>).</p>
+<p class="para">The lines of the text are the lines of the page: where the
+      page broke a line of the paragraph the text has a line feed the
+      document has not, and <code class="property">breaks</code> says where
+      those are, so that they are never counted as characters.
+      <code class="function">carried</code> moves them when the text
+      changes.</p>
+<p class="para">What the pages say to a reader who uses other keys than the
+      caret's is beside every canvas as elements
+      (<code class="filename">web<span class="nb">/b</span>locks.mjs</code>): a page as paragraphs in
+      the order it is read, with headings, the items of lists and the
+      cells of tables where the view's <code class="property">roles</code> or
+      the editor's handles name them.
+      <code class="function">page_blocks</code> makes the blocks from the page
+      description alone and knows no editor;
+      <code class="function">write_<wbr>blocks</code> writes them as elements. They
+      are brought up to date a moment after a page was set
+      (<code class="property">blocks_wait</code>, 300 milliseconds unless given),
+      not with every key, and only for a page that says something else
+      than before.</p>
+</section>
+<section id="dev-view-given" class="section">
+<h2 class="title"><span class="label">13.4. </span>What a View Does Only When Asked</h2>
+<p class="para"><span id="dev-view-given-indexterm-1" class="indexterm"></span>A view that is given nothing but an editor and a container
+      behaves as views did before the application existed. Everything
+      added since is one of these, off or unset unless a page says
+      otherwise:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option, field or listener</th>
+<th class="entry" scope="col">With it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">option <code class="property">near</code></td>
+<td class="entry">only the pages near what is seen are drawn and said beside their canvas (<code class="literal">true</code>: near what the window shows; an element: where the pages scroll in it)</td>
+</tr>
+<tr class="row"><td class="entry">option <code class="property">patience</code></td>
+<td class="entry">in a run of commands that does not end, the pages are set and the screen brought up to date after the last and every so many milliseconds, not between each</td>
+</tr>
+<tr class="row"><td class="entry">option <code class="property">leaves</code></td>
+<td class="entry">Alt and the arrow up or down (on a Mac Option and Command) take the caret out of what it is in</td>
+</tr>
+<tr class="row"><td class="entry">option <code class="property">tab_stays</code></td>
+<td class="entry">the Tab key, where it is no command, does nothing and the keys stay in the text</td>
+</tr>
+<tr class="row"><td class="entry">fields <code class="property">links</code>, <code class="property">lands</code></td>
+<td class="entry">a click follows a link (<a class="xref" href="dev-view.html#dev-view-links">Section 13.5.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">listeners <code class="property">on_unset</code>, <code class="property">on_refused</code>, <code class="property">on_context</code>, <code class="property">on_address</code>, <code class="property">on_between</code>, <code class="property">on_find</code></td>
+<td class="entry">what is described at each in <a class="xref" href="view-api.html#view-listen">Section 24.2, “What a Page Listens To” in <cite>User's Guide</cite></a>; without one the key or the event is the browser's, or the error an error</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The application and the sample page of
+      <code class="filename">web<span class="nb">/a</span>pp/</code> set <code class="property">near</code>,
+      <code class="property">leaves</code> and a <code class="property">patience</code>
+      of 1500.</p>
+</section>
+<section id="dev-view-hold" class="section">
+<h2 class="title"><span class="label">13.5. </span>What Must Hold</h2>
+<section id="dev-view-turn" class="section">
+<h3 class="title"><span class="label">13.5.1. </span>What the Editor Is Asked Goes One After the Other, Through <code class="methodname">View.run</code></h3>
+<p class="para"><span id="dev-view-turn-indexterm-1" class="indexterm"></span>A command is many questions to the core, each awaited
+        (<a class="xref" href="dev-core.html#dev-core-order">Section 9.3.2</a>). Two commands at once
+        interleave: the second finds the caret where the first has not
+        put it yet, a selection half moved, a document the pages do not
+        match. So everything a page asks of the editor that changes it
+        or moves its caret is a function handed to
+        <code class="methodname">View.run</code>: a button of a bar, a row of
+        a panel, a menu, a timer that settles the pages.</p>
+<p class="para">The same holds for reading, less obviously. A panel that
+        asks the editor for the caret's path while a command runs gets
+        an answer from the middle of it. What is read to be shown is
+        read in <code class="property">on_change</code>
+        (<a class="xref" href="dev-view.html#dev-view-told">Section 13.5.2</a>), or behind the commands
+        (<a class="xref" href="dev-view.html#dev-view-busy">Section 13.5.3</a>).</p>
+<p class="para">No test under node holds this, because a test awaits every
+        call. It is held by reading the code of whatever is added: a
+        call of <code class="literal">editor.</code> or <code class="literal">core.</code>
+        in a listener that is not inside a function given to
+        <code class="methodname">View.run</code> is the thing to look
+        for.</p>
+</section>
+<section id="dev-view-told" class="section">
+<h3 class="title"><span class="label">13.5.2. </span>What <code class="property">on_change</code> Is Told Runs Inside the Turn</h3>
+<p class="para"><span id="dev-view-told-indexterm-1" class="indexterm"></span>The listener is called at the end of a turn, and the turn waits
+        for the promise it returns. Inside it the editor is at rest and
+        may be asked directly: the state of every button, the path, the
+        structure. That is what it is for.</p>
+<p class="para">Two things a listener must not do. It must not await
+        <code class="methodname">View.run</code> or
+        <code class="property">busy</code>: both wait for the turn the listener
+        is in, and the page stops answering, every key from then on
+        queued behind a promise that cannot resolve. And it must not
+        start a <code class="methodname">View.run</code> without awaiting it
+        either, as a way to "ask again later": that turn ends in
+        <code class="property">on_change</code> again, and the page runs a loop
+        that never rests. What a listener wants asked later, it asks
+        behind the commands, on a timer
+        (<a class="xref" href="dev-view.html#dev-view-busy">Section 13.5.3</a>).</p>
+<p class="para">A page that has stopped answering is looked at in this
+        order. <code class="property">waiting</code> that stays above zero with
+        nothing running says a turn waits for itself, by one of the two
+        mistakes above. A page that answers every key slowly and shows
+        no change says that every key is set whole, fails and is taken
+        back: the engine's message is in what
+        <code class="property">on_unset</code> was told, and the usual cause is
+        an engine out of memory
+        (<a class="xref" href="dev-engine.html#dev-engine-whole">Section 10.4.4</a>).</p>
+<p class="para">A scenario written for a browser driven from outside meets
+        the first of these: a script that asks inside a function given
+        to <code class="methodname">View.run</code> and awaits
+        <code class="property">busy</code> there hangs until its own
+        timeout.</p>
+</section>
+<section id="dev-view-busy" class="section">
+<h3 class="title"><span class="label">13.5.3. </span>A Question That Is No Command Goes Behind the Commands on <code class="property">busy</code>, Not Through <code class="methodname">View.run</code></h3>
+<p class="para"><code class="methodname">View.run</code> does two things after the
+        function it is given: it brings the screen up to date and tells
+        <code class="property">on_change</code>. Something that only reads has
+        no use for either and pays for both, and where it is asked
+        often, or from <code class="property">on_change</code>, it must not
+        cause them. The pattern is the one the view uses itself:</p>
+<pre class="programlisting">
+<code class="language-javascript"><span class="k">this</span>.busy = <span class="k">this</span>.busy.then(() =&#62; <span class="k">this</span>.#extent()).<span class="k">catch</span>(error =&#62; { console.error(error); });</code></pre>
+<p class="para"><code class="methodname">View.point_at</code> and
+        <code class="methodname">View.mark_<wbr>elements</code> go that way, the
+        blocks written beside the pages do, and so does
+        <code class="methodname">View.#lead</code>, which says at a pointer
+        that <em class="emphasis">moves</em> where a click would lead: one
+        question waits at most, and it reads the pages as they are
+        without setting them. A panel that reads behind the commands
+        does the same from outside
+        (<code class="literal">view.busy.then(...)</code>), and reads nothing
+        while <code class="property">waiting</code> is above zero if it can wait
+        for the next rest.</p>
+</section>
+<section id="dev-view-said" class="section">
+<h3 class="title"><span class="label">13.5.4. </span>What the Text Area Holds Is Compared With What It Was Last Seen to Hold</h3>
+<p class="para">A second key may arrive before the first key's command has
+        run. If the view compared the text area with what it was
+        <em class="emphasis">given</em>, the second comparison would find
+        both characters and type the first twice. So
+        <code class="methodname">View.#heard</code> replaces
+        <code class="property">said</code> with what the text area holds at
+        that moment, before it queues the command: from then on changes
+        are told against that.</p>
+<p class="para">The reverse rule protects the browser's own state:
+        <code class="methodname">View.#say</code> writes the text area only
+        when no command waits and no input method composes, checks both
+        again after it has asked the editor, and writes the value and
+        the selection only where they differ. While a hand types on,
+        and while an input method composes, the text area is left as
+        the browser has it: what stands in it then is the browser's to
+        change, and the last command's turn gives it the paragraph
+        anew.
+        <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> tells the view keys,
+        typing and a composition as a browser tells them and holds what
+        reaches the editor.</p>
+</section>
+<section id="dev-view-focus" class="section">
+<h3 class="title"><span class="label">13.5.5. </span>The Text Area Has One Place Among the Elements</h3>
+<p class="para">The text area must be at the caret, on whatever page the
+        caret is, because an input method opens its window there. It is
+        nevertheless appended once, to the container, and only moved by
+        its coordinates. An element that is put somewhere else in the
+        document loses the focus, and with it the keys, which a caret
+        that goes to the next page must not. Whatever
+        needs an element at the caret places it by coordinates or
+        appends another element, never this one.</p>
+<p class="para">For the same reason a click on a page does not move the
+        focus: the frame's <code class="literal">mousedown</code> prevents the
+        default and focuses the text area with
+        <code class="literal">preventScroll</code>. A panel whose buttons are to
+        leave the keys in the text prevents the default of
+        <code class="literal">mousedown</code> on them the same way.</p>
+</section>
+<section id="dev-view-stale" class="section">
+<h3 class="title"><span class="label">13.5.6. </span>Three Things Say What Is Drawn Anew, and They Are Not One Flag</h3>
+<p class="para"><code class="methodname">View.refresh</code> draws canvases only
+        when one of three things says so:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">stale</code></dt>
+<dd class="listitem"><p class="para">Set by whoever changed what the pages are drawn
+              <em class="emphasis">with</em>: a font that came, anything the
+              view cannot see. Every page is drawn anew.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a <code class="property">scale</code> other than <code class="property">drawn_<wbr>scale</code></dt>
+<dd class="listitem"><p class="para">Seen by the view itself. Every page anew.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">reset</code></dt>
+<dd class="listitem"><p class="para">Set by the editor's <code class="property">on_set</code>: the
+              editor set pages since the screen was last brought up to
+              date. Only the pages in the editor's
+              <code class="property">changed</code> are drawn
+              (<a class="xref" href="dev-editor.html#dev-editor-changed">Section 12.5.5</a>), and the view
+              leaves an empty set there.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">They were one flag once, with the consequence that a page
+        that set <code class="property">stale</code> to have everything redrawn
+        got only the pages the editor happened to name, which after no
+        change is none. A page that changes the scale sets the scale; a
+        page that changed anything else the drawing depends on sets
+        <code class="property">stale</code>; nothing but the editor's
+        <code class="property">on_set</code> sets
+        <code class="property">reset</code>.
+        <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> holds "a scale set
+        and <code class="property">stale</code> said in a command draws every
+        page anew at that scale, and <code class="property">stale</code> alone
+        draws them anew".</p>
+<p class="para">A page's frame keeps its room whether it is drawn or not:
+        the canvas's CSS size is set from the description, and with
+        <code class="property">near</code> a page that is far gives its picture
+        back (a canvas of no pixels) and is drawn again when it comes
+        near.</p>
+</section>
+<section id="dev-view-options" class="section">
+<h3 class="title"><span class="label">13.5.7. </span>A View That Says Nothing Has What It Had</h3>
+<p class="para"><span id="dev-view-options-indexterm-1" class="indexterm"></span>The rule of <a class="xref" href="dev-editor.html#dev-editor-host">Section 12.5.1</a> for the view. A
+        page that made its view before there were options, and changed
+        nothing since, must see no difference: every page drawn and
+        said beside its canvas whatever is in sight; the pages set, the
+        screen up to date and <code class="property">on_change</code> told after
+        <em class="emphasis">every</em> command, one call a command; Alt and
+        an arrow the key it is without Alt; and the Tab key, in a
+        paragraph that is neither a cell nor an item, left to the
+        browser, which goes on with it to the next thing of the page
+        that takes keys.</p>
+<p class="para"><code class="property">near</code>, <code class="property">patience</code>,
+        <code class="property">leaves</code> and <code class="property">tab_stays</code>
+        are what a page for a book asks for
+        instead, and a new thing the view does for a book is the next
+        such option, off by default, with its round in
+        <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> against a view
+        without. That test runs the view over elements that are no
+        browser's, with a <code class="filename made">pages.mjs</code>
+        that counts what it is asked to draw and an observer of what is
+        in sight that the test itself tells, so that a view which
+        observed without being asked to is seen:</p>
+<pre class="screen">
+dazy-hosted: PASS (25 checks: a view that says nothing of what a page for a book asks for -- every one of 5 pages drawn and said beside its canvas whatever is in sight; a scale set and stale said in a command, every page anew; on_change told and the pages set after every command of a run that is not ...)</pre>
+<p class="para"><code class="property">patience</code> has a second half in the
+        editor: the view sets <code class="property">hurry</code>, and with
+        patience 0 that function answers false always, so a host's
+        editor sets its pages after every command as it did
+        (<a class="xref" href="dev-editor.html#dev-editor-stale">Section 12.5.6</a>).</p>
+</section>
+<section id="dev-view-blocks" class="section">
+<h3 class="title"><span class="label">13.5.8. </span>The Blocks of a Page Need the Page Before and the One Behind</h3>
+<p class="para"><span id="dev-view-blocks-indexterm-1" class="indexterm"></span><span id="dev-view-blocks-indexterm-2" class="indexterm"></span><span id="dev-view-blocks-indexterm-3" class="indexterm"></span>With <code class="property">near</code> the view asks
+        <code class="function">page_blocks</code> only for the pages near what
+        is seen (<code class="property">only</code>), and of a book that is the
+        difference between a few pages read and five hundred. A page's
+        blocks are not the page's alone, though: a paragraph that goes
+        on from the page before is said as continued, a word divided at
+        the foot of a page is read with its beginning, and text set a
+        second time in a mode is left out only if it is known to be set
+        in no mode elsewhere. <code class="function">pages_for</code> therefore
+        adds the page before and the page behind to every page wanted,
+        and the view asks the roles of exactly those pages
+        (<code class="methodname">View.#roles</code>).</p>
+<p class="para">What changes with <code class="property">only</code> is said in the
+        source and is small: a paragraph that goes on from further back
+        than the page before, with no line on that one, is not said as
+        continued. <code class="property">blocks_<wbr>worked</code> counts the pages
+        read; <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> holds it at the
+        pages near and the two beside them for a key, and at all of them
+        for a view that was not asked to draw only what is near.
+        <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code> holds what is read:
+        lines broken at white space, at soft hyphens and by the
+        document, a running head, lists and a table.</p>
+</section>
+<section id="dev-view-links" class="section">
+<h3 class="title"><span class="label">13.5.9. </span>A Click Follows a Link Only Where the View Was Told To</h3>
+<p class="para"><span id="dev-view-links-indexterm-1" class="indexterm"></span>A host's click is a click: it puts the caret. With
+        <code class="property">links</code> a click with the command key goes
+        where the page or the document says the point leads
+        (<code class="methodname">Editor<wbr>.leads_at</code>), and a plain click
+        follows a link of the stylesheet where the point is in no line
+        that holds text of the document, the line of a chapter in the
+        contents, where a caret has no place anyway
+        (<code class="methodname">Geometry<wbr>.in_text</code>). With
+        <code class="property">lands</code> as well, a plain click also follows
+        on text the stylesheet wrote in a line of the document (the
+        page number in a line of an index), unless that text is what
+        the page shows for an element there, which a plain click
+        selects; and the caret goes to where the element stands
+        (<code class="methodname">Editor.land</code>,
+        <a class="xref" href="dev-editor.html#dev-editor-land">Section 12.6.10</a>).</p>
+<p class="para"><code class="methodname">View.#follows</code> decides from the
+        geometry as it is, without asking the core, because it also
+        runs for every movement of the pointer to show a hand. What it
+        decides and what the click then does inside its turn must
+        agree; both read the same three questions of the geometry. An
+        address that leaves the document is never opened by the view:
+        <code class="property">on_address</code> is told.</p>
+</section>
+<section id="dev-view-refused" class="section">
+<h3 class="title"><span class="label">13.5.10. </span><code class="property">on_refused</code> Is Awaited, and Is Told the Command Only Where the Command Said So</h3>
+<p class="para">The wrapper around a command asks
+        <code class="methodname">Core.refusals</code> before and after and
+        calls the listener only where the command answered false
+        <em class="emphasis">and</em> the count moved: a command that
+        answers false because there was nothing to do is not a
+        refusal. The listener is awaited inside the turn, since it
+        usually asks the core what the element takes, and it gets
+        <code class="property">asked</code> from the editor's
+        <code class="property">declined</code>, which the wrapper clears before
+        the command (<a class="xref" href="dev-editor.html#dev-editor-declined">Section 12.5.10</a>). A listener
+        that shows something and waits for the user must not do that
+        waiting in the promise it returns; the turn would wait with
+        it.</p>
+</section>
+<section id="dev-view-pages" class="section">
+<h3 class="title"><span class="label">13.5.11. </span>"A Page Up" Counts the Lines of the Fullest Page</h3>
+<p class="para"><code class="methodname">View.#lines_<wbr>a_page</code> says how many
+        lines the Page Up and Page Down keys go: the number of
+        different line tops on the page that has most, less one,
+        footnotes not counted and lines side by side counted once. It
+        counted the first page once, and a book begins with a title
+        page of two lines; the keys went one line. A measure taken from
+        "the first" of anything in a document is looked at with a book
+        in mind.</p>
+</section>
+<section id="dev-view-keys" class="section">
+<h3 class="title"><span class="label">13.5.12. </span>A Key That the View Takes Is Prevented, and One That Opens Something Ends There</h3>
+<p class="para"><code class="methodname">View.#key</code> names every movement
+        once and gives it <code class="property">extend</code> for the Shift
+        key; nothing else is written about selecting. A key it has a
+        command for is prevented and run; a key it has none for is left
+        to the browser, which is how typing reaches the text area. Two
+        keys need more care. The menu key asks the browser for a menu
+        <em class="emphasis">after</em> the key was handled, so the view
+        remembers in <code class="property">menu_key</code> that it took the key
+        and prevents the event that follows. And the Enter key between
+        elements, F2 and the menu key hand over to a listener of the
+        page only in the <code class="literal">then</code> of their turn, with
+        the screen up to date, because what the listener opens takes
+        its place from the caret as drawn
+        (<a class="xref" href="dev-core.html#dev-core-microtasks">Section 9.3.3</a> says why the opening
+        key must not travel on).</p>
+</section>
+<section id="dev-view-stand-in" class="section">
+<h3 class="title"><span class="label">13.5.13. </span>The Stand-In Elements of the Tests Have Only What the View Uses</h3>
+<p class="para"><span id="dev-view-stand-in-indexterm-1" class="indexterm"></span>Under node there is no document.
+        <code class="filename">tests/<wbr>web/<wbr>elements.mjs</code> is a stand-in: an
+        element is its attributes, its children and its listeners, a
+        text area its text and its selection. It is not a test of
+        <code class="filename">web<span class="nb">/e</span>lements.mjs</code> (that is
+        <code class="filename">tests/<wbr>web/<wbr>names.mjs</code>); the two files share
+        a name by accident, and a new file under
+        <code class="filename">tests<span class="nb">/w</span>eb/</code> is looked for before it is
+        written.</p>
+<p class="para">The stand-in has what the view called when it was written:
+        <code class="literal">appendChild</code> and no
+        <code class="literal">append</code>, <code class="literal">remove</code>,
+        <code class="literal">replaceChildren</code>, a
+        <code class="literal">classList</code> with <code class="literal">add</code>,
+        <code class="literal">remove</code> and <code class="literal">toggle</code>. A view
+        that builds an element with a method the stand-in lacks fails
+        <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code>,
+        <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> and
+        <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>, none of which looks at
+        that element. The method is added to the stand-in in the same
+        commit, with as little behaviour as the view needs.</p>
+</section>
+<section id="dev-view-browser" class="section">
+<h3 class="title"><span class="label">13.5.14. </span>A Page in a Real Browser Shows What Node Does Not</h3>
+<p class="para"><span id="dev-view-browser-indexterm-1" class="indexterm"></span>The tests under node hold what the view tells the editor. They
+        do not hold focus, the way of a key through the listeners of a
+        page, a pointer that rests while the row under it is made anew,
+        scrolling, or an input method. A change to the view or to a
+        panel is therefore also tried in a browser, driven over its
+        debugging port without a window
+        (<a class="xref" href="dev-testing.html">Chapter 3</a> has the recipe). Four things
+        about the view itself save time there:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A caret is seen before the first click only where the
+            driver emulates focus; otherwise the text area has none and
+            the container lacks the class
+            <code class="literal">dazy<span class="nb">-f</span>ocused</code>.</p>
+</li>
+<li class="listitem"><p class="para">A key event sent by the driver types an Enter only with
+            the text of a carriage return, and takes the modifiers as a
+            sum (Alt 1, Ctrl 2, Meta 4, Shift 8): "out of an element"
+            on a Mac is Option and Command, 5.</p>
+</li>
+<li class="listitem"><p class="para">A script that asks the editor does so in a function
+            given to <code class="methodname">View.run</code> and awaits what
+            <code class="methodname">View.run</code> returns, from outside,
+            never <code class="property">busy</code> from inside
+            (<a class="xref" href="dev-view.html#dev-view-told">Section 13.5.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">With <code class="property">near</code>, pages out of sight are
+            not drawn and have no blocks; a screenshot or a query of a
+            far page shows an empty frame, which is right.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-view-counted" class="section">
+<h3 class="title"><span class="label">13.5.15. </span>What a Key Makes the Page Do Is Counted</h3>
+<p class="para"><span id="dev-view-counted-indexterm-1" class="indexterm"></span>The engine sets a key in a long book in a few milliseconds. A
+        page that then reads every page, writes every file or looks
+        through every frame is slow all the same, and no test of
+        correctness notices. <code class="filename">tests/<wbr>web/<wbr>work.mjs</code>
+        holds a book of some sixty pages in fifty files as the
+        application holds one and <em class="emphasis">counts</em>, for a
+        character, the Enter key, the Backspace key and a step taken
+        back in its middle:</p>
+<pre class="screen">
+for a command in its middle the pages the engine says / the geometry works out / the files written to say which are another / the canvases drawn / the pages read for a screen reader -- a character 1/1/1/1/5, a second 1/1/1/1/5, a step of the caret 0/1/0/0/0, the Enter key 2/2/1/2/5, ...</pre>
+<p class="para">A count is the same on every machine; a time says nothing
+        on another. Each column has its rule elsewhere, and a change
+        that makes one of them grow with the length of the book broke
+        that rule:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Counted</th>
+<th class="entry" scope="col">Kept small by</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">pages the geometry works out, and lines filled</td>
+<td class="entry"><a class="xref" href="dev-geometry.html#dev-geometry-parts">Section 11.3.1</a>, <a class="xref" href="dev-geometry.html#dev-geometry-place">Section 11.3.4</a></td>
+</tr>
+<tr class="row"><td class="entry">pages looked through for moved indexes or a lost paragraph</td>
+<td class="entry"><a class="xref" href="dev-geometry.html#dev-geometry-shift">Section 11.3.3</a>, <a class="xref" href="dev-editor.html#dev-editor-take">Section 12.5.4</a></td>
+</tr>
+<tr class="row"><td class="entry">files written to say which changed</td>
+<td class="entry">a step says which file it is written into (<code class="methodname">Core.touched</code>; <a class="xref" href="dev-session.html">Chapter 7</a>, <a class="xref" href="dev-app-page.html">Chapter 19</a>)</td>
+</tr>
+<tr class="row"><td class="entry">canvases drawn</td>
+<td class="entry"><a class="xref" href="dev-view.html#dev-view-stale">Section 13.5.6</a></td>
+</tr>
+<tr class="row"><td class="entry">pages read for a screen reader</td>
+<td class="entry"><a class="xref" href="dev-view.html#dev-view-blocks">Section 13.5.8</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">When a key is slow in a browser and the counts are right,
+        the next step is a profile over some twenty keys, not a guess:
+        the one function that costs is usually named at once. A driver
+        that was stopped by a timeout leaves its page working; the
+        browser is started anew before the next measure.</p>
+</section>
+</section>
+<section id="dev-view-tests" class="section">
+<h2 class="title"><span class="label">13.6. </span>The Tests</h2>
+<p class="para"><span id="dev-view-tests-indexterm-1" class="indexterm"></span><span id="dev-view-tests-indexterm-2" class="indexterm"></span>Four tests run the view under node over the stand-in
+      elements. <code class="filename">tests/<wbr>web/<wbr>reading.mjs</code> is the test
+      of the text area: the caret's paragraph at every place of the
+      letter, selections, <code class="function">difference</code>, typing, an
+      input method, the clipboard, what is said in words.
+      <code class="filename">tests/<wbr>web/<wbr>blocks.mjs</code> holds what the pages
+      say block by block and the elements written for it.
+      <code class="filename">tests/<wbr>web/<wbr>hosted.mjs</code> holds the view without
+      options against the view with each.
+      <code class="filename">tests/<wbr>web/<wbr>work.mjs</code> counts.</p>
+<pre class="programlisting">
+<code class="language-sh">node --no-warnings tests/web/reading.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/blocks.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/hosted.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data
+node --no-warnings tests/web/work.mjs ~/core <span class="s">"$DAZZLE_WEB"</span> tests/data app/handles/docbook.json</code></pre>
+<p class="para">The pointer has no test under node: clicks reach the editor
+      in the tests as calls of <code class="methodname">Editor<wbr>.click</code>,
+      and what the listeners of a frame do with a mouse event is tried
+      in a browser. <code class="filename">tests/<wbr>web/<wbr>long.mjs</code> is not part
+      of the suite; it measures what a stroke costs in a long document
+      and is run by hand.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-editor.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. The Editor Without a Screen</span></a><a rel="next" class="next" href="dev-panels.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. The Panels</span></a></nav>
+</footer>
+</body>
+</html>

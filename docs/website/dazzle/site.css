@@ -176,6 +176,34 @@ a.way:hover .arrow { color: var(--accent); transform: translateX(4px); }
   color: var(--accent-strong); font-family: var(--mono); font-size: 0.75rem; border-radius: 4px;
 }
 
+/* ---- the handbooks of a project: a card for each book, written by
+   docs/books.sh from the books themselves (docs/handbooks.py). A line of a
+   card is one language of the book: its pages, its PDF, its index. */
+.handbooks { display: grid; gap: 12px; max-width: 680px; margin-top: 16px; }
+.handbook { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px 16px; }
+.handbook h3 { margin: 0; }
+.handbook h3 a { color: inherit; }
+.handbook h3 a:hover { color: var(--accent-strong); text-decoration: none; }
+.handbook p { font-size: 0.9375rem; }
+.handbook h3 + p { margin-top: 2px; }
+.handbook p + p { margin-top: 8px; }
+.handbook-sub { color: var(--text-muted); }
+.handbook-forms { list-style: none; margin-top: 2px; }
+.handbook-forms li { display: flex; flex-wrap: wrap; align-items: baseline; }
+.handbook-get { flex: 1 1 0; min-width: 0; }
+.handbook-pdf { display: inline-block; white-space: nowrap; }
+.handbook-forms .tag { margin-top: 10px; }
+.handbook-language, .handbook-size { font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
+.handbook-language { flex: 0 0 5.5rem; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.handbook-title { flex: 0 0 auto; font-size: 0.9375rem; margin: 10px 12px 0 0; }
+.handbooks-all { max-width: 680px; }
+.handbooks + .handbooks-all { margin-top: 4px; }
+@media (max-width: 560px) {
+  .handbook-get { flex-basis: 100%; }
+  .handbook-forms li + li { margin-top: 6px; }
+  .handbook-language + .handbook-get .tag, .handbook-title + .handbook-get .tag { margin-top: 4px; }
+}
+
 /* ---- the line that installs */
 .install { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
 .install-label { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; }

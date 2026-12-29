@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part II. The Document – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-testing.html" title="Chapter 3. The Tests">
+<link rel="next" href="dev-tree.html" title="Chapter 4. The Tree and Its Steps">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Part II. The Document</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-tree.html" title="Chapter 4. The Tree and Its Steps"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="part-dev-document" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part II. </span>The Document</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-tree.html"><span class="label">Chapter 4. </span>The Tree and Its Steps</a><ol>
+<li class="section"><a href="dev-tree.html#dev-tree-package"><span class="label">4.1. </span>The Package</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-nodes"><span class="label">4.2. </span>Nodes Are Numbers</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-places"><span class="label">4.3. </span>Places Are a Holder and an Offset in Units</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-building"><span class="label">4.4. </span>Building Outside the Document</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-steps"><span class="label">4.5. </span>The Six Steps</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-map"><span class="label">4.6. </span>A Place Carried Through a Step</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-xml"><span class="label">4.7. </span>The Tree Written as XML</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-memory"><span class="label">4.8. </span>Memory, and Numbers Given Out Again</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-load"><span class="label">4.9. </span>A Document Read Into the Tree</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-must"><span class="label">4.10. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-tree.html#dev-tree-tests"><span class="label">4.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-document.html"><span class="label">Chapter 5. </span>The Document Held Against Its DTD</a><ol>
+<li class="section"><a href="dev-document.html#dev-document-valid"><span class="label">5.1. </span>What Valid Means Here</a></li>
+<li class="section"><a href="dev-document.html#dev-document-automaton"><span class="label">5.2. </span>The Parser's Automaton</a></li>
+<li class="section"><a href="dev-document.html#dev-document-step"><span class="label">5.3. </span>A Step on the Document</a></li>
+<li class="section"><a href="dev-document.html#dev-document-catalogue"><span class="label">5.4. </span>The Catalogue</a></li>
+<li class="section"><a href="dev-document.html#dev-document-around"><span class="label">5.5. </span>What Can Be Laid Around Elements</a></li>
+<li class="section"><a href="dev-document.html#dev-document-loose"><span class="label">5.6. </span>Commands That Go Through What Is Not Valid</a></li>
+<li class="section"><a href="dev-document.html#dev-document-rules"><span class="label">5.7. </span>The Rules of Protection</a></li>
+<li class="section"><a href="dev-document.html#dev-document-history"><span class="label">5.8. </span>Back and Again</a></li>
+<li class="section"><a href="dev-document.html#dev-document-long"><span class="label">5.9. </span>A Long Session</a></li>
+<li class="section"><a href="dev-document.html#dev-document-must"><span class="label">5.10. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-document.html#dev-document-tests"><span class="label">5.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-source.html"><span class="label">Chapter 6. </span>The Files a Document Was Read From</a><ol>
+<li class="section"><a href="dev-source.html#dev-source-idea"><span class="label">6.1. </span>The Tree Stays as It Is, the Files Are Read a Second Time</a></li>
+<li class="section"><a href="dev-source.html#dev-source-fragments"><span class="label">6.2. </span>Fragments</a></li>
+<li class="section"><a href="dev-source.html#dev-source-nodes"><span class="label">6.3. </span>A Node as It Was Read</a></li>
+<li class="section"><a href="dev-source.html#dev-source-writing"><span class="label">6.4. </span>Writing a File</a></li>
+<li class="section"><a href="dev-source.html#dev-source-modules"><span class="label">6.5. </span>A File That Is One Element</a></li>
+<li class="section"><a href="dev-source.html#dev-source-again"><span class="label">6.6. </span>A File More, a File Less</a></li>
+<li class="section"><a href="dev-source.html#dev-source-touched"><span class="label">6.7. </span>Which File a Step Is Written Into</a></li>
+<li class="section"><a href="dev-source.html#dev-source-anew"><span class="label">6.8. </span>What Is Written Anew</a></li>
+<li class="section"><a href="dev-source.html#dev-source-calls"><span class="label">6.9. </span>What a Page Reaches</a></li>
+<li class="section"><a href="dev-source.html#dev-source-must"><span class="label">6.10. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-source.html#dev-source-tests"><span class="label">6.11. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-session.html"><span class="label">Chapter 7. </span>The Session</a><ol>
+<li class="section"><a href="dev-session.html#dev-session-what"><span class="label">7.1. </span>What a Session Holds</a></li>
+<li class="section"><a href="dev-session.html#dev-session-places"><span class="label">7.2. </span>Places, and the Slots They Are Kept In</a></li>
+<li class="section"><a href="dev-session.html#dev-session-origins"><span class="label">7.3. </span>Elements by Index, Characters by Their Own Offset</a></li>
+<li class="section"><a href="dev-session.html#dev-session-moving"><span class="label">7.4. </span>A Step of the Caret</a></li>
+<li class="section"><a href="dev-session.html#dev-session-steps"><span class="label">7.5. </span>Steps, and What Every Step Goes Through</a></li>
+<li class="section"><a href="dev-session.html#dev-session-marks"><span class="label">7.6. </span>Marks</a></li>
+<li class="section"><a href="dev-session.html#dev-session-made"><span class="label">7.7. </span>The Place for What Is Typed Next</a></li>
+<li class="section"><a href="dev-session.html#dev-session-undo"><span class="label">7.8. </span>Groups, Back and Again</a></li>
+<li class="section"><a href="dev-session.html#dev-session-changed"><span class="label">7.9. </span>What a Step Says Changed</a></li>
+<li class="section"><a href="dev-session.html#dev-session-copied"><span class="label">7.10. </span>What Is Selected, as Text and as Tokens</a></li>
+<li class="section"><a href="dev-session.html#dev-session-finding"><span class="label">7.11. </span>Finding and Replacing</a></li>
+<li class="section"><a href="dev-session.html#dev-session-files"><span class="label">7.12. </span>Files, Asked by Number and by Name</a></li>
+<li class="section"><a href="dev-session.html#dev-session-must"><span class="label">7.13. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-spelling.html"><span class="label">Chapter 8. </span>Spelling</a><ol>
+<li class="section"><a href="dev-spelling.html#dev-spelling-dictionary"><span class="label">8.1. </span>A Dictionary Read</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-word"><span class="label">8.2. </span>Whether a Word Is Right</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-suggest"><span class="label">8.3. </span>What Might Be Meant</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-words"><span class="label">8.4. </span>The Words of a Document</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-kept"><span class="label">8.5. </span>The Words Kept</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-given"><span class="label">8.6. </span>How a Dictionary Gets There</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-must"><span class="label">8.7. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-spelling.html#dev-spelling-tests"><span class="label">8.8. </span>The Tests That Hold It</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Tests</span></a><a rel="next" class="next" href="dev-tree.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. The Tree and Its Steps</span></a></nav>
+</footer>
+</body>
+</html>

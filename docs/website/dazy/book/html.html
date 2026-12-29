@@ -19,8 +19,8 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 17. The Same Book in HTML</span></li></ol></nav>
-<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 17. The Same Book in HTML</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
 <nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="adapting.html" title="Chapter 16. A Stylesheet of Your Own"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
@@ -353,9 +353,11 @@ site/tides/reading.html:
       search ../dazy-index.js | its book: number 0 of the set
   before it index.html | above it index.html | behind it ../lights/index.html
       | the first ../index.html
-  olink: "Chapter 1" -&#62; ../lights/leading.html
+  olink: "Chapter 1, “Leading Lights” in Lights and Marks" -&#62;
+      ../lights/leading.html
   olink: "the other book" -&#62; ../lights/index.html
-  xref: "Chapter 1" -&#62; ../lights/leading.html
+  xref: "Chapter 1, “Leading Lights” in Lights and Marks" -&#62;
+      ../lights/leading.html
   olink: "charts: leading", no link</pre>
 <p class="para"><span id="html-set-indexterm-2" class="indexterm"></span>The last four lines are the references of one paragraph.
         An <code class="code">olink</code> leads into another book of the same set:
@@ -364,10 +366,17 @@ site/tides/reading.html:
         own text, or, where it has none, what a reference to the place
         says; with <code class="code">targetdoc</code> alone it leads to the book.
         An <code class="code">xref</code> across the books does the same, since the
-        set is one document. An <code class="code">olink</code> that names a
+        set is one document. <span id="html-set-indexterm-3" class="indexterm"></span>What such a reference says names the
+        book: behind the number of the place stands its title, and
+        behind both the title of the book, because every book of a set
+        has its Chapter 1 and a number alone would be looked up in the
+        book that is read (<code class="code">%xref<span class="nb">-o</span>ther<span class="nb">-b</span>ook%</code>). An
+        <code class="code">olink</code> that names a
         document which is not a book of this set says what it names and
         is no link: there is no list of other documents to look it up
-        in. The printed pages do all of this alike.</p>
+        in. The printed pages do all of this alike. There one book of
+        a set can also be set by itself, to a file of its own, and a
+        reference into another book is then text and no link (<a class="xref" href="parameters.html#param-a-set-of-books">Section 15.3.6</a>).</p>
 <p class="para">With <code class="code">%html<span class="nb">-b</span>ook<span class="nb">-d</span>irs%</code> <code class="code">#f</code> the pages
         of all books lie in one directory, as they did before there
         were directories:</p>
@@ -899,6 +908,17 @@ dazy-index.js: one file for the set, 4 entries, 5 titles, the books ["Tide
         places it has there: <span class="quote">“high water”</span> has a place of
         its own in the one book and only a line under it in the
         other.</p>
+<p class="para"><span id="html-search-set-indexterm-2" class="indexterm"></span>The index a page leads to is that of its own book. Where a
+        book of a set has an <code class="tag">index</code>, the head of each of its
+        pages names that index (<code class="code">link rel="index"</code>), the box
+        without scripts is a link to it, and the box offers it while
+        nothing is typed. A book without one leads to the
+        <code class="tag">setindex</code> of the set, and to no index where the set
+        has none: the box is then a link to the first page. The first
+        page of a set without a <code class="tag">setindex</code> names the index of
+        every book in its head, each with the title of its book. The
+        books of dazy are set so: on their pages a chapter of this
+        guide leads to this guide's index.</p>
 </section>
 </section>
 <section id="html-own" class="section">

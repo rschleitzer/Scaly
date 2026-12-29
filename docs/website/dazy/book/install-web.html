@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. The Editor for a Page of Your Own – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-keeping.html" title="Chapter 4. A Newer Release, and Taking dazy Away">
+<link rel="next" href="index-install.html" title="Index">
+<link rel="index" href="index-install.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 5. The Editor for a Page of Your Own</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-keeping.html" title="Chapter 4. A Newer Release, and Taking dazy Away"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-install.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="install-web" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>The Editor for a Page of Your Own</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-web.html#install-web-holds"><span class="label">5.1. </span>What the Archive Holds</a></li>
+<li class="section"><a href="install-web.html#install-web-unpack"><span class="label">5.2. </span>Fetching, Checking, Unpacking</a></li>
+<li class="section"><a href="install-web.html#install-web-serve"><span class="label">5.3. </span>Serving the Files</a></li>
+<li class="section"><a href="install-web.html#install-web-newer"><span class="label">5.4. </span>A Newer Release</a></li>
+<li class="section"><a href="install-web.html#install-web-on"><span class="label">5.5. </span>Where to Go On</a></li>
+</ol>
+</nav>
+<p class="para"><span id="install-web-indexterm-1" class="indexterm"></span><span id="install-web-indexterm-2" class="indexterm"></span>The application is one page that uses the editor. Whoever
+    builds another, an application of their own in which a document is
+    edited on its pages, takes the editor as files: every release has
+    them in one archive, built and ready to be served. This chapter
+    says what the archive holds, how it is fetched, unpacked and served,
+    and where the <cite class="citetitle">User's Guide</cite> goes on from
+    there.</p>
+<section id="install-web-holds" class="section">
+<h2 class="title"><span class="label">5.1. </span>What the Archive Holds</h2>
+<p class="para">The archive is
+      <code class="filename">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>web.zip</code>,
+      with its checksum beside it. It is the same file for every
+      system: what is in it is WebAssembly and JavaScript, and runs in
+      the browser of whoever opens your page. This is what the script
+      of the repository packs into it from the sources this book was
+      made with:</p>
+<pre class="screen">
+the libraries (4):
+    core.wasm dazzle.wasm engine.wasm dssslls.wasm
+what holds the engine and the language server for a page, from dazzle (6):
+    wasi.mjs library.mjs engine.mjs run.mjs pages.mjs dssslls.mjs
+the modules of dazy (23):
+    bar.mjs blocks.mjs clipboard.mjs code.mjs core.mjs editor.mjs
+    elements.mjs filing.mjs find.mjs geometry.mjs hints.mjs icons.mjs
+    index.mjs path.mjs plain.mjs sheet-server.mjs sheet-worker.mjs sheet.mjs
+    sheets.mjs terms.mjs tree.mjs view.mjs words.mjs
+the licences (4):
+    LICENSE-dazy.txt LICENSE-dazzle.txt LICENSE-pdf.txt LICENSE-scaly.txt
+and VERSION
+in all 38 files, none in a directory</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The libraries</dt>
+<dd class="listitem"><p class="para"><code class="filename">core.wasm</code> holds a document;
+            <code class="filename">engine.wasm</code> sets its pages, and is
+            dazzle built as a library;
+            <code class="filename">dssslls.wasm</code> is the language server
+            for DSSSL, for a page that shows a stylesheet beside its
+            pages; <code class="filename">dazzle.wasm</code> is the engine as
+            the whole program, which <code class="filename">run.mjs</code>
+            starts from a command line, under node.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The modules</dt>
+<dd class="listitem"><p class="para">JavaScript modules without dependencies beyond each
+            other. A page imports the ones it uses; <a class="xref" href="pieces.html#pieces-overview">Section 22.1, “Two Libraries and Some Modules” in <cite>User's Guide</cite></a> says what each gives and what
+            it needs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">VERSION</code></dt>
+<dd class="listitem"><p class="para">What the files were built from: the commits of dazy, of
+            dazzle and of the package that writes the PDF, the versions
+            of the tools, and the version of the outfit for DocBook of
+            that day.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Two things are not in it. The page of the application is the
+      application's own and comes with it (<a class="xref" href="install-application.html">Chapter 2</a>). And the outfit for DocBook is
+      not in the archive: a page that edits DocBook hands the document
+      type and the stylesheets to the editor among the files of its
+      documents, and the script of the sources lays them into a
+      directory (<a class="xref" href="outfit.html#outfit-copy-script">Section 13.2.1, “With the Script” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-web-unpack" class="section">
+<h2 class="title"><span class="label">5.2. </span>Fetching, Checking, Unpacking</h2>
+<p class="para"><span id="install-web-unpack-indexterm-1" class="indexterm"></span>Fetch the archive and the file ending in
+      <code class="filename">.sha256</code> from the release
+      (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazy/<wbr>releases</code>), and
+      compare. On macOS and Linux, with the two files in one
+      directory:</p>
+<pre class="programlisting">
+<code class="language-sh">shasum -a <span class="n">256</span> -c dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-web.zip.sha256</code></pre>
+<p class="para">(<b class="command">sha256su<span class="nb">m -c</span></b> where that is the command
+      the system has; in PowerShell <b class="command">Get<span class="nb">-F</span>ileHash</b>
+      says the checksum to compare with the file's.) The archive holds
+      its files without a directory around them, so unpack it into a
+      directory of its own:</p>
+<pre class="programlisting">
+<code class="language-sh">unzip dazy-<span class="n">2026</span>-<span class="n">12</span>-<span class="n">26</span>-<span class="n">4c1131c</span>-web.zip -d editor</code></pre>
+<p class="para">Keep the files together and under their names. The modules
+      import each other by name from the directory they lie in, and a
+      page fetches the libraries by their names.</p>
+</section>
+<section id="install-web-serve" class="section">
+<h2 class="title"><span class="label">5.3. </span>Serving the Files</h2>
+<p class="para"><span id="install-web-serve-indexterm-1" class="indexterm"></span>A page must come over HTTP: a browser loads no module from a
+      file. Any server of static files will do, as long as it sends
+      <code class="filename">.wasm</code> files as
+      <code class="literal">application<span class="nb">/w</span>asm</code>. Nothing in the files asks
+      another machine for anything; what a page reads and where it
+      saves is the page's own doing.</p>
+<p class="para">To see the files work before an application of your own
+      exists, lay a page beside them. <a class="xref" href="pieces.html#pieces-page">Section 22.4, “The Smallest Page” in <cite>User's Guide</cite></a> has
+      the smallest page that edits: a page of HTML, a module of some
+      forty lines, and a small document with its document type and its
+      stylesheet.</p>
+</section>
+<section id="install-web-newer" class="section">
+<h2 class="title"><span class="label">5.4. </span>A Newer Release</h2>
+<p class="para">The core, the modules and the engine of one archive were
+      built against each other, and <code class="filename">VERSION</code> says
+      from what. Take a newer release as a whole: put all its files in
+      the place of all the old ones, and do not mix modules of two
+      releases. The modules have no version of their own and no promise
+      of compatibility written down; what a page can rely on from one
+      release to the next is said in <a class="xref" href="pieces.html#pieces-stable">Section 22.8, “What You Can Rely On” in <cite>User's Guide</cite></a>.</p>
+</section>
+<section id="install-web-on" class="section">
+<h2 class="title"><span class="label">5.5. </span>Where to Go On</h2>
+<p class="para">The fourth part of the <cite class="citetitle">User's Guide</cite> is
+      for whoever builds such a page. <a class="xref" href="pieces.html">Chapter 22, “The Pieces” in <cite>User's Guide</cite></a> takes the
+      files of this archive to a page that edits; <a class="xref" href="editor-api.html">Chapter 23, “The Editor Without a Screen” in <cite>User's Guide</cite></a> lists the commands of the editor without a
+      screen, and <a class="xref" href="view-api.html">Chapter 24, “The View and Its Panels” in <cite>User's Guide</cite></a> the view and what a page
+      listens to; <a class="xref" href="host.html">Chapter 25, “Documents, Rules and Files of a Host” in <cite>User's Guide</cite></a> is about rules, fields and
+      files of an application around the editor. The same files are
+      built from the sources by one script (<a class="xref" href="pieces.html#pieces-build">Section 22.2, “Getting the Pieces” in <cite>User's Guide</cite></a>), with the tools <a class="xref" href="dev-building.html">Chapter 2, “Building It” in <cite>Developer's Guide</cite></a> names.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-keeping.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. A Newer Release, and Taking dazy Away</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

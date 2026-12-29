@@ -27,12 +27,13 @@ case "${1:-}" in
   '') ;;
   *) echo "usage: docs/deploy.sh [--build <dir>]" >&2; exit 2 ;;
 esac
-# The two books' PDFs are set by docs/books.sh and are not in the repository
-# (22 MB that would come again with every change to a book): without them
-# this sync would take them off the site.
-for pdf in website/dazy/book/dazy-book.pdf website/dazzle/book/dazzle-book.pdf; do
-  [ -s "$pdf" ] || { echo "deploy.sh: $pdf is not there -- run docs/books.sh first" >&2; exit 1; }
-done
+# The PDFs of the books of other repositories -- the three handbooks of
+# dazy, The dazzle Book -- are set by docs/books.sh and are not in the
+# repository (megabytes that would come again with every change to a
+# book): without them this sync would take them off the site. Which they
+# are, the pages say: every PDF a link of the site names must lie there
+# (docs/handbooks.py pdfs).
+python3 handbooks.py pdfs website || { echo "deploy.sh: a PDF the pages lead to is not there -- run docs/books.sh first" >&2; exit 1; }
 if [ -n "$BUILD" ]; then
   mkdir -p "$BUILD" && BUILD="$(cd "$BUILD" && pwd)" || exit 1
   [ -z "$(ls -A "$BUILD")" ] || { echo "deploy.sh: $BUILD is not empty" >&2; exit 1; }

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Building It – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-overview.html" title="Chapter 1. What dazy Is Made Of">
+<link rel="next" href="dev-testing.html" title="Chapter 3. The Tests">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 2. Building It</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What dazy Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Building It</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.html#dev-building-scripts"><span class="label">2.2. </span>The Four Scripts</a></li>
+<li class="section"><a href="dev-building.html#dev-building-package"><span class="label">2.3. </span>The Package</a></li>
+<li class="section"><a href="dev-building.html#dev-building-core"><span class="label">2.4. </span>The Core for a Page</a></li>
+<li class="section"><a href="dev-building.html#dev-building-engine"><span class="label">2.5. </span>The Engine: Built Here or Named</a></li>
+<li class="section"><a href="dev-building.html#dev-building-sample"><span class="label">2.6. </span>The Pieces and the Sample Page</a></li>
+<li class="section"><a href="dev-building.html#dev-building-application"><span class="label">2.7. </span>The Application</a></li>
+<li class="section"><a href="dev-building.html#dev-building-help"><span class="label">2.8. </span>The Handbooks in the Page</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-help-pdfs"><span class="label">2.8.1. </span>Where the PDFs Are, a Build Is Told</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.9. </span>The Variables of the Scripts</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed-scaly"><span class="label">2.10.1. </span>dazy builds with an installed Scaly, not with a compiler of a checkout</a></li>
+<li class="section"><a href="dev-building.html#dev-building-opensp-link"><span class="label">2.10.2. </span>The link to the parser is made by hand and is never in the tree</a></li>
+<li class="section"><a href="dev-building.html#dev-building-one-dazzle"><span class="label">2.10.3. </span>The parser in the core and the engine are of one dazzle</a></li>
+<li class="section"><a href="dev-building.html#dev-building-lists"><span class="label">2.10.4. </span>A new module is named in every list that copies modules</a></li>
+<li class="section"><a href="dev-building.html#dev-building-outfit-quiet"><span class="label">2.10.5. </span>A build without the outfit says one line and goes on</a></li>
+<li class="section"><a href="dev-building.html#dev-building-help-quiet"><span class="label">2.10.6. </span>A build without the handbooks says one line and goes on</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.10.7. </span>The tool is started at the root of the tree</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.11. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>dazy is built by four shell scripts, each of which calls the
+    one below it: the core for a page, the sample page, the
+    application, a release. None of them has a configuration; what they
+    need they find at fixed places or are told in the environment. This
+    chapter says what must be on the machine, what each script does and
+    writes, and what a build that seems to have worked may have left
+    out.</p>
+<section id="dev-building-needs" class="section">
+<h2 class="title"><span class="label">2.1. </span>What a Build Needs</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly, installed</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-1" class="indexterm"></span>The tool <b class="command">scaly</b>, version 0.2.38 or
+            newer, from <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>. Every
+            script takes it from the <code class="envar">PATH</code>, or from the
+            variable <code class="envar">SCALY</code>, or as its last argument. The
+            program of the application has a few lines of C
+            (<code class="filename">packages/<wbr>dazyhost/</code>), so the C
+            compiler the tool uses must be there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A checkout of dazzle, and the link to its parser</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-2" class="indexterm"></span>The package declares that it needs the package
+            <code class="literal">opensp</code>, which is dazzle's. After cloning,
+            <code class="filename made">packages/<wbr>opensp</code> is made a
+            symbolic link to the directory of that name in a checkout
+            of dazzle:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/dazzle.git
+git clone https://github.com/rschleitzer/dazy.git
+ln -s ../../dazzle/packages/opensp dazy/packages/opensp</code></pre>
+<p class="para">Without the link nothing builds. The scripts also find
+            dazzle through it -- the directory two levels above what
+            the link leads to -- when they build the engine. The
+            checkout is at the commit the file
+            <code class="filename">tools<span class="nb">/p</span>ins</code> names, or a newer
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A wasi-sdk</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-3" class="indexterm"></span>The C compiler for WebAssembly, for the core and for the
+            engine: its directory in <code class="envar">WASI_SDK</code>, or
+            installed as
+            <code class="filename made">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi-<wbr>sdk-<wbr><var class="replaceable">version</var></code>
+            (of several the last by name is taken). The native program
+            does not need it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">python3</dt>
+<dd class="listitem"><p class="para">For <code class="filename">docbook/<wbr>outfit.py</code>, which lays
+            the outfit for DocBook into the application's page, for
+            <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code>, which sets the
+            handbooks of that page, and for the tests of the outfit
+            and of the stylesheets.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">node, for the tests</dt>
+<dd class="listitem"><p class="para">Version 22 or newer, which has the
+            <code class="classname">WebSocket</code> a test drives a browser
+            with. A build takes node for one thing, the handbooks of
+            the application's page, and builds without them where
+            there is none
+            (<a class="xref" href="dev-building.html#dev-building-help">Section 2.8</a>).</p>
+<p class="para"><span id="dev-building-needs-indexterm-4" class="indexterm"></span>A script asks more of a node than that one is found. It
+            starts it once with a program that does nothing
+            (<b class="command">nod<span class="nb">e -e 0</span></b>), and a node that does not
+            start is none: one that is on the
+            <code class="envar">PATH</code> and was linked against a library the
+            machine has since given another version of is found, and
+            ends with a message of the loader. The suites then print
+            <samp class="computeroutput">SKIP (no node that starts)</samp>
+            and end with status 0, and a build says in one line that
+            the handbooks are not in it
+            (<a class="xref" href="dev-building.html#dev-building-help-quiet">Section 2.10.6</a>); nothing says
+            that the machine has a broken node. Where a suite skips
+            and a node is installed, this is the first thing to look
+            at. <code class="envar">NODE</code> names the node to take, for
+            <code class="filename">tests/<wbr>web.sh</code>,
+            <code class="filename">tests/<wbr>app.sh</code>,
+            <code class="filename">app<span class="nb">/b</span>uild.sh</code> and
+            <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>
+            alike.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Chrome or Chromium, <b class="command">xmllint</b>, <b class="command">curl</b>, <b class="command">tar</b></dt>
+<dd class="listitem"><p class="para">For parts of the suites only; each part that lacks one
+            is skipped by name (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A release is built with exactly the dazzle and the package
+      for PDF that <code class="filename">tools<span class="nb">/p</span>ins</code> names
+      (<a class="xref" href="dev-release.html">Chapter 24</a>). For work on a change any dazzle
+      at or after that commit serves.</p>
+</section>
+<section id="dev-building-scripts" class="section">
+<h2 class="title"><span class="label">2.2. </span>The Four Scripts</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 28%"><col style="width: 42%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Script</th>
+<th class="entry" scope="col">What it writes into its directory</th>
+<th class="entry" scope="col">Calls</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/b</span>uild.sh</code> <var class="replaceable">dir</var></td>
+<td class="entry">the core and what holds it, the editor without a screen and the modules that need no screen</td>
+<td class="entry">the Scaly tool</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">web<span class="nb">/a</span>pp/<wbr>build.sh</code> <var class="replaceable">dir</var></td>
+<td class="entry">the pieces: the above, the engine, the view and a host's panels, and the sample page with its letter</td>
+<td class="entry"><code class="filename">web<span class="nb">/b</span>uild.sh</code>; dazzle's <b class="command">web<span class="nb">/b</span>uild.sh</b> unless <code class="envar">DAZZLE_WEB</code> is set</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">app<span class="nb">/b</span>uild.sh</code> <var class="replaceable">dir</var></td>
+<td class="entry">the application: the program, its starter, and under <code class="filename made">page/</code> the page with every module, the engine, the language server, the outfit and the handbooks</td>
+<td class="entry"><code class="filename">web<span class="nb">/b</span>uild.sh</code>; dazzle's; <code class="filename">docbook/<wbr>outfit.py</code>; <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>release.sh</code></td>
+<td class="entry">what a release holds, built at the pinned commits, packed and tested as unpacked</td>
+<td class="entry">all of the above, and the suites (<a class="xref" href="dev-release.html">Chapter 24</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Every script changes into the root of the tree first: the
+      Scaly tool looks for the packages a file declares in the
+      directory <code class="filename">packages/</code> under the directory it
+      is started in, and that is where <code class="literal">dazy</code>,
+      <code class="literal">dazyhost</code> and the linked
+      <code class="literal">opensp</code> lie.</p>
+</section>
+<section id="dev-building-package" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Package</h2>
+<p class="para"><span id="dev-building-package-indexterm-1" class="indexterm"></span>The package is not built by itself. It is compiled when
+      something that declares it is built --
+      <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> says
+      <code class="literal">package dazy 0.1.0</code> -- and when its tests are
+      run:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly <span class="k">test</span> packages/dazy/<span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>/dazy.scaly</code></pre>
+<p class="para">The tool keeps what it compiled of a package in a cache of
+      its own (<b class="command">scal<span class="nb">y c</span>lean</b> empties it). A build after a change to
+      one module of the package compiles the package again; a build
+      with nothing changed takes it from the cache and is done in a
+      second. On the machine this chapter was run on, the core for a
+      page was built in nine seconds after a change to
+      <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Session<wbr>.scaly</code>, and
+      the fifty tests of the package ran in five.</p>
+<p class="para"><span id="dev-building-package-indexterm-2" class="indexterm"></span>The version in the path is the package's. It is the
+      version other files ask for, and the scripts take the highest one
+      that lies under <code class="filename">packages<span class="nb">/d</span>azy/</code>
+      (<code class="filename">tests/<wbr>run.sh</code> sorts the names).</p>
+</section>
+<section id="dev-building-core" class="section">
+<h2 class="title"><span class="label">2.4. </span>The Core for a Page</h2>
+<p class="para"><span id="dev-building-core-indexterm-1" class="indexterm"></span><span id="dev-building-core-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/b</span>uild.sh</code> builds
+      <code class="filename">web<span class="nb">/c</span>ore<wbr>.scaly</code> as a library for
+      <code class="literal">wasm32-<wbr>wasip1</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">SCALY_CC=<var class="replaceable">cc</var> scaly build --target wasm32-wasip1 --library --release web/core.scaly -o <var class="replaceable">dir</var>/core.wasm</code></pre>
+<p class="para">where <var class="replaceable">cc</var> is a script of two lines
+      the build writes into a scratch directory: the wasi-sdk's
+      <b class="command">clang</b> with its sysroot. (On Windows it is the
+      <b class="command">clang.exe</b> itself, since the tool starts its C
+      compiler through a shell that runs no script.) A library has no
+      program: the result is a module whose exports are the routines of
+      the file that are marked <code class="literal">extern</code> and have a
+      body.</p>
+<p class="para">Beside <code class="filename made">core.wasm</code> the script
+      lays what a page holds it with. Two of those files are not
+      dazy's: <code class="filename made">library.mjs</code> and
+      <code class="filename made">wasi.mjs</code> come from the standard
+      library of the Scaly installation
+      (<code class="filename made">packages/<wbr>scaly/<wbr><var class="replaceable">version</var><span class="nb">/w</span>eb/</code>
+      under the installation, which the script finds from where the
+      tool lies, or in <code class="envar">SCALY_HOME</code>). The rest is copied
+      from <code class="filename">web/</code>:
+      <code class="filename">web<span class="nb">/c</span>ore.mjs</code>, the editor without a screen
+      and the modules the tests drive under node. The script ends with
+      one line:</p>
+<pre class="screen">
+core (wasm): built <var class="replaceable">dir</var>/core.wasm (1933353 bytes), host from <var class="replaceable">installation</var>/packages/scaly/0.2.1/web</pre>
+<p class="para">Its exit status is 2 without a Scaly, 3 without a wasi-sdk
+      -- which the suites take as "skip", not as a failure -- and 1 for
+      a build that failed, with the last lines of the compiler's
+      output.</p>
+</section>
+<section id="dev-building-engine" class="section">
+<h2 class="title"><span class="label">2.5. </span>The Engine: Built Here or Named</h2>
+<p class="para"><span id="dev-building-engine-indexterm-1" class="indexterm"></span><span id="dev-building-engine-indexterm-2" class="indexterm"></span>Every script that needs the engine takes it one of two
+      ways.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">With <code class="envar">DAZZLE_WEB</code> set, that directory is
+          what dazzle's
+          <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>azzle <var class="replaceable">dir</var></b>
+          wrote: the engine as a library a page keeps one instance
+          of, <code class="filename made">engine.wasm</code> with
+          <code class="filename made">engine.mjs</code>,
+          <code class="filename made">library.mjs</code> and
+          <code class="filename made">wasi.mjs</code>; the whole
+          program as a module,
+          <code class="filename made">dazzle.wasm</code>, with
+          <code class="filename made">run.mjs</code>, the script node
+          runs such a module with on the files of the machine
+          (<a class="xref" href="dev-building.html#dev-building-help">Section 2.8</a> is what dazy uses the
+          two for); and, if
+          <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls <var class="replaceable">dir</var></b>
+          was run there too, the language server
+          (<code class="filename made">dssslls.wasm</code>,
+          <code class="filename made">dssslls.mjs</code>). Nothing of the
+          engine is built; the files are copied.</p>
+</li>
+<li class="listitem"><p class="para">Without it the engine is built from the dazzle that
+          <code class="filename made">packages/<wbr>opensp</code> belongs to,
+          with the compiler <b class="command">scalyc</b> that lies beside
+          the <b class="command">scaly</b> in use, and the language server
+          where that dazzle builds one. This takes minutes, and
+          dazzle's own notes apply: its README asks for a larger stack
+          in the shell first (<b class="command">ulimi<span class="nb">t -s 6</span>5520</b>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Whoever works on dazy alone builds the engine once into a
+      directory and names it from then on:</p>
+<pre class="programlisting">
+<code class="language-sh">(<span class="k">cd</span> ../dazzle &#38;&#38; web/build.sh dazzle ~/engine &#38;&#38; web/build.sh dssslls ~/engine)
+<span class="k">export</span> DAZZLE_WEB=~/engine</code></pre>
+<p class="para"><code class="filename made">pages.mjs</code>, which draws a
+      described page on a canvas, is taken from the directory of the
+      engine where it has one and else from the checkout
+      (<code class="filename made">web<span class="nb">/d</span>azzle/<wbr>pages.mjs</code> of
+      dazzle): a build with <code class="envar">DAZZLE_WEB</code> still needs the
+      link for that file.</p>
+</section>
+<section id="dev-building-sample" class="section">
+<h2 class="title"><span class="label">2.6. </span>The Pieces and the Sample Page</h2>
+<p class="para"><span id="dev-building-sample-indexterm-1" class="indexterm"></span><span id="dev-building-sample-indexterm-2" class="indexterm"></span><code class="filename">web<span class="nb">/a</span>pp/<wbr>build.sh</code> writes one flat directory
+      with everything a page of a host imports
+      (<a class="xref" href="pieces.html#pieces-build">Section 22.2, “Getting the Pieces” in <cite>User's Guide</cite></a>), the sample page
+      (<code class="filename">web<span class="nb">/a</span>pp/<wbr>index.html</code>,
+      <code class="filename">web<span class="nb">/a</span>pp/<wbr>app.mjs</code>) and under
+      <code class="filename made">sample/</code> the letter of the tests
+      with its document type, stylesheet, handles and small
+      dictionary. It ends with</p>
+<pre class="screen">
+app: ready in <var class="replaceable">dir</var> (python3 -m http.server -d <var class="replaceable">dir</var>)</pre>
+<p class="para">and that is how it is looked at: a module is not loaded from
+      a file address, so the directory is served.
+      <code class="envar">DAZY_DICTIONARY</code><span id="dev-building-sample-indexterm-3" class="indexterm"></span>
+      names a dictionary of a language for the sample, as a path
+      without <code class="literal">.aff</code> and <code class="literal">.dic</code>; no
+      such dictionary is in the repository
+      (<a class="xref" href="dev-spelling.html#dev-spelling-given">Section 8.6</a>).</p>
+<p class="para"><span id="dev-building-sample-indexterm-4" class="indexterm"></span>The same directory is what the examples of these books run
+      against. <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> builds it into
+      a scratch directory for every run, unless
+      <code class="envar">DAZY_PIECES</code> names one that is built already; with
+      that and <code class="envar">DAZY_APP</code> the examples build nothing
+      (<a class="xref" href="dev-books.html">Chapter 25</a>).</p>
+</section>
+<section id="dev-building-application" class="section">
+<h2 class="title"><span class="label">2.7. </span>The Application</h2>
+<p class="para"><span id="dev-building-application-indexterm-1" class="indexterm"></span><span id="dev-building-application-indexterm-2" class="indexterm"></span><code class="filename">app<span class="nb">/b</span>uild.sh</code>
+      <var class="replaceable">dir</var> writes three things.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy<span class="nb">-s</span>erve</code></dt>
+<dd class="listitem"><p class="para">The program:
+            <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d a</span>pp<span class="nb">/s</span>erve<wbr>.scaly -o <var class="replaceable">dir</var><span class="nb">/d</span>azy-<wbr>serv<span class="nb">e --r</span>elease</b>.
+            It is the only part that differs from system to system,
+            and it is built from one source without a switch
+            (<a class="xref" href="dev-server.html#dev-server-systems">Section 18.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">dazy</code></dt>
+<dd class="listitem"><p class="para">The starter, a script of two lines that starts the
+            program with <code class="option"><span class="nb">--p</span>age</code> and the directory
+            beside it; on Windows
+            <code class="filename made">dazy.cmd</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">page/</code></dt>
+<dd class="listitem"><p class="para">The page, flat: the core as
+            <code class="filename">web<span class="nb">/b</span>uild.sh</code> writes it, the engine and
+            the language server, <code class="filename made">pages.mjs</code>,
+            every module of <code class="filename">web/</code>, the files of
+            <code class="filename">app<span class="nb">/p</span>age/</code>, the handles and hints for
+            DocBook under <code class="filename made">handles/</code>,
+            <code class="filename">docbook/<wbr>xml.dcl</code> as the declaration a
+            document is read with that names none, under
+            <code class="filename made">outfit/<wbr>docbook/</code> the outfit
+            for DocBook as <code class="filename">docbook/<wbr>outfit.py</code>
+            writes it, and under <code class="filename made">help/</code>
+            these books as pages
+            (<a class="xref" href="dev-building.html#dev-building-help">Section 2.8</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="option"><span class="nb">--p</span>rogram</code> builds the first two alone,
+      <code class="option"><span class="nb">--p</span>age</code> the third: the page is WebAssembly and
+      JavaScript and the same for every system, so a release builds it
+      once and the program six times. The build of the whole ends
+      with</p>
+<pre class="screen">
+app: ready -- <var class="replaceable">dir</var>/dazy [&#60;directory&#62; [document [stylesheet]]]</pre>
+<p class="para">and the application started at a directory says the address
+      to open (<a class="xref" href="program.html#program-address">Section C.3, “The Address of the Page” in <cite>User's Guide</cite></a>):</p>
+<pre class="screen">
+dazy: http://127.0.0.1:61318/</pre>
+<p class="para"><span id="dev-building-application-indexterm-3" class="indexterm"></span>A directory built so, or an archive of a release unpacked,
+      is what <code class="envar">DAZY_APP</code> names for the suites: with it
+      <code class="filename">tests/<wbr>app.sh</code> builds nothing and tests what
+      lies there.</p>
+</section>
+<section id="dev-building-help" class="section">
+<h2 class="title"><span class="label">2.8. </span>The Handbooks in the Page</h2>
+<p class="para"><span id="dev-building-help-indexterm-1" class="indexterm"></span><span id="dev-building-help-indexterm-2" class="indexterm"></span>The page of the application opens these books as its help
+      (<a class="xref" href="dev-app-page.html#dev-app-page-help">Section 19.15</a>), so the build of the page
+      sets them: <code class="filename">app<span class="nb">/b</span>uild.sh</code> calls
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> with
+      <code class="literal">html</code> and the directory
+      <code class="filename made">page<span class="nb">/h</span>elp/</code>, once for the
+      English set and once for every set in another language that
+      lies beside it (<a class="xref" href="dev-books.html#dev-books-languages">Section 25.10</a>), whose
+      pages go into a directory of the language's name under it. Then
+      it writes <code class="filename made">page<span class="nb">/h</span>elp/<wbr>help.json</code>
+      with the languages it set, and says</p>
+<pre class="screen">
+app: the handbooks -- <var class="replaceable">n</var> pages under page/help (en)</pre>
+<p class="para">The script that sets the books wants the engine as a program.
+      The build has the engine as a module for WebAssembly, and takes
+      one of two:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="envar">DAZZLE</code> names a program</dt>
+<dd class="listitem"><p class="para">That program sets the books. A release names the
+            <b class="command">dazzle</b> it built for the PDFs
+            (<a class="xref" href="dev-release.html">Chapter 24</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Else: the engine of the page, under node</dt>
+<dd class="listitem"><p class="para">The directory of the engine holds, beside
+            <code class="filename made">engine.wasm</code>, the whole
+            program as a module,
+            <code class="filename made">dazzle.wasm</code>, and
+            <code class="filename made">run.mjs</code>, with which node
+            runs such a module on the files of the machine. The build
+            writes a script of two lines that starts the three and
+            hands it to <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> as the
+            engine. node is <code class="envar">NODE</code>, else the
+            <b class="command">node</b> on the <code class="envar">PATH</code>, and it
+            must start.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The pages are the same either way, byte for byte: both are
+      the same sources of dazzle, and the pages of HTML hold nothing
+      of the machine. On the machine this chapter was run on the
+      program set the 77 pages of the three books in three and a half
+      seconds and the module under node in five; the rest of a build
+      whose parts the tool has in its cache takes one. Whoever builds
+      again and again and does not look at the help leaves it out
+      with <code class="envar">DAZY_HELP</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZY_HELP=no app/build.sh ~/dazy</code></pre>
+<p class="para"><code class="filename">tests/<wbr>app.sh</code> builds with the
+      handbooks, because it holds them
+      (<code class="filename">tests/<wbr>help.mjs</code>), and takes the same
+      variable.</p>
+<section id="dev-building-help-pdfs" class="section">
+<h3 class="title"><span class="label">2.8.1. </span>Where the PDFs Are, a Build Is Told</h3>
+<p class="para"><span id="dev-building-help-pdfs-indexterm-1" class="indexterm"></span>No PDF is in a build: the three are twenty megabytes, and
+        an archive of the application is four. A build can be told
+        where they are to be had, and the first page of the handbooks
+        and the first page of each book then lead there.
+        <code class="envar">DAZY_HELP_PDFS</code> is the address up to the name of
+        a book; <code class="literal"><span class="nb">-i</span>nstall.pdf</code>,
+        <code class="literal"><span class="nb">-u</span>ser.pdf</code> and
+        <code class="literal"><span class="nb">-d</span>eveloper.pdf</code> are put behind it:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZY_HELP_PDFS=https://example.org/books/dazy app/build.sh ~/dazy</code></pre>
+<p class="para"><code class="filename">tools/<wbr>release.sh</code> sets it to the
+        address the three files of its own release will have, so the
+        handbooks of an installed application lead to the books of
+        exactly that application; it does not set it for a trial,
+        whose files hang nowhere. Without the variable no page names
+        a PDF.</p>
+<p class="para">The build takes the address apart and passes both halves
+        on to <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code>: the directory as
+        <code class="envar">SET_PDFS</code>, and what stands behind the last slash,
+        with a hyphen, as <code class="envar">SET_PDF_<wbr>PREFIX</code> -- what the
+        name of each file begins with. The stylesheet of the books
+        makes an address of the two and the name of a book
+        (<code class="code">%book<span class="nb">-p</span>dfs%</code> and <code class="code">%book<span class="nb">-p</span>df-<wbr>prefix%</code> in
+        <code class="filename">book<span class="nb">/s</span>tyle/<wbr>dazy-<wbr>book-<wbr>html.dsl</code>; <a class="xref" href="dev-books.html#dev-books-html">Section 25.6.3</a>), so a release, whose files are
+        named after it, defines nothing of the stylesheet again. As it
+        comes a file is <code class="filename made">dazy<span class="nb">-u</span>ser.pdf</code>.
+        <code class="filename">tools/<wbr>release.sh</code> still looks for the three
+        addresses in the first page it built and stops without them:
+        a parameter renamed in the stylesheet and not in the script
+        would lead the pages to files that do not exist. The PDFs of
+        a set in another language are named by no build yet; where a
+        release hangs those is not decided.</p>
+</section>
+</section>
+<section id="dev-building-variables" class="section">
+<h2 class="title"><span class="label">2.9. </span>The Variables of the Scripts</h2>
+<p class="para"><span id="dev-building-variables-indexterm-1" class="indexterm"></span>All in one place; the suites' own are in
+      <a class="xref" href="dev-testing.html">Chapter 3</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 74%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">SCALY</code></td>
+<td class="entry">the tool to build with, in place of the <b class="command">scaly</b> on the <code class="envar">PATH</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_HOME</code></td>
+<td class="entry">the Scaly installation, where <code class="filename">web<span class="nb">/b</span>uild.sh</code> does not find it from the tool</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">WASI_SDK</code></td>
+<td class="entry">the directory of the wasi-sdk</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE_WEB</code></td>
+<td class="entry">a directory with the engine built, and the language server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZY_DICTIONARY</code></td>
+<td class="entry">a dictionary for the sample page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZY_PIECES</code></td>
+<td class="entry">the pieces built, for the examples of the books</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZY_APP</code></td>
+<td class="entry">the application built or unpacked, for <code class="filename">tests/<wbr>app.sh</code> and the examples</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE</code></td>
+<td class="entry">the program <b class="command">dazzle</b>: for <code class="filename">app<span class="nb">/b</span>uild.sh</code> the engine that sets the handbooks, for <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> and <code class="filename">tools/<wbr>release.sh</code> the one that sets the books</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZY_HELP</code></td>
+<td class="entry"><code class="literal">no</code>: the application is built without the handbooks</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZY_HELP_PDFS</code></td>
+<td class="entry">the address of the PDFs of the books, up to the name of a book, for the handbooks to lead to</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">NODE</code>, <code class="envar">CHROME</code></td>
+<td class="entry">the node and the browser of the suites; the node also runs the engine that sets the handbooks where no <code class="envar">DAZZLE</code> is named</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.10. </span>What Must Hold</h2>
+<section id="dev-building-installed-scaly" class="section">
+<h3 class="title"><span class="label">2.10.1. </span>dazy builds with an installed Scaly, not with a compiler of a checkout</h3>
+<p class="para"><span id="dev-building-installed-scaly-indexterm-1" class="indexterm"></span>dazzle can be built with the compiler of a Scaly checkout;
+        dazy cannot, and its scripts do not try. They need three
+        things of an installation that a bare compiler has not: the
+        tool's verbs (<b class="command">scal<span class="nb">y b</span>uild</b>,
+        <b class="command">scal<span class="nb">y t</span>est</b>), the standard library's
+        <code class="filename made">library.mjs</code> and
+        <code class="filename made">wasi.mjs</code>, which go into every
+        page, and the <b class="command">scalyc</b> beside the tool, which
+        they hand to dazzle's build. A script given a compiler that
+        lies alone stops with "no web/library.mjs in the standard
+        library". The version the source needs is said in
+        <code class="filename">README.md</code> with its reason, and raised
+        there when the source begins to use something newer.</p>
+</section>
+<section id="dev-building-opensp-link" class="section">
+<h3 class="title"><span class="label">2.10.2. </span>The link to the parser is made by hand and is never in the tree</h3>
+<p class="para"><span id="dev-building-opensp-link-indexterm-1" class="indexterm"></span>The file <code class="filename">.gitignore</code> names
+        <code class="filename made">packages/<wbr>opensp</code>, and with it
+        <code class="filename made">packages/<wbr>dazzle</code> and
+        <code class="filename made">packages<span class="nb">/p</span>df</code>, which somebody
+        who works on dazy and dazzle at once may link in the same way.
+        None of them is committed: a link into a neighbour's directory
+        is true on one machine. The workflows that build a release and
+        the pages to try the editor on clone dazzle beside dazy and
+        make the link themselves. When the
+        link is made with <b class="command">l<span class="nb">n -s</span></b> a second time while
+        it exists, the new link is written INTO the directory it leads
+        to -- into the checkout of dazzle --; look before making
+        it.</p>
+</section>
+<section id="dev-building-one-dazzle" class="section">
+<h3 class="title"><span class="label">2.10.3. </span>The parser in the core and the engine are of one dazzle</h3>
+<p class="para"><span id="dev-building-one-dazzle-indexterm-1" class="indexterm"></span>The core is linked with the parser the link leads to; the
+        engine in <code class="envar">DAZZLE_WEB</code> was built whenever it was
+        built. Nothing in a script compares the two. They agree on how
+        a document is counted as long as both are of the same parser
+        (<a class="xref" href="dev-overview.html#dev-overview-counted-alike">Section 1.9.2</a>), and the editor
+        asks an engine for what a dazzle of a certain day first had
+        (<a class="xref" href="dev-engine.html">Chapter 10</a>). A directory of an engine is
+        therefore built again when the checkout moves, and a failure
+        that appears with a new checkout and an old directory is that
+        before it is anything else. Only
+        <code class="filename">tools/<wbr>release.sh</code> holds the commits, and
+        refuses others than the pinned ones.</p>
+</section>
+<section id="dev-building-lists" class="section">
+<h3 class="title"><span class="label">2.10.4. </span>A new module is named in every list that copies modules</h3>
+<p class="para"><span id="dev-building-lists-indexterm-1" class="indexterm"></span>Nothing bundles the modules and nothing follows their
+        imports. Each build copies the files it names:
+        <code class="filename">web<span class="nb">/b</span>uild.sh</code> (what runs without a screen),
+        <code class="filename">web<span class="nb">/a</span>pp/<wbr>build.sh</code> (a host's pieces and the
+        sample page), <code class="filename">app<span class="nb">/b</span>uild.sh</code> (the
+        application's page). A new file under
+        <code class="filename">web/</code> or <code class="filename">app<span class="nb">/p</span>age/</code>
+        goes into the lists of the builds that are to have it, or the
+        page that imports it stays at "loading" with a module not
+        found. The directory stays flat and the names stay as they
+        are: pages of hosts fetch the modules of a release by name
+        (<a class="xref" href="dev-release.html">Chapter 24</a> has the same rule for the
+        archive).</p>
+</section>
+<section id="dev-building-outfit-quiet" class="section">
+<h3 class="title"><span class="label">2.10.5. </span>A build without the outfit says one line and goes on</h3>
+<p class="para"><span id="dev-building-outfit-quiet-indexterm-1" class="indexterm"></span>Where a file of the outfit changed and its stamp did not,
+        <code class="filename">docbook/<wbr>outfit.py</code> refuses to write it, and
+        <code class="filename">app<span class="nb">/b</span>uild.sh</code> then builds an application
+        without an outfit. It says so in one line of its output --</p>
+<pre class="screen">
+app: the outfit for DocBook is NOT in this build -- NOT written: the outfit here is not what its stamp says (dsssl/param.dsl) -- python3 docbook/outfit.py --stamp</pre>
+<p class="para">-- and ends with status 0. The page of such a build says
+        nothing of an outfit, offers no book to begin, and
+        <code class="filename">tests/<wbr>outfit.mjs</code> skips by name. All of it
+        is quiet on purpose, so that work on the stylesheets does not
+        stop every build; it also means the line is easy to miss.
+        After a change to any file of the outfit the stamp is owed
+        before the commit
+        (<a class="xref" href="dev-outfit.html">Chapter 23</a>).</p>
+</section>
+<section id="dev-building-help-quiet" class="section">
+<h3 class="title"><span class="label">2.10.6. </span>A build without the handbooks says one line and goes on</h3>
+<p class="para"><span id="dev-building-help-quiet-indexterm-1" class="indexterm"></span>The handbooks need more than the rest of a build: an engine
+        that runs as a program, python3 for the outfit they are set
+        with, and books the engine sets without an error. Where one of
+        them is missing, <code class="filename">app<span class="nb">/b</span>uild.sh</code> builds the
+        application without help and says why in one line --</p>
+<pre class="screen">
+app: the handbooks are NOT in this build -- no engine to set them with: DAZZLE names the program dazzle, or a node that starts runs dazzle.wasm with run.mjs of <var class="replaceable">the engine's directory</var></pre>
+<p class="para">-- and ends with status 0, as it does without the outfit
+        and for the same reason: a chapter that is being written and
+        does not parse must not stop every build of the application.
+        Such a build writes
+        <code class="filename made">page<span class="nb">/h</span>elp/<wbr>help.json</code> with no
+        language in it, its page shows no entry for help
+        (<a class="xref" href="dev-app-page.html#dev-app-page-help-there">Section 19.17.30</a>), and
+        <code class="filename">tests/<wbr>help.mjs</code> skips by name what needs
+        the pages. A directory <code class="filename made">page<span class="nb">/h</span>elp/</code>
+        of a build before is taken away first, so that an application
+        never has the handbooks of another day's books.</p>
+<p class="para">Two things are not quiet. A release is not built without
+        the handbooks: <code class="filename">tools/<wbr>release.sh</code> reads the
+        line and stops, and looks for the first page in every archive
+        it unpacks. And <code class="envar">DAZY_HELP_PDFS</code> that is no
+        address fails the build with status 1: that is a mistake of
+        whoever called it, not a state of the tree.</p>
+</section>
+<section id="dev-building-root" class="section">
+<h3 class="title"><span class="label">2.10.7. </span>The tool is started at the root of the tree</h3>
+<p class="para"><span id="dev-building-root-indexterm-1" class="indexterm"></span>The packages <code class="literal">dazy</code>,
+        <code class="literal">dazyhost</code> and <code class="literal">opensp</code> are
+        found under <code class="filename">packages/</code> of the directory the
+        tool runs in. The scripts change there themselves; a command
+        given by hand -- one test of the package, a probe built from a
+        file in a scratch directory -- is given at the root, with the
+        path of the file, or the tool says the package is not
+        there.</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.11. </span>The Tests That Hold It</h2>
+<p class="para">The builds are held by being used: every suite begins with
+      one. <code class="filename">tests/<wbr>web.sh</code> runs
+      <code class="filename">web<span class="nb">/b</span>uild.sh</code> and asks that the engine's
+      directory has its four files; <code class="filename">tests/<wbr>app.sh</code>
+      runs <code class="filename">app<span class="nb">/b</span>uild.sh</code>, starts what it built and
+      opens its page; <code class="filename">tests/<wbr>outfit.mjs</code> holds every
+      file of the outfit in the built page against its stamp, and
+      <code class="filename">tests/<wbr>help.mjs</code> the handbooks: a first page,
+      and a page for every place the application's page leads to. What an
+      archive of a release holds is held on a machine that built
+      nothing, by <code class="filename">tests/<wbr>fresh.mjs</code>
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>,
+      <a class="xref" href="dev-release.html">Chapter 24</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What dazy Is Made Of</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Tests</span></a></nav>
+</footer>
+</body>
+</html>

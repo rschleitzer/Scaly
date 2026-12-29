@@ -22,7 +22,7 @@
             <a href="../types/">Your document type</a>
             <a href="../embed/">In your page</a>
             <a href="../install/" aria-current="page">Install</a>
-            <a href="../book/">Book</a>
+            <a href="../book/">Handbooks</a>
             <span class="sep" aria-hidden="true"></span>
             <a href="../../dazzle/">dazzle</a>
         </nav>
@@ -75,7 +75,7 @@
             <tr><td>Windows 11 on arm64</td><td><code>…-windows-arm64.zip</code></td></tr>
         </table>
         </div>
-        <p class="muted">Each is 3.3 to 3.5 MB. The programs for macOS are built for macOS 13 and run by the release's tests on macOS 26 and 15. Elsewhere dazy is built from its sources.</p>
+        <p class="muted">Each is 4.2 to 4.4 MB, with the handbooks in it. The programs for macOS are built for macOS 13 and run by the release's tests on macOS 26 and 15. Elsewhere dazy is built from its sources.</p>
     </section>
 
     <section aria-labelledby="does">
@@ -128,11 +128,17 @@
 
     <section aria-labelledby="hand">
         <p class="section-label" id="hand">By hand, and from the sources</p>
-        <p>The archives hang on the <a href="https://github.com/rschleitzer/dazy/releases/latest">releases</a>, a <code>.sha256</code> beside each. Unpack the one of your system and start <code>dazy &lt;directory&gt;</code> in it. A release also holds the editor for a page of your own (<a href="../embed/">the web archive</a>) and The dazy Book as a PDF.</p>
+        <p>The archives hang on the <a href="https://github.com/rschleitzer/dazy/releases/latest">releases</a>, a <code>.sha256</code> beside each. Unpack the one of your system and start <code>dazy &lt;directory&gt;</code> in it. A release also holds the editor for a page of your own (<a href="../embed/">the web archive</a>) and The dazy Book as PDF.</p>
         <p>Whoever would rather not run a program built elsewhere builds it, with an installed <a href="../../download/">Scaly</a>, a wasi-sdk and python3:</p>
         <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git
 ln -s ../../dazzle/packages/opensp dazy/packages/opensp
 cd dazy &amp;&amp; app/build.sh &lt;dir&gt;          # then: &lt;dir&gt;/dazy &lt;directory&gt;</code></pre>
+    </section>
+
+    <section aria-labelledby="more">
+        <p class="section-label" id="more">The handbook</p>
+        <p>All of this at length is <a href="../book/book-install.html">Installation</a>, the first of dazy's <a href="../#handbooks">handbooks</a>: <a href="../book/install-what.html">what there is to install</a> and who needs which, <a href="../book/install-application.html">the application</a> by the line above and by hand, <a href="../book/install-working.html">a first directory</a> with what the program keeps and what it finds on your machine (settings, dictionaries, patterns for parting words, fonts), <a href="../book/install-keeping.html">a newer release</a> and taking dazy away, and <a href="../book/install-web.html">the archive with the editor</a> for a page of your own.</p>
+        <p class="muted">The program's options one by one are in the User's Guide, <a href="../book/program.html">The Local Program</a>. Building dazy from its sources is in the Developer's Guide: <a href="../book/dev-building.html">Building It</a>.</p>
     </section>
 </div>
 </main>

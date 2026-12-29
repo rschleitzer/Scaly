@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 18. The Program – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-dev-app.html" title="Part IV. The Application">
+<link rel="prev" href="part-dev-app.html" title="Part IV. The Application">
+<link rel="next" href="dev-app-page.html" title="Chapter 19. The Application's Page">
+<link rel="index" href="index-developer.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-app.html">Part IV. The Application</a></li><li><span aria-current="page">Chapter 18. The Program</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-app.html" title="Part IV. The Application"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-app.html" title="Part IV. The Application"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-app-page.html" title="Chapter 19. The Application's Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dev-server" class="chapter">
+<h1 class="title"><span class="label">Chapter 18. </span>The Program</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-server.html#dev-server-shape"><span class="label">18.1. </span>One File, One Record, One Router</a></li>
+<li class="section"><a href="dev-server.html#dev-server-routes"><span class="label">18.2. </span>The Routes</a></li>
+<li class="section"><a href="dev-server.html#dev-server-serve-file"><span class="label">18.3. </span>What the Package Does With a File</a></li>
+<li class="section"><a href="dev-server.html#dev-server-directories"><span class="label">18.4. </span>Directories and Their Keys</a></li>
+<li class="section"><a href="dev-server.html#dev-server-kept"><span class="label">18.5. </span>What Is Kept for the User</a></li>
+<li class="section"><a href="dev-server.html#dev-server-who"><span class="label">18.6. </span>Who Is Answered</a></li>
+<li class="section"><a href="dev-server.html#dev-server-files"><span class="label">18.7. </span>The Files of a Directory</a></li>
+<li class="section"><a href="dev-server.html#dev-server-machine"><span class="label">18.8. </span>Fonts, Patterns and Dictionaries</a></li>
+<li class="section"><a href="dev-server.html#dev-server-systems"><span class="label">18.9. </span>One Source for Three Systems</a></li>
+<li class="section"><a href="dev-server.html#dev-server-must"><span class="label">18.10. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-server.html#dev-server-compiled"><span class="label">18.10.1. </span>Nothing in the program is decided when it is compiled</a></li>
+<li class="section"><a href="dev-server.html#dev-server-host-c"><span class="label">18.10.2. </span>What a system answers its own way has two C files, and the Windows one declares what it calls</a></li>
+<li class="section"><a href="dev-server.html#dev-server-slashes"><span class="label">18.10.3. </span>A path is said with a slash between its names, and Windows is asked nothing it reads otherwise</a></li>
+<li class="section"><a href="dev-server.html#dev-server-guard"><span class="label">18.10.4. </span>Every route is behind guard, and every path of a directory is asked of reachable</a></li>
+<li class="section"><a href="dev-server.html#dev-server-rooted"><span class="label">18.10.5. </span>A handler of a directory asks rooted, and its route has both forms</a></li>
+<li class="section"><a href="dev-server.html#dev-server-threads"><span class="label">18.10.6. </span>The serving threads share nothing that changes but the files</a></li>
+<li class="section"><a href="dev-server.html#dev-server-key"><span class="label">18.10.7. </span>The key of a directory is counted from its path and from nothing else</a></li>
+<li class="section"><a href="dev-server.html#dev-server-turn"><span class="label">18.10.8. </span>What is kept by reading it first is written in a turn</a></li>
+<li class="section"><a href="dev-server.html#dev-server-instance"><span class="label">18.10.9. </span>The file with the secret is the user's alone before anything is in it</a></li>
+<li class="section"><a href="dev-server.html#dev-server-writes"><span class="label">18.10.10. </span>A file that is there is written only as that file, and one is made only where none lies</a></li>
+<li class="section"><a href="dev-server.html#dev-server-secret"><span class="label">18.10.11. </span>A request that changes something carries the page's field, and a path is taken only with the secret</a></li>
+<li class="section"><a href="dev-server.html#dev-server-listed"><span class="label">18.10.12. </span>Of the machine nothing is read but a file of a list made at the start</a></li>
+<li class="section"><a href="dev-server.html#dev-server-dialog"><span class="label">18.10.13. </span>The system's dialog waits on a thread of its own, and one at a time</a></li>
+<li class="section"><a href="dev-server.html#dev-server-beside"><span class="label">18.10.14. </span>The program finds its page and its version beside itself</a></li>
+<li class="section"><a href="dev-server.html#dev-server-started"><span class="label">18.10.15. </span>The directory a program was started with is open there, whatever became of the list</a></li>
+<li class="section"><a href="dev-server.html#dev-server-page-files"><span class="label">18.10.16. </span>What the page brings is a file under the page's directory, and has no route</a></li>
+<li class="section"><a href="dev-server.html#dev-server-config-tests"><span class="label">18.10.17. </span>Whatever starts the program for a test names the configuration directory and the dialog's answer</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-server.html#dev-server-tests"><span class="label">18.11. </span>The Tests That Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-server-indexterm-1" class="indexterm"></span>The application is a page and a program. The program,
+    <code class="filename made">dazy<span class="nb">-s</span>erve</code>, serves the page to a
+    browser of the machine it runs on and is that page's hands at the
+    directories that are open: it says what files are in one, hands
+    them out, and writes one back when the page saves it. It is one
+    Scaly file, <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>, over the package
+    <code class="literal">http</code> that Scaly brings, and it has a small
+    package of C beside it, <code class="filename">packages/<wbr>dazyhost/</code>,
+    for what three systems answer each its own way. What the program
+    does for whoever starts it -- its arguments, the files it keeps,
+    the address it says, what it answers and what it reaches -- is in
+    <a class="xref" href="program.html">Appendix C, “The Local Program” in <cite>User's Guide</cite></a>. This chapter says how it is built and
+    what a change to it must keep. The page it serves is the subject of
+    <a class="xref" href="dev-app-page.html">Chapter 19</a>, building both of
+    <a class="xref" href="dev-building.html">Chapter 2</a>.</p>
+<section id="dev-server-shape" class="section">
+<h2 class="title"><span class="label">18.1. </span>One File, One Record, One Router</h2>
+<p class="para"><span id="dev-server-shape-indexterm-1" class="indexterm"></span>Everything happens in <code class="function">main</code>, in this
+      order: the arguments are read in a loop of its own, the page is
+      looked for, <code class="option"><span class="nb">--v</span>ersion</code> is answered, a program
+      that already runs is asked to open the directory in its place,
+      the port is listened on, the user's own settings are read, the
+      fonts of the machine are listed, the record
+      <code class="classname">Desk</code> is made, the directory is put among
+      those opened last, the routes are given to a
+      <code class="classname">Router</code> of the package, the server is
+      started, and the address is printed:
+      <code class="literal">dazy: http:<span class="nb">//1</span>27.0.0.1:</code><var class="replaceable">port</var><code class="literal">/</code>.
+      After that line the program only answers requests.</p>
+<p class="para">The program ends early in four ways, each with a line and a
+      status: more than four names, a dictionary not given as a language
+      and a path, or no page to serve, with the usage and 2; a first argument that is no directory with
+      1; a port it cannot listen on with 1; and, with 0, after it has
+      handed its directory to a program that runs
+      (<a class="xref" href="dev-server.html#dev-server-kept">Section 18.5</a>). The line with the address is
+      what every script waits for that starts the program -- the
+      starter's user, <code class="filename">tests/<wbr>app.sh</code>, the tests that
+      start it themselves --, so it is written as soon as the server
+      runs and the output is flushed behind it.</p>
+<p class="para"><span id="dev-server-shape-indexterm-2" class="indexterm"></span>Beside the program a build writes a starter,
+      <code class="filename made">dazy</code>: on macOS and Linux a shell
+      script of one line that starts
+      <code class="filename made">dazy<span class="nb">-s</span>erve</code> with
+      <code class="option"><span class="nb">--p</span>age</code> and the directory
+      <code class="filename made">page</code> beside itself, on Windows a
+      command file that starts the program by its name and gives it
+      nothing, because the program finds its page itself
+      (<a class="xref" href="dev-server.html#dev-server-beside">Section 18.10.14</a>).</p>
+<p class="para"><span id="dev-server-shape-indexterm-3" class="indexterm"></span>What the program was started with is one record, made once and
+      never changed:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 75%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Field of <code class="classname">Desk</code></th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="property">root</code>, <code class="property">key</code></td>
+<td class="entry">the directory named at the start, as the system names
+              it, and its key; both empty where none was named</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">page</code></td>
+<td class="entry">the directory of the page's files</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">document</code>,
+              <code class="property">stylesheet</code>,
+              <code class="property">declaration</code></td>
+<td class="entry">what was named behind the directory</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">port</code></td>
+<td class="entry">the port the program listens on</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">languages</code>,
+              <code class="property">dictionaries</code></td>
+<td class="entry">the languages there is a dictionary for, a blank behind
+              each, and the paths of the dictionaries without their
+              endings, a line each, in the same order</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">fonts</code>,
+              <code class="property">patterns</code></td>
+<td class="entry">the paths of the font files and of the files of
+              hyphenation patterns, a line each</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">kept</code></td>
+<td class="entry">the configuration directory, empty where the system
+              names none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">secret</code></td>
+<td class="entry">thirty-two hexadecimal digits drawn for this run</td>
+</tr>
+<tr class="row"><td class="entry"><code class="property">system</code></td>
+<td class="entry"><code class="constant">MACOS</code>, <code class="constant">LINUX</code>
+              or <code class="constant">WINDOWS</code>, as the package
+              <code class="literal">dazyhost</code> says it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A list in this record is a text with a line for each entry,
+      and a handler walks the lines. That is on purpose. The record and
+      its texts are allocated on a page of memory that lives as long as
+      the program (<code class="literal">String^home(...)</code> in
+      <code class="function">main</code>), nothing in them changes once the
+      server runs, and so every thread may read them without asking
+      anybody.</p>
+<p class="para">It also fixes what the program knows of the machine to the
+      moment it was started. The command line, the user's
+      <code class="filename made">settings.json</code>, the fonts, the
+      patterns and the dictionaries are read once: a font installed
+      while the program runs is not in its list until it is started
+      again. What belongs to a directory is read whenever it is asked:
+      its files, its own settings, and the list of the directories
+      opened last, which another program may have written since.</p>
+<p class="para"><span id="dev-server-shape-indexterm-4" class="indexterm"></span>The record is reached through <code class="function">desk</code>. A
+      mutable global of Scaly is a thread's own, so a global that held
+      the record would be empty on every thread but the one that filled
+      it. The record's address is kept in a cell that is shared, stored
+      before the server starts its threads:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">shared</span> <span class="k">atomic</span> desk_at: u64 <span class="n">0</span>
+
+<span class="k">procedure</span> desk() <span class="k">returns</span> ref[Desk]
+    (scaly_atomic_load_u64(&#38;desk_at) <span class="k">as</span> size_t) <span class="k">as</span> ref[Desk]</code></pre>
+<p class="para">The handlers are plain procedures that take the request and
+      the response of the package <code class="literal">http</code>. One of them
+      that hands out a file with the package's
+      <code class="function">serve_file</code> carries the clause
+      <code class="literal">mutable static_<wbr>cache</code> behind its signature, as
+      <code class="function">serve_file</code> does: a procedure of Scaly names
+      the globals it writes, itself or through what it calls, and the
+      package keeps what it has read of a file in such a global.</p>
+</section>
+<section id="dev-server-routes" class="section">
+<h2 class="title"><span class="label">18.2. </span>The Routes</h2>
+<p class="para"><span id="dev-server-routes-indexterm-1" class="indexterm"></span><span id="dev-server-routes-indexterm-2" class="indexterm"></span>All routes are registered at the end of
+      <code class="function">main</code>. Before any of them runs,
+      <code class="function">guard</code> looks at the request
+      (<a class="xref" href="dev-server.html#dev-server-who">Section 18.6</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 24%"><col style="width: 47%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Route</th>
+<th class="entry" scope="col">Handler</th>
+<th class="entry" scope="col">What it answers</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET /</code></td>
+<td class="entry"><code class="function">page_index</code></td>
+<td class="entry">the page: <code class="filename made">index.html</code>
+              of the page's directory</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/d</span>esk</code></td>
+<td class="entry"><code class="function">desk_said</code></td>
+<td class="entry">what there is to open: the key of the directory named
+              at the start, whether a directory can be asked for on this
+              system, and the directories opened last that are still
+              there, each with its key and its path</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/o</span>pen</code></td>
+<td class="entry"><code class="function">directory_open</code></td>
+<td class="entry">a directory opened: the one chosen in the system's
+              dialog, or the one <code class="literal">?path=</code> names for a
+              request with the secret. 200 with key and path; 204
+              nothing chosen; 501 no dialog here; 409 a dialog is open;
+              404 no directory; 403 not allowed</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/c</span>onfig</code></td>
+<td class="entry"><code class="function">config</code></td>
+<td class="entry">what the directory is opened with: document,
+              stylesheet and declaration -- what was named at the start
+              before what the directory's own settings say --, the
+              directory's key and path, and the languages of the
+              dictionaries</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/s</span>ettings</code></td>
+<td class="entry"><code class="function">settings_<wbr>write</code></td>
+<td class="entry">the directory's
+              <code class="filename made">.dazy<span class="nb">/s</span>ettings.json</code>
+              written: what the request names, each a file of the
+              directory that is there, and the rest as it was</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/t</span>ree</code></td>
+<td class="entry"><code class="function">tree</code></td>
+<td class="entry">the files of the directory, each with its size and the
+              time it was written, in milliseconds</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ile/</code><var class="replaceable">path</var></td>
+<td class="entry"><code class="function">file_read</code></td>
+<td class="entry">one file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/f</span>ile/</code><var class="replaceable">path</var></td>
+<td class="entry"><code class="function">file_write</code></td>
+<td class="entry">a file that is there written: the body is the file.
+              404 where there is none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/n</span>ew/</code><var class="replaceable">path</var></td>
+<td class="entry"><code class="function">file_new</code></td>
+<td class="entry">a file that is not there made, with the directories
+              above it. 409 where one lies</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/m</span>ove/</code><var class="replaceable">path</var><code class="literal">?from=</code></td>
+<td class="entry"><code class="function">file_move</code></td>
+<td class="entry">a file named anew, to a name no file has. 409 where
+              one lies, 404 without the first</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <span class="nb">/p</span>df/</code><var class="replaceable">path</var><code class="literal">?at=</code></td>
+<td class="entry"><code class="function">pdf_write</code></td>
+<td class="entry">a piece of the PDF of the document
+              <var class="replaceable">path</var>, written beside it under
+              its name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>onts</code>,
+              <code class="literal">GET <span class="nb">/f</span>ont/</code><var class="replaceable">n</var></td>
+<td class="entry"><code class="function">fonts_list</code>,
+              <code class="function">font_read</code></td>
+<td class="entry">the font files of the machine, each with its name and
+              size, and one of them by its place in that list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/h</span>yphenation</code>,
+              <code class="literal">GET <span class="nb">/h</span>yphenation/</code><var class="replaceable">name</var></td>
+<td class="entry"><code class="function">patterns_list</code>,
+              <code class="function">pattern_read</code></td>
+<td class="entry">the files of patterns, and one of them by its
+              name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/d</span>ictionary/</code><var class="replaceable">language</var><code class="literal">.aff</code>,
+              <code class="literal">.dic</code></td>
+<td class="entry"><code class="function">dictionary</code></td>
+<td class="entry">one of the two files of a dictionary</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET /</code><var class="replaceable">path</var></td>
+<td class="entry"><code class="function">page_file</code></td>
+<td class="entry">any other file of the page, the outfit and the
+              handbooks in their directories among them; registered
+              last, so that it takes what no other route does</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-server-routes-indexterm-3" class="indexterm"></span>The eight routes from <code class="literal"><span class="nb">/c</span>onfig</code> to
+      <code class="literal"><span class="nb">/p</span>df</code> are asked of one directory, and each is
+      registered twice: as it stands in the table, for the directory
+      named at the start, and under
+      <code class="literal"><span class="nb">/d</span>/</code><var class="replaceable">key</var><code class="literal">/</code>
+      for the directory of that key. Both forms go to the same handler.
+      What is the machine's -- fonts, patterns, dictionaries,
+      <code class="literal"><span class="nb">/d</span>esk</code>, <code class="literal"><span class="nb">/o</span>pen</code> -- has one form
+      and no key.</p>
+<p class="para"><span id="dev-server-routes-indexterm-4" class="indexterm"></span>What the page brings with it needs no route of its own.
+      <code class="function">page_file</code> hands out whatever lies under the
+      page's directory by its path: the modules, the handles, the
+      outfit for DocBook under
+      <code class="filename made">outfit/<wbr>docbook/</code>, and the
+      handbooks under <code class="filename made">help/</code>, which
+      are some eighty pages, a style sheet and two scripts. The
+      package's <code class="function">serve_file</code> says what each file
+      is by its ending, so a page of the handbooks comes as a page
+      and the script of their search as a script, and it refuses a
+      path that climbs out of the directory
+      (<a class="xref" href="dev-server.html#dev-server-serve-file">Section 18.3</a>,
+      <a class="xref" href="dev-server.html#dev-server-page-files">Section 18.10.16</a>).</p>
+<p class="para">A handler of a directory begins like this one, which writes
+      a piece of a PDF. The order is the same in all of them: may the
+      request change anything; the path, decoded; the directory, from
+      the request; and one refusal for a path that is not to be reached,
+      an empty one, or a key that is none.</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> pdf_write(req: ref[Request], <span class="k">mutable</span> res: ref[Response])
+{
+    <span class="k">if</span> may_write(req) = <span class="n">false</span>
+    {
+        refuse(res, <span class="n">403</span>)
+        <span class="k">return</span>
+    }
+    <span class="k">let</span> decoded percent_decode(req.param(<span class="s">"path"</span>), <span class="n">false</span>)
+    <span class="k">let</span> rel decoded.as_slice()
+    <span class="k">let</span> root rooted(req)
+    <span class="k">if</span> reachable(rel) = <span class="n">false</span> <span class="k">or</span> rel.length = <span class="n">0</span> <span class="k">or</span> root.get_length() = <span class="n">0</span>
+    {
+        refuse(res, <span class="n">404</span>)
+        <span class="k">return</span>
+    }
+    <span class="k">var</span> document joined(root, rel)</code></pre>
+<p class="para">An answer without a body is <code class="function">refuse</code> with
+      the status, also where nothing is refused: a file written is
+      <code class="literal">refuse(res, 204)</code>. An answer with one is JSON
+      put together by hand in a <code class="classname">StringBuilder</code>,
+      with <code class="function">quoted</code> for every text that comes from
+      the machine -- a path may hold a quotation mark.</p>
+</section>
+<section id="dev-server-serve-file" class="section">
+<h2 class="title"><span class="label">18.3. </span>What the Package Does With a File</h2>
+<p class="para"><span id="dev-server-serve-file-indexterm-1" class="indexterm"></span>Six handlers hand out a file, and all six do it with
+      <code class="function">serve_file</code> of the package
+      <code class="literal">http</code>: <code class="function">page_file</code> and
+      <code class="function">page_index</code> for the page,
+      <code class="function">file_read</code> for a file of a directory,
+      <code class="function">font_read</code>,
+      <code class="function">pattern_read</code> and
+      <code class="function">dictionary</code> for what is the machine's. Each
+      gives it the request, the response, a directory and a path under
+      it. What the package does then is nowhere in
+      <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>; this is what its version
+      0.2.1 does, the one an installed Scaly 0.2.38 brings.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The path</dt>
+<dd class="listitem"><p class="para">It must be the one way to write a file under the
+            directory: not empty, not beginning with a slash, and no
+            name between two slashes that is empty,
+            <code class="literal">.</code> or <code class="literal">..</code>. Any other
+            is answered 404 without a body. That is all the package
+            knows of a path; what a system reads otherwise than it is
+            written is the program's to refuse
+            (<a class="xref" href="dev-server.html#dev-server-slashes">Section 18.10.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The type</dt>
+<dd class="listitem"><p class="para">By what stands behind the last dot of the name, from
+            a table of the package: <code class="literal">html</code> and
+            <code class="literal">htm</code>, <code class="literal">css</code>,
+            <code class="literal">js</code> and <code class="literal">mjs</code>,
+            <code class="literal">json</code>, <code class="literal">svg</code>,
+            <code class="literal">png</code>, <code class="literal">jpg</code> and
+            <code class="literal">jpeg</code>, <code class="literal">gif</code>,
+            <code class="literal">webp</code>, <code class="literal">ico</code>,
+            <code class="literal">woff</code> and <code class="literal">woff2</code>,
+            <code class="literal">txt</code>, <code class="literal">xml</code>,
+            <code class="literal">wasm</code> and <code class="literal">pdf</code>. Every
+            other ending -- a stylesheet, a document type, the hints,
+            a font of the machine -- is
+            <code class="literal">application/<wbr>octet-<wbr>stream</code>. The page
+            takes the bytes of what it asks for and does not look at
+            the type; a browser does for what it loads itself, a
+            page, a module, a style sheet, which is why the handbooks
+            need nothing but their endings.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A packed twin, first</dt>
+<dd class="listitem"><p class="para">Where the request says in
+            <code class="literal">Accept-<wbr>Encoding</code> that it takes brotli
+            or gzip, the package looks beside the file for one of the
+            same name with <code class="filename made">.br</code> or
+            <code class="filename made">.gz</code> behind it, and where
+            one lies it sends <em class="emphasis">that</em>, under the
+            type of the file asked for and with the coding said in
+            <code class="literal">Content-<wbr>Encoding</code>. Of the two it tries
+            first the one the request weighs higher, and brotli where
+            they weigh the same. The package packs nothing itself.
+            Every answer that is a file says
+            <code class="literal">Vary: Accept-<wbr>Encoding</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">No file</dt>
+<dd class="listitem"><p class="para">404, without a body.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What was read is kept, and held against the disk</dt>
+<dd class="listitem"><p class="para">The contents of a file are kept for each serving
+            thread. Every request asks the system what the file is
+            now -- its size, the time it was written, its number in
+            the file system --, and a file that is another is read
+            again before it is sent. A file that was written is the
+            new file at the next request, and one that was taken away
+            is 404. The global this is kept in is the
+            <code class="literal">static_<wbr>cache</code> each of the six handlers
+            names (<a class="xref" href="dev-server.html#dev-server-shape">Section 18.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A request for the head</dt>
+<dd class="listitem"><p class="para">The router answers <code class="literal">HEAD</code> with the
+            route of <code class="literal">GET</code> and leaves the body out:
+            the status, the type and the length are those of the
+            file. The page asks so whether it has the language server
+            for DSSSL, and <code class="filename">tests/<wbr>fresh.mjs</code>
+            whether the handbooks have a page for every place.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The twin is the part to know, because a browser says with
+      every request that it takes gzip, and a page cannot make it say
+      otherwise. No build lays a packed file into the page's
+      directory, so there the rule does nothing. But
+      <code class="function">file_read</code> hands out the same way: in a
+      directory that is open, a file
+      <code class="filename made">chapter<wbr>.xml.gz</code> beside
+      <code class="filename made">chapter.xml</code> is what a browser
+      is given for <code class="filename made">chapter.xml</code>,
+      unpacked by the browser, and the page takes it for the file.
+      The program does nothing against this, and no test has such a
+      pair of files. A request without the field gets the file as it
+      lies.</p>
+</section>
+<section id="dev-server-directories" class="section">
+<h2 class="title"><span class="label">18.4. </span>Directories and Their Keys</h2>
+<p class="para"><span id="dev-server-directories-indexterm-1" class="indexterm"></span><span id="dev-server-directories-indexterm-2" class="indexterm"></span><span id="dev-server-directories-indexterm-3" class="indexterm"></span>A page works in one directory, and one program serves as many
+      as were opened: two windows of a browser, two directories. Each
+      open directory has a key, sixteen hexadecimal digits, and what a
+      page asks of its directory it asks under that key. The key is not
+      a number the program counts up. It is the directory's path counted
+      through (<code class="function">key_of</code>): two running sums over its
+      bytes, each taken modulo a prime below 2<sup class="superscript">31</sup>,
+      stirred once so that two paths alike but for their end have keys
+      that are not, and written as eight digits each.</p>
+<p class="para"><span id="dev-server-directories-indexterm-4" class="indexterm"></span><span id="dev-server-directories-indexterm-5" class="indexterm"></span>The way back, from a key to its directory, is
+      <code class="function">root_of</code>: no key, or the key of the directory
+      named at the start, is that directory; any other key is looked for
+      among the directories opened last, by counting each of their paths
+      through again. So the list of the directories opened last
+      <em class="emphasis">is</em> the table of the keys. It is a file
+      (<a class="xref" href="dev-server.html#dev-server-kept">Section 18.5</a>), it is read for every request
+      with a key, and a directory is reached under its key exactly as
+      long as it is among the twenty (<code class="constant">LAST</code>) opened
+      last. A handler never calls <code class="function">root_of</code> itself:
+      it asks <code class="function">rooted</code>, which takes the key from the
+      request.</p>
+<p class="para">This is why the key is derived. A table of open directories in
+      memory would be shared by the threads that serve, and would be gone
+      when the program is started again; an address with a derived key in
+      it holds as long as the directory is on the list, whichever program
+      answers.</p>
+<p class="para"><span id="dev-server-directories-indexterm-6" class="indexterm"></span><span id="dev-server-directories-indexterm-7" class="indexterm"></span>A directory comes onto the list in three ways, and all three end
+      in <code class="function">remembered</code>: it is named when the program
+      is started; the user chooses it in the system's dialog, which the
+      page asks for with <code class="literal">PUT <span class="nb">/o</span>pen</code>; or a second
+      program, started in a terminal with a directory, hands it to the
+      one that runs with <code class="literal">PUT <span class="nb">/o</span>pen?path=</code>. Whatever
+      path comes in is first made the one the system names the directory
+      by (<code class="function">directory_<wbr>named</code>, over
+      <code class="function">dazy_host_real</code>: every link followed, on
+      Windows the long name), so that one directory has one path and with
+      it one key.</p>
+<p class="para"><span id="dev-server-directories-indexterm-8" class="indexterm"></span><span id="dev-server-directories-indexterm-9" class="indexterm"></span>The dialog is another program:
+      <b class="command">osascript</b> on a Mac, <b class="command">zenity</b>
+      or <b class="command">kdialog</b> on Linux, PowerShell's dialog for a
+      directory on Windows (<code class="function">dialog_<wbr>command</code>). Its
+      command is run by the system's shell and what it writes is the
+      directory chosen. Whether there is one at all,
+      <code class="function">dialog_here</code> says: on Linux only with a
+      display and one of the two programs installed, and
+      <code class="literal">GET <span class="nb">/d</span>esk</code> tells the page, which then says to
+      name the directory in a terminal. Where the environment has
+      <code class="envar">DAZY_DIALOG</code>, no dialog is shown: its value is the
+      answer, or names a file whose first line is the answer -- a test
+      that opens one directory and then another writes that file between
+      the two.</p>
+</section>
+<section id="dev-server-kept" class="section">
+<h2 class="title"><span class="label">18.5. </span>What Is Kept for the User</h2>
+<p class="para"><span id="dev-server-kept-indexterm-1" class="indexterm"></span><span id="dev-server-kept-indexterm-2" class="indexterm"></span><code class="function">kept_directory</code> says where:
+      <code class="filename made">dazy</code> under
+      <code class="envar">XDG_CONFIG_HOME</code> where that is set, on every system;
+      else under <code class="envar">APPDATA</code> on Windows; else
+      <code class="filename made">.config<span class="nb">/d</span>azy</code> under
+      <code class="envar">HOME</code>. Three files lie there, and the program writes
+      two of them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">directories</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-3" class="indexterm"></span><span id="dev-server-kept-indexterm-4" class="indexterm"></span>The paths of the directories opened last, a line each, the
+            last first. <code class="function">remembered</code> puts a path
+            first, drops it where it stood, and keeps twenty.
+            <code class="function">last_read</code> reads the file; nothing holds
+            it in memory.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">instance</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-5" class="indexterm"></span>Two lines: the port the running program listens on and its
+            secret. It is how a program that is started finds the one
+            that runs, and how it shows that it is a program of this
+            user. The secret is sixteen bytes the system draws
+            (<code class="function">secret_<wbr>drawn</code>); where the system draws
+            none, the secret is empty and no directory is ever opened by
+            its path.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">settings.json</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-server-kept-indexterm-6" class="indexterm"></span>Read at the start, never written: the dictionaries and the
+            directories of patterns of this machine, each behind those
+            named on the command line. A file that is no JSON is said in
+            one line and passed over.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-server-kept-indexterm-7" class="indexterm"></span><span id="dev-server-kept-indexterm-8" class="indexterm"></span>A program started without <code class="option"><span class="nb">--p</span>ort</code> reads
+      <code class="filename made">instance</code> before it listens. With
+      a directory it asks the port named there for
+      <code class="literal">PUT <span class="nb">/o</span>pen?path=</code>, with the secret; the answer has
+      the key, and the program prints the address of the running one with
+      <code class="literal">?d=</code> and that key, and ends. Without a directory
+      it asks <code class="literal">GET <span class="nb">/d</span>esk</code> and, if that is answered,
+      prints the address with <code class="literal">?open</code>. The request is
+      written by hand over a <code class="classname">TcpStream</code>
+      (<code class="function">asked_<wbr>of_<wbr>running</code>), and only an answer that
+      says 200 counts (<code class="function">body_of</code>). A file left by a
+      program that ended costs nothing: nobody answers, and the program
+      goes on to listen itself and writes the file anew. A program
+      started with <code class="option"><span class="nb">--p</span>ort</code> is an instance of its own: it
+      neither asks nor writes
+      <code class="filename made">instance</code>.</p>
+<p class="para"><span id="dev-server-kept-indexterm-9" class="indexterm"></span>What a directory is opened with is not kept here but in the
+      directory, in <code class="filename made">.dazy<span class="nb">/s</span>ettings.json</code>
+      (<code class="function">settings_read</code>,
+      <code class="function">settings_<wbr>write</code>), and is read again with every
+      <code class="literal">GET <span class="nb">/c</span>onfig</code>. What was named at the start goes
+      before it, for the directory named at the start alone.</p>
+</section>
+<section id="dev-server-who" class="section">
+<h2 class="title"><span class="label">18.6. </span>Who Is Answered</h2>
+<p class="para"><span id="dev-server-who-indexterm-1" class="indexterm"></span><span id="dev-server-who-indexterm-2" class="indexterm"></span><a class="xref" href="program.html#program-safety">Section C.4, “What It Answers and What It Reaches” in <cite>User's Guide</cite></a> says what the program promises.
+      Four procedures keep the promise.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">guard</code></dt>
+<dd class="listitem"><p class="para">Runs before every route. It answers 403 unless the
+            request's <code class="literal">Host</code> field is
+            <code class="literal">127.0.0.1</code> or <code class="literal">localhost</code>
+            with the program's port (<code class="function">is_here</code>): a
+            page of another site whose name resolves to this machine
+            sends its own name there. On Windows it also answers 404 to
+            a path that <code class="function">as_written</code> refuses
+            (<a class="xref" href="dev-server.html#dev-server-slashes">Section 18.10.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">may_write</code><span id="dev-server-who-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Asked by every handler that changes something. The
+            request must carry the field <code class="literal">X<span class="nb">-D</span>azy</code>, and
+            its <code class="literal">Origin</code>, if it has one, must be this
+            server. A page of another site cannot send a field of its own
+            without asking first, and that question, a preflight, has no
+            route and is not answered.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">reachable</code><span id="dev-server-who-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Asked of every path of a directory. The package's
+            <code class="function">safe_relative</code> refuses a path that climbs
+            out; <code class="function">reachable</code> refuses in addition any
+            name that begins with a dot, at the top or below. The
+            repository's own files stay the repository's, and
+            <code class="filename made">.dazy/</code> stays the
+            program's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">the secret, in <code class="function">directory_open</code></dt>
+<dd class="listitem"><p class="para">A path is taken only from a request that carries the
+            secret in <code class="literal">X<span class="nb">-D</span>azy-<wbr>Secret</code> and no
+            <code class="literal">Origin</code> at all. A page has not read the
+            file the secret is in, and a request a page sends says where
+            it comes from.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-server-files" class="section">
+<h2 class="title"><span class="label">18.7. </span>The Files of a Directory</h2>
+<p class="para"><span id="dev-server-files-indexterm-1" class="indexterm"></span><code class="function">tree</code> walks the directory with
+      <code class="function">listed</code>: names that begin with a dot are
+      passed over, no deeper than <code class="constant">TREE_DEPTH</code> (24)
+      directories and no more than <code class="constant">TREE_FILES</code>
+      (20000) files. Each entry is the path, the size and the time the
+      file was last written. The page compares the last two to see that
+      a file is another than the one it read
+      (<a class="xref" href="dev-app-page.html#dev-app-page-watch">Section 19.6</a>).</p>
+<p class="para">The three handlers that write a file differ in what must lie
+      there. <code class="function">file_write</code> writes only a file that
+      exists. <code class="function">file_new</code> makes only a file that does
+      not, with the directories above it
+      (<code class="function">above_made</code>), and is how a part of a document
+      that became a file of its own, a stylesheet that was made, and the
+      files of the outfit come into a directory.
+      <code class="function">file_move</code> gives a file a name no file has.
+      There is no route that takes a file away.</p>
+<p class="para"><span id="dev-server-files-indexterm-2" class="indexterm"></span><code class="function">pdf_write</code> is the one handler that names its
+      file itself: the path of the request is the
+      <em class="emphasis">document</em>, which must be there, and what is
+      written is the file of its name with
+      <code class="filename made">.pdf</code> in the place of its ending.
+      The PDF of a book is larger than the package takes in one request,
+      so it comes in pieces: <code class="literal">at=0</code> begins the file,
+      and a later piece is appended only if <code class="literal">at</code> is the
+      size the file has now. A piece that does not go on where the file
+      ends is answered 409, and the page stops.</p>
+<p class="para"><code class="function">settings_<wbr>write</code> takes its three names from
+      the query, holds each against the directory
+      (<code class="function">settled</code>: reachable, there, and a file),
+      keeps what the request does not name from the settings as they
+      are, and writes the file whole.</p>
+</section>
+<section id="dev-server-machine" class="section">
+<h2 class="title"><span class="label">18.8. </span>Fonts, Patterns and Dictionaries</h2>
+<p class="para"><span id="dev-server-machine-indexterm-1" class="indexterm"></span><span id="dev-server-machine-indexterm-2" class="indexterm"></span><span id="dev-server-machine-indexterm-3" class="indexterm"></span>These lie where the machine keeps them, not in a directory that
+      is open, and the page needs them: it sets with the fonts an engine
+      started on this machine would set with
+      (<a class="xref" href="files.html#files-fonts">Section 10.5.1, “Fonts” in <cite>User's Guide</cite></a>). The three are listed once, in
+      <code class="function">main</code>, and the lists are fields of the
+      record.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Fonts</dt>
+<dd class="listitem"><p class="para"><code class="function">fonts_<wbr>of_<wbr>machine</code> calls
+            <code class="function">fonts_<wbr>under</code> for every place a system
+            keeps fonts in (<a class="xref" href="program.html#program-files">Section C.2, “The Files It Reads and Keeps” in <cite>User's Guide</cite></a> names them),
+            each to a depth of its own; a file counts by its ending,
+            <code class="filename made">.ttf</code> or
+            <code class="filename made">.otf</code>. With
+            <code class="option"><span class="nb">--f</span>onts</code> the directories named take the
+            place of the machine's, with <code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code> the
+            list is empty. <code class="literal">GET <span class="nb">/f</span>onts</code> says name and
+            size of each; <code class="literal">GET <span class="nb">/f</span>ont/</code><var class="replaceable">n</var>
+            hands out the one at that place of the list.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Patterns</dt>
+<dd class="listitem"><p class="para"><code class="function">patterns_<wbr>under</code> takes of a directory,
+            not below it, the files
+            <code class="filename made">hyph<span class="nb">-*</span>.pat.txt</code> and
+            <code class="filename made">hyph<span class="nb">-*</span>.hyp.txt</code>, but for a
+            name that is listed already. The directories of
+            <code class="option"><span class="nb">--h</span>yphenation</code> come first, then those of the
+            user's settings, so of two files of one name the directory
+            named first has it -- the order in which the engine itself
+            looks through the directories it is given.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Dictionaries</dt>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">--d</span>ictionary</code> names a language and a path
+            without ending; the user's settings add those of languages
+            the command line did not name.
+            <code class="function">dictionary</code> finds the language of the
+            request among <code class="property">languages</code>, takes the line
+            of the same number from <code class="property">dictionaries</code>,
+            and hands out that path with the ending asked for.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-server-systems" class="section">
+<h2 class="title"><span class="label">18.9. </span>One Source for Three Systems</h2>
+<p class="para"><span id="dev-server-systems-indexterm-1" class="indexterm"></span><span id="dev-server-systems-indexterm-2" class="indexterm"></span>The program is the same on macOS, Linux and Windows. Scaly has no
+      way to say <span class="quote">“on Windows”</span> in a source: there is no
+      conditional compilation, and what the compiler makes of a source
+      is the same for every system it is then built for. So what the
+      systems do differently is either asked while the program runs, or
+      it is not Scaly. The second kind is C, and a
+      program -- one file -- cannot bring C into its link; a package can.
+      <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost<wbr>.scaly</code> is
+      that package, and it has two C files,
+      <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host.c</code> for
+      macOS and Linux and
+      <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host_<wbr>windows.c</code>
+      for Windows. The Scaly tool takes the one whose name fits the
+      system it builds for. The program declares the five procedures
+      itself, as <code class="literal">extern</code>, beside what it asks of the C
+      library.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 36%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Procedure</th>
+<th class="entry" scope="col">macOS and Linux</th>
+<th class="entry" scope="col">Windows</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">dazy_host_<wbr>system</code><span id="dev-server-systems-indexterm-3" class="indexterm"></span></td>
+<td class="entry">1 or 2, by the compiler's own names for the
+              systems</td>
+<td class="entry">3</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_run</code></td>
+<td class="entry">a command run by <b class="command"><span class="nb">/b</span>in<span class="nb">/s</span>h</b>
+              (<code class="function">popen</code>), what it writes read</td>
+<td class="entry">the same by <b class="command">cmd.exe</b>, read as
+              bytes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_real</code><span id="dev-server-systems-indexterm-4" class="indexterm"></span></td>
+<td class="entry"><code class="function">realpath</code>: every link
+              followed</td>
+<td class="entry">the full path of something that is there, a short name
+              made the long one, <code class="literal">\</code> made
+              <code class="literal">/</code>, no slash at its end but for a
+              drive</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_<wbr>replace</code></td>
+<td class="entry"><code class="function">rename</code>, which lays a file in the
+              place of another</td>
+<td class="entry">a move that is told to replace: the system's
+              <code class="function">rename</code> refuses where a file of the new
+              name lies</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">dazy_host_<wbr>private</code></td>
+<td class="entry">the file made readable for its user alone</td>
+<td class="entry">nothing: what lies under a user's profile is that
+              user's</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Everything else that differs is decided while the program
+      runs. <code class="function">dialog_<wbr>command</code> and
+      <code class="function">dialog_here</code> ask
+      <code class="property">system</code>. <code class="function">kept_directory</code>
+      asks the environment, and the system only for
+      <code class="envar">APPDATA</code>. <code class="function">fonts_<wbr>of_<wbr>machine</code> does
+      not ask at all: it looks in the places of all three systems, and a
+      place that is not there lists nothing.
+      <code class="function">program_<wbr>folder</code>, which parts the program's own
+      path from its name, takes either sign between names, because that
+      path is the system's own answer.</p>
+</section>
+<section id="dev-server-must" class="section">
+<h2 class="title"><span class="label">18.10. </span>What Must Hold</h2>
+<section id="dev-server-compiled" class="section">
+<h3 class="title"><span class="label">18.10.1. </span>Nothing in the program is decided when it is compiled</h3>
+<p class="para"><span id="dev-server-compiled-indexterm-1" class="indexterm"></span>A release builds the program for six systems from the one
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>
+        (<a class="xref" href="dev-release.html">Chapter 24</a>), and no line of it can be for
+        one of them alone. A constant or a path that is right for the
+        system it was written on is therefore in the program of every
+        other system too. What differs is asked of
+        <code class="function">dazy_host_<wbr>system</code> at run time -- the record's
+        <code class="property">system</code> --, of the environment, or of the
+        file system. A change that needs a call one C library has and
+        another has not does not declare that call in
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>: the link fails on the
+        system that lacks it, and only there. It goes into the package
+        (<a class="xref" href="dev-server.html#dev-server-host-c">Section 18.10.2</a>). The suite of the program
+        runs against the unpacked archive on every system of a release,
+        which is what holds this; on a developer's machine nothing
+        does.</p>
+</section>
+<section id="dev-server-host-c" class="section">
+<h3 class="title"><span class="label">18.10.2. </span>What a system answers its own way has two C files, and the Windows one declares what it calls</h3>
+<p class="para"><span id="dev-server-host-c-indexterm-1" class="indexterm"></span>A new thing the systems answer differently is a procedure with
+        the same name and signature in
+        <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host.c</code> and
+        in
+        <code class="filename">packages/<wbr>dazyhost/<wbr>0.1.0/<wbr>dazyhost/<wbr>host_<wbr>windows.c</code>,
+        and one <code class="literal">extern</code> declaration in the program. A
+        count crosses as <code class="literal">unsigned long long</code>, an answer
+        that may fail as <code class="literal">long long</code> or
+        <code class="literal">int</code>: those are as wide on every system, which
+        <code class="literal">long</code> and <code class="literal">size_t</code> are not
+        between them. The Windows file includes no header. It declares
+        each function of the C library and of the system that it calls,
+        as the header would; so it can be compiled on a machine that has
+        no headers of Windows, with <b class="command">clang</b> and
+        <code class="option"><span class="nb">--t</span>arget=x86_64-<wbr>pc-<wbr>windows<span class="nb">-m</span>svc</code>, and a mistake
+        in it is seen before a release builds it. A call added there
+        without its declaration compiles nowhere.</p>
+</section>
+<section id="dev-server-slashes" class="section">
+<h3 class="title"><span class="label">18.10.3. </span>A path is said with a slash between its names, and Windows is asked nothing it reads otherwise</h3>
+<p class="para"><span id="dev-server-slashes-indexterm-1" class="indexterm"></span><span id="dev-server-slashes-indexterm-2" class="indexterm"></span>The program keeps, compares and prints every path with
+        <code class="literal">/</code> between its names, on every system: Windows
+        takes such a path, and <code class="function">dazy_host_real</code> hands
+        one back. The keys depend on it -- one directory must have one
+        path -- and so does every walk through a path that looks for the
+        byte 47. But <code class="function">safe_relative</code> and
+        <code class="function">reachable</code> know what a path means on a
+        system that reads it as it is written. Windows does not: a
+        <code class="literal">\</code> parts names too, a <code class="literal">:</code>
+        names a drive or a second stream of a file, a dot or a blank at
+        the end of a name is dropped, so that <code class="literal">.. </code> is
+        the directory above, and a short name such as
+        <code class="literal">GIT~1</code> is <code class="filename made">.git</code>.
+        <code class="function">as_written</code> refuses all four, and
+        <code class="function">guard</code> asks it for every request on Windows,
+        before any route. A check added to one handler instead would
+        leave the others open. <code class="filename">tests/<wbr>fresh.mjs</code> asks
+        such paths of the program on each system and expects no
+        answer.</p>
+</section>
+<section id="dev-server-guard" class="section">
+<h3 class="title"><span class="label">18.10.4. </span>Every route is behind guard, and every path of a directory is asked of reachable</h3>
+<p class="para"><span id="dev-server-guard-indexterm-1" class="indexterm"></span><code class="function">guard</code> is registered once, for the empty
+        prefix, so a new route is behind it without doing anything. The
+        rest is the handler's: it decodes the path
+        (<code class="function">percent_<wbr>decode</code>), asks
+        <code class="function">reachable</code>, and joins it to the directory
+        only then; a handler that changes something asks
+        <code class="function">may_write</code> first. A handler that derives a
+        second path from the first asks again --
+        <code class="function">pdf_write</code> asks
+        <code class="function">reachable</code> of the PDF's name as well as of
+        the document's, and <code class="function">file_move</code> of both its
+        paths. <code class="filename">tests/<wbr>app.mjs</code> begins with what the
+        server refuses: a name that begins with a dot, a path that climbs
+        out, a writing without the page's field or from another origin,
+        a request that names another host.</p>
+</section>
+<section id="dev-server-rooted" class="section">
+<h3 class="title"><span class="label">18.10.5. </span>A handler of a directory asks rooted, and its route has both forms</h3>
+<p class="para"><span id="dev-server-rooted-indexterm-1" class="indexterm"></span><code class="property">root</code> of the record is the directory named
+        at the start, and for a request with a key it is the wrong one. A
+        handler that reads <code class="literal">desk().root</code> works in every
+        test that starts the program with one directory and writes into
+        the first window's files from the second. A handler takes its
+        directory from <code class="function">rooted</code>, answers 404 where
+        that is empty -- a key that is none, or a program started without
+        a directory --, and is registered as
+        <code class="literal"><span class="nb">/x</span></code> and as
+        <code class="literal"><span class="nb">/d</span><span class="nb">/{</span>key}<span class="nb">/x</span></code>. <code class="filename">tests/<wbr>open.mjs</code>
+        holds two directories open at once, each reaching its own files
+        only, and a file made under one key not made in the
+        other.</p>
+</section>
+<section id="dev-server-threads" class="section">
+<h3 class="title"><span class="label">18.10.6. </span>The serving threads share nothing that changes but the files</h3>
+<p class="para"><span id="dev-server-threads-indexterm-1" class="indexterm"></span>Requests are served on several threads. The record is written
+        before they start; the one cell that changes afterwards,
+        <code class="varname">dialog_open</code>, is an atomic one. There is no
+        lock in the program, and a mutable global would not even be
+        shared. So a new thing the program must remember from one request
+        to the next goes into a file, as the directories opened last do,
+        or it is derived whenever it is asked, as the keys are. The same
+        holds between two programs: what one wrote, the other reads from
+        the file.</p>
+</section>
+<section id="dev-server-key" class="section">
+<h3 class="title"><span class="label">18.10.7. </span>The key of a directory is counted from its path and from nothing else</h3>
+<p class="para"><span id="dev-server-key-indexterm-1" class="indexterm"></span>An address with a key in it is kept outside the program: in
+        the browser's history, in a bookmark, and by the page, which
+        keeps under the key what this browser remembers of a directory
+        (<a class="xref" href="dev-app-page.html#dev-app-page-memory">Section 19.16</a>). All of it holds only
+        while the same path gives the same key, in every program and
+        after every start. A change to <code class="function">key_of</code>
+        breaks every such address at once; a key that depended on
+        anything of the run -- a counter, the time, the secret -- would
+        break them with every start. For the same reason a path reaches
+        <code class="function">key_of</code> only as
+        <code class="function">directory_<wbr>named</code> returned it.
+        <code class="filename">tests/<wbr>open.mjs</code> opens a directory twice and
+        expects the same key.</p>
+</section>
+<section id="dev-server-turn" class="section">
+<h3 class="title"><span class="label">18.10.8. </span>What is kept by reading it first is written in a turn</h3>
+<p class="para"><span id="dev-server-turn-indexterm-1" class="indexterm"></span><span id="dev-server-turn-indexterm-2" class="indexterm"></span><code class="function">remembered</code> reads the list, changes it and
+        writes it again. Of two programs started together both had read
+        it before either wrote; the second laid its list over the
+        first's, and the first's directory was gone. So the list has a
+        turn: a directory
+        <code class="filename made">directories.turn</code> beside it,
+        made with <code class="function">mkdir</code>, which a system does for one
+        of two that ask at once. The other waits, five milliseconds at a
+        time, and reads what the first wrote:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> turn kept_file(<span class="s">"directories.turn"</span>)
+<span class="k">var</span> mine mkdir(turn.to_c_string(), <span class="n">448</span>) = <span class="n">0</span>
+<span class="k">var</span> waited <span class="n">0</span>
+<span class="k">while</span> mine = <span class="n">false</span> <span class="k">and</span> waited &#60; <span class="n">400</span>
+{
+    scaly_eio_sleep_us(<span class="n">5000</span>)
+    waited := waited + <span class="n">1</span>
+    mine := mkdir(turn.to_c_string(), <span class="n">448</span>) = <span class="n">0</span>
+}
+<span class="k">let</span> all last_read()</code></pre>
+<p class="para"> The new list is written
+        beside the old one and laid in its place
+        (<code class="function">dazy_host_<wbr>replace</code>), so that whoever reads
+        it reads one or the other, whole; then the turn is given back
+        with <code class="function">rmdir</code>. A turn left by a program that
+        ended with it is passed over after two seconds. Whatever else
+        comes to be written in the configuration directory by reading it
+        first takes the same turn and gives it back.
+        <code class="function">directory_made</code>, which makes the
+        configuration directory, looks again where making it fails:
+        another program may have made it meanwhile.
+        <code class="filename">tests/<wbr>open.mjs</code> starts six programs at the
+        same moment, five times, and holds that every directory is among
+        those opened last, once, and that nothing lies in the
+        configuration directory but
+        <code class="filename made">directories</code>,
+        <code class="filename made">instance</code> and
+        <code class="filename made">settings.json</code>.</p>
+</section>
+<section id="dev-server-instance" class="section">
+<h3 class="title"><span class="label">18.10.9. </span>The file with the secret is the user's alone before anything is in it</h3>
+<p class="para"><span id="dev-server-instance-indexterm-1" class="indexterm"></span><code class="filename made">instance</code> is written empty,
+        made private (<code class="function">dazy_host_<wbr>private</code>), and only
+        then filled: written in one step it would hold the secret for a
+        moment with the rights a new file has. Only a program without
+        <code class="option"><span class="nb">--p</span>ort</code> writes it, and only that one is asked by
+        a later <b class="command">dazy</b>; a program with a port of its
+        own must not take the place of the one that runs.
+        <code class="filename">tests/<wbr>open.mjs</code> reads the file's mode and
+        starts a program with a port beside one without.</p>
+</section>
+<section id="dev-server-writes" class="section">
+<h3 class="title"><span class="label">18.10.10. </span>A file that is there is written only as that file, and one is made only where none lies</h3>
+<p class="para"><span id="dev-server-writes-indexterm-1" class="indexterm"></span><span id="dev-server-writes-indexterm-2" class="indexterm"></span><span id="dev-server-writes-indexterm-3" class="indexterm"></span>The three writing handlers do not overlap:
+        <code class="function">file_write</code> answers 404 where no file is,
+        <code class="function">file_new</code> and
+        <code class="function">file_move</code> answer 409 where one is. The page
+        is built on that. It saves a file by writing over what it read,
+        and takes a refusal of <code class="literal"><span class="nb">/n</span>ew</code> as the sign that
+        another hand made a file of that name, which it then leaves
+        alone (<a class="xref" href="dev-app-page.html#dev-app-page-texts">Section 19.5</a>). A route that writes
+        whether or not a file lies there would take that sign away, and a
+        route that removes a file would make the page able to lose what
+        it cannot bring back. The one handler that may write over a file
+        without having read it is <code class="function">pdf_write</code>, and it
+        chooses the name itself.</p>
+</section>
+<section id="dev-server-secret" class="section">
+<h3 class="title"><span class="label">18.10.11. </span>A request that changes something carries the page's field, and a path is taken only with the secret</h3>
+<p class="para"><span id="dev-server-secret-indexterm-1" class="indexterm"></span>Two things a page of another site must not be able to do are
+        to write a file and to name a path. The first is refused by
+        <code class="function">may_write</code> in every handler registered with
+        <code class="literal">put</code>; a new one asks it in its first line. The
+        second is refused in <code class="function">directory_open</code>, the
+        only place where a path comes from outside: the secret must be
+        the run's own, it must not be empty, and the request must have no
+        <code class="literal">Origin</code>. A new way to hand the program a path
+        of the machine -- a file to import, a directory of fonts -- is
+        held to the same three conditions.
+        <code class="filename">tests/<wbr>open.mjs</code> asks without the secret,
+        with another, with the right one from a page, and with the
+        secret of another program.</p>
+</section>
+<section id="dev-server-listed" class="section">
+<h3 class="title"><span class="label">18.10.12. </span>Of the machine nothing is read but a file of a list made at the start</h3>
+<p class="para"><span id="dev-server-listed-indexterm-1" class="indexterm"></span>Fonts, patterns and dictionaries lie outside every open
+        directory, so <code class="function">reachable</code> does not protect
+        what is around them. The handlers take no path at all: a font is
+        asked for by a number, a file of patterns by a name that must be
+        one of the list's, a dictionary by a language that must be one
+        of those the program was started with. Each then hands out the
+        path it has in the record. A route that joined a name of the
+        request to a directory of the machine would read whatever lies
+        there. And because a font is a number, the list must not change
+        while the program runs: the page asks for the list once and for
+        the files by their places in it afterwards.
+        <code class="filename">tests/<wbr>app.mjs</code> asks for a font beyond the
+        list, for a file of patterns the list has not, and for a
+        dictionary of a language that was not named.</p>
+</section>
+<section id="dev-server-dialog" class="section">
+<h3 class="title"><span class="label">18.10.13. </span>The system's dialog waits on a thread of its own, and one at a time</h3>
+<p class="para"><span id="dev-server-dialog-indexterm-1" class="indexterm"></span>The dialog waits for the user, perhaps for minutes.
+        <code class="function">command_said</code> therefore runs its command
+        through <code class="function">command_<wbr>worker</code> on a thread of its
+        own (<code class="literal">Io.offload</code>), and the program answers
+        other requests meanwhile -- the page that asked goes on looking
+        for changed files. <code class="varname">dialog_open</code> lets one dialog
+        be open; a second request is answered 409 and the page says so.
+        Another command that may take long is run the same way, never
+        directly in a handler.</p>
+</section>
+<section id="dev-server-beside" class="section">
+<h3 class="title"><span class="label">18.10.14. </span>The program finds its page and its version beside itself</h3>
+<p class="para"><span id="dev-server-beside-indexterm-1" class="indexterm"></span><span id="dev-server-beside-indexterm-2" class="indexterm"></span>Started without <code class="option"><span class="nb">--p</span>age</code>, the program takes
+        the directory <code class="filename made">page</code> beside its
+        own file (<code class="function">program_<wbr>folder</code>), and
+        <code class="option"><span class="nb">--v</span>ersion</code> prints the first line of the file
+        <code class="filename made">VERSION</code> there, which an archive
+        of a release has. Two things rest on it. The starter on Windows
+        is the program's name and nothing else, and an installer starts
+        the program with <code class="option"><span class="nb">--v</span>ersion</code> before it puts
+        anything in place (<a class="xref" href="dev-release.html">Chapter 24</a>). So
+        <code class="option"><span class="nb">--v</span>ersion</code> must answer without a page, without a
+        port and without writing anything: it is handled before the
+        usage is checked and before the configuration directory is
+        touched. <code class="filename">tests/<wbr>fresh.mjs</code> holds both against
+        an installed program.</p>
+</section>
+<section id="dev-server-started" class="section">
+<h3 class="title"><span class="label">18.10.15. </span>The directory a program was started with is open there, whatever became of the list</h3>
+<p class="para">The list is shared by every program of the user and holds
+        twenty paths; a program that runs for a day may find its own
+        directory pushed off it. <code class="function">root_of</code> therefore
+        answers the key of the directory named at the start from the
+        record, before it reads the list, and
+        <code class="function">desk_said</code> puts that directory first where
+        the list has lost it. Without that a page would say <span class="quote">“no
+        directory”</span> for the one it is working in.
+        <code class="filename">tests/<wbr>open.mjs</code> starts a program, overwrites
+        the list, and asks.</p>
+</section>
+<section id="dev-server-page-files" class="section">
+<h3 class="title"><span class="label">18.10.16. </span>What the page brings is a file under the page's directory, and has no route</h3>
+<p class="para"><span id="dev-server-page-files-indexterm-1" class="indexterm"></span>The handbooks came into the application without a line of
+        <code class="filename">app<span class="nb">/s</span>erve<wbr>.scaly</code>: the build lays them
+        under the page's directory, and the route that hands out the
+        page's modules hands them out. That is the way for everything
+        that is the same for every directory and every user -- the
+        outfit went the same way before. A handler written for such a
+        thing would be a second place that takes a path from a request
+        and must refuse the wrong ones, and one more thing to prove
+        on three systems; <code class="function">page_file</code> is behind
+        <code class="function">guard</code> already, reads only, and knows no
+        directory that is open.</p>
+<p class="para">Three things follow for whoever lays something new there. A
+        directory of the page must not have the first name of a route
+        -- <code class="literal">file</code>, <code class="literal">new</code>,
+        <code class="literal">d</code>, <code class="literal">fonts</code> and the others
+        of the table --, since the route is asked first and the files
+        would never be reached. And the page's directory and an open
+        directory are two things with paths that may look alike: a
+        file <code class="filename made">help<span class="nb">/i</span>ndex.html</code> of a
+        directory that is open is that directory's, read under
+        <code class="literal"><span class="nb">/f</span>ile<span class="nb">/h</span>elp/<wbr>index.html</code>, and
+        <code class="literal"><span class="nb">/h</span>elp<span class="nb">/i</span>ndex.html</code> is the page's. And no
+        file is laid there whose name is that of another file with
+        <code class="filename made">.br</code> or
+        <code class="filename made">.gz</code> behind it, unless it is
+        that file, packed: a browser is given it in the other's place
+        (<a class="xref" href="dev-server.html#dev-server-serve-file">Section 18.3</a>).
+        <code class="filename">tests/<wbr>help.mjs</code> starts the program at a
+        directory that has such a file and asks for both; it also
+        holds the types the handbooks are handed out with, and that a
+        path which climbs out of them is not answered.</p>
+</section>
+<section id="dev-server-config-tests" class="section">
+<h3 class="title"><span class="label">18.10.17. </span>Whatever starts the program for a test names the configuration directory and the dialog's answer</h3>
+<p class="para"><span id="dev-server-config-tests-indexterm-1" class="indexterm"></span><span id="dev-server-config-tests-indexterm-2" class="indexterm"></span>A program started without <code class="envar">XDG_CONFIG_HOME</code>
+        writes into the configuration directory of whoever runs the
+        test: its directory comes onto that person's list, and without
+        <code class="option"><span class="nb">--p</span>ort</code> it asks, or replaces, the program that
+        person has running. And <code class="literal">PUT <span class="nb">/o</span>pen</code> without
+        <code class="envar">DAZY_DIALOG</code> opens the real dialog and waits for a
+        click that never comes. <code class="filename">tests/<wbr>app.sh</code>,
+        <code class="filename">tests/<wbr>open.mjs</code>,
+        <code class="filename">tests/<wbr>outfit.mjs</code>,
+        <code class="filename">tests/<wbr>help.mjs</code> and
+        <code class="filename">tests/<wbr>fresh.mjs</code> each set the first to a
+        directory of their own -- on Windows <code class="envar">APPDATA</code>
+        where the test is about where things are kept --, and
+        <code class="filename">tests/<wbr>open.mjs</code> takes
+        <code class="envar">DAZY_DIALOG</code> out of the environment of every
+        program it does not give it to. A new test does the same.</p>
+</section>
+</section>
+<section id="dev-server-tests" class="section">
+<h2 class="title"><span class="label">18.11. </span>The Tests That Hold It</h2>
+<p class="para"><span id="dev-server-tests-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>app.sh</code> builds the application, or
+      takes the one <code class="envar">DAZY_APP</code> names, starts the program at
+      a copy of <code class="filename">tests<span class="nb">/d</span>ata/</code> with fonts, patterns and
+      a dictionary of the test's own, and runs four files under node.
+      None of them needs a browser: each asks the program as the page
+      does, through the page's own module
+      <code class="filename">app<span class="nb">/p</span>age/<wbr>desk.mjs</code>, and as a program in a
+      terminal does. <a class="xref" href="dev-testing.html">Chapter 3</a> says what the suite
+      needs and how long it runs.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>app.mjs</code><span id="dev-server-tests-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What the server refuses; the fonts and the files of
+            patterns it was started with, listed and read, the file of a
+            name taken from the directory named first; a file written,
+            made and named anew, and none of the three where it must not
+            be; the PDF in pieces, and for no document that is not
+            there. The larger part of the file holds the page's side of
+            saving (<a class="xref" href="dev-app-page.html#dev-app-page-tests">Section 19.18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>open.mjs</code><span id="dev-server-tests-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Starts the program itself, several times: without a
+            directory, with a second one, from a
+            <span class="quote">“terminal”</span>, with a port of its own. It holds
+            the keys, the list of the directories opened last, the
+            dialog through its stand-in, the secret, the settings of a
+            directory, the dictionaries of the user's settings, and the
+            turn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>outfit.mjs</code><span id="dev-server-tests-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The outfit laid into a directory through
+            <code class="literal"><span class="nb">/n</span>ew</code> and <code class="literal"><span class="nb">/f</span>ile</code>; of the
+            program it holds that these two routes are enough, and that
+            the configuration directory has nothing new in it
+            afterwards.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>help.mjs</code><span id="dev-server-tests-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The handbooks handed out from the page's directory: a
+            page, the style sheet and the scripts each as what it is,
+            a path that climbs out not answered, a file of the same
+            name in the open directory still that directory's. The
+            rest of the file is the page's side
+            (<a class="xref" href="dev-app-page.html#dev-app-page-tests">Section 19.18</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tests/<wbr>fresh.mjs</code><span id="dev-server-tests-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Not part of <code class="filename">tests/<wbr>app.sh</code>: the
+            program as an installer left it, on a machine that has built
+            nothing. <code class="option"><span class="nb">--v</span>ersion</code>, a start at an empty
+            directory without a port, the page, its modules and its
+            handbooks fetched, a path the system would read otherwise than it is written
+            refused, a book begun, saved and written as a PDF, and what
+            the program kept lying where this system keeps such things.
+            A release runs it on every system
+            (<a class="xref" href="dev-release.html">Chapter 24</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-app.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. The Application</span></a><a rel="next" class="next" href="dev-app-page.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. The Application's Page</span></a></nav>
+</footer>
+</body>
+</html>
