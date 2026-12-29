@@ -163,9 +163,14 @@ if [ -n "${SET_PDFS:-}" ]; then
   case "$SET_PDFS" in .) at="" ;; */) at="$SET_PDFS" ;; *) at="$SET_PDFS/" ;; esac
   pdfs="(define %book-pdfs% \"$at\") (define %book-pdf-prefix% \"$prefix\")"
 fi
-( cd "$W/docs" && "$DAZZLE" -t sgml-html -V "(define %html-dir% \"$out\")" ${pdfs:+-V "$pdfs"} "$@" -d dsssl/scaly-html.dsl docbook/xml.dcl "$document" ) > "$W/said" 2>&1 \
+# (into a directory beside the document, named from there: a path in a
+# definition is a string to the shell of a Windows system, which hands an
+# absolute one on as it is, and the engine there knows no /tmp)
+mkdir "$W/pages"
+( cd "$W/docs" && "$DAZZLE" -t sgml-html -V "(define %html-dir% \"../pages\")" ${pdfs:+-V "$pdfs"} "$@" -d dsssl/scaly-html.dsl docbook/xml.dcl "$document" ) > "$W/said" 2>&1 \
   || { head -12 "$W/said" >&2; fail "the pages are not written"; }
 heard "the pages"
+cp -R "$W/pages/." "$out/" || fail "the pages are not laid into $out"
 for f in index.html dazy.css dazy-search.js dazy-index.js; do
   [ -s "$out/$f" ] || fail "no $f among the pages"
 done
