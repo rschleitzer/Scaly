@@ -64,12 +64,13 @@
 <li class="section"><a href="dev-print.html#dev-print-marks"><span class="label">21.6. </span>What Must Hold: Paragraphs, Modes and the Places of an Editor</a><ol>
 <li class="section"><a href="dev-print.html#dev-print-own-paragraph"><span class="label">21.6.1. </span>Every Element That Takes Text Makes Its Own Paragraph or Its Own Piece of a Line</a></li>
 <li class="section"><a href="dev-print.html#dev-print-no-paragraph"><span class="label">21.6.2. </span>An Element That Holds Paragraphs Makes None in Its Own Rule</a></li>
-<li class="section"><a href="dev-print.html#dev-print-mode-default"><span class="label">21.6.3. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</a></li>
-<li class="section"><a href="dev-print.html#dev-print-again-rule"><span class="label">21.6.4. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</a></li>
-<li class="section"><a href="dev-print.html#dev-print-pages-end"><span class="label">21.6.5. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</a></li>
-<li class="section"><a href="dev-print.html#dev-print-nothing-stops"><span class="label">21.6.6. </span>Nothing the Document Type Takes Stops the Engine</a></li>
-<li class="section"><a href="dev-print.html#dev-print-listing-table"><span class="label">21.6.7. </span>Numbers and Marks Beside a Listing Are a Table of One Row</a></li>
-<li class="section"><a href="dev-print.html#dev-print-wrap-char"><span class="label">21.6.8. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</a></li>
+<li class="section"><a href="dev-print.html#dev-print-block-in-line"><span class="label">21.6.3. </span>A Block Is Not Processed Inside the Paragraph of What Holds It</a></li>
+<li class="section"><a href="dev-print.html#dev-print-mode-default"><span class="label">21.6.4. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</a></li>
+<li class="section"><a href="dev-print.html#dev-print-again-rule"><span class="label">21.6.5. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</a></li>
+<li class="section"><a href="dev-print.html#dev-print-pages-end"><span class="label">21.6.6. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</a></li>
+<li class="section"><a href="dev-print.html#dev-print-nothing-stops"><span class="label">21.6.7. </span>Nothing the Document Type Takes Stops the Engine</a></li>
+<li class="section"><a href="dev-print.html#dev-print-listing-table"><span class="label">21.6.8. </span>Numbers and Marks Beside a Listing Are a Table of One Row</a></li>
+<li class="section"><a href="dev-print.html#dev-print-wrap-char"><span class="label">21.6.9. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-print.html#dev-print-pages"><span class="label">21.7. </span>What Must Hold: Pages, Keeps and Columns</a><ol>
@@ -285,7 +286,7 @@
         <code class="function">short-<wbr>title-<wbr>again</code>. In that mode a title is
         its content, a footnote, an index term, an anchor and a remark
         are nothing, and a reference is a short text that resolves
-        nothing further. <a class="xref" href="dev-print.html#dev-print-again-rule">Section 21.6.4</a> says what
+        nothing further. <a class="xref" href="dev-print.html#dev-print-again-rule">Section 21.6.5</a> says what
         each of these prevents.</p>
 </section>
 </section>
@@ -631,18 +632,70 @@
         (<a class="xref" href="dev-print.html#dev-print-lines">Section 21.2.1</a>): a paragraph made while a
         node is processed in a mode is a line of the page and nobody's
         paragraph.</p>
-<p class="para">No test of the repository catches a new such rule: the
-        document is set, every text has its place, and the editor's test
-        types into paragraphs that are still there. The check is by
-        hand, and short. Set a document that uses the element with
-        <code class="option"><span class="nb">-t c</span>anvas</code> <code class="option"><span class="nb">--o</span>rigins</code> and look at
-        the mark of the element among the <code class="literal">marks</code> of
-        its page: the fourth number is 1 where a paragraph was made for
-        it, and for an element that is not in
-        <code class="code">%text<span class="nb">-e</span>lements%</code> it must be 0.</p>
+<p class="para"><span id="dev-print-no-paragraph-indexterm-1" class="indexterm"></span>Held by <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>paragraphs.py</code>,
+        which <code class="filename">docbook/<wbr>tests/<wbr>run.sh</code> runs over the
+        document made for every element and over the documents of
+        <code class="filename">docbook/<wbr>tests/</code>. It sets each with
+        <code class="option"><span class="nb">-t c</span>anvas</code> <code class="option"><span class="nb">--o</span>rigins</code> and looks
+        at the marks of the pages: the fourth number of a mark is 1 where
+        a paragraph was made for the element. That number alone does not
+        say a rule is wrong, and the check tells four cases apart for an
+        element that is not in <code class="code">%text<span class="nb">-e</span>lements%</code>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Its paragraph has no line of any height. That is the
+            place at the open end of a sequence of pages
+            (<a class="xref" href="dev-print.html#dev-print-pages-end">Section 21.6.6</a>), made in the rule of
+            a chapter, a book, an index. Nothing is set and nothing is
+            wrong.</p>
+</li>
+<li class="listitem"><p class="para">Its paragraph has a line, and nothing in the element has
+            a paragraph of its own. An author, a copyright and a synopsis
+            are a line of their own elements, and that line is their
+            paragraph.</p>
+</li>
+<li class="listitem"><p class="para">Its paragraph has a line, something in the element has a
+            paragraph of its own, and the mark of one of its elements
+            stands in that line. The line is made of the element's own
+            elements, and a block stands beside it: a synopsis that also
+            holds a block of information, an equation with a caption.</p>
+</li>
+<li class="listitem"><p class="para">Its paragraph has a line that holds nothing of the
+            element, and something in it has a paragraph of its own. That
+            is the line written into the rule of an element that holds
+            paragraphs, and the check fails with the element's name.</p>
+</li>
+</ul>
+</div>
+<p class="para">The check fails for one thing more, whatever the element: a
+        line of a paragraph of something in it stands between two lines
+        of its own paragraph. Then a block was processed inside the
+        paragraph of what holds it.
+        <a class="xref" href="dev-print.html#dev-print-block-in-line">Section 21.6.3</a> is the case that was
+        found so.</p>
+</section>
+<section id="dev-print-block-in-line" class="section">
+<h3 class="title"><span class="label">21.6.3. </span>A Block Is Not Processed Inside the Paragraph of What Holds It</h3>
+<p class="para"><span id="dev-print-block-in-line-indexterm-1" class="indexterm"></span><span id="dev-print-block-in-line-indexterm-2" class="indexterm"></span>The rule of an equation makes one paragraph, in the middle of
+        the measure, for the formula and the number behind it
+        (<code class="function">displayed-<wbr>equation</code> in
+        <code class="filename">docbook/<wbr>dsssl/<wbr>math.dsl</code>). An equation may
+        also hold a <code class="tag">caption</code>, and a caption holds paragraphs.
+        Processed with the formula, those paragraphs were set inside the
+        equation's line: in the middle as the formula is, and the number
+        stood alone on a line behind them. To the editor the caption's
+        paragraphs lay inside the paragraph of the equation. The caption
+        is therefore left out of that paragraph and processed behind it,
+        where its paragraphs are paragraphs of the page. A rule that
+        makes a paragraph for the line of an element processes in it
+        only what stands in a line; what the element holds beyond that
+        is processed before or behind the paragraph. Held by
+        <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>paragraphs.py</code> with the
+        equation of <code class="filename">docbook/<wbr>tests/<wbr>blocks.xml</code> that
+        has a caption of two paragraphs.</p>
 </section>
 <section id="dev-print-mode-default" class="section">
-<h3 class="title"><span class="label">21.6.3. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</h3>
+<h3 class="title"><span class="label">21.6.4. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</h3>
 <p class="para">The <code class="literal">default</code> rule of such a mode catches
         every node processed in the mode, the children too. A line the
         stylesheet writes that holds something of the document must
@@ -660,7 +713,7 @@
         line that is set in one.</p>
 </section>
 <section id="dev-print-again-rule" class="section">
-<h3 class="title"><span class="label">21.6.4. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</h3>
+<h3 class="title"><span class="label">21.6.5. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</h3>
 <p class="para">Three things go wrong where a title is shown again by
         processing it as it is:</p>
 <div class="itemizedlist">
@@ -695,7 +748,7 @@
         page of the heading, and not with the line of the contents.</p>
 </section>
 <section id="dev-print-pages-end" class="section">
-<h3 class="title"><span class="label">21.6.5. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</h3>
+<h3 class="title"><span class="label">21.6.6. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</h3>
 <p class="para"><span id="dev-print-pages-end-indexterm-1" class="indexterm"></span><span id="dev-print-pages-end-indexterm-2" class="indexterm"></span><span id="dev-print-pages-end-indexterm-3" class="indexterm"></span>The engine says where an element without content stands when
         the next thing is put on the page, and makes a page only for what
         has a place on one. An empty paragraph at the very end of a
@@ -743,7 +796,7 @@
         content must show a place for each.</p>
 </section>
 <section id="dev-print-nothing-stops" class="section">
-<h3 class="title"><span class="label">21.6.6. </span>Nothing the Document Type Takes Stops the Engine</h3>
+<h3 class="title"><span class="label">21.6.7. </span>Nothing the Document Type Takes Stops the Engine</h3>
 <p class="para"><span id="dev-print-nothing-stops-indexterm-1" class="indexterm"></span>A stylesheet may refuse a document the DTD takes: it can
         call <code class="code">error</code>, divide by a number that is none, ask the
         first child of an element that has none. For a formatter that
@@ -772,7 +825,7 @@
         again.</p>
 </section>
 <section id="dev-print-listing-table" class="section">
-<h3 class="title"><span class="label">21.6.7. </span>Numbers and Marks Beside a Listing Are a Table of One Row</h3>
+<h3 class="title"><span class="label">21.6.8. </span>Numbers and Marks Beside a Listing Are a Table of One Row</h3>
 <p class="para"><span id="dev-print-listing-table-indexterm-1" class="indexterm"></span>A stylesheet cannot go through a listing line by line and
         set each with its number: the text of the listing is the
         document's and must stay one paragraph of its element, or it
@@ -790,7 +843,7 @@
         without numbers.</p>
 </section>
 <section id="dev-print-wrap-char" class="section">
-<h3 class="title"><span class="label">21.6.8. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</h3>
+<h3 class="title"><span class="label">21.6.9. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</h3>
 <p class="para">The sign at the end of a broken line
         (<code class="code">%verbatim-<wbr>wrap<span class="nb">-c</span>har%</code>,
         <code class="code">%name<span class="nb">-w</span>rap<span class="nb">-c</span>har%</code>) is the not sign, U+00AC. A nicer
@@ -1183,6 +1236,11 @@
 <tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>places.py</code></td>
 <td class="entry">every element that takes text has a place, empty and
               filled; once more with index terms shown</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>paragraphs.py</code></td>
+<td class="entry">no paragraph is made in the rule of an element that
+              holds paragraphs, and none is set inside the line of what
+              holds it</td>
 </tr>
 <tr class="row"><td class="entry"><code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>core.py</code> with
               <code class="filename">docbook/<wbr>tests/<wbr>sheets/<wbr>core.xml</code></td>

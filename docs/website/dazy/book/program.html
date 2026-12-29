@@ -145,13 +145,23 @@
 </div>
 </dl>
 </div>
+<p class="para"><span id="program-arguments-indexterm-11" class="indexterm"></span>An option the program does not know is not taken for the
+      name of a directory, and neither is one that lacks what it names,
+      <code class="option"><span class="nb">--p</span>ort</code> with nothing behind it. The program says
+      which it is, says how it is started, and ends with the status 2;
+      nothing is opened:</p>
+<pre class="screen">
+<samp class="computeroutput">dazy: --prot is no option
+usage: dazy-serve [--port n] ...</samp></pre>
+<p class="para">A directory whose own name begins with two hyphens is named
+      with a path: <code class="literal">.<span class="nb">/--d</span>rafts</code>.</p>
 <p class="para">The program itself is <b class="command">dazy<span class="nb">-s</span>erve</b>
       (<code class="filename">dazy<span class="nb">-s</span>erve.exe</code> on Windows);
       <b class="command">dazy</b> is a starter of a few lines that calls it
       with its page (<code class="filename">dazy.cmd</code> on Windows), and
       takes the same arguments.</p>
 <p class="para">The program prints the address to open and runs until it is
-      stopped:<span id="program-arguments-indexterm-11" class="indexterm"></span></p>
+      stopped:<span id="program-arguments-indexterm-12" class="indexterm"></span></p>
 <pre class="screen">
 <samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
 <section id="program-running" class="section">
@@ -309,6 +319,12 @@
 <li class="listitem"><p class="para">It reaches the files under a directory that is open, by
           paths that do not climb out of it, and nothing whose name, or
           the name of a directory above it, begins with a dot.</p>
+</li>
+<li class="listitem"><p class="para">A file is handed to the page as itself. A file of the
+          same name with <code class="filename">.gz</code> or
+          <code class="filename">.br</code> behind it, lying beside it, is
+          another file of your directory and never stands in for
+          it.</p>
 </li>
 <li class="listitem"><p class="para">On Windows it refuses a request whose path that system
           would read otherwise than it is written: one with a backslash

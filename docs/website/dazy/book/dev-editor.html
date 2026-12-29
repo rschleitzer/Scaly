@@ -174,8 +174,9 @@
           sets it with what the engine kept.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">The whole document.</em> Everything else,
-          and whatever the engine answered <code class="literal">'whole'</code>
-          to.</p>
+          and whatever the engine did not answer with the status 0:
+          <code class="literal">'whole'</code>, or anything else its run ended
+          with (<a class="xref" href="dev-engine.html#dev-engine-not-zero">Section 10.4.10</a>).</p>
 </li>
 </ol>
 </div>
@@ -880,6 +881,25 @@
         the same; code that only wants "did the step leave the
         paragraph" compares the blocks and does not look at
         <code class="property">crossed</code> at all.</p>
+<p class="para"><span id="dev-editor-white-indexterm-1" class="indexterm"></span><span id="dev-editor-white-indexterm-2" class="indexterm"></span><code class="methodname">Editor<wbr>.erase</code> is such a reader. The
+        Backspace key at the beginning of an item takes the item out of
+        its list, at the beginning of a heading its section goes, at the
+        beginning of a term its entry; and "the beginning" is known by a
+        step back that crossed 0x0A. A step back over a line end with
+        nothing behind it -- the last line of a paragraph in a file that
+        is not indented, or a line end right before an element in a
+        line -- crosses the same number, and read alone it took the
+        item out of its list where a line end was to go. So the editor
+        asks <code class="methodname">Editor.#left</code> first: the step left
+        the paragraph only where the paragraph of the place it came from
+        is not among what the caret is in now. The walk up, and not a
+        comparison of two blocks, is for the step that goes
+        <em class="emphasis">into</em> a paragraph inside the paragraph, a
+        footnote's: there the two blocks differ and nothing was left.
+        Held by <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>, which puts a
+        line end into the first paragraph of an item, into a heading
+        and into a term, takes it away with the Backspace key and then
+        presses the key at the beginning.</p>
 <p class="para">Finding text has the same problem from the other side: a
         blank of the text looked for stands for a run of white space of
         the document. That is the core's

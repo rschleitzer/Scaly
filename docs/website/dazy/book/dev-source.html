@@ -636,11 +636,29 @@
 </li>
 </ul>
 </div>
-<p class="para">A line end that is new in a text is written by the tree as one
-      line feed, whatever the other lines of the file end with; only the
-      lines the writer breaks itself around elements
-      (<code class="methodname">Source.line</code>) follow the file
-      (<code class="property">unit_crlf</code>). And nothing here reads a file
+<p class="para"><span id="dev-source-anew-indexterm-2" class="indexterm"></span><span id="dev-source-anew-indexterm-3" class="indexterm"></span>A line end that is new in a text is written as the lines of
+      its file end. The tree writes one line feed for it
+      (<code class="methodname">Tree.write_text</code>), and in a file whose
+      lines end in two characters that line was the one line of the
+      file that ended otherwise -- to a comparison of two versions a
+      change of its own, and to an editor of text a file of mixed line
+      ends. <code class="methodname">Source<wbr>.fresh</code> therefore asks
+      <code class="methodname">Source<wbr>.two_<wbr>ended</code> of the file it writes
+      into, which looks at how the first line of that file ends, and
+      writes a carriage return before every line feed the tree wrote
+      where the answer is yes. A file without a line end, and one that
+      was not read (a file that came in), is asked of the document's
+      own file. The tree writes a line feed for nothing but a line
+      end -- one that is no line end is a reference --, so no other
+      character is touched. The lines the writer breaks itself around
+      elements (<code class="methodname">Source.line</code>) follow the file
+      too, by a question of their own
+      (<code class="property">unit_crlf</code>: how the line before the unit
+      ends). <code class="filename">tests/<wbr>web/<wbr>files.mjs</code> holds both: a
+      line end that comes into a paragraph, and an element of two
+      lines that comes in, each in a file of two-character line ends
+      and in one of single ones, with the line ends of the written
+      file counted. And nothing here reads a file
       that is not UTF-8: such a document is not held at all.</p>
 </section>
 <section id="dev-source-calls" class="section">

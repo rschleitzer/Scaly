@@ -84,6 +84,7 @@
 <li class="section"><a href="dev-session.html#dev-session-slots"><span class="label">7.13.24. </span>Slots 5, 6 and 7 are the session's while one of its commands runs</a></li>
 <li class="section"><a href="dev-session.html#dev-session-file-named"><span class="label">7.13.25. </span>Whether a file is the document's is asked by its name from where the document lies</a></li>
 <li class="section"><a href="dev-session.html#dev-session-rename"><span class="label">7.13.26. </span>rename drops the attributes, renamed keeps them, and both tell the session that the new name makes a paragraph</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tab-loose"><span class="label">7.13.27. </span>The Tab key leads out of every cell it leads into</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>The Tests That Hold It</a></li>
@@ -1415,6 +1416,21 @@ touch_any()</code></pre>
         <code class="methodname">Session<wbr>.selected</code> both do. A reader that
         does not ask takes the line ends of a paragraph written by hand
         for the ends of paragraphs.</p>
+<p class="para"><span id="dev-session-boundary-indexterm-3" class="indexterm"></span><code class="methodname">Session<wbr>.move_on</code> is the third reader, for
+        a step by a word. It passes the boundary of two paragraphs and
+        then stops, and it took the line feed of a line end for that
+        boundary: a word step back from the first word of a line rested
+        between the two characters of the line end before it, and the
+        word taken away from there left a lone carriage return in the
+        file. It asks the blocks now, at the step that begins the walk
+        and at every step in it. Held by
+        <code class="methodname">Check<wbr>.test_<wbr>word_<wbr>over_<wbr>a_<wbr>line_end</code>: a
+        paragraph of two lines, a word step back and forward over the
+        line end, and the step at the boundary of two paragraphs, which
+        is the boundary alone as before.
+        The editor's own reader of the same number is
+        <code class="methodname">Editor.#left</code>
+        (<a class="xref" href="dev-editor.html#dev-editor-white">Section 12.6.7</a>).</p>
 </section>
 <section id="dev-session-found-run" class="section">
 <h3 class="title"><span class="label">7.13.11. </span>A match never begins inside a run of white space</h3>
@@ -1660,6 +1676,28 @@ touch_any()</code></pre>
         taken back comes to stand beside the paragraph.
         <span id="dev-session-rename-indexterm-3" class="indexterm"></span><code class="function">test_list_<wbr>names</code> holds it.</p>
 </section>
+<section id="dev-session-tab-loose" class="section">
+<h3 class="title"><span class="label">7.13.27. </span>The Tab key leads out of every cell it leads into</h3>
+<p class="para"><span id="dev-session-tab-loose-indexterm-1" class="indexterm"></span><span id="dev-session-tab-loose-indexterm-2" class="indexterm"></span>A table is told to the session by three names: the table,
+        its row, its cell. <code class="methodname">Session<wbr>.caret_cell</code>
+        finds the caret's cell only in a row of that name, and every
+        command of a table begins with it. But the walk from cell to
+        cell goes by the cells: a document type may put the cells of a
+        head into an element of another name, and Shift+Tab from the
+        first cell of the first row then leads into the last cell of
+        that head, where the Tab key found no cell of a row and did
+        nothing. <code class="methodname">Session<wbr>.table_next</code> therefore
+        takes the caret's cell loosely where
+        <code class="methodname">Session<wbr>.caret_cell</code> finds none: the
+        nearest element of the cell's name around the caret, what it is
+        in as its row, and the table around that. From such a row the
+        key goes only to an element that is a cell by its name, and no
+        row comes in behind it. Nothing else takes it for a row: a row
+        or a column that comes or goes still asks
+        <code class="methodname">Session<wbr>.caret_cell</code>. Held by
+        <code class="methodname">Check<wbr>.test_<wbr>tab_<wbr>in_<wbr>a_head</code>, in the
+        fixture's table, whose head is such an element.</p>
+</section>
 </section>
 <section id="dev-session-tests" class="section">
 <h2 class="title"><span class="label">7.14. </span>The Tests That Hold It</h2>
@@ -1699,8 +1737,8 @@ touch_any()</code></pre>
 <tr class="row"><td class="entry"><code class="function">test_lists</code>, <code class="function">test_list_<wbr>names</code>, <code class="function">test_items_<wbr>that_hold</code>, <code class="function">test_sections</code>, <code class="function">test_terms_<wbr>and_<wbr>references</code>, <code class="function">test_enter_<wbr>in_<wbr>a_<wbr>heading</code></td>
 <td class="entry">The commands that go through what is not valid, and that they are not taken where what they arrive at is not valid.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="function">test_tables</code>, <code class="function">test_cals_<wbr>tables</code></td>
-<td class="entry">Rows and columns come and go, the Tab key, a cell that stays; the same for a table with a head, a body and a count of its columns.</td>
+<tr class="row"><td class="entry"><code class="function">test_tables</code>, <code class="function">test_cals_<wbr>tables</code>, <code class="function">test_tab_<wbr>in_<wbr>a_head</code></td>
+<td class="entry">Rows and columns come and go, the Tab key, a cell that stays; the same for a table with a head, a body and a count of its columns; the Tab key out of a head that is no row by its name.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="function">test_find</code>, <code class="function">test_find_<wbr>over_<wbr>lines</code></td>
 <td class="entry">Finding on, back and round, with and without capitals; a blank as a run of white space, and text that keeps its lines.</td>

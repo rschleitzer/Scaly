@@ -847,6 +847,20 @@ document.loosen()
         <a class="xref" href="dev-app-page.html">Chapter 19</a>). A reader of
         <code class="property">missed</code> that shows the field as it is puts
         ninety names of DocBook into one sentence.</p>
+<p class="para">The field is written at <em class="emphasis">every</em> refusal
+        of content, also where no automaton is asked: content declared
+        as characters alone (<code class="literal">CDATA</code>,
+        <code class="literal">RCDATA</code>) has no model, and
+        <code class="methodname">Document<wbr>.content</code> refuses an element
+        there by looking at the declaration. It says the element and
+        <code class="literal">text</code> as what is taken; left as it was, the
+        field held what an earlier refusal elsewhere had named, and
+        the page said that. A new way out of
+        <code class="methodname">Document<wbr>.content</code> that answers "not
+        valid" writes <code class="property">missed</code> first.
+        <code class="methodname">Check<wbr>.test_<wbr>refusal_said</code> refuses an
+        element in a paragraph, then one in content declared as
+        characters, and holds what is said of the second.</p>
 </section>
 <section id="dev-document-groups" class="section">
 <h3 class="title"><span class="label">5.10.11. </span>A group is taken back whole, and a new step forgets what could be taken again</h3>
@@ -900,15 +914,21 @@ document.loosen()
         carries: the tree, the kept steps with their groups, the counts,
         the rules. Every other field begins as in a document just
         opened. For the element types looked up and the least worked out
-        that is right; they are found again when asked. For a field that
-        holds something a caller <em class="emphasis">said</em> it is a
-        loss, and there is one such field today: the preferred paragraph
-        (<code class="property">plain</code>) is empty in the copy, so after
-        <code class="methodname">Session<wbr>.compact</code> an element is made with
-        whatever its model names first until
-        <code class="methodname">Document<wbr>.prefer</code> is called again. A
-        field added to <code class="classname">Document</code> is looked at
-        here: carried, or said again by who compacts.</p>
+        that is right; they are found again when asked. A field that
+        holds something a caller <em class="emphasis">said</em> is carried,
+        and there is one such field today: the preferred paragraph
+        (<code class="property">plain</code>, said with
+        <code class="methodname">Document<wbr>.prefer</code>). A copy that begins
+        without it makes an element, after
+        <code class="methodname">Session<wbr>.compact</code>, with whatever its
+        model names first, and nothing says so: the page said its
+        paragraph once, when the document was opened, and a session
+        compacts by itself. A field added to
+        <code class="classname">Document</code> is looked at here: found again
+        when asked, or carried.
+        <code class="methodname">Check<wbr>.test_<wbr>preferred_kept</code> makes a
+        section before and behind a compaction and holds that both
+        have the paragraph that was preferred.</p>
 <p class="para">What the copy must not lose is what an undo will need: a
         node named by a kept step, with the tree it hangs in
         (<a class="xref" href="dev-tree.html#dev-tree-free">Section 4.10.8</a>). And it is made between two
@@ -952,11 +972,21 @@ document.loosen()
         carries. An attribute appended at the end would be one order in
         this session and another in the next.</p>
 <p class="para">The rule is kept by <code class="methodname">Document.step</code>
-        alone, for a step on an element that is in the document and
-        names no place. An element that is <em class="emphasis">built</em>
-        with several attributes and then put in has them in the order
-        its builder gave them; who builds one gives them in the order
-        that, read again, is the declaration's. And it is why a test
+        for a step on an element that is in the document and names no
+        place. An element that is <em class="emphasis">built</em> with
+        several attributes and then put in is not such a step, and its
+        builder keeps the rule itself. <code class="methodname">Session.make</code>
+        is the builder that takes attributes from a caller, in whatever
+        order the caller names them: it asks
+        <code class="methodname">Document<wbr>.declared_<wbr>place</code> for each as it
+        sets it, where it once set every one at the front, so that two
+        attributes named in the order of their declaration came into
+        the element the other way round and the file read again was
+        another tree
+        (<code class="methodname">Check<wbr>.test_<wbr>made_<wbr>with_<wbr>attributes</code>: a
+        chapter made with two attributes, named both ways, written and
+        read again). The other builders set one attribute, or copy
+        those of an element in the order it has them. And it is why a test
         cannot expect the same string of a start tag with two attributes
         under two document types: <code class="filename">tests/<wbr>web/<wbr>docbook.mjs</code>
         sorts the attributes of both sides before it compares where the

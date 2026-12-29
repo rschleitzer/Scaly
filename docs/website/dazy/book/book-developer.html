@@ -275,6 +275,7 @@
 <li class="section"><a href="dev-session.html#dev-session-slots"><span class="label">7.13.24. </span>Slots 5, 6 and 7 are the session's while one of its commands runs</a></li>
 <li class="section"><a href="dev-session.html#dev-session-file-named"><span class="label">7.13.25. </span>Whether a file is the document's is asked by its name from where the document lies</a></li>
 <li class="section"><a href="dev-session.html#dev-session-rename"><span class="label">7.13.26. </span>rename drops the attributes, renamed keeps them, and both tell the session that the new name makes a paragraph</a></li>
+<li class="section"><a href="dev-session.html#dev-session-tab-loose"><span class="label">7.13.27. </span>The Tab key leads out of every cell it leads into</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-session.html#dev-session-tests"><span class="label">7.14. </span>The Tests That Hold It</a></li>
@@ -337,7 +338,8 @@
 <li class="section"><a href="dev-engine.html#dev-engine-made"><span class="label">10.4.7. </span>The Environment and the Working Directory Are Read When the Engine Is Made</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-restyle"><span class="label">10.4.8. </span>A Stylesheet That Changed Is Read at the Next Whole Setting, and Only When Told</a></li>
 <li class="section"><a href="dev-engine.html#dev-engine-refuses"><span class="label">10.4.9. </span>An Error of the Engine Is a Thrown Error of the Setting</a></li>
-<li class="section"><a href="dev-engine.html#dev-engine-ages"><span class="label">10.4.10. </span>Engines of Several Ages: What an Older One Cannot Do Is Skipped by Name</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-not-zero"><span class="label">10.4.10. </span>Every Answer to a Key or a Change That Is Not 0 Means: Set the Document</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ages"><span class="label">10.4.11. </span>Engines of Several Ages: What an Older One Cannot Do Is Skipped by Name</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-engine.html#dev-engine-tests"><span class="label">10.5. </span>The Tests</a></li>
@@ -585,8 +587,9 @@
 <li class="section"><a href="dev-server.html#dev-server-dialog"><span class="label">18.10.13. </span>The system's dialog waits on a thread of its own, and one at a time</a></li>
 <li class="section"><a href="dev-server.html#dev-server-beside"><span class="label">18.10.14. </span>The program finds its page and its version beside itself</a></li>
 <li class="section"><a href="dev-server.html#dev-server-started"><span class="label">18.10.15. </span>The directory a program was started with is open there, whatever became of the list</a></li>
-<li class="section"><a href="dev-server.html#dev-server-page-files"><span class="label">18.10.16. </span>What the page brings is a file under the page's directory, and has no route</a></li>
-<li class="section"><a href="dev-server.html#dev-server-config-tests"><span class="label">18.10.17. </span>Whatever starts the program for a test names the configuration directory and the dialog's answer</a></li>
+<li class="section"><a href="dev-server.html#dev-server-options"><span class="label">18.10.16. </span>An argument written as an option is an option, known or refused</a></li>
+<li class="section"><a href="dev-server.html#dev-server-page-files"><span class="label">18.10.17. </span>What the page brings is a file under the page's directory, and has no route</a></li>
+<li class="section"><a href="dev-server.html#dev-server-config-tests"><span class="label">18.10.18. </span>Whatever starts the program for a test names the configuration directory and the dialog's answer</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-server.html#dev-server-tests"><span class="label">18.11. </span>The Tests That Hold It</a></li>
@@ -704,12 +707,13 @@
 <li class="section"><a href="dev-print.html#dev-print-marks"><span class="label">21.6. </span>What Must Hold: Paragraphs, Modes and the Places of an Editor</a><ol>
 <li class="section"><a href="dev-print.html#dev-print-own-paragraph"><span class="label">21.6.1. </span>Every Element That Takes Text Makes Its Own Paragraph or Its Own Piece of a Line</a></li>
 <li class="section"><a href="dev-print.html#dev-print-no-paragraph"><span class="label">21.6.2. </span>An Element That Holds Paragraphs Makes None in Its Own Rule</a></li>
-<li class="section"><a href="dev-print.html#dev-print-mode-default"><span class="label">21.6.3. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</a></li>
-<li class="section"><a href="dev-print.html#dev-print-again-rule"><span class="label">21.6.4. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</a></li>
-<li class="section"><a href="dev-print.html#dev-print-pages-end"><span class="label">21.6.5. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</a></li>
-<li class="section"><a href="dev-print.html#dev-print-nothing-stops"><span class="label">21.6.6. </span>Nothing the Document Type Takes Stops the Engine</a></li>
-<li class="section"><a href="dev-print.html#dev-print-listing-table"><span class="label">21.6.7. </span>Numbers and Marks Beside a Listing Are a Table of One Row</a></li>
-<li class="section"><a href="dev-print.html#dev-print-wrap-char"><span class="label">21.6.8. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</a></li>
+<li class="section"><a href="dev-print.html#dev-print-block-in-line"><span class="label">21.6.3. </span>A Block Is Not Processed Inside the Paragraph of What Holds It</a></li>
+<li class="section"><a href="dev-print.html#dev-print-mode-default"><span class="label">21.6.4. </span>In a Mode of One Default Rule, the Document's Own Is Processed Outside It</a></li>
+<li class="section"><a href="dev-print.html#dev-print-again-rule"><span class="label">21.6.5. </span>A Text Shown Again Resolves No Reference and Calls No Footnote</a></li>
+<li class="section"><a href="dev-print.html#dev-print-pages-end"><span class="label">21.6.6. </span>A Sequence of Pages Whose End Is Open Ends With a Place That Leaves No Ink and Costs No Page</a></li>
+<li class="section"><a href="dev-print.html#dev-print-nothing-stops"><span class="label">21.6.7. </span>Nothing the Document Type Takes Stops the Engine</a></li>
+<li class="section"><a href="dev-print.html#dev-print-listing-table"><span class="label">21.6.8. </span>Numbers and Marks Beside a Listing Are a Table of One Row</a></li>
+<li class="section"><a href="dev-print.html#dev-print-wrap-char"><span class="label">21.6.9. </span>A Character the Stylesheet Writes Into a Text Is One Every Font Has</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-print.html#dev-print-pages"><span class="label">21.7. </span>What Must Hold: Pages, Keeps and Columns</a><ol>

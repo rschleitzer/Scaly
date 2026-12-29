@@ -434,7 +434,7 @@
         a paragraph that comes behind it in the document.</p>
 <p class="para">How high that line is depends on what the engine says with
         the mark, and three engines are in use
-        (<a class="xref" href="dev-engine.html#dev-engine-ages">Section 10.4.10</a>):</p>
+        (<a class="xref" href="dev-engine.html#dev-engine-ages">Section 10.4.11</a>):</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -450,7 +450,7 @@
 <td class="entry">has that height and baseline, <code class="property">sized</code> true, and <code class="property">shape</code> <code class="literal">{ size, baseline, how }</code> for the caret's ink</td>
 </tr>
 <tr class="row"><td class="entry">an eleventh, 1</td>
-<td class="entry">has <code class="property">over</code> true: the line has no room on that page, and a character typed begins the next. The engine says it where the paragraph without content ends a sequence of pages on a page that is full, and makes no page for it</td>
+<td class="entry">has <code class="property">over</code> true: the line has no room on that page, and a character typed begins the next. The engine says it where the paragraph without content ends a sequence of pages on a page that is full, and where it stands before something lower than a line for which the page still has room; it makes no page for the paragraph</td>
 </tr>
 </tbody>
 </table>

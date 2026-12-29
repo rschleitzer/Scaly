@@ -82,7 +82,7 @@
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="filename">tests/<wbr>run.sh</code><span id="dev-testing-suites-indexterm-1" class="indexterm"></span></td>
-<td class="entry">the package: fifty tests of the tree, the document, the session, the files and the spelling</td>
+<td class="entry">the package: fifty-five tests of the tree, the document, the session, the files and the spelling</td>
 <td class="entry">Scaly, the link to the parser</td>
 <td class="entry">5 s</td>
 </tr>
@@ -135,12 +135,12 @@ DAZZLE_WEB=~/engine tests/app.sh</code></pre>
 <h2 class="title"><span class="label">3.2. </span>The Tests of the Package</h2>
 <p class="para"><span id="dev-testing-package-indexterm-1" class="indexterm"></span>The module
       <code class="filename">packages/<wbr>dazy/<wbr>0.1.0/<wbr>dazy/<wbr>Check<wbr>.scaly</code> is the
-      tests: fifty procedures whose names begin with
+      tests: fifty-five procedures whose names begin with
       <code class="literal">test_</code>, each of which answers 0 or the number
       of the check that failed. <code class="filename">tests/<wbr>run.sh</code> is
       <b class="command">scal<span class="nb">y t</span>est</b> on the package's root and says</p>
 <pre class="screen">
-dazy: PASS (50 passed)</pre>
+dazy: PASS (55 passed)</pre>
 <p class="para">One test is run by its name, which takes two seconds and is
       the way to work on a routine:</p>
 <pre class="screen">
@@ -415,8 +415,8 @@ node tests/web/keys.mjs ~/core ~/engine tests/data app/handles/docbook.json</cod
 </div>
 <p class="para">A run here ended with</p>
 <pre class="screen">
-dazy-app: PASS (156 checks: ...)
-dazy-open: PASS (55 checks: ...)
+dazy-app: PASS (161 checks: ...)
+dazy-open: PASS (64 checks: ...)
 dazy-outfit: PASS (39 checks: ...)
 dazy-help: PASS (43 checks: the table of where one is, held against the books; the handbooks of the build (en) -- a page for every line of the table, handed out by the program as pages, a style sheet and scripts; a page without them has no entry; in a second language under the same names)</pre>
 <p class="para">each line saying in words what was checked.
@@ -677,7 +677,7 @@ dazy-help: PASS (43 checks: the table of where one is, held against the books; t
         <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib/<wbr>browser.mjs</code> do both;
         <code class="filename">tests/<wbr>open.mjs</code> holds that nothing lies in
         that directory afterwards but the three files the program
-        keeps. <a class="xref" href="dev-server.html#dev-server-config-tests">Section 18.10.17</a> says the same
+        keeps. <a class="xref" href="dev-server.html#dev-server-config-tests">Section 18.10.18</a> says the same
         from the program's side, with what differs on Windows.</p>
 </section>
 <section id="dev-testing-skip-named" class="section">
